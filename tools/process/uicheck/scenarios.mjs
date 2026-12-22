@@ -511,7 +511,7 @@ export const SCENARIOS = [
       await pg.mouse.move(r[0], r[1] + 60); await pg.mouse.down(); await pg.mouse.move(r[0] + 80, r[1] + 100, { steps: 8 }); await pg.mouse.up(); await pg.waitForTimeout(150);
       check((await vb()) !== v1, 'a real drag no longer moves the map'); } },
 
-  { name: 'map-copies', finding: 'F87', does: 'In C, pick Dm on the map: both its triangles are outlined alike, the faded one too, with one set of P, L and R badges. Point at it: both light. Show its move to G: both Gs are marked, and the arrows go to the one that shares its D, not across the map. Pick the note D: every D on the map is ringed. On the circle of fifths, a chord picked is outlined in both its places; in the Blues view, the note D is ringed at every D.',
+  { name: 'map-copies', finding: 'F87', does: 'In C, pick Dm on the map: both its triangles are outlined alike, the faded one too, with one set of P, L and R badges. Point at it: both light. Show its move to G: both Gs are marked, and the arrows go to the one that shares its D, not across the map. Pick the note D: every D on the map is ringed. On the circle of fifths, a chord picked is outlined in both its places; in the Blues view, the note D is ringed at every D. Whatever lights has its name (F88): at Beginner the faded Dm and its A are named while Dm is picked and blank again after; E♭m7 typed in C names the note past the edge D♭ and the triangle there G♭.',
     async run(t) { const bad = [], pg = await t.open('/', { viewport: { width: 1600, height: 1000 } }); await pg.waitForTimeout(500);
       const triIs = (g, nm) => [...g.querySelectorAll('text')].some(x => x.textContent.replace(/ \(.*\)$/, '') === nm);
       const inPage = `window.__tris = nm => [...document.querySelectorAll('svg.map g.tri')].filter(g => (${triIs})(g, nm));
@@ -544,6 +544,13 @@ export const SCENARIOS = [
       const bl = await t.open('/?view=blues', { viewport: { width: 1600, height: 1000 } }); await bl.waitForTimeout(500); await bl.evaluate(inPage);
       const b = await bl.evaluate(() => { const n = window.__notes('D'); n.find(g => !g.classList.contains('rep')).querySelector('circle[pointer-events=all]')?.dispatchEvent(new MouseEvent('click', { bubbles: true })); return n.length; });
       await bl.waitForTimeout(300); const k = await bl.$$eval('svg.map g.sel circle', e => e.length); if (b < 2 || k !== b) bad.push(`Blues in A: the note D picked rings ${k} of the map's ${b}`);
+      // whatever is lit is named (F88)
+      const bg = await t.open('/', { viewport: { width: 1600, height: 1000 }, level: 'beginner' }); await bg.click('button:text-is("Beginner")'); await bg.waitForTimeout(400); await bg.evaluate(inPage);
+      const seen = () => bg.$$eval('svg.map .rep', gs => gs.map(g => [...g.querySelectorAll('text')].filter(x => getComputedStyle(x).display !== 'none' && x.textContent.trim()).map(x => x.textContent.trim()).join()).filter(Boolean));
+      const s0 = await seen(); await bg.evaluate(() => [...document.querySelectorAll('svg.map g.tri:not(.rep)')].find(g => /^Dm \(/.test(g.textContent)).dispatchEvent(new MouseEvent('click', { bubbles: true }))); await bg.waitForTimeout(200);
+      const s1 = await seen(); if (s0.length || !s1.includes('Dm') || !s1.includes('A')) bad.push(`Beginner: faded copies named before "${s0.join(' ')}", with Dm picked "${s1.join(' ')}" (Dm and A expected)`);
+      const eb = await t.open('/', { viewport: { width: 1600, height: 1000 } }); await eb.fill('#chord-in', 'Ebm7'); await eb.waitForTimeout(400);
+      const past = (await eb.$$eval('svg.map g.pick text.past', e => e.map(x => x.textContent))).sort().join(' '); if (past !== 'D♭ G♭') bad.push(`E♭m7 in C: past the edge the map says "${past}", not D♭ and G♭`);
       check(!bad.length, bad.join('; ')); } },
 
   { name: 'no-page-scroll', finding: 'F62', does: 'On a wide screen the app fills the window and no more: at 1366 × 650, 1440 × 790, 1440 × 900 and 1920 × 1080, in the Key view with a chord picked and in the Blues view, and at 1920 × 1080 with the book pinned (a tab of the side panel there too, as on a laptop: one way on every screen), the page itself never scrolls, down or sideways; unpinned, the book floats at the map\'s top left again.',

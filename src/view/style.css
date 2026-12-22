@@ -122,6 +122,11 @@ svg.map.panning { cursor: grabbing; }
 /* ---- the map and the panel side by side; the panel drops below on narrow screens */
 .stage { display: grid; grid-template-columns: minmax(0, 1fr) clamp(330px, 26vw, 480px); gap: 14px; align-items: start; }
 svg.map .tri { cursor: pointer; }
+/* a faded copy lit with its chord or note: its name comes forward (F88) */
+svg.map .rep .when-lit { display: none; }
+svg.map .rep.lit .when-lit { display: inline; }
+svg.map .tri.rep.lit .veil { fill-opacity: 0.35; }
+svg.map g.note.rep.lit text { fill: var(--map-ink); }
 svg.map .tri.hov :is(.fill, .veil) { filter: brightness(0.96); }   /* every copy of the chord pointed at (F87) */
 svg.map .badge { cursor: pointer; }
 .panel { border: 1px solid var(--card-border); border-radius: var(--radius); background: var(--card); padding: 14px 16px; position: sticky; top: 12px; }

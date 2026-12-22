@@ -344,7 +344,7 @@ const drawScale = () => renderDock(scaleBox, {
 /** an upper triad picked in the panel: the chord it makes, on the map and the neck; let go, the selection's own */
 const upperEv = { chord: (sh: Shape | null) => {
   lineSlot.replaceChildren(); handle.transition(null); neckPair = null;
-  handle.chord(sh ?? (typed ? typedShape(typed) : null));
+  handle.chord(sh ? { ...sh, notes: readName(sh.name)?.notes } : (typed ? typedShape(typed) : null));
   showCard(sh ? readName(sh.name) ?? cardChord : baseChord());
 } };
 // in the blues: the same neck, the blues' scales beside it, and the chord on display or the one picked out (I7, IV7
@@ -1086,7 +1086,7 @@ const SHAPE: Record<Quality, Pt[]> = {
   '°': [[0, 0], [1, -1], [2, -2]], '°7': [[0, 0], [1, -1], [2, -2], [3, -3]],
 };
 const transitionView = (p: Preview): TransitionView => ({
-  name: p.name, root: pcOf(p.root), shape: p.shape ?? SHAPE[p.quality], free: !!p.shape, dir: p.dir, held: p.held.map(pcOf),
+  name: p.name, root: pcOf(p.root), shape: p.shape ?? SHAPE[p.quality], free: !!p.shape, notes: readName(p.name)?.notes, dir: p.dir, held: p.held.map(pcOf),
   moves: p.moves.map(v => ({ from: pcOf(v.from), to: pcOf(v.to), frets: v.frets })),
 });
 let shownFor = '';
@@ -1102,7 +1102,7 @@ function pairInput() {
 let noteChord: Parameters<MapHandle['chord']>[0] = null;   // a note panel's chord, drawn from the note
 /** a move on the map: its other chord, or its transition from the selection */
 function paintMove(p: BluesPreview | null) {
-  if (p?.away) { handle.transition(null); handle.chord({ name: p.name, root: pcOf(p.root), shape: SHAPE[p.quality] }, 'move'); }
+  if (p?.away) { handle.transition(null); handle.chord({ name: p.name, root: pcOf(p.root), shape: SHAPE[p.quality], notes: readName(p.name)?.notes }, 'move'); }
   else handle.transition(p && transitionView(p));
 }
 /** a move picked in the panel: drawn on the map, and as a line diagram in a card on it */
@@ -1190,7 +1190,7 @@ function paintSelection() {
       show: () => { if (!showRow(`out|${m.chord.name}`)) showMove(stepPv(m)); }, go: () => go(m.chord.name) })), pinAt);
   } else if (selNote) {
     handle.selectNote(selNote);
-    if (noteChord) handle.chord(noteChord);
+    if (noteChord) handle.chord({ ...noteChord, notes: readName(noteChord.name)?.notes });
   } else if (selected) {
     const tr = triadOf(selected);
     handle.select({
@@ -1217,7 +1217,7 @@ function showSelection() {
   if (selNote) {   // a note: its own panel; a chord row draws the chord on the map from it
     const { name: nm, alt } = noteNames(selNote);
     renderNotePanel(panel, nm, alt, keyDegree(nm, fret(selNote), home[0], home[1]), keyOf(), keyName(),
-      { chord: c => { noteChord = c; handle.chord(c); showCard(c?.name ?? null); }, close: () => selectNote(null) }, settings.level, pureLines(selNote, nm));
+      { chord: c => { noteChord = c; handle.chord(c && { ...c, notes: readName(c.name)?.notes }); showCard(c?.name ?? null); }, close: () => selectNote(null) }, settings.level, pureLines(selNote, nm));
     paintSelection();
     showCard(null);
     return;
@@ -1239,7 +1239,7 @@ function showSelection() {
 // One chord is shown at a time: typed in the toolbar, clicked on the map, or picked in the panel (a move, a row, an
 // upper triad). The neck under the map follows it, and whatever put it there is outlined in the map's
 // chord color: the Chord box or the row (a chord clicked on the map is marked there already).
-const typedShape = (c: TypedChord) => ({ name: c.name, root: pcOf(c.root), shape: c.shape });
+const typedShape = (c: TypedChord) => ({ name: c.name, root: pcOf(c.root), shape: c.shape, notes: c.notes });
 const readName = (n: string) => { const r = readChord(n); return r.ok ? r.chord : null; };
 /** the chord the selection itself shows, when no row is picked */
 const baseChord = (): TypedChord | string | null => typed ?? (selected ? triadOf(selected).names[0] + triadOf(selected).kind : null);

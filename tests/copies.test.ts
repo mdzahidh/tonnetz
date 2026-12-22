@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { fret, tri, vl, type Pt } from '../src/core/cd';
 import { homeMap } from '../src/view/homeMap';
 import { mapBox, ringGeometry, ringModel, tonicK } from '../src/view/rings';
-import { copiesOf, shortest, travel } from '../src/view/copies';
+import { copiesOf, nearestCopy, travel } from '../src/view/copies';
 
 const id = (p: Pt) => p.join();
 const ids = (q: Pt[]) => q.map(id).sort().join('|');
@@ -46,19 +46,23 @@ describe('F87: every copy on the map is found', () => {
 
 describe('F87: a move takes the shortest way on the torus', () => {
   const move = (h: Pt[], q: Pt[]) => ({ dir: 'out' as const, held: [], moves: vl(h, q).pairs.map(([from, to]) => ({ from, to })) });
+  const steps = (q: Pt[]) => q.map(([a, b]) => [a - q[0][0], b - q[0][1]] as Pt);
+  const rooted = (t: { place: ['up' | 'dn', number, number] }) => tri(...t.place);
   it('Dm → G in C goes to the G that shares its D, not across the map', () => {
-    const m = homeMap(0, ''), at = (root: number, kind: string) => tri(...m.triangles.find(t => !t.faded && t.row.root === root && t.row.kind === kind)!.place);
-    const dm = at(2, 'm'), g = at(7, ''), way = shortest([dm, ...copiesOf(dm, m.notes, id)], [g, ...copiesOf(g, m.notes, id)], move(dm, g))!;
-    expect(ids(way.here)).toBe(ids(dm));
-    expect(way.here.filter(p => way.other.some(q => id(q) === id(p))).map(fret)).toEqual([2]);
-    expect(travel(way.here, way.other, move(dm, g))).toBeLessThan(0.6 * travel(dm, g, move(dm, g)));
+    const m = homeMap(0, '', 1), has = new Set(m.notes.map(n => id([n.a, n.b]))), at = (root: number, kind: string) => rooted(m.triangles.find(t => !t.faded && t.row.root === root && t.row.kind === kind)!);
+    const dm = at(2, 'm'), g = at(7, ''), v = move(dm, g), q = nearestCopy(dm, fret(g[0]), steps(g), v, p => has.has(id(p)));
+    expect(dm.filter(p => q.some(u => id(u) === id(p))).map(fret)).toEqual([2]);
+    expect(travel(dm, q, v)).toBeLessThan(0.6 * travel(dm, g, v));
   });
-  it('in all 24 keys, between any two triads: no copy of the other chord is nearer the one picked than the one drawn', () => {
+  it('in all 24 keys, between any two triads: notes held stay where they are drawn wherever a copy of the other chord holds them there, and none drawn is nearer', () => {
     for (const [r, k] of KEYS) {
-      const m = homeMap(r, k), own = m.triangles.filter(t => !t.faded).map(t => tri(...t.place));
-      for (const h of own) for (const q of own) if (h !== q) {
-        const v = move(h, q), others = [q, ...copiesOf(q, m.notes, id)], way = shortest([h, ...copiesOf(h, m.notes, id)], others, v)!;
-        expect(travel(way.here, way.other, v)).toBeLessThanOrEqual(Math.min(...others.map(o => travel(h, o, v))) + 0.5);
+      const m = homeMap(r, k, 1), has = new Set(m.notes.map(n => id([n.a, n.b]))), own = m.triangles.filter(t => !t.faded).map(rooted);
+      for (const h of own) for (const o of own) if (h !== o) {
+        const v = move(h, o), q = nearestCopy(h, fret(o[0]), steps(o), v, p => has.has(id(p)));
+        for (const c of [o, ...copiesOf(o, m.notes, id)]) expect(travel(h, q, v)).toBeLessThanOrEqual(travel(h, c, v) + 0.5);
+        // a chord that shares two notes shares an edge, at the map's edge as in its middle
+        const shared = h.filter(p => o.some(u => fret(u) === fret(p))).length;
+        if (shared === 2 && new Set([...h, ...o].map(fret)).size === 4 && vl(h, o).total <= 2) expect(h.filter(p => q.some(u => id(u) === id(p))).length).toBe(2);
       }
     }
   });

@@ -1,8 +1,8 @@
 // The copies of a note or chord on the map (F87; ARCH §7, D4). A note is its fret, one of twelve, so the map is a
 // torus: the points (4, −1) and (0, 3) apart are one note, and a chord moved by them is the same chord. The flat map is
 // a window wider than one tile of it, so a note or chord can be drawn more than once. Whatever the app does to one
-// copy (picking it, pointing at it, a move to it) it does to all; and the way between two chords is the shortest one
-// between any two of their copies, as it is on the torus.
+// copy (picking it, pointing at it, a move to it) it does to all; and a move goes to the copy
+// of the other chord nearest the one picked, past the window's edge too, as it is on the torus.
 import { L3, fret, xy, type Pt } from '../core/cd';
 
 type Id = (p: Pt) => string;
@@ -30,14 +30,19 @@ export function travel(here: Pt[], other: Pt[], v: Voices, P: (p: Pt) => Pt = xy
     ...v.held.map(pc => d(at(other, pc), at(here, pc)))].reduce((a, b) => a + b, 0);
 }
 
-/** the shortest way between two chords on the drawing: the copy of each to draw the move between. The copy picked
- *  (heres[0]: the user's eye and its badges are there) is kept unless another pair is nearer by more than a fifth's edge;
- *  between equals, the other chord nearest it */
-export function shortest(heres: Pt[][], others: Pt[][], v: Voices, P: (p: Pt) => Pt = xy): { here: Pt[]; other: Pt[] } | null {
-  const near = (h: Pt[], q: Pt[]) => {
-    const c = h.slice(0, 3).map(P), x = c.reduce((s, p) => s + p[0], 0) / c.length, y = c.reduce((s, p) => s + p[1], 0) / c.length;
-    return q.reduce((s, p) => s + Math.hypot(P(p)[0] - x, P(p)[1] - y), 0);
-  };
-  const all = heres.flatMap((here, i) => others.map(other => ({ here, other, d: travel(here, other, v, P) + 0.01 * near(here, other) + (i ? L3 : 0) })));
-  return all.sort((a, b) => a.d - b.d)[0] ?? null;
+/** the copy of a move's other chord nearest the chord picked (here), anywhere on the plane: the map's edge is only the
+ *  window's, so a chord just past it is as near as one inside (it is drawn and named there: F88). Each tone off the map
+ *  (drawn: is a point on it) counts as an edge more, so a copy on the map wins where one is about as near.
+ *  shape: the other chord's lattice steps from its root, a pitch class */
+export function nearestCopy(here: Pt[], root: number, shape: Pt[], v: Voices, drawn: (p: Pt) => boolean): Pt[] {
+  const [a0, b0] = here[0], c = here.slice(0, 3).map(p => xy(p)), x = c.reduce((s, p) => s + p[0], 0) / c.length, y = c.reduce((s, p) => s + p[1], 0) / c.length;
+  let best: { q: Pt[]; d: number } | null = null;
+  // (a tile of the torus reaches four fifths and three thirds: one more each way holds every nearest copy)
+  for (let a = a0 - 8; a <= a0 + 8; a++) for (let b = b0 - 4; b <= b0 + 4; b++) {
+    if (fret([a, b]) !== root) continue;
+    const q = shape.map(([u, w]) => [a + u, b + w] as Pt);
+    const d = travel(here, q, v) + 0.01 * q.reduce((s, p) => s + Math.hypot(xy(p)[0] - x, xy(p)[1] - y), 0) + L3 * q.filter(p => !drawn(p)).length;
+    if (!best || d < best.d - 1e-9) best = { q, d };
+  }
+  return best!.q;
 }
