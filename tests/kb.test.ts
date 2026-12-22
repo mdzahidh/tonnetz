@@ -425,3 +425,10 @@ describe('RR6.21: the articles and tips, second fresh read', () => {
     expect(readFileSync('src/view/main.ts', 'utf8')).not.toMatch(/Every term and idea/);
   });
 });
+
+it('F87: the map closes on the frets: no tip says otherwise', async () => {
+  const { MAP_TIPS, NECK_TIPS } = await import('../src/view/tips');
+  const said = [...MAP_TIPS, ...NECK_TIPS].flatMap(t => [t.text, t.plain ?? '']);
+  // (the neck's 12-fret repeat is the octave, not the reason the map wraps)
+  for (const t of said) expect(t).not.toMatch(/never closes|map wraps around, as the neck/);
+});

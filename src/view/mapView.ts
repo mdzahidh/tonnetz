@@ -6,6 +6,7 @@ import { colourOf, inkOf, level, relLum, type Encoding } from '../core/colour';
 import type { MapModel, MapNote, MapTriangle } from '../core/map';
 import { dimLabel } from './homeMap';
 import { mapBox, type RingGeo } from './rings';
+import { copiesOf, shortest } from './copies';
 import { S, HOME, homeStar } from './svg';
 import { drawn, keyNameIn, noteLines, ordered } from './homeMap';
 import { pureHover } from './notes';
@@ -246,6 +247,12 @@ export function renderMap(svg: SVGSVGElement, m: MapModel, enc: Encoding, L: Lay
   const beginner = L.level === 'beginner', advanced = L.level === 'advanced';
   // a minor 3rd on the lattice: the ↘ step (+1, −1) either way
   const isThird = (u: Pt, w: Pt) => Math.abs(w[0] - u[0]) === 1 && w[1] - u[1] === -(w[0] - u[0]);
+  // pointing at one copy of a chord or note lights every copy: they are one (F87, D4)
+  const pointed = new Map<string, SVGElement[]>();
+  const pointAt = (g: SVGElement, what: string) => {
+    const l = pointed.get(what); if (l) l.push(g); else pointed.set(what, [g]);
+    for (const [ev, on] of [['pointerenter', true], ['pointerleave', false]] as const) g.addEventListener(ev, () => pointed.get(what)!.forEach(x => x.classList.toggle('hov', on)));
+  };
   // 1. triangles: fill, dots, star, name, VL | TD, then the fade overlay for copies outside the tile
   const keyMarks: [string, string] = ['', ''];
   const triEls: { g: SVGElement; place: [TriKind, number, number]; faded: boolean }[] = [];
@@ -253,6 +260,7 @@ export function renderMap(svg: SVGSVGElement, m: MapModel, enc: Encoding, L: Lay
     const r = t.row, q = tri(...t.place), c = q.map(P), ts = geo ? geo.triScale(q) : 1;
     const cx = (c[0][0] + c[1][0] + c[2][0]) / 3, cy = (c[0][1] + c[1][1] + c[2][1]) / 3;
     const g = S('g', { class: 'tri' });
+    pointAt(g, `${r.root}|${t.place[0]}`);
     g.addEventListener('click', () => {
       // a repeat (faded, there for continuity) picks the chord where the map has it, and an arrow shows the way
       const o = t.faded ? original(t) : null;
@@ -282,7 +290,7 @@ export function renderMap(svg: SVGSVGElement, m: MapModel, enc: Encoding, L: Lay
     // (Beginner: a repeat is a blank ghost; a click still shows where the map has it)
     if (!(t.faded && beginner)) g.append(S('text', { x: cx, y: cy + dy, 'font-size': fsName, 'font-weight': 700, ...lab }, txt));
     if (showDist) g.append(S('text', { x: cx, y: cy + FS * 0.95 * ts, 'font-size': FS * 0.68 * ts, 'font-weight': 500, ...lab }, dist));
-    if (t.faded) g.append(S('polygon', { points: pts(q), fill: 'var(--map-bg)', 'fill-opacity': 0.8, 'pointer-events': 'none' }));   // repeats, there for continuity: well back
+    if (t.faded) g.append(S('polygon', { points: pts(q), fill: 'var(--map-bg)', 'fill-opacity': 0.8, 'pointer-events': 'none', class: 'veil' }));   // repeats, there for continuity: well back
     if (L.scale && !inKey.has(t.place.join()) && !ownV.includes(t.place.join())) {        // outside the scale boundary: one shade further back
       const o = S('polygon', { points: pts(q), fill: 'var(--map-bg)', 'fill-opacity': 0.6, 'pointer-events': 'none' });
       g.append(o); dimTri.set(vkey(q), o);
@@ -386,6 +394,7 @@ export function renderMap(svg: SVGSVGElement, m: MapModel, enc: Encoding, L: Lay
     if (onPickNote) {
       g.setAttribute('class', n.used ? 'note' : 'note rep');   // rep: a faded repeat
       const hit = S('circle', { cx: x, cy: y, r: NR, fill: 'transparent', 'pointer-events': 'all' });
+      pointAt(g, `n${fret([n.a, n.b])}`);
       // Advanced: the point's pure pitch, 3ᵃ·5ᵇ above C, against its fret (12-TET): the comma made audible
       // measured from the key's tonic, as the note panel measures it (finding M5: it was measured from C in every key)
       // (as the note panel words it: the ratio folded into the octave, then its cents; one tooltip with the lattice line
@@ -475,7 +484,7 @@ export function renderMap(svg: SVGSVGElement, m: MapModel, enc: Encoding, L: Lay
     const ax = x1 + sx * gap, ay = y1 + sy * gap, zx = x2 - ex * (gap + FS * 0.3), zy = y2 - ey * (gap + FS * 0.3);
     const ink = '#1d4ed8', w = FS * 0.2, h = FS * 0.75;
     gLink.append(
-      S('title', {}, kind === 'note' ? 'The same fret: the map wraps around, as the neck does every 12 frets' : 'The same chord on the same frets: the map wraps around, as the neck does every 12 frets'),
+      S('title', {}, kind === 'note' ? 'One note, drawn twice: the same fret' : 'One chord, drawn twice: the same frets'),
       S('circle', { cx: ax, cy: ay, r: w * 1.1, fill: ink }),
       S('path', { d: `M${ax} ${ay} Q${qx} ${qy} ${zx} ${zy}`, fill: 'none', stroke: ink, 'stroke-width': w, 'stroke-linecap': 'round', class: 'map-link', pathLength: 1 }),
       S('path', { d: `M${zx + ex * h} ${zy + ey * h} L${zx - ey * h * 0.55} ${zy + ex * h * 0.55} L${zx + ey * h * 0.55} ${zy - ex * h * 0.55} Z`, fill: ink, class: 'map-link-head' }));
@@ -498,25 +507,29 @@ export function renderMap(svg: SVGSVGElement, m: MapModel, enc: Encoding, L: Lay
     b.addEventListener('dblclick', e => { e.stopPropagation(); if (show) go(); });
     if (show && !b.querySelector('title')) b.append(S('title', {}, `${label ? label + '. Click' : 'Click'} to show the move, double-click to go there`));
   }
+  // (F87, D4: a note is its fret, so a pick is every copy of it on the map, all drawn alike; its badges sit on one)
+  const twins = (q: Pt[]) => copiesOf(q, m.notes, id);
   function selectNote(p: Pt | null) {
     gLink.replaceChildren(); gSel.replaceChildren(); gBadge.replaceChildren(); transition(null); chord(null);
     selPlace = null; selPoint = p;
     svg.classList.toggle('selecting', !!p);
-    litSel = p ? [id(p)] : []; relight();
-    if (!p) return;
-    const [x, y] = P(p);
-    gSel.append(S('circle', { cx: x, cy: y, r: nr(p) * 1.12, fill: 'none', stroke: 'var(--map-ink)', 'stroke-width': FS * 0.3 }));
+    const all = p ? [[p], ...twins([p])].flat() : [];
+    litSel = all.map(id); relight();
+    for (const u of all) {
+      const [x, y] = P(u);
+      gSel.append(S('circle', { cx: x, cy: y, r: nr(u) * 1.12, fill: 'none', stroke: 'var(--map-ink)', 'stroke-width': FS * 0.3 }));
+    }
   }
   function select(sel: Selection | null) {
     gLink.replaceChildren(); gSel.replaceChildren(); gBadge.replaceChildren(); transition(null); chord(null); selPoint = null;
     svg.classList.toggle('selecting', !!sel);
     selPlace = sel?.place ?? null; selExtra = sel?.extra ?? [];
-    litSel = sel ? [vkey(tri(...sel.place)), ...tri(...sel.place).map(id)] : [];
+    const all = sel ? [tri(...sel.place), ...twins(tri(...sel.place))] : [];
+    litSel = all.flatMap(q => [vkey(q), ...q.map(id)]);
     relight();
     if (!sel) return;
-    const q = tri(...sel.place);
     // its outline keeps the map's edge code: the minor 3rd dotted (Beginner: solid, as every edge is there)
-    for (const [u, w] of [[q[0], q[1]], [q[1], q[2]], [q[2], q[0]]]) {
+    for (const q of all) for (const [u, w] of [[q[0], q[1]], [q[1], q[2]], [q[2], q[0]]]) {
       const [[x1, y1], [x2, y2]] = [P(u), P(w)], dot = !beginner && isThird(u, w);
       gSel.append(S('line', { x1, y1, x2, y2, stroke: 'var(--map-ink)', 'stroke-linecap': 'round',
         ...(dot ? { 'stroke-width': FS * 0.4, 'stroke-dasharray': `0 ${FS * 0.75}` } : { 'stroke-width': FS * 0.3 }) }));
@@ -567,30 +580,29 @@ export function renderMap(svg: SVGSVGElement, m: MapModel, enc: Encoding, L: Lay
     litMove = []; relight(); moveQ = null;
     if (!t || !(selPlace || pickQ)) return;
     // from the selected triangle, or from a picked chord (typed in) where it is drawn
-    const here = selPlace ? [...tri(...selPlace), ...selExtra] : pickQ!, base = selPlace ? tri(...selPlace) : pickQ!;
-    const [cx0, cy0] = base.map(P).reduce(([x, y], [u, v]) => [x + u / base.length, y + v / base.length], [0, 0]);
-    // place the other chord: the copy of its shape with the most tones drawn whose voices travel least on the
-    // map (each moving voice to its note, each held note onto itself), then nearest the selected chord
+    const picked = selPlace ? [...tri(...selPlace), ...selExtra] : pickQ!;
+    // the shortest way between the two chords, as on the torus (F87, D4): the copy of the other with the most tones
+    // drawn, and the pair of copies whose voices travel least (each moving voice to its note, each held note onto
+    // itself), faded or not; from the copy picked unless another is nearer by an edge or so, where its badges are
     const at = (q: Pt[], pc: number) => q.find(p => fret(p) === pc);
-    const d = (u?: Pt, w?: Pt) => (u && w ? Math.hypot(P(u)[0] - P(w)[0], P(u)[1] - P(w)[1]) : 99);
     const cands = m.notes.filter(n => fret([n.a, n.b]) === t.root).map(n => t.shape.map(([da, db]) => [n.a + da, n.b + db] as Pt));
-    const travel = (q: Pt[]) => [...t.moves.map(v => t.dir === 'in' ? d(at(q, v.from), at(here, v.to)) : d(at(here, v.from), at(q, v.to))),
-      ...t.held.map(pc => d(at(q, pc), at(here, pc)))].reduce((a, b) => a + b, 0);
-    // on a triangle of the map's own (not a faded repeat) first, then on its own notes, then the most tones drawn,
-    // then the shortest travel
+    // (on the rings, which close the fifths up already, the outer ring first: the inner one is all repeats)
     const ownTris = new Set(m.triangles.filter(u => !u.faded).map(u => vkey(tri(...u.place))));
-    const score = (q: Pt[]) => [(ownTris.has(vkey(q.slice(0, 3))) ? 1000 : 0) + q.filter(p => ownNotes.has(id(p))).length * 100 + q.filter(p => has.has(id(p))).length, -travel(q) - 0.01 * q.reduce((s, p) => s + Math.hypot(P(p)[0] - cx0, P(p)[1] - cy0), 0)];
-    const other = cands.sort((u, w) => { const [a1, d1] = score(u), [a2, d2] = score(w); return a2 - a1 || d2 - d1; })[0];
-    if (!other) return;
+    const rank = (q: Pt[]) => (geo && ownTris.has(vkey(q.slice(0, 3))) ? 1000 : 0) + q.filter(p => has.has(id(p))).length;
+    const most = Math.max(...cands.map(rank));
+    const way = shortest([picked, ...(geo ? [] : twins(picked))], cands.filter(q => rank(q) === most), t, P);
+    if (!way) return;
+    const { here, other } = way;
     moveQ = other;
-    litMove = [vkey(other.slice(0, 3)), ...other.map(id)]; relight();   // its triangle (if drawn) and notes come forward
+    const others = [other, ...twins(other)];
+    litMove = others.flatMap(q => [vkey(q.slice(0, 3)), ...q.map(id)]); relight();   // its triangles (if drawn) and notes come forward
     // its shape, drawn over the selection (C → C6: the blue over the black): the map's edge code in the moves' blue
-    drawOther(other);
-    const cp = other.map(P), tri3 = cp.slice(0, 3), dim = t.shape.length >= 3 && t.shape[2][0] === 2 && t.shape[2][1] === -2;
+    others.forEach(drawOther);
+    const dim = t.shape.length >= 3 && t.shape[2][0] === 2 && t.shape[2][1] === -2;
     // its name, where the map's own label would not say it (a 7th or diminished chord)
-    if (t.shape.length > 3 || dim || t.free) {
+    if (t.shape.length > 3 || dim || t.free) for (const cp of others.map(q => q.map(P))) {
       const n = dim || t.free ? cp.length : 3;
-      const [lx, ly] = (dim || t.free ? cp : tri3).reduce(([x, y], [u, v]) => [x + u / n, y + v / n], [0, 0]);
+      const [lx, ly] = cp.slice(0, n).reduce(([x, y], [u, v]) => [x + u / n, y + v / n], [0, 0]);
       gMove.append(S('text', { x: lx, y: ly + FS * 1.9, 'font-size': FS * 1.05, 'font-weight': 700, fill: MV, 'text-anchor': 'middle',
         stroke: 'var(--map-bg)', 'stroke-width': FS * 0.22, 'paint-order': 'stroke' }, t.name));
     }
@@ -654,8 +666,9 @@ export function renderMap(svg: SVGSVGElement, m: MapModel, enc: Encoding, L: Lay
       return shown(u) && shown(w) && (Math.abs(da) + Math.abs(db) === 1 || (da === 1 && db === -1) || (da === -1 && db === 1)); };
     const third = (u: Pt, w: Pt) => !beginner && isThird(u, w);
     const pick = look === 'pick', ink = pick ? 'var(--map-ink)' : MV, gBase = pick ? gPick : gMoveBase;
-    if (!pick) drawOther(q);     // a move's other end: as a transition draws it
-    else for (let i = 0; i < q.length; i++) for (let j = i + 1; j < q.length; j++) if (adj(q[i], q[j])) {
+    const all = [q, ...twins(q)];     // every copy alike (F87, D4)
+    if (!pick) all.forEach(drawOther);     // a move's other end: as a transition draws it
+    else for (const q of all) for (let i = 0; i < q.length; i++) for (let j = i + 1; j < q.length; j++) if (adj(q[i], q[j])) {
       const [[x1, y1], [x2, y2]] = [P(q[i]), P(q[j])];
       // picked: every edge as the pick's outline (a triangle typed in looks just like one clicked)
       gBase.append(S('line', { x1, y1, x2, y2, stroke: ink, 'stroke-linecap': 'round',
@@ -663,8 +676,8 @@ export function renderMap(svg: SVGSVGElement, m: MapModel, enc: Encoding, L: Lay
           : third(q[i], q[j]) ? { 'stroke-width': FS * 0.4, 'stroke-dasharray': `0 ${FS * 0.75}` } : { 'stroke-width': FS * 0.3 }) }));
     }
     // a tone with no lattice neighbor in the chord (a 9th, a 13th) hangs on a thin dashed line from the root
-    const alone = (p: Pt) => !q.some(o => o !== p && adj(o, p));
-    if (pick) for (const p of q.slice(1)) if (shown(p) && on(q[0]) && alone(p)) {
+    const alone = (p: Pt, q: Pt[]) => !q.some(o => o !== p && adj(o, p));
+    if (pick) for (const q of all) for (const p of q.slice(1)) if (shown(p) && on(q[0]) && alone(p, q)) {
       const [[x1, y1], [x2, y2]] = [P(q[0]), P(p)];
       gBase.append(S('line', { x1, y1, x2, y2, stroke: ink, 'stroke-width': FS * 0.12, 'stroke-dasharray': `${FS * 0.4} ${FS * 0.3}` }));
     }
@@ -675,7 +688,7 @@ export function renderMap(svg: SVGSVGElement, m: MapModel, enc: Encoding, L: Lay
       gPick.append(S('circle', { cx: x, cy: y, r: NR, fill: 'var(--map-note)', 'fill-opacity': 0.9, stroke: ink, 'stroke-width': FS * 0.12, 'stroke-dasharray': `${FS * 0.3} ${FS * 0.25}` }),
         S('text', { x, y: y + FS * 0.2, 'font-size': FS * 0.6, 'font-weight': 600, fill: ink, 'text-anchor': 'middle' }, spell(p[0], p[1])));
     }
-    if (pick) for (const p of q.filter(on)) if (alone(p)) {
+    if (pick) for (const q of all) for (const p of q.filter(on)) if (alone(p, q)) {
       const [x, y] = P(p);
       gPick.append(S('circle', { cx: x, cy: y, r: nr(p) * 1.12, fill: 'none', stroke: ink, 'stroke-width': FS * 0.3 }));
     }
@@ -695,19 +708,21 @@ export function renderMap(svg: SVGSVGElement, m: MapModel, enc: Encoding, L: Lay
     // its name: inside its first triangle, under the map's own chord name; a chord with no triangle (sus,
     // diminished) at its middle, moved below any note circle it would sit on
     const mean = (ps: Pt[]) => ps.map(P).reduce(([x, y], [u, v]) => [x + u / ps.length, y + v / ps.length], [0, 0]);
-    let tr: Pt[] | null = null;
-    for (let i = 0; i < q.length && !tr; i++) for (let j = i + 1; j < q.length && !tr; j++) for (let k = j + 1; k < q.length && !tr; k++)
-      if (adj(q[i], q[j]) && adj(q[j], q[k]) && adj(q[i], q[k])) tr = [q[i], q[j], q[k]];
-    let [lx, ly] = mean(tr ?? q);
-    if (tr) ly += FS * 1.05;
-    else if (m.notes.some(n => Math.hypot(P([n.a, n.b])[0] - lx, P([n.a, n.b])[1] - ly) < NR * 1.3)) ly += NR * 1.75;
-    // (a plain triad picked on its own triangle needs no name: the map's is there)
-    const ownTri = pick && q.length === 3 && !!tr && m.triangles.some(t => vkey(tri(...t.place)) === vkey(q) && t.names.some(n => n === c.name));
-    if (!ownTri) (pick ? gPick : gMove).append(S('text', { x: lx, y: ly + FS * 0.35, 'font-size': FS * 0.95, 'font-weight': 700, fill: ink, 'text-anchor': 'middle',
-      stroke: 'var(--map-bg)', 'stroke-width': FS * 0.2, 'paint-order': 'stroke' }, c.name));
+    for (const q of all) {
+      let tr: Pt[] | null = null;
+      for (let i = 0; i < q.length && !tr; i++) for (let j = i + 1; j < q.length && !tr; j++) for (let k = j + 1; k < q.length && !tr; k++)
+        if (adj(q[i], q[j]) && adj(q[j], q[k]) && adj(q[i], q[k])) tr = [q[i], q[j], q[k]];
+      let [lx, ly] = mean(tr ?? q);
+      if (tr) ly += FS * 1.05;
+      else if (m.notes.some(n => Math.hypot(P([n.a, n.b])[0] - lx, P([n.a, n.b])[1] - ly) < NR * 1.3)) ly += NR * 1.75;
+      // (a plain triad picked on its own triangle needs no name: the map's is there)
+      const ownTri = pick && q.length === 3 && !!tr && m.triangles.some(t => vkey(tri(...t.place)) === vkey(q) && t.names.some(n => n === c.name));
+      if (!ownTri) (pick ? gPick : gMove).append(S('text', { x: lx, y: ly + FS * 0.35, 'font-size': FS * 0.95, 'font-weight': 700, fill: ink, 'text-anchor': 'middle',
+        stroke: 'var(--map-bg)', 'stroke-width': FS * 0.2, 'paint-order': 'stroke' }, c.name));
+    }
     // its notes and any triangle among them come forward under the scale boundary
     // (a picked chord lights as a selection, so a move shown from it lights its other end beside it)
-    const lit = [...q.map(id), ...q.flatMap((a, i) => q.slice(i + 1).flatMap((b, j) => q.slice(i + j + 2).map(c3 => vkey([a, b, c3]))))];
+    const lit = all.flatMap(q => [...q.map(id), ...q.flatMap((a, i) => q.slice(i + 1).flatMap((b, j) => q.slice(i + j + 2).map(c3 => vkey([a, b, c3]))))]);
     if (pick) litSel = lit; else litMove = lit;
     relight();
   }

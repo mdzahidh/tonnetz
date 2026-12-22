@@ -62,7 +62,7 @@ Your guitar has only twelve notes. So on the frets, the endless sheet folds up.
 
 Go four 5ths to the right and one major 3rd down, and you are back on the note you started from, two octaves up. Go three major 3rds up, and you are on it again.
 
-That is why some notes and chords appear in the window twice. The app draws the second copy faded, at the edge. Click it, and an arrow takes you to its **twin**.
+That is why some notes and chords appear in the window twice. The app draws the second copy faded, at the edge. Pick a chord, and every copy of it lights up. Click a faded one, and an arrow takes you to its **twin**.
 
 ::listen twins "Hear a pair of twins, pure and on the frets"
   > The two Ds of the key of C, as the pure grid has them: one after the other, then together, a fifth of a fret apart. Then the same two points on the frets: one note.

@@ -511,6 +511,41 @@ export const SCENARIOS = [
       await pg.mouse.move(r[0], r[1] + 60); await pg.mouse.down(); await pg.mouse.move(r[0] + 80, r[1] + 100, { steps: 8 }); await pg.mouse.up(); await pg.waitForTimeout(150);
       check((await vb()) !== v1, 'a real drag no longer moves the map'); } },
 
+  { name: 'map-copies', finding: 'F87', does: 'In C, pick Dm on the map: both its triangles are outlined alike, the faded one too, with one set of P, L and R badges. Point at it: both light. Show its move to G: both Gs are marked, and the arrows go to the one that shares its D, not across the map. Pick the note D: every D on the map is ringed. On the circle of fifths, a chord picked is outlined in both its places; in the Blues view, the note D is ringed at every D.',
+    async run(t) { const bad = [], pg = await t.open('/', { viewport: { width: 1600, height: 1000 } }); await pg.waitForTimeout(500);
+      const triIs = (g, nm) => [...g.querySelectorAll('text')].some(x => x.textContent.replace(/ \(.*\)$/, '') === nm);
+      const inPage = `window.__tris = nm => [...document.querySelectorAll('svg.map g.tri')].filter(g => (${triIs})(g, nm));
+        window.__notes = nm => [...document.querySelectorAll('svg.map g.note')].filter(g => [...g.querySelectorAll('text')].some(x => x.textContent.replace(/ \\(.*\\)$/, '') === nm));`;
+      await pg.evaluate(inPage);
+      const clickTri = nm => pg.evaluate(nm => window.__tris(nm).find(g => !g.classList.contains('rep')).dispatchEvent(new MouseEvent('click', { bubbles: true })), nm);
+      const lines = () => pg.$$eval('svg.map g.sel line', e => e.map(x => [x.getAttribute('stroke'), x.getAttribute('stroke-opacity')].join()));
+      const dms = await pg.evaluate(() => window.__tris('Dm').length); if (dms !== 2) bad.push(`C: ${dms} Dm triangles drawn, not 2`);
+      await clickTri('Dm'); await pg.waitForTimeout(200);
+      const l = await lines(); if (l.length !== 6 || new Set(l).size !== 1) bad.push(`Dm picked: ${l.length} outline edges in ${new Set(l).size} looks, not 6 in one (both triangles)`);
+      const badges = await pg.$$eval('svg.map g.badges .badge', e => e.length); if (badges !== 3) bad.push(`Dm picked: ${badges} badges, not one set of 3`);
+      // pointing at the chord: a real mouse, on its name
+      const at = await pg.evaluate(() => { const b = window.__tris('Dm').find(g => !g.classList.contains('rep')).querySelector('text').getBoundingClientRect(); return [b.left + b.width / 2, b.top + b.height / 2]; });
+      await pg.mouse.move(at[0], at[1]); await pg.waitForTimeout(100);
+      const lit = await pg.$$eval('svg.map g.tri.hov', e => e.length); if (lit !== 2) bad.push(`pointing at Dm lights ${lit} triangles, not both`);
+      await pg.mouse.move(5, 5); await pg.waitForTimeout(100);
+      if (await pg.$$eval('svg.map .hov', e => e.length)) bad.push('the light stays after the mouse has left');
+      await pg.click('[data-move="out|G"]'); await pg.waitForTimeout(300);
+      const mv = await pg.evaluate(() => { const o = document.querySelector('svg.map g.trans-base'), s = [...document.querySelectorAll('svg.map g.sel line')];
+        const x = s.slice(0, 3).flatMap(e => [+e.getAttribute('x1'), +e.getAttribute('x2')]), edge = Math.max(...s.slice(0, 3).map(e => Math.hypot(e.x2.baseVal.value - e.x1.baseVal.value, e.y2.baseVal.value - e.y1.baseVal.value)));
+        return { tris: o.querySelectorAll('polygon').length, edge, arrows: [...document.querySelectorAll('svg.map g.trans path')].filter(p => p.getAttribute('marker-end')).map(p => { const n = p.getAttribute('d').match(/-?[\d.]+(e-?\d+)?/g).map(Number); return Math.hypot(n[4] - n[0], n[5] - n[1]); }) }; });
+      if (mv.tris !== 2) bad.push(`Dm → G: ${mv.tris} G triangles marked, not 2`);
+      if (mv.arrows.length !== 2 || mv.arrows.some(a => a > 1.6 * mv.edge)) bad.push(`Dm → G: arrows ${mv.arrows.map(a => (a / mv.edge).toFixed(1)).join(', ')} edges long: not to the G next to it`);
+      const ds = where => pg.evaluate(() => { const n = window.__notes('D'); (n.find(g => !g.classList.contains('rep')) ?? n[0]).querySelector('circle[pointer-events=all]').dispatchEvent(new MouseEvent('click', { bubbles: true })); return n.length; })
+        .then(async n => { await pg.waitForTimeout(250); const k = await pg.$$eval('svg.map g.sel circle', e => e.length); if (n < 2 || k !== n) bad.push(`${where}: the note D picked rings ${k} of the map's ${n}`); });
+      await ds('C');
+      await pg.click('button.toggle[data-circle]'); await pg.waitForFunction(() => document.querySelectorAll('svg.map g.tri').length === 48 && !document.querySelector('.map.circling'), null, { timeout: 15000 }); await pg.waitForTimeout(500);
+      await clickTri('F'); await pg.waitForTimeout(200);
+      const c = await lines(); if (c.length !== 6) bad.push(`on the circle, F picked: ${c.length} outline edges, not 6 (both places)`);
+      const bl = await t.open('/?view=blues', { viewport: { width: 1600, height: 1000 } }); await bl.waitForTimeout(500); await bl.evaluate(inPage);
+      const b = await bl.evaluate(() => { const n = window.__notes('D'); n.find(g => !g.classList.contains('rep')).querySelector('circle[pointer-events=all]')?.dispatchEvent(new MouseEvent('click', { bubbles: true })); return n.length; });
+      await bl.waitForTimeout(300); const k = await bl.$$eval('svg.map g.sel circle', e => e.length); if (b < 2 || k !== b) bad.push(`Blues in A: the note D picked rings ${k} of the map's ${b}`);
+      check(!bad.length, bad.join('; ')); } },
+
   { name: 'no-page-scroll', finding: 'F62', does: 'On a wide screen the app fills the window and no more: at 1366 × 650, 1440 × 790, 1440 × 900 and 1920 × 1080, in the Key view with a chord picked and in the Blues view, and at 1920 × 1080 with the book pinned (a tab of the side panel there too, as on a laptop: one way on every screen), the page itself never scrolls, down or sideways; unpinned, the book floats at the map\'s top left again.',
     async run(t) { const bad = [];
       const over = pg => pg.evaluate(() => [document.documentElement.scrollHeight - innerHeight, document.documentElement.scrollWidth - innerWidth]);

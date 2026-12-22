@@ -4,7 +4,7 @@ key app: Click a chord, then a P, R or L badge on one of its edges, to step to t
 key app: Type a chord, like G7 or Fmaj7, into the Chord box: the map marks its notes and its triangle.
 key app: Scale boundary rings the key’s six chords; the red band marks the one left over, its diminished chord: click its name.
 key app: Circle of 5ths folds the map into the familiar circle: the key’s chords gather together at the top.
-key app: A faded chord or note is a repeat: click it, and an arrow shows the same frets on the map. The map wraps around, as the neck repeats every 12 frets.
+key app: A faded chord is one you already have, drawn again beside its neighbors: the same frets.
 key app: Scroll to move the map; ⌘ or Ctrl + scroll, or a pinch, zooms where you point. + and − zoom toward the chord you picked.
 key lore: One reason a major chord sounds like one thing: pluck a low C and the string also sounds, faintly, a G and a note very close to E above it (its harmonics 3 and 5). The C chord’s notes are already inside its one note.
 key lore: Leonhard Euler drew the first version of this map in 1739: notes laid out by fifths one way and major thirds the other.
@@ -40,14 +40,14 @@ key app: Turn on TD₁₂: every chord shows its tonal distance from home on the
 key app: Color by TD₁₂ or VL to paint every chord by its distance from home: dark blue is close, yellow is far.
 key app: Scale boundary rings the key’s six chords; the red band inside is the key’s tritone.
 key app: Circle of 5ths folds the map into the familiar circle: the key’s chords gather together at the top.
-key app: A faded chord or note is a repeat: click it, and an arrow shows the same frets on the map. The map wraps around, as the neck repeats every 12 frets.
+key app: Four fifths up land on the same fret as a major third up, so the map comes round to the same notes: pick a chord, and every copy of it lights.
 key app: Scroll to move the map; ⌘ or Ctrl + scroll, or a pinch, zooms where you point. + and − zoom toward the chord you picked.
 key lore: One reason a major chord sounds like one thing: pluck a low C and the string also sounds, faintly, a G and a note very close to E above it (its harmonics 3 and 5). The C chord’s notes are already inside its one note.
 key lore: Leonhard Euler drew the first version of this map in 1739: notes laid out by fifths one way and major thirds the other.
 key lore: P, R and L go back to the 19th-century theorist Hugo Riemann; theorists revived them in the 1980s and 90s as “neo-Riemannian” theory.
 key lore: Radiohead’s “Creep” runs G → B → C → Cm. The last step, C → Cm, is a single P move: one note drops a half step.
 key lore: Film scores love C major → E major: two steps on the map, one note kept, and a sound of wonder.
-key lore: Twelve pure fifths overshoot seven octaves by about a quarter of a half step (23.5¢), so the map never closes on itself.
+key lore: Twelve pure fifths overshoot seven octaves by about a quarter of a half step (23.5¢). The frets narrow each fifth by about 2¢, and the circle closes.
 key lore: A fretted major third is about 14¢ wider than the pure one (5/4); unaccompanied singers, barbershop quartets above all, often tune it lower.
 key lore: Each edge of the map is drawn to the size of its pure interval: C–G, one edge, is 3/2 (1.58); C–F♯, three edges, is 45/32 (5.49).
 blues app: Click a bar of the 12-bar blues to see how the lead notes change meaning under its chord.
@@ -89,14 +89,15 @@ key app: Turn on TD₁₂: every chord shows its tonal distance from home on the
 key app: Color by TD₁₂ or VL to paint every chord by its distance from home: dark blue is close, yellow is far.
 key app: Scale boundary rings the key’s six chords; the red band inside is the key’s tritone.
 key app: Circle of 5ths folds the map into the familiar circle: the key’s chords gather together at the top.
-key app: A faded chord or note is a repeat: click it, and an arrow shows the same frets on the map. The map wraps around, as the neck repeats every 12 frets.
+key app: Four fifths up land on the same fret as a major third up, so the map comes round to the same notes: pick a chord, and every copy of it lights.
+key app: On the frets the commas 81/80 and 128/125 vanish, so the map closes into a torus of 12 notes and 24 triads; in pure tuning the copies stay a comma apart.
 key app: Scroll to move the map; ⌘ or Ctrl + scroll, or a pinch, zooms where you point. + and − zoom toward the chord you picked.
 key lore: One reason a major chord sounds like one thing: pluck a low C and the string also sounds, faintly, a G and a note very close to E above it (its harmonics 3 and 5). The C chord’s notes are already inside its one note.
 key lore: Leonhard Euler drew the first version of this map in 1739: notes laid out by fifths one way and major thirds the other.
 key lore: P, R and L go back to the 19th-century theorist Hugo Riemann; theorists revived them in the 1980s and 90s as “neo-Riemannian” theory.
 key lore: Radiohead’s “Creep” runs G → B → C → Cm. The last step, C → Cm, is a single P move: one note drops a half step.
 key lore: Film scores love C major → E major: two steps on the map, one note kept, and a sound of wonder.
-key lore: Twelve pure fifths overshoot seven octaves by about a quarter of a half step (23.5¢), so the map never closes on itself.
+key lore: Twelve pure fifths overshoot seven octaves by about a quarter of a half step (23.5¢). The frets narrow each fifth by about 2¢, and the circle closes.
 key lore: A fretted major third is about 14¢ wider than the pure one (5/4); unaccompanied singers, barbershop quartets above all, often tune it lower.
 key lore: Each edge of the map is drawn to the size of its pure interval: C–G, one edge, is 3/2 (1.58); C–F♯, three edges, is 45/32 (5.49).
 blues app: Click a bar of the 12-bar blues to see how the lead notes change meaning under its chord.

@@ -26,7 +26,10 @@ export const MAP_TIPS: Tip[] = [
     { text: 'Scale boundary rings the key’s six chords; the red band inside is the key’s tritone.', kb: 'scale',
       plain: 'Scale boundary rings the key’s six chords; the red band marks the one left over, its diminished chord: click its name.' },
     { text: 'Circle of 5ths folds the map into the familiar circle: the key’s chords gather together at the top.', kb: 'circle' },
-    { text: 'A faded chord or note is a repeat: click it, and an arrow shows the same frets on the map. The map wraps around, as the neck repeats every 12 frets.', kb: 'readingMap' },
+    // (F87: Zahid's three wordings, one per level; the wrap is the comma's, not the neck's octave every 12 frets)
+    { text: 'Four fifths up land on the same fret as a major third up, so the map comes round to the same notes: pick a chord, and every copy of it lights.', kb: 'readingMap',
+      plain: 'A faded chord is one you already have, drawn again beside its neighbors: the same frets.' },
+    { text: 'On the frets the commas 81/80 and 128/125 vanish, so the map closes into a torus of 12 notes and 24 triads; in pure tuning the copies stay a comma apart.', kb: 'readingMap', min: 'advanced' },
     { text: 'Scroll to move the map; ⌘ or Ctrl + scroll, or a pinch, zooms where you point. + and − zoom toward the chord you picked.', kb: 'readingMap' },
   ]),
   ...pool('key', 'lore', [
@@ -37,7 +40,7 @@ export const MAP_TIPS: Tip[] = [
     { text: 'P, R and L go back to the 19th-century theorist Hugo Riemann; theorists revived them in the 1980s and 90s as “neo-Riemannian” theory.', kb: 'moves' },
     { text: 'Radiohead’s “Creep” runs G → B → C → Cm. The last step, C → Cm, is a single P move: one note drops a half step.', kb: 'moves' },
     { text: 'Film scores love C major → E major: two steps on the map, one note kept, and a sound of wonder.', kb: 'moves' },
-    { text: 'Twelve pure fifths overshoot seven octaves by about a quarter of a half step (23.5¢), so the map never closes on itself.', kb: 'comma' },
+    { text: 'Twelve pure fifths overshoot seven octaves by about a quarter of a half step (23.5¢). The frets narrow each fifth by about 2¢, and the circle closes.', kb: 'comma' },
     { text: 'A fretted major third is about 14¢ wider than the pure one (5/4); unaccompanied singers, barbershop quartets above all, often tune it lower.', kb: 'tuning' },
     { text: 'Each edge of the map is drawn to the size of its pure interval: C–G, one edge, is 3/2 (1.58); C–F♯, three edges, is 45/32 (5.49).', kb: 'td' },
   ]),

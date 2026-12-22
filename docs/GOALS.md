@@ -51,6 +51,23 @@ way. This is the app's premise (Zahid, feedback F14, 2026-12-14).
 | **G9** | **Consistent and familiar** | Two similar activities work the same way. A control looks like what it does and works as people expect. One musical thing has one name, one look and one color everywhere, in every common browser. |
 | **G10** | **Fast and light** | The app runs fast and smoothly in the browser and uses no more of the user's machine (processor, memory, battery, data) than the task needs. An engineering goal, given by Zahid on 2026-12-13 (feedback F6). |
 
+### The bedrock: a note is its fret
+
+Tonnetz is about the guitar, so a note *is* its fret: one of twelve (Zahid, feedback F87, 2026-12-22). Everything
+else in the app stands on this.
+
+- **The key decides a note's spelling, never its identity.** G♯ and A♭ are one note with two names; a chord is the
+  same chord wherever it is drawn and however it is spelled.
+- **So the map is always a torus:** 12 notes and 24 major and minor triads, each once. The flat map is a window on it,
+  drawn at true tonal distance, and wide enough that some notes and chords appear more than once.
+- **Copies are one thing.** What is done to one copy (picking it, pointing at it, moving to it) is done to all, and
+  near means near on the torus, across the window's edge too.
+- **Pure tuning is a separate reading,** shown where it explains something and always labeled as pure. It never makes
+  two notes of one fret.
+
+It serves G1 (what is said is true of what is played), G3 (the neck) and G9 (one musical thing, one look). How it
+is built is decision D4 in [ARCH.md](ARCH.md); its requirements are MODEL-8 and MAP-16.
+
 ### Principles that follow from G1
 
 These bind every change, and CLAUDE.md's *What counts as correct* states the standard they are checked against.

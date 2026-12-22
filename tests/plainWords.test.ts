@@ -98,7 +98,9 @@ describe('Beginner’s tips (RR5.4, H5)', () => {
   it('each help card still has a tip at Beginner in each view, and the higher levels lose none', () => {
     for (const tips of [MAP_TIPS, NECK_TIPS]) for (const view of ['key', 'blues'] as const)
       expect(tips.filter(t => t.view === view && tipFits(t, 'beginner')).length, view).toBeGreaterThanOrEqual(1);
-    for (const t of ALL) { expect(tipFits(t, 'intermediate')).toBe(true); expect(tipFits(t, 'advanced')).toBe(true); expect(tipText(t, 'advanced')).toBe(t.text); }
+    // (the one tip in Advanced’s own words: the torus and its two commas, F87; the levels below have it in theirs)
+    expect(ALL.filter(t => t.min === 'advanced').map(t => /torus/.test(t.text))).toEqual([true]);
+    for (const t of ALL) { expect(tipFits(t, 'intermediate')).toBe(t.min !== 'advanced'); expect(tipFits(t, 'advanced')).toBe(true); expect(tipText(t, 'advanced')).toBe(t.text); }
   });
   it('the tips held back are the ones whose control or term Beginner lacks: the lead marks, both pentatonics, the triads, the modes, the scale choice, the ♯9', () => {
     expect(ALL.filter(t => t.min === 'intermediate').map(t => t.text.slice(0, 22))).toEqual([

@@ -48,6 +48,7 @@ these tables, so keep the format exactly.
 | Feature | What you can use | Requirements |
 |---|---|---|
 | locked-map | The map's geometry, numbers and labels (`src/core/`, SPEC.md, `golden/`); TD₁₂, the distance on the frets | MODEL-1, MODEL-2, MODEL-6, MODEL-7 |
+| fret-identity | A note is its fret, so the map is a torus: the bedrock every view stands on (ARCH D4, `copies.ts`) | MODEL-8, MODEL-6 |
 | physics-port | The key-story physics (`src/core/physics.ts`) | MODEL-3 |
 | read-only-sources | `reference/` and `golden/`, bundled at build time and never edited | MODEL-4 |
 | own-model-labels | TD, TD₁₂, the bands and coined names said to be the app's own | MODEL-5 |
@@ -149,6 +150,7 @@ these tables, so keep the format exactly.
 | Feature | What you can use | Requirements |
 |---|---|---|
 | key-map | The key's map, shared with its relative minor (`mapView.ts`, `homeMap.ts`) | MAP-1, MAP-2, MAP-7 |
+| map-copies | Every copy of a note or chord picked, pointed at or moved to as one; moves drawn the shortest way round the torus (`copies.ts`, `mapView.ts`) | MAP-16, MODEL-8 |
 | circle-of-fifths | The map rolled into the circle of fifths: the rows slide into one strip, which closes into the ring (`rings.ts`) | MAP-2, MAP-5 |
 | map-halo | The lattice going on past the map's window, fading out: the window is a view on an endless plane (`mapView.ts`, F32) | MAP-10 |
 | key-slide | A new key slides the window across the plane to its home, the key's bright window gliding with the view, the old map fading out as the new one comes in; on the circle of fifths, the circle turns (`panzoom.ts` slide, `keyGlide.ts`, `main.ts` fitOnce, `rings.ts` turnedRings, F34, F39) | MAP-11 |

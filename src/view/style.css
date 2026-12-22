@@ -122,7 +122,7 @@ svg.map.panning { cursor: grabbing; }
 /* ---- the map and the panel side by side; the panel drops below on narrow screens */
 .stage { display: grid; grid-template-columns: minmax(0, 1fr) clamp(330px, 26vw, 480px); gap: 14px; align-items: start; }
 svg.map .tri { cursor: pointer; }
-svg.map .tri:hover .fill { filter: brightness(0.96); }
+svg.map .tri.hov :is(.fill, .veil) { filter: brightness(0.96); }   /* every copy of the chord pointed at (F87) */
 svg.map .badge { cursor: pointer; }
 .panel { border: 1px solid var(--card-border); border-radius: var(--radius); background: var(--card); padding: 14px 16px; position: sticky; top: 12px; }
 /* side by side, each column stays in view: a panel no taller than the window scrolls by itself. The map is sized
@@ -377,7 +377,7 @@ svg.line-diagram { display: block; overflow: visible; }
 .line-diagram .ttl { font-size: var(--fs-caption); font-weight: 600; text-anchor: middle; }
 /* a clicked note: the circle takes the click */
 svg.map g.note { cursor: pointer; }
-svg.map g.note:hover circle:first-of-type { filter: brightness(0.96); }
+svg.map g.note.hov > circle:not([fill=transparent]) { filter: brightness(0.94); }
 /* the note panel: chords on the note, each with its lattice shape */
 .crow { align-items: flex-start; }
 .cglyph { flex: none; margin-top: 2px; }
