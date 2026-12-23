@@ -17,11 +17,11 @@ absorbs: [tritone@half, sub@sub]
 
 ## Half of the octave {#half}
 
-Play the open B string, and with it F, on the 1st fret of the high E string. Now play F, and with it the B on the high E string's 7th fret. The low note has become the high one, and yet the distance is the same: six frets, both times.
+Play the open B string, and with it F, on the 1st fret of the high E string. Now take that same F on the B string's 6th fret, and with it the B on the high E string's 7th fret. The low note has become the high one, and yet the distance is the same: six frets, both times.
 
 No other interval does that. Turn a 5th over and you get a 4th; turn a major 3rd over and you get a minor 6th ([[ch05]]). Six frets is half of twelve, so what is left of the octave is six frets again.
 
-Its name counts it: three whole steps, B to C♯ to D♯ to F. It is written as a ♯4 or a ♭5, depending on which letters the two notes have.
+Its name counts it: three whole steps, F to G to A to B. It is written as a ♯4 or a ♭5, depending on which letters the two notes have.
 
 ## A key has one {#in-a-key}
 
@@ -78,7 +78,7 @@ That means the same two frets can be the 3 and ♭7 of *two* chords. In G7 they 
 ::figure shared-tritone key=C
   > G7 and D♭7, one above the other, with the two frets they share lit: B and F. Step each chord on to C and watch the shared pair close in by one fret each. G7 keeps its root, as the 5th of C; every note of D♭7 moves one fret.
 
-G♭, a tritone from C, is where D♭7 leads as a dominant. But its two middle notes are G7's, one fret from C and E, so it can lean on C as well. Trading one for the other is the **tritone substitution**.
+G♭, a tritone from C, is where D♭7 leads as a dominant. But its 3 and its ♭7, F and C♭, are G7's two notes, one fret from E and C, so it can lean on C as well. Trading one for the other is the **tritone substitution**.
 
 ::listen tritone-swap "Hear G7 traded for D♭7"
   > D minor, G7, C. Then D minor, D♭7, C. The two middle chords share B and F. Listen to the lowest note: in the second, it walks down one fret at a time.

@@ -70,6 +70,8 @@ async function walk(pg, keys) {
 const closes = pg => pg.evaluate(() => [...document.querySelectorAll('button[aria-label^="Close"]:not(.bk-btn)')].filter(e => e.getClientRects().length)
   .map(e => ({ label: e.getAttribute('aria-label'), shared: e.classList.contains('x-close'), w: Math.round(e.getBoundingClientRect().width), icon: Math.round(e.querySelector('svg')?.getBoundingClientRect().width ?? 0) })));
 
+/** the panel's lists opened whole ("N more") */
+const openLists = pg => pg.evaluate(() => document.querySelectorAll('aside.panel .mmore').forEach(b => b.click()));
 export const SCENARIOS = [
   { name: 'first-load', does: 'Open the app: it is named Tonnetz, "a map of harmony for guitar"; the map of C major is drawn, the 24 keys and three levels are offered, nothing errors, and nothing is loaded from another site.',
     async run(t) { const pg = await t.open('/');
@@ -182,7 +184,7 @@ export const SCENARIOS = [
         return { from: probe('var(--mv-from)'), to: probe('var(--mv-to)'), ink: probe('var(--map-ink)'), picked: css('svg.map g.sel line', 'stroke'), other: css('svg.map g.trans-base line', 'stroke'), arrows: css('svg.map g.trans path', 'stroke'), rings: css('svg.map g.trans circle', 'stroke'),
           left: [css('.line-card .mv-from', 'color'), css('.line-diagram .cn.src', 'fill'), css('.line-diagram .n.src', 'fill'), css('.ds-subject .pc.from', 'borderTopColor')], lands: [css('.line-card .mv-to', 'color'), css('.line-diagram .cn.dst', 'fill'), css('.line-diagram .n.dst', 'stroke'), css('.line-diagram .mv', 'stroke'), css('.ds-subject .pc.to', 'borderTopColor')] }; });
       for (const [key, out] of [['out|G', true], ['in|A7', false]]) { const b = pg.locator(`[data-move="${key}"]`).first(); if (!(await b.count())) { bad.push(`no move ${key}`); continue; }
-        await b.click(); await pg.waitForTimeout(700); const c = await look();
+        if (!(await b.isVisible())) await openLists(pg); await b.click(); await pg.waitForTimeout(700); const c = await look();
         if (c.from === c.to || c.from === c.ink || c.to === c.ink) bad.push('the two ends and the grid are not three colors');
         if (c.picked !== (out ? c.from : c.to)) bad.push(`${key}: the chord picked is ${c.picked}`); if (c.other !== (out ? c.to : c.from)) bad.push(`${key}: the other chord is ${c.other}`);
         if (c.arrows !== c.to) bad.push(`${key}: the arrows are ${c.arrows}`); if (c.rings.split(' + ').sort().join() !== [c.from, c.to].sort().join()) bad.push(`${key}: the rings are ${c.rings}`);
@@ -299,7 +301,7 @@ export const SCENARIOS = [
       for (const [typed, ways] of [['C2', /Csus2.*Cadd9/], ['C4', /Csus4.*Cadd4/], ['C7+', /C7♯5.*Cmaj7/]]) { await type(pg, typed);
         const e = (await pg.textContent('.cerr')).trim(); check(ways.test(e), `${typed}: the box says "${e}"`); }
       await type(pg, 'H7'); check((await pg.textContent('.cerr')).trim().length > 10, 'H7: no reason given');
-      check(!(await pg.$('aside.panel h2')), 'H7: the panel shows a chord all the same');
+      check(!/^H/.test(await pg.textContent('aside.panel')) && !(await pg.$('aside.panel .cjob')), 'H7: the panel shows a chord all the same');
       // (a slash chord read as the sus dominant on its bass, in C: F/G is G9sus4, V9sus4: decision 32)
       await type(pg, 'F/G'); await pg.waitForTimeout(100);
       const fg = ((await pg.textContent('aside.panel')) ?? '').replace(/\s+/g, ' ');
@@ -742,7 +744,7 @@ export const SCENARIOS = [
       if (!(await pg.evaluate(() => /E \(I\)/.test(document.querySelector('svg.map').textContent)))) bad.push('E major: no E (I) on the torus');
       await pg.click('button[data-circle]'); await pg.waitForFunction(() => document.querySelectorAll('svg.map g.tri').length === 48 && !document.querySelector('.map.circling'), null, { timeout: 15000 }).catch(() => bad.push('the circle of fifths does not open from the torus')); await pg.waitForTimeout(400);
       await pg.click('button[data-circle]'); await pg.waitForFunction(() => document.querySelectorAll('svg.map g.tri').length === 72 && !document.querySelector('.map.circling'), null, { timeout: 15000 }).catch(() => bad.push('the circle does not go back to the map')); await pg.waitForTimeout(900);
-      const tt = await t.open('/?chord=C#0', { viewport: { width: 1600, height: 1000 } }); await tt.click('button[data-level="advanced"]'); await tt.waitForTimeout(500); await tt.click('[data-move="in|D♭7"]'); await tt.waitForTimeout(300);
+      const tt = await t.open('/?chord=C#0', { viewport: { width: 1600, height: 1000 } }); await tt.click('button[data-level="advanced"]'); await tt.waitForTimeout(500); await openLists(tt); await tt.click('[data-move="in|D♭7"]'); await tt.waitForTimeout(300);
       const s = await tt.evaluate(() => { const rings = [...document.querySelectorAll('svg.map g.trans circle')].map(c => [+c.getAttribute('cx'), +c.getAttribute('cy')]).sort((a, b) => a[1] - b[1]), line = document.querySelector('svg.map .tt-line');
         const sel = [...document.querySelectorAll('svg.map g.sel line')].flatMap(l => [[+l.getAttribute('x1'), +l.getAttribute('y1')], [+l.getAttribute('x2'), +l.getAttribute('y2')]]);
         return { line: !!line, over: rings.filter(r => sel.some(q => Math.abs(q[0] - r[0]) < 0.01 && q[1] - r[1] > 2)).length }; });
@@ -751,7 +753,7 @@ export const SCENARIOS = [
       const band = () => tt.evaluate(() => { const l = document.querySelector('svg.map .tt-line'); if (!l) return null; const ps = l.getAttribute('points').trim().split(/\s+/).map(q => q.split(',').map(Number)), rings = [...document.querySelectorAll('svg.map g.trans circle')].map(c => [+c.getAttribute('cx'), +c.getAttribute('cy')]);
         const on = q => rings.some(r => Math.hypot(r[0] - q[0], r[1] - q[1]) < 0.01); return { n: ps.length, ends: on(ps[0]) && on(ps[ps.length - 1]) }; });
       const b1 = await band(); if (b1?.n !== 3 || !b1.ends) bad.push(`D♭7 → C: the tritone band is ${JSON.stringify(b1)}, not D♭7's own F to C♭`);
-      await tt.fill('.tools input[type=text], input[placeholder^="Cmaj7"]', 'G7'); await tt.keyboard.press('Enter'); await tt.waitForTimeout(500); const both = tt.locator('[data-move$="|D♭7"]').first();
+      await tt.fill('.tools input[type=text], input[placeholder^="Cmaj7"]', 'G7'); await tt.keyboard.press('Enter'); await tt.waitForTimeout(500); await openLists(tt); const both = tt.locator('[data-move$="|D♭7"]').first();
       if (await both.count()) { await both.click(); await tt.waitForTimeout(400); const b2 = await band(); if (b2?.n !== 5 || !b2.ends) bad.push(`G7 → D♭7: the band is ${JSON.stringify(b2)}, not both chords' tritones`); } else bad.push('G7 offers no D♭7');
       const bg = await t.open('/', { viewport: { width: 1600, height: 1000 } }); await bg.click('button:text-is("Beginner")'); await bg.waitForTimeout(400);
       const blank = await bg.$$eval('svg.map g.tri', gs => gs.filter(g => ![...g.querySelectorAll('text')].some(x => getComputedStyle(x).display !== 'none' && x.textContent.trim())).length); if (blank) bad.push(`Beginner: ${blank} triangles with no name`);

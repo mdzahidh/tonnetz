@@ -1170,6 +1170,7 @@ function goTo(p: Preview) {
 function showRow(key: string) {
   const b = panel.querySelector<HTMLElement>(`[data-move="${CSS.escape(key)}"]`);
   if (!b) return false;
+  b.hidden = false;      // (behind "N more": shown where it stands)
   b.click(); b.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
   return true;
 }

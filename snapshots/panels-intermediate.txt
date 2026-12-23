@@ -1218,7 +1218,7 @@ Where it can go next, the strongest first.
 What leads here
 Chords that come before it in C major: the key’s own first, then those from outside.
   F7 | V7 of ♭VII → ♭VII | Secondary dominant | Its 3rd rises a half step to B♭: for a moment B♭ is treated as home. | keeps F · A → B♭ (+1), C → B♭ (−2), E♭ → D (−1) | tritone: 6 half steps | +1 | −1 | A | E♭ | B♭ | D
-  C | I → ♭VII | in I–♭VII–IV–I | rock | Mixolydian loop. Falls of a 5th from ♭VII to IV to I, with no leading tone. | C → B♭ (−2), E → D (−2), G → F (−2)
+  C | I → ♭VII | in I–♭VII–IV–I | rock | Mixolydian loop. Two falls of a 4th, ♭VII to IV to I: the plagal move twice, with no leading tone. | C → B♭ (−2), E → D (−2), G → F (−2)
   G | V → ♭VII | in I–V–♭VII–IV | rock, pop | The Mixolydian loop with V in front. | keeps D · G → F (−2), B → B♭ (−1)
   F | IV → ♭VII | Descending fifth | IV–♭VII–I: a rock move, down a 5th to ♭VII, then up a whole step into home. | keeps F · A → B♭ (+1), C → D (+2)
   A♭ | ♭VI → ♭VII | Aeolian cadence (♭VI–♭VII–I) | Both chords are borrowed from the parallel minor; ♭VII then steps up to I. The cadence of rock and film scores. | A♭ → B♭ (+2), C → D (+2), E♭ → F (+2)
@@ -1736,7 +1736,7 @@ What leads here
 Chords that come before it in C major: the key’s own first, then those from outside.
   G7 | V7 → I7 | dominant resolution (blues) | V7–I7: home in a blues, where the I is a dominant 7th itself. | keeps G · B → B♭ (−1), D → C (−2), F → E (−1)
   C | I → I7 | I becomes V7 of IV | I–I7: the added ♭7 makes home the dominant 7th of IV, and leads on to it. | keeps C–E–G
-  C6 | I6 → I7 | in I–I+–I6–I7–IV | pop, jazz | Major line cliché. One voice climbs by half steps over a held chord: 5 ♯5 6 ♭7, on to IV’s 3rd, 6. | keeps C–E–G · A → B♭ (+1)
+  C6 | I6 → I7 | in I–I+–I6–I7–IV | pop, jazz | Major line cliché. One voice climbs by half steps over a held chord: 5 ♯5 6 ♭7. The ♭7 then falls a half step to 6, the 3rd of IV. | keeps C–E–G · A → B♭ (+1)
   F7 | IV7 → I7 | plagal return (blues) | IV7–I7: in a 12-bar blues, bars 6–7. | keeps C · F → G (+2), A → B♭ (+1), E♭ → E (+1)
   Gm7 | v7 → I7 | a ii–V into IV | I7 gets its own ii: with IV after it, the ii–V–I of IV. | keeps G–B♭ · D → C (−2), F → E (−1)
 Cadences
@@ -1911,11 +1911,11 @@ Where it goes
 Where it can go next, the strongest first.
   G | vii°7 of V → V | Leading-tone diminished 7th | As F♯°7 (F♯ A C E♭): its F♯, the leading tone, rises a half step to G, and the other notes step onto G. | F♯ → G (+1), A → G (−2), C → B (−1), E♭ → D (−1)
   Em | vii°7 of iii → iii | Leading-tone diminished 7th | As D♯°7 (D♯ F♯ A C): its D♯, the leading tone, rises a half step to E, and the other notes step onto Em. | F♯ → G (+1), A → G (−2), C → B (−1), E♭ → E (+1)
-  C | ♯iv°7 → I | in I–I7–IV7–♯iv°7–I–V7 | home | blues, gospel | Gospel and blues turn. ♯iv°7 carries the bass up a half step from IV on its way to 5. | keeps C · F♯ → G (+1), A → G (−2), E♭ → E (+1)
+  C | ♯iv°7 → I | in I–I7–IV7–♯iv°7–I–V7 | home | blues, gospel | Gospel and blues turn. ♯iv°7 lifts IV’s root a half step. Players often put home’s 5 in the bass next, so that it walks 4 ♯4 5. | keeps C · F♯ → G (+1), A → G (−2), E♭ → E (+1)
 What leads here
 Chords that come before it in C major: the key’s own first, then those from outside.
   F | IV → ♯iv°7 | in IV–♯iv°7–V7–I | gospel, jazz | The bass climbs by half steps, 4 ♯4 5; ♯iv°7 is the leading-tone chord of V. | keeps A–C · F → F♯ (+1)
-  F7 | IV7 → ♯iv°7 | in I–I7–IV7–♯iv°7–I–V7 | blues, gospel | Gospel and blues turn. ♯iv°7 carries the bass up a half step from IV on its way to 5. | keeps A–C–E♭ · F → F♯ (+1)
+  F7 | IV7 → ♯iv°7 | in I–I7–IV7–♯iv°7–I–V7 | blues, gospel | Gospel and blues turn. ♯iv°7 lifts IV’s root a half step. Players often put home’s 5 in the bass next, so that it walks 4 ♯4 5. | keeps A–C–E♭ · F → F♯ (+1)
 Progressions
 Chords in a row, in common use, with F♯°7 among them.
   Gospel and blues turn: C C7 F7 F♯°7 C G7
@@ -3506,7 +3506,7 @@ Where it can go next, the strongest first.
 What leads here
 Chords that come before it in E♭ major: the key’s own first, then those from outside.
   A♭7 | V7 of ♭VII → ♭VII | Secondary dominant | Its 3rd rises a half step to D♭: for a moment D♭ is treated as home. | keeps A♭ · C → D♭ (+1), E♭ → D♭ (−2), G♭ → F (−1) | tritone: 6 half steps | +1 | −1 | C | G♭ | D♭ | F
-  E♭ | I → ♭VII | in I–♭VII–IV–I | rock | Mixolydian loop. Falls of a 5th from ♭VII to IV to I, with no leading tone. | E♭ → D♭ (−2), G → F (−2), B♭ → A♭ (−2)
+  E♭ | I → ♭VII | in I–♭VII–IV–I | rock | Mixolydian loop. Two falls of a 4th, ♭VII to IV to I: the plagal move twice, with no leading tone. | E♭ → D♭ (−2), G → F (−2), B♭ → A♭ (−2)
   B♭ | V → ♭VII | in I–V–♭VII–IV | rock, pop | The Mixolydian loop with V in front. | keeps F · B♭ → A♭ (−2), D → D♭ (−1)
   A♭ | IV → ♭VII | Descending fifth | IV–♭VII–I: a rock move, down a 5th to ♭VII, then up a whole step into home. | keeps A♭ · C → D♭ (+1), E♭ → F (+2)
   C♭ | ♭VI → ♭VII | Aeolian cadence (♭VI–♭VII–I) | Both chords are borrowed from the parallel minor; ♭VII then steps up to I. The cadence of rock and film scores. | C♭ (B) → D♭ (+2), E♭ → F (+2), G♭ → A♭ (+2)
@@ -4020,7 +4020,7 @@ What leads here
 Chords that come before it in E♭ major: the key’s own first, then those from outside.
   B♭7 | V7 → I7 | dominant resolution (blues) | V7–I7: home in a blues, where the I is a dominant 7th itself. | keeps B♭ · D → D♭ (−1), F → E♭ (−2), A♭ → G (−1)
   E♭ | I → I7 | I becomes V7 of IV | I–I7: the added ♭7 makes home the dominant 7th of IV, and leads on to it. | keeps E♭–G–B♭
-  E♭6 | I6 → I7 | in I–I+–I6–I7–IV | pop, jazz | Major line cliché. One voice climbs by half steps over a held chord: 5 ♯5 6 ♭7, on to IV’s 3rd, 6. | keeps E♭–G–B♭ · C → D♭ (+1)
+  E♭6 | I6 → I7 | in I–I+–I6–I7–IV | pop, jazz | Major line cliché. One voice climbs by half steps over a held chord: 5 ♯5 6 ♭7. The ♭7 then falls a half step to 6, the 3rd of IV. | keeps E♭–G–B♭ · C → D♭ (+1)
   A♭7 | IV7 → I7 | plagal return (blues) | IV7–I7: in a 12-bar blues, bars 6–7. | keeps E♭ · A♭ → B♭ (+2), C → D♭ (+1), G♭ → G (+1)
   B♭m7 | v7 → I7 | a ii–V into IV | I7 gets its own ii: with IV after it, the ii–V–I of IV. | keeps B♭–D♭ · F → E♭ (−2), A♭ → G (−1)
 Cadences
@@ -4195,11 +4195,11 @@ Where it goes
 Where it can go next, the strongest first.
   B♭ | vii°7 of V → V | Leading-tone diminished 7th | As A°7 (A C E♭ G♭): its A, the leading tone, rises a half step to B♭, and the other notes step onto B♭. | A → B♭ (+1), C → B♭ (−2), E♭ → D (−1), G♭ → F (−1)
   Gm | vii°7 of iii → iii | Leading-tone diminished 7th | As F♯°7 (F♯ A C E♭): its F♯, the leading tone, rises a half step to G, and the other notes step onto Gm. | A → B♭ (+1), C → B♭ (−2), E♭ → D (−1), G♭ → G (+1)
-  E♭ | ♯iv°7 → I | in I–I7–IV7–♯iv°7–I–V7 | home | blues, gospel | Gospel and blues turn. ♯iv°7 carries the bass up a half step from IV on its way to 5. | keeps E♭ · A → B♭ (+1), C → B♭ (−2), G♭ → G (+1)
+  E♭ | ♯iv°7 → I | in I–I7–IV7–♯iv°7–I–V7 | home | blues, gospel | Gospel and blues turn. ♯iv°7 lifts IV’s root a half step. Players often put home’s 5 in the bass next, so that it walks 4 ♯4 5. | keeps E♭ · A → B♭ (+1), C → B♭ (−2), G♭ → G (+1)
 What leads here
 Chords that come before it in E♭ major: the key’s own first, then those from outside.
   A♭ | IV → ♯iv°7 | in IV–♯iv°7–V7–I | gospel, jazz | The bass climbs by half steps, 4 ♯4 5; ♯iv°7 is the leading-tone chord of V. | keeps C–E♭ · A♭ → A (+1)
-  A♭7 | IV7 → ♯iv°7 | in I–I7–IV7–♯iv°7–I–V7 | blues, gospel | Gospel and blues turn. ♯iv°7 carries the bass up a half step from IV on its way to 5. | keeps C–E♭–G♭ · A♭ → A (+1)
+  A♭7 | IV7 → ♯iv°7 | in I–I7–IV7–♯iv°7–I–V7 | blues, gospel | Gospel and blues turn. ♯iv°7 lifts IV’s root a half step. Players often put home’s 5 in the bass next, so that it walks 4 ♯4 5. | keeps C–E♭–G♭ · A♭ → A (+1)
 Progressions
 Chords in a row, in common use, with A°7 among them.
   Gospel and blues turn: E♭ E♭7 A♭7 A°7 E♭ B♭7

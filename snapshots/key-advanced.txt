@@ -43,25 +43,25 @@ Chords in a row, in common use.
   + I–I7–IV–iv gospel, pop, jazz C I C7 I7 F IV Fm iv A line falls inside the chords, 1 ♭7 6 ♭6, on its way to 5.
   + I–III–IV–iv rock, pop C I E III F IV Fm iv III and iv come from outside the key: 5 rises to ♯5 and 6, then falls back through ♭6.
   + I–III7–vi pop, soul, jazz C I E7 III7 Am vi III7 is the dominant 7th of vi.
-  + Mixolydian loop rock C I B♭ ♭VII F IV C I Falls of a 5th from ♭VII to IV to I, with no leading tone.
+  + Mixolydian loop rock C I B♭ ♭VII F IV C I Two falls of a 4th, ♭VII to IV to I: the plagal move twice, with no leading tone.
   + I–V–♭VII–IV rock, pop C I G V B♭ ♭VII F IV The Mixolydian loop with V in front.
   + I–♭VI–♭VII–I rock, film C I A♭ ♭VI B♭ ♭VII C I Two major chords borrowed from the parallel minor climb by whole steps to home.
   + I–♭III–IV–I rock, blues C I E♭ ♭III F IV C I ♭III is borrowed from the parallel minor; the roots are notes of the minor pentatonic.
   + The 12-bar blues, in brief blues C7 I7 F7 IV7 C7 I7 G7 V7 F7 IV7 C7 I7 All three chords are dominant 7ths, and home is one of them.
-  + Gospel and blues turn blues, gospel C I C7 I7 F7 IV7 F♯°7 ♯iv°7 C I G7 V7 ♯iv°7 carries the bass up a half step from IV on its way to 5.
+  + Gospel and blues turn blues, gospel C I C7 I7 F7 IV7 F♯°7 ♯iv°7 C I G7 V7 ♯iv°7 lifts IV’s root a half step. Players often put home’s 5 in the bass next, so that it walks 4 ♯4 5.
   + IV–♯iv°7–V7–I gospel, jazz F IV F♯°7 ♯iv°7 G7 V7 C I The bass climbs by half steps, 4 ♯4 5; ♯iv°7 is the leading-tone chord of V.
   + I–♯i°7–ii7–V7 jazz C I C♯°7 ♯i°7 Dm7 ii7 G7 V7 ♯i°7 fills the step between I and ii: it is the leading-tone chord of ii.
   + Backdoor ii–V jazz, soul Fmaj7 IVmaj7 Fm7 iv7 B♭7 ♭VII7 Cmaj7 Imaj7 iv7 and ♭VII7 are borrowed from the parallel minor, and ♭VII7 steps up to home.
-  + Major line cliché pop, jazz C I C+ I+ C6 I6 C7 I7 F IV One voice climbs by half steps over a held chord: 5 ♯5 6 ♭7, on to IV’s 3rd, 6.
+  + Major line cliché pop, jazz C I C+ I+ C6 I6 C7 I7 F IV One voice climbs by half steps over a held chord: 5 ♯5 6 ♭7. The ♭7 then falls a half step to 6, the 3rd of IV.
   + vi–II7–IV–I pop, rock Am vi D7 II7 F IV C I II7 goes to IV, not to V: its raised 4th falls a half step to 4.
   + ii–V–I with a tritone substitute jazz Dm7 ii7 D♭7 ♭II7 Cmaj7 Imaj7 ♭II7 holds the dominant’s tritone, and the bass falls to home by half steps.
   + Imaj7–VI7–ii7–♭II7 jazz Cmaj7 Imaj7 A7 VI7 Dm7 ii7 D♭7 ♭II7 The turnaround with a tritone substitute for its last chord.
   + iiø7–V7–I jazz, classical Dø7 iiø7 G7 V7 C I A minor key’s ii–V that lands on a major home.
-  + I–♭II–V–I classical, film C I D♭ ♭II G V C I ♭II, the Neapolitan, is a predominant borrowed from the minor side.
+  + I–♭II–V–I classical, film C I D♭ ♭II G V C I ♭II, the Neapolitan, is a predominant a half step above home, at home in minor keys and used in major ones too.
   + Major-3rds cycle jazz Cmaj7 Imaj7 E♭7 ♭III7 A♭maj7 ♭VImaj7 B7 VII7 Emaj7 IIImaj7 G7 V7 Three homes a major 3rd apart, each reached by its own dominant 7th: the cycle associated with John Coltrane.
 41 more
 Ways to end a phrase
-  Authentic cadence G7 V7 C I The full close: the leading tone rises to home and the 7th falls to its 3rd.
+  Authentic cadence G7 V7 C I The full close: the leading tone, 7, rises to 1, and V7’s own 7th, the key’s 4, falls to 3.
   Plagal cadence F IV C I The “amen”: home’s root is held, 4 falls to 3 and 6 to 5.
   Half cadence C I G V The phrase stops on V and waits: a question.
   Deceptive cadence G7 V7 Am vi The bass steps up to vi where home was due.
@@ -129,7 +129,7 @@ Chords in a row, in common use.
   + i–♭VI–iv–V pop, classical Am i F ♭VI Dm iv E V ♭VI and iv share two notes; V brings the leading tone.
   + i–♭VII–♭III–♭VI–iv–V pop, classical Am i G ♭VII C ♭III F ♭VI Dm iv E V Out to the relative major, ♭III, and back to V.
   + i–♭III–iv–V pop, rock Am i C ♭III Dm iv E V The bass climbs 1 ♭3 4 5.
-  + i–ii°–V–i classical Am i B° ii° E V Am i ii° is the predominant of a minor key.
+  + i–ii°–V–i classical Am i B° ii° E V Am i ii° is a predominant of the minor key, most often with its 3rd, 4, in the bass.
   + Minor ii–V–i jazz Bø7 iiø7 E7 V7 Am i The minor key’s ii–V: the ♭5 of iiø7 falls to the root of V7.
   + Circle of 5ths in minor jazz, soul Am7 i7 Dm7 iv7 G7 ♭VII7 Cmaj7 ♭IIImaj7 Fmaj7 ♭VImaj7 Bø7 iiø7 E7 V7 Am7 i7 iv7–♭VII7–♭IIImaj7 is a ii–V–I of the relative major, iiø7–V7–i7 the minor key’s own.
   + Minor blues, in brief blues, jazz Am7 i7 Dm7 iv7 Am7 i7 F7 ♭VI7 E7 V7 Am7 i7 ♭VI7 falls a half step to V7: every voice slides down one fret.
@@ -139,7 +139,7 @@ Chords in a row, in common use.
   + i–♭III–IV–♭VI folk, rock Am i C ♭III D IV F ♭VI IV has the raised 6th, which ♭VI takes back.
   + i–♭III–♭VII–IV rock, pop Am i C ♭III G ♭VII D IV IV has the raised 6th, Dorian’s own note.
   + Dorian vamp rock, soul, folk Am i D IV IV has the raised 6th, Dorian’s own note, over a minor home.
-  + i7–IV7 jazz, soul Am7 i7 D7 IV7 The Dorian vamp in 7ths: it sounds like a ii–V that stays.
+  + i7–IV7 jazz, soul Am7 i7 D7 IV7 The Dorian vamp in 7ths: the two chords of a ii–V that never goes on to its I.
   + i–♭VII–iv rock, pop Am i G ♭VII Dm iv Down a whole step, then a fall of a 4th to iv: natural minor throughout.
   + Minor blues with V7–iv7 blues Am7 i7 Dm7 iv7 Am7 i7 E7 V7 Dm7 iv7 Am7 i7 The 12-bar form in minor: V7 steps back down to iv7 on the way home.
   + Minor line cliché jazz, pop, film Am i AmMaj7 i(maj7) Am7 i7 Am6 i6 One voice falls by half steps over a held chord: 1 7 ♭7 6.
@@ -159,7 +159,7 @@ Ways to end a phrase
 4 more
 Chords from outside
 Dominant 7ths of its chords
-A7 → Dm B7 → Em C7 → F D7 → G
+A7 → Dm B7 → E C7 → F D7 → G
 Each pulls to one chord of the key (secondary dominants).
 Borrowed
 D IV A I
@@ -229,25 +229,25 @@ Chords in a row, in common use.
   + I–I7–IV–iv gospel, pop, jazz E♭ I E♭7 I7 A♭ IV A♭m iv A line falls inside the chords, 1 ♭7 6 ♭6, on its way to 5.
   + I–III–IV–iv rock, pop E♭ I G III A♭ IV A♭m iv III and iv come from outside the key: 5 rises to ♯5 and 6, then falls back through ♭6.
   + I–III7–vi pop, soul, jazz E♭ I G7 III7 Cm vi III7 is the dominant 7th of vi.
-  + Mixolydian loop rock E♭ I D♭ ♭VII A♭ IV E♭ I Falls of a 5th from ♭VII to IV to I, with no leading tone.
+  + Mixolydian loop rock E♭ I D♭ ♭VII A♭ IV E♭ I Two falls of a 4th, ♭VII to IV to I: the plagal move twice, with no leading tone.
   + I–V–♭VII–IV rock, pop E♭ I B♭ V D♭ ♭VII A♭ IV The Mixolydian loop with V in front.
   + I–♭VI–♭VII–I rock, film E♭ I C♭ ♭VI D♭ ♭VII E♭ I Two major chords borrowed from the parallel minor climb by whole steps to home.
   + I–♭III–IV–I rock, blues E♭ I G♭ ♭III A♭ IV E♭ I ♭III is borrowed from the parallel minor; the roots are notes of the minor pentatonic.
   + The 12-bar blues, in brief blues E♭7 I7 A♭7 IV7 E♭7 I7 B♭7 V7 A♭7 IV7 E♭7 I7 All three chords are dominant 7ths, and home is one of them.
-  + Gospel and blues turn blues, gospel E♭ I E♭7 I7 A♭7 IV7 A°7 ♯iv°7 E♭ I B♭7 V7 ♯iv°7 carries the bass up a half step from IV on its way to 5.
+  + Gospel and blues turn blues, gospel E♭ I E♭7 I7 A♭7 IV7 A°7 ♯iv°7 E♭ I B♭7 V7 ♯iv°7 lifts IV’s root a half step. Players often put home’s 5 in the bass next, so that it walks 4 ♯4 5.
   + IV–♯iv°7–V7–I gospel, jazz A♭ IV A°7 ♯iv°7 B♭7 V7 E♭ I The bass climbs by half steps, 4 ♯4 5; ♯iv°7 is the leading-tone chord of V.
   + I–♯i°7–ii7–V7 jazz E♭ I E°7 ♯i°7 Fm7 ii7 B♭7 V7 ♯i°7 fills the step between I and ii: it is the leading-tone chord of ii.
   + Backdoor ii–V jazz, soul A♭maj7 IVmaj7 A♭m7 iv7 D♭7 ♭VII7 E♭maj7 Imaj7 iv7 and ♭VII7 are borrowed from the parallel minor, and ♭VII7 steps up to home.
-  + Major line cliché pop, jazz E♭ I E♭+ I+ E♭6 I6 E♭7 I7 A♭ IV One voice climbs by half steps over a held chord: 5 ♯5 6 ♭7, on to IV’s 3rd, 6.
+  + Major line cliché pop, jazz E♭ I E♭+ I+ E♭6 I6 E♭7 I7 A♭ IV One voice climbs by half steps over a held chord: 5 ♯5 6 ♭7. The ♭7 then falls a half step to 6, the 3rd of IV.
   + vi–II7–IV–I pop, rock Cm vi F7 II7 A♭ IV E♭ I II7 goes to IV, not to V: its raised 4th falls a half step to 4.
   + ii–V–I with a tritone substitute jazz Fm7 ii7 E7 ♭II7 E♭maj7 Imaj7 ♭II7 holds the dominant’s tritone, and the bass falls to home by half steps.
   + Imaj7–VI7–ii7–♭II7 jazz E♭maj7 Imaj7 C7 VI7 Fm7 ii7 E7 ♭II7 The turnaround with a tritone substitute for its last chord.
   + iiø7–V7–I jazz, classical Fø7 iiø7 B♭7 V7 E♭ I A minor key’s ii–V that lands on a major home.
-  + I–♭II–V–I classical, film E♭ I F♭ ♭II B♭ V E♭ I ♭II, the Neapolitan, is a predominant borrowed from the minor side.
+  + I–♭II–V–I classical, film E♭ I F♭ ♭II B♭ V E♭ I ♭II, the Neapolitan, is a predominant a half step above home, at home in minor keys and used in major ones too.
   + Major-3rds cycle jazz E♭maj7 Imaj7 G♭7 ♭III7 C♭maj7 ♭VImaj7 D7 VII7 Gmaj7 IIImaj7 B♭7 V7 Three homes a major 3rd apart, each reached by its own dominant 7th: the cycle associated with John Coltrane.
 41 more
 Ways to end a phrase
-  Authentic cadence B♭7 V7 E♭ I The full close: the leading tone rises to home and the 7th falls to its 3rd.
+  Authentic cadence B♭7 V7 E♭ I The full close: the leading tone, 7, rises to 1, and V7’s own 7th, the key’s 4, falls to 3.
   Plagal cadence A♭ IV E♭ I The “amen”: home’s root is held, 4 falls to 3 and 6 to 5.
   Half cadence E♭ I B♭ V The phrase stops on V and waits: a question.
   Deceptive cadence B♭7 V7 Cm vi The bass steps up to vi where home was due.
@@ -266,7 +266,7 @@ Borrowed from E♭ minor
 A♭m iv G♭ ♭III C♭ ♭VI D♭ ♭VII
 The same home with the minor key’s notes (modal mixture).
 A half step above home
-E ♭II E7 ♭II7
+F♭ ♭II E7 ♭II7
 ♭II, the Neapolitan, leads to V; ♭II7, the tritone substitute, straight home.
 Leading-tone 7ths
 E°7 → Fm F♯°7 → Gm G°7 → A♭ A°7 → B♭ B°7 → Cm

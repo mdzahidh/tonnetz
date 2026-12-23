@@ -16,7 +16,9 @@ import { countMinor, inKey, numeralOf, type Key } from './transitions';
 
 export interface KeyEvents extends PlayEvents { home(k: KeyId): void }
 type Q = '' | 'm' | '°';
-export interface KeyRow { label: string; plain: string; about: string; chords: { c: TypedChord; under: string }[] }
+export interface KeyRow { label: string; plain: string; about: string;
+  /** a Beginner's line, where the row needs one */
+  note?: string; chords: { c: TypedChord; under: string }[] }
 const JOBS: [string, string, string][] = [
   ['tonic', 'Home', 'Home and the chords that can stand in for it.'], ['subdominant', 'Away from home', 'They lead away from home, and on to the dominant.'],
   ['dominant', 'Tension: pulls home', 'They pull back home.']];
@@ -33,6 +35,7 @@ export function chordsByJob(key: Key): KeyRow[] {
   const soft = (n: string) => n === 'v' || n === 'VII', rows = JOBS.map(([f, plain, about]): KeyRow => ({ label: name(f), plain, about, chords: ys.filter(y => functionOf(y.num) === f && !soft(y.num)).map(y => ({ c: y.c, under: countMinor(y.num) })) }));
   if (key.kind) { rows[2].chords.push({ c: chordOf(spellUp(key.tonic, 6, 11) + '°')!, under: 'vii°' });
     rows[2].about = `They hold ${pretty(spellUp(key.tonic, 6, 11))}, the raised 7th, which pulls back home.`;
+    rows[2].note = `These two use ${pretty(spellUp(key.tonic, 6, 11))} in place of ${pretty(spellUp(key.tonic, 6, 10))}: it is one fret under home.`;
     rows.push({ label: 'A softer way home', plain: 'A gentler pull home', about: 'No leading tone: the sound of natural minor.', chords: ys.filter(y => soft(y.num)).map(y => ({ c: y.c, under: countMinor(y.num) })) }); }
   return rows;
 }
@@ -40,14 +43,14 @@ export function chordsByJob(key: Key): KeyRow[] {
 export function chordsFromOutside(key: Key, lv: Level): KeyRow[] {
   if (key.mode || lv === 'beginner') return [];
   const adv = atLeast(lv, 'advanced'), at = (n: string, under = n) => ({ c: chordAt(key.tonic, n), under }), out: KeyRow[] = [];
-  const seen = new Set<string>(), doms = keyChords(key).filter(y => y.q !== '°' && pcOf(y.root) !== pcOf(key.tonic)).flatMap(y => {
+  const seen = new Set<string>(), doms = keyChords(key).filter(y => y.q !== '°' && pcOf(y.root) !== pcOf(key.tonic)
+    // (a minor key's dominant is its major V: B7 → E in A minor, not → Em)
+    && !(key.kind && y.q === 'm' && pcOf(y.root) === mod(pcOf(key.tonic) + 7, 12))).flatMap(y => {
     const c = chordAt(y.root, 'V7'); if (inKey(key, c.notes) || seen.has(c.name)) return []; seen.add(c.name); return [{ c, under: `→ ${y.root}${y.q}` }]; });
   out.push({ label: 'Dominant 7ths of its chords', plain: '', about: 'Each pulls to one chord of the key (secondary dominants).', chords: doms });
   out.push(key.kind ? { label: 'Borrowed', plain: '', about: 'IV has the raised 6th, Dorian’s; I is the major home, for an ending (the Picardy third).', chords: [at('IV'), at('I')] }
     : { label: `Borrowed from ${key.tonic} minor`, plain: '', about: 'The same home with the minor key’s notes (modal mixture).', chords: ['iv', '♭III', '♭VI', '♭VII'].map(n => at(n)) });
-  // (both on one root, as players write the 7th: E and E7 in E♭, not F♭ beside E7)
-  const sub = at('♭II7');
-  if (adv) out.push({ label: 'A half step above home', plain: '', about: '♭II, the Neapolitan, leads to V; ♭II7, the tritone substitute, straight home.', chords: [{ c: chordOf(sub.c.root)!, under: '♭II' }, sub] });
+  if (adv) out.push({ label: 'A half step above home', plain: '', about: '♭II, the Neapolitan, leads to V; ♭II7, the tritone substitute, straight home.', chords: [at('♭II'), at('♭II7')] });
   if (adv) out.push({ label: 'Leading-tone 7ths', plain: '', about: 'Diminished 7ths a half step below a chord of the key.', chords: keyChords(key).filter(y => y.q !== '°' && pcOf(y.root) !== pcOf(key.tonic)).flatMap(y => {
     // (nor the key's own leading-tone 7th under another name: B°7 in A minor is G♯°7)
     const c = chordOf(spellUp(y.root, 6, 11) + '°7'), has = [...scaleOf(key), ...(key.kind ? [11] : [])].map(s => mod(pcOf(key.tonic) + s, 12));
@@ -77,7 +80,7 @@ export function renderKeyPanel(box: HTMLElement, key: Key, keyName: string, lv: 
   const chip = ({ c, under }: { c: TypedChord; under: string }) => { const n = nameOf(c), b = H('button', { type: 'button', class: 'pchip', title: `Go to ${n}` }, H('b', {}, n), ...(beginner || !under ? [] : [H('small', {}, under)]));
     b.addEventListener('click', () => ev.pick?.(c)); return b; };
   const rows = (l: KeyRow[]) => l.filter(r => r.chords.length).map(r => H('div', { class: 'kjob' }, H('p', { class: 'khd' }, H('b', {}, beginner ? r.plain : r.label)),
-    H('div', { class: 'pchips' }, ...r.chords.map(chip)), ...(beginner || !r.about ? [] : [H('p', { class: 'about' }, r.about)])));
+    H('div', { class: 'pchips' }, ...r.chords.map(chip)), ...((beginner ? r.note : r.about) ? [H('p', { class: 'about' }, (beginner ? r.note : r.about)!)] : [])));
   box.append(section('Chords of the key', 'keyChords', ...rows(chordsByJob(key))));
   const progs = progressionsOf(mode, lv), cads = cadencesOf(mode, lv);
   // (one style's progressions, or all of them)

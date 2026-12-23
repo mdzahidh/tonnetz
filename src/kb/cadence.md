@@ -11,7 +11,7 @@ A **move** is any change from one chord to the next. A **progression** is a chai
 
 **The four textbook endings,** in C:
 
-- **Authentic,** V7 → I (G7 → C): the full stop. The leading tone rises to home and the 7th falls to its 3rd.
+- **Authentic,** V7 → I (G7 → C): the full stop. The leading tone, 7, rises to 1, and V7's own 7th, the key's 4, falls to 3.
 - **Plagal,** IV → I (F → C): the “amen”. Home’s own note is held through the change.
 - **Half,** anything → V (F → G), and stop: a comma. The phrase waits for an answer.
 - **Deceptive,** V7 → vi (G7 → Am): the bass steps up where home was due, and the music has to go on.
