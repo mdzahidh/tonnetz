@@ -755,7 +755,7 @@ One note moves; the others stay.
 P
 A♭m
 Same root, other mood
-keeps A♭–E♭ · C → C♭ (−1)
+keeps A♭–E♭ · C → C♭ (B) (−1)
 R
 Fm
 Its relative: most notes shared, other mood
@@ -880,7 +880,7 @@ One note moves; the others stay.
 P
 D♭m
 Same root, other mood
-keeps D♭–A♭ · F → F♭ (−1)
+keeps D♭–A♭ · F → F♭ (E) (−1)
 R
 B♭m
 Its relative: most notes shared, other mood
@@ -1253,7 +1253,7 @@ F
 ·
 A♭
 ·
-C♭
+C♭ (B)
 Restless: it wants to move on, most often to the chord a 5th below. In a blues, all three chords are this type.
 Outside C major
 It uses notes from outside the key.
@@ -1262,23 +1262,23 @@ Common chords to play after D♭7.
 C
 A jazz pull from a half step above
 home
-D♭ → C (−1), F → E (−1), A♭ → G (−1), C♭ → C (+1)
+D♭ → C (−1), F → E (−1), A♭ → G (−1), C♭ (B) → C (+1)
 What leads here
 Chords that lead nicely into D♭7.
 A♭7
 Its own pull chord
-keeps A♭ · C → C♭ (−1), E♭ → D♭ (−2), G♭ → F (−1)
+keeps A♭ · C → C♭ (B) (−1), E♭ → D♭ (−2), G♭ → F (−1)
 Smoothest moves
 One note moves; the others stay.
 D°7
 One note moves a half step
-keeps F–A♭–C♭ · D♭ → D (+1)
+keeps F–A♭–C♭ (B) · D♭ → D (+1)
 D♭7sus4
 The 3rd lifts: a note left hanging
-keeps D♭–A♭–C♭ · F → G♭ (+1)
+keeps D♭–A♭–C♭ (B) · F → G♭ (+1)
 D♭m7
 One note moves a half step
-keeps D♭–A♭–C♭ · F → F♭ (−1)
+keeps D♭–A♭–C♭ (B) · F → F♭ (E) (−1)
 
 ### A♭7 in C
 A♭7
@@ -1316,7 +1316,7 @@ The 3rd lifts: a note left hanging
 keeps A♭–E♭–G♭ · C → D♭ (+1)
 A♭m7
 One note moves a half step
-keeps A♭–E♭–G♭ · C → C♭ (−1)
+keeps A♭–E♭–G♭ · C → C♭ (B) (−1)
 
 ### F♯°7 in C
 F♯°7
@@ -1748,7 +1748,7 @@ One note moves; the others stay.
 P
 A♭m
 Same root, other mood
-keeps A♭–E♭ · C → C♭ (−1)
+keeps A♭–E♭ · C → C♭ (B) (−1)
 R
 Fm
 Its relative: most notes shared, other mood
@@ -1980,7 +1980,7 @@ One note moves a half step
 keeps F–C–E♭ · A♭ → A (+1)
 Fø7
 One note moves a half step
-keeps F–A♭–E♭ · C → C♭ (−1)
+keeps F–A♭–E♭ · C → C♭ (B) (−1)
 
 ### Gm7 in E♭
 Gm7
@@ -2065,7 +2065,7 @@ Smoothest moves
 One note moves; the others stay.
 A♭mMaj7
 One note moves a half step
-keeps A♭–E♭–G · C → C♭ (−1)
+keeps A♭–E♭–G · C → C♭ (B) (−1)
 A♭7
 One note moves a half step
 keeps A♭–C–E♭ · G → G♭ (−1)
@@ -2205,7 +2205,7 @@ One note moves a half step
 keeps D–F–C · A♭ → A (+1)
 D°7
 One note moves a half step
-keeps D–F–A♭ · C → C♭ (−1)
+keeps D–F–A♭ · C → C♭ (B) (−1)
 
 ### E♭m in E♭
 E♭m
@@ -2254,7 +2254,7 @@ A♭m
 minor
 A♭
 ·
-C♭
+C♭ (B)
 ·
 E♭
 The darker twin: the chord a minor key is built on.
@@ -2265,24 +2265,24 @@ Common chords to play after A♭m.
 E♭
 The “amen” ending: a soft way home
 home
-keeps E♭ · A♭ → G (−1), C♭ → B♭ (−1)
+keeps E♭ · A♭ → G (−1), C♭ (B) → B♭ (−1)
 What leads here
 Chords that lead nicely into A♭m.
 E♭7
 Its own pull chord
-keeps E♭ · G → A♭ (+1), B♭ → C♭ (+1), D♭ → C♭ (−2)
+keeps E♭ · G → A♭ (+1), B♭ → C♭ (B) (+1), D♭ → C♭ (B) (−2)
 A♭
 Turns minor: a darker shade
-keeps A♭–E♭ · C → C♭ (−1)
+keeps A♭–E♭ · C → C♭ (B) (−1)
 E♭
 To a darker chord, borrowed from the minor
-keeps E♭ · G → A♭ (+1), B♭ → C♭ (+1)
+keeps E♭ · G → A♭ (+1), B♭ → C♭ (B) (+1)
 Smoothest moves
 One note moves; the others stay.
 P
 A♭
 Same root, other mood
-keeps A♭–E♭ · C♭ → C (+1)
+keeps A♭–E♭ · C♭ (B) → C (+1)
 R
 B
 Its relative: most notes shared, other mood
@@ -2364,7 +2364,7 @@ One note moves; the others stay.
 P
 D♭m
 Same root, other mood
-keeps D♭–A♭ · F → F♭ (−1)
+keeps D♭–A♭ · F → F♭ (E) (−1)
 R
 B♭m
 Its relative: most notes shared, other mood
@@ -2394,7 +2394,7 @@ What leads here
 Chords that lead nicely into G♭.
 D♭7
 Its own pull chord
-keeps D♭ · F → G♭ (+1), A♭ → G♭ (−2), C♭ → B♭ (−1)
+keeps D♭ · F → G♭ (+1), A♭ → G♭ (−2), C♭ (B) → B♭ (−1)
 E♭
 To a darker chord, borrowed from the minor
 keeps B♭ · E♭ → D♭ (−2), G → G♭ (−1)
@@ -3004,7 +3004,7 @@ One note moves a half step
 keeps C–E♭–F · A♭ → A (+1)
 A♭m6
 One note moves a half step
-keeps A♭–E♭–F · C → C♭ (−1)
+keeps A♭–E♭–F · C → C♭ (B) (−1)
 FmMaj7
 One note moves a half step
 keeps A♭–C–F · E♭ → E (+1)
@@ -3328,7 +3328,7 @@ What leads here
 Chords that lead nicely into C♯m.
 G♯7
 Its own pull chord
-keeps G♯ · B♯ → C♯ (+1), D♯ → E (+1), F♯ → E (−2)
+keeps G♯ · B♯ (C) → C♯ (+1), D♯ → E (+1), F♯ → E (−2)
 Bm
 Up a whole step
 B → C♯ (+2), D → E (+2), F♯ → G♯ (+2)
@@ -3374,7 +3374,7 @@ What leads here
 Chords that lead nicely into C♯.
 G♯7
 Its own pull chord
-keeps G♯ · B♯ → C♯ (+1), D♯ → C♯ (−2), F♯ → E♯ (−1)
+keeps G♯ · B♯ (C) → C♯ (+1), D♯ → C♯ (−2), F♯ → E♯ (−1)
 Bm
 The run-up to the tension chord
 B → G♯ (−3), D → C♯ (−1), F♯ → E♯ (−1)
@@ -3715,7 +3715,7 @@ What leads here
 Chords that lead nicely into C♯7.
 G♯7
 Its own pull chord
-keeps G♯ · B♯ → B (−1), D♯ → C♯ (−2), F♯ → E♯ (−1)
+keeps G♯ · B♯ (C) → B (−1), D♯ → C♯ (−2), F♯ → E♯ (−1)
 Bm
 The run-up to the tension chord
 keeps B · D → C♯ (−1), F♯ → E♯ (−1)
@@ -3848,7 +3848,7 @@ Smoothest moves
 One note moves; the others stay.
 E♯m
 One note moves a half step
-keeps E♯–G♯ · B → B♯ (+1)
+keeps E♯–G♯ · B → B♯ (C) (+1)
 
 ### F♯ in F♯m
 F♯
@@ -3981,7 +3981,7 @@ G♯
 major
 G♯
 ·
-B♯
+B♯ (C)
 ·
 D♯
 Bright and stable: the chord a major key is built on.
@@ -3991,24 +3991,24 @@ Where it goes
 Common chords to play after G♯.
 C♯
 Falls a 5th: a strong, natural move
-keeps G♯ · B♯ → C♯ (+1), D♯ → E♯ (+2)
+keeps G♯ · B♯ (C) → C♯ (+1), D♯ → E♯ (+2)
 C♯m
 Falls a 5th: a strong, natural move
-keeps G♯ · B♯ → C♯ (+1), D♯ → E (+1)
+keeps G♯ · B♯ (C) → C♯ (+1), D♯ → E (+1)
 A
 Up a half step
-G♯ → A (+1), B♯ → C♯ (+1), D♯ → E (+1)
+G♯ → A (+1), B♯ (C) → C♯ (+1), D♯ → E (+1)
 What leads here
 Chords that lead nicely into G♯.
 D♯7
 Its own pull chord
-keeps D♯ · F𝄪 → G♯ (+1), A♯ → G♯ (−2), C♯ → B♯ (−1)
+keeps D♯ · F𝄪 (G) → G♯ (+1), A♯ → G♯ (−2), C♯ → B♯ (C) (−1)
 Smoothest moves
 One note moves; the others stay.
 P
 G♯m
 Same root, other mood
-keeps G♯–D♯ · B♯ → B (−1)
+keeps G♯–D♯ · B♯ (C) → B (−1)
 R
 Fm
 Its relative: most notes shared, other mood
@@ -4023,7 +4023,7 @@ G♯7
 dominant 7th
 G♯
 ·
-B♯
+B♯ (C)
 ·
 D♯
 ·
@@ -4035,18 +4035,18 @@ Where it goes
 Common chords to play after G♯7.
 C♯m
 G♯7 is C♯m’s own pull chord
-keeps G♯ · B♯ → C♯ (+1), D♯ → E (+1), F♯ → E (−2)
+keeps G♯ · B♯ (C) → C♯ (+1), D♯ → E (+1), F♯ → E (−2)
 C♯
 G♯7 is C♯’s own pull chord
-keeps G♯ · B♯ → C♯ (+1), D♯ → C♯ (−2), F♯ → E♯ (−1)
+keeps G♯ · B♯ (C) → C♯ (+1), D♯ → C♯ (−2), F♯ → E♯ (−1)
 A
 Surprise: it steps up instead
-G♯ → A (+1), B♯ → C♯ (+1), D♯ → E (+1), F♯ → E (−2)
+G♯ → A (+1), B♯ (C) → C♯ (+1), D♯ → E (+1), F♯ → E (−2)
 What leads here
 Chords that lead nicely into G♯7.
 D♯7
 Its own pull chord
-keeps D♯ · F𝄪 → F♯ (−1), A♯ → G♯ (−2), C♯ → B♯ (−1)
+keeps D♯ · F𝄪 (G) → F♯ (−1), A♯ → G♯ (−2), C♯ → B♯ (C) (−1)
 Smoothest moves
 One note moves; the others stay.
 A°7
@@ -4054,10 +4054,10 @@ One note moves a half step
 G♯ → A (+1)
 G♯7sus4
 The 3rd lifts: a note left hanging
-keeps G♯–D♯–F♯ · B♯ → C♯ (+1)
+keeps G♯–D♯–F♯ · B♯ (C) → C♯ (+1)
 G♯m7
 One note moves a half step
-keeps G♯–D♯–F♯ · B♯ → B (−1)
+keeps G♯–D♯–F♯ · B♯ (C) → B (−1)
 
 ### D7 in F♯m
 D7

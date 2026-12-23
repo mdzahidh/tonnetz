@@ -8,7 +8,7 @@ import { NAMES, fret, mod, name, names, tri, xy, type Pt, type Row } from '../co
 import { DEFAULT_ENCODING, cmapAt, levelText, levelsShown, type Encoding } from '../core/colour';
 import { type MapModel, type MapTriangle } from '../core/map';
 import { homeMap, keyDegree, mapRoot, noteTitle, shownNames, shownTriad, tonicName } from './homeMap';
-import { beginnerChordName } from './chordRead';
+import { beginnerChordName, jobIn, keySpelling, outsideWord } from './chordRead';
 import { PALETTE } from '../core/palette';
 import { info, infoOpen, setInfoContext } from './info';
 import { mapHelp, neckHelp, setGuideLevel } from './guide';
@@ -90,7 +90,7 @@ const enc = (): Encoding => ({ ...DEFAULT_ENCODING, colour_by: layersNow().color
 function layersNow(): Layers {
   const L = settings.layers, b = settings.level === 'beginner';
   return { ...L, color: b ? settings.colorB : L.color, level: settings.level,
-    oneName: ns => beginnerChordName(ns[0], keyOf()),
+    oneName: ns => beginnerChordName(ns[0], keyOf()), tell: tellChord,
     // a minor home's chords in the one count, ♭III ♭VI ♭VII (decision 26)
     ...(home[1] ? { numeralAs: bluesNumeral } : {}),
     home: [home[0], home[1]] as [number, '' | 'm'],
@@ -1274,7 +1274,7 @@ function paintSelection() {
   } else if (selected) {
     const tr = triadOf(selected), off = torusOff(selected);
     handle.select({
-      place: selected.place,
+      place: selected.place, name: triadName(tr),
       edges: moves(tr).map(m => ({ edge: m.edge.map(([a, b]) => [a + off[0], b + off[1]]) as [Pt, Pt], label: m.key, tip: moveTip(tr, m), show: () => { if (!showRow(`out|${triadName(m.target)}`)) follow(m); }, go: () => follow(m) })),
     });
   } else handle.select(null);
@@ -1318,6 +1318,14 @@ function showSelection() {
 // One chord is shown at a time: typed in the toolbar, clicked on the map, or picked in the panel (a move, a row, an
 // upper triad). The neck under the map follows it, and whatever put it there is outlined in the map's
 // chord color: the Chord box or the row (a chord clicked on the map is marked there already).
+/** what a lit chord is in the home key, for the map (F91, F100): as its panel reads it. Beginner has no numeral for a chord
+ *  from outside (decision 25), and one plain word */
+function tellChord(name: string) {
+  const c = readName(name);
+  if (!c) return null;
+  const key = keyOf(), b = settings.level === 'beginner', k = keySpelling(c, key, settings.level) ?? c, j = jobIn(k, chordCtx(null, null), settings.level), word = outsideWord(k, j, key);
+  return { notes: c.notes, num: b && word ? '' : j?.num ?? '', word: b && word ? 'outside' : word };
+}
 const typedShape = (c: TypedChord) => ({ name: c.name, root: pcOf(c.root), shape: c.shape, notes: c.notes });
 const readName = (n: string) => { const r = readChord(n); return r.ok ? r.chord : null; };
 /** the chord the selection itself shows, when no row is picked */
@@ -1608,6 +1616,8 @@ setPanelBox(() => {
   const r = rightCol.getBoundingClientRect(), t = rcTabs.getBoundingClientRect();
   return new DOMRect(r.left, t.bottom + 6, r.width, r.bottom - t.bottom - 6);
 });
+// (its edge dragged, folded or opened: the page's own size does not change, so the panel is watched, F105)
+new ResizeObserver(() => { if (bookTab) requestAnimationFrame(() => dispatchEvent(new Event('kb-relayout'))); }).observe(rightCol);
 
 
 

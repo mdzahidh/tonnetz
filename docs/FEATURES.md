@@ -90,7 +90,7 @@ these tables, so keep the format exactly.
 
 | Feature | What you can use | Requirements |
 |---|---|---|
-| neck-dock | The fretboard under the map, drawn as a guitar's (its fret markers, strings and frets): the scale, its modes, the chord (`neckDock.ts`, `neck.ts`); over it, what it shows: the scale and the chord (or a move's two chords) as tabs, and a card on them | NECK-1, NECK-3, NECK-5, NECK-6, NECK-7 |
+| neck-dock | The fretboard under the map, drawn as a guitar's (its fret markers, strings and frets): the scale, its modes, the chord (`neckDock.ts`, `neck.ts`); over it, what it shows: the scale and the chord (or a move's two chords) as tabs, and a card on them | NECK-1, NECK-3, NECK-5, NECK-6, NECK-7, NECK-8 |
 | box-shapes | The five boxes, each naming the shape of the chord in it, "Em shape" for a minor chord (`voicings.ts`, `neck.ts`) | NECK-2 |
 | box-repeat | The lowest box again 12 frets up, the 12th fret its new nut, with its own button (same name and number) and lit with it; the neck runs to fret 17 (`voicings.ts`, `neck.ts`, `neckDock.ts`) | NECK-4 |
 
@@ -123,7 +123,7 @@ these tables, so keep the format exactly.
 
 | Feature | What you can use | Requirements |
 |---|---|---|
-| kb-drawer | The knowledge base is the book (decision 39), opened by the book icon at the map's top left (F62): floating over the map's left side on a wide screen, with Reading and Contents tabs, pinnable as a tab of the right panel on every wide screen, its text at the panel's size, its width dragged at its right edge and remembered; a drawer over the app on a narrow screen and from an ⓘ; opening where the reader left it (F61; first time, on the book's own start page), with the book's explorer on the left (chapters, the open chapter's sections, the lookup) and a search of the book's text, sections and terms (`kb.ts`, `sections.ts`) | KB-1, KB-5, KB-13, KB-16, KB-17, KB-18, KB-19 |
+| kb-drawer | The knowledge base is the book (decision 39), opened by the book icon at the map's top left (F62): floating over the map's left side on a wide screen, with Reading and Contents tabs, pinnable as a tab of the right panel on every wide screen, its text at the panel's size, its width dragged at its right edge and remembered; a drawer over the app on a narrow screen and from an ⓘ; opening where the reader left it (F61; first time, on the book's own start page), with the book's explorer on the left (chapters, the open chapter's sections, the lookup) and a search of the book's text, sections and terms (`kb.ts`, `sections.ts`) | KB-1, KB-5, KB-13, KB-16, KB-17, KB-18, KB-19, LAYOUT-18 |
 | kb-links | Every link in the app (ⓘ "More", help cards, panel terms, `[[kb:]]`) lands on the section of the book that tells it, or the term's entry in the lookup (`kb.ts` `resolve`, `sections.ts`) | KB-12 |
 | kb-articles | The articles themselves (`src/kb/*.md`) | KB-2, KB-3 |
 | learner-path | The articles each level is led to (`guide.ts`) | KB-4 |
@@ -158,7 +158,7 @@ these tables, so keep the format exactly.
 | map-copies | Every copy of a note or chord picked, pointed at or moved to as one; a move's other chord drawn next to the one picked; whatever is lit is named, past the map's edge too (`copies.ts`, `mapView.ts`) | MAP-16, MAP-17, MODEL-8 |
 | full-torus | The map is the whole torus laid flat, in the Key and Blues views, going round as it is dragged (`torus.ts`) | MAP-18 |
 | move-card | A move's card: floats, drags, folds to its name (`lineDiagram.ts`, `main.ts`); its two ends in their colors, here and everywhere a move is drawn | MAP-21, MAP-24, MAP-25 |
-| map-title | The map's top row: the home it counts from, named, and what acts on the map | MAP-19, MAP-22 |
+| map-title | The map's top row: the home it counts from, named, and what acts on the map | MAP-19, MAP-20, MAP-22 |
 | outside-labels | Numbers and numerals on what is lit outside the key (not yet built) | MAP-20 |
 | circle-of-fifths | The map rolled into the circle of fifths: the rows slide into one strip, which closes into the ring (`rings.ts`) | MAP-2, MAP-5 |
 | map-halo | The lattice going on past the map's window, fading out: the window is a view on an endless plane (`mapView.ts`, F32) | MAP-10 |

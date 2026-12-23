@@ -67,6 +67,12 @@ function spellDegree(d: string, r: number, k: '' | 'm'): string {
 const THEORETICAL = /𝄪|𝄫|♯♯|♭♭|^[EB]♯|^[CF]♭/;
 const PLAIN = ['C', 'C♯', 'D', 'E♭', 'E', 'F', 'F♯', 'G', 'A♭', 'A', 'B♭', 'B'];
 const bare = (n: string) => n.replace(/ \(.*\)$/, '');
+/** a note as a sentence names it (F91): a name that hides a plainer one on the same fret carries it, C♭ (B), unless it is
+ *  the key's own (C♭ in G♭ major) */
+export const alsoPlain = (n: string, key: { tonic: string; kind: string }): string => {
+  const f = pcOf(key.tonic), ascii = n.replace(/𝄪/g, '♯♯').replace(/𝄫/g, '♭♭');
+  return THEORETICAL.test(n) && !keySpelled(f, key.kind === 'm' ? 'm' : '').includes(ascii) ? `${n} (${plainName(ascii)})` : n;
+};
 /** One name for a note in a key (RR6.6: R7E5, R7E6, R7E7): the key's own spelling where the note is the key's;
  *  else the map's, unless that is a theoretical name (C♭, F♭, E♯, B♯, a double sharp or flat), when the fret's plain
  *  name stands instead, as a player names it (B, not C♭, in C minor). Its degree is counted from the name kept. */

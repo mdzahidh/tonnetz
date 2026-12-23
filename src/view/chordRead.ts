@@ -222,6 +222,27 @@ export function jobIn(c: TypedChord, ctx: ChordCtx, lv: Level): Job | null {
     ...(r?.role && r.line && !isHome ? { role: { role: r.role, line: sh(r.line) } } : {}), ...(note ? { note: sh(note) } : {}) };
 }
 
+/** why a chord from outside the key is there, in a word or two (THEORY-15), from the panel's own readings: borrowed
+ *  (from the parallel key), the dominant of a chord of the key, a tritone substitute, the Neapolitan, or outside where
+ *  none holds. '' for a chord of the key and for home with a color */
+export function outsideWord(c: TypedChord, j: Job | null, key: Key): string {
+  if (!j || j.inside || j.isHome) return '';
+  const heads = j.why.map(w => w.head), at = mod(pcOf(c.root) - pcOf(key.tonic), 12), dom7 = has(c, '3') && has(c, '♭7'), tq = triadQ(c);
+  if (heads.includes('Neapolitan')) return 'Neapolitan';
+  if (heads.some(h => /^(Parallel minor|Borrowed|Minor iv|Mixolydian v|Picardy third|Dorian IV)/.test(h))) return 'borrowed';
+  const to = spellUp(c.root, 3, 5), own = (root: string) => (['', 'm'] as const).find(q => inKey(key, chordNotes(root, q), true));
+  if (heads.some(h => h.startsWith('V of '))) {
+    const toV = key.kind === 'm' && mod(pcOf(to) - pcOf(key.tonic), 12) === 7;
+    return `dominant of ${pretty(to)}${toV ? '' : own(to) ?? ''}`;
+  }
+  // a dominant 7th a half step above a chord of the key: the substitute of that chord's own dominant (not IV7, the
+  // blues' own chord, where a major key's IV is a half step above iii)
+  if (dom7 && (at === 1 || at !== 5 && own(spellUp(c.root, 6, 11)) !== undefined)) return 'tritone substitute';
+  // a minor or diminished chord whose notes are all the parallel minor's (iiø7, B°7 in C)
+  const par = [0, 2, 3, 5, 7, 8, 10, 11].map(x => (pcOf(key.tonic) + x) % 12), ns = c.notes.map(pcOf);
+  if (!key.kind && (tq === 'm' || tq === '°') && ns.every(p => par.includes(p)) && !(ns.includes(par[6]) && ns.includes(par[7]))) return 'borrowed';
+  return 'outside';
+}
 /** the readings written for a triad alone (RA8) */
 const TRIAD_ONLY = /^(Neapolitan|Picardy third|Borrowed ♭III|Borrowed ♭VI|The minor key’s dominant|Parallel minor|Mixolydian v)$/;
 /** a diminished 7th (1 ♭3 ♭5 𝄫7) */

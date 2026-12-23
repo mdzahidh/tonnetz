@@ -1054,7 +1054,7 @@ next, so that they rest on what the one before it taught.
   key's own part and keeps the chord and the move.
 
 ### C1.4 · — · Outside the key, still named
-**Tier:** theory · **Status:** todo
+**Tier:** theory · **Status:** done 2026-12-23 C1.4 (`tests/outside.test.ts`, `ui-check: outside-named`)
 - A note the lit chord names otherwise wears the chord's name, the map's own under it in small type (C♭ over B); in words
   it is C♭ (B) (F91, agreed 2026-12-22).
 - Numbers, numerals and the word for why, on whatever is lit outside the key (MAP-20, THEORY-15), in words as well as

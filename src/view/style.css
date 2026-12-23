@@ -751,7 +751,7 @@ html.kb-float .kb-pin:not([hidden]) { display: grid; }
 .rc-tab.new::after { content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--home); }   /* something new under Details */
 .rightcol.book-front > .panel { visibility: hidden; }
 html.kb-tabbed .kb { box-shadow: none; z-index: 8; }
-html.kb-away .kb { display: none; }
+html.kb-away .kb, html.kb-folded .kb { display: none; }
 /* beside the map the book closes from its icon there (and Esc): no ✕ of its own (F66); over the whole page it keeps it */
 html.kb-float .kb-head .x-close { display: none; }
 /* the book's right edge drags for its width (F62), as the panel's left edge does */
@@ -1062,6 +1062,7 @@ body[data-level="beginner"] .ds-neck .sc-lab:not(.dim) { transform: translateY(3
 .ds-subject .pc-arrow { color: var(--ink); flex: none; }
 /* its notes: a button beside it, and their card under it, as the legend's (F66, F71) */
 .nk-notes { position: relative; display: inline-flex; }
+.ds-subject .ds-left { font-size: var(--fs-small); font-weight: 600; color: var(--mute); margin-left: 2px; }
 .nk-notes-btn { display: grid; place-items: center; width: 28px; height: 28px; padding: 0; color: var(--ink); background: var(--card);
   border: 1px solid var(--line); border-radius: 50%; cursor: pointer; }
 .nk-notes-btn:hover, .nk-notes-btn[aria-expanded="true"] { background: var(--soft); }

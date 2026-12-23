@@ -225,6 +225,8 @@ function placeFloat() {
   document.documentElement.classList.toggle('kb-tabbed', tab);
   if (tab !== inTab) { inTab = tab; dispatchEvent(new CustomEvent('kb-tab', { detail: tab })); }   // the app shows its tabs, or takes them away
   const p = tab ? panelBox() : null;
+  document.documentElement.classList.toggle('kb-folded', tab && !p);   // (the panel folded: its tab with it, F105)
+  if (tab && !p) return;
   if (p) {
     drawer.setAttribute('aria-modal', 'false');
     Object.assign(drawer.style, { left: `${Math.round(p.left)}px`, top: `${Math.round(p.top)}px`, width: `${Math.round(p.width)}px`, height: `${Math.round(p.height)}px` });
@@ -344,7 +346,7 @@ export function close() {
   if (!drawer.hidden) { left = { at: current, scroll: page.scrollTop, level: bookHooks.level() }; try { localStorage.setItem(PLACE, current); } catch { /* no storage */ } }
   leave(); leave = () => {}; stopAll(); closeCard();
   drawer.hidden = true; scrim.hidden = true; wantFloat = false;
-  document.documentElement.classList.remove('kb-on', 'kb-float', 'kb-tabbed');
+  document.documentElement.classList.remove('kb-on', 'kb-float', 'kb-tabbed', 'kb-folded');
   if (inTab) { inTab = false; dispatchEvent(new CustomEvent('kb-tab', { detail: false })); }
   (opener as HTMLElement | null)?.focus?.();
 }

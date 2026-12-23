@@ -5,12 +5,13 @@
 // (what the hand does cheaply). Each move is listed once, in the section of the question it answers, with its
 // numerals in the home key. A row shows its move on the map and the neck; the card's Go goes there.
 import { upperGroup, type ShapeEvents } from './chordShapes';
-import { atLeast, keySpelling, readIn, saysLess, type ChordCtx, type Level, type MoveData } from './chordRead';
+import { atLeast, keySpelling, outsideWord, readIn, saysLess, type ChordCtx, type Level, type MoveData } from './chordRead';
 import { type TypedChord } from './chordText';
 import { info } from './info';
 import { glyph } from './notePanel';
 import { previews, resolveSection, tritoneDiagram, type PanelEvents, type Preview } from './panel';
 import { H, warnIcon } from './svg';
+import { alsoPlain } from './homeMap';
 import { keysOf } from './theory';
 import { PLAIN_NAME, PLAIN_USE, plainDegree, plainJob, plainMove } from './plainWords';
 import { countMinor, inKey, ofNumeral, voiceMoves, type VoiceMove } from './transitions';
@@ -22,11 +23,11 @@ export interface ChordEvents extends PanelEvents { upper: ShapeEvents }
 
 // ---------------------------------------------------------------- plain words for Beginner
 // ---------------------------------------------------------------- one move: a row
-const voiceText = (held: string[], mv: VoiceMove[], noKeeps?: boolean) =>
-  [...(held.length && !noKeeps ? [`keeps ${held.join('–')}`] : []), ...(mv.length ? [mv.map(v => `${v.from} → ${v.to} (${v.frets > 0 ? '+' : '−'}${Math.abs(v.frets)})`).join(', ')] : [])].join(' · ');
+const voiceText = (held: string[], mv: VoiceMove[], key: { tonic: string; kind: string }, noKeeps?: boolean) =>
+  [...(held.length && !noKeeps ? [`keeps ${held.map(n => alsoPlain(n, key)).join('–')}`] : []), ...(mv.length ? [mv.map(v => `${alsoPlain(v.from, key)} → ${alsoPlain(v.to, key)} (${v.frets > 0 ? '+' : '−'}${Math.abs(v.frets)})`).join(', ')] : [])].join(' · ');
 
 /** the panel's chord, at the near end of every row, and the key's tonic */
-interface Here { name: string; root: string; notes: string[]; tonic: string }
+interface Here { name: string; root: string; notes: string[]; tonic: string; kind: string }
 function moveRow(m: MoveData, lv: Level, ev: PanelEvents, here: Here) {
   const beginner = lv === 'beginner', of = (t: string) => ofNumeral(t, lv === 'advanced');
   // (Beginner names each chord as players write it, so a chord and its other mood can differ in name on one fret, A♭
@@ -44,7 +45,7 @@ function moveRow(m: MoveData, lv: Level, ev: PanelEvents, here: Here) {
       ...(!beginner && m.why ? [H('span', { class: 'about' }, m.why)] : []),
       // shown when the row is picked: the notes' line, the voices, any diagram
       H('span', { class: 'more' }, ...(!beginner && m.story ? [H('q', { class: 'story' }, m.story)] : []),
-        ...(m.noLine ? [] : [H('small', { class: 'vl' }, voiceText(m.held, m.moves, m.noKeeps))]), ...(beginner || !m.tritone ? [] : [tritoneDiagram(m.tritone)]))));
+        ...(m.noLine ? [] : [H('small', { class: 'vl' }, voiceText(m.held, m.moves, here, m.noKeeps))]), ...(beginner || !m.tritone ? [] : [tritoneDiagram(m.tritone)]))));
   b.title = ev.go ? 'Click to show this move on the map and the neck; double-click to go there' : 'Click to show this move on the map and the neck';
   // one of the six move shapes by its quality; any other chord by its own tones on the lattice
   const q = m.other.q;
@@ -81,7 +82,7 @@ export function renderChordPanel(box: HTMLElement, typed: TypedChord, ctx: Chord
   const beginner = lv === 'beginner', adv = atLeast(lv, 'advanced'), mid = atLeast(lv, 'intermediate');
   const less = saysLess(c), rd = readIn(c, ctx, lv);
   const more = beginner ? 'Intermediate' : 'Advanced';
-  const near = { name: c.name, root: c.root, notes: c.notes, tonic: ctx.key.tonic };   // (each row's near end)
+  const near = { name: c.name, root: c.root, notes: c.notes, tonic: ctx.key.tonic, kind: ctx.key.kind };   // (each row's near end)
 
   // ---- 1. what it is (notes the app cannot name: the notes and their intervals, at every level, and nothing more)
   // (a slash chord read as the chord it makes, C/A: headed as written, its name and type beside it, R7C3)
@@ -90,7 +91,7 @@ export function renderChordPanel(box: HTMLElement, typed: TypedChord, ctx: Chord
   const kind = c.type ? (beginner && PLAIN_NAME[c.type.sym]) || c.type.name : less ? 'notes' : typeName(c);
   box.append(H('div', { class: 'phead' }, H('h2', {}, typed.written ?? typed.name, H('span', { class: 'sub' }, typed.written ? [c.name, kind].filter(Boolean).join(', ') : kind))),
     H('div', { class: 'typed' }, glyph(c.shape), H('div', {},
-      H('p', { class: 'pnotes' }, ...typed.notes.flatMap((n, i) => [...(i ? [' · '] : []), H('b', {}, n), ...(beginner && !less ? [] : [` ${typed.formula[i]}`])]),
+      H('p', { class: 'pnotes' }, ...typed.notes.flatMap((n, i) => [...(i ? [' · '] : []), H('b', {}, alsoPlain(n, ctx.key)), ...(beginner && !less ? [] : [` ${typed.formula[i]}`])]),
         ...(typed.bass ? [` · bass ${typed.bass}`] : [])),
       ...(c.type ? [H('p', { class: 'about' }, beginner ? PLAIN_USE[c.type.sym] ?? '' : c.type.use)] : []))));
   const j = rd.job;
@@ -114,8 +115,9 @@ export function renderChordPanel(box: HTMLElement, typed: TypedChord, ctx: Chord
     job.append(H('p', { class: 'pkey' }, 'Home chord'),
       H('p', { class: 'plain' }, `With ${out.join(' and ')} from outside ${ctx.keyName}.`));
   } else {
+    const word = outsideWord(c, j, ctx.key);
     job.append(H('p', { class: 'pkey' }, H('span', { class: 'warn' }, warnIcon(), `Outside ${ctx.keyName}`),
-      ...(!j.num || beginner ? [] : [` · ${j.num}`])));
+      ...(!j.num || beginner ? [] : [` · ${j.num}`]), ...(beginner || word === 'outside' ? [] : [` · ${word}`])));
     // a role only where one holds; where none does, nothing is said about it (absence is not a claim)
     if (beginner) job.append(H('p', { class: 'plain' }, plainJob(j, c, ctx.key)));
     else if (j.why.length) job.append(H('ul', { class: 'outside' }, ...j.why.map(w => H('li', {}, H('b', {}, w.head), `: ${ofNumeral(w.why, adv)}`))));

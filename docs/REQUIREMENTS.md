@@ -31,7 +31,7 @@ Aliases (files in `tests/`):
 | scale | tests/chordScale.test.ts | voic | tests/voicings.test.ts |
 | home | tests/homeMap.test.ts | story | tests/keyStory.test.ts |
 | blues-ctx | tests/bluesContext.test.ts | blues-moves | tests/bluesMoves.test.ts |
-| practice | tests/practice.test.ts | | |
+| practice | tests/practice.test.ts | outside | tests/outside.test.ts |
 | kb | tests/kb.test.ts | process | tests/process.test.ts |
 | facts | tests/infoFacts.test.ts | read | tests/chordRead.test.ts |
 | plain | tests/plainWords.test.ts | guard | tests/guard.test.ts |
@@ -79,7 +79,7 @@ Aliases (files in `tests/`):
 | THEORY-12 | What musicians commonly play is there: every change of a list of stock progressions (pop, rock, folk, blues, jazz, classical), kept apart from the app's own catalog, is listed for its exact chords, in all 12 keys, from the level written beside it. Zahid can add to the list. | G5, G3, G1 | M | 🟡 | `practice: the moves every player makes, both ways, in all 12 keys (PRAC1)`, `practice: the read of C0 (Fable, 2026-12-22)` |
 | THEORY-13 | Every move listed carries its reason (a pull in its notes, a job in the key, or use in a named progression); what its sentence says of notes kept, notes moved, notes shared and the key is true of the two chords; one that belongs mainly to one style says which, from Intermediate; the order is ARCH D5's, and no text claims a count or a frequency the app has not got. | G1, G5 | M | ⬜ | |
 | THEORY-14 | A cadence is how a phrase ends, heard in a key: a move that can make one carries its name, and is named in the key it belongs to: onto a chord the home key numbers, in the home key (D7 → G in C is V7 of V); onto any other, that key is named (F♯7 → B is V7 → I in B). A chord's job in a closely related key is one line from Intermediate; the chord's moves in any key, and the chords that turn into another, are at Advanced. | G1, G2, G5 | S | ⬜ | |
-| THEORY-15 | A chord from outside the key says in a word why it is there, on the map and in its view: borrowed (from the parallel key: Fm, A♭, B♭7 in C), the dominant of a chord of the key, or its tritone substitute (D7, E7, D♭7), the Neapolitan (D♭), or outside (F♯m). Never by color alone. | G1, G2, G9 | M | ⬜ | |
+| THEORY-15 | A chord from outside the key says in a word why it is there, on the map and in its view: borrowed (from the parallel key: Fm, A♭, B♭7 in C), the dominant of a chord of the key, or its tritone substitute (D7, E7, D♭7), the Neapolitan (D♭), or outside (F♯m). Never by color alone. | G1, G2, G9 | M | ✅ | `outside: why a chord from outside is there`, `ui-check: outside-named` |
 | THEORY-16 | One home for the whole screen (ARCH D6): with a mode as home the map, the neck, the chord's view and the key's view count, number and name from it; the seven notes, the chord picked and the move shown stay. Picking a chord moves nothing, and its scale's mode is outlined on the neck. A Aeolian is A minor. | G9, G1, G3 | M | ⬜ | |
 
 ### SPELL — One spelling rule
@@ -152,6 +152,7 @@ Aliases (files in `tests/`):
 | NECK-5 | The neck is drawn as an illustration of a guitar's, on the page's own background: dark steel strings as thick as their gauges (the wound ones show their winding), the frets as quiet bars of one soft tone with no edge, there when looked for, never louder than the strings or the notes; along the board's top edge, clear of the top string's notes, the position markers as on the side of a guitar's neck (one dot at frets 3, 5, 7, 9, 15, 17, two at the 12th). With all boxes on, no barre lines and no box frames; a picked box keeps a square frame on the board's edges and its two frets. The drawn strings, frets and markers are the big neck's alone: the chord charts and the book's small figures keep plain lines. | G3, G7 | S | ✅ | `ui-check: neck-boxes` |
 | NECK-6 | Every mark on the neck is true of everything drawn there: a string is marked muted (×) only when no shape or triad shown plays it. | G3, G1 | M | ✅ | `dock: a string a triad shown plays is never marked muted (Zahid, 2026-12-15)` |
 | NECK-7 | The neck names what it draws, over it, on a line of its own that stays with the neck when the column beside it folds away (F77): the scale picked and the chord in its symbol (a move's two chords, source → target, in their map colors) are tabs, exactly one pressed, the one drawn; a click on one turns the neck to it, and picking a chord, even the one already picked, turns the neck to the chord. What is said about it (its grip, notes, numbering and scale) is in a card from the notes button beside it. The line fits over the neck with its controls on a 13-inch laptop. The tabs start at the open strings' column left of the nut, and the chord's controls under the chord's tab where the neck has room (F82). | G6, G9 | M | ✅ | `ui-check: neck-subject` |
+| NECK-8 | Where the shape on the neck leaves a note of the chord out, that is said beside the chord's name over the neck, "no 9th", and nothing where the shape is whole (F111). | G9, G1 | S | ✅ | `ui-check: shape-leaves-out` |
 
 ### VOIC — Voicings a hand can play
 
@@ -258,7 +259,7 @@ Aliases (files in `tests/`):
 | MAP-24 | A move's two ends have two colors, by direction and never by which one is picked: the chord it leaves, and the chord it lands on with the arrows of its voices. The same two everywhere a move is drawn: the map, the move's window, the neck's two names, the tritone diagram, the book's figures; neither is a color of the grid, a tritone or home (F107). | G9, G6 | M | ✅ | `ui-check: move-ends` |
 | MAP-25 | The only badges on the map are P, R and L, on a picked triad's three edges; a picked chord's half-step moves are rows in the panel, never marks on its notes (F109). | G9, G5 | S | ✅ | `ui-check: map-badges` |
 | MAP-26 | A name on the map is one line, the name and its numeral or number, "G (V)", "D (2)"; a chord or note with two spellings has the other one small under it, never beside it. The leading spelling is the key's, else the one that spells the chords around it (D over F♯, never G♭) (F103). The name of a picked chord, or of a move's other chord, is clear of every note and name. | G9, G1 | M | ✅ | `ui-check: map-names`, `ui-check: chord-label` |
-| MAP-20 | Whatever a move or a pick lights outside the key is lettered as fully as what is in it (F100): each note with its number in the key (♭2, ♯4), the chord with its numeral and its word (THEORY-15). | G9, G1, G2 | M | ⬜ | |
+| MAP-20 | Whatever a move or a pick lights outside the key is lettered as fully as what is in it (F100): each note with its number in the key (♭2, ♯4), the chord, where it has a triangle on the map, with its numeral and its word (THEORY-15). A lit chord's notes go by the chord's names, the map's own small under one that differs, C♭ over B (7) (F91); a note of both chords of a move by the picked one's. | G9, G1, G2 | M | ✅ | `ui-check: outside-named` |
 
 ## G6: Every screen used well
 
@@ -283,6 +284,7 @@ Aliases (files in `tests/`):
 | LAYOUT-15 | Nothing moves unless the user moved it: pressing a control never moves that control or its neighbors, and never resizes or scrolls a pane it does not own; a new chord, key, level or view changes what is drawn, not where things are (F20, F24, F71, F72, F74; its cases: LAYOUT-6, LAYOUT-13, MAP-6, MAP-13). | G9, G6 | M | 🟡 | `ui-check: neck-steady`, `ui-check: blues-scales-steady`, `ui-check: layout-steady`, `ui-check: popups` |
 | LAYOUT-16 | Things sit with what they belong to: each pane says, inside itself, what it is showing, and keeps saying it when a pane beside it folds away; a control sits by the thing it acts on; a card opens against the button that opened it (F64, F75, F77, F82; NECK-7 on the neck). | G6, G9 | S | 🟡 | `ui-check: neck-subject`, `ui-check: popups` |
 | LAYOUT-17 | Where room runs short, what gives way is fixed: first the legends and the neck's key column (they become cards), then the dock's height, then the right panel (it folds to its rail); never the neck below its readable size, the map's key region below the readable size, or a reading pane (the panel, the book) below readable (F33, F62). | G6 | S | 🟡 | `ui-check: laptop-sizes`, `ui-check: layout-laptop` |
+| LAYOUT-18 | The pinned book is the right panel's tab in every way: it takes the panel's width and place as its edge is dragged, and folds and opens with it (F105). | G9 | S | ✅ | `ui-check: book-follows-panel` |
 
 ## G7: Artful and elegant
 

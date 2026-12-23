@@ -98,7 +98,7 @@ D♭7
 ♭II7 → I
 Tritone substitute
 The dominant’s tritone over a bass a half step above the tonic: the jazz alternative to V7.
-D♭ → C (−1), F → E (−1), A♭ → G (−1), C♭ → C (+1)
+D♭ → C (−1), F → E (−1), A♭ → G (−1), C♭ (B) → C (+1)
 F7
 IV7 → I
 plagal return (blues)
@@ -173,7 +173,7 @@ A♭m
 ♭vi
 Hexatonic pole
 No note kept, yet every voice moves only a half step: the most distant triad a smooth move reaches. An eerie, uncanny sound in film scores. It leaves the key behind.
-C → C♭ (−1), E → E♭ (−1), G → A♭ (+1)
+C → C♭ (B) (−1), E → E♭ (−1), G → A♭ (+1)
 Stands in for
 Chords that can do the same job: swap one in for variety.
 Em
@@ -715,7 +715,7 @@ keeps G · E → E♭ (−1), B → B♭ (−1)
 G♯
 Hexatonic pole
 No note kept, yet every voice moves only a half step: the most distant triad a smooth move reaches. It leaves the key behind.
-E → D♯ (−1), G → G♯ (+1), B → B♯ (+1)
+E → D♯ (−1), G → G♯ (+1), B → B♯ (C) (+1)
 Stands in for
 Chords that can do the same job: swap one in for variety.
 C
@@ -935,7 +935,7 @@ subV7/IV → IV
 Tritone substitute
 The same tritone as the dominant 7th, with the bass a half step above the target.
 the tritone substitute: its root slides down a half step to 4
-G♭ → F (−1), B♭ → A (−1), D♭ → C (−1), F♭ → F (+1)
+G♭ → F (−1), B♭ → A (−1), D♭ → C (−1), F♭ (E) → F (+1)
 Smoothest moves
 Voice leading: one note moves, the rest stay, whatever the key.
 P
@@ -1003,7 +1003,7 @@ keeps A · F → F♯ (+1), C → C♯ (+1)
 D♭m
 Hexatonic pole
 No note kept, yet every voice moves only a half step: the most distant triad a smooth move reaches. An eerie, uncanny sound in film scores. It leaves the key behind.
-F → F♭ (−1), A → A♭ (−1), C → D♭ (+1)
+F → F♭ (E) (−1), A → A♭ (−1), C → D♭ (+1)
 Stands in for
 Chords that can do the same job: swap one in for variety.
 Dm
@@ -1568,7 +1568,7 @@ keeps C · A → A♭ (−1), E → E♭ (−1)
 C♯
 Hexatonic pole
 No note kept, yet every voice moves only a half step: the most distant triad a smooth move reaches. It leaves the key behind.
-A → G♯ (−1), C → C♯ (+1), E → E♯ (+1)
+A → G♯ (−1), C → C♯ (+1), E → E♯ (F) (+1)
 Stands in for
 Chords that can do the same job: swap one in for variety.
 C
@@ -3373,6 +3373,7 @@ G
 The darker twin: home in a minor key, and ii, iii, vi in a major one.
 Outside C major
 · i
+· borrowed
 Parallel minor
 : i, borrowed from the parallel minor: home turns dark without the root moving.
 Close by
@@ -3426,7 +3427,7 @@ D♭7
 ♭II7 → i
 Tritone substitute
 The dominant’s tritone over a bass a half step above the tonic; like V7 it resolves into either mode.
-D♭ → C (−1), F → E♭ (−2), A♭ → G (−1), C♭ → C (+1)
+D♭ → C (−1), F → E♭ (−2), A♭ → G (−1), C♭ (B) → C (+1)
 Smoothest moves
 Voice leading: one note moves, the rest stay, whatever the key.
 P
@@ -3477,7 +3478,7 @@ A♭m
 ♭vi
 Chromatic mediant (major 3rd down)
 Same quality, the root a 3rd away, one note kept: a dark, shadowy shift.
-keeps E♭ · C → C♭ (−1), G → A♭ (+1)
+keeps E♭ · C → C♭ (B) (−1), G → A♭ (+1)
 E♭m
 ♭iii
 Chromatic mediant (minor 3rd up)
@@ -3640,6 +3641,7 @@ C
 The darker twin: home in a minor key, and ii, iii, vi in a major one.
 Outside C major
 · iv
+· borrowed
 Minor iv
 : From the parallel minor (modal mixture): iv → I is the minor plagal cadence, its ♭6 sinking to 5.
 From C:
@@ -3692,7 +3694,7 @@ G♭7
 subV7/iv → iv
 Tritone substitute
 The same tritone as the dominant 7th, with the bass a half step above the target.
-G♭ → F (−1), B♭ → A♭ (−2), D♭ → C (−1), F♭ → F (+1)
+G♭ → F (−1), B♭ → A♭ (−2), D♭ → C (−1), F♭ (E) → F (+1)
 Smoothest moves
 Voice leading: one note moves, the rest stay, whatever the key.
 P
@@ -3724,7 +3726,7 @@ F°
 C → C♭
 Diminished ↔ minor
 The 5th falls a half step: the minor chord darkens to diminished, and wants to move on.
-keeps F–A♭ · C → C♭ (−1)
+keeps F–A♭ · C → C♭ (B) (−1)
 Rarely used
 ↓
 A♭+
@@ -3741,12 +3743,12 @@ keeps C · F → E (−1), A♭ → A (+1)
 D♭m
 Chromatic mediant (major 3rd down)
 Same quality, the root a 3rd away, one note kept: a dark, shadowy shift.
-keeps A♭ · F → F♭ (−1), C → D♭ (+1)
+keeps A♭ · F → F♭ (E) (−1), C → D♭ (+1)
 A♭m
 ♭vi
 Chromatic mediant (minor 3rd up)
 Same quality, the root a 3rd away, one note kept: a dark, shadowy shift.
-keeps A♭ · F → E♭ (−2), C → C♭ (−1)
+keeps A♭ · F → E♭ (−2), C → C♭ (B) (−1)
 Dm
 ii
 Chromatic mediant (minor 3rd down)
@@ -3898,6 +3900,7 @@ E♭
 Bright and stable: home in a major key, and its I, IV and V.
 Outside C major
 · ♭VI
+· borrowed
 Borrowed ♭VI
 : From the parallel minor: ♭VI–♭VII–I is the Aeolian cadence of film and rock.
 Close by
@@ -3970,7 +3973,7 @@ A♭m
 ♭VI → ♭vi
 Parallel minor
 Same root, the 3rd drops a half step: major turns minor.
-keeps A♭–E♭ · C → C♭ (−1)
+keeps A♭–E♭ · C → C♭ (B) (−1)
 R
 Fm
 ♭VI → iv
@@ -4186,6 +4189,7 @@ F
 Bright and stable: home in a major key, and its I, IV and V.
 Outside C major
 · ♭VII
+· borrowed
 Borrowed ♭VII
 : From the parallel minor or Mixolydian: ♭VII → I is the Mixolydian cadence, ♭7 rising a whole step to 1 (with a 7th, ♭VII7 → I, jazz’s backdoor).
 From C:
@@ -4315,7 +4319,7 @@ keeps D · B♭ → B (+1), F → F♯ (+1)
 G♭m
 Hexatonic pole
 No note kept, yet every voice moves only a half step: the most distant triad a smooth move reaches. An eerie, uncanny sound in film scores.
-B♭ → B𝄫 (−1), D → D♭ (−1), F → G♭ (+1)
+B♭ → B𝄫 (A) (−1), D → D♭ (−1), F → G♭ (+1)
 Color it
 The same root, other colors: add a 6th, a 7th, a 9th, or suspend the 3rd.
 B♭6
@@ -4466,6 +4470,7 @@ B♭
 Bright and stable: home in a major key, and its I, IV and V.
 Outside C major
 · ♭III
+· borrowed
 Borrowed ♭III
 : From the parallel minor (modal mixture); common in rock, as in I–♭III–IV.
 From C:
@@ -4744,6 +4749,7 @@ A♭
 Bright and stable: home in a major key, and its I, IV and V.
 Outside C major
 · ♭II
+· Neapolitan
 Neapolitan
 : ♭II: a predominant a half step above home, usually in first inversion, on its way to V.
 From C:
@@ -4792,7 +4798,7 @@ P
 D♭m
 Parallel minor
 Same root, the 3rd drops a half step: major turns minor.
-keeps D♭–A♭ · F → F♭ (−1)
+keeps D♭–A♭ · F → F♭ (E) (−1)
 R
 B♭m
 Relative minor
@@ -5007,6 +5013,7 @@ A
 Bright and stable: home in a major key, and its I, IV and V.
 Outside C major
 · II
+· dominant of G
 V of V
 : A secondary dominant: its 3rd, F♯, is a leading tone to G, so for a moment G is treated as home (D → G, V/V → V).
 From C:
@@ -5266,6 +5273,7 @@ B
 Bright and stable: home in a major key, and its I, IV and V.
 Outside C major
 · III
+· dominant of Am
 V of vi
 : A secondary dominant: its 3rd, G♯, is a leading tone to A, so for a moment Am is treated as home (E → Am, V/vi → vi).
 Close by
@@ -5335,7 +5343,7 @@ E+
 B → B♯
 Line cliché
 One voice walks by half steps inside a held chord: 5 ♯5 6 ♭7 over major, 1 7 ♭7 6 over minor.
-keeps E–G♯ · B → B♯ (+1)
+keeps E–G♯ · B → B♯ (C) (+1)
 Rarely used
 ↑
 F°
@@ -5347,7 +5355,7 @@ Color shifts by one or no shared note: the sound of film scores.
 G♯
 Chromatic mediant (major 3rd up)
 Same quality, the root a 3rd away, one note kept: a bright, cinematic shift.
-keeps G♯ · E → D♯ (−1), B → B♯ (+1)
+keeps G♯ · E → D♯ (−1), B → B♯ (C) (+1)
 C
 I
 Chromatic mediant (major 3rd down)
@@ -5361,7 +5369,7 @@ keeps B · E → D (−2), G♯ → G (−1)
 C♯
 Chromatic mediant (minor 3rd down)
 Same quality, the root a 3rd away, one note kept: a bright, cinematic shift.
-keeps G♯ · E → E♯ (+1), B → C♯ (+2)
+keeps G♯ · E → E♯ (F) (+1), B → C♯ (+2)
 Fm
 iv
 Slide
@@ -5519,6 +5527,7 @@ E
 Bright and stable: home in a major key, and its I, IV and V.
 Outside C major
 · VI
+· dominant of Dm
 V of ii
 : A secondary dominant: its 3rd, C♯, is a leading tone to D, so for a moment Dm is treated as home (A → Dm, V/ii → ii).
 From C:
@@ -5586,7 +5595,7 @@ A+
 E → E♯
 Line cliché
 One voice walks by half steps inside a held chord: 5 ♯5 6 ♭7 over major, 1 7 ♭7 6 over minor.
-keeps A–C♯ · E → E♯ (+1)
+keeps A–C♯ · E → E♯ (F) (+1)
 Rarely used
 ↑
 A♯°
@@ -5598,7 +5607,7 @@ Color shifts by one or no shared note: the sound of film scores.
 C♯
 Chromatic mediant (major 3rd up)
 Same quality, the root a 3rd away, one note kept: a bright, cinematic shift.
-keeps C♯ · A → G♯ (−1), E → E♯ (+1)
+keeps C♯ · A → G♯ (−1), E → E♯ (F) (+1)
 F
 IV
 Chromatic mediant (major 3rd down)
@@ -5616,7 +5625,7 @@ keeps C♯ · A → A♯ (+1), E → F♯ (+2)
 A♯m
 Slide
 The 3rd is kept; root and 5th both slide up a half step, and major turns minor.
-keeps C♯ · A → A♯ (+1), E → E♯ (+1)
+keeps C♯ · A → A♯ (+1), E → E♯ (F) (+1)
 Fm
 iv
 Hexatonic pole
@@ -5763,6 +5772,7 @@ F♯
 5
 Bright and stable: home in a major key, and its I, IV and V.
 Outside C major
+· dominant of Em
 V of iii
 : A secondary dominant: its 3rd, D♯, is a leading tone to E, so for a moment Em is treated as home (B → Em, V/iii → iii).
 From C:
@@ -5825,7 +5835,7 @@ B+
 F♯ → F𝄪
 Line cliché
 One voice walks by half steps inside a held chord: 5 ♯5 6 ♭7 over major, 1 7 ♭7 6 over minor.
-keeps B–D♯ · F♯ → F𝄪 (+1)
+keeps B–D♯ · F♯ → F𝄪 (G) (+1)
 Rarely used
 ↑
 C°
@@ -5837,7 +5847,7 @@ Color shifts by one or no shared note: the sound of film scores.
 D♯
 Chromatic mediant (major 3rd up)
 Same quality, the root a 3rd away, one note kept: a bright, cinematic shift.
-keeps D♯ · B → A♯ (−1), F♯ → F𝄪 (+1)
+keeps D♯ · B → A♯ (−1), F♯ → F𝄪 (G) (+1)
 G
 V
 Chromatic mediant (major 3rd down)
@@ -5851,7 +5861,7 @@ keeps F♯ · B → A (−2), D♯ → D (−1)
 G♯
 Chromatic mediant (minor 3rd down)
 Same quality, the root a 3rd away, one note kept: a bright, cinematic shift.
-keeps D♯ · B → B♯ (+1), F♯ → G♯ (+2)
+keeps D♯ · B → B♯ (C) (+1), F♯ → G♯ (+2)
 Cm
 i
 Slide
@@ -6010,6 +6020,7 @@ D
 The darker twin: home in a minor key, and ii, iii, vi in a major one.
 Outside C major
 · v
+· borrowed
 Mixolydian v
 : The dominant without its leading tone, from the parallel minor or Mixolydian: a soft, modal pull home.
 From C:
@@ -6256,6 +6267,7 @@ C
 Its tritone (3 and ♭7) wants to resolve: it leads to the chord a fifth below. The blues’ I, IV and V.
 Outside C major
 · II7
+· dominant of G
 V of V
 : A secondary dominant: its 3rd, F♯, is a leading tone to G, so for a moment G is treated as home (D → G, V/V → V).
 Where it goes
@@ -6462,6 +6474,7 @@ D
 Its tritone (3 and ♭7) wants to resolve: it leads to the chord a fifth below. The blues’ I, IV and V.
 Outside C major
 · III7
+· dominant of Am
 V of vi
 : A secondary dominant: its 3rd, G♯, is a leading tone to A, so for a moment Am is treated as home (E → Am, V/vi → vi).
 Where it goes
@@ -6513,7 +6526,7 @@ E+7
 B → B♯
 Altered 5th
 The dominant’s 5th bends up or down a half step toward the next chord: jazz.
-keeps E–G♯–D · B → B♯ (+1)
+keeps E–G♯–D · B → B♯ (C) (+1)
 ↓
 E7♭5
 B → B♭
@@ -6658,6 +6671,7 @@ G
 Its tritone (3 and ♭7) wants to resolve: it leads to the chord a fifth below. The blues’ I, IV and V.
 Outside C major
 · VI7
+· dominant of Dm
 V of ii
 : A secondary dominant: its 3rd, C♯, is a leading tone to D, so for a moment Dm is treated as home (A → Dm, V/ii → ii).
 Where it goes
@@ -6709,7 +6723,7 @@ A+7
 E → E♯
 Altered 5th
 The dominant’s 5th bends up or down a half step toward the next chord: jazz.
-keeps A–C♯–G · E → E♯ (+1)
+keeps A–C♯–G · E → E♯ (F) (+1)
 ↓
 A7♭5
 E → E♭
@@ -6849,6 +6863,7 @@ B♭
 Its tritone (3 and ♭7) wants to resolve: it leads to the chord a fifth below. The blues’ I, IV and V.
 Outside C major
 · I7
+· dominant of F
 V of IV
 : A secondary dominant: its 3rd, E, is a leading tone to F, so for a moment F is treated as home (C → F, V/IV → IV).
 Where it goes
@@ -6909,7 +6924,7 @@ D♭7
 ♭II7 → I7
 Tritone substitute
 The dominant’s tritone over a bass a half step above the tonic: the jazz alternative to V7.
-D♭ → C (−1), F → E (−1), A♭ → G (−1), C♭ → B♭ (−1)
+D♭ → C (−1), F → E (−1), A♭ → G (−1), C♭ (B) → B♭ (−1)
 Smoothest moves
 Voice leading: one note moves, the rest stay, whatever the key.
 ↑
@@ -7082,11 +7097,12 @@ F
 A♭
 5
 ·
-C♭
+C♭ (B)
 ♭7
 Its tritone (3 and ♭7) wants to resolve: it leads to the chord a fifth below. The blues’ I, IV and V.
 Outside C major
 · ♭II7
+· tritone substitute
 Where it goes
 Where it can go next, the strongest first.
 C
@@ -7094,23 +7110,23 @@ C
 Tritone substitute
 home
 The dominant’s tritone over a bass a half step above the tonic: the jazz alternative to V7.
-D♭ → C (−1), F → E (−1), A♭ → G (−1), C♭ → C (+1)
+D♭ → C (−1), F → E (−1), A♭ → G (−1), C♭ (B) → C (+1)
 G♭
 Dominant 7th
 Its 3rd rises a half step to G♭, its 7th falls to G♭’s 3rd: for a moment G♭ is treated as home.
-keeps D♭ · F → G♭ (+1), A♭ → G♭ (−2), C♭ → B♭ (−1)
+keeps D♭ · F → G♭ (+1), A♭ → G♭ (−2), C♭ (B) → B♭ (−1)
 What leads here
 Chords common before it in C major.
 A♭7
 V7/♭II → ♭II7
 Secondary dominant
 Its 3rd, C, falls a half step to the new 7th, C♭: the guide-tone line of jazz.
-keeps A♭ · C → C♭ (−1), E♭ → D♭ (−2), G♭ → F (−1)
+keeps A♭ · C → C♭ (B) (−1), E♭ → D♭ (−2), G♭ → F (−1)
 D7
 subV7/♭II → ♭II7
 Tritone substitute
 The same tritone as the dominant 7th, with the bass a half step above the target.
-D → D♭ (−1), F♯ → F (−1), A → A♭ (−1), C → C♭ (−1)
+D → D♭ (−1), F♯ → F (−1), A → A♭ (−1), C → C♭ (B) (−1)
 Smoothest moves
 Voice leading: one note moves, the rest stay, whatever the key.
 ↑
@@ -7118,43 +7134,43 @@ D°7
 D♭ → D
 Diminished 7th ↔ dominant 7th
 A °7 is a 7♭9 without its root: one note of it moves, and a dominant 7th stands in its place.
-keeps F–A♭–C♭ · D♭ → D (+1)
+keeps F–A♭–C♭ (B) · D♭ → D (+1)
 ↑
 D♭7sus4
 F → G♭
 Suspension
 A suspended note settles onto the 3rd, or the 3rd moves off to a suspension (up to the 4th, down to the 2nd).
-keeps D♭–A♭–C♭ · F → G♭ (+1)
+keeps D♭–A♭–C♭ (B) · F → G♭ (+1)
 ↓
 D♭m7
 F → F♭
 Major ↔ minor
 The 3rd moves a half step: the parallel major or minor (P on the map).
-keeps D♭–A♭–C♭ · F → F♭ (−1)
+keeps D♭–A♭–C♭ (B) · F → F♭ (E) (−1)
 ↑
 D♭+7
 A♭ → A
 Altered 5th
 The dominant’s 5th bends up or down a half step toward the next chord: jazz.
-keeps D♭–F–C♭ · A♭ → A (+1)
+keeps D♭–F–C♭ (B) · A♭ → A (+1)
 ↓
 D♭7♭5
 A♭ → A𝄫
 Altered 5th
 The dominant’s 5th bends up or down a half step toward the next chord: jazz.
-keeps D♭–F–C♭ · A♭ → A𝄫 (−1)
+keeps D♭–F–C♭ (B) · A♭ → A𝄫 (G) (−1)
 ↑
 D♭maj7
 C♭ → C
 Major 7th ↔ dominant
 The ♭7 rises a half step to the major 7th: the dominant loses its pull and comes to rest.
-keeps D♭–F–A♭ · C♭ → C (+1)
+keeps D♭–F–A♭ · C♭ (B) → C (+1)
 ↓
 D♭6
 C♭ → B♭
 Line cliché
 One voice walks by half steps inside a held chord: 5 ♯5 6 ♭7 over major, 1 7 ♭7 6 over minor.
-keeps D♭–F–A♭ · C♭ → B♭ (−1)
+keeps D♭–F–A♭ · C♭ (B) → B♭ (−1)
 Color it
 The same root, other colors: add a 6th, a 7th, a 9th, or suspend the 3rd.
 D♭9
@@ -7287,6 +7303,7 @@ G♭
 Its tritone (3 and ♭7) wants to resolve: it leads to the chord a fifth below. The blues’ I, IV and V.
 Outside C major
 · ♭VI7
+· tritone substitute
 Where it goes
 Where it can go next, the strongest first.
 G
@@ -7330,7 +7347,7 @@ A♭m7
 C → C♭
 Major ↔ minor
 The 3rd moves a half step: the parallel major or minor (P on the map).
-keeps A♭–E♭–G♭ · C → C♭ (−1)
+keeps A♭–E♭–G♭ · C → C♭ (B) (−1)
 ↑
 A♭+7
 E♭ → E
@@ -7342,7 +7359,7 @@ A♭7♭5
 E♭ → E𝄫
 Altered 5th
 The dominant’s 5th bends up or down a half step toward the next chord: jazz.
-keeps A♭–C–G♭ · E♭ → E𝄫 (−1)
+keeps A♭–C–G♭ · E♭ → E𝄫 (D) (−1)
 ↑
 A♭maj7
 G♭ → G
@@ -7734,7 +7751,7 @@ D♭7
 ♭II7 → I6
 Tritone substitute
 The dominant’s tritone over a bass a half step above the tonic: the jazz alternative to V7.
-D♭ → C (−1), F → E (−1), A♭ → G (−1), C♭ → A (−2)
+D♭ → C (−1), F → E (−1), A♭ → G (−1), C♭ (B) → A (−2)
 Smoothest moves
 Voice leading: one note moves, the rest stay, whatever the key.
 ↑
@@ -7972,7 +7989,7 @@ subV7/IV → IV6
 Tritone substitute
 The same tritone as the dominant 7th, with the bass a half step above the target.
 the tritone substitute: its root slides down a half step to 4
-G♭ → F (−1), B♭ → A (−1), D♭ → C (−1), F♭ → D (−2)
+G♭ → F (−1), B♭ → A (−1), D♭ → C (−1), F♭ (E) → D (−2)
 Smoothest moves
 Voice leading: one note moves, the rest stay, whatever the key.
 ↑
@@ -8217,7 +8234,7 @@ D♭7
 ♭II7 → Iadd9
 Tritone substitute
 The dominant’s tritone over a bass a half step above the tonic: the jazz alternative to V7.
-D♭ → D (+1), F → E (−1), A♭ → G (−1), C♭ → C (+1)
+D♭ → D (+1), F → E (−1), A♭ → G (−1), C♭ (B) → C (+1)
 Stands in for
 Chords that can do the same job: swap one in for variety.
 Em
@@ -8736,7 +8753,7 @@ A♭m
 I → iv
 Down a 5th
 The root falls a 5th (up a 4th): the strongest root motion, one step around the circle of 5ths.
-keeps E♭ · G → A♭ (+1), B♭ → C♭ (+1)
+keeps E♭ · G → A♭ (+1), B♭ → C♭ (B) (+1)
 What leads here
 Its own dominant 7th first, then other chords common before it in E♭ major.
 B♭7
@@ -8770,7 +8787,7 @@ A♭m
 iv → I
 Minor plagal cadence
 The iv borrowed from the parallel minor: its ♭6 sinks a half step to the 5th.
-keeps E♭ · A♭ → G (−1), C♭ → B♭ (−1)
+keeps E♭ · A♭ → G (−1), C♭ (B) → B♭ (−1)
 D♭
 ♭VII → I
 Mixolydian cadence
@@ -8836,7 +8853,7 @@ C♭
 ♭VI
 Chromatic mediant (major 3rd down)
 Same quality, the root a 3rd away, one note kept: a bright, cinematic shift. It leaves the key behind.
-keeps E♭ · G → G♭ (−1), B♭ → C♭ (+1)
+keeps E♭ · G → G♭ (−1), B♭ → C♭ (B) (+1)
 G♭
 ♭III
 Chromatic mediant (minor 3rd up)
@@ -9085,7 +9102,7 @@ subV7/ii → ii
 Tritone substitute
 The same tritone as the dominant 7th, with the bass a half step above the target.
 the tritone substitute: its root slides down a half step to 2
-G♭ → F (−1), B♭ → A♭ (−2), D♭ → C (−1), F♭ → F (+1)
+G♭ → F (−1), B♭ → A♭ (−2), D♭ → C (−1), F♭ (E) → F (+1)
 Smoothest moves
 Voice leading: one note moves, the rest stay, whatever the key.
 P
@@ -9119,7 +9136,7 @@ F°
 C → C♭
 Diminished ↔ minor
 The 5th falls a half step: the minor chord darkens to diminished, and wants to move on.
-keeps F–A♭ · C → C♭ (−1)
+keeps F–A♭ · C → C♭ (B) (−1)
 Rarely used
 ↓
 A♭+
@@ -9135,12 +9152,12 @@ keeps C · F → E (−1), A♭ → A (+1)
 D♭m
 Chromatic mediant (major 3rd down)
 Same quality, the root a 3rd away, one note kept: a dark, shadowy shift. It leaves the key behind.
-keeps A♭ · F → F♭ (−1), C → D♭ (+1)
+keeps A♭ · F → F♭ (E) (−1), C → D♭ (+1)
 A♭m
 iv
 Chromatic mediant (minor 3rd up)
 Same quality, the root a 3rd away, one note kept: a dark, shadowy shift. It leaves the key behind.
-keeps A♭ · F → E♭ (−2), C → C♭ (−1)
+keeps A♭ · F → E♭ (−2), C → C♭ (B) (−1)
 Dm
 Chromatic mediant (minor 3rd down)
 Same quality, the root a 3rd away, one note kept: a dark, shadowy shift. It leaves the key behind.
@@ -9149,7 +9166,7 @@ F♭
 ♭II
 Slide
 The 3rd is kept; root and 5th both slide down a half step, and minor turns major. It leaves the key behind.
-keeps A♭ · F → F♭ (−1), C → C♭ (−1)
+keeps A♭ · F → F♭ (E) (−1), C → C♭ (B) (−1)
 A
 Hexatonic pole
 No note kept, yet every voice moves only a half step: the most distant triad a smooth move reaches. It leaves the key behind.
@@ -9650,7 +9667,7 @@ A♭m
 IV → iv
 Parallel minor
 Same root, the 3rd drops a half step: major turns minor. Taking a chord from the parallel key like this is modal mixture.
-keeps A♭–E♭ · C → C♭ (−1)
+keeps A♭–E♭ · C → C♭ (B) (−1)
 R
 Fm
 IV → ii
@@ -9692,12 +9709,12 @@ F♭
 ♭II
 Chromatic mediant (major 3rd down)
 Same quality, the root a 3rd away, one note kept: a bright, cinematic shift. It leaves the key behind.
-keeps A♭ · C → C♭ (−1), E♭ → F♭ (+1)
+keeps A♭ · C → C♭ (B) (−1), E♭ → F♭ (E) (+1)
 C♭
 ♭VI
 Chromatic mediant (minor 3rd up)
 Same quality, the root a 3rd away, one note kept: a bright, cinematic shift. It leaves the key behind.
-keeps E♭ · A♭ → G♭ (−2), C → C♭ (−1)
+keeps E♭ · A♭ → G♭ (−2), C → C♭ (B) (−1)
 F
 II
 Chromatic mediant (minor 3rd down)
@@ -9903,7 +9920,7 @@ C♭
 V → ♭VI
 Deceptive cadence to ♭VI
 Instead of falling home, the bass steps up a half step to ♭VI: a minor key’s deceptive cadence (V → ♭VI).
-B♭ → C♭ (+1), D → E♭ (+1), F → G♭ (+1)
+B♭ → C♭ (B) (+1), D → E♭ (+1), F → G♭ (+1)
 What leads here
 Its own dominant 7th first, then other chords common before it in E♭ major.
 F7
@@ -10006,7 +10023,7 @@ G♭m
 ♭iii
 Hexatonic pole
 No note kept, yet every voice moves only a half step: the most distant triad a smooth move reaches. An eerie, uncanny sound in film scores. It leaves the key behind.
-B♭ → B𝄫 (−1), D → D♭ (−1), F → G♭ (+1)
+B♭ → B𝄫 (A) (−1), D → D♭ (−1), F → G♭ (+1)
 Stands in for
 Chords that can do the same job: swap one in for variety.
 D°
@@ -10226,7 +10243,7 @@ subV7/vi → vi
 Tritone substitute
 The same tritone as the dominant 7th, with the bass a half step above the target.
 the tritone substitute: its root slides down a half step to 6
-D♭ → C (−1), F → E♭ (−2), A♭ → G (−1), C♭ → C (+1)
+D♭ → C (−1), F → E♭ (−2), A♭ → G (−1), C♭ (B) → C (+1)
 Smoothest moves
 Voice leading: one note moves, the rest stay, whatever the key.
 P
@@ -10277,7 +10294,7 @@ A♭m
 iv
 Chromatic mediant (major 3rd down)
 Same quality, the root a 3rd away, one note kept: a dark, shadowy shift. It leaves the key behind.
-keeps E♭ · C → C♭ (−1), G → A♭ (+1)
+keeps E♭ · C → C♭ (B) (−1), G → A♭ (+1)
 E♭m
 i
 Chromatic mediant (minor 3rd up)
@@ -10291,7 +10308,7 @@ C♭
 ♭VI
 Slide
 The 3rd is kept; root and 5th both slide down a half step, and minor turns major. It leaves the key behind.
-keeps E♭ · C → C♭ (−1), G → G♭ (−1)
+keeps E♭ · C → C♭ (B) (−1), G → G♭ (−1)
 E
 Hexatonic pole
 No note kept, yet every voice moves only a half step: the most distant triad a smooth move reaches. It leaves the key behind.
@@ -10684,7 +10701,7 @@ A♭m
 iv → Imaj7
 Minor plagal cadence
 The iv borrowed from the parallel minor: its ♭6 sinks a half step to the 5th.
-keeps E♭ · A♭ → G (−1), C♭ → B♭ (−1)
+keeps E♭ · A♭ → G (−1), C♭ (B) → B♭ (−1)
 D♭
 ♭VII → Imaj7
 Mixolydian cadence
@@ -10908,7 +10925,7 @@ subV7/ii → ii7
 Tritone substitute
 The same tritone as the dominant 7th, with the bass a half step above the target.
 the tritone substitute: its root slides down a half step to 2
-G♭ → F (−1), B♭ → A♭ (−2), D♭ → C (−1), F♭ → E♭ (−1)
+G♭ → F (−1), B♭ → A♭ (−2), D♭ → C (−1), F♭ (E) → E♭ (−1)
 Smoothest moves
 Voice leading: one note moves, the rest stay, whatever the key.
 ↑
@@ -10928,7 +10945,7 @@ Fø7
 C → C♭
 Half-diminished ↔ minor 7th
 The 5th moves: ii of a minor key and ii of a major key.
-keeps F–A♭–E♭ · C → C♭ (−1)
+keeps F–A♭–E♭ · C → C♭ (B) (−1)
 ↑
 FmMaj7
 E♭ → E
@@ -11362,7 +11379,7 @@ A♭mMaj7
 C → C♭
 Major ↔ minor
 The 3rd moves a half step: the parallel major or minor (P on the map).
-keeps A♭–E♭–G · C → C♭ (−1)
+keeps A♭–E♭–G · C → C♭ (B) (−1)
 ↓
 A♭7
 G → G♭
@@ -11549,7 +11566,7 @@ C♭
 V7 → ♭VI
 Deceptive cadence to ♭VI
 The leading tone rises as in V7 → I, but the bass steps up a half step to ♭VI: the deceptive cadence of a minor key (V7 → ♭VI), and in a major key a turn to the ♭VI borrowed from its parallel minor.
-B♭ → C♭ (+1), D → E♭ (+1), F → G♭ (+1), A♭ → G♭ (−2)
+B♭ → C♭ (B) (+1), D → E♭ (+1), F → G♭ (+1), A♭ → G♭ (−2)
 What leads here
 Chords common before it in E♭ major.
 F7
@@ -11614,7 +11631,7 @@ B♭7♭5
 F → F♭
 Altered 5th
 The dominant’s 5th bends up or down a half step toward the next chord: jazz.
-keeps B♭–D–A♭ · F → F♭ (−1)
+keeps B♭–D–A♭ · F → F♭ (E) (−1)
 ↑
 B♭maj7
 A♭ → A
@@ -11812,7 +11829,7 @@ subV7/vi → vi7
 Tritone substitute
 The same tritone as the dominant 7th, with the bass a half step above the target.
 the tritone substitute: its root slides down a half step to 6
-D♭ → C (−1), F → E♭ (−2), A♭ → G (−1), C♭ → B♭ (−1)
+D♭ → C (−1), F → E♭ (−2), A♭ → G (−1), C♭ (B) → B♭ (−1)
 Smoothest moves
 Voice leading: one note moves, the rest stay, whatever the key.
 ↑
@@ -12041,7 +12058,7 @@ D°7
 C → C♭
 Half- ↔ fully diminished
 The 7th moves: the half-diminished 7th is vii in a major key (ii in a minor one), the fully diminished 7th vii in harmonic minor.
-keeps D–F–A♭ · C → C♭ (−1)
+keeps D–F–A♭ · C → C♭ (B) (−1)
 Rarely used
 ↓
 D♭maj7
@@ -12185,6 +12202,7 @@ B♭
 The darker twin: home in a minor key, and ii, iii, vi in a major one.
 Outside E♭ major
 · i
+· borrowed
 Parallel minor
 : i, borrowed from the parallel minor: home turns dark without the root moving.
 Close by
@@ -12214,7 +12232,7 @@ A♭m
 i → iv
 Down a 5th
 The root falls a 5th (up a 4th): the strongest root motion, one step around the circle of 5ths.
-keeps E♭ · G♭ → A♭ (+2), B♭ → C♭ (+1)
+keeps E♭ · G♭ → A♭ (+2), B♭ → C♭ (B) (+1)
 What leads here
 Its own dominant 7th first, then other chords common before it in E♭ major.
 B♭7
@@ -12259,7 +12277,7 @@ C♭
 i → ♭VI
 Leading-tone exchange
 Two notes shared: the 5th rises a half step to become the root of a major chord a major 3rd down.
-keeps E♭–G♭ · B♭ → C♭ (+1)
+keeps E♭–G♭ · B♭ → C♭ (B) (+1)
 ↓
 E♭sus2
 G♭ → F
@@ -12271,7 +12289,7 @@ E♭°
 B♭ → B𝄫
 Diminished ↔ minor
 The 5th falls a half step: the minor chord darkens to diminished, and wants to move on.
-keeps E♭–G♭ · B♭ → B𝄫 (−1)
+keeps E♭–G♭ · B♭ → B𝄫 (A) (−1)
 Rarely used
 ↓
 G♭+
@@ -12294,7 +12312,7 @@ G♭m
 ♭iii
 Chromatic mediant (minor 3rd up)
 Same quality, the root a 3rd away, one note kept: a dark, shadowy shift.
-keeps G♭ · E♭ → D♭ (−2), B♭ → B𝄫 (−1)
+keeps G♭ · E♭ → D♭ (−2), B♭ → B𝄫 (A) (−1)
 Cm
 vi
 Chromatic mediant (minor 3rd down)
@@ -12446,7 +12464,7 @@ minor
 A♭
 1
 ·
-C♭
+C♭ (B)
 ♭3
 ·
 E♭
@@ -12454,6 +12472,7 @@ E♭
 The darker twin: home in a minor key, and ii, iii, vi in a major one.
 Outside E♭ major
 · iv
+· borrowed
 Minor iv
 : From the parallel minor (modal mixture): iv → I is the minor plagal cadence, its ♭6 sinking to 5.
 From E♭:
@@ -12467,24 +12486,24 @@ iv → I
 Minor plagal cadence
 home
 The iv borrowed from the parallel minor: its ♭6 sinks a half step to the 5th.
-keeps E♭ · A♭ → G (−1), C♭ → B♭ (−1)
+keeps E♭ · A♭ → G (−1), C♭ (B) → B♭ (−1)
 E♭m
 iv → i
 Plagal cadence, minor
 In a minor key, iv falls back to i: the minor “Amen”.
-keeps E♭ · A♭ → G♭ (−2), C♭ → B♭ (−1)
+keeps E♭ · A♭ → G♭ (−2), C♭ (B) → B♭ (−1)
 D♭
 iv → ♭VII
 Down a 5th
 The root falls a 5th (up a 4th): the strongest root motion, one step around the circle of 5ths.
-keeps A♭ · C♭ → D♭ (+2), E♭ → F (+2)
+keeps A♭ · C♭ (B) → D♭ (+2), E♭ → F (+2)
 What leads here
 Its own dominant 7th first, then other chords common before it in E♭ major.
 E♭7
 V7/iv → iv
 Secondary dominant
 Its 3rd rises a half step to A♭: for a moment A♭m is treated as home.
-keeps E♭ · G → A♭ (+1), B♭ → C♭ (+1), D♭ → C♭ (−2)
+keeps E♭ · G → A♭ (+1), B♭ → C♭ (B) (+1), D♭ → C♭ (B) (−2)
 tritone: 6 half steps
 +1
 −2
@@ -12496,17 +12515,17 @@ A♭
 IV → iv
 Modal mixture
 IV–iv: the 3rd falls a half step (the key’s 6 to ♭6): the subdominant darkens on its way home.
-keeps A♭–E♭ · C → C♭ (−1)
+keeps A♭–E♭ · C → C♭ (B) (−1)
 E♭
 I → iv
 Borrowed subdominant
 Home to the minor iv of the parallel key.
-keeps E♭ · G → A♭ (+1), B♭ → C♭ (+1)
+keeps E♭ · G → A♭ (+1), B♭ → C♭ (B) (+1)
 A7
 subV7/iv → iv
 Tritone substitute
 The same tritone as the dominant 7th, with the bass a half step above the target.
-A → A♭ (−1), C♯ → C♭ (−2), E → E♭ (−1), G → A♭ (+1)
+A → A♭ (−1), C♯ → C♭ (B) (−2), E → E♭ (−1), G → A♭ (+1)
 Smoothest moves
 Voice leading: one note moves, the rest stay, whatever the key.
 P
@@ -12514,31 +12533,31 @@ A♭
 iv → IV
 Parallel major
 Same root, the 3rd rises a half step: minor turns major. Here it lands back in the key.
-keeps A♭–E♭ · C♭ → C (+1)
+keeps A♭–E♭ · C♭ (B) → C (+1)
 R
 C♭
 iv → ♭VI
 Relative major
 Two notes shared, same key signature: the root falls a whole step. The usual way to turn to the brighter side of the same key.
-keeps C♭–E♭ · A♭ → G♭ (−2)
+keeps C♭ (B)–E♭ · A♭ → G♭ (−2)
 L
 F♭
 iv → ♭II
 Leading-tone exchange
 Two notes shared: the 5th rises a half step to become the root of a major chord a major 3rd down.
-keeps A♭–C♭ · E♭ → F♭ (+1)
+keeps A♭–C♭ (B) · E♭ → F♭ (E) (+1)
 ↓
 A♭sus2
 C♭ → B♭
 Suspension
 A suspended note settles onto the 3rd, or the 3rd moves off to a suspension (up to the 4th, down to the 2nd).
-keeps A♭–E♭ · C♭ → B♭ (−1)
+keeps A♭–E♭ · C♭ (B) → B♭ (−1)
 ↓
 A♭°
 E♭ → E𝄫
 Diminished ↔ minor
 The 5th falls a half step: the minor chord darkens to diminished, and wants to move on.
-keeps A♭–C♭ · E♭ → E𝄫 (−1)
+keeps A♭–C♭ (B) · E♭ → E𝄫 (D) (−1)
 Rarely used
 ↓
 G+
@@ -12551,7 +12570,7 @@ Cm
 vi
 Chromatic mediant (major 3rd up)
 Same quality, the root a 3rd away, one note kept: a dark, shadowy shift. Here it lands back in the key.
-keeps E♭ · A♭ → G (−1), C♭ → C (+1)
+keeps E♭ · A♭ → G (−1), C♭ (B) → C (+1)
 Em
 Chromatic mediant (major 3rd down)
 Same quality, the root a 3rd away, one note kept: a dark, shadowy shift.
@@ -12565,7 +12584,7 @@ Fm
 ii
 Chromatic mediant (minor 3rd down)
 Same quality, the root a 3rd away, one note kept: a dark, shadowy shift. Here it lands back in the key.
-keeps A♭ · C♭ → C (+1), E♭ → F (+2)
+keeps A♭ · C♭ (B) → C (+1), E♭ → F (+2)
 G
 III
 Slide
@@ -12575,7 +12594,7 @@ C
 VI
 Hexatonic pole
 No note kept, yet every voice moves only a half step: the most distant triad a smooth move reaches.
-A♭ → G (−1), C♭ → C (+1), E♭ → E (+1)
+A♭ → G (−1), C♭ (B) → C (+1), E♭ → E (+1)
 Color it
 The same root, other colors: add a 6th, a 7th, a 9th, or suspend the 3rd.
 A♭m6
@@ -12717,6 +12736,7 @@ Bright and stable: home in a major key, and its I, IV and V.
 In E♭ major it is written C♭ (C♭ E♭ G♭).
 Outside E♭ major
 · ♭VI
+· borrowed
 Borrowed ♭VI
 : From the parallel minor: ♭VI–♭VII–I is the Aeolian cadence of film and rock.
 Where it goes
@@ -12725,30 +12745,30 @@ B♭
 ♭VI → V
 Borrowed ♭VI to the dominant
 Every voice falls a half step: C♭ to B♭, E♭ to D (the leading tone), G♭ to F. A predominant borrowed from the parallel minor.
-C♭ → B♭ (−1), E♭ → D (−1), G♭ → F (−1)
+C♭ (B) → B♭ (−1), E♭ → D (−1), G♭ → F (−1)
 D♭
 ♭VI → ♭VII
 Aeolian cadence (♭VI–♭VII–I)
 Both chords are borrowed from the parallel minor; ♭VII then steps up to I. The cadence of rock and film scores.
-C♭ → D♭ (+2), E♭ → F (+2), G♭ → A♭ (+2)
+C♭ (B) → D♭ (+2), E♭ → F (+2), G♭ → A♭ (+2)
 E♭
 ♭VI → I
 Borrowed ♭VI home (chromatic mediant)
 home
 Two major chords a major 3rd apart share one note, E♭, the tonic. C♭ falls to B♭ and G♭ rises to G: the minor key’s colors turn back into the major’s.
-keeps E♭ · C♭ → B♭ (−1), G♭ → G (+1)
+keeps E♭ · C♭ (B) → B♭ (−1), G♭ → G (+1)
 G♭
 ♭VI → ♭III
 Up a 5th
 The root rises a 5th: the circle of 5ths run backward, a softer, lighter move.
-keeps G♭ · C♭ → B♭ (−1), E♭ → D♭ (−2)
+keeps G♭ · C♭ (B) → B♭ (−1), E♭ → D♭ (−2)
 What leads here
 Its own dominant 7th first, then other chords common before it in E♭ major.
 G♭7
 V7/♭VI → ♭VI
 Secondary dominant
 Its 3rd rises a half step to C♭: for a moment C♭ is treated as home.
-keeps G♭ · B♭ → C♭ (+1), D♭ → C♭ (−2), F♭ → E♭ (−1)
+keeps G♭ · B♭ → C♭ (B) (+1), D♭ → C♭ (B) (−2), F♭ (E) → E♭ (−1)
 tritone: 6 half steps
 +1
 −1
@@ -12760,22 +12780,22 @@ E♭
 I → ♭VI
 Borrowed ♭VI
 Home to the parallel minor’s ♭VI: the bass falls a major 3rd, one note stays (the tonic).
-keeps E♭ · G → G♭ (−1), B♭ → C♭ (+1)
+keeps E♭ · G → G♭ (−1), B♭ → C♭ (B) (+1)
 B♭7
 V7 → ♭VI
 Deceptive cadence to ♭VI
 The leading tone rises as in V7 → I, but the bass steps up a half step to ♭VI.
-B♭ → C♭ (+1), D → E♭ (+1), F → G♭ (+1), A♭ → G♭ (−2)
+B♭ → C♭ (B) (+1), D → E♭ (+1), F → G♭ (+1), A♭ → G♭ (−2)
 A♭m
 iv → ♭VI
 relative step
 iv and ♭VI share two notes, both from the parallel minor.
-keeps C♭–E♭ · A♭ → G♭ (−2)
+keeps C♭ (B)–E♭ · A♭ → G♭ (−2)
 C7
 subV7/♭VI → ♭VI
 Tritone substitute
 The same tritone as the dominant 7th, with the bass a half step above the target.
-C → C♭ (−1), E → E♭ (−1), G → G♭ (−1), B♭ → C♭ (+1)
+C → C♭ (B) (−1), E → E♭ (−1), G → G♭ (−1), B♭ → C♭ (B) (+1)
 Smoothest moves
 Voice leading: one note moves, the rest stay, whatever the key.
 ↓
@@ -12783,13 +12803,13 @@ E♭m
 C♭ → B♭
 L (leading-tone exchange)
 The root of a major chord falls a half step: the minor chord a 3rd above (C → Em).
-keeps E♭–G♭ · C♭ → B♭ (−1)
+keeps E♭–G♭ · C♭ (B) → B♭ (−1)
 ↑
 C♭sus4
 E♭ → F♭
 Suspension
 A suspended note settles onto the 3rd, or the 3rd moves off to a suspension (up to the 4th, down to the 2nd).
-keeps C♭–G♭ · E♭ → F♭ (+1)
+keeps C♭ (B)–G♭ · E♭ → F♭ (E) (+1)
 ↓
 Bm
 E♭ → D
@@ -12801,20 +12821,20 @@ C♭+
 G♭ → G
 Line cliché
 One voice walks by half steps inside a held chord: 5 ♯5 6 ♭7 over major, 1 7 ♭7 6 over minor.
-keeps C♭–E♭ · G♭ → G (+1)
+keeps C♭ (B)–E♭ · G♭ → G (+1)
 Rarely used
 ↑
 C°
 C♭ → C
 diminished
-keeps E♭–G♭ · C♭ → C (+1)
+keeps E♭–G♭ · C♭ (B) → C (+1)
 Chromatic moves
 Color shifts by one or no shared note: the sound of film scores.
 E♭
 I
 Chromatic mediant (major 3rd up)
 Same quality, the root a 3rd away, one note kept: a bright, cinematic shift. Here it lands back in the key.
-keeps E♭ · C♭ → B♭ (−1), G♭ → G (+1)
+keeps E♭ · C♭ (B) → B♭ (−1), G♭ → G (+1)
 G
 III
 Chromatic mediant (major 3rd down)
@@ -12823,22 +12843,22 @@ E♭ → D (−1), G♭ → G (+1)
 D
 Chromatic mediant (minor 3rd up)
 Same quality, the root a 3rd away, one note kept: a bright, cinematic shift.
-C♭ → A (−2), E♭ → D (−1)
+C♭ (B) → A (−2), E♭ → D (−1)
 A♭
 IV
 Chromatic mediant (minor 3rd down)
 Same quality, the root a 3rd away, one note kept: a bright, cinematic shift. Here it lands back in the key.
-keeps E♭ · C♭ → C (+1), G♭ → A♭ (+2)
+keeps E♭ · C♭ (B) → C (+1), G♭ → A♭ (+2)
 Cm
 vi
 Slide
 The 3rd is kept; root and 5th both slide up a half step, and major turns minor. Here it lands back in the key.
-keeps E♭ · C♭ → C (+1), G♭ → G (+1)
+keeps E♭ · C♭ (B) → C (+1), G♭ → G (+1)
 Gm
 iii
 Hexatonic pole
 No note kept, yet every voice moves only a half step: the most distant triad a smooth move reaches. An eerie, uncanny sound in film scores. Here it lands back in the key.
-C♭ → B♭ (−1), E♭ → D (−1), G♭ → G (+1)
+C♭ (B) → B♭ (−1), E♭ → D (−1), G♭ → G (+1)
 Color it
 The same root, other colors: add a 6th, a 7th, a 9th, or suspend the 3rd.
 C♭6
@@ -12969,6 +12989,7 @@ A♭
 Bright and stable: home in a major key, and its I, IV and V.
 Outside E♭ major
 · ♭VII
+· borrowed
 Borrowed ♭VII
 : From the parallel minor or Mixolydian: ♭VII → I is the Mixolydian cadence, ♭7 rising a whole step to 1 (with a 7th, ♭VII7 → I, jazz’s backdoor).
 From E♭:
@@ -13016,7 +13037,7 @@ C♭
 ♭VI → ♭VII
 Up a whole step to ♭VII
 ♭VI–♭VII, on the way home: the Aeolian cadence ♭VI–♭VII–I of rock and film.
-C♭ → D♭ (+2), E♭ → F (+2), G♭ → A♭ (+2)
+C♭ (B) → D♭ (+2), E♭ → F (+2), G♭ → A♭ (+2)
 A♭
 IV → ♭VII
 Descending fifth
@@ -13026,7 +13047,7 @@ A♭m
 iv → ♭VII
 Descending fifth
 iv–♭VII: the start of jazz’s backdoor progression iv–♭VII7–I.
-keeps A♭ · C♭ → D♭ (+2), E♭ → F (+2)
+keeps A♭ · C♭ (B) → D♭ (+2), E♭ → F (+2)
 D7
 subV7/♭VII → ♭VII
 Tritone substitute
@@ -13038,7 +13059,7 @@ P
 D♭m
 Parallel minor
 Same root, the 3rd drops a half step: major turns minor.
-keeps D♭–A♭ · F → F♭ (−1)
+keeps D♭–A♭ · F → F♭ (E) (−1)
 R
 B♭m
 ♭VII → v
@@ -13085,7 +13106,7 @@ F♭
 ♭II
 Chromatic mediant (minor 3rd up)
 Same quality, the root a 3rd away, one note kept: a bright, cinematic shift.
-keeps A♭ · D♭ → C♭ (−2), F → F♭ (−1)
+keeps A♭ · D♭ → C♭ (B) (−2), F → F♭ (E) (−1)
 B♭
 V
 Chromatic mediant (minor 3rd down)
@@ -13252,6 +13273,7 @@ D♭
 Bright and stable: home in a major key, and its I, IV and V.
 Outside E♭ major
 · ♭III
+· borrowed
 Borrowed ♭III
 : From the parallel minor (modal mixture); common in rock, as in I–♭III–IV.
 From E♭:
@@ -13274,14 +13296,14 @@ A♭m
 ♭III → iv
 Up a whole step
 The root rises a whole step: no note is shared, every voice moves.
-G♭ → A♭ (+2), B♭ → C♭ (+1), D♭ → E♭ (+2)
+G♭ → A♭ (+2), B♭ → C♭ (B) (+1), D♭ → E♭ (+2)
 What leads here
 Its own dominant 7th first, then other chords common before it in E♭ major.
 D♭7
 V7/♭III → ♭III
 Secondary dominant
 Its 3rd rises a half step to G♭: for a moment G♭ is treated as home.
-keeps D♭ · F → G♭ (+1), A♭ → G♭ (−2), C♭ → B♭ (−1)
+keeps D♭ · F → G♭ (+1), A♭ → G♭ (−2), C♭ (B) → B♭ (−1)
 tritone: 6 half steps
 +1
 −1
@@ -13311,7 +13333,7 @@ G♭m
 ♭III → ♭iii
 Parallel minor
 Same root, the 3rd drops a half step: major turns minor.
-keeps G♭–D♭ · B♭ → B𝄫 (−1)
+keeps G♭–D♭ · B♭ → B𝄫 (A) (−1)
 R
 E♭m
 ♭III → i
@@ -13329,7 +13351,7 @@ G♭sus4
 B♭ → C♭
 Suspension
 A suspended note settles onto the 3rd, or the 3rd moves off to a suspension (up to the 4th, down to the 2nd).
-keeps G♭–D♭ · B♭ → C♭ (+1)
+keeps G♭–D♭ · B♭ → C♭ (B) (+1)
 ↑
 G♭+
 D♭ → D
@@ -13525,6 +13547,7 @@ Bright and stable: home in a major key, and its I, IV and V.
 In E♭ major it is written F♭ (F♭ A♭ C♭).
 Outside E♭ major
 · ♭II
+· Neapolitan
 Neapolitan
 : ♭II: a predominant a half step above home, usually in first inversion, on its way to V.
 Where it goes
@@ -13533,12 +13556,12 @@ B♭
 ♭II → V
 Neapolitan to dominant
 A predominant a half step above home, usually in first inversion: its ♭2 (F♭) falls to the leading tone (D) and its ♭6 to 5 (B♭). Dark and dramatic, mostly in minor keys.
-F♭ → D (−2), A♭ → F (−3), C♭ → B♭ (−1)
+F♭ (E) → D (−2), A♭ → F (−3), C♭ (B) → B♭ (−1)
 G♭
 ♭II → ♭III
 Up a whole step
 The root rises a whole step: no note is shared, every voice moves.
-F♭ → G♭ (+2), A♭ → B♭ (+2), C♭ → D♭ (+2)
+F♭ (E) → G♭ (+2), A♭ → B♭ (+2), C♭ (B) → D♭ (+2)
 What leads here
 Its own dominant 7th first, then other chords common before it in E♭ major.
 B7
@@ -13556,7 +13579,7 @@ F7
 subV7/♭II → ♭II
 Tritone substitute
 The same tritone as the dominant 7th, with the bass a half step above the target.
-F → F♭ (−1), A → A♭ (−1), C → C♭ (−1), E♭ → F♭ (+1)
+F → F♭ (E) (−1), A → A♭ (−1), C → C♭ (B) (−1), E♭ → F♭ (E) (+1)
 Smoothest moves
 Voice leading: one note moves, the rest stay, whatever the key.
 ↓
@@ -13564,7 +13587,7 @@ A♭m
 F♭ → E♭
 L (leading-tone exchange)
 The root of a major chord falls a half step: the minor chord a 3rd above (C → Em).
-keeps A♭–C♭ · F♭ → E♭ (−1)
+keeps A♭–C♭ (B) · F♭ (E) → E♭ (−1)
 ↑
 Esus4
 A♭ → A
@@ -13582,45 +13605,45 @@ F♭+
 C♭ → C
 Line cliché
 One voice walks by half steps inside a held chord: 5 ♯5 6 ♭7 over major, 1 7 ♭7 6 over minor.
-keeps F♭–A♭ · C♭ → C (+1)
+keeps F♭ (E)–A♭ · C♭ (B) → C (+1)
 Rarely used
 ↑
 F°
 F♭ → F
 diminished
-keeps A♭–C♭ · F♭ → F (+1)
+keeps A♭–C♭ (B) · F♭ (E) → F (+1)
 Chromatic moves
 Color shifts by one or no shared note: the sound of film scores.
 A♭
 IV
 Chromatic mediant (major 3rd up)
 Same quality, the root a 3rd away, one note kept: a bright, cinematic shift. Here it lands back in the key.
-keeps A♭ · F♭ → E♭ (−1), C♭ → C (+1)
+keeps A♭ · F♭ (E) → E♭ (−1), C♭ (B) → C (+1)
 C
 VI
 Chromatic mediant (major 3rd down)
 Same quality, the root a 3rd away, one note kept: a bright, cinematic shift.
-A♭ → G (−1), C♭ → C (+1)
+A♭ → G (−1), C♭ (B) → C (+1)
 G
 III
 Chromatic mediant (minor 3rd up)
 Same quality, the root a 3rd away, one note kept: a bright, cinematic shift.
-F♭ → D (−2), A♭ → G (−1)
+F♭ (E) → D (−2), A♭ → G (−1)
 D♭
 ♭VII
 Chromatic mediant (minor 3rd down)
 Same quality, the root a 3rd away, one note kept: a bright, cinematic shift.
-keeps A♭ · F♭ → F (+1), C♭ → D♭ (+2)
+keeps A♭ · F♭ (E) → F (+1), C♭ (B) → D♭ (+2)
 Fm
 ii
 Slide
 The 3rd is kept; root and 5th both slide up a half step, and major turns minor. Here it lands back in the key.
-keeps A♭ · F♭ → F (+1), C♭ → C (+1)
+keeps A♭ · F♭ (E) → F (+1), C♭ (B) → C (+1)
 Cm
 vi
 Hexatonic pole
 No note kept, yet every voice moves only a half step: the most distant triad a smooth move reaches. An eerie, uncanny sound in film scores. Here it lands back in the key.
-F♭ → E♭ (−1), A♭ → G (−1), C♭ → C (+1)
+F♭ (E) → E♭ (−1), A♭ → G (−1), C♭ (B) → C (+1)
 Color it
 The same root, other colors: add a 6th, a 7th, a 9th, or suspend the 3rd.
 F♭6
@@ -13746,6 +13769,7 @@ C
 Bright and stable: home in a major key, and its I, IV and V.
 Outside E♭ major
 · II
+· dominant of B♭
 V of V
 : A secondary dominant: its 3rd, A, is a leading tone to B♭, so for a moment B♭ is treated as home (F → B♭, V/V → V).
 From E♭:
@@ -13792,7 +13816,7 @@ G♭7
 subV7/II → II
 Tritone substitute
 The same tritone as the dominant 7th, with the bass a half step above the target.
-G♭ → F (−1), B♭ → A (−1), D♭ → C (−1), F♭ → F (+1)
+G♭ → F (−1), B♭ → A (−1), D♭ → C (−1), F♭ (E) → F (+1)
 Smoothest moves
 Voice leading: one note moves, the rest stay, whatever the key.
 P
@@ -13858,7 +13882,7 @@ keeps A · F → F♯ (+1), C → C♯ (+1)
 D♭m
 Hexatonic pole
 No note kept, yet every voice moves only a half step: the most distant triad a smooth move reaches. An eerie, uncanny sound in film scores.
-F → F♭ (−1), A → A♭ (−1), C → D♭ (+1)
+F → F♭ (E) (−1), A → A♭ (−1), C → D♭ (+1)
 Color it
 The same root, other colors: add a 6th, a 7th, a 9th, or suspend the 3rd.
 F6
@@ -14011,6 +14035,7 @@ D
 Bright and stable: home in a major key, and its I, IV and V.
 Outside E♭ major
 · III
+· dominant of Cm
 V of vi
 : A secondary dominant: its 3rd, B, is a leading tone to C, so for a moment Cm is treated as home (G → Cm, V/vi → vi).
 Close by
@@ -14268,6 +14293,7 @@ G
 Bright and stable: home in a major key, and its I, IV and V.
 Outside E♭ major
 · VI
+· dominant of Fm
 V of ii
 : A secondary dominant: its 3rd, E, is a leading tone to F, so for a moment Fm is treated as home (C → Fm, V/ii → ii).
 From E♭:
@@ -14304,7 +14330,7 @@ D♭7
 subV7/VI → VI
 Tritone substitute
 The same tritone as the dominant 7th, with the bass a half step above the target.
-D♭ → C (−1), F → E (−1), A♭ → G (−1), C♭ → C (+1)
+D♭ → C (−1), F → E (−1), A♭ → G (−1), C♭ (B) → C (+1)
 Smoothest moves
 Voice leading: one note moves, the rest stay, whatever the key.
 P
@@ -14370,7 +14396,7 @@ A♭m
 iv
 Hexatonic pole
 No note kept, yet every voice moves only a half step: the most distant triad a smooth move reaches. An eerie, uncanny sound in film scores.
-C → C♭ (−1), E → E♭ (−1), G → A♭ (+1)
+C → C♭ (B) (−1), E → E♭ (−1), G → A♭ (+1)
 Color it
 The same root, other colors: add a 6th, a 7th, a 9th, or suspend the 3rd.
 C6
@@ -14524,6 +14550,7 @@ A
 5
 Bright and stable: home in a major key, and its I, IV and V.
 Outside E♭ major
+· dominant of Gm
 V of iii
 : A secondary dominant: its 3rd, F♯, is a leading tone to G, so for a moment Gm is treated as home (D → Gm, V/iii → iii).
 From E♭:
@@ -14778,6 +14805,7 @@ F
 The darker twin: home in a minor key, and ii, iii, vi in a major one.
 Outside E♭ major
 · v
+· borrowed
 Mixolydian v
 : The dominant without its leading tone, from the parallel minor or Mixolydian: a soft, modal pull home.
 From E♭:
@@ -14852,7 +14880,7 @@ B♭°
 F → F♭
 Diminished ↔ minor
 The 5th falls a half step: the minor chord darkens to diminished, and wants to move on.
-keeps B♭–D♭ · F → F♭ (−1)
+keeps B♭–D♭ · F → F♭ (E) (−1)
 Rarely used
 ↓
 D♭+
@@ -14869,11 +14897,11 @@ G♭m
 ♭iii
 Chromatic mediant (major 3rd down)
 Same quality, the root a 3rd away, one note kept: a dark, shadowy shift.
-keeps D♭ · B♭ → B𝄫 (−1), F → G♭ (+1)
+keeps D♭ · B♭ → B𝄫 (A) (−1), F → G♭ (+1)
 D♭m
 Chromatic mediant (minor 3rd up)
 Same quality, the root a 3rd away, one note kept: a dark, shadowy shift.
-keeps D♭ · B♭ → A♭ (−2), F → F♭ (−1)
+keeps D♭ · B♭ → A♭ (−2), F → F♭ (E) (−1)
 Gm
 iii
 Chromatic mediant (minor 3rd down)
@@ -15029,6 +15057,7 @@ E♭
 Its tritone (3 and ♭7) wants to resolve: it leads to the chord a fifth below. The blues’ I, IV and V.
 Outside E♭ major
 · II7
+· dominant of B♭
 V of V
 : A secondary dominant: its 3rd, A, is a leading tone to B♭, so for a moment B♭ is treated as home (F → B♭, V/V → V).
 Where it goes
@@ -15064,7 +15093,7 @@ G♭7
 subV7/II → II7
 Tritone substitute
 The same tritone as the dominant 7th, with the bass a half step above the target.
-G♭ → F (−1), B♭ → A (−1), D♭ → C (−1), F♭ → E♭ (−1)
+G♭ → F (−1), B♭ → A (−1), D♭ → C (−1), F♭ (E) → E♭ (−1)
 Smoothest moves
 Voice leading: one note moves, the rest stay, whatever the key.
 ↑
@@ -15096,7 +15125,7 @@ F7♭5
 C → C♭
 Altered 5th
 The dominant’s 5th bends up or down a half step toward the next chord: jazz.
-keeps F–A–E♭ · C → C♭ (−1)
+keeps F–A–E♭ · C → C♭ (B) (−1)
 ↑
 Fmaj7
 E♭ → E
@@ -15240,6 +15269,7 @@ F
 Its tritone (3 and ♭7) wants to resolve: it leads to the chord a fifth below. The blues’ I, IV and V.
 Outside E♭ major
 · III7
+· dominant of Cm
 V of vi
 : A secondary dominant: its 3rd, B, is a leading tone to C, so for a moment Cm is treated as home (G → Cm, V/vi → vi).
 Where it goes
@@ -15439,6 +15469,7 @@ B♭
 Its tritone (3 and ♭7) wants to resolve: it leads to the chord a fifth below. The blues’ I, IV and V.
 Outside E♭ major
 · VI7
+· dominant of Fm
 V of ii
 : A secondary dominant: its 3rd, E, is a leading tone to F, so for a moment Fm is treated as home (C → Fm, V/ii → ii).
 Where it goes
@@ -15464,7 +15495,7 @@ D♭7
 subV7/VI → VI7
 Tritone substitute
 The same tritone as the dominant 7th, with the bass a half step above the target.
-D♭ → C (−1), F → E (−1), A♭ → G (−1), C♭ → B♭ (−1)
+D♭ → C (−1), F → E (−1), A♭ → G (−1), C♭ (B) → B♭ (−1)
 Smoothest moves
 Voice leading: one note moves, the rest stay, whatever the key.
 ↑
@@ -15642,6 +15673,7 @@ D♭
 Its tritone (3 and ♭7) wants to resolve: it leads to the chord a fifth below. The blues’ I, IV and V.
 Outside E♭ major
 · I7
+· dominant of A♭
 V of IV
 : A secondary dominant: its 3rd, G, is a leading tone to A♭, so for a moment A♭ is treated as home (E♭ → A♭, V/IV → IV).
 Where it goes
@@ -15670,7 +15702,7 @@ A♭m
 I7 → iv
 Secondary dominant
 Its 3rd rises a half step to A♭, its 7th falls to A♭m’s 3rd: for a moment A♭m is treated as home.
-keeps E♭ · G → A♭ (+1), B♭ → C♭ (+1), D♭ → C♭ (−2)
+keeps E♭ · G → A♭ (+1), B♭ → C♭ (B) (+1), D♭ → C♭ (B) (−2)
 What leads here
 Chords common before it in E♭ major.
 A♭7
@@ -15734,7 +15766,7 @@ E♭7♭5
 B♭ → B𝄫
 Altered 5th
 The dominant’s 5th bends up or down a half step toward the next chord: jazz.
-keeps E♭–G–D♭ · B♭ → B𝄫 (−1)
+keeps E♭–G–D♭ · B♭ → B𝄫 (A) (−1)
 ↑
 E♭maj7
 D♭ → D
@@ -15884,6 +15916,7 @@ D
 Its tritone (3 and ♭7) wants to resolve: it leads to the chord a fifth below. The blues’ I, IV and V.
 Outside E♭ major
 · ♭II7
+· tritone substitute
 Where it goes
 Where it can go next, the strongest first.
 E♭
@@ -15933,7 +15966,7 @@ E+7
 B → B♯
 Altered 5th
 The dominant’s 5th bends up or down a half step toward the next chord: jazz.
-keeps E–G♯–D · B → B♯ (+1)
+keeps E–G♯–D · B → B♯ (C) (+1)
 ↓
 E7♭5
 B → B♭
@@ -16122,7 +16155,7 @@ B+7
 F♯ → F𝄪
 Altered 5th
 The dominant’s 5th bends up or down a half step toward the next chord: jazz.
-keeps B–D♯–A · F♯ → F𝄪 (+1)
+keeps B–D♯–A · F♯ → F𝄪 (G) (+1)
 ↓
 B7♭5
 F♯ → F
@@ -16510,7 +16543,7 @@ A♭m
 iv → I6
 Minor plagal cadence
 The iv borrowed from the parallel minor: its ♭6 sinks a half step to the 5th.
-keeps E♭ · A♭ → G (−1), C♭ → B♭ (−1)
+keeps E♭ · A♭ → G (−1), C♭ (B) → B♭ (−1)
 D♭
 ♭VII → I6
 Mixolydian cadence
@@ -16783,7 +16816,7 @@ A♭m6
 C → C♭
 Major ↔ minor
 The 3rd moves a half step: the parallel major or minor (P on the map).
-keeps A♭–E♭–F · C → C♭ (−1)
+keeps A♭–E♭–F · C → C♭ (B) (−1)
 ↑
 FmMaj7
 E♭ → E
@@ -17015,7 +17048,7 @@ A♭m
 iv → Iadd9
 Minor plagal cadence
 The iv borrowed from the parallel minor: its ♭6 sinks a half step to the 5th.
-keeps E♭ · A♭ → G (−1), C♭ → B♭ (−1)
+keeps E♭ · A♭ → G (−1), C♭ (B) → B♭ (−1)
 D♭
 ♭VII → Iadd9
 Mixolydian cadence
@@ -17692,7 +17725,7 @@ keeps A · F♯ → F (−1), C♯ → C (−1)
 A♯
 Hexatonic pole
 No note kept, yet every voice moves only a half step: the most distant triad a smooth move reaches. It leaves the key behind.
-F♯ → E♯ (−1), A → A♯ (+1), C♯ → C𝄪 (+1)
+F♯ → E♯ (−1), A → A♯ (+1), C♯ → C𝄪 (D) (+1)
 Stands in for
 Chords that can do the same job: swap one in for variety.
 A
@@ -18428,7 +18461,7 @@ keeps D · B → B♭ (−1), F♯ → F (−1)
 D♯
 Hexatonic pole
 No note kept, yet every voice moves only a half step: the most distant triad a smooth move reaches. It leaves the key behind.
-B → A♯ (−1), D → D♯ (+1), F♯ → F𝄪 (+1)
+B → A♯ (−1), D → D♯ (+1), F♯ → F𝄪 (G) (+1)
 Stands in for
 Chords that can do the same job: swap one in for variety.
 G♯°
@@ -18604,7 +18637,7 @@ G♯7
 V7/v → v
 Secondary dominant
 Its 3rd rises a half step to C♯: for a moment C♯m is treated as home.
-keeps G♯ · B♯ → C♯ (+1), D♯ → E (+1), F♯ → E (−2)
+keeps G♯ · B♯ (C) → C♯ (+1), D♯ → E (+1), F♯ → E (−2)
 tritone: 6 half steps
 +1
 −2
@@ -18672,7 +18705,7 @@ Color shifts by one or no shared note: the sound of film scores.
 E♯m
 Chromatic mediant (major 3rd up)
 Same quality, the root a 3rd away, one note kept: a dark, shadowy shift. It leaves the key behind.
-keeps G♯ · C♯ → B♯ (−1), E → E♯ (+1)
+keeps G♯ · C♯ → B♯ (C) (−1), E → E♯ (+1)
 Am
 Chromatic mediant (major 3rd down)
 Same quality, the root a 3rd away, one note kept: a dark, shadowy shift. It leaves the key behind.
@@ -18884,7 +18917,7 @@ G♯7
 V7/V → V
 Secondary dominant
 Its 3rd rises a half step to C♯: for a moment C♯ is treated as home.
-keeps G♯ · B♯ → C♯ (+1), D♯ → C♯ (−2), F♯ → E♯ (−1)
+keeps G♯ · B♯ (C) → C♯ (+1), D♯ → C♯ (−2), F♯ → E♯ (−1)
 tritone: 6 half steps
 +1
 −1
@@ -18935,7 +18968,7 @@ L
 E♯m
 Leading-tone exchange
 Two notes shared: the root falls a half step to become the 5th of a minor chord a major 3rd up. Often stands in for the original chord.
-keeps E♯–G♯ · C♯ → B♯ (−1)
+keeps E♯–G♯ · C♯ → B♯ (C) (−1)
 ↑
 C♯sus4
 E♯ → F♯
@@ -18947,7 +18980,7 @@ C♯+
 G♯ → G𝄪
 Line cliché
 One voice walks by half steps inside a held chord: 5 ♯5 6 ♭7 over major, 1 7 ♭7 6 over minor.
-keeps C♯–E♯ · G♯ → G𝄪 (+1)
+keeps C♯–E♯ · G♯ → G𝄪 (A) (+1)
 Rarely used
 ↑
 D°
@@ -18973,7 +19006,7 @@ keeps G♯ · C♯ → B (−2), E♯ → E (−1)
 A♯
 Chromatic mediant (minor 3rd down)
 Same quality, the root a 3rd away, one note kept: a bright, cinematic shift. It leaves the key behind.
-keeps E♯ · C♯ → C𝄪 (+1), G♯ → A♯ (+2)
+keeps E♯ · C♯ → C𝄪 (D) (+1), G♯ → A♯ (+2)
 Dm
 Slide
 The 3rd is kept; root and 5th both slide up a half step, and major turns minor.
@@ -19543,7 +19576,7 @@ E+
 B → B♯
 Line cliché
 One voice walks by half steps inside a held chord: 5 ♯5 6 ♭7 over major, 1 7 ♭7 6 over minor.
-keeps E–G♯ · B → B♯ (+1)
+keeps E–G♯ · B → B♯ (C) (+1)
 Rarely used
 ↑
 E♯°
@@ -19556,7 +19589,7 @@ G♯
 II
 Chromatic mediant (major 3rd up)
 Same quality, the root a 3rd away, one note kept: a bright, cinematic shift. It leaves the key behind.
-keeps G♯ · E → D♯ (−1), B → B♯ (+1)
+keeps G♯ · E → D♯ (−1), B → B♯ (C) (+1)
 C
 Chromatic mediant (major 3rd down)
 Same quality, the root a 3rd away, one note kept: a bright, cinematic shift. It leaves the key behind.
@@ -19574,7 +19607,7 @@ keeps G♯ · E → E♯ (+1), B → C♯ (+2)
 E♯m
 Slide
 The 3rd is kept; root and 5th both slide up a half step, and major turns minor. It leaves the key behind.
-keeps G♯ · E → E♯ (+1), B → B♯ (+1)
+keeps G♯ · E → E♯ (+1), B → B♯ (C) (+1)
 Cm
 Hexatonic pole
 No note kept, yet every voice moves only a half step: the most distant triad a smooth move reaches. An eerie, uncanny sound in film scores. It leaves the key behind.
@@ -20037,7 +20070,7 @@ keeps B–D–F♯ · G♯ → G (−1)
 G♯7♭5
 B → B♯
 dominant 7th ♭5
-keeps G♯–D–F♯ · B → B♯ (+1)
+keeps G♯–D–F♯ · B → B♯ (C) (+1)
 ↓
 B♭+7
 B → B♭
@@ -20640,7 +20673,7 @@ G♯7
 V7/V → V7
 Secondary dominant
 Its 3rd, B♯, falls a half step to the new 7th, B: the guide-tone line of jazz.
-keeps G♯ · B♯ → B (−1), D♯ → C♯ (−2), F♯ → E♯ (−1)
+keeps G♯ · B♯ (C) → B (−1), D♯ → C♯ (−2), F♯ → E♯ (−1)
 Bm
 iv → V7
 Predominant to dominant
@@ -20692,7 +20725,7 @@ C♯+7
 G♯ → G𝄪
 Altered 5th
 The dominant’s 5th bends up or down a half step toward the next chord: jazz.
-keeps C♯–E♯–B · G♯ → G𝄪 (+1)
+keeps C♯–E♯–B · G♯ → G𝄪 (A) (+1)
 ↓
 C♯7♭5
 G♯ → G
@@ -20704,7 +20737,7 @@ C♯maj7
 B → B♯
 Major 7th ↔ dominant
 The ♭7 rises a half step to the major 7th: the dominant loses its pull and comes to rest.
-keeps C♯–E♯–G♯ · B → B♯ (+1)
+keeps C♯–E♯–G♯ · B → B♯ (C) (+1)
 ↓
 C♯6
 B → A♯
@@ -21151,7 +21184,7 @@ E+7
 B → B♯
 Altered 5th
 The dominant’s 5th bends up or down a half step toward the next chord: jazz.
-keeps E–G♯–D · B → B♯ (+1)
+keeps E–G♯–D · B → B♯ (C) (+1)
 ↓
 E7♭5
 B → B♭
@@ -21325,7 +21358,7 @@ E♯m
 B → B♯
 Diminished ↔ minor
 The 5th rises a half step: a passing diminished chord settles to minor.
-keeps E♯–G♯ · B → B♯ (+1)
+keeps E♯–G♯ · B → B♯ (C) (+1)
 Rarely used
 ↓
 E
@@ -21459,6 +21492,7 @@ C♯
 Bright and stable: home in a major key, and its I, IV and V.
 Outside F♯ minor
 · I
+· borrowed
 Picardy third
 : The parallel major’s tonic: a minor piece that ends on it closes bright.
 V of iv
@@ -21545,7 +21579,7 @@ F♯+
 C♯ → C𝄪
 Line cliché
 One voice walks by half steps inside a held chord: 5 ♯5 6 ♭7 over major, 1 7 ♭7 6 over minor.
-keeps F♯–A♯ · C♯ → C𝄪 (+1)
+keeps F♯–A♯ · C♯ → C𝄪 (D) (+1)
 Rarely used
 ↑
 G°
@@ -21557,7 +21591,7 @@ Color shifts by one or no shared note: the sound of film scores.
 A♯
 Chromatic mediant (major 3rd up)
 Same quality, the root a 3rd away, one note kept: a bright, cinematic shift.
-keeps A♯ · F♯ → E♯ (−1), C♯ → C𝄪 (+1)
+keeps A♯ · F♯ → E♯ (−1), C♯ → C𝄪 (D) (+1)
 D
 ♭VI
 Chromatic mediant (major 3rd down)
@@ -21571,7 +21605,7 @@ keeps C♯ · F♯ → E (−2), A♯ → A (−1)
 D♯
 Chromatic mediant (minor 3rd down)
 Same quality, the root a 3rd away, one note kept: a bright, cinematic shift.
-keeps A♯ · F♯ → F𝄪 (+1), C♯ → D♯ (+2)
+keeps A♯ · F♯ → F𝄪 (G) (+1), C♯ → D♯ (+2)
 Gm
 Slide
 The 3rd is kept; root and 5th both slide up a half step, and major turns minor.
@@ -21730,6 +21764,7 @@ F♯
 Bright and stable: home in a major key, and its I, IV and V.
 Outside F♯ minor
 · IV
+· borrowed
 Dorian IV
 : The raised 6th of melodic minor and Dorian turns iv major: the bright i–IV of folk, soul and rock.
 V of ♭VII
@@ -21815,7 +21850,7 @@ B+
 F♯ → F𝄪
 Line cliché
 One voice walks by half steps inside a held chord: 5 ♯5 6 ♭7 over major, 1 7 ♭7 6 over minor.
-keeps B–D♯ · F♯ → F𝄪 (+1)
+keeps B–D♯ · F♯ → F𝄪 (G) (+1)
 Rarely used
 ↑
 C°
@@ -21827,7 +21862,7 @@ Color shifts by one or no shared note: the sound of film scores.
 D♯
 Chromatic mediant (major 3rd up)
 Same quality, the root a 3rd away, one note kept: a bright, cinematic shift.
-keeps D♯ · B → A♯ (−1), F♯ → F𝄪 (+1)
+keeps D♯ · B → A♯ (−1), F♯ → F𝄪 (G) (+1)
 G
 ♭II
 Chromatic mediant (major 3rd down)
@@ -21842,7 +21877,7 @@ G♯
 II
 Chromatic mediant (minor 3rd down)
 Same quality, the root a 3rd away, one note kept: a bright, cinematic shift.
-keeps D♯ · B → B♯ (+1), F♯ → G♯ (+2)
+keeps D♯ · B → B♯ (C) (+1), F♯ → G♯ (+2)
 Cm
 Slide
 The 3rd is kept; root and 5th both slide up a half step, and major turns minor.
@@ -22002,6 +22037,7 @@ D
 Bright and stable: home in a major key, and its I, IV and V.
 Outside F♯ minor
 · ♭II
+· Neapolitan
 Neapolitan
 : ♭II: a predominant a half step above home, usually in first inversion, on its way to V.
 From F♯m:
@@ -22043,7 +22079,7 @@ G♯7
 subV7/♭II → ♭II
 Tritone substitute
 The same tritone as the dominant 7th, with the bass a half step above the target.
-G♯ → G (−1), B♯ → B (−1), D♯ → D (−1), F♯ → G (+1)
+G♯ → G (−1), B♯ (C) → B (−1), D♯ → D (−1), F♯ → G (+1)
 Smoothest moves
 Voice leading: one note moves, the rest stay, whatever the key.
 P
@@ -22247,7 +22283,7 @@ major
 G♯
 1
 ·
-B♯
+B♯ (C)
 3
 ·
 D♯
@@ -22255,6 +22291,7 @@ D♯
 Bright and stable: home in a major key, and its I, IV and V.
 Outside F♯ minor
 · II
+· dominant of C♯
 V of V
 : A secondary dominant: its 3rd, B♯, is a leading tone to C♯, so for a moment C♯ is treated as home (G♯ → C♯, V/V → V).
 From F♯m:
@@ -22267,28 +22304,28 @@ C♯
 II → V
 Down a 5th
 The root falls a 5th (up a 4th): the strongest root motion, one step around the circle of 5ths.
-keeps G♯ · B♯ → C♯ (+1), D♯ → E♯ (+2)
+keeps G♯ · B♯ (C) → C♯ (+1), D♯ → E♯ (+2)
 C♯m
 II → v
 Down a 5th
 The root falls a 5th (up a 4th): the strongest root motion, one step around the circle of 5ths.
-keeps G♯ · B♯ → C♯ (+1), D♯ → E (+1)
+keeps G♯ · B♯ (C) → C♯ (+1), D♯ → E (+1)
 A
 II → ♭III
 Up a half step
 The root rises a half step.
-G♯ → A (+1), B♯ → C♯ (+1), D♯ → E (+1)
+G♯ → A (+1), B♯ (C) → C♯ (+1), D♯ → E (+1)
 A♯m
 Up a whole step
 The root rises a whole step: no note is shared, every voice moves.
-G♯ → A♯ (+2), B♯ → C♯ (+1), D♯ → E♯ (+2)
+G♯ → A♯ (+2), B♯ (C) → C♯ (+1), D♯ → E♯ (+2)
 What leads here
 Its own dominant 7th first, then other chords common before it in F♯ minor.
 D♯7
 V7/II → II
 Secondary dominant
 Its 3rd rises a half step to G♯: for a moment G♯ is treated as home.
-keeps D♯ · F𝄪 → G♯ (+1), A♯ → G♯ (−2), C♯ → B♯ (−1)
+keeps D♯ · F𝄪 (G) → G♯ (+1), A♯ → G♯ (−2), C♯ → B♯ (C) (−1)
 tritone: 6 half steps
 +1
 −1
@@ -22300,7 +22337,7 @@ A7
 subV7/II → II
 Tritone substitute
 The same tritone as the dominant 7th, with the bass a half step above the target.
-A → G♯ (−1), C♯ → B♯ (−1), E → D♯ (−1), G → G♯ (+1)
+A → G♯ (−1), C♯ → B♯ (C) (−1), E → D♯ (−1), G → G♯ (+1)
 Smoothest moves
 Voice leading: one note moves, the rest stay, whatever the key.
 P
@@ -22308,12 +22345,12 @@ G♯m
 II → ii
 Parallel minor
 Same root, the 3rd drops a half step: major turns minor. Taking a chord from the parallel key like this is modal mixture.
-keeps G♯–D♯ · B♯ → B (−1)
+keeps G♯–D♯ · B♯ (C) → B (−1)
 R
 E♯m
 Relative minor
 Two notes shared, same key signature: the 5th rises a whole step. The usual way to turn to the darker side of the same key.
-keeps G♯–B♯ · D♯ → E♯ (+2)
+keeps G♯–B♯ (C) · D♯ → E♯ (+2)
 L
 Cm
 Leading-tone exchange
@@ -22324,13 +22361,13 @@ G♯sus4
 B♯ → C♯
 Suspension
 A suspended note settles onto the 3rd, or the 3rd moves off to a suspension (up to the 4th, down to the 2nd).
-keeps G♯–D♯ · B♯ → C♯ (+1)
+keeps G♯–D♯ · B♯ (C) → C♯ (+1)
 ↑
 G♯+
 D♯ → D𝄪
 Line cliché
 One voice walks by half steps inside a held chord: 5 ♯5 6 ♭7 over major, 1 7 ♭7 6 over minor.
-keeps G♯–B♯ · D♯ → D𝄪 (+1)
+keeps G♯–B♯ (C) · D♯ → D𝄪 (E) (+1)
 Rarely used
 ↑
 A°
@@ -22347,12 +22384,12 @@ E
 ♭VII
 Chromatic mediant (major 3rd down)
 Same quality, the root a 3rd away, one note kept: a bright, cinematic shift. Here it lands back in the key.
-keeps G♯ · B♯ → B (−1), D♯ → E (+1)
+keeps G♯ · B♯ (C) → B (−1), D♯ → E (+1)
 B
 IV
 Chromatic mediant (minor 3rd up)
 Same quality, the root a 3rd away, one note kept: a bright, cinematic shift.
-keeps D♯ · G♯ → F♯ (−2), B♯ → B (−1)
+keeps D♯ · G♯ → F♯ (−2), B♯ (C) → B (−1)
 F
 Chromatic mediant (minor 3rd down)
 Same quality, the root a 3rd away, one note kept: a bright, cinematic shift.
@@ -22364,7 +22401,7 @@ G♯ → A (+1), D♯ → E (+1)
 Em
 Hexatonic pole
 No note kept, yet every voice moves only a half step: the most distant triad a smooth move reaches. An eerie, uncanny sound in film scores.
-G♯ → G (−1), B♯ → B (−1), D♯ → E (+1)
+G♯ → G (−1), B♯ (C) → B (−1), D♯ → E (+1)
 Color it
 The same root, other colors: add a 6th, a 7th, a 9th, or suspend the 3rd.
 G♯6
@@ -22515,7 +22552,7 @@ dominant 7th
 G♯
 1
 ·
-B♯
+B♯ (C)
 3
 ·
 D♯
@@ -22526,6 +22563,7 @@ F♯
 Its tritone (3 and ♭7) wants to resolve: it leads to the chord a fifth below. The blues’ I, IV and V.
 Outside F♯ minor
 · II7
+· dominant of C♯
 V of V
 : A secondary dominant: its 3rd, B♯, is a leading tone to C♯, so for a moment C♯ is treated as home (G♯ → C♯, V/V → V).
 Where it goes
@@ -22534,33 +22572,33 @@ C♯m
 II7 → v
 Secondary dominant
 Its 3rd rises a half step to C♯: for a moment C♯m is treated as home.
-keeps G♯ · B♯ → C♯ (+1), D♯ → E (+1), F♯ → E (−2)
+keeps G♯ · B♯ (C) → C♯ (+1), D♯ → E (+1), F♯ → E (−2)
 C♯
 II7 → V
 Secondary dominant
 Its 3rd rises a half step to C♯: for a moment C♯ is treated as home.
-keeps G♯ · B♯ → C♯ (+1), D♯ → C♯ (−2), F♯ → E♯ (−1)
+keeps G♯ · B♯ (C) → C♯ (+1), D♯ → C♯ (−2), F♯ → E♯ (−1)
 A
 II7 → ♭III
 Deceptive resolution
 It points at the chord a 5th below, but the bass steps up to A instead.
-G♯ → A (+1), B♯ → C♯ (+1), D♯ → E (+1), F♯ → E (−2)
+G♯ → A (+1), B♯ (C) → C♯ (+1), D♯ → E (+1), F♯ → E (−2)
 A♯m
 Deceptive resolution
 It points at the chord a 5th below, but the bass steps up to A♯m instead.
-G♯ → A♯ (+2), B♯ → C♯ (+1), D♯ → C♯ (−2), F♯ → E♯ (−1)
+G♯ → A♯ (+2), B♯ (C) → C♯ (+1), D♯ → C♯ (−2), F♯ → E♯ (−1)
 What leads here
 Chords common before it in F♯ minor.
 D♯7
 V7/II → II7
 Secondary dominant
 Its 3rd, F𝄪, falls a half step to the new 7th, F♯: the guide-tone line of jazz.
-keeps D♯ · F𝄪 → F♯ (−1), A♯ → G♯ (−2), C♯ → B♯ (−1)
+keeps D♯ · F𝄪 (G) → F♯ (−1), A♯ → G♯ (−2), C♯ → B♯ (C) (−1)
 A7
 subV7/II → II7
 Tritone substitute
 The same tritone as the dominant 7th, with the bass a half step above the target.
-A → G♯ (−1), C♯ → B♯ (−1), E → D♯ (−1), G → F♯ (−1)
+A → G♯ (−1), C♯ → B♯ (C) (−1), E → D♯ (−1), G → F♯ (−1)
 Smoothest moves
 Voice leading: one note moves, the rest stay, whatever the key.
 ↑
@@ -22574,37 +22612,37 @@ G♯7sus4
 B♯ → C♯
 Suspension
 A suspended note settles onto the 3rd, or the 3rd moves off to a suspension (up to the 4th, down to the 2nd).
-keeps G♯–D♯–F♯ · B♯ → C♯ (+1)
+keeps G♯–D♯–F♯ · B♯ (C) → C♯ (+1)
 ↓
 G♯m7
 B♯ → B
 Major ↔ minor
 The 3rd moves a half step: the parallel major or minor (P on the map).
-keeps G♯–D♯–F♯ · B♯ → B (−1)
+keeps G♯–D♯–F♯ · B♯ (C) → B (−1)
 ↑
 G♯+7
 D♯ → D𝄪
 Altered 5th
 The dominant’s 5th bends up or down a half step toward the next chord: jazz.
-keeps G♯–B♯–F♯ · D♯ → D𝄪 (+1)
+keeps G♯–B♯ (C)–F♯ · D♯ → D𝄪 (E) (+1)
 ↓
 G♯7♭5
 D♯ → D
 Altered 5th
 The dominant’s 5th bends up or down a half step toward the next chord: jazz.
-keeps G♯–B♯–F♯ · D♯ → D (−1)
+keeps G♯–B♯ (C)–F♯ · D♯ → D (−1)
 ↑
 G♯maj7
 F♯ → F𝄪
 Major 7th ↔ dominant
 The ♭7 rises a half step to the major 7th: the dominant loses its pull and comes to rest.
-keeps G♯–B♯–D♯ · F♯ → F𝄪 (+1)
+keeps G♯–B♯ (C)–D♯ · F♯ → F𝄪 (G) (+1)
 ↓
 G♯6
 F♯ → E♯
 Line cliché
 One voice walks by half steps inside a held chord: 5 ♯5 6 ♭7 over major, 1 7 ♭7 6 over minor.
-keeps G♯–B♯–D♯ · F♯ → E♯ (−1)
+keeps G♯–B♯ (C)–D♯ · F♯ → E♯ (−1)
 Color it
 The same root, other colors: add a 6th, a 7th, a 9th, or suspend the 3rd.
 G♯9
@@ -22742,6 +22780,7 @@ C
 Its tritone (3 and ♭7) wants to resolve: it leads to the chord a fifth below. The blues’ I, IV and V.
 Outside F♯ minor
 · ♭VI7
+· tritone substitute
 Where it goes
 Where it can go next, the strongest first.
 C♯
@@ -22945,6 +22984,7 @@ F
 Its tritone (3 and ♭7) wants to resolve: it leads to the chord a fifth below. The blues’ I, IV and V.
 Outside F♯ minor
 · ♭II7
+· tritone substitute
 Where it goes
 Where it can go next, the strongest first.
 F♯m
@@ -22969,7 +23009,7 @@ G♯7
 subV7/♭II → ♭II7
 Tritone substitute
 The same tritone as the dominant 7th, with the bass a half step above the target.
-G♯ → G (−1), B♯ → B (−1), D♯ → D (−1), F♯ → F (−1)
+G♯ → G (−1), B♯ (C) → B (−1), D♯ → D (−1), F♯ → F (−1)
 Smoothest moves
 Voice leading: one note moves, the rest stay, whatever the key.
 ↑
@@ -23646,7 +23686,7 @@ G♯
 II
 Hexatonic pole
 No note kept, yet every voice moves only a half step: the most distant triad a smooth move reaches.
-E → D♯ (−1), G → G♯ (+1), B → B♯ (+1)
+E → D♯ (−1), G → G♯ (+1), B → B♯ (C) (+1)
 Color it
 The same root, other colors: add a 6th, a 7th, a 9th, or suspend the 3rd.
 Em6
@@ -23938,7 +23978,7 @@ keeps C · A → A♭ (−1), E → E♭ (−1)
 C♯
 Hexatonic pole
 No note kept, yet every voice moves only a half step: the most distant triad a smooth move reaches. It leaves the key behind.
-A → G♯ (−1), C → C♯ (+1), E → E♯ (+1)
+A → G♯ (−1), C → C♯ (+1), E → E♯ (F) (+1)
 Stands in for
 Chords that can do the same job: swap one in for variety.
 C
@@ -24301,7 +24341,7 @@ D♭7
 subV7/♭III → ♭III
 Tritone substitute
 The same tritone as the dominant 7th, with the bass a half step above the target.
-D♭ → C (−1), F → E (−1), A♭ → G (−1), C♭ → C (+1)
+D♭ → C (−1), F → E (−1), A♭ → G (−1), C♭ (B) → C (+1)
 Smoothest moves
 Voice leading: one note moves, the rest stay, whatever the key.
 P
@@ -24367,7 +24407,7 @@ keeps E · C → C♯ (+1), G → G♯ (+1)
 A♭m
 Hexatonic pole
 No note kept, yet every voice moves only a half step: the most distant triad a smooth move reaches. An eerie, uncanny sound in film scores. It leaves the key behind.
-C → C♭ (−1), E → E♭ (−1), G → A♭ (+1)
+C → C♭ (B) (−1), E → E♭ (−1), G → A♭ (+1)
 Stands in for
 Chords that can do the same job: swap one in for variety.
 Am
@@ -24918,7 +24958,7 @@ keeps G · E → E♭ (−1), B → B♭ (−1)
 G♯
 Hexatonic pole
 No note kept, yet every voice moves only a half step: the most distant triad a smooth move reaches. It leaves the key behind.
-E → D♯ (−1), G → G♯ (+1), B → B♯ (+1)
+E → D♯ (−1), G → G♯ (+1), B → B♯ (C) (+1)
 Stands in for
 Chords that can do the same job: swap one in for variety.
 E
@@ -25160,7 +25200,7 @@ E+
 B → B♯
 Line cliché
 One voice walks by half steps inside a held chord: 5 ♯5 6 ♭7 over major, 1 7 ♭7 6 over minor.
-keeps E–G♯ · B → B♯ (+1)
+keeps E–G♯ · B → B♯ (C) (+1)
 Rarely used
 ↑
 F°
@@ -25172,7 +25212,7 @@ Color shifts by one or no shared note: the sound of film scores.
 G♯
 Chromatic mediant (major 3rd up)
 Same quality, the root a 3rd away, one note kept: a bright, cinematic shift. It leaves the key behind.
-keeps G♯ · E → D♯ (−1), B → B♯ (+1)
+keeps G♯ · E → D♯ (−1), B → B♯ (C) (+1)
 C
 ♭III
 Chromatic mediant (major 3rd down)
@@ -25186,7 +25226,7 @@ keeps B · E → D (−2), G♯ → G (−1)
 C♯
 Chromatic mediant (minor 3rd down)
 Same quality, the root a 3rd away, one note kept: a bright, cinematic shift. It leaves the key behind.
-keeps G♯ · E → E♯ (+1), B → C♯ (+2)
+keeps G♯ · E → E♯ (F) (+1), B → C♯ (+2)
 Fm
 Slide
 The 3rd is kept; root and 5th both slide up a half step, and major turns minor.
@@ -25421,7 +25461,7 @@ G♭7
 subV7/♭VI → ♭VI
 Tritone substitute
 The same tritone as the dominant 7th, with the bass a half step above the target.
-G♭ → F (−1), B♭ → A (−1), D♭ → C (−1), F♭ → F (+1)
+G♭ → F (−1), B♭ → A (−1), D♭ → C (−1), F♭ (E) → F (+1)
 Smoothest moves
 Voice leading: one note moves, the rest stay, whatever the key.
 P
@@ -25486,7 +25526,7 @@ keeps A · F → F♯ (+1), C → C♯ (+1)
 D♭m
 Hexatonic pole
 No note kept, yet every voice moves only a half step: the most distant triad a smooth move reaches. An eerie, uncanny sound in film scores. It leaves the key behind.
-F → F♭ (−1), A → A♭ (−1), C → D♭ (+1)
+F → F♭ (E) (−1), A → A♭ (−1), C → D♭ (+1)
 Stands in for
 Chords that can do the same job: swap one in for variety.
 Am
@@ -26873,7 +26913,7 @@ E+7
 B → B♯
 Altered 5th
 The dominant’s 5th bends up or down a half step toward the next chord: jazz.
-keeps E–G♯–D · B → B♯ (+1)
+keeps E–G♯–D · B → B♯ (C) (+1)
 ↓
 E7♭5
 B → B♭
@@ -27632,6 +27672,7 @@ E
 Bright and stable: home in a major key, and its I, IV and V.
 Outside A minor
 · I
+· borrowed
 Picardy third
 : The parallel major’s tonic: a minor piece that ends on it closes bright.
 V of iv
@@ -27718,7 +27759,7 @@ A+
 E → E♯
 Line cliché
 One voice walks by half steps inside a held chord: 5 ♯5 6 ♭7 over major, 1 7 ♭7 6 over minor.
-keeps A–C♯ · E → E♯ (+1)
+keeps A–C♯ · E → E♯ (F) (+1)
 Rarely used
 ↑
 A♯°
@@ -27730,7 +27771,7 @@ Color shifts by one or no shared note: the sound of film scores.
 C♯
 Chromatic mediant (major 3rd up)
 Same quality, the root a 3rd away, one note kept: a bright, cinematic shift.
-keeps C♯ · A → G♯ (−1), E → E♯ (+1)
+keeps C♯ · A → G♯ (−1), E → E♯ (F) (+1)
 F
 ♭VI
 Chromatic mediant (major 3rd down)
@@ -27748,7 +27789,7 @@ keeps C♯ · A → A♯ (+1), E → F♯ (+2)
 A♯m
 Slide
 The 3rd is kept; root and 5th both slide up a half step, and major turns minor.
-keeps C♯ · A → A♯ (+1), E → E♯ (+1)
+keeps C♯ · A → A♯ (+1), E → E♯ (F) (+1)
 Fm
 Hexatonic pole
 No note kept, yet every voice moves only a half step: the most distant triad a smooth move reaches. An eerie, uncanny sound in film scores. Here it lands back in the key.
@@ -27895,6 +27936,7 @@ A
 Bright and stable: home in a major key, and its I, IV and V.
 Outside A minor
 · IV
+· borrowed
 Dorian IV
 : The raised 6th of melodic minor and Dorian turns iv major: the bright i–IV of folk, soul and rock.
 V of ♭VII
@@ -28163,6 +28205,7 @@ F
 Bright and stable: home in a major key, and its I, IV and V.
 Outside A minor
 · ♭II
+· Neapolitan
 Neapolitan
 : ♭II: a predominant a half step above home, usually in first inversion, on its way to V.
 From Am:
@@ -28270,7 +28313,7 @@ keeps D · B♭ → B (+1), F → F♯ (+1)
 G♭m
 Hexatonic pole
 No note kept, yet every voice moves only a half step: the most distant triad a smooth move reaches. An eerie, uncanny sound in film scores.
-B♭ → B𝄫 (−1), D → D♭ (−1), F → G♭ (+1)
+B♭ → B𝄫 (A) (−1), D → D♭ (−1), F → G♭ (+1)
 Color it
 The same root, other colors: add a 6th, a 7th, a 9th, or suspend the 3rd.
 B♭6
@@ -28421,6 +28464,7 @@ F♯
 Bright and stable: home in a major key, and its I, IV and V.
 Outside A minor
 · II
+· dominant of E
 V of V
 : A secondary dominant: its 3rd, D♯, is a leading tone to E, so for a moment E is treated as home (B → E, V/V → V).
 From Am:
@@ -28496,7 +28540,7 @@ B+
 F♯ → F𝄪
 Line cliché
 One voice walks by half steps inside a held chord: 5 ♯5 6 ♭7 over major, 1 7 ♭7 6 over minor.
-keeps B–D♯ · F♯ → F𝄪 (+1)
+keeps B–D♯ · F♯ → F𝄪 (G) (+1)
 Rarely used
 ↑
 C°
@@ -28508,7 +28552,7 @@ Color shifts by one or no shared note: the sound of film scores.
 D♯
 Chromatic mediant (major 3rd up)
 Same quality, the root a 3rd away, one note kept: a bright, cinematic shift.
-keeps D♯ · B → A♯ (−1), F♯ → F𝄪 (+1)
+keeps D♯ · B → A♯ (−1), F♯ → F𝄪 (G) (+1)
 G
 ♭VII
 Chromatic mediant (major 3rd down)
@@ -28522,7 +28566,7 @@ keeps F♯ · B → A (−2), D♯ → D (−1)
 G♯
 Chromatic mediant (minor 3rd down)
 Same quality, the root a 3rd away, one note kept: a bright, cinematic shift.
-keeps D♯ · B → B♯ (+1), F♯ → G♯ (+2)
+keeps D♯ · B → B♯ (C) (+1), F♯ → G♯ (+2)
 Cm
 Slide
 The 3rd is kept; root and 5th both slide up a half step, and major turns minor.
@@ -28682,6 +28726,7 @@ A
 Its tritone (3 and ♭7) wants to resolve: it leads to the chord a fifth below. The blues’ I, IV and V.
 Outside A minor
 · II7
+· dominant of E
 V of V
 : A secondary dominant: its 3rd, D♯, is a leading tone to E, so for a moment E is treated as home (B → E, V/V → V).
 Where it goes
@@ -28742,7 +28787,7 @@ B+7
 F♯ → F𝄪
 Altered 5th
 The dominant’s 5th bends up or down a half step toward the next chord: jazz.
-keeps B–D♯–A · F♯ → F𝄪 (+1)
+keeps B–D♯–A · F♯ → F𝄪 (G) (+1)
 ↓
 B7♭5
 F♯ → F
@@ -28888,6 +28933,7 @@ E♭
 Its tritone (3 and ♭7) wants to resolve: it leads to the chord a fifth below. The blues’ I, IV and V.
 Outside A minor
 · ♭VI7
+· tritone substitute
 Where it goes
 Where it can go next, the strongest first.
 E
@@ -28922,7 +28968,7 @@ G♭7
 subV7/♭VI → ♭VI7
 Tritone substitute
 The same tritone as the dominant 7th, with the bass a half step above the target.
-G♭ → F (−1), B♭ → A (−1), D♭ → C (−1), F♭ → E♭ (−1)
+G♭ → F (−1), B♭ → A (−1), D♭ → C (−1), F♭ (E) → E♭ (−1)
 Smoothest moves
 Voice leading: one note moves, the rest stay, whatever the key.
 ↑
@@ -28954,7 +29000,7 @@ F7♭5
 C → C♭
 Altered 5th
 The dominant’s 5th bends up or down a half step toward the next chord: jazz.
-keeps F–A–E♭ · C → C♭ (−1)
+keeps F–A–E♭ · C → C♭ (B) (−1)
 ↑
 Fmaj7
 E♭ → E
@@ -29092,6 +29138,7 @@ A♭
 Its tritone (3 and ♭7) wants to resolve: it leads to the chord a fifth below. The blues’ I, IV and V.
 Outside A minor
 · ♭II7
+· tritone substitute
 Where it goes
 Where it can go next, the strongest first.
 Am
@@ -29148,7 +29195,7 @@ B♭7♭5
 F → F♭
 Altered 5th
 The dominant’s 5th bends up or down a half step toward the next chord: jazz.
-keeps B♭–D–A♭ · F → F♭ (−1)
+keeps B♭–D–A♭ · F → F♭ (E) (−1)
 ↑
 B♭maj7
 A♭ → A

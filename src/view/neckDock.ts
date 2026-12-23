@@ -5,6 +5,7 @@
 // own root (D Dorian counts from D: 1 2 ♭3 4 5 6 ♭7) or the chord's root (G7: 1 3 5 ♭7, the other notes as
 // tensions 9 11 13). The key's home is marked by a red star at each of its dots. Beside the neck, the scale's
 // table and its modes. The chord scale, avoid notes and upper triads are in the right panel (chordShapes.ts).
+import { alsoPlain } from './homeMap';
 import { saysLess } from './chordRead';
 import { mod } from '../core/cd';
 import { isStandard } from './grips';
@@ -647,7 +648,7 @@ export function renderDock(el: HTMLElement, o: DockInput) {
   const lines: (string | Node)[][] = [];
   if (v === 'chord') {
     if (gripNow) lines.push([H('span', { class: 'ds-grip' }, `${fretString(gripNow)}, ${isStandard(gripNow.frets) ? 'a standard grip' : 'a shape that fits'}${left.length ? `, without its ${left.map(ordinal).join(' and ')}` : ''}`)]);
-    lines.push([`Its notes: ${c!.notes.map(pretty).join(' ')}`]);
+    lines.push([`Its notes: ${c!.notes.map(n => alsoPlain(pretty(n), o.key)).join(' ')}`]);
     if (outside) lines.push([H('span', { class: 'warn' }, warnIcon(), `Outside ${keyName}`)]);
     else if (beginner) lines.push([`In ${keyName}`]);
     // (which scale players use over the three chords is said once, with the scales, under the list: F75)
@@ -670,7 +671,9 @@ export function renderDock(el: HTMLElement, o: DockInput) {
     syncNotes = sync; sync();
     notesEl = H('span', { class: 'nk-notes' }, btn, card);
   }
-  const subject = H('div', { class: 'ds-subject', role: 'group', 'aria-label': 'What the neck shows' }, ...chips, ...(notesEl ? [notesEl] : []));
+  // (F111) what the shape drawn leaves out of the chord, beside its name: "no 9th"; nothing where it is whole
+  const leaves = v === 'chord' && left.length ? [H('span', { class: 'ds-left' }, `no ${left.map(ordinal).join(', ')}`)] : [];
+  const subject = H('div', { class: 'ds-subject', role: 'group', 'aria-label': 'What the neck shows' }, ...chips, ...(notesEl ? [notesEl] : []), ...leaves);
   const tools = H('div', { class: 'ds-tools' }, ...groups);
   // (F82) the tabs start where the board's notes do, at the open strings' column left of the nut (a share of the
   // neck's width, so at any size); the chord's controls start under the chord's tab, where the neck has room for
