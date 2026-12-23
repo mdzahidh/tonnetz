@@ -1022,7 +1022,7 @@ export const SCENARIOS = [
       const { mkdirSync } = await import('node:fs'), dir = new URL('../../../.ui-check/shots/book-figures-3/', import.meta.url).pathname; mkdirSync(dir, { recursive: true });
       const MAIN = { flip: f => f.locator('g.book-edge[data-move=R]').click(), 'move-diagram': f => f.locator('.book-btn-play').first().click(),
         'neck-triads': f => f.locator('.book-btn[aria-label^="Next"]').click(), 'neck-sixths': f => f.locator('.book-btn[aria-label^="Next"]').click(), 'dominant-of': f => f.locator('.book-seg button[data-v="Em"]').click(),
-        'shared-tritone': f => f.locator('.book-btn:has-text("G7")').first().click(), rings: f => f.locator('.book-seg button[data-v="1"]').click(),
+        'tritone-pull': f => f.locator('.book-seg button[data-v="Cm"]').click(), 'torus-3d': f => f.locator('input[type=range]').evaluate(e => { e.value = '100'; e.dispatchEvent(new Event('input', { bubbles: true })); }), 'shared-tritone': f => f.locator('.book-btn:has-text("G7")').first().click(), rings: f => f.locator('.book-seg button[data-v="1"]').click(),
         'two-rulers': f => f.locator('.book-seg button[data-v="E♭"]').click(), 'five-boxes': f => f.locator('g.book-box.press text').nth(1).click(),
         'neck-box': f => f.locator('.book-seg button[data-v="A"]').click(), 'box-grips': f => f.locator('.book-grip').nth(1).click(),
         'chord-scale': f => f.locator('.book-seg button[data-v="G7"]').click(), 'added-note': f => f.locator('.book-seg button[data-v="D"]').click(),
@@ -1036,13 +1036,13 @@ export const SCENARIOS = [
         return bad; };
       let seen = 0; const waiting = [];
       // (BOOK35_CHAPTERS=ch20,ch21 walks only those, while a figure is being built)
-      const only = process.env.BOOK35_CHAPTERS?.split(','), chs = only ?? ['brA', 'ch14', 'ch15', 'ch16', 'brB', 'ch17', 'ch18', 'ch23', 'ch19', 'ch20', 'ch21', 'ch22'];
+      const only = process.env.BOOK35_CHAPTERS?.split(','), chs = only ?? ['ch08', 'brA', 'ch14', 'ch15', 'ch24', 'ch16', 'brB', 'ch17', 'ch18', 'ch23', 'ch19', 'ch20', 'ch21', 'ch22'];
       for (const ch of chs) {
         await pg.goto(new URL(pg.url()).origin + `/?kb=book:${ch}`);
         // (Chapters 15 and 20 also ask for Part II's chord grids: until those are built they are drafts, which the
         // built app leaves out; their figures are then checked in the unit tests only)
         const opened = await pg.waitForSelector('.kb-page.book-page h2', { timeout: 8000 }).then(() => true, () => false);
-        if (!opened && ['ch15', 'ch20'].includes(ch)) { waiting.push(ch); continue; }
+        if (!opened && ['ch15', 'ch24', 'ch20'].includes(ch)) { waiting.push(ch); continue; }
         check(opened, `${ch}: the page did not open${errs.length ? `: ${errs.join('; ')}` : ''}`); await pg.waitForTimeout(250);
         check(!errs.length, `${ch}: ${errs.join('; ')}`);
         const missing = (await pg.$$eval('.book-missing', e => e.map(x => x.textContent))).filter(x => !/chord-grids/.test(x));

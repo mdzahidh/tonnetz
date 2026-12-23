@@ -13,7 +13,7 @@ after:
   - name three endings and say what each does
 terms: [tonic, subdominant, dominant, dominant-7th, leading-tone, cadence, authentic-cadence, plagal-cadence, deceptive-cadence, half-cadence, predominant]
 next: ch12
-absorbs: [function@three-jobs, v7@pull, tritone@pull, cadence@cadences, progressions@cadences]
+absorbs: [function@three-jobs, v7@pull, cadence@cadences, progressions@cadences]
 ---
 
 ## One chord arrives
@@ -153,7 +153,7 @@ Pure, it is never in the middle:
 
 In the pure key both moving notes travel 16/15 (111.7¢): B to C is 2 ÷ 15/8, and F to E is 4/3 ÷ 5/4. The tritone 64/45 closes by two of those steps onto the major 3rd: 64/45 ÷ (16/15)² = 5/4.
 
-Because the tritone halves the octave, the same two frets are the 3 and ♭7 of two dominant 7th chords six frets apart: G7 and D♭7 ([[ch15]]).
+Because the tritone halves the octave, the same two frets are the 3 and ♭7 of two dominant 7th chords six frets apart: G7 and D♭7 ([[ch24]]).
 
 :::
 

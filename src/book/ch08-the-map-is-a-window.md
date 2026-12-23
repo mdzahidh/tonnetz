@@ -62,12 +62,17 @@ Your guitar has only twelve notes. So on the frets, the endless sheet folds up.
 
 Go four 5ths to the right and one major 3rd down, and you are back on the note you started from, two octaves up. Go three major 3rds up, and you are on it again.
 
-That is why some notes and chords appear in the window twice. The app draws the second copy faded, at the edge. Pick a chord, and every copy of it lights up. Click a faded one, and an arrow takes you to its **twin**.
+That is why notes and chords appear on the map more than once. The app draws the sheet twelve 5ths across and three major 3rds up. After twelve 5ths the row begins again, and after three major 3rds so does the column. Drag the map and it comes round for ever. Every note is on it three times, and two copies of one note are **twins**. The key's own part is drawn clearly and the rest is faint.
 
 ::listen twins "Hear a pair of twins, pure and on the frets"
   > The two Ds of the key of C, as the pure grid has them: one after the other, then together, a fifth of a fret apart. Then the same two points on the frets: one note.
 
 On the pure grid, twins are one of Chapter 7's commas apart. Under your fingers they are one place.
+
+::figure torus-3d
+  > The app's map, twelve notes across and three rows up. Move the slider: its top edge meets its bottom edge and it is a tube, then the tube's two ends meet. Drag to turn it, and click a note to light its three copies. On the ring no line is true to length any more, which is why the app draws the map flat.
+
+A surface like this, a ring with a hole, is called a **torus**. It has no edge and no corner: whichever way you walk, you come back. Every chord and every chord change your fretboard can play is somewhere on it.
 
 :::math The fold, the twelve points and the drift | Why do exactly twelve points survive the fold?
 

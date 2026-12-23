@@ -177,7 +177,7 @@ The chime: harmonic 7 has a node a seventh of the way along the string. In frets
 
 The blues stops looking like a set of "wrong" chords. Its home chord is the most natural extension of a major chord there is: one more plank.
 
-And you know one reason blues guitar bends and slides: one of the notes the style can reach for lies a third of a fret under its fret. Chapter 23 has the rest.
+And you know one reason blues guitar bends and slides: one of the notes the style can reach for lies a third of a fret under its fret. Chapter 24 has the rest.
 
 ## Next: one scale over three chords
 

@@ -7,7 +7,7 @@ import { describe, expect, it } from 'vitest';
 import { ALL_CHAPTERS, unbuilt } from '../src/book/book';
 
 const hooks = (level: 'beginner' | 'intermediate' | 'advanced' = 'beginner') => ({ markdown: (t: string) => { const p = document.createElement('p'); p.textContent = t; return [p]; }, level, show() {}, go() {} });
-const PARTS = ['brA', 'ch14', 'ch15', 'ch16', 'brB', 'ch17', 'ch18', 'ch23', 'ch19', 'ch20', 'ch21', 'ch22'];
+const PARTS = ['brA', 'ch14', 'ch15', 'ch24', 'ch16', 'brB', 'ch17', 'ch18', 'ch23', 'ch19', 'ch20', 'ch21', 'ch22'];
 
 describe('Parts III to V in a page', () => {
   it('every chapter asks only for what is built (Part II’s chord grids aside), and draws every figure at every level', async () => {
@@ -36,7 +36,10 @@ import { triadIn } from '../src/book/figures/flip';
 import { formsOn, walkOn, SETS } from '../src/book/figures/neckTriads';
 import { dominantFor, sixOf, writtenFor } from '../src/book/figures/dominantOf';
 import { inKey } from '../src/view/transitions';
+import { pcOf } from '../src/view/theory';
 import { resolveOf, tritoneSides } from '../src/book/figures/sharedTritone';
+import { pullOf } from '../src/book/figures/tritonePull';
+import { place } from '../src/book/figures/torus3d';
 import { ringsOf } from '../src/book/figures/rings';
 import { rulers, TEN } from '../src/book/figures/twoRulers';
 import { boxesOf, fretText } from '../src/book/figures/boxesFig';
@@ -321,5 +324,19 @@ describe('the figures in a page answer their controls', () => {
     const c = await mount('chord-scale', { key: 'C', chord: 'Cmaj7' }, 'intermediate');
     (c.el.querySelector('.book-seg button[data-v="G7"]') as HTMLButtonElement).click();
     expect([...c.el.querySelectorAll('.book-chip35')].map(x => x.textContent)).toEqual(['G1', 'A9', 'B3', 'C11', 'D5', 'E13', 'F♭7']);
+  });
+});
+
+describe('the tritone chapter and the rolled-up map (C6)', () => {
+  it('the tritone drawn is the dominant 7th’s own, and lands on the chord’s root and 3rd', () => {
+    for (const to of ['C', 'Cm', 'F', 'Am', 'D']) { const t = pullOf(to), v = chordOf(t.V).notes, c = chordOf(to).notes;
+      expect([t.lt, t.sev]).toEqual([v[1], v[3]]); expect([t.root, t.third]).toEqual([c[0], c[1]]);
+      expect((pcOf(t.root) - pcOf(t.lt) + 12) % 12).toBe(1); expect((pcOf(t.sev) - pcOf(t.third) + 12) % 12).toBe(5 - t.to3rd); }
+  });
+  it('rolled up, the edges meet: row 3 is row 0 once a tube, and the 13th note is the first once a ring; every edge joins what it did', () => {
+    const near = (p: number[], q: number[]) => Math.hypot(...p.map((x, i) => x - q[i])) < 1e-6;
+    for (let a = 0; a < 12; a++) { expect(near(place(a, 0, 0.5), place(a, 3, 0.5))).toBe(true); expect(near(place(a, 0, 1), place(a, 3, 1))).toBe(true); }
+    for (let b = 0; b < 3; b++) { expect(near(place(0, b, 1), place(12, b, 1))).toBe(true); expect(near(place(0, b, 0.5), place(12, b, 0.5))).toBe(false); }
+    const all = [...Array(36).keys()].map(i => place(i % 12, Math.floor(i / 12), 1)); all.forEach((p, i) => all.forEach((q, j) => { if (i !== j) expect(Math.hypot(...p.map((x, k) => x - q[k]))).toBeGreaterThan(0.2); }));
   });
 });

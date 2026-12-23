@@ -22,7 +22,7 @@ export const GRIPS: Record<string, string> = {
   C: 'x32010', F: 'xx3211', G: '320003', G7: '320001', Am: 'x02210', Dm: 'xx0231', Em: '022000', E: '022100',
   E7: '020100', 'B°': 'xxx431', Cmaj7: 'x32000', C7: 'x32310', Am7: 'x02010', AmMaj7: 'x02110', Am6: 'x04210',
   Fmaj7: 'xx3210', Dm7: 'xx0211', Em7: '020000', 'Bø7': 'x2323x', Csus4: 'x33011', C6: 'x35555', 'B♭': 'x13331',
-  A7: 'x02020', D7: 'xx0212',
+  A7: 'x02020', D7: 'xx0212', A: 'x02220', 'B♭7': 'x13131', 'E♭': 'x68886',
 };
 export type Frets = (number | null)[];
 export const parseGrip = (g: string): Frets => [...g].map(c => (c === 'x' ? null : Number(c)));

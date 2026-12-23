@@ -66,7 +66,7 @@ an inversion as a slash chord (C/E), never as a numeral over a bass note.
 | ♭III+ | "flat three augmented" | + after a numeral: the augmented chord on that note | in A harmonic minor: C+ | [[ch13]], Intermediate |
 | → | "to" | one chord moving to the next | V7 → I is G7 to C in the key of C | [[ch11]], Intermediate |
 | V7/ii {#secondary-dominant} | "five-seven of two" | a secondary dominant: the dominant 7th of a chord other than home. Between two numerals the slash reads "of", and the numeral on the left is counted in the key of the chord on the right | in C: V7/ii is A7, which leads to Dm; V7/V is D7 | [[ch15]], Intermediate |
-| subV7 {#tritone-substitution} | "sub five-seven" | the tritone substitute: the dominant 7th a tritone from V7, which has the same 3 and ♭7 with their jobs exchanged. Leading home it is also written ♭II7 | in C: D♭7 in place of G7 | [[ch15]], Advanced |
+| subV7 {#tritone-substitution} | "sub five-seven" | the tritone substitute: the dominant 7th a tritone from V7, which has the same 3 and ♭7 with their jobs exchanged. Leading home it is also written ♭II7 | in C: D♭7 in place of G7 | [[ch24]], Advanced |
 | ♭III, ♭VI, ♭VII, iv (in a major key) {#borrowed-chord} | "flat three", "flat six", "flat seven", "four minor" | borrowed chords: chords of the minor key on the same home note, used in the major key (modal mixture). The flat counts the root against the major scale | in C: E♭, A♭, B♭, Fm | [[ch16]], story by letter; Intermediate by numeral |
 | III, VI (in a major key) {#chromatic-mediant} | "three major", "six major" | with ♭III and ♭VI, the chromatic mediants: major chords a 3rd from home that keep one note of the home chord | in C: E and A | [[ch16]], Intermediate |
 | ♭II | "flat two" | the Neapolitan: a major chord on the note a half step above home, leading to V | in C: D♭ | [[ch16]], Advanced |
@@ -137,7 +137,7 @@ numeral over a bass note.
 | Word | What it means | Example | First taught |
 |---|---|---|---|
 | Tonicization {#tonicization} | making a chord other than home sound like home for a moment, most often with its own dominant 7th; the music then goes on in the old key | in C: A7 to Dm tonicizes D minor | [[ch15]], Intermediate |
-| Modulation {#modulation} | a change of key: the music stays, and the new chord keeps behaving like home | from C major to G major, with G as the new home | [[ch15]], Intermediate |
+| Modulation {#modulation} | a change of key: the music stays, and the new chord keeps behaving like home | from C major to G major, with G as the new home | [[ch15]], story |
 | Pivot chord {#pivot-chord} | a chord that two keys both have, used as the door from one to the other | D minor is ii in C and vi in F | [[ch15]], Intermediate |
 | Modal mixture {#modal-mixture} | using chords of the minor key on the same home note in a major key, or the other way round; "borrowing" is the everyday word | in C major: Fm, A♭, B♭, E♭, from C minor | [[ch16]], Intermediate |
 | Slide {#slide} | neo-Riemannian theory's name for the move between a major and a minor chord that share their 3rd: the root and the 5th each move one fret | C major (C E G) and C♯ minor (C♯ E G♯) | [[ch16]], Advanced |

@@ -55,6 +55,20 @@
 .book-dom-label { font-size: 0.24px; font-weight: 700; fill: var(--mv-from); font-family: var(--font-ui); pointer-events: none; }
 
 /* ---- the shared tritone */
+/* tritone-pull: the app's own drawing of a dominant 7th's tritone, larger */
+.book-fig-pull svg.ttd { width: 420px; max-width: 100%; margin: 10px auto; }
+/* torus-3d */
+.book-fig-torus svg { cursor: grab; touch-action: none; display: block; margin: 0 auto; }
+.book-fig-torus svg.turning { cursor: grabbing; }
+.book-torus-e { fill: none; stroke: var(--ink-2); stroke-width: 1.4; stroke-linecap: round; }
+.book-torus-e.row { stroke: var(--accent); stroke-width: 2; }
+.book-torus-e.m3 { stroke-dasharray: 2 4; }
+.book-torus-n { cursor: pointer; }
+.book-torus-n circle { fill: var(--card); stroke: var(--ink-2); stroke-width: 1.4; }
+.book-torus-n text { font-size: 13px; font-weight: 600; text-anchor: middle; fill: var(--ink); pointer-events: none; }
+.book-torus-n.lit circle { fill: var(--accent); stroke: var(--accent-strong); }
+.book-torus-n.lit text { fill: var(--on-ink); }
+.book-fig-torus input[type=range] { width: 220px; accent-color: var(--accent); cursor: pointer; }
 .book-tt-dot { fill: var(--card); stroke: var(--ink-2); stroke-width: 1.5; }
 .book-tt-dot.lit { fill: var(--accent); stroke: var(--accent-strong); }
 .book-tt-dot.home { fill: var(--soft); stroke: var(--home); stroke-width: 2; }

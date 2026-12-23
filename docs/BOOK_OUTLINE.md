@@ -210,7 +210,8 @@ chapters follow the blues root on screen, with A as the fallback (the key the bl
 
 **The chapters.** Reordered on 2026-12-17 (F60): Breakout A became Chapter 11, Chapter 7 lost its "Breakout" label,
 and Chapter 18 was split, its second half becoming Chapter 20. The printed numbers changed; the ids (the files'
-stems, in links and addresses) did not, so the id column differs from the number from Chapter 11 on.
+stems, in links and addresses) did not, so the id column differs from the number from Chapter 11 on. On 2026-12-23
+(F106) *The tritone* became a chapter of its own, 17, and the numbers after it moved by one.
 
 | No. | Id | Chapter | Its question |
 |---|---|---|---|
@@ -230,15 +231,16 @@ stems, in links and addresses) did not, so the id column differs from the number
 | 14 | ch13 | The key with two movable notes | Why does A minor keep borrowing a G♯? |
 | 15 | ch14 | The smallest moves | How do I change chords with the least motion? |
 | 16 | ch15 | Being pulled | How do I make any chord sound like a destination? |
-| 17 | ch16 | Color from outside the key | Where do the chords that are not in the key come from? |
+| 17 | ch24 | The tritone | Why do two notes six frets apart want to move? |
+| 18 | ch16 | Color from outside the key | Where do the chords that are not in the key come from? |
 | Breakout | brB | Two rulers (the app's own) | |
-| 18 | ch17 | The key under your hand | How do I see seven notes in a whole neck? |
-| 19 | ch18 | Chords you can hold | Which strings? |
-| 20 | ch23 | Fewer notes, more notes | What can I play with two notes of a chord, and what does a six-string grip add? |
-| 21 | ch19 | A chord's own scale | Which notes can I add to this chord? |
-| 22 | ch20 | Twelve bars, three chords | Why does the blues sound settled on a 7th chord? |
-| 23 | ch21 | One scale over three chords | Why do some of the five notes sting? |
-| 24 | ch22 | Beyond three chords | What makes a blues change sound like a change? |
+| 19 | ch17 | The key under your hand | How do I see seven notes in a whole neck? |
+| 20 | ch18 | Chords you can hold | Which strings? |
+| 21 | ch23 | Fewer notes, more notes | What can I play with two notes of a chord, and what does a six-string grip add? |
+| 22 | ch19 | A chord's own scale | Which notes can I add to this chord? |
+| 23 | ch20 | Twelve bars, three chords | Why does the blues sound settled on a 7th chord? |
+| 24 | ch21 | One scale over three chords | Why do some of the five notes sting? |
+| 25 | ch22 | Beyond three chords | What makes a blues change sound like a change? |
 
 **Where fusion and the virtual root enter: their own chapter, Chapter 3.** Chapter 2 is about two notes and
 already carries two ideas and both of the book's measurements; fusion is about many notes and one pitch, seven

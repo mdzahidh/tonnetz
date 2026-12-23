@@ -67,7 +67,7 @@ A7 to D7, bar 4 into bar 5, on the 4th and 3rd strings.
 
 Players add chords to the twelve bars. Nearly every one is a pull into one of the three chords, something you already know from [[ch15]].
 
-The simplest: in bar 12, trade E7 for B♭7, its tritone substitute ([[ch15#two-notes]]). B♭7's guide tones, D and A♭, are E7's D and G♯, so your two fingers stay at frets 6 and 7. Only the bass moves, from E to B♭, one fret above home.
+The simplest: in bar 12, trade E7 for B♭7, its tritone substitute ([[ch24#two-notes]]). B♭7's guide tones, D and A♭, are E7's D and G♯, so your two fingers stay at frets 6 and 7. Only the bass moves, from E to B♭, one fret above home.
 
 ::listen same-shape-two-basses "Hear E7 and B♭7 on the same two notes"
   > The two notes G♯ and D with E in the bass, then A7. Then the same two notes with B♭ in the bass, then A7.

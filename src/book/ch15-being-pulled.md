@@ -4,15 +4,15 @@ title: Being pulled
 part: "III · Moving between chords"
 order: 15
 question: How do I make any chord sound like a destination?
-summary: The pull of V7 toward home works on any major or minor chord. Build a dominant 7th a 5th above the chord you want to reach. Inside a key these are the secondary dominants, and each brings in a note or two from outside. The pull sits in the chord's tritone, which two dominant 7ths share, so one can stand in for the other (the tritone substitution).
+summary: The pull of V7 toward home works on any major or minor chord. Build a dominant 7th a 5th above the chord you want to reach. Inside a key these are the secondary dominants, and each brings in a note or two from outside. Go on in the new key, with a chord both keys have on the way, and the key itself has changed.
 needs: [ch05, ch11, ch12, ch14]
 after:
   - find the dominant 7th that leads into any major or minor chord
   - say which outside note it borrows, and where that note goes
-  - swap a dominant 7th for the one a tritone away, and say why that works
-terms: [secondary-dominant, tritone-substitution, tritone, tonicization, modulation, pivot-chord, into, toAny]
-next: ch16
-absorbs: [into@into, toAny@portable, sub@sub, keys@keys]
+  - go from one key to a near one and back by a chord they share
+terms: [secondary-dominant, tonicization, modulation, pivot-chord, into, toAny]
+next: ch24
+absorbs: [into@into, toAny@portable, keys@keys, changeKey@changing-key]
 ---
 
 ## Passing through, or arriving
@@ -97,58 +97,39 @@ So play D minor as ii of C, follow it with C7, and land on F. You have walked th
 
 :::
 
-## Two notes carry the pull {#two-notes}
+## Going to another key {#changing-key}
 
-In every dominant 7th, the two notes that carry the pull are its 3 and its ♭7. They are six frets apart: a tritone.
+So far each pull was a visit: A7 to D minor, and the song goes on in C. Now stay.
 
-The tritone is the middle fret of [[ch05]]: six frets, half of twelve. Go up a tritone from B and you reach F; go up another and you are on B again. Turned upside down, a tritone is still a tritone.
+Play C, A minor, D7, G. A minor is a chord of C. It is a chord of G too, and D7 is the chord that leans on G. By the time G arrives, the song can carry on there as if G had been home all along. To come back, do the same the other way: G, A minor, G7, C.
 
-That means the same two frets can be the 3 and ♭7 of *two* chords. In G7 they are B and F. Count six frets from G and you reach D♭, and D♭7 is D♭, F, A♭, C♭. Its 3 is F. Its ♭7 is C♭, which is B's fret.
+::listen key-change "Hear C to G, and back to C"
+  > C, A minor, D7, G. Then G, A minor, G7, C. A minor is the same chord in both.
 
-::figure shared-tritone key=C
-  > G7 and D♭7, one above the other, with the two frets they share lit: B and F. Step each chord on to C and watch the shared pair close in by one fret each. G7 keeps its root, as the 5th of C; every note of D♭7 moves one fret.
+That is most of what changing key takes: a chord both keys have, then the new key's dominant 7th, then the new home.
 
-So D♭7 leans on C just as G7 does. Trading one for the other is the **tritone substitution**.
+How many chords two keys share depends on how many notes they share. C and G differ by one note, F against F♯, and share four major and minor chords: C, Em, G and Am. C and E differ by four notes, and share none.
 
-::listen tritone-swap "Hear G7 traded for D♭7"
-  > D minor, G7, C. Then D minor, D♭7, C. The two middle chords share B and F. Listen to the lowest note: in the second, it walks down one fret at a time.
+| From C to | Notes that change | A way there |
+|---|---|---|
+| G | F to F♯ | C, Am, D7, G |
+| F | B to B♭ | C, C7, F |
+| A minor | none | C, Dm, E7, Am |
+| D | F and C to F♯ and C♯ | C, Em, A7, D |
 
-On the guitar, take the shape of an open C7, move it up one fret and leave out the top string: x4342x. Play Dm, D♭7, C, and the bass goes D, D♭, C.
+Look at the way to F. C itself is the 5 of F, so home only has to add its ♭7.
 
-:::advanced The tritone substitution {#sub} | Why can D♭7 stand in for G7?
+{practice} A single dominant 7th and its chord sound like a visit. A key sounds changed once the music goes on using the new notes, usually with an ending or two there. Where a visit stops and a change begins is a matter of judgment, and books differ.
 
-Because the two notes that resolve are the same frets, with their jobs exchanged.
+:::intermediate When the keys share no chord | How do you get from C to E?
 
-| | In G7 | In D♭7 | Into C |
-|---|---|---|---|
-| B (C♭) | the 3 | the ♭7 | rises one fret to C |
-| F | the ♭7 | the 3 | falls one fret to E |
+Borrow one. In C, A minor is vi. In E, A minor is iv of E *minor*, a chord players bring into E major all the time ([[ch16]]). So play C, Am, B7, E: the last step before the dominant is a chord from the new key's minor side.
 
-What differs is the rest. G7's root falls a 5th to C. D♭7's root slides down one fret to C, and its 5th, A♭, slides down one fret to G. Every note of D♭7 moves one fret.
+It works from the other end as well. C to A♭: F minor is iv, borrowed, in C, and vi in A♭. So C, Fm, E♭7, A♭.
 
-{practice} Analysts write the chord **subV7**, "sub five-seven", and when it leads home, ♭II7. It is a habit of jazz above all: Dm7, D♭7, Cmaj7 puts a bass line of D, D♭, C under a progression that would otherwise jump.
+And where nothing helps, the new dominant can come with no warning: C, A♭7, D♭. It is sudden, and songs use it for that.
 
-:::
-
-:::advanced The frets make the ambiguity exact | Is the fretted B to F nearer to G7's tuning of it, or to D♭7's?
-
-Neither. Tune G7 pure, as harmonics 4, 5, 6 and 7 of G (Chapter 13). B is harmonic 5 and F is harmonic 7, so B up to F is 7/5: 582.5¢.
-
-Tune D♭7 the same way. Now F is harmonic 5 and C♭ is harmonic 7. From B (C♭) up to F is the other way round the octave: 2 ÷ 7/5 = 10/7, which is 617.5¢.
-
-The fret gives 600¢. That is exactly half way: 600 − 582.5 = 17.5 and 617.5 − 600 = 17.5.
-
-{worked out} So on a guitar the tritone leans toward neither chord. The frets do not tell the two readings apart, and that is what lets one stand in for the other.
-
-:::
-
-:::math Why two dominant 7ths a tritone apart share a tritone | Does it work from every root?
-
-Count in frets above a root r. A dominant 7th has its 3 at r + 4 and its ♭7 at r + 10.
-
-Move the root six frets, to r + 6. The new 3 is at r + 6 + 4 = r + 10. The new ♭7 is at r + 6 + 10 = r + 16, and 16 − 12 = 4: the note r + 4.
-
-So the pair {r + 4, r + 10} belongs to both chords, with 3 and ♭7 exchanged. It works from every root, and only for roots six frets apart, because 6 + 6 = 12: the tritone is the one interval that is its own inversion.
+In the app, press the key's name over the map, and choose a key under **Change key**: it lists the notes that change, the chords in both, and a way there and back, each with a play button.
 
 :::
 
@@ -167,15 +148,15 @@ In the app, a chord's panel lists what leads there: the chords of the key first,
 
 Any chord can be made a destination: add one chord in front of it. And the outside notes in a song stop being accidents. A C♯ in the key of C is usually on its way to D.
 
-## Next: color from outside the key
+## Next: the tritone
 
-Secondary dominants leave the key in order to point back into it. But some outside chords do not point anywhere. They just color the key. Where do those come from?
+Every chord in this chapter leaned by the same two notes, its 3 and its ♭7. They are six frets apart. What is it about that distance?
 
 ## Try it
 
 - **Ear** Play "Hear D minor reached two ways". In which one does D minor sound like a destination?
 - **Neck** Play C, A7, Dm, G7, C with open chords. Say aloud the note each 7th chord borrows, if it borrows one. (A7: C♯. G7: none.)
-- **Neck** Play it again with D♭7 (x4342x) in place of G7, and sing the bass: D, D♭, C. *(Advanced)*
+- **Neck** Play C, Am, D7, G, and stay in G for a while: G, C, D7, G. Then G, Am, G7, C. Where does it start to feel like home again?
 - **Figure** In the dominant figure, pick each chord of the key in turn and name its dominant 7th before the figure draws it.
 - **Figure** For each one, name the note or notes it borrows. *(Intermediate)*
 - **Map** Find the dominant 7th of A minor, and follow its G♯. (E7; G♯ rises to A.) *(Intermediate)*
@@ -184,9 +165,6 @@ Secondary dominants leave the key in order to point back into it. But some outsi
 
 ## In short
 
-{worked out} A dominant 7th a 5th above any major or minor chord leads into it, its 3 rising one fret to the chord's root; in C these secondary dominants borrow C♯, D♯ and F♯, B♭, F♯, and G♯. A dominant 7th's 3 and ♭7 form a tritone, and the dominant 7th six frets away holds the same two frets with their jobs exchanged: the tritone substitution.
+{worked out} A dominant 7th a 5th above any major or minor chord leads into it, its 3 rising one fret to the chord's root; in C these secondary dominants borrow C♯, D♯ and F♯, B♭, F♯, and G♯. Two keys one note apart share four of their six major and minor chords, and any of those can be the way across.
 
-{practice} That a dominant 7th resolves down a 5th is tonal music's habit; secondary dominants, tonicization and pivot chords are its standard terms, and the tritone substitution is jazz practice.
-
-<!-- checked 2026-12-15 (review RR3E): "subV7" as the usual written form (Berklee and jazz-theory texts use subV7 or SubV; confirmed from memory of those texts, no source opened). -->
-<!-- verify: The outline lists the tritone's "fits two series equally well" as hearing research; no source was checked, so the chapter gives it as arithmetic (582.5¢ and 617.5¢ around 600¢) and claims nothing about what listeners hear. -->
+{practice} That a dominant 7th resolves down a 5th is tonal music's habit; secondary dominants, tonicization, modulation and pivot chords are its standard terms.

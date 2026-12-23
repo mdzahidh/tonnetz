@@ -69,6 +69,12 @@ export const PROGRAMS_35: Record<Listen35, () => Step[]> = {
   'with-its-dominant': () => [grip('C', 'x32010', 1.5), grip('Dm', 'xx0231', 1.5), pause(), grip('C', 'x32010', 1.5), grip('A7', 'x02020', 1.5), grip('Dm', 'xx0231', 1.5)],
   'tritone-swap': () => [grip('Dm', 'xx0231', 1.5), grip('G7', '320001', 1.5), grip('C', 'x32010', 1.5), pause(),
     grip('Dm', 'xx0231', 1.5), grip('D♭7', 'x4342x', 1.5), grip('C', 'x32010', 1.5)],
+  'key-change': () => [...[['C', 'x32010'], ['Am', 'x02210'], ['D7', 'xx0212'], ['G', '320003']].map(([n, g]) => grip(n, g, 1.4)), pause(),
+    ...[['G', '320003'], ['Am', 'x02210'], ['G7', '320001'], ['C', 'x32010']].map(([n, g]) => grip(n, g, 1.4))],
+  // ---- The tritone (ch24): B and F close onto C and E, or open onto B♭ and G♭; one °7, four chords
+  'two-ways-out': () => { const pair = (a: string, b: string) => step(1.3, [string(hzOf(a)), string(hzOf(b))], `${a} ${hz(hzOf(a))} + ${b} ${hz(hzOf(b))} Hz`);
+    return [pair('B3', 'F4'), pair('C4', 'E4'), pause(), pair('B3', 'F4'), pair('B♭3', 'G♭4')]; },
+  'four-doors': () => [['C', 'x32010'], ['E♭', 'x68886'], ['G♭', '244322'], ['A', 'x02220']].flatMap(([n, g], i) => [...(i ? [pause(0.4)] : []), grip('B°7', 'x2313x', 1.2), grip(n, g, 1.4)]),
   // ---- Chapter 16
   'borrowed-loop': () => {
     const once = [grip('C', '8-10-10-9-8-8', 1.5), grip('A♭', '466544', 1.5), grip('B♭', '688766', 1.5), grip('C', '8-10-10-9-8-8', 1.5)];

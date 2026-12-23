@@ -1060,6 +1060,29 @@ next, so that they rest on what the one before it taught.
 - Numbers, numerals and the word for why, on whatever is lit outside the key (MAP-20, THEORY-15), in words as well as
   color. Test: the classes of Fm, A♭, B♭7, D7, E7, D♭7, D♭ and F♯m in C, carried to all 12 major keys, and their like in minor.
 
+## C2 to C6 · A place to compose (built in batch, 2026-12-23)
+
+### C2.1 · — · The chord's view in two halves, and the library
+**Tier:** theory · **Status:** done 2026-12-23 C2.1 (`tests/progressions.test.ts`, `ui-check: chord-view`)
+- In the key and on its own; "Where it goes" and "What leads here" one relation read both ways; progressions and cadences,
+  heard; the map slides smoothly (F98, F94, F110).
+
+### C3.1 · — · A mode as home
+**Tier:** theory · **Status:** done 2026-12-23 C3.1 (`tests/modes.test.ts`, `ui-check: mode-home`)
+- One home, a note and a mode, for every view (F100, ARCH D6).
+
+### C4.1 · — · The key's view, and changing key
+**Tier:** theory · **Status:** done 2026-12-23 C4.1 (`tests/keyPanel.test.ts`, `ui-check: key-view`)
+- With nothing picked: chords by job, progressions, endings, chords from outside, and a way to any other key and back (F99).
+
+### C5.1 · — · My progression
+**Tier:** any · **Status:** done 2026-12-23 C5.1 (`tests/row.test.ts`, `ui-check: my-progression`)
+- Built, heard, looped, continued, moved to another key, kept in the address.
+
+### C6.1 · — · The book catches up
+**Tier:** theory · **Status:** done 2026-12-23 C6.1 (`tests/bookFigures3.test.ts`, `ui-check: book-figures-3`)
+- The tritone, a chapter (F106); going to another key (Chapter 16); the map rolled up in 3-D (F90).
+
 ## After the review
 
 Not in this release (decision 11). Sound (DO-5), building and keeping a progression (DO-6), a link that

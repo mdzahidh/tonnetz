@@ -32,7 +32,7 @@ Collect them. The roots are A, D and E. The ♭7s are G, C and D, and D is alrea
 
 Counted from A they are 1, ♭3, 4, 5 and ♭7. The standard name is the **minor pentatonic** scale: "penta" for five.
 
-So the scale is not a stranger to the chords. It is made of the two notes of each chord that say the most about a blues: where the bass is, and the 7th that Chapter 22 was about.
+So the scale is not a stranger to the chords. It is made of the two notes of each chord that say the most about a blues: where the bass is, and the 7th that Chapter 23 was about.
 
 ## The chord changes, so the note changes {#fit}
 
@@ -113,9 +113,9 @@ Count each of the five notes from the root of the chord that is sounding, not fr
 | E | 5 | 9 | 1 |
 | G | ♭7 | 4 | ♭3 |
 
-A **chord tone** is a 1, 3, 5 or ♭7. The 9 is a tension that rings (Chapter 21), which is why E fits over D7.
+A **chord tone** is a 1, 3, 5 or ♭7. The 9 is a tension that rings (Chapter 22), which is why E fits over D7.
 
-Every 4 in the table rubs. It is a half step above the chord's major 3rd: D above C♯, G above F♯, A above G♯. That is Chapter 21's avoid note, three times.
+Every 4 in the table rubs. It is a half step above the chord's major 3rd: D above C♯, G above F♯, A above G♯. That is Chapter 22's avoid note, three times.
 
 C over E7 is the ♭6: a half step above the chord's 5th, B. It rubs too.
 
