@@ -68,7 +68,7 @@ h1 { margin: 0; font-size: var(--fs-heading); }
 
 .diagram { border: 1px solid var(--card-border); border-radius: var(--radius); background: var(--card); overflow: hidden; }
 .mapwrap { position: relative; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background: var(--map-bg); }
-svg.map { -webkit-tap-highlight-color: transparent; display: block; width: 100%; height: clamp(300px, calc(100dvh - var(--map-chrome, 240px)), 1600px); touch-action: none; user-select: none; cursor: grab; font-family: inherit; }
+svg.map { -webkit-tap-highlight-color: transparent; display: block; width: 100%; height: clamp(300px, calc(100dvh - var(--map-chrome, 240px)), 1600px); touch-action: none; user-select: none; -webkit-user-select: none; cursor: grab; font-family: inherit; }
 svg.map.panning { cursor: grabbing; }
 .zoom { position: absolute; right: 10px; top: 10px; display: flex; flex-direction: column; gap: 4px; }
 /* back and forward through the chords picked: beside the zoom buttons, the same buttons */
@@ -524,7 +524,7 @@ button.alt[aria-pressed="true"] { border-color: var(--accent); color: var(--acce
 .boxneck .boxlab.on.none rect { stroke: var(--accent); stroke-dasharray: 3 3; }
 .boxneck .boxlab:focus-visible rect { stroke: var(--accent); stroke-width: 2.4; }
 .fd.neck { display: block; width: 100%; height: auto; max-width: 420px; }
-.line-card .lc-head { cursor: grab; touch-action: none; user-select: none; }
+.line-card .lc-head { cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; }
 .line-card .lc-head.dragging { cursor: grabbing; }
 .line-card .lc-grip { color: var(--mute); flex: none; margin-right: 2px; }
 .lc-head b { flex: 1; white-space: nowrap; }
@@ -611,7 +611,7 @@ table.smap tr.iv td small { display: block; font-size: var(--fs-caption); color:
     background: var(--mute); border: 2px solid var(--card); box-sizing: border-box; }
   .dock-grip:hover::after, .dock.sizing .dock-grip::after { background: var(--ink); }
   .dock-grip:focus-visible { outline: none; } .dock-grip:focus-visible::after { outline: 2px solid var(--accent); outline-offset: 1px; }
-  .dock.sizing, .dock.sizing * { user-select: none; cursor: ns-resize; }
+  .dock.sizing, .dock.sizing * { user-select: none; -webkit-user-select: none; cursor: ns-resize; }
 }
 .dock-pane { padding: 8px 16px 10px; font-size: var(--fs-ui); container-type: inline-size; }
 /* Side by side (772px and more inside, 272 + 24 + 420 and a margin): at the left, what the neck shows in words (the
@@ -909,7 +909,7 @@ table.harm.over .rub { color: #c2410c; }
     background: var(--mute); border: 2px solid var(--card); box-sizing: border-box; }
   .rc-edge:hover::after, .sizing-w .rc-edge::after { background: var(--ink); }
   .rc-edge:focus-visible { outline: none; } .rc-edge:focus-visible::after { outline: 2px solid var(--accent); outline-offset: 1px; }
-  .sizing-w, .sizing-w * { user-select: none; cursor: ew-resize !important; }
+  .sizing-w, .sizing-w * { user-select: none; -webkit-user-select: none; cursor: ew-resize !important; }
   /* folded: a rail the panel's height, its button at the top and its name down it; a click anywhere opens it */
   .rightcol.folded { border: 1px solid var(--line); border-radius: var(--radius); background: var(--card); cursor: pointer; }
   .rightcol.folded:hover { background: var(--soft); }

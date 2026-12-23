@@ -113,6 +113,24 @@ export const SCENARIOS = [
         return [...document.querySelectorAll('svg.map g.note:not(.rep)')].filter(g => { const q = g.querySelector('circle').getBoundingClientRect(); return bs.some(b => b.left < q.right - 3 && b.right > q.left + 3 && b.top < q.bottom - 3 && b.bottom > q.top + 3); }).map(g => g.textContent.trim()); });
       if (under.length) bad.push(`under the map's top row: ${under.join(', ')}`);
       check(!bad.length, bad.join('; ')); } },
+  { name: 'drag-selects-nothing', finding: 'F104', does: 'Drag the map from an empty place, from a chord\'s triangle and from a note, right across the names and back, in the Key and Blues views and on the circle of fifths; drag a move\'s card by its head and the neck\'s edge up and down: no text on the page is ever selected.',
+    async run(t) { const bad = [];
+      const sel = pg => pg.evaluate(() => { const g = getSelection(); return g.rangeCount && !g.isCollapsed ? String(g).replace(/\s+/g, ' ').trim().slice(0, 40) || 'names on the map' : ''; });
+      const drag = async (pg, what, [x, y], [X, Y]) => { await pg.evaluate(() => getSelection().removeAllRanges());
+        await pg.mouse.move(x, y); await pg.mouse.down(); await pg.mouse.move(X, Y, { steps: 12 }); const mid = await sel(pg);
+        await pg.mouse.move((x + X) / 2, (y + Y) / 2, { steps: 6 }); await pg.mouse.up(); const end = await sel(pg);
+        if (mid || end) bad.push(`${what}: selects "${mid || end}"`); };
+      const mid = (pg, q) => pg.evaluate(q => { const r = [...document.querySelectorAll(q)].map(e => e.getBoundingClientRect()).find(r => r.width && r.left > 300 && r.left < 900 && r.top > 200 && r.top < 500); return r && [r.left + r.width / 2, r.top + r.height / 2]; }, q);
+      for (const [name, url] of [['Key', '/#0'], ['Blues', '/?view=blues'], ['circle', '/#0']]) { const pg = await t.open(url); await pg.waitForTimeout(600);
+        if (name === 'circle') { await pg.click('button[data-circle]'); await pg.waitForTimeout(3000); }
+        const m = await pg.evaluate(() => { const r = document.querySelector('svg.map').getBoundingClientRect(); return [r.left, r.top, r.width]; });
+        await drag(pg, `${name}, from an empty place`, [m[0] + 12, m[1] + 90], [m[0] + m[2] * 0.6, m[1] + 330]);
+        for (const [what, q] of [['a chord', 'svg.map g.tri text'], ['a note', 'svg.map g.note text']]) { const p = await mid(pg, q); if (!p) { if (name !== 'circle') bad.push(`${name}: no ${what.slice(2)} in view to drag`); continue; } await drag(pg, `${name}, from ${what}`, p, [p[0] + 260, p[1] + 90]); }
+        await pg.context().close(); }
+      const pg = await t.open('/?chord=Dm#0'); await pg.waitForTimeout(500); await pg.click('[data-move="out|G"]'); await pg.waitForTimeout(700);
+      const h = await pg.locator('.line-card .lc-head').boundingBox(); await drag(pg, 'the move\'s card', [h.x + 40, h.y + 12], [h.x - 200, h.y - 120]);
+      const g = await pg.locator('.dock-grip').boundingBox(); await drag(pg, 'the neck\'s edge', [g.x + g.width * 0.3, g.y + g.height / 2], [g.x + g.width * 0.3, g.y + 90]);
+      check(!bad.length, bad.join('; ')); } },
   { name: 'map-readable', finding: 'U1', does: 'At the default view on a desktop screen (1440 × 900) the map opens on the key, and every chord name and note name on it is large enough to read; it stays so with the details panel open, and with the neck folded and opened again.',
     async run(t) { const pg = await t.open('/'), want = t.cfg.readable, bad = [];
       const measure = async where => { await pg.waitForTimeout(450);

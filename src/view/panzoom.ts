@@ -132,6 +132,10 @@ export function panZoom(svg: SVGSVGElement, inset: () => { left: number; right?:
     vb[0] += dx * s; vb[1] += dy * s; set();
   }, { passive: false });
 
+  // a press on the map starts no text selection: `user-select: none` is not enough in Safari, which then selects the
+  // whole drawing as one object of its parent and washes it blue (F104)
+  svg.addEventListener('selectstart', e => e.preventDefault());
+
   const ptrs = new Map<number, [number, number]>();
   let moved = 0, pinch0 = 0;
   svg.addEventListener('pointerdown', e => {

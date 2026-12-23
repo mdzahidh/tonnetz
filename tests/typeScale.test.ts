@@ -36,4 +36,9 @@ describe('the type scale (F63)', () => {
       .filter(sel => !/^@supports/.test(sel) && !/^(body \*|\.kb-slim)$/.test(sel.split(',').pop()!.trim()));
     expect(others).toEqual([]);
   });
+  it('what is dragged is never selected, in Safari too, which knows only the prefixed name (F104)', () => {
+    const bad = FILES.flatMap(f => [...readFileSync(f, 'utf8').matchAll(/([^{}]*)\{([^{}]*)\}/g)]
+      .filter(m => /(^|[^-])user-select:/.test(m[2]) !== /-webkit-user-select:/.test(m[2])).map(m => `${f}: ${m[1].trim().slice(-50)}`));
+    expect(bad).toEqual([]);
+  });
 });
