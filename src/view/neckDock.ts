@@ -62,6 +62,7 @@ const MODES: [string, string][] = [
 /** the modes by the triad on their home (the 1, 3 and 5 of each), brightest first: indices into MODES. Each
  *  differs from the next by one lowered note (Lydian ♯4 → Ionian → Mixolydian ♭7; Dorian → Aeolian ♭6 → Phrygian ♭2) */
 const MODE_GROUPS: [string, number[]][] = [['Major', [3, 0, 4]], ['Minor', [1, 5, 2]], ['Diminished', [6]]];
+const LOCRIAN = 6;
 let modeFor = '', modePick = 0;
 
 /** the interval above home of the note k letters up, `acc` half steps off the major scale's: short (M3) and long */
@@ -113,6 +114,10 @@ export interface DockInput {
   key: Key;
   keyName: string;
   chord: TypedChord | null;                   // the chord on display, if any
+  /** the mode that is home (ARCH D6), as the index of its button; none: the key's own */
+  mode?: number;
+  /** a mode chosen as home: every view counts from it. The key's own brings the key back */
+  setMode?(i: number): void;
   /** the Blues view: the same neck, with the blues' scales beside it */
   blues?: boolean;
   /** the learner's level: Beginner sees the key's notes and the chord's shape; Advanced adds inversions and avoid notes */
@@ -185,8 +190,10 @@ export function renderDock(el: HTMLElement, o: DockInput) {
   const redraw = () => renderDock(el, o);
   const set = (f: () => void) => () => { f(); save(); redraw(); };
   const names = MAJ.map((f, i) => pretty(spellUp(T, i, f)));        // T major, from T: the key's seven notes
-  const keyId = `${T}|${home.minor}`;
-  if (modeFor !== keyId) { modeFor = keyId; modePick = home.minor ? 5 : 0; }
+  // (the scale beside the neck is the home's; Locrian alone is looked at without being home, its own chord diminished)
+  const homeMode = o.mode ?? (home.minor ? 5 : 0), keyId = `${T}|${home.minor}|${homeMode}`;
+  if (modeFor !== keyId) { modeFor = keyId; modePick = homeMode; }
+  const turnTo = (i: number) => { view = 'scale'; if (o.setMode && i !== LOCRIAN) { modePick = i; o.setMode(i); } else { modePick = i; redraw(); } };
   // in the blues a dominant 7th's own scale is its Mixolydian; another chord there gets no scale line (G7)
   const blSc = o.blues && c ? bluesChordScale(c) : null, blDom = !!blSc;
   const sc = c ? blSc ?? chordScale(c, key) : null;
@@ -243,7 +250,7 @@ export function renderDock(el: HTMLElement, o: DockInput) {
       const b = H('button', { type: 'button', class: 'mode-chip' + (i === keyMode ? ' key' : '') + (i === chordModeIx ? ' chord' : ''), 'aria-pressed': String(i === modePick),
         title: `${names[i]} ${MODES[i][0]}: ${MODES[i][1]}${i === keyMode ? `; the scale of ${keyName}, the key you picked` : ''}${i === chordModeIx ? `; the scale of ${c!.name}, the chord you picked` : ''}` },
         H('b', {}, names[i]), ` ${MODES[i][0]}`);
-      b.addEventListener('click', () => { modePick = i; view = 'scale'; redraw(); });
+      b.addEventListener('click', () => turnTo(i));
       return b;
     };
     const chips = H('div', { class: 'modes', role: 'group', 'aria-label': 'Mode' }, ...MODE_GROUPS.map(([g, is]) =>
@@ -255,7 +262,8 @@ export function renderDock(el: HTMLElement, o: DockInput) {
           H('tr', {}, H('th', {}, 'Note'), ...rows.map((r, k) => H('td', { class: k ? '' : 'home' }, r.name))))))
       : H('div', { class: 'ds-text' },
         H('p', { class: 'ds-title' }, H('b', {}, `${modeRoot} ${MODES[modePick][0]}`), ` · ${isKey ? keyName : MODES[modePick][1]}`, info('keyNeck')),
-        table, H('p', { class: 'mg-head' }, 'Modes', info('modes')), chips);
+        table, H('p', { class: 'mg-head' }, 'Modes', info('modes')), chips,
+        ...(modePick === LOCRIAN ? [H('p', { class: 'mg-note' }, `Its own chord, ${names[6]}°, has no perfect 5th to rest on, so Locrian is a scale to play over ${names[6]}ø7, not a home.`)] : []));
   }
 
   // ---- what is shown: the 1, each note's name and label, the notes drawn bold
@@ -268,7 +276,7 @@ export function renderDock(el: HTMLElement, o: DockInput) {
   const copy = copyOf(bx, all), lowCopy = all[0].again ?? null;
   const inPicked = (frets: (number | null)[]) => inBox(frets, bx) || (!!copy && inBox(frets, copy));
   const one = v === 'chord' ? c!.root : modeRoot;
-  const onePc = pcOf(one), homePc = pcOf(home.name);
+  const onePc = pcOf(one), homeName = bl ? home.name : names[homeMode], homePc = pcOf(homeName);
   // a chord tone as the chord spells it; any other note of the key as the key does (F, not G♯ Dorian's E♯); the rest
   // as the chord's scale does
   const keyNote = (pc: number) => (bl ? undefined : names.find(n => pcOf(n) === pc));
@@ -313,7 +321,7 @@ export function renderDock(el: HTMLElement, o: DockInput) {
   const ownUp = (): Voicing | null => {
     // (the home chord only: its shape is the box's own, the one `up` sends up the neck, within the box's true
     // frets an octave up, 11–15)
-    if (!all[0].up || !lowCopy || onePc !== homePc || minorChord !== home.minor) return null;
+    if (!all[0].up || !lowCopy || onePc !== pcOf(home.name) || minorChord !== home.minor) return null;
     const want = all[0].shape;
     return fit({ shape: all[0].shape, lo: lowCopy.lo - 1, hi: lowCopy.lo + 3 }).find(w => shapeOf(w, onePc, minorChord, want) === want) ?? null;
   };
@@ -539,7 +547,7 @@ export function renderDock(el: HTMLElement, o: DockInput) {
     const sw = (...k: SVGElement[]) => { const g = S('svg', { class: 'sw', viewBox: '0 0 28 16', width: 28, height: 16, 'aria-hidden': 'true' }); g.append(...k); return g; };
     const item = (k: SVGElement, t: string) => H('span', { class: 'item' }, k, H('span', {}, t));
     const items = [
-      ...(homeSeen ? [item(sw(S('path', { d: starPath(14, 8, 7), class: 'home-star' })), `home: ${pretty(home.name)}, the key’s home note`)] : []),
+      ...(homeSeen ? [item(sw(S('path', { d: starPath(14, 8, 7), class: 'home-star' })), `home: ${pretty(homeName)}${homeMode === keyMode || bl ? ', the key’s home note' : `, home of ${homeName} ${MODES[homeMode][0]}`}`)] : []),
       ...(rootSeen ? [item(sw(S('circle', { cx: 14, cy: 8, r: 7, class: 'key-root' })),
         `the 1: ${pretty(one)}, the ${v === 'chord' ? 'chord’s root' : 'scale’s first note'}`)] : []),
       ...(avoidSeen ? [item(sw(S('circle', { cx: 14, cy: 8, r: 6.5, class: 'key-avoid' })),
@@ -623,7 +631,7 @@ export function renderDock(el: HTMLElement, o: DockInput) {
   const scaleRef = () => {
     const b = H('button', { type: 'button', class: 'mode-chip inline' + (chordModeIx === keyMode ? ' key' : ''), 'aria-pressed': 'false',
       title: `Show ${names[chordModeIx]} ${MODES[chordModeIx][0]} on the neck and beside it` }, H('b', {}, names[chordModeIx]), ` ${MODES[chordModeIx][0]}`);
-    b.addEventListener('click', () => { modePick = chordModeIx; view = 'scale'; notesOpen = false; redraw(); });
+    b.addEventListener('click', () => { notesOpen = false; turnTo(chordModeIx); });
     return b;
   };
   const outside = !!sc?.outside && !bl && !(c && asLeadingTone7(c, o.key));   // (B°7 in A minor is the key's G♯°7)

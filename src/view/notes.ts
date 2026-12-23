@@ -6,7 +6,8 @@ import majorJson from '../../reference/key-story/data/major.json';
 import minorJson from '../../reference/key-story/data/minor.json';
 import { mod, type Pt } from '../core/cd';
 import { pcOf, pretty, spellUp, stepRatio } from './theory';
-import { degreeIn, inKey, numeralOf, type Key, type Quality } from './transitions';
+import { MODE, modeLabel, scaleOf } from './modes';
+import { degreeIn, inKey, modeChords, numeralOf, type Key, type Quality } from './transitions';
 
 // ---------------------------------------------------------------- chords on a root, common to advanced
 // Each tone: [its name in the formula, letter steps and half steps above the root, its lattice step]. The
@@ -118,21 +119,22 @@ export function noteInKey(key: Key, note: string): NoteInKey {
   const s = mod(pcOf(note) - pcOf(key.tonic), 12), degree = pretty(degreeIn(key, note));   // 𝄫7, as the map writes it
   const onScale = inKey(key, [note], true);
   const out: NoteInKey = { degree, onScale, inChords: [], onIt: [], facts: [] };
-  if (!onScale) out.off = offLine(key, s, degree);
+  if (!onScale && !key.mode) out.off = offLine(key, s, degree);
   // its pure ratio, from the notes' data (written for C major and A minor), and its degree's name and tendency
   const d = key.kind === '' ? MAJ.find(n => n.pc === s) : MIN.find(n => mod(n.pc - 9, 12) === s);
-  if (d) Object.assign(out, { ratio: d.ratio, cents: cents(d.ratio) });
-  const dn = onScale ? DEGREE[key.kind][s] : undefined;
+  if (d && !key.mode) Object.assign(out, { ratio: d.ratio, cents: cents(d.ratio) });
+  // (with a mode as home the textbook tendencies, which lean on a leading tone, are not claimed: only home is)
+  const dn = onScale && (!key.mode || s === 0) ? DEGREE[key.kind][s] : undefined;
   if (dn) Object.assign(out, { name: dn[0], tendency: dn[1] });
   // the key's chords that hold it, as spelled: in A minor A♭ is no tone of E (V); G♯ is (RB6)
-  for (const [h, q] of COMMON[key.kind]) {
-    const root = spellUp(key.tonic, [0, 1, 1, 2, 2, 3, 3, 4, 5, 5, 6, 6][h], h);
+  const common: [string, Quality][] = key.mode ? modeChords(key).map(y => [y.root, y.q]) : COMMON[key.kind].map(([h, q]) => [spellUp(key.tonic, [0, 1, 1, 2, 2, 3, 3, 4, 5, 5, 6, 6][h], h), q]);
+  for (const [root, q] of common) {
     const ns = notesOf(root, q), i = ns.findIndex(n => pretty(n) === pretty(note));
     if (i >= 0) out.inChords.push({ chord: root + q, numeral: numeralOf(key, root, q), root, quality: q, part: ROLE[i] });
   }
   // the key's own chords on it: stack the scale's 3rds (natural minor; V and V7 on 5 in minor too)
   if (onScale) {
-    const scale = key.kind ? [0, 2, 3, 5, 7, 8, 10] : [0, 2, 4, 5, 7, 9, 11], d = scale.indexOf(s);
+    const scale = scaleOf(key), d = scale.indexOf(s);
     const up = (k: number) => mod(scale[(d + k) % 7] - s, 12), [t3, t5, t7] = [up(2), up(4), up(6)];
     const q: Quality = t3 === 4 ? '' : t5 === 6 ? '°' : 'm';
     const q7 = q === '' ? (t7 === 11 ? 'maj7' : '7') : q === 'm' ? 'm7' : 'ø7';
@@ -140,16 +142,17 @@ export function noteInKey(key: Key, note: string): NoteInKey {
     out.onIt.push({ chord: note + q, numeral: tri, root: note, quality: q },
       { chord: note + q7, numeral: tri.replace(/°$/, 'ø') + (q7 === 'maj7' ? 'maj7' : '7'), root: note, quality: q7 });
     // (and the key's V, which the chords that hold the note list too: RR2E15)
-    if (key.kind === 'm' && s === 7) out.onIt.push({ chord: note, numeral: 'V', root: note, quality: '' }, { chord: note + '7', numeral: 'V7', root: note, quality: '7' });
+    if (key.kind === 'm' && !key.mode && s === 7) out.onIt.push({ chord: note, numeral: 'V', root: note, quality: '' }, { chord: note + '7', numeral: 'V7', root: note, quality: '7' });
   }
   // facts
   const name = pretty(note);
   if (s === 0) out.facts.push(`Home: every chord of the key is heard against ${name}.`);
-  const tt = key.kind ? [2, 8] : [11, 5];
+  if (key.mode && s === MODE[key.mode].own[1]) out.facts.push(`The ${MODE[key.mode].own[2]}: the note that makes the mode ${modeLabel(key.mode)}.`);
+  const tt = key.mode ? [] : key.kind ? [2, 8] : [11, 5];
   if (tt.includes(s)) out.facts.push(key.kind
     ? `One end of the natural minor’s tritone (2–♭6), the one in ii° and iiø7: ♭6 falls to 5, so it leads to the dominant. V7’s own tritone takes the raised 7th: 7–4.`
     : `One end of the scale’s tritone (7–4): the restless interval in V7 and vii° that pulls home.`);
-  if (key.kind && s === 10) out.facts.push(`Raised a half step it becomes the leading tone (as in the minor key’s V).`);
+  if (key.kind && !key.mode && s === 10) out.facts.push(`Raised a half step it becomes the leading tone (as in the minor key’s V).`);
   // (its pure pitch is not said here: the notes' ratio is chosen by pitch class, and a key holds two Ds, 9/8 and 10/9.
   // The Advanced panel reads it from the lattice point clicked: purePitch. Finding N5)
   return out;

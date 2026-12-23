@@ -8,7 +8,7 @@ import { dimLabel } from './homeMap';
 import { mapBox, type RingGeo } from './rings';
 import { copiesOf, nearestCopy, onTritone, travel } from './copies';
 import { S, HOME, homeStar } from './svg';
-import { drawn, keyDegree, keyNameIn, noteLines, oneNoteName, ordered, standardDegree } from './homeMap';
+import { type Home, drawn, keyDegree, keyNameIn, noteLines, oneNoteName, ordered, standardDegree } from './homeMap';
 import { pureHover } from './notes';
 import { functionOf, pcOf, type Mark } from './theory';
 /** a map note a figure names itself (the book): drawn by the names it carries */
@@ -30,7 +30,7 @@ export interface Layers {
   /** Beginner: the one name a chord is drawn with (the key's own spelling; `oneChordName`) */
   oneName?: (names: string[]) => string;
   /** the key's home (root, mode): its own spellings name its notes and chords (RR6.6) */
-  home?: [number, '' | 'm'];
+  home?: Home;
   /** the numeral as this view counts it (the Blues view: ♭III ♭VI ♭VII, against the major scale, as its notes do: R7F7) */
   numeralAs?: (n: string) => string;
   /** the key's diminished chord, clicked on its label (it has no triangle: finding M6) */
@@ -352,7 +352,7 @@ export function renderMap(svg: SVGSVGElement, m: MapModel, enc: Encoding, L: Lay
     });
     const v = t.home ? 0 : r.vl, d = t.home ? 0 : r.td12, on = L.color === 'td' || L.color === 'vl';
     const fill = on ? colourOf(v, d, enc) : L.color === 'mm' ? (t.place[0] === 'up' ? MAJOR_FILL : MINOR_FILL)
-      : L.color === 'fn' ? (t.numeral ? fnFill(t.numeral, L.home?.[1] === 'm') : undefined) ?? BARE_FILL : BARE_FILL, lv = on ? level(v, d, enc) : 0;
+      : L.color === 'fn' ? (t.numeral ? (L.home?.[2] ? (t.home ? FN_FILL.tonic : undefined) : fnFill(t.numeral, L.home?.[1] === 'm')) : undefined) ?? BARE_FILL : BARE_FILL, lv = on ? level(v, d, enc) : 0;
     g.append(S('polygon', { points: pts(q), fill: fill === BARE_FILL ? 'var(--map-bare)' : fill, class: fill === BARE_FILL ? 'fill bare' : 'fill' }));   // (the bare gray is the theme's: F15)
     if (lv) g.append(S('polygon', { points: pts(q), fill: pat(lv, fill), 'pointer-events': 'none' }));
     // (the texts take no clicks: the triangle under them does. WebKit hit-tests small scaled SVG text by a box

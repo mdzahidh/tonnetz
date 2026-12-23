@@ -19,6 +19,10 @@ A key's seven notes can take any of them as home. Each choice is a mode, named b
 
 **Grouped by the chord on home:** major (Lydian, Ionian, Mixolydian), minor (Dorian, Aeolian, Phrygian) and diminished (Locrian). In each group, brightest first: each mode lowers one more note than the one before.
 
+**A mode as home.** Under Modes, beside the neck, pick one: the star moves to its home, and the map, the neck and the panel all count from there. In G Mixolydian the notes are C major's, G is 1 and F is ♭7; the chords are I on G, ♭VII on F, v on Dm. The key's button brings its own major or minor back. What you had picked stays picked.
+
+**What makes a tune sound modal** is staying on home and using the chords that hold the mode's own note: i–IV in Dorian, I–♭VII–IV in Mixolydian, I–II in Lydian, i–♭II in Phrygian. The key's own V7 → I pulls the ear back to the major key, so modal tunes mostly leave it out. Locrian's home chord is diminished and does not sound settled, so it is shown as a scale and not as a home.
+
 **Over a chord,** the mode on the chord's root is its [[chordScale|chord scale]]. Dm7 in C is D Dorian.
 
 ## The math

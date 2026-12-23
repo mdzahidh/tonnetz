@@ -5,11 +5,12 @@
 // What it claims: that the progression is in common use, in the styles named. No order of popularity, no count, no song.
 import { mod } from '../core/cd';
 import type { Level } from './chordRead';
+import type { ModeName } from './modes';
 import { readChord, type TypedChord } from './chordText';
 import { pcOf, pretty, spellUp } from './theory';
 
 /** a home's mode: major and minor (which takes the raised 7th for its dominant), and the church modes as homes (D6) */
-export type Mode = 'major' | 'minor' | 'dorian' | 'phrygian' | 'lydian' | 'mixolydian' | 'locrian';
+export type Mode = 'major' | 'minor' | ModeName;
 export type Style = 'pop' | 'rock' | 'folk' | 'blues' | 'jazz' | 'classical' | 'soul' | 'flamenco' | 'film' | 'gospel';
 export interface Progression {
   mode: Mode;

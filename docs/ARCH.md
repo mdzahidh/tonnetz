@@ -58,6 +58,7 @@ Three rules hold the structure together:
 | `halfSteps.ts` | Moves that change one note by a half step |
 | `chordText.ts` | A typed chord symbol or note list, read and placed on the lattice; notes that spell no named chord are marked `unnamed`, a slash bass that is not a chord tone `foreignBass` |
 | `chordRead.ts` | Everything the chord panel claims about a chord in the home key, as data: its job (numeral, function, role, why it is outside), where it goes, what leads here, its smoothest and chromatic moves, what it stands in for, its colors. Swept by the unit tests; `chordPanel.ts` only draws it. Notes the app cannot name get nothing (`saysLess`), and the neck gives them no scale. A role needs its premises (`jobIn`): the chord is a kind the panel knows (`knownKind`) and holds the triad the role is read from (`triadQ`); a bass outside the chord (`foreignBass`, G7/C♯) gets no numeral, role or key move. One spelling rule (SPELL-2) on every row: a chord from outside the key is spelled from what it does, and a root players do not write (a double flat or sharp; F♭ C♭ E♯ B♯ the key lacks) takes the player's name, its notes respelled from it (`asPlayed`); a section lists a chord once, matched by pitch (`byPitch`); a root on a pitch of the key's scale takes the scale's letter, and the row's numeral is read again. A major key's borrowed ♭VI goes to V, ♭VII and I, and ♭II to V, from Intermediate. A row whose shortest motion moves a voice by an augmented 2nd says so, from Intermediate (`augSecond`, decision 1) |
+| `modes.ts` | Pure: the four modes that can be home besides major and minor: degree, home chord, scale, the note that makes each |
 | `progressions.ts` | The library: progressions and cadences in common use, by numerals, with mode, name, styles and level; a new one is a new row. `chordRead.ts` reads its links into the chord's lists, so a change inside a listed progression is a move at both its ends |
 | `play.ts`, `progRow.ts` | Chords heard (Web Audio, nothing loaded; `voicing` moves each voice as the voice line says), and a progression as the panels show it, with its play button |
 | `notes.ts` | A note on its own: the chords built on it, what it is in the key (a note of the key: its scale-degree name and tendency, `DEGREE`, standard terms, decision 3); a note off the scale is described by its own reading first (♯1 or ♭2), as its heading numbers it; its pure pitch (`purePitch`, Advanced only) is read from the lattice point clicked, never from the pitch class |
@@ -132,7 +133,7 @@ part of the app that makes sound.
 
 - **Level, view, layers, panel sizes**, and the book's mute, math and "Open everything", are kept in the browser's
   local storage. Nothing leaves the browser.
-- **The address** carries the key as `#<root 0–11><m for minor>` and accepts `?view=blues`, `?chord=G`,
+- **The address** carries the key as `#<root 0–11><m for minor>`, with a mode of it as home after a dash (`#0-mixolydian`: G Mixolydian, the notes of C major), and accepts `?view=blues`, `?chord=G`,
   `?note=C♯` and `?kb=<article>` (or `?kb=book:<chapter>`). It does not yet carry the level (requirement DO-7).
 
 ## 4. The knowledge base
@@ -334,10 +335,10 @@ catalog.
 
 ### D6. One home, a note and a mode, for the whole screen (2026-12-22, Zahid, feedback F100)
 
-**Status:** agreed, not yet built. Today a mode button recounts the neck alone, so the map and the neck give one note two
-numbers.
+**Status:** built 2026-12-23 (milestone C3): `modes.ts`, and `Key.mode` / `Home` read by every view. The setting waits, kept,
+while Beginner or the Blues view is shown.
 
-**Decided:** the app has one home: a note and one of the seven modes (major is Ionian, minor is Aeolian). The map, the
+**Decided:** the app has one home: a note and a mode, one of six (major is Ionian, minor is Aeolian). The map, the
 neck, the chord's view, the key's view and the title read it; no view holds a mode of its own.
 
 | | A chord's scale (G7 picked in C major) | A mode as home (G Mixolydian chosen) |
@@ -348,14 +349,16 @@ neck, the chord's view, the key's view and the title read it; no view holds a mo
 | Numerals, roles, progressions, cadences | C major's | the mode's: G is I, F is ♭VII, Dm is v |
 | Distances "from home" | from C | from G; between any two chords, unchanged |
 | The mode's button | outlined: this chord's scale | pressed |
-| The map's title | C major | G Mixolydian · home G, the notes of C major |
+| The map's title | C major | G Mixolydian, the notes of C major |
+| Tonal facts in popups | C major's | none: they are written for major and minor |
 
 **Rules:**
-1. Picking a chord never moves home. Choosing a mode does, and keeps the chord picked and the move shown.
+1. Picking a chord never moves home. Choosing a mode does, and keeps the chord picked and the move shown (a move that is none of the chord's in the new home
+   goes: its name would not hold there).
 2. The key's button brings its own major or minor back, and keeps them too.
 3. A Aeolian and A minor are one state, and C Ionian and C major.
 4. A mode's progressions use the chords that hold its own note (Dorian i–IV, Mixolydian I–♭VII–IV, Lydian I–II, Phrygian
-   i–♭II). Locrian's home chord is diminished: it has its scale, and a line that says why it has no progressions.
+   i–♭II). Locrian's home chord is diminished: it is a scale on the neck, not a home, and a line there says why.
 5. Modes are from Intermediate, as now.
 6. The locked geometry and distances do not change: a home is one of the 24 the numbers already exist for.
 

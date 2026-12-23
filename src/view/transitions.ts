@@ -14,13 +14,14 @@ import minorJson from '../../reference/key-story/data/minor.json';
 import transitionsJson from '../../reference/key-story/data/transitions.json';
 import { mod } from '../core/cd';
 import type { MajorData, MinorData } from '../core/keyStory';
+import { MODE, scaleOf, type ModeName } from './modes';
 import { moves, pcOf, plainName, spellUp, tritoneLine, type Move, type MoveKey, type Triad } from './theory';
 
 const MAJOR = majorJson as unknown as MajorData, MINOR = minorJson as unknown as MinorData;
 
 export interface Key { tonic: string; kind: '' | 'm';
   /** a mode as home (D6); none: the key's own major or minor */
-  mode?: 'dorian' | 'phrygian' | 'lydian' | 'mixolydian' | 'locrian' }
+  mode?: ModeName }
 export type Quality = '' | 'm' | '7' | 'm7' | '°' | '°7';
 
 // ---------------------------------------------------------------- chords and numerals
@@ -46,10 +47,14 @@ const NUMERALS: Record<'' | 'm', Record<number, Partial<Record<'' | 'm' | '°', 
   m: { 0: { m: 'i', '': 'I' }, 1: { '': '♭II' }, 2: { '': 'II', m: 'ii', '°': 'ii°' }, 3: { '': 'III' }, 5: { m: 'iv', '': 'IV' },
     6: { '°': '♯iv°' }, 7: { m: 'v', '': 'V' }, 8: { '': 'VI' }, 10: { '': 'VII' }, 11: { '°': 'vii°' } },
 };
+/** what a mode's own chords add to the tables: Dorian's vi°, Phrygian's v° and ♭vii, Lydian's vii */
+const MODE_NUMERALS: Partial<Record<ModeName, Record<number, Partial<Record<'' | 'm' | '°', string>>>>> = {
+  dorian: { 9: { '°': 'vi°' } }, phrygian: { 7: { '°': 'v°' }, 10: { m: '♭vii' } }, lydian: { 11: { m: 'vii' } },
+};
 /** the Roman numeral of a chord in a key, or '' where standard analysis writes none */
 export function numeralOf(key: Key, root: string, q: Quality): string {
   const tri: '' | 'm' | '°' = q === 'm' || q === 'm7' ? 'm' : q === '°' || q === '°7' ? '°' : '';
-  const n = NUMERALS[key.kind][mod(pcOf(root) - pcOf(key.tonic), 12)]?.[tri];
+  const at = mod(pcOf(root) - pcOf(key.tonic), 12), n = (key.mode && MODE_NUMERALS[key.mode]?.[at]?.[tri]) || NUMERALS[key.kind][at]?.[tri];
   if (!n) return '';
   // a fully diminished 7th is numbered only as a leading-tone 7th, the key's vii°7 or an applied ♯x°7: B D F A♭ in A
   // minor is G♯°7 respelled, not a "ii°7", which no analysis writes (RR2D14)
@@ -99,7 +104,7 @@ export const standardLine = (l?: string) => !l || METAPHOR.test(l) || NONSTANDAR
 const LINES = (transitionsJson as unknown as { moves: NoteMove[] }).moves.map(m => ({ ...m, line: standardLine(m.line) }));
 const kindName = (k: '' | 'm') => (k ? 'minor' : 'major');
 const noteMove = (key: Key, kind: 'in' | 'out', from: string, to: string) =>
-  LINES.find(m => m.key === kindName(key.kind) && m.kind === kind && m.from === from && m.to === to);
+  key.mode ? undefined : LINES.find(m => m.key === kindName(key.kind) && m.kind === kind && m.from === from && m.to === to);
 
 /** what a chord is in the notes: its role ("return engine") and a line about it, keyed "kind:numeral" */
 const NAMES_A_NOTE = /(^|[\s(·—→,])[A-G][♯♭]?(m|maj7|7)?(?=$|[\s)·—→,:;])/;
@@ -171,8 +176,8 @@ export function degreeIn(key: Key, note: string) {
 export function inKey(key: Key, names: string[], strict = false) {
   return names.every(n => {
     const deg = mod(LETTERS.indexOf(n[0]) - LETTERS.indexOf(key.tonic[0]), 7);
-    const acc = mod(pcOf(n) - pcOf(key.tonic) - SCALE[key.kind][deg] + 6, 12) - 6;
-    return acc === 0 || (!strict && key.kind === 'm' && deg === 6 && acc === 1);
+    const acc = mod(pcOf(n) - pcOf(key.tonic) - scaleOf(key)[deg] + 6, 12) - 6;
+    return acc === 0 || (!strict && key.kind === 'm' && !key.mode && deg === 6 && acc === 1);
   });
 }
 
@@ -434,6 +439,25 @@ export const EVERYDAY: Record<'' | 'm', Everyday[]> = {
 const SIMPLE: Record<string, string> = { 'F♭': 'E', 'C♭': 'B', 'E♯': 'F', 'B♯': 'C' };
 const simple = (n: string) => SIMPLE[n] ?? (/𝄪|𝄫|♯♯|♭♭/.test(n) ? ['C', 'D♭', 'D', 'E♭', 'E', 'F', 'G♭', 'G', 'A♭', 'A', 'B♭', 'B'][pcOf(n)] : n);
 
+/** what leads into a chord with a mode as home (ARCH D6): the mode's own chord a 5th above it, and its own dominant 7th.
+ *  The rest is use: the mode's progressions and cadences, which the reader adds (chordRead.ts). No function names: a mode
+ *  has a home and the chords that show its own note, not a tonic, subdominant and dominant */
+function modeRules(key: Key, X: string, isTonic: boolean): Rule[] {
+  const s = scaleOf(key), d = s.indexOf(mod(pcOf(X) - pcOf(key.tonic), 12)), out: Rule[] = [];
+  if (d >= 0) {
+    const k = (d + 4) % 7, up = (j: number) => mod(s[(k + j) % 7] - s[k], 12), q: Quality = up(2) === 4 ? '' : up(4) === 6 ? '°' : 'm';
+    if (up(3) === 5 && q !== '°') out.push(r(k, s[k], q, 'Down a 5th', isTonic ? 'The root falls a 5th onto home. With no leading tone in it, this is a gentle landing.' : 'The root falls a 5th: one step around the circle of 5ths.'));
+  }
+  const dom: Rule = isTonic ? { from: 'dom', term: 'V7, from outside the mode', why: key.mode === 'lydian'
+    ? 'The strongest pull home there is, but its 7th is the plain 4, not Lydian’s ♯4: for a moment the music is in major.'
+    : 'The strongest pull home there is, but its 3rd is the raised 7th, which the mode has not got: for a moment the music is in plain major or minor.' } : DOM;
+  return isTonic && key.mode === 'lydian' ? [{ ...out[0], why: 'The root falls a 5th onto home, and the leading tone rises into it.' }, dom, SUB] : [...out, dom, SUB];
+}
+/** a mode's own triads, stacked in 3rds on its seven notes */
+export const modeChords = (key: Key) => { const s = scaleOf(key); return s.map((f, d) => { const up = (k: number) => mod(s[(d + k) % 7] - f, 12);
+  return { root: spellUp(key.tonic, d, f), q: (up(2) === 4 ? '' : up(4) === 6 ? '°' : 'm') as Quality }; }); };
+/** the note that makes a mode, spelled from its home: B in D Dorian */
+export const modeNote = (key: Key) => key.mode ? spellUp(key.tonic, MODE[key.mode].own[0], MODE[key.mode].own[1]) : '';
 export function movesIn(key: Key, t: Triad): In[] {
   const X = t.names[0], q = qualityOf(t), num = numeralOf(key, X, q);
   // on the tonic's root, in either mode, its dominant and substitute are the key's own V7 and ♭II7
@@ -442,7 +466,7 @@ export function movesIn(key: Key, t: Triad): In[] {
   // (V7 → i°7 is no authentic cadence: finding RA2)
   const stable = q === '' || q === 'm';
   const isTonic = pcOf(X) === pcOf(key.tonic) && stable;
-  const rules = IN[`${key.kind}:${num}`] ?? (isTonic ? OTHER_MODE_TONIC : OUTSIDE);
+  const rules = key.mode ? modeRules(key, X, isTonic) : IN[`${key.kind}:${num}`] ?? (isTonic ? OTHER_MODE_TONIC : OUTSIDE);
   const out: In[] = [];
   for (const rule of rules) {
     if ((rule.from === 'dom' || rule.from === 'sub') && !stable) continue;

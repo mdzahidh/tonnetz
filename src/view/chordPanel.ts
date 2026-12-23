@@ -150,7 +150,7 @@ export function renderChordPanel(box: HTMLElement, typed: TypedChord, ctx: Chord
 
   // ---- 4. what leads here
   if (rd.leads.length) box.append(section('What leads here', 'into',
-    H('p', { class: 'about' }, beginner ? `Chords that lead nicely into ${c.name}.` : `Chords that come before it in ${ctx.keyName}: the key’s own first, then those from outside.`),
+    H('p', { class: 'about' }, beginner ? `Chords that lead nicely into ${c.name}.` : `Chords that come before it in ${ctx.keyName}: the ${ctx.key.mode ? 'mode' : 'key'}’s own first, then those from outside.`),
     list(rd.leads.map(l => moveRow(l, lv, ev, near)), cap)));
 
   // ---- 5. stands in for

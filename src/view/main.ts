@@ -7,7 +7,8 @@ import { popup } from './popup';
 import { NAMES, fret, mod, name, names, tri, xy, type Pt, type Row } from '../core/cd';
 import { DEFAULT_ENCODING, cmapAt, levelText, levelsShown, type Encoding } from '../core/colour';
 import { type MapModel, type MapTriangle } from '../core/map';
-import { homeMap, keyDegree, mapRoot, noteTitle, shownNames, shownTriad, tonicName } from './homeMap';
+import { homeCalled, homeMap, keyDegree, mapRoot, noteTitle, shownNames, shownTriad, tonicName, type Home } from './homeMap';
+import { MODE, MODE_NAMES, isMode, modeStep, type ModeName } from './modes';
 import { beginnerChordName, jobIn, keySpelling, outsideWord } from './chordRead';
 import { PALETTE } from '../core/palette';
 import { info, infoOpen, setInfoContext } from './info';
@@ -23,7 +24,7 @@ import { onBox } from './neck';
 import { NOTATION_TIP, readChord, type TypedChord } from './chordText';
 import { renderKeyBasics } from './keyBasics';
 import { neckAsks, placeNeckLegend, renderDock, setSideHost, showOnNeck } from './neckDock';
-import type { Quality } from './transitions';
+import type { Key, Quality } from './transitions';
 import { renderBlues, renderBluesNote, renderBluesTriad, renderBluesBasics, type BluesPreview } from './bluesPanel';
 import { bluesNumeral, bluesTriadNames } from './bluesContext';
 import { INTERVALS, TD_IS, plainName, spellUp, blues, fitOver, intervalNote, markOver, moves, moveTip, pcOf, pretty, qualityName, triadAt, triadName, type Move, type Triad } from './theory';
@@ -36,7 +37,7 @@ import './style.css';
 import { smallScreenNotice } from './smallScreen';
 
 
-type Home = [number, '' | 'm'];
+type KeyHome = [number, '' | 'm'];
 /** the Blues view's region to fit: its chords and leads (F16) */
 let bluesFit: [number, number, number, number] | null = null;
 
@@ -92,13 +93,21 @@ function layersNow(): Layers {
     oneName: ns => beginnerChordName(ns[0], keyOf()), tell: tellChord,
     // a minor home's chords in the one count, ♭III ♭VI ♭VII (decision 26)
     ...(home[1] ? { numeralAs: bluesNumeral } : {}),
-    home: [home[0], home[1]] as [number, '' | 'm'],
+    home: [...home] as Home,
     // the key's diminished chord has no triangle: its label opens it, as typing its name does
     pickDim: () => { chordIn.value = `${model.tritone.ends[0]}°`; pinAt = null; readTyped(); } };
 }
 
-const parseHash = (): Home | null => { const m = location.hash.match(/^#(\d{1,2})(m?)$/); return m && +m[1] < 12 ? [+m[1], m[2] as '' | 'm'] : null; };
-let home: Home = parseHash() ?? [0, ''];
+// One home for the whole screen (ARCH D6): the key picked, and its own major or minor, or one of its modes, as home. The
+// address holds both: #0 C major, #9m A minor, #0-mixolydian G Mixolydian, the notes of C major. `home` is what every
+// view counts from; a mode is home in the Key view from Intermediate, and waits while the level or the view has none.
+interface Place { key: KeyHome; mode?: ModeName }
+const placeOf = (t: string): Place | null => { const m = t.match(/^#?(\d{1,2})(m?)(?:-([a-z]+))?$/); return m && +m[1] < 12 ? { key: [+m[1], m[2] as '' | 'm'], ...(m[3] && isMode(m[3]) ? { mode: m[3] } : {}) } : null; };
+const placeId = (p: Place) => p.key.join('') + (p.mode ? `-${p.mode}` : '');
+const homeAt = (p: Place): Home => p.mode && settings.mode === 'key' && settings.level !== 'beginner'
+  ? [mod(mapRoot(...p.key) + modeStep(p.mode), 12), MODE[p.mode].kind, p.mode] : [...p.key];
+const parseHash = (): Place | null => placeOf(location.hash);
+let place: Place = parseHash() ?? { key: [0, ''] }, home: Home = homeAt(place);
 let model!: MapModel, handle: MapHandle;   // set by draw(), which runs before any use
 let selected: MapTriangle | null = null;          // the chord clicked on the map
 let selNote: Pt | null = null;                    // or the note clicked on it
@@ -334,8 +343,9 @@ function dockChrome() {
 }
 // the neck under the map: the key's scale (or a mode) or the chord on display, in the picked box or all five
 const drawScale = () => renderDock(scaleBox, {
-  T: tonicName(mapRoot(...home), ''), home: { name: tonicName(...home), minor: home[1] === 'm' }, key: keyOf(),
-  keyName: keyName(), chord: cardChord, level: settings.level, pair: pairInput(),
+  // (the neck's boxes and its chord scales are the key's: the same seven notes, whichever of them is home)
+  T: tonicName(mapRoot(...home), ''), home: { name: tonicName(...place.key), minor: place.key[1] === 'm' }, key: { tonic: tonicName(...place.key), kind: place.key[1] },
+  keyName: homeCalled(...place.key), mode: home[2] ? MODE[home[2]].at : place.key[1] ? 5 : 0, setMode: chooseMode, chord: cardChord, level: settings.level, pair: pairInput(),
 });
 // in the blues: the same neck, the blues' scales beside it, and the chord on display or the one picked out (I7, IV7
 // or V7); the lead over it is in the right panel
@@ -654,16 +664,17 @@ function mapHomeView(): [number, number, number, number] {
 }
 
 function draw() {
+  home = homeAt(place);      // (the level or the view may have changed: a mode waits at Beginner and in the blues)
   const isBlues = settings.mode === 'blues';
   layerBar.hidden = isBlues; bluesBar.hidden = !isBlues; keyGrid.hidden = isBlues; rootBtns.hidden = !isBlues;
   requestAnimationFrame(fitPanels);
   guideCard.setMode(isBlues); neckGuide.setMode(isBlues);
-  mapTitle.textContent = isBlues ? `Blues in ${bluesRoot()}` : `${tonicName(...home)} ${home[1] ? 'minor' : 'major'}`;
+  mapTitle.replaceChildren(isBlues ? `Blues in ${bluesRoot()}` : homeCalled(...home), ...(!isBlues && home[2] ? [H('span', { class: 'of' }, `the notes of ${homeCalled(...place.key)}`)] : []));
   if (isBlues) { drawBlues(); drawBluesNeck(); dockChrome(); return; }
   drawScale();
   dockChrome();
   const m = drawKeyMap();
-  svg.setAttribute('aria-label', `${ringMode ? 'Circle of fifths' : 'Neighborhood map'} of ${tonicName(...home)} ${home[1] ? 'minor' : 'major'}`);   // (the key's own name: D♭ major, not C♯; M7)
+  svg.setAttribute('aria-label', `${ringMode ? 'Circle of fifths' : 'Neighborhood map'} of ${homeCalled(...home)}`);   // (the key's own name: D♭ major, not C♯; M7)
   // keep the selection across a redraw (a layer toggled): the same place on the new map
   selected = selected && m.triangles.find(t => t.place.join() === selected!.place.join()) || null;
   showSelection();
@@ -690,8 +701,8 @@ const mapHome = (): Home => settings.mode === 'blues' ? [home[0], 'm'] : home;
 function keyMap() {
   const h = mapHome(), at = h.join();
   if (keyMaps?.at !== at) {
-    const flat = homeMap(h[0], h[1], 1), tk = tonicK(flat);
-    keyMaps = { at, flat, box: mapBox(flat), tk, carried: carriedFrom(flat), strip: stripModel(flat, h[0], h[1], tk) };
+    const flat = homeMap(h[0], h[1], 1, h[2]), tk = tonicK(flat);
+    keyMaps = { at, flat, box: mapBox(flat), tk, carried: carriedFrom(flat), strip: stripModel(flat, h[0], h[1], tk, h[2]) };
   }
   return keyMaps;
 }
@@ -734,14 +745,14 @@ function drawSeams() {
 function drawKeyMap() {
   const { flat, box, tk, carried, strip } = keyMap();
   if (onTorus()) {
-    ringGeo = null; model = torusModel(flat, home[0], home[1], seatTorus(flat));
+    ringGeo = null; model = torusModel(flat, home[0], home[1], seatTorus(flat), home[2]);
     handle = renderMap(svg, model, enc(), { ...layersNow(), torus: true }, t => select(t), p => selectNote(p));
     drawSeams();
     return model;
   }
   if (!ringMode) { ringGeo = null; model = flat; }
   else if (ringT < 2) { ringGeo = stripGeometry(box, tk, smooth(ringT - 1), smooth(ringT), carried); model = strip; }
-  else { const g = ringGeometry(box, tk, 1); model = ringModel(flat, home[0], home[1], g); ringGeo = turnedRings(g, ringTurn); }
+  else { const g = ringGeometry(box, tk, 1); model = ringModel(flat, home[0], home[1], g, home[2]); ringGeo = turnedRings(g, ringTurn); }
   handle = renderMap(svg, model, enc(), layersNow(), t => select(t), p => selectNote(p), ringGeo ?? undefined);
   return model;
 }
@@ -749,8 +760,8 @@ function drawKeyMap() {
  *  either way, the view eases out to it once, by the clock, and stays there when the way ends: no zoom changes at the
  *  end (Zahid). Refits wait meanwhile (the line under the map comes and goes as the circle is switched) */
 function wayView(): [number, number, number, number] {
-  const flat = homeMap(home[0], home[1], 1), map = mapBox(flat), tk = tonicK(flat), g = stripGeometry(map, tk, 0, 1), r = ringGeometry(map, tk);
-  const ps = [...stripModel(flat, home[0], home[1], tk).notes.map(n => g.P([n.a, n.b])),
+  const flat = homeMap(home[0], home[1], 1, home[2]), map = mapBox(flat), tk = tonicK(flat), g = stripGeometry(map, tk, 0, 1), r = ringGeometry(map, tk);
+  const ps = [...stripModel(flat, home[0], home[1], tk, home[2]).notes.map(n => g.P([n.a, n.b])),
     [r.ccx - r.Ro, r.ccy - r.Ro], [r.ccx + r.Ro, r.ccy + r.Ro], [map[0], map[1]], [map[0] + map[2], map[1] + map[3]]] as [number, number][], pad = 0.6;
   const xs = ps.map(p => p[0]), ys = ps.map(p => p[1]), x0 = Math.min(...xs) - pad, y0 = Math.min(...ys) - pad;
   return [x0, y0, Math.max(...xs) + pad - x0, Math.max(...ys) + pad - y0];
@@ -1002,21 +1013,32 @@ function showBluesLegend() {
   legend.replaceChildren(legendTitle(), H('div', { class: 'keys' }, ...items));
 }
 
-function setHome(h: Home) {
+function setHome(h: KeyHome, mode?: ModeName) {
   queueMicrotask(syncChordList);
-  if (mapRoot(...h) !== mapRoot(...home)) { selected = null; selNote = null; }   // to the relative key the map, and the selection, stay
-  home = h;
+  const stays = mapRoot(...h) === mapRoot(...home);
+  if (!stays) { selected = null; selNote = null; }   // to the relative key or a mode the map, and the selection, stay
+  const moveAt = () => stays && settings.mode === 'key' ? panel.querySelector<HTMLElement>('[data-move][aria-pressed="true"]')?.dataset.move : undefined, shown = moveAt();
+  place = { key: h, ...(mode ? { mode } : {}) }; home = homeAt(place);
   if (settings.mode === 'blues' && h[0] !== settings.bluesRoot) { settings.bluesRoot = h[0]; save(); }
-  history.replaceState(null, '', `#${h[0]}${h[1]}`);
+  history.replaceState(null, '', `#${placeId(place)}`);
   syncPicker(); draw();
+  // (the move shown stays too, named from the new home, where it is one of the chord's moves there: D6)
+  const row = shown && !moveAt() ? [...panel.querySelectorAll<HTMLElement>('[data-move]')].find(e => e.dataset.move === shown) : null;
+  if (row) { row.hidden = false; row.click(); }
 }
 
 // ---------------------------------------------------------------- the selected chord
 // the home's name as the view names it: the Blues view picks its root from its own row (E♭, A♭), where the minor-key
 // row says D♯ and G♯; everything on a blues screen is spelled from the blues' root (findings RSB1, RSA3)
+/** a mode's button on the neck: that mode is home (0 Ionian and 5 Aeolian are the major and the minor key, one state with them, D6) */
+function chooseMode(i: number) {
+  const own = place.key[1] ? 5 : 0, m = MODE_NAMES.find(x => MODE[x].at === i);
+  if (i === own || m) setHome(place.key, i === own ? undefined : m);
+  else setHome([mod(mapRoot(...place.key) + (i ? 9 : 0), 12), i ? 'm' : '']);   // (C Ionian from A minor: C major)
+}
 const homeTonic = () => settings.mode === 'blues' ? NAMES[home[0]] : tonicName(...home);
-const keyName = () => `${homeTonic()} ${home[1] ? 'minor' : 'major'}`;
-const keyOf = () => ({ tonic: homeTonic(), kind: home[1] });
+const keyName = () => home[2] ? homeCalled(...home) : `${homeTonic()} ${home[1] ? 'minor' : 'major'}`;
+const keyOf = (): Key => ({ tonic: homeTonic(), kind: home[1], ...(home[2] ? { mode: home[2] } : {}) });
 const homeName = () => homeTonic() + home[1];
 // (on the whole torus a chord is read at its place in the key's own part of the map, whichever copy is picked: the key
 // decides its spelling, D4; torusOff is the way from there to the copy)
@@ -1052,7 +1074,7 @@ const trail: Stop[] = [];
 let stopAt = -1, replaying = false, typedAt = 0;
 const stopName = (s: Stop) => s.kind === 'tri' ? s.name : s.kind === 'typed' ? s.text : s.kind === 'note' ? `the note ${s.name}` : 'nothing picked';
 function current(): Stop {
-  const h = home.join();
+  const h = placeId(place);
   if (typed) return { home: h, kind: 'typed', text: typed.name, at: pinAt };
   if (selected) { const tr = triadOf(selected); return { home: h, kind: 'tri', place: selected.place.join(), name: triadName(tr) }; }
   if (selNote) return { home: h, kind: 'note', p: selNote, name: noteNames(selNote).name };
@@ -1076,7 +1098,7 @@ function goStop(i: number) {
   replaying = true;
   try {
     stopAt = i;
-    if (s.home !== home.join()) { const [r, k] = s.home.split(','); setHome([+r, k as '' | 'm']); }
+    if (s.home !== placeId(place)) { const p = placeOf(s.home); if (p) setHome(p.key, p.mode); }
     if (s.kind === 'tri') { const [k, a, b] = s.place.split(','); 
       // (a stop made on the map, gone back to on the circle: the chord, wherever it stands there)
       const root = fret(k === 'up' ? [+a, +b] : [+a, +b + 1]), like = model.triangles.filter(t => t.place[0] === k && t.row.root === root);
@@ -1303,7 +1325,7 @@ function showSelection() {
   }
   if (selNote) {   // a note: its own panel; a chord row draws the chord on the map from it
     const { name: nm, alt } = noteNames(selNote);
-    renderNotePanel(panel, nm, alt, keyDegree(nm, fret(selNote), home[0], home[1]), keyOf(), keyName(),
+    renderNotePanel(panel, nm, alt, keyDegree(nm, fret(selNote), ...home), keyOf(), keyName(),
       { chord: c => { noteChord = c; handle.chord(c && { ...c, notes: readName(c.name)?.notes }); showCard(c?.name ?? null); }, close: () => selectNote(null) }, settings.level, pureLines(selNote, nm));
     paintSelection();
     showCard(null);
@@ -1356,8 +1378,8 @@ function syncShowing() {
 svg.addEventListener('click', e => { if (!(e.target as Element).closest('.tri, .badge, .note')) select(null); });
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && !infoOpen() && (selected || selNote || typed)) select(null); });
 setInfoContext(() => {
-  const rows: Row[] = homeMap(home[0], home[1]).neighbourhood;
-  return { home, homeName: homeName(), keyName: keyName(), rows, sel: selected ? shownTriad(selected, home[0], home[1]) : null, selRow: selected?.row ?? null, level: settings.level };
+  const rows: Row[] = homeMap(home[0], home[1], 0, home[2]).neighbourhood;
+  return { home: [home[0], home[1]], homeName: homeName(), keyName: keyName(), rows, sel: selected ? shownTriad(selected, ...home) : null, selRow: selected?.row ?? null, level: settings.level, ...(home[2] ? { mode: true } : {}) };
 });
 
 // ---------------------------------------------------------------- the view switch
@@ -1377,7 +1399,7 @@ const syncMode = () => {
 // ---------------------------------------------------------------- the picker
 NAMES.forEach((n, r) => {
   const b = H('button', { type: 'button', class: 'root', 'data-r': r }, n);
-  b.addEventListener('click', () => setHome([r, settings.mode === 'blues' ? 'm' : home[1]]));
+  b.addEventListener('click', () => setHome([r, settings.mode === 'blues' ? 'm' : place.key[1]]));
   rootBtns.append(b);
 });
 for (let i = 0; i < 12; i++) {
@@ -1385,14 +1407,16 @@ for (let i = 0; i < 12; i++) {
   const key = (root: number, k: '' | 'm') => {
     const b = H('button', { type: 'button', 'data-r': root, 'data-k': k }, tonicName(root, k) + k);
     // (the key already home: the map comes back to its own part, whatever is picked and shown kept, MAP-19)
-    b.addEventListener('click', () => { if (home[0] === root && home[1] === k && settings.mode === 'key') { if (!pz.busy()) pz.reset(...resetView()); } else setHome([root, k]); });
+    b.addEventListener('click', () => { if (!home[2] && home[0] === root && home[1] === k && settings.mode === 'key') { if (!pz.busy()) pz.reset(...resetView()); } else setHome([root, k]); });
     return b;
   };
   keyGrid.append(H('div', { class: 'pair', 'data-map': r }, key(r, ''), key(m, 'm')));
 }
 function syncPicker() {
   rootBtns.querySelectorAll<HTMLButtonElement>('button').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.r! === home[0])));
-  keyGrid.querySelectorAll<HTMLButtonElement>('button').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.r! === home[0] && b.dataset.k === home[1])));
+  keyGrid.querySelectorAll<HTMLButtonElement>('button').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.r! === place.key[0] && b.dataset.k === place.key[1])));
+  // (a mode is home: its key is lit as an outline, and brings its own home back)
+  keyGrid.classList.toggle('moded', !!home[2]);
   keyGrid.querySelectorAll<HTMLElement>('.pair').forEach(p => p.classList.toggle('on', +p.dataset.map! === mapRoot(...home)));
 }
 
@@ -1630,9 +1654,9 @@ new ResizeObserver(() => { if (bookTab) requestAnimationFrame(() => dispatchEven
 
 
 // ---------------------------------------------------------------- go
-window.addEventListener('hashchange', () => { const h = parseHash(); if (h && (h[0] !== home[0] || h[1] !== home[1])) setHome(h); });
+window.addEventListener('hashchange', () => { const h = parseHash(); if (h && placeId(h) !== placeId(place)) setHome(h.key, h.mode); });
 window.addEventListener('resize', () => draw());
-setPanel(false); syncLayers(); syncMode(); setHome(settings.mode === 'blues' && home[1] === '' ? [settings.bluesRoot, 'm'] : home);
+setPanel(false); syncLayers(); syncMode(); if (settings.mode === 'blues' && home[1] === '') setHome([settings.bluesRoot, 'm']); else setHome(place.key, place.mode);
 // once the dock has its height (the first layout done), fit the map again, clear of it
 requestAnimationFrame(() => requestAnimationFrame(() => pz.zoom(0)));
 // the book loads in the background once the first view is up: it never holds up the map (F47)

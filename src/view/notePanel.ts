@@ -68,7 +68,7 @@ export function renderNotePanel(box: HTMLElement, note: string, alt: string | un
   // a note's name unsaid (RR3H3); any other note of the key has one name, and Beginner one name for every other note
   const root = plainName(note), rn = pretty(root);
   const also = alt && !beginner ? pretty(alt) : rn !== n ? rn : undefined;
-  const raised = key.kind === 'm' && mod(pc - pcOf(key.tonic), 12) === 11 && /7/.test(mapDegree);   // spelled as a 7th, not A♭
+  const raised = key.kind === 'm' && !key.mode && mod(pc - pcOf(key.tonic), 12) === 11 && /7/.test(mapDegree);   // spelled as a 7th, not A♭
   box.append(
     H('div', { class: 'phead' }, H('h2', {}, n, H('span', { class: 'sub' }, also ? `note · also ${also}` : 'note'))),
     H('p', { class: 'pkey' }, ...(raised ? [beginner ? `The raised 7th of ${keyName}` : `The raised 7th of ${keyName} · degree ${mapDegree}`]
@@ -94,7 +94,7 @@ export function renderNotePanel(box: HTMLElement, note: string, alt: string | un
   if (k.inChords.length) keyBody.push(sec(beginner ? `Chords in ${keyName} with ${n} in them` : `The key’s chords that hold ${n}`, H('ol', { class: 'into plain' },
     ...k.inChords.map(c => chordRow(c.chord, c.numeral, c.root, c.quality, beginner ? '' : `its ${c.part}`)))));
   if (k.onIt.length && !beginner) keyBody.push(sec(`The key’s chords on ${n}`, H('ol', { class: 'into plain' },
-    ...k.onIt.map(c => chordRow(c.chord, c.numeral, c.root, c.quality, (c.quality === '7' || c.quality === '') && key.kind === 'm' && (pcOf(c.root) - pcOf(key.tonic) + 12) % 12 === 7 ? 'with the raised 7th (harmonic minor)' : ''   /* only V and V7 hold it (R7E1) */)))));
+    ...k.onIt.map(c => chordRow(c.chord, c.numeral, c.root, c.quality, (c.quality === '7' || c.quality === '') && key.kind === 'm' && !key.mode && (pcOf(c.root) - pcOf(key.tonic) + 12) % 12 === 7 ? 'with the raised 7th (harmonic minor)' : ''   /* only V and V7 hold it (R7E1) */)))));
   if (k.facts.length && !beginner) keyBody.push(sec('Worth knowing', H('ul', { class: 'facts' }, ...k.facts.map(f => H('li', {}, f)))));
   // its pure pitch: Advanced only, from the lattice point clicked (N5)
   if (adv && pure?.length) keyBody.push(sec('Pure pitch', H('ul', { class: 'facts' }, ...pure.map(f => H('li', {}, f)))));

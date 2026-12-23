@@ -16,6 +16,7 @@ import { fret, mod, names, pcTD, spell, tri, xy, type Pt, type TriKind } from '.
 import type { MapModel, MapNote, MapTriangle } from '../core/map';
 import { S, HOME, homeStar } from './svg';
 import { keyDegree } from './homeMap';
+import type { ModeName } from './modes';
 
 const NR = 0.4, FS = 0.2;
 const flatXY = (p: Pt): Pt => { const [x, y] = xy(p); return [x, -y]; };
@@ -112,19 +113,19 @@ const area = (c: Pt[]) => ((c[1][0] - c[0][0]) * (c[2][1] - c[0][1]) - (c[2][0] 
 
 /** the rings as a map model: 36 notes, and every triad twice, outside the circle of fifths (the chord itself)
  *  and inside (a repeat, drawn back as on the map: the parallel minor's side). The numbers come from the map. */
-export function ringModel(m: MapModel, r0: number, k0: '' | 'm', g: RingGeo): MapModel {
+export function ringModel(m: MapModel, r0: number, k0: '' | 'm', g: RingGeo, mode?: ModeName): MapModel {
   const tk = g.tk;
   return bandModel(m, r0, k0, g.wrap, [0, -1].flatMap(b => [['up', b, start(tk, b)], ['dn', b, start(tk, b + 1)]] as [TriKind, number, number][]),
-    [1, 0, -1].map(b => [b, start(tk, b), 12]));
+    [1, 0, -1].map(b => [b, start(tk, b), 12]), mode);
 }
 
 /** the strip (F23): the key's row of triangles with the rows above and below slid onto its ends, one row of the 24
  *  triads along the line of fifths from six fifths below the tonic to five above (G♭ … B, B♭m … D♯m in C), and under
  *  it their repeats (the inner ring's), with the notes on its three edges, thirteen each: its two ends, twelve fifths
  *  apart, are one note on the ring */
-export function stripModel(m: MapModel, r0: number, k0: '' | 'm', tk: number): MapModel {
+export function stripModel(m: MapModel, r0: number, k0: '' | 'm', tk: number, mode?: ModeName): MapModel {
   return bandModel(m, r0, k0, p => p, [['up', 0, tk - 6], ['dn', 0, tk - 6], ['up', -1, tk - 6], ['dn', -1, tk - 6]],
-    [[1, tk - 6, 13], [0, tk - 6, 13], [-1, tk - 6, 13]]);
+    [[1, tk - 6, 13], [0, tk - 6, 13], [-1, tk - 6, 13]], mode);
 }
 /** what of the strip's inner row comes from the map's lowest row (slid with the row above it, (a, b) → (a − 4, b + 1)):
  *  the ids of its triangles' places and of its notes; the rest fills in once the strip is straight */
@@ -136,7 +137,7 @@ export function carriedFrom(m: MapModel): Set<string> {
 
 /** rows of triangles (kind, row, first a: twelve each; below row 0, a faded repeat inside the circle of fifths) and of
  *  notes (row, first a, how many), with the flat map's numbers, names and numerals */
-function bandModel(m: MapModel, r0: number, k0: '' | 'm', wrap: (p: Pt) => Pt, tris: [TriKind, number, number][], rows: [number, number, number][]): MapModel {
+function bandModel(m: MapModel, r0: number, k0: '' | 'm', wrap: (p: Pt) => Pt, tris: [TriKind, number, number][], rows: [number, number, number][], mode?: ModeName): MapModel {
   const id = (p: Pt) => p.join();
   const root = m.notes.find(n => n.root)!, ah = root.a, bh = root.b;
   const byChord = new Map(m.neighbourhood.filter(r => r.place[0] !== 'dim').map(r => [`${r.root}|${r.kind}`, r]));
@@ -160,7 +161,7 @@ function bandModel(m: MapModel, r0: number, k0: '' | 'm', wrap: (p: Pt) => Pt, t
     const a = a0 + i, p: Pt = [a, b], f = fret([a - ah, b - bh]);
     // named from the copy the key spells, twelve fifths along at the same place on the ring: G♯ (7), A minor's leading
     // tone, not the window's A♭ (♭1) (RB2); else the window's own
-    const named = (q: Pt) => names(q).map(s => `${s} (${keyDegree(s, fret(q), r0, k0)})`);
+    const named = (q: Pt) => names(q).map(s => `${s} (${keyDegree(s, fret(q), r0, k0, mode)})`);
     const nm = [p, [a - 12, b] as Pt, [a + 12, b] as Pt].map(named).find(ns => /\(\d\u0302?\)$/.test(ns[0])) ?? named(p);
     notes.push({ a, b, xy: xy(p), names: nm, vl: Math.min(f, 12 - f), td12: pcTD(f),
       used: used.has(id(p)), root: a === ah && b === bh, tritoneEnd: id(p) === id(chain[0]) || id(p) === id(chain[2]) });

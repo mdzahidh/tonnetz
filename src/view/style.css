@@ -1315,3 +1315,7 @@ svg.map .seam path, .seam-key path { fill: var(--accent); }
   .zoom { flex-direction: row; top: 7px; }
   .mapnav { top: 7px; right: 126px; }
 }
+
+/* a mode as home (F100): whose notes it has, beside its name; its key's button is an outline, since home is elsewhere */
+.map-title .of { margin-left: 8px; font-weight: 400; color: var(--mute); }
+.keygrid.moded button[aria-pressed="true"] { background: var(--card); color: var(--ink); box-shadow: inset 0 0 0 2px var(--selected); }

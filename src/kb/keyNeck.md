@@ -16,7 +16,7 @@ The panel under the map shows the key on a guitar in standard tuning, high E on 
 
 The dim backdrop names each note by letter; the notes drawn bold carry their interval under the letter. An interval always counts from **the 1 of what is shown**, and the 1 is filled red:
 
-- **A scale or mode counts from its own root.** In C major, D Dorian counts from D: D E F G A B C read 1 2 ♭3 4 5 6 ♭7. That is what "D Dorian" means to a musician: D is home, and the ♭3 and natural 6 are its sound. Counting from C (2 3 4 5 6 7 1) would only restate C major.
+- **A scale or mode counts from its own root.** In C major, D Dorian counts from D: D E F G A B C read 1 2 ♭3 4 5 6 ♭7. That is what "D Dorian" means to a musician: D is home, and the ♭3 and natural 6 are its sound. Counting from C (2 3 4 5 6 7 1) would only restate C major. Pick the mode and the whole screen counts so: the star, the map's numbers and the panel move to D with it, and the title over the map says D Dorian.
 - **A chord counts from its root.** Over G7 the chord tones read 1 3 5 ♭7. The key's other notes read as tensions, the 2nd, 4th and 6th an octave up: 9, 11, 13. So A is the 9 over G7, while the same A is the 6 of C major.
 - **The key's home** keeps its red star, so you can still see it where it is not the 1. Over Dm7 in C, the C is both the ♭7 and home.
 
@@ -25,7 +25,7 @@ Intervals are named by letter: in C, D♯ and E♭ are the same fret but count a
 ## A chord
 
 - **Chord Shape:** a shape of the chord in the box (muted strings x, a barre as a bar): well voiced first (a badly voiced shape is not offered unless players are taught it), then a standard grip where one fits (an open chord, or the E, A or D form), else the fullest that plays; where the box holds more than one, numbered buttons beside Chord Shape switch between them, a standard grip named as such. **Fingers** shows the fingers to play it with. With All boxes on, the first shape in each of the five boxes. Each box's button names the shape the chord takes there (in G major's C box, frets 7–10, Bm is the Em-shape barre, 799777). See [[voicings]].
-- **Its scale:** the notes button beside the tabs opens a card on the chord: its grip, its notes, and its scale. Where that is one of the key's modes (Dm in A minor: D Dorian), the name is a button: it shows that mode, as its button under Modes does. The modes beside the neck never change by themselves: the key's own (A Aeolian in A minor) wears a red ring, and the one that is the picked chord's scale an orange outline.
+- **Its scale:** the notes button beside the tabs opens a card on the chord: its grip, its notes, and its scale. Where that is one of the key's modes (Dm in A minor: D Dorian), the name is a button: it makes that mode the home, as its button under Modes does. Picking a chord never changes the mode by itself: the key's own (A Aeolian in A minor) wears a red ring, and the one that is the picked chord's scale an orange outline.
 - **Triads:** its triads in close position on one set of three adjacent strings, named from the low E (6–4, 5–3, 4–2, 3–1; 3–1 first, where triads are first taught and where players comp) or all four sets, every inversion, each shape's notes joined. A four-note chord offers the triads inside it (G7: G and B°). At Advanced each triad is tagged R, 1st or 2nd by its inversion (root, 3rd or 5th in the bass). See [[closeTriads]].
 - **Avoid notes** (Advanced): a key note a half step above a chord tone, ringed red in the box; held over the chord it rubs. See [[avoidNote]].
 

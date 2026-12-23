@@ -15,6 +15,8 @@ export interface InfoContext {
   sel: Triad | null;         // the chord selected on the map
   selRow: Row | null;
   level?: 'beginner' | 'intermediate' | 'advanced';
+  /** a mode is home: the facts are written for the 24 keys, so none is given (say less) */
+  mode?: boolean;
 }
 /** each term's article is in the knowledge base (src/kb/<key>.md); here only its fact: a sentence about what is on
  *  screen, the home key or the chord selected */
@@ -366,6 +368,6 @@ const RAW: Record<string, Entry> = {
 };
 
 /** every fact in a minor home passes through the one count (decision 26): its chords on ♭3, ♭6, ♭7 read ♭III ♭VI ♭VII */
-const counted = (f: (c: InfoContext) => string) => (c: InfoContext) => { const t = f(c); return c.home[1] === 'm' ? countMinor(t) : t; };
+const counted = (f: (c: InfoContext) => string) => (c: InfoContext) => { if (c.mode) return ''; const t = f(c); return c.home[1] === 'm' ? countMinor(t) : t; };
 export const INFO: Record<string, Entry> = Object.fromEntries(Object.entries(RAW).map(([k, e]) => [k, {
   ...e, fact: counted(e.fact), ...(e.plain ? { plain: { ...e.plain, ...(e.plain.fact ? { fact: counted(e.plain.fact) } : {}) } } : {}) }]));

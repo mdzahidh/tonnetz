@@ -113,6 +113,21 @@ export const SCENARIOS = [
         return [...document.querySelectorAll('svg.map g.note:not(.rep)')].filter(g => { const q = g.querySelector('circle').getBoundingClientRect(); return bs.some(b => b.left < q.right - 3 && b.right > q.left + 3 && b.top < q.bottom - 3 && b.bottom > q.top + 3); }).map(g => g.textContent.trim()); });
       if (under.length) bad.push(`under the map's top row: ${under.join(', ')}`);
       check(!bad.length, bad.join('; ')); } },
+  { name: 'mode-home', finding: 'F100', does: 'With F picked in C major and its move to G shown, press Mixolydian under Modes: the title reads G Mixolydian, the notes of C major; the star is on G, F is ♭7 on the map and on the neck, the panel says ♭VII in G Mixolydian, the map has not moved, F and its move are still shown. Press the C button: C major again, F still picked. Press Aeolian: it is A minor. At Beginner the mode waits, and it is back at Intermediate; the address brings it back in a new window.',
+    async run(t) { const bad = [], pg = await t.open('/?chord=F#0'); await pg.waitForTimeout(500);
+      const chip = n => pg.locator('.ds-text .modes .mode-chip', { hasText: n }).first(), say = (ok, m) => { if (!ok) bad.push(m); };
+      const s = (p = pg) => p.evaluate(() => ({ title: document.querySelector('.map-title').textContent, panel: document.querySelector('.panel').textContent, half: document.querySelector('.panel .phalf')?.textContent ?? '', vb: document.querySelector('svg.map').getAttribute('viewBox'), map: document.querySelector('svg.map').textContent, arrows: [...document.querySelectorAll('svg.map g.trans path')].filter(p => p.getAttribute('marker-end')).length }));
+      await pg.click('[data-move="out|G"]'); await pg.waitForTimeout(700); const a = await s();
+      await chip('Mixolydian').click(); await pg.waitForTimeout(700); const b = await s();
+      say(/^G Mixolydian/.test(b.title) && /the notes of C major/.test(b.title), `the title reads "${b.title}"`);
+      say(/^♭VII in G Mixolydian/.test(b.half), `the panel says "${b.half}"`); say(b.vb.split(' ').every((x, i) => Math.abs(x - a.vb.split(' ')[i]) < 0.02), `the map moved: ${a.vb} → ${b.vb}`); say(a.arrows > 0 && b.arrows === a.arrows, 'the move is gone');
+      say(/F\s*\(♭7\)/.test(b.map), 'F is not ♭7 on the map');
+      await pg.click('header button[data-r="0"][data-k=""]'); await pg.waitForTimeout(500); const c = await s(); say(c.title === 'C major' && /^F/.test(c.panel), `the C button gives "${c.title}", ${c.panel.slice(0, 5)}`);
+      await chip('Aeolian').click(); await pg.waitForTimeout(400); say((await s()).title === 'A minor', `Aeolian gives "${(await s()).title}"`);
+      const q = await t.open('/?chord=F#0-mixolydian'); await q.waitForTimeout(500); say(/^G Mixolydian/.test((await s(q)).title), 'the address does not bring the mode back');
+      await q.click('button[data-level=beginner]'); await q.waitForTimeout(400); say((await s(q)).title === 'C major', `Beginner reads "${(await s(q)).title}"`);
+      await q.click('button[data-level=intermediate]'); await q.waitForTimeout(400); say(/^G Mixolydian/.test((await s(q)).title), 'the mode is not back at Intermediate');
+      check(!bad.length, bad.join('; ')); } },
   { name: 'drag-selects-nothing', finding: 'F104', does: 'Drag the map from an empty place, from a chord\'s triangle and from a note, right across the names and back, in the Key and Blues views and on the circle of fifths; drag a move\'s card by its head and the neck\'s edge up and down: no text on the page is ever selected.',
     async run(t) { const bad = [];
       const sel = pg => pg.evaluate(() => { const g = getSelection(); return g.rangeCount && !g.isCollapsed ? String(g).replace(/\s+/g, ' ').trim().slice(0, 40) || 'names on the map' : ''; });
