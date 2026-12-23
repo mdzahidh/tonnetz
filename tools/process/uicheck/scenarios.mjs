@@ -576,7 +576,7 @@ export const SCENARIOS = [
       const mv = await pg.evaluate(() => { const o = document.querySelector('svg.map g.trans-base'), s = [...document.querySelectorAll('svg.map g.sel line')];
         const x = s.slice(0, 3).flatMap(e => [+e.getAttribute('x1'), +e.getAttribute('x2')]), edge = Math.max(...s.slice(0, 3).map(e => Math.hypot(e.x2.baseVal.value - e.x1.baseVal.value, e.y2.baseVal.value - e.y1.baseVal.value)));
         return { tris: o.querySelectorAll('polygon').length, edge, arrows: [...document.querySelectorAll('svg.map g.trans path')].filter(p => p.getAttribute('marker-end')).map(p => { const n = p.getAttribute('d').match(/-?[\d.]+(e-?\d+)?/g).map(Number); return Math.hypot(n[4] - n[0], n[5] - n[1]); }) }; });
-      if (mv.tris !== 1) bad.push(`Dm → G: ${mv.tris} G triangles marked, not 1`);
+      if (mv.tris !== 2) bad.push(`Dm → G: ${mv.tris} triangles tinted, not one Dm and one G`);
       if (mv.arrows.length !== 2 || mv.arrows.some(a => a > 1.6 * mv.edge)) bad.push(`Dm → G: arrows ${mv.arrows.map(a => (a / mv.edge).toFixed(1)).join(', ')} edges long: not to the G next to it`);
       const ds = where => pg.evaluate(() => { const n = window.__notes('D'); (n.find(g => !g.classList.contains('rep')) ?? n[0]).querySelector('circle[pointer-events=all]').dispatchEvent(new MouseEvent('click', { bubbles: true })); return n.length; })
         .then(async n => { await pg.waitForTimeout(250); const k = await pg.$$eval('svg.map g.sel circle', e => e.length); if (n < 2 || k !== 1) bad.push(`${where}: the note D picked rings ${k} of the map's ${n}, not the one picked`); });
@@ -635,6 +635,12 @@ export const SCENARIOS = [
         const sel = [...document.querySelectorAll('svg.map g.sel line')].flatMap(l => [[+l.getAttribute('x1'), +l.getAttribute('y1')], [+l.getAttribute('x2'), +l.getAttribute('y2')]]);
         return { line: !!line, over: rings.filter(r => sel.some(q => Math.abs(q[0] - r[0]) < 0.01 && q[1] - r[1] > 2)).length }; });
       if (!s.line || s.over < 3) bad.push(`D♭7 → C: ${s.over} of its notes straight above C's, the shared line ${s.line ? 'drawn' : 'missing'}`);
+      // the band marks the substitute's own tritone, its 3rd to its 7th, and no other chord's (F108); from G7 to D♭7, both chords'
+      const band = () => tt.evaluate(() => { const l = document.querySelector('svg.map .tt-line'); if (!l) return null; const ps = l.getAttribute('points').trim().split(/\s+/).map(q => q.split(',').map(Number)), rings = [...document.querySelectorAll('svg.map g.trans circle')].map(c => [+c.getAttribute('cx'), +c.getAttribute('cy')]);
+        const on = q => rings.some(r => Math.hypot(r[0] - q[0], r[1] - q[1]) < 0.01); return { n: ps.length, ends: on(ps[0]) && on(ps[ps.length - 1]) }; });
+      const b1 = await band(); if (b1?.n !== 3 || !b1.ends) bad.push(`D♭7 → C: the tritone band is ${JSON.stringify(b1)}, not D♭7's own F to C♭`);
+      await tt.fill('.tools input[type=text], input[placeholder^="Cmaj7"]', 'G7'); await tt.keyboard.press('Enter'); await tt.waitForTimeout(500); const both = tt.locator('[data-move$="|D♭7"]').first();
+      if (await both.count()) { await both.click(); await tt.waitForTimeout(400); const b2 = await band(); if (b2?.n !== 5 || !b2.ends) bad.push(`G7 → D♭7: the band is ${JSON.stringify(b2)}, not both chords' tritones`); } else bad.push('G7 offers no D♭7');
       const bg = await t.open('/', { viewport: { width: 1600, height: 1000 } }); await bg.click('button:text-is("Beginner")'); await bg.waitForTimeout(400);
       const blank = await bg.$$eval('svg.map g.tri', gs => gs.filter(g => ![...g.querySelectorAll('text')].some(x => getComputedStyle(x).display !== 'none' && x.textContent.trim())).length); if (blank) bad.push(`Beginner: ${blank} triangles with no name`);
       // the blues on it: dragged about, its three chords stay whole on the torus drawn, each once

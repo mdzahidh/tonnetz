@@ -633,9 +633,10 @@ export function renderMap(svg: SVGSVGElement, m: MapModel, enc: Encoding, L: Lay
     if (!other) return;
     moveQ = other;
     const others: Pt[][] = [other, ...twins(other)];
-    // the line of minor 3rds the two dominants share: the substitute's tritone on it, then its dominant's (F96)
+    // the substitute's tritone, two minor 3rds on one line; its dominant's, the next two, only where that dominant is
+    // the move's other chord (G7 → D♭7), never in a move it is not part of (F96, F108)
     if (sub) { const from = other[0][1] > here[0][1] ? other[0] : here[0];
-      gMoveBase.append(S('polyline', { points: [0, 1, 2, 3, 4].map(i => P([from[0] + i, from[1] + 1 - i]).join(',')).join(' '), class: 'tt-line', fill: 'none', stroke: '#e53e3e', 'stroke-opacity': 0.28, 'stroke-width': FS * 0.9, 'stroke-linecap': 'round' })); }
+      gMoveBase.append(S('polyline', { points: (fret(other[0]) === (fret(here[0]) + 6) % 12 ? [0, 1, 2, 3, 4] : [0, 1, 2]).map(i => P([from[0] + i, from[1] + 1 - i]).join(',')).join(' '), class: 'tt-line', fill: 'none', stroke: '#e53e3e', 'stroke-opacity': 0.28, 'stroke-width': FS * 0.9, 'stroke-linecap': 'round' })); }
     litMove = others.flatMap(q => [vkey(q.slice(0, 3)), ...q.map(id)]); relight();   // its triangles (if drawn) and notes come forward
     // its shape, drawn over the selection (C → C6): the map's edge code in its end's color
     const [mine, theirs] = t.dir === 'in' ? [MV, FROM] : [FROM, MV];
