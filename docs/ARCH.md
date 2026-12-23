@@ -71,9 +71,9 @@ Three rules hold the structure together:
 | File | What it draws |
 |---|---|
 | `main.ts` | The shell: header (view, key, level), the toolbar (layers, the Chord box, the color code: one row over the map and the panel), the stage, settings kept in the browser, the address. Its `fitPanels` sizes the stage to the window: on a laptop the map comes first (F33), the dock taking only what leaves the map the key's region at the readable size (`mapNeed`, from `readableMost`, which tries the map at one size after another as LAYOUT-1 measures names on screen), down to a neck 420px wide; the legend opens by itself only where the map has room for it |
-| `torus.ts` | The whole torus as a map model for the same renderer (F89, a prototype, with `?torus`): 12 fifths by 3 bands round the view's center; `main.ts` moves the seam as the view moves |
+| `torus.ts` | The whole torus as a map model for the same renderer (F89, F97), what the Key and Blues views draw: 12 fifths by 3 bands round the view's center; `main.ts` moves the seam as the view moves, and draws the key's own part alone (`homeMap.ts`) only on the way to and from the circle of fifths |
 | `copies.ts` | The torus on the drawing (D4): the other copies of a note or chord, and the copy of a move's other chord nearest the one picked, past the window's edge too. Pure; `mapView.ts` selects, lights and draws moves with it |
-| `mapView.ts`, `rings.ts`, `panzoom.ts`, `keyGlide.ts`, `lineDiagram.ts` | The map, the circle of fifths, zoom and pan, a move drawn as lines. The way to the circle (F23): mapView slides the rows on the flat map; then the same renderer draws `rings.ts`'s strip (stripModel, stripGeometry: straight, filling, rolling) and lastly the rings; panzoom's hold and tween keep the view still while it runs. Under the flat map, mapView draws the halo (F32, `haloLattice`): the lattice past the window, fading out, one path per step of fade, outside the fit; panzoom sets every hairline's width (`line.hair`, `path.hair`). A new key (F34): main's fitOnce has panzoom `slide` the view by the key's offset on the one plane (the svg carries `sliding` meanwhile; its end is `shift`'s), with the halo widened over the old window and drawn under both (`handle.halo`), while `keyGlide.ts` keeps the old map's drawing (`handle.layers()`) on the plane over the new one, both clipped to a window that moves with the view (panzoom's `slide` gives each frame's eased progress; per frame only the clip's transform and the old map's opacity change, F39); on the rings it turns the circle instead, redrawing each frame with `turnedRings` |
+| `mapView.ts`, `rings.ts`, `panzoom.ts`, `fadeOver.ts`, `lineDiagram.ts` | The map, the circle of fifths, zoom and pan, a move drawn as lines. The way to the circle (F23): mapView slides the rows on the flat map; then the same renderer draws `rings.ts`'s strip (stripModel, stripGeometry: straight, filling, rolling) and lastly the rings; panzoom's hold and tween keep the view still while it runs. Under the flat map, mapView draws the halo (F32, `haloLattice`): the lattice past the window, fading out, one path per step of fade, outside the fit; panzoom sets every hairline's width (`line.hair`, `path.hair`). A new key (F34): main's fitOnce has panzoom `slide` the view by the key's offset on the one plane (the svg carries `sliding` meanwhile; its end is `shift`'s), with the halo widened over the old window and drawn under both (`handle.halo`), while `fadeOver.ts` keeps the old map's drawing (`handle.layers()`) on the plane over the new one, both clipped to a window that moves with the view (panzoom's `slide` gives each frame's eased progress; per frame only the clip's transform and the old map's opacity change, F39); on the rings it turns the circle instead, redrawing each frame with `turnedRings` |
 | `tips.ts` | The help cards' tips, no DOM: each with its article, the lowest level that has the control it points at (`min`), and a Beginner wording where the standard one uses a term Beginner has not got (`plain`). `tipFits` and `tipText` decide what a level is offered; `guide.ts` only draws the cards. A Beginner's ⓘ popup takes its answer the same way, from `plain` in `infoFacts.ts` |
 | `plainWords.ts` | The chord panel's Beginner wording, no DOM: a chord type, a chord's job, a move's name and an outside chord's heading in words a first-year student has, each still true. Swept over every chord type, root and key by `tests/plainWords.test.ts` against `audit.json`'s `beginner_jargon` |
 | `chordPanel.ts`, `panel.ts`, `chordShapes.ts`, `notePanel.ts` | The right panel for a chord or a note (`chordChart.ts`: the chord chart, shared with the book's chord grids) |
@@ -254,23 +254,22 @@ note (7a + 4b) mod 12 (SPEC §2). The key corrects the spelling and never the id
 **What follows, by arithmetic:** two points are one note exactly when they differ by a combination of (4, −1), four
 fifths against a major third (81/80 in pure tuning), and (0, 3), three major thirds against an octave (128/125). Their
 determinant is 4·3 − (−1)·0 = 12, so the plane folded along both is a torus of 12 notes and 24 major and minor triads.
-The flat map is a window wider than one tile of it (SPEC §3): a few notes and chords are drawn more than once.
+The map draws the whole of it, laid flat (F97): each chord at its three places, the key's own part bright.
 
 **Rules:**
 1. Notes and chords are compared by fret (and a chord's root and kind), never by lattice point or by name.
-2. An action on one copy is an action on all: picked, pointed at or reached by a move, every copy drawn looks the same.
-   Only what needs one place (the P, L, R badges, a move's arrows) sits on one copy.
-   The whole torus laid flat lights only the copy picked: it goes round under a drag both ways (F96). It is to be the
-   map (F97, milestone C1); then this rule is that one everywhere but on the circle of fifths.
+2. A copy is the chord itself: any of them can be picked, and the pick, its badges and its moves are drawn there, once. A
+   drag brings any part round, so marking the others would only repeat it (F96, F97). On the circle of fifths, which
+   does not go round, both places of a chord are marked.
 3. Near is near on the torus: a move's other chord is drawn next to the one picked, at its nearest copy, faded or past the
-   window's edge. The edge is the window's, not the map's: what is lit past it is drawn and named like the rest.
+   edge drawn (the view slides just enough to show it). What is lit past the edge is drawn and named like the rest.
 4. Every number on the main screen is counted on the frets (VL, TD₁₂), so it is the same for every copy.
 5. Pure tuning (pure TD, a point's pure pitch, the lengths the map is drawn at) is a separate reading of the point,
    labeled as pure. There, and only there, two copies differ, by a comma.
 
 **What would reopen it:** an instrument or a tuning with more than twelve notes to the octave.
 
-**Held by:** requirements MODEL-6, MODEL-8 and MAP-16.
+**Held by:** requirements MODEL-6, MODEL-8, MAP-16 and MAP-18.
 
 ### D5. A move belongs to its chords; the key says what it means (2026-12-22, Zahid, feedback F93)
 

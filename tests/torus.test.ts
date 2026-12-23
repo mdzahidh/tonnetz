@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { fret, tri, xy, type Pt } from '../src/core/cd';
 import { homeMap } from '../src/view/homeMap';
-import { across, around, aroundNote, keyBand, keyCenter, keyWindow, seam, seamRows, torusModel } from '../src/view/torus';
+import { across, around, aroundNote, aroundRun, keyBand, keyCenter, keyWindow, seam, seamRows, torusModel } from '../src/view/torus';
 import { copiesOf, onTritone } from '../src/view/copies';
 
 const id = (p: Pt) => p.join(), KEYS = [...Array(12).keys()].flatMap(r => [[r, ''], [r, 'm']] as [number, '' | 'm'][]);
@@ -71,5 +71,19 @@ describe('F96: the torus goes round up and down too, and a tritone substitute st
   it('and no other move is taken for one: G7 → C, E7 → F, C → D♭', () => {
     expect(onTritone(at(MAJ, 0, 0), 7, D7, 'in')).toBe(null); expect(onTritone(at(MAJ, -1, 0), 4, D7, 'in')).toBe(null);
     expect(onTritone(at(MAJ, 0, 0), 1, MAJ, 'out')).toBe(null); expect(onTritone(at(MAJ, 0, 0), 11, MAJ, 'out')).toBe(null);
+  });
+});
+
+describe('F97: the blues on the torus', () => {
+  it('a run of fifths is drawn whole, or in two pieces that meet at the seam', () => {
+    const flat = homeMap(9, 'm', 1), h = keyWindow(flat), run: [number, number][] = [[-2, 1], [-1, 1], [0, 1]];
+    for (let d = -6; d <= 6; d += 0.5) for (let up = -3; up <= 3; up++) {
+      const w = { center: h.center + d, bottom: h.bottom + up }, m = torusModel(flat, 9, 'm', w), drawn = new Set(m.notes.map(n => `${n.a},${n.b}`)), out = aroundRun(w, run);
+      expect(out.length).toBeLessThanOrEqual(2);
+      expect(out.flat().every(p => drawn.has(p.join()))).toBe(true);
+      // the same notes, in order; where it is cut, the note at the seam is at both ends
+      const f = out.flat().map(p => (((7 * p[0] + 4 * p[1]) % 12) + 12) % 12);
+      expect(out.length === 1 ? f : f.filter((x, i) => x !== f[i - 1])).toEqual([2, 9, 4]);
+    }
   });
 });

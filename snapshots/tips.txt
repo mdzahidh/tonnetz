@@ -40,7 +40,7 @@ key app: Turn on TD₁₂: every chord shows its tonal distance from home on the
 key app: Color by TD₁₂ or VL to paint every chord by its distance from home: dark blue is close, yellow is far.
 key app: Scale boundary rings the key’s six chords; the red band inside is the key’s tritone.
 key app: Circle of 5ths folds the map into the familiar circle: the key’s chords gather together at the top.
-key app: Four fifths up land on the same fret as a major third up, so the map comes round to the same notes: pick a chord, and every copy of it lights.
+key app: Four fifths up land on the same fret as a major third up, so the map comes round to the same notes: drag it sideways, or up or down, and it never ends.
 key app: Scroll to move the map; ⌘ or Ctrl + scroll, or a pinch, zooms where you point. + and − zoom toward the chord you picked.
 key lore: One reason a major chord sounds like one thing: pluck a low C and the string also sounds, faintly, a G and a note very close to E above it (its harmonics 3 and 5). The C chord’s notes are already inside its one note.
 key lore: Leonhard Euler drew the first version of this map in 1739: notes laid out by fifths one way and major thirds the other.
@@ -89,7 +89,7 @@ key app: Turn on TD₁₂: every chord shows its tonal distance from home on the
 key app: Color by TD₁₂ or VL to paint every chord by its distance from home: dark blue is close, yellow is far.
 key app: Scale boundary rings the key’s six chords; the red band inside is the key’s tritone.
 key app: Circle of 5ths folds the map into the familiar circle: the key’s chords gather together at the top.
-key app: Four fifths up land on the same fret as a major third up, so the map comes round to the same notes: pick a chord, and every copy of it lights.
+key app: Four fifths up land on the same fret as a major third up, so the map comes round to the same notes: drag it sideways, or up or down, and it never ends.
 key app: On the frets the commas 81/80 and 128/125 vanish, so the map closes into a torus of 12 notes and 24 triads; in pure tuning the copies stay a comma apart.
 key app: Scroll to move the map; ⌘ or Ctrl + scroll, or a pinch, zooms where you point. + and − zoom toward the chord you picked.
 key lore: One reason a major chord sounds like one thing: pluck a low C and the string also sounds, faintly, a G and a note very close to E above it (its harmonics 3 and 5). The C chord’s notes are already inside its one note.

@@ -27,7 +27,7 @@ export const MAP_TIPS: Tip[] = [
       plain: 'Scale boundary rings the key’s six chords; the red band marks the one left over, its diminished chord: click its name.' },
     { text: 'Circle of 5ths folds the map into the familiar circle: the key’s chords gather together at the top.', kb: 'circle' },
     // (F87: Zahid's three wordings, one per level; the wrap is the comma's, not the neck's octave every 12 frets)
-    { text: 'Four fifths up land on the same fret as a major third up, so the map comes round to the same notes: pick a chord, and every copy of it lights.', kb: 'readingMap',
+    { text: 'Four fifths up land on the same fret as a major third up, so the map comes round to the same notes: drag it sideways, or up or down, and it never ends.', kb: 'readingMap',
       plain: 'A faded chord is one you already have, drawn again beside its neighbors: the same frets.' },
     { text: 'On the frets the commas 81/80 and 128/125 vanish, so the map closes into a torus of 12 notes and 24 triads; in pure tuning the copies stay a comma apart.', kb: 'readingMap', min: 'advanced' },
     { text: 'Scroll to move the map; ⌘ or Ctrl + scroll, or a pinch, zooms where you point. + and − zoom toward the chord you picked.', kb: 'readingMap' },

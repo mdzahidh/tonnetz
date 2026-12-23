@@ -31,8 +31,8 @@ import { renderBlues, renderBluesNote, renderBluesTriad, renderBluesBasics, type
 import { bluesNumeral, bluesTriadNames } from './bluesContext';
 import { INTERVALS, TD_IS, plainName, spellUp, blues, fitOver, intervalNote, markOver, moves, moveTip, pcOf, pretty, qualityName, triadAt, triadName, type Move, type Triad } from './theory';
 import { panZoom, slideMs, type Limit } from './panzoom';
-import { keyGlide } from './keyGlide';
-import { around, aroundNote, homeNear, keyWindow, rowAt, seam, seamRows, torusBox, torusModel, type Window as TorusWindow } from './torus';
+import { fadeOver } from './fadeOver';
+import { around, aroundNote, aroundRun, homeNear, keyWindow, rowAt, seam, seamRows, torusModel, turnOf, type Window as TorusWindow } from './torus';
 import { carriedFrom, mapBox, ringBox, ringGeometry, ringModel, ringTurnDeg, stripGeometry, stripModel, tonicK, turnedRings, type RingGeo } from './rings';
 import { H, S, HOME, closeButton, homeStar } from './svg';
 import './style.css';
@@ -619,7 +619,6 @@ function resetView(): [[number, number, number, number], [number, number, number
     return [handle.box, [b[0] + b[2] / 2 - w / 2, b[1] + b[3] / 2 - h / 2, w, h], { most: readableMost, keep: () => b }];
   }
   if (ringMode && ringGeo && ringT === 2) return [ringBox(ringGeo)];
-  if (onTorus()) return [torusBox(torusModel(keyMap().flat, home[0], home[1], homeNear(keyMap().flat, torusAt ?? keyWindow(keyMap().flat))))];
   return [handle.box, mapHomeView(), { most: readableMost, keep: () => handle.keyBox }];
 }
 /** the most map units a screen pixel may hold with every chord name and note name on the map still readable
@@ -672,9 +671,9 @@ function mapHomeView(): [number, number, number, number] {
   if (!star || !ps.length) return box;
   const v = tri(...star.place), e = v.flatMap(p => v.filter(q => q[0] === p[0] && q[1] === p[1] + 1).map(q => [p, q]))[0];
   if (!e) return box;
-  const [p0, p1] = e.map(Pflat), cx = (p0[0] + p1[0]) / 2, cy = (p0[1] + p1[1]) / 2, pad = 0.4 * 1.05;   // each note whole
+  const [p0, p1] = e.map(Pflat), cx = (p0[0] + p1[0]) / 2, cy = (p0[1] + p1[1]) / 2, pad = 0.4 * 1.05, [tx, ty] = turnXY();   // each note whole
   const hw = Math.max(...ps.map(p => Math.abs(p[0] - cx))) + pad, hh = Math.max(...ps.map(p => Math.abs(p[1] - cy))) + pad;
-  return [cx - hw, cy - hh, 2 * hw, 2 * hh];
+  return [cx + tx - hw, cy + ty - hh, 2 * hw, 2 * hh];
 }
 
 function draw() {
@@ -708,41 +707,58 @@ const smooth = (t: number) => { t = Math.max(0, Math.min(1, t)); return t * t * 
  *  filling in and rolling up, or the rings */
 // (built once per key: the way to the circle redraws every frame, and must not stutter)
 let keyMaps: { at: string; flat: MapModel; box: [number, number, number, number]; tk: number; carried: Set<string>; strip: MapModel } | null = null;
+/** the home the map is drawn for: the key, or in the Blues view the blues' own minor key */
+const mapHome = (): Home => settings.mode === 'blues' ? [home[0], 'm'] : home;
 function keyMap() {
-  const at = home.join();
+  const h = mapHome(), at = h.join();
   if (keyMaps?.at !== at) {
-    const flat = homeMap(home[0], home[1], 1), tk = tonicK(flat);
-    keyMaps = { at, flat, box: mapBox(flat), tk, carried: carriedFrom(flat), strip: stripModel(flat, home[0], home[1], tk) };
+    const flat = homeMap(h[0], h[1], 1), tk = tonicK(flat);
+    keyMaps = { at, flat, box: mapBox(flat), tk, carried: carriedFrom(flat), strip: stripModel(flat, h[0], h[1], tk) };
   }
   return keyMaps;
 }
-// the whole torus (F89, a prototype, offered with ?torus in the address): one trip round each way, the seam following
-// the view, so a drag goes round and round, sideways or up and down
-const torusOffered = new URLSearchParams(location.search).has('torus');
-let torusOn = torusOffered && !settings.circle, torusAt: TorusWindow | null = null;
-const onTorus = () => torusOn && !ringMode && settings.mode === 'key';
+// The map is the whole torus (F89, F97): one trip round each way, the seam following the view, so a drag goes round and
+// round, sideways or up and down. Only on the way to and from the circle of fifths (onWay) is the key's own part drawn
+// alone: its rows are what slides into the strip.
+let onWay = false, torusAt: TorusWindow | null = null, seat: { map: number; home: TorusWindow } | null = null;
+const onTorus = () => settings.mode === 'blues' || (!ringMode && !onWay);
+/** the window to draw: where it was; for another key, moved as far as the key's own part moved, the short way */
+function seatTorus(flat: MapModel): TorusWindow {
+  const map = mapRoot(...mapHome());
+  if (!torusAt || !seat) torusAt = keyWindow(flat);
+  else if (seat.map !== map) { const to = homeNear(flat, seat.home); torusAt = { center: torusAt.center + to.center - seat.home.center, bottom: torusAt.bottom + to.bottom - seat.home.bottom }; }
+  seat = { map, home: homeNear(flat, torusAt) };
+  return torusAt;
+}
+/** how far the key's own part stands from its first place on the plane, on the turn of the torus drawn (map units) */
+function turnXY(): Pt {
+  if (!onTorus() || !torusAt) return [0, 0];
+  const [x, y] = Pflat(turnOf(keyMap().flat, torusAt)), [x0, y0] = Pflat([0, 0]); return [x - x0, y - y0];
+}
+/** where the torus's ends join: the same line at both, in the accent, an arrow on each as a torus is drawn flat */
+function drawSeams() {
+  const g = S('g', { class: 'seam', 'pointer-events': 'none' });
+  for (const end of seam(model)) {
+    const ps = end.map(p => { const [x, y] = xy(p); return [x, -y]; });
+    g.append(S('polyline', { points: ps.map(p => p.join()).join(' '), fill: 'none' }));
+    const [[x1, y1], [x2, y2]] = [ps[2], ps[1]], mx = (x1 + x2) / 2, my = (y1 + y2) / 2, l = Math.hypot(x2 - x1, y2 - y1), ux = (x2 - x1) / l, uy = (y2 - y1) / l;
+    g.append(S('path', { d: `M${mx + ux * 0.2} ${my + uy * 0.2} L${mx - uy * 0.13 - ux * 0.1} ${my + ux * 0.13 - uy * 0.1} L${mx + uy * 0.13 - ux * 0.1} ${my - ux * 0.13 - uy * 0.1} Z` }));
+  }
+  // and where the top joins the bottom: a double arrow at the same notes on both (they lie 1½ fifths along)
+  const rows = seamRows(model), at0 = rows[0][3][0];
+  for (const row of rows) {
+    const ps = row.map(p => { const [x, y] = xy(p); return [x, -y]; }), [x, y] = xy([at0, row[0][1]]);
+    g.append(S('polyline', { points: ps.map(p => p.join()).join(' '), fill: 'none' }));
+    for (const u of [0.68, 0.9]) g.append(S('path', { d: `M${x + u + 0.2} ${-y} l-0.3 -0.13 v0.26 Z` }));
+  }
+  const root = handle.layers().root; root.insertBefore(g, root.querySelector('.notes'));
+}
 function drawKeyMap() {
   const { flat, box, tk, carried, strip } = keyMap();
   if (onTorus()) {
-    torusAt ??= keyWindow(flat);
-    ringGeo = null; model = torusModel(flat, home[0], home[1], torusAt);
+    ringGeo = null; model = torusModel(flat, home[0], home[1], seatTorus(flat));
     handle = renderMap(svg, model, enc(), { ...layersNow(), torus: true }, t => select(t), p => selectNote(p));
-    // where the two ends join: the same line at both, in the accent, an arrow on each as a torus is drawn flat
-    const g = S('g', { class: 'seam', 'pointer-events': 'none' });
-    for (const end of seam(model)) {
-      const ps = end.map(p => { const [x, y] = xy(p); return [x, -y]; });
-      g.append(S('polyline', { points: ps.map(p => p.join()).join(' '), fill: 'none' }));
-      const [[x1, y1], [x2, y2]] = [ps[2], ps[1]], mx = (x1 + x2) / 2, my = (y1 + y2) / 2, l = Math.hypot(x2 - x1, y2 - y1), ux = (x2 - x1) / l, uy = (y2 - y1) / l;
-      g.append(S('path', { d: `M${mx + ux * 0.2} ${my + uy * 0.2} L${mx - uy * 0.13 - ux * 0.1} ${my + ux * 0.13 - uy * 0.1} L${mx + uy * 0.13 - ux * 0.1} ${my - ux * 0.13 - uy * 0.1} Z` }));
-    }
-    // and where the top joins the bottom: a double arrow at the same notes on both (they lie 1½ fifths along)
-    const rows = seamRows(model), at0 = rows[0][3][0];
-    for (const row of rows) {
-      const ps = row.map(p => { const [x, y] = xy(p); return [x, -y]; }), [x, y] = xy([at0, row[0][1]]);
-      g.append(S('polyline', { points: ps.map(p => p.join()).join(' '), fill: 'none' }));
-      for (const u of [0.68, 0.9]) g.append(S('path', { d: `M${x + u + 0.2} ${-y} l-0.3 -0.13 v0.26 Z` }));
-    }
-    const root = handle.layers().root; root.insertBefore(g, root.querySelector('.notes'));
+    drawSeams();
     return model;
   }
   if (!ringMode) { ringGeo = null; model = flat; }
@@ -785,27 +801,28 @@ function growTo(to: number, done: () => void) {
   };
   growRaf = requestAnimationFrame(step);
 }
-/** the same place on the map: on the rings, a place and its copy twelve fifths along are one */
 /** a view moved across the torus: the seam goes to the far side of it, and what is picked, and any move shown, are drawn
  *  again where they are now */
 function followSeam() {
-  if (!onTorus()) return;
+  if (!onTorus() || !torusAt || pz.sliding()) return;     // (a slide to a new key ends where the torus is already drawn)
   const vb = svg.getAttribute('viewBox')?.split(' ').map(Number); if (!vb) return;
-  const c = (vb[0] + vb[2] / 2) / xy([1, 0])[0], r = rowAt(-pz.middle()[1]) - 1.5, was = torusAt!;   // (the row that would put the torus in the middle of the view)
+  const c = (vb[0] + vb[2] / 2) / xy([1, 0])[0], r = rowAt(-pz.middle()[1]) - 1.5, was = torusAt;   // (the row that would put the torus in the middle of the view)
   const side = Math.abs(c - was.center) >= 0.75, up = Math.abs(r - was.bottom) >= 0.8;
   // (a view the user has not moved shows the key's own part whole; moved, the torus is drawn round it)
-  const w = !pz.moved() && !pz.sliding() ? homeNear(keyMap().flat, { center: c, bottom: r })
+  const w = !pz.moved() ? homeNear(keyMap().flat, { center: c, bottom: r })
     : { center: side ? Math.round(c * 2) / 2 : was.center, bottom: up ? Math.round(r) : was.bottom };
   if (w.center === was.center && w.bottom === was.bottom) return;
   torusAt = w;
   if (selNote) selNote = aroundNote(w, selNote);
   if (pinAt) { const p = pinAt[0], q = aroundNote(w, p); pinAt = pinAt.map(([a, b]) => [a + q[0] - p[0], b + q[1] - p[1]] as Pt); }
-  drawKeyMap();
+  const isBlues = settings.mode === 'blues';
+  if (isBlues) drawBluesMap(); else drawKeyMap();
   if (selected) selected = model.triangles.find(t => t.place.join() === around(w, selected!.place).join()) ?? null;
-  if (lastHome === settings.mode + mapRoot(...home)) lastFocus = handle.keyBox;   // (the key's part drawn a turn on: the next key slides from there)
-  paintSelection();
+  if (lastHome === settings.mode + mapRoot(...home)) lastFocus = isBlues ? bluesFit : handle.keyBox;   // (the key's part drawn a turn on: the next key slides from there)
+  if (isBlues) paintBlues(); else paintSelection();
 }
 new MutationObserver(followSeam).observe(svg, { attributes: true, attributeFilter: ['viewBox'] });
+/** the same place on the map: on the torus and on the rings, a place and its copies are one */
 const wrapped = (w: MapTriangle['place']) => onTorus() ? around(torusAt!, w).join() : tri(...w).map(p => (ringGeo ? ringGeo.wrap(p) : p).join()).sort().join('|');
 const samePlace = (u: MapTriangle['place'], v: MapTriangle['place']) => u[0] === v[0] && wrapped(u) === wrapped(v);
 /** fit the view when the map itself changes (a new home, or the other view) */
@@ -817,28 +834,22 @@ function fitOnce(focus: [number, number, number, number] = handle.keyBox) {
   // Another key in the same view never refits, before or after the way to the circle: the zoom stays and the view
   // moves by as much as the key's region did, so the new key sits where the old one was (Zahid, F24, F26). The other
   // view (Key, Blues) opens as its ⤢ would show it (F28)
-  // The move is a slide across the plane (Zahid, F34): every key's map is drawn in the same lattice coordinates (C at
-  // the origin), so the new map is drawn, the view starts where it was (the old key's region, same place on the
-  // plane) and eases to the new key's, the halo spanning both windows on the way so no empty page shows; its end is
-  // the old shift exactly. On the strip and the rings it stays a shift
+  // The move is a slide across the plane (Zahid, F34): every key's part has its own place on it, so the torus is drawn
+  // round the new key at once, the old drawing fading out over it where it stood, and the view eases across, the halo
+  // spanning both on the way so no empty page shows. On the rings the circle turns instead
   if (key !== lastHome) {
     if (lastFocus && lastKind === kind) {
       const dx = focus[0] - lastFocus[0], dy = focus[1] - lastFocus[1];
-      if (kind.endsWith('torus')) pz.slide(dx, dy);
-      else if (kind.endsWith('rings') && lastTk !== null) { pz.shift(dx, dy); turnRings(ringTurnDeg(lastTk, keyMap().tk)); }
-      else if (kind.endsWith('map') && lastWindow && lastLayers) {
-        // (F39) the key's window glides with the view: the old map and the new one together on the plane, the bright
-        // window moving from the old home to the new one as the view does, the old fading out over the new
+      if (kind.endsWith('rings') && lastTk !== null) { pz.shift(dx, dy); turnRings(ringTurnDeg(lastTk, keyMap().tk)); }
+      else if (kind.endsWith('torus') && lastWindow && lastLayers && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
         slideCover = [...(pz.sliding() && slideCover ? slideCover : []), ...lastWindow];
-        const moving = !matchMedia('(prefers-reduced-motion: reduce)').matches;
-        if (moving) { handle.halo(slideCover); glide.start(lastLayers, lastBox!, handle.layers(), handle.box); }
-        pz.slide(dx, dy, () => { slideCover = null; glide.end(); setTimeout(() => { if (!slideCover) handle.halo(null); }); }, p => glide.frame(p));   // (the plane's own halo again just after the last frame, not in it)
-        if (!moving) slideCover = null;
+        handle.halo(slideCover); fadeOver(svg, lastLayers);
+        pz.slide(dx, dy, () => { slideCover = null; setTimeout(() => { if (!slideCover) handle.halo(null); }); });   // (the plane's own halo again just after the last frame, not in it)
       } else pz.shift(dx, dy);
     } else pz.fit(...resetView());
-  } else if (slideCover) { handle.halo(slideCover); glide.redraw(handle.layers()); }   // redrawn on the way (a pick): the window still glides
+  } else if (slideCover) handle.halo(slideCover);       // redrawn on the way (a pick)
   lastHome = key; lastKind = kind; lastFocus = focus; lastWindow = model.notes.map(n => [n.a, n.b] as Pt);
-  lastLayers = kind.endsWith('map') ? handle.layers() : null; lastBox = handle.box;
+  lastLayers = kind.endsWith('torus') ? handle.layers() : null;
   lastTk = settings.mode === 'key' ? keyMap().tk : null;
 }
 /** On the rings a new key turns the circle (F34): drawn from where the old tonic stood, at 12 o'clock, and turned till
@@ -861,9 +872,8 @@ function turnRings(deg: number) {
 }
 /** the window the view last showed (lattice points), and while a key slides, what the halo spans (F34) */
 let lastWindow: Pt[] | null = null, slideCover: Pt[] | null = null;
-/** the map drawn last, and its box: what glides out when the key changes (F39) */
-let lastLayers: MapLayers | null = null, lastBox: [number, number, number, number] | null = null;
-const glide = keyGlide(svg);
+/** the map drawn last: what fades out when the key changes (F39) */
+let lastLayers: MapLayers | null = null;
 
 // ---------------------------------------------------------------- the blues view
 // Home is the blues' minor key, drawn on its relative major's map (A minor: C major's). On it: the three
@@ -871,10 +881,14 @@ const glide = keyGlide(svg);
 const bluesRoot = () => NAMES[home[0]];
 /** the blues' layers at this level: Beginner has the minor pentatonic only (no major one, no lead's fit) */
 const bluesMajor = () => settings.major && settings.level !== 'beginner', bluesLead = () => settings.lead && settings.level !== 'beginner';
-function drawBlues() {
+/** the ♭7 of a chord standing at p: a fifth and a minor 3rd on */
+const sevAt = (p: Pt): Pt => [p[0] + 2, p[1] - 1];
+/** where the three chords stand on the torus drawn */
+let bluesAt: Pt[] = [];
+function drawBluesMap() {
   // the notes are named as intervals from the blues' root against its major scale (1 ♭3 4 5 ♭7, 3, 6…),
   // the guitarist's system, as in the panel: unlike the key's degrees (3̂), it needs only the root
-  const base = homeMap(home[0], 'm');
+  const { flat } = keyMap(), w = seatTorus(flat), base = torusModel(flat, home[0], 'm', w);
   // one name per note, spelled from the root as the panel spells it, with its interval number (1 ♭3 4 5 ♭7 …)
   const m = model = { ...base, notes: base.notes.map(n => {
     const k = mod(fret([n.a, n.b]) - home[0], 12);
@@ -884,31 +898,47 @@ function drawBlues() {
   // E♭, not D♯m: R7F1)
   triangles: base.triangles.map(t => ({ ...t, names: [bluesTriadNames(NAMES[home[0]], t.row.root, t.row.kind === 'm' ? 'm' : '')[0] + (t.row.kind === 'm' ? 'm' : '')] })) };
   svg.setAttribute('aria-label', `Blues in ${bluesRoot()} on the map`);
-  const b = blues(bluesRoot()), n = m.notes.find(x => x.root)!, R: Pt = [n.a, n.b];
-  const at = (step: number): Pt => [R[0] + step, R[1]], sev = (p: Pt): Pt => [p[0] + 2, p[1] - 1];
+  const b = blues(bluesRoot()), n = flat.notes.find(x => x.root)!, [ta, tb] = turnOf(flat, w), R: Pt = [n.a + ta, n.b + tb];
+  const at = (step: number): Pt => [R[0] + step, R[1]], on = (p: Pt) => aroundNote(w, p), runs = (rs: Pt[][]) => rs.flatMap(r => aroundRun(w, r));
   // a click on one of the three chords picks it out (its panel: the form, its moves); any other chord or a note
   // gets the Key view's panel, read in the blues' minor key, with what it is in the blues on top
-  handle = renderMap(svg, m, enc(), { ...BARE, level: settings.level, oneName: ns => ns[0], numeralAs: bluesNumeral }, t => {
+  handle = renderMap(svg, m, enc(), { ...BARE, torus: true, level: settings.level, oneName: ns => ns[0], numeralAs: bluesNumeral }, t => {
     const i = b.chords.findIndex(x => pcOf(x.root) === t.row.root && t.row.kind === '');
     if (i < 0) { select(selected && samePlace(selected.place, t.place) ? null : t); return; }
     bluesChord = i !== bluesChord ? i : null; if (bluesChord !== null) showOnNeck('chord'); bluesBarIdx = null; selected = null; selNote = null; draw();
   }, p => selectNote(selNote && selNote.join() === p.join() ? null : p));
+  drawSeams();
   const roots = [-1, 0, 1].map(at);                              // IV ← I → V along the fifths
   // the lead's notes on the map: the fundamentals (D A E) and the ♭7s they reach (C G D), as in the pentatonic layer
   const cur = b.chords[bluesChord ?? 0], deg = [['4', '1', '5'], ['♭3', '♭7', '4']] as const;
   // (the harmonic numbers are Advanced; before that a note fits ✓ or rubs X)
-  const lead = bluesLead() ? [roots, roots.map(sev)].flatMap((run, k) => run.map((pt, i) => {
+  const lead = bluesLead() ? [roots, roots.map(sevAt)].flatMap((run, k) => run.map((pt, i) => {
     const n = b.note(deg[k][i]), h = fitOver(n, cur), mark = markOver(n, cur);
-    return { pt, label: h ? (settings.level === 'advanced' ? String(h) : '✓') : mark === 'blue' ? '~' : 'X', mark };
+    return { pt: on(pt), label: h ? (settings.level === 'advanced' ? String(h) : '✓') : mark === 'blue' ? '~' : 'X', mark };
   })) : null;
   const majorPts: Pt[][] = [[0, 1, 2].map(at), [[R[0] - 1, R[1] + 1], [R[0], R[1] + 1]]];   // A E B; F♯ C♯
+  // (each piece of it once, at its place on the torus drawn; the view is fitted to it whole, on the turn it opens in)
+  bluesAt = b.chords.map(x => { const [, p, q] = around(w, ['up', ...at(x.step)]); return [p, q]; });
   bluesFit = handle.blues({
-    chords: b.chords.map((x, i) => ({ root: at(x.step), name: x.name, numeral: x.numeral, current: i === (bluesLead() ? bluesChord ?? 0 : bluesChord) })),
-    pentatonic: settings.penta ? [roots, roots.map(sev)] : null,
-    major: bluesMajor() ? majorPts : null,
+    chords: b.chords.map((x, i) => ({ root: bluesAt[i], name: x.name, numeral: x.numeral, current: i === (bluesLead() ? bluesChord ?? 0 : bluesChord) })),
+    pentatonic: settings.penta ? runs([roots, roots.map(sevAt)]) : null,
+    major: bluesMajor() ? runs(majorPts) : null,
     lead,
-    fitAlso: [...roots, ...roots.map(sev), ...majorPts.flat()],
+    fit: [...b.chords.flatMap(x => { const p = at(x.step); return [...tri('up', ...p), sevAt(p)]; }), ...roots, ...roots.map(sevAt), ...majorPts.flat()],
   });
+}
+/** what is picked in the Blues, and the move shown, on the map alone */
+function paintBlues() {
+  if (selNote) handle.selectNote(selNote);
+  else if (selected) handle.select({ place: selected.place, edges: [] });
+  // the chord picked is the map's selection, its ♭7 too, so a move from the panel draws from it as in the Key view
+  else if (bluesChord !== null) { const p = bluesAt[bluesChord]; handle.select({ place: ['up', ...p], edges: [], extra: [sevAt(p)] }); }
+  if (shownPv) paintMove(shownPv);
+}
+function drawBlues() {
+  shownPv = null;
+  drawBluesMap();
+  const b = blues(bluesRoot());
   if (selected || selNote) showBluesSelection();
   else {
     lineSlot.replaceChildren();
@@ -916,8 +946,7 @@ function drawBlues() {
       bar: i => { const c = b.chords.indexOf(b.form[i]); [bluesBarIdx, bluesChord] = bluesBarIdx === i ? [null, null] : [i, c]; draw(); },
       preview: showMove,
     });
-    // the chord picked is the map's selection, its ♭7 too, so a move from the panel draws from it as in the Key view
-    if (bluesChord !== null) { const pt = at(b.chords[bluesChord].step); handle.select({ place: ['up', ...pt], edges: [], extra: [sev(pt)] }); }
+    paintBlues();
     showCard(null);
   }
   const now = `blues|${home.join()}|${selected ? selected.place.join() : selNote ? 'n' + selNote.join() : bluesChord}`;
@@ -935,7 +964,7 @@ function showBluesSelection() {
   if (selNote) {
     const { name: nm, alt } = noteNames(selNote);
     renderBluesNote(panel, root, nm, alt, () => selectNote(null), settings.level);
-    handle.selectNote(selNote);
+    paintBlues();
     showCard(null);
     return;
   }
@@ -944,7 +973,7 @@ function showBluesSelection() {
   // (named from the blues' root, as the map's notes are: F♯ is the VI in A, not G♭: R7F1)
   const tr = triadOf(t), bn = bluesTriadNames(root, t.row.root, tr.kind), nm = bn[0] + tr.kind;
   renderBluesTriad(panel, root, nm, qualityName(tr), bn[0], tr.kind, bn, () => select(null));
-  handle.select({ place: t.place, edges: [] });
+  paintBlues();
   showCard(nm);
 }
 const pentaBtn = H('button', { type: 'button', class: 'toggle' }, H('i', { 'aria-hidden': 'true' }), 'Minor pentatonic');
@@ -991,6 +1020,7 @@ function showBluesLegend() {
     `the ${r} major pentatonic: ${(['1', '2', '3', '5', '6'] as const).map(d => intervalNote(r, INTERVALS.indexOf(d))).join(' ')}, borrowed over ${b.chords[0].name}`));
   items.splice(1, 0, ...majorMinorKeys(false));
   if (settings.level !== 'beginner') items.push(...EDGES.map(e => item(edgeSwatch(e), e[5])));
+  items.push(edgeKey());
   legend.replaceChildren(legendTitle(), H('div', { class: 'keys' }, ...items));
 }
 
@@ -1081,7 +1111,10 @@ function goStop(i: number) {
   try {
     stopAt = i;
     if (s.home !== home.join()) { const [r, k] = s.home.split(','); setHome([+r, k as '' | 'm']); }
-    if (s.kind === 'tri') { const [k, a, b] = s.place.split(','); select(model.triangles.find(t => samePlace(t.place, [k as 'up' | 'dn', +a, +b])) ?? null); }
+    if (s.kind === 'tri') { const [k, a, b] = s.place.split(','); 
+      // (a stop made on the map, gone back to on the circle: the chord, wherever it stands there)
+      const root = fret(k === 'up' ? [+a, +b] : [+a, +b + 1]), like = model.triangles.filter(t => t.place[0] === k && t.row.root === root);
+      select(like.find(t => samePlace(t.place, [k as 'up' | 'dn', +a, +b])) ?? like.find(t => !t.faded) ?? like[0] ?? null); }
     else if (s.kind === 'typed') { chordIn.value = s.text; pinAt = s.at; readTyped(); }
     else if (s.kind === 'note') selectNote(onTorus() ? aroundNote(torusAt!, s.p) : s.p);
     else select(null);
@@ -1169,6 +1202,12 @@ function showMove(p: BluesPreview | null) {
   shownPv = p; if (p) showOnNeck('chord');
   // a move into the selection is drawn from it; a ii–V into the chord before it (the blues), as its shape alone
   paintMove(p);
+  // the other chord may stand past the edge of the view (a tritone substitute, a row above): the view slides just enough
+  const q = p && handle.moveAt();
+  if (q && onTorus()) {
+    const ps = q.map(Pflat), pad = 0.45, xs = ps.map(v => v[0]), ys = ps.map(v => v[1]), x = Math.min(...xs) - pad, y = Math.min(...ys) - pad;
+    pz.show([x, y, Math.max(...xs) + pad - x, Math.max(...ys) + pad - y]);
+  }
   // the neck stays on the selection; the move's two chords, side by side over it, turn it to the other and back
   const selC = p?.here ? readName(p.here.name) : null, othC = p ? readName(p.name) : null;
   neckPair = selC && othC ? { sel: selC, other: othC, srcFirst: p!.dir !== 'in', on: 'sel' } : null;
@@ -1404,12 +1443,17 @@ toggles.forEach(([k, label]) => {
 // the circle of fifths: the map's rows slide into one strip, which rolls up into the rings (and back): F23
 const circleBtn = H('button', { type: 'button', class: 'toggle', 'data-circle': '' }, H('i', { 'aria-hidden': 'true' }), 'Circle of 5ths');
 circleBtn.addEventListener('click', () => {
-  if (torusOn) setTorus(false);                           // (the way to the circle starts from the key's own map)
   settings.circle = !settings.circle; save(); syncLayers(); select(null);
   cancelAnimationFrame(growRaf);
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) { ringMode = settings.circle; ringT = 2; syncFirstStep(); draw(); pz.fit(...resetView()); return; }
-  pz.hold(true); syncFirstStep(); cameraOut();
-  const again = () => { draw(); pz.hold(false); };
+  pz.hold(true); syncFirstStep();
+  if (onTorus()) {
+    // from the torus: the key's own part stays, at its first place on the plane, and the copies fade
+    const was = handle.layers(), [x, y] = turnXY();
+    onWay = true; torusAt = seat = null; pz.shift(-x, -y); drawKeyMap(); fadeOver(svg, was, [-x, -y]);
+  }
+  onWay = true; cameraOut();
+  const again = () => { const was = handle.layers(); onWay = false; draw(); if (!ringMode) fadeOver(svg, was); pz.hold(false); };
   if (settings.circle) {
     if (ringMode) growTo(2, again);                       // turned back while the rings were unrolling
     else handle.circle(1, true, () => { ringMode = true; ringT = 0; growTo(2, again); });
@@ -1417,17 +1461,6 @@ circleBtn.addEventListener('click', () => {
   else handle.circle(0, true, again);
 });
 layerBar.append(H('span', { class: 'tg' }, circleBtn, info('circle')));
-const torusBtn = H('button', { type: 'button', class: 'toggle', 'data-torus': '', 'aria-pressed': String(torusOn) }, H('i', { 'aria-hidden': 'true' }), 'Full torus');
-function setTorus(on: boolean) {
-  const at = selected && ([...selected.place] as MapTriangle['place']), was = selected;
-  torusOn = on; const w = torusAt = keyWindow(keyMap().flat); torusBtn.setAttribute('aria-pressed', String(on)); lastHome = '';
-  if (on && at) { drawKeyMap(); selected = model.triangles.find(t => t.place.join() === around(w, at).join()) ?? null; }
-  if (!on && was) { drawKeyMap(); selected = model.triangles.find(t => !t.faded && t.row === was.row) ?? null; }
-  if (selNote) selNote = on ? aroundNote(w, selNote) : (n => n ? [n.a, n.b] as Pt : null)(keyMap().flat.notes.find(n => n.used && fret([n.a, n.b]) === fret(selNote!)));
-  draw(); pz.fit(...resetView());
-}
-torusBtn.addEventListener('click', () => { if (settings.circle) circleBtn.click(); if (!ringMode) setTorus(!torusOn); });
-if (torusOffered) layerBar.append(H('span', { class: 'tg' }, torusBtn));
 // a chord typed in: read as you type and shown at once; the map and panel keep the last chord read while the
 // text cannot be read, and the message below says why. A click on the map selects something else instead.
 const chordIn = H('input', { type: 'text', class: 'cinput', id: 'chord-in', placeholder: 'Cmaj7, G7/B …', title: NOTATION_TIP,
@@ -1520,13 +1553,19 @@ function majorMinorKeys(filled: boolean) {
   return ([['6,14 14,2 22,14', MAJOR_FILL, 'major'], ['6,2 22,2 14,14', MINOR_FILL, 'minor']] as const).map(([points, fill, word]) =>
     item(swatch(S('polygon', { points, fill: filled ? fill : 'none', stroke: 'var(--ink-2)', 'stroke-width': 1.2, 'stroke-linejoin': 'round' })), word));
 }
+/** the map's edges, in every legend of the flat map */
+function edgeKey() {
+  const sw = swatch(S('line', { x1: 3, y1: 8, x2: 25, y2: 8 }), S('path', { d: 'M19 8 l-8 -4.5 v9 Z' })); sw.classList.add('seam-key');
+  return item(sw, 'the map’s edge: the notes go on from the opposite edge, so a drag goes round');
+}
 function showLegend(ends: [string, string]) {
   const L = layersNow();
   const items: Node[] = [
     item(swatch(homeStar(14, 13, 15)), 'home chord and root'),
     // (Beginner: the edges' intervals are for later)
     ...(L.level === 'beginner' ? [] : EDGES.map(e => item(edgeSwatch(e), e[5]))),
-    item(H('b', { class: 'eg faded' }, L.level === 'beginner' ? '' : 'Gm'), 'faded: a repeat of a chord shown elsewhere'),
+    item(H('b', { class: 'eg faded' }, 'Gm'), 'faded: a repeat of a chord shown elsewhere'),
+    ...(onTorus() ? [edgeKey()] : []),
   ];
   if (L.scale) items.push(item(swatch(S('line', { x1: 3, y1: 8, x2: 25, y2: 8, stroke: SCALE_INK, 'stroke-width': 3, 'stroke-linecap': 'round' })), 'the scale boundary: the key’s chords'));
   // (Beginner: the band is the key's seventh chord, said plainly; its name on the map opens it)

@@ -35,7 +35,7 @@ export interface Layers {
   numeralAs?: (n: string) => string;
   /** the key's diminished chord, clicked on its label (it has no triangle: finding M6) */
   pickDim?: () => void;
-  /** the whole torus (torus.ts, F89): copies are named at every level and picked where they are, and each carries the
+  /** the whole torus (torus.ts, F89), as the map is but on the way to the circle of fifths: copies are named at every level and picked where they are, and each carries the
    *  whole interaction, its badges and its arrows too */
   torus?: boolean;
 }
@@ -142,8 +142,8 @@ export interface BluesOverlay {
   major: Pt[][] | null;
   /** the lead over the current chord: each pentatonic point's harmonic number, or X */
   lead: { pt: Pt; label: string; mark: Mark }[] | null;
-  /** points the view must hold whether or not they are shown: both pentatonics' notes (F16) */
-  fitAlso?: Pt[];
+  /** what the view must hold, shown or not: the chords, their ♭7s and both pentatonics' notes (F16) */
+  fit: Pt[];
 }
 /** a move between the selected chord and another, shown on the map: the other chord's shape and an arrow
  *  for each voice that moves (pitch classes; the view places the other chord next to the selected one) */
@@ -824,8 +824,7 @@ export function renderMap(svg: SVGSVGElement, m: MapModel, enc: Encoding, L: Lay
     }
     // the region to fit (F16): the chords, their ♭7s and every note of both pentatonics (shown or not, so a toggle does
     // not move the map), each note whole with its rings and badge
-    const fitPts = [...b.chords.flatMap(c => { const [a, bb] = c.root; return [c.root, [a, bb + 1], [a + 1, bb], [a + 2, bb - 1]] as Pt[]; }),
-      ...(b.fitAlso ?? [])].map(P), pad = NR * 1.9;
+    const fitPts = b.fit.map(P), pad = NR * 1.9;
     const xs = fitPts.map(p => p[0]), ys = fitPts.map(p => p[1]), x0 = Math.min(...xs) - pad, y0 = Math.min(...ys) - pad;
     return [x0, y0, Math.max(...xs) + pad - x0, Math.max(...ys) + pad - y0];
   }
@@ -923,7 +922,7 @@ export function renderMap(svg: SVGSVGElement, m: MapModel, enc: Encoding, L: Lay
   // minor keep one box, so ⤢ shows them alike: F27)
   const [dx, dy] = dimAt(cp), keepW = Math.max(dimW, dimLines.length ? [...String(dimLines[0][0]).replace('(ii°)', '(vii°)')].length * FS * 0.6 : 0);
   const kp = [...m.keyPlaces.flatMap(p => tri(...p)).map(P),
-    [dx + keepW, dy] as [number, number]], pad = NR * 1.05;   // (each of the scale’s notes whole: F16; no more, so the names stay readable, LAYOUT-1)
+    [dx + keepW, dy] as [number, number]], pad = NR * 1.04;   // (each of the scale’s notes whole: F16; no more, so the names stay readable, LAYOUT-1)
   const kx = kp.map(p => p[0]), ky = kp.map(p => p[1]), x0 = Math.min(...kx) - pad, y0 = Math.min(...ky) - pad;
   const keyBox: [number, number, number, number] = kp.length ? [x0, y0, Math.max(...kx) + pad - x0, Math.max(...ky) + pad - y0] : box;
   // (a slide to a new key, F34: the halo spans the old key's window too, so the view never crosses empty page)

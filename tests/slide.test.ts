@@ -1,7 +1,7 @@
 // F34: a new key slides the window across the plane, and on the circle of fifths turns the circle (MAP-11)
 import { describe, expect, it } from 'vitest';
 import { slideMs } from '../src/view/panzoom';
-import { fadeOut, glideAt } from '../src/view/keyGlide';
+import { homeNear, keyWindow, turnOf } from '../src/view/torus';
 import { ringGeometry, ringTurnDeg, turnedRings } from '../src/view/rings';
 import { homeMap } from '../src/view/homeMap';
 
@@ -36,10 +36,14 @@ describe('a new key slides the window (F34)', () => {
     }
     expect(turnedRings(old, 0)).toBe(old);
   });
-  it('glides the window with the view, the old map fading out (F39)', () => {
-    expect(glideAt([0, 0], [10, 0], 0)).toEqual([0, 0]);
-    expect(glideAt([0, 0], [10, 0], 0.5)).toEqual([5, 0]);
-    expect(glideAt([0, 0], [10, 0], 1)).toEqual([10, 0]);
-    expect(fadeOut(1, 0)).toBe(1); expect(fadeOut(1, 1)).toBe(0); expect(fadeOut(0.4, 0.5)).toBeCloseTo(0.2);
+  it('takes the short way round the torus: no key is more than half a turn from another (F97)', () => {
+    for (let r = 0; r < 12; r++) for (let q = 0; q < 12; q++) {
+      const from = keyWindow(homeMap(r, '', 1)), flat = homeMap(q, '', 1), to = homeNear(flat, from);
+      expect(Math.abs(to.center - from.center)).toBeLessThanOrEqual(6);
+      expect(to.bottom).toBe(from.bottom);
+      expect(turnOf(flat, to)).toEqual(turnOf(flat, from));
+    }
+    // D♭ (five fifths down from C) to F♯ (six up): one fifth
+    expect(homeNear(homeMap(6, '', 1), keyWindow(homeMap(1, '', 1))).center - keyWindow(homeMap(1, '', 1)).center).toBe(-1);
   });
 });

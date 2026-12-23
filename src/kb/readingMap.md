@@ -36,7 +36,7 @@ On pure ratios the grid is endless: no chain of 5ths and 3rds ever lands exactly
 - **4 fifths right, 1 third down**, (4, −1): 28 − 4 = 24 half steps, two octaves. In pure tuning, the syntonic comma (21.5¢).
 - **3 thirds up**, (0, 3): 12 half steps, one octave. In pure tuning, the lesser diesis 128/125 (41¢).
 
-Glue the grid along those two steps and it closes into a ring with a hole: a torus, with exactly 12 points (|4·3 − (−1)·0| = 12), one per note. The map shows one window of it, laid flat. Copies of a note or chord are the same one: pick it, and every copy lights; a move is drawn the shortest way between them. A faded chord or note at the edge is a point the torus has already drawn: click it, and an arrow goes to its copy, which is on the same frets.
+Glue the grid along those two steps and it closes into a ring with a hole: a torus, with exactly 12 points (|4·3 − (−1)·0| = 12), one per note. The map is that torus laid flat: twelve 5ths across, three major thirds up. Its left edge is its right edge, and its top row is its bottom row, one and a half 5ths along, so a drag goes round and round. Each chord has three places on it, since four 5ths across are a third up: one in the key's own part, bright, and two faded. They are one chord, on the same frets: pick whichever is near, and its moves are drawn from there, the shortest way.
 
 ## Two distances
 

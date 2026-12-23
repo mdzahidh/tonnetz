@@ -30,6 +30,9 @@ export interface PanZoom {
    *  (or when a gesture stops it); step(e) on each frame, with the eased progress 0 … 1 the view has made, for what
    *  moves with it (the key's window, F39). At once where the system asks for less motion */
   slide(dx: number, dy: number, done?: () => void, step?: (e: number) => void): void;
+  /** slide just far enough that `box` is whole in the free part of the map, the zoom kept; nothing moves if it already
+   *  is, or cannot be */
+  show(box: [number, number, number, number]): void;
   /** whether a slide is under way */
   sliding(): boolean;
 }
@@ -212,6 +215,12 @@ export function panZoom(svg: SVGSVGElement, inset: () => { left: number; right?:
         else { raf = 0; slideTo = null; svg.classList.remove('sliding'); const f = slideDone; slideDone = null; f?.(); }
       };
       raf = requestAnimationFrame(step);
+    },
+    show(box) {
+      const r = svg.getBoundingClientRect(), i = inset(), [x, y, s] = toUser(r.left + i.left, r.top), at = [x, y];
+      const len = [(r.width - i.left - (i.right ?? 0)) * s, (r.height - i.bottom) * s];
+      const [dx, dy] = [0, 1].map(k => box[k + 2] > len[k] ? 0 : Math.min(0, box[k] - at[k]) || Math.max(0, box[k] + box[k + 2] - at[k] - len[k]));
+      if (Math.hypot(dx, dy) > s) this.slide(dx, dy);
     },
     sliding: () => !!slideTo && !!raf,
     tween(box, t, focus) {

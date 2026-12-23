@@ -1040,7 +1040,7 @@ next, so that they rest on what the one before it taught.
 ## C1 · One map
 
 ### C1.1 · — · The torus is the map
-**Tier:** any · **Status:** todo
+**Tier:** any · **Status:** done 2026-12-22 C1.1 (`tests/torus.test.ts`, `ui-check: full-torus`)
 - The whole torus by default in the Key and Blues views, and the way to and from the circle of fifths (F97, MAP-18). The
   old window and the switch go. Every ui-check scenario that counts triangles or copies is brought to it.
 

@@ -5,7 +5,7 @@
 **Why.** The app hid moves musicians use, counted the map and the neck from different homes, and had nowhere to put
 chords in a row. The foundation that answers this is written first: [GOALS](docs/GOALS.md) (*The foundation*, G11),
 [ARCH](docs/ARCH.md) D4 to D6, and the requirements named below. Each milestone can be used and judged by itself, leaves
-the app coherent, and can be deployed on Zahid's word.
+the app coherent. Nothing is deployed until all of them are built (Zahid, 2026-12-22).
 
 | | Milestone | What you can do then | How you judge it | Requirements |
 |---|---|---|---|---|

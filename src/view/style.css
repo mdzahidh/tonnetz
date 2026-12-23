@@ -1260,4 +1260,5 @@ html.ss-on, html.ss-on body { overflow: hidden; }
 
 /* the whole torus (F89, a prototype): where its two ends join */
 svg.map .seam polyline { stroke: var(--accent); stroke-width: 0.09; stroke-opacity: 0.55; stroke-linejoin: round; }
-svg.map .seam path { fill: var(--accent); }
+svg.map .seam path, .seam-key path { fill: var(--accent); }
+.seam-key line { stroke: var(--accent); stroke-width: 3; stroke-opacity: 0.55; stroke-linecap: round; }

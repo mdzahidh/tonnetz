@@ -511,7 +511,7 @@ export const SCENARIOS = [
       await pg.mouse.move(r[0], r[1] + 60); await pg.mouse.down(); await pg.mouse.move(r[0] + 80, r[1] + 100, { steps: 8 }); await pg.mouse.up(); await pg.waitForTimeout(150);
       check((await vb()) !== v1, 'a real drag no longer moves the map'); } },
 
-  { name: 'map-copies', finding: 'F87', does: 'In C, pick Dm on the map: both its triangles are outlined alike, the faded one too, with one set of P, L and R badges. Point at it: both light. Show its move to G: both Gs are marked, and the arrows go to the one that shares its D, not across the map. Pick the note D: every D on the map is ringed. On the circle of fifths, a chord picked is outlined in both its places; in the Blues view, the note D is ringed at every D. Whatever lights has its name (F88): at Beginner the faded Dm and its A are named while Dm is picked and blank again after; E♭m7 typed in C names the note past the edge D♭ and the triangle there G♭.',
+  { name: 'map-copies', finding: 'F87, F96', does: 'In C, the map holds Dm three times, as the whole torus does. Pick one: that one is outlined, with one set of P, L and R badges. Point at it: it lights, alone. Show its move to G: one G is marked, the one that shares its D, and the arrows go to it, not across the map. Pick the note D: one ring, on the D picked, and so in the Blues view. On the circle of fifths a chord picked is outlined in both its places, outside and inside. Whatever lights has its name (F88): at Beginner every copy is named; E♭m7 typed in C is drawn with all four of its notes named.',
     async run(t) { const bad = [], pg = await t.open('/', { viewport: { width: 1600, height: 1000 } }); await pg.waitForTimeout(500);
       const triIs = (g, nm) => [...g.querySelectorAll('text')].some(x => x.textContent.replace(/ \(.*\)$/, '') === nm);
       const inPage = `window.__tris = nm => [...document.querySelectorAll('svg.map g.tri')].filter(g => (${triIs})(g, nm));
@@ -519,42 +519,43 @@ export const SCENARIOS = [
       await pg.evaluate(inPage);
       const clickTri = nm => pg.evaluate(nm => window.__tris(nm).find(g => !g.classList.contains('rep')).dispatchEvent(new MouseEvent('click', { bubbles: true })), nm);
       const lines = () => pg.$$eval('svg.map g.sel line', e => e.map(x => [x.getAttribute('stroke'), x.getAttribute('stroke-opacity')].join()));
-      const dms = await pg.evaluate(() => window.__tris('Dm').length); if (dms !== 2) bad.push(`C: ${dms} Dm triangles drawn, not 2`);
+      const dms = await pg.evaluate(() => window.__tris('Dm').length); if (dms !== 3) bad.push(`C: ${dms} Dm triangles drawn, not 3`);
       await clickTri('Dm'); await pg.waitForTimeout(200);
-      const l = await lines(); if (l.length !== 6 || new Set(l).size !== 1) bad.push(`Dm picked: ${l.length} outline edges in ${new Set(l).size} looks, not 6 in one (both triangles)`);
+      const l = await lines(); if (l.length !== 3 || new Set(l).size !== 1) bad.push(`Dm picked: ${l.length} outline edges in ${new Set(l).size} looks, not 3 in one (the triangle picked)`);
       const badges = await pg.$$eval('svg.map g.badges .badge', e => e.length); if (badges !== 3) bad.push(`Dm picked: ${badges} badges, not one set of 3`);
       // pointing at the chord: a real mouse, on its name
       const at = await pg.evaluate(() => { const b = window.__tris('Dm').find(g => !g.classList.contains('rep')).querySelector('text').getBoundingClientRect(); return [b.left + b.width / 2, b.top + b.height / 2]; });
       await pg.mouse.move(at[0], at[1]); await pg.waitForTimeout(100);
-      const lit = await pg.$$eval('svg.map g.tri.hov', e => e.length); if (lit !== 2) bad.push(`pointing at Dm lights ${lit} triangles, not both`);
+      const lit = await pg.$$eval('svg.map g.tri.hov', e => e.length); if (lit !== 1) bad.push(`pointing at Dm lights ${lit} triangles, not the one pointed at`);
       await pg.mouse.move(5, 5); await pg.waitForTimeout(100);
       if (await pg.$$eval('svg.map .hov', e => e.length)) bad.push('the light stays after the mouse has left');
       await pg.click('[data-move="out|G"]'); await pg.waitForTimeout(300);
       const mv = await pg.evaluate(() => { const o = document.querySelector('svg.map g.trans-base'), s = [...document.querySelectorAll('svg.map g.sel line')];
         const x = s.slice(0, 3).flatMap(e => [+e.getAttribute('x1'), +e.getAttribute('x2')]), edge = Math.max(...s.slice(0, 3).map(e => Math.hypot(e.x2.baseVal.value - e.x1.baseVal.value, e.y2.baseVal.value - e.y1.baseVal.value)));
         return { tris: o.querySelectorAll('polygon').length, edge, arrows: [...document.querySelectorAll('svg.map g.trans path')].filter(p => p.getAttribute('marker-end')).map(p => { const n = p.getAttribute('d').match(/-?[\d.]+(e-?\d+)?/g).map(Number); return Math.hypot(n[4] - n[0], n[5] - n[1]); }) }; });
-      if (mv.tris !== 2) bad.push(`Dm → G: ${mv.tris} G triangles marked, not 2`);
+      if (mv.tris !== 1) bad.push(`Dm → G: ${mv.tris} G triangles marked, not 1`);
       if (mv.arrows.length !== 2 || mv.arrows.some(a => a > 1.6 * mv.edge)) bad.push(`Dm → G: arrows ${mv.arrows.map(a => (a / mv.edge).toFixed(1)).join(', ')} edges long: not to the G next to it`);
       const ds = where => pg.evaluate(() => { const n = window.__notes('D'); (n.find(g => !g.classList.contains('rep')) ?? n[0]).querySelector('circle[pointer-events=all]').dispatchEvent(new MouseEvent('click', { bubbles: true })); return n.length; })
-        .then(async n => { await pg.waitForTimeout(250); const k = await pg.$$eval('svg.map g.sel circle', e => e.length); if (n < 2 || k !== n) bad.push(`${where}: the note D picked rings ${k} of the map's ${n}`); });
+        .then(async n => { await pg.waitForTimeout(250); const k = await pg.$$eval('svg.map g.sel circle', e => e.length); if (n < 2 || k !== 1) bad.push(`${where}: the note D picked rings ${k} of the map's ${n}, not the one picked`); });
       await ds('C');
       await pg.click('button.toggle[data-circle]'); await pg.waitForFunction(() => document.querySelectorAll('svg.map g.tri').length === 48 && !document.querySelector('.map.circling'), null, { timeout: 15000 }); await pg.waitForTimeout(500);
       await clickTri('F'); await pg.waitForTimeout(200);
       const c = await lines(); if (c.length !== 6) bad.push(`on the circle, F picked: ${c.length} outline edges, not 6 (both places)`);
       const bl = await t.open('/?view=blues', { viewport: { width: 1600, height: 1000 } }); await bl.waitForTimeout(500); await bl.evaluate(inPage);
       const b = await bl.evaluate(() => { const n = window.__notes('D'); n.find(g => !g.classList.contains('rep')).querySelector('circle[pointer-events=all]')?.dispatchEvent(new MouseEvent('click', { bubbles: true })); return n.length; });
-      await bl.waitForTimeout(300); const k = await bl.$$eval('svg.map g.sel circle', e => e.length); if (b < 2 || k !== b) bad.push(`Blues in A: the note D picked rings ${k} of the map's ${b}`);
+      await bl.waitForTimeout(300); const k = await bl.$$eval('svg.map g.sel circle', e => e.length); if (b < 2 || k !== 1) bad.push(`Blues in A: the note D picked rings ${k} of the map's ${b}, not the one picked`);
       // whatever is lit is named (F88)
       const bg = await t.open('/', { viewport: { width: 1600, height: 1000 }, level: 'beginner' }); await bg.click('button:text-is("Beginner")'); await bg.waitForTimeout(400); await bg.evaluate(inPage);
-      const seen = () => bg.$$eval('svg.map .rep', gs => gs.map(g => [...g.querySelectorAll('text')].filter(x => getComputedStyle(x).display !== 'none' && x.textContent.trim()).map(x => x.textContent.trim()).join()).filter(Boolean));
-      const s0 = await seen(); await bg.evaluate(() => [...document.querySelectorAll('svg.map g.tri:not(.rep)')].find(g => /^Dm \(/.test(g.textContent)).dispatchEvent(new MouseEvent('click', { bubbles: true }))); await bg.waitForTimeout(200);
-      const s1 = await seen(); if (s0.length || !s1.includes('Dm') || !s1.includes('A')) bad.push(`Beginner: faded copies named before "${s0.join(' ')}", with Dm picked "${s1.join(' ')}" (Dm and A expected)`);
+      const blank = await bg.$$eval('svg.map g.tri, svg.map g.note', gs => gs.filter(g => ![...g.querySelectorAll('text')].some(x => getComputedStyle(x).display !== 'none' && x.textContent.trim())).length);
+      if (blank) bad.push(`Beginner: ${blank} chords or notes on the map with no name`);
       const eb = await t.open('/', { viewport: { width: 1600, height: 1000 } }); await eb.fill('#chord-in', 'Ebm7'); await eb.waitForTimeout(400);
-      const past = (await eb.$$eval('svg.map g.pick text.past', e => e.map(x => x.textContent))).sort().join(' '); if (past !== 'D♭ G♭') bad.push(`E♭m7 in C: past the edge the map says "${past}", not D♭ and G♭`);
+      const four = await eb.evaluate(() => { const ends = [...document.querySelectorAll('svg.map g.pick line')].flatMap(l => [[+l.getAttribute('x1'), +l.getAttribute('y1')], [+l.getAttribute('x2'), +l.getAttribute('y2')]]), rings = [...new Map(ends.map(q => [q.map(v => v.toFixed(2)).join(), q])).values()], notes = [...document.querySelectorAll('svg.map g.note')];
+        return rings.map(([x, y]) => notes.find(g => { const c = g.querySelector('circle'); return Math.hypot(+c.getAttribute('cx') - x, +c.getAttribute('cy') - y) < 0.01; })?.textContent.trim() || [...document.querySelectorAll('svg.map g.pick text.past')].map(e => e.textContent).join(' ')); });
+      if (four.length < 4 || four.some(x => !x)) bad.push(`E♭m7 in C: its notes on the map read "${four.join(', ')}", not four names`);
       check(!bad.length, bad.join('; ')); } },
 
-  { name: 'full-torus', finding: 'F89, F96', does: 'The prototype (?torus): the whole torus, 12 notes across and 3 bands up, 72 triangles, every one named, at Beginner too. Pick Dm: that one copy is outlined, with its P, L and R; the move to G is drawn once, from it. Drag the map sideways more than two full turns, then up and down more than two: there is always a whole torus round the view, Dm still picked and its move still shown, and no redraw is slow. D♭7 → C stands on the tritone it shares: D♭ straight above C, the line of minor 3rds drawn. Pick a copy: it is picked where it is. Another key, the circle of fifths and back, and Full torus off and on again all work.',
-    async run(t) { const bad = [], pg = await t.open('/?torus&chord=Dm#0', { viewport: { width: 1600, height: 1000 } }); await pg.waitForTimeout(600);
+  { name: 'full-torus', finding: 'F89, F96, F97', does: 'The map is the whole torus, 12 notes across and 3 bands up, 72 triangles, every one named, at Beginner too. Pick Dm: that one copy is outlined, with its P, L and R; the move to G is drawn once, from it. Drag the map sideways more than two full turns, then up and down more than two: there is always a whole torus round the view, Dm still picked and its move still shown, and no redraw is slow. D♭7 → C stands on the tritone it shares: D♭ straight above C, the line of minor 3rds drawn. Pick a copy: it is picked where it is. Another key, and the circle of fifths and back, all work. In the Blues view the three chords stay whole on the torus wherever it is dragged.',
+    async run(t) { const bad = [], pg = await t.open('/?chord=Dm#0', { viewport: { width: 1600, height: 1000 } }); await pg.waitForTimeout(600);
       const look = () => pg.evaluate(() => { const vb = document.querySelector('svg.map').getAttribute('viewBox').split(' ').map(Number), ts = [...document.querySelectorAll('svg.map g.tri')];
         const xs = [...document.querySelectorAll('svg.map g.note circle')].map(c => +c.getAttribute('cx'));
         return { tris: ts.length, blank: ts.filter(g => ![...g.querySelectorAll('text')].some(x => getComputedStyle(x).display !== 'none' && x.textContent.trim())).length,
@@ -585,17 +586,21 @@ export const SCENARIOS = [
       await pg.click('header button[data-r="4"][data-k=""]'); await pg.waitForTimeout(1200); const e = await look(); if (e.tris !== 72 || Math.abs(e.off) > 1.6) bad.push(`E major: ${e.tris} triangles, ${e.off.toFixed(1)} fifths off the view`);
       if (!(await pg.evaluate(() => /E \(I\)/.test(document.querySelector('svg.map').textContent)))) bad.push('E major: no E (I) on the torus');
       await pg.click('button[data-circle]'); await pg.waitForFunction(() => document.querySelectorAll('svg.map g.tri').length === 48 && !document.querySelector('.map.circling'), null, { timeout: 15000 }).catch(() => bad.push('the circle of fifths does not open from the torus')); await pg.waitForTimeout(400);
-      await pg.click('button[data-circle]'); await pg.waitForFunction(() => document.querySelectorAll('svg.map g.tri').length < 48 && !document.querySelector('.map.circling'), null, { timeout: 15000 }).catch(() => bad.push('the circle does not go back to the map')); await pg.waitForTimeout(900);
-      await pg.click('button[data-torus]'); await pg.waitForTimeout(400); if ((await look()).tris !== 72) bad.push('Full torus does not turn on again');
-      await pg.click('button[data-torus]'); await pg.waitForTimeout(400); if ((await look()).tris === 72) bad.push('Full torus does not turn off');
-      const tt = await t.open('/?torus&chord=C#0', { viewport: { width: 1600, height: 1000 } }); await tt.click('button[data-level="advanced"]'); await tt.waitForTimeout(500); await tt.click('[data-move="in|D♭7"]'); await tt.waitForTimeout(300);
+      await pg.click('button[data-circle]'); await pg.waitForFunction(() => document.querySelectorAll('svg.map g.tri').length === 72 && !document.querySelector('.map.circling'), null, { timeout: 15000 }).catch(() => bad.push('the circle does not go back to the map')); await pg.waitForTimeout(900);
+      const tt = await t.open('/?chord=C#0', { viewport: { width: 1600, height: 1000 } }); await tt.click('button[data-level="advanced"]'); await tt.waitForTimeout(500); await tt.click('[data-move="in|D♭7"]'); await tt.waitForTimeout(300);
       const s = await tt.evaluate(() => { const rings = [...document.querySelectorAll('svg.map g.trans circle')].map(c => [+c.getAttribute('cx'), +c.getAttribute('cy')]).sort((a, b) => a[1] - b[1]), line = document.querySelector('svg.map .tt-line');
         const sel = [...document.querySelectorAll('svg.map g.sel line')].flatMap(l => [[+l.getAttribute('x1'), +l.getAttribute('y1')], [+l.getAttribute('x2'), +l.getAttribute('y2')]]);
         return { line: !!line, over: rings.filter(r => sel.some(q => Math.abs(q[0] - r[0]) < 0.01 && q[1] - r[1] > 2)).length }; });
       if (!s.line || s.over < 3) bad.push(`D♭7 → C: ${s.over} of its notes straight above C's, the shared line ${s.line ? 'drawn' : 'missing'}`);
-      const bg = await t.open('/?torus', { viewport: { width: 1600, height: 1000 } }); await bg.click('button:text-is("Beginner")'); await bg.waitForTimeout(400);
+      const bg = await t.open('/', { viewport: { width: 1600, height: 1000 } }); await bg.click('button:text-is("Beginner")'); await bg.waitForTimeout(400);
       const blank = await bg.$$eval('svg.map g.tri', gs => gs.filter(g => ![...g.querySelectorAll('text')].some(x => getComputedStyle(x).display !== 'none' && x.textContent.trim())).length); if (blank) bad.push(`Beginner: ${blank} triangles with no name`);
-      const pl = await t.open('/'); if (await pl.$$eval('button[data-torus]', e => e.length)) bad.push('the prototype shows without ?torus');
+      // the blues on it: dragged about, its three chords stay whole on the torus drawn, each once
+      const bl = await t.open('/?view=blues', { viewport: { width: 1600, height: 1000 } }); await bl.waitForTimeout(500);
+      const three = () => bl.evaluate(() => { const at = [...document.querySelectorAll('svg.map g.note circle')].map(c => [+c.getAttribute('cx'), +c.getAttribute('cy')]);
+        const cs = [...document.querySelectorAll('svg.map polygon.bchord')].map(p => p.getAttribute('points').trim().split(/\s+/).map(q => q.split(',').map(Number)));
+        return { tris: document.querySelectorAll('svg.map g.tri').length, chords: cs.length, off: cs.filter(c => !c.every(q => at.some(a => Math.hypot(a[0] - q[0], a[1] - q[1]) < 0.01))).length }; });
+      for (let i = 0; i < 9; i++) { const v = await three(); if (v.tris !== 72 || v.chords !== 3 || v.off) bad.push(`Blues, dragged ${i}: ${v.tris} triangles, ${v.chords} blues chords, ${v.off} of them off the notes drawn`);
+        await bl.mouse.move(700, 330); await bl.mouse.down(); await bl.mouse.move(700 - (i % 2 ? 0 : 420), 330 + (i % 2 ? 190 : 0), { steps: 12 }); await bl.mouse.up(); await bl.waitForTimeout(60); }
       check(!bad.length, bad.join('; ')); } },
 
   { name: 'no-page-scroll', finding: 'F62', does: 'On a wide screen the app fills the window and no more: at 1366 × 650, 1440 × 790, 1440 × 900 and 1920 × 1080, in the Key view with a chord picked and in the Blues view, and at 1920 × 1080 with the book pinned (a tab of the side panel there too, as on a laptop: one way on every screen), the page itself never scrolls, down or sideways; unpinned, the book floats at the map\'s top left again.',
@@ -1298,7 +1303,7 @@ export const SCENARIOS = [
       await note(am, 'G', 'Subtonic: a whole step under the tonic; no leading-tone pull.');
       check(!bad.length, some(bad, 6)); } },
 
-  { name: 'circle', finding: 'F23', does: 'Turn on the circle of fifths: on the way, one at a time, the row above the key\'s slides onto its right end, then the row below, with the faded row under it, onto its left, making one strip of the 24 major and minor chords, each once (in C: G♭ … B and B♭m … D♯m, C (I) among them), with their repeats under it; the strip rolls up, ending on the rings (48 triangles: the 24 chords outside, their repeats inside). The view eases out once at the start, to hold the whole map and the whole circle, and then holds still, with no jolt and no zoom at the end. Turn it off: the same way back, ending on the flat map, the view again easing out once and then holding.',
+  { name: 'circle', finding: 'F23', does: 'Turn on the circle of fifths: on the way, one at a time, the row above the key\'s slides onto its right end, then the row below, with the faded row under it, onto its left, making one strip of the 24 major and minor chords, each once (in C: G♭ … B and B♭m … D♯m, C (I) among them), with their repeats under it; the strip rolls up, ending on the rings (48 triangles: the 24 chords outside, their repeats inside). The view eases out once at the start, to hold the whole map and the whole circle, and then holds still, with no jolt and no zoom at the end. Turn it off: the same way back, ending on the whole map, the view again easing out once and then holding.',
     async run(t) { const pg = await t.open('/'), btn = 'button.toggle[data-circle]', bad = [];
       const tris = () => pg.$$eval('.mapwrap svg g.tri', e => e.length);
       // the view, frame by frame: it eases out once at the start, then holds; no jolt when the way ends (F23)
@@ -1325,7 +1330,7 @@ export const SCENARIOS = [
       await film(); await pg.click(btn);
       const back = await pg.waitForFunction(() => !document.querySelector('.mapwrap svg.circling') && /^Neighborhood map/.test(document.querySelector('.mapwrap svg')?.getAttribute('aria-label') ?? ''), null, { timeout: 9000 }).then(() => true, () => false);
       if (!back) bad.push('the flat map is not back after turning it off');
-      else if (await tris() <= 24) bad.push('the flat map is not whole after turning it off');
+      else if (await tris() !== 72) bad.push('the flat map is not whole after turning it off');
       await pg.waitForTimeout(500);
       { const j = await jolts(0); if (j > 0.05) bad.push(`the view jumps on the way back (a step of ${(j * 100).toFixed(1)}% of its width in one frame)`);
         const k = await jolts(1000); if (k > 0.001) bad.push(`the view moves after the start of the way back (a step of ${(k * 100).toFixed(1)}% of its width): it should ease out once and stay`); }
@@ -1791,7 +1796,7 @@ export const SCENARIOS = [
       const bl = await t.open('/?view=blues'); await bl.waitForTimeout(300);
       if (!(await bl.evaluate(() => document.querySelectorAll('svg.map g.halo path').length))) bad.push('Blues view: no halo');
       check(!bad.length, bad.join(' · ')); } },
-  { name: 'key-slide', finding: 'F34, F39', does: 'In C major pick G major, then F♯ major while the view is still on its way: the view glides across the plane (on the way it lies between the two homes), the zoom unchanged; the key\'s bright window glides with it, the old key\'s map fading out as the new one\'s comes in, both showing on the way, and every frame in time on a slower processor; and ends exactly where the instant move puts it (F♯ (I) where C (I) was); ⤢ then does not move the map. With reduced motion the view moves at once.',
+  { name: 'key-slide', finding: 'F34, F39', does: 'In C major pick G major, then F♯ major while the view is still on its way: the view glides across the plane (on the way it lies between the two homes), the zoom unchanged; the old key\'s map fades out where it stood as the new one\'s comes in, both showing on the way, and every frame in time on a slower processor; and ends exactly where the instant move puts it (F♯ (I) where C (I) was); ⤢ then does not move the map. With reduced motion the view moves at once.',
     async run(t) { const bad = [], G = 'header button[data-r="7"][data-k=""]', Fs = 'header button[data-r="6"][data-k=""]';
       const vb = p => p.evaluate(() => document.querySelector('.mapwrap svg').getAttribute('viewBox').split(' ').map(Number));
       const film = p => p.evaluate(() => { const f = window.__vb = [], s = document.querySelector('.mapwrap svg');
@@ -1826,22 +1831,16 @@ export const SCENARIOS = [
       if (Math.abs(await hw(pg) - await hw(fresh)) > 0.01) bad.push(`after the slide the halo is ${(await hw(pg)).toFixed(1)} wide, not the window's own ${(await hw(fresh)).toFixed(1)}`);
       { const p2 = await t.open('/'); await p2.waitForTimeout(300); const w0 = await hw(p2); await p2.click(Fs); await p2.waitForTimeout(80);
         const w1 = await hw(p2); if (!(w1 > w0 + 3)) bad.push(`on the way to F♯ the halo is ${w1.toFixed(1)} wide, no wider than at rest (${w0.toFixed(1)})`); }
-      // (F39) the key's window glides with the view: mid-way both maps show, the old fading out, and the bright window
-      // stands between the two homes; at the end one map is left, unmasked
-      { const p3 = await t.open('/'); await p3.waitForTimeout(300); const a = await vb(p3);
+      // (F39) mid-way both maps show, the old one fading out; at the end one map is left
+      { const p3 = await t.open('/'); await p3.waitForTimeout(300);
         await p3.click(Fs); await p3.waitForTimeout(200);
         const g = await p3.evaluate(() => { const svg = document.querySelector('.mapwrap svg'), roots = [...svg.children].filter(e => e.tagName === 'g');
-          const r = svg.querySelector('[id^=glide] rect'), m = r?.transform.baseVal.consolidate()?.matrix;
-          return { roots: roots.length, out: roots.slice(1).map(e => +getComputedStyle(e).opacity), masked: roots[0].querySelectorAll(':scope > g[mask], :scope > g[clip-path]').length, tx: m ? m.e : null,
-            vb: svg.getAttribute('viewBox').split(' ').map(Number) }; });
-        await slid(p3); const z = await vb(p3), way = z[0] - a[0], run = g.vb[0] - a[0];
-        if (g.roots < 2 || !g.out.some(o => o > 0.05 && o < 0.95) || !g.masked) bad.push(`C → F♯ on the way: ${g.roots} map(s) drawn, the old at ${g.out.map(o => o.toFixed(2)).join(', ') || 'none'}, ${g.masked} layers of the new one in the window`);
-        // the window's center, from the old home (tx = −way) to the new (tx = 0), keeps pace with the view
-        else if (g.tx === null || !(g.tx > -way + 0.02 * Math.abs(way) && g.tx < -0.02 * Math.abs(way)) || Math.abs((g.tx + way) - run) > 0.25 * Math.abs(way))
-          bad.push(`C → F♯ on the way: the window is ${g.tx?.toFixed(2)} from the new home (the way is ${way.toFixed(2)}, the view has gone ${run.toFixed(2)} of it)`);
+          return { out: roots.slice(1).map(e => +getComputedStyle(e).opacity) }; });
+        await slid(p3);
+        if (!g.out.some(o => o > 0.02 && o < 0.98)) bad.push(`C → F♯ on the way: the old map at ${g.out.map(o => o.toFixed(2)).join(', ') || 'none'}, not fading out over the new one`);
         const left = await p3.evaluate(() => { const svg = document.querySelector('.mapwrap svg');
-          return { roots: [...svg.children].filter(e => e.tagName === 'g').length, masks: svg.querySelectorAll('[mask], mask, [clip-path], [id^=glide]').length }; });
-        if (left.roots !== 1 || left.masks) bad.push(`after the slide: ${left.roots} maps drawn, ${left.masks} masks left`);
+          return [...svg.children].filter(e => e.tagName === 'g').length; });
+        if (left !== 1) bad.push(`after the slide: ${left} maps drawn, not one`);
       }
       // smooth, also on a slower processor (Chromium; WebKit at its own speed): every frame of the glide in time, the
       // first (the new map drawn) apart

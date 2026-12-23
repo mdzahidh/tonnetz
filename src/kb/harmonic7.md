@@ -12,7 +12,7 @@ The lattice is 3ᵃ·5ᵇ; the 7th harmonic needs a third axis, a factor of 7. A
 
 - 7/4 = 968.8¢, the 7th harmonic
 - 1000¢, the fret (12-TET)
-- 16/9 = 996.1¢, two 4ths up: the G two steps left of A, on the row of the three roots (faded, at the map’s edge)
+- 16/9 = 996.1¢, two 4ths up: the G two steps left of A, on the row of the three roots (faded)
 - 9/5 = 1017.6¢, a major 3rd and two minor 3rds up: the ringed G on the row below, where the dotted line lands
 
 Of the Gs beside A on the map, 16/9 and 9/5 are 27¢ and 49¢ above 7/4.
