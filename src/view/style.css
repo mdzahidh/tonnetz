@@ -531,7 +531,11 @@ button.alt[aria-pressed="true"] { border-color: var(--accent); color: var(--acce
 .line-card .lc-head { cursor: grab; touch-action: none; user-select: none; }
 .line-card .lc-head.dragging { cursor: grabbing; }
 .line-card .lc-grip { color: var(--mute); flex: none; margin-right: 2px; }
-.lc-head b { flex: 1; }
+.lc-head b { flex: 1; white-space: nowrap; }
+.lc-fold { display: grid; place-items: center; width: 28px; height: 28px; margin-right: -10px; padding: 0; border: 0; border-radius: 6px; background: none; color: var(--ink); cursor: pointer; }
+.lc-fold:hover { background: var(--soft); }
+.lc-fold:focus-visible { outline: 2px solid var(--accent); }
+.line-card.folded > :not(.lc-head) { display: none; }
 /* going to the move's other chord: the card's one action */
 .lc-foot { display: flex; justify-content: flex-end; margin-top: 6px; }
 .lc-go { font: inherit; font-size: var(--fs-small); font-weight: 600; color: var(--on-ink); background: var(--accent); border: 0; border-radius: var(--radius-sm); padding: 6px 12px; cursor: pointer; }

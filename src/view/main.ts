@@ -51,6 +51,8 @@ const settings = { layers: { ...BARE, color: 'mm' } as Layers, mode: 'key' as 'k
   dockH: null as number | null,
   /** the right panel's width, as dragged (null: its usual width) */
   panelW: null as number | null,
+  /** the move's card folded to its head (F101) */
+  moveFolded: false,
   /** the blues' key, A unless changed: the most played blues key on guitar */
   bluesRoot: 9,
   /** the learner's level: how much the chord panel says (the rest of the app follows later; ROADMAP.md) */
@@ -73,6 +75,7 @@ try {
   if (typeof s.dockOpen === 'boolean') settings.dockOpen = s.dockOpen;
   if (typeof s.dockH === 'number') settings.dockH = s.dockH;
   if (typeof s.panelW === 'number') settings.panelW = s.panelW;
+  settings.moveFolded = s.moveFolded === true;
   if (s.layers?.colour) settings.layers.color = s.layers.colour;      // saved before the switch to US spelling
   if (settings.layers.color === 'off') settings.layers.color = 'mm';   // "none" became major / minor
   delete (settings.layers as unknown as Partial<Record<string, unknown>>).colour;
@@ -1231,6 +1234,7 @@ function showMove(p: BluesPreview | null) {
   if (settings.level !== 'beginner' && sameSize) card.querySelector('.lc-head b')?.append(H('span', { class: 'lc-vl', title: 'Voice-leading distance: the frets the moving voices travel in all' },
     ` · VL ${p.moves.reduce((a, v) => a + Math.abs(v.frets), 0)}`));
   lineSlot.replaceChildren(card);
+  foldable(card);
   draggable(card);
   requestAnimationFrame(() => moveCard(0, 0));   // a card of another size keeps the place, inside the map
 }
@@ -1246,6 +1250,22 @@ function moveCard(dx: number, dy: number) {
   cardAt = { x: clamp(cardAt.x + dx, wrap.left + 4 - home.left, wrap.right - 4 - r.width - home.left),
     y: clamp(cardAt.y + dy, wrap.top + 4 - home.top, wrap.bottom - 4 - r.height - home.top) };
   lineSlot.style.transform = `translate(${cardAt.x}px, ${cardAt.y}px)`;
+}
+/** the card folds to its head (the move's name), and stays so for the next moves (F101). Its chevron stays under the
+ *  pointer: the card keeps its top, and open again it is moved only as far as it needs to be whole in the map */
+function foldable(card: HTMLElement) {
+  const b = H('button', { type: 'button', class: 'lc-fold' });
+  const sync = () => {
+    card.classList.toggle('folded', settings.moveFolded);
+    b.replaceChildren(chevronV(settings.moveFolded)); b.setAttribute('aria-expanded', String(!settings.moveFolded));
+    b.title = settings.moveFolded ? 'Open the move' : 'Fold the move to its name'; b.setAttribute('aria-label', b.title);
+  };
+  b.addEventListener('click', () => {
+    const top = card.getBoundingClientRect().top;
+    settings.moveFolded = !settings.moveFolded; save(); sync();
+    moveCard(0, top - card.getBoundingClientRect().top);
+  });
+  card.querySelector('.lc-head .x-close')!.before(b); sync();
 }
 function draggable(card: HTMLElement) {
   const head = card.querySelector<HTMLElement>('.lc-head')!;

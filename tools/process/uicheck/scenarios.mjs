@@ -499,6 +499,23 @@ export const SCENARIOS = [
         if (!mv || mv !== card) bad.push(`the move's card is ${mv || 'not shown'}, the other cards ${card}`); }
       check(!bad.length, bad.join(' · ')); } },
 
+  { name: 'move-card', finding: 'F101', does: 'Pick Em in C and show a move: its card opens over the map. Fold it with its chevron: only the move\'s name is left, the chevron has not moved. Drag it by its head: it goes along. Show another move: its card is folded too, in the same place. Reload: still folded. Open it again: the diagram is back, whole inside the map.',
+    async run(t) { const bad = [], pg = await t.open('/?chord=Em#0', { viewport: { width: 1440, height: 900 } }); await pg.waitForTimeout(400);
+      const show = async i => { await pg.locator('aside.panel [data-move]:visible').nth(i).click(); await pg.waitForTimeout(500); };
+      const at = () => pg.evaluate(() => { const R = q => { const r = document.querySelector(q)?.getBoundingClientRect(); return r && { x: r.left, y: r.top, b: r.bottom, r: r.right, h: r.height }; };
+        return { card: R('.line-card'), fold: R('.lc-fold'), map: R('.mapwrap'), dia: !!document.querySelector('.line-card svg.line-diagram')?.getClientRects().length, name: document.querySelector('.line-card .lc-head b')?.textContent }; });
+      await show(0); const a = await at(); if (!a.dia) bad.push('the card opens without its diagram');
+      await pg.click('.lc-fold'); await pg.waitForTimeout(100); const b = await at();
+      if (b.dia || b.card.h > 50) bad.push(`folded, the card is ${Math.round(b.card.h)}px high`);
+      if (Math.hypot(b.fold.x - a.fold.x, b.fold.y - a.fold.y) > 1.5) bad.push('the chevron moves as the card folds');
+      await pg.mouse.move(b.card.x + 40, b.card.y + 18); await pg.mouse.down(); await pg.mouse.move(b.card.x - 160, b.card.y - 62, { steps: 6 }); await pg.mouse.up(); const c = await at();
+      if (Math.abs(c.card.x - b.card.x + 200) > 2 || Math.abs(c.card.y - b.card.y + 80) > 2) bad.push(`folded, a drag of 200, 80 moves it ${Math.round(b.card.x - c.card.x)}, ${Math.round(b.card.y - c.card.y)}`);
+      await show(1); const d = await at(); if (d.dia || d.name === a.name || Math.abs(d.card.y - c.card.y) > 2) bad.push('the next move does not keep the card folded and in place');
+      await pg.reload(); await pg.waitForTimeout(500); await show(0); if ((await at()).dia) bad.push('after a reload the card is not folded');
+      await pg.click('.lc-fold'); await pg.waitForTimeout(100); const e = await at();
+      if (!e.dia || e.card.b > e.map.b + 1 || e.card.y < e.map.y - 1) bad.push('opened again, the card is not whole inside the map');
+      check(!bad.length, bad.join('; ')); } },
+
   { name: 'map-drag-release', finding: 'F71', does: 'Press the mouse on the map, move it a little (less than a drag) and release it over the header, off the map: moving the mouse over the map afterwards, with no button down, does not move the map. A real drag still moves it.',
     async run(t) { const pg = await t.open('/?chord=C#0', { viewport: { width: 1440, height: 900 } }); await pg.waitForTimeout(400);
       const vb = () => pg.evaluate(() => document.querySelector('svg.map').getAttribute('viewBox'));
