@@ -361,10 +361,6 @@ svg.ttd { display: block; margin: 6px 0 2px; max-width: 100%; height: auto; over
 
 /* the line diagram of a picked move: a card in the map's lower right, over the faded edge of the map */
 .line-slot { position: absolute; right: 10px; bottom: 10px; pointer-events: none; }
-/* the first step: one line under the map, in room the map's fit leaves for it (U2) */
-.first-step { position: absolute; left: 0; right: 0; bottom: 0; margin: 0; text-align: center; font-size: var(--fs-body); line-height: 1.35;
-  color: var(--ink); pointer-events: none; padding: 5px 0; background: rgba(255, 255, 255, .94); }
-.first-step[hidden] { display: none; }
 .line-card { pointer-events: auto; background: var(--card); border: 1px solid var(--line); border-radius: 10px;   /* the theme's card, as every other card (F83) */
   box-shadow: 0 8px 24px rgba(16, 24, 40, .12); padding: 6px 10px 4px; }
 .lc-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: var(--fs-ui); }
@@ -594,9 +590,7 @@ table.smap tr.iv td small { display: block; font-size: var(--fs-caption); color:
   .stage.three > .diagram { grid-column: 1; grid-row: 1; }
   .stage.three > .rightcol { grid-column: 2; grid-row: 1; }
   .stage.three > .dock { grid-column: 1; grid-row: 1; }   /* in the map's cell, over its lower part */
-  /* the legend right under the map's help mark (main.ts placeHelp, F62): its button, and under it its card reaching
-     left (open at first, then as the reader left it) */
-  .mapwrap > .mapside { position: absolute; left: 10px; top: 60px; width: 250px; display: flex; flex-direction: column; align-items: flex-start; gap: 6px; z-index: 1; }   /* never under the neck: the card scrolls instead (RR6.5) */
+  .mapwrap > .mapside { position: absolute; left: 100px; top: 6px; width: 250px; display: flex; flex-direction: column; align-items: flex-start; gap: 6px; z-index: 1; }   /* never under the neck: the card scrolls instead (RR6.5) */
   .mapwrap > .mapside.folded { width: auto; }
   .mapside > .legend { box-sizing: border-box; width: 100%; padding: 10px 12px; gap: 10px; border-radius: 10px; background: var(--card);
     flex: 0 1 auto; min-height: 0; overflow-y: auto;
@@ -605,7 +599,6 @@ table.smap tr.iv td small { display: block; font-size: var(--fs-caption); color:
   .mapside > .legend .ckey { flex-direction: column; gap: 10px; }
   .mapside > .legend .cb { width: 100%; }
   .line-slot { bottom: var(--dock-cover, 10px); }
-  .first-step { bottom: calc(var(--dock-cover, 10px) + 8px); }   /* clear of the neck's grip, 7px above it */
   /* a fixed height (main.ts sets it from the dock's width), so switching what the dock shows never resizes the map */
   .dock-body { height: var(--dock-body-h, 36dvh); overflow-y: auto; overscroll-behavior: contain; }
 }
@@ -935,7 +928,7 @@ table.harm.over .rub { color: #c2410c; }
 .ds-tools .seg.sets.idle button:not(:first-child) { color: var(--mute); }
 
 /* ---- the guide: a help mark at the map's top left; open, its card drops over the legend */
-.mapwrap > .guide { position: absolute; left: 8px; top: 8px; z-index: 7;   /* over the dock (6): its card too */ font-size: var(--fs-small); color: var(--ink); }
+.mapwrap > .guide { position: absolute; left: 58px; top: 13px; z-index: 7;   /* over the dock (6): its card too */ font-size: var(--fs-small); color: var(--ink); }
 .gd-head, .lg-btn { display: grid; place-items: center; width: 34px; height: 34px; padding: 0; color: var(--ink); background: var(--card);
   border: 1px solid var(--line); border-radius: 50%; cursor: pointer; box-shadow: 0 1px 3px rgba(16, 24, 40, .08); }
 .gd-head:hover, .gd-head[aria-expanded="true"], .lg-btn:hover, .lg-btn[aria-expanded="true"] { background: var(--soft); border-color: var(--line-strong); }
@@ -1266,3 +1259,16 @@ html.ss-on, html.ss-on body { overflow: hidden; }
 svg.map .seam polyline { stroke: var(--accent); stroke-width: 0.09; stroke-opacity: 0.55; stroke-linejoin: round; }
 svg.map .seam path, .seam-key path { fill: var(--accent); }
 .seam-key line { stroke: var(--accent); stroke-width: 3; stroke-opacity: 0.55; stroke-linecap: round; }
+
+/* the map's top row: one place for what acts on the map, clear of its notes (C1.2, C1.3) */
+.maptop { position: absolute; left: 0; right: 0; top: 0; height: 46px; pointer-events: none; }
+.map-title { position: absolute; left: 148px; top: 0; margin: 0; line-height: 46px; font-size: var(--fs-body); font-weight: 700; white-space: nowrap; color: var(--ink); }
+@media (max-width: 1100px) { .map-title { left: 96px; top: 13px; line-height: 34px; padding: 0 8px; border-radius: 8px; background: var(--card); } }
+@media (min-width: 1101px) {
+  .mapwrap > .guide { top: 6px; }
+  .maptop:not(.over) { background: var(--card); border-bottom: 1px solid var(--line); }
+  .maptop.over .map-title { padding: 0 8px; line-height: 34px; top: 6px; border-radius: 8px; background: var(--card); }
+  .mapwrap > .bk-btn { top: 3px; }
+  .zoom { flex-direction: row; top: 7px; }
+  .mapnav { top: 7px; right: 126px; }
+}

@@ -47,7 +47,7 @@ export const slideMs = (d: number) => Math.round(Math.min(800, 450 + 350 * Math.
  *  bites */
 export type Limit = { most: () => number; keep?: () => [number, number, number, number] };   // (keep wins over most)
 
-export function panZoom(svg: SVGSVGElement, inset: () => { left: number; right?: number; bottom: number } = () => ({ left: 0, bottom: 0 })): PanZoom {
+export function panZoom(svg: SVGSVGElement, inset: () => { left: number; right?: number; top?: number; bottom: number } = () => ({ left: 0, bottom: 0 })): PanZoom {
   let vb = [0, 0, 1, 1], home = [0, 0, 1, 1], last: [number, number, number, number] = [0, 0, 1, 1];
   let wholeW = 1, touched = false, cap: Limit | null = null;     // touched: the user zoomed or panned since the last fit
   let held = false, from: number[] | null = null;   // a camera move of the app's own: refits wait; where it set out
@@ -74,8 +74,8 @@ export function panZoom(svg: SVGSVGElement, inset: () => { left: number; right?:
   };
   // the middle of the map's visible part: clear of what lies over it (the legend at the left, the dock at the bottom)
   const middle = () => {
-    const r = svg.getBoundingClientRect(), i = inset(), L = Math.min(i.left, r.width / 3), R = Math.min(i.right ?? 0, r.width / 3), B = Math.min(i.bottom, r.height * 0.75);
-    return [r.left + L + (r.width - L - R) / 2, r.top + (r.height - B) / 2];
+    const r = svg.getBoundingClientRect(), i = inset(), L = Math.min(i.left, r.width / 3), R = Math.min(i.right ?? 0, r.width / 3), B = Math.min(i.bottom, r.height * 0.75), T = i.top ?? 0;
+    return [r.left + L + (r.width - L - R) / 2, r.top + T + (r.height - T - B) / 2];
   };
   // an eased glide over ~280ms (at once where the system asks for less motion); a gesture or a drag stops it
   let raf = 0;
@@ -171,14 +171,14 @@ export function panZoom(svg: SVGSVGElement, inset: () => { left: number; right?:
   // the box whole and centered in the part of the map not under the insets, the view widened to match
   // (at most `most` map units a pixel: then the box's middle stays in the middle and its edges go)
   const fitted = (box: [number, number, number, number], limit: Limit | null = null) => {
-    const most = limit?.most() ?? Infinity, r = svg.getBoundingClientRect(), i = inset(), L = Math.min(i.left, r.width / 3), R = Math.min(i.right ?? 0, r.width / 3), B = Math.min(i.bottom, r.height * 0.75);
-    if ((!L && !R && !B && most === Infinity) || !r.width || !r.height) return [...box];
-    const w = r.width - L - R, h = r.height - B, need = Math.max(box[2] / w, box[3] / h), k = limit?.keep?.();
+    const most = limit?.most() ?? Infinity, r = svg.getBoundingClientRect(), i = inset(), L = Math.min(i.left, r.width / 3), R = Math.min(i.right ?? 0, r.width / 3), B = Math.min(i.bottom, r.height * 0.75), T = i.top ?? 0;
+    if ((!L && !R && !T && !B && most === Infinity) || !r.width || !r.height) return [...box];
+    const w = r.width - L - R, h = r.height - T - B, need = Math.max(box[2] / w, box[3] / h), k = limit?.keep?.();
     // never so far in that `keep` does not fit: it holds what the view is for (the key's own chords)
     const s = Math.min(need, Math.max(most, k ? Math.max(k[2] / w, k[3] / h) : 0));
-    const v = [box[0] - L * s - (w * s - box[2]) / 2, box[1] - (h * s - box[3]) / 2, r.width * s, r.height * s];
+    const v = [box[0] - L * s - (w * s - box[2]) / 2, box[1] - T * s - (h * s - box[3]) / 2, r.width * s, r.height * s];
     // cut by the limit: slide (no more than needed) so that `keep` is in the free space
-    if (k && s < need) for (const [a, lo, len] of [[0, L * s, w * s], [1, 0, h * s]] as const) {
+    if (k && s < need) for (const [a, lo, len] of [[0, L * s, w * s], [1, T * s, h * s]] as const) {
       const f0 = v[a] + lo, over = k[a] + k[a + 2] - (f0 + len), under = f0 - k[a];
       if (k[a + 2] <= len) v[a] += over > 0 ? over : under > 0 ? -under : 0;
     }
@@ -217,8 +217,8 @@ export function panZoom(svg: SVGSVGElement, inset: () => { left: number; right?:
       raf = requestAnimationFrame(step);
     },
     show(box) {
-      const r = svg.getBoundingClientRect(), i = inset(), [x, y, s] = toUser(r.left + i.left, r.top), at = [x, y];
-      const len = [(r.width - i.left - (i.right ?? 0)) * s, (r.height - i.bottom) * s];
+      const r = svg.getBoundingClientRect(), i = inset(), [x, y, s] = toUser(r.left + i.left, r.top + (i.top ?? 0)), at = [x, y];
+      const len = [(r.width - i.left - (i.right ?? 0)) * s, (r.height - (i.top ?? 0) - i.bottom) * s];
       const [dx, dy] = [0, 1].map(k => box[k + 2] > len[k] ? 0 : Math.min(0, box[k] - at[k]) || Math.max(0, box[k] + box[k + 2] - at[k] - len[k]));
       if (Math.hypot(dx, dy) > s) this.slide(dx, dy);
     },

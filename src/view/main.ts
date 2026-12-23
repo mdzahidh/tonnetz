@@ -123,8 +123,6 @@ const bluesBar = H('div', { class: 'layers', role: 'group', 'aria-label': 'Blues
 const modeSeg = H('div', { class: 'tabs', role: 'tablist', 'aria-label': 'View' });
 const svg = S('svg', { class: 'map', role: 'img' });
 const lineSlot = H('div', { class: 'line-slot' });
-// a first step, while nothing is picked and the panel is folded: what the marks mean and what to do (U2)
-const firstStep = H('p', { class: 'first-step', role: 'status' }); firstStep.hidden = true;
 // the zoom buttons' icons, drawn in the text's color (the rules for small controls: no text glyphs): plus, minus, and
 // Fit as four corners framing the view
 const zoomIcon = (d: string) => { const g = S('svg', { viewBox: '0 0 16 16', width: 16, height: 16, 'aria-hidden': 'true' });
@@ -295,7 +293,6 @@ function setPanel(open: boolean) {
   rcFold.replaceChildren(chevronH(open));
   rcFold.setAttribute('aria-expanded', String(open));
   rcFold.title = open ? 'Fold the panel' : 'Open the panel';
-  if (handle) syncFirstStep();
   sizePanel();
 }
 const sizePanel = () => {
@@ -380,7 +377,11 @@ const syncBookBtn = () => {
 syncBookBtn();
 addEventListener('kb-open', e => { const was = bookShown; bookShown = (e as CustomEvent<boolean>).detail; syncBookBtn(); if (bookShown && !was) count('open-book'); });
 bookBtn.addEventListener('click', () => { if (bookShown) closeBook(); else openFloating(); });
-const mapwrap = H('div', { class: 'mapwrap' }, svg, bookBtn, mapSide, guideCard.el, navBar, zoomBar, lineSlot, firstStep);
+// the map's top row (wide screens): the book, help and legend, the home the map counts from, back and forward, zoom.
+// The map is fitted under it where there is height for that; on a short window it lies over the map's faded edge
+const mapTitle = H('h2', { class: 'map-title' }), mapTop = H('div', { class: 'maptop' }, mapTitle);
+const TOP_H = 46;
+const mapwrap = H('div', { class: 'mapwrap' }, svg, mapTop, bookBtn, mapSide, guideCard.el, navBar, zoomBar, lineSlot);
 // the map's toolbar (the layers, the Chord box, the color code) runs the page's width over the map and the panel, in
 // one row where it fits: the Chord box drives the panel as much as the map, and the map keeps the height (F33)
 const toolbar = H('div', { class: 'toolbar' }, layerBar, bluesBar);
@@ -441,8 +442,7 @@ const wide = matchMedia('(min-width: 1101px)');
 const NECK_MIN = 420;   // the narrowest the neck is drawn (px): its dots 8.6px, their names still read (F33)
 const FOOT_SIDE = 56;   // side by side, the lines about the neck in the key's column: three lines, kept whatever they say
 const NECK_ROW = 90;    // side by side: the neck's subject and its row of controls over it (28px each and their margins) and the dock's padding
-/** the map's height (px) that holds the key's region at the readable size, as ⤢ fits it (MAP-8), with the first
- *  step's line under it: measured on the flat map of the Key view, and kept while the circle or the Blues are on, so
+/** the map's height (px) that holds the key's region at the readable size, as ⤢ fits it (MAP-8),: measured on the flat map of the Key view, and kept while the circle or the Blues are on, so
  *  the dock does not change its height with them. (Until it is measured: 330, the region in every key) */
 let needPx = 330;
 function mapNeed(): number {
@@ -450,7 +450,7 @@ function mapNeed(): number {
     const m = readableMost();
     if (Number.isFinite(m) && m > 0) needPx = Math.ceil((handle.keyBox[3] / m + 4) / 10) * 10;
   }
-  return needPx + stepRoom();
+  return needPx;
 }
 /** side by side: the neck's height as the size of its picked notes' names (not the dimmed ones): the dock body is
  *  `fixed + k·s` px tall when those names are s times the map's smallest readable size (READ_PX.note, their boxes'
@@ -572,36 +572,19 @@ requestAnimationFrame(fitPanels);
 // ---------------------------------------------------------------- the map
 // a fit keeps the map clear of what lies over it (wide screens): the dock at its bottom
 const pz = panZoom(svg, () => wide.matches
-  ? { left: 0, bottom: dock.offsetHeight + 10 + stepRoom() }   // (the legend floats over the map and takes none of its room, F62)
-  : { left: 0, bottom: stepRoom() });
-const stepRoom = () => firstStep.hidden ? 0 : firstStep.offsetHeight + (wide.matches ? 8 : 0);
+  ? { left: 0, top: topRoom(), bottom: dock.offsetHeight + 10 }   // (the legend floats over the map and takes none of its room, F62)
+  : { left: 0, bottom: 0 });
+const topRoom = () => {
+  const roomy = svg.clientHeight - dock.offsetHeight - 10 - TOP_H >= needPx;
+  mapTop.classList.toggle('over', !roomy); return roomy ? TOP_H : 0;
+};
 let lastHome = '', lastKind = '', lastFocus: [number, number, number, number] | null = null;
-// the help floats just left of the map's top-left corner and goes with it as the map moves, kept inside the
-// map's free space: right of the legend, left of the zoom buttons, above the dock
+// the help and the legend stand in the map's top row (style.css); the legend's card ends above the neck, and scrolls
+// instead of going under it (RR6.5)
 function placeHelp() {
-  const ctm = svg.getScreenCTM(), el = guideCard.el;
-  if (!ctm || !handle) return;
-  const p = new DOMPoint(handle.box[0], handle.box[1]).matrixTransform(ctm), w = mapwrap.getBoundingClientRect();
-  const minL = wide.matches ? 52 : 8;   // clear of the book's icon
-  const maxL = Math.max(minL, zoomBar.offsetLeft - el.offsetWidth - 10);
-  const maxT = Math.max(8, mapwrap.clientHeight - (wide.matches ? dock.offsetHeight + 10 : 0) - el.offsetHeight - 8);
-  el.style.left = `${Math.round(Math.min(maxL, Math.max(minL, p.x - w.left - el.offsetWidth - 6)))}px`;
-  el.style.top = `${Math.round(Math.min(maxT, Math.max(8, p.y - w.top)))}px`;
-  // the legend's button right under the help mark (Zahid, F62), its card under it reaching left, away from the key;
-  // never under the neck: the card scrolls instead (RR6.5)
-  const hd = el.querySelector('.gd-head')?.getBoundingClientRect();
-  if (wide.matches && hd) {
-    const top = hd.bottom - w.top + 8;
-    mapSide.style.top = `${Math.round(top)}px`;
-    // (by its right edge, under the help mark's: so it stays put whether its card is open, 250px wide, or closed;
-    // by its left edge it jumped when the card closed without a refit, F66)
-    // (the button fixed under the help mark; its card opens as the help mark's does, under it and reaching right, F71)
-    mapSide.style.right = 'auto'; mapSide.style.left = `${Math.round(hd.left - w.left)}px`;
-    mapSide.style.maxHeight = `${Math.round(Math.max(80, mapwrap.clientHeight - dock.offsetHeight - 10 - top - 10))}px`;
-  } else mapSide.style.top = mapSide.style.left = mapSide.style.right = mapSide.style.maxHeight = '';
+  mapSide.style.maxHeight = wide.matches ? `${Math.max(80, mapwrap.clientHeight - dock.offsetHeight - 26)}px` : '';
   requestAnimationFrame(fitLegend);
 }
-new MutationObserver(() => requestAnimationFrame(placeHelp)).observe(svg, { attributes: true, attributeFilter: ['viewBox'] });
 new ResizeObserver(() => requestAnimationFrame(placeHelp)).observe(mapwrap);
 // ⤢ (Zahid, F26, F27): on the map, the top three rows, centered between the key and its relative; on the circle of fifths, the whole circle
 zoomBar.addEventListener('click', e => {
@@ -684,7 +667,8 @@ function draw() {
   layerBar.hidden = isBlues; bluesBar.hidden = !isBlues; keyGrid.hidden = isBlues; rootBtns.hidden = !isBlues;
   requestAnimationFrame(fitPanels);
   guideCard.setMode(isBlues); neckGuide.setMode(isBlues);
-  if (isBlues) { syncFirstStep(); drawBlues(); drawBluesNeck(); dockChrome(); return; }
+  mapTitle.textContent = isBlues ? `Blues in ${bluesRoot()}` : `${tonicName(...home)} ${home[1] ? 'minor' : 'major'}`;
+  if (isBlues) { drawBlues(); drawBluesNeck(); dockChrome(); return; }
   drawScale();
   dockChrome();
   const m = drawKeyMap();
@@ -1041,18 +1025,6 @@ function setHome(h: Home) {
 // row says D♯ and G♯; everything on a blues screen is spelled from the blues' root (findings RSB1, RSA3)
 const homeTonic = () => settings.mode === 'blues' ? NAMES[home[0]] : tonicName(...home);
 const keyName = () => `${homeTonic()} ${home[1] ? 'minor' : 'major'}`;
-/** the first step shows while the key's map has nothing picked and the panel, which says the same, is folded.
- *  Only the key's chords carry a numeral on the map, so the marks are what the eye can find; two of them, as
- *  the map draws them at this level, stand for the rest. Shown or gone, the map is fitted again around it */
-function syncFirstStep() {
-  // (with the circle switched on, not drawn: it goes, or comes back, as the way to the circle starts, while the view
-  // eases anyway, so nothing shifts the map when the way ends: F23)
-  const on = settings.mode !== 'blues' && !settings.circle && !selected && !selNote && !typed && !(panelOpen && wide.matches) && !!handle?.keyMarks[1];
-  if (on) firstStep.replaceChildren('Chords marked like ', H('b', {}, handle.keyMarks[0]), ' and ', H('b', {}, handle.keyMarks[1]),
-    ` are in ${keyName()}. Click one.`);
-  if (firstStep.hidden === !on) return;
-  firstStep.hidden = !on; requestAnimationFrame(fitPanels);
-}
 const keyOf = () => ({ tonic: homeTonic(), kind: home[1] });
 const homeName = () => homeTonic() + home[1];
 // (on the whole torus a chord is read at its place in the key's own part of the map, whichever copy is picked: the key
@@ -1320,7 +1292,6 @@ function paintSelection() {
   if (shownPv) paintMove(shownPv);
 }
 function showSelection() {
-  syncFirstStep();
   lineSlot.replaceChildren(); shownPv = null; noteChord = null; neckPair = null;
   const t = selected, tr = t ? triadOf(t) : null;
   // a new chord, note or key starts at the top of the panel; a redraw of the same one keeps its scroll
@@ -1408,7 +1379,8 @@ for (let i = 0; i < 12; i++) {
   const r = mod(7 * i, 12), m = mod(r + 9, 12);
   const key = (root: number, k: '' | 'm') => {
     const b = H('button', { type: 'button', 'data-r': root, 'data-k': k }, tonicName(root, k) + k);
-    b.addEventListener('click', () => setHome([root, k]));
+    // (the key already home: the map comes back to its own part, whatever is picked and shown kept, MAP-19)
+    b.addEventListener('click', () => { if (home[0] === root && home[1] === k && settings.mode === 'key') { if (!pz.busy()) pz.reset(...resetView()); } else setHome([root, k]); });
     return b;
   };
   keyGrid.append(H('div', { class: 'pair', 'data-map': r }, key(r, ''), key(m, 'm')));
@@ -1465,8 +1437,8 @@ const circleBtn = H('button', { type: 'button', class: 'toggle', 'data-circle': 
 circleBtn.addEventListener('click', () => {
   settings.circle = !settings.circle; save(); syncLayers(); select(null);
   cancelAnimationFrame(growRaf);
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { ringMode = settings.circle; ringT = 2; syncFirstStep(); draw(); pz.fit(...resetView()); return; }
-  pz.hold(true); syncFirstStep();
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { ringMode = settings.circle; ringT = 2; draw(); pz.fit(...resetView()); return; }
+  pz.hold(true);
   if (onTorus()) {
     // from the torus: the key's own part stays, at its first place on the plane, and the copies fade
     const was = handle.layers(), [x, y] = turnXY();

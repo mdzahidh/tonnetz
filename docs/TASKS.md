@@ -1049,7 +1049,7 @@ next, so that they rest on what the one before it taught.
 - What shows only on the chord picked or pointed at; the names' size at 1440 px; the corner buttons clear of the notes.
 
 ### C1.3 · — · The home named on the map
-**Tier:** any · **Status:** todo
+**Tier:** any · **Status:** done 2026-12-22 C1.3 (`ui-check: map-title`)
 - The title at its fixed place, at every level and size (MAP-19, the key only until C3); the key's button returns to the
   key's own part and keeps the chord and the move.
 

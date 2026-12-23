@@ -81,44 +81,38 @@ export const SCENARIOS = [
       check((await pg.textContent('header .tagline')).trim() === 'a map of harmony for guitar', 'no subtitle beside the name');
       check(!/\bHarmonica\b/.test(await pg.textContent('body')), 'the old name "Harmonica" is on screen'); } },
 
-  { name: 'first-step', finding: 'U2', does: 'On a first visit, without clicking anything, a line under the map says what the marks mean and what to do: "Chords marked like C (I) and F (IV) are in C major. Click one." (at Beginner the same, under the one names; in A minor "Am (i) and Dm (iv) … A minor"). It covers no control and none of the key\'s chords, and the hint "New to theory? Try Beginner." covers no control either. A click on a chord, or opening the panel, takes the line away; the map\'s names stay readable with it shown.',
+  { name: 'first-step', finding: 'U2', does: 'On a first visit the map opens with nothing written over it; the hint "New to theory? Try Beginner." covers no control, and goes once a level is picked. The details panel, opened, says to click a chord or a note.',
     async run(t) { const pg = await t.open('/'), bad = [];
-      // what lies under a box: the controls it would cover (its own close button aside), and the key's chords
-      const covers = sel => pg.evaluate(sel => { const el = document.querySelector(sel); if (!el || el.hidden || !el.offsetWidth) return null;
+      const covers = () => pg.evaluate(() => { const el = document.querySelector('.level-hint'); if (!el || el.hidden || !el.offsetWidth) return null;
         const r = el.getBoundingClientRect(), hit = b => b.width && b.height && b.left < r.right - 1 && b.right > r.left + 1 && b.top < r.bottom - 1 && b.bottom > r.top + 1;
-        const ctl = [...document.querySelectorAll('button, input, select, a[href], [role=button], [role=separator]')].filter(c => !el.contains(c) && c.offsetWidth && hit(c.getBoundingClientRect()))
-          .map(c => c.getAttribute('aria-label') || c.textContent.trim().slice(0, 20) || c.className);
-        const tris = [...document.querySelectorAll('.mapwrap svg g.tri')].filter(g => / \([ivIV°]+\)$/.test(g.textContent.trim()) && hit(g.getBoundingClientRect())).map(g => g.textContent.trim());
-        return { text: el.textContent.trim(), ctl, tris }; }, sel);
-      const line = async () => (await covers('.first-step'));
-      let l = await line();
-      if (!l) bad.push('no first line under the map on a first visit');
-      else { if (l.text !== 'Chords marked like C (I) and F (IV) are in C major. Click one.') bad.push(`the line reads "${l.text}"`);
-        if (l.ctl.length) bad.push(`the line covers ${l.ctl.join(', ')}`); if (l.tris.length) bad.push(`the line covers ${l.tris.join(', ')}`); }
-      const h = await covers('.level-hint');
-      if (!h) bad.push('no level hint on a first visit'); else if (h.ctl.length) bad.push(`the level hint covers ${h.ctl.join(', ')}`);
-      // the names under it stay readable (the map's fit leaves the line its room)
-      const small = await pg.evaluate(() => { const r = document.querySelector('.mapwrap svg').getBoundingClientRect(), s = document.querySelector('.first-step').getBoundingClientRect();
-        let m = 99; for (const x of document.querySelectorAll('.mapwrap svg g.tri text')) { const b = x.getBoundingClientRect();
-          if (b.height && b.top >= r.top && b.bottom <= s.top && x.textContent.includes('(')) m = Math.min(m, b.height); } return m; });
-      if (small < 11) bad.push(`with the line shown a key chord's name is ${small.toFixed(1)}px high (at least 11)`);
-      // in a minor key: its own marks
-      await pg.click('header button[data-r="9"][data-k="m"]'); await pg.waitForTimeout(150);
-      l = await line(); if (l?.text !== 'Chords marked like Am (i) and Dm (iv) are in A minor. Click one.') bad.push(`in A minor the line reads "${l?.text}"`);
-      await pg.click('header button[data-r="0"][data-k=""]'); await pg.waitForTimeout(150);
-      // Beginner: the one names (C and F have one already); picking the level drops the hint
-      await pg.click('button[data-level=beginner]'); await pg.waitForTimeout(150);
-      l = await line(); if (l?.text !== 'Chords marked like C (I) and F (IV) are in C major. Click one.') bad.push(`at Beginner the line reads "${l?.text}"`);
-      if (await covers('.level-hint')) bad.push('the level hint stays after a level is picked');
-      // opening the panel, which says the same, takes the line away; folding it brings it back
+        return [...document.querySelectorAll('button, input, select, a[href], [role=button], [role=separator]')].filter(c => !el.contains(c) && c.offsetWidth && hit(c.getBoundingClientRect())).map(c => c.getAttribute('aria-label') || c.textContent.trim().slice(0, 20)); });
+      if (/Click one\./.test(await pg.textContent('.mapwrap'))) bad.push('a hint is written over the map');
+      const h = await covers(); if (!h) bad.push('no level hint on a first visit'); else if (h.length) bad.push(`the level hint covers ${h.join(', ')}`);
       await pg.click('.rightcol .rc-fold'); await pg.waitForTimeout(200);
-      if (await line()) bad.push('the line stays with the panel open');
-      await pg.click('.rightcol .rc-fold'); await pg.waitForTimeout(200);
-      if (!(await line())) bad.push('the line does not come back when the panel folds with nothing picked');
-      // a chord picked: the line goes
-      await pg.locator('.mapwrap svg g.tri', { hasText: /^G \(V\)$/ }).first().click(); await pg.waitForTimeout(200);
-      if (await line()) bad.push('the line stays after a chord is picked');
+      if (!/Click on a chord or a note/.test(await pg.textContent('aside.panel'))) bad.push('the panel does not say what to click');
+      await pg.click('button[data-level=beginner]'); await pg.waitForTimeout(150); if (await covers()) bad.push('the level hint stays after a level is picked');
       check(!bad.length, bad.join(' · ')); } },
+  { name: 'map-title', finding: 'F100', does: 'The map names its home at one place, in its top row: C major, A minor, D♭ major, Blues in A, the same on the circle of fifths, on a laptop too, with nothing over the name. On a 1440 × 900 screen no note of the key\'s part and no button is under another. With Dm picked and its move to G shown, drag the map away and press the C button, already the key: the view comes back to C\'s own part, Dm still picked and the move still shown.',
+    async run(t) { const bad = [], Q = (r, k) => `header button[data-r="${r}"][data-k="${k}"]`;
+      const title = pg => pg.evaluate(() => { const e = document.querySelector('.map-title'), r = e.getBoundingClientRect(), hits = [...document.querySelectorAll('.mapwrap button')].filter(b => { const q = b.getBoundingClientRect(); return q.width && q.left < r.right && q.right > r.left && q.top < r.bottom && q.bottom > r.top; });
+        return { text: e.textContent, x: Math.round(r.left), y: Math.round(r.top), seen: r.width > 0, over: hits.map(b => b.getAttribute('aria-label') || b.textContent) }; });
+      for (const [w, h] of [[1440, 900], [1366, 650], [1280, 720]]) { const at = `${w}×${h}`, pg = await t.open('/#0', { viewport: { width: w, height: h } }); await pg.waitForTimeout(400); const a = await title(pg);
+        if (!a.seen || a.text !== 'C major' || a.over.length) bad.push(`${at}: the title reads "${a.text}"${a.seen ? '' : ', unseen'}${a.over.length ? `, under ${a.over.join(', ')}` : ''}`);
+        for (const [r, k, want] of [[9, 'm', 'A minor'], [1, '', 'D♭ major']]) { await pg.click(Q(r, k)); await pg.waitForTimeout(100); const b = await title(pg); if (b.text !== want || b.x !== a.x || b.y !== a.y) bad.push(`${at}: "${b.text}" at ${b.x}, ${b.y}, not "${want}" at ${a.x}, ${a.y}`); }
+        await pg.context().close(); }
+      const bl = await t.open('/?view=blues'); if ((await title(bl)).text !== 'Blues in A') bad.push('the Blues view is not titled Blues in A');
+      const pg = await t.open('/?chord=Dm#0'); await pg.waitForTimeout(500); await pg.click('[data-move="out|G"]'); await pg.waitForTimeout(700);
+      const state = () => pg.evaluate(() => ({ vb: document.querySelector('svg.map').getAttribute('viewBox').split(' ').map(Number), sel: document.querySelectorAll('svg.map g.sel line').length, arrows: [...document.querySelectorAll('svg.map g.trans path')].filter(p => p.getAttribute('marker-end')).length, panel: document.querySelector('.panel').textContent.slice(0, 2), card: !!document.querySelector('.line-card') }));
+      const s0 = await state(); await pg.mouse.move(500, 420); await pg.mouse.down(); await pg.mouse.move(250, 330, { steps: 8 }); await pg.mouse.up(); await pg.waitForTimeout(200);
+      if (Math.abs((await state()).vb[0] - s0.vb[0]) < 1) bad.push('the drag did not move the map');
+      await pg.click(Q(0, '')); await pg.waitForTimeout(700); const s1 = await state();
+      if (Math.hypot(s1.vb[0] - s0.vb[0], s1.vb[1] - s0.vb[1]) > 0.05) bad.push(`the key's button brings the view to ${s1.vb.map(x => x.toFixed(1))}, not ${s0.vb.map(x => x.toFixed(1))}`);
+      if (s1.sel !== s0.sel || s1.arrows !== s0.arrows || s1.panel !== 'Dm' || !s1.card) bad.push('the key\'s button drops the chord or the move');
+      // nothing over the key's part
+      const under = await pg.evaluate(() => { const bs = [...document.querySelectorAll('.mapwrap > .maptop, .mapwrap > .zoom, .mapwrap > .mapnav')].map(b => b.getBoundingClientRect());
+        return [...document.querySelectorAll('svg.map g.note:not(.rep)')].filter(g => { const q = g.querySelector('circle').getBoundingClientRect(); return bs.some(b => b.left < q.right - 3 && b.right > q.left + 3 && b.top < q.bottom - 3 && b.bottom > q.top + 3); }).map(g => g.textContent.trim()); });
+      if (under.length) bad.push(`under the map's top row: ${under.join(', ')}`);
+      check(!bad.length, bad.join('; ')); } },
   { name: 'map-readable', finding: 'U1', does: 'At the default view on a desktop screen (1440 × 900) the map opens on the key, and every chord name and note name on it is large enough to read; it stays so with the details panel open, and with the neck folded and opened again.',
     async run(t) { const pg = await t.open('/'), want = t.cfg.readable, bad = [];
       const measure = async where => { await pg.waitForTimeout(450);
@@ -418,7 +412,7 @@ export const SCENARIOS = [
       const under = (b, h) => b && h && b.t >= h.bo && b.t - h.bo < 20 && b.l < h.r && b.r > h.l;
       check(under(m.b, m.a), `the neck's legend button is not right under the neck's help mark: ${JSON.stringify({ b: m.b, a: m.a })}`);
       check(await pg.$eval('.ds-tools .seg[aria-label="Chord shape"]', g => [...g.querySelectorAll('button')].some(b => b.textContent.trim() === 'Fingers')), 'Fingers is not in the Chord shape group (F64)');
-      check(under(m.mb, m.mh), `the map's legend button is not right under the map's help mark: ${JSON.stringify({ b: m.mb, h: m.mh })}`);
+      check(m.mb.l > m.mh.r && m.mb.l < m.mh.r + 20 && Math.abs(m.mb.t + 34 - m.mh.bo) < 3, `the map's legend button is not right beside the map's help mark: ${JSON.stringify({ b: m.mb, h: m.mh })}`);
       await pg.click('.mapwrap > .bk-btn'); await pg.waitForSelector('aside.kb:not([hidden]) .kb-edge');
       const e = await pg.$eval('.kb-edge', el => { const r = el.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2, w: el.parentElement.getBoundingClientRect().width }; });
       await pg.mouse.move(e.x, e.y); await pg.mouse.down(); await pg.mouse.move(e.x + 60, e.y, { steps: 4 }); await pg.mouse.move(e.x + 120, e.y, { steps: 4 }); await pg.mouse.up();

@@ -167,8 +167,6 @@ export interface MapHandle {
   box: [number, number, number, number];
   /** the key's own region (its chords and its diminished chord, with their notes): where the map opens (U1) */
   keyBox: [number, number, number, number];
-  /** two of the key's chords as the map labels them, the home chord's and the IV's (iv's): a first visit's examples */
-  keyMarks: [string, string];
   select(s: Selection | null): void;
   transition(t: TransitionView | null): void;
   /** a selected note (its lattice point), instead of a chord */
@@ -263,7 +261,6 @@ export function renderMap(svg: SVGSVGElement, m: MapModel, enc: Encoding, L: Lay
     for (const [ev, on] of [['pointerenter', true], ['pointerleave', false]] as const) g.addEventListener(ev, () => (L.torus ? [g] : pointed.get(what)!).forEach(x => x.classList.toggle('hov', on)));
   };
   // 1. triangles: fill, dots, star, name, VL | TD, then the fade overlay for copies outside the tile
-  const keyMarks: [string, string] = ['', ''];
   const triEls: { g: SVGElement; place: [TriKind, number, number]; faded: boolean }[] = [];
   for (const t of m.triangles) {
     const r = t.row, q = tri(...t.place), c = q.map(P), ts = geo ? geo.triScale(q) : 1;
@@ -291,7 +288,6 @@ export function renderMap(svg: SVGSVGElement, m: MapModel, enc: Encoding, L: Lay
     const cn = (beginner && L.oneName ? [L.oneName(t.names)] : ownName ? [ownName] : plainFirst(t.names)).join(' / ').replace(/♯♯/g, '𝄪').replace(/♭♭/g, '𝄫');
     // a repeat shows only its name: its place in the key and its distances are read on the chord it repeats
     const txt = cn + (t.numeral && !t.faded ? ` (${L.numeralAs ? L.numeralAs(t.numeral) : t.numeral})` : '');
-    if (!t.faded && t.numeral) { if (t.home) keyMarks[0] = txt; else if (/^iv$/i.test(t.numeral)) keyMarks[1] = txt; }
     // the reference's size, shrunk only when the name would spill out of the triangle (≈ 1.0 wide at the centroid)
     const fsName = Math.min(cn.includes('/') ? FS * 0.9 : FS, 1.0 / (0.62 * [...txt].length)) * ts;
     const showDist = (L.vl || L.td) && !t.faded;
@@ -928,5 +924,5 @@ export function renderMap(svg: SVGSVGElement, m: MapModel, enc: Encoding, L: Lay
   // (a slide to a new key, F34: the halo spans the old key's window too, so the view never crosses empty page)
   const halo = (cover: Pt[] | null) => { if (!geo) drawHalo(cover ?? []); };
   const layers = () => ({ root, defs: svg.querySelector('defs')!, halo: gHalo, content: [...root.children].filter(g => g !== gHalo) as SVGGElement[] });
-  return { box, keyBox, keyMarks, select, transition, selectNote, chord, blues, circle, focus, halo, layers, moveAt: () => moveQ };
+  return { box, keyBox, select, transition, selectNote, chord, blues, circle, focus, halo, layers, moveAt: () => moveQ };
 }

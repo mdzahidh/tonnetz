@@ -81,7 +81,7 @@ these tables, so keep the format exactly.
 | click-to-ask | Click a chord or a note and read the answer in the home key (`mapView.ts`, `chordPanel.ts`, `notePanel.ts`) | DO-1 |
 | move-preview | A move drawn on the map and the neck (`panel.ts`, `lineDiagram.ts`, `neckDock.ts`) | DO-2 |
 | chord-box | The box that reads a typed chord symbol or note list, a slash chord as the chord it makes on its bass (F/G as G9sus4) (`chordText.ts`) | DO-3 |
-| first-step | What a first-time visitor sees to do | DO-4 |
+| first-step | What a first-time visitor sees | DO-4 |
 | sound | Hearing a chord, a move, a progression; in the book, sound the reader starts | DO-5, DO-8 |
 | progression | A row of chords to build, hear and keep | DO-6 |
 | share-link | An address that opens exactly this state | DO-7 |
@@ -158,7 +158,7 @@ these tables, so keep the format exactly.
 | map-copies | Every copy of a note or chord picked, pointed at or moved to as one; a move's other chord drawn next to the one picked; whatever is lit is named, past the map's edge too (`copies.ts`, `mapView.ts`) | MAP-16, MAP-17, MODEL-8 |
 | full-torus | The map is the whole torus laid flat, in the Key and Blues views, going round as it is dragged (`torus.ts`) | MAP-18 |
 | move-card | A move's card: floats, drags, folds to its name (`lineDiagram.ts`, `main.ts`) | MAP-21 |
-| map-title | The home the map counts from, named on it (not yet built) | MAP-19 |
+| map-title | The map's top row: the home it counts from, named, and what acts on the map | MAP-19, MAP-22 |
 | outside-labels | Numbers and numerals on what is lit outside the key (not yet built) | MAP-20 |
 | circle-of-fifths | The map rolled into the circle of fifths: the rows slide into one strip, which closes into the ring (`rings.ts`) | MAP-2, MAP-5 |
 | map-halo | The lattice going on past the map's window, fading out: the window is a view on an endless plane (`mapView.ts`, F32) | MAP-10 |
