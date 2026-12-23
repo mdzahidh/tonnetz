@@ -13,7 +13,7 @@ after:
   - name three endings and say what each does
 terms: [tonic, subdominant, dominant, dominant-7th, leading-tone, cadence, authentic-cadence, plagal-cadence, deceptive-cadence, half-cadence, predominant]
 next: ch12
-absorbs: [function@three-jobs, v7@pull, tritone@pull]
+absorbs: [function@three-jobs, v7@pull, tritone@pull, cadence@cadences, progressions@cadences]
 ---
 
 ## One chord arrives
@@ -173,9 +173,21 @@ G7 to C, one note at a time.
 
 On the top two strings the whole event is one finger changing strings.
 
+## A move, a progression, an ending {#cadences}
+
+Play C, F, G7, C, and go straight on: C, F, G7, C, round and round. G7 to C goes by in the middle and nothing stops. Now play it once, let the last C ring, and put the guitar down. The same two chords have ended something.
+
+Three words keep this apart.
+
+- A **move** is any change from one chord to the next.
+- A **progression** is a chain of moves.
+- A **cadence** is how a phrase ends: its last chords, and how settled they leave it.
+
+So a cadence is not a special pair of chords. It is a pair of chords doing a job, at the end of a phrase, in a key. G7 to C ends a phrase in the key of C, where C is home. In the key of F the same move is on its way somewhere else. (Players often say "cadence" for the move itself, and are understood.)
+
 ## The endings have names
 
-A chord change that ends a phrase is a **cadence**. Three of them are worth knowing by ear.
+Three of them are worth knowing by ear.
 
 - **V7 to I.** The pull, answered. The full stop.
 - **IV to I.** Away, then home, with no tritone and no leading tone. Softer; the "Amen" at the end of a hymn.
@@ -197,7 +209,7 @@ A **deceptive cadence**. The textbook names:
 
 The half cadence ends on the pull without answering it: a comma, where the authentic cadence is a full stop.
 
-These four are the textbooks' names. "Mixolydian cadence" (♭VII to I) and "Aeolian cadence" (♭VI, ♭VII, then home) come from the analysis of rock and pop. The app's lower-case labels, such as "rock cadence", are its own descriptions.
+These four are the textbooks' names. "Mixolydian cadence" (♭VII to I) and "Aeolian cadence" (♭VI, ♭VII, then home) come from the analysis of rock and pop. 
 
 {practice} One inversion changes a chord's job. I with its 5th in the bass (C/G), played just before V at a cadence, is heard as a decoration of V and not as home: the **cadential six-four**.
 

@@ -14,10 +14,8 @@ see: modes, avoidNote, closeTriads, upperTriads, voicings
 - A minor key's home chord with a major 7th (AmMaj7 in A minor) takes **melodic minor** first, the jazz minor, A B C D E F♯ G♯: its 6th, F♯, is a whole step above the 5th, so the 9, 11 and 13 are all available. Harmonic minor (A B C D E F G♯), the key's own scale with the raised 7th, fits too, but its F lies a half step above the 5th and rubs: an avoid note. The key's V and V7 keep harmonic minor (E Phrygian dominant).
 - A dominant 7th off the key a half step above the root of the chord it resolves to takes Lydian dominant, the scale players use over a tritone substitute (D♭7 in C: as one, it stands for G7 and resolves a half step down to C).
 
-The chips show it: chord tones outlined, tensions plain, [[avoidNote|avoid notes]] dashed.
-
 **Numbers count from the chord's root**, not from home: in G, B is the 3 ([[intervals]]).
 
-**In the app:** the chord scale and the [[upperTriads|upper triads]] over the root are in the right panel, under the chord picked; its [[closeTriads|triads on the neck]] are on the neck under the map.
+**In the app:** with a chord picked, the notes button beside its name over the neck opens its notes and its scale; where that scale is a mode of the key, its button among the modes is outlined. Its [[closeTriads|triads]] are there too. The triads that voice its tensions are in [[upperTriads]].
 
 The chord's shape in the key's box is drawn on [[keyNeck|the neck]] under the map.

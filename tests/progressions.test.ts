@@ -1,0 +1,141 @@
+// @vitest-environment happy-dom
+// The library of progressions and cadences (COMP-1), the sound of one (COMP-2), and the chord's lists read as one
+// relation from both ends (THEORY-11 to THEORY-14, PANEL-5).
+import { readFileSync } from 'node:fs';
+import { describe, expect, it } from 'vitest';
+import { mod } from '../src/core/cd';
+import { nearbyJob, renderChordPanel } from '../src/view/chordPanel';
+import { LEVELS, chordOf, family, keySpelling, libraryLinks, readIn, type Level } from '../src/view/chordRead';
+import { tonicName } from '../src/view/homeMap';
+import { voicing } from '../src/view/play';
+import { CADENCES, PROGRESSIONS, chordAt, chordsOf, links, modeOf, progressionsOf, titleOf, upTo } from '../src/view/progressions';
+import { pcOf } from '../src/view/theory';
+import { voiceMoves, type Key } from '../src/view/transitions';
+
+const KEYS: Key[] = [...Array(12).keys()].flatMap(r => (['', 'm'] as const).map(kind => ({ tonic: tonicName(r, kind), kind })));
+const READ = new Map<string, ReturnType<typeof readIn>>();
+const read = (name: string, key: Key, lv: Level) => { const k = `${name}|${key.tonic}${key.kind}|${lv}`; let r = READ.get(k); if (!r) READ.set(k, r = readIn(keySpelling(chordOf(name)!, key, lv) ?? chordOf(name)!, { key } as Parameters<typeof readIn>[1], lv)); return r; };
+/** a chord by its frets: a °7 is one chord from any of its notes, so it is matched by them */
+const pid = (o: { name: string; root: string }) => { const q = o.name.slice(o.root.length).replace(/^m7♭5$/, 'ø7'); return q === '°7' ? `${pcOf(o.root) % 3}°7` : `${pcOf(o.root)}|${q}`; };
+const fam = (o: { name: string; root: string; notes: string[] }, key: Key) => { const q = o.name.slice(o.root.length); return q === '°7' ? pid(o) : family(o, key); };
+const SCALE: Record<string, number[]> = { major: [0, 2, 4, 5, 7, 9, 11], minor: [0, 2, 3, 5, 7, 8, 10, 11], dorian: [0, 2, 3, 5, 7, 9, 10], phrygian: [0, 1, 3, 5, 7, 8, 10],
+  lydian: [0, 2, 4, 6, 7, 9, 11], mixolydian: [0, 2, 4, 5, 7, 9, 10] };
+
+describe('the library (COMP-1)', () => {
+  it('each progression is there once in its mode, and every chord of every entry is a chord with a name, in 12 keys, with no double sharp or flat', () => {
+    const ids = PROGRESSIONS.map(x => `${x.mode} ${titleOf(x)}`);
+    expect(new Set(ids).size).toBe(ids.length);
+    for (const x of [...PROGRESSIONS, ...CADENCES]) for (let r = 0; r < 12; r++) for (const c of chordsOf(x, tonicName(r, x.mode === 'major' ? '' : 'm'))) {
+      expect(c.notes.length, `${titleOf(x)}: ${c.name}`).toBeGreaterThanOrEqual(3);
+      expect(c.name, titleOf(x)).not.toMatch(/𝄪|𝄫|♯♯|♭♭/);
+    }
+  });
+  it('a mode’s progressions use its own notes only, and each list holds the note that makes the mode', () => {
+    const OWN: Record<string, number> = { dorian: 9, phrygian: 1, lydian: 6, mixolydian: 10 };
+    for (const x of [...PROGRESSIONS, ...CADENCES]) if (OWN[x.mode] !== undefined) {
+      const ns = chordsOf(x, 'C').flatMap(c => c.notes.map(pcOf));
+      expect(ns.filter(n => !SCALE[x.mode].includes(n)), titleOf(x)).toEqual([]);
+      expect(ns, titleOf(x)).toContain(OWN[x.mode]);
+    }
+  });
+  it('a Beginner’s are of the key’s own chords, and no text counts, ranks or names a song', () => {
+    for (const x of [...PROGRESSIONS, ...CADENCES]) {
+      if (x.level === 'beginner') expect(chordsOf(x, 'C').flatMap(c => c.notes.map(pcOf)).filter(n => !SCALE[x.mode].includes(n)), titleOf(x)).toEqual([]);
+      expect(x.about, titleOf(x)).not.toMatch(/most (common|popular|used)|\d+ ?%|hundreds|thousands|number one/i);
+    }
+  });
+  it('spelled on its degree: iiø7–V7–i in C minor is Dø7 G7 Cm, the Andalusian cadence in A minor Am G F E', () => {
+    expect(['iiø7', 'V7', 'i'].map(n => chordAt('C', n).name)).toEqual(['Dø7', 'G7', 'Cm']);
+    expect(['i', '♭VII', '♭VI', 'V'].map(n => chordAt('A', n).name)).toEqual(['Am', 'G', 'F', 'E']);
+  });
+});
+
+describe('one fact, both ways (THEORY-11, THEORY-12)', () => {
+  it('a move under "Where it goes" of one chord is under "What leads here" of the other with one name, for every chord of the key and the library, in 24 keys', () => {
+    const bad: string[] = [];
+    for (const key of KEYS) for (const lv of LEVELS) {
+      const pool = new Map<string, string>();
+      for (const x of progressionsOf(modeOf(key), lv)) for (const c of chordsOf(x, key.tonic)) pool.set(pid(c), c.name);
+      for (const n of pool.values()) {
+        const me = chordOf(n)!, r = read(n, key, lv);
+        for (const m of r.goes) { if (!pool.has(pid(m.other))) continue;
+          const l = read(pool.get(pid(m.other))!, key, lv).leads, back = l.find(x => pid(x.other) === pid(me));
+          if (back ? back.term !== m.term : !l.some(x => fam(x.other, key) === fam(me, key))) bad.push(`${key.tonic}${key.kind} ${lv}: ${n} → ${m.other.name} (${m.term}) from the other end: ${back?.term ?? 'missing'}`); }
+        for (const m of r.leads) { if (!pool.has(pid(m.other))) continue;
+          const g = read(pool.get(pid(m.other))!, key, lv).goes;
+          if (!g.some(x => pid(x.other) === pid(me)) && !g.some(x => fam(x.other, key) === fam(me, key))) bad.push(`${key.tonic}${key.kind} ${lv}: ${m.other.name} → ${n} (${m.term}) is not where ${m.other.name} goes`); }
+      }
+    }
+    expect(bad.slice(0, 20), String(bad.length)).toEqual([]);
+  }, 180_000);
+  it('every link of every progression is a row at both ends', () => {
+    const bad: string[] = [];
+    for (const key of KEYS) for (const lv of LEVELS) for (const id of libraryLinks(key, lv).keys()) {
+      const [a, b] = id.split('>').map(x => { const [pc, q] = x.split('|'); return chordOf(tonicName(+pc, '') + q)!; });
+      const has = (l: { other: { name: string; root: string; notes: string[] } }[], c: typeof a) => l.some(m => fam(m.other, key) === fam(c, key));
+      if (!has(read(a.name, key, lv).goes, b)) bad.push(`${key.tonic}${key.kind} ${lv}: ${a.name} → ${b.name} (goes)`);
+      if (!has(read(b.name, key, lv).leads, a)) bad.push(`${key.tonic}${key.kind} ${lv}: ${a.name} → ${b.name} (leads)`);
+    }
+    expect(bad.slice(0, 20), String(bad.length)).toEqual([]);
+  }, 180_000);
+  it('the changes players make (tests/stock-moves.txt, kept apart from the library) are listed both ways, in all 12 keys', () => {
+    const rows = readFileSync('tests/stock-moves.txt', 'utf8').split('\n').filter(l => l && !l.startsWith('#')).map(l => l.split('|').map(x => x.trim())), bad: string[] = [];
+    expect(rows.length).toBeGreaterThan(80);
+    for (const [k, change, where, lv0] of rows) for (let s = 0; s < 12; s++) {
+      const kind = k === 'Am' ? 'm' as const : '' as const, home = kind ? 9 : 0, key: Key = { tonic: tonicName(mod(home + s, 12), kind), kind };
+      const [a, b] = change.split(' → ').map(n => { const c = chordOf(n)!; return chordOf(tonicName(mod(pcOf(c.root) + s, 12), '') + c.name.slice(c.root.length))!; });
+      for (const lv of LEVELS.slice(LEVELS.indexOf(lv0 as Level))) {
+        if (!read(a.name, key, lv).goes.some(m => fam(m.other, key) === fam(b, key))) bad.push(`${change} (${where}) in ${key.tonic}${key.kind}, ${lv}: not where it goes`);
+        if (!read(b.name, key, lv).leads.some(m => fam(m.other, key) === fam(a, key))) bad.push(`${change} (${where}) in ${key.tonic}${key.kind}, ${lv}: not what leads there`);
+      }
+    }
+    expect(bad.filter(x => / in (C|Am),/.test(x)).slice(0, 40), String(bad.length)).toEqual([]);
+    expect(bad.slice(0, 10)).toEqual([]);
+  }, 180_000);
+  it('in the key first, outside it after: the order of ARCH D5, rule 7', () => {
+    for (const key of KEYS) for (const lv of LEVELS) for (const n of key.kind ? ['i', 'iv', 'V', '♭VI', '♭III', '♭VII'] : ['I', 'ii', 'iii', 'IV', 'V', 'vi']) {
+      const c = chordAt(key.tonic, n), sc = SCALE[key.kind ? 'minor' : 'major'].map(x => mod(pcOf(key.tonic) + x, 12));
+      const inside = read(c.name, key, lv).leads.map(m => m.other.notes.every(x => sc.includes(pcOf(x))));
+      expect(inside.lastIndexOf(true) < inside.length && inside.slice(inside.indexOf(false) < 0 ? inside.length : inside.indexOf(false)).every(x => !x), `${c.name} in ${key.tonic}${key.kind} ${lv}`).toBe(true);
+    }
+  });
+});
+
+describe('the chord’s view in two halves (PANEL-5)', () => {
+  const box = () => document.createElement('aside'), ev = { preview() {}, close() {} };
+  const own = (n: string, key: Key, lv: Level) => { const b = box(); renderChordPanel(b, chordOf(n)!, { key, keyName: 'x', homeName: 'x', triad: null, row: null }, lv, ev);
+    const kids = [...b.children], at = kids.findIndex(x => x.classList.contains('phalf') && /on its own, in any key/.test(x.textContent!));
+    expect(at, n).toBeGreaterThan(0);
+    return kids.slice(at).map(x => x.textContent).join('\n'); };
+  it('the second half says the same in every key: no numeral of the key, no word about it', () => {
+    for (const n of ['C', 'Am', 'G7', 'Dm7', 'Fmaj7', 'Bm7b5', 'Csus4']) for (const lv of LEVELS) {
+      const first = own(n, { tonic: 'C', kind: '' }, lv);
+      for (const [t, k] of [['G', ''], ['F', ''], ['A', 'm'], ['E', 'm'], ['D', 'm']] as const) expect(own(n, { tonic: t, kind: k }, lv), `${n} in ${t}${k} ${lv}`).toBe(first);
+    }
+  });
+  it('cadences and progressions hold the chord, up to the level, and a play button each', () => {
+    for (const lv of LEVELS) { const b = box(); renderChordPanel(b, chordOf('G7')!, { key: { tonic: 'C', kind: '' }, keyName: 'C major', homeName: 'C', triad: null, row: null }, lv, ev);
+      const rows = [...b.querySelectorAll('.prow')];
+      expect(rows.length).toBeGreaterThan(3);
+      for (const r of rows) { expect(r.querySelector('.playb')).not.toBeNull(); expect(r.querySelectorAll('.pchip.here').length, r.textContent!).toBeGreaterThan(0);
+        expect([...PROGRESSIONS, ...CADENCES].some(x => titleOf(x) === (r as HTMLElement).dataset.prog && upTo(lv)(x))).toBe(true); } }
+  });
+  it('a chord’s job in a nearby key, with the way there: Am is also ii in G major (THEORY-14)', () => {
+    expect(nearbyJob(chordOf('Am')!, { tonic: 'C', kind: '' })).toBe('Am is also ii in G major: Am → D7 → G.');
+    expect(nearbyJob(chordOf('E♭')!, { tonic: 'C', kind: '' })).toBe('');
+  });
+});
+
+describe('what is heard is what is said (COMP-2)', () => {
+  it('from chord to chord each voice moves as the voice line says, over the chord’s root', () => {
+    for (const x of PROGRESSIONS) { const cs = chordsOf(x, 'C'), vs = voicing(cs);
+      vs.forEach((v, i) => {
+        expect(mod(v[0], 12), `${titleOf(x)}: bass`).toBe(pcOf(cs[i].root));
+        expect(new Set(v.slice(1).map(m => mod(m, 12))), `${titleOf(x)}: ${cs[i].name}`).toEqual(new Set(cs[i].notes.map(pcOf)));
+        expect(Math.min(...v.slice(1)) > 43 && Math.max(...v) < 84, `${titleOf(x)}: ${v}`).toBe(true);
+        if (i) { const vm = voiceMoves(cs[i - 1].notes, cs[i].notes), a = vs[i - 1].slice(1), b = v.slice(1);
+          const shifted = [0, 12, -12].some(d => vm.held.every(n => a.some(m => mod(m, 12) === pcOf(n) && b.includes(m + d))) && vm.moves.every(mv => a.some(m => mod(m, 12) === pcOf(mv.from) && b.some(y => y === m + mv.frets + d))));
+          expect(shifted, `${titleOf(x)}: ${cs[i - 1].name} → ${cs[i].name}: ${a} → ${b}`).toBe(true); }
+      }); }
+  });
+});

@@ -5,6 +5,8 @@ boxes: The five boxes (CAGED) are five overlapping places on the neck where the 
 voicings: Chord shapes in a box: how the app picks a playable shape for a chord in the box: well voiced, a taught grip first, then the fullest.
 closeTriads: Triads on the neck: a triad's three notes on three adjacent strings, in root position and both inversions.
 upperTriads: Upper triads: the key's triads played over a chord's root in the bass, and the chord each one makes.
+cadence: A cadence is how a phrase ends: the last chords of the phrase, and how settled they leave it.
+progressions: A progression is chords in a row that work together; the app lists ones in common use, and plays them.
 vl: Voice-leading distance (VL) counts the fewest half steps the notes can move in all, each to a different note of the next chord.
 distances: Distances from home are given in a chord's or a note's details, measured two ways: VL, the voice-leading distance, counts the half steps the notes move, and TD₁₂, tonal distance on the frets and this app's own measure, says how simply the notes are related.
 td: Tonal distance on the frets, TD₁₂, is this app's own measure of how far apart two chords are on the guitar: the notes they share stay put, each other note is linked to one in the new chord by the simplest interval the frets allow, and the prices add up, a note being one fret however the map draws it.
@@ -15,7 +17,7 @@ moves: The P, R and L moves flip a triad's triangle over one of its edges: two n
 v7: A dominant 7th (V7) is a major triad with a minor 7th; built a 5th above a chord, it leads to that chord.
 toAny: The moves that lead to a chord whatever the home key, by what the chords are: its own dominant 7th first.
 readings: Readings in the key: the P, R and L moves that take on a meaning of their own in the home key.
-into: Moves that lead into a chord in the home key: its own dominant 7th first, then the other chords common before it in the key.
+into: Moves that lead into a chord in the home key: the key's own chords first, then its dominant 7th and others from outside the key.
 sub: Tritone substitution replaces a dominant 7th with the one a tritone away, which shares its tritone.
 keys: The keys that contain a chord, and the degree it has in each.
 function: A chord's function is its job in the key: tonic (home), subdominant (away) or dominant (pulling back home).
@@ -45,6 +47,8 @@ boxes: The five boxes (CAGED) are five overlapping places on the neck where the 
 voicings: Chord shapes in a box: how the app picks a playable shape for a chord in the box: well voiced, a taught grip first, then the fullest.
 closeTriads: Triads on the neck: a triad's three notes on three adjacent strings, in root position and both inversions.
 upperTriads: Upper triads: the key's triads played over a chord's root in the bass, and the chord each one makes.
+cadence: A cadence is how a phrase ends: the last chords of the phrase, and how settled they leave it.
+progressions: A progression is chords in a row that work together; the app lists ones in common use, and plays them.
 vl: Voice-leading distance (VL) counts the fewest half steps the notes can move in all, each to a different note of the next chord.
 distances: Distances from home are given in a chord's or a note's details, measured two ways: VL, the voice-leading distance, counts the half steps the notes move, and TD₁₂, tonal distance on the frets and this app's own measure, says how simply the notes are related.
 td: Tonal distance on the frets, TD₁₂, is this app's own measure of how far apart two chords are on the guitar: the notes they share stay put, each other note is linked to one in the new chord by the simplest interval the frets allow, and the prices add up, a note being one fret however the map draws it.
@@ -55,7 +59,7 @@ moves: The P, R and L moves flip a triad's triangle over one of its edges: two n
 v7: A dominant 7th (V7) is a major triad with a minor 7th; built a 5th above a chord, it leads to that chord.
 toAny: The moves that lead to a chord whatever the home key, by what the chords are: its own dominant 7th first.
 readings: Readings in the key: the P, R and L moves that take on a meaning of their own in the home key.
-into: Moves that lead into a chord in the home key: its own dominant 7th first, then the other chords common before it in the key.
+into: Moves that lead into a chord in the home key: the key's own chords first, then its dominant 7th and others from outside the key.
 sub: Tritone substitution replaces a dominant 7th with the one a tritone away, which shares its tritone.
 keys: The keys that contain a chord, and the degree it has in each.
 function: A chord's function is its job in the key: tonic (home), subdominant (away) or dominant (pulling back home).
@@ -85,6 +89,8 @@ boxes: The five boxes (CAGED) are five overlapping places on the neck where the 
 voicings: Chord shapes in a box: how the app picks a playable shape for a chord in the box: well voiced, a taught grip first, then the fullest.
 closeTriads: Triads on the neck: a triad's three notes on three adjacent strings, in root position and both inversions.
 upperTriads: Upper triads: the key's triads played over a chord's root in the bass, and the chord each one makes.
+cadence: A cadence is how a phrase ends: the last chords of the phrase, and how settled they leave it.
+progressions: A progression is chords in a row that work together; the app lists ones in common use, and plays them.
 vl: Voice-leading distance (VL) counts the fewest half steps the notes can move in all, each to a different note of the next chord.
 distances: Distances from home are given in a chord's or a note's details, measured two ways: VL, the voice-leading distance, counts the half steps the notes move, and TD₁₂, tonal distance on the frets and this app's own measure, says how simply the notes are related.
 td: Tonal distance on the frets, TD₁₂, is this app's own measure of how far apart two chords are on the guitar: the notes they share stay put, each other note is linked to one in the new chord by the simplest interval the frets allow, and the prices add up, a note being one fret however the map draws it.
@@ -95,7 +101,7 @@ moves: The P, R and L moves flip a triad's triangle over one of its edges: two n
 v7: A dominant 7th (V7) is a major triad with a minor 7th; built a 5th above a chord, it leads to that chord.
 toAny: The moves that lead to a chord whatever the home key, by what the chords are: its own dominant 7th first.
 readings: Readings in the key: the P, R and L moves that take on a meaning of their own in the home key.
-into: Moves that lead into a chord in the home key: its own dominant 7th first, then the other chords common before it in the key.
+into: Moves that lead into a chord in the home key: the key's own chords first, then its dominant 7th and others from outside the key.
 sub: Tritone substitution replaces a dominant 7th with the one a tritone away, which shares its tritone.
 keys: The keys that contain a chord, and the degree it has in each.
 function: A chord's function is its job in the key: tonic (home), subdominant (away) or dominant (pulling back home).

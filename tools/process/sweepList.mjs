@@ -47,7 +47,8 @@ export function lostAtHigher(panels) {
   for (const p of panels) (by[p.key + '|' + p.chord] ??= {})[p.lv] = new Set(p.rows.map(r => byPitch(r.name)));
   for (const [k, v] of Object.entries(by)) for (const [lo, hi] of [['beginner', 'intermediate'], ['intermediate', 'advanced']]) {
     if (!v[lo] || !v[hi]) continue;
-    const lost = [...v[lo]].filter(x => !v[hi].has(x)); if (lost.length) bad.push(`${k.replace('|', ': ')} loses ${lost.join(', ')} at ${hi}`); }
+    // (a chord and its own 7th are one row: Gm says Gm7)
+    const lost = [...v[lo]].filter(x => !v[hi].has(x) && !v[hi].has(x.replace(/(m)7$|maj7$/, '$1'))); if (lost.length) bad.push(`${k.replace('|', ': ')} loses ${lost.join(', ')} at ${hi}`); }
   return bad;
 }
 /** no section lists one chord twice under two spellings (A♭m and G♯m) */

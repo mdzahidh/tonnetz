@@ -29,7 +29,7 @@ describe('the knowledge base', () => {
     expect(new Set(texts).size).toBe(texts.length);
   });
   it('every ⓘ and linked term in the app has its article', () => {
-    const src = ['info', 'infoFacts', 'panel', 'notePanel', 'keyBasics', 'bluesPanel', 'chordShapes', 'neckDock', 'main', 'guide', 'tips'].map(f => readFileSync(`src/view/${f}.ts`, 'utf8')).join('\n');
+    const src = ['info', 'infoFacts', 'panel', 'notePanel', 'keyBasics', 'bluesPanel', 'neckDock', 'main', 'guide', 'tips'].map(f => readFileSync(`src/view/${f}.ts`, 'utf8')).join('\n');
     const keys = new Set([...src.matchAll(/(?:info|term)\('(\w+)'/g), ...src.matchAll(/sec\(\s*(?:'[^']*'|`[^`]*`)\s*,\s*'(\w+)'/g)].map(m => m[1]));
     const entries = [...readFileSync('src/view/infoFacts.ts', 'utf8').matchAll(/^ {2}(\w+): [{n]/gm)].map(m => m[1]);
     expect(entries.length).toBeGreaterThan(30);           // the facts are read (they moved out of info.ts once)
@@ -244,7 +244,7 @@ describe('summaries name their subject, and each ⓘ opens its own article', () 
   const SUBJECT: Record<string, RegExp> = {
     avoidNote: /avoid note/, bends: /bends/, blue3: /blue third/, bluesBasics: /blues basics/, bluesChords: /chords in the blues/,
     bluesGreats: /greats/, bluesLeads: /blues leads/, bluesMoves: /moves between the blues/, bluesScale: /blues scale/,
-    bluesSubs: /substitutes in the blues/, boxes: /five boxes/, cents: /cents/, chordScale: /chord's scale/, chordText: /writing a chord/,
+    bluesSubs: /substitutes in the blues/, boxes: /five boxes/, cents: /cents/, cadence: /cadence/, chordScale: /chord's scale/, progressions: /progression/, chordText: /writing a chord/,
     chromatic: /chromatic moves/, circle: /circle of fifths/, closeTriads: /triads on the neck/, color: /color code/, comma: /comma/,
     fit: /fits/, function: /function/, fundamentals: /three roots/, halfSteps: /half-step moves/, harmonic7: /7th harmonic/, fiveLimit: /5-limit lattice/, intervalInversion: /inversion of an interval/, measures: /the two rulers/,
     harmonics: /harmonics/, harmonicsChords: /harmonics and chords/, intervals: /degrees and intervals/, into: /lead into a chord/,
@@ -272,24 +272,23 @@ describe('summaries name their subject, and each ⓘ opens its own article', () 
     expect(ARTICLES.get('pentatonic')!.summary).toBe('The minor pentatonic is 1 ♭3 4 5 ♭7: five notes of the minor scale.');
   });
   it('each section’s ⓘ opens the article about that section', () => {
-    const src = ['chordPanel', 'panel', 'bluesPanel', 'keyBasics', 'chordShapes'].map(f => readFileSync(`src/view/${f}.ts`, 'utf8')).join('\n');
+    const src = ['chordPanel', 'panel', 'bluesPanel', 'keyBasics'].map(f => readFileSync(`src/view/${f}.ts`, 'utf8')).join('\n');
     const pairs = new Map([...src.matchAll(/(?:section|sec)\(\s*(['`])([^'`]*)\1\s*,\s*'(\w+)'|H\('h3', \{[^}]*\}, (['`])([^'`]*)\4, info\('(\w+)'\)/g)]
       .map(m => [m[2] ?? m[5], m[3] ?? m[6]]));
     const EXPECT: Record<string, string> = {
       'Where it goes': 'function', 'What leads here': 'into', 'Chromatic moves': 'chromatic', 'Stands in for': 'function',
-      'Color it': 'tensions', 'Keys with this chord': 'keys', 'Chord scale': 'chordScale', 'The 12-bar form': 'twelveBar',
+      'Color it': 'tensions', Cadences: 'cadence', Progressions: 'progressions', 'Keys with this chord': 'keys', 'The 12-bar form': 'twelveBar',
       'Out of ${c.name}': 'bluesMoves', 'Into ${c.name}': 'bluesMoves', 'Substitutes into ${c.name}': 'bluesSubs',
       'Three roots (I, IV, V)': 'fundamentals', 'Their 7th chords': 'harmonic7', 'The ${st.root} minor pentatonic': 'pentatonic',
       'The ${st.root} major pentatonic': 'majorPentatonic', 'The lead over ${c.name}': 'fit', 'Bends and slides, most played first': 'bends',
       '${N} over the three chords': 'fit', 'Its notes in the lead': 'pentatonic', '1 · Three roots (I, IV, V)': 'keyFundamentals',
       '2 · The scale': 'keyTriads', '3 · The seven notes': 'keyScale', '4 · The chords between': 'keyChords',
-      'Upper triads over ${pretty(c.root)}': 'upperTriads',
     };
     for (const [heading, id] of pairs) expect(id, heading).toBe(EXPECT[heading]);
     expect(pairs.size).toBeGreaterThanOrEqual(Object.keys(EXPECT).length);
-    // "Resolves to" (where a chord goes, read from its root) has no article: toAny is the other direction
-    expect(src).toMatch(/H\('h3', \{\}, 'Resolves to', info\(RESOLVES\)\)/);
-    expect(src).not.toMatch(/'Resolves to', info\('/);
+    // "Where it pulls" (where a chord goes, read from its root) has no article: toAny is the other direction
+    expect(src).toMatch(/'Where it can resolve', info\(RESOLVES\)\)/);
+    expect(src).not.toMatch(/'Where it pulls', info\('/);
   });
 });
 
@@ -302,7 +301,7 @@ describe('draft articles are hidden', () => {
     expect([...ARTICLES.values()].some(a => a.draft)).toBe(false);
   });
   it('no help card, tip, ⓘ, see-also or [[link]] names a draft', () => {
-    const src = ['guide', 'tips', 'info', 'infoFacts', 'panel', 'chordPanel', 'notePanel', 'keyBasics', 'bluesPanel', 'chordShapes', 'neckDock', 'main']
+    const src = ['guide', 'tips', 'info', 'infoFacts', 'panel', 'chordPanel', 'notePanel', 'keyBasics', 'bluesPanel', 'neckDock', 'main']
       .map(f => readFileSync(`src/view/${f}.ts`, 'utf8').replace(/\/\/.*$/gm, '')).join('\n');
     for (const d of DRAFTS) expect(src, d).not.toMatch(new RegExp(`'${d}'`));
     for (const a of ARTICLES.values()) for (const d of DRAFTS) {

@@ -7,10 +7,11 @@
 // (what the hand does cheaply). Each move is listed once, in the section of the question it answers.
 import { mod, type Row } from '../core/cd';
 import { readChord, type TypedChord } from './chordText';
+import { chordAt, links, modeOf, progressionsOf, titleOf, type Progression } from './progressions';
 import { halfSteps } from './halfSteps';
 import { asMotion, chromaticMoves, holdsInKey, resolutions } from './resolutions';
 import { functionOf, pcOf, plainName, pretty, spellUp, triadName, type Triad } from './theory';
-import { EVERYDAY, chordNotes, numeralFor, inKey, interpretation, readingHolds, movesIn, movesOut, numeralOf, outsideReadings, roleIn, voiceMoves,
+import { EVERYDAY, chordNotes, numeralFor, inKey, readingHolds, movesIn, movesOut, numeralOf, outsideReadings, roleIn, voiceMoves,
   applied, countMinor, shownNumeral, type Key, type Quality, type Reading, type VoiceMove } from './transitions';
 
 export type Level = 'beginner' | 'intermediate' | 'advanced';
@@ -84,6 +85,10 @@ export interface MoveData {
   held: string[]; moves: VoiceMove[]; home?: boolean;
   /** a move into the chord shown: it lands on home when that chord is the key's home */
   landsHome?: boolean;
+  /** there by use: the progressions of the library it is a link of */
+  used?: Progression[];
+  /** it is also one of the chord's own smoothest moves: that move's badge (ARCH D5, rule 3) */
+  also?: string;
   /** a dominant's tritone resolving here: the row's diagram */
   tritone?: Tritone;
   /** the two chords spell a note they share two ways (B's D♯, E♭'s E♭): the row names no note as kept (RR2C5) */
@@ -283,10 +288,117 @@ export function dim7Targets(c: TypedChord, key: Key): MoveData[] {
   });
 }
 
-/** everything the chord panel claims about chord c in the home key, at level lv */
+/** everything the chord panel claims about chord c in the home key, at level lv. "Where it goes" and "What leads here" are
+ *  one relation read from either end (ARCH D5, THEORY-11): what the chord's own reading finds, what the other chord's
+ *  reading finds of this one, and the links of the progressions in use, under one name */
 export function readIn(c: TypedChord, ctx: ChordCtx, lv: Level): ChordReading {
+  const own = readRaw(c, ctx, lv);
+  if (!own.job || c.foreignBass) return own.finish(own.goes, own.leads);
+  const me = pid(c), t = relation(ctx.key, lv), goes = [...own.goes], leads = [...own.leads];
+  const at = (l: Raw[], o: { name: string; root: string }) => l.find(m => pid(m.other) === pid(o));
+  // (a chord and its own 7th are one way to go: G stands for G7 beside it, unless a progression in use has just that chord)
+  const lib = libraryLinks(ctx.key, lv), fams = (l: Raw[]) => new Set(l.map(m => family(m.other, ctx.key))), gf = fams(goes), lf = fams(leads);
+  const news = (f: Set<string>, k: string, e: Link) => { const ok = !f.has(k) || (!isDim7(e.from) && !!e.used && (pid(e.from) === me || pid(e.to) === me)); f.add(k); return ok; };
+  // (a progression's change is the chord's whether the chart writes its 7th or not: Fm7 → B♭7 is Fm's too)
+  const mf = family(otherOf(c), ctx.key), mine = (x: TypedChord, f: string, e: Link) => pid(x) === me || (!!e.used && !isDim7(x) && f === mf && e.ff !== e.tf);
+  // (a change of exactly these chords names the row, before one of their 7ths)
+  const plain = c.notes.length === 3 && triadQ(c) !== null, exact = t.filter(e => pid(e.from) === me || pid(e.to) === me), kin = t.filter(e => e.used && e.ff !== e.tf && (e.ff === mf || e.tf === mf) && !exact.includes(e))
+    // (said by its use: the names of triads' moves are the triads' own; and a 7th from outside the key is its own chord, Gmaj7 in C)
+    .filter(e => (plain || ofKey(ctx.key, c.notes)) && [e.from, e.to].every(x => /^(m|°|7|maj7|m7|ø7|m7♭5)?$/.test(x.name.slice(x.root.length)))).map((e): Link => ({ ...e, say: byUse(lib.get(`${pid(e.from)}>${pid(e.to)}`)![0]), weak: true }));
+  for (const e of [...exact, ...kin]) {
+    if (mine(e.from, e.ff, e) && !at(goes, e.to) && news(gf, e.tf, e)) goes.push({ ...facts(c, e.to), dir: 'out', other: otherOf(e.to), ...e.say, nums: numsOf(ctx.key, c, e.to), home: isHomeChord(e.to, ctx.key), rank: 200 + e.at });
+    if (mine(e.to, e.tf, e)) {
+      const l = at(leads, e.from);
+      if (l) { if (e.say.term !== l.term && (!e.weak || /^on the way/.test(l.term))) Object.assign(l, { term: e.say.term, why: e.say.why, story: e.say.story }); }
+      else if (news(lf, e.ff, e)) leads.push({ ...facts(e.from, c), dir: 'in', other: otherOf(e.from), ...e.say, nums: numsOf(ctx.key, e.from, c), landsHome: own.job.isHome, rank: 200 + e.at });
+    }
+  }
+  // (each row knows the progressions it is a link of)
+  for (const m of goes) { const u = lib.get(`${me}>${pid(m.other)}`); if (u) m.used = u; }
+  for (const m of leads) { const u = lib.get(`${pid(m.other)}>${me}`); if (u) m.used = u; }
+  const smooth = own.finish([], []);
+  for (const m of [...goes, ...leads]) if (m.dir === 'out') { const s = [...smooth.smooth, ...smooth.steps].find(x => pid(x.other) === pid(m.other)); if (s?.badge) m.also = s.badge; }
+  const tier = (m: Raw, i: number) => ({ m, i, t: tierOf(m, c, ctx.key, own.job!.inside || own.job!.isHome) });
+  const order = (l: Raw[]) => l.map(tier).sort((a, b) => a.t - b.t || a.i - b.i).map(x => x.m);
+  return own.finish(own.job.inside || own.job.isHome ? order(goes) : goes, order(leads));
+}
+type Raw = MoveData & { rank?: number };
+const pid = (o: { name: string; root: string }) => `${pcOf(o.root)}|${o.name.slice(o.root.length).replace(/^m7♭5$/, 'ø7')}`;
+/** the notes are the key's own, by pitch, a minor key's raised 7th among them */
+const ofKey = (key: Key, notes: string[]) => { const own = (key.kind ? [0, 2, 3, 5, 7, 8, 10, 11] : [0, 2, 4, 5, 7, 9, 11]).map(s => mod(pcOf(key.tonic) + s, 12)); return notes.every(n => own.includes(pcOf(n))); };
+/** a chord and its own 7th, as one: the root and the triad; a dominant 7th from outside the key stands apart (C7 in C) */
+export const family = (o: Pick<Other, 'name' | 'root' | 'notes'>, key: Key) => { const x = chordOf(o.name), q = x ? coreQ(x) : '';
+  // (by pitch: B♭7 is D♯ minor's own V7, A♯7, under the name players write)
+  const alone = !x || triadQ(x) === null || isDim7(x) || (has(x, '3') && has(x, '♭7') && !ofKey(key, x.notes));
+  return `${pcOf(o.root)}|${alone ? o.name.slice(o.root.length) : q}`; };
+const facts = (a: TypedChord, b: TypedChord) => voiceMoves(a.notes, b.notes);
+const isHomeChord = (x: TypedChord, key: Key) => pcOf(x.root) === pcOf(key.tonic) && x.type?.sym === key.kind;
+const numsOf = (key: Key, a: TypedChord, b: TypedChord) => `${numeralFor(key, a)} → ${numeralFor(key, b)}`;
+/** the order of a list (ARCH D5, rule 7), in tiers: the key's own V7 into home, and a dominant 7th that is in the key; the
+ *  key's other chords; from outside it, the dominants of its chords and borrowed ones; a tritone substitute */
+function tierOf(m: Raw, c: TypedChord, key: Key, inside: boolean): number {
+  const from = m.dir === 'in' ? m.other : c, to = m.dir === 'in' ? c : m.other, o = m.other;
+  const own = ofKey(key, o.notes), dom = has7(from) && mod(pcOf(from.root) - pcOf(to.root), 12) === 7;
+  if (/^Tritone substitute/.test(m.term)) return 4;
+  if (dom && (inside ? own : true)) return 0;
+  // (among the key's own, a link of a progression in use first; the way that surprises after the one expected)
+  return own ? 1 + (m.used ? 0 : 0.5) + (/^Deceptive/.test(m.term) ? 0.2 : 0) : m.dir === 'out' && !inside ? 2 : 3;
+}
+const has7 = (o: { name: string; root: string }) => /^(7|9|13|7♭9)$/.test(o.name.slice(o.root.length));
+/** the links of the progressions in use in the key, at the level: "from>to" → the progressions */
+const LIB = new Map<string, Map<string, Progression[]>>();
+export function libraryLinks(key: Key, lv: Level): Map<string, Progression[]> {
+  const k = `${key.tonic}${key.kind}${key.mode ?? ''}${lv}`;
+  let m = LIB.get(k);
+  if (!m) { LIB.set(k, m = new Map());
+    for (const pr of progressionsOf(modeOf(key), lv)) for (const [a, b] of links(pr)) {
+      const id = `${pid(chordAt(key.tonic, a))}>${pid(chordAt(key.tonic, b))}`; m.set(id, [...(m.get(id) ?? []), pr]); } }
+  return m;
+}
+/** every move between the chords a key's lists draw on, each once: the readings of each chord's own "where it goes" and
+ *  "what leads here", and the library's links */
+interface Link { from: TypedChord; to: TypedChord; say: { term: string; why?: string; story?: string }; at: number;
+  /** said from the arriving chord's own reading, or by use: it renames nothing */
+  weak?: true;
+  /** a change of a progression in use; and the two chords' families */
+  used?: true; ff: string; tf: string }
+const byUse = (pr: Progression) => ({ term: `in ${titleOf(pr)}`, why: `${pr.name ? `${pr.name}. ` : ''}${pr.about}` });
+const REL = new Map<string, Link[]>();
+function relation(key: Key, lv: Level): Link[] {
+  const k = `${key.tonic}${key.kind}${key.mode ?? ''}${lv}`, had = REL.get(k);
+  if (had) return had;
+  const pool = new Map<string, TypedChord>(), add = (x: TypedChord | null) => { if (x && !pool.has(pid(x))) pool.set(pid(x), x); };
+  for (const y of keyChords(key)) { add(chordOf(y.root + y.q)); if (y.q !== '°') { add(chordOf(spellUp(y.root, 4, 7) + '7')); if (lv !== 'beginner') add(chordOf(spellUp(y.root, 6, 11) + '°7')); } }
+  if (lv !== 'beginner') add(chordAt(key.tonic, '♭II')); if (key.kind) add(chordAt(key.tonic, '♭III+'));
+  for (const x of SEVENTHS[key.kind]) add(degreeChord(key, x));
+  for (const e of EVERYDAY[key.kind]) for (const x of [e.from, e.to]) add(degreeChord(key, x));
+  const lib = progressionsOf(modeOf(key), lv);
+  for (const pr of lib) for (const [a, b] of links(pr)) { add(chordAt(key.tonic, a)); add(chordAt(key.tonic, b)); }
+  const ctx: ChordCtx = { key, keyName: '', homeName: '', triad: null, row: null }, out = new Map<string, Omit<Link, 'ff' | 'tf'>>();
+  const put = (from: TypedChord, to: TypedChord, say: Link['say'], weak?: true) => { const id = `${pid(from)}>${pid(to)}`; if (!out.has(id)) out.set(id, { from, to, say, at: out.size, ...(weak ? { weak } : {}) }); };
+  const said = (m: Raw) => ({ term: m.term, why: m.why, story: m.story });
+  const raw = [...pool.values()].map(x => ({ x, r: readRaw(x, ctx, lv) }));
+  const ch = (m: Raw) => pool.get(pid(m.other)) ?? chordOf(m.other.name);
+  for (const { x, r } of raw) for (const m of r.goes) { const y = ch(m); if (y) put(x, y, said(m)); }
+  for (const { x, r } of raw) for (const m of r.leads) { const y = ch(m); if (y) put(y, x, said(m), true); }
+  for (const pr of lib) for (const [a, b] of links(pr)) { const x = chordAt(key.tonic, a), y = chordAt(key.tonic, b);
+    put(x, y, byUse(pr), true); }
+  const lk = libraryLinks(key, lv), fam = new Map<string, string>(), fm = (x: TypedChord) => { let f = fam.get(x.name); if (f === undefined) fam.set(x.name, f = family(otherOf(x), key)); return f; };
+  const l = [...out.values()].map((e): Link => ({ ...e, ff: fm(e.from), tf: fm(e.to), ...(lk.has(`${pid(e.from)}>${pid(e.to)}`) ? { used: true as const } : {}) }));
+  REL.set(k, l);
+  return l;
+}
+/** a chord on a degree of the key; as players write it where the letter would take a double sharp or flat (D in D♭, not E𝄫) */
+const degreeChord = (key: Key, [d, f, q]: [number, number, string]) => { const r = spellUp(key.tonic, d, f); return chordOf((DOUBLE.test(r) ? plainName(r) : r) + q); };
+/** the 7th chords on a key's own degrees */
+const SEVENTHS: Record<'' | 'm', [number, number, string][]> = {
+  '': [[0, 0, 'maj7'], [1, 2, 'm7'], [2, 4, 'm7'], [3, 5, 'maj7'], [4, 7, '7'], [5, 9, 'm7'], [6, 11, 'ø7']],
+  m: [[0, 0, 'm7'], [1, 2, 'ø7'], [2, 3, 'maj7'], [3, 5, 'm7'], [4, 7, 'm7'], [4, 7, '7'], [5, 8, 'maj7'], [6, 10, '7'], [6, 11, '°7']],
+};
+interface RawReading { job: Job | null; goes: Raw[]; leads: Raw[]; finish: (goes: Raw[], leads: Raw[]) => ChordReading }
+function readRaw(c: TypedChord, ctx: ChordCtx, lv: Level): RawReading {
   const job = jobIn(c, ctx, lv);
-  if (!job) return NOTHING;
+  if (!job) return { job, goes: [], leads: [], finish: () => NOTHING };
   const { key } = ctx, foreign = !!c.foreignBass;
   const fq = familyQ(c), cq = coreQ(c), { numeral: num, core, isHome } = job, tonic = { root: key.tonic };
   const beginner = lv === 'beginner', adv = atLeast(lv, 'advanced'), mid = atLeast(lv, 'intermediate');
@@ -398,7 +510,7 @@ export function readIn(c: TypedChord, ctx: ChordCtx, lv: Level): ChordReading {
       why: `The i–IV vamp of Dorian rock and soul, run back home: ${key.tonic} is held, and the raised 6th, ${c.notes[1]}, falls back to 5.`,
       ...voiceMoves(c.notes, i.notes), home: true, rank: -1 });
   // the everyday moves out of just this chord that the tables do not hold (F7 → C in C, Dm7 → E7 in A minor: PRAC1)
-  const spelled = ([l, f, q]: [number, number, string]) => chordOf(spellUp(key.tonic, l, f) + q);
+  const spelled = (x: [number, number, string]) => degreeChord(key, x);
   // (a dominant 7th with tensions, or over one of its own notes, is that dominant 7th: F9, C13, C7/E)
   const isChord = (x: TypedChord | null) => !!x && !foreign && pcOf(x.root) === pcOf(c.root)
     && (x.type?.sym === '7' ? fq === '7' && x.notes.every(n => c.notes.some(y => pcOf(y) === pcOf(n))) : !c.bass && x.type?.sym === c.type?.sym && x.notes.length === c.notes.length);
@@ -436,8 +548,10 @@ export function readIn(c: TypedChord, ctx: ChordCtx, lv: Level): ChordReading {
   // Am → C7 is no "same seven notes"; what is true is where it leads: PRAC1, ARCH D5 rule 5)
   const onward = dom7 && !inside && !isHome ? keyChords(key).find(y => (y.q === '' || y.q === 'm') && pcOf(y.root) === mod(pcOf(c.root) + 5, 12)) : undefined;
   const fits = (i: ReturnType<typeof movesIn>[number]) => {
-    if (!dom7 || inside || i.quality === '7' || i.quality === '°') return i;
-    if (/^Pachelbel step/.test(i.term) || (onward && pcOf(i.root) === pcOf(onward.root))) return null;   // (F → C7 → F says nothing)
+    if (!dom7 || inside || i.quality === '7') return i;
+    // (nor a triad's step into the plain chord: Em → F, B° → C say nothing of F7 and C7)
+    if (i.quality === '°' || (i.quality === 'm' && !onward)) return null;
+    if ((onward && pcOf(i.root) === pcOf(onward.root)) || (/^Up a (5th|half step)$/.test(i.term) && i.quality === 'm')) return null;   // (F → C7 → F says nothing)
     return onward ? { ...i, term: `on the way to ${onward.root}${onward.q}`, why: `${c.name} is the dominant 7th of ${onward.root}${onward.q}.`, story: undefined } : i;
   };
   const leads: MoveData[] = !known || triadQ(c) === null || restingV || (isDim7(c) && !inKey(key, c.notes)) ? [] : movesIn(key, bareTriad(c.root, cq))
@@ -469,10 +583,9 @@ export function readIn(c: TypedChord, ctx: ChordCtx, lv: Level): ChordReading {
     const tg = o.move.target, oc = chordOf(triadName(tg));
     if (!oc) continue;
     shown.add(`${pcOf(oc.root)}|${oc.name.slice(oc.root.length)}`);
-    const ri = interpretation(o);
-    // (its line is written for the triad: said only of a plain triad, RA19)
-    smooth.push({ dir: 'out', other: otherOf(oc), badge: o.move.key, ...(mid ? { nums: `${o.from} → ${o.to}`, ...(c.notes.length === 3 ? { why: o.about } : {}) } : {}),
-      term: o.move.name, story: ri?.fwd, ...voiceMoves(c.notes, oc.notes) });
+    // (its line is written for the triad: said only of a plain triad, RA19; and the same in every key: PANEL-5)
+    smooth.push({ dir: 'out', other: otherOf(oc), badge: o.move.key, ...(mid && c.notes.length === 3 ? { why: o.plain } : {}),
+      term: o.move.name, ...voiceMoves(c.notes, oc.notes) });
   }
   const steps = halfSteps(c).filter(m => !shown.has(`${pcOf(m.chord.root)}|${m.chord.name.slice(m.chord.root.length)}`));   // by pitch: A♭m is G♯m
   // (a chord on the same root keeps this chord's spelling: D♭7 → D♭7sus4, not C♯7sus4: RSA19)
@@ -486,20 +599,15 @@ export function readIn(c: TypedChord, ctx: ChordCtx, lv: Level): ChordReading {
     why: m.use?.about, held: c.notes.filter(n => pcOf(n) !== pcOf(m.from)),
     moves: [{ from: mine(m.from), to: landed(m), frets: m.dir }] });
   // a triad's P and L are its half-step moves already: its other ones from Intermediate; any other chord's at every level
-  // (a chord already under "Where it goes" is not listed again here: Csus4 → C once, RSA19)
-  const inGoes = (m: (typeof steps)[number]) => goes.some(g => pcOf(g.other.root) === pcOf(m.chord.root) && g.other.name.slice(g.other.root.length) === m.chord.name.slice(m.chord.root.length));
-  const common = ctx.triad && beginner ? [] : steps.filter(m => m.use && !inGoes(m)).map(step);
+  const common = ctx.triad && beginner ? [] : steps.filter(m => m.use).map(step);
   const rare = adv ? steps.filter(m => !m.use).map(step) : [];
 
   // ---- chromatic moves: a triad's mediants (Intermediate), its slide and hexatonic pole (Advanced)
-  // (whether a move leaves the key or comes back into it is a matter of pitch: E♭ is I of E♭ however a move spells it.
-  // Said only where it changes: out of the key from inside it, back in from outside: RR2D2)
-  const pcsIn = (ns: string[]) => ns.every(n => keyPcs(key).includes(pcOf(n))), srcIn = pcsIn(c.notes);
   // (a chromatic move is spelled from this chord, by letter, where that is the key's own letter for the degree: C♭, a
   // major 3rd below E♭, is ♭VI of E♭, not B: RR2D8)
   const chroma: MoveData[] = (mid && !foreign ? chromaticMoves(c).filter(m => m.level === 'intermediate' || adv) : [])
     .map(m => m.spelled && degreeName(m.spelled, key) === m.spelled.root ? { ...m, chord: m.spelled } : m).map(m => ({ dir: 'out', other: otherOf(m.chord),
-    nums: numeralFor(key, m.chord), term: m.term, why: m.about + (srcIn && !pcsIn(m.chord.notes) ? ' It leaves the key behind.' : !srcIn && pcsIn(m.chord.notes) ? ' Here it lands back in the key.' : ''),
+    term: m.term, why: m.about,
     ...voiceMoves(c.notes, m.chord.notes) }));
 
   // ---- stands in for: the key's chords with the same job and two notes in common; a dominant's tritone sub
@@ -536,9 +644,9 @@ export function readIn(c: TypedChord, ctx: ChordCtx, lv: Level): ChordReading {
   const colors = fam.map(s => { const x = chordOf(c.root + s); return x && x.notes.some(n => DOUBLE.test(n)) ? chordOf(plainName(c.root) + s) ?? x : x; })
     .filter((x): x is TypedChord => !!x && x.name !== c.name);
 
-  const one = (l: MoveData[]) => byPitch(l.map(m => oneSpelling(asPlayed(m, key, beginner, c), c, key, beginner))).map(m => mid ? augSecond(m, key) : m)
+  const one = (l: MoveData[]) => byPitch(l.map(m => oneSpelling(asPlayed(m, key, beginner, c), c, key, beginner)), c).map(m => mid ? augSecond(m, key) : m)
     .map(m => motionClaims(m, c, key)).map(trueCounts).map(m => onLetters(m, c, key, adv)).map(wholePair).map(m => key.kind === 'm' ? minorShown(m) : m);
-  return { job, goes: one(goes), leads: one(leads), smooth: one(smooth), steps: one(common), rare: one(rare), chroma: one(chroma), subs: one(subs), colors };
+  return { job, goes, leads, finish: (goes, leads) => ({ job, goes: one(goes), leads: one(leads), smooth: one(smooth), steps: one(common), rare: one(rare), chroma: one(chroma), subs: one(subs), colors }) };
 }
 
 /** One spelling rule (SPELL-2). A root on a pitch of the key's scale takes the scale's letter (in D♭, the chord a
@@ -582,7 +690,7 @@ export function asPlayed(m: MoveData, key: ChordCtx['key'], beginner = false, c?
   // and at Beginner the one name the map draws (C♯7's E♯ is its 3rd, as players write it)
   const q = m.other.name.slice(r.length), up = c ? mod(pcOf(r) - pcOf(c.root), 12) : -1;
   const fine = (n: string | undefined): n is string => !!n && !/^(E♯|B♯|F♭|C♭)$/.test(n) && !!chordOf(n + q)?.notes.every(x => !/♯♯|♭♭|𝄪|𝄫/.test(x));
-  const pair = !c ? undefined : up === 0 ? c.root : q === '7' && up === 7 ? spellUp(c.root, 4, 7) : c.name.slice(c.root.length) === '7' && up === 5 ? spellUp(c.root, 3, 5) : undefined;
+  const pair = !c ? undefined : up === 0 ? c.root : (q === '7' || q === '+') && up === 7 ? spellUp(c.root, 4, 7) : c.name.slice(c.root.length) === '7' && up === 5 ? spellUp(c.root, 3, 5) : undefined;
   const odd = (n: string) => chordOf(n + q)!.notes.filter(x => c!.notes.some(y => pcOf(y) === pcOf(x) && y !== x)).length;
   const mapName = beginner ? chordOf(beginnerChordName(m.other.name, key))?.root : undefined;
   const shares = beginner && c && mapName ? [mapName, r, plainName(r)].filter(fine).sort((u, w) => odd(u) - odd(w))[0] : undefined;
@@ -665,8 +773,8 @@ function oneSpelling(m: MoveData, c: TypedChord, key: Key, beginner: boolean): M
   if (clash(other.notes) && !inKey(key, other.notes) && !anchored) {
     const sym = other.name.slice(other.root.length), symmetric = /^(°7|\+|dim7|aug)$/.test(sym);
     // (a °7 or + may be named from any of its notes, but a row whose name rests on its root, a leading-tone chord
-    // stepping up into its target, keeps that root)
-    const roots = symmetric && !/^Leading-tone/.test(m.term) ? [other.root, ...other.notes] : [other.root];
+    // stepping up into its target, a dominant's +, a progression's ♯iv°7 with its bass line, keeps that root)
+    const roots = symmetric && !/^(Leading-tone|Secondary dominant|Augmented dominant|Authentic|in )/.test(m.term) ? [other.root, ...other.notes] : [other.root];
     const keyNote = (r: string) => !beginner && [...(key.kind ? [0, 2, 3, 5, 7, 8, 10] : [0, 2, 4, 5, 7, 9, 11]).map((f, d) => spellUp(key.tonic, d, f)),
       ...(key.kind ? [spellUp(key.tonic, 6, 11)] : [])].map(pretty).includes(r);
     const names = roots.flatMap(r => [0, 1, 2, 3, 4, 5, 6].map(d => pretty(spellUp('CDEFGAB'[d], 0, mod(pcOf(r) - [0, 2, 4, 5, 7, 9, 11][d], 12)))))
@@ -747,7 +855,9 @@ function wholePair(m: MoveData): MoveData {
   const { nums: _drop, ...rest } = m; return rest;
 }
 /** a chord listed once in a section: rows matched by pitch (its root's and the rest of its symbol), the first kept */
-function byPitch(l: MoveData[]) {
-  const seen = new Set<string>();
-  return l.filter(m => { const k = `${pcOf(m.other.root)}|${m.other.name.slice(m.other.root.length)}`; return !seen.has(k) && !!seen.add(k); });
+function byPitch(l: MoveData[], c?: TypedChord) {
+  // (a °7 is one chord from any of its notes: the row that names it from its leading tone, F♯°7 into G, not D♯°7)
+  const seen = new Set<string>(), key = (m: MoveData) => { const q = m.other.name.slice(m.other.root.length); return q === '°7' ? `${pcOf(m.other.root) % 3}°7` : `${pcOf(m.other.root)}|${q}`; };
+  const rises = (m: MoveData) => m.dir === 'in' && !!c && (pcOf(m.other.root) + 1) % 12 === pcOf(c.root);
+  return l.filter(m => { const k = key(m), best = l.find(x => key(x) === k && rises(x)) ?? m; return (best === m || !rises(best)) && !seen.has(k) && !!seen.add(k); });
 }

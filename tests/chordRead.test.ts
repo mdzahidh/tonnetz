@@ -137,7 +137,9 @@ describe('K39: a diminished 7th is read by where its notes lead', () => {
   const MINOR = ['A', 'E', 'B', 'F♯', 'C♯', 'G♯', 'D♯', 'B♭', 'F', 'C', 'G', 'D'];
   const ALL = [...TONICS.map(t => ctx(t, '')), ...MINOR.map(t => ctx(t, 'm'))];
   const ROOTS = ['C', 'C♯', 'D', 'E♭', 'E', 'F', 'F♯', 'G', 'G♯', 'A', 'B♭', 'B'];
-  const targets = (name: string, k: ChordCtx) => readIn(read(name), k, 'advanced').goes.map(g => g.other.name);
+  // (its own reading; a progression in use can add a change of its own, F♯°7 → C in I7–IV7–♯iv°7–I, tested in progressions.test.ts)
+  const own = (name: string, k: ChordCtx, lv: 'intermediate' | 'advanced' = 'advanced') => readIn(read(name), k, lv).goes.filter(g => g.term === 'Leading-tone diminished 7th');
+  const targets = (name: string, k: ChordCtx) => own(name, k).map(g => g.other.name);
 
   it('the four names of one chord list the same targets, in every key', () => {
     const bad: string[] = [];
@@ -153,7 +155,7 @@ describe('K39: a diminished 7th is read by where its notes lead', () => {
     const bad: string[] = [];
     for (const k of ALL) for (const r of ROOTS) {
       const c = read(r + '°7');
-      for (const g of readIn(c, k, 'advanced').goes) {
+      for (const g of own(c.name, k)) {
         const lt = c.notes.find(n => (pcOf(n) + 1) % 12 === pcOf(g.other.root));
         const q = g.other.name.slice(g.other.root.length);
         if (!lt || !(q === '' || q === 'm')) bad.push(`${k.keyName}: ${c.name} → ${g.other.name}`);

@@ -141,7 +141,7 @@ these tables, so keep the format exactly.
 |---|---|---|
 | chord-panel | The panel for any chord: what it is, its job, where it goes, what leads here, smoothest moves, stands in for, color it, keys (`chordPanel.ts`) | PANEL-1, PANEL-2, PANEL-3 |
 | key-story-data | The moves' lines from the bundled key-story data (`transitions.ts`, `keyStory.ts`) | PANEL-4 |
-| chord-view | The chord's view in two halves: in the key, and on its own (not yet built) | PANEL-5 |
+| chord-view | The chord's view in two halves: in the key (next, before, stand-ins, cadences, progressions, keys), and on its own (`chordPanel.ts`) | PANEL-5 |
 | key-view | The key's view, when nothing is picked (not yet built) | PANEL-6 |
 
 ### NOTE — The note look-up
@@ -227,14 +227,14 @@ these tables, so keep the format exactly.
 | quick-start | The first view, drawn at once | PERF-1, PERF-6 |
 | instant-answers | Every action answered within a tenth of a second | PERF-2 |
 | quiet-idle | No work while the user is not acting | PERF-3 |
-| smooth-map | Smooth dragging and zooming | PERF-4 |
+| smooth-map | Smooth dragging and zooming, and a glide when the map is let go | PERF-4, MAP-28 |
 | steady-memory | No growth with use | PERF-5 |
 
 ### COMP — Progressions, keys and the row
 
 | Feature | What you can use | Requirements |
 |---|---|---|
-| progression-library | The progressions and cadences every view reads (not yet built) | COMP-1 |
-| play-progression | A click plays a progression, on the map and the neck too (not yet built) | COMP-2 |
+| progression-library | The progressions and cadences every view reads (`progressions.ts`) | COMP-1 |
+| play-progression | A click plays a progression, on the map and the neck too (`play.ts`, `progRow.ts`) | COMP-2 |
 | change-key | The way from one key to another and back (not yet built) | COMP-3 |
 | compose-row | What can come next in the row, stock progressions, another key (not yet built) | COMP-4 |

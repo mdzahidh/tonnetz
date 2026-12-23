@@ -37,6 +37,16 @@ export interface PanZoom {
   sliding(): boolean;
 }
 
+/** the glide of a map let go (F110): how far a speed of 1 px/ms carries, and how far of it after t ms: it slows evenly to rest */
+export const GLIDE = 260;
+export const glideAt = (t: number) => GLIDE * (1 - Math.exp(-t / GLIDE));
+/** the speed at release, in px/ms, from the drag's last moves [t, x, y]; null where the hand had stopped, or barely moved */
+export function glideFrom(trail: [number, number, number][], now: number): [number, number] | null {
+  const a = trail[0], b = trail[trail.length - 1], dt = b[0] - a[0];
+  if (now - b[0] > 60 || dt < 8) return null;
+  const v: [number, number] = [(b[1] - a[1]) / dt, (b[2] - a[2]) / dt], speed = Math.hypot(...v), k = Math.min(1, 4 / speed);
+  return speed < 0.15 ? null : [v[0] * k, v[1] * k];
+}
 /** a slide's length (F34, F39), from its distance as a share of the view's width: quick, longer for a longer way,
  *  0.45 … 0.8 s */
 export const slideMs = (d: number) => Math.round(Math.min(800, 450 + 350 * Math.max(0, d)));
@@ -66,6 +76,9 @@ export function panZoom(svg: SVGSVGElement, inset: () => { left: number; right?:
     for (const g of gs) if (g.parentNode) g.parentNode.insertBefore(g, g.nextSibling);
   };
   const set = () => { svg.setAttribute('viewBox', vb.join(' ')); scale(); };
+  // a pan keeps the zoom, so no line's width changes: the viewBox alone, once a frame however many events come (F110)
+  let panRaf = 0;
+  const pan = () => { panRaf ||= requestAnimationFrame(() => { panRaf = 0; svg.setAttribute('viewBox', vb.join(' ')); }); };
   // the view (w × h) that puts map point (ux, uy) at screen point (sx, sy), as the SVG's "meet" places it
   const viewFor = (w: number, h: number, ux: number, uy: number, sx: number, sy: number) => {
     const r = svg.getBoundingClientRect(), s = Math.max(w / r.width, h / r.height);
@@ -129,7 +142,7 @@ export function panZoom(svg: SVGSVGElement, inset: () => { left: number; right?:
     }
     stop();
     const s = toUser(0, 0)[2];
-    vb[0] += dx * s; vb[1] += dy * s; set();
+    vb[0] += dx * s; vb[1] += dy * s; pan();
   }, { passive: false });
 
   // a press on the map starts no text selection: `user-select: none` is not enough in Safari, which then selects the
@@ -138,9 +151,10 @@ export function panZoom(svg: SVGSVGElement, inset: () => { left: number; right?:
 
   const ptrs = new Map<number, [number, number]>();
   let moved = 0, pinch0 = 0;
+  const trail: [number, number, number][] = [];   // the drag's last 90 ms, for the glide on release
   svg.addEventListener('pointerdown', e => {
     stop();
-    ptrs.set(e.pointerId, [e.clientX, e.clientY]); moved = 0;
+    ptrs.set(e.pointerId, [e.clientX, e.clientY]); moved = 0; trail.length = 0;
     if (ptrs.size === 2) { const [a, b] = [...ptrs.values()]; pinch0 = Math.hypot(a[0] - b[0], a[1] - b[1]); }
   });
   svg.addEventListener('pointermove', e => {
@@ -157,7 +171,8 @@ export function panZoom(svg: SVGSVGElement, inset: () => { left: number; right?:
         if (!svg.hasPointerCapture(e.pointerId)) svg.setPointerCapture(e.pointerId);
         touched = true;
         const s = toUser(0, 0)[2];
-        vb[0] -= dx * s; vb[1] -= dy * s; set(); svg.classList.add('panning');
+        vb[0] -= dx * s; vb[1] -= dy * s; pan(); svg.classList.add('panning');
+        const now = performance.now(); trail.push([now, e.clientX, e.clientY]); while (now - trail[0][0] > 90) trail.shift();
       }
     } else if (ptrs.size === 2) {
       moved = 99; touched = true;
@@ -168,7 +183,21 @@ export function panZoom(svg: SVGSVGElement, inset: () => { left: number; right?:
   });
   function up(e: PointerEvent) { ptrs.delete(e.pointerId); if (ptrs.size < 2) pinch0 = 0; svg.classList.remove('panning'); }
   // (a release anywhere ends it: one off the map, or on a card over it, never reaches the map's own listener)
-  addEventListener('pointerup', up, true);
+  // the map let go while moving glides on and comes to rest, as a page does under a finger (F110); a press stops it
+  const release = (e: PointerEvent) => {
+    const one = ptrs.size === 1 && ptrs.has(e.pointerId) && moved > 6; up(e);
+    if (!one || trail.length < 2 || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const v = glideFrom(trail, performance.now()); trail.length = 0;
+    if (!v) return;
+    const from = [...vb], s = toUser(0, 0)[2], t0 = performance.now();
+    const step = (t: number) => {
+      const d = glideAt(Math.max(0, t - t0));
+      vb = [from[0] - v[0] * d * s, from[1] - v[1] * d * s, vb[2], vb[3]]; svg.setAttribute('viewBox', vb.join(' '));
+      raf = Math.hypot(...v) * (GLIDE - d) > 0.5 ? requestAnimationFrame(step) : 0;
+    };
+    stop(); raf = requestAnimationFrame(step);
+  };
+  addEventListener('pointerup', release, true);
   addEventListener('pointercancel', up, true);
   svg.addEventListener('click', e => { if (moved > 6) { e.stopPropagation(); e.preventDefault(); } }, true);
 

@@ -139,7 +139,7 @@ describe('RR6.18: the chord panel, second fresh read, all 24 keys at the three l
   });
 
   it('RR2C10: sus4 says where its 4th goes in either mode; a chord with no card of its own is not called "chord"', () => {
-    const box = document.createElement('aside'), ev = { preview() {}, close() {}, upper: { chord() {} } };
+    const box = document.createElement('aside'), ev = { preview() {}, close() {} };
     const sub = (s: string, k = KEYS[0]) => { const { c, ctx } = asPanel(k, read(s), 'beginner'); renderChordPanel(box, c, ctx, 'beginner', ev); return box.querySelector('.sub')?.textContent; };
     expect(sub('G7sus4')).toBe('dominant 7th sus4');
     expect(sub('AmMaj7')).toBe('minor-major 7th');
@@ -232,18 +232,18 @@ describe('RR6.18: the chord panel, second fresh read, all 24 keys at the three l
   });
 
   it('RR2D10: a minor-major 7th resolves nowhere of its own: no "ii–V", no "vi → ii"', () => {
-    const box = document.createElement('aside'), ev = { preview() {}, close() {}, upper: { chord() {} } };
+    const box = document.createElement('aside'), ev = { preview() {}, close() {} };
     for (const r of ROOTS) {
       renderChordPanel(box, read(r + 'mMaj7'), KEYS[0], 'advanced', ev);
-      expect(box.textContent, r).not.toMatch(/on its own, in any key/);
+      expect(box.textContent, r).not.toMatch(/Where it (pulls|can resolve)/);
     }
     expect(resolutions(read('Am7')).map(x => x.numerals)).toContain('ii → V7');
   });
-  it('RR2D11: a chord over a bass from outside it gets no "on its own" list', () => {
-    const box = document.createElement('aside'), ev = { preview() {}, close() {}, upper: { chord() {} } };
+  it('RR2D11: a chord over a bass from outside it gets no list of where it pulls', () => {
+    const box = document.createElement('aside'), ev = { preview() {}, close() {} };
     for (const s of ['G/C', 'G7/C#', 'Am/C#']) {
       renderChordPanel(box, read(s), KEYS[0], 'advanced', ev);
-      expect(box.textContent, s).not.toMatch(/on its own, in any key/);
+      expect(box.textContent, s).not.toMatch(/Where it (pulls|can resolve)/);
     }
     // (F/G, C/D and B♭/C are read as the sus chord on the bass, which is no foreign bass: the sus chord's own list,
     // decision 32)
@@ -279,7 +279,7 @@ describe('RR6.18: the chord panel, second fresh read, all 24 keys at the three l
 });
 
 describe('decision 32 (RR2D11): F/G and Dm7/G in C read as V9sus4, the sus dominant', () => {
-  const ev = { preview() {}, close() {}, upper: { chord() {} } };
+  const ev = { preview() {}, close() {} };
   const panel = (s: string, k: (typeof KEYS)[number], lv: 'beginner' | 'intermediate' | 'advanced') => {
     const box = document.createElement('aside'); renderChordPanel(box, read(s), k, lv, ev); return box.textContent!.replace(/\s+/g, ' ');
   };

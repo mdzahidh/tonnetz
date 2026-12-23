@@ -158,10 +158,10 @@ A chord's own dominant is the strongest way into it, but not the only one. What 
 
 Home is reached by cadences: V7 to I, and IV to I ([[ch11]]). Any other chord is reached by the key's usual flow, from home to IV or ii, on to V and back, and by its own dominant 7th. So G is approached one way in G major, where it is home, another in C major, where it is V, and another in A minor, where it is ♭VII.
 
-In the app, a chord's panel lists what leads there: its own dominant 7th first, then the chords of the key that usually come before it, in the app's own order. At Advanced it adds the tritone substitute.
+In the app, a chord's panel lists what leads there: the chords of the key first, its dominant 7th at the top where the key holds it, then the chords from outside the key, led by the chord's own dominant 7th. At Advanced it adds the tritone substitute.
 
 ::show map key=C chord=Dm
-  > Opens the map in the key of C with D minor picked. Click A7, first in the list, and see C♯ drawn outside the key.
+  > Opens the map in the key of C with D minor picked. Under "What leads here", open the whole list and click A7, D minor's own dominant 7th. See C♯ drawn outside the key.
 
 ## What this changes
 

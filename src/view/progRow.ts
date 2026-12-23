@@ -1,0 +1,55 @@
+// A progression or a cadence as the panels show it: its name or numerals, its styles, its chords in the key, and a play
+// button (COMP-2). The chord at hand is marked; while it plays, the chord sounding is lit here and drawn on the map and
+// the neck. One look wherever it stands: the chord's view, the key's view, the row.
+import { beginnerChordName, type Level } from './chordRead';
+import type { TypedChord } from './chordText';
+import { playChords, stopPlaying } from './play';
+import { chordsOf, numerals, titleOf, type Style } from './progressions';
+import { H, S } from './svg';
+import { pcOf } from './theory';
+import type { Key } from './transitions';
+
+export interface PlayEvents {
+  /** the chord sounding, for the map and the neck; null when it stops */
+  sound?(c: TypedChord | null): void;
+  /** a chord of the progression picked */
+  pick?(c: TypedChord): void;
+  /** into the row (C5) */
+  take?(cs: TypedChord[]): void;
+}
+export const playIcon = (on: boolean) => { const g = S('svg', { viewBox: '0 0 16 16', width: 14, height: 14, 'aria-hidden': 'true' });
+  g.append(on ? S('rect', { x: 3.5, y: 3.5, width: 9, height: 9, rx: 1.5, fill: 'currentColor' }) : S('path', { d: 'M4.5 2.8v10.4L13 8z', fill: 'currentColor' })); return g; };
+/** a play button for chords, and the lit chip of each as it sounds */
+export function playButton(label: string, chords: () => TypedChord[], chips: () => HTMLElement[], ev: PlayEvents, sec?: number, again?: () => boolean) {
+  const b = H('button', { type: 'button', class: 'playb' }, playIcon(false));
+  const sync = (on: boolean) => { b.replaceChildren(playIcon(on)); b.setAttribute('aria-pressed', String(on)); b.title = on ? 'Stop' : `Play ${label}`; b.setAttribute('aria-label', b.title); };
+  sync(false);
+  b.addEventListener('click', e => {
+    e.stopPropagation();
+    if (b.getAttribute('aria-pressed') === 'true') { stopPlaying(); return; }
+    const cs = chords();
+    if (!cs.length) return;
+    const ok = playChords(cs, i => { chips().forEach((x, k) => x.classList.toggle('sounding', k === i)); if (i === null) sync(false); ev.sound?.(i === null ? null : cs[i]); }, sec, again);
+    sync(ok);
+  });
+  return b;
+}
+export interface Shown { nums: string; name?: string; plain?: string; styles?: Style[]; about: string }
+/** the chord at hand among a progression's, itself or its own 7th or triad */
+export const holds = (x: { nums: string }, key: Key, c: { root: string; notes: string[] }) => chordsOf(x, key.tonic).some(k => sameChord(k, c));
+export const sameChord = (k: { root: string; notes: string[] }, c: { root: string; notes: string[] }) => pcOf(k.root) === pcOf(c.root)
+  && (k.notes.every(n => c.notes.some(m => pcOf(m) === pcOf(n))) || c.notes.every(n => k.notes.some(m => pcOf(m) === pcOf(n))));
+export function progRow(x: Shown, key: Key, lv: Level, ev: PlayEvents, here?: { root: string; notes: string[] }) {
+  const beginner = lv === 'beginner', cs = chordsOf(x, key.tonic), ns = numerals(x);
+  const names = cs.map(c => beginner ? beginnerChordName(c.name, key) : c.name);
+  const chips = cs.map((c, i) => {
+    const b = H('button', { type: 'button', class: 'pchip' + (here && sameChord(c, here) ? ' here' : ''), title: `Go to ${names[i]}` }, H('b', {}, names[i]), ...(beginner ? [] : [H('small', {}, ns[i])]));
+    b.addEventListener('click', () => ev.pick?.(c));
+    return b;
+  });
+  const title = (beginner && x.plain) || (x.name ?? (beginner ? names.join(' – ') : titleOf(x)));
+  return H('div', { class: 'prow', 'data-prog': titleOf(x) },
+    playButton(title, () => cs, () => chips, ev),
+    H('div', { class: 'ptxt' }, H('p', { class: 'phd' }, H('b', {}, title), ...(x.styles?.length ? [H('span', { class: 'styles' }, x.styles.join(', '))] : [])),
+      H('div', { class: 'pchips' }, ...chips), ...(beginner ? [] : [H('p', { class: 'about' }, x.about)])));
+}

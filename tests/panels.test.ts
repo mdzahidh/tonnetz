@@ -12,7 +12,7 @@ import { homeMap, tonicName } from '../src/view/homeMap';
 import { pcOf, pretty, triadAt, triadName } from '../src/view/theory';
 import { LEVELS, duplicates, jargonIn, lostAtHigher, notHome, oddSpellings, sweptChords, type SweptPanel } from '../tools/process/sweepList.mjs';
 
-const ev = { preview() {}, close() {}, upper: { chord() {} } };
+const ev = { preview() {}, close() {} };
 /** every panel of the sweep: the real panel's text (one text node a line) and its rows, by section */
 async function sweep(): Promise<SweptPanel[]> {
   const out: SweptPanel[] = [], page = globalThis.document;
@@ -44,7 +44,16 @@ async function sweep(): Promise<SweptPanel[]> {
         const rows = [...box.querySelectorAll('section')].flatMap(s => {
           const sec = s.querySelector('h3')?.textContent!.trim() ?? '';
           return [...s.querySelectorAll('.mrow, .mchip')].map(x => ({ sec, name: (x.querySelector('.mhead b') ?? x).textContent!.trim() })); });
-        out.push({ key: label, lv, chord, tonic: isTonic, text: lines.join('\n'), rows });
+        // (the snapshot: a row a line; one behind "N more" by its chord and its name alone; the library's own text once, in its test)
+        const say = (n: Element) => { const ls: string[] = [], w = (x: Node) => { if (x.nodeType === 3) { const s = x.textContent!.trim(); if (s) ls.push(s); } else x.childNodes.forEach(w); }; w(n); return ls; };
+        const snap: string[] = [], down = (n: Element) => {
+          if (n.matches('.mrow')) snap.push((n as HTMLElement).hidden ? `  + ${say(n.querySelector('.mhead')!).join(' | ')}` : `  ${say(n).join(' | ')}`);
+          else if (n.matches('.prow')) snap.push(`  ${(n as HTMLElement).hidden ? '+ ' : ''}${say(n.querySelector('.phd b')!).join('')}: ${[...n.querySelectorAll('.pchip b')].map(x => x.textContent).join(' ')}`);
+          else if (n.children.length && ![...n.childNodes].some(x => x.nodeType === 3 && x.textContent!.trim())) [...n.children].forEach(down);
+          else { const t = say(n).join(' '); if (t) snap.push(t); }
+        };
+        [...box.children].forEach(down);
+        out.push({ key: label, lv, chord, tonic: isTonic, text: lines.join('\n'), snap: snap.join('\n'), rows });
       }
       await win.happyDOM.close();
     }
@@ -82,16 +91,16 @@ describe('the panel sweep, all 24 keys at the three levels (in-process)', () => 
     expect(out.length).toBeGreaterThan(0);
     expect(some(out.filter(p => !/Where it can go next/.test(p.text) || /What the ear expects/.test(p.text)).map(p => `${p.key} ${p.lv} ${p.chord}`))).toBe('');
   });
-  it('RSA16: a tritone substitute leads into a chord only at Advanced (a chord that is one still says where it goes)', () => {
-    const leads = (p: SweptPanel) => p.text.split('\nWhat leads here\n')[1]?.split('\nSmoothest moves\n')[0] ?? '';
-    expect(some(panels.filter(p => p.lv !== 'advanced' && /Tritone substitute|A jazz pull from a half step above/.test(leads(p))).map(p => `${p.key} ${p.lv} ${p.chord}`))).toBe('');
+  it('RSA16: a tritone substitute leads into a chord only at Advanced, but for the minor blues’ ♭VI7 → V from Intermediate (a chord that is one still says where it goes)', () => {
+    const leads = (p: SweptPanel) => p.text.split('\nWhat leads here\n')[1]?.split(/\n(?:Stands in for|Cadences|Progressions|Keys with this chord|.* on its own, in any key)\n/)[0] ?? '';
+    expect(some(panels.filter(p => (p.lv === 'beginner' || (p.lv === 'intermediate' && !p.key.endsWith('m'))) && /Tritone substitute|A jazz pull from a half step above/.test(leads(p))).map(p => `${p.key} ${p.lv} ${p.chord}`))).toBe('');
     expect(panels.some(p => p.lv === 'advanced' && /\nTritone substitute\n/.test(leads(p)))).toBe(true);
   });
-  it('decision 30 (RR2D19): the app’s own move labels in lower case, the textbook cadences and the modal names keep theirs', () => {
-    expect(some(panels.filter(p => /^(Rock cadence|Relative step|Step up|Aeolian rise)/m.test(p.text)).map(p => `${p.key} ${p.lv} ${p.chord}`))).toBe('');
+  it('decision 30 (RR2D19): no coined name: a move is called by what it does; the textbook cadences and the modal names keep theirs', () => {
+    expect(some(panels.filter(p => /^(rock cadence|relative step|step up|Pachelbel step|Aeolian rise|home turns|blues retro)/im.test(p.text)).map(p => `${p.key} ${p.lv} ${p.chord}`))).toBe('');
     // (D19's slips: vi holds I's root and 3rd, it swaps no root; a tritone substitute's bass is a half step above the target's root)
     expect(some(panels.filter(p => /swaps the root|bass a half step above the root/.test(p.text)).map(p => `${p.key} ${p.lv} ${p.chord}`))).toBe('');
-    for (const t of ['rock cadence (V–IV–I)', 'relative step', 'step up from home', 'Pachelbel step', 'Authentic cadence', 'Mixolydian cadence'])
+    for (const t of ['V back to IV', 'Down a 3rd', 'Up a whole step', 'Authentic cadence', 'Mixolydian cadence'])
       expect(panels.some(p => p.lv !== 'beginner' && p.text.split('\n').includes(t)), t).toBe(true);
     const fn = readFileSync('src/kb/function.md', 'utf8');
     expect(fn).toMatch(/"Mixolydian cadence" \(♭VII → I\), "subtonic cadence" \(♭VII → i\) and "Aeolian cadence" \(♭VI → ♭VII → I\) come from rock and pop analysis, not from the common-practice textbooks/);
@@ -148,7 +157,7 @@ describe('SAY-6: no claim about what is heard or how often a chord is used', () 
 
 describe('the text snapshot: what the panels say', () => {
   for (const lv of LEVELS) it(`${lv}: unchanged, or changed on purpose`, async () => {
-    const txt = panels.filter(p => p.lv === lv && SNAP.has(p.key)).map(p => `### ${p.chord} in ${p.key}\n${p.text}\n`).join('\n');
+    const txt = panels.filter(p => p.lv === lv && SNAP.has(p.key)).map(p => `### ${p.chord} in ${p.key}\n${p.snap}\n`).join('\n');
     await expect(txt).toMatchFileSnapshot(`../snapshots/panels-${lv}.txt`);
   });
 });

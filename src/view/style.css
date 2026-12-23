@@ -567,6 +567,8 @@ button.alt[aria-pressed="true"] { border-color: var(--accent); color: var(--acce
 .mode-chip[aria-pressed="true"] { background: var(--selected); border-color: var(--selected); color: var(--on-ink); }
 .mode-chip.key { border-color: var(--home); box-shadow: inset 0 0 0 1px var(--home); }
 .mode-chip.key b { color: var(--home); }
+/* the picked chord's own scale, outlined: nothing moves by itself (F98) */
+.mode-chip.chord { outline: 2px solid var(--mv-from); outline-offset: 1px; }
 .mode-chip.key[aria-pressed="true"] { background: var(--selected); border-color: var(--home); }
 .mode-chip.key[aria-pressed="true"] b { color: #fca5a5; }
 .mode-chip.inline { font-size: var(--fs-small); padding: 0 7px; line-height: 1.5; vertical-align: baseline; }
@@ -1016,18 +1018,37 @@ table.harm.over .rub { color: #c2410c; }
 .mrow .more small.vl { display: block; margin-top: 4px; color: var(--mute); font-variant-numeric: tabular-nums; }
 .mrow .more .ttd { display: block; margin-top: 6px; }
 .mrows.rare .mrow { background: var(--soft); border-style: dashed; }
-.mmore { margin: 4px 0 0; font-size: var(--fs-small); color: var(--mute); }
+.mrows [hidden], .prows [hidden] { display: none !important; }
+.mmore { justify-self: start; align-self: flex-start; font: inherit; font-size: var(--fs-small); font-weight: 600; color: var(--ink); background: none; border: 1px solid var(--line-strong); border-radius: 999px; padding: 3px 12px; margin: 4px 0 0; cursor: pointer; }
+.mmore:hover { background: var(--soft); }
+.mbadge.also { width: auto; min-width: 18px; height: 18px; padding: 0 5px; margin: 0; border-radius: 9px; background: none; border: 1.5px solid var(--ink-2); color: var(--ink); align-self: center; }
+.styles { font-size: var(--fs-small); color: var(--mute); }
+/* the chord's two halves: in the key, and on its own (F98) */
+.panel .phalf { margin: 20px 0 8px; padding: 6px 10px; border-radius: 6px; background: var(--soft); font-size: var(--fs-ui); font-weight: 700; }
+.phalf + .psec { border-top: 0; margin-top: 0; padding-top: 4px; }
+.nearkey { color: var(--ink); }
+/* a progression: play, its name, its chords */
+.prows { display: grid; gap: 12px; }
+.csec .prow, .ksec .prow { display: flex; align-items: flex-start; gap: 10px; }
+.prow .ptxt { min-width: 0; flex: 1; }
+.prow .ptxt p { margin: 0; }
+.prow .phd { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; font-size: var(--fs-ui); }
+.prow .about { margin-top: 3px !important; font-size: var(--fs-small); line-height: 1.4; color: var(--ink-2); }
+.pchips { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; }
+.pchip { font: inherit; font-size: var(--fs-small); color: var(--ink); background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 2px 7px; cursor: pointer; display: inline-flex; flex-direction: column; align-items: center; line-height: 1.25; }
+.pchip small { font-size: var(--fs-small); color: var(--mute); }
+.pchip:hover { background: var(--soft); border-color: var(--line-strong); }
+.pchip.here { border-color: var(--mv-from); box-shadow: 0 0 0 1px var(--mv-from) inset; }
+.pchip.sounding { background: var(--selected); border-color: var(--selected); color: var(--on-ink); }
+.pchip.sounding small { color: inherit; }
+.playb { flex: none; width: 30px; height: 30px; border-radius: 50%; border: 1px solid var(--line-strong); background: var(--card); color: var(--ink); display: grid; place-items: center; padding: 0; cursor: pointer; }
+.playb:hover { background: var(--soft); }
+.playb[aria-pressed="true"] { background: var(--selected); border-color: var(--selected); color: var(--on-ink); }
 .mchips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
 .mchip { font: inherit; font-size: var(--fs-ui); font-weight: 600; color: var(--ink); background: var(--card); border: 1px solid var(--line); border-radius: 999px; padding: 4px 11px; cursor: pointer; }
 .mchip:hover { background: var(--soft); border-color: var(--line-strong); }
 .mchip[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); box-shadow: 0 0 0 1px var(--accent) inset; }
 .csec .shead { margin: 10px 0 0; font-size: var(--fs-small); font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: var(--mute); }
-/* Advanced: the chord read as its own home, folded */
-details.own { border-top: 1px solid var(--line); margin-top: 12px; padding-top: 10px; }
-details.own > summary { cursor: pointer; list-style: none; display: flex; align-items: center; gap: 10px; font-weight: 600; }
-details.own > summary::-webkit-details-marker { display: none; }
-details.own > summary::before { content: ''; width: 8px; height: 8px; border: solid var(--ink); border-width: 0 2px 2px 0; transform: rotate(-45deg); transition: transform .15s; }
-details.own[open] > summary::before { transform: rotate(45deg); }
 /* the level switch in the top bar */
 .seg.level button { min-width: 0; padding: 6px 11px; font: inherit; font-size: var(--fs-ui); }
 

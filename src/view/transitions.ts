@@ -18,7 +18,9 @@ import { moves, pcOf, plainName, spellUp, tritoneLine, type Move, type MoveKey, 
 
 const MAJOR = majorJson as unknown as MajorData, MINOR = minorJson as unknown as MinorData;
 
-export interface Key { tonic: string; kind: '' | 'm' }
+export interface Key { tonic: string; kind: '' | 'm';
+  /** a mode as home (D6); none: the key's own major or minor */
+  mode?: 'dorian' | 'phrygian' | 'lydian' | 'mixolydian' | 'locrian' }
 export type Quality = '' | 'm' | '7' | 'm7' | '°' | '°7';
 
 // ---------------------------------------------------------------- chords and numerals
@@ -117,6 +119,8 @@ const OUT: Record<MoveKey, [string, string]> = {   // [from a major chord, from 
     'Two notes shared: the 5th rises a half step to become the root of a major chord a major 3rd down.'],
 };
 export interface Out { move: Move; from: string; to: string; about: string; story?: string;
+  /** the line that holds in any key */
+  plain: string;
   /** the move back (P, R and L are each their own reverse): its name and the notes' line for it */
   backName: string; backStory?: string;
   /** whether each line is the notes' own (else the app wrote it from the voice move) */
@@ -136,7 +140,7 @@ export function movesOut(key: Key, t: Triad): Out[] {
         : key.kind && !m.target.kind && pcOf(m.target.names[0]) === pcOf(key.tonic) ? ' Ending a minor piece on the major chord is a Picardy third.'
         : inKey(par, m.target.names) ? ' Taking a chord from the parallel key like this is modal mixture.' : '';
     }
-    return { move: m, from, to, about,
+    return { move: m, from, to, about, plain: OUT[m.key][t.kind ? 1 : 0],
       story: f ?? lineFor(key, m, t, from, to), backName: back.name, backStory: b ?? lineFor(key, back, m.target, to, from),
       storyNoted: !!f, backNoted: !!b };
   });
@@ -257,21 +261,21 @@ const IN: Record<string, Rule[]> = {
   ],
   ':ii': [
     r(5, 9, 'm', 'Descending fifth', 'The circle-of-fifths motion that drives vi–ii–V–I.'),
-    r(0, 0, '', 'step up from home', 'Opens I–ii–V–I, the ii–V–I with home in front.'),
+    r(0, 0, '', 'Up a whole step', 'Opens I–ii–V–I, the ii–V–I with home in front.'),
     r(3, 5, '', 'Within the predominant', 'IV and ii share two notes and the same function: IV–ii adds motion before V.'),
     DOM, SUB,
   ],
   ':iii': [
     r(0, 0, '', 'Tonic substitute', 'iii shares two notes with I and can stand in for it, a shade darker.'),
-    r(5, 9, 'm', 'Pachelbel step', 'The root rises a fifth, as in I–V–vi–iii.'),
+    r(5, 9, 'm', 'Up a 5th', 'vi–iii: the root rises a 5th, as in Pachelbel’s I–V–vi–iii–IV.'),
     DOM, SUB,
   ],
   ':IV': [
     r(0, 0, '', 'Tonic to subdominant', 'Home to the subdominant: the first move of I–IV–V–I.'),
     DOM,
-    r(5, 9, 'm', 'relative step', 'vi and IV share two notes: the turn in I–V–vi–IV.'),
-    r(4, 7, '', 'rock cadence (V–IV–I)', 'V–IV runs against the classical flow, on the way home in V–IV–I: the standard move in rock; in a 12-bar blues it is bars 9–10.'),
-    r(2, 4, 'm', 'Pachelbel step', 'iii–IV: the bass rises a half step, as in …vi–iii–IV–I.'),
+    r(5, 9, 'm', 'Down a 3rd', 'vi and IV share two notes: the turn in I–V–vi–IV.'),
+    r(4, 7, '', 'V back to IV', 'V–IV runs against the classical flow, on the way home in V–IV–I: the standard move in rock; in a 12-bar blues it is bars 9–10.'),
+    r(2, 4, 'm', 'Up a half step', 'iii–IV: the bass rises a half step, as in Pachelbel’s vi–iii–IV–I.'),
     SUB,
   ],
   ':V': [
@@ -301,7 +305,7 @@ const IN: Record<string, Rule[]> = {
   ':♭VI': [
     r(0, 0, '', 'Borrowed ♭VI', 'Home to the parallel minor’s ♭VI: the bass falls a major 3rd, one note stays (the tonic).'),
     r(4, 7, '7', 'Deceptive cadence to ♭VI', 'The leading tone rises as in V7 → I, but the bass steps up a half step to ♭VI.'),
-    r(3, 5, 'm', 'relative step', 'iv and ♭VI share two notes, both from the parallel minor.'),
+    r(3, 5, 'm', 'Down a 3rd', 'iv and ♭VI share two notes, both from the parallel minor.'),
     DOM, SUB,
   ],
   ':♭VII': [
@@ -338,11 +342,11 @@ const IN: Record<string, Rule[]> = {
   'm:iv': [
     r(0, 0, 'm', 'Tonic to subdominant', 'Home to the subdominant.'),
     DOM,
-    r(5, 8, '', 'relative step', 'VI and iv share two notes: both lean away from home.'),
+    r(5, 8, '', 'Down a 3rd', 'VI and iv share two notes: both lean away from home.'),
     SUB,
   ],
   'm:v': [
-    r(3, 5, 'm', 'step up', 'iv–v: predominant to the natural-minor dominant.'),
+    r(3, 5, 'm', 'Up a whole step', 'iv–v: predominant to the natural-minor dominant.'),
     r(0, 0, 'm', 'Tonic to minor dominant', 'Home to v; without a leading tone v will not pull back strongly.'),
     DOM, SUB,
   ],
@@ -406,18 +410,24 @@ export const EVERYDAY: Record<'' | 'm', Everyday[]> = {
   '': [
     { from: [3, 5, '7'], to: [0, 0, ''], term: 'plagal return (blues)', why: 'IV7–I: home again from the blues’ IV7, whose ♭7 is the key’s ♭3.', rank: -3 },
     { from: [3, 5, '7'], to: [0, 0, '7'], term: 'plagal return (blues)', why: 'IV7–I7: in a 12-bar blues, bars 6–7.', rank: -2.5 },
-    { from: [4, 7, '7'], to: [3, 5, '7'], term: 'blues retrogression', why: 'V7–IV7: bars 9–10 of a 12-bar blues, stepping back to IV7 on the way home.', rank: 2.5 },
+    { from: [4, 7, '7'], to: [3, 5, '7'], term: 'V7 back to IV7 (blues)', why: 'V7–IV7: bars 9–10 of a 12-bar blues, stepping back to IV7 on the way home.', rank: 2.5 },
     { from: [4, 7, '7'], to: [0, 0, '7'], term: 'dominant resolution (blues)', why: 'V7–I7: home in a blues, where the I is a dominant 7th itself.', rank: 0.5 },
     { from: [0, 0, '7'], to: [3, 5, '7'], term: 'to the IV7 (blues)', why: 'I7–IV7: the first change of a 12-bar blues.', rank: 0.5 },
     { from: [0, 0, '7'], to: [4, 7, '7'], term: 'to the V7 (blues)', why: 'I7–V7: into the last line of a 12-bar blues, and its turnaround.', rank: 0.6 },
-    { from: [0, 0, ''], to: [0, 0, '7'], term: 'home turns dominant', why: 'I–I7: the added ♭7 makes home the dominant 7th of IV, and leads on to it.', rank: 5.5 },
+    { from: [0, 0, ''], to: [0, 0, '7'], term: 'I becomes V7 of IV', why: 'I–I7: the added ♭7 makes home the dominant 7th of IV, and leads on to it.', rank: 5.5 },
     { from: [4, 7, 'm7'], to: [0, 0, '7'], term: 'a ii–V into IV', why: 'I7 gets its own ii: with IV after it, the ii–V–I of IV.', mid: true, rank: 0 },
+    { from: [6, 11, 'm7♭5'], to: [2, 4, '7'], term: 'Minor ii–V, applied', why: 'III7 gets its own iiø7: with vi after it, the ii–V–i of the relative minor.', mid: true, rank: 1 },
+    { from: [6, 10, ''], to: [4, 7, ''], term: 'Down a 3rd', why: 'From ♭VII to V: the leading tone comes back where ♭VII had the ♭7.', mid: true, rank: 8 },
+    { from: [1, 1, ''], to: [4, 7, '7'], term: 'Neapolitan to dominant', why: 'A predominant a half step above home, on its way to V7. Mostly in minor keys.', mid: true, rank: 0 },
   ],
   m: [
     { from: [3, 5, 'm7'], to: [4, 7, '7'], term: 'Predominant to dominant', why: 'iv7–V7: iv to the dominant, with 7ths.', rank: -1 },
-    { from: [0, 0, 'm'], to: [0, 0, '7'], term: 'home turns dominant', why: 'i–I7: with its 3rd raised and a ♭7 added, the home chord is the dominant 7th of iv, and leads on to it.', rank: 7.5 },
+    { from: [0, 0, 'm'], to: [0, 0, '7'], term: 'i becomes V7 of iv', why: 'i–I7: with its 3rd raised and a ♭7 added, the home chord is the dominant 7th of iv, and leads on to it.', rank: 7.5 },
     { from: [4, 7, '7'], to: [0, 0, '7'], term: 'Down a 5th', why: 'V7–I7, one dominant 7th to the next: I7 leads on to iv.', rank: 1.5 },
     { from: [4, 7, 'm7♭5'], to: [0, 0, '7'], term: 'Minor ii–V, applied', why: 'I7 gets its own iiø7: with iv after it, the ii–V–i of iv.', mid: true, rank: 0 },
+    { from: [2, 3, ''], to: [4, 7, '7'], term: 'Up a 3rd', why: 'Back from the relative major: V7’s raised 7th turns the music to its minor home again.', mid: true, rank: 8 },
+    { from: [6, 10, ''], to: [4, 7, ''], term: 'Down a 3rd', why: 'From ♭VII to V: the ♭7 rises to the leading tone.', mid: true, rank: 8 },
+    { from: [1, 1, ''], to: [4, 7, '7'], term: 'Neapolitan to dominant', why: 'A predominant a half step above home, on its way to V7. Dark and dramatic.', mid: true, rank: 0 },
   ],
 };
 /** a root as players write it: no double accidentals, no F♭ C♭ E♯ B♯ (the tritone sub of B♭7 is E7, not F♭7) */

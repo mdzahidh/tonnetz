@@ -1365,7 +1365,7 @@ export const SCENARIOS = [
       await type(k, ''); await k.locator('.mapwrap svg g.tri', { hasText: /^Am/ }).first().click(); await k.waitForTimeout(200); await sweep(k, 'Key, Am picked');
       { const i = k.locator('section.csec', { hasText: 'What leads here' }).locator('button.info').first();
         if (await i.count()) { await i.click({ force: true }); await k.waitForTimeout(60); const txt = ((await k.innerText('.info-pop')) ?? '').replace(/\s+/g, ' ');
-          if (!/leads into Am is E7\. Its own pull chord/.test(txt) || /\(V7\/vi\)|secondary dominant|pulls toward/i.test(txt)) bad.add(`"What leads here" with Am picked: "${txt.slice(0, 140)}"`);
+          if (!/leads into Am is C\. Its relative/.test(txt) || /\(V7\/vi\)|secondary dominant|pulls toward/i.test(txt)) bad.add(`"What leads here" with Am picked: "${txt.slice(0, 140)}"`);
           await k.keyboard.press('Escape'); } else bad.add('no ⓘ beside "What leads here" with Am picked'); }
       const b = await t.open('/?view=blues'); await b.click('button.root[data-r="9"]').catch(() => {}); await b.click('button[data-level=beginner]'); await b.waitForTimeout(150); await sweep(b, 'Blues');
       await b.locator('button.bar').first().click(); await b.waitForTimeout(150); await sweep(b, 'Blues, A7');
@@ -2040,6 +2040,23 @@ export const SCENARIOS = [
       const bt = await pb.evaluate(() => [...document.querySelectorAll('.dock-body .ds-subject .pc')].map(b => (b.getAttribute('aria-pressed') === 'true' ? '*' : '') + b.textContent.trim()).join(' '));
       if (!/minor pentatonic|blues scale/.test(bt) || !/\*A7/.test(bt)) bad.push(`Blues, A7: tabs "${bt}"`);
       check(!bad.length, some(bad, 6)); } },
+  { name: 'chord-view', finding: 'F98', does: 'In C at Intermediate pick Dm: its view has two halves, "ii in C major" and "Dm on its own, in any key"; "Where it goes" and "Progressions" show their first rows and "N more" opens the rest; D Dorian is outlined among the modes and C Ionian is still the one shown. Play a progression: its chords light in turn, the map and the neck follow, and a second click stops it and brings Dm back.',
+    async run(t) { const bad = [], pg = await t.open('/?chord=Dm'); await pg.click('button[data-level=intermediate]'); await pg.waitForTimeout(200);
+      const heads = await pg.$$eval('aside.panel .phalf', e => e.map(x => x.textContent.trim()));
+      if (!/^ii in C major/.test(heads[0] ?? '') || heads[1] !== 'Dm on its own, in any key') bad.push(`the halves read ${heads.join(' / ')}`);
+      for (const h of ['Where it goes', 'Progressions']) { const sec = pg.locator('section.csec', { hasText: h }).first(), rows = sec.locator('.mrow, .prow'), all = await rows.count(), vis = async () => rows.evaluateAll(e => e.filter(x => x.getClientRects().length).length);
+        const v0 = await vis(); await sec.locator('.mmore').click(); if (!(v0 < all) || await vis() !== all) bad.push(`"${h}": ${v0} of ${all} rows, then ${await vis()}`); }
+      const chips = await pg.$$eval('.mode-chip', e => e.map(x => [x.textContent.trim(), x.classList.contains('chord'), x.getAttribute('aria-pressed')].join()));
+      if (!chips.includes('D Dorian,true,false') || !chips.includes('C Ionian,false,true')) bad.push(`the modes: ${chips.join(' ')}`);
+      const row = pg.locator('.prow[data-prog="ii–V–I"]').first(), play = row.locator('.playb'); await play.click(); await pg.waitForTimeout(1500);
+      const lit = await row.locator('.pchip.sounding b').allTextContents(), neck = await pg.locator('.ds-subject').first().textContent().catch(() => '');
+      if (lit.join() !== 'G') bad.push(`after a beat ${lit.join() || 'nothing'} is lit, not G`);
+      if (!/IonianGG on/.test(neck ?? '')) bad.push(`the neck shows "${neck}" while G sounds`);
+      await play.click(); await pg.waitForTimeout(150);
+      if (await pg.locator('.pchip.sounding').count()) bad.push('stopped, a chord is still lit');
+      if (!/IonianDmDm on/.test(((await pg.locator('.ds-subject').first().textContent().catch(() => '')) ?? '').trim())) bad.push('stopped, the neck does not come back to Dm');
+      check(!bad.length, bad.join(' · ')); } },
+
   { name: 'neck-row', finding: 'F114', does: 'At four window sizes, from 1280 × 720 to 1920 × 1080, at Advanced, type short and long chords and show a move of each: what the neck shows and the chord\'s controls stay on as many lines at a size whatever the chord, nothing laid over anything or cut off (only a long scale\'s name may end in …), and the neck does not move. Where the triads\' strings are in a menu, it opens, 4–2 picks those strings and closes it, and Esc closes it.',
     async run(t) { const bad = [];
       for (const [width, height] of [[1280, 720], [1366, 650], [1440, 900], [1920, 1080]]) for (const lv of ['advanced']) {

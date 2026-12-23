@@ -4,14 +4,14 @@
 // named by letter, with the interval beside it; an interval counts from the 1 of what is shown, drawn red: the mode's
 // own root (D Dorian counts from D: 1 2 ♭3 4 5 6 ♭7) or the chord's root (G7: 1 3 5 ♭7, the other notes as
 // tensions 9 11 13). The key's home is marked by a red star at each of its dots. Beside the neck, the scale's
-// table and its modes. The chord scale, avoid notes and upper triads are in the right panel (chordShapes.ts).
+// table and its modes. The chord's scale and its avoid notes are here too, on the chord.
 import { asLeadingTone7 } from './chordRead';
 import { alsoPlain } from './homeMap';
 import { saysLess } from './chordRead';
 import { mod } from '../core/cd';
 import { isStandard } from './grips';
 import { bluesChordScale, chordScale, triadsIn, triadsOver, type ChordScale } from './chordScale';
-import { parts } from './chordShapes';
+import { partsOf as parts } from './voicings';
 import type { TypedChord } from './chordText';
 import { info } from './info';
 import { popup } from './popup';
@@ -240,8 +240,8 @@ export function renderDock(el: HTMLElement, o: DockInput) {
           r.formula, H('small', {}, r.short))))));
     const chip = (i: number) => {
       // the key's own scale (A Aeolian in A minor) wears the home's red ring, picked or not
-      const b = H('button', { type: 'button', class: 'mode-chip' + (i === keyMode ? ' key' : ''), 'aria-pressed': String(i === modePick),
-        title: `${names[i]} ${MODES[i][0]}: ${MODES[i][1]}${i === keyMode ? `; the scale of ${keyName}, the key you picked` : ''}` },
+      const b = H('button', { type: 'button', class: 'mode-chip' + (i === keyMode ? ' key' : '') + (i === chordModeIx ? ' chord' : ''), 'aria-pressed': String(i === modePick),
+        title: `${names[i]} ${MODES[i][0]}: ${MODES[i][1]}${i === keyMode ? `; the scale of ${keyName}, the key you picked` : ''}${i === chordModeIx ? `; the scale of ${c!.name}, the chord you picked` : ''}` },
         H('b', {}, names[i]), ` ${MODES[i][0]}`);
       b.addEventListener('click', () => { modePick = i; view = 'scale'; redraw(); });
       return b;

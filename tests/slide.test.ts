@@ -1,6 +1,6 @@
 // F34: a new key slides the window across the plane, and on the circle of fifths turns the circle (MAP-11)
 import { describe, expect, it } from 'vitest';
-import { slideMs } from '../src/view/panzoom';
+import { GLIDE, glideAt, glideFrom, slideMs } from '../src/view/panzoom';
 import { homeNear, keyWindow, turnOf } from '../src/view/torus';
 import { ringGeometry, ringTurnDeg, turnedRings } from '../src/view/rings';
 import { homeMap } from '../src/view/homeMap';
@@ -45,5 +45,18 @@ describe('a new key slides the window (F34)', () => {
     }
     // D♭ (five fifths down from C) to F♯ (six up): one fifth
     expect(homeNear(homeMap(6, '', 1), keyWindow(homeMap(1, '', 1))).center - keyWindow(homeMap(1, '', 1)).center).toBe(-1);
+  });
+});
+
+describe('the map let go while dragging glides to rest (F110, MAP-28)', () => {
+  it('starts at the hand\u2019s speed, only ever slows, and ends a set way on', () => {
+    expect(glideAt(0)).toBe(0); expect(glideAt(16) / 16).toBeGreaterThan(0.95); expect(glideAt(4000)).toBeCloseTo(GLIDE, 3);
+    for (let t = 16; t < 1500; t += 16) expect(glideAt(t + 16) - glideAt(t)).toBeLessThan(glideAt(t) - glideAt(t - 16));
+  });
+  it('a hand that stopped before letting go, or barely moved, leaves the map where it is; a flick is held to 4 px a ms', () => {
+    expect(glideFrom([[0, 0, 0], [40, 40, 0]], 200)).toBeNull();
+    expect(glideFrom([[0, 0, 0], [80, 4, 0]], 85)).toBeNull();
+    expect(glideFrom([[0, 0, 0], [50, 50, 0]], 55)).toEqual([1, 0]);
+    expect(Math.hypot(...glideFrom([[0, 0, 0], [20, 400, 300]], 22)!)).toBeCloseTo(4, 6);
   });
 });

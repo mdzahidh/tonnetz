@@ -23,7 +23,7 @@ golden/        the locked numbers, read-only
 **The bedrock: a note is its fret, one of twelve, so the map is a torus** (decision D4, §7). Every module that compares,
 picks, places or measures notes and chords does it by fret; spelling is only how they are written.
 
-**On it, a move belongs to its chords; the key says what it means** (decision D5, §7; agreed, not yet built): moves are
+**On it, a move belongs to its chords; the key says what it means** (decision D5, §7): moves are
 worked out from the chords' notes with no key in hand, and the key then names, explains, adds and orders them.
 
 Three rules hold the structure together:
@@ -58,6 +58,8 @@ Three rules hold the structure together:
 | `halfSteps.ts` | Moves that change one note by a half step |
 | `chordText.ts` | A typed chord symbol or note list, read and placed on the lattice; notes that spell no named chord are marked `unnamed`, a slash bass that is not a chord tone `foreignBass` |
 | `chordRead.ts` | Everything the chord panel claims about a chord in the home key, as data: its job (numeral, function, role, why it is outside), where it goes, what leads here, its smoothest and chromatic moves, what it stands in for, its colors. Swept by the unit tests; `chordPanel.ts` only draws it. Notes the app cannot name get nothing (`saysLess`), and the neck gives them no scale. A role needs its premises (`jobIn`): the chord is a kind the panel knows (`knownKind`) and holds the triad the role is read from (`triadQ`); a bass outside the chord (`foreignBass`, G7/C♯) gets no numeral, role or key move. One spelling rule (SPELL-2) on every row: a chord from outside the key is spelled from what it does, and a root players do not write (a double flat or sharp; F♭ C♭ E♯ B♯ the key lacks) takes the player's name, its notes respelled from it (`asPlayed`); a section lists a chord once, matched by pitch (`byPitch`); a root on a pitch of the key's scale takes the scale's letter, and the row's numeral is read again. A major key's borrowed ♭VI goes to V, ♭VII and I, and ♭II to V, from Intermediate. A row whose shortest motion moves a voice by an augmented 2nd says so, from Intermediate (`augSecond`, decision 1) |
+| `progressions.ts` | The library: progressions and cadences in common use, by numerals, with mode, name, styles and level; a new one is a new row. `chordRead.ts` reads its links into the chord's lists, so a change inside a listed progression is a move at both its ends |
+| `play.ts`, `progRow.ts` | Chords heard (Web Audio, nothing loaded; `voicing` moves each voice as the voice line says), and a progression as the panels show it, with its play button |
 | `notes.ts` | A note on its own: the chords built on it, what it is in the key (a note of the key: its scale-degree name and tendency, `DEGREE`, standard terms, decision 3); a note off the scale is described by its own reading first (♯1 or ♭2), as its heading numbers it; its pure pitch (`purePitch`, Advanced only) is read from the lattice point clicked, never from the pitch class |
 | `chordScale.ts` | A chord's scale, tensions, avoid notes and upper triads; in a minor key a chord whose only note off natural minor is the raised 7th (V, V7, vii°7) takes harmonic minor's scale and is the key's own |
 | `voicings.ts` | Guitar voicings in standard tuning: the boxes, the shapes, the fingerings, the rules of voicing (an added note off the bass, a tension above the 3rd and 7th; a suspended note is neither), the CAGED name of a grip from where its roots lie and the open form it lies nearest, and a scale's notes in a box (the blues scale's boxes as players learn them); the lowest box carries its copy (`again`), the box at the nut moved 12 frets; the neck's last fret, 17 (`LAST_FRET`) |
@@ -76,7 +78,7 @@ Three rules hold the structure together:
 | `mapView.ts`, `rings.ts`, `panzoom.ts`, `fadeOver.ts`, `lineDiagram.ts` | The map, the circle of fifths, zoom and pan, a move drawn as lines. The way to the circle (F23): mapView slides the rows on the flat map; then the same renderer draws `rings.ts`'s strip (stripModel, stripGeometry: straight, filling, rolling) and lastly the rings; panzoom's hold and tween keep the view still while it runs. Under the flat map, mapView draws the halo (F32, `haloLattice`): the lattice past the window, fading out, one path per step of fade, outside the fit; panzoom sets every hairline's width (`line.hair`, `path.hair`). A new key (F34): main's fitOnce has panzoom `slide` the view by the key's offset on the one plane (the svg carries `sliding` meanwhile; its end is `shift`'s), with the halo widened over the old window and drawn under both (`handle.halo`), while `fadeOver.ts` keeps the old map's drawing (`handle.layers()`) on the plane over the new one, both clipped to a window that moves with the view (panzoom's `slide` gives each frame's eased progress; per frame only the clip's transform and the old map's opacity change, F39); on the rings it turns the circle instead, redrawing each frame with `turnedRings` |
 | `tips.ts` | The help cards' tips, no DOM: each with its article, the lowest level that has the control it points at (`min`), and a Beginner wording where the standard one uses a term Beginner has not got (`plain`). `tipFits` and `tipText` decide what a level is offered; `guide.ts` only draws the cards. A Beginner's ⓘ popup takes its answer the same way, from `plain` in `infoFacts.ts` |
 | `plainWords.ts` | The chord panel's Beginner wording, no DOM: a chord type, a chord's job, a move's name and an outside chord's heading in words a first-year student has, each still true. Swept over every chord type, root and key by `tests/plainWords.test.ts` against `audit.json`'s `beginner_jargon` |
-| `chordPanel.ts`, `panel.ts`, `chordShapes.ts`, `notePanel.ts` | The right panel for a chord or a note (`chordChart.ts`: the chord chart, shared with the book's chord grids) |
+| `chordPanel.ts`, `panel.ts`, `notePanel.ts` | The right panel for a chord or a note (`chordChart.ts`: the chord chart, shared with the book's chord grids) |
 | `bluesPanel.ts` | The Blues view's panel |
 | `neckDock.ts`, `neck.ts` | The fretboard under the map: the key's column, the neck with its controls, and the lines saying what it shows (a grid: beside the neck, over the key's column, where the dock is wide; under it where it stacks) |
 | `info.ts`, `guide.ts` | The ⓘ popups (their facts are `infoFacts.ts`); the help cards and tips |
@@ -273,10 +275,10 @@ The map draws the whole of it, laid flat (F97): each chord at its three places, 
 
 ### D5. A move belongs to its chords; the key says what it means (2026-12-22, Zahid, feedback F93)
 
-**Status:** agreed, not yet built. Until it is, the lists come from tables written per key (`transitions.ts`, `IN`) with
-filters after them (`chordRead.ts`, `readIn`), and those drop moves players use (audits/practice-moves.md). Since C0 a
-dominant's pull is dropped in no key, and `EVERYDAY` (`transitions.ts`) holds the commonest missing moves until the
-library takes them over.
+**Status:** built 2026-12-23 (C2). `readIn` (`chordRead.ts`) reads "Where it goes" and "What leads here" from one
+relation, made once per key and level: every chord's own reading (the tables in `transitions.ts`, its notes' pulls), and
+the links of the library's progressions. `tests/progressions.test.ts` holds it both ways in 24 keys, and against
+`tests/stock-moves.txt`, a list of the changes players make that is kept apart from the library.
 
 **Decided:** what the app says about moves is built in layers, each reading only the ones under it.
 

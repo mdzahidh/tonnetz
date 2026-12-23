@@ -26,7 +26,7 @@ export const PLAIN_TERM: [RegExp, string, string][] = [
   [/^Descending fifth|^Down a 5th/, 'Falls a 5th: a strong, natural move', 'Falls a 5th: a strong, natural move'],
   [/^Tonic to (subdominant|predominant|minor dominant)/, 'Leaving home', 'Leaving home'],
   [/^Relative (major|minor)$/, 'Its relative: most notes shared, other mood', 'Its relative: most notes shared, other mood'],
-  [/^relative step/, 'A close neighbor: two notes shared', 'A close neighbor: two notes shared'],
+  [/^Down a 3rd/, 'A close neighbor: two notes shared', 'A close neighbor: two notes shared'],
   [/^Suspension|^Sus dominant/, 'A held note settles', 'A held note settles'],
   // (a diminished 7th leads into four chords, its root as often falling as rising: each of its notes moves by a step, RSA6)
   [/^Leading-tone diminished 7th/, 'Every note moves a step: it leads into home', 'Every note moves a step: it leads into the next chord'],
@@ -44,11 +44,9 @@ export const PLAIN_TERM: [RegExp, string, string][] = [
   [/^Tonic substitute/, 'Home to a stand-in for it', 'Home to a stand-in for it'],
   // (one note moves one fret: the same move has one name, RSA15)
   [/^Line cliché/, 'One note moves a half step', 'One note moves a half step'],
-  [/^Pachelbel step/, 'A move from Pachelbel’s Canon', 'A move from Pachelbel’s Canon'],
   [/^Within the predominant/, 'Same job, one more chord before the tension chord', 'Same job, one more chord before the tension chord'],
-  [/^rock cadence/, 'Down to the 4 chord, the rock way', 'Down to the 4 chord, the rock way'],
+  [/^V back to IV/, 'Down to the 4 chord, the rock way', 'Down to the 4 chord, the rock way'],
   [/^Natural-minor v/, 'Back home, gently', 'Back home, gently'],
-  [/^step up/, 'Up a whole step', 'Up a whole step'],
   // a half-step move (one note, one fret), whatever the two chord types are called
   [/ ↔ |^Altered 5th/, 'One note moves a half step', 'One note moves a half step'],
   [/^L \(/, 'Swap one note: a close neighbor', 'Swap one note: a close neighbor'],
@@ -61,11 +59,11 @@ export const PLAIN_TERM: [RegExp, string, string][] = [
   [/^Passing chord/, 'On to a passing chord', 'On to a passing chord'],
   // the everyday moves (PRAC1)
   [/^plagal return/, 'Back home from the 4 chord, blues style', 'Back to the home chord, blues style'],
-  [/^blues retrogression/, 'Down to the 4 chord, blues style', 'Down to the 4 chord, blues style'],
+  [/^V7 back to IV7/, 'Down to the 4 chord, blues style', 'Down to the 4 chord, blues style'],
   [/^dominant resolution/, 'Home, blues style', 'Home, blues style'],
   [/^to the IV7/, 'To the 4 chord, blues style', 'To the 4 chord, blues style'],
   [/^to the V7/, 'To the tension chord, blues style', 'To the tension chord, blues style'],
-  [/^home turns dominant/, 'Home leans toward the 4 chord', 'Home leans toward the 4 chord'],
+  [/^[Ii] becomes V7 of/, 'Home leans toward the 4 chord', 'Home leans toward the 4 chord'],
   // (RSA15: the jazz backdoor, ♭VII7 → I, is not the rock ♭VII; an augmented V had no plain name)
   [/^Augmented dominant/, 'Pulls home, with one note pushed up', 'A strong pull, with one note pushed up'],
 ];
@@ -133,7 +131,7 @@ export function plainMove(term: string, home: boolean, e: MoveEnds): string {
   // (the strongest ending is the plain V or V7 in root position onto home; over another bass, or as G6 or Gadd9, it
   // still pulls home, but is not the strongest close: RR2C8)
   if (/^Authentic cadence/.test(term) && home && !/^(|7|9|13|7[♭♯](9|11|13)|7♭9)$/.test(e.from.slice(rootOf(e.from).length))) return 'Pulls home';
-  if (/^relative step/.test(term)) return shared >= 2 ? `A close neighbor: ${WORD[shared]} notes shared` : 'A close neighbor';
+  if (/^Down a 3rd/.test(term)) return shared >= 2 ? `A close neighbor: ${WORD[shared]} notes shared` : 'A close neighbor';
   if (/^Leading-tone exchange|^L \(/.test(term) && !(gone === 1 && come === 1)) return `A close neighbor: ${WORD[shared]} notes shared`;
   if (/^Relative (major|minor)$/.test(term) && !(shared * 2 > Math.max(fp.size, tp.size))) return `Other mood: ${WORD[shared]} notes shared`;
   if (/^Borrowed/.test(term)) {

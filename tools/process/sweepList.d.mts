@@ -1,5 +1,5 @@
 // Types for sweepList.mjs (the tests are type-checked).
-export interface SweptPanel { key: string; lv: string; chord: string; tonic: boolean; text: string; rows: { sec: string; name: string }[] }
+export interface SweptPanel { key: string; lv: string; chord: string; tonic: boolean; text: string; snap?: string; rows: { sec: string; name: string }[] }
 export declare const pcOf: (n: string) => number;
 export declare const up: (n: string, steps: number, semis: number) => string;
 export declare const played: (n: string) => string;

@@ -20,7 +20,6 @@ import { lineCard } from './lineDiagram';
 import { renderNotePanel } from './notePanel';
 import { purePitch } from './notes';
 import { onBox } from './neck';
-import { type Shape } from './chordShapes';
 import { NOTATION_TIP, readChord, type TypedChord } from './chordText';
 import { renderKeyBasics } from './keyBasics';
 import { neckAsks, placeNeckLegend, renderDock, setSideHost, showOnNeck } from './neckDock';
@@ -338,12 +337,6 @@ const drawScale = () => renderDock(scaleBox, {
   T: tonicName(mapRoot(...home), ''), home: { name: tonicName(...home), minor: home[1] === 'm' }, key: keyOf(),
   keyName: keyName(), chord: cardChord, level: settings.level, pair: pairInput(),
 });
-/** an upper triad picked in the panel: the chord it makes, on the map and the neck; let go, the selection's own */
-const upperEv = { chord: (sh: Shape | null) => {
-  lineSlot.replaceChildren(); handle.transition(null); neckPair = null;
-  handle.chord(sh ? { ...sh, notes: readName(sh.name)?.notes } : (typed ? typedShape(typed) : null));
-  showCard(sh ? readName(sh.name) ?? cardChord : baseChord());
-} };
 // in the blues: the same neck, the blues' scales beside it, and the chord on display or the one picked out (I7, IV7
 // or V7); the lead over it is in the right panel
 let neckBluesChord: number | null = null;
@@ -1261,7 +1254,13 @@ function draggable(card: HTMLElement) {
 }
 const chordCtx = (triad: Triad | null, row: Row | null): ChordCtx =>
   ({ key: keyOf(), keyName: keyName(), homeName: homeName(), triad, row });
-const chordEv: ChordEvents = { preview: showMove, close: () => select(null), upper: { chord: sh => upperEv.chord(sh) }, go: p => goTo(p) };
+const chordEv: ChordEvents = { preview: showMove, close: () => select(null), go: p => goTo(p),
+  sound: soundChord, pick: c => goTo({ name: c.name, root: c.root, quality: '', shape: c.type?.sym === '' || c.type?.sym === 'm' ? undefined : c.shape, ...(c.type?.sym === 'm' ? { quality: 'm' as Quality } : {}), dir: 'out', held: [], moves: [] }) };
+/** a chord of a progression as it sounds: drawn on the map and the neck; null: what was picked comes back */
+function soundChord(c: TypedChord | null) {
+  if (c) { lineSlot.replaceChildren(); shownPv = null; neckPair = null; handle.select(null); handle.chord(typedShape(c), 'pick', null); showCard(c); }
+  else { paintSelection(); showCard(baseChord()); }
+}
 /** a note's pure pitch, for the Advanced note panel, from the lattice point clicked (notes.ts, `purePitch`) */
 function pureLines(p: Pt, nm: string): string[] {
   const root = model.notes.find(n => n.root);

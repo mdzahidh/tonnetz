@@ -1,0 +1,139 @@
+# Chord changes players make in common progressions (THEORY-12), written by hand and kept apart from the app's own library:
+# tests/progressions.test.ts holds the app's lists against every line, in all 12 keys. To add one: key | change | where it is
+# heard | the level that lists it first.
+C | C → G | pop | intermediate
+C | G → Am | pop | intermediate
+C | Am → F | pop | intermediate
+C | F → C | pop | intermediate
+C | C → Am | 50s | intermediate
+C | F → G | 50s | intermediate
+C | G → C | 50s | intermediate
+C | C → F | three-chord | intermediate
+C | G → F | rock V-IV-I | intermediate
+C | Am → Em | Pachelbel | intermediate
+C | Em → F | Pachelbel | intermediate
+C | Dm7 → G7 | ii-V-I | intermediate
+C | G7 → Cmaj7 | ii-V-I | intermediate
+C | Cmaj7 → Am7 | turnaround | intermediate
+C | Am7 → Dm7 | turnaround | intermediate
+C | Em7 → Am7 | iii-vi-ii-V | intermediate
+C | G7 → C | iii-vi-ii-V | intermediate
+C | E7 → A7 | sec dom chain | intermediate
+C | A7 → D7 | sec dom chain | intermediate
+C | D7 → G7 | sec dom chain | intermediate
+C | C → C7 | V7/IV | intermediate
+C | C7 → F | V7/IV | intermediate
+C | C → D7 | V7/V | intermediate
+C | D → G | V/V triad | intermediate
+C | C → E7 | V7/vi | intermediate
+C | E7 → Am | V7/vi | intermediate
+C | E7 → F | V/vi to IV | intermediate
+C | A7 → Dm | V7/ii | intermediate
+C | Dm → G7 | V7/ii | intermediate
+C | B7 → Em | V7/iii | intermediate
+C | C → B♭ | mixolydian | intermediate
+C | B♭ → F | mixolydian | intermediate
+C | F → Fm | minor iv | intermediate
+C | Fm → C | minor iv | intermediate
+C | Fm → B♭7 | backdoor | intermediate
+C | B♭7 → C | backdoor | intermediate
+C | A♭ → B♭ | aeolian cadence | intermediate
+C | B♭ → C | aeolian cadence | intermediate
+C | C → E♭ | bIII rock | intermediate
+C | E♭ → F | bIII rock | intermediate
+C | C → A♭ | bVI | intermediate
+C | A♭ → G | bVI | intermediate
+C | G7 → Am | deceptive | intermediate
+C | G7 → A♭ | deceptive bVI | intermediate
+C | C → Dm | step up | intermediate
+C | Dm → Em | step up | intermediate
+C | F → Em | step down | intermediate
+C | Em → Dm | step down | intermediate
+C | Dm → C | step down | intermediate
+C | G → Em | IV-V-iii-vi | intermediate
+C | Em → Am | IV-V-iii-vi | intermediate
+C | G → Dm | V-ii folk | intermediate
+C | Dm → F | V-ii folk | intermediate
+C | F → Am | G-F-Am | intermediate
+C | Am → G | G-F-Am | intermediate
+C | Dm7 → D♭7 | tritone sub | advanced
+C | D♭7 → C | tritone sub | advanced
+C | C → E | I-III | intermediate
+C | E → F | I-III | intermediate
+C | C → C♯°7 | dim passing | intermediate
+C | C♯°7 → Dm | dim passing | intermediate
+C | F → F♯°7 | sharp-iv dim | intermediate
+C | F♯°7 → G | sharp-iv dim | intermediate
+C | G♯°7 → Am | leading dim | intermediate
+C | Bm7♭5 → E7 | half-dim to V/vi | intermediate
+C | F → B° | sevenths circle | intermediate
+C | B° → Em | sevenths circle | intermediate
+C | Am → Dm | sevenths circle | intermediate
+C | Dm → G | sevenths circle | intermediate
+C | D♭ → G | neapolitan | intermediate
+C | B♭ → G | bVII to V | intermediate
+C | D → F | II-IV | intermediate
+C | C7 → F7 | blues | intermediate
+C | F7 → C7 | blues | intermediate
+C | C7 → G7 | blues | intermediate
+C | G7 → F7 | blues | intermediate
+Am | Am → G | andalusian | intermediate
+Am | G → F | andalusian | intermediate
+Am | F → E | andalusian | intermediate
+Am | E → Am | andalusian | intermediate
+Am | F → E7 | andalusian 7 | intermediate
+Am | E7 → Am | andalusian 7 | intermediate
+Am | Am → F | aeolian | intermediate
+Am | F → G | aeolian | intermediate
+Am | G → Am | aeolian | intermediate
+Am | F → C | pop minor | intermediate
+Am | C → G | pop minor | intermediate
+Am | Am → Dm | i-iv-V | intermediate
+Am | Dm → E7 | i-iv-V | intermediate
+Am | Dm → Em | i-iv-v | intermediate
+Am | Em → Am | i-iv-v | intermediate
+Am | Bm7♭5 → E7 | minor ii-V-i | intermediate
+Am | Dm → B° | iv ii V | intermediate
+Am | B° → E | iv ii V | intermediate
+Am | Am7 → Dm7 | minor circle | intermediate
+Am | Dm7 → G7 | minor circle | intermediate
+Am | G7 → Cmaj7 | minor circle | intermediate
+Am | Cmaj7 → Fmaj7 | minor circle | intermediate
+Am | Fmaj7 → Bm7♭5 | minor circle | intermediate
+Am | Am → G7 | relative major | intermediate
+Am | G7 → C | relative major | intermediate
+Am | C → E7 | back from III | intermediate
+Am | C7 → F | V7/VI | intermediate
+Am | A7 → Dm | V7/iv | intermediate
+Am | B7 → E7 | V7/V | intermediate
+Am | D7 → G | V7/VII | intermediate
+Am | Am → D | dorian vamp | intermediate
+Am | D → Am | dorian vamp | intermediate
+Am | Am7 → D7 | dorian 7 | intermediate
+Am | D7 → Am7 | dorian 7 | intermediate
+Am | Am → C | folk minor | intermediate
+Am | C → D | folk minor | intermediate
+Am | D → F | folk minor | intermediate
+Am | F → Am | folk minor | intermediate
+Am | Am → E | folk minor | intermediate
+Am | G → Dm | III-VII-iv | intermediate
+Am | B♭ → E | neapolitan | intermediate
+Am | B♭ → E7 | neap 7 | intermediate
+Am | G♯°7 → Am | leading dim | intermediate
+Am | E7 → A | Picardy | intermediate
+Am | B♭7 → Am | tritone sub | advanced
+Am | Dm7 → Am7 | minor blues | intermediate
+Am | Am7 → F7 | minor blues | intermediate
+Am | F7 → E7 | minor blues | intermediate
+Am | E7 → Am7 | minor blues | intermediate
+Am | F → Dm | VI-iv-V | intermediate
+Am | Dm → E | VI-iv-V | intermediate
+Am | C → Dm | III-iv | intermediate
+Am | Em → F | v-VI | intermediate
+Am | E → Dm | V-iv | intermediate
+Am | Dm → Am | V-iv | intermediate
+Am | E7 → Dm7 | V-iv blues | intermediate
+Am | G → E | VII-V | intermediate
+Am | C+ → F | III+ | intermediate
+Am | F♯m7♭5 → B7 | vi half dim | advanced
+Am | B7 → E | vi half dim | intermediate

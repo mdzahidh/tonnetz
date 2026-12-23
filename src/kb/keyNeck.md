@@ -25,7 +25,7 @@ Intervals are named by letter: in C, D♯ and E♭ are the same fret but count a
 ## A chord
 
 - **Chord Shape:** a shape of the chord in the box (muted strings x, a barre as a bar): well voiced first (a badly voiced shape is not offered unless players are taught it), then a standard grip where one fits (an open chord, or the E, A or D form), else the fullest that plays; where the box holds more than one, numbered buttons beside Chord Shape switch between them, a standard grip named as such. **Fingers** shows the fingers to play it with. With All boxes on, the first shape in each of the five boxes. Each box's button names the shape the chord takes there (in G major's C box, frets 7–10, Bm is the Em-shape barre, 799777). See [[voicings]].
-- **Its scale:** the notes button beside the tabs opens a card on the chord: its grip, its notes, and its scale. Where that is one of the key's modes (Dm in A minor: D Dorian), the name is a button: it shows that mode, as its button under Modes does. The modes beside the neck never change by themselves; the key's own (A Aeolian in A minor) wears a red ring.
+- **Its scale:** the notes button beside the tabs opens a card on the chord: its grip, its notes, and its scale. Where that is one of the key's modes (Dm in A minor: D Dorian), the name is a button: it shows that mode, as its button under Modes does. The modes beside the neck never change by themselves: the key's own (A Aeolian in A minor) wears a red ring, and the one that is the picked chord's scale an orange outline.
 - **Triads:** its triads in close position on one set of three adjacent strings, named from the low E (6–4, 5–3, 4–2, 3–1; 3–1 first, where triads are first taught and where players comp) or all four sets, every inversion, each shape's notes joined. A four-note chord offers the triads inside it (G7: G and B°). At Advanced each triad is tagged R, 1st or 2nd by its inversion (root, 3rd or 5th in the bass). See [[closeTriads]].
 - **Avoid notes** (Advanced): a key note a half step above a chord tone, ringed red in the box; held over the chord it rubs. See [[avoidNote]].
 
@@ -33,4 +33,4 @@ The legend button beside the neck lists the marks on show.
 
 ## More on the chord
 
-The chord's [[chordScale|scale in the key]] with its [[avoidNote|avoid notes]], and the key's [[upperTriads|triads over the root]] as chord charts, are in the right panel under the chord. Click a triad there to see the chord it makes on the map and on the neck.
+What the chord does in the key, and where it goes next, is in the right panel. How its [[chordScale|scale]] is found, and the [[upperTriads|triads over its root]] that add its tensions, have their own pages.

@@ -1,6 +1,6 @@
 ---
 title: Moves that pull toward this chord, in this key
-summary: Moves that lead into a chord in the home key: its own dominant 7th first, then the other chords common before it in the key.
+summary: Moves that lead into a chord in the home key: the key's own chords first, then its dominant 7th and others from outside the key.
 group: Moving between chords
 ---
 
@@ -10,4 +10,4 @@ The modal names, Mixolydian, subtonic and Aeolian cadence, come from rock and po
 
 ## The math
 
-The chord’s own dominant 7th comes first: root motion down a fifth with the leading tone’s half step is the strongest pull into any chord. The other chords common before it follow. Each row shows the voice leading the map’s VL would choose: every voice the short way round, the fewest frets in total.
+The strongest pull into any chord is its own dominant 7th: the root falls a fifth, and the leading tone rises a half step. Where the key holds that chord (G7 into C, in C major) it heads the list. Everywhere else it comes from outside the key (A7 into Dm), so it stands after the key’s own chords, first among those from outside. Each row shows the voice leading the map’s VL would choose: every voice the short way round, the fewest frets in total.

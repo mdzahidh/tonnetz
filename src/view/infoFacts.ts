@@ -113,7 +113,7 @@ const WRITTEN_KEYS = ['C', 'G', 'D', 'A', 'E', 'B', 'F♯', 'C♯', 'F', 'B♭',
 const SHARPS = ['C', 'C♯', 'D', 'D♯', 'E', 'F', 'F♯', 'G', 'G♯', 'A', 'A♯', 'B'], FLATS = ['C', 'D♭', 'D', 'E♭', 'E', 'F', 'G♭', 'G', 'A♭', 'A', 'B♭', 'B'];
 const none = { fact: () => '' };
 const RAW: Record<string, Entry> = {
-  intervals: none, modes: none, boxes: none, voicings: none, closeTriads: none, upperTriads: none,
+  intervals: none, modes: none, boxes: none, voicings: none, closeTriads: none, upperTriads: none, cadence: none, progressions: none,
   vl: {
     fact: c => {
       const ts = triads(c), smooth = ts.filter(r => r.vl <= 2).sort((a, b) => a.vl - b.vl);

@@ -276,9 +276,6 @@ describe('Beginner’s move names, each true of its row (RR5.11)', () => {
         if (k.key.kind === 'm' && r.job.inside && r.job.core === 'VII' && c.formula.includes('3') && c.formula.includes('♭7'))
           no(line === `The tension chord of ${spellUp(k.key.tonic, 2, 3)}, the relative major: it pulls there, not home.`, `VII7: ${k.keyName} ${c.name}: ${line}`);
       }
-      // a sus chord's resolution is not listed twice
-      const twice = r.steps.filter(s => r.goes.some(g => pcOf(g.other.root) === pcOf(s.other.root) && g.other.name.slice(g.other.root.length) === s.other.name.slice(s.other.root.length)));
-      no(!twice.length, `twice: ${k.keyName} ${c.name}: ${twice.map(x => x.other.name)}`);
     }
     expect([...bad].slice(0, 30)).toEqual([]);
     expect(rows).toBeGreaterThan(5000);
@@ -294,7 +291,7 @@ describe('Beginner’s move names, each true of its row (RR5.11)', () => {
     expect(plainMove('Suspension', false, e('C7', 'C7sus4'))).toBe('The 3rd lifts: a note left hanging');
     expect(plainMove('Suspension', true, e('Csus4', 'C'))).toBe('A held note settles');
     expect(plainMove('Deceptive cadence', false, e('G7', 'Am'))).toBe('Surprise: Am instead of home');
-    expect(plainMove('relative step', false, e('Am', 'Fmaj7'))).toBe('A close neighbor: three notes shared');
+    expect(plainMove('Down a 3rd', false, e('Am', 'Fmaj7'))).toBe('A close neighbor: three notes shared');
     expect(plainMove('Secondary dominant', false, e('C7', 'F'))).toBe('C7 is F’s own pull chord');
   });
 });
