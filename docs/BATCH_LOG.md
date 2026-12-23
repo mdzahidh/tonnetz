@@ -5,6 +5,32 @@ decisions taken on your behalf and why, tasks shelved and the question each wait
 musical grounds with the reason, and the test results. Review it when you are back; a decision you would have
 made differently becomes a feedback item.
 
+## 2026-12-23 (night) · C2 to C6, a place to compose (Claude Opus 5.6; one Fable read)
+
+**Tasks done.** C2 the chord's view and the library (fc42156); C3 a mode as home (80bb542); C4 the key's view and Change
+key (e1600b7); C5 My progression (3f8c16a); C6 the book: The tritone, Going to another key, the map rolled up (979ae08);
+fixes after Fable's read (4f66d3d) and after the browser walk (5373e77). Nothing pushed or deployed.
+
+**Decisions taken.**
+- Modes: from Intermediate, in the Key view; they wait at Beginner and in the Blues. Locrian is a scale on the neck, not a
+  home (its chord is diminished). In a mode nothing is said of tonic or dominant, borrowing or changing key, and the ⓘ
+  facts are silent. A move that is none of the chord's in the new home goes; the chord stays.
+- The key's view does not open by itself at the start (the map keeps its room): the key's name over the map opens it.
+- Change key: first a chord both keys have, else a borrowed one, else the new key's ♭II; the new V7 straight away is always
+  there too. Beginner is offered only the closely related keys.
+- My progression is kept in the address and in the browser; moving it to another key moves home with it. No rhythm.
+- A chord's lists: rows with a named reason come before those known only from a progression. Upper triads left the panel.
+- The tritone is printed as Chapter 17; the chapters after it moved up by one (their addresses did not change).
+- "Phrygian close" for ♭II → i, since "Phrygian cadence" means iv6 → V in the textbooks.
+- The speed check times an ⓘ three times and counts the middle reading, as it does the other actions; the budget is unchanged.
+
+**Shelved.** The public README and its screenshots: rewritten before the next push, as asked. No ⓘ on the tritone drawing
+inside a move's row yet: the row is itself a button.
+
+**Tests (on 5373e77).** bin/test: 1009 passed; golden 38832/38832; story 657/657. ui-check --full: 99 passed in WebKit and in
+Chromium, 2 known (open findings), 0 failed. Audit (on 4f66d3d and the fix after it): 0 High, 3 Medium, 4 Low; its one new
+Medium was the ⓘ's speed, which passes in the full walk.
+
 ## 2026-12-17 (evening) · Pre-release review (Claude Opus 5.5; one Fable read)
 
 **Tasks done.**

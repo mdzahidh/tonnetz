@@ -6,6 +6,7 @@
 chords in a row. The foundation that answers this is written first: [GOALS](docs/GOALS.md) (*The foundation*, G11),
 [ARCH](docs/ARCH.md) D4 to D6, and the requirements named below. Each milestone can be used and judged by itself, leaves
 the app coherent. Nothing is deployed until all of them are built (Zahid, 2026-12-22).
+**All built 2026-12-23;** they wait for Zahid's look.
 
 | | Milestone | What you can do then | How you judge it | Requirements |
 |---|---|---|---|---|
