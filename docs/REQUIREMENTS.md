@@ -50,6 +50,7 @@ Aliases (files in `tests/`):
 | analytics | tests/analytics.test.ts | | |
 | feedback | tests/feedback.test.ts | sound | tests/soundOnClick.test.ts |
 | progressions | tests/progressions.test.ts | modes | tests/modes.test.ts |
+| key-panel | tests/keyPanel.test.ts | | |
 | panel-claims | tests/bookPanelClaims.test.ts | review-d | tests/bookReviewD.test.ts |
 
 **Rules:**
@@ -224,7 +225,7 @@ Aliases (files in `tests/`):
 | PANEL-3 | Smoothest moves: the one-step moves and every half-step move that lands on a chord with a name. | G5, G2 | M | ✅ | `half: half-step moves` |
 | PANEL-4 | The moves and their lines stay in step with the key-story data bundled at build time. | G5, G1 | S | ✅ | `trans: in step with the notes (reference/key-story/data/transitions.json)`, `trans: both directions of every transition have a line`, `trans: in the key: only what the key adds` |
 | PANEL-5 | The chord's view has two halves (F98): in the key (its role; next and before, a line each; what it stands in for; cadences; progressions; then the keys with this chord), and on its own, in any key (pulls, smoothest moves, the same root). The second half is the same in every key. A step that is also a move of the chord's own carries its mark. The upper triads are in the book, not here. | G5, G2, G11 | M | ✅ | `progressions: the chord’s view in two halves (PANEL-5)`, `ui-check: chord-view` |
-| PANEL-6 | With nothing picked the panel shows the key (F99): its chords by role, progressions to play, ways to end a phrase, chords from outside (from Intermediate), and Change key. | G5, G2, G11 | M | ⬜ |  |
+| PANEL-6 | With nothing picked the panel shows the key (F99): its chords by role, progressions to play, ways to end a phrase, chords from outside (from Intermediate), and Change key. The map's title opens it. With a mode as home the chords are told by the mode's own note, and nothing is said of functions, borrowing or changing key. | G5, G2, G11 | M | ✅ | key-panel · `ui-check: key-view` |
 
 ### NOTE — The note look-up
 
@@ -386,5 +387,5 @@ production build, in both browsers, and the slow runs on a processor four times 
 |---|---|---|---|---|---|
 | COMP-1 | One library of progressions and cadences in common use, each once, by numerals, with its mode, name, style and level; every view that shows a progression reads it, in any key. One more can be added without touching anything else. | G11, G1 | M | ✅ | `progressions: the library (COMP-1)` |
 | COMP-2 | Any progression or cadence shown can be played with a click, each voice moving as the app says it moves, and followed on the map and the neck as it plays. | G11, G2 | M | ✅ | `progressions: what is heard is what is said (COMP-2)`, `ui-check: chord-view` |
-| COMP-3 | Change key: for any two keys, how many notes differ, the chords they share, and at least one route there and one back, each playable: through a shared chord where there is one, else through a borrowed chord or the new dominant. No single score of nearness is shown. | G11, G5, G1 | M | ⬜ |  |
+| COMP-3 | Change key: for any two keys, how many notes differ, the chords they share, and at least one route there and one back, each playable: through a shared chord where there is one, else through a borrowed chord or the new dominant. No single score of nearness is shown. | G11, G5, G1 | M | ✅ | key-panel · `ui-check: key-view` |
 | COMP-4 | From the last chord of the row (DO-6), what can come next is offered from the same facts as the chord's view; a stock progression can be dropped in, and the row moved to another key. | G11 | S | ⬜ |  |

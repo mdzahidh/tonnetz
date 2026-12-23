@@ -244,7 +244,7 @@ describe('summaries name their subject, and each ⓘ opens its own article', () 
   const SUBJECT: Record<string, RegExp> = {
     avoidNote: /avoid note/, bends: /bends/, blue3: /blue third/, bluesBasics: /blues basics/, bluesChords: /chords in the blues/,
     bluesGreats: /greats/, bluesLeads: /blues leads/, bluesMoves: /moves between the blues/, bluesScale: /blues scale/,
-    bluesSubs: /substitutes in the blues/, boxes: /five boxes/, cents: /cents/, cadence: /cadence/, chordScale: /chord's scale/, progressions: /progression/, chordText: /writing a chord/,
+    bluesSubs: /substitutes in the blues/, boxes: /five boxes/, cents: /cents/, cadence: /cadence/, changeKey: /another key/, chordScale: /chord's scale/, progressions: /progression/, chordText: /writing a chord/,
     chromatic: /chromatic moves/, circle: /circle of fifths/, closeTriads: /triads on the neck/, color: /color code/, comma: /comma/,
     fit: /fits/, function: /function/, fundamentals: /three roots/, halfSteps: /half-step moves/, harmonic7: /7th harmonic/, fiveLimit: /5-limit lattice/, intervalInversion: /inversion of an interval/, measures: /the two rulers/,
     harmonics: /harmonics/, harmonicsChords: /harmonics and chords/, intervals: /degrees and intervals/, into: /lead into a chord/,

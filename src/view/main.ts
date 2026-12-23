@@ -16,6 +16,7 @@ import { mapHelp, neckHelp, setGuideLevel } from './guide';
 import { bookIcon, closeBook, closedBookIcon, openBookIcon, open as openKB, openFloating, preloadBook, setBook, setFloat, setPanelBox, setWidget, term } from './kbLink';
 import { FN_FILL, FN_WORD, MAJOR_FILL, MINOR_FILL, Pflat, SCALE_INK, renderMap, type Layers, type MapHandle, type MapLayers, type TransitionView } from './mapView';
 import { type Preview } from './panel';
+import { renderKeyPanel, type KeyEvents } from './keyPanel';
 import { LEVELS, renderChordPanel, type ChordCtx, type ChordEvents, type Level } from './chordPanel';
 import { lineCard } from './lineDiagram';
 import { renderNotePanel } from './notePanel';
@@ -669,7 +670,10 @@ function draw() {
   layerBar.hidden = isBlues; bluesBar.hidden = !isBlues; keyGrid.hidden = isBlues; rootBtns.hidden = !isBlues;
   requestAnimationFrame(fitPanels);
   guideCard.setMode(isBlues); neckGuide.setMode(isBlues);
-  mapTitle.replaceChildren(isBlues ? `Blues in ${bluesRoot()}` : homeCalled(...home), ...(!isBlues && home[2] ? [H('span', { class: 'of' }, `the notes of ${homeCalled(...place.key)}`)] : []));
+  // (the key's name opens the key's own view, PANEL-6)
+  const named = isBlues ? null : H('button', { type: 'button', class: 'keyname', title: `See ${homeCalled(...home)}: its chords, progressions and ways to other keys` }, homeCalled(...home), H('i', { class: 'turn', 'aria-hidden': 'true' }));
+  named?.addEventListener('click', () => { select(null); if (bookTab && bookFront) setFront(false); setPanel(true); });
+  mapTitle.replaceChildren(named ?? `Blues in ${bluesRoot()}`, ...(!isBlues && home[2] ? [H('span', { class: 'of' }, `the notes of ${homeCalled(...place.key)}`)] : []));
   if (isBlues) { drawBlues(); drawBluesNeck(); dockChrome(); return; }
   drawScale();
   dockChrome();
@@ -1276,6 +1280,8 @@ function draggable(card: HTMLElement) {
 }
 const chordCtx = (triad: Triad | null, row: Row | null): ChordCtx =>
   ({ key: keyOf(), keyName: keyName(), homeName: homeName(), triad, row });
+/** the key's own view, with nothing picked (F99, PANEL-6): its chords are picked from it, and another key made home */
+const keyEv: KeyEvents = { sound: c => soundChord(c), pick: c => chordEv.pick?.(c), home: k => setHome([pcOf(k.tonic), k.kind]) };
 const chordEv: ChordEvents = { preview: showMove, close: () => select(null), go: p => goTo(p),
   sound: soundChord, pick: c => goTo({ name: c.name, root: c.root, quality: '', shape: c.type?.sym === '' || c.type?.sym === 'm' ? undefined : c.shape, ...(c.type?.sym === 'm' ? { quality: 'm' as Quality } : {}), dir: 'out', held: [], moves: [] }) };
 /** a chord of a progression as it sounds: drawn on the map and the neck; null: what was picked comes back */
@@ -1336,7 +1342,7 @@ function showSelection() {
   const picked = tr ? (settings.level === 'beginner' && !chordIn.value ? beginnerChordName(triadName(tr), keyOf()) : triadName(tr)) : '';
   const rc = tr && readName(picked);
   if (!t || !tr || !rc) {
-    panel.replaceChildren(H('p', { class: 'hint' }, 'Click on a chord or a note and find out more about them.'));
+    renderKeyPanel(panel, keyOf(), keyName(), settings.level, keyEv);
     handle.select(null); showCard(null); return;
   }
   renderChordPanel(panel, rc, chordCtx(tr, t.row), settings.level, chordEv);

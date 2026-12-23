@@ -94,7 +94,7 @@ export const SCENARIOS = [
       check(!bad.length, bad.join(' · ')); } },
   { name: 'map-title', finding: 'F100', does: 'The map names its home at one place, in its top row: C major, A minor, D♭ major, Blues in A, the same on the circle of fifths, on a laptop too, with nothing over the name. On a 1440 × 900 screen no note of the key\'s part and no button is under another. With Dm picked and its move to G shown, drag the map away and press the C button, already the key: the view comes back to C\'s own part, Dm still picked and the move still shown.',
     async run(t) { const bad = [], Q = (r, k) => `header button[data-r="${r}"][data-k="${k}"]`;
-      const title = pg => pg.evaluate(() => { const e = document.querySelector('.map-title'), r = e.getBoundingClientRect(), hits = [...document.querySelectorAll('.mapwrap button')].filter(b => { const q = b.getBoundingClientRect(); return q.width && q.left < r.right && q.right > r.left && q.top < r.bottom && q.bottom > r.top; });
+      const title = pg => pg.evaluate(() => { const e = document.querySelector('.map-title'), r = e.getBoundingClientRect(), hits = [...document.querySelectorAll('.mapwrap button')].filter(b => { if (e.contains(b)) return false; const q = b.getBoundingClientRect(); return q.width && q.left < r.right && q.right > r.left && q.top < r.bottom && q.bottom > r.top; });
         return { text: e.textContent, x: Math.round(r.left), y: Math.round(r.top), seen: r.width > 0, over: hits.map(b => b.getAttribute('aria-label') || b.textContent) }; });
       for (const [w, h] of [[1440, 900], [1366, 650], [1280, 720]]) { const at = `${w}×${h}`, pg = await t.open('/#0', { viewport: { width: w, height: h } }); await pg.waitForTimeout(400); const a = await title(pg);
         if (!a.seen || a.text !== 'C major' || a.over.length) bad.push(`${at}: the title reads "${a.text}"${a.seen ? '' : ', unseen'}${a.over.length ? `, under ${a.over.join(', ')}` : ''}`);
@@ -102,16 +102,31 @@ export const SCENARIOS = [
         await pg.context().close(); }
       const bl = await t.open('/?view=blues'); if ((await title(bl)).text !== 'Blues in A') bad.push('the Blues view is not titled Blues in A');
       const pg = await t.open('/?chord=Dm#0'); await pg.waitForTimeout(500);
-      const state = () => pg.evaluate(() => ({ vb: document.querySelector('svg.map').getAttribute('viewBox').split(' ').map(Number), sel: document.querySelectorAll('svg.map g.sel line').length, arrows: [...document.querySelectorAll('svg.map g.trans path')].filter(p => p.getAttribute('marker-end')).length, panel: document.querySelector('.panel').textContent.slice(0, 2), card: !!document.querySelector('.line-card') }));
-      const v0 = (await state()).vb; await pg.click('[data-move="out|G"]'); await pg.waitForTimeout(900); const s0 = { ...await state(), vb: v0 }; await pg.mouse.move(500, 420); await pg.mouse.down(); await pg.mouse.move(250, 330, { steps: 8 }); await pg.mouse.up(); await pg.waitForTimeout(200);
+      const state = () => pg.evaluate(() => ({ vb: document.querySelector('svg.map').getAttribute('viewBox').split(' ').map(Number), at: (r => [r.left, r.top])([...document.querySelectorAll('svg.map g.note:not(.rep)')].find(g => /\(1\)/.test(g.textContent)).querySelector('circle').getBoundingClientRect()), sel: document.querySelectorAll('svg.map g.sel line').length, arrows: [...document.querySelectorAll('svg.map g.trans path')].filter(p => p.getAttribute('marker-end')).length, panel: document.querySelector('.panel').textContent.slice(0, 2), card: !!document.querySelector('.line-card') }));
+      const v0 = await state(); await pg.click('[data-move="out|G"]'); await pg.waitForTimeout(900); const s0 = { ...await state(), vb: v0.vb }; await pg.mouse.move(500, 420); await pg.mouse.down(); await pg.mouse.move(250, 330, { steps: 8 }); await pg.mouse.up(); await pg.waitForTimeout(200);
       if (Math.abs((await state()).vb[0] - s0.vb[0]) < 1) bad.push('the drag did not move the map');
       await pg.click(Q(0, '')); await pg.waitForTimeout(700); const s1 = await state();
-      if (Math.hypot(s1.vb[0] - s0.vb[0], s1.vb[1] - s0.vb[1]) > 0.05) bad.push(`the key's button brings the view to ${s1.vb.map(x => x.toFixed(1))}, not ${s0.vb.map(x => x.toFixed(1))}`);
+      // (the same picture: the torus may have been drawn a turn on, so where home stands on the screen, not the view's numbers)
+      if (Math.hypot(s1.at[0] - v0.at[0], s1.at[1] - v0.at[1]) > 3) bad.push(`the key's button puts home at ${s1.at.map(Math.round)}, not ${v0.at.map(Math.round)}`);
       if (s1.sel !== s0.sel || s1.arrows !== s0.arrows || s1.panel !== 'Dm' || !s1.card) bad.push('the key\'s button drops the chord or the move');
       // nothing over the key's part
       const under = await pg.evaluate(() => { const bs = [...document.querySelectorAll('.mapwrap > .maptop, .mapwrap > .zoom, .mapwrap > .mapnav')].map(b => b.getBoundingClientRect());
         return [...document.querySelectorAll('svg.map g.note:not(.rep)')].filter(g => { const q = g.querySelector('circle').getBoundingClientRect(); return bs.some(b => b.left < q.right - 3 && b.right > q.left + 3 && b.top < q.bottom - 3 && b.bottom > q.top + 3); }).map(g => g.textContent.trim()); });
       if (under.length) bad.push(`under the map's top row: ${under.join(', ')}`);
+      check(!bad.length, bad.join('; ')); } },
+  { name: 'key-view', finding: 'F99', does: 'In C at Intermediate with Dm picked, press the key\'s name over the map: the panel shows C major, its chords by job, progressions, endings, chords from outside and Change key. Choose jazz: only jazz progressions. Click Am there: Am is picked on the map; press the name again: the key is back. Pick G major under Change key: one note changes, the way there (C Am D7 G) plays with its chords lit, and "Make G major home" goes there with the way back to C still shown. At Beginner there are no numerals and no chords from outside.',
+    async run(t) { const bad = [], pg = await t.open('/?chord=Dm#0'), say = (ok, m) => { if (!ok) bad.push(m); }; await pg.waitForTimeout(500);
+      const txt = () => pg.textContent('aside.panel'), heads = () => pg.$$eval('aside.panel h3', e => e.map(x => x.firstChild.textContent).join('|'));
+      await pg.click('.keyname'); await pg.waitForTimeout(300);
+      say(await heads() === 'Chords of the key|Progressions|Ways to end a phrase|Chords from outside|Change key', `its parts are ${await heads()}`);
+      await pg.selectOption('aside.panel select[aria-label="Style"]', 'jazz'); const st = await pg.$$eval('aside.panel .kstyle + div .prow:not([hidden]) .styles', e => e.map(x => x.textContent)); say(st.length > 1 && st.every(x => /jazz/.test(x)), `jazz shows ${st.join(' / ')}`);
+      await pg.click('aside.panel .kjob .pchip:has-text("Am")'); await pg.waitForTimeout(400); say(/^Am/.test(await txt()), 'Am is not picked');
+      await pg.click('.keyname'); await pg.waitForTimeout(200); say(/^C major/.test(await txt()), 'the name does not bring the key back');
+      await pg.click('.kpick:has-text("G major")'); say(/One note changes: F becomes F♯/.test(await txt()), 'no change of notes told');
+      const row = pg.locator('.kchange .prow').first(); say((await row.locator('.pchip b').allTextContents()).join(' ') === 'C Am D7 G', 'not C Am D7 G');
+      await row.locator('.playb').click(); await pg.waitForTimeout(500); say(await row.locator('.pchip.sounding').count() === 1, 'no chord lit while it plays'); await row.locator('.playb').click();
+      await pg.click('.kgo'); await pg.waitForTimeout(900); say(/^G major/.test(await pg.textContent('.map-title')) && /^G major/.test(await txt()) && /Back to G major/.test(await txt()) && /To C major/.test(await txt()), 'G major is not home, or the way back is gone');
+      await pg.click('button[data-level=beginner]'); await pg.waitForTimeout(300); say(!/from outside/.test(await heads()) && !await pg.locator('aside.panel .pchip small').count(), 'Beginner reads numerals or outside chords');
       check(!bad.length, bad.join('; ')); } },
   { name: 'mode-home', finding: 'F100', does: 'With F picked in C major and its move to G shown, press Mixolydian under Modes: the title reads G Mixolydian, the notes of C major; the star is on G, F is ♭7 on the map and on the neck, the panel says ♭VII in G Mixolydian, the map has not moved, F and its move are still shown. Press the C button: C major again, F still picked. Press Aeolian: it is A minor. At Beginner the mode waits, and it is back at Intermediate; the address brings it back in a new window.',
     async run(t) { const bad = [], pg = await t.open('/?chord=F#0'); await pg.waitForTimeout(500);

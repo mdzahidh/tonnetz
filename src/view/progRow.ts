@@ -42,14 +42,20 @@ export const sameChord = (k: { root: string; notes: string[] }, c: { root: strin
 export function progRow(x: Shown, key: Key, lv: Level, ev: PlayEvents, here?: { root: string; notes: string[] }) {
   const beginner = lv === 'beginner', cs = chordsOf(x, key.tonic), ns = numerals(x);
   const names = cs.map(c => beginner ? beginnerChordName(c.name, key) : c.name);
+  // (Beginner reads no numerals, not in a name either: decision 25)
+  const name = beginner && /[IiVv]–/.test(x.name ?? '') ? undefined : x.name, title = (beginner && x.plain) || (name ?? (beginner ? names.join(' – ') : titleOf(x)));
+  return chordsRow({ id: titleOf(x), title, styles: x.styles ?? [], about: beginner ? '' : x.about, chords: cs, names, under: beginner ? [] : ns }, ev, here);
+}
+/** chords in a row, to hear and to pick: a progression, a cadence, the way to another key */
+export function chordsRow(r: { id: string; title: string; styles?: string[]; about: string; chords: TypedChord[]; names: string[]; under: string[] }, ev: PlayEvents, here?: { root: string; notes: string[] }) {
+  const { chords: cs, names, title } = r;
   const chips = cs.map((c, i) => {
-    const b = H('button', { type: 'button', class: 'pchip' + (here && sameChord(c, here) ? ' here' : ''), title: `Go to ${names[i]}` }, H('b', {}, names[i]), ...(beginner ? [] : [H('small', {}, ns[i])]));
+    const b = H('button', { type: 'button', class: 'pchip' + (here && sameChord(c, here) ? ' here' : ''), title: `Go to ${names[i]}` }, H('b', {}, names[i]), ...(r.under[i] ? [H('small', {}, r.under[i])] : []));
     b.addEventListener('click', () => ev.pick?.(c));
     return b;
   });
-  const title = (beginner && x.plain) || (x.name ?? (beginner ? names.join(' – ') : titleOf(x)));
-  return H('div', { class: 'prow', 'data-prog': titleOf(x) },
+  return H('div', { class: 'prow', 'data-prog': r.id },
     playButton(title, () => cs, () => chips, ev),
-    H('div', { class: 'ptxt' }, H('p', { class: 'phd' }, H('b', {}, title), ...(x.styles?.length ? [H('span', { class: 'styles' }, x.styles.join(', '))] : [])),
-      H('div', { class: 'pchips' }, ...chips), ...(beginner ? [] : [H('p', { class: 'about' }, x.about)])));
+    H('div', { class: 'ptxt' }, H('p', { class: 'phd' }, H('b', {}, title), ...(r.styles?.length ? [H('span', { class: 'styles' }, r.styles.join(', '))] : [])),
+      H('div', { class: 'pchips' }, ...chips), ...(r.about ? [H('p', { class: 'about' }, r.about)] : [])));
 }

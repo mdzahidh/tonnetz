@@ -69,10 +69,10 @@ const TYPE_NAMES: Record<string, string> = {
   '1 4 ♭7 9': 'dominant 9th sus4, no 5th', '1 4 5 ♭7 9 13': 'dominant 13th sus4', '1 4 ♭7 9 13': 'dominant 13th sus4, no 5th',
 };
 const typeName = (c: TypedChord) => c.bass ? '' : TYPE_NAMES[c.formula.join(' ')] ?? '';
-const section = (title: string, kb: string | null, ...body: (Node | null)[]) =>
+export const section = (title: string, kb: string | null, ...body: (Node | null)[]) =>
   H('section', { class: 'psec csec' }, H('h3', {}, title, ...(kb ? [info(kb)] : [])), ...body.filter((x): x is Node => !!x));
 /** a list's first rows, and a button that opens the rest in place */
-const list = (rows: HTMLElement[], cap: number, cls = 'mrows') => {
+export const list = (rows: HTMLElement[], cap: number, cls = 'mrows') => {
   const box = H('div', { class: cls }, ...rows);
   if (rows.length <= cap + 1) return box;
   rows.slice(cap).forEach(x => { x.hidden = true; });

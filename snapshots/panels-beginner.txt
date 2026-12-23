@@ -42,7 +42,7 @@ Chords in a row, in common use, with C among them.
   + Two-chord vamp: C F
   + C – G – Dm – F: C G Dm F
   + C – Dm – F – G: C Dm F G
-  + ii–V–I: Dm G C
+  + Dm – G – C: Dm G C
   + C – Em – F – G: C Em F G
 8 more
 C on its own, in any key
@@ -78,7 +78,7 @@ Progressions
 Chords in a row, in common use, with Dm among them.
   C – G – Dm – F: C G Dm F
   C – Dm – F – G: C Dm F G
-  ii–V–I: Dm G C
+  Dm – G – C: Dm G C
 Dm on its own, in any key
 Smoothest moves
 One note moves; the others stay.
@@ -198,7 +198,7 @@ Chords in a row, in common use, with G among them.
   + C – G – F – C: C G F C
   + C – G – Dm – F: C G Dm F
   + C – Dm – F – G: C Dm F G
-  + ii–V–I: Dm G C
+  + Dm – G – C: Dm G C
   + C – Em – F – G: C Em F G
 7 more
 G on its own, in any key
@@ -304,7 +304,7 @@ Chords in a row, in common use, with Cmaj7 among them.
   + Two-chord vamp: C F
   + C – G – Dm – F: C G Dm F
   + C – Dm – F – G: C Dm F G
-  + ii–V–I: Dm G C
+  + Dm – G – C: Dm G C
   + C – Em – F – G: C Em F G
 8 more
 Cmaj7 on its own, in any key
@@ -336,7 +336,7 @@ Progressions
 Chords in a row, in common use, with Dm7 among them.
   C – G – Dm – F: C G Dm F
   C – Dm – F – G: C Dm F G
-  ii–V–I: Dm G C
+  Dm – G – C: Dm G C
 Dm7 on its own, in any key
 Smoothest moves
 One note moves; the others stay.
@@ -458,7 +458,7 @@ Chords in a row, in common use, with G7 among them.
   + C – G – F – C: C G F C
   + C – G – Dm – F: C G Dm F
   + C – Dm – F – G: C Dm F G
-  + ii–V–I: Dm G C
+  + Dm – G – C: Dm G C
   + C – Em – F – G: C Em F G
 7 more
 G7 on its own, in any key
@@ -866,7 +866,7 @@ Chords in a row, in common use, with C7 among them.
   + Two-chord vamp: C F
   + C – G – Dm – F: C G Dm F
   + C – Dm – F – G: C Dm F G
-  + ii–V–I: Dm G C
+  + Dm – G – C: Dm G C
   + C – Em – F – G: C Em F G
 8 more
 C7 on its own, in any key
@@ -993,7 +993,7 @@ Chords in a row, in common use, with C6 among them.
   + Two-chord vamp: C F
   + C – G – Dm – F: C G Dm F
   + C – Dm – F – G: C Dm F G
-  + ii–V–I: Dm G C
+  + Dm – G – C: Dm G C
   + C – Em – F – G: C Em F G
 8 more
 C6 on its own, in any key
@@ -1093,7 +1093,7 @@ Chords in a row, in common use, with Cadd9 among them.
   + Two-chord vamp: C F
   + C – G – Dm – F: C G Dm F
   + C – Dm – F – G: C Dm F G
-  + ii–V–I: Dm G C
+  + Dm – G – C: Dm G C
   + C – Em – F – G: C Em F G
 8 more
 
@@ -1185,7 +1185,7 @@ Chords in a row, in common use, with E♭ among them.
   + Two-chord vamp: E♭ A♭
   + E♭ – B♭ – Fm – A♭: E♭ B♭ Fm A♭
   + E♭ – Fm – A♭ – B♭: E♭ Fm A♭ B♭
-  + ii–V–I: Fm B♭ E♭
+  + Fm – B♭ – E♭: Fm B♭ E♭
   + E♭ – Gm – A♭ – B♭: E♭ Gm A♭ B♭
 8 more
 E♭ on its own, in any key
@@ -1221,7 +1221,7 @@ Progressions
 Chords in a row, in common use, with Fm among them.
   E♭ – B♭ – Fm – A♭: E♭ B♭ Fm A♭
   E♭ – Fm – A♭ – B♭: E♭ Fm A♭ B♭
-  ii–V–I: Fm B♭ E♭
+  Fm – B♭ – E♭: Fm B♭ E♭
 Fm on its own, in any key
 Smoothest moves
 One note moves; the others stay.
@@ -1341,7 +1341,7 @@ Chords in a row, in common use, with B♭ among them.
   + E♭ – B♭ – A♭ – E♭: E♭ B♭ A♭ E♭
   + E♭ – B♭ – Fm – A♭: E♭ B♭ Fm A♭
   + E♭ – Fm – A♭ – B♭: E♭ Fm A♭ B♭
-  + ii–V–I: Fm B♭ E♭
+  + Fm – B♭ – E♭: Fm B♭ E♭
   + E♭ – Gm – A♭ – B♭: E♭ Gm A♭ B♭
 7 more
 B♭ on its own, in any key
@@ -1447,7 +1447,7 @@ Chords in a row, in common use, with E♭maj7 among them.
   + Two-chord vamp: E♭ A♭
   + E♭ – B♭ – Fm – A♭: E♭ B♭ Fm A♭
   + E♭ – Fm – A♭ – B♭: E♭ Fm A♭ B♭
-  + ii–V–I: Fm B♭ E♭
+  + Fm – B♭ – E♭: Fm B♭ E♭
   + E♭ – Gm – A♭ – B♭: E♭ Gm A♭ B♭
 8 more
 E♭maj7 on its own, in any key
@@ -1479,7 +1479,7 @@ Progressions
 Chords in a row, in common use, with Fm7 among them.
   E♭ – B♭ – Fm – A♭: E♭ B♭ Fm A♭
   E♭ – Fm – A♭ – B♭: E♭ Fm A♭ B♭
-  ii–V–I: Fm B♭ E♭
+  Fm – B♭ – E♭: Fm B♭ E♭
 Fm7 on its own, in any key
 Smoothest moves
 One note moves; the others stay.
@@ -1601,7 +1601,7 @@ Chords in a row, in common use, with B♭7 among them.
   + E♭ – B♭ – A♭ – E♭: E♭ B♭ A♭ E♭
   + E♭ – B♭ – Fm – A♭: E♭ B♭ Fm A♭
   + E♭ – Fm – A♭ – B♭: E♭ Fm A♭ B♭
-  + ii–V–I: Fm B♭ E♭
+  + Fm – B♭ – E♭: Fm B♭ E♭
   + E♭ – Gm – A♭ – B♭: E♭ Gm A♭ B♭
 7 more
 B♭7 on its own, in any key
@@ -2011,7 +2011,7 @@ Chords in a row, in common use, with E♭7 among them.
   + Two-chord vamp: E♭ A♭
   + E♭ – B♭ – Fm – A♭: E♭ B♭ Fm A♭
   + E♭ – Fm – A♭ – B♭: E♭ Fm A♭ B♭
-  + ii–V–I: Fm B♭ E♭
+  + Fm – B♭ – E♭: Fm B♭ E♭
   + E♭ – Gm – A♭ – B♭: E♭ Gm A♭ B♭
 8 more
 E♭7 on its own, in any key
@@ -2138,7 +2138,7 @@ Chords in a row, in common use, with E♭6 among them.
   + Two-chord vamp: E♭ A♭
   + E♭ – B♭ – Fm – A♭: E♭ B♭ Fm A♭
   + E♭ – Fm – A♭ – B♭: E♭ Fm A♭ B♭
-  + ii–V–I: Fm B♭ E♭
+  + Fm – B♭ – E♭: Fm B♭ E♭
   + E♭ – Gm – A♭ – B♭: E♭ Gm A♭ B♭
 8 more
 E♭6 on its own, in any key
@@ -2238,7 +2238,7 @@ Chords in a row, in common use, with E♭add9 among them.
   + Two-chord vamp: E♭ A♭
   + E♭ – B♭ – Fm – A♭: E♭ B♭ Fm A♭
   + E♭ – Fm – A♭ – B♭: E♭ Fm A♭ B♭
-  + ii–V–I: Fm B♭ E♭
+  + Fm – B♭ – E♭: Fm B♭ E♭
   + E♭ – Gm – A♭ – B♭: E♭ Gm A♭ B♭
 8 more
 
