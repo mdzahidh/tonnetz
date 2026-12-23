@@ -48,7 +48,7 @@ export const FN_WORD: Record<string, string> = { tonic: 'home, at rest', subdomi
 export const BARE_FILL = '#f1f3f6';
 /** major / minor: a light red ▲, a light blue ▼ */
 export const MAJOR_FILL = '#fbe0de', MINOR_FILL = '#dce8fb';
-/** the scale boundary's ink: its own color, apart from a selected chord's outline (near-black) and a move (blue) */
+/** the scale boundary's ink: its own color, apart from a selected chord's outline (near-black) and a move's two ends */
 export const SCALE_INK = '#0f766e';
 /** the distance line under a chord or note name: "VL | TD", one of them, or nothing */
 export const distText = (vl: number, td: number, L: Layers) =>
@@ -174,7 +174,7 @@ export interface MapHandle {
   /** a chord built from the selected note (or holding it), drawn on the map: its tones as lattice steps from its root */
   /** at: a picked chord's place on the lattice (where a move showed it), in place of the one the map would choose */
   /** notes: as the chord spells them, for a note past the map's edge (F88) */
-  chord(c: { name: string; root: number; shape: Pt[]; notes?: string[] } | null, look?: 'pick' | 'move', steps?: StepBadge[], at?: Pt[] | null): void;
+  chord(c: { name: string; root: number; shape: Pt[]; notes?: string[]; dir?: 'in' | 'out' } | null, look?: 'pick' | 'move', steps?: StepBadge[], at?: Pt[] | null): void;
   /** where the move shown last drew its other chord (lattice points, in the shape's order), null with none */
   moveAt(): Pt[] | null;
   /** draw the blues over the map; returns the region to fit: its chords, their ♭7s and both pentatonics' notes */
@@ -502,6 +502,7 @@ export function renderMap(svg: SVGSVGElement, m: MapModel, enc: Encoding, L: Lay
 
   // ---- the selected chord
   const defs = svg.querySelector('defs')!;
+  const PICK = 'var(--pick, var(--map-ink))';          // near-black; while a move shows, the color of its end (F107)
   let selPlace: [TriKind, number, number] | null = null, selPoint: Pt | null = null, selExtra: Pt[] = [];
   let chordAt: [number, number] | null = null;
   let moveQ: Pt[] | null = null;                     // where the move shown draws its other chord: Go goes there
@@ -525,7 +526,7 @@ export function renderMap(svg: SVGSVGElement, m: MapModel, enc: Encoding, L: Lay
     litSel = all.map(id); relight();
     for (const u of all) {
       const [x, y] = P(u);
-      gSel.append(S('circle', { cx: x, cy: y, r: nr(u) * 1.12, fill: 'none', stroke: 'var(--map-ink)', 'stroke-width': FS * 0.3 }));
+      gSel.append(S('circle', { cx: x, cy: y, r: nr(u) * 1.12, fill: 'none', stroke: PICK, 'stroke-width': FS * 0.3 }));
     }
   }
   function select(sel: Selection | null) {
@@ -539,7 +540,7 @@ export function renderMap(svg: SVGSVGElement, m: MapModel, enc: Encoding, L: Lay
     // its outline keeps the map's edge code: the minor 3rd dotted (Beginner: solid, as every edge is there)
     for (const q of all) for (const [u, w] of [[q[0], q[1]], [q[1], q[2]], [q[2], q[0]]]) {
       const [[x1, y1], [x2, y2]] = [P(u), P(w)], dot = !beginner && isThird(u, w);
-      gSel.append(S('line', { x1, y1, x2, y2, stroke: 'var(--map-ink)', 'stroke-linecap': 'round',
+      gSel.append(S('line', { x1, y1, x2, y2, stroke: PICK, 'stroke-linecap': 'round',
         ...(dot ? { 'stroke-width': FS * 0.4, 'stroke-dasharray': `0 ${FS * 0.75}` } : { 'stroke-width': FS * 0.3 }) }));
     }
     // a badge on each edge: the move that flips the chord across it
@@ -578,40 +579,42 @@ export function renderMap(svg: SVGSVGElement, m: MapModel, enc: Encoding, L: Lay
     }
   }
   // ---- a transition between the selected chord and another
-  const MV = '#1d4ed8';
+  // (F107: a move's two ends in two colors by direction, the same on the map, in its card, on the neck and in the
+  // book: the chord it leaves in --mv-from, the one it lands on, and the voices' arrows, in --mv-to)
+  const FROM = 'var(--mv-from)', MV = 'var(--mv-to)';
   const mkMv = S('marker', { id: 'arr-mv', viewBox: '0 0 10 10', refX: 8, refY: 5, markerWidth: 3.2, markerHeight: 3.2, orient: 'auto' });
   mkMv.append(S('path', { d: 'M0,0 L10,5 L0,10 z', fill: MV }));
   defs.append(mkMv);
-  /** the other chord of a move, in the moves' blue, drawn after (over) the selection: its triangles tinted, its
+  /** the other chord of a move, in its end's color, drawn after (over) the selection: its triangles tinted, its
    *  edges in the map's code (5ths and major 3rds solid, minor 3rds dotted; Beginner all solid), a tone with no
    *  lattice neighbor in it on a thin line from the root, and every note of it on the map ringed, a note it adds
    *  (C → Cadd9: D) as much as one an arrow reaches */
-  function drawOther(q: Pt[], notes?: string[]) {
-    pastTris(gMoveBase, q, notes); pastNotes(gMove, q, MV, notes);
+  function drawOther(q: Pt[], ink: string, notes?: string[]) {
+    pastTris(gMoveBase, q, notes); pastNotes(gMove, q, ink, notes);
     const on = (p: Pt) => has.has(id(p));
     const adj = (u: Pt, w: Pt) => { const da = w[0] - u[0], db = w[1] - u[1];
       return (Math.abs(da) + Math.abs(db) === 1 || (da === 1 && db === -1) || (da === -1 && db === 1)); };
     for (let i = 0; i < q.length; i++) for (let j = i + 1; j < q.length; j++) for (let k = j + 1; k < q.length; k++)
       if (adj(q[i], q[j]) && adj(q[j], q[k]) && adj(q[i], q[k]))
-        gMoveBase.append(S('polygon', { points: [q[i], q[j], q[k]].map(p => P(p).join(',')).join(' '), fill: MV, 'fill-opacity': 0.14 }));
+        gMoveBase.append(S('polygon', { points: [q[i], q[j], q[k]].map(p => P(p).join(',')).join(' '), fill: ink, 'fill-opacity': 0.14 }));
     for (let i = 0; i < q.length; i++) for (let j = i + 1; j < q.length; j++) if (adj(q[i], q[j])) {
       const [[x1, y1], [x2, y2]] = [P(q[i]), P(q[j])], dot = !beginner && isThird(q[i], q[j]);
-      gMoveBase.append(S('line', { x1, y1, x2, y2, stroke: MV, 'stroke-linecap': 'round',
+      gMoveBase.append(S('line', { x1, y1, x2, y2, stroke: ink, 'stroke-linecap': 'round',
         ...(!(on(q[i]) && on(q[j])) ? PAST : dot ? { 'stroke-width': FS * 0.4, 'stroke-dasharray': `0 ${FS * 0.75}` } : { 'stroke-width': FS * 0.3 }) }));
     }
     const alone = (p: Pt) => !q.some(o => o !== p && adj(o, p));
     for (const p of q.slice(1)) if (alone(p)) {
       const [[x1, y1], [x2, y2]] = [P(q[0]), P(p)];
-      gMoveBase.append(S('line', { x1, y1, x2, y2, stroke: MV, 'stroke-width': FS * 0.12, 'stroke-dasharray': `${FS * 0.4} ${FS * 0.3}` }));
+      gMoveBase.append(S('line', { x1, y1, x2, y2, stroke: ink, 'stroke-width': FS * 0.12, 'stroke-dasharray': `${FS * 0.4} ${FS * 0.3}` }));
     }
     for (const p of q.filter(on)) {
       const [x, y] = P(p);
-      gMove.append(S('circle', { cx: x, cy: y, r: nr(p) * 1.16, fill: 'none', stroke: MV, 'stroke-width': NR * 0.16 }));
+      gMove.append(S('circle', { cx: x, cy: y, r: nr(p) * 1.16, fill: 'none', stroke: ink, 'stroke-width': NR * 0.16 }));
     }
   }
   function transition(t: TransitionView | null) {
     gMoveBase.replaceChildren(); gMove.replaceChildren();
-    litMove = []; relight(); moveQ = null;
+    litMove = []; relight(); moveQ = null; svg.style.removeProperty('--pick');
     if (!t || !(selPlace || pickQ)) return;
     // from the selected triangle, or from a picked chord (typed in) where it is drawn
     const here = selPlace ? [...tri(...selPlace), ...selExtra] : pickQ!;
@@ -634,14 +637,25 @@ export function renderMap(svg: SVGSVGElement, m: MapModel, enc: Encoding, L: Lay
     if (sub) { const from = other[0][1] > here[0][1] ? other[0] : here[0];
       gMoveBase.append(S('polyline', { points: [0, 1, 2, 3, 4].map(i => P([from[0] + i, from[1] + 1 - i]).join(',')).join(' '), class: 'tt-line', fill: 'none', stroke: '#e53e3e', 'stroke-opacity': 0.28, 'stroke-width': FS * 0.9, 'stroke-linecap': 'round' })); }
     litMove = others.flatMap(q => [vkey(q.slice(0, 3)), ...q.map(id)]); relight();   // its triangles (if drawn) and notes come forward
-    // its shape, drawn over the selection (C → C6: the blue over the black): the map's edge code in the moves' blue
-    others.forEach(q => drawOther(q, t.notes));
+    // its shape, drawn over the selection (C → C6): the map's edge code in its end's color
+    const [mine, theirs] = t.dir === 'in' ? [MV, FROM] : [FROM, MV];
+    others.forEach(q => drawOther(q, theirs, t.notes));
+    // the chord picked is the move's other end: its outline takes that color while the move shows, its triangles are
+    // tinted and its notes ringed as the other's are, outside the ring of a note the two share
+    svg.style.setProperty('--pick', mine);
+    const near1 = (u: Pt, w: Pt) => { const da = w[0] - u[0], db = w[1] - u[1]; return Math.abs(da) + Math.abs(db) === 1 || da * db === -1; };
+    here.forEach((u, i) => here.slice(i + 1).forEach((w, j) => here.slice(i + j + 2).forEach(z => { if (near1(u, w) && near1(w, z) && near1(u, z))
+      gMoveBase.append(S('polygon', { points: [u, w, z].map(p => P(p).join(',')).join(' '), fill: mine, 'fill-opacity': 0.14 })); })));
+    for (const p of here.filter(p => has.has(id(p)))) {
+      const [x, y] = P(p), both = other.some(u => id(u) === id(p));
+      gMove.append(S('circle', { cx: x, cy: y, r: nr(p) * (both ? 1.33 : 1.16), fill: 'none', stroke: mine, 'stroke-width': NR * 0.16 }));
+    }
     const dim = t.shape.length >= 3 && t.shape[2][0] === 2 && t.shape[2][1] === -2;
     // its name, where the map's own label would not say it (a 7th or diminished chord)
     if (t.shape.length > 3 || dim || t.free) for (const cp of others.map(q => q.map(P))) {
       const n = dim || t.free ? cp.length : 3;
       const [lx, ly] = cp.slice(0, n).reduce(([x, y], [u, v]) => [x + u / n, y + v / n], [0, 0]);
-      gMove.append(S('text', { x: lx, y: ly + FS * 1.9, 'font-size': FS * 1.05, 'font-weight': 700, fill: MV, 'text-anchor': 'middle',
+      gMove.append(S('text', { x: lx, y: ly + FS * 1.9, 'font-size': FS * 1.05, 'font-weight': 700, fill: theirs, 'text-anchor': 'middle',
         stroke: 'var(--map-bg)', 'stroke-width': FS * 0.22, 'paint-order': 'stroke' }, t.name));
     }
     // each voice: from its note in one chord to its note in the other, labeled in frets
@@ -666,8 +680,8 @@ export function renderMap(svg: SVGSVGElement, m: MapModel, enc: Encoding, L: Lay
   // ---- a chord built from the selected note: its tones on the lattice, its intervals as the map draws them
   // (5ths and major 3rds solid, minor 3rds dotted), its triangles tinted, the selected note's copy as anchor
   // look: 'pick', a chord picked (typed in, or from a note's chords), drawn as a click on the map draws its pick: a
-  // near-black outline along its edges; 'move', the other end of a move in the panel, in the moves' blue
-  function chord(c: { name: string; root: number; shape: Pt[]; notes?: string[] } | null, look: 'pick' | 'move' = 'pick', steps: StepBadge[] = [], at: Pt[] | null = null) {
+  // near-black outline along its edges; 'move', the other end of a move in the panel, in its end's color
+  function chord(c: { name: string; root: number; shape: Pt[]; notes?: string[]; dir?: 'in' | 'out' } | null, look: 'pick' | 'move' = 'pick', steps: StepBadge[] = [], at: Pt[] | null = null) {
     chordAt = null; if (look === 'pick') pickQ = null;
     gPick.replaceChildren(); gBadge.querySelectorAll('.step').forEach(b => b.remove());
     if (!c) { gMoveBase.replaceChildren(); gMove.replaceChildren(); litMove = []; relight(); moveQ = null; return; }
@@ -703,10 +717,10 @@ export function renderMap(svg: SVGSVGElement, m: MapModel, enc: Encoding, L: Lay
     const adj = (u: Pt, w: Pt) => { const da = w[0] - u[0], db = w[1] - u[1];
       return shown(u) && shown(w) && (Math.abs(da) + Math.abs(db) === 1 || (da === 1 && db === -1) || (da === -1 && db === 1)); };
     const third = (u: Pt, w: Pt) => !beginner && isThird(u, w);
-    const pick = look === 'pick', ink = pick ? 'var(--map-ink)' : MV, gBase = pick ? gPick : gMoveBase;
+    const pick = look === 'pick', ink = pick ? PICK : c.dir === 'in' ? FROM : MV, gBase = pick ? gPick : gMoveBase;
     const all = [q, ...twins(q)];     // every copy alike (F87, D4)
     if (pick) all.forEach(q => pastTris(gPick, q, c.notes));
-    if (!pick) all.forEach(q => drawOther(q, c.notes));     // a move's other end: as a transition draws it
+    if (!pick) all.forEach(q => drawOther(q, ink, c.notes));     // a move's other end: as a transition draws it
     else for (const q of all) for (let i = 0; i < q.length; i++) for (let j = i + 1; j < q.length; j++) if (adj(q[i], q[j])) {
       const [[x1, y1], [x2, y2]] = [P(q[i]), P(q[j])];
       // picked: every edge as the pick's outline (a triangle typed in looks just like one clicked)

@@ -28,7 +28,7 @@ export function lineDiagram(m: LineMove) {
   const added = (m.added ?? []).map(n => ({ n, b: at(n) })), dropped = (m.dropped ?? []).map(n => ({ n, a: at(n) }));
   const xs = [...voices.flatMap(v => [v.a, v.b]), ...added.map(v => v.b), ...dropped.map(v => v.a)], lo = Math.min(...xs) - 1, hi = Math.max(...xs) + 1;
   // every tritone in the moving chord (a dominant 7th has one, its 3rd and 7th; a diminished 7th two), each
-  // bracketed over the top line in its own color, its two notes in that color: these are what pull
+  // bracketed over the top line in its own color, its two notes' names in that color: these are what pull
   const tts: [typeof voices[number], typeof voices[number]][] = [];
   voices.forEach((u, i) => voices.slice(i + 1).forEach(w => { if (mod(pcOf(u.from) - pcOf(w.from), 12) === 6) tts.push(u.a < w.a ? [u, w] : [w, u]); }));
   const Y1 = 40 + 16 * tts.length, Y2 = Y1 + 62, H_ = Y2 + 32;
@@ -67,7 +67,7 @@ export function lineDiagram(m: LineMove) {
       el('text', { x: lx + (dx > 0 ? -7 : 7), y: ly + 4, class: 'fr', 'text-anchor': dx > 0 ? 'end' : 'start' },
         `${v.frets > 0 ? '+' : '−'}${Math.abs(v.frets)}`);
     }
-    el('circle', { cx: x1, cy: Y1, r: 6, class: 'n src', ...(red ? { style: `fill:${TT[ti % 2]}` } : {}) });
+    el('circle', { cx: x1, cy: Y1, r: 6, class: 'n src' });
     el('text', { x: x1, y: Y1 - 12, class: 'nm', ...(red ? { style: `fill:${TT[ti % 2]}` } : {}) }, v.from);
   }
   for (const b of new Set(voices.map(v => v.b))) {
@@ -96,6 +96,6 @@ export function lineCard(m: LineMove, close: () => void, go?: { name: string; ac
   // going there: the move was only shown; this makes its other chord the one picked (Back returns)
   const goB = go ? H('button', { type: 'button', class: 'lc-go', title: `Make ${go.name} the chord on display` }, `Go to ${go.name}`) : null;
   goB?.addEventListener('click', go!.act);
-  return H('div', { class: 'line-card' }, H('div', { class: 'lc-head', title: 'Drag to move' }, g, H('b', {}, `${m.src.name} → ${m.dst.name}`), x), lineDiagram(m),
+  return H('div', { class: 'line-card' }, H('div', { class: 'lc-head', title: 'Drag to move' }, g, H('b', {}, H('span', { class: 'mv-from' }, m.src.name), ' → ', H('span', { class: 'mv-to' }, m.dst.name)), x), lineDiagram(m),
     ...(goB ? [H('div', { class: 'lc-foot' }, goB)] : []));
 }

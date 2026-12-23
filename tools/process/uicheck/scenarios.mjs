@@ -131,6 +131,20 @@ export const SCENARIOS = [
       const h = await pg.locator('.line-card .lc-head').boundingBox(); await drag(pg, 'the move\'s card', [h.x + 40, h.y + 12], [h.x - 200, h.y - 120]);
       const g = await pg.locator('.dock-grip').boundingBox(); await drag(pg, 'the neck\'s edge', [g.x + g.width * 0.3, g.y + g.height / 2], [g.x + g.width * 0.3, g.y + 90]);
       check(!bad.length, bad.join('; ')); } },
+  { name: 'move-ends', finding: 'F107', does: 'Pick Dm and show its move to G, then the move from A7 into Dm: the chord a move leaves has one color and the chord it lands on another, the same two on the map (outline and rings), in the move\'s window (title, names, dots, arrows) and over the neck, whichever of the two is the chord picked. Close the window: the chord picked is outlined in black again.',
+    async run(t) { const pg = await t.open('/?chord=Dm#0'), bad = []; await pg.waitForTimeout(500);
+      const look = () => pg.evaluate(() => { const css = (q, k) => [...new Set([...document.querySelectorAll(q)].map(e => getComputedStyle(e)[k]))].join(' + ');
+        const probe = v => { const e = document.createElement('i'); e.style.color = v; document.body.append(e); const c = getComputedStyle(e).color; e.remove(); return c; };
+        return { from: probe('var(--mv-from)'), to: probe('var(--mv-to)'), ink: probe('var(--map-ink)'), picked: css('svg.map g.sel line', 'stroke'), other: css('svg.map g.trans-base line', 'stroke'), arrows: css('svg.map g.trans path', 'stroke'), rings: css('svg.map g.trans circle', 'stroke'),
+          left: [css('.line-card .mv-from', 'color'), css('.line-diagram .cn.src', 'fill'), css('.line-diagram .n.src', 'fill'), css('.ds-subject .pc.from', 'borderTopColor')], lands: [css('.line-card .mv-to', 'color'), css('.line-diagram .cn.dst', 'fill'), css('.line-diagram .n.dst', 'stroke'), css('.line-diagram .mv', 'stroke'), css('.ds-subject .pc.to', 'borderTopColor')] }; });
+      for (const [key, out] of [['out|G', true], ['in|A7', false]]) { const b = pg.locator(`[data-move="${key}"]`).first(); if (!(await b.count())) { bad.push(`no move ${key}`); continue; }
+        await b.click(); await pg.waitForTimeout(700); const c = await look();
+        if (c.from === c.to || c.from === c.ink || c.to === c.ink) bad.push('the two ends and the grid are not three colors');
+        if (c.picked !== (out ? c.from : c.to)) bad.push(`${key}: the chord picked is ${c.picked}`); if (c.other !== (out ? c.to : c.from)) bad.push(`${key}: the other chord is ${c.other}`);
+        if (c.arrows !== c.to) bad.push(`${key}: the arrows are ${c.arrows}`); if (c.rings.split(' + ').sort().join() !== [c.from, c.to].sort().join()) bad.push(`${key}: the rings are ${c.rings}`);
+        if (c.left.some(x => x !== c.from)) bad.push(`${key}: the chord left is ${c.left.join(', ')}`); if (c.lands.some(x => x !== c.to)) bad.push(`${key}: the chord it lands on is ${c.lands.join(', ')}`); }
+      await pg.click('.line-card .x-close'); await pg.waitForTimeout(200); const e = await look(); if (e.picked !== e.ink) bad.push(`with no move shown the chord picked is ${e.picked}`);
+      check(!bad.length, bad.join('; ')); } },
   { name: 'map-readable', finding: 'U1', does: 'At the default view on a desktop screen (1440 × 900) the map opens on the key, and every chord name and note name on it is large enough to read; it stays so with the details panel open, and with the neck folded and opened again.',
     async run(t) { const pg = await t.open('/'), want = t.cfg.readable, bad = [];
       const measure = async where => { await pg.waitForTimeout(450);

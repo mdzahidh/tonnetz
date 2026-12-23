@@ -157,7 +157,7 @@ these tables, so keep the format exactly.
 | key-map | The key's map, shared with its relative minor (`mapView.ts`, `homeMap.ts`) | MAP-1, MAP-2, MAP-7 |
 | map-copies | Every copy of a note or chord picked, pointed at or moved to as one; a move's other chord drawn next to the one picked; whatever is lit is named, past the map's edge too (`copies.ts`, `mapView.ts`) | MAP-16, MAP-17, MODEL-8 |
 | full-torus | The map is the whole torus laid flat, in the Key and Blues views, going round as it is dragged (`torus.ts`) | MAP-18 |
-| move-card | A move's card: floats, drags, folds to its name (`lineDiagram.ts`, `main.ts`) | MAP-21 |
+| move-card | A move's card: floats, drags, folds to its name (`lineDiagram.ts`, `main.ts`); its two ends in their colors, here and everywhere a move is drawn | MAP-21, MAP-24 |
 | map-title | The map's top row: the home it counts from, named, and what acts on the map | MAP-19, MAP-22 |
 | outside-labels | Numbers and numerals on what is lit outside the key (not yet built) | MAP-20 |
 | circle-of-fifths | The map rolled into the circle of fifths: the rows slide into one strip, which closes into the ring (`rings.ts`) | MAP-2, MAP-5 |

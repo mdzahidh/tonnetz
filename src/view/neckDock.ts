@@ -115,8 +115,7 @@ export interface DockInput {
   blues?: boolean;
   /** the learner's level: Beginner sees the key's notes and the chord's shape; Advanced adds inversions and avoid notes */
   level?: 'beginner' | 'intermediate' | 'advanced';
-  /** a move on show: its two chords, source first, each in its color on the map (the selection near-black, the
-   *  other chord blue); the one pressed is on the neck, and a click turns the neck to the other */
+  /** a move on show: its two chords, source first, each in its end's color, as on the map (F107); the one pressed is on the neck, and a click turns the neck to the other */
   pair?: { items: { name: string; role: 'sel' | 'other' }[]; on: number; pick(i: number): void };
 }
 
@@ -604,7 +603,7 @@ export function renderDock(el: HTMLElement, o: DockInput) {
   }
   // ---- the neck's subject (F77): what it draws, named over it, first in the row of its controls, so it stays with
   // the neck when the column beside it folds away: the chord in its symbol, or a move's two chords, source → target, in
-  // their map colors (the selection near-black, the other blue), one on the neck at a time, pressed; with the neck on
+  // their map colors (from, to: F107), one on the neck at a time, pressed; with the neck on
   // a scale, the scale's name, pressed, and a chord's chip turns the neck back to it. What is said about it (its grip,
   // notes, numbering and scale) is in a card under the notes button beside it
   const cap = (t: string) => t[0].toUpperCase() + t.slice(1);
@@ -616,8 +615,8 @@ export function renderDock(el: HTMLElement, o: DockInput) {
     return b;
   };
   const outside = !!sc?.outside && !bl;
-  const chip = (name: string, role: 'sel' | 'other' | 'one', on: boolean, go: () => void) => {
-    const b = H('button', { type: 'button', class: `pc ${role}`, 'aria-pressed': String(on),
+  const chip = (name: string, role: 'sel' | 'other' | 'one', on: boolean, go: () => void, end = '') => {
+    const b = H('button', { type: 'button', class: `pc ${role}${end}`, 'aria-pressed': String(on),
       title: outside && role !== 'other' && c?.name === name ? `${name}: outside ${keyName}` : `Show ${name} on the neck` }, name,
       ...(outside && role !== 'other' && c?.name === name ? [warnIcon(14)] : []));
     b.addEventListener('click', go);
@@ -637,7 +636,7 @@ export function renderDock(el: HTMLElement, o: DockInput) {
         arrow.append(S('path', { d: 'M2 8h11M9 4l4 4-4 4', fill: 'none', stroke: 'currentColor', 'stroke-width': 1.8, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }));
         chips.push(arrow);
       }
-      chips.push(chip(it.name, it.role, v === 'chord' && pr.on === i, () => { view = 'chord'; if (pr.on === i) redraw(); else pr.pick(i); }));
+      chips.push(chip(it.name, it.role, v === 'chord' && pr.on === i, () => { view = 'chord'; if (pr.on === i) redraw(); else pr.pick(i); }, i ? ' to' : ' from'));
     });
   } else if (c) chips.push(chip(c.name, 'one', v === 'chord', () => { view = 'chord'; redraw(); }));
   // the words about it, line by line

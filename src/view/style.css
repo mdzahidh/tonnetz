@@ -22,6 +22,7 @@
 }
 :root {
   --gold: #d69e2e; --home: #c53030;
+  --mv-from: #b45309; --mv-to: #1d4ed8;   /* a move's two ends (F107), the same everywhere: the chord it leaves, the chord it lands on */
   --warn: #9a5800; --warn-bg: #fff8eb; --warn-line: #f0d29a;
   color-scheme: light; font-family: var(--font-ui); color: var(--ink); background: var(--bg);
   font-size: var(--fs-body); line-height: 1.45;
@@ -345,17 +346,17 @@ button.irow:hover { border-color: var(--line-strong); background: var(--soft); }
 /* the reminder that a dominant pulls into both modes */
 .also { display: block; margin: 6px 0 4px; padding: 5px 9px; border-left: 3px solid var(--accent); border-radius: 4px; background: var(--accent-soft); }
 .also b { color: var(--accent); }
-/* the tritone diagram: half steps to scale; tritone notes filled red, target notes as rings */
+/* the tritone diagram: half steps to scale; the tritone's bracket and names red, its notes in the color of the chord a move leaves, the target's as rings in its own (F107) */
 svg.ttd { display: block; margin: 6px 0 2px; max-width: 100%; height: auto; overflow: visible; }
 .ttd .ax { stroke: var(--mute); stroke-width: 1; }
 .ttd .tt-br { fill: none; stroke: #c53030; stroke-width: 1.4; }
 .ttd .tt-lbl { font-size: 11px; fill: #c53030; text-anchor: middle; }
-.ttd circle.tt { fill: #c53030; }
-.ttd circle.tg { fill: var(--card); stroke: var(--accent); stroke-width: 2; }
+.ttd circle.tt { fill: var(--mv-from); }
+.ttd circle.tg { fill: var(--card); stroke: var(--mv-to); stroke-width: 2; }
 .ttd .nm { font-size: var(--fs-small); font-weight: 600; text-anchor: middle; }
-.ttd .nm.tt { fill: #c53030; } .ttd .nm.tg { fill: var(--accent); }
-.ttd .pull { fill: none; stroke: var(--ink); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
-.ttd .step { font-size: 12px; font-weight: 600; text-anchor: middle; fill: var(--ink); }
+.ttd .nm.tt { fill: #c53030; } .ttd .nm.tg { fill: var(--mv-to); }
+.ttd .pull { fill: none; stroke: var(--mv-to); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.ttd .step { font-size: 12px; font-weight: 600; text-anchor: middle; fill: var(--mv-to); }
 /* a row whose move is shown on the map: the map's blue */
 .move[aria-pressed="true"], .irow[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); box-shadow: inset 0 0 0 1px var(--accent); }
 
@@ -367,13 +368,13 @@ svg.ttd { display: block; margin: 6px 0 2px; max-width: 100%; height: auto; over
 svg.line-diagram { display: block; overflow: visible; }
 .line-diagram .ax { stroke: var(--mute); stroke-width: 1; }
 .line-diagram .cn { font-size: var(--fs-ui); font-weight: 700; }
-.line-diagram .cn.src { fill: var(--accent); } .line-diagram .cn.dst { fill: var(--ink); }
-.line-diagram .n.src { fill: var(--accent); }
-.line-diagram .n.dst { fill: var(--card); stroke: var(--ink); stroke-width: 2; }
+.mv-from { color: var(--mv-from); } .mv-to { color: var(--mv-to); }
+.line-diagram .cn.src, .line-diagram .n.src { fill: var(--mv-from); } .line-diagram .cn.dst { fill: var(--mv-to); }
+.line-diagram .n.dst { fill: var(--card); stroke: var(--mv-to); stroke-width: 2; }
 .line-diagram .nm { font-size: 13px; font-weight: 600; text-anchor: middle; fill: var(--ink); }
-.line-diagram .mv { fill: none; stroke: var(--accent); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.line-diagram .mv { fill: none; stroke: var(--mv-to); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .line-diagram .held { stroke: var(--mute); stroke-width: 1.4; stroke-dasharray: 4 3; }
-.line-diagram .fr { font-size: 12px; font-weight: 700; fill: var(--accent); }
+.line-diagram .fr { font-size: 12px; font-weight: 700; fill: var(--mv-to); }
 .line-diagram .ttb { fill: none; stroke-width: 1.4; }
 .line-diagram .ttl { font-size: var(--fs-caption); font-weight: 600; text-anchor: middle; }
 /* a clicked note: the circle takes the click */
@@ -1045,17 +1046,18 @@ body[data-level="beginner"] .ds-neck .sc-lab:not(.dim) { transform: translateY(3
 .level-hint .x-close { margin: -4px -6px -4px 0; }   /* the full target, within the hint's own height */
 
 /* the neck's subject (F77), first in the row over it: the chord in its symbol, or a move's two chords, source
-   first, each in its color on the map (the selection near-black, the other chord the moves' blue), or the scale; the
+   first, each in its end's color, as on the map (F107), or the scale; the
    one on the neck filled. The row's heading, so a size up from its buttons and bold */
 .ds-subject { display: flex; align-items: center; gap: 6px; height: 28px; margin: 2px 0 0; white-space: nowrap; box-sizing: border-box; }
 .ds-subject .pc { font: inherit; font-size: var(--fs-ui); font-weight: 800; line-height: 1; padding: 4px 12px; height: 28px; box-sizing: border-box;
   border-radius: var(--radius-sm); cursor: pointer; background: var(--card); border: 2px solid currentColor;
   display: inline-flex; align-items: center; gap: 5px; }
-.ds-subject .pc.sel, .ds-subject .pc.one, .ds-subject .pc.scale { color: var(--ink); }
+.ds-subject .pc.one, .ds-subject .pc.scale { color: var(--ink); }
 .ds-subject .pc-rule { width: 1px; height: 20px; margin: 0 4px; background: var(--line-strong); flex: none; }
-.ds-subject .pc.other { color: var(--accent); }
-.ds-subject .pc[aria-pressed="true"]:is(.sel, .one, .scale) { background: var(--selected); border-color: var(--selected); color: var(--on-ink); }
-.ds-subject .pc[aria-pressed="true"].other { background: var(--accent); border-color: var(--accent); color: var(--on-ink); }
+.ds-subject .pc.from { color: var(--mv-from); } .ds-subject .pc.to { color: var(--mv-to); }
+.ds-subject .pc[aria-pressed="true"]:is(.one, .scale) { background: var(--selected); border-color: var(--selected); color: var(--on-ink); }
+.ds-subject .pc[aria-pressed="true"].from { background: var(--mv-from); border-color: var(--mv-from); color: var(--on-ink); }
+.ds-subject .pc[aria-pressed="true"].to { background: var(--mv-to); border-color: var(--mv-to); color: var(--on-ink); }
 .ds-subject .pc svg { flex: none; }
 .ds-subject .pc-arrow { color: var(--ink); flex: none; }
 /* its notes: a button beside it, and their card under it, as the legend's (F66, F71) */

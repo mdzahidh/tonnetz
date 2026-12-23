@@ -1158,7 +1158,7 @@ const transitionView = (p: Preview): TransitionView => ({
 });
 let shownFor = '';
 let shownPv: BluesPreview | null = null;
-/** the neck's two buttons for the move on show (source first), in the map's colors */
+/** the neck's two buttons for the move on show (source first), in the move's colors */
 function pairInput() {
   const np = neckPair;
   if (!np) return undefined;
@@ -1169,7 +1169,7 @@ function pairInput() {
 let noteChord: Parameters<MapHandle['chord']>[0] = null;   // a note panel's chord, drawn from the note
 /** a move on the map: its other chord, or its transition from the selection */
 function paintMove(p: BluesPreview | null) {
-  if (p?.away) { handle.transition(null); handle.chord({ name: p.name, root: pcOf(p.root), shape: SHAPE[p.quality], notes: readName(p.name)?.notes }, 'move'); }
+  if (p?.away) { handle.transition(null); handle.chord({ name: p.name, root: pcOf(p.root), shape: SHAPE[p.quality], notes: readName(p.name)?.notes, dir: p.dir }, 'move'); }
   else handle.transition(p && transitionView(p));
 }
 /** a move picked in the panel: drawn on the map, and as a line diagram in a card on it */

@@ -47,12 +47,12 @@
 
 /* ---- the dominant of a chord, on the map */
 .book-dom { cursor: pointer; }
-.book-dom-tri { fill: #1d4ed8; fill-opacity: .14; stroke: #1d4ed8; stroke-width: 0.05; stroke-linejoin: round; }
+.book-dom-tri { fill: var(--mv-from); fill-opacity: .14; stroke: var(--mv-from); stroke-width: 0.05; stroke-linejoin: round; }
 .book-dom:hover .book-dom-tri { fill-opacity: .24; }
-.book-dom-sev { stroke: #1d4ed8; stroke-width: 0.09; stroke-linecap: round; stroke-dasharray: 0 0.2; }
+.book-dom-sev { stroke: var(--mv-from); stroke-width: 0.09; stroke-linecap: round; stroke-dasharray: 0 0.2; }
 .book-dom-out { fill: none; stroke: var(--home); stroke-width: 0.06; }
 .book-dom-name { font-size: 0.26px; font-weight: 700; fill: var(--home); font-family: var(--font-ui); paint-order: stroke; stroke: var(--map-bg); stroke-width: 0.06px; }
-.book-dom-label { font-size: 0.24px; font-weight: 700; fill: #1d4ed8; font-family: var(--font-ui); pointer-events: none; }
+.book-dom-label { font-size: 0.24px; font-weight: 700; fill: var(--mv-from); font-family: var(--font-ui); pointer-events: none; }
 
 /* ---- the shared tritone */
 .book-tt-dot { fill: var(--card); stroke: var(--ink-2); stroke-width: 1.5; }
