@@ -333,7 +333,8 @@ rightCol.addEventListener('click', () => { if (!panelOpen && wide.matches) setPa
 // opened for yet (so a fold holds until the next chord or note)
 let openedFor = '';
 new MutationObserver(() => {
-  const only = panel.childElementCount === 1 && panel.firstElementChild!.classList.contains('hint');
+  // (the key's own view opens nothing: at the start the map has the room, and its name over the map opens the view)
+  const only = (settings.mode === 'key' && !typed && !selected && !selNote) || (panel.childElementCount === 1 && panel.firstElementChild!.classList.contains('hint'));
   if (only || !panel.childElementCount) { openedFor = ''; return; }
   const k = [settings.mode, home.join(), typed?.name, selected ? triadOf(selected).names.join() + triadOf(selected).kind : '', selNote?.join(), bluesChord, bluesBarIdx].join('|');
   if (k !== openedFor) { openedFor = k; if (!panelOpen) setPanel(true); if (bookTab && bookFront) tabDetails.classList.add('new'); }

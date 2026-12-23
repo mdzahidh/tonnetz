@@ -1699,7 +1699,7 @@ export const SCENARIOS = [
         await pg.fill('#chord-in', ''); await typed('typing G7', 'G7'); await typed('typing F♯ø7', 'F#m7b5');
         await act('Beginner', 'button[data-level=beginner]', null, back('button[data-level=intermediate]')); await act('Advanced', 'button[data-level=advanced]', null, back('button[data-level=beginner]')); await act('a move', 'aside.panel .mrow');
         await act('the circle', 'button.toggle[data-circle]'); await act('the flat map', 'button.toggle[data-circle]');
-        await act('an ⓘ', 'button.info'); await pg.keyboard.press('Escape'); await act('the knowledge base', 'button.kb-open'); await toc(pg); await act('a chapter', '.kb-list button.kb-ch[data-chapter]');
+        await act('an ⓘ', 'button.info', null, () => pg.keyboard.press('Escape')); await pg.keyboard.press('Escape'); await act('the knowledge base', 'button.kb-open'); await toc(pg); await act('a chapter', '.kb-list button.kb-ch[data-chapter]');
         if (slow.length) bad.push(`${cpu > 1 ? `on a ${cpu}× slower processor ` : ''}over ${max}ms: ${slow.join(', ')}`); }
       check(!bad.length, bad.join('; ')); } },
 
