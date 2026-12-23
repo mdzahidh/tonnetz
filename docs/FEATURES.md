@@ -35,6 +35,7 @@ these tables, so keep the format exactly.
 | keys-with-chord | "Keys with this chord", relative and parallel keys (`theory.ts`) | THEORY-7 |
 | chord-scale | A chord's scale in the key, its tensions, avoid notes and upper triads (`chordScale.ts`) | THEORY-8 |
 | note-facts | What a note is in the home key (`notes.ts`) | THEORY-9 |
+| moves-any-key | The moves of a chord, the same in every key, with what the home key and practice say of them (agreed, not yet built: ARCH D5) | THEORY-10, THEORY-11, THEORY-12, THEORY-13, THEORY-14 |
 
 ### SPELL — One spelling rule
 

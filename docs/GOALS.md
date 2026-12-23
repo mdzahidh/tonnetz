@@ -17,8 +17,9 @@ tensions and the points marked *added* are Claude's reading, for him to correct.
 
 ## 1. What Tonnetz is for, and for whom
 
-Tonnetz is a working instrument for understanding harmony on the guitar: a key's neighborhood drawn as a map,
-with every chord, note, move and shape one click away.
+Tonnetz is a working instrument for understanding harmony on the guitar: the twelve notes, the chords they make
+and the moves between those chords, drawn as one map and read from whichever key the player is in, with every
+chord, note, move and shape one click away.
 
 **Who uses it:**
 - **Professional music teachers**, to teach with: in a lesson, on a shared screen, as something to send a
@@ -44,12 +45,17 @@ way. This is the app's premise (Zahid, feedback F14, 2026-12-14).
 | **G2** | **Learning by doing, at every level** | A beginner, an intermediate player and a professional each get an app that is complete and in their own words, and each learns by acting and seeing the answer. A teacher can teach with it. |
 | **G3** | **True to the guitar** | What the neck shows is how the guitar is played and taught: shapes a hand can hold, the names guitarists use, the blues as it is played. |
 | **G4** | **Doorways to depth** | Whoever wants to learn about a thing can do so inside the app, in the context of what is on screen, through doorways that are easy to find and never in the way. |
-| **G5** | **A clean tool for the working musician** | A player who already knows the terms has a clean, functional tool for trying ideas and looking up progressions, cadences and moves, with no clutter. |
+| **G5** | **A clean tool for the working musician** | A player who already knows the terms has a clean, functional tool for trying ideas and looking up progressions, cadences and moves, with no clutter. A move musicians commonly make is there, whether it stays in the key or leaves it: no rule of the app's own stands in the way (F93). |
 | **G6** | **Every screen used well** | On each device (desktop first, then phone, then tablet) the layout and sizes make what matters in the context clear and readable: which chord, which note, which string, which box, which intervals, which fingers. What does not matter there is hidden or dimmed. |
 | **G7** | **Artful and elegant** | The look and the presentation suit people who love music: the app itself evokes art, and the art serves the function. |
 | **G8** | **The maths and physics of music, told truly and well** | The app does not shy away from the deep technical ground when it shows why music works. It is accurate, told with a human voice and a poetic touch where that fits, names the real people behind the ideas, and uses no more jargon than the truth needs. It is built in layers, from what a thing means in music down to the maths and physics beneath. It is offered in small doses, at every level including Beginner, at the moment it explains what the user is doing: one true, plain sentence and a doorway. Meaning is what moves a learner on (F14). |
 | **G9** | **Consistent and familiar** | Two similar activities work the same way. A control looks like what it does and works as people expect. One musical thing has one name, one look and one color everywhere, in every common browser. |
 | **G10** | **Fast and light** | The app runs fast and smoothly in the browser and uses no more of the user's machine (processor, memory, battery, data) than the task needs. An engineering goal, given by Zahid on 2026-12-13 (feedback F6). |
+
+### The foundation
+
+Two statements carry everything else in the app: **a note is its fret**, and **a move belongs to its chords; the
+key says what it means**.
 
 ### The bedrock: a note is its fret
 
@@ -67,6 +73,47 @@ else in the app stands on this.
 
 It serves G1 (what is said is true of what is played), G3 (the neck) and G9 (one musical thing, one look). How it
 is built is decision D4 in [ARCH.md](ARCH.md); its requirements are MODEL-8 and MAP-16.
+
+### A move belongs to its chords; the key says what it means
+
+(Zahid, feedback F93, 2026-12-22.) G7 → C is the same change of hands in every key: G stays, B rises a fret to C, F
+falls a fret to E. No key makes it exist and none can take it away. What a key adds is meaning. The app is built in
+that order, and each layer adds to the one under it:
+
+1. **The ground: frets.** Notes and chords, and how far apart they are. No key.
+2. **The moves: what the notes of two chords do.** Two different things live here and are not confused. *Smoothness*
+   is how little moves, and is the same in both directions. *Pull* is where a chord's notes lean (a tritone closing, a
+   note rising a half step onto the next chord's root), and has a direction. Neither needs a key.
+3. **The key: what a move means here.** It spells the notes, numbers the chords, and says what job the move does. The
+   same G → C arrives home in C major and leaves home in G major. A *cadence* is more than a move: it is how a
+   phrase ends, and it is heard in a key. G7 → C is the move of the authentic cadence in C; in the middle of a phrase
+   it is only a move. In C, D7 → G is V7 of V, a visit inside the key; F♯7 → B reaches a chord C major has no place
+   for, so the app names the key it belongs to: V7 → I in B.
+4. **Practice: what players do with it.** Which progressions are in common use, and in which style. V → IV is at home
+   in rock and the blues and rare in classical harmony; a dominant 7th that leans elsewhere in a jazz standard is home
+   itself in a blues. Players think in progressions, not pairs: ii–V–I, ♭VI–♭VII–i and i–♭VII–♭VI–V are each one
+   idea, and a move that lives in one is shown as part of it.
+
+The level then decides how much of this is shown.
+
+**What follows:**
+- **The key names, explains, adds and orders. It never removes.** A move that comes from a chord's own notes is
+  there in all 24 keys.
+- **A move is listed for a reason a musician would give:** a pull in its notes, a job in the key, or established use
+  in a style. Without one it is not listed (every triad could go to 23 others), and it can still be played on the map.
+- **Theory explains what players do and never overrules it.** Where theory has no neat explanation for a move in
+  common use, the move is listed all the same, and the app says that it is done and in which style.
+- **When a sentence is not true of a move, the sentence goes, not the move.**
+- **A move is one fact, read from either end.** If G7 goes to C, then G7 leads to C.
+- **Changing key is changing the reading, not the ground.** A pivot chord is one chord with two jobs: Am is vi in C
+  and ii in G, and D7 → G is then a way home in G. The app's home key changes only when the user changes it.
+- **Three kinds of near are kept apart:** near on the map, strong in pull, common in practice. V → I has the strongest
+  pull and is not a move between triangles that share an edge.
+- **An order is a judgment, and says so.** The app has counted nothing, so it does not say "most used".
+
+It serves G1 (a list that leaves out a common move misleads), G3 (what players play), G5 (the look-up can be
+trusted) and G9 (one fact, one name). How it is built is decision D5 in [ARCH.md](ARCH.md); its requirements are
+THEORY-10 to THEORY-14.
 
 ### Principles that follow from G1
 
@@ -101,6 +148,8 @@ These bind every change, and CLAUDE.md's *What counts as correct* states the sta
 | **G4 (everything can be learned here) vs G5 (no clutter).** | Depth is one click away and never on screen by default: an ⓘ beside the term, "More" into the knowledge base. The working surface carries names and numbers, not explanations. |
 | **G2 (levels add) vs G5 (the professional wants the cleanest view).** | A higher level adds *vocabulary and reach* (more chords, more moves, the standard terms), not more prose. Explanations written for a learner belong to the lower levels and to the knowledge base. Today Advanced is the longest panel, which works against G5: see §7a. |
 | **G1 (say less) vs G2 (a beginner needs a plain answer).** | Plain words must still be true words. If the true statement cannot be made plain, the Beginner level leaves it out and the knowledge base carries it. A simplification that is false is not shown. |
+| **G1 (say less) vs G5 (a common move is there).** | Saying less is about claims, not about moves. A list of where a chord goes claims to hold what matters, so leaving out a common move is itself misleading. The move stays, with only what is true said of it. |
+| **G5 (a common move is there) vs G2 (a beginner's short list).** | The level limits how many moves show and in what words. It is the level that shortens a list, never the key, and the first ones shown are the ones to learn first. |
 | **G1 (exploration without nonsense) vs G5 (try anything).** | The app accepts any input and scales its claims to what it can derive: a named chord gets its full panel, an unnamed set of notes gets its notes and intervals. |
 | **G8 (the why, at every level) vs G2 and LVL-3 (Beginner's plain words).** | At Beginner the dose is one plain, true sentence with no term the level has not got; the numbers and the maths stay behind the doorway (F14, decision 18). |
 | **G8 (a poetic touch, real people) vs G1.** | The plain statement comes first; names, dates and stories are checked like any other fact. |

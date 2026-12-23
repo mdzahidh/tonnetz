@@ -23,6 +23,9 @@ golden/        the locked numbers, read-only
 **The bedrock: a note is its fret, one of twelve, so the map is a torus** (decision D4, §7). Every module that compares,
 picks, places or measures notes and chords does it by fret; spelling is only how they are written.
 
+**On it, a move belongs to its chords; the key says what it means** (decision D5, §7; agreed, not yet built): moves are
+worked out from the chords' notes with no key in hand, and the key then names, explains, adds and orders them.
+
 Three rules hold the structure together:
 1. **`src/core/` is locked** (CLAUDE.md, *Locked*). `npm run check` compares its output with `golden/` value
    by value; `npm run check:story` runs the reference's own check on the physics port.
@@ -266,3 +269,58 @@ The flat map is a window wider than one tile of it (SPEC §3): a few notes and c
 **What would reopen it:** an instrument or a tuning with more than twelve notes to the octave.
 
 **Held by:** requirements MODEL-6, MODEL-8 and MAP-16.
+
+### D5. A move belongs to its chords; the key says what it means (2026-12-22, Zahid, feedback F93)
+
+**Status:** agreed, not yet built. Until it is, the lists come from tables written per key (`transitions.ts`, `IN`) with
+filters after them (`chordRead.ts`, `readIn`), and those drop moves players use (audits/practice-moves.md).
+
+**Decided:** what the app says about moves is built in layers, each reading only the ones under it.
+
+| Layer | Holds | Knows the key? |
+|---|---|---|
+| Ground | Notes as frets, chords (a root, a set of notes and a bass), distances (VL, TD₁₂) | no |
+| Moves | From the notes of two chords: what is held, what moves; smoothness (P, L, R, half-step moves, mediants); pull, a closed set of kinds: a dominant (triad, 7th or sus) down a 5th, its tritone substitute, a leading-tone chord (°, °7, ø7), an augmented triad (each of its notes up a half step to a root: C+ to F, A, D♭), a suspension to its own chord, a common-tone °7 (C°7 → C) | no |
+| Key | For a move in a key: numerals, spelling, job, name, order; the moves that have a job only in a key (ii → V, V → vi), by mode and numerals | yes |
+| Practice | A catalog of progressions in common use, each once, as a chain of numerals with its mode, name, style and level (ii–V–I, V–IV–I, i–♭VII–♭VI–V, the i–IV vamp, iv–♭VII7–I). Its moves are read off the chain, link by link | yes |
+| Level | How many are shown, and in what words | reads the rest |
+
+**Rules:**
+1. **The moves layer takes no key.** Its functions have no key among their arguments, so no key can hide what they find.
+2. **The key and practice layers add and annotate; they return every move they were given.** A move with no job in the
+   home key keeps its plain name, or is named in the key it belongs to.
+3. **One list, read both ways.** "Where it goes" is every move from the chord, "What leads here" every move to it, from
+   the same union. Neither has rows or filters of its own.
+4. **Every move carries its reason as data** (pull, job or use), and one that is there by use names its progression
+   (C → A7 opens I–VI7–ii–V). Root motion alone, or both chords being in the key, is no reason.
+5. **A sentence carries the condition it is true under.** Where that fails the sentence is dropped and the move stays.
+   A 7th chord takes its triad's moves where its job is the same (Am7 → D7 is the Dorian vamp as Am → D is); where the
+   7th changes the job it does not (Gmaj7 has no tritone, so it takes none of G's cadences).
+6. **A chord is a root, its notes and its bass.** C6 and Am7 have the same frets, so their notes move alike; their jobs
+   differ. Where a move is defined by its bass (the Neapolitan 6th, a passing °7), the move says so.
+7. **The order is one stated rule, in tiers.** For a chord of the key: the key's own V7 into its home, and a dominant 7th
+   that is in the key; the key's other moves; secondary dominants and borrowed chords; moves of one style; moves to
+   other keys. For a chord from outside: its way back into the key first (B♭7 → C before B♭7 → E♭; F7 → C before
+   F7 → B♭), then its own pull; it may have no way back, and then says none. The order within a tier is written once,
+   in the data. (This replaces "a chord's own dominant 7th first", F46.)
+8. **A pull can go unused.** In the blues C7 is home. The Blues view reads the same layers with the blues' progressions
+   first; the Key view keeps the order of rule 7 and tags them.
+9. **Smoothest moves stay a section of their own.** Smoothness alone puts no move in the two lists. A move that is
+   both smooth and has a job (C → Am) shows in both, under one name.
+10. **A level takes whole tiers, never a count,** so the two lists agree at every level. A long list shows its first rows
+    and opens on a click.
+11. **The home key is the user's.** Following a move out of the key changes no setting; the app says which key it leads to.
+12. **What is heard is what is said.** When a move is played (DO-5), each voice moves as its line says.
+
+**Moves toward another key,** by level. Beginner: a chord from outside shows where it pulls and its way back to the
+key. Intermediate: also one line for the chord's job in a nearby key (one accidental away at most, the closely related
+keys): "Am is also ii in G: Am → D7 → G". Advanced: also every move of the chord's own, and the chords that turn
+(a °7's four homes, the German 6th as a V7).
+
+**Not in it:** modes as home keys. A Dorian or Mixolydian vamp is there as a progression of its style, read in the minor
+or major key.
+
+**What would reopen it:** a move players use that has none of the three reasons, a list so long that no order helps, or
+modes as home keys.
+
+**Held by:** requirements THEORY-10 to THEORY-14.
