@@ -7102,7 +7102,7 @@ C♭ (B)
 Its tritone (3 and ♭7) wants to resolve: it leads to the chord a fifth below. The blues’ I, IV and V.
 Outside C major
 · ♭II7
-· tritone substitute
+· tritone substitute, to C
 Where it goes
 Where it can go next, the strongest first.
 C
@@ -7303,7 +7303,7 @@ G♭
 Its tritone (3 and ♭7) wants to resolve: it leads to the chord a fifth below. The blues’ I, IV and V.
 Outside C major
 · ♭VI7
-· tritone substitute
+· tritone substitute, to G
 Where it goes
 Where it can go next, the strongest first.
 G
@@ -7504,6 +7504,7 @@ E♭
 Three minor 3rds splitting the octave in four, two tritones: a passing and leading-tone chord.
 Outside C major
 · ♯iv°7
+· leading-tone chord of G
 Where it goes
 Where it can go next, the strongest first.
 G
@@ -15916,7 +15917,7 @@ D
 Its tritone (3 and ♭7) wants to resolve: it leads to the chord a fifth below. The blues’ I, IV and V.
 Outside E♭ major
 · ♭II7
-· tritone substitute
+· tritone substitute, to E♭
 Where it goes
 Where it can go next, the strongest first.
 E♭
@@ -16107,6 +16108,7 @@ A
 Its tritone (3 and ♭7) wants to resolve: it leads to the chord a fifth below. The blues’ I, IV and V.
 Outside E♭ major
 · ♭VI7
+· tritone substitute, to B♭
 Where it goes
 Where it can go next, the strongest first.
 B♭
@@ -16303,6 +16305,7 @@ G♭
 Three minor 3rds splitting the octave in four, two tritones: a passing and leading-tone chord.
 Outside E♭ major
 · ♯iv°7
+· leading-tone chord of B♭
 Where it goes
 Where it can go next, the strongest first.
 B♭
@@ -22780,7 +22783,7 @@ C
 Its tritone (3 and ♭7) wants to resolve: it leads to the chord a fifth below. The blues’ I, IV and V.
 Outside F♯ minor
 · ♭VI7
-· tritone substitute
+· tritone substitute, to C♯
 Where it goes
 Where it can go next, the strongest first.
 C♯
@@ -22984,7 +22987,7 @@ F
 Its tritone (3 and ♭7) wants to resolve: it leads to the chord a fifth below. The blues’ I, IV and V.
 Outside F♯ minor
 · ♭II7
-· tritone substitute
+· tritone substitute, to F♯m
 Where it goes
 Where it can go next, the strongest first.
 F♯m
@@ -28933,7 +28936,7 @@ E♭
 Its tritone (3 and ♭7) wants to resolve: it leads to the chord a fifth below. The blues’ I, IV and V.
 Outside A minor
 · ♭VI7
-· tritone substitute
+· tritone substitute, to E
 Where it goes
 Where it can go next, the strongest first.
 E
@@ -29138,7 +29141,7 @@ A♭
 Its tritone (3 and ♭7) wants to resolve: it leads to the chord a fifth below. The blues’ I, IV and V.
 Outside A minor
 · ♭II7
-· tritone substitute
+· tritone substitute, to Am
 Where it goes
 Where it can go next, the strongest first.
 Am

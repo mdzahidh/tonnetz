@@ -273,7 +273,7 @@ export function renderMap(svg: SVGSVGElement, m: MapModel, enc: Encoding, L: Lay
     return { num: std ? deg : same ? one : '', other: same ? alt : at + (std || !one ? '' : ` (${one})`) };
   }
   /** the word on the map, where there is little room: the panel has it whole */
-  const short = (w: string) => w.replace('substitute', 'sub').replace('dominant of', 'V of');
+  const short = (w: string) => w.replace(/^tritone substitute.*/, 'tritone sub').replace('dominant of', 'V of').replace('leading-tone chord of', 'vii° of');
   /** the chord's name is written in its first triangle, on the map or past its edge */
   const named = (q: Pt[]) => !!(L.torus && L.tell && L.home && firstTri(q));
   const wears = (q: Pt[]) => { const t = L.torus && L.tell ? firstTri(q) : null, k = t && vkey(t); return k ? triEls.find(e => vkey(tri(...e.place)) === k) ?? null : null; };

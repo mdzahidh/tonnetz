@@ -5,7 +5,7 @@
 // (what the hand does cheaply). Each move is listed once, in the section of the question it answers, with its
 // numerals in the home key. A row shows its move on the map and the neck; the card's Go goes there.
 import { upperGroup, type ShapeEvents } from './chordShapes';
-import { atLeast, keySpelling, outsideWord, readIn, saysLess, type ChordCtx, type Level, type MoveData } from './chordRead';
+import { atLeast, keySpelling, outsideWord, asLeadingTone7, readIn, saysLess, type ChordCtx, type Level, type MoveData } from './chordRead';
 import { type TypedChord } from './chordText';
 import { info } from './info';
 import { glyph } from './notePanel';
@@ -115,9 +115,10 @@ export function renderChordPanel(box: HTMLElement, typed: TypedChord, ctx: Chord
     job.append(H('p', { class: 'pkey' }, 'Home chord'),
       H('p', { class: 'plain' }, `With ${out.join(' and ')} from outside ${ctx.keyName}.`));
   } else {
-    const word = outsideWord(c, j, ctx.key);
-    job.append(H('p', { class: 'pkey' }, H('span', { class: 'warn' }, warnIcon(), `Outside ${ctx.keyName}`),
-      ...(!j.num || beginner ? [] : [` · ${j.num}`]), ...(beginner || word === 'outside' ? [] : [` · ${word}`])));
+    const word = outsideWord(c, j, ctx.key), own7 = asLeadingTone7(c, ctx.key);
+    if (own7) job.append(H('p', { class: 'pkey' }, `${own7} in ${ctx.keyName}, under another name`));
+    else job.append(H('p', { class: 'pkey' }, H('span', { class: 'warn' }, warnIcon(), `Outside ${ctx.keyName}`),
+      ...(!j.num || beginner ? [] : [` · ${j.num}`]), ...(beginner || !word || word === 'outside' ? [] : [` · ${word}`])));
     // a role only where one holds; where none does, nothing is said about it (absence is not a claim)
     if (beginner) job.append(H('p', { class: 'plain' }, plainJob(j, c, ctx.key)));
     else if (j.why.length) job.append(H('ul', { class: 'outside' }, ...j.why.map(w => H('li', {}, H('b', {}, w.head), `: ${ofNumeral(w.why, adv)}`))));

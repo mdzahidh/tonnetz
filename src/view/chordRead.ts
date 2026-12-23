@@ -222,25 +222,39 @@ export function jobIn(c: TypedChord, ctx: ChordCtx, lv: Level): Job | null {
     ...(r?.role && r.line && !isHome ? { role: { role: r.role, line: sh(r.line) } } : {}), ...(note ? { note: sh(note) } : {}) };
 }
 
+/** the key's own leading-tone 7th under another spelling: B°7 (B D F A♭) in A minor is G♯°7, the same four frets, so it is
+ *  a chord of the key, not one from outside (a minor key's; a major key's is borrowed). Its name in the key, or '' */
+export function asLeadingTone7(c: TypedChord, key: Key): string {
+  const lt = spellUp(key.tonic, 6, 11), own = chordNotes(lt, '°7').map(pcOf);
+  return key.kind === 'm' && isDim7(c) && !c.foreignBass && c.notes.every(n => own.includes(pcOf(n))) ? `${pretty(lt)}°7` : '';
+}
 /** why a chord from outside the key is there, in a word or two (THEORY-15), from the panel's own readings: borrowed
- *  (from the parallel key), the dominant of a chord of the key, a tritone substitute, the Neapolitan, or outside where
- *  none holds. '' for a chord of the key and for home with a color */
+ *  (from the parallel key or its modes), the dominant or the leading-tone chord of a chord of the key, a tritone
+ *  substitute, the Neapolitan, the blues' IV7, or outside where none holds. '' for a chord of the key, for home with a
+ *  color, and for the key's own V or I with an altered 5th or 9th (G+, G7♭9), which its numeral says */
 export function outsideWord(c: TypedChord, j: Job | null, key: Key): string {
-  if (!j || j.inside || j.isHome) return '';
+  if (!j || j.inside || j.isHome || asLeadingTone7(c, key)) return '';
   const heads = j.why.map(w => w.head), at = mod(pcOf(c.root) - pcOf(key.tonic), 12), dom7 = has(c, '3') && has(c, '♭7'), tq = triadQ(c);
+  const ns = c.notes.map(pcOf), all = (st: number[]) => ns.every(p => st.some(x => (pcOf(key.tonic) + x) % 12 === p)), aug = has(c, '3') && has(c, '♯5');
+  if (at === 7 && has(c, '3') && (dom7 || aug) || at === 0 && aug && !dom7) return '';
   if (heads.includes('Neapolitan')) return 'Neapolitan';
   if (heads.some(h => /^(Parallel minor|Borrowed|Minor iv|Mixolydian v|Picardy third|Dorian IV)/.test(h))) return 'borrowed';
-  const to = spellUp(c.root, 3, 5), own = (root: string) => (['', 'm'] as const).find(q => inKey(key, chordNotes(root, q), true));
-  if (heads.some(h => h.startsWith('V of '))) {
-    const toV = key.kind === 'm' && mod(pcOf(to) - pcOf(key.tonic), 12) === 7;
-    return `dominant of ${pretty(to)}${toV ? '' : own(to) ?? ''}`;
-  }
-  // a dominant 7th a half step above a chord of the key: the substitute of that chord's own dominant (not IV7, the
-  // blues' own chord, where a major key's IV is a half step above iii)
-  if (dom7 && (at === 1 || at !== 5 && own(spellUp(c.root, 6, 11)) !== undefined)) return 'tritone substitute';
-  // a minor or diminished chord whose notes are all the parallel minor's (iiø7, B°7 in C)
-  const par = [0, 2, 3, 5, 7, 8, 10, 11].map(x => (pcOf(key.tonic) + x) % 12), ns = c.notes.map(pcOf);
-  if (!key.kind && (tq === 'm' || tq === '°') && ns.every(p => par.includes(p)) && !(ns.includes(par[6]) && ns.includes(par[7]))) return 'borrowed';
+  const own = (root: string) => (['', 'm'] as const).find(q => inKey(key, chordNotes(root, q), true));
+  const V = (root: string) => key.kind === 'm' && mod(pcOf(root) - pcOf(key.tonic), 12) === 7;
+  const called = (root: string) => pretty(root) + (V(root) ? '' : own(root) ?? '');
+  if (heads.some(h => h.startsWith('V of '))) return `dominant of ${called(spellUp(c.root, 3, 5))}`;
+  if (!key.kind && at === 5 && dom7) return 'from the blues';
+  // a dominant 7th a half step above a chord of the key, by its frets (F♯7 is G♭7): the substitute of that chord's own dominant
+  const steps = key.kind ? [0, 2, 3, 5, 7, 8, 10] : [0, 2, 4, 5, 7, 9, 11], down = steps.findIndex(x => x === mod(at - 1, 12));
+  if (dom7 && down >= 0) { const to = spellUp(key.tonic, down, steps[down]); if (own(to) !== undefined) return `tritone substitute, to ${called(to)}`; }
+  // borrowed: a minor or diminished chord whose notes the parallel minor has (iiø7, B°7 in C); in a minor key, any chord of
+  // the parallel major or of Dorian (Bm7, F♯ø7 in A minor); ♭II with a major 7th, of the parallel Phrygian
+  const NAT = [0, 2, 3, 5, 7, 8, 10], HAR = [0, 2, 3, 5, 7, 8, 11], PHR = [0, 1, 3, 5, 7, 8, 10], DOR = [0, 2, 3, 5, 7, 9, 10], MAJ = [0, 2, 4, 5, 7, 9, 11];
+  const lead = spellUp(c.root, 1, 1);      // the note a leading tone rises to: the next letter, so E♭°7, which falls to D, is none
+  const leads = has(c, '♭3') && has(c, '♭5') && !/𝄪|𝄫|♯♯|♭♭/.test(lead) && at !== 11 && own(lead) !== undefined;
+  if (key.kind ? all(DOR) || all(MAJ) : (tq === 'm' || has(c, '♭5') && has(c, '♭3')) && all(NAT)) return 'borrowed';
+  if (leads) return `leading-tone chord of ${called(lead)}`;
+  if (!key.kind && has(c, '♭3') && has(c, '♭5') && all(HAR) || at === 1 && has(c, '7') && has(c, '3') && all(PHR)) return 'borrowed';
   return 'outside';
 }
 /** the readings written for a triad alone (RA8) */

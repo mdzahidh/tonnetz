@@ -5,6 +5,7 @@
 // own root (D Dorian counts from D: 1 2 ♭3 4 5 6 ♭7) or the chord's root (G7: 1 3 5 ♭7, the other notes as
 // tensions 9 11 13). The key's home is marked by a red star at each of its dots. Beside the neck, the scale's
 // table and its modes. The chord scale, avoid notes and upper triads are in the right panel (chordShapes.ts).
+import { asLeadingTone7 } from './chordRead';
 import { alsoPlain } from './homeMap';
 import { saysLess } from './chordRead';
 import { mod } from '../core/cd';
@@ -615,7 +616,7 @@ export function renderDock(el: HTMLElement, o: DockInput) {
     b.addEventListener('click', () => { modePick = chordModeIx; view = 'scale'; notesOpen = false; redraw(); });
     return b;
   };
-  const outside = !!sc?.outside && !bl;
+  const outside = !!sc?.outside && !bl && !(c && asLeadingTone7(c, o.key));   // (B°7 in A minor is the key's G♯°7)
   const chip = (name: string, role: 'sel' | 'other' | 'one', on: boolean, go: () => void, end = '') => {
     const b = H('button', { type: 'button', class: `pc ${role}${end}`, 'aria-pressed': String(on),
       title: outside && role !== 'other' && c?.name === name ? `${name}: outside ${keyName}` : `Show ${name} on the neck` }, name,
