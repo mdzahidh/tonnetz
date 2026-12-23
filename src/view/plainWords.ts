@@ -141,7 +141,7 @@ export function plainMove(term: string, home: boolean, e: MoveEnds): string {
     return [...tp].every(x => minor.includes(x)) ? p : 'To a chord from outside the key';
   }
   // (beside the chord it pulls into, the name says whose pull chord it is)
-  if (/^Secondary dominant/.test(term) && e.dir === 'out') return `${e.from} is ${e.to}’s own pull chord`;
+  if (/^(Secondary dominant|Dominant 7th$)/.test(term) && e.dir === 'out') return `${e.from} is ${e.to}’s own pull chord`;
   return p;
 }
 

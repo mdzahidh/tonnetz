@@ -275,7 +275,7 @@ const IN: Record<string, Rule[]> = {
     SUB,
   ],
   ':V': [
-    r(1, 2, 'm', 'Predominant to dominant', 'ii–V: the most common approach to V in classical and jazz writing.'),
+    r(1, 2, 'm', 'Predominant to dominant', 'ii–V: the standard approach to V in classical and jazz writing.'),
     r(3, 5, '', 'Predominant to dominant', 'IV–V: the root rises a step, the turn toward home in I–IV–V–I.'),
     r(0, 0, '', 'To the dominant', 'Home straight to the dominant; a phrase that stops on V is a half cadence.'),
     DOM, SUB,
@@ -347,7 +347,7 @@ const IN: Record<string, Rule[]> = {
     DOM, SUB,
   ],
   'm:V': [
-    r(3, 5, 'm', 'Predominant to dominant', 'iv–V: the minor key’s main approach to its dominant, V, which takes the raised 7th.'),
+    r(3, 5, 'm', 'Predominant to dominant', 'iv–V: a standard approach to the minor key’s dominant, V, which takes the raised 7th.'),
     r(5, 8, '', 'Down a half step', 'VI–V: the bass falls a half step onto the dominant, the last step of the Andalusian cadence i–VII–VI–V.'),
     r(1, 2, '°', 'Predominant to dominant', 'ii°–V: the minor-key ii–V.'),
     r(0, 0, 'm', 'To the dominant', 'Home straight to the dominant; a phrase that stops on V is a half cadence.'),
@@ -410,14 +410,14 @@ export const EVERYDAY: Record<'' | 'm', Everyday[]> = {
     { from: [4, 7, '7'], to: [0, 0, '7'], term: 'dominant resolution (blues)', why: 'V7–I7: home in a blues, where the I is a dominant 7th itself.', rank: 0.5 },
     { from: [0, 0, '7'], to: [3, 5, '7'], term: 'to the IV7 (blues)', why: 'I7–IV7: the first change of a 12-bar blues.', rank: 0.5 },
     { from: [0, 0, '7'], to: [4, 7, '7'], term: 'to the V7 (blues)', why: 'I7–V7: into the last line of a 12-bar blues, and its turnaround.', rank: 0.6 },
-    { from: [0, 0, ''], to: [0, 0, '7'], term: 'home turns dominant', why: 'I–I7: the added ♭7 makes home the dominant 7th of IV, the usual way on to it.', rank: 5.5 },
+    { from: [0, 0, ''], to: [0, 0, '7'], term: 'home turns dominant', why: 'I–I7: the added ♭7 makes home the dominant 7th of IV, and leads on to it.', rank: 5.5 },
     { from: [4, 7, 'm7'], to: [0, 0, '7'], term: 'a ii–V into IV', why: 'I7 gets its own ii: with IV after it, the ii–V–I of IV.', mid: true, rank: 0 },
   ],
   m: [
-    { from: [3, 5, 'm7'], to: [4, 7, '7'], term: 'Predominant to dominant', why: 'iv7–V7: the minor key’s main approach to its dominant, with 7ths.', rank: -1 },
-    { from: [0, 0, 'm'], to: [0, 0, '7'], term: 'home turns dominant', why: 'i–I7: the raised 3rd makes the home root the dominant 7th of iv, the usual way on to it.', rank: 7.5 },
+    { from: [3, 5, 'm7'], to: [4, 7, '7'], term: 'Predominant to dominant', why: 'iv7–V7: iv to the dominant, with 7ths.', rank: -1 },
+    { from: [0, 0, 'm'], to: [0, 0, '7'], term: 'home turns dominant', why: 'i–I7: with its 3rd raised and a ♭7 added, the home chord is the dominant 7th of iv, and leads on to it.', rank: 7.5 },
     { from: [4, 7, '7'], to: [0, 0, '7'], term: 'Down a 5th', why: 'V7–I7, one dominant 7th to the next: I7 leads on to iv.', rank: 1.5 },
-    { from: [4, 7, 'm7♭5'], to: [0, 0, '7'], term: 'a ii–V into iv', why: 'I7 gets its own iiø7: with iv after it, the ii–V–i of iv.', mid: true, rank: 0 },
+    { from: [4, 7, 'm7♭5'], to: [0, 0, '7'], term: 'Minor ii–V, applied', why: 'I7 gets its own iiø7: with iv after it, the ii–V–i of iv.', mid: true, rank: 0 },
   ],
 };
 /** a root as players write it: no double accidentals, no F♭ C♭ E♯ B♯ (the tritone sub of B♭7 is E7, not F♭7) */

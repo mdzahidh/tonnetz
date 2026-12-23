@@ -111,6 +111,6 @@ export function renderNotePanel(box: HTMLElement, note: string, alt: string | un
         H('span', { class: 'about' }, beginner ? c.plain ?? c.use : c.use)));
     return shows(b, { name: on.name, root: pc, shape: on.shape }, ev);
   };
-  box.append(group(beginner ? `Chords built on ${rn}` : 'Any key', beginner ? '' : `Chords with ${rn} as the root, the most common first. Each shape is the chord on the map’s lattice.`,
+  box.append(group(beginner ? `Chords built on ${rn}` : 'Any key', beginner ? '' : `Chords with ${rn} as the root, the simplest first. Each shape is the chord on the map’s lattice.`,
     ...groups.map(g => sec(g, H('div', { class: 'moves' }, ...CHORD_TYPES.filter(c => c.group === g && (!beginner || c.sym === '' || c.sym === 'm')).map(row))))));
 }

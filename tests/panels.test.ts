@@ -140,7 +140,7 @@ describe('R7D4: a chord typed under the other name of the key’s notes is the k
 const SNAP = new Set(['C', 'Am', 'E♭', 'F♯m']);
 // (F98: a music professor asked what "what the ear expects next" claims. The app says what the notes do and what players
 // and composers do; it has measured nothing about hearing, nor counted anything)
-const HEARING = /\bears? (expect|want|hear|need)|\byou expect\b|\bsounds? like home\b|\bmost used\b|\bcommonest\b|\blikes to move\b/i;
+const HEARING = /\bears? (expect|want|hear|need)|\byou expect\b|\bsounds? like home\b|\bmost (used|common)\b|\bthe usual way on\b|\bcommonest\b|\blikes to move\b/i;
 describe('SAY-6: no claim about what is heard or how often a chord is used', () => {
   it('in no panel, in any key at any level', () => expect(some(panels.filter(p => HEARING.test(p.text)).map(p => `${p.key} ${p.lv} ${p.chord}: ${p.text.match(HEARING)![0]}`))).toBe(''));
   it('nor in the popups and the tips', () => { for (const f of ['popups', 'tips']) expect(readFileSync(`snapshots/${f}.txt`, 'utf8').match(HEARING)?.[0], f).toBeUndefined(); });

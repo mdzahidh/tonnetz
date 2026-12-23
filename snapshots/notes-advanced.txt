@@ -10,7 +10,7 @@ Pure pitch
 From C: 64/45 (3⁻²·5⁻¹ on the lattice), 609.8¢ above C, octaves folded.
 Its fret is 600¢ above C: the pure note is 9.8¢ above it.
 Any key
-Chords with G♭ as the root, the most common first. Each shape is the chord on the map’s lattice.
+Chords with G♭ as the root, the simplest first. Each shape is the chord on the map’s lattice.
 Triads
 G♭
 major
@@ -125,7 +125,7 @@ From C: 16/15 (3⁻¹·5⁻¹ on the lattice), 111.7¢ above C, octaves folded.
 C is the 15th harmonic of D♭: D♭ lies under home.
 Its fret is 100¢ above C: the pure note is 11.7¢ above it.
 Any key
-Chords with D♭ as the root, the most common first. Each shape is the chord on the map’s lattice.
+Chords with D♭ as the root, the simplest first. Each shape is the chord on the map’s lattice.
 Triads
 D♭
 major
@@ -240,7 +240,7 @@ From C: 8/5 (5⁻¹ on the lattice), 813.7¢ above C, octaves folded.
 C is the 5th harmonic of A♭: A♭ lies under home.
 Its fret is 800¢ above C: the pure note is 13.7¢ above it.
 Any key
-Chords with A♭ as the root, the most common first. Each shape is the chord on the map’s lattice.
+Chords with A♭ as the root, the simplest first. Each shape is the chord on the map’s lattice.
 Triads
 A♭
 major
@@ -354,7 +354,7 @@ Pure pitch
 From C: 6/5 (3·5⁻¹ on the lattice), 315.6¢ above C, octaves folded.
 Its fret is 300¢ above C: the pure note is 15.6¢ above it.
 Any key
-Chords with E♭ as the root, the most common first. Each shape is the chord on the map’s lattice.
+Chords with E♭ as the root, the simplest first. Each shape is the chord on the map’s lattice.
 Triads
 E♭
 major
@@ -468,7 +468,7 @@ Pure pitch
 From C: 9/5 (3²·5⁻¹ on the lattice), 1017.6¢ above C, octaves folded.
 Its fret is 1000¢ above C: the pure note is 17.6¢ above it.
 Any key
-Chords with B♭ as the root, the most common first. Each shape is the chord on the map’s lattice.
+Chords with B♭ as the root, the simplest first. Each shape is the chord on the map’s lattice.
 Triads
 B♭
 major
@@ -602,7 +602,7 @@ Pure pitch
 From C: 27/20 (3³·5⁻¹ on the lattice), 519.6¢ above C, octaves folded.
 Its fret is 500¢ above C: the pure note is 19.6¢ above it.
 Any key
-Chords with F as the root, the most common first. Each shape is the chord on the map’s lattice.
+Chords with F as the root, the simplest first. Each shape is the chord on the map’s lattice.
 Triads
 F
 major
@@ -717,7 +717,7 @@ From C: 16/9 (3⁻² on the lattice), 996.1¢ above C, octaves folded.
 C is the 9th harmonic of B♭: B♭ lies under home.
 Its fret is 1000¢ above C: the pure note is 3.9¢ below it.
 Any key
-Chords with B♭ as the root, the most common first. Each shape is the chord on the map’s lattice.
+Chords with B♭ as the root, the simplest first. Each shape is the chord on the map’s lattice.
 Triads
 B♭
 major
@@ -852,7 +852,7 @@ From C: 4/3 (3⁻¹ on the lattice), 498.0¢ above C, octaves folded.
 C is the 3rd harmonic of F: F lies under home.
 Its fret is 500¢ above C: the pure note is 2.0¢ below it.
 Any key
-Chords with F as the root, the most common first. Each shape is the chord on the map’s lattice.
+Chords with F as the root, the simplest first. Each shape is the chord on the map’s lattice.
 Triads
 F
 major
@@ -982,7 +982,7 @@ Home: every chord of the key is heard against C.
 Pure pitch
 Home: 1/1.
 Any key
-Chords with C as the root, the most common first. Each shape is the chord on the map’s lattice.
+Chords with C as the root, the simplest first. Each shape is the chord on the map’s lattice.
 Triads
 C
 major
@@ -1115,7 +1115,7 @@ From C: 3/2 (3 on the lattice), 702.0¢ above C, octaves folded.
 G is the 3rd harmonic of C, folded into the octave.
 Its fret is 700¢ above C: the pure note is 2.0¢ above it.
 Any key
-Chords with G as the root, the most common first. Each shape is the chord on the map’s lattice.
+Chords with G as the root, the simplest first. Each shape is the chord on the map’s lattice.
 Triads
 G
 major
@@ -1248,7 +1248,7 @@ From C: 9/8 (3² on the lattice), 203.9¢ above C, octaves folded.
 D is the 9th harmonic of C, folded into the octave.
 Its fret is 200¢ above C: the pure note is 3.9¢ above it.
 Any key
-Chords with D as the root, the most common first. Each shape is the chord on the map’s lattice.
+Chords with D as the root, the simplest first. Each shape is the chord on the map’s lattice.
 Triads
 D
 major
@@ -1380,7 +1380,7 @@ Pure pitch
 From C: 10/9 (3⁻²·5 on the lattice), 182.4¢ above C, octaves folded.
 Its fret is 200¢ above C: the pure note is 17.6¢ below it.
 Any key
-Chords with D as the root, the most common first. Each shape is the chord on the map’s lattice.
+Chords with D as the root, the simplest first. Each shape is the chord on the map’s lattice.
 Triads
 D
 major
@@ -1509,7 +1509,7 @@ Pure pitch
 From C: 5/3 (3⁻¹·5 on the lattice), 884.4¢ above C, octaves folded.
 Its fret is 900¢ above C: the pure note is 15.6¢ below it.
 Any key
-Chords with A as the root, the most common first. Each shape is the chord on the map’s lattice.
+Chords with A as the root, the simplest first. Each shape is the chord on the map’s lattice.
 Triads
 A
 major
@@ -1639,7 +1639,7 @@ From C: 5/4 (5 on the lattice), 386.3¢ above C, octaves folded.
 E is the 5th harmonic of C, folded into the octave.
 Its fret is 400¢ above C: the pure note is 13.7¢ below it.
 Any key
-Chords with E as the root, the most common first. Each shape is the chord on the map’s lattice.
+Chords with E as the root, the simplest first. Each shape is the chord on the map’s lattice.
 Triads
 E
 major
@@ -1774,7 +1774,7 @@ From C: 15/8 (3·5 on the lattice), 1088.3¢ above C, octaves folded.
 B is the 15th harmonic of C, folded into the octave.
 Its fret is 1100¢ above C: the pure note is 11.7¢ below it.
 Any key
-Chords with B as the root, the most common first. Each shape is the chord on the map’s lattice.
+Chords with B as the root, the simplest first. Each shape is the chord on the map’s lattice.
 Triads
 B
 major
@@ -1888,7 +1888,7 @@ Pure pitch
 From C: 45/32 (3²·5 on the lattice), 590.2¢ above C, octaves folded.
 Its fret is 600¢ above C: the pure note is 9.8¢ below it.
 Any key
-Chords with F♯ as the root, the most common first. Each shape is the chord on the map’s lattice.
+Chords with F♯ as the root, the simplest first. Each shape is the chord on the map’s lattice.
 Triads
 F♯
 major
@@ -2022,7 +2022,7 @@ Pure pitch
 From C: 50/27 (3⁻³·5² on the lattice), 1066.8¢ above C, octaves folded.
 Its fret is 1100¢ above C: the pure note is 33.2¢ below it.
 Any key
-Chords with B as the root, the most common first. Each shape is the chord on the map’s lattice.
+Chords with B as the root, the simplest first. Each shape is the chord on the map’s lattice.
 Triads
 B
 major
@@ -2136,7 +2136,7 @@ Pure pitch
 From C: 25/18 (3⁻²·5² on the lattice), 568.7¢ above C, octaves folded.
 Its fret is 600¢ above C: the pure note is 31.3¢ below it.
 Any key
-Chords with F♯ as the root, the most common first. Each shape is the chord on the map’s lattice.
+Chords with F♯ as the root, the simplest first. Each shape is the chord on the map’s lattice.
 Triads
 F♯
 major
@@ -2250,7 +2250,7 @@ Pure pitch
 From C: 25/24 (3⁻¹·5² on the lattice), 70.7¢ above C, octaves folded.
 Its fret is 100¢ above C: the pure note is 29.3¢ below it.
 Any key
-Chords with C♯ as the root, the most common first. Each shape is the chord on the map’s lattice.
+Chords with C♯ as the root, the simplest first. Each shape is the chord on the map’s lattice.
 Triads
 C♯
 major
@@ -2364,7 +2364,7 @@ Pure pitch
 From C: 25/16 (5² on the lattice), 772.6¢ above C, octaves folded.
 Its fret is 800¢ above C: the pure note is 27.4¢ below it.
 Any key
-Chords with G♯ as the root, the most common first. Each shape is the chord on the map’s lattice.
+Chords with G♯ as the root, the simplest first. Each shape is the chord on the map’s lattice.
 Triads
 G♯
 major
@@ -2478,7 +2478,7 @@ Pure pitch
 From C: 75/64 (3·5² on the lattice), 274.6¢ above C, octaves folded.
 Its fret is 300¢ above C: the pure note is 25.4¢ below it.
 Any key
-Chords with D♯ as the root, the most common first. Each shape is the chord on the map’s lattice.
+Chords with D♯ as the root, the simplest first. Each shape is the chord on the map’s lattice.
 Triads
 D♯
 major
@@ -2592,7 +2592,7 @@ Pure pitch
 From C: 225/128 (3²·5² on the lattice), 976.5¢ above C, octaves folded.
 Its fret is 1000¢ above C: the pure note is 23.5¢ below it.
 Any key
-Chords with A♯ as the root, the most common first. Each shape is the chord on the map’s lattice.
+Chords with A♯ as the root, the simplest first. Each shape is the chord on the map’s lattice.
 Triads
 A♯
 major
@@ -2707,7 +2707,7 @@ On the lattice this point is B♭: the same fret as A♯, reached by another cha
 From C♯: 128/75 (3⁻¹·5⁻² on the lattice), 925.4¢ above C♯, octaves folded.
 Its fret is 900¢ above C♯: the pure note is 25.4¢ above it.
 Any key
-Chords with A♯ as the root, the most common first. Each shape is the chord on the map’s lattice.
+Chords with A♯ as the root, the simplest first. Each shape is the chord on the map’s lattice.
 Triads
 A♯
 major
@@ -2822,7 +2822,7 @@ On the lattice this point is F: the same fret as E♯, reached by another chain 
 From C♯: 32/25 (5⁻² on the lattice), 427.4¢ above C♯, octaves folded.
 Its fret is 400¢ above C♯: the pure note is 27.4¢ above it.
 Any key
-Chords with F as the root, the most common first. Each shape is the chord on the map’s lattice.
+Chords with F as the root, the simplest first. Each shape is the chord on the map’s lattice.
 Triads
 F
 major
@@ -2943,7 +2943,7 @@ On the lattice this point is C: the same fret as B♯, reached by another chain 
 From C♯: 48/25 (3·5⁻² on the lattice), 1129.3¢ above C♯, octaves folded.
 Its fret is 1100¢ above C♯: the pure note is 29.3¢ above it.
 Any key
-Chords with C as the root, the most common first. Each shape is the chord on the map’s lattice.
+Chords with C as the root, the simplest first. Each shape is the chord on the map’s lattice.
 Triads
 C
 major
@@ -3057,7 +3057,7 @@ Pure pitch
 From C♯: 36/25 (3²·5⁻² on the lattice), 631.3¢ above C♯, octaves folded.
 Its fret is 600¢ above C♯: the pure note is 31.3¢ above it.
 Any key
-Chords with G as the root, the most common first. Each shape is the chord on the map’s lattice.
+Chords with G as the root, the simplest first. Each shape is the chord on the map’s lattice.
 Triads
 G
 major
@@ -3171,7 +3171,7 @@ Pure pitch
 From C♯: 27/25 (3³·5⁻² on the lattice), 133.2¢ above C♯, octaves folded.
 Its fret is 100¢ above C♯: the pure note is 33.2¢ above it.
 Any key
-Chords with D as the root, the most common first. Each shape is the chord on the map’s lattice.
+Chords with D as the root, the simplest first. Each shape is the chord on the map’s lattice.
 Triads
 D
 major
@@ -3302,7 +3302,7 @@ Pure pitch
 From C♯: 81/50 (3⁴·5⁻² on the lattice), 835.2¢ above C♯, octaves folded.
 Its fret is 800¢ above C♯: the pure note is 35.2¢ above it.
 Any key
-Chords with A as the root, the most common first. Each shape is the chord on the map’s lattice.
+Chords with A as the root, the simplest first. Each shape is the chord on the map’s lattice.
 Triads
 A
 major
@@ -3417,7 +3417,7 @@ From C♯: 16/15 (3⁻¹·5⁻¹ on the lattice), 111.7¢ above C♯, octaves fo
 C♯ is the 15th harmonic of D: D lies under home.
 Its fret is 100¢ above C♯: the pure note is 11.7¢ above it.
 Any key
-Chords with D as the root, the most common first. Each shape is the chord on the map’s lattice.
+Chords with D as the root, the simplest first. Each shape is the chord on the map’s lattice.
 Triads
 D
 major
@@ -3549,7 +3549,7 @@ From C♯: 8/5 (5⁻¹ on the lattice), 813.7¢ above C♯, octaves folded.
 C♯ is the 5th harmonic of A: A lies under home.
 Its fret is 800¢ above C♯: the pure note is 13.7¢ above it.
 Any key
-Chords with A as the root, the most common first. Each shape is the chord on the map’s lattice.
+Chords with A as the root, the simplest first. Each shape is the chord on the map’s lattice.
 Triads
 A
 major
@@ -3678,7 +3678,7 @@ Pure pitch
 From C♯: 6/5 (3·5⁻¹ on the lattice), 315.6¢ above C♯, octaves folded.
 Its fret is 300¢ above C♯: the pure note is 15.6¢ above it.
 Any key
-Chords with E as the root, the most common first. Each shape is the chord on the map’s lattice.
+Chords with E as the root, the simplest first. Each shape is the chord on the map’s lattice.
 Triads
 E
 major
@@ -3809,7 +3809,7 @@ Pure pitch
 From C♯: 9/5 (3²·5⁻¹ on the lattice), 1017.6¢ above C♯, octaves folded.
 Its fret is 1000¢ above C♯: the pure note is 17.6¢ above it.
 Any key
-Chords with B as the root, the most common first. Each shape is the chord on the map’s lattice.
+Chords with B as the root, the simplest first. Each shape is the chord on the map’s lattice.
 Triads
 B
 major
@@ -3941,7 +3941,7 @@ Pure pitch
 From C♯: 27/20 (3³·5⁻¹ on the lattice), 519.6¢ above C♯, octaves folded.
 Its fret is 500¢ above C♯: the pure note is 19.6¢ above it.
 Any key
-Chords with F♯ as the root, the most common first. Each shape is the chord on the map’s lattice.
+Chords with F♯ as the root, the simplest first. Each shape is the chord on the map’s lattice.
 Triads
 F♯
 major
@@ -4074,7 +4074,7 @@ From C♯: 4/3 (3⁻¹ on the lattice), 498.0¢ above C♯, octaves folded.
 C♯ is the 3rd harmonic of F♯: F♯ lies under home.
 Its fret is 500¢ above C♯: the pure note is 2.0¢ below it.
 Any key
-Chords with F♯ as the root, the most common first. Each shape is the chord on the map’s lattice.
+Chords with F♯ as the root, the simplest first. Each shape is the chord on the map’s lattice.
 Triads
 F♯
 major
@@ -4204,7 +4204,7 @@ Home: every chord of the key is heard against C♯.
 Pure pitch
 Home: 1/1.
 Any key
-Chords with C♯ as the root, the most common first. Each shape is the chord on the map’s lattice.
+Chords with C♯ as the root, the simplest first. Each shape is the chord on the map’s lattice.
 Triads
 C♯
 major
@@ -4346,7 +4346,7 @@ From C♯: 3/2 (3 on the lattice), 702.0¢ above C♯, octaves folded.
 G♯ is the 3rd harmonic of C♯, folded into the octave.
 Its fret is 700¢ above C♯: the pure note is 2.0¢ above it.
 Any key
-Chords with G♯ as the root, the most common first. Each shape is the chord on the map’s lattice.
+Chords with G♯ as the root, the simplest first. Each shape is the chord on the map’s lattice.
 Triads
 G♯
 major
@@ -4484,7 +4484,7 @@ From C♯: 9/8 (3² on the lattice), 203.9¢ above C♯, octaves folded.
 D♯ is the 9th harmonic of C♯, folded into the octave.
 Its fret is 200¢ above C♯: the pure note is 3.9¢ above it.
 Any key
-Chords with D♯ as the root, the most common first. Each shape is the chord on the map’s lattice.
+Chords with D♯ as the root, the simplest first. Each shape is the chord on the map’s lattice.
 Triads
 D♯
 major
@@ -4598,7 +4598,7 @@ Pure pitch
 From C♯: 27/16 (3³ on the lattice), 905.9¢ above C♯, octaves folded.
 Its fret is 900¢ above C♯: the pure note is 5.9¢ above it.
 Any key
-Chords with A♯ as the root, the most common first. Each shape is the chord on the map’s lattice.
+Chords with A♯ as the root, the simplest first. Each shape is the chord on the map’s lattice.
 Triads
 A♯
 major
@@ -4735,7 +4735,7 @@ Pure pitch
 From C♯: 10/9 (3⁻²·5 on the lattice), 182.4¢ above C♯, octaves folded.
 Its fret is 200¢ above C♯: the pure note is 17.6¢ below it.
 Any key
-Chords with D♯ as the root, the most common first. Each shape is the chord on the map’s lattice.
+Chords with D♯ as the root, the simplest first. Each shape is the chord on the map’s lattice.
 Triads
 D♯
 major
@@ -4849,7 +4849,7 @@ Pure pitch
 From C♯: 5/3 (3⁻¹·5 on the lattice), 884.4¢ above C♯, octaves folded.
 Its fret is 900¢ above C♯: the pure note is 15.6¢ below it.
 Any key
-Chords with A♯ as the root, the most common first. Each shape is the chord on the map’s lattice.
+Chords with A♯ as the root, the simplest first. Each shape is the chord on the map’s lattice.
 Triads
 A♯
 major
@@ -4964,7 +4964,7 @@ From C♯: 5/4 (5 on the lattice), 386.3¢ above C♯, octaves folded.
 E♯ is the 5th harmonic of C♯, folded into the octave.
 Its fret is 400¢ above C♯: the pure note is 13.7¢ below it.
 Any key
-Chords with F as the root, the most common first. Each shape is the chord on the map’s lattice.
+Chords with F as the root, the simplest first. Each shape is the chord on the map’s lattice.
 Triads
 F
 major
@@ -5085,7 +5085,7 @@ From C♯: 15/8 (3·5 on the lattice), 1088.3¢ above C♯, octaves folded.
 B♯ is the 15th harmonic of C♯, folded into the octave.
 Its fret is 1100¢ above C♯: the pure note is 11.7¢ below it.
 Any key
-Chords with C as the root, the most common first. Each shape is the chord on the map’s lattice.
+Chords with C as the root, the simplest first. Each shape is the chord on the map’s lattice.
 Triads
 C
 major
@@ -5200,7 +5200,7 @@ On the lattice this point is F𝄪: the same fret as G, reached by another chain
 From C♯: 45/32 (3²·5 on the lattice), 590.2¢ above C♯, octaves folded.
 Its fret is 600¢ above C♯: the pure note is 9.8¢ below it.
 Any key
-Chords with G as the root, the most common first. Each shape is the chord on the map’s lattice.
+Chords with G as the root, the simplest first. Each shape is the chord on the map’s lattice.
 Triads
 G
 major
@@ -5315,7 +5315,7 @@ On the lattice this point is C𝄪: the same fret as D, reached by another chain
 From C♯: 135/128 (3³·5 on the lattice), 92.2¢ above C♯, octaves folded.
 Its fret is 100¢ above C♯: the pure note is 7.8¢ below it.
 Any key
-Chords with D as the root, the most common first. Each shape is the chord on the map’s lattice.
+Chords with D as the root, the simplest first. Each shape is the chord on the map’s lattice.
 Triads
 D
 major
@@ -5430,7 +5430,7 @@ On the lattice this point is B𝄫: the same fret as A, reached by another chain
 From E♭: 64/45 (3⁻²·5⁻¹ on the lattice), 609.8¢ above E♭, octaves folded.
 Its fret is 600¢ above E♭: the pure note is 9.8¢ above it.
 Any key
-Chords with A as the root, the most common first. Each shape is the chord on the map’s lattice.
+Chords with A as the root, the simplest first. Each shape is the chord on the map’s lattice.
 Triads
 A
 major
@@ -5545,7 +5545,7 @@ From E♭: 16/15 (3⁻¹·5⁻¹ on the lattice), 111.7¢ above E♭, octaves fo
 E♭ is the 15th harmonic of F♭: F♭ lies under home.
 Its fret is 100¢ above E♭: the pure note is 11.7¢ above it.
 Any key
-Chords with E as the root, the most common first. Each shape is the chord on the map’s lattice.
+Chords with E as the root, the simplest first. Each shape is the chord on the map’s lattice.
 Triads
 E
 major
@@ -5660,7 +5660,7 @@ From E♭: 8/5 (5⁻¹ on the lattice), 813.7¢ above E♭, octaves folded.
 E♭ is the 5th harmonic of C♭: C♭ lies under home.
 Its fret is 800¢ above E♭: the pure note is 13.7¢ above it.
 Any key
-Chords with B as the root, the most common first. Each shape is the chord on the map’s lattice.
+Chords with B as the root, the simplest first. Each shape is the chord on the map’s lattice.
 Triads
 B
 major
@@ -5774,7 +5774,7 @@ Pure pitch
 From E♭: 6/5 (3·5⁻¹ on the lattice), 315.6¢ above E♭, octaves folded.
 Its fret is 300¢ above E♭: the pure note is 15.6¢ above it.
 Any key
-Chords with G♭ as the root, the most common first. Each shape is the chord on the map’s lattice.
+Chords with G♭ as the root, the simplest first. Each shape is the chord on the map’s lattice.
 Triads
 G♭
 major
@@ -5888,7 +5888,7 @@ Pure pitch
 From E♭: 9/5 (3²·5⁻¹ on the lattice), 1017.6¢ above E♭, octaves folded.
 Its fret is 1000¢ above E♭: the pure note is 17.6¢ above it.
 Any key
-Chords with D♭ as the root, the most common first. Each shape is the chord on the map’s lattice.
+Chords with D♭ as the root, the simplest first. Each shape is the chord on the map’s lattice.
 Triads
 D♭
 major
@@ -6022,7 +6022,7 @@ Pure pitch
 From E♭: 27/20 (3³·5⁻¹ on the lattice), 519.6¢ above E♭, octaves folded.
 Its fret is 500¢ above E♭: the pure note is 19.6¢ above it.
 Any key
-Chords with A♭ as the root, the most common first. Each shape is the chord on the map’s lattice.
+Chords with A♭ as the root, the simplest first. Each shape is the chord on the map’s lattice.
 Triads
 A♭
 major
@@ -6137,7 +6137,7 @@ From E♭: 16/9 (3⁻² on the lattice), 996.1¢ above E♭, octaves folded.
 E♭ is the 9th harmonic of D♭: D♭ lies under home.
 Its fret is 1000¢ above E♭: the pure note is 3.9¢ below it.
 Any key
-Chords with D♭ as the root, the most common first. Each shape is the chord on the map’s lattice.
+Chords with D♭ as the root, the simplest first. Each shape is the chord on the map’s lattice.
 Triads
 D♭
 major
@@ -6272,7 +6272,7 @@ From E♭: 4/3 (3⁻¹ on the lattice), 498.0¢ above E♭, octaves folded.
 E♭ is the 3rd harmonic of A♭: A♭ lies under home.
 Its fret is 500¢ above E♭: the pure note is 2.0¢ below it.
 Any key
-Chords with A♭ as the root, the most common first. Each shape is the chord on the map’s lattice.
+Chords with A♭ as the root, the simplest first. Each shape is the chord on the map’s lattice.
 Triads
 A♭
 major
@@ -6402,7 +6402,7 @@ Home: every chord of the key is heard against E♭.
 Pure pitch
 Home: 1/1.
 Any key
-Chords with E♭ as the root, the most common first. Each shape is the chord on the map’s lattice.
+Chords with E♭ as the root, the simplest first. Each shape is the chord on the map’s lattice.
 Triads
 E♭
 major
@@ -6535,7 +6535,7 @@ From E♭: 3/2 (3 on the lattice), 702.0¢ above E♭, octaves folded.
 B♭ is the 3rd harmonic of E♭, folded into the octave.
 Its fret is 700¢ above E♭: the pure note is 2.0¢ above it.
 Any key
-Chords with B♭ as the root, the most common first. Each shape is the chord on the map’s lattice.
+Chords with B♭ as the root, the simplest first. Each shape is the chord on the map’s lattice.
 Triads
 B♭
 major
@@ -6668,7 +6668,7 @@ From E♭: 9/8 (3² on the lattice), 203.9¢ above E♭, octaves folded.
 F is the 9th harmonic of E♭, folded into the octave.
 Its fret is 200¢ above E♭: the pure note is 3.9¢ above it.
 Any key
-Chords with F as the root, the most common first. Each shape is the chord on the map’s lattice.
+Chords with F as the root, the simplest first. Each shape is the chord on the map’s lattice.
 Triads
 F
 major
@@ -6800,7 +6800,7 @@ Pure pitch
 From E♭: 10/9 (3⁻²·5 on the lattice), 182.4¢ above E♭, octaves folded.
 Its fret is 200¢ above E♭: the pure note is 17.6¢ below it.
 Any key
-Chords with F as the root, the most common first. Each shape is the chord on the map’s lattice.
+Chords with F as the root, the simplest first. Each shape is the chord on the map’s lattice.
 Triads
 F
 major
@@ -6929,7 +6929,7 @@ Pure pitch
 From E♭: 5/3 (3⁻¹·5 on the lattice), 884.4¢ above E♭, octaves folded.
 Its fret is 900¢ above E♭: the pure note is 15.6¢ below it.
 Any key
-Chords with C as the root, the most common first. Each shape is the chord on the map’s lattice.
+Chords with C as the root, the simplest first. Each shape is the chord on the map’s lattice.
 Triads
 C
 major
@@ -7059,7 +7059,7 @@ From E♭: 5/4 (5 on the lattice), 386.3¢ above E♭, octaves folded.
 G is the 5th harmonic of E♭, folded into the octave.
 Its fret is 400¢ above E♭: the pure note is 13.7¢ below it.
 Any key
-Chords with G as the root, the most common first. Each shape is the chord on the map’s lattice.
+Chords with G as the root, the simplest first. Each shape is the chord on the map’s lattice.
 Triads
 G
 major
@@ -7194,7 +7194,7 @@ From E♭: 15/8 (3·5 on the lattice), 1088.3¢ above E♭, octaves folded.
 D is the 15th harmonic of E♭, folded into the octave.
 Its fret is 1100¢ above E♭: the pure note is 11.7¢ below it.
 Any key
-Chords with D as the root, the most common first. Each shape is the chord on the map’s lattice.
+Chords with D as the root, the simplest first. Each shape is the chord on the map’s lattice.
 Triads
 D
 major
@@ -7308,7 +7308,7 @@ Pure pitch
 From E♭: 45/32 (3²·5 on the lattice), 590.2¢ above E♭, octaves folded.
 Its fret is 600¢ above E♭: the pure note is 9.8¢ below it.
 Any key
-Chords with A as the root, the most common first. Each shape is the chord on the map’s lattice.
+Chords with A as the root, the simplest first. Each shape is the chord on the map’s lattice.
 Triads
 A
 major
@@ -7442,7 +7442,7 @@ Pure pitch
 From E♭: 50/27 (3⁻³·5² on the lattice), 1066.8¢ above E♭, octaves folded.
 Its fret is 1100¢ above E♭: the pure note is 33.2¢ below it.
 Any key
-Chords with D as the root, the most common first. Each shape is the chord on the map’s lattice.
+Chords with D as the root, the simplest first. Each shape is the chord on the map’s lattice.
 Triads
 D
 major
@@ -7556,7 +7556,7 @@ Pure pitch
 From E♭: 25/18 (3⁻²·5² on the lattice), 568.7¢ above E♭, octaves folded.
 Its fret is 600¢ above E♭: the pure note is 31.3¢ below it.
 Any key
-Chords with A as the root, the most common first. Each shape is the chord on the map’s lattice.
+Chords with A as the root, the simplest first. Each shape is the chord on the map’s lattice.
 Triads
 A
 major
@@ -7670,7 +7670,7 @@ Pure pitch
 From E♭: 25/24 (3⁻¹·5² on the lattice), 70.7¢ above E♭, octaves folded.
 Its fret is 100¢ above E♭: the pure note is 29.3¢ below it.
 Any key
-Chords with E as the root, the most common first. Each shape is the chord on the map’s lattice.
+Chords with E as the root, the simplest first. Each shape is the chord on the map’s lattice.
 Triads
 E
 major
@@ -7784,7 +7784,7 @@ Pure pitch
 From E♭: 25/16 (5² on the lattice), 772.6¢ above E♭, octaves folded.
 Its fret is 800¢ above E♭: the pure note is 27.4¢ below it.
 Any key
-Chords with B as the root, the most common first. Each shape is the chord on the map’s lattice.
+Chords with B as the root, the simplest first. Each shape is the chord on the map’s lattice.
 Triads
 B
 major
@@ -7898,7 +7898,7 @@ Pure pitch
 From E♭: 75/64 (3·5² on the lattice), 274.6¢ above E♭, octaves folded.
 Its fret is 300¢ above E♭: the pure note is 25.4¢ below it.
 Any key
-Chords with F♯ as the root, the most common first. Each shape is the chord on the map’s lattice.
+Chords with F♯ as the root, the simplest first. Each shape is the chord on the map’s lattice.
 Triads
 F♯
 major
@@ -8012,7 +8012,7 @@ Pure pitch
 From E♭: 225/128 (3²·5² on the lattice), 976.5¢ above E♭, octaves folded.
 Its fret is 1000¢ above E♭: the pure note is 23.5¢ below it.
 Any key
-Chords with C♯ as the root, the most common first. Each shape is the chord on the map’s lattice.
+Chords with C♯ as the root, the simplest first. Each shape is the chord on the map’s lattice.
 Triads
 C♯
 major
@@ -8127,7 +8127,7 @@ On the lattice this point is C: the same fret as B♯, reached by another chain 
 From D♯: 128/75 (3⁻¹·5⁻² on the lattice), 925.4¢ above D♯, octaves folded.
 Its fret is 900¢ above D♯: the pure note is 25.4¢ above it.
 Any key
-Chords with C as the root, the most common first. Each shape is the chord on the map’s lattice.
+Chords with C as the root, the simplest first. Each shape is the chord on the map’s lattice.
 Triads
 C
 major
@@ -8242,7 +8242,7 @@ On the lattice this point is G: the same fret as F𝄪, reached by another chain
 From D♯: 32/25 (5⁻² on the lattice), 427.4¢ above D♯, octaves folded.
 Its fret is 400¢ above D♯: the pure note is 27.4¢ above it.
 Any key
-Chords with G as the root, the most common first. Each shape is the chord on the map’s lattice.
+Chords with G as the root, the simplest first. Each shape is the chord on the map’s lattice.
 Triads
 G
 major
@@ -8363,7 +8363,7 @@ On the lattice this point is D: the same fret as C𝄪, reached by another chain
 From D♯: 48/25 (3·5⁻² on the lattice), 1129.3¢ above D♯, octaves folded.
 Its fret is 1100¢ above D♯: the pure note is 29.3¢ above it.
 Any key
-Chords with D as the root, the most common first. Each shape is the chord on the map’s lattice.
+Chords with D as the root, the simplest first. Each shape is the chord on the map’s lattice.
 Triads
 D
 major
@@ -8477,7 +8477,7 @@ Pure pitch
 From D♯: 36/25 (3²·5⁻² on the lattice), 631.3¢ above D♯, octaves folded.
 Its fret is 600¢ above D♯: the pure note is 31.3¢ above it.
 Any key
-Chords with A as the root, the most common first. Each shape is the chord on the map’s lattice.
+Chords with A as the root, the simplest first. Each shape is the chord on the map’s lattice.
 Triads
 A
 major
@@ -8591,7 +8591,7 @@ Pure pitch
 From D♯: 27/25 (3³·5⁻² on the lattice), 133.2¢ above D♯, octaves folded.
 Its fret is 100¢ above D♯: the pure note is 33.2¢ above it.
 Any key
-Chords with E as the root, the most common first. Each shape is the chord on the map’s lattice.
+Chords with E as the root, the simplest first. Each shape is the chord on the map’s lattice.
 Triads
 E
 major
@@ -8722,7 +8722,7 @@ Pure pitch
 From D♯: 81/50 (3⁴·5⁻² on the lattice), 835.2¢ above D♯, octaves folded.
 Its fret is 800¢ above D♯: the pure note is 35.2¢ above it.
 Any key
-Chords with B as the root, the most common first. Each shape is the chord on the map’s lattice.
+Chords with B as the root, the simplest first. Each shape is the chord on the map’s lattice.
 Triads
 B
 major
@@ -8837,7 +8837,7 @@ From D♯: 16/15 (3⁻¹·5⁻¹ on the lattice), 111.7¢ above D♯, octaves fo
 D♯ is the 15th harmonic of E: E lies under home.
 Its fret is 100¢ above D♯: the pure note is 11.7¢ above it.
 Any key
-Chords with E as the root, the most common first. Each shape is the chord on the map’s lattice.
+Chords with E as the root, the simplest first. Each shape is the chord on the map’s lattice.
 Triads
 E
 major
@@ -8969,7 +8969,7 @@ From D♯: 8/5 (5⁻¹ on the lattice), 813.7¢ above D♯, octaves folded.
 D♯ is the 5th harmonic of B: B lies under home.
 Its fret is 800¢ above D♯: the pure note is 13.7¢ above it.
 Any key
-Chords with B as the root, the most common first. Each shape is the chord on the map’s lattice.
+Chords with B as the root, the simplest first. Each shape is the chord on the map’s lattice.
 Triads
 B
 major
@@ -9098,7 +9098,7 @@ Pure pitch
 From D♯: 6/5 (3·5⁻¹ on the lattice), 315.6¢ above D♯, octaves folded.
 Its fret is 300¢ above D♯: the pure note is 15.6¢ above it.
 Any key
-Chords with F♯ as the root, the most common first. Each shape is the chord on the map’s lattice.
+Chords with F♯ as the root, the simplest first. Each shape is the chord on the map’s lattice.
 Triads
 F♯
 major
@@ -9229,7 +9229,7 @@ Pure pitch
 From D♯: 9/5 (3²·5⁻¹ on the lattice), 1017.6¢ above D♯, octaves folded.
 Its fret is 1000¢ above D♯: the pure note is 17.6¢ above it.
 Any key
-Chords with C♯ as the root, the most common first. Each shape is the chord on the map’s lattice.
+Chords with C♯ as the root, the simplest first. Each shape is the chord on the map’s lattice.
 Triads
 C♯
 major
@@ -9361,7 +9361,7 @@ Pure pitch
 From D♯: 27/20 (3³·5⁻¹ on the lattice), 519.6¢ above D♯, octaves folded.
 Its fret is 500¢ above D♯: the pure note is 19.6¢ above it.
 Any key
-Chords with G♯ as the root, the most common first. Each shape is the chord on the map’s lattice.
+Chords with G♯ as the root, the simplest first. Each shape is the chord on the map’s lattice.
 Triads
 G♯
 major
@@ -9494,7 +9494,7 @@ From D♯: 4/3 (3⁻¹ on the lattice), 498.0¢ above D♯, octaves folded.
 D♯ is the 3rd harmonic of G♯: G♯ lies under home.
 Its fret is 500¢ above D♯: the pure note is 2.0¢ below it.
 Any key
-Chords with G♯ as the root, the most common first. Each shape is the chord on the map’s lattice.
+Chords with G♯ as the root, the simplest first. Each shape is the chord on the map’s lattice.
 Triads
 G♯
 major
@@ -9624,7 +9624,7 @@ Home: every chord of the key is heard against D♯.
 Pure pitch
 Home: 1/1.
 Any key
-Chords with D♯ as the root, the most common first. Each shape is the chord on the map’s lattice.
+Chords with D♯ as the root, the simplest first. Each shape is the chord on the map’s lattice.
 Triads
 D♯
 major
@@ -9766,7 +9766,7 @@ From D♯: 3/2 (3 on the lattice), 702.0¢ above D♯, octaves folded.
 A♯ is the 3rd harmonic of D♯, folded into the octave.
 Its fret is 700¢ above D♯: the pure note is 2.0¢ above it.
 Any key
-Chords with A♯ as the root, the most common first. Each shape is the chord on the map’s lattice.
+Chords with A♯ as the root, the simplest first. Each shape is the chord on the map’s lattice.
 Triads
 A♯
 major
@@ -9904,7 +9904,7 @@ From D♯: 9/8 (3² on the lattice), 203.9¢ above D♯, octaves folded.
 E♯ is the 9th harmonic of D♯, folded into the octave.
 Its fret is 200¢ above D♯: the pure note is 3.9¢ above it.
 Any key
-Chords with F as the root, the most common first. Each shape is the chord on the map’s lattice.
+Chords with F as the root, the simplest first. Each shape is the chord on the map’s lattice.
 Triads
 F
 major
@@ -10018,7 +10018,7 @@ Pure pitch
 From D♯: 27/16 (3³ on the lattice), 905.9¢ above D♯, octaves folded.
 Its fret is 900¢ above D♯: the pure note is 5.9¢ above it.
 Any key
-Chords with C as the root, the most common first. Each shape is the chord on the map’s lattice.
+Chords with C as the root, the simplest first. Each shape is the chord on the map’s lattice.
 Triads
 C
 major
@@ -10155,7 +10155,7 @@ Pure pitch
 From D♯: 10/9 (3⁻²·5 on the lattice), 182.4¢ above D♯, octaves folded.
 Its fret is 200¢ above D♯: the pure note is 17.6¢ below it.
 Any key
-Chords with F as the root, the most common first. Each shape is the chord on the map’s lattice.
+Chords with F as the root, the simplest first. Each shape is the chord on the map’s lattice.
 Triads
 F
 major
@@ -10269,7 +10269,7 @@ Pure pitch
 From D♯: 5/3 (3⁻¹·5 on the lattice), 884.4¢ above D♯, octaves folded.
 Its fret is 900¢ above D♯: the pure note is 15.6¢ below it.
 Any key
-Chords with C as the root, the most common first. Each shape is the chord on the map’s lattice.
+Chords with C as the root, the simplest first. Each shape is the chord on the map’s lattice.
 Triads
 C
 major
@@ -10384,7 +10384,7 @@ From D♯: 5/4 (5 on the lattice), 386.3¢ above D♯, octaves folded.
 F𝄪 is the 5th harmonic of D♯, folded into the octave.
 Its fret is 400¢ above D♯: the pure note is 13.7¢ below it.
 Any key
-Chords with G as the root, the most common first. Each shape is the chord on the map’s lattice.
+Chords with G as the root, the simplest first. Each shape is the chord on the map’s lattice.
 Triads
 G
 major
@@ -10505,7 +10505,7 @@ From D♯: 15/8 (3·5 on the lattice), 1088.3¢ above D♯, octaves folded.
 C𝄪 is the 15th harmonic of D♯, folded into the octave.
 Its fret is 1100¢ above D♯: the pure note is 11.7¢ below it.
 Any key
-Chords with D as the root, the most common first. Each shape is the chord on the map’s lattice.
+Chords with D as the root, the simplest first. Each shape is the chord on the map’s lattice.
 Triads
 D
 major
@@ -10620,7 +10620,7 @@ On the lattice this point is G𝄪: the same fret as A, reached by another chain
 From D♯: 45/32 (3²·5 on the lattice), 590.2¢ above D♯, octaves folded.
 Its fret is 600¢ above D♯: the pure note is 9.8¢ below it.
 Any key
-Chords with A as the root, the most common first. Each shape is the chord on the map’s lattice.
+Chords with A as the root, the simplest first. Each shape is the chord on the map’s lattice.
 Triads
 A
 major
@@ -10735,7 +10735,7 @@ On the lattice this point is D𝄪: the same fret as E, reached by another chain
 From D♯: 135/128 (3³·5 on the lattice), 92.2¢ above D♯, octaves folded.
 Its fret is 100¢ above D♯: the pure note is 7.8¢ below it.
 Any key
-Chords with E as the root, the most common first. Each shape is the chord on the map’s lattice.
+Chords with E as the root, the simplest first. Each shape is the chord on the map’s lattice.
 Triads
 E
 major
@@ -10850,7 +10850,7 @@ On the lattice this point is E♭: the same fret as D♯, reached by another cha
 From F♯: 128/75 (3⁻¹·5⁻² on the lattice), 925.4¢ above F♯, octaves folded.
 Its fret is 900¢ above F♯: the pure note is 25.4¢ above it.
 Any key
-Chords with D♯ as the root, the most common first. Each shape is the chord on the map’s lattice.
+Chords with D♯ as the root, the simplest first. Each shape is the chord on the map’s lattice.
 Triads
 D♯
 major
@@ -10965,7 +10965,7 @@ On the lattice this point is B♭: the same fret as A♯, reached by another cha
 From F♯: 32/25 (5⁻² on the lattice), 427.4¢ above F♯, octaves folded.
 Its fret is 400¢ above F♯: the pure note is 27.4¢ above it.
 Any key
-Chords with A♯ as the root, the most common first. Each shape is the chord on the map’s lattice.
+Chords with A♯ as the root, the simplest first. Each shape is the chord on the map’s lattice.
 Triads
 A♯
 major
@@ -11086,7 +11086,7 @@ On the lattice this point is F: the same fret as E♯, reached by another chain 
 From F♯: 48/25 (3·5⁻² on the lattice), 1129.3¢ above F♯, octaves folded.
 Its fret is 1100¢ above F♯: the pure note is 29.3¢ above it.
 Any key
-Chords with F as the root, the most common first. Each shape is the chord on the map’s lattice.
+Chords with F as the root, the simplest first. Each shape is the chord on the map’s lattice.
 Triads
 F
 major
@@ -11200,7 +11200,7 @@ Pure pitch
 From F♯: 36/25 (3²·5⁻² on the lattice), 631.3¢ above F♯, octaves folded.
 Its fret is 600¢ above F♯: the pure note is 31.3¢ above it.
 Any key
-Chords with C as the root, the most common first. Each shape is the chord on the map’s lattice.
+Chords with C as the root, the simplest first. Each shape is the chord on the map’s lattice.
 Triads
 C
 major
@@ -11314,7 +11314,7 @@ Pure pitch
 From F♯: 27/25 (3³·5⁻² on the lattice), 133.2¢ above F♯, octaves folded.
 Its fret is 100¢ above F♯: the pure note is 33.2¢ above it.
 Any key
-Chords with G as the root, the most common first. Each shape is the chord on the map’s lattice.
+Chords with G as the root, the simplest first. Each shape is the chord on the map’s lattice.
 Triads
 G
 major
@@ -11445,7 +11445,7 @@ Pure pitch
 From F♯: 81/50 (3⁴·5⁻² on the lattice), 835.2¢ above F♯, octaves folded.
 Its fret is 800¢ above F♯: the pure note is 35.2¢ above it.
 Any key
-Chords with D as the root, the most common first. Each shape is the chord on the map’s lattice.
+Chords with D as the root, the simplest first. Each shape is the chord on the map’s lattice.
 Triads
 D
 major
@@ -11560,7 +11560,7 @@ From F♯: 16/15 (3⁻¹·5⁻¹ on the lattice), 111.7¢ above F♯, octaves fo
 F♯ is the 15th harmonic of G: G lies under home.
 Its fret is 100¢ above F♯: the pure note is 11.7¢ above it.
 Any key
-Chords with G as the root, the most common first. Each shape is the chord on the map’s lattice.
+Chords with G as the root, the simplest first. Each shape is the chord on the map’s lattice.
 Triads
 G
 major
@@ -11692,7 +11692,7 @@ From F♯: 8/5 (5⁻¹ on the lattice), 813.7¢ above F♯, octaves folded.
 F♯ is the 5th harmonic of D: D lies under home.
 Its fret is 800¢ above F♯: the pure note is 13.7¢ above it.
 Any key
-Chords with D as the root, the most common first. Each shape is the chord on the map’s lattice.
+Chords with D as the root, the simplest first. Each shape is the chord on the map’s lattice.
 Triads
 D
 major
@@ -11821,7 +11821,7 @@ Pure pitch
 From F♯: 6/5 (3·5⁻¹ on the lattice), 315.6¢ above F♯, octaves folded.
 Its fret is 300¢ above F♯: the pure note is 15.6¢ above it.
 Any key
-Chords with A as the root, the most common first. Each shape is the chord on the map’s lattice.
+Chords with A as the root, the simplest first. Each shape is the chord on the map’s lattice.
 Triads
 A
 major
@@ -11952,7 +11952,7 @@ Pure pitch
 From F♯: 9/5 (3²·5⁻¹ on the lattice), 1017.6¢ above F♯, octaves folded.
 Its fret is 1000¢ above F♯: the pure note is 17.6¢ above it.
 Any key
-Chords with E as the root, the most common first. Each shape is the chord on the map’s lattice.
+Chords with E as the root, the simplest first. Each shape is the chord on the map’s lattice.
 Triads
 E
 major
@@ -12084,7 +12084,7 @@ Pure pitch
 From F♯: 27/20 (3³·5⁻¹ on the lattice), 519.6¢ above F♯, octaves folded.
 Its fret is 500¢ above F♯: the pure note is 19.6¢ above it.
 Any key
-Chords with B as the root, the most common first. Each shape is the chord on the map’s lattice.
+Chords with B as the root, the simplest first. Each shape is the chord on the map’s lattice.
 Triads
 B
 major
@@ -12217,7 +12217,7 @@ From F♯: 4/3 (3⁻¹ on the lattice), 498.0¢ above F♯, octaves folded.
 F♯ is the 3rd harmonic of B: B lies under home.
 Its fret is 500¢ above F♯: the pure note is 2.0¢ below it.
 Any key
-Chords with B as the root, the most common first. Each shape is the chord on the map’s lattice.
+Chords with B as the root, the simplest first. Each shape is the chord on the map’s lattice.
 Triads
 B
 major
@@ -12347,7 +12347,7 @@ Home: every chord of the key is heard against F♯.
 Pure pitch
 Home: 1/1.
 Any key
-Chords with F♯ as the root, the most common first. Each shape is the chord on the map’s lattice.
+Chords with F♯ as the root, the simplest first. Each shape is the chord on the map’s lattice.
 Triads
 F♯
 major
@@ -12489,7 +12489,7 @@ From F♯: 3/2 (3 on the lattice), 702.0¢ above F♯, octaves folded.
 C♯ is the 3rd harmonic of F♯, folded into the octave.
 Its fret is 700¢ above F♯: the pure note is 2.0¢ above it.
 Any key
-Chords with C♯ as the root, the most common first. Each shape is the chord on the map’s lattice.
+Chords with C♯ as the root, the simplest first. Each shape is the chord on the map’s lattice.
 Triads
 C♯
 major
@@ -12627,7 +12627,7 @@ From F♯: 9/8 (3² on the lattice), 203.9¢ above F♯, octaves folded.
 G♯ is the 9th harmonic of F♯, folded into the octave.
 Its fret is 200¢ above F♯: the pure note is 3.9¢ above it.
 Any key
-Chords with G♯ as the root, the most common first. Each shape is the chord on the map’s lattice.
+Chords with G♯ as the root, the simplest first. Each shape is the chord on the map’s lattice.
 Triads
 G♯
 major
@@ -12741,7 +12741,7 @@ Pure pitch
 From F♯: 27/16 (3³ on the lattice), 905.9¢ above F♯, octaves folded.
 Its fret is 900¢ above F♯: the pure note is 5.9¢ above it.
 Any key
-Chords with D♯ as the root, the most common first. Each shape is the chord on the map’s lattice.
+Chords with D♯ as the root, the simplest first. Each shape is the chord on the map’s lattice.
 Triads
 D♯
 major
@@ -12878,7 +12878,7 @@ Pure pitch
 From F♯: 10/9 (3⁻²·5 on the lattice), 182.4¢ above F♯, octaves folded.
 Its fret is 200¢ above F♯: the pure note is 17.6¢ below it.
 Any key
-Chords with G♯ as the root, the most common first. Each shape is the chord on the map’s lattice.
+Chords with G♯ as the root, the simplest first. Each shape is the chord on the map’s lattice.
 Triads
 G♯
 major
@@ -12992,7 +12992,7 @@ Pure pitch
 From F♯: 5/3 (3⁻¹·5 on the lattice), 884.4¢ above F♯, octaves folded.
 Its fret is 900¢ above F♯: the pure note is 15.6¢ below it.
 Any key
-Chords with D♯ as the root, the most common first. Each shape is the chord on the map’s lattice.
+Chords with D♯ as the root, the simplest first. Each shape is the chord on the map’s lattice.
 Triads
 D♯
 major
@@ -13107,7 +13107,7 @@ From F♯: 5/4 (5 on the lattice), 386.3¢ above F♯, octaves folded.
 A♯ is the 5th harmonic of F♯, folded into the octave.
 Its fret is 400¢ above F♯: the pure note is 13.7¢ below it.
 Any key
-Chords with A♯ as the root, the most common first. Each shape is the chord on the map’s lattice.
+Chords with A♯ as the root, the simplest first. Each shape is the chord on the map’s lattice.
 Triads
 A♯
 major
@@ -13228,7 +13228,7 @@ From F♯: 15/8 (3·5 on the lattice), 1088.3¢ above F♯, octaves folded.
 E♯ is the 15th harmonic of F♯, folded into the octave.
 Its fret is 1100¢ above F♯: the pure note is 11.7¢ below it.
 Any key
-Chords with F as the root, the most common first. Each shape is the chord on the map’s lattice.
+Chords with F as the root, the simplest first. Each shape is the chord on the map’s lattice.
 Triads
 F
 major
@@ -13342,7 +13342,7 @@ Pure pitch
 From F♯: 45/32 (3²·5 on the lattice), 590.2¢ above F♯, octaves folded.
 Its fret is 600¢ above F♯: the pure note is 9.8¢ below it.
 Any key
-Chords with C as the root, the most common first. Each shape is the chord on the map’s lattice.
+Chords with C as the root, the simplest first. Each shape is the chord on the map’s lattice.
 Triads
 C
 major
@@ -13457,7 +13457,7 @@ On the lattice this point is F𝄪: the same fret as G, reached by another chain
 From F♯: 135/128 (3³·5 on the lattice), 92.2¢ above F♯, octaves folded.
 Its fret is 100¢ above F♯: the pure note is 7.8¢ below it.
 Any key
-Chords with G as the root, the most common first. Each shape is the chord on the map’s lattice.
+Chords with G as the root, the simplest first. Each shape is the chord on the map’s lattice.
 Triads
 G
 major
@@ -13572,7 +13572,7 @@ On the lattice this point is G♭: the same fret as F♯, reached by another cha
 From A: 128/75 (3⁻¹·5⁻² on the lattice), 925.4¢ above A, octaves folded.
 Its fret is 900¢ above A: the pure note is 25.4¢ above it.
 Any key
-Chords with F♯ as the root, the most common first. Each shape is the chord on the map’s lattice.
+Chords with F♯ as the root, the simplest first. Each shape is the chord on the map’s lattice.
 Triads
 F♯
 major
@@ -13687,7 +13687,7 @@ On the lattice this point is D♭: the same fret as C♯, reached by another cha
 From A: 32/25 (5⁻² on the lattice), 427.4¢ above A, octaves folded.
 Its fret is 400¢ above A: the pure note is 27.4¢ above it.
 Any key
-Chords with C♯ as the root, the most common first. Each shape is the chord on the map’s lattice.
+Chords with C♯ as the root, the simplest first. Each shape is the chord on the map’s lattice.
 Triads
 C♯
 major
@@ -13808,7 +13808,7 @@ On the lattice this point is A♭: the same fret as G♯, reached by another cha
 From A: 48/25 (3·5⁻² on the lattice), 1129.3¢ above A, octaves folded.
 Its fret is 1100¢ above A: the pure note is 29.3¢ above it.
 Any key
-Chords with G♯ as the root, the most common first. Each shape is the chord on the map’s lattice.
+Chords with G♯ as the root, the simplest first. Each shape is the chord on the map’s lattice.
 Triads
 G♯
 major
@@ -13922,7 +13922,7 @@ Pure pitch
 From A: 36/25 (3²·5⁻² on the lattice), 631.3¢ above A, octaves folded.
 Its fret is 600¢ above A: the pure note is 31.3¢ above it.
 Any key
-Chords with E♭ as the root, the most common first. Each shape is the chord on the map’s lattice.
+Chords with E♭ as the root, the simplest first. Each shape is the chord on the map’s lattice.
 Triads
 E♭
 major
@@ -14036,7 +14036,7 @@ Pure pitch
 From A: 27/25 (3³·5⁻² on the lattice), 133.2¢ above A, octaves folded.
 Its fret is 100¢ above A: the pure note is 33.2¢ above it.
 Any key
-Chords with B♭ as the root, the most common first. Each shape is the chord on the map’s lattice.
+Chords with B♭ as the root, the simplest first. Each shape is the chord on the map’s lattice.
 Triads
 B♭
 major
@@ -14167,7 +14167,7 @@ Pure pitch
 From A: 81/50 (3⁴·5⁻² on the lattice), 835.2¢ above A, octaves folded.
 Its fret is 800¢ above A: the pure note is 35.2¢ above it.
 Any key
-Chords with F as the root, the most common first. Each shape is the chord on the map’s lattice.
+Chords with F as the root, the simplest first. Each shape is the chord on the map’s lattice.
 Triads
 F
 major
@@ -14282,7 +14282,7 @@ From A: 16/15 (3⁻¹·5⁻¹ on the lattice), 111.7¢ above A, octaves folded.
 A is the 15th harmonic of B♭: B♭ lies under home.
 Its fret is 100¢ above A: the pure note is 11.7¢ above it.
 Any key
-Chords with B♭ as the root, the most common first. Each shape is the chord on the map’s lattice.
+Chords with B♭ as the root, the simplest first. Each shape is the chord on the map’s lattice.
 Triads
 B♭
 major
@@ -14414,7 +14414,7 @@ From A: 8/5 (5⁻¹ on the lattice), 813.7¢ above A, octaves folded.
 A is the 5th harmonic of F: F lies under home.
 Its fret is 800¢ above A: the pure note is 13.7¢ above it.
 Any key
-Chords with F as the root, the most common first. Each shape is the chord on the map’s lattice.
+Chords with F as the root, the simplest first. Each shape is the chord on the map’s lattice.
 Triads
 F
 major
@@ -14543,7 +14543,7 @@ Pure pitch
 From A: 6/5 (3·5⁻¹ on the lattice), 315.6¢ above A, octaves folded.
 Its fret is 300¢ above A: the pure note is 15.6¢ above it.
 Any key
-Chords with C as the root, the most common first. Each shape is the chord on the map’s lattice.
+Chords with C as the root, the simplest first. Each shape is the chord on the map’s lattice.
 Triads
 C
 major
@@ -14674,7 +14674,7 @@ Pure pitch
 From A: 9/5 (3²·5⁻¹ on the lattice), 1017.6¢ above A, octaves folded.
 Its fret is 1000¢ above A: the pure note is 17.6¢ above it.
 Any key
-Chords with G as the root, the most common first. Each shape is the chord on the map’s lattice.
+Chords with G as the root, the simplest first. Each shape is the chord on the map’s lattice.
 Triads
 G
 major
@@ -14806,7 +14806,7 @@ Pure pitch
 From A: 27/20 (3³·5⁻¹ on the lattice), 519.6¢ above A, octaves folded.
 Its fret is 500¢ above A: the pure note is 19.6¢ above it.
 Any key
-Chords with D as the root, the most common first. Each shape is the chord on the map’s lattice.
+Chords with D as the root, the simplest first. Each shape is the chord on the map’s lattice.
 Triads
 D
 major
@@ -14939,7 +14939,7 @@ From A: 4/3 (3⁻¹ on the lattice), 498.0¢ above A, octaves folded.
 A is the 3rd harmonic of D: D lies under home.
 Its fret is 500¢ above A: the pure note is 2.0¢ below it.
 Any key
-Chords with D as the root, the most common first. Each shape is the chord on the map’s lattice.
+Chords with D as the root, the simplest first. Each shape is the chord on the map’s lattice.
 Triads
 D
 major
@@ -15069,7 +15069,7 @@ Home: every chord of the key is heard against A.
 Pure pitch
 Home: 1/1.
 Any key
-Chords with A as the root, the most common first. Each shape is the chord on the map’s lattice.
+Chords with A as the root, the simplest first. Each shape is the chord on the map’s lattice.
 Triads
 A
 major
@@ -15211,7 +15211,7 @@ From A: 3/2 (3 on the lattice), 702.0¢ above A, octaves folded.
 E is the 3rd harmonic of A, folded into the octave.
 Its fret is 700¢ above A: the pure note is 2.0¢ above it.
 Any key
-Chords with E as the root, the most common first. Each shape is the chord on the map’s lattice.
+Chords with E as the root, the simplest first. Each shape is the chord on the map’s lattice.
 Triads
 E
 major
@@ -15349,7 +15349,7 @@ From A: 9/8 (3² on the lattice), 203.9¢ above A, octaves folded.
 B is the 9th harmonic of A, folded into the octave.
 Its fret is 200¢ above A: the pure note is 3.9¢ above it.
 Any key
-Chords with B as the root, the most common first. Each shape is the chord on the map’s lattice.
+Chords with B as the root, the simplest first. Each shape is the chord on the map’s lattice.
 Triads
 B
 major
@@ -15463,7 +15463,7 @@ Pure pitch
 From A: 27/16 (3³ on the lattice), 905.9¢ above A, octaves folded.
 Its fret is 900¢ above A: the pure note is 5.9¢ above it.
 Any key
-Chords with F♯ as the root, the most common first. Each shape is the chord on the map’s lattice.
+Chords with F♯ as the root, the simplest first. Each shape is the chord on the map’s lattice.
 Triads
 F♯
 major
@@ -15600,7 +15600,7 @@ Pure pitch
 From A: 10/9 (3⁻²·5 on the lattice), 182.4¢ above A, octaves folded.
 Its fret is 200¢ above A: the pure note is 17.6¢ below it.
 Any key
-Chords with B as the root, the most common first. Each shape is the chord on the map’s lattice.
+Chords with B as the root, the simplest first. Each shape is the chord on the map’s lattice.
 Triads
 B
 major
@@ -15714,7 +15714,7 @@ Pure pitch
 From A: 5/3 (3⁻¹·5 on the lattice), 884.4¢ above A, octaves folded.
 Its fret is 900¢ above A: the pure note is 15.6¢ below it.
 Any key
-Chords with F♯ as the root, the most common first. Each shape is the chord on the map’s lattice.
+Chords with F♯ as the root, the simplest first. Each shape is the chord on the map’s lattice.
 Triads
 F♯
 major
@@ -15829,7 +15829,7 @@ From A: 5/4 (5 on the lattice), 386.3¢ above A, octaves folded.
 C♯ is the 5th harmonic of A, folded into the octave.
 Its fret is 400¢ above A: the pure note is 13.7¢ below it.
 Any key
-Chords with C♯ as the root, the most common first. Each shape is the chord on the map’s lattice.
+Chords with C♯ as the root, the simplest first. Each shape is the chord on the map’s lattice.
 Triads
 C♯
 major
@@ -15950,7 +15950,7 @@ From A: 15/8 (3·5 on the lattice), 1088.3¢ above A, octaves folded.
 G♯ is the 15th harmonic of A, folded into the octave.
 Its fret is 1100¢ above A: the pure note is 11.7¢ below it.
 Any key
-Chords with G♯ as the root, the most common first. Each shape is the chord on the map’s lattice.
+Chords with G♯ as the root, the simplest first. Each shape is the chord on the map’s lattice.
 Triads
 G♯
 major
@@ -16064,7 +16064,7 @@ Pure pitch
 From A: 45/32 (3²·5 on the lattice), 590.2¢ above A, octaves folded.
 Its fret is 600¢ above A: the pure note is 9.8¢ below it.
 Any key
-Chords with D♯ as the root, the most common first. Each shape is the chord on the map’s lattice.
+Chords with D♯ as the root, the simplest first. Each shape is the chord on the map’s lattice.
 Triads
 D♯
 major
@@ -16178,7 +16178,7 @@ Pure pitch
 From A: 135/128 (3³·5 on the lattice), 92.2¢ above A, octaves folded.
 Its fret is 100¢ above A: the pure note is 7.8¢ below it.
 Any key
-Chords with A♯ as the root, the most common first. Each shape is the chord on the map’s lattice.
+Chords with A♯ as the root, the simplest first. Each shape is the chord on the map’s lattice.
 Triads
 A♯
 major

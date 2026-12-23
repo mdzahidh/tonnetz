@@ -364,11 +364,14 @@ export function readIn(c: TypedChord, ctx: ChordCtx, lv: Level): ChordReading {
       ...voiceMoves(c.notes, i.notes), home: true, rank: -1 });
   // the everyday moves out of just this chord that the tables do not hold (F7 → C in C, Dm7 → E7 in A minor: PRAC1)
   const spelled = ([l, f, q]: [number, number, string]) => chordOf(spellUp(key.tonic, l, f) + q);
-  const isChord = (x: TypedChord | null) => !!x && !c.bass && pcOf(x.root) === pcOf(c.root) && x.type?.sym === c.type?.sym && x.notes.length === c.notes.length;
+  // (a dominant 7th with tensions, or over one of its own notes, is that dominant 7th: F9, C13, C7/E)
+  const isChord = (x: TypedChord | null) => !!x && !foreign && pcOf(x.root) === pcOf(c.root)
+    && (x.type?.sym === '7' ? fq === '7' && x.notes.every(n => c.notes.some(y => pcOf(y) === pcOf(n))) : !c.bass && x.type?.sym === c.type?.sym && x.notes.length === c.notes.length);
   const sameRow = (u: { name: string; root: string }, w: { name: string; root: string }) => pcOf(u.root) === pcOf(w.root) && u.name.slice(u.root.length) === w.name.slice(w.root.length);
   const everyday = known ? EVERYDAY[key.kind].filter(e => mid || !e.mid) : [];
   for (const e of everyday) if (isChord(spelled(e.from))) {
-    const to = spelled(e.to);
+    const to = spelled(e.to), there = e.mid && to && goes.find(g => sameRow(g.other, to));
+    if (there) Object.assign(there, { term: e.term, why: e.why });      // (one name from both ends: Gm7 → C7)
     if (to && !goes.some(g => sameRow(g.other, to))) goes.push({ dir: 'out', other: otherOf(to), nums: num ? `${num} → ${numeralFor(key, to)}` : '', term: e.term, why: e.why,
       ...voiceMoves(c.notes, to.notes), home: !e.to[0] && to.type?.sym === key.kind, rank: e.rank });
   }
@@ -399,7 +402,7 @@ export function readIn(c: TypedChord, ctx: ChordCtx, lv: Level): ChordReading {
   const onward = dom7 && !inside && !isHome ? keyChords(key).find(y => (y.q === '' || y.q === 'm') && pcOf(y.root) === mod(pcOf(c.root) + 5, 12)) : undefined;
   const fits = (i: ReturnType<typeof movesIn>[number]) => {
     if (!dom7 || inside || i.quality === '7' || i.quality === '°') return i;
-    if (/^Pachelbel step/.test(i.term)) return null;
+    if (/^Pachelbel step/.test(i.term) || (onward && pcOf(i.root) === pcOf(onward.root))) return null;   // (F → C7 → F says nothing)
     return onward ? { ...i, term: `on the way to ${onward.root}${onward.q}`, why: `${c.name} is the dominant 7th of ${onward.root}${onward.q}.`, story: undefined } : i;
   };
   const leads: MoveData[] = !known || triadQ(c) === null || restingV || (isDim7(c) && !inKey(key, c.notes)) ? [] : movesIn(key, bareTriad(c.root, cq))
@@ -421,7 +424,8 @@ export function readIn(c: TypedChord, ctx: ChordCtx, lv: Level): ChordReading {
     return from && isChord(spelled(e.to)) && !leads.some(l => sameRow(l.other, from) || (from.type?.sym === 'm7' && pcOf(l.other.root) === pcOf(from.root))) ? [{ dir: 'in' as const, other: otherOf(from), nums: numeralFor(key, from) ? `${numeralFor(key, from)} → ${num}` : '',
       term: e.term, why: e.why, ...voiceMoves(from.notes, c.notes), landsHome: isHome }] : [];
   });
-  leads.splice(leads.filter(l => l.tritone).length, 0, ...more);
+  // (after the key's own rows, which a level's short list must not lose, F → C; first where the chord is from outside)
+  leads.splice(inside ? leads.length : leads.filter(l => l.tritone).length, 0, ...more);
 
   // ---- smoothest moves: P, R, L for a triad on the map; any chord's half-step moves
   const smooth: MoveData[] = [];

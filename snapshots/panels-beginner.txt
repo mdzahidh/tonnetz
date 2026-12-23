@@ -26,12 +26,12 @@ Chords that lead nicely into C.
 G7
 Home: the strongest ending
 keeps G · B → C (+1), D → C (−2), F → E (−1)
-F7
-Back home from the 4 chord, blues style
-keeps C · F → E (−1), A → G (−2), E♭ → E (+1)
 G
 Home: the strongest ending
 keeps G · B → C (+1), D → E (+2)
+F
+The “amen” ending: a soft way home
+keeps C · F → E (−1), A → G (−2)
 4 more in Intermediate
 Smoothest moves
 One note moves; the others stay.
@@ -536,12 +536,12 @@ Chords that lead nicely into G7.
 D7
 Its own pull chord
 keeps D · F♯ → F (−1), A → G (−2), C → B (−1)
-C7
-To the tension chord, blues style
-keeps G · C → D (+2), E → F (+1), B♭ → B (+1)
 Dm
 The run-up to the tension chord
 keeps D–F · A → G (−2)
+F
+The run-up to the tension chord
+keeps F · A → G (−2), C → B (−1)
 2 more in Intermediate
 Smoothest moves
 One note moves; the others stay.
@@ -1591,12 +1591,12 @@ Chords that lead nicely into E♭.
 B♭7
 Home: the strongest ending
 keeps B♭ · D → E♭ (+1), F → E♭ (−2), A♭ → G (−1)
-A♭7
-Back home from the 4 chord, blues style
-keeps E♭ · A♭ → G (−1), C → B♭ (−2), G♭ → G (+1)
 B♭
 Home: the strongest ending
 keeps B♭ · D → E♭ (+1), F → G (+2)
+A♭
+The “amen” ending: a soft way home
+keeps E♭ · A♭ → G (−1), C → B♭ (−2)
 4 more in Intermediate
 Smoothest moves
 One note moves; the others stay.
@@ -2101,12 +2101,12 @@ Chords that lead nicely into B♭7.
 F7
 Its own pull chord
 keeps F · A → A♭ (−1), C → B♭ (−2), E♭ → D (−1)
-E♭7
-To the tension chord, blues style
-keeps B♭ · E♭ → F (+2), G → A♭ (+1), D♭ → D (+1)
 Fm
 The run-up to the tension chord
 keeps F–A♭ · C → B♭ (−2)
+A♭
+The run-up to the tension chord
+keeps A♭ · C → B♭ (−2), E♭ → D (−1)
 2 more in Intermediate
 Smoothest moves
 One note moves; the others stay.

@@ -43,7 +43,7 @@ keeps E–G · C → B (−1)
 C7
 I → I7
 home turns dominant
-I–I7: the added ♭7 makes home the dominant 7th of IV, the usual way on to it.
+I–I7: the added ♭7 makes home the dominant 7th of IV, and leads on to it.
 keeps C–E–G
 B°
 I → vii°
@@ -69,11 +69,6 @@ B
 F
 C
 E
-F7
-IV7 → I
-plagal return (blues)
-IV7–I: home again from the blues’ IV7, whose ♭7 is the key’s ♭3.
-keeps C · F → E (−1), A → G (−2), E♭ → E (+1)
 G
 V → I
 Authentic cadence (V, no 7th)
@@ -104,6 +99,11 @@ D♭7
 Tritone substitute
 The dominant’s tritone over a bass a half step above the tonic: the jazz alternative to V7.
 D♭ → C (−1), F → E (−1), A♭ → G (−1), C♭ → C (+1)
+F7
+IV7 → I
+plagal return (blues)
+IV7–I: home again from the blues’ IV7, whose ♭7 is the key’s ♭3.
+keeps C · F → E (−1), A → G (−2), E♭ → E (+1)
 Smoothest moves
 Voice leading: one note moves, the rest stay, whatever the key.
 P
@@ -341,7 +341,7 @@ Common chords to play next.
 G
 ii → V
 Predominant to dominant
-ii–V: the most common approach to V in classical and jazz writing.
+ii–V: the standard approach to V in classical and jazz writing.
 keeps D · F → G (+2), A → B (+2)
 B°
 ii → vii°
@@ -1203,7 +1203,7 @@ B
 Dm
 ii → V
 Predominant to dominant
-ii–V: the most common approach to V in classical and jazz writing.
+ii–V: the standard approach to V in classical and jazz writing.
 keeps D · F → G (+2), A → B (+2)
 F
 IV → V
@@ -2774,15 +2774,10 @@ V7/V → V7
 Secondary dominant
 Its 3rd, F♯, falls a half step to the new 7th, F: the guide-tone line of jazz.
 keeps D · F♯ → F (−1), A → G (−2), C → B (−1)
-C7
-I7 → V7
-to the V7 (blues)
-I7–V7: into the last line of a 12-bar blues, and its turnaround.
-keeps G · C → D (+2), E → F (+1), B♭ → B (+1)
 Dm
 ii → V7
 Predominant to dominant
-ii–V: the most common approach to V in classical and jazz writing.
+ii–V: the standard approach to V in classical and jazz writing.
 keeps D–F · A → G (−2)
 F
 IV → V7
@@ -2800,6 +2795,11 @@ Tritone substitute
 The same tritone as the dominant 7th, with the bass a half step above the target.
 the tritone substitute: its root slides down a half step to 5
 A♭ → G (−1), C → B (−1), E♭ → D (−1), G♭ → F (−1)
+C7
+I7 → V7
+to the V7 (blues)
+I7–V7: into the last line of a 12-bar blues, and its turnaround.
+keeps G · C → D (+2), E → F (+1), B♭ → B (+1)
 Smoothest moves
 Voice leading: one note moves, the rest stay, whatever the key.
 ↑
@@ -6893,7 +6893,7 @@ keeps G · B → B♭ (−1), D → C (−2), F → E (−1)
 C
 I → I7
 home turns dominant
-I–I7: the added ♭7 makes home the dominant 7th of IV, the usual way on to it.
+I–I7: the added ♭7 makes home the dominant 7th of IV, and leads on to it.
 keeps C–E–G
 Gm7
 v7 → I7
@@ -8725,7 +8725,7 @@ keeps G–B♭ · E♭ → D (−1)
 E♭7
 I → I7
 home turns dominant
-I–I7: the added ♭7 makes home the dominant 7th of IV, the usual way on to it.
+I–I7: the added ♭7 makes home the dominant 7th of IV, and leads on to it.
 keeps E♭–G–B♭
 D°
 I → vii°
@@ -8751,11 +8751,6 @@ D
 A♭
 E♭
 G
-A♭7
-IV7 → I
-plagal return (blues)
-IV7–I: home again from the blues’ IV7, whose ♭7 is the key’s ♭3.
-keeps E♭ · A♭ → G (−1), C → B♭ (−2), G♭ → G (+1)
 B♭
 V → I
 Authentic cadence (V, no 7th)
@@ -8786,6 +8781,11 @@ E7
 Tritone substitute
 The dominant’s tritone over a bass a half step above the tonic: the jazz alternative to V7.
 E → E♭ (−1), G♯ → G (−1), B → B♭ (−1), D → E♭ (+1)
+A♭7
+IV7 → I
+plagal return (blues)
+IV7–I: home again from the blues’ IV7, whose ♭7 is the key’s ♭3.
+keeps E♭ · A♭ → G (−1), C → B♭ (−2), G♭ → G (+1)
 Smoothest moves
 Voice leading: one note moves, the rest stay, whatever the key.
 P
@@ -9034,7 +9034,7 @@ Common chords to play next.
 B♭
 ii → V
 Predominant to dominant
-ii–V: the most common approach to V in classical and jazz writing.
+ii–V: the standard approach to V in classical and jazz writing.
 keeps F · A♭ → B♭ (+2), C → D (+2)
 D°
 ii → vii°
@@ -9921,7 +9921,7 @@ D
 Fm
 ii → V
 Predominant to dominant
-ii–V: the most common approach to V in classical and jazz writing.
+ii–V: the standard approach to V in classical and jazz writing.
 keeps F · A♭ → B♭ (+2), C → D (+2)
 A♭
 IV → V
@@ -11557,15 +11557,10 @@ V7/V → V7
 Secondary dominant
 Its 3rd, A, falls a half step to the new 7th, A♭: the guide-tone line of jazz.
 keeps F · A → A♭ (−1), C → B♭ (−2), E♭ → D (−1)
-E♭7
-I7 → V7
-to the V7 (blues)
-I7–V7: into the last line of a 12-bar blues, and its turnaround.
-keeps B♭ · E♭ → F (+2), G → A♭ (+1), D♭ → D (+1)
 Fm
 ii → V7
 Predominant to dominant
-ii–V: the most common approach to V in classical and jazz writing.
+ii–V: the standard approach to V in classical and jazz writing.
 keeps F–A♭ · C → B♭ (−2)
 A♭
 IV → V7
@@ -11583,6 +11578,11 @@ Tritone substitute
 The same tritone as the dominant 7th, with the bass a half step above the target.
 the tritone substitute: its root slides down a half step to 5
 B → B♭ (−1), D♯ → D (−1), F♯ → F (−1), A → A♭ (−1)
+E♭7
+I7 → V7
+to the V7 (blues)
+I7–V7: into the last line of a 12-bar blues, and its turnaround.
+keeps B♭ · E♭ → F (+2), G → A♭ (+1), D♭ → D (+1)
 Smoothest moves
 Voice leading: one note moves, the rest stay, whatever the key.
 ↑
@@ -15686,7 +15686,7 @@ keeps B♭ · D → D♭ (−1), F → E♭ (−2), A♭ → G (−1)
 E♭
 I → I7
 home turns dominant
-I–I7: the added ♭7 makes home the dominant 7th of IV, the usual way on to it.
+I–I7: the added ♭7 makes home the dominant 7th of IV, and leads on to it.
 keeps E♭–G–B♭
 B♭m7
 v7 → I7
@@ -17572,7 +17572,7 @@ keeps C♯ · F♯ → E (−2), A → G♯ (−1)
 F♯7
 i → I7
 home turns dominant
-i–I7: the raised 3rd makes the home root the dominant 7th of iv, the usual way on to it.
+i–I7: with its 3rd raised and a ♭7 added, the home chord is the dominant 7th of iv, and leads on to it.
 keeps F♯–C♯ · A → A♯ (+1)
 B
 i → IV
@@ -18302,7 +18302,7 @@ Common chords to play next.
 C♯
 iv → V
 Predominant to dominant
-iv–V: the minor key’s main approach to its dominant, V, which takes the raised 7th.
+iv–V: a standard approach to the minor key’s dominant, V, which takes the raised 7th.
 B → G♯ (−3), D → C♯ (−1), F♯ → E♯ (−1)
 F♯m
 iv → i
@@ -18895,7 +18895,7 @@ E♯
 Bm
 iv → V
 Predominant to dominant
-iv–V: the minor key’s main approach to its dominant, V, which takes the raised 7th.
+iv–V: a standard approach to the minor key’s dominant, V, which takes the raised 7th.
 B → G♯ (−3), D → C♯ (−1), F♯ → E♯ (−1)
 D
 ♭VI → V
@@ -20389,7 +20389,7 @@ Common chords to play next.
 C♯7
 iv7 → V7
 Predominant to dominant
-iv7–V7: the minor key’s main approach to its dominant, with 7ths.
+iv7–V7: iv to the dominant, with 7ths.
 keeps B · D → C♯ (−1), F♯ → E♯ (−1), A → G♯ (−1)
 F♯m
 iv7 → i
@@ -20644,7 +20644,7 @@ keeps G♯ · B♯ → B (−1), D♯ → C♯ (−2), F♯ → E♯ (−1)
 Bm
 iv → V7
 Predominant to dominant
-iv–V: the minor key’s main approach to its dominant, V, which takes the raised 7th.
+iv–V: a standard approach to the minor key’s dominant, V, which takes the raised 7th.
 keeps B · D → C♯ (−1), F♯ → E♯ (−1)
 D
 ♭VI → V7
@@ -23818,7 +23818,7 @@ keeps E · A → G (−2), C → B (−1)
 A7
 i → I7
 home turns dominant
-i–I7: the raised 3rd makes the home root the dominant 7th of iv, the usual way on to it.
+i–I7: with its 3rd raised and a ♭7 added, the home chord is the dominant 7th of iv, and leads on to it.
 keeps A–E · C → C♯ (+1)
 D
 i → IV
@@ -24531,7 +24531,7 @@ Common chords to play next.
 E
 iv → V
 Predominant to dominant
-iv–V: the minor key’s main approach to its dominant, V, which takes the raised 7th.
+iv–V: a standard approach to the minor key’s dominant, V, which takes the raised 7th.
 D → B (−3), F → E (−1), A → G♯ (−1)
 Am
 iv → i
@@ -25108,7 +25108,7 @@ G♯
 Dm
 iv → V
 Predominant to dominant
-iv–V: the minor key’s main approach to its dominant, V, which takes the raised 7th.
+iv–V: a standard approach to the minor key’s dominant, V, which takes the raised 7th.
 D → B (−3), F → E (−1), A → G♯ (−1)
 F
 ♭VI → V
@@ -26573,7 +26573,7 @@ Common chords to play next.
 E7
 iv7 → V7
 Predominant to dominant
-iv7–V7: the minor key’s main approach to its dominant, with 7ths.
+iv7–V7: iv to the dominant, with 7ths.
 keeps D · F → E (−1), A → G♯ (−1), C → B (−1)
 Am
 iv7 → i
@@ -26825,7 +26825,7 @@ keeps B · D♯ → D (−1), F♯ → E (−2), A → G♯ (−1)
 Dm
 iv → V7
 Predominant to dominant
-iv–V: the minor key’s main approach to its dominant, V, which takes the raised 7th.
+iv–V: a standard approach to the minor key’s dominant, V, which takes the raised 7th.
 keeps D · F → E (−1), A → G♯ (−1)
 F
 ♭VI → V7

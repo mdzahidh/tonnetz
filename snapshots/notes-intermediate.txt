@@ -7,7 +7,7 @@ Note G♭: in the context of the key of C major
 Degrees count from the tonic, C, against the major scale.
 ♭5: the blues’ passing note. As ♯4, the Lydian 4th, and the leading tone of V: the 3rd of V7/V.
 Any key
-Chords with G♭ as the root, the most common first. Each shape is the chord on the map’s lattice.
+Chords with G♭ as the root, the simplest first. Each shape is the chord on the map’s lattice.
 Triads
 G♭
 major
@@ -118,7 +118,7 @@ Note D♭: in the context of the key of C major
 Degrees count from the tonic, C, against the major scale.
 ♭2: the Neapolitan’s root and the Phrygian color. As ♯1, it leads up to 2: the 3rd of V7/ii.
 Any key
-Chords with D♭ as the root, the most common first. Each shape is the chord on the map’s lattice.
+Chords with D♭ as the root, the simplest first. Each shape is the chord on the map’s lattice.
 Triads
 D♭
 major
@@ -229,7 +229,7 @@ Note A♭: in the context of the key of C major
 Degrees count from the tonic, C, against the major scale.
 ♭6: borrowed from the parallel minor (iv, ♭VI). As ♯5, it leads up to 6: the 3rd of V7/vi.
 Any key
-Chords with A♭ as the root, the most common first. Each shape is the chord on the map’s lattice.
+Chords with A♭ as the root, the simplest first. Each shape is the chord on the map’s lattice.
 Triads
 A♭
 major
@@ -340,7 +340,7 @@ Note E♭: in the context of the key of C major
 Degrees count from the tonic, C, against the major scale.
 ♭3: the blue note, and the 3rd of the parallel minor (modal mixture: i, ♭III, ♭VI).
 Any key
-Chords with E♭ as the root, the most common first. Each shape is the chord on the map’s lattice.
+Chords with E♭ as the root, the simplest first. Each shape is the chord on the map’s lattice.
 Triads
 E♭
 major
@@ -451,7 +451,7 @@ Note B♭: in the context of the key of C major
 Degrees count from the tonic, C, against the major scale.
 ♭7: the Mixolydian 7th and the blues’ ♭7; the root of the borrowed ♭VII (♭VII → I, sometimes called the Mixolydian cadence), and the 7th of I7 (V7/IV).
 Any key
-Chords with B♭ as the root, the most common first. Each shape is the chord on the map’s lattice.
+Chords with B♭ as the root, the simplest first. Each shape is the chord on the map’s lattice.
 Triads
 B♭
 major
@@ -582,7 +582,7 @@ Fmaj7
 Worth knowing
 One end of the scale’s tritone (7–4): the restless interval in V7 and vii° that pulls home.
 Any key
-Chords with F as the root, the most common first. Each shape is the chord on the map’s lattice.
+Chords with F as the root, the simplest first. Each shape is the chord on the map’s lattice.
 Triads
 F
 major
@@ -710,7 +710,7 @@ Cmaj7
 Worth knowing
 Home: every chord of the key is heard against C.
 Any key
-Chords with C as the root, the most common first. Each shape is the chord on the map’s lattice.
+Chords with C as the root, the simplest first. Each shape is the chord on the map’s lattice.
 Triads
 C
 major
@@ -839,7 +839,7 @@ G
 G7
 (V7)
 Any key
-Chords with G as the root, the most common first. Each shape is the chord on the map’s lattice.
+Chords with G as the root, the simplest first. Each shape is the chord on the map’s lattice.
 Triads
 G
 major
@@ -968,7 +968,7 @@ Dm
 Dm7
 (ii7)
 Any key
-Chords with D as the root, the most common first. Each shape is the chord on the map’s lattice.
+Chords with D as the root, the simplest first. Each shape is the chord on the map’s lattice.
 Triads
 D
 major
@@ -1094,7 +1094,7 @@ Am
 Am7
 (vi7)
 Any key
-Chords with A as the root, the most common first. Each shape is the chord on the map’s lattice.
+Chords with A as the root, the simplest first. Each shape is the chord on the map’s lattice.
 Triads
 A
 major
@@ -1220,7 +1220,7 @@ Em
 Em7
 (iii7)
 Any key
-Chords with E as the root, the most common first. Each shape is the chord on the map’s lattice.
+Chords with E as the root, the simplest first. Each shape is the chord on the map’s lattice.
 Triads
 E
 major
@@ -1351,7 +1351,7 @@ Bø7
 Worth knowing
 One end of the scale’s tritone (7–4): the restless interval in V7 and vii° that pulls home.
 Any key
-Chords with B as the root, the most common first. Each shape is the chord on the map’s lattice.
+Chords with B as the root, the simplest first. Each shape is the chord on the map’s lattice.
 Triads
 B
 major
@@ -1462,7 +1462,7 @@ Note F♯: in the context of the key of C major
 Degrees count from the tonic, C, against the major scale.
 ♯4: the Lydian 4th, and the leading tone of V: the 3rd of V7/V. As ♭5, the blues’ passing note.
 Any key
-Chords with F♯ as the root, the most common first. Each shape is the chord on the map’s lattice.
+Chords with F♯ as the root, the simplest first. Each shape is the chord on the map’s lattice.
 Triads
 F♯
 major
@@ -1573,7 +1573,7 @@ Note C♯: in the context of the key of C major
 Degrees count from the tonic, C, against the major scale.
 ♯1: it leads up to 2: the 3rd of V7/ii. As ♭2, the Neapolitan’s root and the Phrygian color.
 Any key
-Chords with C♯ as the root, the most common first. Each shape is the chord on the map’s lattice.
+Chords with C♯ as the root, the simplest first. Each shape is the chord on the map’s lattice.
 Triads
 C♯
 major
@@ -1684,7 +1684,7 @@ Note G♯: in the context of the key of C major
 Degrees count from the tonic, C, against the major scale.
 ♯5: it leads up to 6: the 3rd of V7/vi. As ♭6, borrowed from the parallel minor (iv, ♭VI).
 Any key
-Chords with G♯ as the root, the most common first. Each shape is the chord on the map’s lattice.
+Chords with G♯ as the root, the simplest first. Each shape is the chord on the map’s lattice.
 Triads
 G♯
 major
@@ -1795,7 +1795,7 @@ Note D♯: in the context of the key of C major
 Degrees count from the tonic, C, against the major scale.
 ♯2, the same pitch as ♭3: the blue note, and the 3rd of the parallel minor (modal mixture: i, ♭III, ♭VI).
 Any key
-Chords with D♯ as the root, the most common first. Each shape is the chord on the map’s lattice.
+Chords with D♯ as the root, the simplest first. Each shape is the chord on the map’s lattice.
 Triads
 D♯
 major
@@ -1906,7 +1906,7 @@ Note A♯: in the context of the key of C major
 Degrees count from the tonic, C, against the major scale.
 ♯6, the same pitch as ♭7: the Mixolydian 7th and the blues’ ♭7; the root of the borrowed ♭VII (♭VII → I, sometimes called the Mixolydian cadence), and the 7th of I7 (V7/IV).
 Any key
-Chords with A♯ as the root, the most common first. Each shape is the chord on the map’s lattice.
+Chords with A♯ as the root, the simplest first. Each shape is the chord on the map’s lattice.
 Triads
 A♯
 major
@@ -2017,7 +2017,7 @@ Note A♯: in the context of the key of C♯ minor
 Degrees count from the tonic, C♯, against the major scale.
 6: the raised 6th of melodic minor and Dorian: it makes iv major (IV).
 Any key
-Chords with A♯ as the root, the most common first. Each shape is the chord on the map’s lattice.
+Chords with A♯ as the root, the simplest first. Each shape is the chord on the map’s lattice.
 Triads
 A♯
 major
@@ -2128,7 +2128,7 @@ Note E♯: in the context of the key of C♯ minor
 Degrees count from the tonic, C♯, against the major scale.
 3: the Picardy third: the parallel major’s 3rd.
 Any key
-Chords with F as the root, the most common first. Each shape is the chord on the map’s lattice.
+Chords with F as the root, the simplest first. Each shape is the chord on the map’s lattice.
 Triads
 F
 major
@@ -2245,7 +2245,7 @@ G♯7
 (V7)
 its 3rd
 Any key
-Chords with C as the root, the most common first. Each shape is the chord on the map’s lattice.
+Chords with C as the root, the simplest first. Each shape is the chord on the map’s lattice.
 Triads
 C
 major
@@ -2356,7 +2356,7 @@ Note G: in the context of the key of C♯ minor
 Degrees count from the tonic, C♯, against the major scale.
 ♭5: the blue note. As ♯4, it leads up to 5: the 3rd of V7/V.
 Any key
-Chords with G as the root, the most common first. Each shape is the chord on the map’s lattice.
+Chords with G as the root, the simplest first. Each shape is the chord on the map’s lattice.
 Triads
 G
 major
@@ -2467,7 +2467,7 @@ Note D: in the context of the key of C♯ minor
 Degrees count from the tonic, C♯, against the major scale.
 ♭2: the Neapolitan’s root (♭II) and the Phrygian color.
 Any key
-Chords with D as the root, the most common first. Each shape is the chord on the map’s lattice.
+Chords with D as the root, the simplest first. Each shape is the chord on the map’s lattice.
 Triads
 D
 major
@@ -2595,7 +2595,7 @@ Amaj7
 Worth knowing
 One end of the natural minor’s tritone (2–♭6), the one in ii° and iiø7: ♭6 falls to 5, so it leads to the dominant. V7’s own tritone takes the raised 7th: 7–4.
 Any key
-Chords with A as the root, the most common first. Each shape is the chord on the map’s lattice.
+Chords with A as the root, the simplest first. Each shape is the chord on the map’s lattice.
 Triads
 A
 major
@@ -2721,7 +2721,7 @@ E
 Emaj7
 (♭IIImaj7)
 Any key
-Chords with E as the root, the most common first. Each shape is the chord on the map’s lattice.
+Chords with E as the root, the simplest first. Each shape is the chord on the map’s lattice.
 Triads
 E
 major
@@ -2849,7 +2849,7 @@ B7
 Worth knowing
 Raised a half step it becomes the leading tone (as in the minor key’s V).
 Any key
-Chords with B as the root, the most common first. Each shape is the chord on the map’s lattice.
+Chords with B as the root, the simplest first. Each shape is the chord on the map’s lattice.
 Triads
 B
 major
@@ -2978,7 +2978,7 @@ F♯m
 F♯m7
 (iv7)
 Any key
-Chords with F♯ as the root, the most common first. Each shape is the chord on the map’s lattice.
+Chords with F♯ as the root, the simplest first. Each shape is the chord on the map’s lattice.
 Triads
 F♯
 major
@@ -3106,7 +3106,7 @@ C♯m7
 Worth knowing
 Home: every chord of the key is heard against C♯.
 Any key
-Chords with C♯ as the root, the most common first. Each shape is the chord on the map’s lattice.
+Chords with C♯ as the root, the simplest first. Each shape is the chord on the map’s lattice.
 Triads
 C♯
 major
@@ -3244,7 +3244,7 @@ G♯7
 (V7)
 with the raised 7th (harmonic minor)
 Any key
-Chords with G♯ as the root, the most common first. Each shape is the chord on the map’s lattice.
+Chords with G♯ as the root, the simplest first. Each shape is the chord on the map’s lattice.
 Triads
 G♯
 major
@@ -3378,7 +3378,7 @@ D♯ø7
 Worth knowing
 One end of the natural minor’s tritone (2–♭6), the one in ii° and iiø7: ♭6 falls to 5, so it leads to the dominant. V7’s own tritone takes the raised 7th: 7–4.
 Any key
-Chords with D♯ as the root, the most common first. Each shape is the chord on the map’s lattice.
+Chords with D♯ as the root, the simplest first. Each shape is the chord on the map’s lattice.
 Triads
 D♯
 major
@@ -3489,7 +3489,7 @@ Note G: in the context of the key of C♯ minor
 Degrees count from the tonic, C♯, against the major scale.
 ♭5: the blue note. As ♯4, it leads up to 5: the 3rd of V7/V.
 Any key
-Chords with G as the root, the most common first. Each shape is the chord on the map’s lattice.
+Chords with G as the root, the simplest first. Each shape is the chord on the map’s lattice.
 Triads
 G
 major
@@ -3600,7 +3600,7 @@ Note D: in the context of the key of C♯ minor
 Degrees count from the tonic, C♯, against the major scale.
 ♭2: the Neapolitan’s root (♭II) and the Phrygian color.
 Any key
-Chords with D as the root, the most common first. Each shape is the chord on the map’s lattice.
+Chords with D as the root, the simplest first. Each shape is the chord on the map’s lattice.
 Triads
 D
 major
@@ -3711,7 +3711,7 @@ Note A: in the context of the key of E♭ major
 Degrees count from the tonic, E♭, against the major scale.
 ♯4: the Lydian 4th, and the leading tone of V: the 3rd of V7/V. As ♭5, the blues’ passing note.
 Any key
-Chords with A as the root, the most common first. Each shape is the chord on the map’s lattice.
+Chords with A as the root, the simplest first. Each shape is the chord on the map’s lattice.
 Triads
 A
 major
@@ -3822,7 +3822,7 @@ Note F♭: in the context of the key of E♭ major
 Degrees count from the tonic, E♭, against the major scale.
 ♭2: the Neapolitan’s root and the Phrygian color. As ♯1, it leads up to 2: the 3rd of V7/ii.
 Any key
-Chords with E as the root, the most common first. Each shape is the chord on the map’s lattice.
+Chords with E as the root, the simplest first. Each shape is the chord on the map’s lattice.
 Triads
 E
 major
@@ -3933,7 +3933,7 @@ Note C♭: in the context of the key of E♭ major
 Degrees count from the tonic, E♭, against the major scale.
 ♭6: borrowed from the parallel minor (iv, ♭VI). As ♯5, it leads up to 6: the 3rd of V7/vi.
 Any key
-Chords with B as the root, the most common first. Each shape is the chord on the map’s lattice.
+Chords with B as the root, the simplest first. Each shape is the chord on the map’s lattice.
 Triads
 B
 major
@@ -4044,7 +4044,7 @@ Note G♭: in the context of the key of E♭ major
 Degrees count from the tonic, E♭, against the major scale.
 ♭3: the blue note, and the 3rd of the parallel minor (modal mixture: i, ♭III, ♭VI).
 Any key
-Chords with G♭ as the root, the most common first. Each shape is the chord on the map’s lattice.
+Chords with G♭ as the root, the simplest first. Each shape is the chord on the map’s lattice.
 Triads
 G♭
 major
@@ -4155,7 +4155,7 @@ Note D♭: in the context of the key of E♭ major
 Degrees count from the tonic, E♭, against the major scale.
 ♭7: the Mixolydian 7th and the blues’ ♭7; the root of the borrowed ♭VII (♭VII → I, sometimes called the Mixolydian cadence), and the 7th of I7 (V7/IV).
 Any key
-Chords with D♭ as the root, the most common first. Each shape is the chord on the map’s lattice.
+Chords with D♭ as the root, the simplest first. Each shape is the chord on the map’s lattice.
 Triads
 D♭
 major
@@ -4286,7 +4286,7 @@ A♭maj7
 Worth knowing
 One end of the scale’s tritone (7–4): the restless interval in V7 and vii° that pulls home.
 Any key
-Chords with A♭ as the root, the most common first. Each shape is the chord on the map’s lattice.
+Chords with A♭ as the root, the simplest first. Each shape is the chord on the map’s lattice.
 Triads
 A♭
 major
@@ -4414,7 +4414,7 @@ E♭maj7
 Worth knowing
 Home: every chord of the key is heard against E♭.
 Any key
-Chords with E♭ as the root, the most common first. Each shape is the chord on the map’s lattice.
+Chords with E♭ as the root, the simplest first. Each shape is the chord on the map’s lattice.
 Triads
 E♭
 major
@@ -4543,7 +4543,7 @@ B♭
 B♭7
 (V7)
 Any key
-Chords with B♭ as the root, the most common first. Each shape is the chord on the map’s lattice.
+Chords with B♭ as the root, the simplest first. Each shape is the chord on the map’s lattice.
 Triads
 B♭
 major
@@ -4672,7 +4672,7 @@ Fm
 Fm7
 (ii7)
 Any key
-Chords with F as the root, the most common first. Each shape is the chord on the map’s lattice.
+Chords with F as the root, the simplest first. Each shape is the chord on the map’s lattice.
 Triads
 F
 major
@@ -4798,7 +4798,7 @@ Cm
 Cm7
 (vi7)
 Any key
-Chords with C as the root, the most common first. Each shape is the chord on the map’s lattice.
+Chords with C as the root, the simplest first. Each shape is the chord on the map’s lattice.
 Triads
 C
 major
@@ -4924,7 +4924,7 @@ Gm
 Gm7
 (iii7)
 Any key
-Chords with G as the root, the most common first. Each shape is the chord on the map’s lattice.
+Chords with G as the root, the simplest first. Each shape is the chord on the map’s lattice.
 Triads
 G
 major
@@ -5055,7 +5055,7 @@ Dø7
 Worth knowing
 One end of the scale’s tritone (7–4): the restless interval in V7 and vii° that pulls home.
 Any key
-Chords with D as the root, the most common first. Each shape is the chord on the map’s lattice.
+Chords with D as the root, the simplest first. Each shape is the chord on the map’s lattice.
 Triads
 D
 major
@@ -5166,7 +5166,7 @@ Note A: in the context of the key of E♭ major
 Degrees count from the tonic, E♭, against the major scale.
 ♯4: the Lydian 4th, and the leading tone of V: the 3rd of V7/V. As ♭5, the blues’ passing note.
 Any key
-Chords with A as the root, the most common first. Each shape is the chord on the map’s lattice.
+Chords with A as the root, the simplest first. Each shape is the chord on the map’s lattice.
 Triads
 A
 major
@@ -5277,7 +5277,7 @@ Note E: in the context of the key of E♭ major
 Degrees count from the tonic, E♭, against the major scale.
 ♯1: it leads up to 2: the 3rd of V7/ii. As ♭2, the Neapolitan’s root and the Phrygian color.
 Any key
-Chords with E as the root, the most common first. Each shape is the chord on the map’s lattice.
+Chords with E as the root, the simplest first. Each shape is the chord on the map’s lattice.
 Triads
 E
 major
@@ -5388,7 +5388,7 @@ Note B: in the context of the key of E♭ major
 Degrees count from the tonic, E♭, against the major scale.
 ♯5: it leads up to 6: the 3rd of V7/vi. As ♭6, borrowed from the parallel minor (iv, ♭VI).
 Any key
-Chords with B as the root, the most common first. Each shape is the chord on the map’s lattice.
+Chords with B as the root, the simplest first. Each shape is the chord on the map’s lattice.
 Triads
 B
 major
@@ -5499,7 +5499,7 @@ Note F♯: in the context of the key of E♭ major
 Degrees count from the tonic, E♭, against the major scale.
 ♯2, the same pitch as ♭3: the blue note, and the 3rd of the parallel minor (modal mixture: i, ♭III, ♭VI).
 Any key
-Chords with F♯ as the root, the most common first. Each shape is the chord on the map’s lattice.
+Chords with F♯ as the root, the simplest first. Each shape is the chord on the map’s lattice.
 Triads
 F♯
 major
@@ -5610,7 +5610,7 @@ Note C♯: in the context of the key of E♭ major
 Degrees count from the tonic, E♭, against the major scale.
 ♯6, the same pitch as ♭7: the Mixolydian 7th and the blues’ ♭7; the root of the borrowed ♭VII (♭VII → I, sometimes called the Mixolydian cadence), and the 7th of I7 (V7/IV).
 Any key
-Chords with C♯ as the root, the most common first. Each shape is the chord on the map’s lattice.
+Chords with C♯ as the root, the simplest first. Each shape is the chord on the map’s lattice.
 Triads
 C♯
 major
@@ -5721,7 +5721,7 @@ Note B♯: in the context of the key of D♯ minor
 Degrees count from the tonic, D♯, against the major scale.
 6: the raised 6th of melodic minor and Dorian: it makes iv major (IV).
 Any key
-Chords with C as the root, the most common first. Each shape is the chord on the map’s lattice.
+Chords with C as the root, the simplest first. Each shape is the chord on the map’s lattice.
 Triads
 C
 major
@@ -5832,7 +5832,7 @@ Note F𝄪: in the context of the key of D♯ minor
 Degrees count from the tonic, D♯, against the major scale.
 3: the Picardy third: the parallel major’s 3rd.
 Any key
-Chords with G as the root, the most common first. Each shape is the chord on the map’s lattice.
+Chords with G as the root, the simplest first. Each shape is the chord on the map’s lattice.
 Triads
 G
 major
@@ -5949,7 +5949,7 @@ A♯7
 (V7)
 its 3rd
 Any key
-Chords with D as the root, the most common first. Each shape is the chord on the map’s lattice.
+Chords with D as the root, the simplest first. Each shape is the chord on the map’s lattice.
 Triads
 D
 major
@@ -6060,7 +6060,7 @@ Note A: in the context of the key of D♯ minor
 Degrees count from the tonic, D♯, against the major scale.
 ♭5: the blue note. As ♯4, it leads up to 5: the 3rd of V7/V.
 Any key
-Chords with A as the root, the most common first. Each shape is the chord on the map’s lattice.
+Chords with A as the root, the simplest first. Each shape is the chord on the map’s lattice.
 Triads
 A
 major
@@ -6171,7 +6171,7 @@ Note E: in the context of the key of D♯ minor
 Degrees count from the tonic, D♯, against the major scale.
 ♭2: the Neapolitan’s root (♭II) and the Phrygian color.
 Any key
-Chords with E as the root, the most common first. Each shape is the chord on the map’s lattice.
+Chords with E as the root, the simplest first. Each shape is the chord on the map’s lattice.
 Triads
 E
 major
@@ -6299,7 +6299,7 @@ Bmaj7
 Worth knowing
 One end of the natural minor’s tritone (2–♭6), the one in ii° and iiø7: ♭6 falls to 5, so it leads to the dominant. V7’s own tritone takes the raised 7th: 7–4.
 Any key
-Chords with B as the root, the most common first. Each shape is the chord on the map’s lattice.
+Chords with B as the root, the simplest first. Each shape is the chord on the map’s lattice.
 Triads
 B
 major
@@ -6425,7 +6425,7 @@ F♯
 F♯maj7
 (♭IIImaj7)
 Any key
-Chords with F♯ as the root, the most common first. Each shape is the chord on the map’s lattice.
+Chords with F♯ as the root, the simplest first. Each shape is the chord on the map’s lattice.
 Triads
 F♯
 major
@@ -6553,7 +6553,7 @@ C♯7
 Worth knowing
 Raised a half step it becomes the leading tone (as in the minor key’s V).
 Any key
-Chords with C♯ as the root, the most common first. Each shape is the chord on the map’s lattice.
+Chords with C♯ as the root, the simplest first. Each shape is the chord on the map’s lattice.
 Triads
 C♯
 major
@@ -6682,7 +6682,7 @@ G♯m
 G♯m7
 (iv7)
 Any key
-Chords with G♯ as the root, the most common first. Each shape is the chord on the map’s lattice.
+Chords with G♯ as the root, the simplest first. Each shape is the chord on the map’s lattice.
 Triads
 G♯
 major
@@ -6810,7 +6810,7 @@ D♯m7
 Worth knowing
 Home: every chord of the key is heard against D♯.
 Any key
-Chords with D♯ as the root, the most common first. Each shape is the chord on the map’s lattice.
+Chords with D♯ as the root, the simplest first. Each shape is the chord on the map’s lattice.
 Triads
 D♯
 major
@@ -6948,7 +6948,7 @@ A♯7
 (V7)
 with the raised 7th (harmonic minor)
 Any key
-Chords with A♯ as the root, the most common first. Each shape is the chord on the map’s lattice.
+Chords with A♯ as the root, the simplest first. Each shape is the chord on the map’s lattice.
 Triads
 A♯
 major
@@ -7082,7 +7082,7 @@ E♯ø7
 Worth knowing
 One end of the natural minor’s tritone (2–♭6), the one in ii° and iiø7: ♭6 falls to 5, so it leads to the dominant. V7’s own tritone takes the raised 7th: 7–4.
 Any key
-Chords with F as the root, the most common first. Each shape is the chord on the map’s lattice.
+Chords with F as the root, the simplest first. Each shape is the chord on the map’s lattice.
 Triads
 F
 major
@@ -7193,7 +7193,7 @@ Note A: in the context of the key of D♯ minor
 Degrees count from the tonic, D♯, against the major scale.
 ♭5: the blue note. As ♯4, it leads up to 5: the 3rd of V7/V.
 Any key
-Chords with A as the root, the most common first. Each shape is the chord on the map’s lattice.
+Chords with A as the root, the simplest first. Each shape is the chord on the map’s lattice.
 Triads
 A
 major
@@ -7304,7 +7304,7 @@ Note E: in the context of the key of D♯ minor
 Degrees count from the tonic, D♯, against the major scale.
 ♭2: the Neapolitan’s root (♭II) and the Phrygian color.
 Any key
-Chords with E as the root, the most common first. Each shape is the chord on the map’s lattice.
+Chords with E as the root, the simplest first. Each shape is the chord on the map’s lattice.
 Triads
 E
 major
@@ -7415,7 +7415,7 @@ Note D♯: in the context of the key of F♯ minor
 Degrees count from the tonic, F♯, against the major scale.
 6: the raised 6th of melodic minor and Dorian: it makes iv major (IV).
 Any key
-Chords with D♯ as the root, the most common first. Each shape is the chord on the map’s lattice.
+Chords with D♯ as the root, the simplest first. Each shape is the chord on the map’s lattice.
 Triads
 D♯
 major
@@ -7526,7 +7526,7 @@ Note A♯: in the context of the key of F♯ minor
 Degrees count from the tonic, F♯, against the major scale.
 3: the Picardy third: the parallel major’s 3rd.
 Any key
-Chords with A♯ as the root, the most common first. Each shape is the chord on the map’s lattice.
+Chords with A♯ as the root, the simplest first. Each shape is the chord on the map’s lattice.
 Triads
 A♯
 major
@@ -7643,7 +7643,7 @@ C♯7
 (V7)
 its 3rd
 Any key
-Chords with F as the root, the most common first. Each shape is the chord on the map’s lattice.
+Chords with F as the root, the simplest first. Each shape is the chord on the map’s lattice.
 Triads
 F
 major
@@ -7754,7 +7754,7 @@ Note C: in the context of the key of F♯ minor
 Degrees count from the tonic, F♯, against the major scale.
 ♭5: the blue note. As ♯4, it leads up to 5: the 3rd of V7/V.
 Any key
-Chords with C as the root, the most common first. Each shape is the chord on the map’s lattice.
+Chords with C as the root, the simplest first. Each shape is the chord on the map’s lattice.
 Triads
 C
 major
@@ -7865,7 +7865,7 @@ Note G: in the context of the key of F♯ minor
 Degrees count from the tonic, F♯, against the major scale.
 ♭2: the Neapolitan’s root (♭II) and the Phrygian color.
 Any key
-Chords with G as the root, the most common first. Each shape is the chord on the map’s lattice.
+Chords with G as the root, the simplest first. Each shape is the chord on the map’s lattice.
 Triads
 G
 major
@@ -7993,7 +7993,7 @@ Dmaj7
 Worth knowing
 One end of the natural minor’s tritone (2–♭6), the one in ii° and iiø7: ♭6 falls to 5, so it leads to the dominant. V7’s own tritone takes the raised 7th: 7–4.
 Any key
-Chords with D as the root, the most common first. Each shape is the chord on the map’s lattice.
+Chords with D as the root, the simplest first. Each shape is the chord on the map’s lattice.
 Triads
 D
 major
@@ -8119,7 +8119,7 @@ A
 Amaj7
 (♭IIImaj7)
 Any key
-Chords with A as the root, the most common first. Each shape is the chord on the map’s lattice.
+Chords with A as the root, the simplest first. Each shape is the chord on the map’s lattice.
 Triads
 A
 major
@@ -8247,7 +8247,7 @@ E7
 Worth knowing
 Raised a half step it becomes the leading tone (as in the minor key’s V).
 Any key
-Chords with E as the root, the most common first. Each shape is the chord on the map’s lattice.
+Chords with E as the root, the simplest first. Each shape is the chord on the map’s lattice.
 Triads
 E
 major
@@ -8376,7 +8376,7 @@ Bm
 Bm7
 (iv7)
 Any key
-Chords with B as the root, the most common first. Each shape is the chord on the map’s lattice.
+Chords with B as the root, the simplest first. Each shape is the chord on the map’s lattice.
 Triads
 B
 major
@@ -8504,7 +8504,7 @@ F♯m7
 Worth knowing
 Home: every chord of the key is heard against F♯.
 Any key
-Chords with F♯ as the root, the most common first. Each shape is the chord on the map’s lattice.
+Chords with F♯ as the root, the simplest first. Each shape is the chord on the map’s lattice.
 Triads
 F♯
 major
@@ -8642,7 +8642,7 @@ C♯7
 (V7)
 with the raised 7th (harmonic minor)
 Any key
-Chords with C♯ as the root, the most common first. Each shape is the chord on the map’s lattice.
+Chords with C♯ as the root, the simplest first. Each shape is the chord on the map’s lattice.
 Triads
 C♯
 major
@@ -8776,7 +8776,7 @@ G♯ø7
 Worth knowing
 One end of the natural minor’s tritone (2–♭6), the one in ii° and iiø7: ♭6 falls to 5, so it leads to the dominant. V7’s own tritone takes the raised 7th: 7–4.
 Any key
-Chords with G♯ as the root, the most common first. Each shape is the chord on the map’s lattice.
+Chords with G♯ as the root, the simplest first. Each shape is the chord on the map’s lattice.
 Triads
 G♯
 major
@@ -8887,7 +8887,7 @@ Note B♯: in the context of the key of F♯ minor
 Degrees count from the tonic, F♯, against the major scale.
 ♯4: it leads up to 5: the 3rd of V7/V. As ♭5, the blue note.
 Any key
-Chords with C as the root, the most common first. Each shape is the chord on the map’s lattice.
+Chords with C as the root, the simplest first. Each shape is the chord on the map’s lattice.
 Triads
 C
 major
@@ -8998,7 +8998,7 @@ Note G: in the context of the key of F♯ minor
 Degrees count from the tonic, F♯, against the major scale.
 ♭2: the Neapolitan’s root (♭II) and the Phrygian color.
 Any key
-Chords with G as the root, the most common first. Each shape is the chord on the map’s lattice.
+Chords with G as the root, the simplest first. Each shape is the chord on the map’s lattice.
 Triads
 G
 major
@@ -9109,7 +9109,7 @@ Note F♯: in the context of the key of A minor
 Degrees count from the tonic, A, against the major scale.
 6: the raised 6th of melodic minor and Dorian: it makes iv major (IV).
 Any key
-Chords with F♯ as the root, the most common first. Each shape is the chord on the map’s lattice.
+Chords with F♯ as the root, the simplest first. Each shape is the chord on the map’s lattice.
 Triads
 F♯
 major
@@ -9220,7 +9220,7 @@ Note C♯: in the context of the key of A minor
 Degrees count from the tonic, A, against the major scale.
 3: the Picardy third: the parallel major’s 3rd.
 Any key
-Chords with C♯ as the root, the most common first. Each shape is the chord on the map’s lattice.
+Chords with C♯ as the root, the simplest first. Each shape is the chord on the map’s lattice.
 Triads
 C♯
 major
@@ -9337,7 +9337,7 @@ E7
 (V7)
 its 3rd
 Any key
-Chords with G♯ as the root, the most common first. Each shape is the chord on the map’s lattice.
+Chords with G♯ as the root, the simplest first. Each shape is the chord on the map’s lattice.
 Triads
 G♯
 major
@@ -9448,7 +9448,7 @@ Note E♭: in the context of the key of A minor
 Degrees count from the tonic, A, against the major scale.
 ♭5: the blue note. As ♯4, it leads up to 5: the 3rd of V7/V.
 Any key
-Chords with E♭ as the root, the most common first. Each shape is the chord on the map’s lattice.
+Chords with E♭ as the root, the simplest first. Each shape is the chord on the map’s lattice.
 Triads
 E♭
 major
@@ -9559,7 +9559,7 @@ Note B♭: in the context of the key of A minor
 Degrees count from the tonic, A, against the major scale.
 ♭2: the Neapolitan’s root (♭II) and the Phrygian color.
 Any key
-Chords with B♭ as the root, the most common first. Each shape is the chord on the map’s lattice.
+Chords with B♭ as the root, the simplest first. Each shape is the chord on the map’s lattice.
 Triads
 B♭
 major
@@ -9687,7 +9687,7 @@ Fmaj7
 Worth knowing
 One end of the natural minor’s tritone (2–♭6), the one in ii° and iiø7: ♭6 falls to 5, so it leads to the dominant. V7’s own tritone takes the raised 7th: 7–4.
 Any key
-Chords with F as the root, the most common first. Each shape is the chord on the map’s lattice.
+Chords with F as the root, the simplest first. Each shape is the chord on the map’s lattice.
 Triads
 F
 major
@@ -9813,7 +9813,7 @@ C
 Cmaj7
 (♭IIImaj7)
 Any key
-Chords with C as the root, the most common first. Each shape is the chord on the map’s lattice.
+Chords with C as the root, the simplest first. Each shape is the chord on the map’s lattice.
 Triads
 C
 major
@@ -9941,7 +9941,7 @@ G7
 Worth knowing
 Raised a half step it becomes the leading tone (as in the minor key’s V).
 Any key
-Chords with G as the root, the most common first. Each shape is the chord on the map’s lattice.
+Chords with G as the root, the simplest first. Each shape is the chord on the map’s lattice.
 Triads
 G
 major
@@ -10070,7 +10070,7 @@ Dm
 Dm7
 (iv7)
 Any key
-Chords with D as the root, the most common first. Each shape is the chord on the map’s lattice.
+Chords with D as the root, the simplest first. Each shape is the chord on the map’s lattice.
 Triads
 D
 major
@@ -10198,7 +10198,7 @@ Am7
 Worth knowing
 Home: every chord of the key is heard against A.
 Any key
-Chords with A as the root, the most common first. Each shape is the chord on the map’s lattice.
+Chords with A as the root, the simplest first. Each shape is the chord on the map’s lattice.
 Triads
 A
 major
@@ -10336,7 +10336,7 @@ E7
 (V7)
 with the raised 7th (harmonic minor)
 Any key
-Chords with E as the root, the most common first. Each shape is the chord on the map’s lattice.
+Chords with E as the root, the simplest first. Each shape is the chord on the map’s lattice.
 Triads
 E
 major
@@ -10470,7 +10470,7 @@ Bø7
 Worth knowing
 One end of the natural minor’s tritone (2–♭6), the one in ii° and iiø7: ♭6 falls to 5, so it leads to the dominant. V7’s own tritone takes the raised 7th: 7–4.
 Any key
-Chords with B as the root, the most common first. Each shape is the chord on the map’s lattice.
+Chords with B as the root, the simplest first. Each shape is the chord on the map’s lattice.
 Triads
 B
 major
@@ -10581,7 +10581,7 @@ Note D♯: in the context of the key of A minor
 Degrees count from the tonic, A, against the major scale.
 ♯4: it leads up to 5: the 3rd of V7/V. As ♭5, the blue note.
 Any key
-Chords with D♯ as the root, the most common first. Each shape is the chord on the map’s lattice.
+Chords with D♯ as the root, the simplest first. Each shape is the chord on the map’s lattice.
 Triads
 D♯
 major
@@ -10692,7 +10692,7 @@ Note A♯: in the context of the key of A minor
 Degrees count from the tonic, A, against the major scale.
 ♯1, the same pitch as ♭2: the Neapolitan’s root (♭II) and the Phrygian color.
 Any key
-Chords with A♯ as the root, the most common first. Each shape is the chord on the map’s lattice.
+Chords with A♯ as the root, the simplest first. Each shape is the chord on the map’s lattice.
 Triads
 A♯
 major
