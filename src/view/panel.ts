@@ -62,7 +62,7 @@ export function resolveSection(c: TypedChord, ev: PanelEvents, here?: Preview['h
       dir: 'out', held, moves, ...(here ? { here } : {}) }, ev);
   });
   return H('section', { class: 'psec steps' }, H('h3', {}, 'Resolves to', info(RESOLVES)),
-    H('p', { class: 'about' }, `Where ${c.name} goes when it resolves, read from its own root; the commonest first.`),
+    H('p', { class: 'about' }, `Where ${c.name} goes when it resolves, read from its own root.`),
     H('div', { class: 'srows' }, ...rows));
 }
 

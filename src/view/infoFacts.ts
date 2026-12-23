@@ -191,7 +191,7 @@ const RAW: Record<string, Entry> = {
       const scale = (c.home[1] ? [0, 2, 3, 5, 7, 8, 10] : [0, 2, 4, 5, 7, 9, 11]).map(s => (c.home[0] + s) % 12);
       const own = v7pcs.every(p => scale.includes(p));
       return rn && rn !== 'I' && rn !== 'i'
-        ? own ? `${triadName(t)} is ${rn} in ${c.keyName}, and ${d.v7} is the key’s own chord: ${d.v7} → ${triadName(t)} makes ${triadName(t)} sound like home for a moment. Musicians call ${d.v7} the dominant of ${rn}, written V7/${rn}.`
+        ? own ? `${triadName(t)} is ${rn} in ${c.keyName}, and ${d.v7} is the key’s own chord: ${d.v7} → ${triadName(t)} treats ${triadName(t)} as home for a moment. Musicians call ${d.v7} the dominant of ${rn}, written V7/${rn}.`
           : `${triadName(t)} is ${rn} in ${c.keyName}, so ${d.v7} → ${triadName(t)} borrows a dominant from outside the key. Musicians call ${d.v7} a secondary dominant, written V7/${rn}.`
         : `${d.v7} → ${triadName(t)} works from anywhere: whatever came before, ${d.v7} announces that ${triadName(t)} is coming.`;
     },

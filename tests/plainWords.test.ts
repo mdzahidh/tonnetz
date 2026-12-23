@@ -257,7 +257,7 @@ describe('Beginner’s move names, each true of its row (RR5.11)', () => {
         if (/Swap one note/.test(name)) no(gone.length === 1 && come.length === 1, `swap: ${at}`);
         if (/most notes shared/.test(name)) no(shared * 2 > Math.max(fp.size, tp.size), `most: ${at}`);
         if (/borrowed from the minor/.test(name)) { const nm = [0, 2, 3, 5, 7, 8, 10].map(s => (pcOf(k.key.tonic) + s) % 12); no([...tp].every(x => nm.includes(x)), `borrowed: ${at}`); }
-        if (/Surprise: you expect home and get/.test(name)) no(name.endsWith(`get ${to} instead`), `deceptive: ${at}`);
+        if (/^Surprise: .* instead of home$/.test(name)) no(name === `Surprise: ${to} instead of home`, `deceptive: ${at}`);
         if (/sounds like home/.test(name)) bad.add(`deceptive says home: ${at}`);
         if (/a note left hanging/.test(name)) no(/sus/.test(to) && !/sus/.test(from), `sus in: ${at}`);
         if (/A held note settles/.test(name)) no(/sus/.test(from), `sus out: ${at}`);
@@ -293,7 +293,7 @@ describe('Beginner’s move names, each true of its row (RR5.11)', () => {
     const e = (from: string, to: string) => ({ dir: 'out' as const, from, to, fromNotes: read(from).notes, toNotes: read(to).notes, tonic: 'C' });
     expect(plainMove('Suspension', false, e('C7', 'C7sus4'))).toBe('The 3rd lifts: a note left hanging');
     expect(plainMove('Suspension', true, e('Csus4', 'C'))).toBe('A held note settles');
-    expect(plainMove('Deceptive cadence', false, e('G7', 'Am'))).toBe('Surprise: you expect home and get Am instead');
+    expect(plainMove('Deceptive cadence', false, e('G7', 'Am'))).toBe('Surprise: Am instead of home');
     expect(plainMove('relative step', false, e('Am', 'Fmaj7'))).toBe('A close neighbor: three notes shared');
     expect(plainMove('Secondary dominant', false, e('C7', 'F'))).toBe('C7 is F’s own pull chord');
   });

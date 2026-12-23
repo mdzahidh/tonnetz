@@ -10,7 +10,7 @@ Bright and stable: the chord a major key is built on.
 Home chord
 Where the music rests.
 Where it goes
-The chords C likes to move to, the most natural first.
+Common chords to play after C.
 F
 Leaving home
 keeps C · E → F (+1), G → A (+2)
@@ -60,7 +60,7 @@ The darker twin: the chord a minor key is built on.
 In C major: the 2 chord
 Moves away from home.
 Where it goes
-The chords Dm likes to move to, the most natural first.
+Common chords to play after Dm.
 G
 The run-up to the tension chord
 keeps D · F → G (+2), A → B (+2)
@@ -109,7 +109,7 @@ The darker twin: the chord a minor key is built on.
 In C major: the 3 chord
 Restful: it shares two notes with home and can stand in for it.
 Where it goes
-The chords Em likes to move to, the most natural first.
+Common chords to play after Em.
 Am
 Falls a 5th: a strong, natural move
 keeps E · G → A (+2), B → C (+1)
@@ -154,7 +154,7 @@ Bright and stable: the chord a major key is built on.
 In C major: the 4 chord
 Moves away from home.
 Where it goes
-The chords F likes to move to, the most natural first.
+Common chords to play after F.
 G
 The run-up to the tension chord
 F → G (+2), A → B (+2), C → D (+2)
@@ -205,13 +205,13 @@ Bright and stable: the chord a major key is built on.
 In C major: the 5 chord
 The tension chord: it pulls you home.
 Where it goes
-The chords G likes to move to, the most natural first.
+Common chords to play after G.
 C
 Home: the strongest ending
 home
 keeps G · B → C (+1), D → E (+2)
 Am
-Surprise: you expect home and get Am instead
+Surprise: Am instead of home
 G → A (+2), B → C (+1), D → E (+2)
 F
 Down to the 4 chord, the rock way
@@ -255,7 +255,7 @@ The darker twin: the chord a minor key is built on.
 In C major: the 6 chord
 Restful: it shares two notes with home and can stand in for it.
 Where it goes
-The chords Am likes to move to, the most natural first.
+Common chords to play after Am.
 Dm
 Falls a 5th: a strong, natural move
 keeps A · C → D (+2), E → F (+1)
@@ -271,7 +271,7 @@ E7
 Its own pull chord
 keeps E · G♯ → A (+1), B → C (+1), D → C (−2)
 G7
-Surprise: you expect home and get Am instead
+Surprise: Am instead of home
 G → A (+2), B → C (+1), D → C (−2), F → E (−1)
 C
 Its relative: most notes shared, other mood
@@ -304,7 +304,7 @@ Tense and unstable: it does not rest, it leads on to another chord.
 In C major: the chord on the 7th degree
 A tension chord too: like the major chord on the 5th, it pulls you home.
 Where it goes
-The chords B° likes to move to, the most natural first.
+Common chords to play after B°.
 C
 Steps up into home
 home
@@ -340,7 +340,7 @@ Soft and open: a gentle, jazzy major chord.
 Home chord
 Where the music rests.
 Where it goes
-The chords Cmaj7 likes to move to, the most natural first.
+Common chords to play after Cmaj7.
 F
 Leaving home
 keeps C · E → F (+1), G → A (+2), B → C (+1)
@@ -386,7 +386,7 @@ Mellow: a softer minor chord, at home in jazz, funk and soul.
 In C major: the 2 chord
 Moves away from home.
 Where it goes
-The chords Dm7 likes to move to, the most natural first.
+Common chords to play after Dm7.
 G7
 The run-up to the tension chord
 keeps D–F · A → G (−2), C → B (−1)
@@ -431,7 +431,7 @@ Mellow: a softer minor chord, at home in jazz, funk and soul.
 In C major: the 3 chord
 Restful: it shares two notes with home and can stand in for it.
 Where it goes
-The chords Em7 likes to move to, the most natural first.
+Common chords to play after Em7.
 Am
 Falls a 5th: a strong, natural move
 keeps E · G → A (+2), B → C (+1), D → C (−2)
@@ -472,7 +472,7 @@ Soft and open: a gentle, jazzy major chord.
 In C major: the 4 chord
 Moves away from home.
 Where it goes
-The chords Fmaj7 likes to move to, the most natural first.
+Common chords to play after Fmaj7.
 G
 The run-up to the tension chord
 F → G (+2), A → G (−2), C → B (−1), E → D (−2)
@@ -519,13 +519,13 @@ Restless: it wants to move on, most often to the chord a 5th below. In a blues, 
 In C major: the 5 chord
 The tension chord: it pulls you home.
 Where it goes
-The chords G7 likes to move to, the most natural first.
+Common chords to play after G7.
 C
 Home: the strongest ending
 home
 keeps G · B → C (+1), D → C (−2), F → E (−1)
 Am
-Surprise: you expect home and get Am instead
+Surprise: Am instead of home
 G → A (+2), B → C (+1), D → C (−2), F → E (−1)
 What leads here
 Chords that lead nicely into G7.
@@ -565,7 +565,7 @@ Mellow: a softer minor chord, at home in jazz, funk and soul.
 In C major: the 6 chord
 Restful: it shares three notes with home and can stand in for it.
 Where it goes
-The chords Am7 likes to move to, the most natural first.
+Common chords to play after Am7.
 Dm
 Falls a 5th: a strong, natural move
 keeps A · C → D (+2), E → F (+1), G → F (−2)
@@ -578,7 +578,7 @@ E7
 Its own pull chord
 keeps E · G♯ → G (−1), B → A (−2), D → C (−2)
 G7
-Surprise: you expect home and get Am7 instead
+Surprise: Am7 instead of home
 keeps G · B → A (−2), D → C (−2), F → E (−1)
 C
 Its relative: most notes shared, other mood
@@ -610,7 +610,7 @@ Dark and tense: in a minor key it starts the run-up to home.
 In C major: the chord on the 7th degree
 A tension chord too: like the major chord on the 5th, it pulls you home.
 Where it goes
-The chords Bø7 likes to move to, the most natural first.
+Common chords to play after Bø7.
 C
 Steps up into home
 home
@@ -650,7 +650,7 @@ The darker twin: the chord a minor key is built on.
 Outside C major
 Home, turned minor: it borrows a note from outside the key.
 Where it goes
-The chords Cm likes to move to, the most natural first.
+Common chords to play after Cm.
 F
 Falls a 5th: a strong, natural move
 keeps C · E♭ → F (+2), G → A (+2)
@@ -692,7 +692,7 @@ The darker twin: the chord a minor key is built on.
 Outside C major
 Borrowed from C minor: it borrows a note from outside the key.
 Where it goes
-The chords Fm likes to move to, the most natural first.
+Common chords to play after Fm.
 C
 The “amen” ending: a soft way home
 home
@@ -743,7 +743,7 @@ C
 To a darker chord, borrowed from the minor
 keeps C · E → E♭ (−1), G → A♭ (+1)
 G7
-Surprise: you expect home and get A♭ instead
+Surprise: A♭ instead of home
 G → A♭ (+1), B → C (+1), D → E♭ (+1), F → E♭ (−2)
 1 more in Intermediate
 Smoothest moves
@@ -773,7 +773,7 @@ Bright and stable: the chord a major key is built on.
 Outside C major
 Borrowed from C minor: it borrows a note from outside the key.
 Where it goes
-The chords B♭ likes to move to, the most natural first.
+Common chords to play after B♭.
 C
 The rock way home: from a step below
 home
@@ -819,7 +819,7 @@ Bright and stable: the chord a major key is built on.
 Outside C major
 Borrowed from C minor: it borrows two notes from outside the key.
 Where it goes
-The chords E♭ likes to move to, the most natural first.
+Common chords to play after E♭.
 F
 Up a whole step
 E♭ → F (+2), G → A (+2), B♭ → C (+2)
@@ -858,7 +858,7 @@ Bright and stable: the chord a major key is built on.
 Outside C major
 A half step above home: it borrows two notes from outside the key.
 Where it goes
-The chords D♭ likes to move to, the most natural first.
+Common chords to play after D♭.
 G
 On to the tension chord
 D♭ → B (−2), F → D (−3), A♭ → G (−1)
@@ -894,7 +894,7 @@ Bright and stable: the chord a major key is built on.
 Outside C major
 The pull chord of G: it borrows a note from outside the key.
 Where it goes
-The chords D likes to move to, the most natural first.
+Common chords to play after D.
 G
 Falls a 5th: a strong, natural move
 keeps D · F♯ → G (+1), A → B (+2)
@@ -933,7 +933,7 @@ Bright and stable: the chord a major key is built on.
 Outside C major
 The pull chord of Am: it borrows a note from outside the key.
 Where it goes
-The chords E likes to move to, the most natural first.
+Common chords to play after E.
 Am
 Falls a 5th: a strong, natural move
 keeps E · G♯ → A (+1), B → C (+1)
@@ -972,7 +972,7 @@ Bright and stable: the chord a major key is built on.
 Outside C major
 The pull chord of Dm: it borrows a note from outside the key.
 Where it goes
-The chords A likes to move to, the most natural first.
+Common chords to play after A.
 Dm
 Falls a 5th: a strong, natural move
 keeps A · C♯ → D (+1), E → F (+1)
@@ -1008,7 +1008,7 @@ Bright and stable: the chord a major key is built on.
 Outside C major
 The pull chord of Em: it borrows two notes from outside the key.
 Where it goes
-The chords B likes to move to, the most natural first.
+Common chords to play after B.
 Em
 Falls a 5th: a strong, natural move
 keeps B · D♯ → E (+1), F♯ → G (+1)
@@ -1048,7 +1048,7 @@ The darker twin: the chord a minor key is built on.
 Outside C major
 Borrowed from C minor: it borrows a note from outside the key.
 Where it goes
-The chords Gm likes to move to, the most natural first.
+Common chords to play after Gm.
 C
 Falls a 5th: a strong, natural move
 home
@@ -1090,7 +1090,7 @@ Restless: it wants to move on, most often to the chord a 5th below. In a blues, 
 Outside C major
 The pull chord of G: it borrows a note from outside the key.
 Where it goes
-The chords D7 likes to move to, the most natural first.
+Common chords to play after D7.
 G
 D7 is G’s own pull chord
 keeps D · F♯ → G (+1), A → G (−2), C → B (−1)
@@ -1128,7 +1128,7 @@ Restless: it wants to move on, most often to the chord a 5th below. In a blues, 
 Outside C major
 The pull chord of Am: it borrows a note from outside the key.
 Where it goes
-The chords E7 likes to move to, the most natural first.
+Common chords to play after E7.
 Am
 E7 is Am’s own pull chord
 keeps E · G♯ → A (+1), B → C (+1), D → C (−2)
@@ -1166,7 +1166,7 @@ Restless: it wants to move on, most often to the chord a 5th below. In a blues, 
 Outside C major
 The pull chord of Dm: it borrows a note from outside the key.
 Where it goes
-The chords A7 likes to move to, the most natural first.
+Common chords to play after A7.
 Dm
 A7 is Dm’s own pull chord
 keeps A · C♯ → D (+1), E → F (+1), G → F (−2)
@@ -1201,7 +1201,7 @@ Restless: it wants to move on, most often to the chord a 5th below. In a blues, 
 Outside C major
 The pull chord of F: it borrows a note from outside the key.
 Where it goes
-The chords C7 likes to move to, the most natural first.
+Common chords to play after C7.
 F
 C7 is F’s own pull chord
 keeps C · E → F (+1), G → F (−2), B♭ → A (−1)
@@ -1239,7 +1239,7 @@ Restless: it wants to move on, most often to the chord a 5th below. In a blues, 
 Outside C major
 It uses notes from outside the key.
 Where it goes
-The chords D♭7 likes to move to, the most natural first.
+Common chords to play after D♭7.
 C
 A jazz pull from a half step above
 home
@@ -1275,7 +1275,7 @@ Restless: it wants to move on, most often to the chord a 5th below. In a blues, 
 Outside C major
 It uses notes from outside the key.
 Where it goes
-The chords A♭7 likes to move to, the most natural first.
+Common chords to play after A♭7.
 G
 A jazz pull from a half step above
 A♭ → G (−1), C → B (−1), E♭ → D (−1), G♭ → G (+1)
@@ -1310,7 +1310,7 @@ Very tense: a passing chord between two others, not one to rest on.
 Outside C major
 It uses notes from outside the key.
 Where it goes
-The chords F♯°7 likes to move to, the most natural first.
+Common chords to play after F♯°7.
 G
 Every note moves a step: it leads into the next chord
 F♯ → G (+1), A → G (−2), C → B (−1), E♭ → D (−1)
@@ -1343,7 +1343,7 @@ A sweet major chord: swing endings and old pop.
 Home chord
 Where the music rests.
 Where it goes
-The chords C6 likes to move to, the most natural first.
+Common chords to play after C6.
 F
 Leaving home
 keeps C–A · E → F (+1), G → F (−2)
@@ -1392,7 +1392,7 @@ A sweet major chord: swing endings and old pop.
 In C major: the 4 chord
 Moves away from home.
 Where it goes
-The chords F6 likes to move to, the most natural first.
+Common chords to play after F6.
 G
 The run-up to the tension chord
 keeps D · F → G (+2), A → G (−2), C → B (−1)
@@ -1442,7 +1442,7 @@ A major chord with one added note, the 9th: shimmering pop guitar.
 Home chord
 Where the music rests.
 Where it goes
-The chords Cadd9 likes to move to, the most natural first.
+Common chords to play after Cadd9.
 F
 Leaving home
 keeps C · E → F (+1), G → A (+2), D → C (−2)
@@ -1477,7 +1477,7 @@ D
 No 3rd: neither major nor minor. Its 4th usually falls back to the 3rd.
 In C major: the 5 chord
 Where it goes
-The chords Gsus4 likes to move to, the most natural first.
+Common chords to play after Gsus4.
 G
 A held note settles
 keeps G–D · C → B (−1)
@@ -1503,7 +1503,7 @@ D
 F
 In C major: the 5 chord
 Where it goes
-The chords G7sus4 likes to move to, the most natural first.
+Common chords to play after G7sus4.
 G7
 A held note settles
 keeps G–D–F · C → B (−1)
@@ -1524,7 +1524,7 @@ Unsettled: one note is pushed up, a step toward the next chord.
 Outside C major
 It uses notes from outside the key.
 Where it goes
-The chords G+ likes to move to, the most natural first.
+Common chords to play after G+.
 C
 Pulls home, with one note pushed up
 home
@@ -1553,7 +1553,7 @@ Bright and stable: the chord a major key is built on.
 Home chord
 Where the music rests.
 Where it goes
-The chords E♭ likes to move to, the most natural first.
+Common chords to play after E♭.
 A♭
 Leaving home
 keeps E♭ · G → A♭ (+1), B♭ → C (+2)
@@ -1603,7 +1603,7 @@ The darker twin: the chord a minor key is built on.
 In E♭ major: the 2 chord
 Moves away from home.
 Where it goes
-The chords Fm likes to move to, the most natural first.
+Common chords to play after Fm.
 B♭
 The run-up to the tension chord
 keeps F · A♭ → B♭ (+2), C → D (+2)
@@ -1652,7 +1652,7 @@ The darker twin: the chord a minor key is built on.
 In E♭ major: the 3 chord
 Restful: it shares two notes with home and can stand in for it.
 Where it goes
-The chords Gm likes to move to, the most natural first.
+Common chords to play after Gm.
 Cm
 Falls a 5th: a strong, natural move
 keeps G · B♭ → C (+2), D → E♭ (+1)
@@ -1697,7 +1697,7 @@ Bright and stable: the chord a major key is built on.
 In E♭ major: the 4 chord
 Moves away from home.
 Where it goes
-The chords A♭ likes to move to, the most natural first.
+Common chords to play after A♭.
 B♭
 The run-up to the tension chord
 A♭ → B♭ (+2), C → D (+2), E♭ → F (+2)
@@ -1748,13 +1748,13 @@ Bright and stable: the chord a major key is built on.
 In E♭ major: the 5 chord
 The tension chord: it pulls you home.
 Where it goes
-The chords B♭ likes to move to, the most natural first.
+Common chords to play after B♭.
 E♭
 Home: the strongest ending
 home
 keeps B♭ · D → E♭ (+1), F → G (+2)
 Cm
-Surprise: you expect home and get Cm instead
+Surprise: Cm instead of home
 B♭ → C (+2), D → E♭ (+1), F → G (+2)
 A♭
 Down to the 4 chord, the rock way
@@ -1798,7 +1798,7 @@ The darker twin: the chord a minor key is built on.
 In E♭ major: the 6 chord
 Restful: it shares two notes with home and can stand in for it.
 Where it goes
-The chords Cm likes to move to, the most natural first.
+Common chords to play after Cm.
 Fm
 Falls a 5th: a strong, natural move
 keeps C · E♭ → F (+2), G → A♭ (+1)
@@ -1814,7 +1814,7 @@ G7
 Its own pull chord
 keeps G · B → C (+1), D → E♭ (+1), F → E♭ (−2)
 B♭7
-Surprise: you expect home and get Cm instead
+Surprise: Cm instead of home
 B♭ → C (+2), D → E♭ (+1), F → E♭ (−2), A♭ → G (−1)
 E♭
 Its relative: most notes shared, other mood
@@ -1847,7 +1847,7 @@ Tense and unstable: it does not rest, it leads on to another chord.
 In E♭ major: the chord on the 7th degree
 A tension chord too: like the major chord on the 5th, it pulls you home.
 Where it goes
-The chords D° likes to move to, the most natural first.
+Common chords to play after D°.
 E♭
 Steps up into home
 home
@@ -1883,7 +1883,7 @@ Soft and open: a gentle, jazzy major chord.
 Home chord
 Where the music rests.
 Where it goes
-The chords E♭maj7 likes to move to, the most natural first.
+Common chords to play after E♭maj7.
 A♭
 Leaving home
 keeps E♭ · G → A♭ (+1), B♭ → C (+2), D → E♭ (+1)
@@ -1929,7 +1929,7 @@ Mellow: a softer minor chord, at home in jazz, funk and soul.
 In E♭ major: the 2 chord
 Moves away from home.
 Where it goes
-The chords Fm7 likes to move to, the most natural first.
+Common chords to play after Fm7.
 B♭7
 The run-up to the tension chord
 keeps F–A♭ · C → B♭ (−2), E♭ → D (−1)
@@ -1974,7 +1974,7 @@ Mellow: a softer minor chord, at home in jazz, funk and soul.
 In E♭ major: the 3 chord
 Restful: it shares two notes with home and can stand in for it.
 Where it goes
-The chords Gm7 likes to move to, the most natural first.
+Common chords to play after Gm7.
 Cm
 Falls a 5th: a strong, natural move
 keeps G · B♭ → C (+2), D → E♭ (+1), F → E♭ (−2)
@@ -2015,7 +2015,7 @@ Soft and open: a gentle, jazzy major chord.
 In E♭ major: the 4 chord
 Moves away from home.
 Where it goes
-The chords A♭maj7 likes to move to, the most natural first.
+Common chords to play after A♭maj7.
 B♭
 The run-up to the tension chord
 A♭ → B♭ (+2), C → B♭ (−2), E♭ → D (−1), G → F (−2)
@@ -2062,13 +2062,13 @@ Restless: it wants to move on, most often to the chord a 5th below. In a blues, 
 In E♭ major: the 5 chord
 The tension chord: it pulls you home.
 Where it goes
-The chords B♭7 likes to move to, the most natural first.
+Common chords to play after B♭7.
 E♭
 Home: the strongest ending
 home
 keeps B♭ · D → E♭ (+1), F → E♭ (−2), A♭ → G (−1)
 Cm
-Surprise: you expect home and get Cm instead
+Surprise: Cm instead of home
 B♭ → C (+2), D → E♭ (+1), F → E♭ (−2), A♭ → G (−1)
 What leads here
 Chords that lead nicely into B♭7.
@@ -2108,7 +2108,7 @@ Mellow: a softer minor chord, at home in jazz, funk and soul.
 In E♭ major: the 6 chord
 Restful: it shares three notes with home and can stand in for it.
 Where it goes
-The chords Cm7 likes to move to, the most natural first.
+Common chords to play after Cm7.
 Fm
 Falls a 5th: a strong, natural move
 keeps C · E♭ → F (+2), G → A♭ (+1), B♭ → A♭ (−2)
@@ -2121,7 +2121,7 @@ G7
 Its own pull chord
 keeps G · B → B♭ (−1), D → C (−2), F → E♭ (−2)
 B♭7
-Surprise: you expect home and get Cm7 instead
+Surprise: Cm7 instead of home
 keeps B♭ · D → C (−2), F → E♭ (−2), A♭ → G (−1)
 E♭
 Its relative: most notes shared, other mood
@@ -2153,7 +2153,7 @@ Dark and tense: in a minor key it starts the run-up to home.
 In E♭ major: the chord on the 7th degree
 A tension chord too: like the major chord on the 5th, it pulls you home.
 Where it goes
-The chords Dø7 likes to move to, the most natural first.
+Common chords to play after Dø7.
 E♭
 Steps up into home
 home
@@ -2193,7 +2193,7 @@ The darker twin: the chord a minor key is built on.
 Outside E♭ major
 Home, turned minor: it borrows a note from outside the key.
 Where it goes
-The chords E♭m likes to move to, the most natural first.
+Common chords to play after E♭m.
 A♭
 Falls a 5th: a strong, natural move
 keeps E♭ · G♭ → A♭ (+2), B♭ → C (+2)
@@ -2235,7 +2235,7 @@ The darker twin: the chord a minor key is built on.
 Outside E♭ major
 Borrowed from E♭ minor: it borrows a note from outside the key.
 Where it goes
-The chords A♭m likes to move to, the most natural first.
+Common chords to play after A♭m.
 E♭
 The “amen” ending: a soft way home
 home
@@ -2286,7 +2286,7 @@ E♭
 To a darker chord, borrowed from the minor
 G → F♯ (−1), B♭ → B (+1)
 B♭7
-Surprise: you expect home and get B instead
+Surprise: B instead of home
 B♭ → B (+1), D → D♯ (+1), F → F♯ (+1), A♭ → F♯ (−2)
 1 more in Intermediate
 Smoothest moves
@@ -2313,7 +2313,7 @@ Bright and stable: the chord a major key is built on.
 Outside E♭ major
 Borrowed from E♭ minor: it borrows a note from outside the key.
 Where it goes
-The chords D♭ likes to move to, the most natural first.
+Common chords to play after D♭.
 E♭
 The rock way home: from a step below
 home
@@ -2359,7 +2359,7 @@ Bright and stable: the chord a major key is built on.
 Outside E♭ major
 Borrowed from E♭ minor: it borrows two notes from outside the key.
 Where it goes
-The chords G♭ likes to move to, the most natural first.
+Common chords to play after G♭.
 A♭
 Up a whole step
 G♭ → A♭ (+2), B♭ → C (+2), D♭ → E♭ (+2)
@@ -2398,7 +2398,7 @@ Bright and stable: the chord a major key is built on.
 Outside E♭ major
 A half step above home: it borrows two notes from outside the key.
 Where it goes
-The chords E likes to move to, the most natural first.
+Common chords to play after E.
 B♭
 On to the tension chord
 E → D (−2), G♯ → F (−3), B → B♭ (−1)
@@ -2431,7 +2431,7 @@ Bright and stable: the chord a major key is built on.
 Outside E♭ major
 The pull chord of B♭: it borrows a note from outside the key.
 Where it goes
-The chords F likes to move to, the most natural first.
+Common chords to play after F.
 B♭
 Falls a 5th: a strong, natural move
 keeps F · A → B♭ (+1), C → D (+2)
@@ -2470,7 +2470,7 @@ Bright and stable: the chord a major key is built on.
 Outside E♭ major
 The pull chord of Cm: it borrows a note from outside the key.
 Where it goes
-The chords G likes to move to, the most natural first.
+Common chords to play after G.
 Cm
 Falls a 5th: a strong, natural move
 keeps G · B → C (+1), D → E♭ (+1)
@@ -2509,7 +2509,7 @@ Bright and stable: the chord a major key is built on.
 Outside E♭ major
 The pull chord of Fm: it borrows a note from outside the key.
 Where it goes
-The chords C likes to move to, the most natural first.
+Common chords to play after C.
 Fm
 Falls a 5th: a strong, natural move
 keeps C · E → F (+1), G → A♭ (+1)
@@ -2545,7 +2545,7 @@ Bright and stable: the chord a major key is built on.
 Outside E♭ major
 The pull chord of Gm: it borrows two notes from outside the key.
 Where it goes
-The chords D likes to move to, the most natural first.
+Common chords to play after D.
 Gm
 Falls a 5th: a strong, natural move
 keeps D · F♯ → G (+1), A → B♭ (+1)
@@ -2585,7 +2585,7 @@ The darker twin: the chord a minor key is built on.
 Outside E♭ major
 Borrowed from E♭ minor: it borrows a note from outside the key.
 Where it goes
-The chords B♭m likes to move to, the most natural first.
+Common chords to play after B♭m.
 E♭
 Falls a 5th: a strong, natural move
 home
@@ -2627,7 +2627,7 @@ Restless: it wants to move on, most often to the chord a 5th below. In a blues, 
 Outside E♭ major
 The pull chord of B♭: it borrows a note from outside the key.
 Where it goes
-The chords F7 likes to move to, the most natural first.
+Common chords to play after F7.
 B♭
 F7 is B♭’s own pull chord
 keeps F · A → B♭ (+1), C → B♭ (−2), E♭ → D (−1)
@@ -2665,7 +2665,7 @@ Restless: it wants to move on, most often to the chord a 5th below. In a blues, 
 Outside E♭ major
 The pull chord of Cm: it borrows a note from outside the key.
 Where it goes
-The chords G7 likes to move to, the most natural first.
+Common chords to play after G7.
 Cm
 G7 is Cm’s own pull chord
 keeps G · B → C (+1), D → E♭ (+1), F → E♭ (−2)
@@ -2703,7 +2703,7 @@ Restless: it wants to move on, most often to the chord a 5th below. In a blues, 
 Outside E♭ major
 The pull chord of Fm: it borrows a note from outside the key.
 Where it goes
-The chords C7 likes to move to, the most natural first.
+Common chords to play after C7.
 Fm
 C7 is Fm’s own pull chord
 keeps C · E → F (+1), G → A♭ (+1), B♭ → A♭ (−2)
@@ -2738,7 +2738,7 @@ Restless: it wants to move on, most often to the chord a 5th below. In a blues, 
 Outside E♭ major
 The pull chord of A♭: it borrows a note from outside the key.
 Where it goes
-The chords E♭7 likes to move to, the most natural first.
+Common chords to play after E♭7.
 A♭
 E♭7 is A♭’s own pull chord
 keeps E♭ · G → A♭ (+1), B♭ → A♭ (−2), D♭ → C (−1)
@@ -2776,7 +2776,7 @@ Restless: it wants to move on, most often to the chord a 5th below. In a blues, 
 Outside E♭ major
 It uses notes from outside the key.
 Where it goes
-The chords E7 likes to move to, the most natural first.
+Common chords to play after E7.
 E♭
 A jazz pull from a half step above
 home
@@ -2812,7 +2812,7 @@ Restless: it wants to move on, most often to the chord a 5th below. In a blues, 
 Outside E♭ major
 It uses notes from outside the key.
 Where it goes
-The chords B7 likes to move to, the most natural first.
+Common chords to play after B7.
 B♭
 A jazz pull from a half step above
 B → B♭ (−1), D♯ → D (−1), F♯ → F (−1), A → B♭ (+1)
@@ -2847,7 +2847,7 @@ Very tense: a passing chord between two others, not one to rest on.
 Outside E♭ major
 It uses notes from outside the key.
 Where it goes
-The chords A°7 likes to move to, the most natural first.
+Common chords to play after A°7.
 B♭
 Every note moves a step: it leads into the next chord
 A → B♭ (+1), C → B♭ (−2), E♭ → D (−1), G♭ → F (−1)
@@ -2880,7 +2880,7 @@ A sweet major chord: swing endings and old pop.
 Home chord
 Where the music rests.
 Where it goes
-The chords E♭6 likes to move to, the most natural first.
+Common chords to play after E♭6.
 A♭
 Leaving home
 keeps E♭–C · G → A♭ (+1), B♭ → A♭ (−2)
@@ -2929,7 +2929,7 @@ A sweet major chord: swing endings and old pop.
 In E♭ major: the 4 chord
 Moves away from home.
 Where it goes
-The chords A♭6 likes to move to, the most natural first.
+Common chords to play after A♭6.
 B♭
 The run-up to the tension chord
 keeps F · A♭ → B♭ (+2), C → B♭ (−2), E♭ → D (−1)
@@ -2979,7 +2979,7 @@ A major chord with one added note, the 9th: shimmering pop guitar.
 Home chord
 Where the music rests.
 Where it goes
-The chords E♭add9 likes to move to, the most natural first.
+Common chords to play after E♭add9.
 A♭
 Leaving home
 keeps E♭ · G → A♭ (+1), B♭ → C (+2), F → E♭ (−2)
@@ -3014,7 +3014,7 @@ F
 No 3rd: neither major nor minor. Its 4th usually falls back to the 3rd.
 In E♭ major: the 5 chord
 Where it goes
-The chords B♭sus4 likes to move to, the most natural first.
+Common chords to play after B♭sus4.
 B♭
 A held note settles
 keeps B♭–F · E♭ → D (−1)
@@ -3040,7 +3040,7 @@ F
 A♭
 In E♭ major: the 5 chord
 Where it goes
-The chords B♭7sus4 likes to move to, the most natural first.
+Common chords to play after B♭7sus4.
 B♭7
 A held note settles
 keeps B♭–F–A♭ · E♭ → D (−1)
@@ -3061,7 +3061,7 @@ Unsettled: one note is pushed up, a step toward the next chord.
 Outside E♭ major
 It uses notes from outside the key.
 Where it goes
-The chords B♭+ likes to move to, the most natural first.
+Common chords to play after B♭+.
 E♭
 Pulls home, with one note pushed up
 home
@@ -3090,7 +3090,7 @@ The darker twin: the chord a minor key is built on.
 Home chord
 Where the music rests.
 Where it goes
-The chords F♯m likes to move to, the most natural first.
+Common chords to play after F♯m.
 Bm
 Leaving home
 keeps F♯ · A → B (+2), C♯ → D (+1)
@@ -3140,7 +3140,7 @@ Tense and unstable: it does not rest, it leads on to another chord.
 In F♯ minor: the 2 chord
 Moves away from home.
 Where it goes
-The chords G♯° likes to move to, the most natural first.
+Common chords to play after G♯°.
 C♯
 The run-up to the tension chord
 keeps G♯ · B → C♯ (+2), D → E♯ (+3)
@@ -3176,7 +3176,7 @@ Bright and stable: the chord a major key is built on.
 In F♯ minor: the ♭3 chord
 Restful: it shares two notes with home and can stand in for it.
 Where it goes
-The chords A likes to move to, the most natural first.
+Common chords to play after A.
 D
 Falls a 5th: a strong, natural move
 keeps A · C♯ → D (+1), E → F♯ (+2)
@@ -3224,7 +3224,7 @@ The darker twin: the chord a minor key is built on.
 In F♯ minor: the 4 chord
 Moves away from home.
 Where it goes
-The chords Bm likes to move to, the most natural first.
+Common chords to play after Bm.
 C♯
 The run-up to the tension chord
 B → G♯ (−3), D → C♯ (−1), F♯ → E♯ (−1)
@@ -3274,7 +3274,7 @@ The darker twin: the chord a minor key is built on.
 In F♯ minor: the 5 chord
 Leans toward home, more softly than the major chord on the 5th.
 Where it goes
-The chords C♯m likes to move to, the most natural first.
+Common chords to play after C♯m.
 F♯m
 Back home, gently
 home
@@ -3317,13 +3317,13 @@ Bright and stable: the chord a major key is built on.
 In F♯ minor: the 5 chord
 The tension chord: it pulls you home.
 Where it goes
-The chords C♯ likes to move to, the most natural first.
+Common chords to play after C♯.
 F♯m
 Home: the strongest ending
 home
 keeps C♯ · E♯ → F♯ (+1), G♯ → A (+1)
 D
-Surprise: you expect home and get D instead
+Surprise: D instead of home
 C♯ → D (+1), E♯ → F♯ (+1), G♯ → A (+1)
 What leads here
 Chords that lead nicely into C♯.
@@ -3364,7 +3364,7 @@ Bright and stable: the chord a major key is built on.
 In F♯ minor: the ♭6 chord
 Moves away from home.
 Where it goes
-The chords D likes to move to, the most natural first.
+Common chords to play after D.
 E
 Up a whole step, rock style
 D → E (+2), F♯ → G♯ (+2), A → B (+2)
@@ -3381,7 +3381,7 @@ F♯m
 Swap one note: a close neighbor
 keeps F♯–A · C♯ → D (+1)
 C♯7
-Surprise: you expect home and get D instead
+Surprise: D instead of home
 C♯ → D (+1), E♯ → F♯ (+1), G♯ → A (+1), B → A (−2)
 E
 Down a whole step
@@ -3414,7 +3414,7 @@ Bright and stable: the chord a major key is built on.
 In F♯ minor: the chord on the ♭7
 Leans toward home, more softly than the major chord on the 5th.
 Where it goes
-The chords E likes to move to, the most natural first.
+Common chords to play after E.
 A
 Falls a 5th: a strong, natural move
 keeps E · G♯ → A (+1), B → C♯ (+2)
@@ -3466,7 +3466,7 @@ Mellow: a softer minor chord, at home in jazz, funk and soul.
 Home chord
 Where the music rests.
 Where it goes
-The chords F♯m7 likes to move to, the most natural first.
+Common chords to play after F♯m7.
 Bm
 Falls a 5th: a strong, natural move
 keeps F♯ · A → B (+2), C♯ → D (+1), E → D (−2)
@@ -3514,7 +3514,7 @@ Dark and tense: in a minor key it starts the run-up to home.
 In F♯ minor: the 2 chord
 Moves away from home.
 Where it goes
-The chords G♯ø7 likes to move to, the most natural first.
+Common chords to play after G♯ø7.
 C♯
 The run-up to the tension chord
 keeps G♯ · B → C♯ (+2), D → C♯ (−1), F♯ → E♯ (−1)
@@ -3561,7 +3561,7 @@ Soft and open: a gentle, jazzy major chord.
 In F♯ minor: the ♭3 chord
 Restful: it shares two notes with home and can stand in for it.
 Where it goes
-The chords Amaj7 likes to move to, the most natural first.
+Common chords to play after Amaj7.
 D
 Falls a 5th: a strong, natural move
 keeps A · C♯ → D (+1), E → F♯ (+2), G♯ → A (+1)
@@ -3606,7 +3606,7 @@ Mellow: a softer minor chord, at home in jazz, funk and soul.
 In F♯ minor: the 4 chord
 Moves away from home.
 Where it goes
-The chords Bm7 likes to move to, the most natural first.
+Common chords to play after Bm7.
 F♯m
 The “amen” ending: a soft way home
 home
@@ -3651,13 +3651,13 @@ Restless: it wants to move on, most often to the chord a 5th below. In a blues, 
 In F♯ minor: the 5 chord
 The tension chord: it pulls you home.
 Where it goes
-The chords C♯7 likes to move to, the most natural first.
+Common chords to play after C♯7.
 F♯m
 Home: the strongest ending
 home
 keeps C♯ · E♯ → F♯ (+1), G♯ → A (+1), B → A (−2)
 D
-Surprise: you expect home and get D instead
+Surprise: D instead of home
 C♯ → D (+1), E♯ → F♯ (+1), G♯ → A (+1), B → A (−2)
 What leads here
 Chords that lead nicely into C♯7.
@@ -3697,7 +3697,7 @@ Soft and open: a gentle, jazzy major chord.
 In F♯ minor: the ♭6 chord
 Moves away from home.
 Where it goes
-The chords Dmaj7 likes to move to, the most natural first.
+Common chords to play after Dmaj7.
 E
 Up a whole step, rock style
 D → E (+2), F♯ → E (−2), A → G♯ (−1), C♯ → B (−2)
@@ -3711,7 +3711,7 @@ keeps D–F♯ · A → B (+2), C♯ → D (+1)
 What leads here
 Chords that lead nicely into Dmaj7.
 C♯7
-Surprise: you expect home and get Dmaj7 instead
+Surprise: Dmaj7 instead of home
 keeps C♯ · E♯ → F♯ (+1), G♯ → A (+1), B → D (+3)
 E
 Down a whole step
@@ -3742,7 +3742,7 @@ Restless: it wants to move on, most often to the chord a 5th below. In a blues, 
 In F♯ minor: the chord on the ♭7
 The tension chord of A, the relative major: it pulls there, not home.
 Where it goes
-The chords E7 likes to move to, the most natural first.
+Common chords to play after E7.
 A
 E7 is A’s own pull chord
 keeps E · G♯ → A (+1), B → A (−2), D → C♯ (−1)
@@ -3786,7 +3786,7 @@ Tense and unstable: it does not rest, it leads on to another chord.
 In F♯ minor: the chord on the raised 7th
 A tension chord too: like the major chord on the 5th, it pulls you home.
 Where it goes
-The chords E♯° likes to move to, the most natural first.
+Common chords to play after E♯°.
 F♯m
 Steps up into home
 home
@@ -3809,7 +3809,7 @@ Bright and stable: the chord a major key is built on.
 Outside F♯ minor
 Home, turned major: it borrows a note from outside the key.
 Where it goes
-The chords F♯ likes to move to, the most natural first.
+Common chords to play after F♯.
 C♯
 Up a 5th, to the tension chord
 keeps C♯ · F♯ → E♯ (−1), A♯ → G♯ (−2)
@@ -3851,7 +3851,7 @@ Bright and stable: the chord a major key is built on.
 Outside F♯ minor
 Borrowed from F♯ major: it borrows a note from outside the key.
 Where it goes
-The chords B likes to move to, the most natural first.
+Common chords to play after B.
 E
 Falls a 5th: a strong, natural move
 keeps B · D♯ → E (+1), F♯ → G♯ (+2)
@@ -3893,7 +3893,7 @@ Bright and stable: the chord a major key is built on.
 Outside F♯ minor
 A half step above home: it borrows a note from outside the key.
 Where it goes
-The chords G likes to move to, the most natural first.
+Common chords to play after G.
 C♯
 On to the tension chord
 G → E♯ (−2), B → G♯ (−3), D → C♯ (−1)
@@ -3935,7 +3935,7 @@ Bright and stable: the chord a major key is built on.
 Outside F♯ minor
 The pull chord of C♯: it borrows two notes from outside the key.
 Where it goes
-The chords G♯ likes to move to, the most natural first.
+Common chords to play after G♯.
 C♯
 Falls a 5th: a strong, natural move
 keeps G♯ · B♯ → C♯ (+1), D♯ → E♯ (+2)
@@ -3979,7 +3979,7 @@ Restless: it wants to move on, most often to the chord a 5th below. In a blues, 
 Outside F♯ minor
 The pull chord of C♯: it borrows two notes from outside the key.
 Where it goes
-The chords G♯7 likes to move to, the most natural first.
+Common chords to play after G♯7.
 C♯m
 G♯7 is C♯m’s own pull chord
 keeps G♯ · B♯ → C♯ (+1), D♯ → E (+1), F♯ → E (−2)
@@ -4020,7 +4020,7 @@ Restless: it wants to move on, most often to the chord a 5th below. In a blues, 
 Outside F♯ minor
 It uses notes from outside the key.
 Where it goes
-The chords D7 likes to move to, the most natural first.
+Common chords to play after D7.
 C♯
 A jazz pull from a half step above
 D → C♯ (−1), F♯ → E♯ (−1), A → G♯ (−1), C → C♯ (+1)
@@ -4058,7 +4058,7 @@ Restless: it wants to move on, most often to the chord a 5th below. In a blues, 
 Outside F♯ minor
 It uses notes from outside the key.
 Where it goes
-The chords G7 likes to move to, the most natural first.
+Common chords to play after G7.
 F♯m
 A jazz pull from a half step above
 home
@@ -4094,7 +4094,7 @@ A minor chord with an added 6th: bittersweet, a jazz sound.
 Home chord
 With D♯ from outside F♯ minor.
 Where it goes
-The chords F♯m6 likes to move to, the most natural first.
+Common chords to play after F♯m6.
 Bm
 Leaving home
 keeps F♯ · A → B (+2), C♯ → D (+1), D♯ → D (−1)
@@ -4142,7 +4142,7 @@ E♯
 Home chord
 Where the music rests.
 Where it goes
-The chords F♯mMaj7 likes to move to, the most natural first.
+Common chords to play after F♯mMaj7.
 Bm
 Falls a 5th: a strong, natural move
 keeps F♯ · A → B (+2), C♯ → D (+1), E♯ → F♯ (+1)
@@ -4173,7 +4173,7 @@ The darker twin: the chord a minor key is built on.
 Outside F♯ minor
 It uses notes from outside the key.
 Where it goes
-The chords Em likes to move to, the most natural first.
+Common chords to play after Em.
 A
 Falls a 5th: a strong, natural move
 keeps E · G → A (+2), B → C♯ (+2)
@@ -4212,7 +4212,7 @@ The darker twin: the chord a minor key is built on.
 Home chord
 Where the music rests.
 Where it goes
-The chords Am likes to move to, the most natural first.
+Common chords to play after Am.
 Dm
 Leaving home
 keeps A · C → D (+2), E → F (+1)
@@ -4262,7 +4262,7 @@ Tense and unstable: it does not rest, it leads on to another chord.
 In A minor: the 2 chord
 Moves away from home.
 Where it goes
-The chords B° likes to move to, the most natural first.
+Common chords to play after B°.
 E
 The run-up to the tension chord
 keeps B · D → E (+2), F → G♯ (+3)
@@ -4298,7 +4298,7 @@ Bright and stable: the chord a major key is built on.
 In A minor: the ♭3 chord
 Restful: it shares two notes with home and can stand in for it.
 Where it goes
-The chords C likes to move to, the most natural first.
+Common chords to play after C.
 F
 Falls a 5th: a strong, natural move
 keeps C · E → F (+1), G → A (+2)
@@ -4346,7 +4346,7 @@ The darker twin: the chord a minor key is built on.
 In A minor: the 4 chord
 Moves away from home.
 Where it goes
-The chords Dm likes to move to, the most natural first.
+Common chords to play after Dm.
 E
 The run-up to the tension chord
 D → B (−3), F → E (−1), A → G♯ (−1)
@@ -4396,7 +4396,7 @@ The darker twin: the chord a minor key is built on.
 In A minor: the 5 chord
 Leans toward home, more softly than the major chord on the 5th.
 Where it goes
-The chords Em likes to move to, the most natural first.
+Common chords to play after Em.
 Am
 Back home, gently
 home
@@ -4439,13 +4439,13 @@ Bright and stable: the chord a major key is built on.
 In A minor: the 5 chord
 The tension chord: it pulls you home.
 Where it goes
-The chords E likes to move to, the most natural first.
+Common chords to play after E.
 Am
 Home: the strongest ending
 home
 keeps E · G♯ → A (+1), B → C (+1)
 F
-Surprise: you expect home and get F instead
+Surprise: F instead of home
 E → F (+1), G♯ → A (+1), B → C (+1)
 What leads here
 Chords that lead nicely into E.
@@ -4486,7 +4486,7 @@ Bright and stable: the chord a major key is built on.
 In A minor: the ♭6 chord
 Moves away from home.
 Where it goes
-The chords F likes to move to, the most natural first.
+Common chords to play after F.
 G
 Up a whole step, rock style
 F → G (+2), A → B (+2), C → D (+2)
@@ -4503,7 +4503,7 @@ Am
 Swap one note: a close neighbor
 keeps A–C · E → F (+1)
 E7
-Surprise: you expect home and get F instead
+Surprise: F instead of home
 E → F (+1), G♯ → A (+1), B → C (+1), D → C (−2)
 G
 Down a whole step
@@ -4536,7 +4536,7 @@ Bright and stable: the chord a major key is built on.
 In A minor: the chord on the ♭7
 Leans toward home, more softly than the major chord on the 5th.
 Where it goes
-The chords G likes to move to, the most natural first.
+Common chords to play after G.
 C
 Falls a 5th: a strong, natural move
 keeps G · B → C (+1), D → E (+2)
@@ -4588,7 +4588,7 @@ Mellow: a softer minor chord, at home in jazz, funk and soul.
 Home chord
 Where the music rests.
 Where it goes
-The chords Am7 likes to move to, the most natural first.
+Common chords to play after Am7.
 Dm
 Falls a 5th: a strong, natural move
 keeps A · C → D (+2), E → F (+1), G → F (−2)
@@ -4636,7 +4636,7 @@ Dark and tense: in a minor key it starts the run-up to home.
 In A minor: the 2 chord
 Moves away from home.
 Where it goes
-The chords Bø7 likes to move to, the most natural first.
+Common chords to play after Bø7.
 E
 The run-up to the tension chord
 keeps B · D → E (+2), F → E (−1), A → G♯ (−1)
@@ -4683,7 +4683,7 @@ Soft and open: a gentle, jazzy major chord.
 In A minor: the ♭3 chord
 Restful: it shares two notes with home and can stand in for it.
 Where it goes
-The chords Cmaj7 likes to move to, the most natural first.
+Common chords to play after Cmaj7.
 F
 Falls a 5th: a strong, natural move
 keeps C · E → F (+1), G → A (+2), B → C (+1)
@@ -4728,7 +4728,7 @@ Mellow: a softer minor chord, at home in jazz, funk and soul.
 In A minor: the 4 chord
 Moves away from home.
 Where it goes
-The chords Dm7 likes to move to, the most natural first.
+Common chords to play after Dm7.
 Am
 The “amen” ending: a soft way home
 home
@@ -4773,13 +4773,13 @@ Restless: it wants to move on, most often to the chord a 5th below. In a blues, 
 In A minor: the 5 chord
 The tension chord: it pulls you home.
 Where it goes
-The chords E7 likes to move to, the most natural first.
+Common chords to play after E7.
 Am
 Home: the strongest ending
 home
 keeps E · G♯ → A (+1), B → C (+1), D → C (−2)
 F
-Surprise: you expect home and get F instead
+Surprise: F instead of home
 E → F (+1), G♯ → A (+1), B → C (+1), D → C (−2)
 What leads here
 Chords that lead nicely into E7.
@@ -4819,7 +4819,7 @@ Soft and open: a gentle, jazzy major chord.
 In A minor: the ♭6 chord
 Moves away from home.
 Where it goes
-The chords Fmaj7 likes to move to, the most natural first.
+Common chords to play after Fmaj7.
 G
 Up a whole step, rock style
 F → G (+2), A → G (−2), C → B (−1), E → D (−2)
@@ -4833,7 +4833,7 @@ keeps F–A · C → D (+2), E → F (+1)
 What leads here
 Chords that lead nicely into Fmaj7.
 E7
-Surprise: you expect home and get Fmaj7 instead
+Surprise: Fmaj7 instead of home
 keeps E · G♯ → A (+1), B → C (+1), D → F (+3)
 G
 Down a whole step
@@ -4864,7 +4864,7 @@ Restless: it wants to move on, most often to the chord a 5th below. In a blues, 
 In A minor: the chord on the ♭7
 The tension chord of C, the relative major: it pulls there, not home.
 Where it goes
-The chords G7 likes to move to, the most natural first.
+Common chords to play after G7.
 C
 G7 is C’s own pull chord
 keeps G · B → C (+1), D → C (−2), F → E (−1)
@@ -4908,7 +4908,7 @@ Tense and unstable: it does not rest, it leads on to another chord.
 In A minor: the chord on the raised 7th
 A tension chord too: like the major chord on the 5th, it pulls you home.
 Where it goes
-The chords G♯° likes to move to, the most natural first.
+Common chords to play after G♯°.
 Am
 Steps up into home
 home
@@ -4931,7 +4931,7 @@ Bright and stable: the chord a major key is built on.
 Outside A minor
 Home, turned major: it borrows a note from outside the key.
 Where it goes
-The chords A likes to move to, the most natural first.
+Common chords to play after A.
 E
 Up a 5th, to the tension chord
 keeps E · A → G♯ (−1), C♯ → B (−2)
@@ -4973,7 +4973,7 @@ Bright and stable: the chord a major key is built on.
 Outside A minor
 Borrowed from A major: it borrows a note from outside the key.
 Where it goes
-The chords D likes to move to, the most natural first.
+Common chords to play after D.
 G
 Falls a 5th: a strong, natural move
 keeps D · F♯ → G (+1), A → B (+2)
@@ -5015,7 +5015,7 @@ Bright and stable: the chord a major key is built on.
 Outside A minor
 A half step above home: it borrows a note from outside the key.
 Where it goes
-The chords B♭ likes to move to, the most natural first.
+Common chords to play after B♭.
 E
 On to the tension chord
 B♭ → G♯ (−2), D → B (−3), F → E (−1)
@@ -5057,7 +5057,7 @@ Bright and stable: the chord a major key is built on.
 Outside A minor
 The pull chord of E: it borrows two notes from outside the key.
 Where it goes
-The chords B likes to move to, the most natural first.
+Common chords to play after B.
 E
 Falls a 5th: a strong, natural move
 keeps B · D♯ → E (+1), F♯ → G♯ (+2)
@@ -5101,7 +5101,7 @@ Restless: it wants to move on, most often to the chord a 5th below. In a blues, 
 Outside A minor
 The pull chord of E: it borrows two notes from outside the key.
 Where it goes
-The chords B7 likes to move to, the most natural first.
+Common chords to play after B7.
 Em
 B7 is Em’s own pull chord
 keeps B · D♯ → E (+1), F♯ → G (+1), A → G (−2)
@@ -5142,7 +5142,7 @@ Restless: it wants to move on, most often to the chord a 5th below. In a blues, 
 Outside A minor
 It uses notes from outside the key.
 Where it goes
-The chords F7 likes to move to, the most natural first.
+Common chords to play after F7.
 E
 A jazz pull from a half step above
 F → E (−1), A → G♯ (−1), C → B (−1), E♭ → E (+1)
@@ -5180,7 +5180,7 @@ Restless: it wants to move on, most often to the chord a 5th below. In a blues, 
 Outside A minor
 It uses notes from outside the key.
 Where it goes
-The chords B♭7 likes to move to, the most natural first.
+Common chords to play after B♭7.
 Am
 A jazz pull from a half step above
 home
@@ -5216,7 +5216,7 @@ A minor chord with an added 6th: bittersweet, a jazz sound.
 Home chord
 With F♯ from outside A minor.
 Where it goes
-The chords Am6 likes to move to, the most natural first.
+Common chords to play after Am6.
 Dm
 Leaving home
 keeps A · C → D (+2), E → F (+1), F♯ → F (−1)
@@ -5264,7 +5264,7 @@ G♯
 Home chord
 Where the music rests.
 Where it goes
-The chords AmMaj7 likes to move to, the most natural first.
+Common chords to play after AmMaj7.
 Dm
 Falls a 5th: a strong, natural move
 keeps A · C → D (+2), E → F (+1), G♯ → A (+1)
@@ -5295,7 +5295,7 @@ The darker twin: the chord a minor key is built on.
 Outside A minor
 It uses notes from outside the key.
 Where it goes
-The chords Gm likes to move to, the most natural first.
+Common chords to play after Gm.
 C
 Falls a 5th: a strong, natural move
 keeps G · B♭ → C (+2), D → E (+2)

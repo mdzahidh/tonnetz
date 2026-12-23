@@ -14,7 +14,7 @@ Home chord
 ·
 tonic
 Where it goes
-What the ear expects next, the strongest and commonest first.
+Common chords to play next.
 F
 I → IV
 Tonic to subdominant
@@ -51,7 +51,7 @@ Down a 5th
 The root falls a 5th (up a 4th): the strongest root motion, one step around the circle of 5ths.
 keeps C · E → F (+1), G → A♭ (+1)
 What leads here
-Its own dominant 7th first, then the moves most used in C major.
+Its own dominant 7th first, then other chords common before it in C major.
 G7
 V7 → I
 Authentic cadence
@@ -287,7 +287,7 @@ A · C · E
 x3x210
 C on its own, in any key
 Resolves to
-Where C goes when it resolves, read from its own root; the commonest first.
+Where C goes when it resolves, read from its own root.
 V → I
 F
 Authentic cadence
@@ -327,7 +327,7 @@ VL 5
 ·
 TD₁₂ 4.81
 Where it goes
-What the ear expects next, the strongest and commonest first.
+Common chords to play next.
 G
 ii → V
 Predominant to dominant
@@ -349,11 +349,11 @@ Down a 5th
 The root falls a 5th (up a 4th): the strongest root motion, one step around the circle of 5ths.
 keeps D · F → G (+2), A → B♭ (+1)
 What leads here
-Its own dominant 7th first, then the moves most used in C major.
+Its own dominant 7th first, then other chords common before it in C major.
 A7
 V7/ii → ii
 Secondary dominant
-Its own leading tone rises to the root: for a moment this chord sounds like home.
+Its own leading tone rises to the root: for a moment this chord is treated as home.
 keeps A · C♯ → D (+1), E → F (+1), G → F (−2)
 tritone: 6 half steps
 +1
@@ -560,7 +560,7 @@ B · D · F
 x5343x
 Dm on its own, in any key
 Resolves to
-Where Dm goes when it resolves, read from its own root; the commonest first.
+Where Dm goes when it resolves, read from its own root.
 ii → V
 G
 The ii–V
@@ -594,7 +594,7 @@ VL 1
 ·
 TD₁₂ 4.04
 Where it goes
-What the ear expects next, the strongest and commonest first.
+Common chords to play next.
 Am
 iii → vi
 Descending fifth
@@ -607,11 +607,11 @@ iii–IV: the bass rises a half step, as in …vi–iii–IV–I.
 Pachelbel's climb: 3 rises a half step to 4
 E → F (+1), G → A (+2), B → C (+1)
 What leads here
-Its own dominant 7th first, then the moves most used in C major.
+Its own dominant 7th first, then other chords common before it in C major.
 B7
 V7/iii → iii
 Secondary dominant
-Its own leading tone rises to the root: for a moment this chord sounds like home.
+Its own leading tone rises to the root: for a moment this chord is treated as home.
 keeps B · D♯ → E (+1), F♯ → G (+1), A → G (−2)
 tritone: 6 half steps
 +1
@@ -818,7 +818,7 @@ xx2010
 ♭13: a half step above the 5
 Em on its own, in any key
 Resolves to
-Where Em goes when it resolves, read from its own root; the commonest first.
+Where Em goes when it resolves, read from its own root.
 ii → V
 A
 The ii–V
@@ -852,7 +852,7 @@ VL 3
 ·
 TD₁₂ 4.77
 Where it goes
-What the ear expects next, the strongest and commonest first.
+Common chords to play next.
 G
 IV → V
 Predominant to dominant
@@ -885,11 +885,11 @@ Up a whole step
 The root rises a whole step: no note is shared, every voice moves.
 F → G (+2), A → B♭ (+1), C → D (+2)
 What leads here
-Its own dominant 7th first, then the moves most used in C major.
+Its own dominant 7th first, then other chords common before it in C major.
 C7
 V7/IV → IV
 Secondary dominant
-Its own leading tone rises to the root: for a moment this chord sounds like home.
+Its own leading tone rises to the root: for a moment this chord is treated as home.
 keeps C · E → F (+1), G → F (−2), B♭ → A (−1)
 tritone: 6 half steps
 +1
@@ -1109,7 +1109,7 @@ D · F · A
 xx3231
 F on its own, in any key
 Resolves to
-Where F goes when it resolves, read from its own root; the commonest first.
+Where F goes when it resolves, read from its own root.
 V → I
 B♭
 Authentic cadence
@@ -1149,7 +1149,7 @@ VL 3
 ·
 TD₁₂ 4.77
 Where it goes
-What the ear expects next, the strongest and commonest first.
+Common chords to play next.
 C
 V → I
 Authentic cadence (V, no 7th)
@@ -1159,7 +1159,7 @@ keeps G · B → C (+1), D → E (+2)
 Am
 V → vi
 Deceptive cadence
-Where the ear expects home, the bass steps up to vi.
+Instead of falling home to I, the bass steps up to vi.
 G → A (+2), B → C (+1), D → E (+2)
 F
 V → IV
@@ -1174,14 +1174,14 @@ keeps G · B → C (+1), D → E♭ (+1)
 A♭
 V → ♭VI
 Deceptive cadence to ♭VI
-Where the ear expects home, the bass steps up a half step to ♭VI: a minor key’s deceptive cadence (V → ♭VI).
+Instead of falling home, the bass steps up a half step to ♭VI: a minor key’s deceptive cadence (V → ♭VI).
 G → A♭ (+1), B → C (+1), D → E♭ (+1)
 What leads here
-Its own dominant 7th first, then the moves most used in C major.
+Its own dominant 7th first, then other chords common before it in C major.
 D7
 V7/V → V
 Secondary dominant
-Its own leading tone rises to the root: for a moment this chord sounds like home.
+Its own leading tone rises to the root: for a moment this chord is treated as home.
 keeps D · F♯ → G (+1), A → G (−2), C → B (−1)
 tritone: 6 half steps
 +1
@@ -1397,7 +1397,7 @@ E · G · B
 3xx000
 G on its own, in any key
 Resolves to
-Where G goes when it resolves, read from its own root; the commonest first.
+Where G goes when it resolves, read from its own root.
 V → I
 C
 Authentic cadence
@@ -1437,7 +1437,7 @@ VL 2
 ·
 TD₁₂ 3.17
 Where it goes
-What the ear expects next, the strongest and commonest first.
+Common chords to play next.
 Dm
 vi → ii
 Descending fifth
@@ -1456,11 +1456,11 @@ The root rises a fifth, as in I–V–vi–iii.
 Pachelbel's step: down a fourth
 keeps E · A → G (−2), C → B (−1)
 What leads here
-Its own dominant 7th first, then the moves most used in C major.
+Its own dominant 7th first, then other chords common before it in C major.
 E7
 V7/vi → vi
 Secondary dominant
-Its own leading tone rises to the root: for a moment this chord sounds like home.
+Its own leading tone rises to the root: for a moment this chord is treated as home.
 keeps E · G♯ → A (+1), B → C (+1), D → C (−2)
 tritone: 6 half steps
 +1
@@ -1472,7 +1472,7 @@ C
 G7
 V7 → vi
 Deceptive cadence
-The ear expects I; vi holds two of its notes, its root and 3rd, and the bass steps up to 6 instead of falling to 1.
+vi takes the place of I: it holds two of its notes, its root and 3rd, and the bass steps up to 6 instead of falling to 1.
 G → A (+2), B → C (+1), D → C (−2), F → E (−1)
 C
 I → vi
@@ -1667,7 +1667,7 @@ x0x211
 ♭13: a half step above the 5
 Am on its own, in any key
 Resolves to
-Where Am goes when it resolves, read from its own root; the commonest first.
+Where Am goes when it resolves, read from its own root.
 ii → V
 D
 The ii–V
@@ -1697,7 +1697,7 @@ vii° in C major
 ·
 dominant
 Where it goes
-What the ear expects next, the strongest and commonest first.
+Common chords to play next.
 C
 vii° → I
 Leading-tone chord
@@ -1710,7 +1710,7 @@ Leading-tone triad, minor
 The same pull into a minor home.
 B → C (+1), D → E♭ (+1), F → G (+2)
 What leads here
-Ranked for C major: the moves most used in this key first.
+Chords common before it in C major.
 F
 IV → vii°
 Predominant to dominant
@@ -1831,7 +1831,7 @@ x2000x
 Without the 5th, F
 B° on its own, in any key
 Resolves to
-Where B° goes when it resolves, read from its own root; the commonest first.
+Where B° goes when it resolves, read from its own root.
 vii° → I
 C
 Leading-tone triad
@@ -1861,7 +1861,7 @@ Home chord
 ·
 tonic
 Where it goes
-What the ear expects next, the strongest and commonest first.
+Common chords to play next.
 F
 Imaj7 → IV
 Tonic to subdominant
@@ -1903,7 +1903,7 @@ Up a 4th
 Home to the subdominant, the root up a 4th. Note by note: the root and 3rd stay, as the new 5th and 7th; the 5th steps down to the new root and the 7th steps down to the new 3rd.
 keeps C–E · G → F (−2), B → A (−2)
 What leads here
-Ranked for C major: the moves most used in this key first.
+Chords common before it in C major.
 G7
 V7 → Imaj7
 Authentic cadence
@@ -2068,7 +2068,7 @@ x3x210
 Without the 7th, B
 Cmaj7 on its own, in any key
 Resolves to
-Where Cmaj7 goes when it resolves, read from its own root; the commonest first.
+Where Cmaj7 goes when it resolves, read from its own root.
 Imaj7 → IVmaj7
 Fmaj7
 Up a 4th
@@ -2098,7 +2098,7 @@ ii7 in C major
 ·
 subdominant
 Where it goes
-What the ear expects next, the strongest and commonest first.
+Common chords to play next.
 G7
 ii7 → V7
 The ii–V
@@ -2115,7 +2115,7 @@ Down a 5th
 The root falls a 5th (up a 4th): the strongest root motion, one step around the circle of 5ths.
 keeps D · F → G (+2), A → B♭ (+1), C → B♭ (−2)
 What leads here
-Ranked for C major: the moves most used in this key first.
+Chords common before it in C major.
 A7
 V7/ii → ii7
 Secondary dominant
@@ -2279,7 +2279,7 @@ x5343x
 Without the 7th, C
 Dm7 on its own, in any key
 Resolves to
-Where Dm7 goes when it resolves, read from its own root; the commonest first.
+Where Dm7 goes when it resolves, read from its own root.
 ii → V7
 G7
 The ii–V
@@ -2312,14 +2312,14 @@ iii7 in C major
 ·
 tonic
 Where it goes
-What the ear expects next, the strongest and commonest first.
+Common chords to play next.
 Am
 iii7 → vi
 Down a 5th
 The root falls a 5th (up a 4th): the strongest root motion, one step around the circle of 5ths.
 keeps E · G → A (+2), B → C (+1), D → C (−2)
 What leads here
-Ranked for C major: the moves most used in this key first.
+Chords common before it in C major.
 B7
 V7/iii → iii7
 Secondary dominant
@@ -2482,7 +2482,7 @@ Without the 7th, D
 ♭13: a half step above the 5
 Em7 on its own, in any key
 Resolves to
-Where Em7 goes when it resolves, read from its own root; the commonest first.
+Where Em7 goes when it resolves, read from its own root.
 ii → V7
 A7
 The ii–V
@@ -2515,7 +2515,7 @@ IVmaj7 in C major
 ·
 subdominant
 Where it goes
-What the ear expects next, the strongest and commonest first.
+Common chords to play next.
 G
 IVmaj7 → V
 Predominant to dominant
@@ -2543,7 +2543,7 @@ Predominant to dominant
 IV–vii°: vii° is V7 without its root, so this is IV–V7 in lighter dress; also a step in the fifths sequence IV–vii°–iii–vi.
 keeps F · A → B (+2), C → B (−1), E → D (−2)
 What leads here
-Ranked for C major: the moves most used in this key first.
+Chords common before it in C major.
 C7
 V7/IV → IVmaj7
 Secondary dominant
@@ -2698,7 +2698,7 @@ xx3231
 Without the 7th, E
 Fmaj7 on its own, in any key
 Resolves to
-Where Fmaj7 goes when it resolves, read from its own root; the commonest first.
+Where Fmaj7 goes when it resolves, read from its own root.
 Imaj7 → IVmaj7
 B♭maj7
 Up a 4th
@@ -2728,7 +2728,7 @@ V7 in C major
 ·
 dominant
 Where it goes
-What the ear expects next, the strongest and commonest first.
+Common chords to play next.
 C
 V7 → I
 Authentic cadence
@@ -2738,7 +2738,7 @@ keeps G · B → C (+1), D → C (−2), F → E (−1)
 Am
 V7 → vi
 Deceptive cadence
-The ear expects I; vi holds two of its notes, its root and 3rd, and the bass steps up to 6 instead of falling to 1.
+vi takes the place of I: it holds two of its notes, its root and 3rd, and the bass steps up to 6 instead of falling to 1.
 G → A (+2), B → C (+1), D → C (−2), F → E (−1)
 Cm
 V7 → i
@@ -2748,10 +2748,10 @@ keeps G · B → C (+1), D → E♭ (+1), F → E♭ (−2)
 A♭
 V7 → ♭VI
 Deceptive cadence to ♭VI
-The leading tone rises as the ear expects, but the bass steps up a half step to ♭VI: the deceptive cadence of a minor key (V7 → ♭VI), and in a major key a turn to the ♭VI borrowed from its parallel minor.
+The leading tone rises as in V7 → I, but the bass steps up a half step to ♭VI: the deceptive cadence of a minor key (V7 → ♭VI), and in a major key a turn to the ♭VI borrowed from its parallel minor.
 G → A♭ (+1), B → C (+1), D → E♭ (+1), F → E♭ (−2)
 What leads here
-Ranked for C major: the moves most used in this key first.
+Chords common before it in C major.
 D7
 V7/V → V7
 Secondary dominant
@@ -2925,7 +2925,7 @@ E · G · B
 Without the 7th, F
 G7 on its own, in any key
 Resolves to
-Where G7 goes when it resolves, read from its own root; the commonest first.
+Where G7 goes when it resolves, read from its own root.
 V7 → I
 C
 Authentic cadence
@@ -2961,7 +2961,7 @@ vi7 in C major
 ·
 tonic
 Where it goes
-What the ear expects next, the strongest and commonest first.
+Common chords to play next.
 Dm
 vi7 → ii
 Down a 5th
@@ -2973,7 +2973,7 @@ Up a 5th
 The root rises a 5th: the circle of 5ths run backward, a softer, lighter move.
 keeps E–G · A → G (−2), C → B (−1)
 What leads here
-Ranked for C major: the moves most used in this key first.
+Chords common before it in C major.
 E7
 V7/vi → vi7
 Secondary dominant
@@ -2982,7 +2982,7 @@ keeps E · G♯ → G (−1), B → A (−2), D → C (−2)
 G7
 V7 → vi7
 Deceptive cadence
-The ear expects I; vi holds two of its notes, its root and 3rd, and the bass steps up to 6 instead of falling to 1.
+vi takes the place of I: it holds two of its notes, its root and 3rd, and the bass steps up to 6 instead of falling to 1.
 keeps G · B → A (−2), D → C (−2), F → E (−1)
 C
 I → vi7
@@ -3140,7 +3140,7 @@ Without the 7th, G
 ♭13: a half step above the 5
 Am7 on its own, in any key
 Resolves to
-Where Am7 goes when it resolves, read from its own root; the commonest first.
+Where Am7 goes when it resolves, read from its own root.
 ii → V7
 D7
 The ii–V
@@ -3173,7 +3173,7 @@ viiø7 in C major
 ·
 dominant
 Where it goes
-What the ear expects next, the strongest and commonest first.
+Common chords to play next.
 C
 viiø7 → I
 Leading-tone chord
@@ -3181,7 +3181,7 @@ home
 Dominant function without the dominant’s root: its root, the leading tone, rises a half step to the tonic.
 B → C (+1), D → C (−2), F → E (−1), A → G (−2)
 What leads here
-Ranked for C major: the moves most used in this key first.
+Chords common before it in C major.
 F
 IV → viiø7
 Predominant to dominant
@@ -3329,7 +3329,7 @@ x2000x
 Without the 5th and 7th, F and A
 Bø7 on its own, in any key
 Resolves to
-Where Bø7 goes when it resolves, read from its own root; the commonest first.
+Where Bø7 goes when it resolves, read from its own root.
 iiø7 → V7
 E7
 Minor ii–V
@@ -3382,7 +3382,7 @@ Down a 5th
 The root falls a 5th (up a 4th): the strongest root motion, one step around the circle of 5ths.
 keeps C · E♭ → F (+2), G → A♭ (+1)
 What leads here
-Its own dominant 7th first, then the moves most used in C major.
+Its own dominant 7th first, then other chords common before it in C major.
 G7
 V7 → i
 Authentic cadence
@@ -3590,7 +3590,7 @@ x3111x
 ♭13: a half step above the 5
 Cm on its own, in any key
 Resolves to
-Where Cm goes when it resolves, read from its own root; the commonest first.
+Where Cm goes when it resolves, read from its own root.
 ii → V
 F
 The ii–V
@@ -3643,11 +3643,11 @@ Down a 5th
 The root falls a 5th (up a 4th): the strongest root motion, one step around the circle of 5ths.
 keeps F · A♭ → B♭ (+2), C → D (+2)
 What leads here
-Its own dominant 7th first, then the moves most used in C major.
+Its own dominant 7th first, then other chords common before it in C major.
 C7
 V7/iv → iv
 Secondary dominant
-Its own leading tone rises to the root: for a moment this chord sounds like home.
+Its own leading tone rises to the root: for a moment this chord is treated as home.
 keeps C · E → F (+1), G → A♭ (+1), B♭ → A♭ (−2)
 tritone: 6 half steps
 +1
@@ -3848,7 +3848,7 @@ D · F · A♭
 xx3131
 Fm on its own, in any key
 Resolves to
-Where Fm goes when it resolves, read from its own root; the commonest first.
+Where Fm goes when it resolves, read from its own root.
 ii → V
 B♭
 The ii–V
@@ -3908,11 +3908,11 @@ Up a 5th
 The root rises a 5th: the circle of 5ths run backward, a softer, lighter move.
 keeps E♭ · A♭ → G (−1), C → B♭ (−2)
 What leads here
-Its own dominant 7th first, then the moves most used in C major.
+Its own dominant 7th first, then other chords common before it in C major.
 E♭7
 V7/♭VI → ♭VI
 Secondary dominant
-Its own leading tone rises to the root: for a moment this chord sounds like home.
+Its own leading tone rises to the root: for a moment this chord is treated as home.
 keeps E♭ · G → A♭ (+1), B♭ → A♭ (−2), D♭ → C (−1)
 tritone: 6 half steps
 +1
@@ -3929,7 +3929,7 @@ keeps C · E → E♭ (−1), G → A♭ (+1)
 G7
 V7 → ♭VI
 Deceptive cadence to ♭VI
-The leading tone rises as the ear expects, but the bass steps up a half step to ♭VI.
+The leading tone rises as in V7 → I, but the bass steps up a half step to ♭VI.
 G → A♭ (+1), B → C (+1), D → E♭ (+1), F → E♭ (−2)
 Fm
 iv → ♭VI
@@ -4130,7 +4130,7 @@ F · A♭ · C
 4xx111
 A♭ on its own, in any key
 Resolves to
-Where A♭ goes when it resolves, read from its own root; the commonest first.
+Where A♭ goes when it resolves, read from its own root.
 V → I
 D♭
 Authentic cadence
@@ -4194,7 +4194,7 @@ Down a 5th
 The root falls a 5th (up a 4th): the strongest root motion, one step around the circle of 5ths.
 keeps B♭ · D → E♭ (+1), F → G (+2)
 What leads here
-Ranked for C major: the moves most used in this key first.
+Chords common before it in C major.
 A♭
 ♭VI → ♭VII
 Up a whole step to ♭VII
@@ -4398,7 +4398,7 @@ G · B♭ · D
 x1x333
 B♭ on its own, in any key
 Resolves to
-Where B♭ goes when it resolves, read from its own root; the commonest first.
+Where B♭ goes when it resolves, read from its own root.
 V → I
 E♭
 Authentic cadence
@@ -4461,7 +4461,7 @@ Up a whole step
 The root rises a whole step: no note is shared, every voice moves.
 E♭ → F (+2), G → A♭ (+1), B♭ → C (+2)
 What leads here
-Ranked for C major: the moves most used in this key first.
+Chords common before it in C major.
 C
 I → ♭III
 Borrowed ♭III
@@ -4664,7 +4664,7 @@ C · E♭ · G
 x6x543
 E♭ on its own, in any key
 Resolves to
-Where E♭ goes when it resolves, read from its own root; the commonest first.
+Where E♭ goes when it resolves, read from its own root.
 V → I
 A♭
 Authentic cadence
@@ -4722,11 +4722,11 @@ Up a whole step
 The root rises a whole step: no note is shared, every voice moves.
 D♭ → E♭ (+2), F → G (+2), A♭ → B♭ (+2)
 What leads here
-Its own dominant 7th first, then the moves most used in C major.
+Its own dominant 7th first, then other chords common before it in C major.
 A♭7
 V7/♭II → ♭II
 Secondary dominant
-Its own leading tone rises to the root: for a moment this chord sounds like home.
+Its own leading tone rises to the root: for a moment this chord is treated as home.
 keeps A♭ · C → D♭ (+1), E♭ → D♭ (−2), G♭ → F (−1)
 tritone: 6 half steps
 +1
@@ -4927,7 +4927,7 @@ B♭ · D♭ · F
 x4x321
 D♭ on its own, in any key
 Resolves to
-Where D♭ goes when it resolves, read from its own root; the commonest first.
+Where D♭ goes when it resolves, read from its own root.
 V → I
 G♭
 Authentic cadence
@@ -4962,7 +4962,7 @@ Bright and stable: home in a major key, and its I, IV and V.
 Outside C major
 · II
 V of V
-: A secondary dominant: its 3rd, F♯, is a leading tone to G, so for a moment G sounds like home (D → G, V/V → V).
+: A secondary dominant: its 3rd, F♯, is a leading tone to G, so for a moment G is treated as home (D → G, V/V → V).
 From C:
 VL 6
 ·
@@ -4990,11 +4990,11 @@ Up a half step
 The root rises a half step.
 D → E♭ (+1), F♯ → G (+1), A → B♭ (+1)
 What leads here
-Its own dominant 7th first, then the moves most used in C major.
+Its own dominant 7th first, then other chords common before it in C major.
 A7
 V7/II → II
 Secondary dominant
-Its own leading tone rises to the root: for a moment this chord sounds like home.
+Its own leading tone rises to the root: for a moment this chord is treated as home.
 keeps A · C♯ → D (+1), E → D (−2), G → F♯ (−1)
 tritone: 6 half steps
 +1
@@ -5186,7 +5186,7 @@ B · D · F♯
 x5x432
 D on its own, in any key
 Resolves to
-Where D goes when it resolves, read from its own root; the commonest first.
+Where D goes when it resolves, read from its own root.
 V → I
 G
 Authentic cadence
@@ -5221,7 +5221,7 @@ Bright and stable: home in a major key, and its I, IV and V.
 Outside C major
 · III
 V of vi
-: A secondary dominant: its 3rd, G♯, is a leading tone to A, so for a moment Am sounds like home (E → Am, V/vi → vi).
+: A secondary dominant: its 3rd, G♯, is a leading tone to A, so for a moment Am is treated as home (E → Am, V/vi → vi).
 Close by
 : On the app’s own measure of tonal distance, TD₁₂ 4.74 from C, as low as some of the key’s own chords.
 From C:
@@ -5241,11 +5241,11 @@ Up a half step
 The root rises a half step.
 E → F (+1), G♯ → A (+1), B → C (+1)
 What leads here
-Its own dominant 7th first, then the moves most used in C major.
+Its own dominant 7th first, then other chords common before it in C major.
 B7
 V7/III → III
 Secondary dominant
-Its own leading tone rises to the root: for a moment this chord sounds like home.
+Its own leading tone rises to the root: for a moment this chord is treated as home.
 keeps B · D♯ → E (+1), F♯ → E (−2), A → G♯ (−1)
 tritone: 6 half steps
 +1
@@ -5439,7 +5439,7 @@ C · E · G♯
 xx2110
 E on its own, in any key
 Resolves to
-Where E goes when it resolves, read from its own root; the commonest first.
+Where E goes when it resolves, read from its own root.
 V → I
 A
 Authentic cadence
@@ -5474,7 +5474,7 @@ Bright and stable: home in a major key, and its I, IV and V.
 Outside C major
 · VI
 V of ii
-: A secondary dominant: its 3rd, C♯, is a leading tone to D, so for a moment Dm sounds like home (A → Dm, V/ii → ii).
+: A secondary dominant: its 3rd, C♯, is a leading tone to D, so for a moment Dm is treated as home (A → Dm, V/ii → ii).
 From C:
 VL 3
 ·
@@ -5492,11 +5492,11 @@ Up a half step
 The root rises a half step.
 A → B♭ (+1), C♯ → D (+1), E → F (+1)
 What leads here
-Its own dominant 7th first, then the moves most used in C major.
+Its own dominant 7th first, then other chords common before it in C major.
 E7
 V7/VI → VI
 Secondary dominant
-Its own leading tone rises to the root: for a moment this chord sounds like home.
+Its own leading tone rises to the root: for a moment this chord is treated as home.
 keeps E · G♯ → A (+1), B → A (−2), D → C♯ (−1)
 tritone: 6 half steps
 +1
@@ -5684,7 +5684,7 @@ F · A · C♯
 x0x221
 A on its own, in any key
 Resolves to
-Where A goes when it resolves, read from its own root; the commonest first.
+Where A goes when it resolves, read from its own root.
 V → I
 D
 Authentic cadence
@@ -5718,7 +5718,7 @@ F♯
 Bright and stable: home in a major key, and its I, IV and V.
 Outside C major
 V of iii
-: A secondary dominant: its 3rd, D♯, is a leading tone to E, so for a moment Em sounds like home (B → Em, V/iii → iii).
+: A secondary dominant: its 3rd, D♯, is a leading tone to E, so for a moment Em is treated as home (B → Em, V/iii → iii).
 From C:
 VL 3
 ·
@@ -5735,10 +5735,10 @@ home
 The root rises a half step.
 B → C (+1), D♯ → E (+1), F♯ → G (+1)
 What leads here
-Its own dominant 7th first, then the moves most used in C major.
+Its own dominant 7th first, then other chords common before it in C major.
 F♯7
 Dominant 7th
-Its own leading tone rises to the root: for a moment this chord sounds like home.
+Its own leading tone rises to the root: for a moment this chord is treated as home.
 keeps F♯ · A♯ → B (+1), C♯ → B (−2), E → D♯ (−1)
 tritone: 6 half steps
 +1
@@ -5930,7 +5930,7 @@ G · B · D♯
 x2100x
 B on its own, in any key
 Resolves to
-Where B goes when it resolves, read from its own root; the commonest first.
+Where B goes when it resolves, read from its own root.
 V → I
 E
 Authentic cadence
@@ -5989,11 +5989,11 @@ Down a 5th
 The root falls a 5th (up a 4th): the strongest root motion, one step around the circle of 5ths.
 keeps G · B♭ → C (+2), D → E♭ (+1)
 What leads here
-Its own dominant 7th first, then the moves most used in C major.
+Its own dominant 7th first, then other chords common before it in C major.
 D7
 V7/v → v
 Secondary dominant
-Its own leading tone rises to the root: for a moment this chord sounds like home.
+Its own leading tone rises to the root: for a moment this chord is treated as home.
 keeps D · F♯ → G (+1), A → B♭ (+1), C → B♭ (−2)
 tritone: 6 half steps
 +1
@@ -6179,7 +6179,7 @@ E · G · B♭
 3120xx
 Gm on its own, in any key
 Resolves to
-Where Gm goes when it resolves, read from its own root; the commonest first.
+Where Gm goes when it resolves, read from its own root.
 ii → V
 C
 The ii–V
@@ -6211,13 +6211,13 @@ Its tritone (3 and ♭7) wants to resolve: it leads to the chord a fifth below. 
 Outside C major
 · II7
 V of V
-: A secondary dominant: its 3rd, F♯, is a leading tone to G, so for a moment G sounds like home (D → G, V/V → V).
+: A secondary dominant: its 3rd, F♯, is a leading tone to G, so for a moment G is treated as home (D → G, V/V → V).
 Where it goes
 Where it can go next, the strongest first.
 G
 II7 → V
 Secondary dominant
-Its own leading tone rises to the root: for a moment this chord sounds like home.
+Its own leading tone rises to the root: for a moment this chord is treated as home.
 keeps D · F♯ → G (+1), A → G (−2), C → B (−1)
 Em
 II7 → iii
@@ -6227,7 +6227,7 @@ D → E (+2), F♯ → G (+1), A → G (−2), C → B (−1)
 Gm
 II7 → v
 Secondary dominant
-Its 3rd rises a half step to G, its 7th falls to Gm’s 3rd: for a moment Gm sounds like home.
+Its 3rd rises a half step to G, its 7th falls to Gm’s 3rd: for a moment Gm is treated as home.
 keeps D · F♯ → G (+1), A → B♭ (+1), C → B♭ (−2)
 E♭
 II7 → ♭III
@@ -6235,7 +6235,7 @@ Deceptive resolution
 It points at the chord a 5th below, but the bass steps up to E♭ instead.
 D → E♭ (+1), F♯ → G (+1), A → B♭ (+1), C → B♭ (−2)
 What leads here
-Ranked for C major: the moves most used in this key first.
+Chords common before it in C major.
 A7
 V7/II → II7
 Secondary dominant
@@ -6382,7 +6382,7 @@ x5x432
 Without the 7th, C
 D7 on its own, in any key
 Resolves to
-Where D7 goes when it resolves, read from its own root; the commonest first.
+Where D7 goes when it resolves, read from its own root.
 V7 → I
 G
 Authentic cadence
@@ -6417,13 +6417,13 @@ Its tritone (3 and ♭7) wants to resolve: it leads to the chord a fifth below. 
 Outside C major
 · III7
 V of vi
-: A secondary dominant: its 3rd, G♯, is a leading tone to A, so for a moment Am sounds like home (E → Am, V/vi → vi).
+: A secondary dominant: its 3rd, G♯, is a leading tone to A, so for a moment Am is treated as home (E → Am, V/vi → vi).
 Where it goes
 Where it can go next, the strongest first.
 Am
 III7 → vi
 Secondary dominant
-Its own leading tone rises to the root: for a moment this chord sounds like home.
+Its own leading tone rises to the root: for a moment this chord is treated as home.
 keeps E · G♯ → A (+1), B → C (+1), D → C (−2)
 F
 III7 → IV
@@ -6431,7 +6431,7 @@ Deceptive resolution
 It points at the chord a 5th below, but the bass steps up to F instead.
 E → F (+1), G♯ → A (+1), B → C (+1), D → C (−2)
 What leads here
-Ranked for C major: the moves most used in this key first.
+Chords common before it in C major.
 B7
 V7/III → III7
 Secondary dominant
@@ -6578,7 +6578,7 @@ xx2110
 Without the 7th, D
 E7 on its own, in any key
 Resolves to
-Where E7 goes when it resolves, read from its own root; the commonest first.
+Where E7 goes when it resolves, read from its own root.
 V7 → I
 A
 Authentic cadence
@@ -6613,13 +6613,13 @@ Its tritone (3 and ♭7) wants to resolve: it leads to the chord a fifth below. 
 Outside C major
 · VI7
 V of ii
-: A secondary dominant: its 3rd, C♯, is a leading tone to D, so for a moment Dm sounds like home (A → Dm, V/ii → ii).
+: A secondary dominant: its 3rd, C♯, is a leading tone to D, so for a moment Dm is treated as home (A → Dm, V/ii → ii).
 Where it goes
 Where it can go next, the strongest first.
 Dm
 VI7 → ii
 Secondary dominant
-Its own leading tone rises to the root: for a moment this chord sounds like home.
+Its own leading tone rises to the root: for a moment this chord is treated as home.
 keeps A · C♯ → D (+1), E → F (+1), G → F (−2)
 B♭
 VI7 → ♭VII
@@ -6627,7 +6627,7 @@ Deceptive resolution
 It points at the chord a 5th below, but the bass steps up to B♭ instead.
 A → B♭ (+1), C♯ → D (+1), E → F (+1), G → F (−2)
 What leads here
-Ranked for C major: the moves most used in this key first.
+Chords common before it in C major.
 E7
 V7/VI → VI7
 Secondary dominant
@@ -6769,7 +6769,7 @@ x0x221
 Without the 7th, G
 A7 on its own, in any key
 Resolves to
-Where A7 goes when it resolves, read from its own root; the commonest first.
+Where A7 goes when it resolves, read from its own root.
 V7 → I
 D
 Authentic cadence
@@ -6804,13 +6804,13 @@ Its tritone (3 and ♭7) wants to resolve: it leads to the chord a fifth below. 
 Outside C major
 · I7
 V of IV
-: A secondary dominant: its 3rd, E, is a leading tone to F, so for a moment F sounds like home (C → F, V/IV → IV).
+: A secondary dominant: its 3rd, E, is a leading tone to F, so for a moment F is treated as home (C → F, V/IV → IV).
 Where it goes
 Where it can go next, the strongest first.
 F
 I7 → IV
 Secondary dominant
-Its own leading tone rises to the root: for a moment this chord sounds like home.
+Its own leading tone rises to the root: for a moment this chord is treated as home.
 keeps C · E → F (+1), G → F (−2), B♭ → A (−1)
 Dm
 I7 → ii
@@ -6820,10 +6820,10 @@ C → D (+2), E → F (+1), G → F (−2), B♭ → A (−1)
 Fm
 I7 → iv
 Secondary dominant
-Its 3rd rises a half step to F, its 7th falls to Fm’s 3rd: for a moment Fm sounds like home.
+Its 3rd rises a half step to F, its 7th falls to Fm’s 3rd: for a moment Fm is treated as home.
 keeps C · E → F (+1), G → A♭ (+1), B♭ → A♭ (−2)
 What leads here
-Ranked for C major: the moves most used in this key first.
+Chords common before it in C major.
 B°
 vii° → I7
 Leading-tone chord
@@ -6977,7 +6977,7 @@ x3x210
 Without the 7th, B♭
 C7 on its own, in any key
 Resolves to
-Where C7 goes when it resolves, read from its own root; the commonest first.
+Where C7 goes when it resolves, read from its own root.
 V7 → I
 F
 Authentic cadence
@@ -7020,7 +7020,7 @@ home
 The dominant’s tritone over a bass a half step above the tonic: the jazz alternative to V7.
 D♭ → C (−1), F → E (−1), A♭ → G (−1), C♭ → C (+1)
 What leads here
-Ranked for C major: the moves most used in this key first.
+Chords common before it in C major.
 A♭7
 V7/♭II → ♭II7
 Secondary dominant
@@ -7173,7 +7173,7 @@ x4x321
 Without the 7th, C♭
 D♭7 on its own, in any key
 Resolves to
-Where D♭7 goes when it resolves, read from its own root; the commonest first.
+Where D♭7 goes when it resolves, read from its own root.
 V7 → I
 G♭
 Authentic cadence
@@ -7215,7 +7215,7 @@ German augmented 6th (= subV7/V)
 Heard as A♭7, but spelled A♭ C E♭ F♯: the augmented 6th A♭–F♯ spreads outward by half steps onto the octave G, the dominant. Classical harmony’s strongest approach to V; jazz hears the same chord as the tritone substitute of V7/V.
 A♭ → G (−1), C → B (−1), E♭ → D (−1), G♭ → G (+1)
 What leads here
-Ranked for C major: the moves most used in this key first.
+Chords common before it in C major.
 E♭7
 V7/♭VI → ♭VI7
 Secondary dominant
@@ -7368,7 +7368,7 @@ F · A♭ · C
 Without the 7th, G♭
 A♭7 on its own, in any key
 Resolves to
-Where A♭7 goes when it resolves, read from its own root; the commonest first.
+Where A♭7 goes when it resolves, read from its own root.
 V7 → I
 D♭
 Authentic cadence
@@ -7553,7 +7553,7 @@ xx4232
 Without the 5th and 𝄫7, C and E♭
 F♯°7 on its own, in any key
 Resolves to
-Where F♯°7 goes when it resolves, read from its own root; the commonest first.
+Where F♯°7 goes when it resolves, read from its own root.
 vii°7 → i
 Gm
 Leading-tone diminished 7th
@@ -7583,7 +7583,7 @@ Home chord
 ·
 tonic
 Where it goes
-What the ear expects next, the strongest and commonest first.
+Common chords to play next.
 F
 I6 → IV
 Tonic to subdominant
@@ -7615,7 +7615,7 @@ Passing chord
 A passing chord between two positions of home: under I, vii° and I again the bass walks up by step, 1–2–3.
 C → B (−1), E → D (−2), G → F (−2), A → B (+2)
 What leads here
-Ranked for C major: the moves most used in this key first.
+Chords common before it in C major.
 G7
 V7 → I6
 Authentic cadence
@@ -7798,7 +7798,7 @@ A · C · E
 x3x210
 C6 on its own, in any key
 Resolves to
-Where C6 goes when it resolves, read from its own root; the commonest first.
+Where C6 goes when it resolves, read from its own root.
 I6 → IV
 F
 Up a 4th
@@ -7828,7 +7828,7 @@ IV6 in C major
 ·
 subdominant
 Where it goes
-What the ear expects next, the strongest and commonest first.
+Common chords to play next.
 G
 IV6 → V
 Predominant to dominant
@@ -7856,7 +7856,7 @@ Down a 5th
 The root falls a 5th (up a 4th): the strongest root motion, one step around the circle of 5ths.
 keeps F–D · A → B♭ (+1), C → B♭ (−2)
 What leads here
-Ranked for C major: the moves most used in this key first.
+Chords common before it in C major.
 C7
 V7/IV → IV6
 Secondary dominant
@@ -8029,7 +8029,7 @@ D · F · A
 xx3231
 F6 on its own, in any key
 Resolves to
-Where F6 goes when it resolves, read from its own root; the commonest first.
+Where F6 goes when it resolves, read from its own root.
 I6 → IV
 B♭
 Up a 4th
@@ -8059,7 +8059,7 @@ Home chord
 ·
 tonic
 Where it goes
-What the ear expects next, the strongest and commonest first.
+Common chords to play next.
 F
 Iadd9 → IV
 Tonic to subdominant
@@ -8091,7 +8091,7 @@ Passing chord
 A passing chord between two positions of home: under I, vii° and I again the bass walks up by step, 1–2–3.
 keeps D · C → B (−1), E → F (+1), G → F (−2)
 What leads here
-Its own dominant 7th first, then the moves most used in C major.
+Its own dominant 7th first, then other chords common before it in C major.
 G7
 V7 → Iadd9
 Authentic cadence
@@ -8240,7 +8240,7 @@ x3x210
 Without the 9th, D
 Cadd9 on its own, in any key
 Resolves to
-Where Cadd9 goes when it resolves, read from its own root; the commonest first.
+Where Cadd9 goes when it resolves, read from its own root.
 Iadd9 → IV
 F
 Up a 4th
@@ -8265,7 +8265,7 @@ D
 No 3rd: neither major nor minor. The 4 usually falls to 3 (Vsus4–V).
 Vsus4 in C major
 Where it goes
-What the ear expects next, the strongest and commonest first.
+Common chords to play next.
 G
 Vsus4 → V
 Suspension
@@ -8369,7 +8369,7 @@ Without the 4th, C
 3: it would cancel the suspension
 Gsus4 on its own, in any key
 Resolves to
-Where Gsus4 goes when it resolves, read from its own root; the commonest first.
+Where Gsus4 goes when it resolves, read from its own root.
 Vsus4 → V
 G
 Suspension
@@ -8394,7 +8394,7 @@ F
 V7sus4 in C major
 The dominant without its leading tone: a softer pull home, to C directly or with its 3rd first (G7sus4 → G7 → C).
 Where it goes
-What the ear expects next, the strongest and commonest first.
+Common chords to play next.
 G7
 V7sus4 → V7
 Suspension
@@ -8492,7 +8492,7 @@ Without the 4th and 7th, C and F
 3: it would cancel the suspension
 G7sus4 on its own, in any key
 Resolves to
-Where G7sus4 goes when it resolves, read from its own root; the commonest first.
+Where G7sus4 goes when it resolves, read from its own root.
 V7sus4 → V7
 G7
 Suspension
@@ -8588,7 +8588,7 @@ Upper triads over G
 None.
 G+ on its own, in any key
 Resolves to
-Where G+ goes when it resolves, read from its own root; the commonest first.
+Where G+ goes when it resolves, read from its own root.
 V+ → I
 C
 Augmented dominant
@@ -8612,7 +8612,7 @@ Home chord
 ·
 tonic
 Where it goes
-What the ear expects next, the strongest and commonest first.
+Common chords to play next.
 A♭
 I → IV
 Tonic to subdominant
@@ -8649,7 +8649,7 @@ Down a 5th
 The root falls a 5th (up a 4th): the strongest root motion, one step around the circle of 5ths.
 keeps E♭ · G → A♭ (+1), B♭ → C♭ (+1)
 What leads here
-Its own dominant 7th first, then the moves most used in E♭ major.
+Its own dominant 7th first, then other chords common before it in E♭ major.
 B♭7
 V7 → I
 Authentic cadence
@@ -8896,7 +8896,7 @@ C · E♭ · G
 x6x543
 E♭ on its own, in any key
 Resolves to
-Where E♭ goes when it resolves, read from its own root; the commonest first.
+Where E♭ goes when it resolves, read from its own root.
 V → I
 A♭
 Authentic cadence
@@ -8936,7 +8936,7 @@ VL 5
 ·
 TD₁₂ 4.81
 Where it goes
-What the ear expects next, the strongest and commonest first.
+Common chords to play next.
 B♭
 ii → V
 Predominant to dominant
@@ -8958,11 +8958,11 @@ Down a 5th
 The root falls a 5th (up a 4th): the strongest root motion, one step around the circle of 5ths.
 keeps F · A♭ → B♭ (+2), C → D♭ (+1)
 What leads here
-Its own dominant 7th first, then the moves most used in E♭ major.
+Its own dominant 7th first, then other chords common before it in E♭ major.
 C7
 V7/ii → ii
 Secondary dominant
-Its own leading tone rises to the root: for a moment this chord sounds like home.
+Its own leading tone rises to the root: for a moment this chord is treated as home.
 keeps C · E → F (+1), G → A♭ (+1), B♭ → A♭ (−2)
 tritone: 6 half steps
 +1
@@ -9174,7 +9174,7 @@ D · F · A♭
 xx3131
 Fm on its own, in any key
 Resolves to
-Where Fm goes when it resolves, read from its own root; the commonest first.
+Where Fm goes when it resolves, read from its own root.
 ii → V
 B♭
 The ii–V
@@ -9208,7 +9208,7 @@ VL 1
 ·
 TD₁₂ 4.04
 Where it goes
-What the ear expects next, the strongest and commonest first.
+Common chords to play next.
 Cm
 iii → vi
 Descending fifth
@@ -9221,11 +9221,11 @@ iii–IV: the bass rises a half step, as in …vi–iii–IV–I.
 Pachelbel's climb: 3 rises a half step to 4
 G → A♭ (+1), B♭ → C (+2), D → E♭ (+1)
 What leads here
-Its own dominant 7th first, then the moves most used in E♭ major.
+Its own dominant 7th first, then other chords common before it in E♭ major.
 D7
 V7/iii → iii
 Secondary dominant
-Its own leading tone rises to the root: for a moment this chord sounds like home.
+Its own leading tone rises to the root: for a moment this chord is treated as home.
 keeps D · F♯ → G (+1), A → B♭ (+1), C → B♭ (−2)
 tritone: 6 half steps
 +1
@@ -9441,7 +9441,7 @@ E♭ · G · B♭
 ♭13: a half step above the 5
 Gm on its own, in any key
 Resolves to
-Where Gm goes when it resolves, read from its own root; the commonest first.
+Where Gm goes when it resolves, read from its own root.
 ii → V
 C
 The ii–V
@@ -9475,7 +9475,7 @@ VL 3
 ·
 TD₁₂ 4.77
 Where it goes
-What the ear expects next, the strongest and commonest first.
+Common chords to play next.
 B♭
 IV → V
 Predominant to dominant
@@ -9508,11 +9508,11 @@ Up a whole step
 The root rises a whole step: no note is shared, every voice moves.
 A♭ → B♭ (+2), C → D♭ (+1), E♭ → F (+2)
 What leads here
-Its own dominant 7th first, then the moves most used in E♭ major.
+Its own dominant 7th first, then other chords common before it in E♭ major.
 E♭7
 V7/IV → IV
 Secondary dominant
-Its own leading tone rises to the root: for a moment this chord sounds like home.
+Its own leading tone rises to the root: for a moment this chord is treated as home.
 keeps E♭ · G → A♭ (+1), B♭ → A♭ (−2), D♭ → C (−1)
 tritone: 6 half steps
 +1
@@ -9743,7 +9743,7 @@ F · A♭ · C
 4xx111
 A♭ on its own, in any key
 Resolves to
-Where A♭ goes when it resolves, read from its own root; the commonest first.
+Where A♭ goes when it resolves, read from its own root.
 V → I
 D♭
 Authentic cadence
@@ -9783,7 +9783,7 @@ VL 3
 ·
 TD₁₂ 4.77
 Where it goes
-What the ear expects next, the strongest and commonest first.
+Common chords to play next.
 E♭
 V → I
 Authentic cadence (V, no 7th)
@@ -9793,7 +9793,7 @@ keeps B♭ · D → E♭ (+1), F → G (+2)
 Cm
 V → vi
 Deceptive cadence
-Where the ear expects home, the bass steps up to vi.
+Instead of falling home to I, the bass steps up to vi.
 B♭ → C (+2), D → E♭ (+1), F → G (+2)
 A♭
 V → IV
@@ -9808,14 +9808,14 @@ keeps B♭ · D → E♭ (+1), F → G♭ (+1)
 C♭
 V → ♭VI
 Deceptive cadence to ♭VI
-Where the ear expects home, the bass steps up a half step to ♭VI: a minor key’s deceptive cadence (V → ♭VI).
+Instead of falling home, the bass steps up a half step to ♭VI: a minor key’s deceptive cadence (V → ♭VI).
 B♭ → C♭ (+1), D → E♭ (+1), F → G♭ (+1)
 What leads here
-Its own dominant 7th first, then the moves most used in E♭ major.
+Its own dominant 7th first, then other chords common before it in E♭ major.
 F7
 V7/V → V
 Secondary dominant
-Its own leading tone rises to the root: for a moment this chord sounds like home.
+Its own leading tone rises to the root: for a moment this chord is treated as home.
 keeps F · A → B♭ (+1), C → B♭ (−2), E♭ → D (−1)
 tritone: 6 half steps
 +1
@@ -10040,7 +10040,7 @@ G · B♭ · D
 x1x333
 B♭ on its own, in any key
 Resolves to
-Where B♭ goes when it resolves, read from its own root; the commonest first.
+Where B♭ goes when it resolves, read from its own root.
 V → I
 E♭
 Authentic cadence
@@ -10080,7 +10080,7 @@ VL 2
 ·
 TD₁₂ 3.17
 Where it goes
-What the ear expects next, the strongest and commonest first.
+Common chords to play next.
 Fm
 vi → ii
 Descending fifth
@@ -10099,11 +10099,11 @@ The root rises a fifth, as in I–V–vi–iii.
 Pachelbel's step: down a fourth
 keeps G · C → B♭ (−2), E♭ → D (−1)
 What leads here
-Its own dominant 7th first, then the moves most used in E♭ major.
+Its own dominant 7th first, then other chords common before it in E♭ major.
 G7
 V7/vi → vi
 Secondary dominant
-Its own leading tone rises to the root: for a moment this chord sounds like home.
+Its own leading tone rises to the root: for a moment this chord is treated as home.
 keeps G · B → C (+1), D → E♭ (+1), F → E♭ (−2)
 tritone: 6 half steps
 +1
@@ -10115,7 +10115,7 @@ E♭
 B♭7
 V7 → vi
 Deceptive cadence
-The ear expects I; vi holds two of its notes, its root and 3rd, and the bass steps up to 6 instead of falling to 1.
+vi takes the place of I: it holds two of its notes, its root and 3rd, and the bass steps up to 6 instead of falling to 1.
 B♭ → C (+2), D → E♭ (+1), F → E♭ (−2), A♭ → G (−1)
 E♭
 I → vi
@@ -10323,7 +10323,7 @@ x3111x
 ♭13: a half step above the 5
 Cm on its own, in any key
 Resolves to
-Where Cm goes when it resolves, read from its own root; the commonest first.
+Where Cm goes when it resolves, read from its own root.
 ii → V
 F
 The ii–V
@@ -10353,7 +10353,7 @@ vii° in E♭ major
 ·
 dominant
 Where it goes
-What the ear expects next, the strongest and commonest first.
+Common chords to play next.
 E♭
 vii° → I
 Leading-tone chord
@@ -10366,7 +10366,7 @@ Leading-tone triad, minor
 The same pull into a minor home.
 D → E♭ (+1), F → G♭ (+1), A♭ → B♭ (+2)
 What leads here
-Ranked for E♭ major: the moves most used in this key first.
+Chords common before it in E♭ major.
 A♭
 IV → vii°
 Predominant to dominant
@@ -10495,7 +10495,7 @@ xx0331
 Without the 5th, A♭
 D° on its own, in any key
 Resolves to
-Where D° goes when it resolves, read from its own root; the commonest first.
+Where D° goes when it resolves, read from its own root.
 vii° → I
 E♭
 Leading-tone triad
@@ -10525,7 +10525,7 @@ Home chord
 ·
 tonic
 Where it goes
-What the ear expects next, the strongest and commonest first.
+Common chords to play next.
 A♭
 Imaj7 → IV
 Tonic to subdominant
@@ -10567,7 +10567,7 @@ Up a 4th
 Home to the subdominant, the root up a 4th. Note by note: the root and 3rd stay, as the new 5th and 7th; the 5th steps down to the new root and the 7th steps down to the new 3rd.
 keeps E♭–G · B♭ → A♭ (−2), D → C (−2)
 What leads here
-Ranked for E♭ major: the moves most used in this key first.
+Chords common before it in E♭ major.
 B♭7
 V7 → Imaj7
 Authentic cadence
@@ -10743,7 +10743,7 @@ x6x543
 Without the 7th, D
 E♭maj7 on its own, in any key
 Resolves to
-Where E♭maj7 goes when it resolves, read from its own root; the commonest first.
+Where E♭maj7 goes when it resolves, read from its own root.
 Imaj7 → IVmaj7
 A♭maj7
 Up a 4th
@@ -10773,7 +10773,7 @@ ii7 in E♭ major
 ·
 subdominant
 Where it goes
-What the ear expects next, the strongest and commonest first.
+Common chords to play next.
 B♭7
 ii7 → V7
 The ii–V
@@ -10790,7 +10790,7 @@ Down a 5th
 The root falls a 5th (up a 4th): the strongest root motion, one step around the circle of 5ths.
 keeps F · A♭ → B♭ (+2), C → D♭ (+1), E♭ → D♭ (−2)
 What leads here
-Ranked for E♭ major: the moves most used in this key first.
+Chords common before it in E♭ major.
 C7
 V7/ii → ii7
 Secondary dominant
@@ -10959,7 +10959,7 @@ xx3131
 Without the 7th, E♭
 Fm7 on its own, in any key
 Resolves to
-Where Fm7 goes when it resolves, read from its own root; the commonest first.
+Where Fm7 goes when it resolves, read from its own root.
 ii → V7
 B♭7
 The ii–V
@@ -10992,14 +10992,14 @@ iii7 in E♭ major
 ·
 tonic
 Where it goes
-What the ear expects next, the strongest and commonest first.
+Common chords to play next.
 Cm
 iii7 → vi
 Down a 5th
 The root falls a 5th (up a 4th): the strongest root motion, one step around the circle of 5ths.
 keeps G · B♭ → C (+2), D → E♭ (+1), F → E♭ (−2)
 What leads here
-Ranked for E♭ major: the moves most used in this key first.
+Chords common before it in E♭ major.
 D7
 V7/iii → iii7
 Secondary dominant
@@ -11170,7 +11170,7 @@ Without the 7th, F
 ♭13: a half step above the 5
 Gm7 on its own, in any key
 Resolves to
-Where Gm7 goes when it resolves, read from its own root; the commonest first.
+Where Gm7 goes when it resolves, read from its own root.
 ii → V7
 C7
 The ii–V
@@ -11203,7 +11203,7 @@ IVmaj7 in E♭ major
 ·
 subdominant
 Where it goes
-What the ear expects next, the strongest and commonest first.
+Common chords to play next.
 B♭
 IVmaj7 → V
 Predominant to dominant
@@ -11231,7 +11231,7 @@ Predominant to dominant
 IV–vii°: vii° is V7 without its root, so this is IV–V7 in lighter dress; also a step in the fifths sequence IV–vii°–iii–vi.
 keeps A♭ · C → D (+2), E♭ → D (−1), G → F (−2)
 What leads here
-Ranked for E♭ major: the moves most used in this key first.
+Chords common before it in E♭ major.
 E♭7
 V7/IV → IVmaj7
 Secondary dominant
@@ -11397,7 +11397,7 @@ F · A♭ · C
 Without the 7th, G
 A♭maj7 on its own, in any key
 Resolves to
-Where A♭maj7 goes when it resolves, read from its own root; the commonest first.
+Where A♭maj7 goes when it resolves, read from its own root.
 Imaj7 → IVmaj7
 D♭maj7
 Up a 4th
@@ -11427,7 +11427,7 @@ V7 in E♭ major
 ·
 dominant
 Where it goes
-What the ear expects next, the strongest and commonest first.
+Common chords to play next.
 E♭
 V7 → I
 Authentic cadence
@@ -11437,7 +11437,7 @@ keeps B♭ · D → E♭ (+1), F → E♭ (−2), A♭ → G (−1)
 Cm
 V7 → vi
 Deceptive cadence
-The ear expects I; vi holds two of its notes, its root and 3rd, and the bass steps up to 6 instead of falling to 1.
+vi takes the place of I: it holds two of its notes, its root and 3rd, and the bass steps up to 6 instead of falling to 1.
 B♭ → C (+2), D → E♭ (+1), F → E♭ (−2), A♭ → G (−1)
 E♭m
 V7 → i
@@ -11447,10 +11447,10 @@ keeps B♭ · D → E♭ (+1), F → G♭ (+1), A♭ → G♭ (−2)
 C♭
 V7 → ♭VI
 Deceptive cadence to ♭VI
-The leading tone rises as the ear expects, but the bass steps up a half step to ♭VI: the deceptive cadence of a minor key (V7 → ♭VI), and in a major key a turn to the ♭VI borrowed from its parallel minor.
+The leading tone rises as in V7 → I, but the bass steps up a half step to ♭VI: the deceptive cadence of a minor key (V7 → ♭VI), and in a major key a turn to the ♭VI borrowed from its parallel minor.
 B♭ → C♭ (+1), D → E♭ (+1), F → G♭ (+1), A♭ → G♭ (−2)
 What leads here
-Ranked for E♭ major: the moves most used in this key first.
+Chords common before it in E♭ major.
 F7
 V7/V → V7
 Secondary dominant
@@ -11632,7 +11632,7 @@ x1x333
 Without the 7th, A♭
 B♭7 on its own, in any key
 Resolves to
-Where B♭7 goes when it resolves, read from its own root; the commonest first.
+Where B♭7 goes when it resolves, read from its own root.
 V7 → I
 E♭
 Authentic cadence
@@ -11668,7 +11668,7 @@ vi7 in E♭ major
 ·
 tonic
 Where it goes
-What the ear expects next, the strongest and commonest first.
+Common chords to play next.
 Fm
 vi7 → ii
 Down a 5th
@@ -11680,7 +11680,7 @@ Up a 5th
 The root rises a 5th: the circle of 5ths run backward, a softer, lighter move.
 keeps G–B♭ · C → B♭ (−2), E♭ → D (−1)
 What leads here
-Ranked for E♭ major: the moves most used in this key first.
+Chords common before it in E♭ major.
 G7
 V7/vi → vi7
 Secondary dominant
@@ -11689,7 +11689,7 @@ keeps G · B → B♭ (−1), D → C (−2), F → E♭ (−2)
 B♭7
 V7 → vi7
 Deceptive cadence
-The ear expects I; vi holds two of its notes, its root and 3rd, and the bass steps up to 6 instead of falling to 1.
+vi takes the place of I: it holds two of its notes, its root and 3rd, and the bass steps up to 6 instead of falling to 1.
 keeps B♭ · D → C (−2), F → E♭ (−2), A♭ → G (−1)
 E♭
 I → vi7
@@ -11860,7 +11860,7 @@ Without the 7th, B♭
 ♭13: a half step above the 5
 Cm7 on its own, in any key
 Resolves to
-Where Cm7 goes when it resolves, read from its own root; the commonest first.
+Where Cm7 goes when it resolves, read from its own root.
 ii → V7
 F7
 The ii–V
@@ -11893,7 +11893,7 @@ viiø7 in E♭ major
 ·
 dominant
 Where it goes
-What the ear expects next, the strongest and commonest first.
+Common chords to play next.
 E♭
 viiø7 → I
 Leading-tone chord
@@ -11901,7 +11901,7 @@ home
 Dominant function without the dominant’s root: its root, the leading tone, rises a half step to the tonic.
 D → E♭ (+1), F → E♭ (−2), A♭ → G (−1), C → B♭ (−2)
 What leads here
-Ranked for E♭ major: the moves most used in this key first.
+Chords common before it in E♭ major.
 A♭
 IV → viiø7
 Predominant to dominant
@@ -12057,7 +12057,7 @@ xx0331
 Without the 5th and 7th, A♭ and C
 Dø7 on its own, in any key
 Resolves to
-Where Dø7 goes when it resolves, read from its own root; the commonest first.
+Where Dø7 goes when it resolves, read from its own root.
 iiø7 → V7
 G7
 Minor ii–V
@@ -12110,7 +12110,7 @@ Down a 5th
 The root falls a 5th (up a 4th): the strongest root motion, one step around the circle of 5ths.
 keeps E♭ · G♭ → A♭ (+2), B♭ → C♭ (+1)
 What leads here
-Its own dominant 7th first, then the moves most used in E♭ major.
+Its own dominant 7th first, then other chords common before it in E♭ major.
 B♭7
 V7 → i
 Authentic cadence
@@ -12320,7 +12320,7 @@ x6444x
 ♭13: a half step above the 5
 E♭m on its own, in any key
 Resolves to
-Where E♭m goes when it resolves, read from its own root; the commonest first.
+Where E♭m goes when it resolves, read from its own root.
 ii → V
 A♭
 The ii–V
@@ -12373,11 +12373,11 @@ Down a 5th
 The root falls a 5th (up a 4th): the strongest root motion, one step around the circle of 5ths.
 keeps A♭ · C♭ → D♭ (+2), E♭ → F (+2)
 What leads here
-Its own dominant 7th first, then the moves most used in E♭ major.
+Its own dominant 7th first, then other chords common before it in E♭ major.
 E♭7
 V7/iv → iv
 Secondary dominant
-Its own leading tone rises to the root: for a moment this chord sounds like home.
+Its own leading tone rises to the root: for a moment this chord is treated as home.
 keeps E♭ · G → A♭ (+1), B♭ → C♭ (+1), D♭ → C♭ (−2)
 tritone: 6 half steps
 +1
@@ -12582,7 +12582,7 @@ F · A♭ · C♭
 4231xx
 A♭m on its own, in any key
 Resolves to
-Where A♭m goes when it resolves, read from its own root; the commonest first.
+Where A♭m goes when it resolves, read from its own root.
 ii → V
 D♭
 The ii–V
@@ -12637,11 +12637,11 @@ Up a 5th
 The root rises a 5th: the circle of 5ths run backward, a softer, lighter move.
 keeps G♭ · C♭ → B♭ (−1), E♭ → D♭ (−2)
 What leads here
-Its own dominant 7th first, then the moves most used in E♭ major.
+Its own dominant 7th first, then other chords common before it in E♭ major.
 G♭7
 V7/♭VI → ♭VI
 Secondary dominant
-Its own leading tone rises to the root: for a moment this chord sounds like home.
+Its own leading tone rises to the root: for a moment this chord is treated as home.
 keeps G♭ · B♭ → C♭ (+1), D♭ → C♭ (−2), F♭ → E♭ (−1)
 tritone: 6 half steps
 +1
@@ -12658,7 +12658,7 @@ keeps E♭ · G → G♭ (−1), B♭ → C♭ (+1)
 B♭7
 V7 → ♭VI
 Deceptive cadence to ♭VI
-The leading tone rises as the ear expects, but the bass steps up a half step to ♭VI.
+The leading tone rises as in V7 → I, but the bass steps up a half step to ♭VI.
 B♭ → C♭ (+1), D → E♭ (+1), F → G♭ (+1), A♭ → G♭ (−2)
 A♭m
 iv → ♭VI
@@ -12829,7 +12829,7 @@ A♭ · C♭ · E♭
 x2110x
 C♭ on its own, in any key
 Resolves to
-Where C♭ goes when it resolves, read from its own root; the commonest first.
+Where C♭ goes when it resolves, read from its own root.
 V → I
 E
 Authentic cadence
@@ -12893,7 +12893,7 @@ Down a 5th
 The root falls a 5th (up a 4th): the strongest root motion, one step around the circle of 5ths.
 keeps D♭ · F → G♭ (+1), A♭ → B♭ (+2)
 What leads here
-Ranked for E♭ major: the moves most used in this key first.
+Chords common before it in E♭ major.
 C♭
 ♭VI → ♭VII
 Up a whole step to ♭VII
@@ -13100,7 +13100,7 @@ B♭ · D♭ · F
 x4x321
 D♭ on its own, in any key
 Resolves to
-Where D♭ goes when it resolves, read from its own root; the commonest first.
+Where D♭ goes when it resolves, read from its own root.
 V → I
 G♭
 Authentic cadence
@@ -13158,7 +13158,7 @@ Up a whole step
 The root rises a whole step: no note is shared, every voice moves.
 G♭ → A♭ (+2), B♭ → C♭ (+1), D♭ → E♭ (+2)
 What leads here
-Ranked for E♭ major: the moves most used in this key first.
+Chords common before it in E♭ major.
 E♭
 I → ♭III
 Borrowed ♭III
@@ -13360,7 +13360,7 @@ E♭ · G♭ · B♭
 xx4342
 G♭ on its own, in any key
 Resolves to
-Where G♭ goes when it resolves, read from its own root; the commonest first.
+Where G♭ goes when it resolves, read from its own root.
 V → I
 B
 Authentic cadence
@@ -13410,11 +13410,11 @@ Up a whole step
 The root rises a whole step: no note is shared, every voice moves.
 F♭ → G♭ (+2), A♭ → B♭ (+2), C♭ → D♭ (+2)
 What leads here
-Its own dominant 7th first, then the moves most used in E♭ major.
+Its own dominant 7th first, then other chords common before it in E♭ major.
 B7
 V7/♭II → ♭II
 Secondary dominant
-Its own leading tone rises to the root: for a moment this chord sounds like home.
+Its own leading tone rises to the root: for a moment this chord is treated as home.
 tritone: 6 half steps
 +1
 −1
@@ -13582,7 +13582,7 @@ D♭ · F♭ · A♭
 xx2120
 F♭ on its own, in any key
 Resolves to
-Where F♭ goes when it resolves, read from its own root; the commonest first.
+Where F♭ goes when it resolves, read from its own root.
 V → I
 A
 Authentic cadence
@@ -13617,7 +13617,7 @@ Bright and stable: home in a major key, and its I, IV and V.
 Outside E♭ major
 · II
 V of V
-: A secondary dominant: its 3rd, A, is a leading tone to B♭, so for a moment B♭ sounds like home (F → B♭, V/V → V).
+: A secondary dominant: its 3rd, A, is a leading tone to B♭, so for a moment B♭ is treated as home (F → B♭, V/V → V).
 From E♭:
 VL 6
 ·
@@ -13645,11 +13645,11 @@ Up a half step
 The root rises a half step.
 F → G♭ (+1), A → B♭ (+1), C → D♭ (+1)
 What leads here
-Its own dominant 7th first, then the moves most used in E♭ major.
+Its own dominant 7th first, then other chords common before it in E♭ major.
 C7
 V7/II → II
 Secondary dominant
-Its own leading tone rises to the root: for a moment this chord sounds like home.
+Its own leading tone rises to the root: for a moment this chord is treated as home.
 keeps C · E → F (+1), G → F (−2), B♭ → A (−1)
 tritone: 6 half steps
 +1
@@ -13847,7 +13847,7 @@ D · F · A
 xx3231
 F on its own, in any key
 Resolves to
-Where F goes when it resolves, read from its own root; the commonest first.
+Where F goes when it resolves, read from its own root.
 V → I
 B♭
 Authentic cadence
@@ -13882,7 +13882,7 @@ Bright and stable: home in a major key, and its I, IV and V.
 Outside E♭ major
 · III
 V of vi
-: A secondary dominant: its 3rd, B, is a leading tone to C, so for a moment Cm sounds like home (G → Cm, V/vi → vi).
+: A secondary dominant: its 3rd, B, is a leading tone to C, so for a moment Cm is treated as home (G → Cm, V/vi → vi).
 Close by
 : On the app’s own measure of tonal distance, TD₁₂ 4.74 from E♭, as low as some of the key’s own chords.
 From E♭:
@@ -13902,11 +13902,11 @@ Up a half step
 The root rises a half step.
 G → A♭ (+1), B → C (+1), D → E♭ (+1)
 What leads here
-Its own dominant 7th first, then the moves most used in E♭ major.
+Its own dominant 7th first, then other chords common before it in E♭ major.
 D7
 V7/III → III
 Secondary dominant
-Its own leading tone rises to the root: for a moment this chord sounds like home.
+Its own leading tone rises to the root: for a moment this chord is treated as home.
 keeps D · F♯ → G (+1), A → G (−2), C → B (−1)
 tritone: 6 half steps
 +1
@@ -14104,7 +14104,7 @@ E♭ · G · B
 3x100x
 G on its own, in any key
 Resolves to
-Where G goes when it resolves, read from its own root; the commonest first.
+Where G goes when it resolves, read from its own root.
 V → I
 C
 Authentic cadence
@@ -14139,7 +14139,7 @@ Bright and stable: home in a major key, and its I, IV and V.
 Outside E♭ major
 · VI
 V of ii
-: A secondary dominant: its 3rd, E, is a leading tone to F, so for a moment Fm sounds like home (C → Fm, V/ii → ii).
+: A secondary dominant: its 3rd, E, is a leading tone to F, so for a moment Fm is treated as home (C → Fm, V/ii → ii).
 From E♭:
 VL 3
 ·
@@ -14157,11 +14157,11 @@ Up a half step
 The root rises a half step.
 C → D♭ (+1), E → F (+1), G → A♭ (+1)
 What leads here
-Its own dominant 7th first, then the moves most used in E♭ major.
+Its own dominant 7th first, then other chords common before it in E♭ major.
 G7
 V7/VI → VI
 Secondary dominant
-Its own leading tone rises to the root: for a moment this chord sounds like home.
+Its own leading tone rises to the root: for a moment this chord is treated as home.
 keeps G · B → C (+1), D → C (−2), F → E (−1)
 tritone: 6 half steps
 +1
@@ -14361,7 +14361,7 @@ A♭ · C · E
 x3x110
 C on its own, in any key
 Resolves to
-Where C goes when it resolves, read from its own root; the commonest first.
+Where C goes when it resolves, read from its own root.
 V → I
 F
 Authentic cadence
@@ -14395,7 +14395,7 @@ A
 Bright and stable: home in a major key, and its I, IV and V.
 Outside E♭ major
 V of iii
-: A secondary dominant: its 3rd, F♯, is a leading tone to G, so for a moment Gm sounds like home (D → Gm, V/iii → iii).
+: A secondary dominant: its 3rd, F♯, is a leading tone to G, so for a moment Gm is treated as home (D → Gm, V/iii → iii).
 From E♭:
 VL 3
 ·
@@ -14412,10 +14412,10 @@ home
 The root rises a half step.
 D → E♭ (+1), F♯ → G (+1), A → B♭ (+1)
 What leads here
-Its own dominant 7th first, then the moves most used in E♭ major.
+Its own dominant 7th first, then other chords common before it in E♭ major.
 A7
 Dominant 7th
-Its own leading tone rises to the root: for a moment this chord sounds like home.
+Its own leading tone rises to the root: for a moment this chord is treated as home.
 keeps A · C♯ → D (+1), E → D (−2), G → F♯ (−1)
 tritone: 6 half steps
 +1
@@ -14614,7 +14614,7 @@ B♭ · D · F♯
 xx0332
 D on its own, in any key
 Resolves to
-Where D goes when it resolves, read from its own root; the commonest first.
+Where D goes when it resolves, read from its own root.
 V → I
 G
 Authentic cadence
@@ -14673,11 +14673,11 @@ Down a 5th
 The root falls a 5th (up a 4th): the strongest root motion, one step around the circle of 5ths.
 keeps B♭ · D♭ → E♭ (+2), F → G♭ (+1)
 What leads here
-Its own dominant 7th first, then the moves most used in E♭ major.
+Its own dominant 7th first, then other chords common before it in E♭ major.
 F7
 V7/v → v
 Secondary dominant
-Its own leading tone rises to the root: for a moment this chord sounds like home.
+Its own leading tone rises to the root: for a moment this chord is treated as home.
 keeps F · A → B♭ (+1), C → D♭ (+1), E♭ → D♭ (−2)
 tritone: 6 half steps
 +1
@@ -14868,7 +14868,7 @@ G · B♭ · D♭
 x1x323
 B♭m on its own, in any key
 Resolves to
-Where B♭m goes when it resolves, read from its own root; the commonest first.
+Where B♭m goes when it resolves, read from its own root.
 ii → V
 E♭
 The ii–V
@@ -14900,13 +14900,13 @@ Its tritone (3 and ♭7) wants to resolve: it leads to the chord a fifth below. 
 Outside E♭ major
 · II7
 V of V
-: A secondary dominant: its 3rd, A, is a leading tone to B♭, so for a moment B♭ sounds like home (F → B♭, V/V → V).
+: A secondary dominant: its 3rd, A, is a leading tone to B♭, so for a moment B♭ is treated as home (F → B♭, V/V → V).
 Where it goes
 Where it can go next, the strongest first.
 B♭
 II7 → V
 Secondary dominant
-Its own leading tone rises to the root: for a moment this chord sounds like home.
+Its own leading tone rises to the root: for a moment this chord is treated as home.
 keeps F · A → B♭ (+1), C → B♭ (−2), E♭ → D (−1)
 Gm
 II7 → iii
@@ -14916,7 +14916,7 @@ F → G (+2), A → B♭ (+1), C → B♭ (−2), E♭ → D (−1)
 B♭m
 II7 → v
 Secondary dominant
-Its 3rd rises a half step to B♭, its 7th falls to B♭m’s 3rd: for a moment B♭m sounds like home.
+Its 3rd rises a half step to B♭, its 7th falls to B♭m’s 3rd: for a moment B♭m is treated as home.
 keeps F · A → B♭ (+1), C → D♭ (+1), E♭ → D♭ (−2)
 G♭
 II7 → ♭III
@@ -14924,7 +14924,7 @@ Deceptive resolution
 It points at the chord a 5th below, but the bass steps up to G♭ instead.
 F → G♭ (+1), A → B♭ (+1), C → D♭ (+1), E♭ → D♭ (−2)
 What leads here
-Ranked for E♭ major: the moves most used in this key first.
+Chords common before it in E♭ major.
 C7
 V7/II → II7
 Secondary dominant
@@ -15076,7 +15076,7 @@ xx3231
 Without the 7th, E♭
 F7 on its own, in any key
 Resolves to
-Where F7 goes when it resolves, read from its own root; the commonest first.
+Where F7 goes when it resolves, read from its own root.
 V7 → I
 B♭
 Authentic cadence
@@ -15111,13 +15111,13 @@ Its tritone (3 and ♭7) wants to resolve: it leads to the chord a fifth below. 
 Outside E♭ major
 · III7
 V of vi
-: A secondary dominant: its 3rd, B, is a leading tone to C, so for a moment Cm sounds like home (G → Cm, V/vi → vi).
+: A secondary dominant: its 3rd, B, is a leading tone to C, so for a moment Cm is treated as home (G → Cm, V/vi → vi).
 Where it goes
 Where it can go next, the strongest first.
 Cm
 III7 → vi
 Secondary dominant
-Its own leading tone rises to the root: for a moment this chord sounds like home.
+Its own leading tone rises to the root: for a moment this chord is treated as home.
 keeps G · B → C (+1), D → E♭ (+1), F → E♭ (−2)
 A♭
 III7 → IV
@@ -15125,7 +15125,7 @@ Deceptive resolution
 It points at the chord a 5th below, but the bass steps up to A♭ instead.
 G → A♭ (+1), B → C (+1), D → E♭ (+1), F → E♭ (−2)
 What leads here
-Ranked for E♭ major: the moves most used in this key first.
+Chords common before it in E♭ major.
 D7
 V7/III → III7
 Secondary dominant
@@ -15275,7 +15275,7 @@ E♭ · G · B
 Without the 7th, F
 G7 on its own, in any key
 Resolves to
-Where G7 goes when it resolves, read from its own root; the commonest first.
+Where G7 goes when it resolves, read from its own root.
 V7 → I
 C
 Authentic cadence
@@ -15310,13 +15310,13 @@ Its tritone (3 and ♭7) wants to resolve: it leads to the chord a fifth below. 
 Outside E♭ major
 · VI7
 V of ii
-: A secondary dominant: its 3rd, E, is a leading tone to F, so for a moment Fm sounds like home (C → Fm, V/ii → ii).
+: A secondary dominant: its 3rd, E, is a leading tone to F, so for a moment Fm is treated as home (C → Fm, V/ii → ii).
 Where it goes
 Where it can go next, the strongest first.
 Fm
 VI7 → ii
 Secondary dominant
-Its own leading tone rises to the root: for a moment this chord sounds like home.
+Its own leading tone rises to the root: for a moment this chord is treated as home.
 keeps C · E → F (+1), G → A♭ (+1), B♭ → A♭ (−2)
 D♭
 VI7 → ♭VII
@@ -15324,7 +15324,7 @@ Deceptive resolution
 It points at the chord a 5th below, but the bass steps up to D♭ instead.
 C → D♭ (+1), E → F (+1), G → A♭ (+1), B♭ → A♭ (−2)
 What leads here
-Ranked for E♭ major: the moves most used in this key first.
+Chords common before it in E♭ major.
 G7
 V7/VI → VI7
 Secondary dominant
@@ -15478,7 +15478,7 @@ x3x110
 Without the 7th, B♭
 C7 on its own, in any key
 Resolves to
-Where C7 goes when it resolves, read from its own root; the commonest first.
+Where C7 goes when it resolves, read from its own root.
 V7 → I
 F
 Authentic cadence
@@ -15513,13 +15513,13 @@ Its tritone (3 and ♭7) wants to resolve: it leads to the chord a fifth below. 
 Outside E♭ major
 · I7
 V of IV
-: A secondary dominant: its 3rd, G, is a leading tone to A♭, so for a moment A♭ sounds like home (E♭ → A♭, V/IV → IV).
+: A secondary dominant: its 3rd, G, is a leading tone to A♭, so for a moment A♭ is treated as home (E♭ → A♭, V/IV → IV).
 Where it goes
 Where it can go next, the strongest first.
 A♭
 I7 → IV
 Secondary dominant
-Its own leading tone rises to the root: for a moment this chord sounds like home.
+Its own leading tone rises to the root: for a moment this chord is treated as home.
 keeps E♭ · G → A♭ (+1), B♭ → A♭ (−2), D♭ → C (−1)
 Fm
 I7 → ii
@@ -15529,10 +15529,10 @@ E♭ → F (+2), G → A♭ (+1), B♭ → A♭ (−2), D♭ → C (−1)
 A♭m
 I7 → iv
 Secondary dominant
-Its 3rd rises a half step to A♭, its 7th falls to A♭m’s 3rd: for a moment A♭m sounds like home.
+Its 3rd rises a half step to A♭, its 7th falls to A♭m’s 3rd: for a moment A♭m is treated as home.
 keeps E♭ · G → A♭ (+1), B♭ → C♭ (+1), D♭ → C♭ (−2)
 What leads here
-Ranked for E♭ major: the moves most used in this key first.
+Chords common before it in E♭ major.
 D°
 vii° → I7
 Leading-tone chord
@@ -15690,7 +15690,7 @@ x6x543
 Without the 7th, D♭
 E♭7 on its own, in any key
 Resolves to
-Where E♭7 goes when it resolves, read from its own root; the commonest first.
+Where E♭7 goes when it resolves, read from its own root.
 V7 → I
 A♭
 Authentic cadence
@@ -15733,7 +15733,7 @@ home
 The dominant’s tritone over a bass a half step above the tonic: the jazz alternative to V7.
 E → E♭ (−1), G♯ → G (−1), B → B♭ (−1), D → E♭ (+1)
 What leads here
-Ranked for E♭ major: the moves most used in this key first.
+Chords common before it in E♭ major.
 B7
 V7/♭II → ♭II7
 Secondary dominant
@@ -15876,7 +15876,7 @@ xx2120
 Without the 7th, D
 E7 on its own, in any key
 Resolves to
-Where E7 goes when it resolves, read from its own root; the commonest first.
+Where E7 goes when it resolves, read from its own root.
 V7 → I
 A
 Authentic cadence
@@ -15918,7 +15918,7 @@ German augmented 6th (= subV7/V)
 Heard as B7, but spelled C♭ E♭ G♭ A: the augmented 6th C♭–A spreads outward by half steps onto the octave B♭, the dominant. Classical harmony’s strongest approach to V; jazz hears the same chord as the tritone substitute of V7/V.
 B → B♭ (−1), D♯ → D (−1), F♯ → F (−1), A → B♭ (+1)
 What leads here
-Ranked for E♭ major: the moves most used in this key first.
+Chords common before it in E♭ major.
 F♯7
 V7/♭VI → ♭VI7
 Secondary dominant
@@ -16068,7 +16068,7 @@ x2110x
 Without the 7th, A
 B7 on its own, in any key
 Resolves to
-Where B7 goes when it resolves, read from its own root; the commonest first.
+Where B7 goes when it resolves, read from its own root.
 V7 → I
 E
 Authentic cadence
@@ -16256,7 +16256,7 @@ x0x211
 Without the 5th and 𝄫7, E♭ and G♭
 A°7 on its own, in any key
 Resolves to
-Where A°7 goes when it resolves, read from its own root; the commonest first.
+Where A°7 goes when it resolves, read from its own root.
 vii°7 → i
 B♭m
 Leading-tone diminished 7th
@@ -16286,7 +16286,7 @@ Home chord
 ·
 tonic
 Where it goes
-What the ear expects next, the strongest and commonest first.
+Common chords to play next.
 A♭
 I6 → IV
 Tonic to subdominant
@@ -16318,7 +16318,7 @@ Passing chord
 A passing chord between two positions of home: under I, vii° and I again the bass walks up by step, 1–2–3.
 E♭ → D (−1), G → F (−2), B♭ → A♭ (−2), C → D (+2)
 What leads here
-Ranked for E♭ major: the moves most used in this key first.
+Chords common before it in E♭ major.
 B♭7
 V7 → I6
 Authentic cadence
@@ -16512,7 +16512,7 @@ C · E♭ · G
 x6x543
 E♭6 on its own, in any key
 Resolves to
-Where E♭6 goes when it resolves, read from its own root; the commonest first.
+Where E♭6 goes when it resolves, read from its own root.
 I6 → IV
 A♭
 Up a 4th
@@ -16542,7 +16542,7 @@ IV6 in E♭ major
 ·
 subdominant
 Where it goes
-What the ear expects next, the strongest and commonest first.
+Common chords to play next.
 B♭
 IV6 → V
 Predominant to dominant
@@ -16570,7 +16570,7 @@ Down a 5th
 The root falls a 5th (up a 4th): the strongest root motion, one step around the circle of 5ths.
 keeps A♭–F · C → D♭ (+1), E♭ → D♭ (−2)
 What leads here
-Ranked for E♭ major: the moves most used in this key first.
+Chords common before it in E♭ major.
 E♭7
 V7/IV → IV6
 Secondary dominant
@@ -16754,7 +16754,7 @@ F · A♭ · C
 4xx111
 A♭6 on its own, in any key
 Resolves to
-Where A♭6 goes when it resolves, read from its own root; the commonest first.
+Where A♭6 goes when it resolves, read from its own root.
 I6 → IV
 D♭
 Up a 4th
@@ -16784,7 +16784,7 @@ Home chord
 ·
 tonic
 Where it goes
-What the ear expects next, the strongest and commonest first.
+Common chords to play next.
 A♭
 Iadd9 → IV
 Tonic to subdominant
@@ -16816,7 +16816,7 @@ Passing chord
 A passing chord between two positions of home: under I, vii° and I again the bass walks up by step, 1–2–3.
 keeps F · E♭ → D (−1), G → A♭ (+1), B♭ → A♭ (−2)
 What leads here
-Its own dominant 7th first, then the moves most used in E♭ major.
+Its own dominant 7th first, then other chords common before it in E♭ major.
 B♭7
 V7 → Iadd9
 Authentic cadence
@@ -16976,7 +16976,7 @@ x6x543
 Without the 9th, F
 E♭add9 on its own, in any key
 Resolves to
-Where E♭add9 goes when it resolves, read from its own root; the commonest first.
+Where E♭add9 goes when it resolves, read from its own root.
 Iadd9 → IV
 A♭
 Up a 4th
@@ -17001,7 +17001,7 @@ F
 No 3rd: neither major nor minor. The 4 usually falls to 3 (Vsus4–V).
 Vsus4 in E♭ major
 Where it goes
-What the ear expects next, the strongest and commonest first.
+Common chords to play next.
 B♭
 Vsus4 → V
 Suspension
@@ -17113,7 +17113,7 @@ Without the 4th, E♭
 3: it would cancel the suspension
 B♭sus4 on its own, in any key
 Resolves to
-Where B♭sus4 goes when it resolves, read from its own root; the commonest first.
+Where B♭sus4 goes when it resolves, read from its own root.
 Vsus4 → V
 B♭
 Suspension
@@ -17138,7 +17138,7 @@ A♭
 V7sus4 in E♭ major
 The dominant without its leading tone: a softer pull home, to E♭ directly or with its 3rd first (B♭7sus4 → B♭7 → E♭).
 Where it goes
-What the ear expects next, the strongest and commonest first.
+Common chords to play next.
 B♭7
 V7sus4 → V7
 Suspension
@@ -17244,7 +17244,7 @@ Without the 4th and 7th, E♭ and A♭
 3: it would cancel the suspension
 B♭7sus4 on its own, in any key
 Resolves to
-Where B♭7sus4 goes when it resolves, read from its own root; the commonest first.
+Where B♭7sus4 goes when it resolves, read from its own root.
 V7sus4 → V7
 B♭7
 Suspension
@@ -17340,7 +17340,7 @@ Upper triads over B♭
 None.
 B♭+ on its own, in any key
 Resolves to
-Where B♭+ goes when it resolves, read from its own root; the commonest first.
+Where B♭+ goes when it resolves, read from its own root.
 V+ → I
 E♭
 Augmented dominant
@@ -17364,7 +17364,7 @@ Home chord
 ·
 tonic
 Where it goes
-What the ear expects next, the strongest and commonest first.
+Common chords to play next.
 Bm
 i → iv
 Tonic to subdominant
@@ -17408,7 +17408,7 @@ Down a 5th
 The root falls a 5th (up a 4th): the strongest root motion, one step around the circle of 5ths.
 keeps F♯ · A → B (+2), C♯ → D♯ (+2)
 What leads here
-Its own dominant 7th first, then the moves most used in F♯ minor.
+Its own dominant 7th first, then other chords common before it in F♯ minor.
 C♯7
 V7 → i
 Authentic cadence
@@ -17530,7 +17530,7 @@ keeps A–C♯ · F♯ → E (−2)
 D
 ♭VI
 ♭VI stands in for i, 2 notes shared
-That is why V → ♭VI is the deceptive cadence: the ear expects i and hears ♭VI.
+That is why V → ♭VI is the deceptive cadence: ♭VI takes the place of i.
 keeps F♯–A · C♯ → D (+1)
 Color it
 The same root, other colors: add a 6th, a 7th, a 9th, or suspend the 3rd.
@@ -17642,7 +17642,7 @@ xx4232
 ♭13: a half step above the 5
 F♯m on its own, in any key
 Resolves to
-Where F♯m goes when it resolves, read from its own root; the commonest first.
+Where F♯m goes when it resolves, read from its own root.
 ii → V
 B
 The ii–V
@@ -17672,7 +17672,7 @@ ii° in F♯ minor
 ·
 subdominant
 Where it goes
-What the ear expects next, the strongest and commonest first.
+Common chords to play next.
 C♯
 ii° → V
 Predominant to dominant
@@ -17684,7 +17684,7 @@ Leading-tone triad
 Its root, the leading tone, rises a half step to the root of the chord it leads to.
 G♯ → A (+1), B → C♯ (+2), D → E (+2)
 What leads here
-Ranked for F♯ minor: the moves most used in this key first.
+Chords common before it in F♯ minor.
 Bm
 iv → ii°
 Within the predominant
@@ -17816,7 +17816,7 @@ E · G♯ · B
 Without the 5th, D
 G♯° on its own, in any key
 Resolves to
-Where G♯° goes when it resolves, read from its own root; the commonest first.
+Where G♯° goes when it resolves, read from its own root.
 vii° → I
 A
 Leading-tone triad
@@ -17847,7 +17847,7 @@ VL 2
 ·
 TD₁₂ 3.17
 Where it goes
-What the ear expects next, the strongest and commonest first.
+Common chords to play next.
 D
 ♭III → ♭VI
 Descending fifth
@@ -17869,7 +17869,7 @@ Up a whole step
 The root rises a whole step: no note is shared, every voice moves.
 A → B (+2), C♯ → D♯ (+2), E → F♯ (+2)
 What leads here
-Ranked for F♯ minor: the moves most used in this key first.
+Chords common before it in F♯ minor.
 E
 ♭VII → ♭III
 Descending fifth
@@ -18074,7 +18074,7 @@ F♯ · A · C♯
 x0x222
 A on its own, in any key
 Resolves to
-Where A goes when it resolves, read from its own root; the commonest first.
+Where A goes when it resolves, read from its own root.
 V → I
 D
 Authentic cadence
@@ -18114,7 +18114,7 @@ VL 3
 ·
 TD₁₂ 4.77
 Where it goes
-What the ear expects next, the strongest and commonest first.
+Common chords to play next.
 C♯
 iv → V
 Predominant to dominant
@@ -18149,11 +18149,11 @@ Minor plagal cadence
 The minor iv: its ♭3 (the key’s ♭6) sinks a half step to the 5th of home. A wistful “Amen”.
 keeps F♯ · B → A♯ (−1), D → C♯ (−1)
 What leads here
-Its own dominant 7th first, then the moves most used in F♯ minor.
+Its own dominant 7th first, then other chords common before it in F♯ minor.
 F♯7
 V7/iv → iv
 Secondary dominant
-Its own leading tone rises to the root: for a moment this chord sounds like home.
+Its own leading tone rises to the root: for a moment this chord is treated as home.
 keeps F♯ · A♯ → B (+1), C♯ → D (+1), E → D (−2)
 tritone: 6 half steps
 +1
@@ -18361,7 +18361,7 @@ G♯ · B · D
 x2010x
 Bm on its own, in any key
 Resolves to
-Where Bm goes when it resolves, read from its own root; the commonest first.
+Where Bm goes when it resolves, read from its own root.
 ii → V
 E
 The ii–V
@@ -18396,7 +18396,7 @@ VL 3
 ·
 TD₁₂ 4.77
 Where it goes
-What the ear expects next, the strongest and commonest first.
+Common chords to play next.
 F♯m
 v → i
 Natural-minor v
@@ -18415,11 +18415,11 @@ Up a 5th
 The root rises a 5th: the circle of 5ths run backward, a softer, lighter move.
 keeps G♯ · C♯ → B (−2), E → D♯ (−1)
 What leads here
-Its own dominant 7th first, then the moves most used in F♯ minor.
+Its own dominant 7th first, then other chords common before it in F♯ minor.
 G♯7
 V7/v → v
 Secondary dominant
-Its own leading tone rises to the root: for a moment this chord sounds like home.
+Its own leading tone rises to the root: for a moment this chord is treated as home.
 keeps G♯ · B♯ → C♯ (+1), D♯ → E (+1), F♯ → E (−2)
 tritone: 6 half steps
 +1
@@ -18638,7 +18638,7 @@ x4222x
 ♭13: a half step above the 5
 C♯m on its own, in any key
 Resolves to
-Where C♯m goes when it resolves, read from its own root; the commonest first.
+Where C♯m goes when it resolves, read from its own root.
 ii → V
 F♯
 The ii–V
@@ -18673,7 +18673,7 @@ VL 2
 ·
 TD₁₂ 5.54
 Where it goes
-What the ear expects next, the strongest and commonest first.
+Common chords to play next.
 F♯m
 V → i
 Authentic cadence (V, no 7th)
@@ -18683,7 +18683,7 @@ keeps C♯ · E♯ → F♯ (+1), G♯ → A (+1)
 D
 V → ♭VI
 Deceptive cadence
-Where the ear expects home, the bass steps up a half step to ♭VI: a minor key’s deceptive cadence (V → ♭VI).
+Instead of falling home, the bass steps up a half step to ♭VI: a minor key’s deceptive cadence (V → ♭VI).
 C♯ → D (+1), E♯ → F♯ (+1), G♯ → A (+1)
 F♯
 V → I
@@ -18695,11 +18695,11 @@ Up a whole step
 The root rises a whole step: no note is shared, every voice moves.
 C♯ → D♯ (+2), E♯ → F♯ (+1), G♯ → A♯ (+2)
 What leads here
-Its own dominant 7th first, then the moves most used in F♯ minor.
+Its own dominant 7th first, then other chords common before it in F♯ minor.
 G♯7
 V7/V → V
 Secondary dominant
-Its own leading tone rises to the root: for a moment this chord sounds like home.
+Its own leading tone rises to the root: for a moment this chord is treated as home.
 keeps G♯ · B♯ → C♯ (+1), D♯ → C♯ (−2), F♯ → E♯ (−1)
 tritone: 6 half steps
 +1
@@ -18927,7 +18927,7 @@ A · C♯ · E♯
 x4322x
 C♯ on its own, in any key
 Resolves to
-Where C♯ goes when it resolves, read from its own root; the commonest first.
+Where C♯ goes when it resolves, read from its own root.
 V → I
 F♯
 Authentic cadence
@@ -18967,7 +18967,7 @@ VL 1
 ·
 TD₁₂ 4.04
 Where it goes
-What the ear expects next, the strongest and commonest first.
+Common chords to play next.
 E
 ♭VI → ♭VII
 Up a whole step to ♭VII
@@ -18995,7 +18995,7 @@ Plagal motion
 ♭VI–♭III is IV–I of the relative major.
 keeps A · D → C♯ (−1), F♯ → E (−2)
 What leads here
-Ranked for F♯ minor: the moves most used in this key first.
+Chords common before it in F♯ minor.
 F♯m
 i → ♭VI
 Leading-tone exchange
@@ -19093,7 +19093,7 @@ Chords that can do the same job: swap one in for variety.
 F♯m
 i
 ♭VI stands in for i, 2 notes shared
-That is why V → ♭VI is the deceptive cadence: the ear expects i and hears ♭VI.
+That is why V → ♭VI is the deceptive cadence: ♭VI takes the place of i.
 keeps F♯–A · D → C♯ (−1)
 Bm
 iv
@@ -19210,7 +19210,7 @@ B · D · F♯
 x5x432
 D on its own, in any key
 Resolves to
-Where D goes when it resolves, read from its own root; the commonest first.
+Where D goes when it resolves, read from its own root.
 V → I
 G
 Authentic cadence
@@ -19251,7 +19251,7 @@ VL 5
 ·
 TD₁₂ 4.81
 Where it goes
-What the ear expects next, the strongest and commonest first.
+Common chords to play next.
 A
 ♭VII → ♭III
 Descending fifth
@@ -19281,11 +19281,11 @@ Up a 5th
 The root rises a 5th: the circle of 5ths run backward, a softer, lighter move.
 keeps B · E → D♯ (−1), G♯ → F♯ (−2)
 What leads here
-Its own dominant 7th first, then the moves most used in F♯ minor.
+Its own dominant 7th first, then other chords common before it in F♯ minor.
 B7
 V7/♭VII → ♭VII
 Secondary dominant
-Its own leading tone rises to the root: for a moment this chord sounds like home.
+Its own leading tone rises to the root: for a moment this chord is treated as home.
 keeps B · D♯ → E (+1), F♯ → E (−2), A → G♯ (−1)
 tritone: 6 half steps
 +1
@@ -19502,7 +19502,7 @@ C♯ · E · G♯
 xx2120
 E on its own, in any key
 Resolves to
-Where E goes when it resolves, read from its own root; the commonest first.
+Where E goes when it resolves, read from its own root.
 V → I
 A
 Authentic cadence
@@ -19541,7 +19541,7 @@ Home chord
 ·
 tonic
 Where it goes
-What the ear expects next, the strongest and commonest first.
+Common chords to play next.
 Bm
 i7 → iv
 Down a 5th
@@ -19558,7 +19558,7 @@ Up a 5th
 The root rises a 5th: the circle of 5ths run backward, a softer, lighter move.
 keeps C♯–E · F♯ → E (−2), A → G♯ (−1)
 What leads here
-Ranked for F♯ minor: the moves most used in this key first.
+Chords common before it in F♯ minor.
 C♯7
 V7 → i7
 Authentic cadence
@@ -19649,7 +19649,7 @@ keeps A–C♯–E · F♯ → E (−2)
 D
 ♭VI
 ♭VI stands in for i, 2 notes shared
-That is why V → ♭VI is the deceptive cadence: the ear expects i and hears ♭VI.
+That is why V → ♭VI is the deceptive cadence: ♭VI takes the place of i.
 keeps F♯–A · C♯ → D (+1), E → D (−2)
 Color it
 The same root, other colors: add a 6th, a 7th, a 9th, or suspend the 3rd.
@@ -19746,7 +19746,7 @@ Without the 7th, E
 ♭13: a half step above the 5
 F♯m7 on its own, in any key
 Resolves to
-Where F♯m7 goes when it resolves, read from its own root; the commonest first.
+Where F♯m7 goes when it resolves, read from its own root.
 ii → V7
 B7
 The ii–V
@@ -19779,7 +19779,7 @@ iiø7 in F♯ minor
 ·
 subdominant
 Where it goes
-What the ear expects next, the strongest and commonest first.
+Common chords to play next.
 C♯
 iiø7 → V
 Predominant to dominant
@@ -19796,7 +19796,7 @@ Leading-tone 7th
 A dominant 9th without its root: every note steps into the major chord a half step up.
 G♯ → A (+1), B → A (−2), D → C♯ (−1), F♯ → E (−2)
 What leads here
-Ranked for F♯ minor: the moves most used in this key first.
+Chords common before it in F♯ minor.
 Bm
 iv → iiø7
 Within the predominant
@@ -19960,7 +19960,7 @@ E · G♯ · B
 Without the 5th and 7th, D and F♯
 G♯ø7 on its own, in any key
 Resolves to
-Where G♯ø7 goes when it resolves, read from its own root; the commonest first.
+Where G♯ø7 goes when it resolves, read from its own root.
 iiø7 → V7
 C♯7
 Minor ii–V
@@ -19987,7 +19987,7 @@ Soft and open: I and IV in jazz, ballads and bossa nova.
 ·
 tonic
 Where it goes
-What the ear expects next, the strongest and commonest first.
+Common chords to play next.
 D
 ♭IIImaj7 → ♭VI
 Descending fifth
@@ -20009,7 +20009,7 @@ Relative minor
 To its relative minor, a quiet change of mood. Note by note: three notes stay; the 7th steps down to the new root.
 keeps A–C♯–E · G♯ → F♯ (−2)
 What leads here
-Ranked for F♯ minor: the moves most used in this key first.
+Chords common before it in F♯ minor.
 E
 ♭VII → ♭IIImaj7
 Descending fifth
@@ -20155,7 +20155,7 @@ x0x222
 Without the 7th, G♯
 Amaj7 on its own, in any key
 Resolves to
-Where Amaj7 goes when it resolves, read from its own root; the commonest first.
+Where Amaj7 goes when it resolves, read from its own root.
 Imaj7 → IVmaj7
 Dmaj7
 Up a 4th
@@ -20185,7 +20185,7 @@ iv7 in F♯ minor
 ·
 subdominant
 Where it goes
-What the ear expects next, the strongest and commonest first.
+Common chords to play next.
 F♯m
 iv7 → i
 Plagal cadence, minor
@@ -20203,7 +20203,7 @@ Minor plagal cadence
 The minor iv: its ♭3 (the key’s ♭6) sinks a half step to the 5th of home. A wistful “Amen”.
 keeps F♯ · B → A♯ (−1), D → C♯ (−1), A → A♯ (+1)
 What leads here
-Ranked for F♯ minor: the moves most used in this key first.
+Chords common before it in F♯ minor.
 F♯7
 V7/iv → iv7
 Secondary dominant
@@ -20369,7 +20369,7 @@ x2010x
 Without the 7th, A
 Bm7 on its own, in any key
 Resolves to
-Where Bm7 goes when it resolves, read from its own root; the commonest first.
+Where Bm7 goes when it resolves, read from its own root.
 ii → V7
 E7
 The ii–V
@@ -20403,7 +20403,7 @@ V7 in F♯ minor
 dominant
 Uses the raised 7th, E♯: the leading tone, a half step under F♯.
 Where it goes
-What the ear expects next, the strongest and commonest first.
+Common chords to play next.
 F♯m
 V7 → i
 Authentic cadence
@@ -20426,7 +20426,7 @@ Deceptive resolution
 It points at the chord a 5th below, but the bass steps up to D♯m instead.
 C♯ → D♯ (+2), E♯ → F♯ (+1), G♯ → F♯ (−2), B → A♯ (−1)
 What leads here
-Ranked for F♯ minor: the moves most used in this key first.
+Chords common before it in F♯ minor.
 G♯7
 V7/V → V7
 Secondary dominant
@@ -20619,7 +20619,7 @@ x4322x
 Without the 7th, B
 C♯7 on its own, in any key
 Resolves to
-Where C♯7 goes when it resolves, read from its own root; the commonest first.
+Where C♯7 goes when it resolves, read from its own root.
 V7 → I
 F♯
 Authentic cadence
@@ -20655,7 +20655,7 @@ Soft and open: I and IV in jazz, ballads and bossa nova.
 ·
 subdominant
 Where it goes
-What the ear expects next, the strongest and commonest first.
+Common chords to play next.
 E
 ♭VImaj7 → ♭VII
 Up a whole step to ♭VII
@@ -20688,7 +20688,7 @@ Plagal motion
 ♭VI–♭III is IV–I of the relative major.
 keeps A–C♯ · D → C♯ (−1), F♯ → E (−2)
 What leads here
-Ranked for F♯ minor: the moves most used in this key first.
+Chords common before it in F♯ minor.
 C♯7
 V7 → ♭VImaj7
 Deceptive cadence
@@ -20741,7 +20741,7 @@ Chords that can do the same job: swap one in for variety.
 F♯m
 i
 ♭VI stands in for i, 3 notes shared
-That is why V → ♭VI is the deceptive cadence: the ear expects i and hears ♭VI.
+That is why V → ♭VI is the deceptive cadence: ♭VI takes the place of i.
 keeps F♯–A–C♯ · D → C♯ (−1)
 Bm
 iv
@@ -20840,7 +20840,7 @@ x5x432
 Without the 7th, C♯
 Dmaj7 on its own, in any key
 Resolves to
-Where Dmaj7 goes when it resolves, read from its own root; the commonest first.
+Where Dmaj7 goes when it resolves, read from its own root.
 Imaj7 → IVmaj7
 Gmaj7
 Up a 4th
@@ -20871,11 +20871,11 @@ Its tritone (3 and ♭7) wants to resolve: it leads to the chord a fifth below. 
 dominant
 No leading tone: a weak, modal pull home. It is also V of ♭III (E → A).
 Where it goes
-What the ear expects next, the strongest and commonest first.
+Common chords to play next.
 A
 ♭VII7 → ♭III
 Secondary dominant
-Its 3rd rises a half step to A, its 7th falls to A’s 3rd: for a moment A sounds like home.
+Its 3rd rises a half step to A, its 7th falls to A’s 3rd: for a moment A is treated as home.
 keeps E · G♯ → A (+1), B → A (−2), D → C♯ (−1)
 F♯m
 ♭VII7 → i
@@ -20884,7 +20884,7 @@ home
 It points at the chord a 5th below, but the bass steps up to F♯m instead.
 E → F♯ (+2), G♯ → A (+1), B → A (−2), D → C♯ (−1)
 What leads here
-Ranked for F♯ minor: the moves most used in this key first.
+Chords common before it in F♯ minor.
 B7
 V7/♭VII → ♭VII7
 Secondary dominant
@@ -21059,7 +21059,7 @@ xx2120
 Without the 7th, D
 E7 on its own, in any key
 Resolves to
-Where E7 goes when it resolves, read from its own root; the commonest first.
+Where E7 goes when it resolves, read from its own root.
 V7 → I
 A
 Authentic cadence
@@ -21092,7 +21092,7 @@ vii° in F♯ minor
 ·
 dominant
 Where it goes
-What the ear expects next, the strongest and commonest first.
+Common chords to play next.
 F♯m
 vii° → i
 Leading-tone triad, minor
@@ -21220,7 +21220,7 @@ xx3121
 Without the 5th, B
 E♯° on its own, in any key
 Resolves to
-Where E♯° goes when it resolves, read from its own root; the commonest first.
+Where E♯° goes when it resolves, read from its own root.
 vii° → I
 F♯
 Leading-tone triad
@@ -21248,7 +21248,7 @@ Outside F♯ minor
 Picardy third
 : The parallel major’s tonic: a minor piece that ends on it closes bright.
 V of iv
-: A secondary dominant: its 3rd, A♯, is a leading tone to B, so for a moment Bm sounds like home (F♯ → Bm, V/iv → iv).
+: A secondary dominant: its 3rd, A♯, is a leading tone to B, so for a moment Bm is treated as home (F♯ → Bm, V/iv → iv).
 Close by
 : On the app’s own measure of tonal distance, TD₁₂ 4.04 from F♯m, as low as some of the key’s own chords.
 From F♯m:
@@ -21278,7 +21278,7 @@ Up a whole step
 The root rises a whole step: no note is shared, every voice moves.
 F♯ → G♯ (+2), A♯ → B (+1), C♯ → D♯ (+2)
 What leads here
-Its own dominant 7th first, then the moves most used in F♯ minor.
+Its own dominant 7th first, then other chords common before it in F♯ minor.
 C♯7
 V7 → I
 Authentic cadence
@@ -21482,7 +21482,7 @@ D · F♯ · A♯
 xx4332
 F♯ on its own, in any key
 Resolves to
-Where F♯ goes when it resolves, read from its own root; the commonest first.
+Where F♯ goes when it resolves, read from its own root.
 V → I
 B
 Authentic cadence
@@ -21519,7 +21519,7 @@ Outside F♯ minor
 Dorian IV
 : The raised 6th of melodic minor and Dorian turns iv major: the bright i–IV of folk, soul and rock.
 V of ♭VII
-: A secondary dominant: its 3rd, D♯, is a leading tone to E, so for a moment E sounds like home (B → E, V/♭VII → ♭VII).
+: A secondary dominant: its 3rd, D♯, is a leading tone to E, so for a moment E is treated as home (B → E, V/♭VII → ♭VII).
 From F♯m:
 VL 4
 ·
@@ -21553,11 +21553,11 @@ Up a whole step
 The root rises a whole step: no note is shared, every voice moves.
 B → C♯ (+2), D♯ → E♯ (+2), F♯ → G♯ (+2)
 What leads here
-Its own dominant 7th first, then the moves most used in F♯ minor.
+Its own dominant 7th first, then other chords common before it in F♯ minor.
 F♯7
 V7/IV → IV
 Secondary dominant
-Its own leading tone rises to the root: for a moment this chord sounds like home.
+Its own leading tone rises to the root: for a moment this chord is treated as home.
 keeps F♯ · A♯ → B (+1), C♯ → B (−2), E → D♯ (−1)
 tritone: 6 half steps
 +1
@@ -21754,7 +21754,7 @@ G♯ · B · D♯
 x2110x
 B on its own, in any key
 Resolves to
-Where B goes when it resolves, read from its own root; the commonest first.
+Where B goes when it resolves, read from its own root.
 V → I
 E
 Authentic cadence
@@ -21812,11 +21812,11 @@ Up a whole step
 The root rises a whole step: no note is shared, every voice moves.
 G → A (+2), B → C♯ (+2), D → E (+2)
 What leads here
-Its own dominant 7th first, then the moves most used in F♯ minor.
+Its own dominant 7th first, then other chords common before it in F♯ minor.
 D7
 V7/♭II → ♭II
 Secondary dominant
-Its own leading tone rises to the root: for a moment this chord sounds like home.
+Its own leading tone rises to the root: for a moment this chord is treated as home.
 keeps D · F♯ → G (+1), A → G (−2), C → B (−1)
 tritone: 6 half steps
 +1
@@ -22007,7 +22007,7 @@ E · G · B
 3xx000
 G on its own, in any key
 Resolves to
-Where G goes when it resolves, read from its own root; the commonest first.
+Where G goes when it resolves, read from its own root.
 V → I
 C
 Authentic cadence
@@ -22042,7 +22042,7 @@ Bright and stable: home in a major key, and its I, IV and V.
 Outside F♯ minor
 · II
 V of V
-: A secondary dominant: its 3rd, B♯, is a leading tone to C♯, so for a moment C♯ sounds like home (G♯ → C♯, V/V → V).
+: A secondary dominant: its 3rd, B♯, is a leading tone to C♯, so for a moment C♯ is treated as home (G♯ → C♯, V/V → V).
 From F♯m:
 VL 5
 ·
@@ -22069,11 +22069,11 @@ Up a whole step
 The root rises a whole step: no note is shared, every voice moves.
 G♯ → A♯ (+2), B♯ → C♯ (+1), D♯ → E♯ (+2)
 What leads here
-Its own dominant 7th first, then the moves most used in F♯ minor.
+Its own dominant 7th first, then other chords common before it in F♯ minor.
 D♯7
 V7/II → II
 Secondary dominant
-Its own leading tone rises to the root: for a moment this chord sounds like home.
+Its own leading tone rises to the root: for a moment this chord is treated as home.
 keeps D♯ · F𝄪 → G♯ (+1), A♯ → G♯ (−2), C♯ → B♯ (−1)
 tritone: 6 half steps
 +1
@@ -22275,7 +22275,7 @@ E · G♯ · B♯
 4321xx
 G♯ on its own, in any key
 Resolves to
-Where G♯ goes when it resolves, read from its own root; the commonest first.
+Where G♯ goes when it resolves, read from its own root.
 V → I
 C♯
 Authentic cadence
@@ -22313,18 +22313,18 @@ Its tritone (3 and ♭7) wants to resolve: it leads to the chord a fifth below. 
 Outside F♯ minor
 · II7
 V of V
-: A secondary dominant: its 3rd, B♯, is a leading tone to C♯, so for a moment C♯ sounds like home (G♯ → C♯, V/V → V).
+: A secondary dominant: its 3rd, B♯, is a leading tone to C♯, so for a moment C♯ is treated as home (G♯ → C♯, V/V → V).
 Where it goes
 Where it can go next, the strongest first.
 C♯m
 II7 → v
 Secondary dominant
-Its own leading tone rises to the root: for a moment this chord sounds like home.
+Its own leading tone rises to the root: for a moment this chord is treated as home.
 keeps G♯ · B♯ → C♯ (+1), D♯ → E (+1), F♯ → E (−2)
 C♯
 II7 → V
 Secondary dominant
-Its own leading tone rises to the root: for a moment this chord sounds like home.
+Its own leading tone rises to the root: for a moment this chord is treated as home.
 keeps G♯ · B♯ → C♯ (+1), D♯ → C♯ (−2), F♯ → E♯ (−1)
 A
 II7 → ♭III
@@ -22336,7 +22336,7 @@ Deceptive resolution
 It points at the chord a 5th below, but the bass steps up to A♯m instead.
 G♯ → A♯ (+2), B♯ → C♯ (+1), D♯ → C♯ (−2), F♯ → E♯ (−1)
 What leads here
-Ranked for F♯ minor: the moves most used in this key first.
+Chords common before it in F♯ minor.
 D♯7
 V7/II → II7
 Secondary dominant
@@ -22494,7 +22494,7 @@ E · G♯ · B♯
 Without the 7th, F♯
 G♯7 on its own, in any key
 Resolves to
-Where G♯7 goes when it resolves, read from its own root; the commonest first.
+Where G♯7 goes when it resolves, read from its own root.
 V7 → I
 C♯
 Authentic cadence
@@ -22542,7 +22542,7 @@ German augmented 6th (= subV7/V)
 Heard as D7, but spelled D F♯ A B♯: the augmented 6th D–B♯ spreads outward by half steps onto the octave C♯, the dominant. Classical harmony’s strongest approach to V; jazz hears the same chord as the tritone substitute of V7/V.
 D → C♯ (−1), F♯ → E♯ (−1), A → G♯ (−1), C → C♯ (+1)
 What leads here
-Ranked for F♯ minor: the moves most used in this key first.
+Chords common before it in F♯ minor.
 A
 ♭III → ♭VI7
 Descending fifth
@@ -22687,7 +22687,7 @@ x5x432
 Without the 7th, C
 D7 on its own, in any key
 Resolves to
-Where D7 goes when it resolves, read from its own root; the commonest first.
+Where D7 goes when it resolves, read from its own root.
 V7 → I
 G
 Authentic cadence
@@ -22731,7 +22731,7 @@ The dominant’s tritone over a bass a half step above the tonic.
 the tritone substitute: ♭2 slides down to 1
 G → F♯ (−1), B → A (−2), D → C♯ (−1), F → F♯ (+1)
 What leads here
-Ranked for F♯ minor: the moves most used in this key first.
+Chords common before it in F♯ minor.
 D7
 V7/♭II → ♭II7
 Secondary dominant
@@ -22874,7 +22874,7 @@ E · G · B
 Without the 7th, F
 G7 on its own, in any key
 Resolves to
-Where G7 goes when it resolves, read from its own root; the commonest first.
+Where G7 goes when it resolves, read from its own root.
 V7 → I
 C
 Authentic cadence
@@ -22909,7 +22909,7 @@ Minor with a major 6th (the Dorian 6th): bittersweet, often a jazz minor home ch
 Home chord
 With D♯ from outside F♯ minor.
 Where it goes
-What the ear expects next, the strongest and commonest first.
+Common chords to play next.
 Bm
 i6 → iv
 Tonic to subdominant
@@ -22953,7 +22953,7 @@ Down a 5th
 The root falls a 5th (up a 4th): the strongest root motion, one step around the circle of 5ths.
 keeps F♯–D♯ · A → B (+2), C♯ → B (−2)
 What leads here
-Ranked for F♯ minor: the moves most used in this key first.
+Chords common before it in F♯ minor.
 C♯7
 V7 → i6
 Authentic cadence
@@ -23129,7 +23129,7 @@ D♯ · F♯ · A
 xx4242
 F♯m6 on its own, in any key
 Resolves to
-Where F♯m6 goes when it resolves, read from its own root; the commonest first.
+Where F♯m6 goes when it resolves, read from its own root.
 ii → V
 B
 The ii–V
@@ -23161,7 +23161,7 @@ Home chord
 ·
 tonic
 Where it goes
-What the ear expects next, the strongest and commonest first.
+Common chords to play next.
 Bm
 i(maj7) → iv
 Down a 5th
@@ -23211,7 +23211,7 @@ keeps A–C♯ · F♯ → E (−2), E♯ → E (−1)
 D
 ♭VI
 ♭VI stands in for i, 2 notes shared
-That is why V → ♭VI is the deceptive cadence: the ear expects i and hears ♭VI.
+That is why V → ♭VI is the deceptive cadence: ♭VI takes the place of i.
 keeps F♯–A · C♯ → D (+1), E♯ → F♯ (+1)
 Color it
 The same root, other colors: add a 6th, a 7th, a 9th, or suspend the 3rd.
@@ -23339,10 +23339,10 @@ Up a 5th
 The root rises a 5th: the circle of 5ths run backward, a softer, lighter move.
 keeps B · E → D♯ (−1), G → F♯ (−1)
 What leads here
-Its own dominant 7th first, then the moves most used in F♯ minor.
+Its own dominant 7th first, then other chords common before it in F♯ minor.
 B7
 Dominant 7th
-Its own leading tone rises to the root: for a moment this chord sounds like home.
+Its own leading tone rises to the root: for a moment this chord is treated as home.
 keeps B · D♯ → E (+1), F♯ → G (+1), A → G (−2)
 tritone: 6 half steps
 +1
@@ -23519,7 +23519,7 @@ C♯ · E · G
 xx2020
 Em on its own, in any key
 Resolves to
-Where Em goes when it resolves, read from its own root; the commonest first.
+Where Em goes when it resolves, read from its own root.
 ii → V
 A
 The ii–V
@@ -23549,7 +23549,7 @@ Home chord
 ·
 tonic
 Where it goes
-What the ear expects next, the strongest and commonest first.
+Common chords to play next.
 Dm
 i → iv
 Tonic to subdominant
@@ -23593,7 +23593,7 @@ Down a 5th
 The root falls a 5th (up a 4th): the strongest root motion, one step around the circle of 5ths.
 keeps A · C → D (+2), E → F♯ (+2)
 What leads here
-Its own dominant 7th first, then the moves most used in A minor.
+Its own dominant 7th first, then other chords common before it in A minor.
 E7
 V7 → i
 Authentic cadence
@@ -23715,7 +23715,7 @@ keeps C–E · A → G (−2)
 F
 ♭VI
 ♭VI stands in for i, 2 notes shared
-That is why V → ♭VI is the deceptive cadence: the ear expects i and hears ♭VI.
+That is why V → ♭VI is the deceptive cadence: ♭VI takes the place of i.
 keeps A–C · E → F (+1)
 Color it
 The same root, other colors: add a 6th, a 7th, a 9th, or suspend the 3rd.
@@ -23819,7 +23819,7 @@ x0x211
 ♭13: a half step above the 5
 Am on its own, in any key
 Resolves to
-Where Am goes when it resolves, read from its own root; the commonest first.
+Where Am goes when it resolves, read from its own root.
 ii → V
 D
 The ii–V
@@ -23849,7 +23849,7 @@ ii° in A minor
 ·
 subdominant
 Where it goes
-What the ear expects next, the strongest and commonest first.
+Common chords to play next.
 E
 ii° → V
 Predominant to dominant
@@ -23861,7 +23861,7 @@ Leading-tone triad
 Its root, the leading tone, rises a half step to the root of the chord it leads to.
 B → C (+1), D → E (+2), F → G (+2)
 What leads here
-Ranked for A minor: the moves most used in this key first.
+Chords common before it in A minor.
 Dm
 iv → ii°
 Within the predominant
@@ -23982,7 +23982,7 @@ x2000x
 Without the 5th, F
 B° on its own, in any key
 Resolves to
-Where B° goes when it resolves, read from its own root; the commonest first.
+Where B° goes when it resolves, read from its own root.
 vii° → I
 C
 Leading-tone triad
@@ -24013,7 +24013,7 @@ VL 2
 ·
 TD₁₂ 3.17
 Where it goes
-What the ear expects next, the strongest and commonest first.
+Common chords to play next.
 F
 ♭III → ♭VI
 Descending fifth
@@ -24035,7 +24035,7 @@ Up a whole step
 The root rises a whole step: no note is shared, every voice moves.
 C → D (+2), E → F♯ (+2), G → A (+2)
 What leads here
-Ranked for A minor: the moves most used in this key first.
+Chords common before it in A minor.
 G
 ♭VII → ♭III
 Descending fifth
@@ -24242,7 +24242,7 @@ A · C · E
 x3x210
 C on its own, in any key
 Resolves to
-Where C goes when it resolves, read from its own root; the commonest first.
+Where C goes when it resolves, read from its own root.
 V → I
 F
 Authentic cadence
@@ -24282,7 +24282,7 @@ VL 3
 ·
 TD₁₂ 4.77
 Where it goes
-What the ear expects next, the strongest and commonest first.
+Common chords to play next.
 E
 iv → V
 Predominant to dominant
@@ -24317,11 +24317,11 @@ Minor plagal cadence
 The minor iv: its ♭3 (the key’s ♭6) sinks a half step to the 5th of home. A wistful “Amen”.
 keeps A · D → C♯ (−1), F → E (−1)
 What leads here
-Its own dominant 7th first, then the moves most used in A minor.
+Its own dominant 7th first, then other chords common before it in A minor.
 A7
 V7/iv → iv
 Secondary dominant
-Its own leading tone rises to the root: for a moment this chord sounds like home.
+Its own leading tone rises to the root: for a moment this chord is treated as home.
 keeps A · C♯ → D (+1), E → F (+1), G → F (−2)
 tritone: 6 half steps
 +1
@@ -24526,7 +24526,7 @@ B · D · F
 x5343x
 Dm on its own, in any key
 Resolves to
-Where Dm goes when it resolves, read from its own root; the commonest first.
+Where Dm goes when it resolves, read from its own root.
 ii → V
 G
 The ii–V
@@ -24561,7 +24561,7 @@ VL 3
 ·
 TD₁₂ 4.77
 Where it goes
-What the ear expects next, the strongest and commonest first.
+Common chords to play next.
 Am
 v → i
 Natural-minor v
@@ -24580,11 +24580,11 @@ Up a 5th
 The root rises a 5th: the circle of 5ths run backward, a softer, lighter move.
 keeps B · E → D (−2), G → F♯ (−1)
 What leads here
-Its own dominant 7th first, then the moves most used in A minor.
+Its own dominant 7th first, then other chords common before it in A minor.
 B7
 V7/v → v
 Secondary dominant
-Its own leading tone rises to the root: for a moment this chord sounds like home.
+Its own leading tone rises to the root: for a moment this chord is treated as home.
 keeps B · D♯ → E (+1), F♯ → G (+1), A → G (−2)
 tritone: 6 half steps
 +1
@@ -24790,7 +24790,7 @@ xx2010
 ♭13: a half step above the 5
 Em on its own, in any key
 Resolves to
-Where Em goes when it resolves, read from its own root; the commonest first.
+Where Em goes when it resolves, read from its own root.
 ii → V
 A
 The ii–V
@@ -24825,7 +24825,7 @@ VL 2
 ·
 TD₁₂ 5.54
 Where it goes
-What the ear expects next, the strongest and commonest first.
+Common chords to play next.
 Am
 V → i
 Authentic cadence (V, no 7th)
@@ -24835,7 +24835,7 @@ keeps E · G♯ → A (+1), B → C (+1)
 F
 V → ♭VI
 Deceptive cadence
-Where the ear expects home, the bass steps up a half step to ♭VI: a minor key’s deceptive cadence (V → ♭VI).
+Instead of falling home, the bass steps up a half step to ♭VI: a minor key’s deceptive cadence (V → ♭VI).
 E → F (+1), G♯ → A (+1), B → C (+1)
 A
 V → I
@@ -24847,11 +24847,11 @@ Up a whole step
 The root rises a whole step: no note is shared, every voice moves.
 E → F♯ (+2), G♯ → A (+1), B → C♯ (+2)
 What leads here
-Its own dominant 7th first, then the moves most used in A minor.
+Its own dominant 7th first, then other chords common before it in A minor.
 B7
 V7/V → V
 Secondary dominant
-Its own leading tone rises to the root: for a moment this chord sounds like home.
+Its own leading tone rises to the root: for a moment this chord is treated as home.
 keeps B · D♯ → E (+1), F♯ → E (−2), A → G♯ (−1)
 tritone: 6 half steps
 +1
@@ -25069,7 +25069,7 @@ C · E · G♯
 xx2110
 E on its own, in any key
 Resolves to
-Where E goes when it resolves, read from its own root; the commonest first.
+Where E goes when it resolves, read from its own root.
 V → I
 A
 Authentic cadence
@@ -25109,7 +25109,7 @@ VL 1
 ·
 TD₁₂ 4.04
 Where it goes
-What the ear expects next, the strongest and commonest first.
+Common chords to play next.
 G
 ♭VI → ♭VII
 Up a whole step to ♭VII
@@ -25137,7 +25137,7 @@ Plagal motion
 ♭VI–♭III is IV–I of the relative major.
 keeps C · F → E (−1), A → G (−2)
 What leads here
-Ranked for A minor: the moves most used in this key first.
+Chords common before it in A minor.
 Am
 i → ♭VI
 Leading-tone exchange
@@ -25235,7 +25235,7 @@ Chords that can do the same job: swap one in for variety.
 Am
 i
 ♭VI stands in for i, 2 notes shared
-That is why V → ♭VI is the deceptive cadence: the ear expects i and hears ♭VI.
+That is why V → ♭VI is the deceptive cadence: ♭VI takes the place of i.
 keeps A–C · F → E (−1)
 Dm
 iv
@@ -25350,7 +25350,7 @@ D · F · A
 xx3231
 F on its own, in any key
 Resolves to
-Where F goes when it resolves, read from its own root; the commonest first.
+Where F goes when it resolves, read from its own root.
 V → I
 B♭
 Authentic cadence
@@ -25391,7 +25391,7 @@ VL 5
 ·
 TD₁₂ 4.81
 Where it goes
-What the ear expects next, the strongest and commonest first.
+Common chords to play next.
 C
 ♭VII → ♭III
 Descending fifth
@@ -25421,11 +25421,11 @@ Up a 5th
 The root rises a 5th: the circle of 5ths run backward, a softer, lighter move.
 keeps D · G → F♯ (−1), B → A (−2)
 What leads here
-Its own dominant 7th first, then the moves most used in A minor.
+Its own dominant 7th first, then other chords common before it in A minor.
 D7
 V7/♭VII → ♭VII
 Secondary dominant
-Its own leading tone rises to the root: for a moment this chord sounds like home.
+Its own leading tone rises to the root: for a moment this chord is treated as home.
 keeps D · F♯ → G (+1), A → G (−2), C → B (−1)
 tritone: 6 half steps
 +1
@@ -25642,7 +25642,7 @@ E · G · B
 3xx000
 G on its own, in any key
 Resolves to
-Where G goes when it resolves, read from its own root; the commonest first.
+Where G goes when it resolves, read from its own root.
 V → I
 C
 Authentic cadence
@@ -25681,7 +25681,7 @@ Home chord
 ·
 tonic
 Where it goes
-What the ear expects next, the strongest and commonest first.
+Common chords to play next.
 Dm
 i7 → iv
 Down a 5th
@@ -25698,7 +25698,7 @@ Up a 5th
 The root rises a 5th: the circle of 5ths run backward, a softer, lighter move.
 keeps E–G · A → G (−2), C → B (−1)
 What leads here
-Ranked for A minor: the moves most used in this key first.
+Chords common before it in A minor.
 E7
 V7 → i7
 Authentic cadence
@@ -25789,7 +25789,7 @@ keeps C–E–G · A → G (−2)
 F
 ♭VI
 ♭VI stands in for i, 2 notes shared
-That is why V → ♭VI is the deceptive cadence: the ear expects i and hears ♭VI.
+That is why V → ♭VI is the deceptive cadence: ♭VI takes the place of i.
 keeps A–C · E → F (+1), G → F (−2)
 Color it
 The same root, other colors: add a 6th, a 7th, a 9th, or suspend the 3rd.
@@ -25878,7 +25878,7 @@ Without the 7th, G
 ♭13: a half step above the 5
 Am7 on its own, in any key
 Resolves to
-Where Am7 goes when it resolves, read from its own root; the commonest first.
+Where Am7 goes when it resolves, read from its own root.
 ii → V7
 D7
 The ii–V
@@ -25911,7 +25911,7 @@ iiø7 in A minor
 ·
 subdominant
 Where it goes
-What the ear expects next, the strongest and commonest first.
+Common chords to play next.
 E
 iiø7 → V
 Predominant to dominant
@@ -25928,7 +25928,7 @@ Leading-tone 7th
 A dominant 9th without its root: every note steps into the major chord a half step up.
 B → C (+1), D → C (−2), F → E (−1), A → G (−2)
 What leads here
-Ranked for A minor: the moves most used in this key first.
+Chords common before it in A minor.
 Dm
 iv → iiø7
 Within the predominant
@@ -26081,7 +26081,7 @@ x2000x
 Without the 5th and 7th, F and A
 Bø7 on its own, in any key
 Resolves to
-Where Bø7 goes when it resolves, read from its own root; the commonest first.
+Where Bø7 goes when it resolves, read from its own root.
 iiø7 → V7
 E7
 Minor ii–V
@@ -26108,7 +26108,7 @@ Soft and open: I and IV in jazz, ballads and bossa nova.
 ·
 tonic
 Where it goes
-What the ear expects next, the strongest and commonest first.
+Common chords to play next.
 F
 ♭IIImaj7 → ♭VI
 Descending fifth
@@ -26130,7 +26130,7 @@ Relative minor
 To its relative minor, a quiet change of mood. Note by note: three notes stay; the 7th steps down to the new root.
 keeps C–E–G · B → A (−2)
 What leads here
-Ranked for A minor: the moves most used in this key first.
+Chords common before it in A minor.
 G
 ♭VII → ♭IIImaj7
 Descending fifth
@@ -26278,7 +26278,7 @@ x3x210
 Without the 7th, B
 Cmaj7 on its own, in any key
 Resolves to
-Where Cmaj7 goes when it resolves, read from its own root; the commonest first.
+Where Cmaj7 goes when it resolves, read from its own root.
 Imaj7 → IVmaj7
 Fmaj7
 Up a 4th
@@ -26308,7 +26308,7 @@ iv7 in A minor
 ·
 subdominant
 Where it goes
-What the ear expects next, the strongest and commonest first.
+Common chords to play next.
 Am
 iv7 → i
 Plagal cadence, minor
@@ -26326,7 +26326,7 @@ Minor plagal cadence
 The minor iv: its ♭3 (the key’s ♭6) sinks a half step to the 5th of home. A wistful “Amen”.
 keeps A · D → C♯ (−1), F → E (−1), C → C♯ (+1)
 What leads here
-Ranked for A minor: the moves most used in this key first.
+Chords common before it in A minor.
 A7
 V7/iv → iv7
 Secondary dominant
@@ -26489,7 +26489,7 @@ x5343x
 Without the 7th, C
 Dm7 on its own, in any key
 Resolves to
-Where Dm7 goes when it resolves, read from its own root; the commonest first.
+Where Dm7 goes when it resolves, read from its own root.
 ii → V7
 G7
 The ii–V
@@ -26523,7 +26523,7 @@ V7 in A minor
 dominant
 Uses the raised 7th, G♯: the leading tone, a half step under A.
 Where it goes
-What the ear expects next, the strongest and commonest first.
+Common chords to play next.
 Am
 V7 → i
 Authentic cadence
@@ -26546,7 +26546,7 @@ Deceptive resolution
 It points at the chord a 5th below, but the bass steps up to F♯m instead.
 E → F♯ (+2), G♯ → A (+1), B → A (−2), D → C♯ (−1)
 What leads here
-Ranked for A minor: the moves most used in this key first.
+Chords common before it in A minor.
 B7
 V7/V → V7
 Secondary dominant
@@ -26729,7 +26729,7 @@ xx2110
 Without the 7th, D
 E7 on its own, in any key
 Resolves to
-Where E7 goes when it resolves, read from its own root; the commonest first.
+Where E7 goes when it resolves, read from its own root.
 V7 → I
 A
 Authentic cadence
@@ -26765,7 +26765,7 @@ Soft and open: I and IV in jazz, ballads and bossa nova.
 ·
 subdominant
 Where it goes
-What the ear expects next, the strongest and commonest first.
+Common chords to play next.
 G
 ♭VImaj7 → ♭VII
 Up a whole step to ♭VII
@@ -26798,7 +26798,7 @@ Plagal motion
 ♭VI–♭III is IV–I of the relative major.
 keeps C–E · F → E (−1), A → G (−2)
 What leads here
-Ranked for A minor: the moves most used in this key first.
+Chords common before it in A minor.
 E7
 V7 → ♭VImaj7
 Deceptive cadence
@@ -26851,7 +26851,7 @@ Chords that can do the same job: swap one in for variety.
 Am
 i
 ♭VI stands in for i, 3 notes shared
-That is why V → ♭VI is the deceptive cadence: the ear expects i and hears ♭VI.
+That is why V → ♭VI is the deceptive cadence: ♭VI takes the place of i.
 keeps A–C–E · F → E (−1)
 Dm
 iv
@@ -26948,7 +26948,7 @@ xx3231
 Without the 7th, E
 Fmaj7 on its own, in any key
 Resolves to
-Where Fmaj7 goes when it resolves, read from its own root; the commonest first.
+Where Fmaj7 goes when it resolves, read from its own root.
 Imaj7 → IVmaj7
 B♭maj7
 Up a 4th
@@ -26979,11 +26979,11 @@ Its tritone (3 and ♭7) wants to resolve: it leads to the chord a fifth below. 
 dominant
 No leading tone: a weak, modal pull home. It is also V of ♭III (G → C).
 Where it goes
-What the ear expects next, the strongest and commonest first.
+Common chords to play next.
 C
 ♭VII7 → ♭III
 Secondary dominant
-Its 3rd rises a half step to C, its 7th falls to C’s 3rd: for a moment C sounds like home.
+Its 3rd rises a half step to C, its 7th falls to C’s 3rd: for a moment C is treated as home.
 keeps G · B → C (+1), D → C (−2), F → E (−1)
 Am
 ♭VII7 → i
@@ -26992,7 +26992,7 @@ home
 It points at the chord a 5th below, but the bass steps up to Am instead.
 G → A (+2), B → C (+1), D → C (−2), F → E (−1)
 What leads here
-Ranked for A minor: the moves most used in this key first.
+Chords common before it in A minor.
 D7
 V7/♭VII → ♭VII7
 Secondary dominant
@@ -27167,7 +27167,7 @@ E · G · B
 Without the 7th, F
 G7 on its own, in any key
 Resolves to
-Where G7 goes when it resolves, read from its own root; the commonest first.
+Where G7 goes when it resolves, read from its own root.
 V7 → I
 C
 Authentic cadence
@@ -27200,7 +27200,7 @@ vii° in A minor
 ·
 dominant
 Where it goes
-What the ear expects next, the strongest and commonest first.
+Common chords to play next.
 Am
 vii° → i
 Leading-tone triad, minor
@@ -27332,7 +27332,7 @@ E · G♯ · B
 Without the 5th, D
 G♯° on its own, in any key
 Resolves to
-Where G♯° goes when it resolves, read from its own root; the commonest first.
+Where G♯° goes when it resolves, read from its own root.
 vii° → I
 A
 Leading-tone triad
@@ -27360,7 +27360,7 @@ Outside A minor
 Picardy third
 : The parallel major’s tonic: a minor piece that ends on it closes bright.
 V of iv
-: A secondary dominant: its 3rd, C♯, is a leading tone to D, so for a moment Dm sounds like home (A → Dm, V/iv → iv).
+: A secondary dominant: its 3rd, C♯, is a leading tone to D, so for a moment Dm is treated as home (A → Dm, V/iv → iv).
 Close by
 : On the app’s own measure of tonal distance, TD₁₂ 4.04 from Am, as low as some of the key’s own chords.
 From Am:
@@ -27390,7 +27390,7 @@ Up a whole step
 The root rises a whole step: no note is shared, every voice moves.
 A → B (+2), C♯ → D (+1), E → F♯ (+2)
 What leads here
-Its own dominant 7th first, then the moves most used in A minor.
+Its own dominant 7th first, then other chords common before it in A minor.
 E7
 V7 → I
 Authentic cadence
@@ -27586,7 +27586,7 @@ F · A · C♯
 x0x221
 A on its own, in any key
 Resolves to
-Where A goes when it resolves, read from its own root; the commonest first.
+Where A goes when it resolves, read from its own root.
 V → I
 D
 Authentic cadence
@@ -27623,7 +27623,7 @@ Outside A minor
 Dorian IV
 : The raised 6th of melodic minor and Dorian turns iv major: the bright i–IV of folk, soul and rock.
 V of ♭VII
-: A secondary dominant: its 3rd, F♯, is a leading tone to G, so for a moment G sounds like home (D → G, V/♭VII → ♭VII).
+: A secondary dominant: its 3rd, F♯, is a leading tone to G, so for a moment G is treated as home (D → G, V/♭VII → ♭VII).
 From Am:
 VL 4
 ·
@@ -27657,11 +27657,11 @@ Up a whole step
 The root rises a whole step: no note is shared, every voice moves.
 D → E (+2), F♯ → G♯ (+2), A → B (+2)
 What leads here
-Its own dominant 7th first, then the moves most used in A minor.
+Its own dominant 7th first, then other chords common before it in A minor.
 A7
 V7/IV → IV
 Secondary dominant
-Its own leading tone rises to the root: for a moment this chord sounds like home.
+Its own leading tone rises to the root: for a moment this chord is treated as home.
 keeps A · C♯ → D (+1), E → D (−2), G → F♯ (−1)
 tritone: 6 half steps
 +1
@@ -27854,7 +27854,7 @@ B · D · F♯
 x5x432
 D on its own, in any key
 Resolves to
-Where D goes when it resolves, read from its own root; the commonest first.
+Where D goes when it resolves, read from its own root.
 V → I
 G
 Authentic cadence
@@ -27912,11 +27912,11 @@ Up a whole step
 The root rises a whole step: no note is shared, every voice moves.
 B♭ → C (+2), D → E (+2), F → G (+2)
 What leads here
-Its own dominant 7th first, then the moves most used in A minor.
+Its own dominant 7th first, then other chords common before it in A minor.
 F7
 V7/♭II → ♭II
 Secondary dominant
-Its own leading tone rises to the root: for a moment this chord sounds like home.
+Its own leading tone rises to the root: for a moment this chord is treated as home.
 keeps F · A → B♭ (+1), C → B♭ (−2), E♭ → D (−1)
 tritone: 6 half steps
 +1
@@ -28112,7 +28112,7 @@ G · B♭ · D
 x1x333
 B♭ on its own, in any key
 Resolves to
-Where B♭ goes when it resolves, read from its own root; the commonest first.
+Where B♭ goes when it resolves, read from its own root.
 V → I
 E♭
 Authentic cadence
@@ -28147,7 +28147,7 @@ Bright and stable: home in a major key, and its I, IV and V.
 Outside A minor
 · II
 V of V
-: A secondary dominant: its 3rd, D♯, is a leading tone to E, so for a moment E sounds like home (B → E, V/V → V).
+: A secondary dominant: its 3rd, D♯, is a leading tone to E, so for a moment E is treated as home (B → E, V/V → V).
 From Am:
 VL 5
 ·
@@ -28174,11 +28174,11 @@ Up a whole step
 The root rises a whole step: no note is shared, every voice moves.
 B → C♯ (+2), D♯ → E (+1), F♯ → G♯ (+2)
 What leads here
-Its own dominant 7th first, then the moves most used in A minor.
+Its own dominant 7th first, then other chords common before it in A minor.
 F♯7
 V7/II → II
 Secondary dominant
-Its own leading tone rises to the root: for a moment this chord sounds like home.
+Its own leading tone rises to the root: for a moment this chord is treated as home.
 keeps F♯ · A♯ → B (+1), C♯ → B (−2), E → D♯ (−1)
 tritone: 6 half steps
 +1
@@ -28370,7 +28370,7 @@ G · B · D♯
 x2100x
 B on its own, in any key
 Resolves to
-Where B goes when it resolves, read from its own root; the commonest first.
+Where B goes when it resolves, read from its own root.
 V → I
 E
 Authentic cadence
@@ -28408,18 +28408,18 @@ Its tritone (3 and ♭7) wants to resolve: it leads to the chord a fifth below. 
 Outside A minor
 · II7
 V of V
-: A secondary dominant: its 3rd, D♯, is a leading tone to E, so for a moment E sounds like home (B → E, V/V → V).
+: A secondary dominant: its 3rd, D♯, is a leading tone to E, so for a moment E is treated as home (B → E, V/V → V).
 Where it goes
 Where it can go next, the strongest first.
 Em
 II7 → v
 Secondary dominant
-Its own leading tone rises to the root: for a moment this chord sounds like home.
+Its own leading tone rises to the root: for a moment this chord is treated as home.
 keeps B · D♯ → E (+1), F♯ → G (+1), A → G (−2)
 E
 II7 → V
 Secondary dominant
-Its own leading tone rises to the root: for a moment this chord sounds like home.
+Its own leading tone rises to the root: for a moment this chord is treated as home.
 keeps B · D♯ → E (+1), F♯ → E (−2), A → G♯ (−1)
 C
 II7 → ♭III
@@ -28431,7 +28431,7 @@ Deceptive resolution
 It points at the chord a 5th below, but the bass steps up to C♯m instead.
 B → C♯ (+2), D♯ → E (+1), F♯ → E (−2), A → G♯ (−1)
 What leads here
-Ranked for A minor: the moves most used in this key first.
+Chords common before it in A minor.
 F♯7
 V7/II → II7
 Secondary dominant
@@ -28579,7 +28579,7 @@ x2100x
 Without the 7th, A
 B7 on its own, in any key
 Resolves to
-Where B7 goes when it resolves, read from its own root; the commonest first.
+Where B7 goes when it resolves, read from its own root.
 V7 → I
 E
 Authentic cadence
@@ -28627,7 +28627,7 @@ German augmented 6th (= subV7/V)
 Heard as F7, but spelled F A C D♯: the augmented 6th F–D♯ spreads outward by half steps onto the octave E, the dominant. Classical harmony’s strongest approach to V; jazz hears the same chord as the tritone substitute of V7/V.
 F → E (−1), A → G♯ (−1), C → B (−1), E♭ → E (+1)
 What leads here
-Ranked for A minor: the moves most used in this key first.
+Chords common before it in A minor.
 C
 ♭III → ♭VI7
 Descending fifth
@@ -28773,7 +28773,7 @@ xx3231
 Without the 7th, E♭
 F7 on its own, in any key
 Resolves to
-Where F7 goes when it resolves, read from its own root; the commonest first.
+Where F7 goes when it resolves, read from its own root.
 V7 → I
 B♭
 Authentic cadence
@@ -28817,7 +28817,7 @@ The dominant’s tritone over a bass a half step above the tonic.
 the tritone substitute: ♭2 slides down to 1
 B♭ → A (−1), D → C (−2), F → E (−1), A♭ → A (+1)
 What leads here
-Ranked for A minor: the moves most used in this key first.
+Chords common before it in A minor.
 F7
 V7/♭II → ♭II7
 Secondary dominant
@@ -28967,7 +28967,7 @@ x1x333
 Without the 7th, A♭
 B♭7 on its own, in any key
 Resolves to
-Where B♭7 goes when it resolves, read from its own root; the commonest first.
+Where B♭7 goes when it resolves, read from its own root.
 V7 → I
 E♭
 Authentic cadence
@@ -29002,7 +29002,7 @@ Minor with a major 6th (the Dorian 6th): bittersweet, often a jazz minor home ch
 Home chord
 With F♯ from outside A minor.
 Where it goes
-What the ear expects next, the strongest and commonest first.
+Common chords to play next.
 Dm
 i6 → iv
 Tonic to subdominant
@@ -29046,7 +29046,7 @@ Down a 5th
 The root falls a 5th (up a 4th): the strongest root motion, one step around the circle of 5ths.
 keeps A–F♯ · C → D (+2), E → D (−2)
 What leads here
-Ranked for A minor: the moves most used in this key first.
+Chords common before it in A minor.
 E7
 V7 → i6
 Authentic cadence
@@ -29213,7 +29213,7 @@ F♯ · A · C
 x0x212
 Am6 on its own, in any key
 Resolves to
-Where Am6 goes when it resolves, read from its own root; the commonest first.
+Where Am6 goes when it resolves, read from its own root.
 ii → V
 D
 The ii–V
@@ -29245,7 +29245,7 @@ Home chord
 ·
 tonic
 Where it goes
-What the ear expects next, the strongest and commonest first.
+Common chords to play next.
 Dm
 i(maj7) → iv
 Down a 5th
@@ -29295,7 +29295,7 @@ keeps C–E · A → G (−2), G♯ → G (−1)
 F
 ♭VI
 ♭VI stands in for i, 2 notes shared
-That is why V → ♭VI is the deceptive cadence: the ear expects i and hears ♭VI.
+That is why V → ♭VI is the deceptive cadence: ♭VI takes the place of i.
 keeps A–C · E → F (+1), G♯ → A (+1)
 Color it
 The same root, other colors: add a 6th, a 7th, a 9th, or suspend the 3rd.
@@ -29414,10 +29414,10 @@ Up a 5th
 The root rises a 5th: the circle of 5ths run backward, a softer, lighter move.
 keeps D · G → F♯ (−1), B♭ → A (−1)
 What leads here
-Its own dominant 7th first, then the moves most used in A minor.
+Its own dominant 7th first, then other chords common before it in A minor.
 D7
 Dominant 7th
-Its own leading tone rises to the root: for a moment this chord sounds like home.
+Its own leading tone rises to the root: for a moment this chord is treated as home.
 keeps D · F♯ → G (+1), A → B♭ (+1), C → B♭ (−2)
 tritone: 6 half steps
 +1
@@ -29600,7 +29600,7 @@ E · G · B♭
 3120xx
 Gm on its own, in any key
 Resolves to
-Where Gm goes when it resolves, read from its own root; the commonest first.
+Where Gm goes when it resolves, read from its own root.
 ii → V
 C
 The ii–V

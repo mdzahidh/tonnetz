@@ -1,13 +1,13 @@
 ---
 title: Moves that pull toward this chord, in this key
-summary: Moves that lead into a chord in the home key: its own dominant 7th first, then the chords that most often lead here in the key.
+summary: Moves that lead into a chord in the home key: its own dominant 7th first, then the other chords common before it in the key.
 group: Moving between chords
 ---
 
-What leads into a chord depends on its job in the key. Home is reached by cadences: V7 → I (authentic), IV → I (plagal), and their relatives. Other chords are reached by the usual flow of harmony, from home to the predominant chords (IV, ii) to the dominant (V) and back, and by their own dominant 7th (a secondary dominant), which makes them sound like home for a moment. So the same G is approached differently in G major (as home), in C major (as V) and in A minor (as ♭VII).
+What leads into a chord depends on its job in the key. Home is reached by cadences: V7 → I (authentic), IV → I (plagal), and their relatives. Other chords are reached by the usual flow of harmony, from home to the predominant chords (IV, ii) to the dominant (V) and back, and by their own dominant 7th (a secondary dominant), which treats them as home for a moment. So the same G is approached differently in G major (as home), in C major (as V) and in A minor (as ♭VII).
 
 The modal names, Mixolydian, subtonic and Aeolian cadence, come from rock and pop analysis, not from the common-practice textbooks; a label in lower case is the app's own description, not a textbook term ([[function]]).
 
 ## The math
 
-The chord’s own dominant 7th comes first: root motion down a fifth with the leading tone’s half step is the strongest pull into any chord. The other moves follow in the order they are most used in the key. Each row shows the voice leading the map’s VL would choose: every voice the short way round, the fewest frets in total.
+The chord’s own dominant 7th comes first: root motion down a fifth with the leading tone’s half step is the strongest pull into any chord. The other chords common before it follow. Each row shows the voice leading the map’s VL would choose: every voice the short way round, the fewest frets in total.

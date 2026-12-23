@@ -9,7 +9,7 @@ P, R and L keep two notes. One ring further out, a triad has nine neighbors that
 
 ## Chromatic mediants
 
-Same quality, the root a major or minor 3rd away, one note kept: C → E, C → A♭, C → E♭, C → A. Each is two P, R or L steps (C → E is L then P). The move leaves the key, but the kept note holds the ear, so it sounds bright and surprising rather than wrong: the stock-in-trade of film scores, and of Schubert and Liszt before them. On the map the two chords touch at one corner.
+Same quality, the root a major or minor 3rd away, one note kept: C → E, C → A♭, C → E♭, C → A. Each is two P, R or L steps (C → E is L then P). The move leaves the key, but the kept note links the two chords: the stock-in-trade of film scores, and of Schubert and Liszt before them. On the map the two chords touch at one corner.
 
 ## The slide
 

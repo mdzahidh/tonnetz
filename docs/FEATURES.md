@@ -62,7 +62,7 @@ these tables, so keep the format exactly.
 | unreadable-input | Text that is not a chord: refused with the reason (`chordText.ts`) | SAY-2 |
 | statements-in-scope | Each line shown only for the chords it is true of (`chordPanel.ts`, `transitions.ts`) | SAY-3 |
 | convention-said | Conventions and competing explanations marked as such | SAY-4 |
-| clean-sources | No book, private notes or developer path in the app's text; quoted notes checked first | SAY-5 |
+| clean-sources | No book, private notes or developer path in the app's text; quoted notes checked first; no claims about hearing or frequency | SAY-5, SAY-6 |
 
 ### LVL — Three levels
 

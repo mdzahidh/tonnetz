@@ -222,7 +222,7 @@ export function outsideReadings(key: Key, t: Triad, near: boolean, td12: number,
     const q = toV ? '' as const : (['', 'm'] as const).find(q => inKey(key, chordNotes(root, q), true));
     if (q !== undefined && pcOf(root) !== pcOf(key.tonic) && numeralOf(key, root, q)) {
       const num = numeralOf(key, root, q), tgt = chordName(root, q);
-      out.push({ head: `V of ${num}`, why: `A secondary dominant: its 3rd, ${t.names[1]}, is a leading tone to ${root}, so for a moment ${tgt} sounds like home (${triadNameOf(t)} → ${tgt}, V/${num} → ${num}).` });
+      out.push({ head: `V of ${num}`, why: `A secondary dominant: its 3rd, ${t.names[1]}, is a leading tone to ${root}, so for a moment ${tgt} is treated as home (${triadNameOf(t)} → ${tgt}, V/${num} → ${num}).` });
     }
   }
   if (near) out.push({ head: 'Close by', why: `On the app’s own measure of tonal distance, TD₁₂ ${td12.toFixed(2)} from ${home}, as low as some of the key’s own chords.` });
@@ -243,7 +243,7 @@ function lineFor(key: Key, m: Move, s: Triad, from: string, to: string) {
 type From = [steps: number, semis: number, q: Quality] | 'dom' | 'sub';
 interface Rule { from: From; term: string; why: string }
 const r = (steps: number, semis: number, q: Quality, term: string, why: string): Rule => ({ from: [steps, semis, q], term, why });
-const DOM: Rule = { from: 'dom', term: 'Secondary dominant', why: 'Its own leading tone rises to the root: for a moment this chord sounds like home.' };
+const DOM: Rule = { from: 'dom', term: 'Secondary dominant', why: 'Its own leading tone rises to the root: for a moment this chord is treated as home.' };
 const SUB: Rule = { from: 'sub', term: 'Tritone substitute', why: 'The same tritone as the dominant 7th, with the bass a half step above the target.' };
 const IN: Record<string, Rule[]> = {
   ':I': [
@@ -281,7 +281,7 @@ const IN: Record<string, Rule[]> = {
     DOM, SUB,
   ],
   ':vi': [
-    r(4, 7, '7', 'Deceptive cadence', 'The ear expects I; vi holds two of its notes, its root and 3rd, and the bass steps up to 6 instead of falling to 1.'),
+    r(4, 7, '7', 'Deceptive cadence', 'vi takes the place of I: it holds two of its notes, its root and 3rd, and the bass steps up to 6 instead of falling to 1.'),
     r(0, 0, '', 'Relative minor', 'The same key turned to its darker side.'),
     r(2, 4, 'm', 'Descending fifth', 'iii–vi in the circle of fifths.'),
     DOM, SUB,
@@ -300,7 +300,7 @@ const IN: Record<string, Rule[]> = {
   ],
   ':♭VI': [
     r(0, 0, '', 'Borrowed ♭VI', 'Home to the parallel minor’s ♭VI: the bass falls a major 3rd, one note stays (the tonic).'),
-    r(4, 7, '7', 'Deceptive cadence to ♭VI', 'The leading tone rises as the ear expects, but the bass steps up a half step to ♭VI.'),
+    r(4, 7, '7', 'Deceptive cadence to ♭VI', 'The leading tone rises as in V7 → I, but the bass steps up a half step to ♭VI.'),
     r(3, 5, 'm', 'relative step', 'iv and ♭VI share two notes, both from the parallel minor.'),
     DOM, SUB,
   ],

@@ -15,7 +15,7 @@ export const PLAIN_FN: Record<string, string> = {
 export const PLAIN_TERM: [RegExp, string, string][] = [
   [/^Authentic cadence/, 'Home: the strongest ending', 'A strong pull: the tension resolves'],
   [/^Deceptive resolution/, 'Surprise: it steps up instead', 'Surprise: it steps up instead'],
-  [/^Deceptive/, 'Surprise: you expect home, and it turns away', 'Surprise: you expect home, and it turns away'],
+  [/^Deceptive/, 'Surprise: it turns away from home', 'Surprise: it turns away from home'],
   [/^(Plagal|Minor plagal) cadence/, 'The “amen” ending: a soft way home', 'The “amen” move: a soft landing'],
   [/^Plagal motion/, 'The “amen” move: a soft landing', 'The “amen” move: a soft landing'],
   [/^Secondary dominant/, 'Its own pull chord', 'Its own pull chord'],
@@ -108,7 +108,7 @@ export function plainMove(term: string, home: boolean, e: MoveEnds): string {
   const p = plainTerm(term, home), fp = new Set(e.fromNotes.map(pcOf)), tp = new Set(e.toNotes.map(pcOf));
   const shared = [...tp].filter(x => fp.has(x)).length, gone = [...fp].filter(x => !tp.has(x)).length, come = [...tp].filter(x => !fp.has(x)).length;
   const rise = (pcOf(rootOf(e.to)) - pcOf(rootOf(e.from)) + 12) % 12, sus = (n: string) => /sus/.test(n);
-  if (/^Deceptive cadence/.test(term)) return `Surprise: you expect home and get ${e.to} instead`;
+  if (/^Deceptive cadence/.test(term)) return `Surprise: ${e.to} instead of home`;
   // (a sus is named by which way its note moves: the 3rd rises to a 4th, falls to a 2nd; a suspended note "settles"
   // only where it moves and the chord keeps its root: Gsus4 → Cm keeps the C: R7C2, R7C4)
   if (/^Suspension/.test(term)) {

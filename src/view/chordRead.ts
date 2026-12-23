@@ -3,7 +3,7 @@
 // chord type, root, key and level.
 //   what it is · its job in the key · where it goes · what leads here · smoothest moves · chromatic moves ·
 //   stands in for · color it
-// "Where it goes" and "What leads here" are function (what the ear expects); "Smoothest moves" is voice leading
+// "Where it goes" and "What leads here" are function (what players and composers do next); "Smoothest moves" is voice leading
 // (what the hand does cheaply). Each move is listed once, in the section of the question it answers.
 import { mod, type Row } from '../core/cd';
 import { readChord, type TypedChord } from './chordText';
@@ -442,7 +442,7 @@ export function readIn(c: TypedChord, ctx: ChordCtx, lv: Level): ChordReading {
       const yn2 = numeralOf(key, y.root, y.q), iVI = key.kind === 'm' && [core, yn2].sort().join() === 'VI,i';
       if (shared >= 2 && (yf === fn || iVI)) subs.push({ dir: 'out', other: otherOf(yc), nums: yn2,
         term: iVI ? `VI stands in for i, ${shared} notes shared` : `Also ${fn}, ${shared} notes shared`,
-        ...(iVI ? { why: 'That is why V → VI is the deceptive cadence: the ear expects i and hears VI.' } : {}), ...voiceMoves(c.notes, yc.notes) });
+        ...(iVI ? { why: 'That is why V → VI is the deceptive cadence: VI takes the place of i.' } : {}), ...voiceMoves(c.notes, yc.notes) });
     }
     if (adv && fq === '7') {
       const sc = chordOf(spellUp(c.root, 4, 6) + '7');

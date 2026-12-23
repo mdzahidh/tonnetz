@@ -15,7 +15,7 @@ moves: The P, R and L moves flip a triad's triangle over one of its edges: two n
 v7: A dominant 7th (V7) is a major triad with a minor 7th; built a 5th above a chord, it leads to that chord.
 toAny: The moves that lead to a chord whatever the home key, by what the chords are: its own dominant 7th first.
 readings: Readings in the key: the P, R and L moves that take on a meaning of their own in the home key.
-into: Moves that lead into a chord in the home key: its own dominant 7th first, then the chords that most often lead here in the key.
+into: Moves that lead into a chord in the home key: its own dominant 7th first, then the other chords common before it in the key.
 sub: Tritone substitution replaces a dominant 7th with the one a tritone away, which shares its tritone.
 keys: The keys that contain a chord, and the degree it has in each.
 function: A chord's function is its job in the key: tonic (home), subdominant (away) or dominant (pulling back home).
@@ -55,7 +55,7 @@ moves: The P, R and L moves flip a triad's triangle over one of its edges: two n
 v7: A dominant 7th (V7) is a major triad with a minor 7th; built a 5th above a chord, it leads to that chord.
 toAny: The moves that lead to a chord whatever the home key, by what the chords are: its own dominant 7th first.
 readings: Readings in the key: the P, R and L moves that take on a meaning of their own in the home key.
-into: Moves that lead into a chord in the home key: its own dominant 7th first, then the chords that most often lead here in the key.
+into: Moves that lead into a chord in the home key: its own dominant 7th first, then the other chords common before it in the key.
 sub: Tritone substitution replaces a dominant 7th with the one a tritone away, which shares its tritone.
 keys: The keys that contain a chord, and the degree it has in each.
 function: A chord's function is its job in the key: tonic (home), subdominant (away) or dominant (pulling back home).
@@ -95,7 +95,7 @@ moves: The P, R and L moves flip a triad's triangle over one of its edges: two n
 v7: A dominant 7th (V7) is a major triad with a minor 7th; built a 5th above a chord, it leads to that chord.
 toAny: The moves that lead to a chord whatever the home key, by what the chords are: its own dominant 7th first.
 readings: Readings in the key: the P, R and L moves that take on a meaning of their own in the home key.
-into: Moves that lead into a chord in the home key: its own dominant 7th first, then the chords that most often lead here in the key.
+into: Moves that lead into a chord in the home key: its own dominant 7th first, then the other chords common before it in the key.
 sub: Tritone substitution replaces a dominant 7th with the one a tritone away, which shares its tritone.
 keys: The keys that contain a chord, and the degree it has in each.
 function: A chord's function is its job in the key: tonic (home), subdominant (away) or dominant (pulling back home).

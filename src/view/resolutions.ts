@@ -21,8 +21,8 @@ type Rule = [number, number, string, string, string, string];
 const DOM: Rule[] = [
   [3, 5, '', 'V7 → I', 'Authentic cadence', 'The tritone closes in: the 3rd rises a half step to the new root, the ♭7 falls a half step to its 3rd.'],
   [3, 5, 'm', 'V7 → i', 'Authentic cadence, minor', 'The same pull into a minor home: the ♭7 falls a whole step to the ♭3.'],
-  [1, 2, 'm', 'V7 → vi', 'Deceptive cadence', 'The leading tone rises to home as the ear expects, but the bass steps up to vi: a surprise that keeps the song going.'],
-  [1, 1, '', 'V7 → ♭VI', 'Deceptive cadence to ♭VI', 'The leading tone rises as the ear expects, but the bass steps up a half step to ♭VI: the deceptive cadence of a minor key (V7 → ♭VI), and in a major key a turn to the ♭VI borrowed from its parallel minor.'],
+  [1, 2, 'm', 'V7 → vi', 'Deceptive cadence', 'The leading tone rises to the tonic note as in V7 → I, but the bass steps up to vi: the phrase goes on instead of closing.'],
+  [1, 1, '', 'V7 → ♭VI', 'Deceptive cadence to ♭VI', 'The leading tone rises as in V7 → I, but the bass steps up a half step to ♭VI: the deceptive cadence of a minor key (V7 → ♭VI), and in a major key a turn to the ♭VI borrowed from its parallel minor.'],
   // (its line names the chord at hand's own tritone: built in resolutions(), from tritoneLine)
   [-1, -1, '', '♭II7 → I', 'Tritone substitute', 'Read as ♭II7, it stands in for the V7 a tritone away, and resolves to the same I, its root sliding down a half step instead of falling a 5th.'],
 ];
@@ -36,8 +36,8 @@ const RULES: Record<Family, Rule[]> = {
     [3, 5, '', 'V → I', 'Authentic cadence', 'The strongest close in tonal music: the root falls a 5th to home, the 3rd (the leading tone) rises to it.'],
     [4, 7, '', 'IV → I', 'Plagal cadence', 'The “Amen” close: the root rises a 5th to home, and the key’s 4th falls to its 3rd.'],
     [3, 5, 'm', 'V → i', 'Authentic cadence, minor', 'The major V of a minor key (its raised 7th) pulls into the minor home.'],
-    [1, 2, 'm', 'V → vi', 'Deceptive cadence', 'Where the ear expects home, the bass steps up to vi.'],
-    [1, 1, '', 'V → ♭VI', 'Deceptive cadence to ♭VI', 'Where the ear expects home, the bass steps up a half step to ♭VI: a minor key’s deceptive cadence (V → ♭VI).'],
+    [1, 2, 'm', 'V → vi', 'Deceptive cadence', 'Instead of falling home to I, the bass steps up to vi.'],
+    [1, 1, '', 'V → ♭VI', 'Deceptive cadence to ♭VI', 'Instead of falling home, the bass steps up a half step to ♭VI: a minor key’s deceptive cadence (V → ♭VI).'],
     [1, 2, '', '♭VII → I', 'Mixolydian cadence', 'The rock close: up a whole step to home, as in ♭VI → ♭VII → I.'],
   ],
   // a major chord with a 7th, 6th or 9th and no ♭7 is a resting chord, I or IV, never a V: Cmaj7's B is ♯4 of F.
@@ -216,9 +216,9 @@ export function asMotion(c: TypedChord, r: Resolution, numbered = true): { term:
   // (a secondary dominant is the dominant of a chord the key numbers; into any other chord, D♭7 → G♭ in C, it is that
   // chord's own dominant 7th: RR2E6. An augmented triad into one is named by its root motion)
   if (fam === 'dom' || fam === 'aug') {
-    if (iv === 5 && !numbered) return fam === 'dom' ? { term: 'Dominant 7th', about: `Its 3rd rises a half step to ${r.chord.root}, its 7th falls to ${t}’s 3rd: for a moment ${t} sounds like home.` }
+    if (iv === 5 && !numbered) return fam === 'dom' ? { term: 'Dominant 7th', about: `Its 3rd rises a half step to ${r.chord.root}, its 7th falls to ${t}’s 3rd: for a moment ${t} is treated as home.` }
       : { term: MOTION[5][0], about: MOTION[5][1] };
-    if (iv === 5) return { term: 'Secondary dominant', about: `Its 3rd rises a half step to ${r.chord.root}${fam === 'dom' ? `, its 7th falls to ${t}’s 3rd` : ''}: for a moment ${t} sounds like home.` };
+    if (iv === 5) return { term: 'Secondary dominant', about: `Its 3rd rises a half step to ${r.chord.root}${fam === 'dom' ? `, its 7th falls to ${t}’s 3rd` : ''}: for a moment ${t} is treated as home.` };
     if (iv === 11) return { term: 'Tritone substitute', about: `It shares its tritone with the dominant 7th of ${t}, a tritone away, and resolves to ${t} with its root sliding down a half step.` };
     if (iv === 1 || iv === 2) return { term: 'Deceptive resolution', about: `It points at the chord a 5th below, but the bass steps up to ${t} instead.` };
   }

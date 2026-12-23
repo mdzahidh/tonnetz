@@ -1,7 +1,7 @@
 // The chord panel: one layout for any chord, picked on the map or typed in, read in the home key. It asks the same
 // questions in the same order at every level, and a higher level only adds rows, sections and terms:
 //   what it is · its job in the key · where it goes · what leads here · smoothest moves · stands in for · color it · keys
-// "Where it goes" and "What leads here" are function (what the ear expects); "Smoothest moves" is voice leading
+// "Where it goes" and "What leads here" are function (what players and composers do next); "Smoothest moves" is voice leading
 // (what the hand does cheaply). Each move is listed once, in the section of the question it answers, with its
 // numerals in the home key. A row shows its move on the map and the neck; the card's Go goes there.
 import { upperGroup, type ShapeEvents } from './chordShapes';
@@ -126,14 +126,14 @@ export function renderChordPanel(box: HTMLElement, typed: TypedChord, ctx: Chord
 
   // ---- 3. where it goes
   if (rd.goes.length) box.append(section('Where it goes', 'function',
-    H('p', { class: 'about' }, beginner ? `The chords ${c.name} likes to move to, the most natural first.` : j.inside || j.isHome ? 'What the ear expects next, the strongest and commonest first.'
+    H('p', { class: 'about' }, beginner ? `Common chords to play after ${c.name}.` : j.inside || j.isHome ? 'Common chords to play next.'
       // (a chord from outside sets up no expectation of its own in the key: its rows are where it can go, RA24)
       : 'Where it can go next, the strongest first.'),
     list(rd.goes.map(g => moveRow(g, lv, ev, near)), lv, more)));
 
   // ---- 4. what leads here
   if (rd.leads.length) box.append(section('What leads here', 'into',
-    H('p', { class: 'about' }, beginner ? `Chords that lead nicely into ${c.name}.` : (rd.leads[0]?.tritone ? `Its own dominant 7th first, then the moves most used in ${ctx.keyName}.` : `Ranked for ${ctx.keyName}: the moves most used in this key first.`)),
+    H('p', { class: 'about' }, beginner ? `Chords that lead nicely into ${c.name}.` : (rd.leads[0]?.tritone ? `Its own dominant 7th first, then other chords common before it in ${ctx.keyName}.` : `Chords common before it in ${ctx.keyName}.`)),
     list(rd.leads.map(l => moveRow(l, lv, ev, near)), lv, more)));
 
   // ---- 5. smoothest moves: P, R, L for a triad on the map; any chord's half-step moves
