@@ -1024,6 +1024,40 @@ that sweeps the whole kind of thing, so the next instance is caught without a ne
   (2026-12-18: Chapter 19's caption, the neck's article, two pinned book tests). A change under `src/book/` or
   `src/kb/` runs the book and knowledge-base tests (`tools/process/changes.mjs`).
 
+## C0 · Nothing false (ROADMAP, *Now*)
+
+The milestones C0 to C6 and why are in [ROADMAP.md](../ROADMAP.md); a milestone's tasks are written here when it is
+next, so that they rest on what the one before it taught.
+
+### C0.1 · PRAC1 · Every sentence true of its chord, and no dominant hidden
+**Tier:** theory · **Status:** todo
+- A sentence written for a triad is shown for a 7th chord only where it is true of its notes; else the sentence goes
+  and the move stays (ARCH D5, rule 5). A chord's own dominant 7th is under "What leads here" in all 24 keys (G7 → C in A
+  minor, F92). F7 in C goes to C; C7 in C and A7 in A minor have what leads to them; Dm7 goes to E7 in A minor.
+- Test: over every swept chord, a move in "Where it goes" that is a dominant 7th down a 5th is in the other's "What
+  leads here"; a claim of shared or equal notes is checked against the two chords.
+
+## C1 · One map
+
+### C1.1 · — · The torus is the map
+**Tier:** any · **Status:** todo
+- The whole torus by default in the Key and Blues views, and the way to and from the circle of fifths (F97, MAP-18). The
+  old window and the switch go. Every ui-check scenario that counts triangles or copies is brought to it.
+
+### C1.2 · — · Quiet at rest
+**Tier:** with Zahid · **Status:** todo
+- What shows only on the chord picked or pointed at; the names' size at 1440 px; the corner buttons clear of the notes.
+
+### C1.3 · — · The home named on the map
+**Tier:** any · **Status:** todo
+- The title at its fixed place, at every level and size (MAP-19, the key only until C3); the key's button returns to the
+  key's own part and keeps the chord and the move.
+
+### C1.4 · — · Outside the key, still named
+**Tier:** theory · **Status:** todo (its two-name part waits on Zahid: F91)
+- Numbers, numerals and the word for why, on whatever is lit outside the key (MAP-20, THEORY-15), in words as well as
+  color. Test: the classes of Fm, A♭, B♭7, D7, E7, D♭7, D♭ and F♯m in C, carried to all 12 major keys, and their like in minor.
+
 ## After the review
 
 Not in this release (decision 11). Sound (DO-5), building and keeping a progression (DO-6), a link that

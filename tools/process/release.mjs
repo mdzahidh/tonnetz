@@ -7,7 +7,7 @@ import { OUT, TARGETS, inGate, loadMap, loadPlan, planProblems, readJson } from 
 export function release() {
   const map = loadMap(), plan = loadPlan(), open = map.findings.filter(f => f.open);
   const high = open.filter(f => f.sev === 'High'), correct = open.filter(f => inGate(f) && f.sev !== 'High');
-  const tasks = plan?.tasks ?? [], build = tasks.filter(t => !/^RR(0|7)$/.test(t.milestone));
+  const tasks = plan?.tasks ?? [], build = tasks.filter(t => /^RR[1-6]$/.test(t.milestone));
   const undecided = Object.entries(plan?.decisions ?? {}).filter(([, d]) => !d.agreed).map(([n]) => n);
   const ui = readJson(OUT.ui)?.targets ?? {}, audit = readJson(OUT.audit), gate = new Set(open.filter(inGate).map(f => f.id));
   const uiLine = TARGETS.map(t => { const s = Object.values(ui[t]?.scenarios ?? {});

@@ -51,6 +51,7 @@ way. This is the app's premise (Zahid, feedback F14, 2026-12-14).
 | **G8** | **The maths and physics of music, told truly and well** | The app does not shy away from the deep technical ground when it shows why music works. It is accurate, told with a human voice and a poetic touch where that fits, names the real people behind the ideas, and uses no more jargon than the truth needs. It is built in layers, from what a thing means in music down to the maths and physics beneath. It is offered in small doses, at every level including Beginner, at the moment it explains what the user is doing: one true, plain sentence and a doorway. Meaning is what moves a learner on (F14). |
 | **G9** | **Consistent and familiar** | Two similar activities work the same way. A control looks like what it does and works as people expect. One musical thing has one name, one look and one color everywhere, in every common browser. |
 | **G10** | **Fast and light** | The app runs fast and smoothly in the browser and uses no more of the user's machine (processor, memory, battery, data) than the task needs. An engineering goal, given by Zahid on 2026-12-13 (feedback F6). |
+| **G11** | **A place to compose** | Start from any chord, hear what can come next, build a progression, and move to another key. The app offers what musicians do and says why it works; the user makes the music. (Zahid, feedback F95, 2026-12-22.) |
 
 ### The foundation
 
@@ -84,7 +85,7 @@ that order, and each layer adds to the one under it:
 2. **The moves: what the notes of two chords do.** Two different things live here and are not confused. *Smoothness*
    is how little moves, and is the same in both directions. *Pull* is where a chord's notes lean (a tritone closing, a
    note rising a half step onto the next chord's root), and has a direction. Neither needs a key.
-3. **The key: what a move means here.** It spells the notes, numbers the chords, and says what job the move does. The
+3. **The key: what a move means here.** ("The key" is a home note and a scale on it: C major, A minor or G Mixolydian.) It spells the notes, numbers the chords, and says what job the move does. The
    same G → C arrives home in C major and leaves home in G major. A *cadence* is more than a move: it is how a
    phrase ends, and it is heard in a key. G7 → C is the move of the authentic cadence in C; in the middle of a phrase
    it is only a move. In C, D7 → G is V7 of V, a visit inside the key; F♯7 → B reaches a chord C major has no place
@@ -107,13 +108,24 @@ The level then decides how much of this is shown.
 - **A move is one fact, read from either end.** If G7 goes to C, then G7 leads to C.
 - **Changing key is changing the reading, not the ground.** A pivot chord is one chord with two jobs: Am is vi in C
   and ii in G, and D7 → G is then a way home in G. The app's home key changes only when the user changes it.
+- **Moves and progressions are shown apart, and refer to each other.** What a chord does in this key (its role, what comes
+  next and before, cadences, progressions) is one half of its view; what it does by itself, in any key, is the other. A
+  step of a progression that is also a move of the chord's own carries a mark that says so.
+- **One home at a time, everywhere.** The map, the neck, the chord's view and the key's view count from the same home,
+  and the map's title names it. Choosing a mode moves home: the seven notes stay, the numbers, roles and progressions
+  change. A chord's own scale (G Mixolydian over G7 in C major) moves nothing: it is pointed out, not chosen (F100).
+- **Outside the key is still named.** A note or chord from outside has its number, and a word for why it is there:
+  borrowed from the parallel key, the dominant of a chord of the key, or outside.
+- **What players do, not what listeners hear.** The app says what the notes do and what musicians do with them. It makes
+  no claim about what the ear expects (F98).
 - **Three kinds of near are kept apart:** near on the map, strong in pull, common in practice. V → I has the strongest
   pull and is not a move between triangles that share an edge.
 - **An order is a judgment, and says so.** The app has counted nothing, so it does not say "most used".
 
 It serves G1 (a list that leaves out a common move misleads), G3 (what players play), G5 (the look-up can be
-trusted) and G9 (one fact, one name). How it is built is decision D5 in [ARCH.md](ARCH.md); its requirements are
-THEORY-10 to THEORY-14.
+trusted), G9 (one fact, one name) and G11 (composing is choosing the next move). How it is built is decisions D5 and
+D6 in [ARCH.md](ARCH.md); its requirements are THEORY-10 to THEORY-16. The milestones are in
+[ROADMAP.md](../ROADMAP.md).
 
 ### Principles that follow from G1
 
@@ -159,11 +171,13 @@ These bind every change, and CLAUDE.md's *What counts as correct* states the sta
 | **G3 (how players really play) vs G1 (one right answer).** | Where practice varies (fingerings, box numbering, names of shapes) the app shows the commonest form and says it is a convention. |
 | **G7 (artful) vs G10 (light).** | Motion is allowed only as the answer to an action, and it ends. Nothing animates, redraws or runs on a timer while the user is not acting. |
 | **G4, G8 and what comes next (a growing knowledge base, sound) vs G10 (a small, quick first load).** | What the first view does not need is loaded when it is asked for. The first load has a size budget (`audit.json`, `budgets`). |
+| **G11 (offer what comes next) vs G1 (no rule of the app's own).** | A library can hide what it lacks. So a chord's own pulls are always shown, whatever the library holds; a row says its style and never how common it is; and progressions can be added. |
+| **G11 (compose) vs G5 (no clutter) and the scope.** | The app helps choose chords. It does not write songs, reharmonize by itself, or edit rhythm, tab or notation. |
 | **A pure browser app (ARCH §7) vs G10.** | With no server, every computation runs on the user's device, so the budgets are also held on a processor four times slower than the desktop's. |
 
 ## 4. Terms
 
-- **Goal:** an outcome the app exists for (G1 to G10).
+- **Goal:** an outcome the app exists for (G1 to G11).
 - **Capability:** a group of features that together serve a goal (for example *NECK, the neck and its
   boxes*). The headings in REQUIREMENTS.md.
 - **Feature:** something a user can use (for example `info-popup`), named in [FEATURES.md](FEATURES.md) under
@@ -218,6 +232,8 @@ G9 Consistent and familiar
 └── PLAT    Every browser
 G10 Fast and light
 └── PERF    Speed and weight
+G11 A place to compose
+└── COMP    Progressions, keys and the row
 ```
 
 ## 6. Health score
@@ -267,7 +283,7 @@ work against a goal, goals not yet backed, and feedback that points at a goal or
 | Gap | Goal | Requirement |
 |---|---|---|
 | Sound: a chord, a move or a progression cannot be heard. "Understand, compose, experiment" without hearing is half the instrument, and a teacher needs it most. | G2, G5 | DO-5 |
-| Composing: there is nowhere to put chords in a row and keep them. | G2, G5 | DO-6 |
+| Composing: there is nowhere to put chords in a row and keep them. | G11, G2 | DO-6, COMP-1 to COMP-4 |
 | A link that carries the whole state, for a teacher to share or project. | G2 | DO-7 |
 | A compact Advanced view for the professional. | G5 | LVL-4 |
 | Tablet layout; a usable phone layout. | G6 | LAYOUT-2, LAYOUT-3 |

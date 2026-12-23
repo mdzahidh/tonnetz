@@ -144,7 +144,7 @@ export function loadPlan() {
     for (const r of t.rows) decisions[r[0]] = { question: r[1], status: r[r.length - 1], agreed: /^agreed/i.test(r[r.length - 1]) };
   const lines = md.split('\n');
   lines.forEach((line, i) => {
-    const h = line.match(/^###\s+(RR\d+\.\d+)\s+·\s+(.*?)\s+·\s+(.*)$/);
+    const h = line.match(/^###\s+((?:RR|C)\d+\.\d+)\s+·\s+(.*?)\s+·\s+(.*)$/);
     if (!h) return;
     const fields = lines[i + 1] || '', field = name => (fields.match(new RegExp(`\\*\\*${name}:\\*\\*\\s*([^·]*)`)) || [])[1]?.trim() || '';
     const status = field('Status'), waits = [...field('Waits on').matchAll(/decisions?\s+([\d, and]+)/g)].flatMap(m => m[1].match(/\d+/g) || []);

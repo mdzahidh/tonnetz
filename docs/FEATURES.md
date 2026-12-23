@@ -36,6 +36,8 @@ these tables, so keep the format exactly.
 | chord-scale | A chord's scale in the key, its tensions, avoid notes and upper triads (`chordScale.ts`) | THEORY-8 |
 | note-facts | What a note is in the home key (`notes.ts`) | THEORY-9 |
 | moves-any-key | The moves of a chord, the same in every key, with what the home key and practice say of them (agreed, not yet built: ARCH D5) | THEORY-10, THEORY-11, THEORY-12, THEORY-13, THEORY-14 |
+| outside-words | The word that says why a chord from outside the key is there (not yet built) | THEORY-15 |
+| one-home | A key or a mode as home, one for the whole screen (not yet built: ARCH D6) | THEORY-16 |
 
 ### SPELL — One spelling rule
 
@@ -139,6 +141,8 @@ these tables, so keep the format exactly.
 |---|---|---|
 | chord-panel | The panel for any chord: what it is, its job, where it goes, what leads here, smoothest moves, stands in for, color it, keys (`chordPanel.ts`) | PANEL-1, PANEL-2, PANEL-3 |
 | key-story-data | The moves' lines from the bundled key-story data (`transitions.ts`, `keyStory.ts`) | PANEL-4 |
+| chord-view | The chord's view in two halves: in the key, and on its own (not yet built) | PANEL-5 |
+| key-view | The key's view, when nothing is picked (not yet built) | PANEL-6 |
 
 ### NOTE — The note look-up
 
@@ -153,6 +157,8 @@ these tables, so keep the format exactly.
 | key-map | The key's map, shared with its relative minor (`mapView.ts`, `homeMap.ts`) | MAP-1, MAP-2, MAP-7 |
 | map-copies | Every copy of a note or chord picked, pointed at or moved to as one; a move's other chord drawn next to the one picked; whatever is lit is named, past the map's edge too (`copies.ts`, `mapView.ts`) | MAP-16, MAP-17, MODEL-8 |
 | full-torus | The whole torus laid flat, going round as it is dragged: a prototype, with ?torus (`torus.ts`) | MAP-18 |
+| map-title | The home the map counts from, named on it (not yet built) | MAP-19 |
+| outside-labels | Numbers and numerals on what is lit outside the key (not yet built) | MAP-20 |
 | circle-of-fifths | The map rolled into the circle of fifths: the rows slide into one strip, which closes into the ring (`rings.ts`) | MAP-2, MAP-5 |
 | map-halo | The lattice going on past the map's window, fading out: the window is a view on an endless plane (`mapView.ts`, F32) | MAP-10 |
 | key-slide | A new key slides the window across the plane to its home, the key's bright window gliding with the view, the old map fading out as the new one comes in; on the circle of fifths, the circle turns (`panzoom.ts` slide, `keyGlide.ts`, `main.ts` fitOnce, `rings.ts` turnedRings, F34, F39) | MAP-11 |
@@ -222,3 +228,12 @@ these tables, so keep the format exactly.
 | quiet-idle | No work while the user is not acting | PERF-3 |
 | smooth-map | Smooth dragging and zooming | PERF-4 |
 | steady-memory | No growth with use | PERF-5 |
+
+### COMP — Progressions, keys and the row
+
+| Feature | What you can use | Requirements |
+|---|---|---|
+| progression-library | The progressions and cadences every view reads (not yet built) | COMP-1 |
+| play-progression | A click plays a progression, on the map and the neck too (not yet built) | COMP-2 |
+| change-key | The way from one key to another and back (not yet built) | COMP-3 |
+| compose-row | What can come next in the row, stock progressions, another key (not yet built) | COMP-4 |

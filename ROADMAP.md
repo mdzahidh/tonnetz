@@ -1,6 +1,47 @@
 # Roadmap
 
-## Now: the reviewer release
+## Now: a place to compose, on one map (feedback F87–F100, agreed with Zahid 2026-12-22)
+
+**Why.** The app hid moves musicians use, counted the map and the neck from different homes, and had nowhere to put
+chords in a row. The foundation that answers this is written first: [GOALS](docs/GOALS.md) (*The foundation*, G11),
+[ARCH](docs/ARCH.md) D4 to D6, and the requirements named below. Each milestone can be used and judged by itself, leaves
+the app coherent, and can be deployed on Zahid's word.
+
+| | Milestone | What you can do then | How you judge it | Requirements |
+|---|---|---|---|---|
+| C0 | **Nothing false** | Trust today's lists: no sentence false of its chord, and no dominant hidden (G7 → C in A minor) | Pick C in A minor; F7, C7 and Dm7 in their keys | THEORY-3, THEORY-10, SAY-3 |
+| C1 | **One map** | Use the whole torus as the map, in the Key and Blues views, with the home named on it; anything lit outside the key has its number, numeral and word | Pick any chord anywhere, drag any way: you always know the key, the note and why the chord is there | MAP-18, MAP-19, MAP-20, THEORY-15 |
+| C2 | **The chord's view** | See a chord in the key and on its own; play its progressions; see its scale pointed out on the neck | Your own progressions are there, both ways, at each level | COMP-1, COMP-2, PANEL-5, THEORY-10 to 14 |
+| C3 | **A mode as home** | Choose G Mixolydian: map, neck, numerals and progressions all count from G; the key's button brings C back | No two numbers for one note anywhere; the chord and the move stay | THEORY-16, MAP-19 |
+| C4 | **The key's view** | With nothing picked, see what a key holds, play its progressions, and go to another key and back | Any two keys give a route you would play | PANEL-6, COMP-3 |
+| C5 | **The row** | Build a progression, hear it, loop it, move it to another key, keep it | Write eight bars without leaving the app | DO-6, COMP-4 |
+| C6 | **The book catches up** | Read what a cadence, a progression and a move are; upper triads; the torus in 3-D; changing key | Each level reads as one story | KB, DEEP |
+
+**What must come before what**
+- C0 first: a false statement is fixed before other work (CLAUDE.md, *Audits*).
+- The title (C1) before modes (C3): a home that moves must be named.
+- The library (C2) before modes, the key's view and the row: each reads it. It carries modes from the start.
+- Sound comes with C2, not later: a progression, and a mode's home above all, is judged by playing it.
+- Modes (C3) before the key's view (C4), so that the key's view is built once.
+
+**Tasks inside each**
+- **C0:** the false sentences on 7th chords; the hidden dominants; F7, C7 and A7's missing neighbors; a test for each.
+- **C1:** the torus as the default, the old window removed; fewer marks at rest; the Blues view and the circle of fifths
+  on it; names readable at 1440 px; the title; numbers, numerals and words outside the key; the note with two names (F91,
+  waits on Zahid).
+- **C2:** the library; the stock-progression test, kept apart from it; the key-free moves; the two halves; the marks and
+  styles; play; the chord's scale outlined on the neck; the upper triads taken out.
+- **C3:** one home for all views; A minor and A Aeolian made one; the modes' chords and progressions; the title for a mode.
+- **C4:** chords by role; progressions; ways to end a phrase; chords from outside; Change key.
+- **C5:** the row; what comes next; drop in, loop, transpose, keep (in the address, with no server: ARCH D1).
+- **C6:** Chapter 11's passage on cadences (F94) ships with C2, whose words it explains; the rest here.
+
+**Each milestone ends** with the full checks in both browsers, a musician's read of what changed at every level (Fable, not
+the author), and a build for Zahid to try.
+
+**Not in this plan:** a song generator, rhythm or tab editing, automatic reharmonizing, notation, phones.
+
+## The reviewer release
 
 **The aim** (feedback F7, 2026-12-13): a version Zahid sends, as a link, to a highly professional guitarist
 for early review. It carries no known technical mistake and nothing misleading, it says less wherever it is

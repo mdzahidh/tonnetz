@@ -260,7 +260,8 @@ The flat map is a window wider than one tile of it (SPEC §3): a few notes and c
 1. Notes and chords are compared by fret (and a chord's root and kind), never by lattice point or by name.
 2. An action on one copy is an action on all: picked, pointed at or reached by a move, every copy drawn looks the same.
    Only what needs one place (the P, L, R badges, a move's arrows) sits on one copy.
-   The whole torus laid flat (a prototype) lights only the copy picked: it goes round under a drag both ways (F96).
+   The whole torus laid flat lights only the copy picked: it goes round under a drag both ways (F96). It is to be the
+   map (F97, milestone C1); then this rule is that one everywhere but on the circle of fifths.
 3. Near is near on the torus: a move's other chord is drawn next to the one picked, at its nearest copy, faded or past the
    window's edge. The edge is the window's, not the map's: what is lit past it is drawn and named like the rest.
 4. Every number on the main screen is counted on the frets (VL, TD₁₂), so it is the same for every copy.
@@ -290,8 +291,11 @@ filters after them (`chordRead.ts`, `readIn`), and those drop moves players use 
 1. **The moves layer takes no key.** Its functions have no key among their arguments, so no key can hide what they find.
 2. **The key and practice layers add and annotate; they return every move they were given.** A move with no job in the
    home key keeps its plain name, or is named in the key it belongs to.
-3. **One list, read both ways.** "Where it goes" is every move from the chord, "What leads here" every move to it, from
-   the same union. Neither has rows or filters of its own.
+3. **Two halves, one set of facts.** A chord's view has what it does *in the key* (role, next, before, stand-ins, cadences,
+   progressions, the keys that hold it), read from the key and practice layers and from the pulls that land on a chord
+   of the key; and what it does *on its own, in any key* (pulls, smoothest moves, the same root), read from the moves
+   layer alone and the same in all keys. "Next" and "Before" are one relation read from either end. A step in the first
+   half that is also in the second carries its mark. Neither half has rows or filters of its own.
 4. **Every move carries its reason as data** (pull, job or use), and one that is there by use names its progression
    (C → A7 opens I–VI7–ii–V). Root motion alone, or both chords being in the key, is no reason.
 5. **A sentence carries the condition it is true under.** Where that fails the sentence is dropped and the move stays.
@@ -306,8 +310,8 @@ filters after them (`chordRead.ts`, `readIn`), and those drop moves players use 
    in the data. (This replaces "a chord's own dominant 7th first", F46.)
 8. **A pull can go unused.** In the blues C7 is home. The Blues view reads the same layers with the blues' progressions
    first; the Key view keeps the order of rule 7 and tags them.
-9. **Smoothest moves stay a section of their own.** Smoothness alone puts no move in the two lists. A move that is
-   both smooth and has a job (C → Am) shows in both, under one name.
+9. **Smoothness alone puts no move in "Next" or "Before".** A move that is both smooth and has a job (C → Am) shows in both
+   halves, under one name.
 10. **A level takes whole tiers, never a count,** so the two lists agree at every level. A long list shows its first rows
     and opens on a click.
 11. **The home key is the user's.** Following a move out of the key changes no setting; the app says which key it leads to.
@@ -318,10 +322,40 @@ key. Intermediate: also one line for the chord's job in a nearby key (one accide
 keys): "Am is also ii in G: Am → D7 → G". Advanced: also every move of the chord's own, and the chords that turn
 (a °7's four homes, the German 6th as a V7).
 
-**Not in it:** modes as home keys. A Dorian or Mixolydian vamp is there as a progression of its style, read in the minor
-or major key.
+**Modes:** the catalog's progressions carry their mode from the start, so that a mode can be home (D6) without a second
+catalog.
 
-**What would reopen it:** a move players use that has none of the three reasons, a list so long that no order helps, or
-modes as home keys.
+**What would reopen it:** a move players use that has none of the three reasons, or a list so long that no order helps.
 
-**Held by:** requirements THEORY-10 to THEORY-14.
+**Held by:** requirements THEORY-10 to THEORY-15, PANEL-5.
+
+### D6. One home, a note and a mode, for the whole screen (2026-12-22, Zahid, feedback F100)
+
+**Status:** agreed, not yet built. Today a mode button recounts the neck alone, so the map and the neck give one note two
+numbers.
+
+**Decided:** the app has one home: a note and one of the seven modes (major is Ionian, minor is Aeolian). The map, the
+neck, the chord's view, the key's view and the title read it; no view holds a mode of its own.
+
+| | A chord's scale (G7 picked in C major) | A mode as home (G Mixolydian chosen) |
+|---|---|---|
+| Home, the star | C | G |
+| The seven notes and their spelling | C major's | the same |
+| Numbers on the map and the neck | from C; the neck's chord from its root, as now | from G: 1 2 3 4 5 6 ♭7 |
+| Numerals, roles, progressions, cadences | C major's | the mode's: G is I, F is ♭VII, Dm is v |
+| Distances "from home" | from C | from G; between any two chords, unchanged |
+| The mode's button | outlined: this chord's scale | pressed |
+| The map's title | C major | G Mixolydian · home G, the notes of C major |
+
+**Rules:**
+1. Picking a chord never moves home. Choosing a mode does, and keeps the chord picked and the move shown.
+2. The key's button brings its own major or minor back, and keeps them too.
+3. A Aeolian and A minor are one state, and C Ionian and C major.
+4. A mode's progressions use the chords that hold its own note (Dorian i–IV, Mixolydian I–♭VII–IV, Lydian I–II, Phrygian
+   i–♭II). Locrian's home chord is diminished: it has its scale, and a line that says why it has no progressions.
+5. Modes are from Intermediate, as now.
+6. The locked geometry and distances do not change: a home is one of the 24 the numbers already exist for.
+
+**What would reopen it:** scales that are no mode of the major scale as home (harmonic minor's modes).
+
+**Held by:** requirements THEORY-16, MAP-19.
