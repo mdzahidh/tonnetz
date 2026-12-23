@@ -360,8 +360,8 @@ svg.ttd { display: block; margin: 6px 0 2px; max-width: 100%; height: auto; over
 /* a row whose move is shown on the map: the map's blue */
 .move[aria-pressed="true"], .irow[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); box-shadow: inset 0 0 0 1px var(--accent); }
 
-/* the line diagram of a picked move: a card in the map's lower right, over the faded edge of the map */
-.line-slot { position: absolute; right: 10px; bottom: 10px; pointer-events: none; }
+/* the line diagram of a picked move: a card at the map's lower left (F113) */
+.line-slot { position: absolute; left: 10px; bottom: 10px; pointer-events: none; }
 .line-card { pointer-events: auto; background: var(--card); border: 1px solid var(--line); border-radius: 10px;   /* the theme's card, as every other card (F83) */
   box-shadow: 0 8px 24px rgba(16, 24, 40, .12); padding: 6px 10px 4px; }
 .lc-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: var(--fs-ui); }
@@ -529,7 +529,7 @@ button.alt[aria-pressed="true"] { border-color: var(--accent); color: var(--acce
 .line-card .lc-head.dragging { cursor: grabbing; }
 .line-card .lc-grip { color: var(--mute); flex: none; margin-right: 2px; }
 .lc-head b { flex: 1; white-space: nowrap; }
-.lc-fold { display: grid; place-items: center; width: 28px; height: 28px; margin-right: -10px; padding: 0; border: 0; border-radius: 6px; background: none; color: var(--ink); cursor: pointer; }
+.lc-fold { display: grid; place-items: center; width: 28px; height: 28px; margin: 0 -8px 0 -10px; padding: 0; border: 0; border-radius: 6px; background: none; color: var(--ink); cursor: pointer; }
 .lc-fold:hover { background: var(--soft); }
 .lc-fold:focus-visible { outline: 2px solid var(--accent); }
 .line-card.folded > :not(.lc-head) { display: none; }
@@ -1243,8 +1243,27 @@ header { padding: 0 0 6px; }
 .dist-menu [aria-checked="true"] .tick { background: var(--ink); }
 .dist-menu [aria-checked="true"] { font-weight: 700; }
 
-/* the chord's controls start under its tab (F82): placed by neckDock, not centered */
-.dock .ds-neck > .ds-tools, .dock.side .ds-neck > .ds-tools { justify-content: flex-start; box-sizing: border-box; }
+/* the row over the neck (F114): what the neck shows, then its controls, on one line; on two where there is no room
+   (neckDock says which, by the room). Short of room for a long name, the scale's tab gives way first */
+.dock .ds-bar > .ds-tools, .dock.side .ds-bar > .ds-tools { justify-content: flex-start; box-sizing: border-box; }
+.ds-bar:not(.two) { display: flex; align-items: center; gap: 14px; margin: 2px 0 6px; box-sizing: border-box; }
+.ds-bar:not(.two) > * { margin: 0; }
+.ds-bar.menu { gap: 10px; }
+.ds-bar.menu .ds-subject { gap: 5px; } .ds-bar.menu .ds-subject .pc { padding: 4px 9px; } .ds-bar.menu .pc-rule { margin: 0 2px; }
+.ds-bar:not(.two) > .ds-tools { flex: none; }
+.ds-bar:not(.two) > .ds-subject { flex: 0 1 auto; min-width: 0; }
+.ds-bar .ds-subject > * { flex: none; }
+.ds-bar:not(.two) .pc.scale { flex: 0 1 auto; min-width: 48px; display: block; overflow: hidden; text-overflow: ellipsis; }
+.ds-bar:not(.two) .ds-left { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.set-list { display: contents; }
+.sets-more { display: none; }
+.ds-bar.menu .sets { position: relative; overflow: visible; }
+.ds-bar.menu .sets-more { min-width: 0; display: inline-flex; align-items: center; gap: 5px; }
+.ds-bar.menu .sets-more[aria-expanded="true"] svg { transform: rotate(180deg); }
+.ds-bar.menu .set-list { display: none; }
+.ds-bar.menu .sets.open .set-list { display: flex; flex-direction: column; position: absolute; top: calc(100% + 6px); right: 0; z-index: 30; min-width: 84px; padding: 4px;
+  background: var(--card); border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 8px 24px rgba(16, 24, 40, .12); }
+.ds-bar.menu .sets.open .set-list button { border: 0; border-radius: var(--radius-sm); padding: 6px 10px; text-align: left; }
 
 /* the small-screen notice (F86): over everything, at once; one title, one line, a way past it */
 .small-screen { position: fixed; inset: 0; z-index: 10000; display: grid; place-items: center; padding: 24px; box-sizing: border-box; background: var(--bg); }

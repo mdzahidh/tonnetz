@@ -143,6 +143,13 @@ new ResizeObserver(() => requestAnimationFrame(() => placeLegend())).observe(doc
 export const placeNeckLegend = () => requestAnimationFrame(() => { placeLegend(); alignTools(); });
 /** the chord's controls under its tab (F82), placed again as the neck changes size */
 let alignTools = () => {};
+/** the room beside the key's column from which the row over the neck is one line, whole, or with the triads' strings in a menu */
+const ROW_WHOLE = 1000, ROW_MENU = 605, ROW_ROOM = 622;
+const chevronDown = () => { const s = S('svg', { viewBox: '0 0 12 12', width: 12, height: 12, 'aria-hidden': 'true' });
+  s.append(S('path', { d: 'M2.5 4.5 6 8l3.5-3.5', fill: 'none', stroke: 'currentColor', 'stroke-width': 2, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' })); return s; };
+let setsOpen = false, syncSets = () => {};
+popup({ el: () => document.querySelector('.ds-tools .sets'), open: () => setsOpen && !!document.querySelector('.ds-tools .sets'),
+  close: () => { setsOpen = false; syncSets(); }, back: () => document.querySelector<HTMLElement>('.sets-more') });
 new ResizeObserver(() => requestAnimationFrame(() => alignTools())).observe(document.body);
 let nkLegendOpen = false, syncNk = () => {};
 popup({ el: () => document.querySelector('.nk-legend'), open: () => nkLegendOpen && !!document.querySelector('.nk-legend'),
@@ -580,6 +587,9 @@ export function renderDock(el: HTMLElement, o: DockInput) {
   };
   const either = (k: 'shape' | 'triads') => () => { if (beginner) return; st[k] = !st[k]; if (!st.shape && !st.triads) st[k === 'shape' ? 'triads' : 'shape'] = true; };
   let groups: HTMLElement[] = [];
+  // the triads' strings, where the row is short of room (F114): behind a button that names the set, as Distances' menu
+  const setsMore = H('button', { type: 'button', class: 'sets-more', 'aria-haspopup': 'true', title: 'Which strings the triads are on' },
+    ...(st.triads && setNow !== null ? [setNow < 0 ? 'All' : SETS[setNow]] : []), chevronDown());
   if (v === 'chord') {
     const g = (label: string, ...bs: HTMLElement[]) => H('div', { class: 'seg small', role: 'group', 'aria-label': label }, ...bs);
     groups = [
@@ -590,12 +600,12 @@ export function renderDock(el: HTMLElement, o: DockInput) {
         pressed('Fingers', st.fingers && shapeOn && !allOn, shapeOn && !allOn ? 'The fingers to play the shape with: 1 index, 2 middle, 3 ring, 4 little'
         : 'Fingers show on the chord shape in one box', () => { st.fingers = !st.fingers; }, !shapeOn || allOn)),
       g('Triads', pressed('Triads', st.triads, 'Its triads in close position, every inversion, linked (over the shape: blue rings)', either('triads')),
-        ...[0, 1, 2, 3, -1].map(k => {
+        setsMore, H('span', { class: 'set-list' }, ...[0, 1, 2, 3, -1].map(k => {
           const none = !!triT && (k < 0 ? !here.length : !hasSet[k]);
           return pressed(k < 0 ? 'All' : SETS[k], st.triads && setNow === k,
             none ? `No ${triT!.name} triad on ${k < 0 ? 'any string set' : `strings ${SETS[k]}`} in ${st.all ? 'any box' : 'this box'}`
-              : k < 0 ? 'Triads on every string set' : `Triads on strings ${SETS[k]} (6 is the low E)`, () => { st.set = k; st.triads = true; }, none);
-        })),
+              : k < 0 ? 'Triads on every string set' : `Triads on strings ${SETS[k]} (6 is the low E)`, () => { st.set = k; st.triads = true; setsOpen = false; }, none);
+        }))),
 
     ];
     groups[1].classList.add('sets');
@@ -674,14 +684,29 @@ export function renderDock(el: HTMLElement, o: DockInput) {
   }
   // (F111) what the shape drawn leaves out of the chord, beside its name: "no 9th"; nothing where it is whole
   const leaves = v === 'chord' && left.length ? [H('span', { class: 'ds-left' }, `no ${left.map(ordinal).join(', ')}`)] : [];
+  setsMore.addEventListener('click', () => { setsOpen = !setsOpen; syncSets(); });
+  syncSets = () => { setsMore.setAttribute('aria-expanded', String(setsOpen)); setsMore.parentElement?.classList.toggle('open', setsOpen); };
+  syncSets();
   const subject = H('div', { class: 'ds-subject', role: 'group', 'aria-label': 'What the neck shows' }, ...chips, ...(notesEl ? [notesEl] : []), ...leaves);
   const tools = H('div', { class: 'ds-tools' }, ...groups);
   // (F82) the tabs start where the board's notes do, at the open strings' column left of the nut (a share of the
-  // neck's width, so at any size); the chord's controls start under the chord's tab, where the neck has room for
-  // them there, else as far left as lets them end at the neck's right edge
-  subject.style.paddingLeft = `${Math.max(0, (X0 - 14 - 7) / svg.viewBox.baseVal.width * 100)}%`;
+  // neck's width, so at any size). The chord's controls follow on the same line (F114). How the line is laid out goes
+  // by the room beside the key's column alone, never by the chord, so nothing jumps from chord to chord: whole; with
+  // the triads' strings in a menu; and where even that is too much, the controls on a line of their own, starting under
+  // the chord's tab or as far left as lets them end at the neck's right edge
+  const bar = H('div', { class: 'ds-bar' }, subject, tools);
   alignTools = () => {
     if (!tools.isConnected) return;
+    const grid = neck.parentElement!, col = parseFloat(getComputedStyle(grid).gridTemplateColumns.split(' ').pop()!) || grid.clientWidth;
+    const lines = col >= ROW_WHOLE ? 'whole' : col >= ROW_MENU ? 'menu' : 'two';
+    bar.className = `ds-bar ${lines}`;
+    subject.style.paddingLeft = `${Math.max(0, (X0 - 14 - 7) / svg.viewBox.baseVal.width * svg.getBoundingClientRect().width)}px`;
+    // (a neck narrower than its column, on a short window: the line starts further left, as far as it needs)
+    const tabs = parseFloat(subject.style.paddingLeft), right = grid.getBoundingClientRect().right, left = neck.getBoundingClientRect().left + (parseFloat(getComputedStyle(neck).paddingLeft) || 0);
+    const shift = lines === 'menu' ? Math.min(0, right - left - tabs - ROW_ROOM) : 0;
+    bar.style.marginLeft = shift ? `${Math.round(shift)}px` : '';
+    bar.style.width = lines === 'two' ? '' : `${Math.floor(right - left - shift)}px`;
+    if (lines !== 'two') { tools.style.paddingLeft = ''; return; }
     tools.style.paddingLeft = '0px';
     const chip = subject.querySelector<HTMLElement>('.pc:not(.scale)'), kids = [...tools.children] as HTMLElement[];
     if (!chip || !kids.length) return;
@@ -691,7 +716,7 @@ export function renderDock(el: HTMLElement, o: DockInput) {
     tools.style.paddingLeft = `${Math.max(0, Math.min(want, room))}px`;
   };
   const legendEl = neckKey();
-  const neck = H('div', { class: 'ds-neck' }, subject, tools, svg, ...(legendEl ? [legendEl] : []));
+  const neck = H('div', { class: 'ds-neck' }, bar, svg, ...(legendEl ? [legendEl] : []));
   // what the neck shows, in words: under it where the dock stacks; beside it, over the key's column, where they sit
   // side by side (a laptop's window: the neck keeps the height, F33)
   const foot = H('div', { class: 'ds-foot' + (v === 'scale' ? ' of-scale' : '') }, ...(caption.length ? [H('div', { class: 'ds-row' }, ...caption)] : []));
@@ -702,5 +727,5 @@ export function renderDock(el: HTMLElement, o: DockInput) {
   // squeeze the rest, F75)
   else { lastHost?.replaceChildren(); el.replaceChildren(H('div', { class: 'dock-scale' }, H('div', { class: 'ds-side' }, foot, text), neck)); }
   lastHost = sideHost;
-  requestAnimationFrame(alignTools);
+  alignTools(); requestAnimationFrame(alignTools);
 }

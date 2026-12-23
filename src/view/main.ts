@@ -437,7 +437,9 @@ app.append(
 const wide = matchMedia('(min-width: 1101px)');
 const NECK_MIN = 420;   // the narrowest the neck is drawn (px): its dots 8.6px, their names still read (F33)
 const FOOT_SIDE = 56;   // side by side, the lines about the neck in the key's column: three lines, kept whatever they say
-const NECK_ROW = 90;    // side by side: the neck's subject and its row of controls over it (28px each and their margins) and the dock's padding
+// side by side: the row over the neck, what it shows and its controls (28px and its margins; twice that where they take
+// two lines, F114), and the dock's padding
+const neckRow = () => dockBody.querySelector('.ds-bar.two') ? 90 : 62;
 /** the map's height (px) that holds the key's region at the readable size, as ⤢ fits it (MAP-8),: measured on the flat map of the Key view, and kept while the circle or the Blues are on, so
  *  the dock does not change its height with them. (Until it is measured: 330, the region in every key) */
 let needPx = 330;
@@ -480,7 +482,7 @@ function fitPanels() {
   // Wide screens: the map fills the window under the page's header and toolbar, and the dock floats over the map's
   // lower part, folded to its bar or open: it never resizes the map. Open, it is as tall as dragged, or by default as
   // a neck the dock's full width needs (the neck's drawing is 2.89 times as wide as it is tall; its row of controls
-  // and the padding take NECK_ROW) or as the key's column beside it, whichever is taller, within half the map; and
+  // and the padding take neckRow) or as the key's column beside it, whichever is taller, within half the map; and
   // always (F33) short enough that the map above it holds the key's region at the readable size (mapNeed), down to
   // the smallest neck that still reads (NECK_MIN). Dragged, up to the map's top 80px. The right column runs beside,
   // as tall as the map's box
@@ -509,7 +511,7 @@ function fitPanels() {
     // counted as three lines whatever it says, so the dock keeps its size as chords are picked: F20)
     const tx = dockBody.querySelector<HTMLElement>('.ds-text'), tr = tx?.getBoundingClientRect();
     const text = (tx && tr ? Math.max(0, ...[...tx.children].map(c => c.getBoundingClientRect().bottom - tr.top)) : 0) + 30 + FOOT_SIDE + 10 + 18;
-    const neckNeed = neckW / 2.89 + NECK_ROW;
+    const neckNeed = neckW / 2.89 + neckRow();
     const mapH = map.getBoundingClientRect().height, chromeH = dock.offsetHeight - dockBody.offsetHeight + 10;
     // the map comes first (F33): above the dock it keeps the key's region whole with every name at its readable size
     // (what ⤢ keeps, LAYOUT-1, MAP-8); on a short window the dock gives way, down to the smallest neck that still reads
@@ -521,10 +523,10 @@ function fitPanels() {
     const sc = neckScale(), N = mapNeed(), A = mapH - chromeH;
     // (short of room, the neck has the dock's width, less its gutter, at the proportions it is drawn in)
     const nsv = dockBody.querySelector('.ds-neck > svg.fd')?.getBoundingClientRect(), asp = nsv?.height ? nsv.width / nsv.height : 2.89;
-    const need = stacked ? (paneW - 38) / asp + (sc ? sc.fixed : NECK_ROW) : neckNeed;
+    const need = stacked ? (paneW - 38) / asp + (sc ? sc.fixed : neckRow()) : neckNeed;
     const auto = Math.min(spare, sc ? Math.min((sc.fixed * N + sc.k * A) / (N + sc.k), need, mapH / 2 - chromeH)
       : stacked ? Math.min(need, mapH / 2 - chromeH) : Math.max(text, Math.min(neckNeed, mapH / 2 - chromeH)));
-    const floor = NECK_MIN / 2.89 + NECK_ROW;
+    const floor = NECK_MIN / 2.89 + neckRow();
     root.setProperty('--dock-body-h', `${Math.round(Math.min(most, Math.max(floor, settings.dockH ?? auto)))}px`);
     root.setProperty('--dock-cover', `${dock.offsetHeight + 10}px`);
     // side by side: the neck as wide as lets it and its row of controls fill the dock's height down to the padding
@@ -1173,17 +1175,11 @@ function showMove(p: BluesPreview | null) {
   shownPv = p; if (p) showOnNeck('chord');
   // a move into the selection is drawn from it; a ii–V into the chord before it (the blues), as its shape alone
   paintMove(p);
-  // the other chord may stand past the edge of the view (a tritone substitute, a row above): the view slides just enough
-  const q = p && handle.moveAt();
-  if (q && onTorus()) {
-    const ps = q.map(Pflat), pad = 0.45, xs = ps.map(v => v[0]), ys = ps.map(v => v[1]), x = Math.min(...xs) - pad, y = Math.min(...ys) - pad;
-    pz.show([x, y, Math.max(...xs) + pad - x, Math.max(...ys) + pad - y]);
-  }
   // the neck stays on the selection; the move's two chords, side by side over it, turn it to the other and back
   const selC = p?.here ? readName(p.here.name) : null, othC = p ? readName(p.name) : null;
   neckPair = selC && othC ? { sel: selC, other: othC, srcFirst: p!.dir !== 'in', on: 'sel' } : null;
   showCard(neckPair ? neckPair.sel : p ? p.name : baseChord());
-  if (!p || !p.here) { lineSlot.replaceChildren(); return; }
+  if (!p || !p.here) { lineSlot.replaceChildren(); showOther(); return; }
   const other = { name: p.name, root: p.root, quality: p.quality };
   const [src, dst] = p.dir === 'in' ? [other, p.here] : [p.here, other];
   // a note the move adds (C → Cadd9: D) or drops, which no voice leads to or from: on the card with no arrow
@@ -1204,21 +1200,34 @@ function showMove(p: BluesPreview | null) {
   lineSlot.replaceChildren(card);
   foldable(card);
   draggable(card);
-  requestAnimationFrame(() => moveCard(0, 0));   // a card of another size keeps the place, inside the map
+  requestAnimationFrame(() => { moveCard(0, 0); showOther(); });   // a card of another size keeps the place, inside the map
 }
-// the transition card starts at the map's bottom right, out of the way; dragged by its head, it keeps its place
+/** the other chord may stand past the edge of the view (a tritone substitute, a row above), or either chord under the
+ *  move's card at the map's bottom left (F113): the view slides just enough */
+function showOther() {
+  const q = handle.moveAt();
+  if (!q || !onTorus()) return;
+  const ps = q.map(Pflat), pad = 0.45, xs = ps.map(v => v[0]), ys = ps.map(v => v[1]), x = Math.min(...xs) - pad, y = Math.min(...ys) - pad;
+  const card = !cardAt.x && !cardAt.y ? lineSlot.firstElementChild?.getBoundingClientRect() : undefined;
+  pz.show([x, y, Math.max(...xs) + pad - x, Math.max(...ys) + pad - y], card && { over: card, boxes: handle.moveBoxes() });
+}
+// the transition card starts at the map's bottom left (F113), clear of a book open over the map there; dragged by its head, it keeps its place
 // for the next one, always inside the map
 let cardAt = { x: 0, y: 0 };
 function moveCard(dx: number, dy: number) {
   const card = lineSlot.firstElementChild as HTMLElement | null;
   if (!card) return;
-  const wrap = lineSlot.parentElement!.getBoundingClientRect(), r = card.getBoundingClientRect();
+  const wrap = lineSlot.parentElement!.getBoundingClientRect();
+  const book = document.documentElement.classList.contains('kb-float') ? document.querySelector('.kb')?.getBoundingClientRect() : undefined;
+  lineSlot.style.left = book?.width && book.left < wrap.left + 60 && book.right < wrap.right - 60 ? `${Math.round(book.right - wrap.left + 10)}px` : '';
+  const r = card.getBoundingClientRect();
   const home = { left: r.left - cardAt.x, top: r.top - cardAt.y };   // where it sits undragged
   const clamp = (v: number, lo: number, hi: number) => Math.min(Math.max(v, lo), Math.max(lo, hi));
   cardAt = { x: clamp(cardAt.x + dx, wrap.left + 4 - home.left, wrap.right - 4 - r.width - home.left),
     y: clamp(cardAt.y + dy, wrap.top + 4 - home.top, wrap.bottom - 4 - r.height - home.top) };
   lineSlot.style.transform = `translate(${cardAt.x}px, ${cardAt.y}px)`;
 }
+new MutationObserver(() => requestAnimationFrame(() => moveCard(0, 0))).observe(document.documentElement, { attributeFilter: ['class'] });   // the book opens or closes
 /** the card folds to its head (the move's name), and stays so for the next moves (F101). Its chevron stays under the
  *  pointer: the card keeps its top, and open again it is moved only as far as it needs to be whole in the map */
 function foldable(card: HTMLElement) {
@@ -1233,7 +1242,7 @@ function foldable(card: HTMLElement) {
     settings.moveFolded = !settings.moveFolded; save(); sync();
     moveCard(0, top - card.getBoundingClientRect().top);
   });
-  card.querySelector('.lc-head .x-close')!.before(b); sync();
+  card.querySelector('.lc-head b')!.before(b); sync();   // at the head's left, the end the card is held by (F113): a narrower card leaves it where it is
 }
 function draggable(card: HTMLElement) {
   const head = card.querySelector<HTMLElement>('.lc-head')!;

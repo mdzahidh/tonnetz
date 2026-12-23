@@ -31,8 +31,8 @@ export interface PanZoom {
    *  moves with it (the key's window, F39). At once where the system asks for less motion */
   slide(dx: number, dy: number, done?: () => void, step?: (e: number) => void): void;
   /** slide just far enough that `box` is whole in the free part of the map, the zoom kept; nothing moves if it already
-   *  is, or cannot be */
-  show(box: [number, number, number, number]): void;
+   *  is, or cannot be. `clear`: boxes to bring out sideways from under a card at the view's left, where there is room */
+  show(box: [number, number, number, number], clear?: { over: DOMRect; boxes: DOMRect[] }): void;
   /** whether a slide is under way */
   sliding(): boolean;
 }
@@ -220,10 +220,16 @@ export function panZoom(svg: SVGSVGElement, inset: () => { left: number; right?:
       };
       raf = requestAnimationFrame(step);
     },
-    show(box) {
+    show(box, clear) {
       const r = svg.getBoundingClientRect(), i = inset(), [x, y, s] = toUser(r.left + i.left, r.top + (i.top ?? 0)), at = [x, y];
       const len = [(r.width - i.left - (i.right ?? 0)) * s, (r.height - (i.top ?? 0) - i.bottom) * s];
-      const [dx, dy] = [0, 1].map(k => box[k + 2] > len[k] ? 0 : Math.min(0, box[k] - at[k]) || Math.max(0, box[k] + box[k + 2] - at[k] - len[k]));
+      let [dx, dy] = [0, 1].map(k => box[k + 2] > len[k] ? 0 : Math.min(0, box[k] - at[k]) || Math.max(0, box[k] + box[k + 2] - at[k] - len[k]));
+      if (clear) {
+        const [l] = toUser(clear.over.left, clear.over.top), [cr, top] = toUser(clear.over.right, clear.over.top), gap = 8 * s;
+        const under = clear.boxes.filter(b => b.y + b.height - dy > top && b.x + b.width - dx > l && b.x - dx < cr + gap);
+        const more = under.length ? cr + gap - Math.min(...under.map(b => b.x - dx)) : 0;
+        if (more > 0 && Math.max(...clear.boxes.map(b => b.x + b.width)) - dx + more <= x + len[0]) dx -= more;
+      }
       if (Math.hypot(dx, dy) > s) this.slide(dx, dy);
     },
     sliding: () => !!slideTo && !!raf,

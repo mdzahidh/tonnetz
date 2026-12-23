@@ -182,6 +182,8 @@ export interface MapHandle {
   chord(c: { name: string; root: number; shape: Pt[]; notes?: string[]; dir?: 'in' | 'out' } | null, look?: 'pick' | 'move', at?: Pt[] | null): void;
   /** where the move shown last drew its other chord (lattice points, in the shape's order), null with none */
   moveAt(): Pt[] | null;
+  /** what the move on show draws, in map units: its two chords' notes, its arrows and their numbers */
+  moveBoxes(): DOMRect[];
   /** draw the blues over the map; returns the region to fit: its chords, their ♭7s and both pentatonics' notes */
   blues(b: BluesOverlay | null): [number, number, number, number] | null;
   /** the flat map on its way to the circle of fifths (F23): 0 the map … 1 the rows above and below the key's slid
@@ -225,6 +227,11 @@ export function renderMap(svg: SVGSVGElement, m: MapModel, enc: Encoding, L: Lay
   const gHalo = layer('halo'), gTris = layer('tris'), gEdges = layer('edges'), gKey = layer('key'), gTt = layer('tritone'), gBluesBase = layer('blues-base'),
     gSel = layer('sel'), gPick = layer('pick'), gMoveBase = layer('trans-base'), gNotes = layer('notes'), gDim = layer('dim'), gMove = layer('trans'), gBadge = layer('badges'), gBlues = layer('blues'),
     gLink = layer('links');
+  // while a move shows, all but its two chords steps back one notch (F115): the map's ground laid thinly over it, once
+  // under what the pick and the move draw (chords, lines, the scale boundary), once over the notes. What the scale
+  // boundary has already set back goes back twice. Holes are left where the two chords lie: relight()
+  const gBack = S('g', { class: 'back', 'pointer-events': 'none' }), gBackNotes = S('g', { class: 'back', 'pointer-events': 'none' });
+  gSel.before(gBack); gDim.after(gBackNotes);
   gLink.setAttribute('pointer-events', 'none');
   gMoveBase.setAttribute('pointer-events', 'none'); gMove.setAttribute('pointer-events', 'none'); gPick.setAttribute('pointer-events', 'none');
   gBluesBase.setAttribute('pointer-events', 'none'); gBlues.setAttribute('pointer-events', 'none');
@@ -254,6 +261,22 @@ export function renderMap(svg: SVGSVGElement, m: MapModel, enc: Encoding, L: Lay
     for (const t of triEls) if (t.faded) t.g.classList.toggle('lit', lit.has(vkey(tri(...t.place))));
     for (const n of noteEls) if (!n.used) n.g.classList.toggle('lit', lit.has(id([n.a, n.b])));
     for (const [e, a, b] of dimEdge) e.style.opacity = (sel.has(a) && sel.has(b)) || (mv.has(a) && mv.has(b)) ? '' : '0.3';
+    stepBack(sel, mv);
+  }
+  /** the blues' ♭7 rings and tags lie over the notes: they go back with their note */
+  const marksBack = (back: (n: string) => boolean) => gBlues.querySelectorAll<SVGElement>('[data-at]').forEach(e => { e.style.opacity = back(e.dataset.at!) ? '0.5' : ''; });
+  function stepBack(sel: Set<string>, mv: Set<string>) {
+    gBack.replaceChildren(); gBackNotes.replaceChildren();
+    svg.classList.toggle('moving', !!litMove.length);
+    marksBack(() => false);
+    if (!litMove.length) return;
+    const of = (q: Pt[]) => [sel, mv].some(s => q.every(p => s.has(id(p))));
+    const holes = triEls.map(t => tri(...t.place)).filter(of).map(q => `M${q.map(p => P(p).join(' ')).join('L')}Z`).join('');
+    const far = 1e3, look = { fill: 'var(--map-bg)', 'fill-opacity': 0.5 };
+    gBack.append(S('path', { d: `M${-far} ${-far}H${far}V${far}H${-far}Z${holes}`, 'fill-rule': 'evenodd', ...look }));
+    for (const n of noteEls) { const p: Pt = [n.a, n.b]; if (sel.has(id(p)) || mv.has(id(p))) continue;
+      const [x, y] = P(p); gBackNotes.append(S('circle', { cx: x, cy: y, r: nr(p) * (L.scale && n.tritoneEnd ? 1.24 : 1.04), ...look })); }
+    marksBack(p => !sel.has(p) && !mv.has(p));
   }
 
   // ---- what is lit wears its own names (F91, F100, MAP-20): the triangle of a chord picked, or of a move's other chord,
@@ -448,7 +471,7 @@ export function renderMap(svg: SVGSVGElement, m: MapModel, enc: Encoding, L: Lay
   gDim.append(dimG);   // above the notes: a faded repeat's circle beside the band would take the click
   }
 
-  const noteEls: { g: SVGElement; a: number; b: number; used: boolean }[] = [];
+  const noteEls: { g: SVGElement; a: number; b: number; used: boolean; tritoneEnd: boolean }[] = [];
   // 5. notes: white circle (or colored), name (degree) per name, VL | TD from the home root
   const home = m.notes.find(n => n.root);
   for (const n of m.notes) {
@@ -515,7 +538,7 @@ export function renderMap(svg: SVGSVGElement, m: MapModel, enc: Encoding, L: Lay
     if (L.scale && n.tritoneEnd) g.append(S('circle', { cx: x, cy: y, r: NR * 1.14, fill: 'none', stroke: '#e53e3e', 'stroke-width': NR * 0.16 }));
     if (geo) { const k = geo.noteScale([n.a, n.b]); g.setAttribute('transform', `translate(${x} ${y}) scale(${k}) translate(${-x} ${-y})`); }
     if (inner(n.b, [n.a, n.b].join())) g.style.opacity = String(shade(n.b, [n.a, n.b].join()) * (+(g.style.opacity || 1)));
-    gNotes.append(g); noteEls.push({ g, a: n.a, b: n.b, used: n.used });
+    gNotes.append(g); noteEls.push({ g, a: n.a, b: n.b, used: n.used, tritoneEnd: !!n.tritoneEnd });
   }
 
   // ---- repeats: a faded chord or note links to the one it repeats, the nearest of the map's own
@@ -760,6 +783,7 @@ export function renderMap(svg: SVGSVGElement, m: MapModel, enc: Encoding, L: Lay
     const dim = t.shape.length >= 3 && t.shape[2][0] === 2 && t.shape[2][1] === -2;
     // its name, where the map's own label would not say it (a 7th or diminished chord)
     if ((t.shape.length > 3 || dim || t.free) && !named(other)) for (const q of others) {
+      if (gBluesBase.querySelector(`[data-chord="${CSS.escape(`${vkey(q.slice(0, 3))} ${t.name}`)}"]`)) continue;   // (the blues' own chord is named there)
       // in its first triangle, clear of the map's own names there and of the picked chord's (G7 → Gmaj7, G13); with no
       // triangle, at its middle, under any note there
       const tr = firstTri(q), mine3 = firstTri(here), at0 = (tr ?? q).map(P), lx = at0.reduce((v, p) => v + p[0] / at0.length, 0);
@@ -900,7 +924,7 @@ export function renderMap(svg: SVGSVGElement, m: MapModel, enc: Encoding, L: Lay
       const cx = (cp[0][0] + cp[1][0] + cp[2][0]) / 3, cy = (cp[0][1] + cp[1][1] + cp[2][1]) / 3;
       // (on a solid base of the map's ground: the map under it, its own name for the triangle, never shows through)
       gBluesBase.append(S('polygon', { points: pts(q), fill: 'var(--map-bg)' }));
-      gBluesBase.append(S('polygon', { class: 'bchord', points: pts(q), fill: MAJOR_FILL, 'fill-opacity': c.current || !b.chords.some(x => x.current) ? 1 : 0.45, stroke: 'var(--mute)', 'stroke-width': w, 'stroke-linejoin': 'round' }));
+      gBluesBase.append(S('polygon', { class: 'bchord', 'data-chord': `${vkey(q)} ${c.name}`, points: pts(q), fill: MAJOR_FILL, 'fill-opacity': c.current || !b.chords.some(x => x.current) ? 1 : 0.45, stroke: 'var(--mute)', 'stroke-width': w, 'stroke-linejoin': 'round' }));
       if (has.has(id(sev))) gBluesBase.append(S('line', { x1: cp[2][0], y1: cp[2][1], x2: P(sev)[0], y2: P(sev)[1], stroke: 'var(--mute)',
         'stroke-width': beginner ? w * 1.5 : w * 2.4, 'stroke-linecap': 'round', 'stroke-dasharray': beginner ? 'none' : `0 ${FS * 0.75}` }));
       if (has.has(id(sev))) sevens.push(sev);
@@ -910,8 +934,8 @@ export function renderMap(svg: SVGSVGElement, m: MapModel, enc: Encoding, L: Lay
     // the ♭7s: a ring as fine as the chord outlines, and a tag
     for (const p of sevens) {
       const [x, y] = P(p);
-      gBlues.append(S('circle', { class: 'bsev', cx: x, cy: y, r: NR * 1.02, fill: 'none', stroke: 'var(--mute)', 'stroke-width': FS * 0.12 }),
-        S('text', { x: x - NR * 1.05, y: y + NR * 1.25, 'font-size': FS * 0.75, 'font-weight': 700, fill: 'var(--map-ink)', 'text-anchor': 'middle',
+      gBlues.append(S('circle', { class: 'bsev', 'data-at': id(p), cx: x, cy: y, r: NR * 1.02, fill: 'none', stroke: 'var(--mute)', 'stroke-width': FS * 0.12 }),
+        S('text', { 'data-at': id(p), x: x - NR * 1.05, y: y + NR * 1.25, 'font-size': FS * 0.75, 'font-weight': 700, fill: 'var(--map-ink)', 'text-anchor': 'middle',
           stroke: 'var(--map-bg)', 'stroke-width': FS * 0.18, 'paint-order': 'stroke' }, '♭7'));
     }
     // the pentatonic: a broad blue band along each run of fifths, over the chords' fills
@@ -950,7 +974,7 @@ export function renderMap(svg: SVGSVGElement, m: MapModel, enc: Encoding, L: Lay
   // renderer then rolls up (rings.ts, stripModel). Progress runs 0 (the map) … 1 (the strip).
   const bMid = m.triangles.find(t => t.star)?.place[2] ?? 0;
   const [ox, oy] = Pflat([0, 0]), [px, py] = Pflat([4, -1]), dUp: Pt = [px - ox, py - oy];
-  const faders = [gHalo, gKey, gTt, gDim, gBluesBase, gSel, gMoveBase, gMove, gBadge, gBlues, gLink];   // (the lattice's lines go with their rows)
+  const faders = [gHalo, gKey, gTt, gDim, gBluesBase, gSel, gMoveBase, gMove, gBadge, gBlues, gLink, gBack, gBackNotes];   // (the lattice's lines go with their rows)
   let prog = 0, raf = 0, copies: { g: SVGElement; sign: number }[] | null = null;
   const ease = (t: number) => { t = Math.max(0, Math.min(1, t)); return t * t * (3 - 2 * t); };
   const base = new Map<SVGElement, number>();
@@ -1041,5 +1065,5 @@ export function renderMap(svg: SVGSVGElement, m: MapModel, enc: Encoding, L: Lay
   // (a slide to a new key, F34: the halo spans the old key's window too, so the view never crosses empty page)
   const halo = (cover: Pt[] | null) => { if (!geo) drawHalo(cover ?? []); };
   const layers = () => ({ root, defs: svg.querySelector('defs')!, halo: gHalo, content: [...root.children].filter(g => g !== gHalo) as SVGGElement[] });
-  return { box, keyBox, select, transition, selectNote, chord, blues, circle, focus, halo, layers, moveAt: () => moveQ };
+  return { box, keyBox, select, transition, selectNote, chord, blues, circle, focus, halo, layers, moveAt: () => moveQ, moveBoxes: () => [gSel, gPick, gMove].flatMap(l => [...l.querySelectorAll<SVGGraphicsElement>('circle, path, text')].filter(e => e.getClientRects().length).map(e => e.getBBox())) };
 }

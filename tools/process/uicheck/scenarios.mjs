@@ -101,9 +101,9 @@ export const SCENARIOS = [
         for (const [r, k, want] of [[9, 'm', 'A minor'], [1, '', 'D♭ major']]) { await pg.click(Q(r, k)); await pg.waitForTimeout(100); const b = await title(pg); if (b.text !== want || b.x !== a.x || b.y !== a.y) bad.push(`${at}: "${b.text}" at ${b.x}, ${b.y}, not "${want}" at ${a.x}, ${a.y}`); }
         await pg.context().close(); }
       const bl = await t.open('/?view=blues'); if ((await title(bl)).text !== 'Blues in A') bad.push('the Blues view is not titled Blues in A');
-      const pg = await t.open('/?chord=Dm#0'); await pg.waitForTimeout(500); await pg.click('[data-move="out|G"]'); await pg.waitForTimeout(700);
+      const pg = await t.open('/?chord=Dm#0'); await pg.waitForTimeout(500);
       const state = () => pg.evaluate(() => ({ vb: document.querySelector('svg.map').getAttribute('viewBox').split(' ').map(Number), sel: document.querySelectorAll('svg.map g.sel line').length, arrows: [...document.querySelectorAll('svg.map g.trans path')].filter(p => p.getAttribute('marker-end')).length, panel: document.querySelector('.panel').textContent.slice(0, 2), card: !!document.querySelector('.line-card') }));
-      const s0 = await state(); await pg.mouse.move(500, 420); await pg.mouse.down(); await pg.mouse.move(250, 330, { steps: 8 }); await pg.mouse.up(); await pg.waitForTimeout(200);
+      const v0 = (await state()).vb; await pg.click('[data-move="out|G"]'); await pg.waitForTimeout(900); const s0 = { ...await state(), vb: v0 }; await pg.mouse.move(500, 420); await pg.mouse.down(); await pg.mouse.move(250, 330, { steps: 8 }); await pg.mouse.up(); await pg.waitForTimeout(200);
       if (Math.abs((await state()).vb[0] - s0.vb[0]) < 1) bad.push('the drag did not move the map');
       await pg.click(Q(0, '')); await pg.waitForTimeout(700); const s1 = await state();
       if (Math.hypot(s1.vb[0] - s0.vb[0], s1.vb[1] - s0.vb[1]) > 0.05) bad.push(`the key's button brings the view to ${s1.vb.map(x => x.toFixed(1))}, not ${s0.vb.map(x => x.toFixed(1))}`);
@@ -128,7 +128,7 @@ export const SCENARIOS = [
         for (const [what, q] of [['a chord', 'svg.map g.tri text'], ['a note', 'svg.map g.note text']]) { const p = await mid(pg, q); if (!p) { if (name !== 'circle') bad.push(`${name}: no ${what.slice(2)} in view to drag`); continue; } await drag(pg, `${name}, from ${what}`, p, [p[0] + 260, p[1] + 90]); }
         await pg.context().close(); }
       const pg = await t.open('/?chord=Dm#0'); await pg.waitForTimeout(500); await pg.click('[data-move="out|G"]'); await pg.waitForTimeout(700);
-      const h = await pg.locator('.line-card .lc-head').boundingBox(); await drag(pg, 'the move\'s card', [h.x + 40, h.y + 12], [h.x - 200, h.y - 120]);
+      const h = await pg.locator('.line-card .lc-head').boundingBox(); await drag(pg, 'the move\'s card', [h.x + 80, h.y + 12], [h.x + 280, h.y - 120]);
       const g = await pg.locator('.dock-grip').boundingBox(); await drag(pg, 'the neck\'s edge', [g.x + g.width * 0.3, g.y + g.height / 2], [g.x + g.width * 0.3, g.y + 90]);
       check(!bad.length, bad.join('; ')); } },
   { name: 'move-ends', finding: 'F107', does: 'Pick Dm and show its move to G, then the move from A7 into Dm: the chord a move leaves has one color and the chord it lands on another, the same two on the map (outline and rings), in the move\'s window (title, names, dots, arrows) and over the neck, whichever of the two is the chord picked. Close the window: the chord picked has the first color again, its outline, tint and rings, as before any move. Type F♯dim7, which has no triangle: its line and its four rings are in that color too, and so is its name over the neck.',
@@ -592,17 +592,18 @@ export const SCENARIOS = [
         if (!mv || mv !== card) bad.push(`the move's card is ${mv || 'not shown'}, the other cards ${card}`); }
       check(!bad.length, bad.join(' · ')); } },
 
-  { name: 'move-card', finding: 'F101', does: 'Pick Em in C and show a move: its card opens over the map. Fold it with its chevron: only the move\'s name is left, the chevron has not moved. Drag it by its head: it goes along. Show another move: its card is folded too, in the same place. Reload: still folded. Open it again: the diagram is back, whole inside the map.',
+  { name: 'move-card', finding: 'F101', does: 'Pick Em in C and show a move: its card opens at the map\'s bottom left. Fold it with its chevron: only the move\'s name is left, the chevron has not moved. Drag it by its head: it goes along. Show another move: its card is folded too, in the same place. Reload: still folded. Open it again: the diagram is back, whole inside the map.',
     async run(t) { const bad = [], pg = await t.open('/?chord=Em#0', { viewport: { width: 1440, height: 900 } }); await pg.waitForTimeout(400);
       const show = async i => { await pg.locator('aside.panel [data-move]:visible').nth(i).click(); await pg.waitForTimeout(500); };
       const at = () => pg.evaluate(() => { const R = q => { const r = document.querySelector(q)?.getBoundingClientRect(); return r && { x: r.left, y: r.top, b: r.bottom, r: r.right, h: r.height }; };
         return { card: R('.line-card'), fold: R('.lc-fold'), map: R('.mapwrap'), dia: !!document.querySelector('.line-card svg.line-diagram')?.getClientRects().length, name: document.querySelector('.line-card .lc-head b')?.textContent }; });
       await show(0); const a = await at(); if (!a.dia) bad.push('the card opens without its diagram');
+      if (Math.abs(a.card.x - a.map.x - 10) > 2) bad.push(`the card opens ${Math.round(a.card.x - a.map.x)}px from the map's left`);
       await pg.click('.lc-fold'); await pg.waitForTimeout(100); const b = await at();
       if (b.dia || b.card.h > 50) bad.push(`folded, the card is ${Math.round(b.card.h)}px high`);
       if (Math.hypot(b.fold.x - a.fold.x, b.fold.y - a.fold.y) > 1.5) bad.push('the chevron moves as the card folds');
-      await pg.mouse.move(b.card.x + 40, b.card.y + 18); await pg.mouse.down(); await pg.mouse.move(b.card.x - 160, b.card.y - 62, { steps: 6 }); await pg.mouse.up(); const c = await at();
-      if (Math.abs(c.card.x - b.card.x + 200) > 2 || Math.abs(c.card.y - b.card.y + 80) > 2) bad.push(`folded, a drag of 200, 80 moves it ${Math.round(b.card.x - c.card.x)}, ${Math.round(b.card.y - c.card.y)}`);
+      await pg.mouse.move(b.card.x + 80, b.card.y + 18); await pg.mouse.down(); await pg.mouse.move(b.card.x + 280, b.card.y - 62, { steps: 6 }); await pg.mouse.up(); const c = await at();
+      if (Math.abs(c.card.x - b.card.x - 200) > 2 || Math.abs(c.card.y - b.card.y + 80) > 2) bad.push(`folded, a drag of 200, 80 moves it ${Math.round(c.card.x - b.card.x)}, ${Math.round(b.card.y - c.card.y)}`);
       await show(1); const d = await at(); if (d.dia || d.name === a.name || Math.abs(d.card.y - c.card.y) > 2) bad.push('the next move does not keep the card folded and in place');
       await pg.reload(); await pg.waitForTimeout(500); await show(0); if ((await at()).dia) bad.push('after a reload the card is not folded');
       await pg.click('.lc-fold'); await pg.waitForTimeout(100); const e = await at();
@@ -1169,7 +1170,8 @@ export const SCENARIOS = [
   { name: 'dim-stretch', finding: 'RR2A4, decision 29', does: 'In C major at Intermediate type B° and show its triads on strings 6–4 across all boxes: the root-position shape at 7–5–3 is drawn like every other inversion, and the line under the neck says "Root position on strings 6–4: a five-fret stretch near the nut, easier higher up."',
     async run(t) { const pg = await t.open('/#0'); await pg.click('button[data-level=intermediate]'); await type(pg, 'B°'); await pg.waitForTimeout(150);
       await pg.locator('.dock-body button', { hasText: /^Triads$/ }).first().click(); await pg.waitForTimeout(120);
-      await pg.locator('.dock-body button', { hasText: /^6–4$/ }).first().click(); await pg.waitForTimeout(120);
+      if (await pg.isVisible('.sets-more')) await pg.click('.sets-more');
+      await pg.locator('.dock-body .set-list button', { hasText: /^6–4$/ }).click(); await pg.waitForTimeout(120);
       await pg.click('.dock-body g.boxlab.all'); await pg.waitForTimeout(150);
       const titles = await pg.$$eval('.dock-body polyline.fd-link > title', e => e.map(x => x.textContent));
       const cap = ((await pg.textContent('.dock-body')) ?? '').replace(/\s+/g, ' ');
@@ -1994,16 +1996,16 @@ export const SCENARIOS = [
         if (Math.abs(u[2] - w[2]) > w[2] * 0.001) bad.push('the zoom changes as the circle turns'); }
       check(!bad.length, bad.join(' · ')); } },
 
-  { name: 'neck-subject', finding: 'F77', does: 'In C major at Intermediate, pick Em: over the neck, on a line of its own, the scale (C Ionian) and Em are tabs, Em pressed. Show the move to Am: the tabs read C Ionian | Em → Am, Em pressed, Am in the moves\' color. Press Am: the neck draws Am. The notes button opens a card, "Am on the neck", numbered from A; Esc closes it. Press C Ionian: the neck draws the scale. Type Em again (the chord already picked): the neck draws Em again. On a 13-inch laptop (1280 × 800) at Advanced, with F♯m7♭5 → G shown, the tabs and the controls each fit within the neck, none cut off and nothing over the neck\'s help mark. In the Blues view, a bar picked shows the blues scale and A7 as tabs. On a wide screen (1920 × 1080) the tabs start at the open strings\' column left of the nut, and the chord\'s controls start under the chord\'s tab (F82).',
+  { name: 'neck-subject', finding: 'F77', does: 'In C major at Intermediate, pick Em: over the neck the scale (C Ionian) and Em are tabs, Em pressed, and the chord\'s controls follow on the same line (F114). Show the move to Am: the tabs read C Ionian | Em → Am, Em pressed, Am in the moves\' color. Press Am: the neck draws Am. The notes button opens a card, "Am on the neck", numbered from A; Esc closes it. Press C Ionian: the neck draws the scale. Type Em again (the chord already picked): the neck draws Em again. On a 13-inch laptop (1280 × 800) at Advanced, with F♯m7♭5 → G shown, the tabs and the controls each fit within the neck, none cut off and nothing over the neck\'s help mark. In the Blues view, a bar picked shows the blues scale and A7 as tabs. On a wide screen (1920 × 1080) the tabs start at the open strings\' column left of the nut (F82).',
     async run(t) { const bad = [], pg = await t.open('/?chord=Em', { viewport: { width: 1440, height: 900 } });
       await pg.click('button[data-level=intermediate]'); await pg.waitForTimeout(200);
       const st = () => pg.evaluate(() => { const sb = document.querySelector('.dock-body .ds-subject'), tl = document.querySelector('.dock-body .ds-tools');
         return { tabs: sb ? [...sb.querySelectorAll('.pc')].map(b => (b.getAttribute('aria-pressed') === 'true' ? '*' : '') + b.textContent.trim() + '.' + [...b.classList].filter(c => c !== 'pc').join('')).join(' ') : '',
-          own: !!sb && !!tl && sb.getBoundingClientRect().bottom <= tl.getBoundingClientRect().top + 1,
+          own: !!sb && !!tl && Math.abs(sb.getBoundingClientRect().top - tl.getBoundingClientRect().top) <= 1 && tl.getBoundingClientRect().left >= sb.getBoundingClientRect().right,
           neck: document.querySelector('.dock-body .ds-neck > svg.fd')?.getAttribute('aria-label') ?? '' }; });
       let s = await st();
       if (s.tabs !== 'C Ionian.scale *Em.one') bad.push(`Em picked: tabs "${s.tabs}"`);
-      if (!s.own) bad.push('the tabs are not on a line of their own over the controls');
+      if (!s.own) bad.push('the controls are not on the tabs\' line, after them');
       await pg.locator('[data-move="out|Am"]').first().click(); await pg.waitForTimeout(200); s = await st();
       if (s.tabs !== 'C Ionian.scale *Em.selfrom Am.otherto') bad.push(`move shown: tabs "${s.tabs}"`);
       await pg.click('.dock-body .ds-subject .pc.other'); await pg.waitForTimeout(200); s = await st();
@@ -2021,10 +2023,8 @@ export const SCENARIOS = [
       const pw = await t.open('/?chord=Em', { viewport: { width: 1920, height: 1080 } }); await pw.click('button[data-level=intermediate]'); await pw.waitForTimeout(300);
       const al = await pw.evaluate(() => { const sb = document.querySelector('.dock-body .ds-subject'), first = sb.querySelector('.pc').getBoundingClientRect().left;
         const open = Math.min(...[...document.querySelectorAll('.dock-body svg.fd circle.sc-dot.dim')].map(c => c.getBoundingClientRect().left));
-        const chord = sb.querySelector('.pc:not(.scale)').getBoundingClientRect().left, tools = document.querySelector('.dock-body .ds-tools > *').getBoundingClientRect().left;
-        return [first - open, tools - chord].map(Math.round); });
+        return [Math.round(first - open)]; });
       if (Math.abs(al[0]) > 3) bad.push(`1920 × 1080: the tabs start ${al[0]}px off the open strings' column`);
-      if (Math.abs(al[1]) > 2) bad.push(`1920 × 1080: the controls start ${al[1]}px off the chord's tab`);
       const pl = await t.open('/', { viewport: { width: 1280, height: 800 } });
       await pl.click('button[data-level=advanced]'); await type(pl, 'F#m7b5'); await pl.waitForTimeout(200);
       await pl.locator('[data-move]').first().click(); await pl.waitForTimeout(300);
@@ -2040,6 +2040,50 @@ export const SCENARIOS = [
       const bt = await pb.evaluate(() => [...document.querySelectorAll('.dock-body .ds-subject .pc')].map(b => (b.getAttribute('aria-pressed') === 'true' ? '*' : '') + b.textContent.trim()).join(' '));
       if (!/minor pentatonic|blues scale/.test(bt) || !/\*A7/.test(bt)) bad.push(`Blues, A7: tabs "${bt}"`);
       check(!bad.length, some(bad, 6)); } },
+  { name: 'neck-row', finding: 'F114', does: 'At four window sizes, from 1280 × 720 to 1920 × 1080, at Advanced, type short and long chords and show a move of each: what the neck shows and the chord\'s controls stay on as many lines at a size whatever the chord, nothing laid over anything or cut off (only a long scale\'s name may end in …), and the neck does not move. Where the triads\' strings are in a menu, it opens, 4–2 picks those strings and closes it, and Esc closes it.',
+    async run(t) { const bad = [];
+      for (const [width, height] of [[1280, 720], [1366, 650], [1440, 900], [1920, 1080]]) for (const lv of ['advanced']) {
+        const pg = await t.open('/#0', { viewport: { width, height } }); await pg.click(`button[data-level=${lv}]`); await pg.waitForTimeout(200);
+        const looks = new Set(), tops = new Set();
+        for (const c of ['Dm', 'F#m7b5', 'Gmaj7', 'Dbmaj7#11']) for (const mv of [false, true]) {
+          if (mv) { const b = pg.locator('aside.panel [data-move]:visible'); if (!(await b.count())) continue; await b.first().click(); } else await type(pg, c);
+          await pg.waitForTimeout(200);
+          const s = await pg.evaluate(() => { const R = e => e.getBoundingClientRect(), bar = document.querySelector('.ds-bar'), cell = R(bar.closest('.dock-scale'));
+            const kids = [...bar.querySelectorAll('.ds-subject > *, .ds-tools > *')].filter(e => e.getClientRects().length), hit = [];
+            for (let i = 0; i < kids.length; i++) { const a = R(kids[i]); if (a.right > cell.right + 1) hit.push(`${kids[i].textContent} ${Math.round(a.right - cell.right)}px past the end`);
+              for (const k of kids.slice(i + 1)) { const b = R(k); if (a.left < b.right - 1 && a.right > b.left + 1 && a.top < b.bottom - 1 && a.bottom > b.top + 1) hit.push(`${kids[i].textContent} over ${k.textContent}`); } }
+            const sc = bar.querySelector('.pc.scale'), left = bar.querySelector('.ds-left');
+            return { cls: bar.className, hit, top: Math.round(R(document.querySelector('.ds-neck > svg.fd')).top), cut: sc.scrollWidth > sc.clientWidth + 1 ? sc.clientWidth : 0, leftCut: !!left && left.scrollWidth > left.clientWidth + 1 }; });
+          looks.add(s.cls); tops.add(s.top); if (s.hit.length || s.leftCut || s.cut && s.cut < 60) bad.push(`${width} ${lv} ${c}${mv ? ' →' : ''}: ${[...s.hit, s.leftCut ? 'what the shape leaves out is cut' : '', s.cut ? `scale tab ${s.cut}px` : ''].filter(Boolean).join(', ')}`);
+        }
+        if (looks.size > 1 || tops.size > 1) bad.push(`${width} ${lv}: the row is ${[...looks].join(' / ')}, the neck's top at ${[...tops].join(', ')}`);
+        if (looks.has('ds-bar menu') && width === 1440) { await type(pg, 'Dm'); await pg.click('.sets-more'); await pg.locator('.set-list button', { hasText: '4–2' }).click(); await pg.waitForTimeout(200);
+          const on = await pg.evaluate(() => [document.querySelector('.sets-more').textContent, document.querySelector('.set-list').getClientRects().length].join()); if (on !== '4–2,0') bad.push(`${width}: 4–2 picked from the menu: ${on}`);
+          await pg.click('.sets-more'); await pg.keyboard.press('Escape'); if (await pg.$eval('.set-list', e => e.getClientRects().length)) bad.push('Esc leaves the strings\' menu open'); }
+        await pg.close();
+      }
+      check(!bad.length, some(bad, 14)); } },
+  { name: 'move-steps-back', finding: 'F115', does: 'In C, pick Dm: the map is at full strength. Show its move to G: everything but the two chords steps back one notch, the two chords and their notes do not; with the scale boundary on, what is outside it is further back than what is inside, and the boundary itself goes back with the inside. Close the card: the map is at full strength again. The same in the Blues view and on the circle of fifths. A move\'s card never lies over the move\'s notes, where the map has room beside it.',
+    async run(t) { const bad = [];
+      const back = pg => pg.evaluate(() => { const n = document.querySelectorAll('svg.map .back circle').length, p = document.querySelector('svg.map .back path'); 
+        return { n, p: !!p, holes: p ? p.getAttribute('d').split('M').length - 2 : 0, notes: document.querySelectorAll('svg.map g.notes g.note').length }; });
+      const hidden = pg => pg.evaluate(() => { const c = document.querySelector('.line-card')?.getBoundingClientRect(); return c ? [...document.querySelectorAll('svg.map .trans circle, svg.map .sel circle, svg.map .pick circle')].map(e => e.getBoundingClientRect()).filter(b => b.width && b.left < c.right && b.right > c.left && b.top < c.bottom && b.bottom > c.top).length : -1; });
+      const pg = await t.open('/?chord=Dm#0', { viewport: { width: 1440, height: 900 } }); await pg.waitForTimeout(300);
+      let b = await back(pg); if (b.p || b.n) bad.push('with no move shown the map is set back');
+      const n = await pg.locator('aside.panel [data-move]:visible').count();
+      for (let i = 0; i < Math.min(n, 8); i++) { await pg.locator('aside.panel [data-move]:visible').nth(i).click(); await pg.waitForTimeout(900); const h = await hidden(pg); if (h) bad.push(`move ${i}: the card over ${h} of its notes`); }
+      await pg.locator('aside.panel [data-move]:visible').first().click(); await pg.waitForTimeout(900); b = await back(pg);
+      if (b.holes !== 2 || b.notes - b.n !== 5) bad.push(`Dm → G: ${b.holes} chords and ${b.notes - b.n} notes stay forward, not 2 and 5`);
+      await pg.click('.line-card .x-close'); await pg.waitForTimeout(200); b = await back(pg); if (b.p || b.n) bad.push('the card closed, the map stays set back');
+      // with the scale boundary: the boundary under the veil, what is outside it set back already
+      await pg.click('button.toggle[data-l=scale]'); await pg.waitForTimeout(300); await pg.locator('aside.panel [data-move]:visible').first().click(); await pg.waitForTimeout(900);
+      const o = await pg.evaluate(() => { const ls = [...document.querySelector('svg.map g.back').parentElement.children], at = c => ls.findIndex(x => x.classList.contains(c)); return { under: at('key') >= 0 && at('key') < at('back'), out: document.querySelectorAll('svg.map g.note[style*="opacity"]').length }; });
+      if (!o.under || !o.out) bad.push(`scale boundary: ${JSON.stringify(o)}`);
+      const bl = await t.open('/?view=blues', { viewport: { width: 1440, height: 900 } }); await bl.locator('button.bar').first().click(); await bl.waitForTimeout(200);
+      await bl.locator('aside.panel button.move').first().click(); await bl.waitForTimeout(700); if (!(await back(bl)).p) bad.push('Blues: a move does not set the map back');
+      const ci = await t.open('/?chord=Dm#0', { viewport: { width: 1440, height: 900 } }); await ci.click('button.toggle[data-circle]'); await ci.waitForFunction(() => document.querySelectorAll('svg.map g.tri').length === 48 && !document.querySelector('.map.circling'), null, { timeout: 15000 }); await ci.waitForTimeout(300); await type(ci, 'Dm'); await ci.waitForTimeout(300);
+      await ci.locator('aside.panel [data-move]:visible').first().click(); await ci.waitForTimeout(500); if (!(await back(ci)).p) bad.push('circle of fifths: a move does not set it back');
+      check(!bad.length, some(bad, 8)); } },
   { name: 'distances', finding: 'F79, F80, F103', does: 'In C major at Intermediate, no switch puts distances on the map and no number of theirs is on it. Pick Em: its details read "From C: VL 1 · TD₁₂ 4.04"; pick the note E: "From C: VL 4 · TD₁₂ 2.37"; at Beginner neither. Color offers function, major/minor and Distances; Distances colors by TD₁₂, and its menu (a chevron) switches to VL, which the legend then names; Esc closes the menu, and the choice is kept after a reload. At Beginner there is no Distances. The map\'s legend always shows ▲ major and ▼ minor: in their red and blue with major/minor, outlined with function; the Blues legend too.',
     async run(t) { const bad = [], pg = await t.open('/'); await pg.click('button[data-level=intermediate]'); await pg.waitForTimeout(150);
       const toggles = await pg.$$eval('.layers .toggle', e => e.filter(x => x.getClientRects().length).map(x => x.textContent.trim()));
