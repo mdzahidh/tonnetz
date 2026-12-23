@@ -75,7 +75,7 @@ describe('the key changes the story, not the moves', () => {
     // (F♯ in C has no numeral: decision 23; its dominant and substitute are listed, unnumbered, not V7/♯IV)
     expect(movesIn(C, major(6)).map(i => `${i.chord} ${i.numeral}`)).toEqual(['C♯7 ', 'G7 ']));
   it('a chord borrowed from the parallel minor gets the moves that lead to it in the key', () =>
-    expect(movesIn(C, major(3)).map(i => `${i.chord} ${i.numeral}`)).toEqual(['C I', 'B♭ ♭VII', 'E7 subV7/♭III']));
+    expect(movesIn(C, major(3)).map(i => `${i.chord} ${i.numeral}`)).toEqual(['C I', 'B♭ ♭VII', 'B♭7 V7/♭III', 'E7 subV7/♭III']   /* its own dominant 7th beside the ♭VII triad: PRAC1 */));
 });
 
 describe('moves to a chord in any key', () => {
@@ -122,7 +122,7 @@ describe('in step with the notes (reference/key-story/data/transitions.json)', (
     .map(m => `${m.key} ${m.kind} ${m.from}>${m.to}`).map(x => UNNUMBERED.has(x) ? x.replace(/>.*$/, '>') : x));
   it('every move in the notes is a move the app shows', () => expect([...theirs].filter(x => !app.has(x))).toEqual([]));
   // moves the app added since the last round, whose lines are asked of Newton (ERRATA R4)
-  const PENDING = new Set(['major in V>I', 'minor in V>i']);
+  const PENDING = new Set(['major in V>I', 'minor in V>i', 'minor in V7/III>III', 'minor in V7/VI>VI', 'minor in V7/VII>VII'])   // (V7/III, V7/VI: the app's own rows, PRAC1);
   it('every move the app shows has a line from the notes (or is asked for)', () =>
     expect([...app].filter(x => !theirs.has(x) && !PENDING.has(x))).toEqual([]));
 });

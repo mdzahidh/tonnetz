@@ -398,6 +398,28 @@ export function voiceMoves(src: string[], dst: string[]) {
   src.forEach((a, i) => { const b = dst[best[i]], f = d(a, b); if (f === 0) held.push(a); else mv.push({ from: a, to: b, frets: f }); });
   return { held, moves: mv };
 }
+/** Moves in everyday use that the tables above do not hold, by the exact chords (F93, PRAC1; the library of ARCH D5 takes
+ *  them over). [the chord moved from, the one moved to: letter steps, half steps, symbol; the term; why; at which level;
+ *  its place among the moves out of the first chord]. Read from either end by readIn */
+export interface Everyday { from: [number, number, string]; to: [number, number, string]; term: string; why: string; mid?: true; rank: number }
+export const EVERYDAY: Record<'' | 'm', Everyday[]> = {
+  '': [
+    { from: [3, 5, '7'], to: [0, 0, ''], term: 'plagal return (blues)', why: 'IV7–I: home again from the blues’ IV7, whose ♭7 is the key’s ♭3.', rank: -3 },
+    { from: [3, 5, '7'], to: [0, 0, '7'], term: 'plagal return (blues)', why: 'IV7–I7: in a 12-bar blues, bars 6–7.', rank: -2.5 },
+    { from: [4, 7, '7'], to: [3, 5, '7'], term: 'blues retrogression', why: 'V7–IV7: bars 9–10 of a 12-bar blues, stepping back to IV7 on the way home.', rank: 2.5 },
+    { from: [4, 7, '7'], to: [0, 0, '7'], term: 'dominant resolution (blues)', why: 'V7–I7: home in a blues, where the I is a dominant 7th itself.', rank: 0.5 },
+    { from: [0, 0, '7'], to: [3, 5, '7'], term: 'to the IV7 (blues)', why: 'I7–IV7: the first change of a 12-bar blues.', rank: 0.5 },
+    { from: [0, 0, '7'], to: [4, 7, '7'], term: 'to the V7 (blues)', why: 'I7–V7: into the last line of a 12-bar blues, and its turnaround.', rank: 0.6 },
+    { from: [0, 0, ''], to: [0, 0, '7'], term: 'home turns dominant', why: 'I–I7: the added ♭7 makes home the dominant 7th of IV, the usual way on to it.', rank: 5.5 },
+    { from: [4, 7, 'm7'], to: [0, 0, '7'], term: 'a ii–V into IV', why: 'I7 gets its own ii: with IV after it, the ii–V–I of IV.', mid: true, rank: 0 },
+  ],
+  m: [
+    { from: [3, 5, 'm7'], to: [4, 7, '7'], term: 'Predominant to dominant', why: 'iv7–V7: the minor key’s main approach to its dominant, with 7ths.', rank: -1 },
+    { from: [0, 0, 'm'], to: [0, 0, '7'], term: 'home turns dominant', why: 'i–I7: the raised 3rd makes the home root the dominant 7th of iv, the usual way on to it.', rank: 7.5 },
+    { from: [4, 7, '7'], to: [0, 0, '7'], term: 'Down a 5th', why: 'V7–I7, one dominant 7th to the next: I7 leads on to iv.', rank: 1.5 },
+    { from: [4, 7, 'm7♭5'], to: [0, 0, '7'], term: 'a ii–V into iv', why: 'I7 gets its own iiø7: with iv after it, the ii–V–i of iv.', mid: true, rank: 0 },
+  ],
+};
 /** a root as players write it: no double accidentals, no F♭ C♭ E♯ B♯ (the tritone sub of B♭7 is E7, not F♭7) */
 const SIMPLE: Record<string, string> = { 'F♭': 'E', 'C♭': 'B', 'E♯': 'F', 'B♯': 'C' };
 const simple = (n: string) => SIMPLE[n] ?? (/𝄪|𝄫|♯♯|♭♭/.test(n) ? ['C', 'D♭', 'D', 'E♭', 'E', 'F', 'G♭', 'G', 'A♭', 'A', 'B♭', 'B'][pcOf(n)] : n);
@@ -418,14 +440,12 @@ export function movesIn(key: Key, t: Triad): In[] {
     if (rule.from === 'dom') { root = spellUp(X, 4, 7); rq = '7'; numeral = isTonic ? numeralOf(key, root, rq) : applied('V7', num); }
     else if (rule.from === 'sub') { root = simple(spellUp(X, 1, 1)); rq = '7'; numeral = isTonic ? numeralOf(key, root, rq) : applied('subV7', num); }
     else { root = spellUp(key.tonic, rule.from[0], rule.from[1]); rq = rule.from[2]; numeral = numeralOf(key, root, rq); }
-    // a secondary dominant already listed as a major chord on the same root (VII → III: VII is III's own V) is
-    // not repeated; but the tonic is never its stand-in (I → IV is a departure, I7 → IV a secondary dominant)
-    if (rule.from === 'dom' && !isTonic && out.some(o => pcOf(o.root) === pcOf(root) && pcOf(o.root) !== pcOf(key.tonic)
-      && (o.quality === '' || o.quality === '7'))) continue;
+    // (a chord's own dominant 7th is listed beside the major triad on the same root, never folded into it: the 7th brings
+    // the tritone, and G7 is as much a way into C in A minor as in C: F92, THEORY-10)
     if (pcOf(root) === pcOf(X) && rq === q) continue;                    // never the chord itself
     // (a secondary dominant only into a chord the key numbers; into any other, its own dominant 7th: RR2E6)
     const term = rule.from === 'dom' && !isTonic ? (num ? DOM.term : 'Dominant 7th') : rule.term;
-    const why = rule.from === 'dom' && !isTonic ? DOM.why : rule.from === 'sub' && !isTonic ? SUB.why : rule.why;
+    const why = rule.from === 'dom' && !isTonic ? `Its 3rd rises a half step to ${X}: for a moment ${chordName(X, q)} is treated as home.` : rule.from === 'sub' && !isTonic ? SUB.why : rule.why;
     out.push({ chord: chordName(root, rq), root, quality: rq, numeral, term, why, story: noteMove(key, 'in', numeral, num)?.line,
       ...voiceMoves(chordNotes(root, rq), t.names), rank: 0 });
   }

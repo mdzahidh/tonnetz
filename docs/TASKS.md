@@ -1030,7 +1030,7 @@ The milestones C0 to C6 and why are in [ROADMAP.md](../ROADMAP.md); a milestone'
 next, so that they rest on what the one before it taught.
 
 ### C0.1 · PRAC1 · Every sentence true of its chord, and no dominant hidden
-**Tier:** theory · **Status:** todo
+**Tier:** theory · **Status:** done 2026-12-22 C0.1 (`tests/practice.test.ts`)
 - A sentence written for a triad is shown for a 7th chord only where it is true of its notes; else the sentence goes
   and the move stays (ARCH D5, rule 5). A chord's own dominant 7th is under "What leads here" in all 24 keys (G7 → C in A
   minor, F92). F7 in C goes to C; C7 in C and A7 in A minor have what leads to them; Dm7 goes to E7 in A minor.
@@ -1054,7 +1054,9 @@ next, so that they rest on what the one before it taught.
   key's own part and keeps the chord and the move.
 
 ### C1.4 · — · Outside the key, still named
-**Tier:** theory · **Status:** todo (its two-name part waits on Zahid: F91)
+**Tier:** theory · **Status:** todo
+- A note the lit chord names otherwise wears the chord's name, the map's own under it in small type (C♭ over B); in words
+  it is C♭ (B) (F91, agreed 2026-12-22).
 - Numbers, numerals and the word for why, on whatever is lit outside the key (MAP-20, THEORY-15), in words as well as
   color. Test: the classes of Fm, A♭, B♭7, D7, E7, D♭7, D♭ and F♯m in C, carried to all 12 major keys, and their like in minor.
 

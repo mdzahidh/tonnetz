@@ -20,19 +20,19 @@ keeps G · C → B (−1), E → D (−2)
 Am
 Its relative: most notes shared, other mood
 keeps C–E · G → A (+2)
-3 more in Intermediate
+4 more in Intermediate
 What leads here
 Chords that lead nicely into C.
 G7
 Home: the strongest ending
 keeps G · B → C (+1), D → C (−2), F → E (−1)
+F7
+Back home from the 4 chord, blues style
+keeps C · F → E (−1), A → G (−2), E♭ → E (+1)
 G
 Home: the strongest ending
 keeps G · B → C (+1), D → E (+2)
-F
-The “amen” ending: a soft way home
-keeps C · F → E (−1), A → G (−2)
-3 more in Intermediate
+4 more in Intermediate
 Smoothest moves
 One note moves; the others stay.
 P
@@ -524,21 +524,25 @@ C
 Home: the strongest ending
 home
 keeps G · B → C (+1), D → C (−2), F → E (−1)
+C7
+Home, blues style
+keeps G · B → B♭ (−1), D → C (−2), F → E (−1)
 Am
 Surprise: Am instead of home
 G → A (+2), B → C (+1), D → C (−2), F → E (−1)
+1 more in Intermediate
 What leads here
 Chords that lead nicely into G7.
 D7
 Its own pull chord
 keeps D · F♯ → F (−1), A → G (−2), C → B (−1)
+C7
+To the tension chord, blues style
+keeps G · C → D (+2), E → F (+1), B♭ → B (+1)
 Dm
 The run-up to the tension chord
 keeps D–F · A → G (−2)
-F
-The run-up to the tension chord
-keeps F · A → G (−2), C → B (−1)
-1 more in Intermediate
+2 more in Intermediate
 Smoothest moves
 One note moves; the others stay.
 G♯°7
@@ -783,15 +787,16 @@ Rises a 5th: a soft, light move
 keeps F · B♭ → A (−1), D → C (−2)
 What leads here
 Chords that lead nicely into B♭.
+F7
+Its own pull chord
+keeps F · A → B♭ (+1), C → B♭ (−2), E♭ → D (−1)
 A♭
 Up a whole step, rock style
 A♭ → B♭ (+2), C → D (+2), E♭ → F (+2)
 F
 Falls a 5th: a strong, natural move
 keeps F · A → B♭ (+1), C → D (+2)
-Fm
-Falls a 5th: a strong, natural move
-keeps F · A♭ → B♭ (+2), C → D (+2)
+1 more in Intermediate
 Smoothest moves
 One note moves; the others stay.
 P
@@ -825,6 +830,9 @@ Up a whole step
 E♭ → F (+2), G → A (+2), B♭ → C (+2)
 What leads here
 Chords that lead nicely into E♭.
+B♭7
+Its own pull chord
+keeps B♭ · D → E♭ (+1), F → E♭ (−2), A♭ → G (−1)
 C
 To a darker chord, borrowed from the minor
 keeps G · C → B♭ (−2), E → E♭ (−1)
@@ -1205,14 +1213,25 @@ Common chords to play after C7.
 F
 C7 is F’s own pull chord
 keeps C · E → F (+1), G → F (−2), B♭ → A (−1)
-Dm
-Surprise: it steps up instead
-C → D (+2), E → F (+1), G → F (−2), B♭ → A (−1)
+F7
+To the 4 chord, blues style
+keeps C · E → E♭ (−1), G → F (−2), B♭ → A (−1)
+G7
+To the tension chord, blues style
+keeps G · C → D (+2), E → F (+1), B♭ → B (+1)
+1 more in Intermediate
 What leads here
 Chords that lead nicely into C7.
-B°
-Steps up into the next chord
-B → C (+1), D → C (−2), F → E (−1)
+F7
+Back to the home chord, blues style
+keeps C · F → G (+2), A → B♭ (+1), E♭ → E (+1)
+G7
+Home, blues style
+keeps G · B → B♭ (−1), D → C (−2), F → E (−1)
+C
+Home leans toward the 4 chord
+keeps C–E–G
+1 more in Intermediate
 Smoothest moves
 One note moves; the others stay.
 C♯°7
@@ -1279,6 +1298,9 @@ Common chords to play after A♭7.
 G
 A jazz pull from a half step above
 A♭ → G (−1), C → B (−1), E♭ → D (−1), G♭ → G (+1)
+D♭
+A♭7 is D♭’s own pull chord
+keeps A♭ · C → D♭ (+1), E♭ → D♭ (−2), G♭ → F (−1)
 What leads here
 Chords that lead nicely into A♭7.
 E♭7
@@ -1563,19 +1585,19 @@ keeps B♭ · E♭ → D (−1), G → F (−2)
 Cm
 Its relative: most notes shared, other mood
 keeps E♭–G · B♭ → C (+2)
-3 more in Intermediate
+4 more in Intermediate
 What leads here
 Chords that lead nicely into E♭.
 B♭7
 Home: the strongest ending
 keeps B♭ · D → E♭ (+1), F → E♭ (−2), A♭ → G (−1)
+A♭7
+Back home from the 4 chord, blues style
+keeps E♭ · A♭ → G (−1), C → B♭ (−2), G♭ → G (+1)
 B♭
 Home: the strongest ending
 keeps B♭ · D → E♭ (+1), F → G (+2)
-A♭
-The “amen” ending: a soft way home
-keeps E♭ · A♭ → G (−1), C → B♭ (−2)
-3 more in Intermediate
+4 more in Intermediate
 Smoothest moves
 One note moves; the others stay.
 P
@@ -2067,21 +2089,25 @@ E♭
 Home: the strongest ending
 home
 keeps B♭ · D → E♭ (+1), F → E♭ (−2), A♭ → G (−1)
+E♭7
+Home, blues style
+keeps B♭ · D → D♭ (−1), F → E♭ (−2), A♭ → G (−1)
 Cm
 Surprise: Cm instead of home
 B♭ → C (+2), D → E♭ (+1), F → E♭ (−2), A♭ → G (−1)
+1 more in Intermediate
 What leads here
 Chords that lead nicely into B♭7.
 F7
 Its own pull chord
 keeps F · A → A♭ (−1), C → B♭ (−2), E♭ → D (−1)
+E♭7
+To the tension chord, blues style
+keeps B♭ · E♭ → F (+2), G → A♭ (+1), D♭ → D (+1)
 Fm
 The run-up to the tension chord
 keeps F–A♭ · C → B♭ (−2)
-A♭
-The run-up to the tension chord
-keeps A♭ · C → B♭ (−2), E♭ → D (−1)
-1 more in Intermediate
+2 more in Intermediate
 Smoothest moves
 One note moves; the others stay.
 B°7
@@ -2323,15 +2349,16 @@ Rises a 5th: a soft, light move
 keeps A♭ · D♭ → C (−1), F → E♭ (−2)
 What leads here
 Chords that lead nicely into D♭.
+A♭7
+Its own pull chord
+keeps A♭ · C → D♭ (+1), E♭ → D♭ (−2), G♭ → F (−1)
 B
 Up a whole step, rock style
 B → D♭ (+2), D♯ → F (+2), F♯ → A♭ (+2)
 A♭
 Falls a 5th: a strong, natural move
 keeps A♭ · C → D♭ (+1), E♭ → F (+2)
-A♭m
-Falls a 5th: a strong, natural move
-keeps A♭ · C♭ → D♭ (+2), E♭ → F (+2)
+1 more in Intermediate
 Smoothest moves
 One note moves; the others stay.
 P
@@ -2365,6 +2392,9 @@ Up a whole step
 G♭ → A♭ (+2), B♭ → C (+2), D♭ → E♭ (+2)
 What leads here
 Chords that lead nicely into G♭.
+D♭7
+Its own pull chord
+keeps D♭ · F → G♭ (+1), A♭ → G♭ (−2), C♭ → B♭ (−1)
 E♭
 To a darker chord, borrowed from the minor
 keeps B♭ · E♭ → D♭ (−2), G → G♭ (−1)
@@ -2742,14 +2772,25 @@ Common chords to play after E♭7.
 A♭
 E♭7 is A♭’s own pull chord
 keeps E♭ · G → A♭ (+1), B♭ → A♭ (−2), D♭ → C (−1)
-Fm
-Surprise: it steps up instead
-E♭ → F (+2), G → A♭ (+1), B♭ → A♭ (−2), D♭ → C (−1)
+A♭7
+To the 4 chord, blues style
+keeps E♭ · G → G♭ (−1), B♭ → A♭ (−2), D♭ → C (−1)
+B♭7
+To the tension chord, blues style
+keeps B♭ · E♭ → F (+2), G → A♭ (+1), D♭ → D (+1)
+1 more in Intermediate
 What leads here
 Chords that lead nicely into E♭7.
-D°
-Steps up into the next chord
-D → E♭ (+1), F → E♭ (−2), A♭ → G (−1)
+A♭7
+Back to the home chord, blues style
+keeps E♭ · A♭ → B♭ (+2), C → D♭ (+1), G♭ → G (+1)
+B♭7
+Home, blues style
+keeps B♭ · D → D♭ (−1), F → E♭ (−2), A♭ → G (−1)
+E♭
+Home leans toward the 4 chord
+keeps E♭–G–B♭
+1 more in Intermediate
 Smoothest moves
 One note moves; the others stay.
 E°7
@@ -2816,6 +2857,9 @@ Common chords to play after B7.
 B♭
 A jazz pull from a half step above
 B → B♭ (−1), D♯ → D (−1), F♯ → F (−1), A → B♭ (+1)
+E
+B7 is E’s own pull chord
+keeps B · D♯ → E (+1), F♯ → E (−2), A → G♯ (−1)
 What leads here
 Chords that lead nicely into B7.
 F♯7
@@ -3100,7 +3144,7 @@ keeps C♯ · F♯ → E♯ (−1), A → G♯ (−1)
 D
 Swap one note: a close neighbor
 keeps F♯–A · C♯ → D (+1)
-4 more in Intermediate
+5 more in Intermediate
 What leads here
 Chords that lead nicely into F♯m.
 C♯7
@@ -3188,15 +3232,16 @@ Rises a 5th: a soft, light move
 keeps E · A → G♯ (−1), C♯ → B (−2)
 What leads here
 Chords that lead nicely into A.
+E7
+Its own pull chord
+keeps E · G♯ → A (+1), B → A (−2), D → C♯ (−1)
 E
 Falls a 5th: a strong, natural move
 keeps E · G♯ → A (+1), B → C♯ (+2)
 F♯m
 Its relative: most notes shared, other mood
 keeps A–C♯ · F♯ → E (−2)
-D
-The “amen” move: a soft landing
-keeps A · D → C♯ (−1), F♯ → E (−2)
+1 more in Intermediate
 Smoothest moves
 One note moves; the others stay.
 P
@@ -3377,16 +3422,16 @@ keeps D–F♯ · A → B (+2)
 2 more in Intermediate
 What leads here
 Chords that lead nicely into D.
+A7
+Its own pull chord
+keeps A · C♯ → D (+1), E → D (−2), G → F♯ (−1)
 F♯m
 Swap one note: a close neighbor
 keeps F♯–A · C♯ → D (+1)
 C♯7
 Surprise: D instead of home
 C♯ → D (+1), E♯ → F♯ (+1), G♯ → A (+1), B → A (−2)
-E
-Down a whole step
-E → D (−2), G♯ → F♯ (−2), B → A (−2)
-1 more in Intermediate
+2 more in Intermediate
 Smoothest moves
 One note moves; the others stay.
 P
@@ -3574,15 +3619,16 @@ keeps A–C♯ · E → D (−2), G♯ → F♯ (−2)
 1 more in Intermediate
 What leads here
 Chords that lead nicely into Amaj7.
+E7
+Its own pull chord
+keeps E–G♯ · B → A (−2), D → C♯ (−1)
 E
 Falls a 5th: a strong, natural move
 keeps E–G♯ · B → A (−2)
 F♯m
 Other mood: two notes shared
 keeps A–C♯ · F♯ → E (−2)
-D
-The “amen” move: a soft landing
-keeps A · D → C♯ (−1), F♯ → E (−2)
+1 more in Intermediate
 Smoothest moves
 One note moves; the others stay.
 AmMaj7
@@ -3607,6 +3653,9 @@ In F♯ minor: the 4 chord
 Moves away from home.
 Where it goes
 Common chords to play after Bm7.
+C♯7
+The run-up to the tension chord
+keeps B · D → C♯ (−1), F♯ → E♯ (−1), A → G♯ (−1)
 F♯m
 The “amen” ending: a soft way home
 home
@@ -3659,6 +3708,9 @@ keeps C♯ · E♯ → F♯ (+1), G♯ → A (+1), B → A (−2)
 D
 Surprise: D instead of home
 C♯ → D (+1), E♯ → F♯ (+1), G♯ → A (+1), B → A (−2)
+F♯7
+Falls a 5th: a strong, natural move
+keeps C♯ · E♯ → E (−1), G♯ → F♯ (−2), B → A♯ (−1)
 What leads here
 Chords that lead nicely into C♯7.
 G♯7
@@ -3710,15 +3762,16 @@ keeps D–F♯ · A → B (+2), C♯ → D (+1)
 3 more in Intermediate
 What leads here
 Chords that lead nicely into Dmaj7.
+A7
+Its own pull chord
+keeps A–C♯ · E → D (−2), G → F♯ (−1)
 C♯7
 Surprise: Dmaj7 instead of home
 keeps C♯ · E♯ → F♯ (+1), G♯ → A (+1), B → D (+3)
 E
 Down a whole step
 E → D (−2), G♯ → A (+1), B → A (−2)
-A
-Falls a 5th: a strong, natural move
-keeps A–C♯ · E → D (−2)
+1 more in Intermediate
 Smoothest moves
 One note moves; the others stay.
 DmMaj7
@@ -4024,11 +4077,14 @@ Common chords to play after D7.
 C♯
 A jazz pull from a half step above
 D → C♯ (−1), F♯ → E♯ (−1), A → G♯ (−1), C → C♯ (+1)
-C♯m
-A jazz pull from a half step above
-D → C♯ (−1), F♯ → E (−2), A → G♯ (−1), C → C♯ (+1)
+G
+D7 is G’s own pull chord
+keeps D · F♯ → G (+1), A → G (−2), C → B (−1)
 What leads here
 Chords that lead nicely into D7.
+A7
+Its own pull chord
+keeps A · C♯ → C (−1), E → D (−2), G → F♯ (−1)
 A
 Falls a 5th: a strong, natural move
 keeps A · C♯ → D (+1), E → D (−2)
@@ -4222,7 +4278,7 @@ keeps E · A → G♯ (−1), C → B (−1)
 F
 Swap one note: a close neighbor
 keeps A–C · E → F (+1)
-4 more in Intermediate
+5 more in Intermediate
 What leads here
 Chords that lead nicely into Am.
 E7
@@ -4310,15 +4366,16 @@ Rises a 5th: a soft, light move
 keeps G · C → B (−1), E → D (−2)
 What leads here
 Chords that lead nicely into C.
+G7
+Its own pull chord
+keeps G · B → C (+1), D → C (−2), F → E (−1)
 G
 Falls a 5th: a strong, natural move
 keeps G · B → C (+1), D → E (+2)
 Am
 Its relative: most notes shared, other mood
 keeps C–E · A → G (−2)
-F
-The “amen” move: a soft landing
-keeps C · F → E (−1), A → G (−2)
+1 more in Intermediate
 Smoothest moves
 One note moves; the others stay.
 P
@@ -4499,16 +4556,16 @@ keeps F–A · C → D (+2)
 2 more in Intermediate
 What leads here
 Chords that lead nicely into F.
+C7
+Its own pull chord
+keeps C · E → F (+1), G → F (−2), B♭ → A (−1)
 Am
 Swap one note: a close neighbor
 keeps A–C · E → F (+1)
 E7
 Surprise: F instead of home
 E → F (+1), G♯ → A (+1), B → C (+1), D → C (−2)
-G
-Down a whole step
-G → F (−2), B → A (−2), D → C (−2)
-1 more in Intermediate
+2 more in Intermediate
 Smoothest moves
 One note moves; the others stay.
 P
@@ -4696,15 +4753,16 @@ keeps C–E · G → F (−2), B → A (−2)
 1 more in Intermediate
 What leads here
 Chords that lead nicely into Cmaj7.
+G7
+Its own pull chord
+keeps G–B · D → C (−2), F → E (−1)
 G
 Falls a 5th: a strong, natural move
 keeps G–B · D → C (−2)
 Am
 Other mood: two notes shared
 keeps C–E · A → G (−2)
-F
-The “amen” move: a soft landing
-keeps C · F → E (−1), A → G (−2)
+1 more in Intermediate
 Smoothest moves
 One note moves; the others stay.
 CmMaj7
@@ -4729,6 +4787,9 @@ In A minor: the 4 chord
 Moves away from home.
 Where it goes
 Common chords to play after Dm7.
+E7
+The run-up to the tension chord
+keeps D · F → E (−1), A → G♯ (−1), C → B (−1)
 Am
 The “amen” ending: a soft way home
 home
@@ -4781,6 +4842,9 @@ keeps E · G♯ → A (+1), B → C (+1), D → C (−2)
 F
 Surprise: F instead of home
 E → F (+1), G♯ → A (+1), B → C (+1), D → C (−2)
+A7
+Falls a 5th: a strong, natural move
+keeps E · G♯ → G (−1), B → A (−2), D → C♯ (−1)
 What leads here
 Chords that lead nicely into E7.
 B7
@@ -4832,15 +4896,16 @@ keeps F–A · C → D (+2), E → F (+1)
 3 more in Intermediate
 What leads here
 Chords that lead nicely into Fmaj7.
+C7
+Its own pull chord
+keeps C–E · G → F (−2), B♭ → A (−1)
 E7
 Surprise: Fmaj7 instead of home
 keeps E · G♯ → A (+1), B → C (+1), D → F (+3)
 G
 Down a whole step
 G → F (−2), B → C (+1), D → C (−2)
-C
-Falls a 5th: a strong, natural move
-keeps C–E · G → F (−2)
+1 more in Intermediate
 Smoothest moves
 One note moves; the others stay.
 FmMaj7
@@ -5146,11 +5211,14 @@ Common chords to play after F7.
 E
 A jazz pull from a half step above
 F → E (−1), A → G♯ (−1), C → B (−1), E♭ → E (+1)
-Em
-A jazz pull from a half step above
-F → E (−1), A → G (−2), C → B (−1), E♭ → E (+1)
+B♭
+F7 is B♭’s own pull chord
+keeps F · A → B♭ (+1), C → B♭ (−2), E♭ → D (−1)
 What leads here
 Chords that lead nicely into F7.
+C7
+Its own pull chord
+keeps C · E → E♭ (−1), G → F (−2), B♭ → A (−1)
 C
 Falls a 5th: a strong, natural move
 keeps C · E → F (+1), G → F (−2)

@@ -59,6 +59,13 @@ export const PLAIN_TERM: [RegExp, string, string][] = [
   [/^Neapolitan to dominant/, 'On to the tension chord', 'On to the tension chord'],
   [/^Dorian IV back/, 'Back home from the bright IV', 'Back home from the bright IV'],
   [/^Passing chord/, 'On to a passing chord', 'On to a passing chord'],
+  // the everyday moves (PRAC1)
+  [/^plagal return/, 'Back home from the 4 chord, blues style', 'Back to the home chord, blues style'],
+  [/^blues retrogression/, 'Down to the 4 chord, blues style', 'Down to the 4 chord, blues style'],
+  [/^dominant resolution/, 'Home, blues style', 'Home, blues style'],
+  [/^to the IV7/, 'To the 4 chord, blues style', 'To the 4 chord, blues style'],
+  [/^to the V7/, 'To the tension chord, blues style', 'To the tension chord, blues style'],
+  [/^home turns dominant/, 'Home leans toward the 4 chord', 'Home leans toward the 4 chord'],
   // (RSA15: the jazz backdoor, ♭VII7 → I, is not the rock ♭VII; an augmented V had no plain name)
   [/^Augmented dominant/, 'Pulls home, with one note pushed up', 'A strong pull, with one note pushed up'],
 ];
@@ -108,6 +115,7 @@ export function plainMove(term: string, home: boolean, e: MoveEnds): string {
   const p = plainTerm(term, home), fp = new Set(e.fromNotes.map(pcOf)), tp = new Set(e.toNotes.map(pcOf));
   const shared = [...tp].filter(x => fp.has(x)).length, gone = [...fp].filter(x => !tp.has(x)).length, come = [...tp].filter(x => !fp.has(x)).length;
   const rise = (pcOf(rootOf(e.to)) - pcOf(rootOf(e.from)) + 12) % 12, sus = (n: string) => /sus/.test(n);
+  if (/^on the way to /.test(term)) return term[0].toUpperCase() + term.slice(1);   // (Am → C7 in A minor: On the way to F)
   if (/^Deceptive cadence/.test(term)) return `Surprise: ${e.to} instead of home`;
   // (a sus is named by which way its note moves: the 3rd rises to a 4th, falls to a 2nd; a suspended note "settles"
   // only where it moves and the chord keeps its root: Gsus4 → Cm keeps the C: R7C2, R7C4)

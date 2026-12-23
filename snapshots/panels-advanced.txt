@@ -40,6 +40,11 @@ I → iii
 Tonic substitute
 iii shares two notes with I and can stand in for it, a shade darker.
 keeps E–G · C → B (−1)
+C7
+I → I7
+home turns dominant
+I–I7: the added ♭7 makes home the dominant 7th of IV, the usual way on to it.
+keeps C–E–G
 B°
 I → vii°
 Passing chord
@@ -64,6 +69,11 @@ B
 F
 C
 E
+F7
+IV7 → I
+plagal return (blues)
+IV7–I: home again from the blues’ IV7, whose ♭7 is the key’s ♭3.
+keeps C · F → E (−1), A → G (−2), E♭ → E (+1)
 G
 V → I
 Authentic cadence (V, no 7th)
@@ -353,7 +363,7 @@ Its own dominant 7th first, then other chords common before it in C major.
 A7
 V7/ii → ii
 Secondary dominant
-Its own leading tone rises to the root: for a moment this chord is treated as home.
+Its 3rd rises a half step to D: for a moment Dm is treated as home.
 keeps A · C♯ → D (+1), E → F (+1), G → F (−2)
 tritone: 6 half steps
 +1
@@ -611,7 +621,7 @@ Its own dominant 7th first, then other chords common before it in C major.
 B7
 V7/iii → iii
 Secondary dominant
-Its own leading tone rises to the root: for a moment this chord is treated as home.
+Its 3rd rises a half step to E: for a moment Em is treated as home.
 keeps B · D♯ → E (+1), F♯ → G (+1), A → G (−2)
 tritone: 6 half steps
 +1
@@ -889,7 +899,7 @@ Its own dominant 7th first, then other chords common before it in C major.
 C7
 V7/IV → IV
 Secondary dominant
-Its own leading tone rises to the root: for a moment this chord is treated as home.
+Its 3rd rises a half step to F: for a moment F is treated as home.
 keeps C · E → F (+1), G → F (−2), B♭ → A (−1)
 tritone: 6 half steps
 +1
@@ -1181,7 +1191,7 @@ Its own dominant 7th first, then other chords common before it in C major.
 D7
 V7/V → V
 Secondary dominant
-Its own leading tone rises to the root: for a moment this chord is treated as home.
+Its 3rd rises a half step to G: for a moment G is treated as home.
 keeps D · F♯ → G (+1), A → G (−2), C → B (−1)
 tritone: 6 half steps
 +1
@@ -1460,7 +1470,7 @@ Its own dominant 7th first, then other chords common before it in C major.
 E7
 V7/vi → vi
 Secondary dominant
-Its own leading tone rises to the root: for a moment this chord is treated as home.
+Its 3rd rises a half step to A: for a moment Am is treated as home.
 keeps E · G♯ → A (+1), B → C (+1), D → C (−2)
 tritone: 6 half steps
 +1
@@ -1890,7 +1900,6 @@ C → D (+2), E → F (+1), G → F (−2), B → A (−2)
 Em
 Imaj7 → iii
 Tonic substitute
-iii shares two notes with I and can stand in for it, a shade darker.
 keeps E–G–B · C → B (−1)
 B°
 Imaj7 → vii°
@@ -2134,7 +2143,6 @@ keeps C · E → F (+1), G → F (−2)
 F
 IV → ii7
 Within the predominant
-IV and ii share two notes and the same function: IV–ii adds motion before V.
 keeps F–A–C
 E♭7
 subV7/ii → ii7
@@ -2557,7 +2565,6 @@ keeps C–E · G → F (−2)
 Am
 vi → IVmaj7
 relative step
-vi and IV share two notes: the turn in I–V–vi–IV.
 keeps A–C–E
 G
 V → IVmaj7
@@ -2735,11 +2742,21 @@ Authentic cadence
 home
 The strongest close: the leading tone rises to the root and the 7th falls to the 3rd.
 keeps G · B → C (+1), D → C (−2), F → E (−1)
+C7
+V7 → I7
+dominant resolution (blues)
+V7–I7: home in a blues, where the I is a dominant 7th itself.
+keeps G · B → B♭ (−1), D → C (−2), F → E (−1)
 Am
 V7 → vi
 Deceptive cadence
 vi takes the place of I: it holds two of its notes, its root and 3rd, and the bass steps up to 6 instead of falling to 1.
 G → A (+2), B → C (+1), D → C (−2), F → E (−1)
+F7
+V7 → IV7
+blues retrogression
+V7–IV7: bars 9–10 of a 12-bar blues, stepping back to IV7 on the way home.
+keeps F · G → A (+2), B → C (+1), D → E♭ (+1)
 Cm
 V7 → i
 Authentic cadence, minor
@@ -2757,6 +2774,11 @@ V7/V → V7
 Secondary dominant
 Its 3rd, F♯, falls a half step to the new 7th, F: the guide-tone line of jazz.
 keeps D · F♯ → F (−1), A → G (−2), C → B (−1)
+C7
+I7 → V7
+to the V7 (blues)
+I7–V7: into the last line of a 12-bar blues, and its turnaround.
+keeps G · C → D (+2), E → F (+1), B♭ → B (+1)
 Dm
 ii → V7
 Predominant to dominant
@@ -3647,7 +3669,7 @@ Its own dominant 7th first, then other chords common before it in C major.
 C7
 V7/iv → iv
 Secondary dominant
-Its own leading tone rises to the root: for a moment this chord is treated as home.
+Its 3rd rises a half step to F: for a moment Fm is treated as home.
 keeps C · E → F (+1), G → A♭ (+1), B♭ → A♭ (−2)
 tritone: 6 half steps
 +1
@@ -3912,7 +3934,7 @@ Its own dominant 7th first, then other chords common before it in C major.
 E♭7
 V7/♭VI → ♭VI
 Secondary dominant
-Its own leading tone rises to the root: for a moment this chord is treated as home.
+Its 3rd rises a half step to A♭: for a moment A♭ is treated as home.
 keeps E♭ · G → A♭ (+1), B♭ → A♭ (−2), D♭ → C (−1)
 tritone: 6 half steps
 +1
@@ -4194,7 +4216,19 @@ Down a 5th
 The root falls a 5th (up a 4th): the strongest root motion, one step around the circle of 5ths.
 keeps B♭ · D → E♭ (+1), F → G (+2)
 What leads here
-Chords common before it in C major.
+Its own dominant 7th first, then other chords common before it in C major.
+F7
+V7/♭VII → ♭VII
+Secondary dominant
+Its 3rd rises a half step to B♭: for a moment B♭ is treated as home.
+keeps F · A → B♭ (+1), C → B♭ (−2), E♭ → D (−1)
+tritone: 6 half steps
++1
+−1
+A
+E♭
+B♭
+D
 A♭
 ♭VI → ♭VII
 Up a whole step to ♭VII
@@ -4461,7 +4495,19 @@ Up a whole step
 The root rises a whole step: no note is shared, every voice moves.
 E♭ → F (+2), G → A♭ (+1), B♭ → C (+2)
 What leads here
-Chords common before it in C major.
+Its own dominant 7th first, then other chords common before it in C major.
+B♭7
+V7/♭III → ♭III
+Secondary dominant
+Its 3rd rises a half step to E♭: for a moment E♭ is treated as home.
+keeps B♭ · D → E♭ (+1), F → E♭ (−2), A♭ → G (−1)
+tritone: 6 half steps
++1
+−1
+D
+A♭
+E♭
+G
 C
 I → ♭III
 Borrowed ♭III
@@ -4726,7 +4772,7 @@ Its own dominant 7th first, then other chords common before it in C major.
 A♭7
 V7/♭II → ♭II
 Secondary dominant
-Its own leading tone rises to the root: for a moment this chord is treated as home.
+Its 3rd rises a half step to D♭: for a moment D♭ is treated as home.
 keeps A♭ · C → D♭ (+1), E♭ → D♭ (−2), G♭ → F (−1)
 tritone: 6 half steps
 +1
@@ -4994,7 +5040,7 @@ Its own dominant 7th first, then other chords common before it in C major.
 A7
 V7/II → II
 Secondary dominant
-Its own leading tone rises to the root: for a moment this chord is treated as home.
+Its 3rd rises a half step to D: for a moment D is treated as home.
 keeps A · C♯ → D (+1), E → D (−2), G → F♯ (−1)
 tritone: 6 half steps
 +1
@@ -5245,7 +5291,7 @@ Its own dominant 7th first, then other chords common before it in C major.
 B7
 V7/III → III
 Secondary dominant
-Its own leading tone rises to the root: for a moment this chord is treated as home.
+Its 3rd rises a half step to E: for a moment E is treated as home.
 keeps B · D♯ → E (+1), F♯ → E (−2), A → G♯ (−1)
 tritone: 6 half steps
 +1
@@ -5496,7 +5542,7 @@ Its own dominant 7th first, then other chords common before it in C major.
 E7
 V7/VI → VI
 Secondary dominant
-Its own leading tone rises to the root: for a moment this chord is treated as home.
+Its 3rd rises a half step to A: for a moment A is treated as home.
 keeps E · G♯ → A (+1), B → A (−2), D → C♯ (−1)
 tritone: 6 half steps
 +1
@@ -5738,7 +5784,7 @@ What leads here
 Its own dominant 7th first, then other chords common before it in C major.
 F♯7
 Dominant 7th
-Its own leading tone rises to the root: for a moment this chord is treated as home.
+Its 3rd rises a half step to B: for a moment B is treated as home.
 keeps F♯ · A♯ → B (+1), C♯ → B (−2), E → D♯ (−1)
 tritone: 6 half steps
 +1
@@ -5993,7 +6039,7 @@ Its own dominant 7th first, then other chords common before it in C major.
 D7
 V7/v → v
 Secondary dominant
-Its own leading tone rises to the root: for a moment this chord is treated as home.
+Its 3rd rises a half step to G: for a moment Gm is treated as home.
 keeps D · F♯ → G (+1), A → B♭ (+1), C → B♭ (−2)
 tritone: 6 half steps
 +1
@@ -6217,7 +6263,7 @@ Where it can go next, the strongest first.
 G
 II7 → V
 Secondary dominant
-Its own leading tone rises to the root: for a moment this chord is treated as home.
+Its 3rd rises a half step to G: for a moment G is treated as home.
 keeps D · F♯ → G (+1), A → G (−2), C → B (−1)
 Em
 II7 → iii
@@ -6423,7 +6469,7 @@ Where it can go next, the strongest first.
 Am
 III7 → vi
 Secondary dominant
-Its own leading tone rises to the root: for a moment this chord is treated as home.
+Its 3rd rises a half step to A: for a moment Am is treated as home.
 keeps E · G♯ → A (+1), B → C (+1), D → C (−2)
 F
 III7 → IV
@@ -6619,7 +6665,7 @@ Where it can go next, the strongest first.
 Dm
 VI7 → ii
 Secondary dominant
-Its own leading tone rises to the root: for a moment this chord is treated as home.
+Its 3rd rises a half step to D: for a moment Dm is treated as home.
 keeps A · C♯ → D (+1), E → F (+1), G → F (−2)
 B♭
 VI7 → ♭VII
@@ -6810,8 +6856,18 @@ Where it can go next, the strongest first.
 F
 I7 → IV
 Secondary dominant
-Its own leading tone rises to the root: for a moment this chord is treated as home.
+Its 3rd rises a half step to F: for a moment F is treated as home.
 keeps C · E → F (+1), G → F (−2), B♭ → A (−1)
+F7
+I7 → IV7
+to the IV7 (blues)
+I7–IV7: the first change of a 12-bar blues.
+keeps C · E → E♭ (−1), G → F (−2), B♭ → A (−1)
+G7
+I7 → V7
+to the V7 (blues)
+I7–V7: into the last line of a 12-bar blues, and its turnaround.
+keeps G · C → D (+2), E → F (+1), B♭ → B (+1)
 Dm
 I7 → ii
 Deceptive resolution
@@ -6824,6 +6880,26 @@ Its 3rd rises a half step to F, its 7th falls to Fm’s 3rd: for a moment Fm is 
 keeps C · E → F (+1), G → A♭ (+1), B♭ → A♭ (−2)
 What leads here
 Chords common before it in C major.
+F7
+IV7 → I7
+plagal return (blues)
+IV7–I7: in a 12-bar blues, bars 6–7.
+keeps C · F → G (+2), A → B♭ (+1), E♭ → E (+1)
+G7
+V7 → I7
+dominant resolution (blues)
+V7–I7: home in a blues, where the I is a dominant 7th itself.
+keeps G · B → B♭ (−1), D → C (−2), F → E (−1)
+C
+I → I7
+home turns dominant
+I–I7: the added ♭7 makes home the dominant 7th of IV, the usual way on to it.
+keeps C–E–G
+Gm7
+v7 → I7
+a ii–V into IV
+I7 gets its own ii: with IV after it, the ii–V–I of IV.
+keeps G–B♭ · D → C (−2), F → E (−1)
 B°
 vii° → I7
 Leading-tone chord
@@ -7019,6 +7095,10 @@ Tritone substitute
 home
 The dominant’s tritone over a bass a half step above the tonic: the jazz alternative to V7.
 D♭ → C (−1), F → E (−1), A♭ → G (−1), C♭ → C (+1)
+G♭
+Dominant 7th
+Its 3rd rises a half step to G♭, its 7th falls to G♭’s 3rd: for a moment G♭ is treated as home.
+keeps D♭ · F → G♭ (+1), A♭ → G♭ (−2), C♭ → B♭ (−1)
 What leads here
 Chords common before it in C major.
 A♭7
@@ -7214,6 +7294,11 @@ Ger+6 → V
 German augmented 6th (= subV7/V)
 Heard as A♭7, but spelled A♭ C E♭ F♯: the augmented 6th A♭–F♯ spreads outward by half steps onto the octave G, the dominant. Classical harmony’s strongest approach to V; jazz hears the same chord as the tritone substitute of V7/V.
 A♭ → G (−1), C → B (−1), E♭ → D (−1), G♭ → G (+1)
+D♭
+♭VI7 → ♭II
+Secondary dominant
+Its 3rd rises a half step to D♭, its 7th falls to D♭’s 3rd: for a moment D♭ is treated as home.
+keeps A♭ · C → D♭ (+1), E♭ → D♭ (−2), G♭ → F (−1)
 What leads here
 Chords common before it in C major.
 E♭7
@@ -7843,7 +7928,6 @@ keeps C · F → E (−1), A → G (−2), D → C (−2)
 Dm
 IV6 → ii
 Within the predominant
-IV and ii share two notes and the same function: IV–ii adds motion before V.
 keeps F–A–D · C → D (+2)
 B°
 IV6 → vii°
@@ -8638,6 +8722,11 @@ I → iii
 Tonic substitute
 iii shares two notes with I and can stand in for it, a shade darker.
 keeps G–B♭ · E♭ → D (−1)
+E♭7
+I → I7
+home turns dominant
+I–I7: the added ♭7 makes home the dominant 7th of IV, the usual way on to it.
+keeps E♭–G–B♭
 D°
 I → vii°
 Passing chord
@@ -8662,6 +8751,11 @@ D
 A♭
 E♭
 G
+A♭7
+IV7 → I
+plagal return (blues)
+IV7–I: home again from the blues’ IV7, whose ♭7 is the key’s ♭3.
+keeps E♭ · A♭ → G (−1), C → B♭ (−2), G♭ → G (+1)
 B♭
 V → I
 Authentic cadence (V, no 7th)
@@ -8962,7 +9056,7 @@ Its own dominant 7th first, then other chords common before it in E♭ major.
 C7
 V7/ii → ii
 Secondary dominant
-Its own leading tone rises to the root: for a moment this chord is treated as home.
+Its 3rd rises a half step to F: for a moment Fm is treated as home.
 keeps C · E → F (+1), G → A♭ (+1), B♭ → A♭ (−2)
 tritone: 6 half steps
 +1
@@ -9225,7 +9319,7 @@ Its own dominant 7th first, then other chords common before it in E♭ major.
 D7
 V7/iii → iii
 Secondary dominant
-Its own leading tone rises to the root: for a moment this chord is treated as home.
+Its 3rd rises a half step to G: for a moment Gm is treated as home.
 keeps D · F♯ → G (+1), A → B♭ (+1), C → B♭ (−2)
 tritone: 6 half steps
 +1
@@ -9512,7 +9606,7 @@ Its own dominant 7th first, then other chords common before it in E♭ major.
 E♭7
 V7/IV → IV
 Secondary dominant
-Its own leading tone rises to the root: for a moment this chord is treated as home.
+Its 3rd rises a half step to A♭: for a moment A♭ is treated as home.
 keeps E♭ · G → A♭ (+1), B♭ → A♭ (−2), D♭ → C (−1)
 tritone: 6 half steps
 +1
@@ -9815,7 +9909,7 @@ Its own dominant 7th first, then other chords common before it in E♭ major.
 F7
 V7/V → V
 Secondary dominant
-Its own leading tone rises to the root: for a moment this chord is treated as home.
+Its 3rd rises a half step to B♭: for a moment B♭ is treated as home.
 keeps F · A → B♭ (+1), C → B♭ (−2), E♭ → D (−1)
 tritone: 6 half steps
 +1
@@ -10103,7 +10197,7 @@ Its own dominant 7th first, then other chords common before it in E♭ major.
 G7
 V7/vi → vi
 Secondary dominant
-Its own leading tone rises to the root: for a moment this chord is treated as home.
+Its 3rd rises a half step to C: for a moment Cm is treated as home.
 keeps G · B → C (+1), D → E♭ (+1), F → E♭ (−2)
 tritone: 6 half steps
 +1
@@ -10554,7 +10648,6 @@ E♭ → F (+2), G → A♭ (+1), B♭ → A♭ (−2), D → C (−2)
 Gm
 Imaj7 → iii
 Tonic substitute
-iii shares two notes with I and can stand in for it, a shade darker.
 keeps G–B♭–D · E♭ → D (−1)
 D°
 Imaj7 → vii°
@@ -10809,7 +10902,6 @@ keeps E♭ · G → A♭ (+1), B♭ → A♭ (−2)
 A♭
 IV → ii7
 Within the predominant
-IV and ii share two notes and the same function: IV–ii adds motion before V.
 keeps A♭–C–E♭
 G♭7
 subV7/ii → ii7
@@ -11245,7 +11337,6 @@ keeps E♭–G · B♭ → A♭ (−2)
 Cm
 vi → IVmaj7
 relative step
-vi and IV share two notes: the turn in I–V–vi–IV.
 keeps C–E♭–G
 B♭
 V → IVmaj7
@@ -11434,11 +11525,21 @@ Authentic cadence
 home
 The strongest close: the leading tone rises to the root and the 7th falls to the 3rd.
 keeps B♭ · D → E♭ (+1), F → E♭ (−2), A♭ → G (−1)
+E♭7
+V7 → I7
+dominant resolution (blues)
+V7–I7: home in a blues, where the I is a dominant 7th itself.
+keeps B♭ · D → D♭ (−1), F → E♭ (−2), A♭ → G (−1)
 Cm
 V7 → vi
 Deceptive cadence
 vi takes the place of I: it holds two of its notes, its root and 3rd, and the bass steps up to 6 instead of falling to 1.
 B♭ → C (+2), D → E♭ (+1), F → E♭ (−2), A♭ → G (−1)
+A♭7
+V7 → IV7
+blues retrogression
+V7–IV7: bars 9–10 of a 12-bar blues, stepping back to IV7 on the way home.
+keeps A♭ · B♭ → C (+2), D → E♭ (+1), F → G♭ (+1)
 E♭m
 V7 → i
 Authentic cadence, minor
@@ -11456,6 +11557,11 @@ V7/V → V7
 Secondary dominant
 Its 3rd, A, falls a half step to the new 7th, A♭: the guide-tone line of jazz.
 keeps F · A → A♭ (−1), C → B♭ (−2), E♭ → D (−1)
+E♭7
+I7 → V7
+to the V7 (blues)
+I7–V7: into the last line of a 12-bar blues, and its turnaround.
+keeps B♭ · E♭ → F (+2), G → A♭ (+1), D♭ → D (+1)
 Fm
 ii → V7
 Predominant to dominant
@@ -12377,7 +12483,7 @@ Its own dominant 7th first, then other chords common before it in E♭ major.
 E♭7
 V7/iv → iv
 Secondary dominant
-Its own leading tone rises to the root: for a moment this chord is treated as home.
+Its 3rd rises a half step to A♭: for a moment A♭m is treated as home.
 keeps E♭ · G → A♭ (+1), B♭ → C♭ (+1), D♭ → C♭ (−2)
 tritone: 6 half steps
 +1
@@ -12641,7 +12747,7 @@ Its own dominant 7th first, then other chords common before it in E♭ major.
 G♭7
 V7/♭VI → ♭VI
 Secondary dominant
-Its own leading tone rises to the root: for a moment this chord is treated as home.
+Its 3rd rises a half step to C♭: for a moment C♭ is treated as home.
 keeps G♭ · B♭ → C♭ (+1), D♭ → C♭ (−2), F♭ → E♭ (−1)
 tritone: 6 half steps
 +1
@@ -12893,7 +12999,19 @@ Down a 5th
 The root falls a 5th (up a 4th): the strongest root motion, one step around the circle of 5ths.
 keeps D♭ · F → G♭ (+1), A♭ → B♭ (+2)
 What leads here
-Chords common before it in E♭ major.
+Its own dominant 7th first, then other chords common before it in E♭ major.
+A♭7
+V7/♭VII → ♭VII
+Secondary dominant
+Its 3rd rises a half step to D♭: for a moment D♭ is treated as home.
+keeps A♭ · C → D♭ (+1), E♭ → D♭ (−2), G♭ → F (−1)
+tritone: 6 half steps
++1
+−1
+C
+G♭
+D♭
+F
 C♭
 ♭VI → ♭VII
 Up a whole step to ♭VII
@@ -13158,7 +13276,19 @@ Up a whole step
 The root rises a whole step: no note is shared, every voice moves.
 G♭ → A♭ (+2), B♭ → C♭ (+1), D♭ → E♭ (+2)
 What leads here
-Chords common before it in E♭ major.
+Its own dominant 7th first, then other chords common before it in E♭ major.
+D♭7
+V7/♭III → ♭III
+Secondary dominant
+Its 3rd rises a half step to G♭: for a moment G♭ is treated as home.
+keeps D♭ · F → G♭ (+1), A♭ → G♭ (−2), C♭ → B♭ (−1)
+tritone: 6 half steps
++1
+−1
+F
+C♭
+G♭
+B♭
 E♭
 I → ♭III
 Borrowed ♭III
@@ -13414,7 +13544,7 @@ Its own dominant 7th first, then other chords common before it in E♭ major.
 B7
 V7/♭II → ♭II
 Secondary dominant
-Its own leading tone rises to the root: for a moment this chord is treated as home.
+Its 3rd rises a half step to F♭: for a moment F♭ is treated as home.
 tritone: 6 half steps
 +1
 −1
@@ -13649,7 +13779,7 @@ Its own dominant 7th first, then other chords common before it in E♭ major.
 C7
 V7/II → II
 Secondary dominant
-Its own leading tone rises to the root: for a moment this chord is treated as home.
+Its 3rd rises a half step to F: for a moment F is treated as home.
 keeps C · E → F (+1), G → F (−2), B♭ → A (−1)
 tritone: 6 half steps
 +1
@@ -13906,7 +14036,7 @@ Its own dominant 7th first, then other chords common before it in E♭ major.
 D7
 V7/III → III
 Secondary dominant
-Its own leading tone rises to the root: for a moment this chord is treated as home.
+Its 3rd rises a half step to G: for a moment G is treated as home.
 keeps D · F♯ → G (+1), A → G (−2), C → B (−1)
 tritone: 6 half steps
 +1
@@ -14161,7 +14291,7 @@ Its own dominant 7th first, then other chords common before it in E♭ major.
 G7
 V7/VI → VI
 Secondary dominant
-Its own leading tone rises to the root: for a moment this chord is treated as home.
+Its 3rd rises a half step to C: for a moment C is treated as home.
 keeps G · B → C (+1), D → C (−2), F → E (−1)
 tritone: 6 half steps
 +1
@@ -14415,7 +14545,7 @@ What leads here
 Its own dominant 7th first, then other chords common before it in E♭ major.
 A7
 Dominant 7th
-Its own leading tone rises to the root: for a moment this chord is treated as home.
+Its 3rd rises a half step to D: for a moment D is treated as home.
 keeps A · C♯ → D (+1), E → D (−2), G → F♯ (−1)
 tritone: 6 half steps
 +1
@@ -14677,7 +14807,7 @@ Its own dominant 7th first, then other chords common before it in E♭ major.
 F7
 V7/v → v
 Secondary dominant
-Its own leading tone rises to the root: for a moment this chord is treated as home.
+Its 3rd rises a half step to B♭: for a moment B♭m is treated as home.
 keeps F · A → B♭ (+1), C → D♭ (+1), E♭ → D♭ (−2)
 tritone: 6 half steps
 +1
@@ -14906,7 +15036,7 @@ Where it can go next, the strongest first.
 B♭
 II7 → V
 Secondary dominant
-Its own leading tone rises to the root: for a moment this chord is treated as home.
+Its 3rd rises a half step to B♭: for a moment B♭ is treated as home.
 keeps F · A → B♭ (+1), C → B♭ (−2), E♭ → D (−1)
 Gm
 II7 → iii
@@ -15117,7 +15247,7 @@ Where it can go next, the strongest first.
 Cm
 III7 → vi
 Secondary dominant
-Its own leading tone rises to the root: for a moment this chord is treated as home.
+Its 3rd rises a half step to C: for a moment Cm is treated as home.
 keeps G · B → C (+1), D → E♭ (+1), F → E♭ (−2)
 A♭
 III7 → IV
@@ -15316,7 +15446,7 @@ Where it can go next, the strongest first.
 Fm
 VI7 → ii
 Secondary dominant
-Its own leading tone rises to the root: for a moment this chord is treated as home.
+Its 3rd rises a half step to F: for a moment Fm is treated as home.
 keeps C · E → F (+1), G → A♭ (+1), B♭ → A♭ (−2)
 D♭
 VI7 → ♭VII
@@ -15519,8 +15649,18 @@ Where it can go next, the strongest first.
 A♭
 I7 → IV
 Secondary dominant
-Its own leading tone rises to the root: for a moment this chord is treated as home.
+Its 3rd rises a half step to A♭: for a moment A♭ is treated as home.
 keeps E♭ · G → A♭ (+1), B♭ → A♭ (−2), D♭ → C (−1)
+A♭7
+I7 → IV7
+to the IV7 (blues)
+I7–IV7: the first change of a 12-bar blues.
+keeps E♭ · G → G♭ (−1), B♭ → A♭ (−2), D♭ → C (−1)
+B♭7
+I7 → V7
+to the V7 (blues)
+I7–V7: into the last line of a 12-bar blues, and its turnaround.
+keeps B♭ · E♭ → F (+2), G → A♭ (+1), D♭ → D (+1)
 Fm
 I7 → ii
 Deceptive resolution
@@ -15533,6 +15673,26 @@ Its 3rd rises a half step to A♭, its 7th falls to A♭m’s 3rd: for a moment 
 keeps E♭ · G → A♭ (+1), B♭ → C♭ (+1), D♭ → C♭ (−2)
 What leads here
 Chords common before it in E♭ major.
+A♭7
+IV7 → I7
+plagal return (blues)
+IV7–I7: in a 12-bar blues, bars 6–7.
+keeps E♭ · A♭ → B♭ (+2), C → D♭ (+1), G♭ → G (+1)
+B♭7
+V7 → I7
+dominant resolution (blues)
+V7–I7: home in a blues, where the I is a dominant 7th itself.
+keeps B♭ · D → D♭ (−1), F → E♭ (−2), A♭ → G (−1)
+E♭
+I → I7
+home turns dominant
+I–I7: the added ♭7 makes home the dominant 7th of IV, the usual way on to it.
+keeps E♭–G–B♭
+B♭m7
+v7 → I7
+a ii–V into IV
+I7 gets its own ii: with IV after it, the ii–V–I of IV.
+keeps B♭–D♭ · F → E♭ (−2), A♭ → G (−1)
 D°
 vii° → I7
 Leading-tone chord
@@ -15732,6 +15892,10 @@ Tritone substitute
 home
 The dominant’s tritone over a bass a half step above the tonic: the jazz alternative to V7.
 E → E♭ (−1), G♯ → G (−1), B → B♭ (−1), D → E♭ (+1)
+A
+Dominant 7th
+Its 3rd rises a half step to A, its 7th falls to A’s 3rd: for a moment A is treated as home.
+keeps E · G♯ → A (+1), B → A (−2), D → C♯ (−1)
 What leads here
 Chords common before it in E♭ major.
 B7
@@ -15917,6 +16081,10 @@ Ger+6 → V
 German augmented 6th (= subV7/V)
 Heard as B7, but spelled C♭ E♭ G♭ A: the augmented 6th C♭–A spreads outward by half steps onto the octave B♭, the dominant. Classical harmony’s strongest approach to V; jazz hears the same chord as the tritone substitute of V7/V.
 B → B♭ (−1), D♯ → D (−1), F♯ → F (−1), A → B♭ (+1)
+E
+Secondary dominant
+Its 3rd rises a half step to E, its 7th falls to E’s 3rd: for a moment E is treated as home.
+keeps B · D♯ → E (+1), F♯ → E (−2), A → G♯ (−1)
 What leads here
 Chords common before it in E♭ major.
 F♯7
@@ -16557,7 +16725,6 @@ keeps E♭ · A♭ → G (−1), C → B♭ (−2), F → E♭ (−2)
 Fm
 IV6 → ii
 Within the predominant
-IV and ii share two notes and the same function: IV–ii adds motion before V.
 keeps A♭–C–F · E♭ → F (+2)
 D°
 IV6 → vii°
@@ -17402,6 +17569,11 @@ i → v
 Tonic to minor dominant
 Home to v; without a leading tone v will not pull back strongly.
 keeps C♯ · F♯ → E (−2), A → G♯ (−1)
+F♯7
+i → I7
+home turns dominant
+i–I7: the raised 3rd makes the home root the dominant 7th of iv, the usual way on to it.
+keeps F♯–C♯ · A → A♯ (+1)
 B
 i → IV
 Down a 5th
@@ -17869,7 +18041,19 @@ Up a whole step
 The root rises a whole step: no note is shared, every voice moves.
 A → B (+2), C♯ → D♯ (+2), E → F♯ (+2)
 What leads here
-Chords common before it in F♯ minor.
+Its own dominant 7th first, then other chords common before it in F♯ minor.
+E7
+V7/♭III → ♭III
+Secondary dominant
+Its 3rd rises a half step to A: for a moment A is treated as home.
+keeps E · G♯ → A (+1), B → A (−2), D → C♯ (−1)
+tritone: 6 half steps
++1
+−1
+G♯
+D
+A
+C♯
 E
 ♭VII → ♭III
 Descending fifth
@@ -18153,7 +18337,7 @@ Its own dominant 7th first, then other chords common before it in F♯ minor.
 F♯7
 V7/iv → iv
 Secondary dominant
-Its own leading tone rises to the root: for a moment this chord is treated as home.
+Its 3rd rises a half step to B: for a moment Bm is treated as home.
 keeps F♯ · A♯ → B (+1), C♯ → D (+1), E → D (−2)
 tritone: 6 half steps
 +1
@@ -18419,7 +18603,7 @@ Its own dominant 7th first, then other chords common before it in F♯ minor.
 G♯7
 V7/v → v
 Secondary dominant
-Its own leading tone rises to the root: for a moment this chord is treated as home.
+Its 3rd rises a half step to C♯: for a moment C♯m is treated as home.
 keeps G♯ · B♯ → C♯ (+1), D♯ → E (+1), F♯ → E (−2)
 tritone: 6 half steps
 +1
@@ -18699,7 +18883,7 @@ Its own dominant 7th first, then other chords common before it in F♯ minor.
 G♯7
 V7/V → V
 Secondary dominant
-Its own leading tone rises to the root: for a moment this chord is treated as home.
+Its 3rd rises a half step to C♯: for a moment C♯ is treated as home.
 keeps G♯ · B♯ → C♯ (+1), D♯ → C♯ (−2), F♯ → E♯ (−1)
 tritone: 6 half steps
 +1
@@ -18995,7 +19179,19 @@ Plagal motion
 ♭VI–♭III is IV–I of the relative major.
 keeps A · D → C♯ (−1), F♯ → E (−2)
 What leads here
-Chords common before it in F♯ minor.
+Its own dominant 7th first, then other chords common before it in F♯ minor.
+A7
+V7/♭VI → ♭VI
+Secondary dominant
+Its 3rd rises a half step to D: for a moment D is treated as home.
+keeps A · C♯ → D (+1), E → D (−2), G → F♯ (−1)
+tritone: 6 half steps
++1
+−1
+C♯
+G
+D
+F♯
 F♯m
 i → ♭VI
 Leading-tone exchange
@@ -19285,7 +19481,7 @@ Its own dominant 7th first, then other chords common before it in F♯ minor.
 B7
 V7/♭VII → ♭VII
 Secondary dominant
-Its own leading tone rises to the root: for a moment this chord is treated as home.
+Its 3rd rises a half step to E: for a moment E is treated as home.
 keeps B · D♯ → E (+1), F♯ → E (−2), A → G♯ (−1)
 tritone: 6 half steps
 +1
@@ -19800,7 +19996,6 @@ Chords common before it in F♯ minor.
 Bm
 iv → iiø7
 Within the predominant
-iv–ii°: they share two notes and the same job before V.
 keeps B–D–F♯
 D
 ♭VI → iiø7
@@ -20010,6 +20205,11 @@ To its relative minor, a quiet change of mood. Note by note: three notes stay; t
 keeps A–C♯–E · G♯ → F♯ (−2)
 What leads here
 Chords common before it in F♯ minor.
+E7
+V7/♭III → ♭IIImaj7
+Secondary dominant
+Its leading tone, G♯, is held as the new major 7th.
+keeps E–G♯ · B → A (−2), D → C♯ (−1)
 E
 ♭VII → ♭IIImaj7
 Descending fifth
@@ -20186,6 +20386,11 @@ iv7 in F♯ minor
 subdominant
 Where it goes
 Common chords to play next.
+C♯7
+iv7 → V7
+Predominant to dominant
+iv7–V7: the minor key’s main approach to its dominant, with 7ths.
+keeps B · D → C♯ (−1), F♯ → E♯ (−1), A → G♯ (−1)
 F♯m
 iv7 → i
 Plagal cadence, minor
@@ -20217,7 +20422,6 @@ keeps F♯–A · C♯ → D (+1)
 D
 ♭VI → iv7
 relative step
-♭VI and iv share two notes: both lean away from home.
 keeps D–F♯–A
 C7
 subV7/iv → iv7
@@ -20416,6 +20620,11 @@ Deceptive cadence
 The leading tone rises to the tonic note as before, but the bass steps up a half step to ♭6: ♭VI in place of i.
 the deceptive cadence: the raised 7 still rises to 1, but 5 rises to ♭6
 C♯ → D (+1), E♯ → F♯ (+1), G♯ → A (+1), B → A (−2)
+F♯7
+V7 → I7
+Down a 5th
+V7–I7, one dominant 7th to the next: I7 leads on to iv.
+keeps C♯ · E♯ → E (−1), G♯ → F♯ (−2), B → A♯ (−1)
 F♯
 V7 → I
 Authentic cadence
@@ -20689,6 +20898,11 @@ Plagal motion
 keeps A–C♯ · D → C♯ (−1), F♯ → E (−2)
 What leads here
 Chords common before it in F♯ minor.
+A7
+V7/♭VI → ♭VImaj7
+Secondary dominant
+Its leading tone, C♯, is held as the new major 7th.
+keeps A–C♯ · E → D (−2), G → F♯ (−1)
 C♯7
 V7 → ♭VImaj7
 Deceptive cadence
@@ -20875,7 +21089,7 @@ Common chords to play next.
 A
 ♭VII7 → ♭III
 Secondary dominant
-Its 3rd rises a half step to A, its 7th falls to A’s 3rd: for a moment A is treated as home.
+Its 3rd rises a half step to A: for a moment A is treated as home.
 keeps E · G♯ → A (+1), B → A (−2), D → C♯ (−1)
 F♯m
 ♭VII7 → i
@@ -21557,7 +21771,7 @@ Its own dominant 7th first, then other chords common before it in F♯ minor.
 F♯7
 V7/IV → IV
 Secondary dominant
-Its own leading tone rises to the root: for a moment this chord is treated as home.
+Its 3rd rises a half step to B: for a moment B is treated as home.
 keeps F♯ · A♯ → B (+1), C♯ → B (−2), E → D♯ (−1)
 tritone: 6 half steps
 +1
@@ -21816,7 +22030,7 @@ Its own dominant 7th first, then other chords common before it in F♯ minor.
 D7
 V7/♭II → ♭II
 Secondary dominant
-Its own leading tone rises to the root: for a moment this chord is treated as home.
+Its 3rd rises a half step to G: for a moment G is treated as home.
 keeps D · F♯ → G (+1), A → G (−2), C → B (−1)
 tritone: 6 half steps
 +1
@@ -22073,7 +22287,7 @@ Its own dominant 7th first, then other chords common before it in F♯ minor.
 D♯7
 V7/II → II
 Secondary dominant
-Its own leading tone rises to the root: for a moment this chord is treated as home.
+Its 3rd rises a half step to G♯: for a moment G♯ is treated as home.
 keeps D♯ · F𝄪 → G♯ (+1), A♯ → G♯ (−2), C♯ → B♯ (−1)
 tritone: 6 half steps
 +1
@@ -22319,12 +22533,12 @@ Where it can go next, the strongest first.
 C♯m
 II7 → v
 Secondary dominant
-Its own leading tone rises to the root: for a moment this chord is treated as home.
+Its 3rd rises a half step to C♯: for a moment C♯m is treated as home.
 keeps G♯ · B♯ → C♯ (+1), D♯ → E (+1), F♯ → E (−2)
 C♯
 II7 → V
 Secondary dominant
-Its own leading tone rises to the root: for a moment this chord is treated as home.
+Its 3rd rises a half step to C♯: for a moment C♯ is treated as home.
 keeps G♯ · B♯ → C♯ (+1), D♯ → C♯ (−2), F♯ → E♯ (−1)
 A
 II7 → ♭III
@@ -22530,19 +22744,29 @@ Outside F♯ minor
 · ♭VI7
 Where it goes
 Where it can go next, the strongest first.
+C♯
+Ger+6 → V
+German augmented 6th (= subV7/V)
+Heard as D7, but spelled D F♯ A B♯: the augmented 6th D–B♯ spreads outward by half steps onto the octave C♯, the dominant. Classical harmony’s strongest approach to V; jazz hears the same chord as the tritone substitute of V7/V.
+D → C♯ (−1), F♯ → E♯ (−1), A → G♯ (−1), C → C♯ (+1)
 C♯m
 ♭VI7 → v
 Tritone substitute
 The same tritone as the dominant 7th, with the bass a half step above the target.
 the tritone substitute: its root slides down a half step to 5
 D → C♯ (−1), F♯ → E (−2), A → G♯ (−1), C → C♯ (+1)
-C♯
-Ger+6 → V
-German augmented 6th (= subV7/V)
-Heard as D7, but spelled D F♯ A B♯: the augmented 6th D–B♯ spreads outward by half steps onto the octave C♯, the dominant. Classical harmony’s strongest approach to V; jazz hears the same chord as the tritone substitute of V7/V.
-D → C♯ (−1), F♯ → E♯ (−1), A → G♯ (−1), C → C♯ (+1)
+G
+♭VI7 → ♭II
+Secondary dominant
+Its 3rd rises a half step to G, its 7th falls to G’s 3rd: for a moment G is treated as home.
+keeps D · F♯ → G (+1), A → G (−2), C → B (−1)
 What leads here
 Chords common before it in F♯ minor.
+A7
+V7/♭VI → ♭VI7
+Secondary dominant
+Its 3rd, C♯, falls a half step to the new 7th, C: the guide-tone line of jazz.
+keeps A · C♯ → C (−1), E → D (−2), G → F♯ (−1)
 A
 ♭III → ♭VI7
 Descending fifth
@@ -22730,6 +22954,10 @@ home
 The dominant’s tritone over a bass a half step above the tonic.
 the tritone substitute: ♭2 slides down to 1
 G → F♯ (−1), B → A (−2), D → C♯ (−1), F → F♯ (+1)
+C
+Dominant 7th
+Its 3rd rises a half step to C, its 7th falls to C’s 3rd: for a moment C is treated as home.
+keeps G · B → C (+1), D → C (−2), F → E (−1)
 What leads here
 Chords common before it in F♯ minor.
 D7
@@ -23342,7 +23570,7 @@ What leads here
 Its own dominant 7th first, then other chords common before it in F♯ minor.
 B7
 Dominant 7th
-Its own leading tone rises to the root: for a moment this chord is treated as home.
+Its 3rd rises a half step to E: for a moment Em is treated as home.
 keeps B · D♯ → E (+1), F♯ → G (+1), A → G (−2)
 tritone: 6 half steps
 +1
@@ -23587,6 +23815,11 @@ i → v
 Tonic to minor dominant
 Home to v; without a leading tone v will not pull back strongly.
 keeps E · A → G (−2), C → B (−1)
+A7
+i → I7
+home turns dominant
+i–I7: the raised 3rd makes the home root the dominant 7th of iv, the usual way on to it.
+keeps A–E · C → C♯ (+1)
 D
 i → IV
 Down a 5th
@@ -24035,7 +24268,19 @@ Up a whole step
 The root rises a whole step: no note is shared, every voice moves.
 C → D (+2), E → F♯ (+2), G → A (+2)
 What leads here
-Chords common before it in A minor.
+Its own dominant 7th first, then other chords common before it in A minor.
+G7
+V7/♭III → ♭III
+Secondary dominant
+Its 3rd rises a half step to C: for a moment C is treated as home.
+keeps G · B → C (+1), D → C (−2), F → E (−1)
+tritone: 6 half steps
++1
+−1
+B
+F
+C
+E
 G
 ♭VII → ♭III
 Descending fifth
@@ -24321,7 +24566,7 @@ Its own dominant 7th first, then other chords common before it in A minor.
 A7
 V7/iv → iv
 Secondary dominant
-Its own leading tone rises to the root: for a moment this chord is treated as home.
+Its 3rd rises a half step to D: for a moment Dm is treated as home.
 keeps A · C♯ → D (+1), E → F (+1), G → F (−2)
 tritone: 6 half steps
 +1
@@ -24584,7 +24829,7 @@ Its own dominant 7th first, then other chords common before it in A minor.
 B7
 V7/v → v
 Secondary dominant
-Its own leading tone rises to the root: for a moment this chord is treated as home.
+Its 3rd rises a half step to E: for a moment Em is treated as home.
 keeps B · D♯ → E (+1), F♯ → G (+1), A → G (−2)
 tritone: 6 half steps
 +1
@@ -24851,7 +25096,7 @@ Its own dominant 7th first, then other chords common before it in A minor.
 B7
 V7/V → V
 Secondary dominant
-Its own leading tone rises to the root: for a moment this chord is treated as home.
+Its 3rd rises a half step to E: for a moment E is treated as home.
 keeps B · D♯ → E (+1), F♯ → E (−2), A → G♯ (−1)
 tritone: 6 half steps
 +1
@@ -25137,7 +25382,19 @@ Plagal motion
 ♭VI–♭III is IV–I of the relative major.
 keeps C · F → E (−1), A → G (−2)
 What leads here
-Chords common before it in A minor.
+Its own dominant 7th first, then other chords common before it in A minor.
+C7
+V7/♭VI → ♭VI
+Secondary dominant
+Its 3rd rises a half step to F: for a moment F is treated as home.
+keeps C · E → F (+1), G → F (−2), B♭ → A (−1)
+tritone: 6 half steps
++1
+−1
+E
+B♭
+F
+A
 Am
 i → ♭VI
 Leading-tone exchange
@@ -25425,7 +25682,7 @@ Its own dominant 7th first, then other chords common before it in A minor.
 D7
 V7/♭VII → ♭VII
 Secondary dominant
-Its own leading tone rises to the root: for a moment this chord is treated as home.
+Its 3rd rises a half step to G: for a moment G is treated as home.
 keeps D · F♯ → G (+1), A → G (−2), C → B (−1)
 tritone: 6 half steps
 +1
@@ -25932,7 +26189,6 @@ Chords common before it in A minor.
 Dm
 iv → iiø7
 Within the predominant
-iv–ii°: they share two notes and the same job before V.
 keeps D–F–A
 F
 ♭VI → iiø7
@@ -26131,6 +26387,11 @@ To its relative minor, a quiet change of mood. Note by note: three notes stay; t
 keeps C–E–G · B → A (−2)
 What leads here
 Chords common before it in A minor.
+G7
+V7/♭III → ♭IIImaj7
+Secondary dominant
+Its leading tone, B, is held as the new major 7th.
+keeps G–B · D → C (−2), F → E (−1)
 G
 ♭VII → ♭IIImaj7
 Descending fifth
@@ -26309,6 +26570,11 @@ iv7 in A minor
 subdominant
 Where it goes
 Common chords to play next.
+E7
+iv7 → V7
+Predominant to dominant
+iv7–V7: the minor key’s main approach to its dominant, with 7ths.
+keeps D · F → E (−1), A → G♯ (−1), C → B (−1)
 Am
 iv7 → i
 Plagal cadence, minor
@@ -26340,7 +26606,6 @@ keeps A–C · E → F (+1)
 F
 ♭VI → iv7
 relative step
-♭VI and iv share two notes: both lean away from home.
 keeps F–A–C
 E♭7
 subV7/iv → iv7
@@ -26536,6 +26801,11 @@ Deceptive cadence
 The leading tone rises to the tonic note as before, but the bass steps up a half step to ♭6: ♭VI in place of i.
 the deceptive cadence: the raised 7 still rises to 1, but 5 rises to ♭6
 E → F (+1), G♯ → A (+1), B → C (+1), D → C (−2)
+A7
+V7 → I7
+Down a 5th
+V7–I7, one dominant 7th to the next: I7 leads on to iv.
+keeps E · G♯ → G (−1), B → A (−2), D → C♯ (−1)
 A
 V7 → I
 Authentic cadence
@@ -26799,6 +27069,11 @@ Plagal motion
 keeps C–E · F → E (−1), A → G (−2)
 What leads here
 Chords common before it in A minor.
+C7
+V7/♭VI → ♭VImaj7
+Secondary dominant
+Its leading tone, E, is held as the new major 7th.
+keeps C–E · G → F (−2), B♭ → A (−1)
 E7
 V7 → ♭VImaj7
 Deceptive cadence
@@ -26983,7 +27258,7 @@ Common chords to play next.
 C
 ♭VII7 → ♭III
 Secondary dominant
-Its 3rd rises a half step to C, its 7th falls to C’s 3rd: for a moment C is treated as home.
+Its 3rd rises a half step to C: for a moment C is treated as home.
 keeps G · B → C (+1), D → C (−2), F → E (−1)
 Am
 ♭VII7 → i
@@ -27661,7 +27936,7 @@ Its own dominant 7th first, then other chords common before it in A minor.
 A7
 V7/IV → IV
 Secondary dominant
-Its own leading tone rises to the root: for a moment this chord is treated as home.
+Its 3rd rises a half step to D: for a moment D is treated as home.
 keeps A · C♯ → D (+1), E → D (−2), G → F♯ (−1)
 tritone: 6 half steps
 +1
@@ -27916,7 +28191,7 @@ Its own dominant 7th first, then other chords common before it in A minor.
 F7
 V7/♭II → ♭II
 Secondary dominant
-Its own leading tone rises to the root: for a moment this chord is treated as home.
+Its 3rd rises a half step to B♭: for a moment B♭ is treated as home.
 keeps F · A → B♭ (+1), C → B♭ (−2), E♭ → D (−1)
 tritone: 6 half steps
 +1
@@ -28178,7 +28453,7 @@ Its own dominant 7th first, then other chords common before it in A minor.
 F♯7
 V7/II → II
 Secondary dominant
-Its own leading tone rises to the root: for a moment this chord is treated as home.
+Its 3rd rises a half step to B: for a moment B is treated as home.
 keeps F♯ · A♯ → B (+1), C♯ → B (−2), E → D♯ (−1)
 tritone: 6 half steps
 +1
@@ -28414,12 +28689,12 @@ Where it can go next, the strongest first.
 Em
 II7 → v
 Secondary dominant
-Its own leading tone rises to the root: for a moment this chord is treated as home.
+Its 3rd rises a half step to E: for a moment Em is treated as home.
 keeps B · D♯ → E (+1), F♯ → G (+1), A → G (−2)
 E
 II7 → V
 Secondary dominant
-Its own leading tone rises to the root: for a moment this chord is treated as home.
+Its 3rd rises a half step to E: for a moment E is treated as home.
 keeps B · D♯ → E (+1), F♯ → E (−2), A → G♯ (−1)
 C
 II7 → ♭III
@@ -28615,19 +28890,29 @@ Outside A minor
 · ♭VI7
 Where it goes
 Where it can go next, the strongest first.
+E
+Ger+6 → V
+German augmented 6th (= subV7/V)
+Heard as F7, but spelled F A C D♯: the augmented 6th F–D♯ spreads outward by half steps onto the octave E, the dominant. Classical harmony’s strongest approach to V; jazz hears the same chord as the tritone substitute of V7/V.
+F → E (−1), A → G♯ (−1), C → B (−1), E♭ → E (+1)
 Em
 ♭VI7 → v
 Tritone substitute
 The same tritone as the dominant 7th, with the bass a half step above the target.
 the tritone substitute: its root slides down a half step to 5
 F → E (−1), A → G (−2), C → B (−1), E♭ → E (+1)
-E
-Ger+6 → V
-German augmented 6th (= subV7/V)
-Heard as F7, but spelled F A C D♯: the augmented 6th F–D♯ spreads outward by half steps onto the octave E, the dominant. Classical harmony’s strongest approach to V; jazz hears the same chord as the tritone substitute of V7/V.
-F → E (−1), A → G♯ (−1), C → B (−1), E♭ → E (+1)
+B♭
+♭VI7 → ♭II
+Secondary dominant
+Its 3rd rises a half step to B♭, its 7th falls to B♭’s 3rd: for a moment B♭ is treated as home.
+keeps F · A → B♭ (+1), C → B♭ (−2), E♭ → D (−1)
 What leads here
 Chords common before it in A minor.
+C7
+V7/♭VI → ♭VI7
+Secondary dominant
+Its 3rd, E, falls a half step to the new 7th, E♭: the guide-tone line of jazz.
+keeps C · E → E♭ (−1), G → F (−2), B♭ → A (−1)
 C
 ♭III → ♭VI7
 Descending fifth
@@ -28816,6 +29101,10 @@ home
 The dominant’s tritone over a bass a half step above the tonic.
 the tritone substitute: ♭2 slides down to 1
 B♭ → A (−1), D → C (−2), F → E (−1), A♭ → A (+1)
+E♭
+Dominant 7th
+Its 3rd rises a half step to E♭, its 7th falls to E♭’s 3rd: for a moment E♭ is treated as home.
+keeps B♭ · D → E♭ (+1), F → E♭ (−2), A♭ → G (−1)
 What leads here
 Chords common before it in A minor.
 F7
@@ -29417,7 +29706,7 @@ What leads here
 Its own dominant 7th first, then other chords common before it in A minor.
 D7
 Dominant 7th
-Its own leading tone rises to the root: for a moment this chord is treated as home.
+Its 3rd rises a half step to G: for a moment Gm is treated as home.
 keeps D · F♯ → G (+1), A → B♭ (+1), C → B♭ (−2)
 tritone: 6 half steps
 +1

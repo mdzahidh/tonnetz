@@ -275,7 +275,9 @@ The flat map is a window wider than one tile of it (SPEC §3): a few notes and c
 ### D5. A move belongs to its chords; the key says what it means (2026-12-22, Zahid, feedback F93)
 
 **Status:** agreed, not yet built. Until it is, the lists come from tables written per key (`transitions.ts`, `IN`) with
-filters after them (`chordRead.ts`, `readIn`), and those drop moves players use (audits/practice-moves.md).
+filters after them (`chordRead.ts`, `readIn`), and those drop moves players use (audits/practice-moves.md). Since C0 a
+dominant's pull is dropped in no key, and `EVERYDAY` (`transitions.ts`) holds the commonest missing moves until the
+library takes them over.
 
 **Decided:** what the app says about moves is built in layers, each reading only the ones under it.
 

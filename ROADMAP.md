@@ -28,7 +28,7 @@ the app coherent, and can be deployed on Zahid's word.
 - **C0:** the false sentences on 7th chords; the hidden dominants; F7, C7 and A7's missing neighbors; a test for each.
 - **C1:** the torus as the default, the old window removed; fewer marks at rest; the Blues view and the circle of fifths
   on it; names readable at 1440 px; the title; numbers, numerals and words outside the key; the note with two names (F91,
-  waits on Zahid).
+  agreed).
 - **C2:** the library; the stock-progression test, kept apart from it; the key-free moves; the two halves; the marks and
   styles; play; the chord's scale outlined on the neck; the upper triads taken out.
 - **C3:** one home for all views; A minor and A Aeolian made one; the modes' chords and progressions; the title for a mode.

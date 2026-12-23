@@ -10,7 +10,7 @@ import { readChord, type TypedChord } from './chordText';
 import { halfSteps } from './halfSteps';
 import { asMotion, chromaticMoves, holdsInKey, resolutions } from './resolutions';
 import { functionOf, pcOf, plainName, pretty, spellUp, triadName, type Triad } from './theory';
-import { chordNotes, numeralFor, inKey, interpretation, readingHolds, movesIn, movesOut, numeralOf, outsideReadings, roleIn, voiceMoves,
+import { EVERYDAY, chordNotes, numeralFor, inKey, interpretation, readingHolds, movesIn, movesOut, numeralOf, outsideReadings, roleIn, voiceMoves,
   applied, countMinor, shownNumeral, type Key, type Quality, type Reading, type VoiceMove } from './transitions';
 
 export type Level = 'beginner' | 'intermediate' | 'advanced';
@@ -308,15 +308,19 @@ export function readIn(c: TypedChord, ctx: ChordCtx, lv: Level): ChordReading {
     if (r.term === 'Minor ii–V' && !keyChords(key).some(y => (y.q === 'm' || y.q === '') && pcOf(y.root) === mod(pcOf(c.root) - 2, 12))) continue;
     // a cadence that leaves the key (D♭ → G♭ read in C) only at Advanced; onto the tonic's root (V7 → i) at every level
     const leaves = !inKey(key, r.chord.notes) && pcOf(r.chord.root) !== pcOf(key.tonic);
-    if (!adv && leaves) continue;
-    if (beginner && !inKey(key, r.chord.notes)) continue;      // G7 → Cm in C: the parallel minor is not for Beginner
+    // (but a dominant 7th's own resolution, down a 5th, is there in every key, whether or not the key holds the chord it
+    // lands on: E♭7 → A♭ in C, D♭7 → G♭; at Beginner where it has no other way to go: THEORY-10)
+    const ownPull = c.type?.sym === '7' && r.chord.name === r.chord.root && pcOf(r.chord.root) === mod(pcOf(c.root) + 5, 12)
+      && !goes.some(g => pcOf(g.other.root) === pcOf(r.chord.root)) && (mid || !goes.some(g => g.home || !/^Tritone/.test(g.term)));
+    if (!adv && leaves && !ownPull) continue;
+    if (beginner && !inKey(key, r.chord.notes) && !ownPull) continue;      // G7 → Cm in C: the parallel minor is not for Beginner
     if (goes.some(g => pcOf(g.other.root) === pcOf(r.chord.root) && g.other.name.slice(g.other.root.length) === r.chord.name.slice(r.chord.root.length))) continue;
     // its name where the numerals hold in the key (G7 → C in C: V7 → I); else what holds in any key (C → G in
     // A minor is III → VII: up a 5th, no plagal cadence)
     const holds = asFamily && holdsInKey(r, key.tonic, key.kind === 'm');   // (DmMaj7 → G is a root motion, not "the ii–V": R7D15)
     // a move out of the key is worth a row when it lands in the parallel key (C → Fm, E → A in A minor) or its
     // cadence holds; one named only by its root motion (C → D♭: up a half step) is not where the chord goes
-    if (leaves && !holds && !inKey({ tonic: key.tonic, kind: key.kind ? '' : 'm' }, r.chord.notes)) continue;
+    if (leaves && !ownPull && !holds && !inKey({ tonic: key.tonic, kind: key.kind ? '' : 'm' }, r.chord.notes)) continue;
     const to = numeralFor(key, r.chord), named = holds
       ? { term: key.kind === 'm' ? r.term.replace(' to ♭VI', '') : r.term, about: r.about } : asMotion(c, r, !!to);
     const at = GOES[key.kind][core]?.indexOf(to.replace(/7$/, '')) ?? -1;
@@ -344,7 +348,7 @@ export function readIn(c: TypedChord, ctx: ChordCtx, lv: Level): ChordReading {
     if (k >= 0) goes.splice(k, 1);
     goes.push({ dir: 'out', other: otherOf(V), nums: `Ger+6 → V`, term: 'German augmented 6th (= subV7/V)',
       why: `Heard as ${c.name}, but spelled ${ger.join(' ')}: the augmented 6th ${ger[0]}–${ger[3]} spreads outward by half steps onto the octave ${V.root}, the dominant. Classical harmony’s strongest approach to V; jazz hears the same chord as the tritone substitute of V7/V.`,
-      ...voiceMoves(c.notes, V.notes), rank: 40 });
+      ...voiceMoves(c.notes, V.notes), rank: -1 });
   }
   // ♭VII7 in a major key: the backdoor cadence, first (B♭7 → C: A♭ falls to G, F to E, B♭ rises to C; RA11)
   const I = chordOf(key.tonic);
@@ -358,6 +362,20 @@ export function readIn(c: TypedChord, ctx: ChordCtx, lv: Level): ChordReading {
     goes.push({ dir: 'out', other: otherOf(i), nums: `${num} → i`, term: 'Dorian IV back to i',
       why: `The i–IV vamp of Dorian rock and soul, run back home: ${key.tonic} is held, and the raised 6th, ${c.notes[1]}, falls back to 5.`,
       ...voiceMoves(c.notes, i.notes), home: true, rank: -1 });
+  // the everyday moves out of just this chord that the tables do not hold (F7 → C in C, Dm7 → E7 in A minor: PRAC1)
+  const spelled = ([l, f, q]: [number, number, string]) => chordOf(spellUp(key.tonic, l, f) + q);
+  const isChord = (x: TypedChord | null) => !!x && !c.bass && pcOf(x.root) === pcOf(c.root) && x.type?.sym === c.type?.sym && x.notes.length === c.notes.length;
+  const sameRow = (u: { name: string; root: string }, w: { name: string; root: string }) => pcOf(u.root) === pcOf(w.root) && u.name.slice(u.root.length) === w.name.slice(w.root.length);
+  const everyday = known ? EVERYDAY[key.kind].filter(e => mid || !e.mid) : [];
+  for (const e of everyday) if (isChord(spelled(e.from))) {
+    const to = spelled(e.to);
+    if (to && !goes.some(g => sameRow(g.other, to))) goes.push({ dir: 'out', other: otherOf(to), nums: num ? `${num} → ${numeralFor(key, to)}` : '', term: e.term, why: e.why,
+      ...voiceMoves(c.notes, to.notes), home: !e.to[0] && to.type?.sym === key.kind, rank: e.rank });
+  }
+  // (a tritone substitute is Advanced's, as where it leads in is; below, only the two every player meets, into home and
+  // onto the V: F7 → Em in C is no place a Beginner's F7 goes)
+  if (!adv) goes.splice(0, goes.length, ...goes.filter(g => !/^Tritone substitute/.test(g.term) || g.home
+    || (pcOf(g.other.root) === mod(pcOf(key.tonic) + 7, 12) && g.other.q === '')));
   goes.sort((a, b) => a.rank - b.rank);
   // the key's own tonic before its parallel-mode one (G♯° in A minor: Am, then A; RA18)
   const hm = goes.findIndex(g => g.home), pm = goes.findIndex(g => !g.home && pcOf(g.other.root) === pcOf(key.tonic));
@@ -376,11 +394,19 @@ export function readIn(c: TypedChord, ctx: ChordCtx, lv: Level): ChordReading {
   // a G♭ that C minor lacks, so "both from the parallel minor" and the borrowed ♭VI are the triad's: RR2D15)
   const plainTriad = c.notes.length === 3 && triadQ(c) !== null;
   const triadOnly = (t: string) => !plainTriad && (/^Leading-tone exchange/.test(t) || (!inside && /^(Borrowed|relative step|Down a (whole|half) step|Modal mixture|Up a whole step to ♭VII)/.test(t)));
+  // (a dominant 7th from outside the key is on its way to the chord a 5th below: the triad's sentences are not its own,
+  // Am → C7 is no "same seven notes"; what is true is where it leads: PRAC1, ARCH D5 rule 5)
+  const onward = dom7 && !inside && !isHome ? keyChords(key).find(y => (y.q === '' || y.q === 'm') && pcOf(y.root) === mod(pcOf(c.root) + 5, 12)) : undefined;
+  const fits = (i: ReturnType<typeof movesIn>[number]) => {
+    if (!dom7 || inside || i.quality === '7' || i.quality === '°') return i;
+    if (/^Pachelbel step/.test(i.term)) return null;
+    return onward ? { ...i, term: `on the way to ${onward.root}${onward.q}`, why: `${c.name} is the dominant 7th of ${onward.root}${onward.q}.`, story: undefined } : i;
+  };
   const leads: MoveData[] = !known || triadQ(c) === null || restingV || (isDim7(c) && !inKey(key, c.notes)) ? [] : movesIn(key, bareTriad(c.root, cq))
     .filter(i => !triadOnly(i.term))
     // (a tritone substitute is jazz harmony, past a first-year player: at Advanced, as where it goes and the
     // substitutes are, RSA16)
-    .filter(i => !same(i, i.quality, c, fq) && !(dom7 && /cadence/i.test(i.term)) && !(!adv && /^Tritone substitute/.test(i.term))).flatMap(i => {
+    .filter(i => !same(i, i.quality, c, fq) && !(dom7 && /cadence/i.test(i.term)) && !(!adv && /^Tritone substitute/.test(i.term))).flatMap(i => fits(i) ?? []).flatMap(i => {
     const vm = voiceMoves(chordNotes(i.root, i.quality), c.notes), oc = chordOf(i.chord);
     const dom = i.quality === '7' && pcOf(i.root) === mod(pcOf(c.root) + 7, 12);
     return oc ? [{ dir: 'in' as const, other: otherOf(oc), nums: `${i.numeral} → ${num}`, term: i.term, why: i.why, story: i.story, ...vm, landsHome: isHome,
@@ -389,6 +415,13 @@ export function readIn(c: TypedChord, ctx: ChordCtx, lv: Level): ChordReading {
     // the chord's own dominant 7th first, at every level: the strongest pull into a chord (Beginner meets dominant
     // 7ths already: G7 into C, the blues); the rest keep the key's order (Zahid, 2026-12-16)
     .map((m, k) => ({ m, k })).sort((a, b) => +!!b.m.tritone - +!!a.m.tritone || a.k - b.k).map(({ m }) => m);
+  // the everyday moves into just this chord, after its own dominant 7th; not a m7 whose triad's row is there already
+  const more = everyday.flatMap(e => {
+    const from = spelled(e.from);
+    return from && isChord(spelled(e.to)) && !leads.some(l => sameRow(l.other, from) || (from.type?.sym === 'm7' && pcOf(l.other.root) === pcOf(from.root))) ? [{ dir: 'in' as const, other: otherOf(from), nums: numeralFor(key, from) ? `${numeralFor(key, from)} → ${num}` : '',
+      term: e.term, why: e.why, ...voiceMoves(from.notes, c.notes), landsHome: isHome }] : [];
+  });
+  leads.splice(leads.filter(l => l.tritone).length, 0, ...more);
 
   // ---- smoothest moves: P, R, L for a triad on the map; any chord's half-step moves
   const smooth: MoveData[] = [];
@@ -562,7 +595,7 @@ export function augSecond(m: MoveData, key: ChordCtx['key']): MoveData {
  *  where a count in it can turn false ("two notes stay" onto ♭VImaj7, "none is held" onto i9: R7D1, R7D15). Every
  *  sentence that counts the notes held is checked against the row's own held notes, and one that is false is left
  *  out: the row says less rather than something untrue (THEORY-4, SAY-3). */
-const HELD_CLAIMS: [RegExp, number][] = [[/\bthree notes stay\b/, 3], [/\btwo notes stay\b/, 2], [/\bone note stays\b/, 1],
+const HELD_CLAIMS: [RegExp, number][] = [[/\bthree notes stay\b/, 3], [/\btwo notes stay\b|\bshares? two notes\b/, 2], [/\bone note stays\b/, 1],
   [/\bno note is shared\b|\bnone is held\b|\bnothing is held\b|\bno common tone\b/, 0]];
 export function heldClaimsHold(text: string, held: number): boolean {
   return HELD_CLAIMS.every(([re, n]) => !re.test(text) || n === held);
