@@ -1052,11 +1052,11 @@ body[data-level="beginner"] .ds-neck .sc-lab:not(.dim) { transform: translateY(3
 .ds-subject .pc { font: inherit; font-size: var(--fs-ui); font-weight: 800; line-height: 1; padding: 4px 12px; height: 28px; box-sizing: border-box;
   border-radius: var(--radius-sm); cursor: pointer; background: var(--card); border: 2px solid currentColor;
   display: inline-flex; align-items: center; gap: 5px; }
-.ds-subject .pc.one, .ds-subject .pc.scale { color: var(--ink); }
+.ds-subject .pc.scale { color: var(--ink); } .ds-subject .pc.one { color: var(--mv-from); }   /* the chord picked: its color on the map (F112) */
 .ds-subject .pc-rule { width: 1px; height: 20px; margin: 0 4px; background: var(--line-strong); flex: none; }
 .ds-subject .pc.from { color: var(--mv-from); } .ds-subject .pc.to { color: var(--mv-to); }
-.ds-subject .pc[aria-pressed="true"]:is(.one, .scale) { background: var(--selected); border-color: var(--selected); color: var(--on-ink); }
-.ds-subject .pc[aria-pressed="true"].from { background: var(--mv-from); border-color: var(--mv-from); color: var(--on-ink); }
+.ds-subject .pc[aria-pressed="true"]:is(.scale) { background: var(--selected); border-color: var(--selected); color: var(--on-ink); }
+.ds-subject .pc[aria-pressed="true"]:is(.from, .one) { background: var(--mv-from); border-color: var(--mv-from); color: var(--on-ink); }
 .ds-subject .pc[aria-pressed="true"].to { background: var(--mv-to); border-color: var(--mv-to); color: var(--on-ink); }
 .ds-subject .pc svg { flex: none; }
 .ds-subject .pc-arrow { color: var(--ink); flex: none; }

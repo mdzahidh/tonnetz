@@ -131,7 +131,7 @@ export const SCENARIOS = [
       const h = await pg.locator('.line-card .lc-head').boundingBox(); await drag(pg, 'the move\'s card', [h.x + 40, h.y + 12], [h.x - 200, h.y - 120]);
       const g = await pg.locator('.dock-grip').boundingBox(); await drag(pg, 'the neck\'s edge', [g.x + g.width * 0.3, g.y + g.height / 2], [g.x + g.width * 0.3, g.y + 90]);
       check(!bad.length, bad.join('; ')); } },
-  { name: 'move-ends', finding: 'F107', does: 'Pick Dm and show its move to G, then the move from A7 into Dm: the chord a move leaves has one color and the chord it lands on another, the same two on the map (outline and rings), in the move\'s window (title, names, dots, arrows) and over the neck, whichever of the two is the chord picked. Close the window: the chord picked is outlined in black again.',
+  { name: 'move-ends', finding: 'F107', does: 'Pick Dm and show its move to G, then the move from A7 into Dm: the chord a move leaves has one color and the chord it lands on another, the same two on the map (outline and rings), in the move\'s window (title, names, dots, arrows) and over the neck, whichever of the two is the chord picked. Close the window: the chord picked has the first color again, its outline, tint and rings, as before any move. Type F♯dim7, which has no triangle: its line and its four rings are in that color too, and so is its name over the neck.',
     async run(t) { const pg = await t.open('/?chord=Dm#0'), bad = []; await pg.waitForTimeout(500);
       const look = () => pg.evaluate(() => { const css = (q, k) => [...new Set([...document.querySelectorAll(q)].map(e => getComputedStyle(e)[k]))].join(' + ');
         const probe = v => { const e = document.createElement('i'); e.style.color = v; document.body.append(e); const c = getComputedStyle(e).color; e.remove(); return c; };
@@ -143,7 +143,15 @@ export const SCENARIOS = [
         if (c.picked !== (out ? c.from : c.to)) bad.push(`${key}: the chord picked is ${c.picked}`); if (c.other !== (out ? c.to : c.from)) bad.push(`${key}: the other chord is ${c.other}`);
         if (c.arrows !== c.to) bad.push(`${key}: the arrows are ${c.arrows}`); if (c.rings.split(' + ').sort().join() !== [c.from, c.to].sort().join()) bad.push(`${key}: the rings are ${c.rings}`);
         if (c.left.some(x => x !== c.from)) bad.push(`${key}: the chord left is ${c.left.join(', ')}`); if (c.lands.some(x => x !== c.to)) bad.push(`${key}: the chord it lands on is ${c.lands.join(', ')}`); }
-      await pg.click('.line-card .x-close'); await pg.waitForTimeout(200); const e = await look(); if (e.picked !== e.ink) bad.push(`with no move shown the chord picked is ${e.picked}`);
+      await pg.click('.line-card .x-close'); await pg.waitForTimeout(200); const e = await look(); const rest = () => pg.evaluate(() => { const c = (q, k) => [...new Set([...document.querySelectorAll(q)].filter(x => x.getClientRects().length).map(x => getComputedStyle(x)[k]))].join(' + '); return { rings: c('svg.map .body circle', 'stroke'), n: [...document.querySelectorAll('svg.map .body circle')].filter(x => x.getClientRects().length).length, line: c('svg.map g.pick line', 'stroke'), chip: c('.ds-subject .pc.one', 'borderTopColor') }; });
+      if (e.picked !== e.from) bad.push(`with no move shown the chord picked is ${e.picked}`); let r = await rest(); if (r.rings !== e.from || r.n !== 3) bad.push(`Dm at rest: ${r.n} rings, ${r.rings}`);
+      await pg.fill('input[placeholder^="Cmaj7"]', 'F#dim7'); await pg.keyboard.press('Enter'); await pg.waitForTimeout(400); r = await rest(); if (r.rings !== e.from || r.n !== 4 || r.line !== e.from || r.chip !== e.from) bad.push(`F♯dim7: ${r.n} rings ${r.rings}, line ${r.line}, over the neck ${r.chip}`);
+      // a name with no triangle to sit in covers no name of the map's
+      for (const c of ['F#dim7', 'Bdim', 'Gsus4']) {
+        await pg.fill('input[placeholder^="Cmaj7"]', c); await pg.keyboard.press('Enter'); await pg.waitForTimeout(400);
+        const hit = await pg.evaluate(() => { const p = [...document.querySelectorAll('svg.map .plate rect')].find(x => x.getClientRects().length)?.getBoundingClientRect(); if (!p) return 'no plate'; return [...document.querySelectorAll('svg.map text')].filter(t => !t.closest('.plate') && t.getClientRects().length && +getComputedStyle(t).opacity > 0).filter(t => { const b = t.getBoundingClientRect(), h = b.height * 0.25; return b.width && b.left < p.right && b.right > p.left && b.top + h < p.bottom && b.bottom - h > p.top; }).map(t => t.textContent).join(', '); });
+        if (hit) bad.push(`${c}: its name covers ${hit}`);
+      }
       check(!bad.length, bad.join('; ')); } },
   { name: 'map-badges', finding: 'F109', does: 'Pick Dm: P, R and L sit on its three edges. Type G7, then G13, at Intermediate and at Advanced: no arrow and no badge sits on the notes; the panel lists the half-step moves with ↑ or ↓, and a click on one shows it on the map.',
     async run(t) { const pg = await t.open('/?chord=Dm#0'), bad = [], badges = () => pg.evaluate(() => [...document.querySelectorAll('svg.map .badge')].map(b => b.textContent.trim()[0] ?? '?').sort().join('')); await pg.waitForTimeout(400);
