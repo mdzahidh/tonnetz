@@ -16,6 +16,7 @@ import { mapHelp, neckHelp, setGuideLevel } from './guide';
 import { bookIcon, closeBook, closedBookIcon, openBookIcon, open as openKB, openFloating, preloadBook, setBook, setFloat, setPanelBox, setWidget, term } from './kbLink';
 import { FN_FILL, FN_WORD, MAJOR_FILL, MINOR_FILL, Pflat, SCALE_INK, renderMap, type Layers, type MapHandle, type MapLayers, type TransitionView } from './mapView';
 import { type Preview } from './panel';
+import { makeRowBar } from './rowBar';
 import { renderKeyPanel, type KeyEvents } from './keyPanel';
 import { LEVELS, renderChordPanel, type ChordCtx, type ChordEvents, type Level } from './chordPanel';
 import { lineCard } from './lineDiagram';
@@ -385,6 +386,14 @@ const mapwrap = H('div', { class: 'mapwrap' }, svg, mapTop, bookBtn, mapSide, gu
 // the map's toolbar (the layers, the Chord box, the color code) runs the page's width over the map and the panel, in
 // one row where it fits: the Chord box drives the panel as much as the map, and the map keeps the height (F33)
 const toolbar = H('div', { class: 'toolbar' }, layerBar, bluesBar);
+/** the user's own progression, a strip under the toolbar, open while its button is pressed (DO-6) */
+const rowBar = makeRowBar({
+  read: () => ({ key: keyOf(), keyName: keyName(), lv: settings.level, shown: cardChord?.name ?? null, on: settings.mode === 'key' }),
+  sound: c => soundChord(c), pick: c => chordEv.pick?.(c),
+  // (moved to another key, home goes with it: the same kind of key, the same mode)
+  move: tonic => { const r = pcOf(tonic); setHome([home[2] ? mod(r - pcOf(keyOf().tonic) + place.key[0], 12) : r, place.key[1]], place.mode); },
+  resized: () => requestAnimationFrame(fitPanels),
+});
 const stage = H('div', { class: 'stage three' },
   H('section', { class: 'diagram' }, mapwrap),
   rightCol, dock);
@@ -398,7 +407,7 @@ const LEVEL_TIP: Record<Level, string> = {
 };
 for (const lv of LEVELS) {
   const b = H('button', { type: 'button', 'data-level': lv, title: LEVEL_TIP[lv] }, lv[0].toUpperCase() + lv.slice(1));
-  b.addEventListener('click', () => { if (settings.level !== lv) count(`level-${lv}`); settings.level = lv; save(); syncLevel(); syncChordList(); syncLayers(); draw(); dispatchEvent(new Event('level-change')); });
+  b.addEventListener('click', () => { if (settings.level !== lv) count(`level-${lv}`); settings.level = lv; save(); syncLevel(); syncChordList(); syncLayers(); draw(); rowBar.sync(); dispatchEvent(new Event('level-change')); });
   levelSeg.append(b);
 }
 // a first visit: one line at the end of the switch's row, until a level is picked or the line is closed
@@ -434,7 +443,7 @@ app.append(
   // one bar: the title, the two views, then the home key; the knowledge base at its right
   H('header', {}, H('div', { class: 'brand' }, H('div', { class: 'name' }, H('h1', {}, 'Tonnetz'), H('p', { class: 'tagline' }, 'a map of harmony for guitar')), modeSeg, H('div', { class: 'pick' }, homePick, rootBtns, keyGrid)),
     H('div', { class: 'hd-tools' }, levelSeg, levelHint, fbLink)),
-  toolbar, stage);
+  toolbar, rowBar.el, stage);
 
 // side by side (wide screens), each panel scrolls by itself and is never taller than the window below its
 // top, so its end is always reachable while the map stays in view; stacked, the page scrolls as usual
@@ -1025,7 +1034,7 @@ function setHome(h: KeyHome, mode?: ModeName) {
   place = { key: h, ...(mode ? { mode } : {}) }; home = homeAt(place);
   if (settings.mode === 'blues' && h[0] !== settings.bluesRoot) { settings.bluesRoot = h[0]; save(); }
   history.replaceState(null, '', `#${placeId(place)}`);
-  syncPicker(); draw();
+  syncPicker(); draw(); rowBar.sync();
   // (the move shown stays too, named from the new home, where it is one of the chord's moves there: D6)
   const row = shown && !moveAt() ? [...panel.querySelectorAll<HTMLElement>('[data-move]')].find(e => e.dataset.move === shown) : null;
   if (row) { row.hidden = false; row.click(); }
@@ -1281,8 +1290,8 @@ function draggable(card: HTMLElement) {
 const chordCtx = (triad: Triad | null, row: Row | null): ChordCtx =>
   ({ key: keyOf(), keyName: keyName(), homeName: homeName(), triad, row });
 /** the key's own view, with nothing picked (F99, PANEL-6): its chords are picked from it, and another key made home */
-const keyEv: KeyEvents = { sound: c => soundChord(c), pick: c => chordEv.pick?.(c), home: k => setHome([pcOf(k.tonic), k.kind]) };
-const chordEv: ChordEvents = { preview: showMove, close: () => select(null), go: p => goTo(p),
+const keyEv: KeyEvents = { take: cs => rowBar.take(cs), sound: c => soundChord(c), pick: c => chordEv.pick?.(c), home: k => setHome([pcOf(k.tonic), k.kind]) };
+const chordEv: ChordEvents = { preview: showMove, close: () => select(null), go: p => goTo(p), take: cs => rowBar.take(cs),
   sound: soundChord, pick: c => goTo({ name: c.name, root: c.root, quality: '', shape: c.type?.sym === '' || c.type?.sym === 'm' ? undefined : c.shape, ...(c.type?.sym === 'm' ? { quality: 'm' as Quality } : {}), dir: 'out', held: [], moves: [] }) };
 /** a chord of a progression as it sounds: drawn on the map and the neck; null: what was picked comes back */
 function soundChord(c: TypedChord | null) {
@@ -1370,7 +1379,7 @@ let cardChord: TypedChord | null = null;
 function showCard(c: TypedChord | string | null) {
   const chord = typeof c === 'string' ? readName(c) : c;
   if (chord && chord.name !== cardChord?.name) showOnNeck('chord');     // a new chord: the neck shows it
-  cardChord = chord;
+  cardChord = chord; rowBar.sync();
   syncShowing();
   if (settings.mode === 'key') drawScale(); else if (chord) drawBluesNeck();
   dockChrome();
@@ -1524,7 +1533,7 @@ function syncChordList() {
 }
 syncChordList();
 chordBoxEl = H('span', { class: 'chordbox' }, chordList, H('label', { class: 'k', for: 'chord-in' }, 'Chord'), chordIn, info('chordText'), chordErr);
-layerBar.append(H('span', { class: 'chordgroup' }, H('span', { class: 'vsep', 'aria-hidden': 'true' }), chordBoxEl));   // wraps with its divider
+layerBar.append(H('span', { class: 'chordgroup' }, H('span', { class: 'vsep', 'aria-hidden': 'true' }), chordBoxEl), rowBar.button);   // wraps with its divider
 // (the distances' menu beside the segment, which clips what overflows it)
 const colorGroup = H('span', { class: 'color' }, H('span', { class: 'k' }, 'Color'), info('color'), colorSeg, distMenu);
 layerBar.append(colorGroup);

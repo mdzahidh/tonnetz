@@ -171,8 +171,8 @@ Where it goes
 Common chords to play after G.
   C | Home: the strongest ending | home | keeps G · B → C (+1), D → E (+2)
   F | Down to the 4 chord, the rock way | G → F (−2), B → A (−2), D → C (−2)
-  Dm | Used in pop and rock | keeps D · G → F (−2), B → A (−2)
-  + Am | Surprise: Am instead of home
+  Am | Surprise: Am instead of home | G → A (+2), B → C (+1), D → E (+2)
+  + Dm | Used in pop and rock
   + F7 | Down to the 4 chord, the rock way
 2 more
 What leads here
@@ -429,9 +429,9 @@ The tension chord: it pulls you home.
 Where it goes
 Common chords to play after G7.
   C | Home: the strongest ending | home | keeps G · B → C (+1), D → C (−2), F → E (−1)
+  Am | Surprise: Am instead of home | G → A (+2), B → C (+1), D → C (−2), F → E (−1)
   F | Used in | keeps F · G → A (+2), B → C (+1), D → C (−2)
-  Dm | Used in | keeps D–F · G → F (−2), B → A (−2)
-  + Am | Surprise: Am instead of home
+  + Dm | Used in
   + C7 | Home, blues style
   + F7 | Down to the 4 chord, blues style
 3 more
@@ -1314,8 +1314,8 @@ Where it goes
 Common chords to play after B♭.
   E♭ | Home: the strongest ending | home | keeps B♭ · D → E♭ (+1), F → G (+2)
   A♭ | Down to the 4 chord, the rock way | B♭ → A♭ (−2), D → C (−2), F → E♭ (−2)
-  Fm | Used in pop and rock | keeps F · B♭ → A♭ (−2), D → C (−2)
-  + Cm | Surprise: Cm instead of home
+  Cm | Surprise: Cm instead of home | B♭ → C (+2), D → E♭ (+1), F → G (+2)
+  + Fm | Used in pop and rock
   + A♭7 | Down to the 4 chord, the rock way
 2 more
 What leads here
@@ -1572,9 +1572,9 @@ The tension chord: it pulls you home.
 Where it goes
 Common chords to play after B♭7.
   E♭ | Home: the strongest ending | home | keeps B♭ · D → E♭ (+1), F → E♭ (−2), A♭ → G (−1)
+  Cm | Surprise: Cm instead of home | B♭ → C (+2), D → E♭ (+1), F → E♭ (−2), A♭ → G (−1)
   A♭ | Used in | keeps A♭ · B♭ → C (+2), D → E♭ (+1), F → E♭ (−2)
-  Fm | Used in | keeps F–A♭ · B♭ → A♭ (−2), D → C (−2)
-  + Cm | Surprise: Cm instead of home
+  + Fm | Used in
   + E♭7 | Home, blues style
   + A♭7 | Down to the 4 chord, blues style
 3 more
@@ -2765,8 +2765,8 @@ What leads here
 Chords that lead nicely into Dmaj7.
   E | Down a whole step | E → D (−2), G♯ → A (+1), B → A (−2)
   A | Falls a 5th: a strong, natural move | keeps A–C♯ · E → D (−2)
-  F♯m | Used in | keeps F♯–A–C♯
-  + C♯7 | Surprise: Dmaj7 instead of home
+  C♯7 | Surprise: Dmaj7 instead of home | keeps C♯ · E♯ → F♯ (+1), G♯ → A (+1), B → D (+3)
+  + F♯m | Used in
   + A7 | Its own pull chord
 2 more
 Cadences
@@ -2795,8 +2795,8 @@ The tension chord of A, the relative major: it pulls there, not home.
 Where it goes
 Common chords to play after E7.
   A | E7 is A’s own pull chord | keeps E · G♯ → A (+1), B → A (−2), D → C♯ (−1)
-  D | Used in | keeps D · E → F♯ (+2), G♯ → A (+1), B → A (−2)
   F♯m | Surprise: it steps up instead | home | E → F♯ (+2), G♯ → A (+1), B → A (−2), D → C♯ (−1)
+  D | Used in | keeps D · E → F♯ (+2), G♯ → A (+1), B → A (−2)
   A7 | E7 is A7’s own pull chord | keeps E · G♯ → G (−1), B → A (−2), D → C♯ (−1)
 What leads here
 Chords that lead nicely into E7.
@@ -3600,8 +3600,8 @@ What leads here
 Chords that lead nicely into Fmaj7.
   G | Down a whole step | G → F (−2), B → C (+1), D → C (−2)
   C | Falls a 5th: a strong, natural move | keeps C–E · G → F (−2)
-  Am | Used in | keeps A–C–E
-  + E7 | Surprise: Fmaj7 instead of home
+  E7 | Surprise: Fmaj7 instead of home | keeps E · G♯ → A (+1), B → C (+1), D → F (+3)
+  + Am | Used in
   + C7 | Its own pull chord
 2 more
 Cadences
@@ -3630,8 +3630,8 @@ The tension chord of C, the relative major: it pulls there, not home.
 Where it goes
 Common chords to play after G7.
   C | G7 is C’s own pull chord | keeps G · B → C (+1), D → C (−2), F → E (−1)
-  F | Used in | keeps F · G → A (+2), B → C (+1), D → C (−2)
   Am | Surprise: it steps up instead | home | G → A (+2), B → C (+1), D → C (−2), F → E (−1)
+  F | Used in | keeps F · G → A (+2), B → C (+1), D → C (−2)
   C7 | G7 is C7’s own pull chord | keeps G · B → B♭ (−1), D → C (−2), F → E (−1)
 What leads here
 Chords that lead nicely into G7.

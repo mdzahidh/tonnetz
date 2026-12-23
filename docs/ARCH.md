@@ -60,6 +60,7 @@ Three rules hold the structure together:
 | `chordRead.ts` | Everything the chord panel claims about a chord in the home key, as data: its job (numeral, function, role, why it is outside), where it goes, what leads here, its smoothest and chromatic moves, what it stands in for, its colors. Swept by the unit tests; `chordPanel.ts` only draws it. Notes the app cannot name get nothing (`saysLess`), and the neck gives them no scale. A role needs its premises (`jobIn`): the chord is a kind the panel knows (`knownKind`) and holds the triad the role is read from (`triadQ`); a bass outside the chord (`foreignBass`, G7/C♯) gets no numeral, role or key move. One spelling rule (SPELL-2) on every row: a chord from outside the key is spelled from what it does, and a root players do not write (a double flat or sharp; F♭ C♭ E♯ B♯ the key lacks) takes the player's name, its notes respelled from it (`asPlayed`); a section lists a chord once, matched by pitch (`byPitch`); a root on a pitch of the key's scale takes the scale's letter, and the row's numeral is read again. A major key's borrowed ♭VI goes to V, ♭VII and I, and ♭II to V, from Intermediate. A row whose shortest motion moves a voice by an augmented 2nd says so, from Intermediate (`augSecond`, decision 1) |
 | `modes.ts` | Pure: the four modes that can be home besides major and minor: degree, home chord, scale, the note that makes each |
 | `changeKey.ts` | Pure: the notes two keys differ by, the chords they share, and the ways from one to the other (a pivot chord, a borrowed one, the new dominant) |
+| `row.ts`, `rowBar.ts` | The user's own progression: the pure half (written in an address, moved to another key, what can come next) and its strip under the toolbar |
 | `keyPanel.ts` | The key's view, shown while nothing is picked: chords by job, progressions, endings, chords from outside, Change key |
 | `progressions.ts` | The library: progressions and cadences in common use, by numerals, with mode, name, styles and level; a new one is a new row. `chordRead.ts` reads its links into the chord's lists, so a change inside a listed progression is a move at both its ends |
 | `play.ts`, `progRow.ts` | Chords heard (Web Audio, nothing loaded; `voicing` moves each voice as the voice line says), and a progression as the panels show it, with its play button |
@@ -135,7 +136,7 @@ part of the app that makes sound.
 
 - **Level, view, layers, panel sizes**, and the book's mute, math and "Open everything", are kept in the browser's
   local storage. Nothing leaves the browser.
-- **The address** carries the key as `#<root 0–11><m for minor>`, with a mode of it as home after a dash (`#0-mixolydian`: G Mixolydian, the notes of C major), and accepts `?view=blues`, `?chord=G`,
+- **The address** carries the key as `#<root 0–11><m for minor>`, with a mode of it as home after a dash (`#0-mixolydian`: G Mixolydian, the notes of C major), and accepts `?view=blues`, `?chord=G`, `?row=Dm7_G7_C` (the user's progression, kept there as it changes),
   `?note=C♯` and `?kb=<article>` (or `?kb=book:<chapter>`). It does not yet carry the level (requirement DO-7).
 
 ## 4. The knowledge base

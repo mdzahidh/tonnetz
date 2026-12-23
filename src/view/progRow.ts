@@ -14,7 +14,7 @@ export interface PlayEvents {
   sound?(c: TypedChord | null): void;
   /** a chord of the progression picked */
   pick?(c: TypedChord): void;
-  /** into the row (C5) */
+  /** its chords put in the user's own row (DO-6) */
   take?(cs: TypedChord[]): void;
 }
 export const playIcon = (on: boolean) => { const g = S('svg', { viewBox: '0 0 16 16', width: 14, height: 14, 'aria-hidden': 'true' });
@@ -32,6 +32,14 @@ export function playButton(label: string, chords: () => TypedChord[], chips: () 
     const ok = playChords(cs, i => { chips().forEach((x, k) => x.classList.toggle('sounding', k === i)); if (i === null) sync(false); ev.sound?.(i === null ? null : cs[i]); }, sec, again);
     sync(ok);
   });
+  return b;
+}
+/** a small line drawing for a button, in the text's color */
+export const drawn = (d: string, size = 16) => { const g = S('svg', { viewBox: '0 0 16 16', width: size, height: size, 'aria-hidden': 'true' }); g.append(S('path', { d, fill: 'none', stroke: 'currentColor', 'stroke-width': 2, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' })); return g; };
+const PLUS = 'M8 3v10M3 8h10';
+function takeButton(title: string, go: () => void) {
+  const b = H('button', { type: 'button', class: 'takeb', title: 'Add these chords to your progression', 'aria-label': `Add ${title} to your progression` }, drawn(PLUS));
+  b.addEventListener('click', go);
   return b;
 }
 export interface Shown { nums: string; name?: string; plain?: string; styles?: Style[]; about: string }
@@ -57,5 +65,5 @@ export function chordsRow(r: { id: string; title: string; styles?: string[]; abo
   return H('div', { class: 'prow', 'data-prog': r.id },
     playButton(title, () => cs, () => chips, ev),
     H('div', { class: 'ptxt' }, H('p', { class: 'phd' }, H('b', {}, title), ...(r.styles?.length ? [H('span', { class: 'styles' }, r.styles.join(', '))] : [])),
-      H('div', { class: 'pchips' }, ...chips), ...(r.about ? [H('p', { class: 'about' }, r.about)] : [])));
+      H('div', { class: 'pchips' }, ...chips), ...(r.about ? [H('p', { class: 'about' }, r.about)] : [])), ...(ev.take ? [takeButton(title, () => ev.take!(cs))] : []));
 }

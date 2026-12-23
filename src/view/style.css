@@ -1332,3 +1332,21 @@ svg.map .seam path, .seam-key path { fill: var(--accent); }
 .map-title .keyname:hover { background: var(--soft); }
 .map-title .of { margin-left: 8px; font-weight: 400; color: var(--mute); }
 .keygrid.moded button[aria-pressed="true"] { background: var(--card); color: var(--ink); box-shadow: inset 0 0 0 2px var(--selected); }
+/* the user's own progression (DO-6): a strip under the toolbar */
+.rowbar { border: 1px solid var(--card-border); border-radius: var(--radius); background: var(--card); margin-bottom: 8px; padding: 8px 12px; display: grid; gap: 8px; }
+.rowbar[hidden], .rowbtn[hidden] { display: none; }
+.rowbar .rline { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.rowbar .pchips { margin: 0; }
+.rowbar .rchips { max-height: 92px; overflow-y: auto; }
+.rowbar .rend { margin-left: auto; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.rowbar .rhint { margin: 0; font-size: var(--fs-ui); color: var(--ink-2); }
+.rtext, .radd { font: inherit; font-size: var(--fs-small); color: var(--ink); background: var(--card); border: 1px solid var(--line-strong); border-radius: 6px; padding: 4px 10px; cursor: pointer; white-space: nowrap; }
+.rtext:hover, .ricon:hover:not(:disabled), .takeb:hover { background: var(--soft); }
+.rtext[aria-pressed="true"], .radd { background: var(--selected); border-color: var(--selected); color: var(--on-ink); }
+.radd { font-weight: 700; }
+.redit { display: inline-flex; gap: 4px; }
+.ricon, .takeb { width: 28px; height: 28px; display: grid; place-items: center; padding: 0; border: 1px solid var(--line); border-radius: 6px; background: var(--card); color: var(--ink); cursor: pointer; flex: none; }
+.ricon:disabled { opacity: .35; cursor: default; }
+.rowbar .rl { font-size: var(--fs-small); color: var(--ink-2); }
+.pchip.next { border-style: dashed; }
+.rowbtn .rcount:not(:empty) { margin-left: 6px; }

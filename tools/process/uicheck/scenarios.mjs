@@ -128,6 +128,20 @@ export const SCENARIOS = [
       await pg.click('.kgo'); await pg.waitForTimeout(900); say(/^G major/.test(await pg.textContent('.map-title')) && /^G major/.test(await txt()) && /Back to G major/.test(await txt()) && /To C major/.test(await txt()), 'G major is not home, or the way back is gone');
       await pg.click('button[data-level=beginner]'); await pg.waitForTimeout(300); say(!/from outside/.test(await heads()) && !await pg.locator('aside.panel .pchip small').count(), 'Beginner reads numerals or outside chords');
       check(!bad.length, bad.join('; ')); } },
+  { name: 'my-progression', finding: 'F95', does: 'In C open My progression, pick C and add it, then take F and G7 from "After …", and put a whole progression in with the + beside it. Play it: a chord is lit in the strip and drawn on the map. Move a chord earlier, take one out, undo. Move the row to E: home is E and the chords are E A B7 ... The address holds it: a new window shows the same row. Clear empties it, and Undo brings it back.',
+    async run(t) { const bad = [], pg = await t.open('/?chord=C#0'), say = (ok, m) => { if (!ok) bad.push(m); }; await pg.waitForTimeout(500);
+      const row = (p = pg) => p.$$eval('.rchips .pchip b', e => e.map(x => x.textContent).join(' ')), b = n => pg.locator(`.rowbar button:has-text("${n}")`).first();
+      await pg.click('.rowbtn'); await b('Add C').click(); say(await row() === 'C', `after adding C the row is ${await row()}`);
+      await pg.locator('.rowbar .next:has-text("F")').first().click(); await pg.waitForTimeout(300); say(await row() === 'C F' && /^F/.test(await pg.textContent('aside.panel')), `F: ${await row()}`);
+      await pg.locator('.rowbar .next:has-text("G")').first().click(); await pg.waitForTimeout(300); const r3 = await row(); say(/^C F G7?$/.test(r3), `G: ${r3}`);
+      await pg.click('.keyname'); await pg.click('aside.panel .prow[data-prog="I–V–vi–IV"] .takeb'); await pg.waitForTimeout(200); say(await row() === `${r3} C G Am F`, `with the four chords: ${await row()}`);
+      await pg.click('.rowbar .playb'); await pg.waitForTimeout(500); say(await pg.locator('.rchips .sounding').count() === 1 && await pg.locator('svg.map g.sel, svg.map g.chord').count() > 0, 'nothing is lit while it plays'); await pg.click('.rowbar .playb'); await pg.waitForTimeout(200);
+      await pg.click('.ricon[aria-label="Move F earlier"]'); say(/C G F Am$/.test(await row()), `F earlier: ${await row()}`); await pg.click('.ricon[aria-label="Take F out"]'); say(/C G Am$/.test(await row()), `F out: ${await row()}`);
+      await b('Undo').click(); await b('Undo').click(); say(/C G Am F$/.test(await row()), `undone: ${await row()}`);
+      await pg.selectOption('.rowbar select[aria-label="Move it to another key"]', 'E'); await pg.waitForTimeout(900); say(/^E A B7? E B C♯m A$/.test(await row()) && /^E major/.test(await pg.textContent('.map-title')), `in E: ${await row()}, ${await pg.textContent('.map-title')}`);
+      const url = new URL(pg.url()), q = await t.open(url.pathname + url.search + url.hash); await q.waitForTimeout(500); say(await row(q) === await row(), `the link opens ${await row(q)}`);
+      await b('Clear').click(); say(await row() === '', 'Clear leaves chords'); await b('Undo').click(); say(/^E A/.test(await row()), 'Undo does not bring it back');
+      check(!bad.length, bad.join('; ')); } },
   { name: 'mode-home', finding: 'F100', does: 'With F picked in C major and its move to G shown, press Mixolydian under Modes: the title reads G Mixolydian, the notes of C major; the star is on G, F is ♭7 on the map and on the neck, the panel says ♭VII in G Mixolydian, the map has not moved, F and its move are still shown. Press the C button: C major again, F still picked. Press Aeolian: it is A minor. At Beginner the mode waits, and it is back at Intermediate; the address brings it back in a new window.',
     async run(t) { const bad = [], pg = await t.open('/?chord=F#0'); await pg.waitForTimeout(500);
       const chip = n => pg.locator('.ds-text .modes .mode-chip', { hasText: n }).first(), say = (ok, m) => { if (!ok) bad.push(m); };

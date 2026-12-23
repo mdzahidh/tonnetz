@@ -83,7 +83,7 @@ these tables, so keep the format exactly.
 | chord-box | The box that reads a typed chord symbol or note list, a slash chord as the chord it makes on its bass (F/G as G9sus4) (`chordText.ts`) | DO-3 |
 | first-step | What a first-time visitor sees | DO-4 |
 | sound | Hearing a chord, a move, a progression; in the book, sound the reader starts | DO-5, DO-8 |
-| progression | A row of chords to build, hear and keep | DO-6 |
+| progression | A row of chords to build, hear, loop, continue, move to another key and keep (`row.ts`, `rowBar.ts`) | DO-6, COMP-4 |
 | share-link | An address that opens exactly this state | DO-7 |
 
 ### NECK — The neck and its boxes

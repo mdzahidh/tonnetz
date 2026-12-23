@@ -475,9 +475,9 @@ Where it goes
 Common chords to play next.
   C | V → I | Authentic cadence (V, no 7th) | home | The everyday close of folk, pop and hymns: the leading tone rises to the root and the bass falls a fifth. Without the 7th there is no tritone, so the pull is plainer than V7’s. | keeps G · B → C (+1), D → E (+2)
   F | V → IV | V back to IV | V–IV runs against the classical flow, on the way home in V–IV–I: the standard move in rock; in a 12-bar blues it is bars 9–10. | G → F (−2), B → A (−2), D → C (−2)
+  Am | V → vi | Deceptive cadence | Instead of falling home to I, the bass steps up to vi. | G → A (+2), B → C (+1), D → E (+2)
   Dm | V → ii | in I–V–ii–IV | pop, rock | The four-chord loop with ii in vi’s place. | keeps D · G → F (−2), B → A (−2)
   Em | V → iii | in IV–V–iii–vi | pop | R | Royal road (J-pop). V goes to iii in place of I, so the loop never quite comes home. | keeps G–B · D → E (+2)
-  Am | V → vi | Deceptive cadence | Instead of falling home to I, the bass steps up to vi. | G → A (+2), B → C (+1), D → E (+2)
   Cm | V → i | Authentic cadence, minor | The major V of a minor key (its raised 7th) pulls into the minor home. | keeps G · B → C (+1), D → E♭ (+1)
   A♭ | V → ♭VI | Deceptive cadence to ♭VI | Instead of falling home, the bass steps up a half step to ♭VI: a minor key’s deceptive cadence (V → ♭VI). | G → A♭ (+1), B → C (+1), D → E♭ (+1)
   F7 | V → IV7 | V back to IV | V–IV runs against the classical flow, on the way home in V–IV–I: the standard move in rock; in a 12-bar blues it is bars 9–10. | G → F (−2), B → C (+1), D → E♭ (+1)
@@ -612,8 +612,8 @@ What leads here
 Chords that come before it in C major: the key’s own first, then those from outside.
   C | I → vi | Relative minor | The same key turned to its darker side. | keeps C–E · G → A (+2)
   Em | iii → vi | Descending fifth | iii–vi in the circle of fifths. | keeps E · G → A (+2), B → C (+1)
-  F | IV → vi | in I–IV–vi–V | pop, rock | The four-chord loop in another order: V leads back to I each time round. | keeps A–C · F → E (−1)
   G | V → vi | Deceptive cadence | Instead of falling home to I, the bass steps up to vi. | G → A (+2), B → C (+1), D → E (+2)
+  F | IV → vi | in I–IV–vi–V | pop, rock | The four-chord loop in another order: V leads back to I each time round. | keeps A–C · F → E (−1)
   Dm | ii → vi | Up a 5th | The root rises a 5th: the circle of 5ths run backward, a softer, lighter move. | keeps A · D → C (−2), F → E (−1)
   G7 | V7 → vi | Deceptive cadence | vi takes the place of I: it holds two of its notes, its root and 3rd, and the bass steps up to 6 instead of falling to 1. | G → A (+2), B → C (+1), D → C (−2), F → E (−1)
   E7 | V7/vi → vi | Secondary dominant | Its 3rd rises a half step to A: for a moment Am is treated as home. | keeps E · G♯ → A (+1), B → C (+1), D → C (−2) | tritone: 6 half steps | +1 | −2 | G♯ | D | A | C
@@ -1102,9 +1102,9 @@ Common chords to play next.
   C | V7 → I | Authentic cadence | home | The strongest close: the leading tone rises to the root and the 7th falls to the 3rd. | keeps G · B → C (+1), D → C (−2), F → E (−1)
   Cmaj7 | V7 → Imaj7 | Authentic cadence | keeps G–B · D → C (−2), F → E (−1)
   Em7 | V7 → iii7 | in iii7–vi7–ii7–V7 | jazz | The turnaround with iii7 in place of home. | keeps G–B–D · F → E (−1)
+  Am | V7 → vi | Deceptive cadence | vi takes the place of I: it holds two of its notes, its root and 3rd, and the bass steps up to 6 instead of falling to 1. | G → A (+2), B → C (+1), D → C (−2), F → E (−1)
   F | V7 → IV | in I–IV–V–IV | Up to V and back down by the way it came. | keeps F · G → A (+2), B → C (+1), D → C (−2)
   Dm | V7 → ii | in I–V–ii–IV | The four-chord loop with ii in vi’s place. | keeps D–F · G → F (−2), B → A (−2)
-  Am | V7 → vi | Deceptive cadence | vi takes the place of I: it holds two of its notes, its root and 3rd, and the bass steps up to 6 instead of falling to 1. | G → A (+2), B → C (+1), D → C (−2), F → E (−1)
   C7 | V7 → I7 | dominant resolution (blues) | V7–I7: home in a blues, where the I is a dominant 7th itself. | keeps G · B → B♭ (−1), D → C (−2), F → E (−1)
   F7 | V7 → IV7 | V7 back to IV7 (blues) | V7–IV7: bars 9–10 of a 12-bar blues, stepping back to IV7 on the way home. | keeps F · G → A (+2), B → C (+1), D → E♭ (+1)
   + Cm | V7 → i | Authentic cadence, minor
@@ -1223,8 +1223,8 @@ Chords that come before it in C major: the key’s own first, then those from ou
   Em7 | iii7 → vi7 | in iii7–vi7–ii7–V7 | jazz | The turnaround with iii7 in place of home. | keeps E–G · B → A (−2), D → C (−2)
   C | I → vi7 | Relative minor | The same key turned to its darker side. | keeps C–E–G
   Em | iii → vi7 | Descending fifth | iii–vi in the circle of fifths. | keeps E–G · B → C (+1)
-  F | IV → vi7 | in I–IV–vi–V | The four-chord loop in another order: V leads back to I each time round. | keeps A–C · F → E (−1)
   G7 | V7 → vi7 | Deceptive cadence | vi takes the place of I: it holds two of its notes, its root and 3rd, and the bass steps up to 6 instead of falling to 1. | keeps G · B → A (−2), D → C (−2), F → E (−1)
+  F | IV → vi7 | in I–IV–vi–V | The four-chord loop in another order: V leads back to I each time round. | keeps A–C · F → E (−1)
   E7 | V7/vi → vi7 | Secondary dominant | Its 3rd, G♯, falls a half step to the new 7th, G: the guide-tone line of jazz. | keeps E · G♯ → G (−1), B → A (−2), D → C (−2)
   B♭7 | subV7/vi → vi7 | Tritone substitute | The same tritone as the dominant 7th, with the bass a half step above the target. | the tritone substitute: its root slides down a half step to 6 | B♭ → A (−1), D → C (−2), F → E (−1), A♭ → G (−1)
 Stands in for
@@ -3480,9 +3480,9 @@ Where it goes
 Common chords to play next.
   E♭ | V → I | Authentic cadence (V, no 7th) | home | The everyday close of folk, pop and hymns: the leading tone rises to the root and the bass falls a fifth. Without the 7th there is no tritone, so the pull is plainer than V7’s. | keeps B♭ · D → E♭ (+1), F → G (+2)
   A♭ | V → IV | V back to IV | V–IV runs against the classical flow, on the way home in V–IV–I: the standard move in rock; in a 12-bar blues it is bars 9–10. | B♭ → A♭ (−2), D → C (−2), F → E♭ (−2)
+  Cm | V → vi | Deceptive cadence | Instead of falling home to I, the bass steps up to vi. | B♭ → C (+2), D → E♭ (+1), F → G (+2)
   Fm | V → ii | in I–V–ii–IV | pop, rock | The four-chord loop with ii in vi’s place. | keeps F · B♭ → A♭ (−2), D → C (−2)
   Gm | V → iii | in IV–V–iii–vi | pop | R | Royal road (J-pop). V goes to iii in place of I, so the loop never quite comes home. | keeps B♭–D · F → G (+2)
-  Cm | V → vi | Deceptive cadence | Instead of falling home to I, the bass steps up to vi. | B♭ → C (+2), D → E♭ (+1), F → G (+2)
   E♭m | V → i | Authentic cadence, minor | The major V of a minor key (its raised 7th) pulls into the minor home. | keeps B♭ · D → E♭ (+1), F → G♭ (+1)
   C♭ | V → ♭VI | Deceptive cadence to ♭VI | Instead of falling home, the bass steps up a half step to ♭VI: a minor key’s deceptive cadence (V → ♭VI). | B♭ → C♭ (B) (+1), D → E♭ (+1), F → G♭ (+1)
   A♭7 | V → IV7 | V back to IV | V–IV runs against the classical flow, on the way home in V–IV–I: the standard move in rock; in a 12-bar blues it is bars 9–10. | B♭ → A♭ (−2), D → E♭ (+1), F → G♭ (+1)
@@ -3617,8 +3617,8 @@ What leads here
 Chords that come before it in E♭ major: the key’s own first, then those from outside.
   E♭ | I → vi | Relative minor | The same key turned to its darker side. | keeps E♭–G · B♭ → C (+2)
   Gm | iii → vi | Descending fifth | iii–vi in the circle of fifths. | keeps G · B♭ → C (+2), D → E♭ (+1)
-  A♭ | IV → vi | in I–IV–vi–V | pop, rock | The four-chord loop in another order: V leads back to I each time round. | keeps C–E♭ · A♭ → G (−1)
   B♭ | V → vi | Deceptive cadence | Instead of falling home to I, the bass steps up to vi. | B♭ → C (+2), D → E♭ (+1), F → G (+2)
+  A♭ | IV → vi | in I–IV–vi–V | pop, rock | The four-chord loop in another order: V leads back to I each time round. | keeps C–E♭ · A♭ → G (−1)
   Fm | ii → vi | Up a 5th | The root rises a 5th: the circle of 5ths run backward, a softer, lighter move. | keeps C · F → E♭ (−2), A♭ → G (−1)
   B♭7 | V7 → vi | Deceptive cadence | vi takes the place of I: it holds two of its notes, its root and 3rd, and the bass steps up to 6 instead of falling to 1. | B♭ → C (+2), D → E♭ (+1), F → E♭ (−2), A♭ → G (−1)
   G7 | V7/vi → vi | Secondary dominant | Its 3rd rises a half step to C: for a moment Cm is treated as home. | keeps G · B → C (+1), D → E♭ (+1), F → E♭ (−2) | tritone: 6 half steps | +1 | −2 | B | F | C | E♭
@@ -4107,9 +4107,9 @@ Common chords to play next.
   E♭ | V7 → I | Authentic cadence | home | The strongest close: the leading tone rises to the root and the 7th falls to the 3rd. | keeps B♭ · D → E♭ (+1), F → E♭ (−2), A♭ → G (−1)
   E♭maj7 | V7 → Imaj7 | Authentic cadence | keeps B♭–D · F → E♭ (−2), A♭ → G (−1)
   Gm7 | V7 → iii7 | in iii7–vi7–ii7–V7 | jazz | The turnaround with iii7 in place of home. | keeps B♭–D–F · A♭ → G (−1)
+  Cm | V7 → vi | Deceptive cadence | vi takes the place of I: it holds two of its notes, its root and 3rd, and the bass steps up to 6 instead of falling to 1. | B♭ → C (+2), D → E♭ (+1), F → E♭ (−2), A♭ → G (−1)
   A♭ | V7 → IV | in I–IV–V–IV | Up to V and back down by the way it came. | keeps A♭ · B♭ → C (+2), D → E♭ (+1), F → E♭ (−2)
   Fm | V7 → ii | in I–V–ii–IV | The four-chord loop with ii in vi’s place. | keeps F–A♭ · B♭ → A♭ (−2), D → C (−2)
-  Cm | V7 → vi | Deceptive cadence | vi takes the place of I: it holds two of its notes, its root and 3rd, and the bass steps up to 6 instead of falling to 1. | B♭ → C (+2), D → E♭ (+1), F → E♭ (−2), A♭ → G (−1)
   E♭7 | V7 → I7 | dominant resolution (blues) | V7–I7: home in a blues, where the I is a dominant 7th itself. | keeps B♭ · D → D♭ (−1), F → E♭ (−2), A♭ → G (−1)
   A♭7 | V7 → IV7 | V7 back to IV7 (blues) | V7–IV7: bars 9–10 of a 12-bar blues, stepping back to IV7 on the way home. | keeps A♭ · B♭ → C (+2), D → E♭ (+1), F → G♭ (+1)
   + E♭m | V7 → i | Authentic cadence, minor
@@ -4228,8 +4228,8 @@ Chords that come before it in E♭ major: the key’s own first, then those from
   Gm7 | iii7 → vi7 | in iii7–vi7–ii7–V7 | jazz | The turnaround with iii7 in place of home. | keeps G–B♭ · D → C (−2), F → E♭ (−2)
   E♭ | I → vi7 | Relative minor | The same key turned to its darker side. | keeps E♭–G–B♭
   Gm | iii → vi7 | Descending fifth | iii–vi in the circle of fifths. | keeps G–B♭ · D → E♭ (+1)
-  A♭ | IV → vi7 | in I–IV–vi–V | The four-chord loop in another order: V leads back to I each time round. | keeps C–E♭ · A♭ → G (−1)
   B♭7 | V7 → vi7 | Deceptive cadence | vi takes the place of I: it holds two of its notes, its root and 3rd, and the bass steps up to 6 instead of falling to 1. | keeps B♭ · D → C (−2), F → E♭ (−2), A♭ → G (−1)
+  A♭ | IV → vi7 | in I–IV–vi–V | The four-chord loop in another order: V leads back to I each time round. | keeps C–E♭ · A♭ → G (−1)
   G7 | V7/vi → vi7 | Secondary dominant | Its 3rd, B, falls a half step to the new 7th, B♭: the guide-tone line of jazz. | keeps G · B → B♭ (−1), D → C (−2), F → E♭ (−2)
   D♭7 | subV7/vi → vi7 | Tritone substitute | The same tritone as the dominant 7th, with the bass a half step above the target. | the tritone substitute: its root slides down a half step to 6 | D♭ → C (−1), F → E♭ (−2), A♭ → G (−1), C♭ (B) → B♭ (−1)
 Stands in for
@@ -6433,8 +6433,8 @@ From F♯m: VL 2 · TD₁₂ 5.54
 Where it goes
 Common chords to play next.
   F♯m | V → i | Authentic cadence (V, no 7th) | home | The raised 7th still rises to the root and the bass falls a fifth; without the 7th there is no tritone, so the pull is plainer than V7’s. | keeps C♯ · E♯ → F♯ (+1), G♯ → A (+1)
-  Bm7 | V → iv7 | in i7–iv7–i7–V7–iv7–i7 | Minor blues with V7–iv7. The 12-bar form in minor: V7 steps back down to iv7 on the way home. | C♯ → D (+1), E♯ → F♯ (+1), G♯ → A (+1)
   D | V → ♭VI | Deceptive cadence | Instead of falling home, the bass steps up a half step to ♭VI: a minor key’s deceptive cadence (V → ♭VI). | C♯ → D (+1), E♯ → F♯ (+1), G♯ → A (+1)
+  Bm7 | V → iv7 | in i7–iv7–i7–V7–iv7–i7 | Minor blues with V7–iv7. The 12-bar form in minor: V7 steps back down to iv7 on the way home. | C♯ → D (+1), E♯ → F♯ (+1), G♯ → A (+1)
   F♯ | V → I | Authentic cadence | The strongest close in tonal music: the root falls a 5th to home, the 3rd (the leading tone) rises to it. | keeps C♯ · E♯ → F♯ (+1), G♯ → A♯ (+2)
   D♯m | Up a whole step | The root rises a whole step: no note is shared, every voice moves. | C♯ → D♯ (+2), E♯ → F♯ (+1), G♯ → A♯ (+2)
 What leads here
@@ -7147,9 +7147,9 @@ Chords that come before it in F♯ minor: the key’s own first, then those from
   Amaj7 | ♭IIImaj7 → ♭VImaj7 | Down a 5th | The root falls a 5th (up a 4th): the strongest root motion, one step around the circle of 5ths. | keeps A–C♯ · E → D (−2), G♯ → F♯ (−2)
   E | ♭VII → ♭VImaj7 | Down a whole step | ♭VII–♭VI: the bass keeps falling, the middle of the Andalusian cadence i–♭VII–♭VI–V. | the Andalusian step: down a whole step | E → D (−2), G♯ → A (+1), B → A (−2)
   A | ♭III → ♭VImaj7 | Descending fifth | ♭III–♭VI in the circle of fifths. | keeps A–C♯ · E → D (−2)
+  C♯7 | V7 → ♭VImaj7 | Deceptive cadence | The leading tone rises to the tonic note as before, but the bass steps up a half step to ♭6: ♭VI in place of i. | the deceptive cadence: the raised 7 still rises to 1, but 5 rises to ♭6 | keeps C♯ · E♯ → F♯ (+1), G♯ → A (+1), B → D (+3)
   F♯m | i → ♭VImaj7 | in i–♭VI–♭III–♭VII | The four-chord loop’s chords, with the minor chord as home. | keeps F♯–A–C♯
   C♯m | v → ♭VImaj7 | in i–v–♭VI–♭VII | v, the minor chord on 5, keeps the loop in natural minor. | keeps C♯ · E → D (−2), G♯ → A (+1)
-  C♯7 | V7 → ♭VImaj7 | Deceptive cadence | The leading tone rises to the tonic note as before, but the bass steps up a half step to ♭6: ♭VI in place of i. | the deceptive cadence: the raised 7 still rises to 1, but 5 rises to ♭6 | keeps C♯ · E♯ → F♯ (+1), G♯ → A (+1), B → D (+3)
   A7 | V7/♭VI → ♭VImaj7 | Secondary dominant | Its leading tone, C♯, is held as the new major 7th. | keeps A–C♯ · E → D (−2), G → F♯ (−1)
   B | IV → ♭VImaj7 | in i–♭III–IV–♭VI | IV has the raised 6th, which ♭VI takes back. | keeps F♯ · B → A (−2), D♯ → D (−1)
   E♭7 | subV7/♭VI → ♭VImaj7 | Tritone substitute | The same tritone as the dominant 7th, with the bass a half step above the target. | E♭ → D (−1), G → F♯ (−1), B♭ → A (−1)
@@ -7213,9 +7213,9 @@ Where it goes
 Common chords to play next.
   A | ♭VII7 → ♭III | Secondary dominant | Its 3rd rises a half step to A: for a moment A is treated as home. | keeps E · G♯ → A (+1), B → A (−2), D → C♯ (−1)
   Amaj7 | ♭VII7 → ♭IIImaj7 | Secondary dominant | keeps E–G♯ · B → A (−2), D → C♯ (−1)
+  F♯m | ♭VII7 → i | Deceptive resolution | home | It points at the chord a 5th below, but the bass steps up to F♯m instead. | E → F♯ (+2), G♯ → A (+1), B → A (−2), D → C♯ (−1)
   D | ♭VII7 → ♭VI | in i–♭VII–♭VI–V | Andalusian cadence. The bass steps down from home to V. | keeps D · E → F♯ (+2), G♯ → A (+1), B → A (−2)
   Bm | ♭VII7 → iv | in i–♭VII–iv | Down a whole step, then a fall of a 4th to iv: natural minor throughout. | keeps B–D · E → D (−2), G♯ → F♯ (−2)
-  F♯m | ♭VII7 → i | Deceptive resolution | home | It points at the chord a 5th below, but the bass steps up to F♯m instead. | E → F♯ (+2), G♯ → A (+1), B → A (−2), D → C♯ (−1)
   A7 | ♭VII7 → ♭III7 | Secondary dominant | keeps E · G♯ → G (−1), B → A (−2), D → C♯ (−1)
   B | ♭VII7 → IV | in i–♭III–♭VII–IV | IV has the raised 6th, Dorian’s own note. | keeps B · E → D♯ (−1), G♯ → F♯ (−2), D → D♯ (+1)
 What leads here
@@ -8481,8 +8481,8 @@ From Am: VL 2 · TD₁₂ 5.54
 Where it goes
 Common chords to play next.
   Am | V → i | Authentic cadence (V, no 7th) | home | The raised 7th still rises to the root and the bass falls a fifth; without the 7th there is no tritone, so the pull is plainer than V7’s. | keeps E · G♯ → A (+1), B → C (+1)
-  Dm7 | V → iv7 | in i7–iv7–i7–V7–iv7–i7 | Minor blues with V7–iv7. The 12-bar form in minor: V7 steps back down to iv7 on the way home. | E → F (+1), G♯ → A (+1), B → C (+1)
   F | V → ♭VI | Deceptive cadence | Instead of falling home, the bass steps up a half step to ♭VI: a minor key’s deceptive cadence (V → ♭VI). | E → F (+1), G♯ → A (+1), B → C (+1)
+  Dm7 | V → iv7 | in i7–iv7–i7–V7–iv7–i7 | Minor blues with V7–iv7. The 12-bar form in minor: V7 steps back down to iv7 on the way home. | E → F (+1), G♯ → A (+1), B → C (+1)
   A | V → I | Authentic cadence | The strongest close in tonal music: the root falls a 5th to home, the 3rd (the leading tone) rises to it. | keeps E · G♯ → A (+1), B → C♯ (+2)
   F♯m | Up a whole step | The root rises a whole step: no note is shared, every voice moves. | E → F♯ (+2), G♯ → A (+1), B → C♯ (+2)
 What leads here
@@ -9195,9 +9195,9 @@ Chords that come before it in A minor: the key’s own first, then those from ou
   Cmaj7 | ♭IIImaj7 → ♭VImaj7 | Down a 5th | The root falls a 5th (up a 4th): the strongest root motion, one step around the circle of 5ths. | keeps C–E · G → F (−2), B → A (−2)
   G | ♭VII → ♭VImaj7 | Down a whole step | ♭VII–♭VI: the bass keeps falling, the middle of the Andalusian cadence i–♭VII–♭VI–V. | the Andalusian step: down a whole step | G → F (−2), B → C (+1), D → C (−2)
   C | ♭III → ♭VImaj7 | Descending fifth | ♭III–♭VI in the circle of fifths. | keeps C–E · G → F (−2)
+  E7 | V7 → ♭VImaj7 | Deceptive cadence | The leading tone rises to the tonic note as before, but the bass steps up a half step to ♭6: ♭VI in place of i. | the deceptive cadence: the raised 7 still rises to 1, but 5 rises to ♭6 | keeps E · G♯ → A (+1), B → C (+1), D → F (+3)
   Am | i → ♭VImaj7 | in i–♭VI–♭III–♭VII | The four-chord loop’s chords, with the minor chord as home. | keeps A–C–E
   Em | v → ♭VImaj7 | in i–v–♭VI–♭VII | v, the minor chord on 5, keeps the loop in natural minor. | keeps E · G → F (−2), B → C (+1)
-  E7 | V7 → ♭VImaj7 | Deceptive cadence | The leading tone rises to the tonic note as before, but the bass steps up a half step to ♭6: ♭VI in place of i. | the deceptive cadence: the raised 7 still rises to 1, but 5 rises to ♭6 | keeps E · G♯ → A (+1), B → C (+1), D → F (+3)
   C7 | V7/♭VI → ♭VImaj7 | Secondary dominant | Its leading tone, E, is held as the new major 7th. | keeps C–E · G → F (−2), B♭ → A (−1)
   D | IV → ♭VImaj7 | in i–♭III–IV–♭VI | IV has the raised 6th, which ♭VI takes back. | keeps A · D → C (−2), F♯ → F (−1)
   G♭7 | subV7/♭VI → ♭VImaj7 | Tritone substitute | The same tritone as the dominant 7th, with the bass a half step above the target. | G♭ → F (−1), B♭ → A (−1), D♭ → C (−1)
@@ -9261,9 +9261,9 @@ Where it goes
 Common chords to play next.
   C | ♭VII7 → ♭III | Secondary dominant | Its 3rd rises a half step to C: for a moment C is treated as home. | keeps G · B → C (+1), D → C (−2), F → E (−1)
   Cmaj7 | ♭VII7 → ♭IIImaj7 | Secondary dominant | keeps G–B · D → C (−2), F → E (−1)
+  Am | ♭VII7 → i | Deceptive resolution | home | It points at the chord a 5th below, but the bass steps up to Am instead. | G → A (+2), B → C (+1), D → C (−2), F → E (−1)
   F | ♭VII7 → ♭VI | in i–♭VII–♭VI–V | Andalusian cadence. The bass steps down from home to V. | keeps F · G → A (+2), B → C (+1), D → C (−2)
   Dm | ♭VII7 → iv | in i–♭VII–iv | Down a whole step, then a fall of a 4th to iv: natural minor throughout. | keeps D–F · G → F (−2), B → A (−2)
-  Am | ♭VII7 → i | Deceptive resolution | home | It points at the chord a 5th below, but the bass steps up to Am instead. | G → A (+2), B → C (+1), D → C (−2), F → E (−1)
   C7 | ♭VII7 → ♭III7 | Secondary dominant | keeps G · B → B♭ (−1), D → C (−2), F → E (−1)
   D | ♭VII7 → IV | in i–♭III–♭VII–IV | IV has the raised 6th, Dorian’s own note. | keeps D · G → F♯ (−1), B → A (−2), F → F♯ (+1)
 What leads here

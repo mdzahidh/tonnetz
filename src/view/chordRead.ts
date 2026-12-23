@@ -351,8 +351,8 @@ function tierOf(m: Raw, c: TypedChord, key: Key, inside: boolean): number {
   // (a mode's cadence onto its home)
   if (key.mode && own && /cadence/i.test(m.term) && pcOf(to.root) === pcOf(key.tonic)) return 0;
   if (dom && (inside ? own : true)) return 0;
-  // (among the key's own, a link of a progression in use first; the way that surprises after the one expected)
-  return own ? 1 + (m.used ? 0 : 0.5) + (/^Deceptive/.test(m.term) ? 0.2 : 0) : m.dir === 'out' && !inside ? 2 : 3;
+  // (among the key's own, a link of a progression in use first; the way that surprises after the one expected; then those known by their use alone)
+  return own ? 1 + (m.used ? 0 : 0.5) + (/^Deceptive/.test(m.term) ? 0.2 : /^in /.test(m.term) ? 0.3 : 0) : m.dir === 'out' && !inside ? 2 : 3;
 }
 const has7 = (o: { name: string; root: string }) => /^(7|9|13|7♭9)$/.test(o.name.slice(o.root.length));
 /** the links of the progressions in use in the key, at the level: "from>to" → the progressions */

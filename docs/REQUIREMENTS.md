@@ -50,7 +50,7 @@ Aliases (files in `tests/`):
 | analytics | tests/analytics.test.ts | | |
 | feedback | tests/feedback.test.ts | sound | tests/soundOnClick.test.ts |
 | progressions | tests/progressions.test.ts | modes | tests/modes.test.ts |
-| key-panel | tests/keyPanel.test.ts | | |
+| key-panel | tests/keyPanel.test.ts | row | tests/row.test.ts |
 | panel-claims | tests/bookPanelClaims.test.ts | review-d | tests/bookReviewD.test.ts |
 
 **Rules:**
@@ -136,8 +136,8 @@ Aliases (files in `tests/`):
 | DO-2 | A move picked in the panel is drawn on the map and on the neck. | G2, G6 | M | ✅ | `ui-check: pick-chord` |
 | DO-3 | Any chord can be typed, as a symbol or as its notes from the bottom. A slash chord whose notes make a chord on the bass is read as that chord, written as typed: C/A is Am7, F/G and Dm7/G the sus dominant G9sus4 (decision 32). | G2, G5 | M | ✅ | `ui-check: type-chord`, `chord-text: chord symbols`, `chord-text: notes listed from the bottom`, `chord-text: decision 32 (RR2D11): a chord over the note that makes it the sus dominant on the bass is read as that sus chord`, `rr2: decision 32 (RR2D11): F/G and Dm7/G in C read as V9sus4, the sus dominant` |
 | DO-4 | On a first visit nothing is written over the map; the level hint covers no control, and the details panel says to click a chord or a note. (The line under the map that said so was taken off, 2026-12-22: Zahid, F102.) | G2, G6 | M | 🟡 | `ui-check: first-step`, `home: only the key's chords carry a numeral on the map` |
-| DO-5 | A chord, a move and a progression can be heard. | G2, G5, G11 | S | 🟡 | `ui-check: chord-view` |
-| DO-6 | A user can put chords in a row, hear and see the progression, and keep it. | G2, G5, G11 | S | ⬜ |  |
+| DO-5 | A chord, a move and a progression can be heard. | G2, G5, G11 | S | 🟡 | `ui-check: chord-view` · `ui-check: my-progression` |
+| DO-6 | A user can put chords in a row, hear and see the progression, and keep it: in the address, so a link holds it, and in the browser. | G2, G5, G11 | S | ✅ | row · `ui-check: my-progression` |
 | DO-7 | The address carries the whole state (view, key, chord or note, level), so a teacher can share or project exactly what is on screen. | G2 | S | 🟡 | manual: open a copied address in a new window |
 | DO-8 | Sound plays only when the user starts it, with a click; nothing plays on its own. It is synthesized in the browser, and nothing is loaded for it. | G2, G10 | M | ✅ | `sound: drawing every chapter (at Advanced, which draws every figure and sound) opens no audio context; a play button’s click does`, `book: the sound plays the harmonics drawn, at n × 110 Hz, at most −18 dBFS, and every note ends` |
 
@@ -388,4 +388,4 @@ production build, in both browsers, and the slow runs on a processor four times 
 | COMP-1 | One library of progressions and cadences in common use, each once, by numerals, with its mode, name, style and level; every view that shows a progression reads it, in any key. One more can be added without touching anything else. | G11, G1 | M | ✅ | `progressions: the library (COMP-1)` |
 | COMP-2 | Any progression or cadence shown can be played with a click, each voice moving as the app says it moves, and followed on the map and the neck as it plays. | G11, G2 | M | ✅ | `progressions: what is heard is what is said (COMP-2)`, `ui-check: chord-view` |
 | COMP-3 | Change key: for any two keys, how many notes differ, the chords they share, and at least one route there and one back, each playable: through a shared chord where there is one, else through a borrowed chord or the new dominant. No single score of nearness is shown. | G11, G5, G1 | M | ✅ | key-panel · `ui-check: key-view` |
-| COMP-4 | From the last chord of the row (DO-6), what can come next is offered from the same facts as the chord's view; a stock progression can be dropped in, and the row moved to another key. | G11 | S | ⬜ |  |
+| COMP-4 | From the last chord of the row (DO-6), what can come next is offered from the same facts as the chord's view; a stock progression can be dropped in, and the row moved to another key, home with it. | G11 | S | ✅ | row · `ui-check: my-progression` |
