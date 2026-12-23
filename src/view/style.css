@@ -1257,3 +1257,7 @@ html.ss-on, html.ss-on body { overflow: hidden; }
 .ss-go { font: inherit; font-size: var(--fs-ui); color: var(--accent); background: none; border: 1px solid var(--line-strong); border-radius: var(--radius-sm);
   padding: 9px 16px; cursor: pointer; }
 .ss-go:hover { background: var(--soft); }
+
+/* the whole torus (F89, a prototype): where its two ends join */
+svg.map .seam polyline { stroke: var(--accent); stroke-width: 0.09; stroke-opacity: 0.55; stroke-linejoin: round; }
+svg.map .seam path { fill: var(--accent); }

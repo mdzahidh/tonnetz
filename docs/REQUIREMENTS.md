@@ -40,6 +40,7 @@ Aliases (files in `tests/`):
 | themes | tests/themes.test.ts | rr2 | tests/chordPanelRR2.test.ts |
 | note-panel | tests/notePanel.test.ts | blues-panel | tests/bluesPanel.test.ts |
 | copies | tests/copies.test.ts | lit | tests/litNames.test.ts |
+| torus | tests/torus.test.ts | | |
 | halo | tests/halo.test.ts | slide | tests/slide.test.ts |
 | book-format | tests/bookFormat.test.ts | book-figures | tests/bookFigures.test.ts |
 | book-figures-3 | tests/bookFigures3.test.ts | book-figures-5 | tests/bookFigures5.test.ts |
@@ -238,6 +239,7 @@ Aliases (files in `tests/`):
 | MAP-15 | The map's legend, in the Key and the Blues views, always keys ▲ major and ▼ minor (F80): in their colors when the color code is major/minor, outlined otherwise. | G9, G2 | S | ✅ | `ui-check: distances` |
 | MAP-16 | Every copy of a note or chord on the map is treated as one (F87, MODEL-8), in the Key and Blues views and on the circle of fifths: picking one, or a move's other chord, marks every copy whole on the map with the same look; pointing at one lights them all; the P, L, R badges and the arrows sit on one, the copy picked. A move's other chord is drawn next to the one picked: its nearest copy, faded or past the map's edge (Dm → G in C goes to the G that shares its D). | G9, G3, G5 | M | ✅ | `copies: F87: a move takes the shortest way on the torus`, `copies: F87: every copy on the map is found`, `ui-check: map-copies` |
 | MAP-17 | Whatever is lit on the map has its name (F88), at every level: a faded copy's name comes forward while its chord or note is lit (at Beginner, where it is otherwise blank, it appears); a chord typed, picked from a note or reached by a move that goes past the map's edge has its notes there drawn and lettered as the map's notes are, and a triangle they make named and colored as the map's chords are, dashed, for as long as it is lit; each is spelled as its chord spells it (the 7th of E♭m7 is D♭, not C♯). | G9, G1, G2 | M | ✅ | `lit: F88: whatever lights on the map has its name`, `ui-check: map-copies` |
+| MAP-18 | The whole torus laid flat (F89, a prototype, offered only with ?torus in the address): one trip round each way at the map's true geometry, twelve notes across along the line of fifths and three bands of triangles up the major thirds, every chord named at its three places, the key's own part bright; the two ends that are one are marked. A drag sideways goes round and round, the seam always on the far side of the view, what is picked and shown kept. Every copy carries the whole interaction, badges and arrows too, and is spelled by the key wherever it is. | G8, G9, G5 | C | 🟡 | `torus: F89: the whole torus laid flat`, `ui-check: full-torus` |
 
 ## G6: Every screen used well
 

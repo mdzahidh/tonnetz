@@ -8,13 +8,14 @@ import { L3, fret, xy, type Pt } from '../core/cd';
 type Id = (p: Pt) => string;
 const key = (q: Pt[], id: Id) => q.map(id).sort().join('|');
 
-/** the other copies of a shape on the map (points in one order, its root first), each drawn whole, moved as one */
-export function copiesOf(q: Pt[], notes: { a: number; b: number }[], id: Id): Pt[][] {
+/** the other copies of a shape on the map (points in one order, its root first), each drawn whole, moved as one; with
+ *  `core`, those whose first `core` points are drawn (its triangle), the rest past the edge */
+export function copiesOf(q: Pt[], notes: { a: number; b: number }[], id: Id, core = q.length): Pt[][] {
   const has = new Set(notes.map(n => id([n.a, n.b]))), seen = new Set([key(q, id)]), out: Pt[][] = [], f = fret(q[0]);
   for (const n of notes) {
     if (fret([n.a, n.b]) !== f) continue;
     const c = q.map(([a, b]) => [a + n.a - q[0][0], b + n.b - q[0][1]] as Pt), k = key(c, id);
-    if (seen.has(k) || !c.every(p => has.has(id(p)))) continue;
+    if (seen.has(k) || !c.slice(0, core).every(p => has.has(id(p)))) continue;
     seen.add(k); out.push(c);
   }
   return out;

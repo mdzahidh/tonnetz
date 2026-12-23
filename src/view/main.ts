@@ -4,7 +4,7 @@
 import { count, startCounting } from './analytics';
 import { feedbackUrl } from './feedback';
 import { popup } from './popup';
-import { NAMES, fret, mod, name, names, tri, type Pt, type Row } from '../core/cd';
+import { NAMES, fret, mod, name, names, tri, xy, type Pt, type Row } from '../core/cd';
 import { DEFAULT_ENCODING, cmapAt, levelText, levelsShown, type Encoding } from '../core/colour';
 import { type MapModel, type MapTriangle } from '../core/map';
 import { homeMap, keyDegree, mapRoot, noteTitle, shownNames, shownTriad, tonicName } from './homeMap';
@@ -32,6 +32,7 @@ import { bluesNumeral, bluesTriadNames } from './bluesContext';
 import { INTERVALS, TD_IS, plainName, spellUp, blues, fitOver, intervalNote, markOver, moves, moveTip, pcOf, pretty, qualityName, triadAt, triadName, type Move, type Triad } from './theory';
 import { panZoom, slideMs, type Limit } from './panzoom';
 import { keyGlide } from './keyGlide';
+import { around, aroundNote, keyCenter, seam, torusBox, torusModel } from './torus';
 import { carriedFrom, mapBox, ringBox, ringGeometry, ringModel, ringTurnDeg, stripGeometry, stripModel, tonicK, turnedRings, type RingGeo } from './rings';
 import { H, S, HOME, closeButton, homeStar } from './svg';
 import './style.css';
@@ -618,6 +619,7 @@ function resetView(): [[number, number, number, number], [number, number, number
     return [handle.box, [b[0] + b[2] / 2 - w / 2, b[1] + b[3] / 2 - h / 2, w, h], { most: readableMost, keep: () => b }];
   }
   if (ringMode && ringGeo && ringT === 2) return [ringBox(ringGeo)];
+  if (onTorus()) return [torusBox(model)];
   return [handle.box, mapHomeView(), { most: readableMost, keep: () => handle.keyBox }];
 }
 /** the most map units a screen pixel may hold with every chord name and note name on the map still readable
@@ -714,8 +716,28 @@ function keyMap() {
   }
   return keyMaps;
 }
+// the whole torus (F89, a prototype, offered with ?torus in the address): one trip round each way, the seam following
+// the view, so a drag sideways goes round and round
+const torusOffered = new URLSearchParams(location.search).has('torus');
+let torusOn = torusOffered && !settings.circle, torusAt = NaN;
+const onTorus = () => torusOn && !ringMode && settings.mode === 'key';
 function drawKeyMap() {
   const { flat, box, tk, carried, strip } = keyMap();
+  if (onTorus()) {
+    if (Number.isNaN(torusAt)) torusAt = Math.round(keyCenter(flat) * 2) / 2;
+    ringGeo = null; model = torusModel(flat, home[0], home[1], torusAt);
+    handle = renderMap(svg, model, enc(), { ...layersNow(), torus: true }, t => select(t), p => selectNote(p));
+    // where the two ends join: the same line at both, in the accent, an arrow on each as a torus is drawn flat
+    const g = S('g', { class: 'seam', 'pointer-events': 'none' });
+    for (const end of seam(model)) {
+      const ps = end.map(p => { const [x, y] = xy(p); return [x, -y]; });
+      g.append(S('polyline', { points: ps.map(p => p.join()).join(' '), fill: 'none' }));
+      const [[x1, y1], [x2, y2]] = [ps[2], ps[1]], mx = (x1 + x2) / 2, my = (y1 + y2) / 2, l = Math.hypot(x2 - x1, y2 - y1), ux = (x2 - x1) / l, uy = (y2 - y1) / l;
+      g.append(S('path', { d: `M${mx + ux * 0.2} ${my + uy * 0.2} L${mx - uy * 0.13 - ux * 0.1} ${my + ux * 0.13 - uy * 0.1} L${mx + uy * 0.13 - ux * 0.1} ${my - ux * 0.13 - uy * 0.1} Z` }));
+    }
+    const root = handle.layers().root; root.insertBefore(g, root.querySelector('.notes'));
+    return model;
+  }
   if (!ringMode) { ringGeo = null; model = flat; }
   else if (ringT < 2) { ringGeo = stripGeometry(box, tk, smooth(ringT - 1), smooth(ringT), carried); model = strip; }
   else { const g = ringGeometry(box, tk, 1); model = ringModel(flat, home[0], home[1], g); ringGeo = turnedRings(g, ringTurn); }
@@ -757,12 +779,27 @@ function growTo(to: number, done: () => void) {
   growRaf = requestAnimationFrame(step);
 }
 /** the same place on the map: on the rings, a place and its copy twelve fifths along are one */
-const wrapped = (w: MapTriangle['place']) => tri(...w).map(p => (ringGeo ? ringGeo.wrap(p) : p).join()).sort().join('|');
+/** a view moved across the torus: the seam goes to the far side of it, and what is picked, and any move shown, are drawn
+ *  again where they are now */
+function followSeam() {
+  if (!onTorus()) return;
+  const vb = svg.getAttribute('viewBox')?.split(' ').map(Number); if (!vb) return;
+  const c = (vb[0] + vb[2] / 2) / xy([1, 0])[0];
+  if (Math.abs(c - torusAt) < 0.75) return;
+  torusAt = Math.round(c * 2) / 2;
+  if (selNote) selNote = aroundNote(torusAt, selNote);
+  if (pinAt) { const d = aroundNote(torusAt, pinAt[0])[0] - pinAt[0][0]; pinAt = pinAt.map(([a, b]) => [a + d, b] as Pt); }
+  drawKeyMap();
+  if (selected) selected = model.triangles.find(t => t.place.join() === around(torusAt, selected!.place).join()) ?? null;
+  paintSelection();
+}
+new MutationObserver(followSeam).observe(svg, { attributes: true, attributeFilter: ['viewBox'] });
+const wrapped = (w: MapTriangle['place']) => onTorus() ? around(torusAt, w).join() : tri(...w).map(p => (ringGeo ? ringGeo.wrap(p) : p).join()).sort().join('|');
 const samePlace = (u: MapTriangle['place'], v: MapTriangle['place']) => u[0] === v[0] && wrapped(u) === wrapped(v);
 /** fit the view when the map itself changes (a new home, or the other view) */
 function fitOnce(focus: [number, number, number, number] = handle.keyBox) {
   const key = settings.mode + mapRoot(...home);     // a key and its relative minor: one map, no refit
-  const kind = settings.mode + (ringMode ? (ringT === 2 ? 'rings' : 'strip') : 'map');
+  const kind = settings.mode + (ringMode ? (ringT === 2 ? 'rings' : 'strip') : onTorus() ? 'torus' : 'map');
   // the map opens on what ⤢ shows (Zahid, 2026-12-15): in the Key view its top three rows, which hold the key's
   // seven notes and chords (U1, F16, F27); in the Blues, its chords and leads. Zooming out reaches the whole map.
   // Another key in the same view never refits, before or after the way to the circle: the zoom stays and the view
@@ -775,7 +812,8 @@ function fitOnce(focus: [number, number, number, number] = handle.keyBox) {
   if (key !== lastHome) {
     if (lastFocus && lastKind === kind) {
       const dx = focus[0] - lastFocus[0], dy = focus[1] - lastFocus[1];
-      if (kind.endsWith('rings') && lastTk !== null) { pz.shift(dx, dy); turnRings(ringTurnDeg(lastTk, keyMap().tk)); }
+      if (kind.endsWith('torus')) pz.slide(dx, dy);
+      else if (kind.endsWith('rings') && lastTk !== null) { pz.shift(dx, dy); turnRings(ringTurnDeg(lastTk, keyMap().tk)); }
       else if (kind.endsWith('map') && lastWindow && lastLayers) {
         // (F39) the key's window glides with the view: the old map and the new one together on the plane, the bright
         // window moving from the old home to the new one as the view does, the old fading out over the new
@@ -972,7 +1010,11 @@ function syncFirstStep() {
 }
 const keyOf = () => ({ tonic: homeTonic(), kind: home[1] });
 const homeName = () => homeTonic() + home[1];
-const triadOf = (t: MapTriangle): Triad => triadAt(t.place[0], t.place[1], t.place[2]);
+// (on the whole torus a chord is read at its place in the key's own part of the map, whichever copy is picked: the key
+// decides its spelling, D4; torusOff is the way from there to the copy)
+const ownPlace = (t: MapTriangle) => (onTorus() && keyMap().flat.triangles.find(u => !u.faded && u.row === t.row)?.place) || t.place;
+const torusOff = (t: MapTriangle): Pt => { const o = ownPlace(t); return [t.place[1] - o[1], t.place[2] - o[2]]; };
+const triadOf = (t: MapTriangle): Triad => triadAt(...ownPlace(t));
 // in the blues a chord or a note replaces the one of the three picked out, and the whole view redraws
 // a pick on the map (or in the panel) empties the chord box: it would name another chord. Typing a plain triad
 // picks its triangle, as a click would, and leaves the box as typed
@@ -1044,9 +1086,9 @@ function syncNav() {
 syncNav();
 /** P, R or L: the reflected triangle if it is drawn, else the nearest drawn copy of that chord */
 function follow(mv: Move) {
-  const want = mv.target.place.join(), [, ta, tb] = mv.target.place;
+  const [da, db] = selected ? torusOff(selected) : [0, 0], to: MapTriangle['place'] = [mv.target.place[0], mv.target.place[1] + da, mv.target.place[2] + db], [, ta, tb] = to;
   const same = model.triangles.filter(t => t.row.root === pcOf(mv.target.names[0]) && t.row.kind === mv.target.kind);
-  select(model.triangles.find(t => samePlace(t.place, mv.target.place))
+  select(model.triangles.find(t => samePlace(t.place, to))
     ?? same.sort((u, w) => Math.hypot(u.place[1] - ta, u.place[2] - tb) - Math.hypot(w.place[1] - ta, w.place[2] - tb))[0] ?? null);
 }
 /** the drawn copy of a chord nearest a lattice place (a chord can appear more than once), unfaded first */
@@ -1067,7 +1109,12 @@ function goChord(name: string, kind: '' | 'm') {
 function goTo(p: Preview) {
   // where the move showed it: that triangle, or that copy of the chord
   const at = handle.moveAt(), ids = (q: Pt[]) => q.map(x => x.join()).sort().join('|');
-  if (!p.shape && (p.quality === '' || p.quality === 'm')) {
+  if (onTorus() && at && !p.shape && (p.quality === '' || p.quality === 'm')) {
+    // (on the whole torus: the copy it was drawn on, round the seam if need be; past the top or bottom edge, the nearest)
+    const [a, b] = at[0], want: MapTriangle['place'] = p.quality ? ['dn', a, b - 1] : ['up', a, b];
+    const all = model.triangles.filter(t => t.row.root === pcOf(p.root) && t.row.kind === p.quality), d = (t: MapTriangle) => Math.hypot(t.place[1] - want[1], t.place[2] - want[2]);
+    select(all.find(t => samePlace(t.place, want)) ?? all.sort((u, w) => d(u) - d(w))[0] ?? null);
+  } else if (!p.shape && (p.quality === '' || p.quality === 'm')) {
     const t = at && model.triangles.find(u => !u.faded && ids(tri(...u.place)) === ids(at.slice(0, 3)));
     // (else, as when it is drawn faded: the drawn copy nearest it)
     if (t) select(t); else if (at) select(nearest(p.root, p.quality, at[0][0], at[0][1])); else goChord(p.root, p.quality);
@@ -1173,6 +1220,7 @@ function pureLines(p: Pt, nm: string): string[] {
   // the rings close only in 12-TET (twelve fifths are one place): a position is no single pure pitch (RB4)
   // (where the point's lattice name is not the one clicked, purePitch says so: RR2E7)
   if (!root || ringGeo) return [];
+  if (onTorus()) { const q = aroundNote(keyCenter(keyMap().flat), p), h = keyMap().flat.notes.find(n => n.root)!; return purePitch(q[0] - h.a, q[1] - h.b, tonicName(...home), nm); }
   return purePitch(p[0] - root.a, p[1] - root.b, tonicName(...home), nm);
 }
 /** the selection on the map (and the move shown, or the note's chord): on its own after a redraw of the map alone */
@@ -1192,10 +1240,10 @@ function paintSelection() {
     handle.selectNote(selNote);
     if (noteChord) handle.chord({ ...noteChord, notes: readName(noteChord.name)?.notes });
   } else if (selected) {
-    const tr = triadOf(selected);
+    const tr = triadOf(selected), off = torusOff(selected);
     handle.select({
       place: selected.place,
-      edges: moves(tr).map(m => ({ edge: m.edge, label: m.key, tip: moveTip(tr, m), show: () => { if (!showRow(`out|${triadName(m.target)}`)) follow(m); }, go: () => follow(m) })),
+      edges: moves(tr).map(m => ({ edge: m.edge.map(([a, b]) => [a + off[0], b + off[1]]) as [Pt, Pt], label: m.key, tip: moveTip(tr, m), show: () => { if (!showRow(`out|${triadName(m.target)}`)) follow(m); }, go: () => follow(m) })),
     });
   } else handle.select(null);
   if (shownPv) paintMove(shownPv);
@@ -1344,6 +1392,7 @@ toggles.forEach(([k, label]) => {
 // the circle of fifths: the map's rows slide into one strip, which rolls up into the rings (and back): F23
 const circleBtn = H('button', { type: 'button', class: 'toggle', 'data-circle': '' }, H('i', { 'aria-hidden': 'true' }), 'Circle of 5ths');
 circleBtn.addEventListener('click', () => {
+  if (torusOn) setTorus(false);                           // (the way to the circle starts from the key's own map)
   settings.circle = !settings.circle; save(); syncLayers(); select(null);
   cancelAnimationFrame(growRaf);
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) { ringMode = settings.circle; ringT = 2; syncFirstStep(); draw(); pz.fit(...resetView()); return; }
@@ -1356,6 +1405,17 @@ circleBtn.addEventListener('click', () => {
   else handle.circle(0, true, again);
 });
 layerBar.append(H('span', { class: 'tg' }, circleBtn, info('circle')));
+const torusBtn = H('button', { type: 'button', class: 'toggle', 'data-torus': '', 'aria-pressed': String(torusOn) }, H('i', { 'aria-hidden': 'true' }), 'Full torus');
+function setTorus(on: boolean) {
+  const at = selected && ([...selected.place] as MapTriangle['place']), was = selected;
+  torusOn = on; torusAt = Math.round(keyCenter(keyMap().flat) * 2) / 2; torusBtn.setAttribute('aria-pressed', String(on)); lastHome = '';
+  if (on && at) { drawKeyMap(); selected = model.triangles.find(t => t.place.join() === around(torusAt, at).join()) ?? null; }
+  if (!on && was) { drawKeyMap(); selected = model.triangles.find(t => !t.faded && t.row === was.row) ?? null; }
+  if (selNote) selNote = on ? aroundNote(torusAt, selNote) : (n => n ? [n.a, n.b] as Pt : null)(keyMap().flat.notes.find(n => n.used && fret([n.a, n.b]) === fret(selNote!)));
+  draw(); pz.fit(...resetView());
+}
+torusBtn.addEventListener('click', () => { if (settings.circle) circleBtn.click(); if (!ringMode) setTorus(!torusOn); });
+if (torusOffered) layerBar.append(H('span', { class: 'tg' }, torusBtn));
 // a chord typed in: read as you type and shown at once; the map and panel keep the last chord read while the
 // text cannot be read, and the message below says why. A click on the map selects something else instead.
 const chordIn = H('input', { type: 'text', class: 'cinput', id: 'chord-in', placeholder: 'Cmaj7, G7/B …', title: NOTATION_TIP,

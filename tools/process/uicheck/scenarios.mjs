@@ -553,6 +553,38 @@ export const SCENARIOS = [
       const past = (await eb.$$eval('svg.map g.pick text.past', e => e.map(x => x.textContent))).sort().join(' '); if (past !== 'D♭ G♭') bad.push(`E♭m7 in C: past the edge the map says "${past}", not D♭ and G♭`);
       check(!bad.length, bad.join('; ')); } },
 
+  { name: 'full-torus', finding: 'F89', does: 'The prototype (?torus): the whole torus, 12 notes across and 3 bands up, 72 triangles, every one named, at Beginner too. Pick Dm: its three copies are outlined, each with its P, L and R; the move to G is drawn from each. Drag the map sideways more than two full turns: there is always a whole torus round the view, Dm still picked and its move still shown, and no redraw is slow. Pick a copy: it is picked where it is. Another key, the circle of fifths and back, and Full torus off and on again all work.',
+    async run(t) { const bad = [], pg = await t.open('/?torus&chord=Dm#0', { viewport: { width: 1600, height: 1000 } }); await pg.waitForTimeout(600);
+      const look = () => pg.evaluate(() => { const vb = document.querySelector('svg.map').getAttribute('viewBox').split(' ').map(Number), ts = [...document.querySelectorAll('svg.map g.tri')];
+        const xs = [...document.querySelectorAll('svg.map g.note circle')].map(c => +c.getAttribute('cx'));
+        return { tris: ts.length, blank: ts.filter(g => ![...g.querySelectorAll('text')].some(x => getComputedStyle(x).display !== 'none' && x.textContent.trim())).length,
+          sel: document.querySelectorAll('svg.map g.sel line').length / 3, badges: document.querySelectorAll('svg.map g.badges .badge').length, arrows: [...document.querySelectorAll('svg.map g.trans path')].filter(p => p.getAttribute('marker-end')).length,
+          off: (vb[0] + vb[2] / 2 - (Math.min(...xs) + Math.max(...xs)) / 2) / 1.585, x: vb[0], title: document.querySelector('.panel')?.textContent.slice(0, 2) }; });
+      const say = (what, v, want) => { for (const k in want) if (v[k] !== want[k]) bad.push(`${what}: ${k} ${v[k]}, not ${want[k]}`); };
+      say('Dm picked', await look(), { tris: 72, blank: 0, sel: 3, badges: 9 });
+      await pg.click('[data-move="out|G"]'); await pg.waitForTimeout(250); say('Dm → G', await look(), { sel: 3, arrows: 6 });
+      const x0 = (await look()).x; await pg.evaluate(() => { window.__slow = 0; const o = new PerformanceObserver(l => l.getEntries().forEach(e => { window.__slow = Math.max(window.__slow, e.duration); })); try { o.observe({ type: 'longtask' }); } catch {} });
+      for (let i = 0; i < 6; i++) { await pg.mouse.move(700, 560); await pg.mouse.down(); await pg.mouse.move(150, 560, { steps: 25 }); await pg.mouse.up(); await pg.waitForTimeout(60);
+        const v = await look(); if (Math.abs(v.off) > 1.6) bad.push(`dragged ${i + 1}: the torus drawn is ${v.off.toFixed(1)} fifths off the view`); if (v.sel < 3 || v.arrows < 6 || v.tris !== 72) bad.push(`dragged ${i + 1}: ${v.tris} triangles, ${v.sel} outlined, ${v.arrows} arrows`); }
+      const turns = ((await look()).x - x0) / (12 * 1.585); if (Math.abs(turns) < 2) bad.push(`six drags went ${turns.toFixed(1)} turns, not over two`);
+      const slow = await pg.evaluate(() => window.__slow); if (slow > 120) bad.push(`a redraw while dragging took ${Math.round(slow)}ms`);
+      // a copy is picked where it is, no arrow to another
+      const at = await pg.evaluate(() => { const m = document.querySelector('.mapwrap').getBoundingClientRect(), d = document.querySelector('.dock').getBoundingClientRect();
+        for (const g of document.querySelectorAll('svg.map g.tri.rep')) { if (g.textContent.trim() !== 'Am') continue; const b = g.querySelector('text').getBoundingClientRect(), x = b.left + b.width / 2, y = b.top + b.height / 2;
+          if (x > m.left + 20 && x < m.right - 20 && y > m.top && y < d.top && g.contains(document.elementFromPoint(x, y))) return [x, y]; } return null; });
+      if (!at) bad.push('no copy of Am in view to click'); else await pg.mouse.click(at[0], at[1]); await pg.waitForTimeout(250);
+      const am = await look(); if (am.sel < 3 || am.title !== 'Am' || await pg.$$eval('svg.map .map-link', e => e.length)) bad.push(`a copy of Am clicked: panel "${am.title}", ${am.sel} outlined`);
+      await pg.click('header button[data-r="4"][data-k=""]'); await pg.waitForTimeout(1200); const e = await look(); if (e.tris !== 72 || Math.abs(e.off) > 1.6) bad.push(`E major: ${e.tris} triangles, ${e.off.toFixed(1)} fifths off the view`);
+      if (!(await pg.evaluate(() => /E \(I\)/.test(document.querySelector('svg.map').textContent)))) bad.push('E major: no E (I) on the torus');
+      await pg.click('button[data-circle]'); await pg.waitForFunction(() => document.querySelectorAll('svg.map g.tri').length === 48 && !document.querySelector('.map.circling'), null, { timeout: 15000 }).catch(() => bad.push('the circle of fifths does not open from the torus')); await pg.waitForTimeout(400);
+      await pg.click('button[data-circle]'); await pg.waitForFunction(() => document.querySelectorAll('svg.map g.tri').length < 48 && !document.querySelector('.map.circling'), null, { timeout: 15000 }).catch(() => bad.push('the circle does not go back to the map')); await pg.waitForTimeout(900);
+      await pg.click('button[data-torus]'); await pg.waitForTimeout(400); if ((await look()).tris !== 72) bad.push('Full torus does not turn on again');
+      await pg.click('button[data-torus]'); await pg.waitForTimeout(400); if ((await look()).tris === 72) bad.push('Full torus does not turn off');
+      const bg = await t.open('/?torus', { viewport: { width: 1600, height: 1000 } }); await bg.click('button:text-is("Beginner")'); await bg.waitForTimeout(400);
+      const blank = await bg.$$eval('svg.map g.tri', gs => gs.filter(g => ![...g.querySelectorAll('text')].some(x => getComputedStyle(x).display !== 'none' && x.textContent.trim())).length); if (blank) bad.push(`Beginner: ${blank} triangles with no name`);
+      const pl = await t.open('/'); if (await pl.$$eval('button[data-torus]', e => e.length)) bad.push('the prototype shows without ?torus');
+      check(!bad.length, bad.join('; ')); } },
+
   { name: 'no-page-scroll', finding: 'F62', does: 'On a wide screen the app fills the window and no more: at 1366 × 650, 1440 × 790, 1440 × 900 and 1920 × 1080, in the Key view with a chord picked and in the Blues view, and at 1920 × 1080 with the book pinned (a tab of the side panel there too, as on a laptop: one way on every screen), the page itself never scrolls, down or sideways; unpinned, the book floats at the map\'s top left again.',
     async run(t) { const bad = [];
       const over = pg => pg.evaluate(() => [document.documentElement.scrollHeight - innerHeight, document.documentElement.scrollWidth - innerWidth]);
