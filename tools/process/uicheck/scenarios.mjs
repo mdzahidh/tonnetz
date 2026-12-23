@@ -152,6 +152,28 @@ export const SCENARIOS = [
       await pg.fill('input[placeholder^="Cmaj7"]', 'G7'); await pg.keyboard.press('Enter'); await pg.waitForTimeout(400); const row = pg.locator('.panel [data-move]').filter({ hasText: /[↑↓]/ }).first();
       if (!(await row.count())) bad.push('the panel lists no half-step move of G7'); else { await row.click(); await pg.waitForTimeout(500); if (!(await pg.$('svg.map g.trans path[marker-end]'))) bad.push('the move is not shown on the map'); }
       check(!bad.length, bad.join('; ')); } },
+  { name: 'map-names', finding: 'F103', does: 'On the map in C major every name is one line: G (V), Dm (ii), the note D (2). A chord or note with two spellings has the other one under it, smaller: E♭ over D♯, F♯ over G♭, D♭ (♭2) over C♯, never "E♭ / D♯". No name leaves its triangle or its circle, at three window sizes and in E♭ minor; the Blues map the same.',
+    async run(t) { const bad = [];
+      const read = pg => pg.evaluate(() => { const r = e => e.getBoundingClientRect(), out = { chords: [], notes: [], bad: [] };
+        for (const [k, sel] of [['chords', 'g.tri'], ['notes', 'g.note']]) for (const g of document.querySelectorAll('svg.map ' + sel)) { const ts = [...g.querySelectorAll('text')].filter(x => !/^[★\s]*$/.test(x.textContent)); if (!ts.length) continue;
+          out[k].push(ts.map(x => x.textContent.trim()).join('|')); if (ts.length > 2 || ts.some(x => x.textContent.includes('/') && k === 'chords')) out.bad.push(`"${out[k].at(-1)}"`);
+          if (ts[1] && (r(ts[1]).height >= r(ts[0]).height || r(ts[1]).top < r(ts[0]).top + 1)) out.bad.push(`${ts[1].textContent} is not smaller, under ${ts[0].textContent}`);
+          const c = r(g.querySelector(k === 'notes' ? 'circle' : 'polygon')); for (const x of ts) if (r(x).left < c.left - 1 || r(x).right > c.right + 1 || r(x).bottom > c.bottom + 1) out.bad.push(`${x.textContent} leaves its ${k === 'notes' ? 'circle' : 'triangle'}`); }
+        return out; });
+      for (const [url, w, h] of [['/#0', 1440, 900], ['/#0', 1366, 650], ['/#0', 1800, 1100], ['/#3m', 1440, 900], ['/?view=blues', 1440, 900]]) { const pg = await t.open(url, { viewport: { width: w, height: h } }); await pg.waitForTimeout(500); const o = await read(pg);
+        if (o.bad.length) bad.push(`${url} ${w}×${h}: ${[...new Set(o.bad)].slice(0, 4).join(', ')}`);
+        if (url === '/#0') { for (const c of ['G (V)', 'Dm (ii)', 'E♭|D♯', 'D']) if (!o.chords.includes(c)) bad.push(`${w}×${h}: no chord reads "${c}"`); for (const n of ['D (2)', 'F♯ (♯4)|G♭']) if (!o.notes.includes(n)) bad.push(`${w}×${h}: no note reads "${n}": ${[...new Set(o.notes)].filter(x => /F♯|G♭/.test(x)).join(' ; ')}`); }
+        await pg.context().close(); }
+      check(!bad.length, bad.join('; ')); } },
+  { name: 'chord-label', finding: 'F103', does: 'The name of a 7th or larger chord on the map is clear of every note and of every other name: type A♭7, E♭m7 and G7 in C, then show G7 going to Gmaj7, G13 and C7 where the panel offers them.',
+    async run(t) { const pg = await t.open('/#0'), bad = []; await pg.click('button[data-level=advanced]');
+      const hits = () => pg.evaluate(() => { const r = e => e.getBoundingClientRect(), own = [...document.querySelectorAll('svg.map g.pick > text, svg.map g.trans > text')].filter(e => /^[A-G]/.test(e.textContent) && !e.classList.contains('past')), out = [];
+        const rest = [...document.querySelectorAll('svg.map g.tri text, svg.map g.note circle')].filter(e => !/^[★\s]+$/.test(e.textContent)), cut = (a, b) => Math.min(a.right, b.right) - Math.max(a.left, b.left) > 2 && Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top) > 3;
+        for (const e of own) for (const o of [...rest, ...own]) { if (o === e) continue; const a = r(e), b = r(o); if (o.tagName === 'circle') { const cx = (b.left + b.right) / 2, cy = (b.top + b.bottom) / 2, x = Math.max(a.left, Math.min(cx, a.right)), y = Math.max(a.top + 2, Math.min(cy, a.bottom - 2)); if (Math.hypot(x - cx, y - cy) < b.width / 2 - 1) out.push(`${e.textContent} is on a note`); } else if (cut(a, b)) out.push(`${e.textContent} is on ${o.textContent}`); }
+        return { n: own.length, out: [...new Set(out)] }; });
+      for (const c of ['A♭7', 'E♭m7', 'G7']) { await pg.fill('input[placeholder^="Cmaj7"]', c); await pg.keyboard.press('Enter'); await pg.waitForTimeout(350); const h = await hits(); if (!h.n) bad.push(`${c} has no name on the map`); bad.push(...h.out.map(x => `${c}: ${x}`)); }
+      for (const to of ['Gmaj7', 'G13', 'C7']) { const b = pg.locator(`[data-move="out|${to}"]`).first(); if (!(await b.count())) continue; await b.click(); await pg.waitForTimeout(700); bad.push(...(await hits()).out.map(x => `G7 → ${to}: ${x}`)); }
+      check(!bad.length, bad.join('; ')); } },
   { name: 'map-readable', finding: 'U1', does: 'At the default view on a desktop screen (1440 × 900) the map opens on the key, and every chord name and note name on it is large enough to read; it stays so with the details panel open, and with the neck folded and opened again.',
     async run(t) { const pg = await t.open('/'), want = t.cfg.readable, bad = [];
       const measure = async where => { await pg.waitForTimeout(450);
@@ -444,7 +466,7 @@ export const SCENARIOS = [
         const b = document.querySelector('.nk-legend .lg-btn')?.getBoundingClientRect(), a = document.querySelector('.ds-neck > .guide .gd-head')?.getBoundingClientRect(), d = document.querySelector('.dock')?.getBoundingClientRect();
         const mb = document.querySelector('.mapside .lg-btn')?.getBoundingClientRect(), mh = document.querySelector('.mapwrap > .guide .gd-head, .mapwrap .gd-head')?.getBoundingClientRect();
         const m0 = { mb: mb && { l: mb.left, r: mb.right, t: mb.top }, mh: mh && { l: mh.left, r: mh.right, bo: mh.bottom } };
-        const mp = [...document.querySelectorAll('svg.map text')].filter(e => (e.textContent ?? '').trim()).map(e => e.getBoundingClientRect().height).filter(x => x > 0);
+        const mp = [...document.querySelectorAll('svg.map text:not(.sub)')].filter(e => (e.textContent ?? '').trim()).map(e => e.getBoundingClientRect().height).filter(x => x > 0);
         return { lab: Math.min(...hs), map: Math.min(...mp), b: b && { l: b.left, r: b.right, t: b.top }, a: a && { l: a.left, r: a.right, bo: a.bottom }, d: d && { r: d.right }, ...m0 };
       });
       check(m.lab >= 8.5 && Math.abs(m.lab - m.map) <= 1.5, `the neck's picked notes' names are ${m.lab.toFixed(1)}px, the map's smallest ${m.map.toFixed(1)}px: not alike, or under the readable 9px`);
@@ -1199,12 +1221,12 @@ export const SCENARIOS = [
       if (!rub) bad.push('no note that rubs found'); else if (!/bend up \d frets? to/.test(rub) || /\+\d/.test(rub)) bad.push(`"${rub}"`);
       check(!bad.length, some(bad, 6)); } },
 
-  { name: 'td-words', finding: 'S2, RRA1, RRA5', does: 'In C at Advanced, with color set to Distances (TD₁₂ at first): the legend reads "tonal distance (TD₁₂), the app’s own measure", and the Distances color button, its menu\'s TD₁₂, the Distances switch and the legend each say, in their tooltip, that TD₁₂ is tonal distance on the frets, the app\'s own measure, with no log₂, odd limit or Partch. Picking a chord outside the key that is close by (C minor), its panel labels every tonal-distance figure "TD₁₂", never a bare "TD", its "Close by" line carries no definition, and nowhere in the panel or the ⓘ article on TD does the app say what the ear hears.',
+  { name: 'td-words', finding: 'S2, RRA1, RRA5', does: 'In C at Advanced, with color set to Distances (TD₁₂ at first): the legend reads "tonal distance (TD₁₂), the app’s own measure", and the Distances color button, its menu\'s TD₁₂ and the legend each say, in their tooltip, that TD₁₂ is tonal distance on the frets, the app\'s own measure, with no log₂, odd limit or Partch. Picking a chord outside the key that is close by (C minor), its panel labels every tonal-distance figure "TD₁₂", never a bare "TD", its "Close by" line carries no definition, and nowhere in the panel or the ⓘ article on TD does the app say what the ear hears.',
     async run(t) { const bad = [], pg = await t.open('/'); const S = 'TD₁₂ is tonal distance on the frets', M = "this app's own measure";
       await pg.click('button[data-level=advanced]').catch(() => {}); await pg.click('button[data-c=dist]'); await pg.waitForTimeout(150);
       const leg = ((await pg.textContent('.legend')) ?? '').replace(/\s+/g, ' ');
       if (!leg.includes('tonal distance (TD₁₂), the app’s own measure')) bad.push(`legend: "${leg.slice(0, 120)}"`);
-      for (const sel of ['button[data-c=dist]', '.dist-menu [data-d=td]', 'button.toggle[data-l=dist]', '.ckey .cb .k']) {
+      for (const sel of ['button[data-c=dist]', '.dist-menu [data-d=td]', '.ckey .cb .k']) {
         const tt = (await pg.getAttribute(sel, 'title').catch(() => null)) ?? '';
         if (!tt.includes(S) || !tt.includes(M) || /log₂|odd limit|Partch/.test(tt)) bad.push(`${sel}: tooltip "${tt.slice(0, 80)}"`); }
       { const l = ((await pg.textContent('.dist-menu [data-d=td]')) ?? '').trim(); if (l !== 'TD₁₂') bad.push(`the Distances menu's choice reads "${l}"`); }
@@ -1215,7 +1237,7 @@ export const SCENARIOS = [
         if (!/TD₁₂ \d\.\d\d/.test(txt)) bad.push('the panel shows no TD₁₂ figure');
         if (!/Close by/.test(txt)) bad.push('Cm has no "Close by" line'); else if (/log₂|odd limit|Partch/.test(txt)) bad.push('the panel carries the definition (log₂, odd limit, Partch)');
         if (/by ear|to the ear|for the ear/i.test(txt)) bad.push('the panel says what the ear hears'); } else bad.push('no Cm triangle on the map');
-      await pg.click('.tg:has(button[data-l=dist]) .info').catch(() => {}); await pg.waitForTimeout(150);
+      await pg.locator('aside.panel .pdist .info').last().click().catch(() => {}); await pg.waitForTimeout(150);
       const pop = ((await pg.textContent('body')) ?? '');
       if (/by ear|to the ear|what the ear hears/i.test(pop)) bad.push('the page says what the ear hears');
       check(!bad.length, some(bad, 6)); } },
@@ -1480,7 +1502,7 @@ export const SCENARIOS = [
     async run(t) { const bad = [];
       for (let r = 0; r < 12; r++) for (const k of ['', 'm']) {
         const pg = await t.open(`/#${r}${k}`);
-        const names = await pg.$$eval('.mapwrap svg g.note', gs => gs.map(g => [...g.querySelectorAll('text[font-style]')].map(x => x.textContent)));
+        const names = await pg.$$eval('.mapwrap svg g.note', gs => gs.map(g => [...g.querySelectorAll('text')].map(x => x.textContent.trim()).filter(x => !/^[★\s]*$/.test(x))));
         for (const l of names) if (l.slice(1).some(x => x.includes('('))) bad.push(`key ${r}${k}: "${l.join(' / ')}"`);
         // the key's own double sharp leads (RB1): D♯ minor's raised 7th is C𝄪 (7), G♯ minor's F𝄪 (7), never "D (♭1)"
         const lt = { 3: 'C𝄪 (7)', 8: 'F𝄪 (7)' }[k ? r : -1];
@@ -1945,7 +1967,7 @@ export const SCENARIOS = [
       if (s.tabs !== 'C Ionian.scale *Em.one') bad.push(`Em picked: tabs "${s.tabs}"`);
       if (!s.own) bad.push('the tabs are not on a line of their own over the controls');
       await pg.locator('[data-move="out|Am"]').first().click(); await pg.waitForTimeout(200); s = await st();
-      if (s.tabs !== 'C Ionian.scale *Em.sel Am.other') bad.push(`move shown: tabs "${s.tabs}"`);
+      if (s.tabs !== 'C Ionian.scale *Em.selfrom Am.otherto') bad.push(`move shown: tabs "${s.tabs}"`);
       await pg.click('.dock-body .ds-subject .pc.other'); await pg.waitForTimeout(200); s = await st();
       if (!/\*Am\.other/.test(s.tabs) || !/neck: Am,/.test(s.neck)) bad.push(`Am pressed: tabs "${s.tabs}", neck "${s.neck}"`);
       await pg.click('.dock-body .nk-notes-btn'); await pg.waitForTimeout(100);
@@ -1980,20 +2002,15 @@ export const SCENARIOS = [
       const bt = await pb.evaluate(() => [...document.querySelectorAll('.dock-body .ds-subject .pc')].map(b => (b.getAttribute('aria-pressed') === 'true' ? '*' : '') + b.textContent.trim()).join(' '));
       if (!/minor pentatonic|blues scale/.test(bt) || !/\*A7/.test(bt)) bad.push(`Blues, A7: tabs "${bt}"`);
       check(!bad.length, some(bad, 6)); } },
-  { name: 'distances', finding: 'F79, F80', does: 'In C major at Intermediate, the bar over the map has one Distances switch (no separate VL or TD₁₂): on, the map reads 1 | 4.0 under Em and 4 | 2.4 under the note E, and its ⓘ explains VL | TD₁₂ on E and Em. Color offers function, major/minor and Distances; Distances colors by TD₁₂, and its menu (a chevron) switches to VL, which the legend then names; Esc closes the menu, and the choice is kept after a reload. At Beginner there is no Distances. The map\'s legend always shows ▲ major and ▼ minor: in their red and blue with major/minor, outlined with function; the Blues legend too.',
+  { name: 'distances', finding: 'F79, F80, F103', does: 'In C major at Intermediate, no switch puts distances on the map and no number of theirs is on it. Pick Em: its details read "From C: VL 1 · TD₁₂ 4.04"; pick the note E: "From C: VL 4 · TD₁₂ 2.37"; at Beginner neither. Color offers function, major/minor and Distances; Distances colors by TD₁₂, and its menu (a chevron) switches to VL, which the legend then names; Esc closes the menu, and the choice is kept after a reload. At Beginner there is no Distances. The map\'s legend always shows ▲ major and ▼ minor: in their red and blue with major/minor, outlined with function; the Blues legend too.',
     async run(t) { const bad = [], pg = await t.open('/'); await pg.click('button[data-level=intermediate]'); await pg.waitForTimeout(150);
       const toggles = await pg.$$eval('.layers .toggle', e => e.filter(x => x.getClientRects().length).map(x => x.textContent.trim()));
-      if (!toggles.includes('Distances') || toggles.some(x => x === 'VL' || x === 'TD₁₂')) bad.push(`the bar's switches: ${toggles.join(', ')}`);
-      await pg.click('button.toggle[data-l=dist]'); await pg.waitForTimeout(200);
-      const under = name => pg.evaluate(n => [...document.querySelectorAll('.mapwrap svg g.tri, .mapwrap svg g.note')].map(g => [...g.querySelectorAll('text')].map(x => x.textContent.trim()))
-        .find(ts => ts[0] === n)?.slice(1).join(' ') ?? '', name);
-      const em = await under('Em (iii)'), e = await under('E (3)');
-      if (em !== '1 | 4.0') bad.push(`under Em: "${em}"`);
-      if (!/4 \| 2\.4/.test(e)) bad.push(`under E: "${e}"`);
-      await pg.click('.tg:has(button[data-l=dist]) .info'); await pg.waitForTimeout(150);
-      const pop = ((await pg.textContent('.info-pop')) ?? '').replace(/\s+/g, ' ');
-      if (!/VL \| TD₁₂/.test(pop) || !/Under E, the key’s 3rd, the map reads 4 \| 2\.4/.test(pop) || !/Under Em it reads 1 \| 4\.0/.test(pop)) bad.push(`the ⓘ: "${pop.slice(0, 160)}"`);
-      await pg.keyboard.press('Escape');
+      if (toggles.some(x => /Distances|VL|TD/.test(x))) bad.push(`the bar's switches: ${toggles.join(', ')}`);
+      if (/\d \| \d|\d\.\d/.test(await pg.textContent('svg.map'))) bad.push('a distance is written on the map');
+      const dist = async () => ((await pg.locator('aside.panel .pdist').first().textContent({ timeout: 1500 }).catch(() => '')) ?? '').replace(/\s+/g, ' ').trim();
+      await pg.locator('.mapwrap svg g.tri:not(.rep)', { hasText: /^Em \(iii\)$/ }).first().click(); await pg.waitForTimeout(150); if (!/^From C: VL 1.*TD₁₂ 4\.04/.test(await dist())) bad.push(`Em's details: "${await dist()}"`);
+      const e3 = pg.locator('.mapwrap svg g.note', { hasText: /^E \(3\)$/ }).first(); await e3.click(); await pg.waitForTimeout(150); if (!/^From C: VL 4.*TD₁₂ 2\.37/.test(await dist())) bad.push(`the note E's details: "${await dist()}"`);
+      await pg.click('button[data-level=beginner]'); await pg.waitForTimeout(150); if (await dist()) bad.push(`Beginner's note details give distances: "${await dist()}"`); await pg.click('button[data-level=intermediate]'); await pg.waitForTimeout(150);
       const colors = await pg.$$eval('.layers .color .seg button[data-c]', e => e.filter(x => x.getClientRects().length).map(x => x.textContent.trim()));
       if (colors.join(',') !== 'function,major/minor,Distances') bad.push(`Color: ${colors.join(', ')}`);
       await pg.click('button[data-c=dist]'); await pg.waitForTimeout(150);
@@ -2012,7 +2029,7 @@ export const SCENARIOS = [
       await pg.click('button[data-c=mm]'); await pg.waitForTimeout(150);
       tr = await tris(); if (tr.length !== 2 || tr.some(x => x.endsWith(':none'))) bad.push(`major/minor: the legend's triangles ${tr.join(', ') || 'missing'}`);
       await pg.click('button[data-level=beginner]'); await pg.waitForTimeout(150);
-      if (await pg.isVisible('button.toggle[data-l=dist]') || await pg.isVisible('button[data-c=dist]')) bad.push('Beginner is offered Distances');
+      if (await pg.isVisible('button[data-c=dist]')) bad.push('Beginner is offered Distances');
       const pb = await t.open('/?view=blues'); await pb.waitForTimeout(200);
       const bt = await pb.evaluate(() => [...document.querySelectorAll('.legend .item')].filter(i => /^(major|minor)$/.test(i.textContent.trim())).length);
       if (bt !== 2) bad.push(`the Blues legend shows ${bt} of ▲ major, ▼ minor`);

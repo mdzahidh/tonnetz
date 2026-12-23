@@ -39,7 +39,7 @@ export function lattice(label: string, r0: number, home: Pt, level: Level, kind:
   const base = buildMap(r0, kind);
   let handle!: MapHandle;
   const over = S('g', { class: 'book-over', 'pointer-events': 'none' });
-  const L = { scale: false, vl: false, td: false, color: 'mm' as const, level, home: [r0, kind] as [number, '' | 'm'], ...(kind ? { numeralAs: countMinor } : {}) };
+  const L = { scale: false, color: 'mm' as const, level, home: [r0, kind] as [number, '' | 'm'], ...(kind ? { numeralAs: countMinor } : {}) };
   const api: Lattice = {
     svg, over, get handle() { return handle; },
     under() { return (svg.querySelector('g.tris') ?? svg) as SVGGElement; },

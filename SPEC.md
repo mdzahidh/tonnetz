@@ -130,6 +130,7 @@ Copy this exactly from the reference. It decides where chords such as B♭ and D
 7. **Chord label** (centroid). First line: the name, with both names when the root has two (e.g. "A♭ / G♯"), the grid spelling first, plus " (numeral)" if the chord is in the key. Second line: "VL | TD₁₂" to 1 decimal, or "home".
 8. **Stars.** A gold ★ on the home triangle at the exact home coordinates, and on the home root note. These are the only stars.
 9. **Notes.** A white circle (r = 0.4 lattice units). One line per name: "G♯ (♯5̂)" over "A♭ (♭6̂)". The degree is the accidental, the digit and a combining circumflex U+0302. The last line is "VL | TD" from the home root. Notes not used by any full-strength triangle are greyed.
+   (Items 6, 7 and 9 as changed on 2026-12-23 with Zahid's OK, F103: no "VL | TD" on the map, those are in the details of a chord or note; on the main map one name with its numeral or number on one line, "G (V)", and the other spelling, if any, small under it.)
 10. **Scale degree:** the letter gives the number (counted from the home root's letter). The accidental is the fret difference from the major or natural-minor scale step, wrapped to −6…+5.
 
 ## 7 · The colour code (`PALETTE`, in `golden/constants.json`)

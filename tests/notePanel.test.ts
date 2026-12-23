@@ -151,7 +151,7 @@ describe('Scale boundary: a minor key’s V is not dimmed as outside (RR6.19)', 
       const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg') as SVGSVGElement;
       document.body.append(svg);
       const m = homeMap(r, 'm', 1);
-      renderMap(svg, m, DEFAULT_ENCODING, { scale: true, vl: false, td: false, color: 'fn', level: 'intermediate', home: [r, 'm'] }, () => {}, () => {});
+      renderMap(svg, m, DEFAULT_ENCODING, { scale: true, color: 'fn', level: 'intermediate', home: [r, 'm'] }, () => {}, () => {});
       const gs = [...svg.querySelectorAll('g.tri')], dimmed = (g: Element) => [...g.querySelectorAll('polygon')].some(p => p.getAttribute('fill-opacity') === '0.6');
       expect(gs.length).toBe(m.triangles.length);
       const V = m.triangles.map((t, i) => [t, gs[i]] as const).filter(([t]) => t.numeral === 'V' && !t.faded);

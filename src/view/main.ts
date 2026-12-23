@@ -43,7 +43,7 @@ let bluesFit: [number, number, number, number] | null = null;
 
 // ---------------------------------------------------------------- state (remembered per browser)
 const STORE = 'harmonica-settings-v2';
-const BARE: Layers = { scale: false, vl: false, td: false, color: 'off' };
+const BARE: Layers = { scale: false, color: 'off' };
 const settings = { layers: { ...BARE, color: 'mm' } as Layers, mode: 'key' as 'key' | 'blues', penta: false, major: false, lead: false, dockOpen: true, circle: false,
   /** the dock's height, as dragged (null: as tall as a neck the dock's full width needs) */
   dockH: null as number | null,
@@ -78,8 +78,6 @@ try {
   if (settings.layers.color === 'off') settings.layers.color = 'mm';   // "none" became major / minor
   delete (settings.layers as unknown as Partial<Record<string, unknown>>).colour;
 } catch { /* no storage */ }
-// VL and TD₁₂ are one switch, Distances (F79): either saved on turns both on
-settings.layers.vl = settings.layers.td = settings.layers.vl || settings.layers.td;
 { // a link can open a view: ?view=key|blues
   const v = new URLSearchParams(location.search).get('view');
   if (v === 'key' || v === 'blues') settings.mode = v;
@@ -91,7 +89,7 @@ const enc = (): Encoding => ({ ...DEFAULT_ENCODING, colour_by: layersNow().color
  *  level hides controls without changing what the others are set to */
 function layersNow(): Layers {
   const L = settings.layers, b = settings.level === 'beginner';
-  return { ...L, vl: b ? false : L.vl, td: b ? false : L.td, color: b ? settings.colorB : L.color, level: settings.level,
+  return { ...L, color: b ? settings.colorB : L.color, level: settings.level,
     oneName: ns => beginnerChordName(ns[0], keyOf()),
     // a minor home's chords in the one count, ♭III ♭VI ♭VII (decision 26)
     ...(home[1] ? { numeralAs: bluesNumeral } : {}),
@@ -1383,10 +1381,7 @@ function syncPicker() {
 }
 
 // ---------------------------------------------------------------- the layers
-const toggles: ['scale' | 'dist', string][] = [
-  ['scale', 'Scale boundary'], ['dist', 'Distances']];
-// the distances by their short names, as the panel and the knowledge base write them; ⓘ and the tooltip in full
-const FULL: Partial<Record<'scale' | 'dist', string>> = { dist: `Two distances from home under each name, VL | TD₁₂: VL, the half steps the notes move; ${TD_IS}` };
+const toggles: ['scale', string][] = [['scale', 'Scale boundary']];
 const colorSeg = H('div', { class: 'seg', role: 'group', 'aria-label': 'Color code' });
 ([['fn', 'function'], ['mm', 'major/minor']] as const).forEach(([v, l]) => {
   const b = H('button', { type: 'button', 'data-c': v, title: v === 'mm' ? 'Major chords red, minor blue'
@@ -1417,11 +1412,11 @@ distMore.addEventListener('click', () => { distOpen = !distOpen; syncDistMenu();
 popup({ el: () => colorGroup, open: () => distOpen, close: () => { distOpen = false; syncDistMenu(); }, back: () => distMore });
 colorSeg.append(distPart);
 toggles.forEach(([k, label]) => {
-  const b = H('button', { type: 'button', class: 'toggle', 'data-l': k, ...(FULL[k] ? { title: FULL[k] } : {}) }, H('i', { 'aria-hidden': 'true' }), label);
+  const b = H('button', { type: 'button', class: 'toggle', 'data-l': k }, H('i', { 'aria-hidden': 'true' }), label);
   b.addEventListener('click', () => {
-    if (k === 'dist') settings.layers.vl = settings.layers.td = !(settings.layers.vl || settings.layers.td); else settings.layers[k] = !settings.layers[k];
+    settings.layers[k] = !settings.layers[k];
     restyled(); });
-  layerBar.append(H('span', { class: 'tg' }, b, info(k === 'dist' ? 'distances' : k)));
+  layerBar.append(H('span', { class: 'tg' }, b, info(k)));
 });
 // the circle of fifths: the map's rows slide into one strip, which rolls up into the rings (and back): F23
 const circleBtn = H('button', { type: 'button', class: 'toggle', 'data-circle': '' }, H('i', { 'aria-hidden': 'true' }), 'Circle of 5ths');
@@ -1488,13 +1483,11 @@ layerBar.append(H('span', { class: 'chordgroup' }, H('span', { class: 'vsep', 'a
 const colorGroup = H('span', { class: 'color' }, H('span', { class: 'k' }, 'Color'), info('color'), colorSeg, distMenu);
 layerBar.append(colorGroup);
 function syncLayers() {
-  layerBar.querySelectorAll<HTMLButtonElement>('.toggle[data-l]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.l === 'dist' ? settings.layers.vl || settings.layers.td : settings.layers.scale)));
+  layerBar.querySelectorAll<HTMLButtonElement>('.toggle[data-l]').forEach(b => b.setAttribute('aria-pressed', String(settings.layers.scale)));
   circleBtn.setAttribute('aria-pressed', String(settings.circle));
   const b0 = settings.level === 'beginner', col = layersNow().color;
   colorSeg.querySelectorAll<HTMLButtonElement>('button[data-c]').forEach(b => { b.setAttribute('aria-pressed', String(b.dataset.c === col || (b.dataset.c === 'dist' && (col === 'td' || col === 'vl')))); });
   distPart.hidden = b0; syncDistMenu();
-  // Beginner: no distances (VL, TD₁₂) to switch on
-  layerBar.querySelectorAll<HTMLElement>('.toggle[data-l="dist"]').forEach(b => { (b.closest('.tg') as HTMLElement).hidden = b0; });
 }
 function changed() { save(); syncLayers(); draw(); }
 /** a color or a layer changed: the map alone is drawn again; the selection, the panel (its rows pressed, its

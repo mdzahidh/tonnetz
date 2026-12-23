@@ -22,8 +22,6 @@ export const plainFirst = (names: string[]): string[] =>
 /** what is drawn on top of the bare lattice; each is a show/hide layer */
 export interface Layers {
   scale: boolean;      // the key's outline, continued along its tritone
-  vl: boolean;         // melodic distance (frets) in the labels
-  td: boolean;         // harmonic distance (TD₁₂) in the labels
   color: 'off' | 'mm' | 'td' | 'vl' | 'fn';   // off: bare (the blues view); mm: major / minor; td, vl: the book's Parula code; fn: function in the key
   /** the learner's level: how much the map says (Beginner: no faded names, one spelling per note, no fret counts) */
   level?: 'beginner' | 'intermediate' | 'advanced';
@@ -50,11 +48,16 @@ export const BARE_FILL = '#f1f3f6';
 export const MAJOR_FILL = '#fbe0de', MINOR_FILL = '#dce8fb';
 /** the scale boundary's ink: its own color, apart from a selected chord's outline (near-black) and a move's two ends */
 export const SCALE_INK = '#0f766e';
-/** the distance line under a chord or note name: "VL | TD", one of them, or nothing */
-export const distText = (vl: number, td: number, L: Layers) =>
-  [L.vl ? String(vl) : '', L.td ? td.toFixed(1) : ''].filter(Boolean).join(' | ');
-
 const FS = 0.2, NR = 0.4;                       // font size and note radius, lattice units
+/** a chord's or note's name on the map (F103): the name, large, and its number or numeral beside it on one line, made
+ *  smaller only where the two would not fit in `room`; under it, small, its other spelling, if it has one */
+function nameLines(g: SVGElement, x: number, y: number, name: string, num: string, other: string, size: number, room: number, ink: Record<string, string>, ink2: Record<string, string>) {
+  const wide = [...name].length * 0.64 * size + (num ? ([...num].length + 2.6) * 0.5 * size * 0.74 : 0), fs = size * Math.min(1, room / wide);
+  const t = S('text', { x, y, 'font-size': fs, 'font-weight': 700, ...ink }, name);
+  if (num) t.append(S('tspan', { 'font-size': fs * 0.74, 'font-weight': 500 }, ` (${num})`));
+  g.append(t);
+  if (other) g.append(S('text', { x, y: y + size * 0.78, 'font-size': size * 0.75, 'font-weight': 500, ...ink2, class: 'sub' }, other));
+}
 /** the slide of the rows onto the key's row, one at a time, on the way to the circle of fifths (F23), in seconds */
 export const SLIDE_S = 3.2;
 export const Pflat = (p: Pt): Pt => { const [x, y] = xy(p); return [x, -y]; };   // screen: y down
@@ -279,20 +282,25 @@ export function renderMap(svg: SVGSVGElement, m: MapModel, enc: Encoding, L: Lay
     // (the texts take no clicks: the triangle under them does. WebKit hit-tests small scaled SVG text by a box
     // larger than its glyphs, so on the circle a neighbor's name, drawn later, caught a click on this one: finding M2)
     const lab = { fill: inkOf(fill).startsWith('rgba(255') ? '#ffffff' : 'var(--map-ink)', 'text-anchor': 'middle', 'pointer-events': 'none' };
-    if (t.star) g.append(homeStar(cx, cy - FS * 1.1 * ts, FS * 1.4 * ts));
+    if (t.star) g.append(homeStar(cx, cy - FS * (L.torus ? 1.9 : 1.1) * ts, FS * 1.4 * ts));
     // (a root spelled with a double sharp or flat, or as E♯, B♯, F♭ or C♭, comes second, after the fret's plain name, as the notes' do: RB8)
     // (a key's own chord: the key's spelling alone, at every level: decision 21, R7E7)
     const ownName = L.home && t.numeral && !t.faded ? keyNameIn(t.names, ...L.home) : null;
     const cn = (beginner && L.oneName ? [L.oneName(t.names)] : ownName ? [ownName] : plainFirst(t.names)).join(' / ').replace(/♯♯/g, '𝄪').replace(/♭♭/g, '𝄫');
-    // a repeat shows only its name: its place in the key and its distances are read on the chord it repeats
+    // a repeat shows only its name: its place in the key is read on the chord it repeats
     const txt = cn + (t.numeral && !t.faded ? ` (${L.numeralAs ? L.numeralAs(t.numeral) : t.numeral})` : '');
     // the reference's size, shrunk only when the name would spill out of the triangle (≈ 1.0 wide at the centroid)
     const fsName = Math.min(cn.includes('/') ? FS * 0.9 : FS, 1.0 / (0.62 * [...txt].length)) * ts;
-    const showDist = (L.vl || L.td) && !t.faded;
-    const dist = t.home ? 'home' : distText(r.vl, r.td12, L), dy = (showDist ? 0 : FS * 0.35) * ts;
-    // (Beginner: a repeat is a blank ghost, named while it is lit: F88; a click still shows where the map has it)
-    g.append(S('text', { x: cx, y: cy + dy, 'font-size': fsName, 'font-weight': 700, ...lab, ...(t.faded && beginner && !L.torus ? { class: 'when-lit' } : {}) }, txt));
-    if (showDist) g.append(S('text', { x: cx, y: cy + FS * 0.95 * ts, 'font-size': FS * 0.68 * ts, 'font-weight': 500, ...lab }, dist));
+    if (L.torus) {
+      // (F103) the name and its numeral on one line; where the chord has two spellings, the other one small under it
+      const lead = ownName ?? (L.oneName ? L.oneName(t.names) : t.names[0]), other = beginner || ownName ? '' : plainFirst(t.names).find(n => n !== lead) ?? '';
+      const num = t.numeral && !t.faded ? (L.numeralAs ? L.numeralAs(t.numeral) : t.numeral) : '';
+      const y0 = cy + (other ? (t.place[0] === 'up' ? FS * 0.3 : -FS * 0.05) : FS * 0.45);
+      nameLines(g, cx, y0, drawn(lead), num, drawn(other), FS * 1.5, 1, lab, lab);
+    } else {
+      // (Beginner: a repeat is a blank ghost, named while it is lit: F88; a click still shows where the map has it)
+      g.append(S('text', { x: cx, y: cy + FS * 0.35 * ts, 'font-size': fsName, 'font-weight': 700, ...lab, ...(t.faded && beginner ? { class: 'when-lit' } : {}) }, txt));
+    }
     if (t.faded) g.append(S('polygon', { points: pts(q), fill: 'var(--map-bg)', 'fill-opacity': L.torus ? 0.55 : 0.8, 'pointer-events': 'none', class: 'veil' }));   // repeats, there for continuity: well back
     if (L.scale && !inKey.has(t.place.join()) && !ownV.includes(t.place.join())) {        // outside the scale boundary: one shade further back
       const o = S('polygon', { points: pts(q), fill: 'var(--map-bg)', 'fill-opacity': 0.6, 'pointer-events': 'none' });
@@ -366,9 +374,8 @@ export function renderMap(svg: SVGSVGElement, m: MapModel, enc: Encoding, L: Lay
   }
 
   // 4. the tritone: broad red band along vii° (ii° in minor), rings on its ends, a label beside the outer one
-  const cp = ch.map(P), v7 = m.tritone.row;
-  const dimLines = ([[dimLabel(m.tritone), FS, 700, 'var(--map-ink)'], ...(beginner ? [] : [[`tritone ${m.tritone.ends[0]}–${m.tritone.ends[1]}`, FS * 0.72, 700, '#c53030'] as const]),
-    [distText(v7.vl, v7.td12, L), FS * 0.68, 500, 'var(--map-ink)']] as const).filter(l => l[0]);
+  const cp = ch.map(P);
+  const dimLines = ([[dimLabel(m.tritone), FS, 700, 'var(--map-ink)'], ...(beginner ? [] : [[`tritone ${m.tritone.ends[0]}–${m.tritone.ends[1]}`, FS * 0.72, 700, '#c53030'] as const])] as const);
   // the label's width, from its lines (bold sans: about 0.6 of the type size a character)
   const dimW = Math.max(...dimLines.map(([t, f]) => [...t].length * f * 0.6));
   const dimAt = (c: number[][]): [number, number] => geo ? [c[0][0] + 0.55, c[0][1] - 0.35] : [c[2][0] + NR * 1.3 + FS * 0.3, c[2][1] - FS * 0.3];
@@ -423,26 +430,34 @@ export function renderMap(svg: SVGSVGElement, m: MapModel, enc: Encoding, L: Lay
     const ink = paint ? (relLum(fillN) < 0.3 ? '#ffffff' : '#111827') : on ? 'var(--map-ink)' : 'var(--faint)';
     const mute = paint ? ink : on ? 'var(--mute)' : 'var(--line-strong)';
     // a repeat (a note no chord of the map's own uses) shows only its name
-    const dist = n.used ? distText(n.vl, n.td12, L) : '', one = n.names.length === 1 || beginner || !!(L.home && n.used && keyNameIn(n.names, ...L.home));
+    const one = n.names.length === 1 || beginner || !!(L.home && n.used && keyNameIn(n.names, ...L.home));
     // the tonic: a star in home's red inside its circle, just above the name, which steps down to make room
-    const sh = n.root ? 0.15 : 0, y0 = (one ? -0.12 : -0.36) + (dist ? 0 : 0.2) + sh;
-    if (n.root) g.append(homeStar(x, y + NR * (y0 - 0.36), FS * 0.95));
+    const sh = n.root ? 0.15 : 0, y0 = (one ? 0.08 : -0.16) + sh;
+    if (n.root) g.append(homeStar(x, y - (L.torus ? NR * 0.68 : -NR * (y0 - 0.36)), FS * 0.95));
     // (the names drawn, a level's: homeMap's noteLines, which the note panel's title follows)
     // (a note a figure names itself, asNamed: its names as given, no level's or key's renaming; the book's flips)
     const f = fret([n.a, n.b]), { lines, swapped } = (n as NamedNote).asNamed ? { lines: n.names, swapped: false } : noteLines(n.names, f, n.used, L.level ?? 'intermediate', L.home);
-    lines.forEach((txt, i) => {
+    if (L.torus) {
+      // (F103) the name and its number on one line; a note with two spellings has the other small under it. A repeat has
+      // its name alone; the Blues view's names are its own
+      const split = (x: string) => x.match(/^(.*?) \((.*)\)$/)?.slice(1) ?? [x, ''], all = n.names.map(x => split(drawn(x)));
+      const own = L.home ? keyNameIn(n.names, ...L.home) : null, single = L.home && (own || beginner || !n.used) ? split(drawn(oneNoteName(n.names, f, ...L.home))) : null;
+      const [top, num] = single ?? split(lines[0] ?? all[0][0]);
+      const other = beginner || own ? '' : all.map(a => a[0]).find(x => x !== top && !/𝄪|𝄫/.test(x)) ?? '';
+      nameLines(g, x, y + (other ? FS * 0.15 : FS * 0.42) + (n.root ? FS * 0.25 : 0), top, n.used ? num : '', other, FS * 1.25, NR * 1.8,
+        { fill: n.used ? ink : 'var(--mute)', 'text-anchor': 'middle' }, { fill: mute, 'text-anchor': 'middle' });
+    } else lines.forEach((txt, i) => {
       const lattice = swapped && i === 1 && !beginner;
       g.append(S('text', { x, y: y + NR * (y0 + i * 0.4), 'font-size': FS * 0.8, 'font-weight': lattice ? 500 : 600, 'font-style': lattice ? 'italic' : 'normal',
         fill: lattice ? mute : ink, 'text-anchor': 'middle' }, txt));
     });
-    if (!lines.length && L.home) g.append(S('text', { x, y: y + NR * 0.1, 'font-size': FS * 0.8, 'font-weight': 600, 'text-anchor': 'middle', ...(L.torus ? { fill: 'var(--mute)' } : { class: 'when-lit' }) },
+    if (!lines.length && L.home && !L.torus) g.append(S('text', { x, y: y + NR * 0.1, 'font-size': FS * 0.8, 'font-weight': 600, 'text-anchor': 'middle', class: 'when-lit' },
       drawn(oneNoteName(n.names, f, ...L.home).replace(/ \(.*\)$/, ''))));
     // the name drawn first is not the lattice's (D over C𝄪; the key's G♯ over the lower A♭ in A minor, 48/25, where the
     // leading tone's own point is 15/8): said before the pure pitch, which is the lattice point's (RR2E7)
     const first = drawn((lines[0] ?? ordered(n.names)[0]).replace(/ \(.*\)$/, '')), spelled = drawn(n.names[0].replace(/ \(.*\)$/, ''));
     if (first !== spelled && (swapped || n.used && !beginner)) tips.unshift(`${first} on the guitar. On the lattice this point is ${spelled}, reached by another chain of 5ths and 3rds than ${first}`);
     if (tips.length) g.querySelector('circle')?.append(S('title', {}, tips.join('. ')));
-    if (dist) g.append(S('text', { x, y: y + NR * ((one ? 0.36 : 0.56) + sh), 'font-size': FS * 0.48, fill: mute, 'text-anchor': 'middle' }, dist));
     if (L.scale && !scaleNotes.has(id([n.a, n.b]))) { g.style.opacity = '0.4'; dimNote.set(id([n.a, n.b]), g); }
     if (L.scale && n.tritoneEnd) g.append(S('circle', { cx: x, cy: y, r: NR * 1.14, fill: 'none', stroke: '#e53e3e', 'stroke-width': NR * 0.16 }));
     if (geo) { const k = geo.noteScale([n.a, n.b]); g.setAttribute('transform', `translate(${x} ${y}) scale(${k}) translate(${-x} ${-y})`); }
@@ -612,7 +627,7 @@ export function renderMap(svg: SVGSVGElement, m: MapModel, enc: Encoding, L: Lay
   }
   function transition(t: TransitionView | null) {
     gMoveBase.replaceChildren(); gMove.replaceChildren();
-    litMove = []; relight(); moveQ = null; svg.style.removeProperty('--pick');
+    litMove = []; relight(); moveQ = null; svg.style.removeProperty('--pick'); gPick.querySelectorAll<SVGElement>('.pname').forEach(e => { e.style.display = ''; });
     if (!t || !(selPlace || pickQ)) return;
     // from the selected triangle, or from a picked chord (typed in) where it is drawn
     const here = selPlace ? [...tri(...selPlace), ...selExtra] : pickQ!;
@@ -651,10 +666,18 @@ export function renderMap(svg: SVGSVGElement, m: MapModel, enc: Encoding, L: Lay
     }
     const dim = t.shape.length >= 3 && t.shape[2][0] === 2 && t.shape[2][1] === -2;
     // its name, where the map's own label would not say it (a 7th or diminished chord)
-    if (t.shape.length > 3 || dim || t.free) for (const cp of others.map(q => q.map(P))) {
-      const n = dim || t.free ? cp.length : 3;
-      const [lx, ly] = cp.slice(0, n).reduce(([x, y], [u, v]) => [x + u / n, y + v / n], [0, 0]);
-      gMove.append(S('text', { x: lx, y: ly + FS * 1.9, 'font-size': FS * 1.05, 'font-weight': 700, fill: theirs, 'text-anchor': 'middle',
+    if (t.shape.length > 3 || dim || t.free) for (const q of others) {
+      // in its first triangle, clear of the map's own names there and of the picked chord's (G7 → Gmaj7, G13); with no
+      // triangle, at its middle, under any note there
+      const first = (c: Pt[]) => { for (let i = 0; i < c.length; i++) for (let j = i + 1; j < c.length; j++) for (let k = j + 1; k < c.length; k++)
+        if (near1(c[i], c[j]) && near1(c[j], c[k]) && near1(c[i], c[k])) return [c[i], c[j], c[k]]; return null; };
+      const tr = first(q), mine3 = first(here), at0 = (tr ?? q).map(P), lx = at0.reduce((v, p) => v + p[0] / at0.length, 0);
+      let ly = at0.reduce((v, p) => v + p[1] / at0.length, 0) + FS * (tr ? 2.4 : 1.9);
+      if (!tr) { const ns = m.notes.map(u => P([u.a, u.b])).filter(([x, y]) => Math.hypot(x - lx, y - ly) < NR * 1.5); if (ns.length) ly = ns[0][1] + NR * 1.9; }
+      // (both in one triangle, G7 → G13: there is room for one name, the other chord's; the card and the neck say both)
+      const said = gPick.querySelector<SVGElement>('.pname');
+      if (said && tr && mine3 && vkey(tr) === vkey(mine3)) said.style.display = 'none';
+      gMove.append(S('text', { x: lx, y: ly, 'font-size': FS * 1.05, 'font-weight': 700, fill: theirs, 'text-anchor': 'middle',
         stroke: 'var(--map-bg)', 'stroke-width': FS * 0.22, 'paint-order': 'stroke' }, t.name));
     }
     // each voice: from its note in one chord to its note in the other, labeled in frets
@@ -747,11 +770,11 @@ export function renderMap(svg: SVGSVGElement, m: MapModel, enc: Encoding, L: Lay
       for (let i = 0; i < q.length && !tr; i++) for (let j = i + 1; j < q.length && !tr; j++) for (let k = j + 1; k < q.length && !tr; k++)
         if (adj(q[i], q[j]) && adj(q[j], q[k]) && adj(q[i], q[k])) tr = [q[i], q[j], q[k]];
       let [lx, ly] = mean(tr ?? q);
-      if (tr) ly += FS * 1.05;
+      if (tr) ly += FS * (L.torus ? 2.05 : 1.05);
       else if (m.notes.some(n => Math.hypot(P([n.a, n.b])[0] - lx, P([n.a, n.b])[1] - ly) < NR * 1.3)) ly += NR * 1.75;
       // (a plain triad picked on its own triangle needs no name: the map's is there)
       const ownTri = pick && q.length === 3 && !!tr && m.triangles.some(t => vkey(tri(...t.place)) === vkey(q) && t.names.some(n => n === c.name));
-      if (!ownTri) (pick ? gPick : gMove).append(S('text', { x: lx, y: ly + FS * 0.35, 'font-size': FS * 0.95, 'font-weight': 700, fill: ink, 'text-anchor': 'middle',
+      if (!ownTri) (pick ? gPick : gMove).append(S('text', { x: lx, y: ly + FS * 0.35, 'font-size': FS * 0.95, 'font-weight': 700, fill: ink, 'text-anchor': 'middle', class: 'pname',
         stroke: 'var(--map-bg)', 'stroke-width': FS * 0.2, 'paint-order': 'stroke' }, c.name));
     }
     // its notes and any triangle among them come forward under the scale boundary

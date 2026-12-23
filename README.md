@@ -18,10 +18,10 @@ Chords that share notes sit side by side, and the smoothest moves between chords
 Tonnetz turns that lattice into an instrument for guitarists and their teachers:
 
 - **The Key view.** Pick a home key and its chords light up as one region of the map. Click or type any chord
-  (`G7`, `G7/B`, `F#m7b5`, or just its notes) to see its numeral and job in the key, where the ear expects it to
-  go next, and what leads into it, with every claim drawn on the map.
+  (`G7`, `G7/B`, `F#m7b5`, or just its notes) to see its numeral and job in the key, where it commonly
+  goes next, and what leads into it, with every claim drawn on the map.
 - **Moves.** Pick where a chord goes and the move is drawn on the map, voice by voice; the neck shows its two
-  chords, one tap apart. Turn on **Distances** and every chord carries two numbers from home: VL, the half steps
+  chords, one tap apart. A chord's details give two numbers from home: VL, the half steps
   the voices move, and TD₁₂, the app's own measure of how simply the notes are related.
 - **The neck.** The key's scale in its five CAGED boxes, the chord's grips and triads on every string set, with
   degrees counted the way guitarists count them (1 ♭3 4 5 ♭7). Tabs over it say what it is drawing: the scale, or

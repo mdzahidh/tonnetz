@@ -73,9 +73,11 @@ export function torusModel(flat: MapModel, r0: number, k0: '' | 'm', { center, b
   const usedNotes = new Map(flat.notes.filter(n => n.used).map(n => [nk(n.a, n.b), n]));
   const byFret = new Map<number, MapNote>();
   for (const n of flat.notes) if (n.used && !byFret.has(fret([n.a, n.b]))) byFret.set(fret([n.a, n.b]), n);
+  // (the top row is the bottom one's notes again, but spelled for the chords under it: D's F♯, where the bottom has D♭'s G♭ side)
+  const at = turnOf(flat, { center, bottom }), exact = new Map(flat.notes.filter(n => n.used).map(n => [`${n.a + at[0]}|${n.b + at[1]}`, n]));
   const home = flat.notes.find(n => n.root)!, notes: MapNote[] = [];
   for (const b of [bottom + 3, bottom + 2, bottom + 1, bottom]) for (let i = 0; i <= 12; i++) {
-    const a = first(center, b) + i, p: Pt = [a, b], mine = usedNotes.get(nk(a, b)), t = mine ?? byFret.get(fret(p)), f = mod(fret(p) - fret([home.a, home.b]), 12);
+    const a = first(center, b) + i, p: Pt = [a, b], mine = exact.get(`${a}|${b}`) ?? usedNotes.get(nk(a, b)), t = mine ?? byFret.get(fret(p)), f = mod(fret(p) - fret([home.a, home.b]), 12);
     // (named as the key's own part of the map names that fret: one name a note, whichever copy)
     notes.push({ a, b, xy: xy(p), names: t?.names ?? names(p).map(s => `${s} (${keyDegree(s, fret(p), r0, k0)})`), vl: Math.min(f, 12 - f), td12: pcTD(f),
       used: !!mine, root: !!mine?.root, tritoneEnd: !!mine?.tritoneEnd });

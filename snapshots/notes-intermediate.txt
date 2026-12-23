@@ -3,6 +3,10 @@ G♭
 note · also F♯
 Outside C major
 · degree ♭5
+From C:
+VL 6
+·
+TD₁₂ 5.24
 Note G♭: in the context of the key of C major
 Degrees count from the tonic, C, against the major scale.
 ♭5: the blues’ passing note. As ♯4, the Lydian 4th, and the leading tone of V: the 3rd of V7/V.
@@ -114,6 +118,10 @@ D♭
 note · also C♯
 Outside C major
 · degree ♭2
+From C:
+VL 1
+·
+TD₁₂ 4.04
 Note D♭: in the context of the key of C major
 Degrees count from the tonic, C, against the major scale.
 ♭2: the Neapolitan’s root and the Phrygian color. As ♯1, it leads up to 2: the 3rd of V7/ii.
@@ -225,6 +233,10 @@ A♭
 note · also G♯
 Outside C major
 · degree ♭6
+From C:
+VL 4
+·
+TD₁₂ 2.37
 Note A♭: in the context of the key of C major
 Degrees count from the tonic, C, against the major scale.
 ♭6: borrowed from the parallel minor (iv, ♭VI). As ♯5, it leads up to 6: the 3rd of V7/vi.
@@ -336,6 +348,10 @@ E♭
 note · also D♯
 Outside C major
 · degree ♭3
+From C:
+VL 3
+·
+TD₁₂ 2.46
 Note E♭: in the context of the key of C major
 Degrees count from the tonic, C, against the major scale.
 ♭3: the blue note, and the 3rd of the parallel minor (modal mixture: i, ♭III, ♭VI).
@@ -447,6 +463,10 @@ B♭
 note · also A♯
 Outside C major
 · degree ♭7
+From C:
+VL 2
+·
+TD₁₂ 3.17
 Note B♭: in the context of the key of C major
 Degrees count from the tonic, C, against the major scale.
 ♭7: the Mixolydian 7th and the blues’ ♭7; the root of the borrowed ♭VII (♭VII → I, sometimes called the Mixolydian cadence), and the 7th of I7 (V7/IV).
@@ -557,6 +577,10 @@ The big band and jazz dominant (the 11 left out).
 F
 note
 Degree 4 of C major
+From C:
+VL 5
+·
+TD₁₂ 1.60
 Note F: in the context of the key of C major
 Degrees count from the tonic, C, against the major scale.
 Subdominant
@@ -816,6 +840,10 @@ The big band and jazz dominant (the 11 left out).
 G
 note
 Degree 5 of C major
+From C:
+VL 5
+·
+TD₁₂ 1.60
 Note G: in the context of the key of C major
 Degrees count from the tonic, C, against the major scale.
 Dominant
@@ -945,6 +973,10 @@ The big band and jazz dominant (the 11 left out).
 D
 note
 Degree 2 of C major
+From C:
+VL 2
+·
+TD₁₂ 3.17
 Note D: in the context of the key of C major
 Degrees count from the tonic, C, against the major scale.
 Supertonic
@@ -1074,6 +1106,10 @@ The big band and jazz dominant (the 11 left out).
 A
 note
 Degree 6 of C major
+From C:
+VL 3
+·
+TD₁₂ 2.46
 Note A: in the context of the key of C major
 Degrees count from the tonic, C, against the major scale.
 Submediant
@@ -1200,6 +1236,10 @@ The big band and jazz dominant (the 11 left out).
 E
 note
 Degree 3 of C major
+From C:
+VL 4
+·
+TD₁₂ 2.37
 Note E: in the context of the key of C major
 Degrees count from the tonic, C, against the major scale.
 Mediant
@@ -1326,6 +1366,10 @@ The big band and jazz dominant (the 11 left out).
 B
 note
 Degree 7 of C major
+From C:
+VL 1
+·
+TD₁₂ 4.04
 Note B: in the context of the key of C major
 Degrees count from the tonic, C, against the major scale.
 Leading tone
@@ -1458,6 +1502,10 @@ F♯
 note · also G♭
 Outside C major
 · degree ♯4
+From C:
+VL 6
+·
+TD₁₂ 5.24
 Note F♯: in the context of the key of C major
 Degrees count from the tonic, C, against the major scale.
 ♯4: the Lydian 4th, and the leading tone of V: the 3rd of V7/V. As ♭5, the blues’ passing note.
@@ -1569,6 +1617,10 @@ C♯
 note · also D♭
 Outside C major
 · degree ♯1
+From C:
+VL 1
+·
+TD₁₂ 4.04
 Note C♯: in the context of the key of C major
 Degrees count from the tonic, C, against the major scale.
 ♯1: it leads up to 2: the 3rd of V7/ii. As ♭2, the Neapolitan’s root and the Phrygian color.
@@ -1680,6 +1732,10 @@ G♯
 note · also A♭
 Outside C major
 · degree ♯5
+From C:
+VL 4
+·
+TD₁₂ 2.37
 Note G♯: in the context of the key of C major
 Degrees count from the tonic, C, against the major scale.
 ♯5: it leads up to 6: the 3rd of V7/vi. As ♭6, borrowed from the parallel minor (iv, ♭VI).
@@ -1791,6 +1847,10 @@ D♯
 note · also E♭
 Outside C major
 · degree ♯2
+From C:
+VL 3
+·
+TD₁₂ 2.46
 Note D♯: in the context of the key of C major
 Degrees count from the tonic, C, against the major scale.
 ♯2, the same pitch as ♭3: the blue note, and the 3rd of the parallel minor (modal mixture: i, ♭III, ♭VI).
@@ -1902,6 +1962,10 @@ A♯
 note · also B♭
 Outside C major
 · degree ♯6
+From C:
+VL 2
+·
+TD₁₂ 3.17
 Note A♯: in the context of the key of C major
 Degrees count from the tonic, C, against the major scale.
 ♯6, the same pitch as ♭7: the Mixolydian 7th and the blues’ ♭7; the root of the borrowed ♭VII (♭VII → I, sometimes called the Mixolydian cadence), and the 7th of I7 (V7/IV).
@@ -2013,6 +2077,10 @@ A♯
 note
 Outside C♯ minor
 · degree 6
+From C♯:
+VL 3
+·
+TD₁₂ 2.46
 Note A♯: in the context of the key of C♯ minor
 Degrees count from the tonic, C♯, against the major scale.
 6: the raised 6th of melodic minor and Dorian: it makes iv major (IV).
@@ -2124,6 +2192,10 @@ E♯
 note · also F
 Outside C♯ minor
 · degree 3
+From C♯:
+VL 4
+·
+TD₁₂ 2.37
 Note E♯: in the context of the key of C♯ minor
 Degrees count from the tonic, C♯, against the major scale.
 3: the Picardy third: the parallel major’s 3rd.
@@ -2234,6 +2306,10 @@ The big band and jazz dominant (the 11 left out).
 B♯
 note · also C
 The raised 7th of C♯ minor · degree 7
+From C♯:
+VL 1
+·
+TD₁₂ 4.04
 Note B♯: in the context of the key of C♯ minor
 Degrees count from the tonic, C♯, against the major scale.
 7: the raised 7th of harmonic minor: the leading tone, a half step below home. It makes V and V7, the real pull home.
@@ -2352,6 +2428,10 @@ G
 note
 Outside C♯ minor
 · degree ♭5
+From C♯:
+VL 6
+·
+TD₁₂ 5.24
 Note G: in the context of the key of C♯ minor
 Degrees count from the tonic, C♯, against the major scale.
 ♭5: the blue note. As ♯4, it leads up to 5: the 3rd of V7/V.
@@ -2463,6 +2543,10 @@ D
 note
 Outside C♯ minor
 · degree ♭2
+From C♯:
+VL 1
+·
+TD₁₂ 4.04
 Note D: in the context of the key of C♯ minor
 Degrees count from the tonic, C♯, against the major scale.
 ♭2: the Neapolitan’s root (♭II) and the Phrygian color.
@@ -2573,6 +2657,10 @@ The big band and jazz dominant (the 11 left out).
 A
 note
 Degree ♭6 of C♯ minor
+From C♯:
+VL 4
+·
+TD₁₂ 2.37
 Note A: in the context of the key of C♯ minor
 Degrees count from the tonic, C♯, against the major scale.
 Submediant
@@ -2701,6 +2789,10 @@ The big band and jazz dominant (the 11 left out).
 E
 note
 Degree ♭3 of C♯ minor
+From C♯:
+VL 3
+·
+TD₁₂ 2.46
 Note E: in the context of the key of C♯ minor
 Degrees count from the tonic, C♯, against the major scale.
 Mediant
@@ -2827,6 +2919,10 @@ The big band and jazz dominant (the 11 left out).
 B
 note
 Degree ♭7 of C♯ minor
+From C♯:
+VL 2
+·
+TD₁₂ 3.17
 Note B: in the context of the key of C♯ minor
 Degrees count from the tonic, C♯, against the major scale.
 Subtonic
@@ -2955,6 +3051,10 @@ The big band and jazz dominant (the 11 left out).
 F♯
 note
 Degree 4 of C♯ minor
+From C♯:
+VL 5
+·
+TD₁₂ 1.60
 Note F♯: in the context of the key of C♯ minor
 Degrees count from the tonic, C♯, against the major scale.
 Subdominant
@@ -3212,6 +3312,10 @@ The big band and jazz dominant (the 11 left out).
 G♯
 note
 Degree 5 of C♯ minor
+From C♯:
+VL 5
+·
+TD₁₂ 1.60
 Note G♯: in the context of the key of C♯ minor
 Degrees count from the tonic, C♯, against the major scale.
 Dominant
@@ -3350,6 +3454,10 @@ The big band and jazz dominant (the 11 left out).
 D♯
 note
 Degree 2 of C♯ minor
+From C♯:
+VL 2
+·
+TD₁₂ 3.17
 Note D♯: in the context of the key of C♯ minor
 Degrees count from the tonic, C♯, against the major scale.
 Supertonic
@@ -3485,6 +3593,10 @@ G
 note · also F𝄪
 Outside C♯ minor
 · degree ♭5
+From C♯:
+VL 6
+·
+TD₁₂ 5.24
 Note G: in the context of the key of C♯ minor
 Degrees count from the tonic, C♯, against the major scale.
 ♭5: the blue note. As ♯4, it leads up to 5: the 3rd of V7/V.
@@ -3596,6 +3708,10 @@ D
 note · also C𝄪
 Outside C♯ minor
 · degree ♭2
+From C♯:
+VL 1
+·
+TD₁₂ 4.04
 Note D: in the context of the key of C♯ minor
 Degrees count from the tonic, C♯, against the major scale.
 ♭2: the Neapolitan’s root (♭II) and the Phrygian color.
@@ -3707,6 +3823,10 @@ A
 note · also B𝄫
 Outside E♭ major
 · degree ♯4
+From E♭:
+VL 6
+·
+TD₁₂ 5.24
 Note A: in the context of the key of E♭ major
 Degrees count from the tonic, E♭, against the major scale.
 ♯4: the Lydian 4th, and the leading tone of V: the 3rd of V7/V. As ♭5, the blues’ passing note.
@@ -3818,6 +3938,10 @@ F♭
 note · also E
 Outside E♭ major
 · degree ♭2
+From E♭:
+VL 1
+·
+TD₁₂ 4.04
 Note F♭: in the context of the key of E♭ major
 Degrees count from the tonic, E♭, against the major scale.
 ♭2: the Neapolitan’s root and the Phrygian color. As ♯1, it leads up to 2: the 3rd of V7/ii.
@@ -3929,6 +4053,10 @@ C♭
 note · also B
 Outside E♭ major
 · degree ♭6
+From E♭:
+VL 4
+·
+TD₁₂ 2.37
 Note C♭: in the context of the key of E♭ major
 Degrees count from the tonic, E♭, against the major scale.
 ♭6: borrowed from the parallel minor (iv, ♭VI). As ♯5, it leads up to 6: the 3rd of V7/vi.
@@ -4040,6 +4168,10 @@ G♭
 note · also F♯
 Outside E♭ major
 · degree ♭3
+From E♭:
+VL 3
+·
+TD₁₂ 2.46
 Note G♭: in the context of the key of E♭ major
 Degrees count from the tonic, E♭, against the major scale.
 ♭3: the blue note, and the 3rd of the parallel minor (modal mixture: i, ♭III, ♭VI).
@@ -4151,6 +4283,10 @@ D♭
 note · also C♯
 Outside E♭ major
 · degree ♭7
+From E♭:
+VL 2
+·
+TD₁₂ 3.17
 Note D♭: in the context of the key of E♭ major
 Degrees count from the tonic, E♭, against the major scale.
 ♭7: the Mixolydian 7th and the blues’ ♭7; the root of the borrowed ♭VII (♭VII → I, sometimes called the Mixolydian cadence), and the 7th of I7 (V7/IV).
@@ -4261,6 +4397,10 @@ The big band and jazz dominant (the 11 left out).
 A♭
 note
 Degree 4 of E♭ major
+From E♭:
+VL 5
+·
+TD₁₂ 1.60
 Note A♭: in the context of the key of E♭ major
 Degrees count from the tonic, E♭, against the major scale.
 Subdominant
@@ -4520,6 +4660,10 @@ The big band and jazz dominant (the 11 left out).
 B♭
 note
 Degree 5 of E♭ major
+From E♭:
+VL 5
+·
+TD₁₂ 1.60
 Note B♭: in the context of the key of E♭ major
 Degrees count from the tonic, E♭, against the major scale.
 Dominant
@@ -4649,6 +4793,10 @@ The big band and jazz dominant (the 11 left out).
 F
 note
 Degree 2 of E♭ major
+From E♭:
+VL 2
+·
+TD₁₂ 3.17
 Note F: in the context of the key of E♭ major
 Degrees count from the tonic, E♭, against the major scale.
 Supertonic
@@ -4778,6 +4926,10 @@ The big band and jazz dominant (the 11 left out).
 C
 note
 Degree 6 of E♭ major
+From E♭:
+VL 3
+·
+TD₁₂ 2.46
 Note C: in the context of the key of E♭ major
 Degrees count from the tonic, E♭, against the major scale.
 Submediant
@@ -4904,6 +5056,10 @@ The big band and jazz dominant (the 11 left out).
 G
 note
 Degree 3 of E♭ major
+From E♭:
+VL 4
+·
+TD₁₂ 2.37
 Note G: in the context of the key of E♭ major
 Degrees count from the tonic, E♭, against the major scale.
 Mediant
@@ -5030,6 +5186,10 @@ The big band and jazz dominant (the 11 left out).
 D
 note
 Degree 7 of E♭ major
+From E♭:
+VL 1
+·
+TD₁₂ 4.04
 Note D: in the context of the key of E♭ major
 Degrees count from the tonic, E♭, against the major scale.
 Leading tone
@@ -5162,6 +5322,10 @@ A
 note
 Outside E♭ major
 · degree ♯4
+From E♭:
+VL 6
+·
+TD₁₂ 5.24
 Note A: in the context of the key of E♭ major
 Degrees count from the tonic, E♭, against the major scale.
 ♯4: the Lydian 4th, and the leading tone of V: the 3rd of V7/V. As ♭5, the blues’ passing note.
@@ -5273,6 +5437,10 @@ E
 note
 Outside E♭ major
 · degree ♯1
+From E♭:
+VL 1
+·
+TD₁₂ 4.04
 Note E: in the context of the key of E♭ major
 Degrees count from the tonic, E♭, against the major scale.
 ♯1: it leads up to 2: the 3rd of V7/ii. As ♭2, the Neapolitan’s root and the Phrygian color.
@@ -5384,6 +5552,10 @@ B
 note
 Outside E♭ major
 · degree ♯5
+From E♭:
+VL 4
+·
+TD₁₂ 2.37
 Note B: in the context of the key of E♭ major
 Degrees count from the tonic, E♭, against the major scale.
 ♯5: it leads up to 6: the 3rd of V7/vi. As ♭6, borrowed from the parallel minor (iv, ♭VI).
@@ -5495,6 +5667,10 @@ F♯
 note · also G♭
 Outside E♭ major
 · degree ♯2
+From E♭:
+VL 3
+·
+TD₁₂ 2.46
 Note F♯: in the context of the key of E♭ major
 Degrees count from the tonic, E♭, against the major scale.
 ♯2, the same pitch as ♭3: the blue note, and the 3rd of the parallel minor (modal mixture: i, ♭III, ♭VI).
@@ -5606,6 +5782,10 @@ C♯
 note · also D♭
 Outside E♭ major
 · degree ♯6
+From E♭:
+VL 2
+·
+TD₁₂ 3.17
 Note C♯: in the context of the key of E♭ major
 Degrees count from the tonic, E♭, against the major scale.
 ♯6, the same pitch as ♭7: the Mixolydian 7th and the blues’ ♭7; the root of the borrowed ♭VII (♭VII → I, sometimes called the Mixolydian cadence), and the 7th of I7 (V7/IV).
@@ -5717,6 +5897,10 @@ B♯
 note · also C
 Outside D♯ minor
 · degree 6
+From D♯:
+VL 3
+·
+TD₁₂ 2.46
 Note B♯: in the context of the key of D♯ minor
 Degrees count from the tonic, D♯, against the major scale.
 6: the raised 6th of melodic minor and Dorian: it makes iv major (IV).
@@ -5828,6 +6012,10 @@ F𝄪
 note · also G
 Outside D♯ minor
 · degree 3
+From D♯:
+VL 4
+·
+TD₁₂ 2.37
 Note F𝄪: in the context of the key of D♯ minor
 Degrees count from the tonic, D♯, against the major scale.
 3: the Picardy third: the parallel major’s 3rd.
@@ -5938,6 +6126,10 @@ The big band and jazz dominant (the 11 left out).
 C𝄪
 note · also D
 The raised 7th of D♯ minor · degree 7
+From D♯:
+VL 1
+·
+TD₁₂ 4.04
 Note C𝄪: in the context of the key of D♯ minor
 Degrees count from the tonic, D♯, against the major scale.
 7: the raised 7th of harmonic minor: the leading tone, a half step below home. It makes V and V7, the real pull home.
@@ -6056,6 +6248,10 @@ A
 note
 Outside D♯ minor
 · degree ♭5
+From D♯:
+VL 6
+·
+TD₁₂ 5.24
 Note A: in the context of the key of D♯ minor
 Degrees count from the tonic, D♯, against the major scale.
 ♭5: the blue note. As ♯4, it leads up to 5: the 3rd of V7/V.
@@ -6167,6 +6363,10 @@ E
 note
 Outside D♯ minor
 · degree ♭2
+From D♯:
+VL 1
+·
+TD₁₂ 4.04
 Note E: in the context of the key of D♯ minor
 Degrees count from the tonic, D♯, against the major scale.
 ♭2: the Neapolitan’s root (♭II) and the Phrygian color.
@@ -6277,6 +6477,10 @@ The big band and jazz dominant (the 11 left out).
 B
 note
 Degree ♭6 of D♯ minor
+From D♯:
+VL 4
+·
+TD₁₂ 2.37
 Note B: in the context of the key of D♯ minor
 Degrees count from the tonic, D♯, against the major scale.
 Submediant
@@ -6405,6 +6609,10 @@ The big band and jazz dominant (the 11 left out).
 F♯
 note
 Degree ♭3 of D♯ minor
+From D♯:
+VL 3
+·
+TD₁₂ 2.46
 Note F♯: in the context of the key of D♯ minor
 Degrees count from the tonic, D♯, against the major scale.
 Mediant
@@ -6531,6 +6739,10 @@ The big band and jazz dominant (the 11 left out).
 C♯
 note
 Degree ♭7 of D♯ minor
+From D♯:
+VL 2
+·
+TD₁₂ 3.17
 Note C♯: in the context of the key of D♯ minor
 Degrees count from the tonic, D♯, against the major scale.
 Subtonic
@@ -6659,6 +6871,10 @@ The big band and jazz dominant (the 11 left out).
 G♯
 note
 Degree 4 of D♯ minor
+From D♯:
+VL 5
+·
+TD₁₂ 1.60
 Note G♯: in the context of the key of D♯ minor
 Degrees count from the tonic, D♯, against the major scale.
 Subdominant
@@ -6916,6 +7132,10 @@ The big band and jazz dominant (the 11 left out).
 A♯
 note
 Degree 5 of D♯ minor
+From D♯:
+VL 5
+·
+TD₁₂ 1.60
 Note A♯: in the context of the key of D♯ minor
 Degrees count from the tonic, D♯, against the major scale.
 Dominant
@@ -7054,6 +7274,10 @@ The big band and jazz dominant (the 11 left out).
 E♯
 note · also F
 Degree 2 of D♯ minor
+From D♯:
+VL 2
+·
+TD₁₂ 3.17
 Note E♯: in the context of the key of D♯ minor
 Degrees count from the tonic, D♯, against the major scale.
 Supertonic
@@ -7189,6 +7413,10 @@ A
 note · also G𝄪
 Outside D♯ minor
 · degree ♭5
+From D♯:
+VL 6
+·
+TD₁₂ 5.24
 Note A: in the context of the key of D♯ minor
 Degrees count from the tonic, D♯, against the major scale.
 ♭5: the blue note. As ♯4, it leads up to 5: the 3rd of V7/V.
@@ -7300,6 +7528,10 @@ E
 note · also D𝄪
 Outside D♯ minor
 · degree ♭2
+From D♯:
+VL 1
+·
+TD₁₂ 4.04
 Note E: in the context of the key of D♯ minor
 Degrees count from the tonic, D♯, against the major scale.
 ♭2: the Neapolitan’s root (♭II) and the Phrygian color.
@@ -7411,6 +7643,10 @@ D♯
 note
 Outside F♯ minor
 · degree 6
+From F♯:
+VL 3
+·
+TD₁₂ 2.46
 Note D♯: in the context of the key of F♯ minor
 Degrees count from the tonic, F♯, against the major scale.
 6: the raised 6th of melodic minor and Dorian: it makes iv major (IV).
@@ -7522,6 +7758,10 @@ A♯
 note · also B♭
 Outside F♯ minor
 · degree 3
+From F♯:
+VL 4
+·
+TD₁₂ 2.37
 Note A♯: in the context of the key of F♯ minor
 Degrees count from the tonic, F♯, against the major scale.
 3: the Picardy third: the parallel major’s 3rd.
@@ -7632,6 +7872,10 @@ The big band and jazz dominant (the 11 left out).
 E♯
 note · also F
 The raised 7th of F♯ minor · degree 7
+From F♯:
+VL 1
+·
+TD₁₂ 4.04
 Note E♯: in the context of the key of F♯ minor
 Degrees count from the tonic, F♯, against the major scale.
 7: the raised 7th of harmonic minor: the leading tone, a half step below home. It makes V and V7, the real pull home.
@@ -7750,6 +7994,10 @@ C
 note
 Outside F♯ minor
 · degree ♭5
+From F♯:
+VL 6
+·
+TD₁₂ 5.24
 Note C: in the context of the key of F♯ minor
 Degrees count from the tonic, F♯, against the major scale.
 ♭5: the blue note. As ♯4, it leads up to 5: the 3rd of V7/V.
@@ -7861,6 +8109,10 @@ G
 note
 Outside F♯ minor
 · degree ♭2
+From F♯:
+VL 1
+·
+TD₁₂ 4.04
 Note G: in the context of the key of F♯ minor
 Degrees count from the tonic, F♯, against the major scale.
 ♭2: the Neapolitan’s root (♭II) and the Phrygian color.
@@ -7971,6 +8223,10 @@ The big band and jazz dominant (the 11 left out).
 D
 note
 Degree ♭6 of F♯ minor
+From F♯:
+VL 4
+·
+TD₁₂ 2.37
 Note D: in the context of the key of F♯ minor
 Degrees count from the tonic, F♯, against the major scale.
 Submediant
@@ -8099,6 +8355,10 @@ The big band and jazz dominant (the 11 left out).
 A
 note
 Degree ♭3 of F♯ minor
+From F♯:
+VL 3
+·
+TD₁₂ 2.46
 Note A: in the context of the key of F♯ minor
 Degrees count from the tonic, F♯, against the major scale.
 Mediant
@@ -8225,6 +8485,10 @@ The big band and jazz dominant (the 11 left out).
 E
 note
 Degree ♭7 of F♯ minor
+From F♯:
+VL 2
+·
+TD₁₂ 3.17
 Note E: in the context of the key of F♯ minor
 Degrees count from the tonic, F♯, against the major scale.
 Subtonic
@@ -8353,6 +8617,10 @@ The big band and jazz dominant (the 11 left out).
 B
 note
 Degree 4 of F♯ minor
+From F♯:
+VL 5
+·
+TD₁₂ 1.60
 Note B: in the context of the key of F♯ minor
 Degrees count from the tonic, F♯, against the major scale.
 Subdominant
@@ -8610,6 +8878,10 @@ The big band and jazz dominant (the 11 left out).
 C♯
 note
 Degree 5 of F♯ minor
+From F♯:
+VL 5
+·
+TD₁₂ 1.60
 Note C♯: in the context of the key of F♯ minor
 Degrees count from the tonic, F♯, against the major scale.
 Dominant
@@ -8748,6 +9020,10 @@ The big band and jazz dominant (the 11 left out).
 G♯
 note
 Degree 2 of F♯ minor
+From F♯:
+VL 2
+·
+TD₁₂ 3.17
 Note G♯: in the context of the key of F♯ minor
 Degrees count from the tonic, F♯, against the major scale.
 Supertonic
@@ -8883,6 +9159,10 @@ B♯
 note · also C
 Outside F♯ minor
 · degree ♯4
+From F♯:
+VL 6
+·
+TD₁₂ 5.24
 Note B♯: in the context of the key of F♯ minor
 Degrees count from the tonic, F♯, against the major scale.
 ♯4: it leads up to 5: the 3rd of V7/V. As ♭5, the blue note.
@@ -8994,6 +9274,10 @@ G
 note · also F𝄪
 Outside F♯ minor
 · degree ♭2
+From F♯:
+VL 1
+·
+TD₁₂ 4.04
 Note G: in the context of the key of F♯ minor
 Degrees count from the tonic, F♯, against the major scale.
 ♭2: the Neapolitan’s root (♭II) and the Phrygian color.
@@ -9105,6 +9389,10 @@ F♯
 note
 Outside A minor
 · degree 6
+From A:
+VL 3
+·
+TD₁₂ 2.46
 Note F♯: in the context of the key of A minor
 Degrees count from the tonic, A, against the major scale.
 6: the raised 6th of melodic minor and Dorian: it makes iv major (IV).
@@ -9216,6 +9504,10 @@ C♯
 note · also D♭
 Outside A minor
 · degree 3
+From A:
+VL 4
+·
+TD₁₂ 2.37
 Note C♯: in the context of the key of A minor
 Degrees count from the tonic, A, against the major scale.
 3: the Picardy third: the parallel major’s 3rd.
@@ -9326,6 +9618,10 @@ The big band and jazz dominant (the 11 left out).
 G♯
 note
 The raised 7th of A minor · degree 7
+From A:
+VL 1
+·
+TD₁₂ 4.04
 Note G♯: in the context of the key of A minor
 Degrees count from the tonic, A, against the major scale.
 7: the raised 7th of harmonic minor: the leading tone, a half step below home. It makes V and V7, the real pull home.
@@ -9444,6 +9740,10 @@ E♭
 note · also D♯
 Outside A minor
 · degree ♭5
+From A:
+VL 6
+·
+TD₁₂ 5.24
 Note E♭: in the context of the key of A minor
 Degrees count from the tonic, A, against the major scale.
 ♭5: the blue note. As ♯4, it leads up to 5: the 3rd of V7/V.
@@ -9555,6 +9855,10 @@ B♭
 note · also A♯
 Outside A minor
 · degree ♭2
+From A:
+VL 1
+·
+TD₁₂ 4.04
 Note B♭: in the context of the key of A minor
 Degrees count from the tonic, A, against the major scale.
 ♭2: the Neapolitan’s root (♭II) and the Phrygian color.
@@ -9665,6 +9969,10 @@ The big band and jazz dominant (the 11 left out).
 F
 note
 Degree ♭6 of A minor
+From A:
+VL 4
+·
+TD₁₂ 2.37
 Note F: in the context of the key of A minor
 Degrees count from the tonic, A, against the major scale.
 Submediant
@@ -9793,6 +10101,10 @@ The big band and jazz dominant (the 11 left out).
 C
 note
 Degree ♭3 of A minor
+From A:
+VL 3
+·
+TD₁₂ 2.46
 Note C: in the context of the key of A minor
 Degrees count from the tonic, A, against the major scale.
 Mediant
@@ -9919,6 +10231,10 @@ The big band and jazz dominant (the 11 left out).
 G
 note
 Degree ♭7 of A minor
+From A:
+VL 2
+·
+TD₁₂ 3.17
 Note G: in the context of the key of A minor
 Degrees count from the tonic, A, against the major scale.
 Subtonic
@@ -10047,6 +10363,10 @@ The big band and jazz dominant (the 11 left out).
 D
 note
 Degree 4 of A minor
+From A:
+VL 5
+·
+TD₁₂ 1.60
 Note D: in the context of the key of A minor
 Degrees count from the tonic, A, against the major scale.
 Subdominant
@@ -10304,6 +10624,10 @@ The big band and jazz dominant (the 11 left out).
 E
 note
 Degree 5 of A minor
+From A:
+VL 5
+·
+TD₁₂ 1.60
 Note E: in the context of the key of A minor
 Degrees count from the tonic, A, against the major scale.
 Dominant
@@ -10442,6 +10766,10 @@ The big band and jazz dominant (the 11 left out).
 B
 note
 Degree 2 of A minor
+From A:
+VL 2
+·
+TD₁₂ 3.17
 Note B: in the context of the key of A minor
 Degrees count from the tonic, A, against the major scale.
 Supertonic
@@ -10577,6 +10905,10 @@ D♯
 note · also E♭
 Outside A minor
 · degree ♯4
+From A:
+VL 6
+·
+TD₁₂ 5.24
 Note D♯: in the context of the key of A minor
 Degrees count from the tonic, A, against the major scale.
 ♯4: it leads up to 5: the 3rd of V7/V. As ♭5, the blue note.
@@ -10688,6 +11020,10 @@ A♯
 note · also B♭
 Outside A minor
 · degree ♯1
+From A:
+VL 1
+·
+TD₁₂ 4.04
 Note A♯: in the context of the key of A minor
 Degrees count from the tonic, A, against the major scale.
 ♯1, the same pitch as ♭2: the Neapolitan’s root (♭II) and the Phrygian color.

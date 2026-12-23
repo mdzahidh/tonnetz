@@ -15,7 +15,7 @@ the app coherent. Nothing is deployed until all of them are built (Zahid, 2026-1
 | C3 | **A mode as home** | Choose G Mixolydian: map, neck, numerals and progressions all count from G; the key's button brings C back | No two numbers for one note anywhere; the chord and the move stay | THEORY-16, MAP-19 |
 | C4 | **The key's view** | With nothing picked, see what a key holds, play its progressions, and go to another key and back | Any two keys give a route you would play | PANEL-6, COMP-3 |
 | C5 | **The row** | Build a progression, hear it, loop it, move it to another key, keep it | Write eight bars without leaving the app | DO-6, COMP-4 |
-| C6 | **The book catches up** | Read what a cadence, a progression and a move are; upper triads; the torus in 3-D; changing key | Each level reads as one story | KB, DEEP |
+| C6 | **The book catches up** | Read what a cadence, a progression and a move are; the tritone, a chapter of its own (F106); upper triads; the torus in 3-D; changing key | Each level reads as one story | KB, DEEP |
 
 **What must come before what**
 - C0 first: a false statement is fixed before other work (CLAUDE.md, *Audits*).
@@ -29,7 +29,8 @@ the app coherent. Nothing is deployed until all of them are built (Zahid, 2026-1
 - **C1:** the torus as the default, the old window removed; fewer marks at rest; the Blues view and the circle of fifths
   on it; names readable at 1440 px; the title; numbers, numerals and words outside the key; the note with two names (F91,
   agreed).
-- **C2:** the library; the stock-progression test, kept apart from it; the key-free moves; the two halves; the marks and
+- **C2:** a smooth drag of the map, with a glide after it, measured first (F110);
+  the library; the stock-progression test, kept apart from it; the key-free moves; the two halves; the marks and
   styles; play; the chord's scale outlined on the neck; the upper triads taken out.
 - **C3:** one home for all views; A minor and A Aeolian made one; the modes' chords and progressions; the title for a mode.
 - **C4:** chords by role; progressions; ways to end a phrase; chords from outside; Change key.

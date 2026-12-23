@@ -1045,7 +1045,7 @@ next, so that they rest on what the one before it taught.
   old window and the switch go. Every ui-check scenario that counts triangles or copies is brought to it.
 
 ### C1.2 · — · Quiet at rest
-**Tier:** with Zahid · **Status:** todo
+**Tier:** with Zahid · **Status:** done 2026-12-23 C1.2 (`ui-check: map-names`)
 - What shows only on the chord picked or pointed at; the names' size at 1440 px; the corner buttons clear of the notes.
 
 ### C1.3 · — · The home named on the map

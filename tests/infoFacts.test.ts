@@ -145,7 +145,7 @@ describe('ⓘ facts and tips: the small errors are gone', () => {
     expect(src).toContain('usually heard as D Mixolydian');
     expect(src).toContain('✓ fits the chord (at Advanced, its harmonic number), ~ is the blue note, X rubs');   // (R7B6)
     expect(src).not.toMatch(/how many frets the hand moves|before the usual four bars of I|how far it sounds from home/);   // (R7B13, R7B2, R7B4)
-    expect(src).toContain('VL, the half steps the notes move');   // (the Distances switch, F79)
+    expect(src).toContain('(VL) from home: the half steps the notes move');   // (the Distances color)
   });
 });
 

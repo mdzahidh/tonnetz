@@ -1,6 +1,7 @@
 // The panel for a clicked note: the chords built on it in any key (common to advanced, each with its shape on
 // the lattice), then what it is in the home key. A row's click draws its chord on the map from the note.
-import { mod, xy, type Pt } from '../core/cd';
+import { mod, pcTD, xy, type Pt } from '../core/cd';
+import { info } from './info';
 import { CHORD_TYPES, chordOn, noteInKey, type ChordType } from './notes';
 import { H, S, warnIcon } from './svg';
 import { pcOf, plainName, pretty } from './theory';
@@ -73,6 +74,9 @@ export function renderNotePanel(box: HTMLElement, note: string, alt: string | un
     H('p', { class: 'pkey' }, ...(raised ? [beginner ? `The raised 7th of ${keyName}` : `The raised 7th of ${keyName} · degree ${mapDegree}`]
       : k.onScale ? [beginner ? `Note ${mapDegree} of ${keyName}` : `Degree ${mapDegree} of ${keyName}`]
       : [H('span', { class: 'warn' }, warnIcon(), `Outside ${keyName}`), ...(beginner ? [] : [H('span', { class: 'but' }, `· degree ${mapDegree}`)])])));
+  // its two distances from home (F103), as the chord panel gives a chord's; Beginner has neither
+  const up = mod(pc - pcOf(key.tonic), 12);
+  if (up && !beginner) box.append(H('p', { class: 'pdist' }, `From ${pretty(key.tonic)}: `, H('b', {}, `VL ${Math.min(up, 12 - up)}`), info('vl'), ' · ', H('b', {}, `TD₁₂ ${pcTD(up).toFixed(2)}`), info('td')));
 
   // ---- the home key
   const chordRow = (name: string, numeral: string, root: string, sym: string, what: string) => {
