@@ -145,6 +145,13 @@ export const SCENARIOS = [
         if (c.left.some(x => x !== c.from)) bad.push(`${key}: the chord left is ${c.left.join(', ')}`); if (c.lands.some(x => x !== c.to)) bad.push(`${key}: the chord it lands on is ${c.lands.join(', ')}`); }
       await pg.click('.line-card .x-close'); await pg.waitForTimeout(200); const e = await look(); if (e.picked !== e.ink) bad.push(`with no move shown the chord picked is ${e.picked}`);
       check(!bad.length, bad.join('; ')); } },
+  { name: 'map-badges', finding: 'F109', does: 'Pick Dm: P, R and L sit on its three edges. Type G7, then G13, at Intermediate and at Advanced: no arrow and no badge sits on the notes; the panel lists the half-step moves with ↑ or ↓, and a click on one shows it on the map.',
+    async run(t) { const pg = await t.open('/?chord=Dm#0'), bad = [], badges = () => pg.evaluate(() => [...document.querySelectorAll('svg.map .badge')].map(b => b.textContent.trim()[0] ?? '?').sort().join('')); await pg.waitForTimeout(400);
+      if (await badges() !== 'LPR') bad.push(`Dm's badges are "${await badges()}"`);
+      for (const lv of ['intermediate', 'advanced']) { await pg.click(`button[data-level=${lv}]`); for (const c of ['G7', 'G13']) { await pg.fill('input[placeholder^="Cmaj7"]', c); await pg.keyboard.press('Enter'); await pg.waitForTimeout(400); if (await badges()) bad.push(`${lv}: ${c} has badges "${await badges()}"`); } }
+      await pg.fill('input[placeholder^="Cmaj7"]', 'G7'); await pg.keyboard.press('Enter'); await pg.waitForTimeout(400); const row = pg.locator('.panel [data-move]').filter({ hasText: /[↑↓]/ }).first();
+      if (!(await row.count())) bad.push('the panel lists no half-step move of G7'); else { await row.click(); await pg.waitForTimeout(500); if (!(await pg.$('svg.map g.trans path[marker-end]'))) bad.push('the move is not shown on the map'); }
+      check(!bad.length, bad.join('; ')); } },
   { name: 'map-readable', finding: 'U1', does: 'At the default view on a desktop screen (1440 × 900) the map opens on the key, and every chord name and note name on it is large enough to read; it stays so with the details panel open, and with the neck folded and opened again.',
     async run(t) { const pg = await t.open('/'), want = t.cfg.readable, bad = [];
       const measure = async where => { await pg.waitForTimeout(450);

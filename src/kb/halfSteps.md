@@ -36,11 +36,11 @@ Most half-step moves are moves players know by name. The app lists those first:
 
 A chord has more than one name (Dm7 has the notes of F6), so a move counts where any of its names fits: Dm7 → F7 is the line cliché F6 → F7.
 
-The rest are listed apart, as rarely used: they are correct, and a composer may find one, but players do not reach for them as a change (Cmaj7 → Em6, Dm7 → D♭+maj7). On the map only the moves in common use get a badge.
+The rest are listed apart, as rarely used: they are correct, and a composer may find one, but players do not reach for them as a change (Cmaj7 → Em6, Dm7 → D♭+maj7).
 
 A diminished 7th is the hub: lower any one of its four notes a half step and you have a dominant 7th, a different one each time. That is why a °7 can lead to four keys.
 
-On the map, a picked chord shows a small dark badge on each note that can move: an arrow up or down. Click it, or a row in the panel, to go to the chord it makes.
+In the panel, each of these moves is a row with ↑ or ↓ for the note that moves. Click it to see the move on the map.
 
 ## The math
 

@@ -12,12 +12,10 @@ import { beginnerChordName } from './chordRead';
 import { PALETTE } from '../core/palette';
 import { info, infoOpen, setInfoContext } from './info';
 import { mapHelp, neckHelp, setGuideLevel } from './guide';
-import { halfSteps, type HalfStep } from './halfSteps';
 import { bookIcon, closeBook, closedBookIcon, openBookIcon, open as openKB, openFloating, preloadBook, setBook, setFloat, setPanelBox, setWidget, term } from './kbLink';
 import { FN_FILL, FN_WORD, MAJOR_FILL, MINOR_FILL, Pflat, SCALE_INK, renderMap, type Layers, type MapHandle, type MapLayers, type TransitionView } from './mapView';
 import { type Preview } from './panel';
 import { LEVELS, renderChordPanel, type ChordCtx, type ChordEvents, type Level } from './chordPanel';
-import { saysLess } from './chordRead';
 import { lineCard } from './lineDiagram';
 import { renderNotePanel } from './notePanel';
 import { purePitch } from './notes';
@@ -1269,16 +1267,9 @@ function pureLines(p: Pt, nm: string): string[] {
 /** the selection on the map (and the move shown, or the note's chord): on its own after a redraw of the map alone */
 function paintSelection() {
   if (typed) {
-    const c = typed, steps = halfSteps(c), go = (name: string) => { chordIn.value = name; pinAt = handle.moveAt(); readTyped(); };   // where the move showed it
-    // its half-step moves in common use: badges on the map's notes. A click shows the move (its row, where the
-    // panel lists it at this level); a double click goes to the chord it makes
-    const stepPv = (m: HalfStep): Preview => ({ name: m.chord.name, root: m.chord.root, quality: '', shape: m.chord.shape, dir: 'out',
-      held: c.notes.filter(n => pcOf(n) !== pcOf(m.from)), moves: [{ from: m.from, to: m.to, frets: m.dir }], here: { name: c.name, root: c.root, quality: '' } });
+    // (its half-step moves are rows in the panel, not marks on the map: F109)
     handle.select(null);
-    // (notes the app cannot name get no moves, here as in the panel)
-    const badged = settings.level === 'beginner' || saysLess(c) ? [] : steps.filter(m => m.use || settings.level === 'advanced');
-    handle.chord(typedShape(c), 'pick', badged.map(m => ({ pc: pcOf(m.from), dir: m.dir, title: `${m.from} → ${m.to}: ${m.chord.name}`,
-      show: () => { if (!showRow(`out|${m.chord.name}`)) showMove(stepPv(m)); }, go: () => go(m.chord.name) })), pinAt);
+    handle.chord(typedShape(typed), 'pick', pinAt);
   } else if (selNote) {
     handle.selectNote(selNote);
     if (noteChord) handle.chord({ ...noteChord, notes: readName(noteChord.name)?.notes });

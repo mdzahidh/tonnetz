@@ -160,8 +160,6 @@ export interface TransitionView {
   /** its notes as the chord spells them: what a note past the map's edge is called (F88) */
   notes?: string[];
 }
-/** a half-step move of a picked chord: a badge on the note that moves (pitch class), pointing up or down */
-export interface StepBadge { pc: number; dir: 1 | -1; title: string; show?(): void; go(): void }
 export interface MapHandle {
   /** the content's bounds in lattice units (x, y, w, h) */
   box: [number, number, number, number];
@@ -174,7 +172,7 @@ export interface MapHandle {
   /** a chord built from the selected note (or holding it), drawn on the map: its tones as lattice steps from its root */
   /** at: a picked chord's place on the lattice (where a move showed it), in place of the one the map would choose */
   /** notes: as the chord spells them, for a note past the map's edge (F88) */
-  chord(c: { name: string; root: number; shape: Pt[]; notes?: string[]; dir?: 'in' | 'out' } | null, look?: 'pick' | 'move', steps?: StepBadge[], at?: Pt[] | null): void;
+  chord(c: { name: string; root: number; shape: Pt[]; notes?: string[]; dir?: 'in' | 'out' } | null, look?: 'pick' | 'move', at?: Pt[] | null): void;
   /** where the move shown last drew its other chord (lattice points, in the shape's order), null with none */
   moveAt(): Pt[] | null;
   /** draw the blues over the map; returns the region to fit: its chords, their ♭7s and both pentatonics' notes */
@@ -682,9 +680,9 @@ export function renderMap(svg: SVGSVGElement, m: MapModel, enc: Encoding, L: Lay
   // (5ths and major 3rds solid, minor 3rds dotted), its triangles tinted, the selected note's copy as anchor
   // look: 'pick', a chord picked (typed in, or from a note's chords), drawn as a click on the map draws its pick: a
   // near-black outline along its edges; 'move', the other end of a move in the panel, in its end's color
-  function chord(c: { name: string; root: number; shape: Pt[]; notes?: string[]; dir?: 'in' | 'out' } | null, look: 'pick' | 'move' = 'pick', steps: StepBadge[] = [], at: Pt[] | null = null) {
+  function chord(c: { name: string; root: number; shape: Pt[]; notes?: string[]; dir?: 'in' | 'out' } | null, look: 'pick' | 'move' = 'pick', at: Pt[] | null = null) {
     chordAt = null; if (look === 'pick') pickQ = null;
-    gPick.replaceChildren(); gBadge.querySelectorAll('.step').forEach(b => b.remove());
+    gPick.replaceChildren();
     if (!c) { gMoveBase.replaceChildren(); gMove.replaceChildren(); litMove = []; relight(); moveQ = null; return; }
     transition(null);
     // anchored on the selection; a chord typed in, with nothing selected, on the tonic
@@ -740,19 +738,6 @@ export function renderMap(svg: SVGSVGElement, m: MapModel, enc: Encoding, L: Lay
     if (pick) for (const q of all) for (const p of q.filter(on)) if (alone(p, q)) {
       const [x, y] = P(p);
       gPick.append(S('circle', { cx: x, cy: y, r: nr(p) * 1.12, fill: 'none', stroke: ink, 'stroke-width': FS * 0.3 }));
-    }
-    // its half-step moves: on each note that can move, a dark badge with an arrow, up to its upper right and down
-    // to its lower right (as P, R and L sit on a picked triangle's edges); a click goes to the chord it makes
-    for (const st of steps) {
-      const p = q.find(u => shown(u) && fret(u) === st.pc);
-      if (!p) continue;
-      const [x, y] = P(p), k = nr(p), cx = x + k * 1.05, cy = y - st.dir * k * 0.95, r = FS * 0.62;
-      const b = S('g', { class: 'badge step' });
-      badgeActs(b, st.show, st.go);
-      const a = st.dir * r * 0.5;
-      b.append(S('title', {}, st.title), S('circle', { cx, cy, r, fill: 'var(--map-ink)', stroke: 'var(--map-bg)', 'stroke-width': FS * 0.1 }),
-        S('path', { d: `M${cx} ${cy - a} L${cx - r * 0.42} ${cy + a * 0.55} L${cx + r * 0.42} ${cy + a * 0.55} Z`, fill: 'var(--on-ink)', 'pointer-events': 'none' }));
-      gBadge.append(b);
     }
     // its name: inside its first triangle, under the map's own chord name; a chord with no triangle (sus,
     // diminished) at its middle, moved below any note circle it would sit on
