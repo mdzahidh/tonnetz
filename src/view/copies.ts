@@ -47,3 +47,13 @@ export function nearestCopy(here: Pt[], root: number, shape: Pt[], v: Voices, dr
   }
   return best!.q;
 }
+
+/** a move by tritone substitution, drawn on the tritone it shares (F96): G7 slid two minor 3rds up the line of its own
+ *  tritone, (−2, 2), is D♭7, F and B trading places; so D♭7 stands straight above C, two rows up, and D♭ F A♭ step
+ *  straight down onto C E G. The other chord's place, or null where the move is no such one (E7 → F) */
+export function onTritone(here: Pt[], root: number, shape: Pt[], dir: 'in' | 'out'): Pt[] | null {
+  const rel = here.map(([a, b]) => [a - here[0][0], b - here[0][1]] as Pt), dom7 = (q: Pt[]) => [[0, 1], [1, 0], [2, -1]].every(([a, b]) => q.some(p => p[0] === a && p[1] === b));
+  const up = (root - fret(here[0]) + 12) % 12;                    // half steps from the chord picked up to the other
+  const by: Pt | null = up === 6 && dom7(rel) && dom7(shape) ? [-2, 2] : dir === 'in' && up === 1 && dom7(shape) ? [-1, 2] : dir === 'out' && up === 11 && dom7(rel) ? [1, -2] : null;
+  return by && shape.map(([a, b]) => [here[0][0] + by[0] + a, here[0][1] + by[1] + b] as Pt);
+}

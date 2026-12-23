@@ -260,6 +260,7 @@ The flat map is a window wider than one tile of it (SPEC §3): a few notes and c
 1. Notes and chords are compared by fret (and a chord's root and kind), never by lattice point or by name.
 2. An action on one copy is an action on all: picked, pointed at or reached by a move, every copy drawn looks the same.
    Only what needs one place (the P, L, R badges, a move's arrows) sits on one copy.
+   The whole torus laid flat (a prototype) lights only the copy picked: it goes round under a drag both ways (F96).
 3. Near is near on the torus: a move's other chord is drawn next to the one picked, at its nearest copy, faded or past the
    window's edge. The edge is the window's, not the map's: what is lit past it is drawn and named like the rest.
 4. Every number on the main screen is counted on the frets (VL, TD₁₂), so it is the same for every copy.

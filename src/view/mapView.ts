@@ -6,7 +6,7 @@ import { colourOf, inkOf, level, relLum, type Encoding } from '../core/colour';
 import type { MapModel, MapNote, MapTriangle } from '../core/map';
 import { dimLabel } from './homeMap';
 import { mapBox, type RingGeo } from './rings';
-import { copiesOf, nearestCopy, travel } from './copies';
+import { copiesOf, nearestCopy, onTritone, travel } from './copies';
 import { S, HOME, homeStar } from './svg';
 import { drawn, keyNameIn, noteLines, oneNoteName, ordered } from './homeMap';
 import { pureHover } from './notes';
@@ -260,7 +260,7 @@ export function renderMap(svg: SVGSVGElement, m: MapModel, enc: Encoding, L: Lay
   const pointed = new Map<string, SVGElement[]>();
   const pointAt = (g: SVGElement, what: string) => {
     const l = pointed.get(what); if (l) l.push(g); else pointed.set(what, [g]);
-    for (const [ev, on] of [['pointerenter', true], ['pointerleave', false]] as const) g.addEventListener(ev, () => pointed.get(what)!.forEach(x => x.classList.toggle('hov', on)));
+    for (const [ev, on] of [['pointerenter', true], ['pointerleave', false]] as const) g.addEventListener(ev, () => (L.torus ? [g] : pointed.get(what)!).forEach(x => x.classList.toggle('hov', on)));
   };
   // 1. triangles: fill, dots, star, name, VL | TD, then the fade overlay for copies outside the tile
   const keyMarks: [string, string] = ['', ''];
@@ -519,7 +519,8 @@ export function renderMap(svg: SVGSVGElement, m: MapModel, enc: Encoding, L: Lay
     if (show && !b.querySelector('title')) b.append(S('title', {}, `${label ? label + '. Click' : 'Click'} to show the move, double-click to go there`));
   }
   // (F87, D4: a note is its fret, so a pick is every copy of it on the map, all drawn alike; its badges sit on one)
-  const twins = (q: Pt[]) => copiesOf(q, m.notes, id, L.torus && !geo ? 3 : undefined);   // (the whole torus: a chord's triangle there, the rest past the edge)
+  // (on the whole torus one copy, the one picked: a drag brings any part round, so the others would only repeat it, F96)
+  const twins = (q: Pt[]) => L.torus && !geo ? [] : copiesOf(q, m.notes, id);
   function selectNote(p: Pt | null) {
     gLink.replaceChildren(); gSel.replaceChildren(); gBadge.replaceChildren(); transition(null); chord(null);
     selPlace = null; selPoint = p;
@@ -546,10 +547,8 @@ export function renderMap(svg: SVGSVGElement, m: MapModel, enc: Encoding, L: Lay
         ...(dot ? { 'stroke-width': FS * 0.4, 'stroke-dasharray': `0 ${FS * 0.75}` } : { 'stroke-width': FS * 0.3 }) }));
     }
     // a badge on each edge: the move that flips the chord across it
-    // (on the whole torus, on every copy)
-    for (const q of L.torus ? all : [all[0]]) for (const { edge, label, tip, show, go } of sel.edges) {
-      const [da, db] = [q[0][0] - all[0][0][0], q[0][1] - all[0][0][1]];
-      const [[x1, y1], [x2, y2]] = edge.map(([a, b]) => P([a + da, b + db])), cx = (x1 + x2) / 2, cy = (y1 + y2) / 2, r = FS * 0.95;
+    for (const { edge, label, tip, show, go } of sel.edges) {
+      const [[x1, y1], [x2, y2]] = edge.map(P), cx = (x1 + x2) / 2, cy = (y1 + y2) / 2, r = FS * 0.95;
       const b = S('g', { class: 'badge' });
       badgeActs(b, show, go, tip ?? label);
       gBadge.append(b);
@@ -624,7 +623,9 @@ export function renderMap(svg: SVGSVGElement, m: MapModel, enc: Encoding, L: Lay
     // (on the rings, which close the fifths up already, the outer ring first: the inner one is all repeats)
     const at = (q: Pt[], pc: number) => q.find(p => fret(p) === pc);
     let other: Pt[] | undefined;
-    if (!geo) other = nearestCopy(here, t.root, t.shape, t, p => has.has(id(p)));
+    const sub = L.torus && !geo ? onTritone(here, t.root, t.shape, t.dir) : null;
+    if (sub) other = sub;
+    else if (!geo) other = nearestCopy(here, t.root, t.shape, t, p => has.has(id(p)));
     else {
       const ownTris = new Set(m.triangles.filter(u => !u.faded).map(u => vkey(tri(...u.place))));
       const rank = (q: Pt[]) => (ownTris.has(vkey(q.slice(0, 3))) ? 1000 : 0) + 100 * q.filter(p => has.has(id(p))).length - travel(here, q, t, P);
@@ -632,10 +633,10 @@ export function renderMap(svg: SVGSVGElement, m: MapModel, enc: Encoding, L: Lay
     }
     if (!other) return;
     moveQ = other;
-    // (on the whole torus the move is drawn from every copy of the chord picked, each to the copy next to it)
-    const ways: [Pt[], Pt[]][] = [[here, other], ...(L.torus && !geo ? twins(here).map(h => [h, nearestCopy(h, t.root, t.shape, t, p => has.has(id(p)))] as [Pt[], Pt[]]) : [])];
-    const others: Pt[][] = [];
-    for (const q of [...ways.map(w => w[1]), ...twins(other)]) if (!others.some(o => vkey(o) === vkey(q))) others.push(q);
+    const others: Pt[][] = [other, ...twins(other)];
+    // the line of minor 3rds the two dominants share: the substitute's tritone on it, then its dominant's (F96)
+    if (sub) { const from = other[0][1] > here[0][1] ? other[0] : here[0];
+      gMoveBase.append(S('polyline', { points: [0, 1, 2, 3, 4].map(i => P([from[0] + i, from[1] + 1 - i]).join(',')).join(' '), class: 'tt-line', fill: 'none', stroke: '#e53e3e', 'stroke-opacity': 0.28, 'stroke-width': FS * 0.9, 'stroke-linecap': 'round' })); }
     litMove = others.flatMap(q => [vkey(q.slice(0, 3)), ...q.map(id)]); relight();   // its triangles (if drawn) and notes come forward
     // its shape, drawn over the selection (C → C6: the blue over the black): the map's edge code in the moves' blue
     others.forEach(q => drawOther(q, t.notes));
@@ -648,8 +649,8 @@ export function renderMap(svg: SVGSVGElement, m: MapModel, enc: Encoding, L: Lay
         stroke: 'var(--map-bg)', 'stroke-width': FS * 0.22, 'paint-order': 'stroke' }, t.name));
     }
     // each voice: from its note in one chord to its note in the other, labeled in frets
-    for (const [h, o] of ways) for (const mv of t.moves) {
-      const [src, dst] = t.dir === 'in' ? [o, h] : [h, o];
+    for (const mv of t.moves) {
+      const [src, dst] = t.dir === 'in' ? [other, here] : [here, other];
       const a = at(src, mv.from), b = at(dst, mv.to);
       if (!a || !b) continue;
       // a gentle arc, so an arrow never runs along a lattice line through the notes between; its label outside
@@ -731,7 +732,7 @@ export function renderMap(svg: SVGSVGElement, m: MapModel, enc: Encoding, L: Lay
     }
     // its half-step moves: on each note that can move, a dark badge with an arrow, up to its upper right and down
     // to its lower right (as P, R and L sit on a picked triangle's edges); a click goes to the chord it makes
-    for (const q of L.torus ? all : [all[0]]) for (const st of steps) {
+    for (const st of steps) {
       const p = q.find(u => shown(u) && fret(u) === st.pc);
       if (!p) continue;
       const [x, y] = P(p), k = nr(p), cx = x + k * 1.05, cy = y - st.dir * k * 0.95, r = FS * 0.62;

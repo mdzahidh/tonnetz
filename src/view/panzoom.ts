@@ -24,6 +24,8 @@ export interface PanZoom {
   /** move the view by (dx, dy) map units, at the same zoom: the last fit moves with it */
   shift(dx: number, dy: number): void;
   tween(box: [number, number, number, number], t: number, focus?: [number, number, number, number]): void;
+  /** the map point at the middle of the part in view, clear of what lies over the map */
+  middle(): [number, number];
   /** shift(), eased across the plane (F34): a new key slides the window to its home, the zoom kept; done() at the end
    *  (or when a gesture stops it); step(e) on each frame, with the eased progress 0 … 1 the view has made, for what
    *  moves with it (the key's window, F39). At once where the system asks for less motion */
@@ -183,6 +185,7 @@ export function panZoom(svg: SVGSVGElement, inset: () => { left: number; right?:
     refit() { if (touched || raf || held) return; vb = fitted(last, cap); home = [...vb]; set(); },
     hold(on) { held = on; from = null; },
     moved: () => touched,
+    middle() { const [x, y] = middle(); return toUser(x, y).slice(0, 2) as [number, number]; },
     busy: () => held,
     reset(box, focus, limit) { last = focus ?? box; cap = limit ?? null; wholeW = fitted(box)[2]; this.zoom(0); },
     shift(dx, dy) {

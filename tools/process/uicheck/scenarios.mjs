@@ -553,7 +553,7 @@ export const SCENARIOS = [
       const past = (await eb.$$eval('svg.map g.pick text.past', e => e.map(x => x.textContent))).sort().join(' '); if (past !== 'D♭ G♭') bad.push(`E♭m7 in C: past the edge the map says "${past}", not D♭ and G♭`);
       check(!bad.length, bad.join('; ')); } },
 
-  { name: 'full-torus', finding: 'F89', does: 'The prototype (?torus): the whole torus, 12 notes across and 3 bands up, 72 triangles, every one named, at Beginner too. Pick Dm: its three copies are outlined, each with its P, L and R; the move to G is drawn from each. Drag the map sideways more than two full turns: there is always a whole torus round the view, Dm still picked and its move still shown, and no redraw is slow. Pick a copy: it is picked where it is. Another key, the circle of fifths and back, and Full torus off and on again all work.',
+  { name: 'full-torus', finding: 'F89, F96', does: 'The prototype (?torus): the whole torus, 12 notes across and 3 bands up, 72 triangles, every one named, at Beginner too. Pick Dm: that one copy is outlined, with its P, L and R; the move to G is drawn once, from it. Drag the map sideways more than two full turns, then up and down more than two: there is always a whole torus round the view, Dm still picked and its move still shown, and no redraw is slow. D♭7 → C stands on the tritone it shares: D♭ straight above C, the line of minor 3rds drawn. Pick a copy: it is picked where it is. Another key, the circle of fifths and back, and Full torus off and on again all work.',
     async run(t) { const bad = [], pg = await t.open('/?torus&chord=Dm#0', { viewport: { width: 1600, height: 1000 } }); await pg.waitForTimeout(600);
       const look = () => pg.evaluate(() => { const vb = document.querySelector('svg.map').getAttribute('viewBox').split(' ').map(Number), ts = [...document.querySelectorAll('svg.map g.tri')];
         const xs = [...document.querySelectorAll('svg.map g.note circle')].map(c => +c.getAttribute('cx'));
@@ -561,25 +561,38 @@ export const SCENARIOS = [
           sel: document.querySelectorAll('svg.map g.sel line').length / 3, badges: document.querySelectorAll('svg.map g.badges .badge').length, arrows: [...document.querySelectorAll('svg.map g.trans path')].filter(p => p.getAttribute('marker-end')).length,
           off: (vb[0] + vb[2] / 2 - (Math.min(...xs) + Math.max(...xs)) / 2) / 1.585, x: vb[0], title: document.querySelector('.panel')?.textContent.slice(0, 2) }; });
       const say = (what, v, want) => { for (const k in want) if (v[k] !== want[k]) bad.push(`${what}: ${k} ${v[k]}, not ${want[k]}`); };
-      say('Dm picked', await look(), { tris: 72, blank: 0, sel: 3, badges: 9 });
-      await pg.click('[data-move="out|G"]'); await pg.waitForTimeout(250); say('Dm → G', await look(), { sel: 3, arrows: 6 });
+      say('Dm picked', await look(), { tris: 72, blank: 0, sel: 1, badges: 3 });
+      await pg.click('[data-move="out|G"]'); await pg.waitForTimeout(250); say('Dm → G', await look(), { sel: 1, arrows: 2 });
       const x0 = (await look()).x; await pg.evaluate(() => { window.__slow = 0; const o = new PerformanceObserver(l => l.getEntries().forEach(e => { window.__slow = Math.max(window.__slow, e.duration); })); try { o.observe({ type: 'longtask' }); } catch {} });
       for (let i = 0; i < 6; i++) { await pg.mouse.move(700, 560); await pg.mouse.down(); await pg.mouse.move(150, 560, { steps: 25 }); await pg.mouse.up(); await pg.waitForTimeout(60);
-        const v = await look(); if (Math.abs(v.off) > 1.6) bad.push(`dragged ${i + 1}: the torus drawn is ${v.off.toFixed(1)} fifths off the view`); if (v.sel < 3 || v.arrows < 6 || v.tris !== 72) bad.push(`dragged ${i + 1}: ${v.tris} triangles, ${v.sel} outlined, ${v.arrows} arrows`); }
+        const v = await look(); if (Math.abs(v.off) > 1.6) bad.push(`dragged ${i + 1}: the torus drawn is ${v.off.toFixed(1)} fifths off the view`); if (v.sel !== 1 || v.arrows !== 2 || v.tris !== 72) bad.push(`dragged ${i + 1}: ${v.tris} triangles, ${v.sel} outlined, ${v.arrows} arrows`); }
       const turns = ((await look()).x - x0) / (12 * 1.585); if (Math.abs(turns) < 2) bad.push(`six drags went ${turns.toFixed(1)} turns, not over two`);
+      // up and down, more than two turns (three rows each)
+      const row = () => pg.evaluate(() => { const vb = document.querySelector('svg.map').getAttribute('viewBox').split(' ').map(Number), r = document.querySelector('svg.map').getBoundingClientRect(), d = document.querySelector('.dock').getBoundingClientRect();
+        const ys = [...document.querySelectorAll('svg.map g.note circle')].map(c => +c.getAttribute('cy')), h = (Math.max(...ys) - Math.min(...ys)) / 3, s = vb[3] / r.height, mid = vb[1] + (d.top - r.top) / 2 * s;
+        return { y: vb[1] / h, off: (mid - (Math.min(...ys) + Math.max(...ys)) / 2) / h }; });
+      const y0 = (await row()).y;
+      for (let i = 0; i < 12; i++) { await pg.mouse.move(420, 240); await pg.mouse.down(); await pg.mouse.move(420, 520, { steps: 15 }); await pg.mouse.up(); await pg.waitForTimeout(60);
+        const v = await look(), q = await row(); if (Math.abs(q.off) > 1.1) bad.push(`dragged down ${i + 1}: the torus drawn is ${q.off.toFixed(1)} rows off the view`); if (v.sel !== 1 || v.arrows !== 2 || v.tris !== 72) bad.push(`dragged down ${i + 1}: ${v.tris} triangles, ${v.sel} outlined, ${v.arrows} arrows`); }
+      const rows = Math.abs((await row()).y - y0); if (rows < 6) bad.push(`twelve drags went ${rows.toFixed(1)} rows, not two turns`);
       const slow = await pg.evaluate(() => window.__slow); if (slow > 120) bad.push(`a redraw while dragging took ${Math.round(slow)}ms`);
       // a copy is picked where it is, no arrow to another
       const at = await pg.evaluate(() => { const m = document.querySelector('.mapwrap').getBoundingClientRect(), d = document.querySelector('.dock').getBoundingClientRect();
         for (const g of document.querySelectorAll('svg.map g.tri.rep')) { if (g.textContent.trim() !== 'Am') continue; const b = g.querySelector('text').getBoundingClientRect(), x = b.left + b.width / 2, y = b.top + b.height / 2;
           if (x > m.left + 20 && x < m.right - 20 && y > m.top && y < d.top && g.contains(document.elementFromPoint(x, y))) return [x, y]; } return null; });
       if (!at) bad.push('no copy of Am in view to click'); else await pg.mouse.click(at[0], at[1]); await pg.waitForTimeout(250);
-      const am = await look(); if (am.sel < 3 || am.title !== 'Am' || await pg.$$eval('svg.map .map-link', e => e.length)) bad.push(`a copy of Am clicked: panel "${am.title}", ${am.sel} outlined`);
+      const am = await look(); if (am.sel !== 1 || am.title !== 'Am' || await pg.$$eval('svg.map .map-link', e => e.length)) bad.push(`a copy of Am clicked: panel "${am.title}", ${am.sel} outlined`);
       await pg.click('header button[data-r="4"][data-k=""]'); await pg.waitForTimeout(1200); const e = await look(); if (e.tris !== 72 || Math.abs(e.off) > 1.6) bad.push(`E major: ${e.tris} triangles, ${e.off.toFixed(1)} fifths off the view`);
       if (!(await pg.evaluate(() => /E \(I\)/.test(document.querySelector('svg.map').textContent)))) bad.push('E major: no E (I) on the torus');
       await pg.click('button[data-circle]'); await pg.waitForFunction(() => document.querySelectorAll('svg.map g.tri').length === 48 && !document.querySelector('.map.circling'), null, { timeout: 15000 }).catch(() => bad.push('the circle of fifths does not open from the torus')); await pg.waitForTimeout(400);
       await pg.click('button[data-circle]'); await pg.waitForFunction(() => document.querySelectorAll('svg.map g.tri').length < 48 && !document.querySelector('.map.circling'), null, { timeout: 15000 }).catch(() => bad.push('the circle does not go back to the map')); await pg.waitForTimeout(900);
       await pg.click('button[data-torus]'); await pg.waitForTimeout(400); if ((await look()).tris !== 72) bad.push('Full torus does not turn on again');
       await pg.click('button[data-torus]'); await pg.waitForTimeout(400); if ((await look()).tris === 72) bad.push('Full torus does not turn off');
+      const tt = await t.open('/?torus&chord=C#0', { viewport: { width: 1600, height: 1000 } }); await tt.click('button[data-level="advanced"]'); await tt.waitForTimeout(500); await tt.click('[data-move="in|D♭7"]'); await tt.waitForTimeout(300);
+      const s = await tt.evaluate(() => { const rings = [...document.querySelectorAll('svg.map g.trans circle')].map(c => [+c.getAttribute('cx'), +c.getAttribute('cy')]).sort((a, b) => a[1] - b[1]), line = document.querySelector('svg.map .tt-line');
+        const sel = [...document.querySelectorAll('svg.map g.sel line')].flatMap(l => [[+l.getAttribute('x1'), +l.getAttribute('y1')], [+l.getAttribute('x2'), +l.getAttribute('y2')]]);
+        return { line: !!line, over: rings.filter(r => sel.some(q => Math.abs(q[0] - r[0]) < 0.01 && q[1] - r[1] > 2)).length }; });
+      if (!s.line || s.over < 3) bad.push(`D♭7 → C: ${s.over} of its notes straight above C's, the shared line ${s.line ? 'drawn' : 'missing'}`);
       const bg = await t.open('/?torus', { viewport: { width: 1600, height: 1000 } }); await bg.click('button:text-is("Beginner")'); await bg.waitForTimeout(400);
       const blank = await bg.$$eval('svg.map g.tri', gs => gs.filter(g => ![...g.querySelectorAll('text')].some(x => getComputedStyle(x).display !== 'none' && x.textContent.trim())).length); if (blank) bad.push(`Beginner: ${blank} triangles with no name`);
       const pl = await t.open('/'); if (await pl.$$eval('button[data-torus]', e => e.length)) bad.push('the prototype shows without ?torus');

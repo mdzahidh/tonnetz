@@ -4,7 +4,9 @@
 // of the map as there, its other two as copies, named.
 //
 // The lattice and its geometry are the map's own (xy, locked): only how much of it is drawn changes. The seam, where the
-// left edge meets the right, follows the view (`center`, in fifths across), so dragging sideways goes round and round.
+// left edge meets the right, follows the view (`center`, in fifths across), so dragging sideways goes round and round;
+// so does the one where the top meets the bottom (`bottom`, the lowest row drawn), dragging up or down (F96). Going up
+// three rows comes back to the same notes one and a half fifths further right: the top edge is the bottom one, slid.
 import { fret, mod, names, pcTD, tri, xy, type Pt, type TriKind } from '../core/cd';
 import type { MapModel, MapNote, MapTriangle } from '../core/map';
 import { keyDegree } from './homeMap';
@@ -19,45 +21,58 @@ export const keyBand = (m: MapModel) => m.keyPlaces[0][2];
 export const keyCenter = (m: MapModel) => {
   const xs = m.keyPlaces.flatMap(p => tri(...p)).map(across); return (Math.min(...xs) + Math.max(...xs)) / 2;
 };
-/** the same place twelve fifths along, in the window drawn round `center` (a triangle by its place) */
-export function around(center: number, [kind, a, b]: [TriKind, number, number]): [TriKind, number, number] {
-  const f = kind === 'up' ? first(center, b) : first(center, b + 1);
+/** what of the endless plane is drawn: centered at `center` fifths across, from the row `bottom` up */
+export interface Window { center: number; bottom: number }
+/** the window a key opens in: its own part of the map in the middle */
+export const keyWindow = (m: MapModel): Window => ({ center: Math.round(keyCenter(m) * 2) / 2, bottom: keyBand(m) - 1 });
+/** the same, on the turn of the torus nearest a view */
+export function homeNear(m: MapModel, view: Window): Window {
+  const h = keyWindow(m), up = 3 * Math.round((view.bottom - h.bottom) / 3);
+  return { center: h.center + up / 2 + 12 * Math.round((view.center - h.center - up / 2) / 12), bottom: h.bottom + up };
+}
+/** the same place on the torus, in the window drawn (a triangle by its place): three rows up is the same note again */
+export function around(w: Window, [kind, a, b0]: [TriKind, number, number]): [TriKind, number, number] {
+  const b = w.bottom + mod(b0 - w.bottom, 3), f = kind === 'up' ? first(w.center, b) : first(w.center, b + 1);
   return [kind, f + mod(a - f, 12), b];
 }
-export function aroundNote(center: number, [a, b]: Pt): Pt { const f = first(center, b); return [f + mod(a - f, 12), b]; }
+/** (a note on the top row, which is the bottom one's again, stays there) */
+export function aroundNote(w: Window, [a, b0]: Pt): Pt {
+  const b = b0 === w.bottom + 3 ? b0 : w.bottom + mod(b0 - w.bottom, 3), f = first(w.center, b); return [f + mod(a - f, 12), b];
+}
 
 /** flat: the key's own map (homeMap, with its row below); r0, k0: the key, which numbers the notes */
-export function torusModel(flat: MapModel, r0: number, k0: '' | 'm', center: number): MapModel {
-  const b0 = keyBand(flat), key = (k: TriKind, a: number, b: number) => `${k}|${mod(a, 12)}|${b}`;
+export function torusModel(flat: MapModel, r0: number, k0: '' | 'm', { center, bottom }: Window): MapModel {
+  const key = (k: TriKind, a: number, b: number) => `${k}|${mod(a, 12)}|${mod(b, 3)}`;
   const own = new Map(flat.triangles.filter(t => !t.faded).map(t => [key(...t.place), t]));
   const like = new Map(flat.triangles.filter(t => !t.faded).map(t => [`${t.row.root}|${t.place[0]}`, t]));
   const triangles: MapTriangle[] = [];
-  for (const b of [b0 + 1, b0, b0 - 1]) for (const kind of ['up', 'dn'] as const) for (let i = 0; i < 12; i++) {
+  for (const b of [bottom + 2, bottom + 1, bottom]) for (const kind of ['up', 'dn'] as const) for (let i = 0; i < 12; i++) {
     const a = (kind === 'up' ? first(center, b) : first(center, b + 1)) + i, place: [TriKind, number, number] = [kind, a, b];
     const mine = own.get(key(kind, a, b)), root = fret(kind === 'up' ? [a, b] : [a, b + 1]);
     const t = mine ?? like.get(`${root}|${kind}`)!;                 // (every chord has its one place in the key's part)
     triangles.push({ ...t, place, faded: !mine, star: !!mine && t.star });
   }
-  const nk = (a: number, b: number) => `${mod(a, 12)}|${b}`;
+  const nk = (a: number, b: number) => `${mod(a, 12)}|${mod(b, 3)}`;
   const usedNotes = new Map(flat.notes.filter(n => n.used).map(n => [nk(n.a, n.b), n]));
   const byFret = new Map<number, MapNote>();
   for (const n of flat.notes) if (n.used && !byFret.has(fret([n.a, n.b]))) byFret.set(fret([n.a, n.b]), n);
   const home = flat.notes.find(n => n.root)!, notes: MapNote[] = [];
-  for (const b of [b0 + 2, b0 + 1, b0, b0 - 1]) for (let i = 0; i <= 12; i++) {
+  for (const b of [bottom + 3, bottom + 2, bottom + 1, bottom]) for (let i = 0; i <= 12; i++) {
     const a = first(center, b) + i, p: Pt = [a, b], mine = usedNotes.get(nk(a, b)), t = mine ?? byFret.get(fret(p)), f = mod(fret(p) - fret([home.a, home.b]), 12);
     // (named as the key's own part of the map names that fret: one name a note, whichever copy)
     notes.push({ a, b, xy: xy(p), names: t?.names ?? names(p).map(s => `${s} (${keyDegree(s, fret(p), r0, k0)})`), vl: Math.min(f, 12 - f), td12: pcTD(f),
       used: !!mine, root: !!mine?.root, tritoneEnd: !!mine?.tritoneEnd });
   }
   // the scale boundary and its red band move as one piece, to the window's turn that holds the most of them
-  const turn = 12 * Math.round((center - keyCenter(flat)) / 12), along = (p: Pt): Pt => [p[0] + turn, p[1]];
-  return { ...flat, rows: [b0 - 1, b0 + 1], triangles, notes, tritone: { ...flat.tritone, chain: flat.tritone.chain.map(along) },
-    keyPlaces: flat.keyPlaces.map(([k, a, b]) => [k, a + turn, b]) };
+  const up = 3 * Math.round((bottom - keyWindow(flat).bottom) / 3), turn = 12 * Math.round((center - keyCenter(flat) - up / 2) / 12), along = (p: Pt): Pt => [p[0] + turn, p[1] + up];
+  return { ...flat, rows: [bottom, bottom + 2], triangles, notes, tritone: { ...flat.tritone, chain: flat.tritone.chain.map(along) },
+    keyPlaces: flat.keyPlaces.map(([k, a, b]) => [k, a + turn, b + up]) };
 }
-/** the whole torus in view (lattice units, y down), centered on it */
+/** the whole torus in view (lattice units, y down), and the row past its top: a tritone substitute stands there */
 export function torusBox(m: MapModel): [number, number, number, number] {
   const ps = m.notes.map(n => xy([n.a, n.b])), xs = ps.map(p => p[0]), ys = ps.map(p => -p[1]), pad = 0.55;
-  return [Math.min(...xs) - pad, Math.min(...ys) - pad, Math.max(...xs) - Math.min(...xs) + 2 * pad, Math.max(...ys) - Math.min(...ys) + 2 * pad];
+  const row = xy([0, 1])[1];
+  return [Math.min(...xs) - pad, Math.min(...ys) - pad - row, Math.max(...xs) - Math.min(...xs) + 2 * pad, Math.max(...ys) - Math.min(...ys) + 2 * pad + row];
 }
 /** the two ends that are one: each row's first note, and its thirteenth, top row first */
 export const seam = (m: MapModel): [Pt[], Pt[]] => {
@@ -65,3 +80,10 @@ export const seam = (m: MapModel): [Pt[], Pt[]] => {
   const end = (pick: (...x: number[]) => number) => rows.map(b => [pick(...m.notes.filter(n => n.b === b).map(n => n.a)), b] as Pt);
   return [end(Math.min), end(Math.max)];
 };
+/** the other two ends that are one: the bottom row and the top row, left to right */
+export const seamRows = (m: MapModel): [Pt[], Pt[]] => {
+  const bs = m.notes.map(n => n.b), row = (b: number) => m.notes.filter(n => n.b === b).map(n => [n.a, n.b] as Pt).sort((x, y) => x[0] - y[0]);
+  return [row(Math.min(...bs)), row(Math.max(...bs))];
+};
+/** the row at the middle of a view, `y` up the map in lattice units */
+export const rowAt = (y: number) => y / xy([0, 1])[1];
