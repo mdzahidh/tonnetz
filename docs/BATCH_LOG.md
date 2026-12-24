@@ -5,6 +5,28 @@ decisions taken on your behalf and why, tasks shelved and the question each wait
 musical grounds with the reason, and the test results. Review it when you are back; a decision you would have
 made differently becomes a feedback item.
 
+## 2026-12-24 (night) · On guitar, the Composer in time, and a review by Fable 5.2 (Claude Opus 5.6)
+
+**Tasks done.** F156 to F169 but F162 (68110ef, 3128a94); F170 sound and sight together (256cbde); F171 full or pentatonic
+(1f083b0); the review of everything since D3 and its fixes (0202057). Nothing pushed or deployed.
+
+**The review.** One High: the blues scale's copy drew a ♭5 on fret 23 of a 22-fret neck, in A and in E. Four Medium: a link
+wrote over the user's own progression; Move to another key named a mode's home as a minor key; the More menu opened past the
+dock; a link could carry a shape no hand can hold. The rest Low. Every one traced in the code and fixed, but one:
+- Not changed: in Distances a 7th chord's box has its triad's color, as its triangle on the map has. The card of a move gives
+  the 7th chord's own distance. It is what F164 says; whether the legend should say so is Zahid's to judge.
+
+**Decisions taken.**
+- A link's progression is kept in the browser only once it is worked on; the user's own then waits in the More menu.
+- Undoing a move to another key moves the key back too.
+- Sound taken away by the system (a call, in Safari) ends the play rather than showing it run in silence.
+
+**Waits on Zahid.** F162: a whole song opens with one row with shapes (recommended), or several rows of names. F132: which
+guitar sound. U6 can be closed: its check passes in both browsers.
+
+**Tests (on 0202057).** bin/test: 1063 passed; golden 38832/38832; story 657/657. ui-check: 119 passed in WebKit and in
+Chromium, 2 known (U3, U5). Audit: 0 High. Not tried: a real Bluetooth device.
+
 ## 2026-12-23 (night) · C2 to C6, a place to compose (Claude Opus 5.6; one Fable read)
 
 **Tasks done.** C2 the chord's view and the library (fc42156); C3 a mode as home (80bb542); C4 the key's view and Change
