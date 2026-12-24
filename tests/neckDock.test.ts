@@ -1,7 +1,7 @@
 // @vitest-environment happy-dom
 // The neck under the map (src/view/neckDock.ts), rendered in-process: what it draws in a box, and what it names.
 import { describe, expect, it, vi } from 'vitest';
-import { askShape, renderDock, showOnNeck } from '../src/view/neckDock';
+import { askShape, bluesScale, DOT, modeScale, renderDock, showOnNeck } from '../src/view/neckDock';
 import { fx, pickBox, wire } from '../src/view/neck';
 import { readChord } from '../src/view/chordText';
 import { boxes, TUNING } from '../src/view/voicings';
@@ -122,10 +122,39 @@ describe('decision 29 (RR2A4): the root-position diminished triad on the low set
   });
 });
 
+describe('F156: the modes beside the key (MAP-29)', () => {
+  const strip = (tonic: string, minor: boolean, T: string, mode: number, level: 'beginner' | 'intermediate' = 'intermediate') => {
+    const el = document.createElement('div'), host = document.createElement('div');
+    showOnNeck('scale');
+    renderDock(el, { T, home: { name: tonic, minor }, key: { tonic, kind: minor ? 'm' : '' }, keyName: `${tonic} ${minor ? 'minor' : 'major'}`, chord: null, level, mode, strip: host });
+    return host;
+  };
+  const said = (q: { name: string; notes: [string, string][] }) => `${q.name}: ${q.notes.map(n => n.join('')).join(' ')}`;
+  it('what a key or a mode says of itself when pointed at: its notes from home, each with its interval', () => {
+    expect(said(modeScale('C', 0))).toBe('C Ionian: C1 D2 E3 F4 G5 A6 B7'); expect(said(modeScale('C', 1))).toBe('D Dorian: D1 E2 F♭3 G4 A5 B6 C♭7');
+    expect(said(modeScale('C', 5))).toBe('A Aeolian: A1 B2 C♭3 D4 E5 F♭6 G♭7'); expect(said(modeScale('F♯', 3))).toBe('B Lydian: B1 C♯2 D♯3 E♯♯4 F♯5 G♯6 A♯7');
+    expect(said(bluesScale('A', 1))).toBe('A blues scale: A1 C♭3 D4 E♭♭5 E5 G♭7'); expect(said(modeScale('C', 0, 'beginner'))).toBe('C Ionian: C D E F G A B');
+  });
+  it('in every key, each mode’s formula is the standard one', () => {
+    const F = ['1 2 3 4 5 6 7', '1 2 ♭3 4 5 6 ♭7', '1 ♭2 ♭3 4 5 ♭6 ♭7', '1 2 3 ♯4 5 6 7', '1 2 3 4 5 6 ♭7', '1 2 ♭3 4 5 ♭6 ♭7', '1 ♭2 ♭3 4 ♭5 ♭6 ♭7'];
+    for (const T of ROOTS) F.forEach((f, i) => { const m = modeScale(T, i); expect(m.notes.map(n => n[1]).join(' '), m.name).toBe(f); expect(new Set(m.notes.map(n => n[0][0])).size, m.name).toBe(7); });
+  });
+  it('the modes stand in three groups by the triad on their home, brightest first', () => {
+    const rows = [...strip('C', false, 'C', 0).querySelectorAll('.ss-row')].map(r => r.querySelector('.ss-kind')!.textContent + ': ' + [...r.querySelectorAll('.mode-chip')].map(b => b.querySelector('b')!.textContent + b.lastChild!.textContent).join(', '));
+    expect(rows).toEqual(['Major: F Lydian, C Ionian, G Mixolydian', 'Minor: D Dorian, A Aeolian, E Phrygian', 'Diminished: B Locrian']);
+  });
+  it('Beginner has no modes to turn to', () => { expect(strip('C', false, 'C', 0, 'beginner').querySelectorAll('.mode-chip').length).toBe(0); });
+});
+
 describe('F157: the 22-fret neck (NECK-4)', () => {
   it('each fret is narrower than the last, and two dots side by side never touch', () => {
     for (let f = 2; f <= 22; f++) expect(wire(f) - wire(f - 1), `fret ${f}`).toBeLessThan(wire(f - 1) - wire(f - 2));
-    for (let f = 2; f <= 22; f++) expect(fx(f) - fx(f - 1), `fret ${f}`).toBeGreaterThan(2 * 12.5 + 1);
+    for (let f = 2; f <= 22; f++) expect(fx(f) - fx(f - 1), `fret ${f}`).toBeGreaterThan(2 * DOT + 3);
+  });
+  it('two picked notes on neighboring strings never touch, outlines and all', () => {
+    const el = document.createElement('div'); renderDock(el, { T: 'C', home: { name: 'C', minor: false }, key: { tonic: 'C', kind: '' }, keyName: 'C major', chord: null, level: 'intermediate' });
+    const ys = [...new Set([...el.querySelectorAll('circle.sc-dot')].map(c => Number(c.getAttribute('cy'))))].sort((a, b) => a - b);
+    expect(ys.length).toBe(6); for (let i = 1; i < 6; i++) expect(ys[i] - ys[i - 1]).toBeGreaterThan(2 * DOT + 4);
   });
   it('a shape of the Composer in the copy of any box turns the neck to that copy', () => {
     const r = readChord('C'), c = r.ok ? r.chord : null!;

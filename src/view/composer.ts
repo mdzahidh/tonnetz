@@ -26,6 +26,8 @@ interface Host {
   show(c: TypedChord, grip: Frets | null): void;
   /** the chord sounding, on the map and the neck; null when it stops */
   sound(c: TypedChord | null, grip?: Frets | null): void;
+  /** the color the chord has on the map in the color code picked, and the ink a name takes over it; null: none (F164) */
+  fill(c: TypedChord): [string, string] | null;
   move(tonic: string): void;
   /** is there height for the chords' shapes, with the map still readable */
   roomy(): boolean;
@@ -163,10 +165,15 @@ export function makeComposer(host: Host) {
     });
     if (!slots.length) inside.push(H('p', { class: 'cempty' }, 'Add a chord here, or press + on a chord on the map, on the neck or in the panel.'));
     inside.push(joins, H('div', { class: 'cghost', hidden: '' }), H('div', { class: 'chead', ...(slots.length ? {} : { hidden: '' }) }));
-    track.replaceChildren(...inside); head(paused ?? (slots.length ? startOf(slots, at) : 0));
+    track.replaceChildren(...inside); paint(); head(paused ?? (slots.length ? startOf(slots, at) : 0));
     host.changed();
   }
   const head = (beat: number) => { const h = track.querySelector<HTMLElement>('.chead'); if (h) h.style.left = `${X(beat)}px`; const t = bar.querySelector('.ctime b'), s = clock(beat); if (t && t.textContent !== s) t.textContent = s; };
+  /** each chord in its color on the map: the color code or the key changed, or the timeline was drawn */
+  function paint() {
+    track.querySelectorAll<HTMLElement>('.cslot').forEach(b => { const n = song.slots[Number(b.dataset.i)]?.name, c = n ? chordOf(n) : null, f = c && host.fill(c);
+      b.classList.toggle('filled', !!f); b.style.setProperty('--fill', f ? f[0] : ''); b.style.setProperty('--fill-ink', f ? f[1] : ''); });
+  }
   /** the slot at hand marked and in sight, without drawing the rest again */
   function mark(i: number, on = false) {
     track.querySelectorAll<HTMLElement>('.cslot').forEach(b => { const me = Number(b.dataset.i) === i; b.classList.toggle('sel', me); b.classList.toggle('sounding', me && on); });
@@ -270,7 +277,7 @@ export function makeComposer(host: Host) {
     else return;
     e.preventDefault(); e.stopPropagation();
   });
-  return { el, /** the window's height changed: with or without the shapes */ fit() { if (host.read().open && !stop && shapes !== (wants ?? host.roomy())) draw(); }, linked: linked !== null && song.slots.length > 0, draw, keep, halt, count: () => song.slots.filter(s => s.name).length,
+  return { el, /** the window's height changed: with or without the shapes */ fit() { if (host.read().open && !stop && shapes !== (wants ?? host.roomy())) draw(); }, linked: linked !== null && song.slots.length > 0, draw, paint, keep, halt, count: () => song.slots.filter(s => s.name).length,
     /** chords put in from anywhere else in the app: where they begin on the very chord chosen here, it is not put in twice (F124) */
     take(cs: TypedChord[]) { const s = here(), on = s?.name ? chordOf(s.name) : null, all = on && cs.length > 1 && sameChord(cs[0], on) ? cs.slice(1) : cs; add(all.map(c => ({ name: c.name, beats: meter })), false, all !== cs); },
     /** the chord on the neck, in the shape drawn there */

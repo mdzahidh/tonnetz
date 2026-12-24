@@ -17,6 +17,7 @@ import { partsOf as parts } from './voicings';
 import type { TypedChord } from './chordText';
 import { info } from './info';
 import { popup } from './popup';
+import { scaleTip, type ScaleSaid } from './scaleTip';
 import { bandX, boxIndex, copyOf, neckFrame, pcAt, pickBox, wire, X0 } from './neck';
 import { H, S, warnIcon, starPath } from './svg';
 import { INTERVALS, intervalNote, pcOf, pretty, spellUp } from './theory';
@@ -73,6 +74,16 @@ const MODES: [string, string][] = [
 const MODE_GROUPS: [string, number[]][] = [['Major', [3, 0, 4]], ['Minor', [1, 5, 2]], ['Diminished', [6]]];
 const LOCRIAN = 6;
 let modeFor = '', modePick = 0;
+/** a mode of a major key's seven notes (T, the key they spell; i, the note that is home: 0 the major key itself, 5 its
+ *  relative minor): its notes from home, each with its interval */
+export function modeScale(T: string, i: number, level?: string): ScaleSaid {
+  const root = pretty(spellUp(T, i, MAJ[i]));
+  return { name: `${root} ${MODES[i][0]}`, more: `${MODES[i][1][0].toUpperCase()}${MODES[i][1].slice(1)}`,
+    notes: MAJ.map((_, k): [string, string] => { const j = (i + k) % 7, acc = mod(MAJ[j] - MAJ[i], 12) - MAJ[k]; return [pretty(spellUp(T, j, MAJ[j])), level === 'beginner' ? '' : (acc < 0 ? '♭' : acc > 0 ? '♯' : '') + (k + 1)]; }) };
+}
+/** a scale of the blues on a root, said the same way */
+export const bluesScale = (root: string, i: number, level?: string): ScaleSaid => ({ name: `${root} ${BLUES_SCALES[i][0]}`, more: `${BLUES_SCALES[i][2][0].toUpperCase()}${BLUES_SCALES[i][2].slice(1)}`,
+  notes: BLUES_SCALES[i][1].map((f): [string, string] => [intervalNote(root, f), level === 'beginner' ? '' : INTERVALS[f]]) });
 
 /** the interval above home of the note k letters up, `acc` half steps off the major scale's: short (M3) and long */
 function interval(k: number, acc: number, semis: number) {
@@ -118,6 +129,8 @@ function seg<T extends string>(label: string, opts: readonly (readonly [T, strin
 
 // ---------------------------------------------------------------- the dock
 export interface DockInput {
+  /** where the key's notes and modes stand (F156): beside the key's button; without one, over the neck */
+  strip?: HTMLElement;
   T: string;                                  // the key's relative major, which spells its notes
   home: { name: string; minor: boolean };
   key: Key;
@@ -142,7 +155,7 @@ export interface DockInput {
   reshape?(c: TypedChord, frets: Frets): void;
 }
 
-// the Blues view's scales, as frets above its root: what the text beside the neck offers in place of the modes
+// the Blues view's scales, as frets above its root: what the header offers in place of the modes
 const BLUES_SCALES: [string, number[], string, Parameters<typeof info>[0]][] = [
   ['minor pentatonic', [0, 3, 5, 7, 10], 'the three roots and their ♭7s', 'pentatonic'],
   ['blues scale', [0, 3, 5, 6, 7, 10], 'the minor pentatonic and the ♭5', 'bluesScale'],
@@ -155,37 +168,26 @@ let shapeFor = '', shapePick = 0, triadFor = '', triadPick = 0;
 // the neck's legend: a card from its button, as the help mark's (F66): closed at first; a click outside or Esc closes it
 /** the open legend card's placing, kept for the one observer below (the neck is drawn afresh on every change) */
 let placeLegend = () => {};
-/** where the neck's words and the key's column go when the dock is short of room for them beside the neck (F62): a
- *  floating card the app gives; null, beside the neck as ever */
-let sideHost: HTMLElement | null = null, lastHost: HTMLElement | null = null;
-export const setSideHost = (h: HTMLElement | null) => { sideHost = h; };
 new ResizeObserver(() => requestAnimationFrame(() => placeLegend())).observe(document.body);
 /** the map has a new view (the panels fitted again): the neck's legend card finds its place again */
-export const placeNeckLegend = () => requestAnimationFrame(() => { placeLegend(); alignTools(); });
-/** the chord's controls under its tab (F82), placed again as the neck changes size */
-let alignTools = () => {};
-/** the room beside the key's column from which the row over the neck is one line, whole, or with the triads' strings in a menu */
-const ROW_WHOLE = 1150, ROW_MENU = 630, ROW_ROOM = 676;
+export const placeNeckLegend = () => requestAnimationFrame(() => placeLegend());
 const chevronDown = () => { const s = S('svg', { viewBox: '0 0 12 12', width: 12, height: 12, 'aria-hidden': 'true' });
   s.append(S('path', { d: 'M2.5 4.5 6 8l3.5-3.5', fill: 'none', stroke: 'currentColor', 'stroke-width': 2, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' })); return s; };
 let setsOpen = false, syncSets = () => {};
 popup({ el: () => document.querySelector('.ds-tools .sets'), open: () => setsOpen && !!document.querySelector('.ds-tools .sets'),
   close: () => { setsOpen = false; syncSets(); }, back: () => document.querySelector<HTMLElement>('.sets-more') });
-new ResizeObserver(() => requestAnimationFrame(() => alignTools())).observe(document.body);
 let nkLegendOpen = false, syncNk = () => {};
 popup({ el: () => document.querySelector('.nk-legend'), open: () => nkLegendOpen && !!document.querySelector('.nk-legend'),
   close: () => { nkLegendOpen = false; syncNk(); }, back: () => document.querySelector<HTMLElement>('.nk-legend .lg-btn') });
-// the notes on what the neck shows (F77): a card from its button beside the subject, by the one popup rule (F66)
-let notesOpen = false, syncNotes = () => {};
-popup({ el: () => document.querySelector('.nk-notes'), open: () => notesOpen && !!document.querySelector('.nk-notes'),
-  close: () => { notesOpen = false; syncNotes(); }, back: () => document.querySelector<HTMLElement>('.nk-notes-btn') });
-/** the notes' mark: a page with its lines of text, in the text color */
-const notesIcon = () => {
-  const g = S('svg', { viewBox: '0 0 20 20', width: 18, height: 18, 'aria-hidden': 'true' });
-  g.append(S('rect', { x: 3.5, y: 2.5, width: 13, height: 15, rx: 2, fill: 'none', stroke: 'currentColor', 'stroke-width': 1.6 }),
-    S('path', { d: 'M6.5 7 H13.5 M6.5 10 H13.5 M6.5 13 H11', fill: 'none', stroke: 'currentColor', 'stroke-width': 1.6, 'stroke-linecap': 'round' }));
-  return g;
-};
+// what is said of the neck's subject is written under its controls (F165), in the room there; a longer one opens from its "more"
+let noteOpen = false, syncNote = () => {};
+popup({ el: () => document.querySelector('.nk-note'), open: () => noteOpen && !!document.querySelector('.nk-note'),
+  close: () => { noteOpen = false; syncNote(); }, back: () => document.querySelector<HTMLElement>('.nk-more') });
+new ResizeObserver(() => requestAnimationFrame(() => syncNote())).observe(document.body);
+/** a picked note's radius, in the drawing's units: two on neighboring strings (30 apart) or frets keep a clear gap, outlines and all */
+export const DOT = 11.5;
+/** the other notes', behind them */
+const DIM = 7.8;
 /** the legend's mark, as the map's: a key's marks in a column */
 const legendIcon = () => {
   const g = S('svg', { viewBox: '0 0 20 20', width: 18, height: 18, 'aria-hidden': 'true' });
@@ -206,7 +208,7 @@ export function renderDock(el: HTMLElement, o: DockInput) {
   const redraw = () => renderDock(el, o);
   const set = (f: () => void) => () => { f(); save(); redraw(); };
   const names = MAJ.map((f, i) => pretty(spellUp(T, i, f)));        // T major, from T: the key's seven notes
-  // (the scale beside the neck is the home's; Locrian alone is looked at without being home, its own chord diminished)
+  // (the strip's scale is the home's; Locrian alone is looked at without being home, its own chord diminished)
   const homeMode = o.mode ?? (home.minor ? 5 : 0), keyId = `${T}|${home.minor}|${homeMode}`;
   if (modeFor !== keyId) { modeFor = keyId; modePick = homeMode; }
   const turnTo = (i: number) => { view = 'scale'; if (o.setMode && i !== LOCRIAN) { modePick = i; o.setMode(i); } else { modePick = i; redraw(); } };
@@ -216,7 +218,7 @@ export function renderDock(el: HTMLElement, o: DockInput) {
   // notes the app cannot name (C D♭ D) have no chord scale and no avoid notes: their notes and numbers only (SAY-1)
   const less = !!c && (saysLess(c) || (!!o.blues && !blDom));
   // the chord's scale as one of the key's modes (Em in C: E Phrygian), or -1 (E7 in A minor: E Phrygian dominant).
-  // The table beside the neck never follows the chord by itself: the reader turns it, from the chips or the caption
+  // The strip never follows the chord by itself: the reader turns it, from the chips or the caption
   // (the chord scale's name may carry a gloss, "C Ionian (major)": the mode is the name before it)
   const chordModeIx = sc && !o.blues ? MAJ.findIndex((_, i) => sc.name.replace(/ \(.*\)$/, '') === `${names[i]} ${MODES[i][0]}`) : -1;
   const keyMode = home.minor ? 5 : 0;
@@ -224,62 +226,43 @@ export function renderDock(el: HTMLElement, o: DockInput) {
   const bl = o.blues;
   const modeRoot = bl ? home.name : names[modePick];
   const spell = (pc: number) => intervalNote(home.name, pc - pcOf(home.name));
-  let scaleName: string, showPcs: number[], backPcs: number[], text: HTMLElement;
+  let scaleName: string, showPcs: number[], backPcs: number[], strip: HTMLElement;
+  const about: string[] = [];                // what is said of the scale, on the neck's words
   if (bl) {
     // ---- the text, in the blues: the scale picked, from the blues' root, and the three scales (Beginner: the
     // minor pentatonic, by its notes)
     if (beginner) bluesPick = 0;
     const [nm, frets, what, id] = BLUES_SCALES[bluesPick];
     scaleName = `${modeRoot} ${nm}`; showPcs = frets.map(f => mod(pcOf(modeRoot) + f, 12)); backPcs = BLUES_BACK.map(f => mod(pcOf(modeRoot) + f, 12));
-    const table = H('table', { class: 'smap', 'aria-label': `The notes of the ${scaleName}` },
-      H('tbody', {},
-        H('tr', {}, H('th', {}, 'Note'), ...frets.map((f, k) => H('td', { class: k ? '' : 'home' }, spell(pcOf(modeRoot) + f)))),
-        ...(beginner ? [] : [H('tr', { class: 'iv' }, H('th', {}, 'Interval'), ...frets.map(f => H('td', {}, INTERVALS[f])))])));
     const chip = (i: number) => {
-      const b = H('button', { type: 'button', class: 'mode-chip', 'aria-pressed': String(v === 'scale' && i === bluesPick), title: `${modeRoot} ${BLUES_SCALES[i][0]}: ${BLUES_SCALES[i][2]}` },
-        H('b', {}, modeRoot), ` ${BLUES_SCALES[i][0]}`);
+      const b = H('button', { type: 'button', class: 'mode-chip', 'aria-pressed': String(v === 'scale' && i === bluesPick) }, BLUES_SCALES[i][0]);
+      scaleTip(b, () => bluesScale(modeRoot, i, o.level));
       b.addEventListener('click', () => { bluesPick = i; view = 'scale'; redraw(); });
       return b;
     };
-    text = H('div', { class: 'ds-text' },
-      H('p', { class: 'ds-title' }, H('b', {}, scaleName[0].toUpperCase() + scaleName.slice(1)), ` · ${what}`, info(id)),
-      table, ...(beginner ? [] : [H('p', { class: 'mg-head' }, 'Scales'), H('div', { class: 'modes blues' }, H('div', { class: 'mg-chips' }, ...BLUES_SCALES.map((_, i) => chip(i)))),
-        // (practice: the major pentatonic's 3rd of the I rubs the IV7's ♭7, C♯ against C in A: over all three chords
-        // the minor pentatonic or the blues scale, RNB4)
-        H('p', { class: 'mg-note' }, 'Over all three chords, the minor pentatonic or the blues scale; over the I, the major pentatonic too.')]));
+    // (practice: the major pentatonic's 3rd of the I rubs the IV7's ♭7, C♯ against C in A: over all three chords the
+    // minor pentatonic or the blues scale, RNB4)
+    about.push(what, ...(beginner ? [] : ['Over all three chords, the minor pentatonic or the blues scale; over the I, the major pentatonic too.']));
+    strip = H('div', { class: 'scale-strip', role: 'group', 'aria-label': 'Scales' }, ...(beginner ? [] : [H('span', { class: 'ss-title' }, 'Scales', info(id)), H('div', { class: 'ss-modes' }, ...BLUES_SCALES.map((_, i) => H('div', { class: 'ss-row' }, chip(i))))]));
   } else {
     scaleName = `${modeRoot} ${MODES[modePick][0]}`; showPcs = names.map(pcOf); backPcs = showPcs;
 
-    // ---- the text: the scale (or mode) from its home, and the modes
-    const rows = MAJ.map((_, k) => {
-      const f = mod(MAJ[(modePick + k) % 7] - MAJ[modePick], 12), acc = f - MAJ[k];
-      const formula = (acc ? (acc < 0 ? '♭' : '♯') : '') + (k + 1);
-      return { name: names[(modePick + k) % 7], deg: String(k + 1), formula, ...interval(k, acc, f) };
-    });
-    const table = H('table', { class: 'smap', 'aria-label': `The notes of ${modeRoot} ${MODES[modePick][0]} from home` },
-      H('tbody', {},
-        H('tr', {}, H('th', {}, 'Note'), ...rows.map((r, k) => H('td', { class: k ? '' : 'home' }, r.name))),
-        H('tr', { class: 'iv' }, H('th', {}, 'Interval'), ...rows.map(r => H('td', { title: `${r.long}, ${r.semis} half step${r.semis === 1 ? '' : 's'} above ${modeRoot}` },
-          r.formula, H('small', {}, r.short))))));
+    // ---- beside the key's button (F156): the modes of its seven notes, grouped by the triad on their home, each a button
+    // that makes it the home; its notes and intervals are said when it is pointed at, as the key's own are
+    const isKey = modePick === keyMode;
     const chip = (i: number) => {
-      // the key's own scale (A Aeolian in A minor) wears the home's red ring, picked or not
-      const b = H('button', { type: 'button', class: 'mode-chip' + (i === keyMode ? ' key' : '') + (i === chordModeIx ? ' chord' : ''), 'aria-pressed': String(i === modePick),
-        title: `${names[i]} ${MODES[i][0]}: ${MODES[i][1]}${i === keyMode ? `; the scale of ${keyName}, the key you picked` : ''}${i === chordModeIx ? `; the scale of ${c!.name}, the chord you picked` : ''}` },
+      // (the key's own mode wears the home's red; the chord's scale the chord's color)
+      const g = MODE_GROUPS.findIndex(([, is]) => is.includes(i));
+      const b = H('button', { type: 'button', class: `mode-chip ${['maj', 'min', 'dim'][g]}` + (i === keyMode ? ' key' : '') + (i === chordModeIx ? ' chord' : ''), 'aria-pressed': String(i === modePick) },
         H('b', {}, names[i]), ` ${MODES[i][0]}`);
+      scaleTip(b, () => { const s = modeScale(T, i); return { ...s, more: `${s.more}${i === keyMode ? `: ${keyName}, the key you picked` : ''}${i === chordModeIx ? `. The scale of ${c!.name}, the chord you picked` : ''}` }; });
       b.addEventListener('click', () => turnTo(i));
       return b;
     };
-    const chips = H('div', { class: 'modes', role: 'group', 'aria-label': 'Mode' }, ...MODE_GROUPS.map(([g, is]) =>
-      H('div', { class: 'mode-group', role: 'group', 'aria-label': `${g} modes` }, H('span', { class: 'mg-label' }, g), H('div', { class: 'mg-chips' }, ...is.map(chip)))));
-    const isKey = modePick === (home.minor ? 5 : 0);
-    text = beginner
-      ? H('div', { class: 'ds-text' }, H('p', { class: 'ds-title' }, H('b', {}, `The notes of ${keyName}`), info('keyNeck')),
-        H('table', { class: 'smap', 'aria-label': `The notes of ${keyName}` }, H('tbody', {},
-          H('tr', {}, H('th', {}, 'Note'), ...rows.map((r, k) => H('td', { class: k ? '' : 'home' }, r.name))))))
-      : H('div', { class: 'ds-text' },
-        H('p', { class: 'ds-title' }, H('b', {}, `${modeRoot} ${MODES[modePick][0]}`), ` · ${isKey ? keyName : MODES[modePick][1]}`, info('keyNeck')),
-        table, H('p', { class: 'mg-head' }, 'Modes', info('modes')), chips,
-        ...(modePick === LOCRIAN ? [H('p', { class: 'mg-note' }, `Its own chord, ${names[6]}°, has no perfect 5th to rest on, so Locrian is a scale to play over ${names[6]}ø7, not a home.`)] : []));
+    strip = H('div', { class: 'scale-strip', role: 'group', 'aria-label': 'Modes' }, ...(beginner ? [] : [H('span', { class: 'ss-title' }, 'Modes', info('modes')),
+      H('div', { class: 'ss-modes keyed' }, ...MODE_GROUPS.map(([g, is]) => H('div', { class: `ss-row ${g.toLowerCase()}`, role: 'group', 'aria-label': `${g} modes` }, H('span', { class: 'ss-kind' }, g), ...is.map(chip))))]));
+    if (!beginner) about.push(isKey ? `${keyName}, the key you picked` : `${MODES[modePick][1]}: the ${keyName} scale from ${pretty(modeRoot)}`,
+      ...(modePick === LOCRIAN ? [`Its own chord, ${names[6]}°, has no perfect 5th to rest on, so Locrian is a scale to play over ${names[6]}ø7, not a home.`] : []));
   }
 
   // ---- what is shown: the 1, each note's name and label, the notes drawn bold
@@ -376,7 +359,7 @@ export function renderDock(el: HTMLElement, o: DockInput) {
   }) : undefined;
   const { svg, x, y } = neckFrame(bx, all, keyName, home.minor && !majPent,
     `The ${keyName} neck: ${v === 'chord' ? c!.name : scaleName}, ${allOn ? 'all boxes' : `the ${bx.shape} box${copy ? ', and again 12 frets up' : ''}`}`,
-    { sp: 27, shade: !allOn, onPick: (_, u) => { high = u; if (st.all) { st.all = false; save(); } }, ...(up === undefined ? {} : { up }), ...(beginner ? {} : { all: { on: allOn, pick: set(() => { st.all = true; }) } }),
+    { sp: 30, shade: !allOn, onPick: (_, u) => { high = u; if (st.all) { st.all = false; save(); } }, ...(up === undefined ? {} : { up }), ...(beginner ? {} : { all: { on: allOn, pick: set(() => { st.all = true; }) } }),
       // a chord other than the tonic takes another shape in each box (G in C's G box is its D shape): name that
       // (named from the voicing drawn there, where one is: Bm in G major's C box, frets 7–10, is the Em-shape barre 799777)
       // (each label from the shape drawn in its box: the one picked in the box on show, the first elsewhere and
@@ -493,11 +476,11 @@ export function renderDock(el: HTMLElement, o: DockInput) {
     // with; and only where the chord is shown, its box, as its shape)
     const av = advanced && v === 'chord' && !bl && sc && !less && !sc.outside && (allOn || inside(f)) ? sc.notes.find(n => n.avoid && pcOf(n.name) === pc) : undefined;
     const cls = (pc === homePc ? ' home' : '') + (av ? ' avoid' : '');
-    const dot = S('circle', { cx: x(f), cy: y(s), r: 7, class: 'sc-dot dim' + cls });
+    const dot = S('circle', { cx: x(f), cy: y(s), r: DIM, class: 'sc-dot dim' + cls });
     if (av) { dot.append(S('title', {}, `${pretty(av.name)}, the ${av.label}: an avoid note over ${c!.name}`)); avoidSeen = true; }
     svg.append(dot,
       S('text', { x: x(f), y: y(s) + 3, class: 'sc-lab dim' + cls, 'text-anchor': 'middle' }, label(pc)));
-    if (pc === homePc) homeStar(x(f), y(s), 7);
+    if (pc === homePc) homeStar(x(f), y(s), DIM);
   }
   svg.append(...under);
   // a muted string: a red x at both its ends, by the nut and past the last fret, so it reads from anywhere on the neck
@@ -514,18 +497,18 @@ export function renderDock(el: HTMLElement, o: DockInput) {
     const g = S('g', { class: 'sc-note' + cls + (away.has(at) ? ' away' : '') });
     g.append(S('title', {}, `${nameOf(pc)}: ${ivOf(pc)} from ${pretty(one)}${pc === homePc && pc !== onePc ? `; the key’s home` : ''} (string ${6 - s}, fret ${f})`),
       // the note's name over its interval, both in the dot
-      S('circle', { cx: x(f), cy: y(s), r: 12.5, class: 'sc-dot' + cls }),
-      S('text', { x: x(f), y: y(s) - 0.5, class: 'sc-lab' + cls, 'text-anchor': 'middle' }, label(pc)),
-      S('text', { x: x(f), y: y(s) + 8.5, class: 'sc-iv' + cls, 'text-anchor': 'middle' }, ivOf(pc)));
+      S('circle', { cx: x(f), cy: y(s), r: DOT, class: 'sc-dot' + cls }),
+      S('text', { x: x(f), y: y(s) + 0.2, class: 'sc-lab' + cls, 'text-anchor': 'middle' }, label(pc)),
+      S('text', { x: x(f), y: y(s) + 8.8, class: 'sc-iv' + cls, 'text-anchor': 'middle' }, ivOf(pc)));
     const k = fingerAt.get(at);
     if (k) {     // the finger, a dark badge on the string at the dot's right, clear of every other note of the
       // shape (one note a string, the next string's 30px off); a barre's once, on its lowest string
-      const bx_ = x(f) + 18, by = y(s);
+      const bx_ = x(f) + DOT + 5.5, by = y(s);
       g.append(S('circle', { cx: bx_, cy: by, r: 7, class: 'fd-finger' }),
         S('text', { x: bx_, y: by + 3.5, class: 'fd-finger-n', 'text-anchor': 'middle' }, String(k)));
       g.querySelector('title')!.textContent += `; finger ${k}`;
     }
-    if (pc === homePc) homeStar(x(f), y(s), 12.5);
+    if (pc === homePc) homeStar(x(f), y(s), DOT);
     svg.append(g);
   }
   // Advanced: each triad's inversion (R, 1st, 2nd: the bass, on its lowest string, decides), by its middle note, in
@@ -534,10 +517,10 @@ export function renderDock(el: HTMLElement, o: DockInput) {
     const obst: [number, number, number][] = [];           // [x, y, radius]
     for (let s_ = 0; s_ < 6; s_++) for (let f = 0; f <= LAST_FRET; f++) {
       const at = `${s_},${f}`;
-      if (bold.has(at)) obst.push([x(f), y(s_), 12.5]);
-      else if (backPcs.includes(pcAt(s_, f))) obst.push([x(f), y(s_), 7]);
+      if (bold.has(at)) obst.push([x(f), y(s_), DOT]);
+      else if (backPcs.includes(pcAt(s_, f))) obst.push([x(f), y(s_), DIM]);
       const k = fingerAt.get(at);
-      if (k) obst.push([x(f) + 18, y(s_), 7]);
+      if (k) obst.push([x(f) + DOT + 5.5, y(s_), 7]);
     }
     const segs: [number, number, number, number][] = linked.flatMap(t => t.frets.slice(1).map((f, i) =>
       [x(t.frets[i]), y(t.set + i), x(f), y(t.set + i + 1)] as [number, number, number, number]));
@@ -606,7 +589,7 @@ export function renderDock(el: HTMLElement, o: DockInput) {
       const host = wrap.getBoundingClientRect(), w = card.offsetWidth, h = card.offsetHeight, nk = svg.getBoundingClientRect();
       const lefts = [34, -(w + 6)];   // beside its button, never at the neck's far end (Zahid, F62: it must read as the button's)
       const avoid: [DOMRect, number][] = [
-        ...[...(wrap.closest('.dock-scale')?.querySelectorAll('.ds-text > *') ?? [])].map(e => [e.getBoundingClientRect(), 3] as [DOMRect, number]),
+        ...[...(wrap.closest('.dock-scale')?.querySelectorAll('.ds-tools > *') ?? [])].map(e => [e.getBoundingClientRect(), 3] as [DOMRect, number]),
         ...[...svg.querySelectorAll('.fd-box')].map(e => [e.getBoundingClientRect(), 1] as [DOMRect, number]),
         ...[...svg.querySelectorAll('circle:not(.dim)')].map(e => [e.getBoundingClientRect(), 2] as [DOMRect, number])];
       const cost = (l: number) => avoid.reduce((sum, [r, k]) => {
@@ -625,7 +608,7 @@ export function renderDock(el: HTMLElement, o: DockInput) {
     return wrap;
   };
 
-  // ---- the controls: one row over the neck, the same in every state (what does not apply is dimmed): the shape;
+  // ---- the controls, beside the neck, the same in every state (what does not apply is dimmed): the shape;
   // the triads with their strings, the low strings first, as players look for them; the fingers on the shape
   const pressed = (l: string, on: boolean, tip: string, go: () => void, off = false) => {
     const b = H('button', { type: 'button', 'aria-pressed': String(on), title: tip, ...(off ? { 'aria-disabled': 'true', class: 'off' } : {}) }, l);
@@ -634,7 +617,7 @@ export function renderDock(el: HTMLElement, o: DockInput) {
   };
   const either = (k: 'shape' | 'triads') => () => { if (beginner) return; st[k] = !st[k]; if (!st.shape && !st.triads) st[k === 'shape' ? 'triads' : 'shape'] = true; };
   let groups: HTMLElement[] = [];
-  // the triads' strings, where the row is short of room (F114): behind a button that names the set, as Distances' menu
+  // the triads' strings: behind a button that names the set, as Distances' menu
   const setsMore = H('button', { type: 'button', class: 'sets-more', 'aria-haspopup': 'true', title: 'Which strings the triads are on' },
     ...(st.triads && setNow !== null ? [setNow < 0 ? 'All' : SETS[setNow]] : []), chevronDown());
   if (v === 'chord') {
@@ -656,8 +639,6 @@ export function renderDock(el: HTMLElement, o: DockInput) {
 
     ];
     groups[1].classList.add('sets');
-    // ("Shape" alone where the row is short of room: the chord's name stands beside it)
-    groups[0].querySelector('button')!.replaceChildren(H('span', { class: 'long' }, 'Chord '), 'Shape');
     if (!st.triads) groups[1].classList.add('idle');
     // Beginner: the shape and its fingers; the triads come later
     if (beginner) groups.splice(1, 1);
@@ -678,7 +659,7 @@ export function renderDock(el: HTMLElement, o: DockInput) {
   const scaleRef = () => {
     const b = H('button', { type: 'button', class: 'mode-chip inline' + (chordModeIx === keyMode ? ' key' : ''), 'aria-pressed': 'false',
       title: `Show ${names[chordModeIx]} ${MODES[chordModeIx][0]} on the neck and beside it` }, H('b', {}, names[chordModeIx]), ` ${MODES[chordModeIx][0]}`);
-    b.addEventListener('click', () => { notesOpen = false; turnTo(chordModeIx); });
+    b.addEventListener('click', () => { noteOpen = false; turnTo(chordModeIx); });
     return b;
   };
   const outside = !!sc?.outside && !bl && !(c && asLeadingTone7(c, o.key));   // (B°7 in A minor is the key's G♯°7)
@@ -689,7 +670,7 @@ export function renderDock(el: HTMLElement, o: DockInput) {
     b.addEventListener('click', go);
     return b;
   };
-  // the scale (or mode) picked beside the neck, first: the neck's other subject, a tab like the chord's
+  // the scale (or mode) picked, first: the neck's other subject, a tab like the chord's
   const scaleLabel = cap(beginner && !bl ? `the ${keyName} scale` : scaleName);
   const scaleChip = H('button', { type: 'button', class: 'pc scale', 'aria-pressed': String(v === 'scale'), title: `Show ${scaleLabel} on the neck` }, scaleLabel);
   scaleChip.addEventListener('click', () => { view = 'scale'; redraw(); });
@@ -714,30 +695,25 @@ export function renderDock(el: HTMLElement, o: DockInput) {
   const lines: (string | Node)[][] = [];
   if (v === 'chord') {
     if (gripNow) lines.push([H('span', { class: 'ds-grip' }, `${fretString(gripNow)}, ${isStandard(gripNow.frets) ? 'a standard grip' : 'a shape that fits'}${left.length ? `, without its ${left.map(ordinal).join(' and ')}` : ''}`)]);
-    lines.push([`Its notes: ${c!.notes.map(n => alsoPlain(pretty(n), o.key)).join(' ')}`]);
+    lines.push([`Notes: ${c!.notes.map(n => alsoPlain(pretty(n), o.key)).join(' ')}`]);
     if (outside) lines.push([H('span', { class: 'warn' }, warnIcon(), `Outside ${keyName}`)]);
     else if (beginner) lines.push([`In ${keyName}`]);
     // (which scale players use over the three chords is said once, with the scales, under the list: F75)
+    // (the numbers count from its root, as the legend says; an unnamed chord's 1 is said here)
     if (!beginner) lines.push([H('span', { class: 'ds-how' }, ...(less ? [`Numbered from ${pretty(one)}`]
-      : blDom ? [`Numbered from ${pretty(one)}. Its chord scale, ${sc!.name.replace(/ \(.*\)$/, '')}, ${sc!.how}`]
-      : [`Numbered from ${pretty(one)}. Its scale`, ...(chordModeIx < 0 ? [`, ${sc!.name}, `] : [' ', scaleRef(), ' ']), `is ${sc!.how}`]))]);
-  } else if (!beginner) {
-    // (Beginner: the key's scale by its plain name, and no word of numbers the neck does not show there, G16)
-    lines.push([H('span', { class: 'ds-how' }, `Numbered from ${pretty(one)}` + (bl || modePick === (home.minor ? 5 : 0) ? '' : `: the ${keyName} scale from ${pretty(modeRoot)}`))]);
+      : blDom ? [`Scale: ${sc!.name.replace(/ \(.*\)$/, '')}, ${sc!.how}`]
+      : ['Scale: ', chordModeIx < 0 ? sc!.name : scaleRef(), `, ${sc!.how}`]))]);
+  } else {
+    for (const t of about) lines.push([t]);
   }
   const subjectName = v === 'chord' ? (pr0 => pr0 ? pr0.items[pr0.on].name : c!.name)(o.pair) : scaleLabel;
-  let notesEl: HTMLElement | null = null;
-  if (lines.length) {
-    const card = H('div', { class: 'nk-notes-card', role: 'dialog', 'aria-label': `About ${subjectName} on the neck` },
-      H('p', { class: 'gd-title' }, `${subjectName} on the neck`),
-      H('div', { class: 'ds-what' }, ...lines.map(l => H('p', {}, ...l))));
-    const btn = H('button', { type: 'button', class: 'nk-notes-btn', 'aria-label': `About ${subjectName} on the neck` }, notesIcon());
-    const sync = () => { card.hidden = !notesOpen; btn.setAttribute('aria-expanded', String(notesOpen)); btn.title = notesOpen ? 'Hide the notes' : `About ${subjectName} on the neck`; };
-    btn.addEventListener('click', () => { notesOpen = !notesOpen; sync(); });
-    syncNotes = sync; sync();
-    notesEl = H('span', { class: 'nk-notes' }, btn, card);
-  }
-  // (F111) what the shape drawn leaves out of the chord, beside its name: "no 9th"; nothing where it is whole
+  // (what the triads drawn need said comes with it; their choice, where there are two, stays with the controls)
+  for (const e of caption) if (!(e as HTMLElement).classList.contains('alts')) lines.push([H('span', { class: 'cc-said' }, e.textContent ?? '')]);
+  const said = H('div', { class: 'ds-what' }, ...lines.map((l, i) => H('span', { class: 'said' }, ...l, ...(i === lines.length - 1 ? [info('keyNeck')] : []))));
+  const moreB = H('button', { type: 'button', class: 'nk-more', hidden: '' }), note = H('div', { class: 'nk-note', role: 'note', 'aria-label': `About ${subjectName} on the neck` }, said, moreB);
+  syncNote = () => { note.classList.toggle('open', noteOpen); moreB.hidden = !noteOpen && said.scrollHeight <= said.clientHeight + 2; moreB.textContent = noteOpen ? 'less' : 'more'; moreB.setAttribute('aria-expanded', String(noteOpen)); };
+  moreB.addEventListener('click', () => { noteOpen = !noteOpen; syncNote(); });
+  requestAnimationFrame(() => syncNote());
   // the chord as it stands on the neck, into the Composer; or in place of the one chosen there, where that is this chord
   const puts: HTMLElement[] = [];
   if (v === 'chord' && c && o.take) {
@@ -745,52 +721,27 @@ export function renderDock(el: HTMLElement, o: DockInput) {
     puts.push(addButton(`${c.name}${fr ? ', in this shape,' : ''}`, () => { o.take!(c, fr); redraw(); }, 'put'));
     if (old) { const tip = `Use this shape for the ${old} chosen in the Composer`, b = H('button', { type: 'button', class: 'takeb swapin', title: tip, 'aria-label': tip }, drawn('M3 5.5h9.5M9.8 2.8l2.8 2.7-2.8 2.7M13 10.5H3.5M6.2 7.8 3.4 10.500l2.8 2.7')); b.addEventListener('click', () => { o.reshape!(c, fr!); redraw(); }); puts.push(b); }
   }
-  const leaves = v === 'chord' && left.length ? [H('span', { class: 'ds-left' }, `no ${left.map(ordinal).join(', ')}`)] : [];
   setsMore.addEventListener('click', () => { setsOpen = !setsOpen; syncSets(); });
   syncSets = () => { setsMore.setAttribute('aria-expanded', String(setsOpen)); setsMore.parentElement?.classList.toggle('open', setsOpen); };
   syncSets();
-  const subject = H('div', { class: 'ds-subject', role: 'group', 'aria-label': 'What the neck shows' }, ...chips, ...(notesEl ? [notesEl] : []), ...puts, ...leaves);
-  const tools = H('div', { class: 'ds-tools' }, ...groups);
-  // (F82) the tabs start where the board's notes do, at the open strings' column left of the nut (a share of the
-  // neck's width, so at any size). The chord's controls follow on the same line (F114). How the line is laid out goes
-  // by the room beside the key's column alone, never by the chord, so nothing jumps from chord to chord: whole; with
-  // the triads' strings in a menu; and where even that is too much, the controls on a line of their own, starting under
-  // the chord's tab or as far left as lets them end at the neck's right edge
-  const bar = H('div', { class: 'ds-bar' }, subject, tools);
-  alignTools = () => {
-    if (!tools.isConnected) return;
-    const grid = neck.parentElement!, col = parseFloat(getComputedStyle(grid).gridTemplateColumns.split(' ').pop()!) || grid.clientWidth;
-    const lines = col >= ROW_WHOLE ? 'whole' : col >= ROW_MENU ? 'menu' : 'two';
-    bar.className = `ds-bar ${lines}`;
-    // (on two lines the bass stands with the chord, where there is room)
-    const low = bar.querySelector('.dbass'), host = lines === 'two' ? subject : tools;
-    if (low && low.parentElement !== host) { if (host === tools) tools.prepend(low); else ([...subject.querySelectorAll('.takeb')].pop() ?? subject.lastElementChild!).after(low); }
-    subject.style.paddingLeft = `${Math.max(0, (X0 - 14 - 7) / svg.viewBox.baseVal.width * svg.getBoundingClientRect().width)}px`;
-    // (a neck narrower than its column, on a short window: the line starts further left, as far as it needs)
-    const tabs = parseFloat(subject.style.paddingLeft), right = grid.getBoundingClientRect().right, left = neck.getBoundingClientRect().left + (parseFloat(getComputedStyle(neck).paddingLeft) || 0);
-    const shift = lines === 'menu' ? Math.min(0, right - left - tabs - ROW_ROOM) : 0;
-    bar.style.marginLeft = shift ? `${Math.round(shift)}px` : '';
-    bar.style.width = lines === 'two' ? '' : `${Math.floor(right - left - shift)}px`;
-    if (lines !== 'two') { tools.style.paddingLeft = ''; return; }
-    tools.style.paddingLeft = '0px';
-    const chip = subject.querySelector<HTMLElement>('.pc:not(.scale)'), kids = [...tools.children] as HTMLElement[];
-    if (!chip || !kids.length) return;
-    const nr = neck.getBoundingClientRect(), pad = parseFloat(getComputedStyle(neck).paddingLeft) || 0;
-    const width = kids[kids.length - 1].getBoundingClientRect().right - kids[0].getBoundingClientRect().left;
-    const want = chip.getBoundingClientRect().left - nr.left - pad, room = neck.clientWidth - pad - (parseFloat(getComputedStyle(neck).paddingRight) || 0) - width;
-    tools.style.paddingLeft = `${Math.max(0, Math.min(want, room))}px`;
-  };
-  const legendEl = neckKey();
-  const neck = H('div', { class: 'ds-neck' }, bar, svg, ...(legendEl ? [legendEl] : []));
-  // what the neck shows, in words: under it where the dock stacks; beside it, over the key's column, where they sit
-  // side by side (a laptop's window: the neck keeps the height, F33)
-  const foot = H('div', { class: 'ds-foot' + (v === 'scale' ? ' of-scale' : '') }, ...(caption.length ? [H('div', { class: 'ds-row' }, ...caption)] : []));
-
-  // short of room (F62), the words and the key's column go to their floating card and the neck has the dock to itself
-  if (sideHost) { el.replaceChildren(H('div', { class: 'dock-scale crunch' }, neck)); sideHost.replaceChildren(foot, text); }
-  // (beside the neck, what it shows and the key's column are one column, scrolled as one: a long chord's words never
-  // squeeze the rest, F75)
-  else { lastHost?.replaceChildren(); el.replaceChildren(H('div', { class: 'dock-scale' }, H('div', { class: 'ds-side' }, foot, text), neck)); }
-  lastHost = sideHost;
-  alignTools(); requestAnimationFrame(alignTools);
+  // beside the neck (F156, F165), from the top: a switch, the scale or the chord, one or the other, the one not shown
+  // grayed; the chord's controls, with what puts it in the Composer; and what is said of what is shown. Against the
+  // neck's top left, as at the map's: its help and its legend
+  const side = (label: string, kind: View, ...kids: Node[]) => { const e = H('div', { class: `ds-mode${v === kind ? ' on' : ''}` }, H('span', { class: 'ds-label' }, H('span', { class: 'w' }, 'Show '), label), ...kids);
+    e.addEventListener('click', ev => { if (v !== kind && !(ev.target as Element).closest('button')) { view = kind; redraw(); } }); return e; };
+  const subject = H('div', { class: 'ds-subject', role: 'group', 'aria-label': 'What the neck shows: the scale or the chord' }, side('Scale:', 'scale', scaleChip),
+    ...(c ? [side('Chord:', 'chord', ...chips.slice(1).filter(e => !e.classList.contains('pc-rule')))] : []));
+  const legendEl = neckKey(), marks = H('div', { class: 'ds-marks' }, H('span', { class: 'ds-help' }), ...(legendEl ? [legendEl] : []));
+  // (the bass with the shapes: it decides which there are; after them what puts the chord in the Composer in just this
+  // shape; the triads, another thing to see, on a line of their own)
+  const line = (...k: Node[]) => (k.length ? [H('div', { class: 'ds-line' }, ...k)] : []), sets = groups.filter(g => g.classList.contains('sets'));
+  const shaped = groups.filter(g => !sets.includes(g)), last = shaped.pop();
+  const tools = H('div', { class: 'ds-tools' }, ...line(...shaped, ...(last ? [H('span', { class: 'ds-shape' }, last, ...puts)] : [])), ...line(...sets, ...caption.filter(e => (e as HTMLElement).classList.contains('alts'))));
+  // the two rows over the frets say whose they are, each with the article on the boxes (F166)
+  const head = (cls: string, t: string) => { const a = S('svg', { viewBox: '0 0 14 10', width: 14, height: 10, 'aria-hidden': 'true' });
+    a.append(S('path', { d: 'M1 5h11M8.500 1.500 12 5 8.500 8.500', fill: 'none', stroke: 'currentColor', 'stroke-width': 1.6, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' })); return H('div', { class: `boxhead ${cls}` }, info('boxes'), H('span', {}, t.split(' ')[0], H('span', { class: 'w' }, t.slice(t.indexOf(' ')))), a); };
+  const vb = svg.viewBox.baseVal, heads = [head('of-key', 'Key CAGED boxes'), ...(v === 'chord' ? [head('of-chord', 'Chord CAGED shapes')] : [])];
+  heads.forEach((h, i) => { h.style.top = `${[14, 38][i] / vb.height * 100}%`; h.style.right = `${100 - 34 / vb.width * 100}%`; });
+  el.replaceChildren(...(o.strip ? [] : [strip]), H('div', { class: 'dock-scale' }, H('div', { class: 'ds-side' }, subject, ...(tools.childElementCount ? [tools] : []), note), H('div', { class: 'ds-neck' }, svg, ...heads, marks)));
+  o.strip?.replaceChildren(strip);
 }

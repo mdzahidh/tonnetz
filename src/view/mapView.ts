@@ -9,6 +9,8 @@ import { dimLabel } from './homeMap';
 import { mapBox, type RingGeo } from './rings';
 import { copiesOf, nearestCopy, onTritone, travel } from './copies';
 import { ADD_HEAD, ADD_LINES, S, HOME, homeStar } from './svg';
+import { triadQ } from './chordRead';
+import type { TypedChord } from './chordText';
 import { type Home, drawn, keyDegree, keyNameIn, noteLines, oneNoteName, ordered, standardDegree } from './homeMap';
 import { pureHover } from './notes';
 import { functionOf, pcOf, type Mark } from './theory';
@@ -55,6 +57,24 @@ export const BARE_FILL = '#f1f3f6';
 export const MAJOR_FILL = '#fbe0de', MINOR_FILL = '#dce8fb';
 /** the scale boundary's ink: its own color, apart from a picked chord's outline and a move's two ends */
 export const SCALE_INK = '#0f766e';
+/** a triangle's color in the color code picked */
+export function triFill(t: MapTriangle, L: Pick<Layers, 'color' | 'home'>, enc: Encoding): string {
+  if (L.color === 'td' || L.color === 'vl') return t.home ? colourOf(0, 0, enc) : colourOf(t.row.vl, t.row.td12, enc);
+  if (L.color === 'mm') return t.place[0] === 'up' ? MAJOR_FILL : MINOR_FILL;
+  if (L.color !== 'fn' || !t.numeral) return BARE_FILL;
+  return (L.home?.[2] ? (t.home ? FN_FILL.tonic : undefined) : fnFill(t.numeral, L.home?.[1] === 'm')) ?? BARE_FILL;
+}
+/** a chord's color anywhere but on the map (the Composer's boxes, F164): its triad's triangle's, a 7th chord's too. None
+ *  for a chord with no major or minor triad; none by function for one with a note from outside the key, whose job is not
+ *  its triad's (C7 in C is V7/IV, not home) */
+export function chordFill(c: TypedChord, m: MapModel, L: Pick<Layers, 'color' | 'home'>, enc: Encoding, keyNotes: number[]): string | null {
+  const q = triadQ(c); if (q !== '' && q !== 'm') return null;
+  if (L.color === 'fn' && !c.notes.every(n => keyNotes.includes(pcOf(n)))) return null;
+  const its = m.triangles.filter(t => t.row.root === pcOf(c.root) && (t.place[0] === 'dn') === (q === 'm')), t = its.find(x => !x.faded) ?? its[0], f = t ? triFill(t, L, enc) : BARE_FILL;
+  return f === BARE_FILL ? null : f;
+}
+/** the ink a name is written in over a fill */
+export const inkOver = (fill: string) => (inkOf(fill).startsWith('rgba(255') ? '#ffffff' : 'var(--map-ink)');
 /** the one watcher of each map's zoom, for its tags' size (F141) */
 const tagWatch = new WeakMap<SVGSVGElement, MutationObserver>();
 const FS = 0.2, NR = 0.4;                       // font size and note radius, lattice units
@@ -412,14 +432,12 @@ export function renderMap(svg: SVGSVGElement, m: MapModel, enc: Encoding, L: Lay
       if (!o) { onPick(t); return; }
       linkTo([tri(...t.place), tri(...o.place), 'tri'], () => onPick(o));
     });
-    const v = t.home ? 0 : r.vl, d = t.home ? 0 : r.td12, on = L.color === 'td' || L.color === 'vl';
-    const fill = on ? colourOf(v, d, enc) : L.color === 'mm' ? (t.place[0] === 'up' ? MAJOR_FILL : MINOR_FILL)
-      : L.color === 'fn' ? (t.numeral ? (L.home?.[2] ? (t.home ? FN_FILL.tonic : undefined) : fnFill(t.numeral, L.home?.[1] === 'm')) : undefined) ?? BARE_FILL : BARE_FILL, lv = on ? level(v, d, enc) : 0;
+    const v = t.home ? 0 : r.vl, d = t.home ? 0 : r.td12, on = L.color === 'td' || L.color === 'vl', fill = triFill(t, L, enc), lv = on ? level(v, d, enc) : 0;
     g.append(S('polygon', { points: pts(q), fill: fill === BARE_FILL ? 'var(--map-bare)' : fill, class: fill === BARE_FILL ? 'fill bare' : 'fill' }));   // (the bare gray is the theme's: F15)
     if (lv) g.append(S('polygon', { points: pts(q), fill: pat(lv, fill), 'pointer-events': 'none' }));
     // (the texts take no clicks: the triangle under them does. WebKit hit-tests small scaled SVG text by a box
     // larger than its glyphs, so on the circle a neighbor's name, drawn later, caught a click on this one: finding M2)
-    const lab = { fill: inkOf(fill).startsWith('rgba(255') ? '#ffffff' : 'var(--map-ink)', 'text-anchor': 'middle', 'pointer-events': 'none' };
+    const lab = { fill: inkOver(fill), 'text-anchor': 'middle', 'pointer-events': 'none' };
     if (t.star) g.append(homeStar(cx, cy - FS * (L.torus ? 1.9 : 1.1) * ts, FS * 1.4 * ts));
     // (a root spelled with a double sharp or flat, or as E♯, B♯, F♭ or C♭, comes second, after the fret's plain name, as the notes' do: RB8)
     // (a key's own chord: the key's spelling alone, at every level: decision 21, R7E7)
@@ -571,7 +589,7 @@ export function renderMap(svg: SVGSVGElement, m: MapModel, enc: Encoding, L: Lay
     const one = n.names.length === 1 || beginner || !!(L.home && n.used && keyNameIn(n.names, ...L.home));
     // the tonic: a star in home's red inside its circle, just above the name, which steps down to make room
     const sh = n.root ? 0.15 : 0, y0 = (one ? 0.08 : -0.16) + sh;
-    if (n.root) g.append(homeStar(x, y - (L.torus ? NR * 0.68 : -NR * (y0 - 0.36)), FS * 0.95));
+    if (n.root) g.append(L.torus ? homeStar(x, y - FS * 0.58, FS * 1.42) : homeStar(x, y + NR * (y0 - 0.36), FS * 0.95));   // (midway between the circle's top and the name, as large as the room lets it be, F163)
     // (the names drawn, a level's: homeMap's noteLines, which the note panel's title follows)
     // (a note a figure names itself, asNamed: its names as given, no level's or key's renaming; the book's flips)
     const f = fret([n.a, n.b]), { lines, swapped } = (n as NamedNote).asNamed ? { lines: n.names, swapped: false } : noteLines(n.names, f, n.used, L.level ?? 'intermediate', L.home);
@@ -684,7 +702,7 @@ export function renderMap(svg: SVGSVGElement, m: MapModel, enc: Encoding, L: Lay
   function addMark(name: string, x: number, y: number, end: 'sel' | 'move') {
     gBadge.querySelector(`.addb.${end}`)?.remove();
     if (!L.add || !L.torus) return;
-    const w = FS * 1.75, ink = end === 'sel' ? PICK : wornMove?.ink ?? 'var(--mv-to)', g = S('g', { class: `addb ${end}`, role: 'button', tabindex: '0', 'aria-label': `Add ${name} to the Composer`, cursor: 'pointer', color: ink }), go = (e: Event) => { e.stopPropagation(); e.preventDefault(); L.add!(name); };
+    const w = FS * 1.75, ink = 'var(--add)', g = S('g', { class: `addb ${end}`, role: 'button', tabindex: '0', 'aria-label': `Add ${name} to the Composer`, cursor: 'pointer', color: ink }), go = (e: Event) => { e.stopPropagation(); e.preventDefault(); L.add!(name); };
     const sign = S('g', { transform: `translate(${x + w * 0.1} ${y - w * 0.4}) scale(${w * 0.8 / 16})` }); sign.append(S('ellipse', { ...ADD_HEAD, fill: 'currentColor' }), S('path', { d: ADD_LINES, fill: 'none', stroke: 'currentColor', 'stroke-width': 2, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }));
     g.append(S('title', {}, `Add ${name} to the Composer`), S('rect', { x, y: y - w / 2, width: w, height: w, rx: w * 0.24, fill: 'var(--card)', stroke: 'currentColor', 'stroke-width': FS * 0.1 }), sign);
     g.addEventListener('click', go); g.addEventListener('dblclick', e => e.stopPropagation()); g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') go(e); });

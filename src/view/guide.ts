@@ -26,7 +26,7 @@ const MAP: Spec = {
   tips: MAP_TIPS,
 };
 const NECK: Spec = {
-  name: 'On the neck', label: 'Help with the neck', store: 'harmonica-tip-neck',
+  name: 'On guitar', label: 'Help with the neck', store: 'harmonica-tip-neck',
   // (the draft scaleBuilt returns here once written)
   links: [['boxes', 'key'], ['closeTriads', 'key', 'intermediate'],
     ['modes', 'key', 'intermediate'],

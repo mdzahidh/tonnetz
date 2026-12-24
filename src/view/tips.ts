@@ -71,8 +71,8 @@ export const NECK_TIPS: Tip[] = [
     { text: 'Triads 6–4 puts the chord on the three thickest strings; 5–3, 4–2 and 3–1 move it up the string sets.', kb: 'closeTriads', min: 'intermediate' },
     { text: 'Where a box holds more than one shape of the chord, the numbers beside Chord Shape switch between them.', kb: 'voicings' },
     { text: 'Fingers shows how players finger the shape: 1 is the index, 4 the little finger; a bar is one finger across strings, most often the index.', kb: 'voicings' },
-    { text: 'The chord’s scale, named under the neck, is a button when it is one of the key’s modes: it makes that mode the home.', kb: 'chordScale', min: 'intermediate' },
-    { text: 'Pick another mode beside the neck: the same seven notes, counted from a new home, on the map and in the panel too. The key’s button brings the key back.', kb: 'modes', min: 'intermediate' },
+    { text: 'The chord’s scale, written beside the neck, is a button when it is one of the key’s modes: it makes that mode the home.', kb: 'chordScale', min: 'intermediate' },
+    { text: 'Pick another mode beside the key’s button: the same seven notes, counted from a new home, on the map and in the panel too. The key’s button brings the key back.', kb: 'modes', min: 'intermediate' },
   ]),
   ...pool('key', 'lore', [
     { text: 'The strings are tuned a 4th apart, except G to B, a major 3rd: that is why every shape bends out of line on the B string.', kb: 'boxes' },
@@ -84,7 +84,7 @@ export const NECK_TIPS: Tip[] = [
     { text: 'In an inversion the lowest note is not the root but the 3rd or the 5th (in a 7th chord, the 7th too): the same chord, lighter on its feet.', kb: 'inversion' },
   ]),
   ...pool('blues', 'app', [
-    { text: 'Pick a scale beside the neck: minor pentatonic, blues scale or major pentatonic. The dim backdrop holds all of them at once.', kb: 'pentatonic', min: 'intermediate' },
+    { text: 'Pick a scale beside the key: minor pentatonic, blues scale or major pentatonic. The dim backdrop holds all of them at once.', kb: 'pentatonic', min: 'intermediate' },
     { text: 'Pick a chord of the twelve bars, and the neck shows its shape in the box.', kb: 'voicings' },
   ]),
   ...pool('blues', 'lore', [

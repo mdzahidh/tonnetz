@@ -1,16 +1,16 @@
 ---
-title: On the neck
+title: On guitar
 summary: The neck under the map shows the key on one fretboard: its notes as a backdrop, and on top the scale, a mode, or the chord on display, in one box or all five.
 group: On the guitar
 see: intervals, modes, boxes, voicings, closeTriads, upperTriads
 ---
 
-The panel under the map shows the key on a guitar in standard tuning, high E on top as in tab, nut to fret 15. Strings are numbered as guitarists do: 1 is the high E, 6 the low E.
+The panel under the map shows the key on a guitar in standard tuning, high E on top as in tab, nut to fret 22. Strings are numbered as guitarists do: 1 is the high E, 6 the low E.
 
 ## Two layers
 
 - **The backdrop:** the key's seven notes over the whole neck, small and dim. A red star marks the key's home wherever it is, as on the map.
-- **On top, drawn bold:** what you are looking at, either the scale (or one of its [[modes|modes]]) or the chord on display. The tabs over the neck name both, the one drawn pressed; click the other to switch (with a move shown, its two chords, one at a time). It is shown in the box picked, or with **All boxes** over the whole neck. Click a box's name to pick it ("C (3) box"); with a chord on display, the shape the chord takes in each box is written under its name ("E shape", or "Em shape" for a minor chord, with no number: the numbers belong to the boxes, and F in the C box is played in the E shape); the same box is used everywhere in the app ([[boxes]]).
+- **On top, drawn bold:** what you are looking at, either the scale (or one of its [[modes|modes]]) or the chord on display. The tabs beside the neck name both, the one drawn pressed; click the other to switch (with a move shown, its two chords, one at a time). It is shown in the box picked, or with **All boxes** over the whole neck. Click a box's name to pick it ("C (3) box"); with a chord on display, the shape the chord takes in each box is written under its name ("E shape", or "Em shape" for a minor chord, with no number: the numbers belong to the boxes, and F in the C box is played in the E shape); the same box is used everywhere in the app ([[boxes]]).
 
 ## Labels and the 1
 
@@ -24,12 +24,14 @@ Intervals are named by letter: in C, D♯ and E♭ are the same fret but count a
 
 ## A chord
 
-- **Chord Shape:** a shape of the chord in the box (muted strings x, a barre as a bar): well voiced first (a badly voiced shape is not offered unless players are taught it), then a standard grip where one fits (an open chord, or the E, A or D form), else the fullest that plays; where the box holds more than one, numbered buttons beside Chord Shape switch between them, a standard grip named as such. **Fingers** shows the fingers to play it with. With All boxes on, the first shape in each of the five boxes. Each box's button names the shape the chord takes there (in G major's C box, frets 7–10, Bm is the Em-shape barre, 799777). See [[voicings]].
-- **Its scale:** the notes button beside the tabs opens a card on the chord: its grip, its notes, and its scale. Where that is one of the key's modes (Dm in A minor: D Dorian), the name is a button: it makes that mode the home, as its button under Modes does. Picking a chord never changes the mode by itself: the key's own (A Aeolian in A minor) wears a red ring, and the one that is the picked chord's scale an orange outline.
+The switch beside the neck shows the scale or the chord, one at a time; the other side is gray, and a click turns to it. Over the frets, the row Key CAGED boxes names the key's boxes and the row Chord CAGED shapes the shape the chord takes in each.
+
+- **Chord Shape:** a shape of the chord in the box (muted strings x, a barre as a bar): well voiced first (a badly voiced shape is not offered unless players are taught it), then a standard grip where one fits (an open chord, or the E, A or D form), else the fullest that plays; where the box holds more than one, numbered buttons beside Chord Shape switch between them, a standard grip named as such. **Fingers** shows the fingers to play it with. Where a box fits whole again 12 frets up, so does its shape, an octave higher; click the box's name there to choose that one. With All boxes on, the first shape in each box. Each box's button names the shape the chord takes there (in G major's C box, frets 7–10, Bm is the Em-shape barre, 799777). See [[voicings]].
+- **Its scale:** under the controls stand the chord's grip, its notes and its scale. Where that is one of the key's modes (Dm in A minor: D Dorian), the name is a button: it makes that mode the home, as its button over the map does. Picking a chord never changes the mode by itself: the key's own (A Aeolian in A minor) has its note in red, and the one that is the picked chord's scale an orange outline.
 - **Triads:** its triads in close position on one set of three adjacent strings, named from the low E (6–4, 5–3, 4–2, 3–1; 3–1 first, where triads are first taught and where players comp) or all four sets, every inversion, each shape's notes joined. A four-note chord offers the triads inside it (G7: G and B°). At Advanced each triad is tagged R, 1st or 2nd by its inversion (root, 3rd or 5th in the bass). See [[closeTriads]].
 - **Avoid notes** (Advanced): a key note a half step above a chord tone, ringed red in the box; held over the chord it rubs. See [[avoidNote]].
 
-The legend button beside the neck lists the marks on show.
+The legend button at the neck's top left lists the marks on show.
 
 ## More on the chord
 

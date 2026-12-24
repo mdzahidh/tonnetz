@@ -32,7 +32,7 @@ describe('a count of notes held is true of the row (THEORY-4)', () => {
     }
     expect(n).toBeGreaterThan(10000);
     expect(bad.slice(0, 8)).toEqual([]);
-  }, 60000);
+  }, 150000);   // (a minute alone, more beside the other files)
   it('I → ♭VI keeps one note, the tonic, and says so; onto ♭VImaj7 the count is not claimed', () => {
     const row = (to: string) => rows(read(to), ctx('C', ''), 'intermediate').filter(m => m.other.name === 'C');
     const tri = row('A♭').find(m => /parallel minor’s ♭VI/.test(m.why ?? ''));

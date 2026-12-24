@@ -100,6 +100,7 @@ these tables, so keep the format exactly.
 |---|---|---|
 | neck-dock | The fretboard under the map, drawn as a guitar's (its fret markers, strings and frets): the scale, its modes, the chord (`neckDock.ts`, `neck.ts`); over it, what it shows: the scale and the chord (or a move's two chords) as tabs, and a card on them | NECK-1, NECK-3, NECK-5, NECK-6, NECK-9, NECK-7, NECK-8 |
 | box-shapes | The five boxes, each naming the shape of the chord in it, "Em shape" for a minor chord (`voicings.ts`, `neck.ts`) | NECK-2 |
+| key-strip | The modes, grouped, beside the key's button in the header, and the notes and intervals of any key, mode or scale on pointing at it; in the Blues, its scales (`neckDock.ts`, `scaleTip.ts`, `main.ts`) | MAP-29 |
 | box-repeat | A 22-fret neck whose boxes come again 12 frets up wherever they are whole, each with its own button (same name and number) (`voicings.ts`, `neck.ts`, `neckDock.ts`) | NECK-4 |
 
 ### VOIC — Voicings a hand can play
@@ -169,7 +170,7 @@ these tables, so keep the format exactly.
 | move-card | A move's card: floats, drags, folds to its name (`lineDiagram.ts`, `main.ts`); its two ends in their colors, here and everywhere a move is drawn | MAP-21, MAP-27, MAP-24, MAP-25 |
 | key-panel | With nothing picked, the key itself: its chords by job, a short set of progressions by genre and ways to end a phrase to play, chords from outside, and the way to another key and back (`keyPanel.ts`, `changeKey.ts`) | PANEL-6, COMP-3 |
 | mode-home | A mode as home: the star, the numbers, the numerals, the progressions and the title all count from it (`modes.ts`) | THEORY-16, MAP-19 |
-| map-title | The map's top row: the home it counts from, named, and what acts on the map | MAP-19, MAP-20, MAP-22 |
+| map-title | The map's top row: the home it counts from, named, and what acts on the map | MAP-19, MAP-20, MAP-22, MAP-30 |
 | outside-labels | Numbers and numerals on what is lit outside the key (not yet built) | MAP-20 |
 | circle-of-fifths | The map rolled into the circle of fifths: the rows slide into one strip, which closes into the ring (`rings.ts`) | MAP-2, MAP-5 |
 | map-halo | The lattice going on past the map's window, fading out: the window is a view on an endless plane (`mapView.ts`, F32) | MAP-10 |
@@ -182,7 +183,7 @@ these tables, so keep the format exactly.
 | Feature | What you can use | Requirements |
 |---|---|---|
 | desktop-layout | Map, panel and neck on one desktop screen, each readable (`main.ts`, `style.css`) | LAYOUT-1, LAYOUT-4 |
-| laptop-layout | The same on a laptop's window down to 1280 × 690 and 1366 × 650 (and, on a screen or window too small, a notice that says what it needs: F86): one header row, one toolbar row over the map and the panel, the dock's words beside the neck, the dock sized so the map keeps the key's region readable, the legend a card from its button, closed at first, as the help mark's (F66); the height shared so the neck's picked notes read as large as the map's smallest names, each legend's button under its help mark (F62) (`main.ts`, `style.css`, `neckDock.ts`) | LAYOUT-8, LAYOUT-9, LAYOUT-10, LAYOUT-11, LAYOUT-12, LAYOUT-13, LAYOUT-14, PLAT-8, LAYOUT-15, LAYOUT-16, LAYOUT-17 |
+| laptop-layout | The same on a laptop's window down to 1280 × 690 and 1366 × 650 (and, on a screen or window too small, a notice that says what it needs: F86): one header row, one toolbar row over the map and the panel, the neck's controls beside it, the dock sized so the map keeps the key's region readable, the legend a card from its button, closed at first, as the help mark's (F66); the height shared so the neck's picked notes read as large as the map's smallest names, each legend's button next to its help mark (F62) (`main.ts`, `style.css`, `neckDock.ts`) | LAYOUT-8, LAYOUT-9, LAYOUT-10, LAYOUT-11, LAYOUT-12, LAYOUT-13, LAYOUT-14, PLAT-8, LAYOUT-15, LAYOUT-16, LAYOUT-17 |
 | phone-layout | The same on a phone | LAYOUT-2 |
 | tablet-layout | The same on a tablet | LAYOUT-3 |
 | neck-readability | Chord, notes, strings, box, intervals and fingers readable together on the neck | LAYOUT-5, LAYOUT-6 |

@@ -240,16 +240,58 @@ const gen = await pg.$$eval('aside.panel .pane:not([hidden]) .genre', e => e.map
       const far = await w.textContent('.lc-dist'); say(/VL 5/.test(far) && /TD₁₂ \d+\.\d\d/.test(far), `the card of G7 → F says ${far}`);
       const p = await t.open('/?row=C_Am_F#0', { viewport: { width: 1366, height: 650 } }); await p.waitForTimeout(600); say(!await p.locator('.cslot .grip').count(), 'shapes on a short window'); await p.click('.cbar [aria-label="Show the chords’ shapes"]'); say(await p.locator('.cslot .grip').count() === 3, 'the button does not bring the shapes');
       check(!bad.length, bad.join('; ')); } },
-  { name: 'add-icon', finding: 'F147, F151', does: 'In C with F → B°: one mark, a note with a plus, adds to the Composer on the map (on F and on B°), over the neck, beside both chord boxes and beside every row of the panel. Press the map\'s two and the boxes\' two: F, B°, F, B°. Over the neck the notes come first, then the add button, then a rule and Bass. In the toolbar the ⓘ stands before Chord, and the swap apart from both, between the first chord and "To"; each box, its build and its add are one group.',
+  { name: 'add-icon', finding: 'F147, F151', does: 'In C with F → B°: one mark, a note with a plus, adds to the Composer on the map (on F and on B°), over the neck, beside both chord boxes and beside every row of the panel. Press the map\'s two and the boxes\' two: F, B°, F, B°. All of them have one color, no other button\'s. Beside the neck: Bass, the chord\'s shapes with Fingers, then the add button. In the toolbar the ⓘ stands before Chord, and the swap apart from both, between the first chord and "To"; each box, its build and its add are one group.',
     async run(t) { const bad = [], pg = await t.open('/?chord=F&to=Bdim#0'), say = (ok, m) => { if (!ok) bad.push(m); }; await pg.waitForTimeout(700);
-      const marks = await pg.evaluate(() => { const d = e => [...e.querySelectorAll('path')].map(x => x.getAttribute('d')).join(); return { map: [...document.querySelectorAll('svg.map .addb')].map(d), neck: [...document.querySelectorAll('.ds-bar .put')].map(d), bar: [...document.querySelectorAll('.chordbox .takeb')].map(d), panel: [...document.querySelectorAll('aside.panel .pane:not([hidden]) .takeb')].map(d) }; });
-      const all = Object.values(marks).flat(); say(marks.map.length === 2 && marks.neck.length === 1 && marks.bar.length === 2 && marks.panel.length > 3, `${JSON.stringify(Object.entries(marks).map(([k, v]) => [k, v.length]))}`); say(new Set(all).size === 1, 'not one icon');
+      const marks = await pg.evaluate(() => { const d = e => [...e.querySelectorAll('path')].map(x => x.getAttribute('d')).join(); return { map: [...document.querySelectorAll('svg.map .addb')].map(d), neck: [...document.querySelectorAll('.ds-shape .put')].map(d), bar: [...document.querySelectorAll('.chordbox .takeb')].map(d), panel: [...document.querySelectorAll('aside.panel .pane:not([hidden]) .takeb')].map(d) }; });
+      const all = Object.values(marks).flat(); say(marks.map.length === 2 && marks.neck.length === 1 && marks.bar.length === 2 && marks.panel.length > 3, `${JSON.stringify(Object.entries(marks).map(([k, v]) => [k, v.length]))}`); say(new Set(all).size === 1, 'not one icon'); const inks = await pg.evaluate(() => [[...document.querySelectorAll('svg.map .addb, .takeb:not(.swapin)')], [...document.querySelectorAll('.ricon, .cicon, .seg button')]].map(l => [...new Set(l.map(e => getComputedStyle(e).color))])); say(inks[0].length === 1 && !inks[1].includes(inks[0][0]), `the add buttons\' colors: ${inks[0]}`);
       const x = q => pg.$eval(q, e => { const r = e.getBoundingClientRect(); return r.left + r.width / 2; }), order = async (...qs) => { const v = []; for (const q of qs) v.push(await x(q)); return v.every((a, i) => !i || a > v[i - 1]); };
-      say(await order('.ds-bar .pc.to', '.nk-notes-btn', '.ds-bar .put', '.dbass'), 'the neck\'s row is out of order'); say(await order('.chordbox > .info', '#chord-in', '.build:not(.to)', '.cgroup:not(.to) .takeb', '.swap', '#chord-to', '.build.to', '.tobox .takeb'), 'the boxes are out of order');
+      say(await order('.dbass', '.ds-shape .seg', '.ds-shape .put'), 'the neck\'s row is out of order'); say(await order('.chordbox > .info', '#chord-in', '.build:not(.to)', '.cgroup:not(.to) .takeb', '.swap', '#chord-to', '.build.to', '.tobox .takeb'), 'the boxes are out of order');
       const sep = await pg.evaluate(() => { const r = q => document.querySelector(q).getBoundingClientRect(), a = r('.cgroup:not(.to)'), s = r('.swap'), l = r('.tobox .k'); return [s.left - a.right, l.left - s.right, r('.cgroup .takeb').left - r('.cgroup .build').right]; }); say(sep[0] >= 9 && sep[1] >= 9 && sep[2] < 2, `gaps: ${sep.map(Math.round)}`);
       for (const q of ['svg.map .addb.sel', 'svg.map .addb.move', '.cgroup:not(.to) .takeb', '.tobox .takeb']) { await pg.locator(q).click(); await pg.waitForTimeout(200); }
       await pg.click('[data-dock=composer]'); const row = (await pg.$$eval('.ctrack .cslot:not(.held) > b', e => e.map(x => x.textContent).join(' '))); say(/^F (B\S+) F \1$/.test(row), `added: ${row}`);
       check(!bad.length, bad.join('; ')); } },
+  { name: 'home-star', finding: 'F163', does: 'In C, E and F♯ major and in D Dorian: the red star in the home note\'s circle stands clear of the circle\'s edge and of the note\'s name, and is at least a fifth of the circle wide.',
+    async run(t) { const bad = [];
+      for (const at of ['0', '4', '6']) { const pg = await t.open('/#' + at, { viewport: { width: 1440, height: 900 } }); await pg.waitForTimeout(400);
+        for (const mode of [false, true]) { if (mode) { await pg.locator('.mode-chip', { hasText: 'Dorian' }).click(); await pg.waitForTimeout(700); }
+          const r = await pg.evaluate(() => { const s = [...document.querySelectorAll('svg.map g.note .map-star')].find(e => e.getBoundingClientRect().width); if (!s) return null; const R = e => e.getBoundingClientRect(), a = R(s), g = s.closest('g.note'), c = R(g.querySelector('circle')), n = Math.min(...[...g.querySelectorAll('text')].map(e => { const b = R(e); return b.top + b.height * 0.22; }));
+            const cx = (c.left + c.right) / 2, cy = (c.top + c.bottom) / 2, far = Math.max(...[[a.left + a.width / 2, a.top], [a.left, a.top + a.height * 0.38], [a.right, a.top + a.height * 0.38]].map(([x, y]) => Math.hypot(x - cx, y - cy)));
+            return { edge: (c.width / 2 - far) / c.width, name: (n - a.bottom) / c.width, size: a.width / c.width }; });
+          if (!r) bad.push(`#${at}: no star`); else if (r.edge < 0.04 || r.name < 0 || r.size < 0.2) bad.push(`#${at}${mode ? ' Dorian' : ''}: ${JSON.stringify(r)}`); }
+        await pg.close(); }
+      check(!bad.length, bad.join('; ')); } },
+  { name: 'key-strip', finding: 'F156', does: 'At seven window widths from 1110 to 1920, in C, F♯ and D♯ minor, on a first visit and after: the modes stand in the header, on one line with the key\'s button and the level switch (under 1280 on a line of their own; from 1280 the major and the minor ones level with the key button\'s two rows, Diminished in a column to their right), nothing over anything and nothing past the window. Point at the key of E: a card says E major, E F♯ G♯ A B C♯ D♯, 1 to 7; move to D Dorian: D E F G A B C, 1 2 ♭3 4 5 6 ♭7; move away: it goes. Click D Dorian: the map is named D Dorian and the neck shows it; the key\'s button brings C major back. At Beginner no modes, and the card has the notes alone. In the Blues click blues scale: the neck shows it.',
+    async run(t) { const bad = [], say = (ok, m) => { if (!ok) bad.push(m); };
+      for (const width of [1110, 1200, 1280, 1366, 1440, 1600, 1920]) { const pg = await t.open('/#0', { viewport: { width, height: 860 } });
+        for (const first of [true, false]) { if (!first) await pg.click('button[data-level=advanced]');
+          for (const at of ['0', '6', '3m']) { await pg.evaluate(h => { location.hash = h; }, at); await pg.waitForTimeout(150);
+            const hits = await pg.evaluate(() => { const es = [...document.querySelectorAll('header h1, header .tabs button, header .keygrid, header .ss-title, header .mode-chip, header .ss-kind, .hd-tools > *')].filter(e => e.getClientRects().length), R = es.map(e => e.getBoundingClientRect()), out = [];
+              for (let i = 0; i < es.length; i++) { if (R[i].right > innerWidth + 1) out.push(`${es[i].textContent} past the window`); for (let j = i + 1; j < es.length; j++) { const a = R[i], b = R[j]; if (a.left < b.right - 1 && b.left < a.right - 1 && a.top < b.bottom - 1 && b.top < a.bottom - 1) out.push(`${es[i].textContent.slice(0, 20)} over ${es[j].textContent.slice(0, 20)}`); } }
+              if (innerWidth >= 1280) { const mid = e => { const r = e.getBoundingClientRect(); return r.top + r.height / 2; }, col = document.querySelector('.keygrid button').parentElement.querySelectorAll('button'), at = q => document.querySelector(`.ss-row.${q} .mode-chip`);
+                [['major', 0], ['minor', 1]].forEach(([q, k]) => { if (Math.abs(mid(at(q)) - mid(col[k])) > 3) out.push(`${q} modes ${Math.round(mid(at(q)) - mid(col[k]))}px off the key's row`); }); if (at('diminished').getBoundingClientRect().left < Math.max(...[...document.querySelectorAll('.ss-row:not(.diminished) .mode-chip')].map(e => e.getBoundingClientRect().right))) out.push('Diminished is not to the right'); }
+              const h = document.querySelector('header').getBoundingClientRect().height; if (h > (innerWidth < 1280 ? 116 : 92)) out.push(`the header is ${Math.round(h)}px high`); return out; });
+            if (hits.length) bad.push(`${width} #${at}${first ? ' first visit' : ''}: ${hits.slice(0, 2).join(', ')}`); } }
+        await pg.close(); }
+      const pg = await t.open('/#0', { viewport: { width: 1440, height: 900 } }), tip = async () => { await pg.waitForTimeout(400); return pg.$eval('#scale-tip', e => e.hidden ? '' : [e.querySelector('.st-name').textContent, [...e.querySelectorAll('.st-notes b')].map(x => x.textContent).join(' '), [...e.querySelectorAll('.st-notes i')].map(x => x.textContent).join(' ')].join(' | ')).catch(() => ''); }, title = () => pg.textContent('.map-title');
+      await pg.locator('.keygrid button', { hasText: /^E$/ }).hover(); say(await tip() === 'E major | E F♯ G♯ A B C♯ D♯ | 1 2 3 4 5 6 7', `on E: ${await tip()}`); const dor = pg.locator('.mode-chip', { hasText: 'Dorian' });
+      await dor.hover(); say(await tip() === 'D Dorian | D E F G A B C | 1 2 ♭3 4 5 6 ♭7', `on D Dorian: ${await tip()}`); await pg.mouse.move(600, 500); say(await tip() === '', 'the card stays');
+      await dor.click(); await pg.waitForTimeout(500); say(/^D Dorian/.test(await title()) && /D Dorian/.test(await pg.getAttribute('svg.fd.neck', 'aria-label')), 'the map or the neck is not in D Dorian');
+      await pg.locator('.keygrid button', { hasText: /^C$/ }).click(); await pg.waitForTimeout(500); say(/^C major/.test(await title()), 'the key does not come back');
+      await pg.click('button[data-level=beginner]'); await pg.locator('.keygrid button', { hasText: /^E$/ }).hover(); say(!await pg.locator('header .mode-chip').count() && await tip() === 'E major | E F♯ G♯ A B C♯ D♯ | ', `Beginner: ${await tip()}`);
+      await pg.click('button[data-level=intermediate]'); await pg.click('button[data-m=blues]'); await pg.waitForTimeout(400); await pg.locator('.mode-chip', { hasText: 'blues scale' }).click(); await pg.waitForTimeout(200); say(/blues scale/.test(await pg.getAttribute('svg.fd.neck', 'aria-label')), 'the neck does not show the blues scale');
+      check(!bad.length, some(bad, 10)); } },
+  { name: 'composer-color', finding: 'F164', does: 'With C, Am, F, G7, E7 and Gsus4 in the Composer, in C: in each color code each chord has the color its triangle has on the map; Gsus4 has none, and by function nor has E7, whose G♯ is outside the key. Change the key to A minor: the colors follow the map. Play: the chord sounding has a mark of its own. In the Blues in C, C7, F7 and G7 are the red of the map.',
+    async run(t) { const bad = [], pg = await t.open('/?row=C_Am_F_G7_E7_Gsus4&chord=C#0'), say = (ok, m) => { if (!ok) bad.push(m); }; await pg.click('button[data-level=intermediate]'); await pg.waitForTimeout(500);
+      if (!await pg.locator('.composer').isVisible()) await pg.click('[data-dock=composer]'); await pg.waitForTimeout(300);
+      const got = () => pg.evaluate(() => { const map = {}; for (const g of document.querySelectorAll('svg.map .tri:not(.rep)')) { const f = g.querySelector('.fill'), n = g.querySelector('text')?.textContent.split(/ [(/]/)[0]; if (n && f && !(n in map)) map[n] = getComputedStyle(f).fill; }
+        const own = {}; for (const b of document.querySelectorAll('.ctrack .cslot:not(.held)')) own[b.querySelector('b').textContent] = b.classList.contains('filled') ? getComputedStyle(b).backgroundColor : null; return { map, own }; });
+      const look = async (what, none) => { const { map, own } = await got(); for (const [c, f] of Object.entries(own)) { const tri = map[c.replace(/7$/, '')], want = none.includes(c) ? null : tri; say(want !== undefined && f === want, `${what}: ${c} is ${f}, its triangle ${tri}`); } };
+      for (const c of ['mm', 'fn', 'dist']) { await pg.click(`button[data-c=${c}]`); await pg.waitForTimeout(400); await look(c, c === 'fn' ? ['E7', 'Gsus4'] : ['Gsus4']); }
+      await pg.locator('.keygrid button', { hasText: /^Am$/ }).click(); await pg.waitForTimeout(700); await look('dist in Am', ['Gsus4']);
+      await pg.click('.cbar [aria-label^="Play"]'); await pg.waitForTimeout(500); say(await pg.locator('.cslot.sounding').count() > 0 && await pg.$eval('.cslot.sounding', b => getComputedStyle(b).borderTopColor !== getComputedStyle(document.querySelector('.cslot:not(.sounding)')).borderTopColor), 'the chord sounding has no mark');
+      const q = await t.open('/?row=C7_F7_G7_Dm#0'); await q.click('button[data-m=blues]'); await q.waitForTimeout(600); if (!await q.locator('.composer').isVisible()) await q.click('[data-dock=composer]'); await q.waitForTimeout(300);
+      const b = await q.$$eval('.ctrack .cslot:not(.held)', e => e.map(x => x.classList.contains('filled'))); say(b.join() === 'true,true,true,false', `in the Blues: ${b}`);
+      return { ok: !bad.length, saw: bad.slice(0, 6).join(' · ') || 'the Composer’s chords in the colors of the map, in every code' }; } },
   { name: 'composer-marker', finding: 'F152, F158, F159', does: 'Open Dm, G7 and C, four beats each, in the Composer. Press near beat 3 in the strip of bar numbers, beside beat 7 in the bass row, in the gap between two chords, and in the empty space after the last (the marker goes to the end): each time the marker goes to the nearest beat, and the chord there is chosen. A faint marker shows the beat under the pointer. Drag the marker: it follows, beat by beat. Play starts from it. By the meter the time reads 0:06 / 0:12 on beat 7 of 12 at 60 beats a minute. Add a chord on beat 2 of G7: it goes before G7, and the marker stands after it; on beat 3 of Dm: after Dm. The tools stand in six groups on one row.',
     async run(t) { const bad = [], pg = await t.open('/?row=Dm.4_G7.4_C.4&bpm=60#0'), say = (ok, m) => { if (!ok) bad.push(m); }; await pg.waitForTimeout(500);
       const cur = () => pg.$eval('.chead', e => parseFloat(e.style.left)), sel = () => pg.$eval('.cslot.sel b', e => e.textContent), T = await pg.locator('.ctrack').boundingBox();
@@ -291,14 +333,14 @@ const gen = await pg.$$eval('aside.panel .pane:not([hidden]) .genre', e => e.map
   { name: 'neck-to-composer', finding: 'F125, F136, F144', does: 'In C pick F and turn the neck to its second box: press + over the neck, and the Composer holds F in exactly that shape. Pick it there again later: the neck shows that shape. Choose A for its bass on the neck and press the swap: the chord in the Composer is F/A, its bass line starts on A.',
     async run(t) { const bad = [], pg = await t.open('/?chord=F#0'), say = (ok, m) => { if (!ok) bad.push(m); }; await pg.waitForTimeout(500);
       const dots = () => pg.$$eval('svg.fd.neck .sc-note:not(.again) title', e => e.map(x => x.textContent.match(/string (\d), fret (\d+)/).slice(1).join(':')).sort().join(' ')), small = () => pg.getAttribute('.cslot .grip', 'aria-label');
-      await pg.locator('svg.fd.neck .boxlab').nth(1).click(); await pg.waitForTimeout(400); const d = await dots(); await pg.click('.ds-subject .takeb.put'); await pg.click('[data-dock=composer]');
+      await pg.locator('svg.fd.neck .boxlab').nth(1).click(); await pg.waitForTimeout(400); const d = await dots(); await pg.click('.ds-shape .takeb.put'); await pg.click('[data-dock=composer]');
       const g = (await small()).split(': ')[1].split(' '), same = g.flatMap((f, i) => f === 'x' ? [] : [`${6 - i}:${f}`]).sort().join(' '); say(same === d, `the neck has ${d}, the Composer ${same}`);
       await type(pg, 'C'); await pg.waitForTimeout(300); await pg.locator('.cslot').first().click(); await pg.waitForTimeout(400); say(await dots() === d, `picked again, the neck has ${await dots()}`);
-      await pg.selectOption('.dbass select', { label: 'A' }); await pg.waitForTimeout(500); await pg.click('.ds-subject .takeb.swapin'); await pg.waitForTimeout(200); say(await pg.textContent('.cslot b') === 'F/A' && await pg.textContent('.cbassn') === 'A', `swapped: ${await pg.textContent('.cslot b')}`);
+      await pg.selectOption('.dbass select', { label: 'A' }); await pg.waitForTimeout(500); await pg.click('.ds-shape .takeb.swapin'); await pg.waitForTimeout(200); say(await pg.textContent('.cslot b') === 'F/A' && await pg.textContent('.cbassn') === 'A', `swapped: ${await pg.textContent('.cslot b')}`);
       check(!bad.length, bad.join('; ')); } },
   { name: 'mode-home', finding: 'F100', does: 'With F picked in C major and its move to G shown, press Mixolydian under Modes: the title reads G Mixolydian, the notes of C major; the star is on G, F is ♭7 on the map and on the neck, the panel says ♭VII in G Mixolydian, the map has not moved, F and its move are still shown. Press the C button: C major again, F still picked. Press Aeolian: it is A minor. At Beginner the mode waits, and it is back at Intermediate; the address brings it back in a new window.',
     async run(t) { const bad = [], pg = await t.open('/?chord=F#0'); await pg.waitForTimeout(500);
-      const chip = n => pg.locator('.ds-text .modes .mode-chip', { hasText: n }).first(), say = (ok, m) => { if (!ok) bad.push(m); };
+      const chip = n => pg.locator('header .mode-chip', { hasText: n }).first(), say = (ok, m) => { if (!ok) bad.push(m); };
       const s = (p = pg) => p.evaluate(() => ({ title: document.querySelector('.map-title').textContent, panel: document.querySelector('.panel').textContent, half: document.querySelector('.panel .phalf')?.textContent ?? '', vb: document.querySelector('svg.map').getAttribute('viewBox'), map: document.querySelector('svg.map').textContent, arrows: [...document.querySelectorAll('svg.map g.trans path')].filter(p => p.getAttribute('marker-end')).length }));
       await pg.click('[data-move="out|G"]'); await pg.waitForTimeout(700); const a = await s();
       await chip('Mixolydian').click(); await pg.waitForTimeout(700); const b = await s();
@@ -391,10 +433,9 @@ const gen = await pg.$$eval('aside.panel .pane:not([hidden]) .genre', e => e.map
       await pg.click('.rc-fold'); await pg.waitForTimeout(300); if (await pg.isVisible('aside.kb')) bad.push('the panel folded, the book stays on screen');
       await pg.click('.rc-fold'); await pg.waitForTimeout(300); if (!(await pg.isVisible('aside.kb'))) bad.push('the panel opened again, the book does not come back'); else await fits('opened again');
       check(!bad.length, bad.join('; ')); } },
-  { name: 'shape-leaves-out', finding: 'F111', does: 'Type G13 in C: beside its name over the neck it reads "no 9th" for the shape drawn, and shape 2 says what it leaves out; type G7 with a shape that holds all four notes: nothing is said; the words agree with the notes card.',
-    async run(t) { const pg = await t.open('/#0'), bad = []; const say = () => pg.evaluate(() => ({ left: document.querySelector('.ds-subject .ds-left')?.textContent ?? '', card: document.querySelector('.nk-notes-card .ds-grip')?.textContent ?? '' }));
-      for (const c of ['G13', 'G7', 'C', 'C11']) { await pg.fill('#chord-in', c); await pg.keyboard.press('Enter'); await pg.waitForTimeout(350); const o = await say(), want = (o.card.match(/without its (.*)$/)?.[1] ?? '').split(/ and |, /).filter(Boolean).join(', ');
-        if (o.left !== (want ? `no ${want}` : '')) bad.push(`${c}: "${o.left}", the card "${o.card}"`); if (c === 'G13' && o.left !== 'no 9th') bad.push(`G13 reads "${o.left}"`); if (c === 'C' && o.left) bad.push(`C reads "${o.left}"`); }
+  { name: 'shape-leaves-out', finding: 'F111, F165', does: 'Type G13 in C: the words beside the neck say its grip is "without its 9th"; C and G7, whose shapes hold every note: nothing is said to be missing.',
+    async run(t) { const pg = await t.open('/#0'), bad = [];
+      for (const [c, want] of [['G13', '9th'], ['G7', ''], ['C', '']]) { await type(pg, c); await pg.waitForTimeout(350); const w = await pg.textContent('.nk-note .ds-grip'), got = w.match(/without its (.*)$/)?.[1] ?? ''; if (got !== want) bad.push(`${c}: "${w}"`); }
       check(!bad.length, bad.join('; ')); } },
   { name: 'outside-named', finding: 'F91, F100', does: 'In C at Intermediate, pick chords from outside the key: each is lettered on the map with its numeral and why it is there: Fm (iv) borrowed, A♭ (♭VI) borrowed, D♭ (♭II) Neapolitan, D7 (II7) V of G, D♭7 (♭II7) tritone sub, F♯m outside; its notes have their numbers in the key. The panel says the same after "Outside C major". D♭7\'s C♭ is on the map as C♭ over B (7); with the pick gone the map reads B (7) again. G7 → G13: one name in the triangle.',
     async run(t) { const pg = await t.open('/#0'), bad = []; const worn = sel => pg.evaluate(sel => [...document.querySelectorAll(`svg.map ${sel} .worn`.replace('g.tri .worn', 'g.tri .worn, svg.map g.pick .worn, svg.map g.trans-base .worn'))].map(w => [...w.querySelectorAll('text')].map(x => x.textContent.trim()).join('|')), sel);
@@ -721,7 +762,8 @@ const gen = await pg.$$eval('aside.panel .pane:not([hidden]) .genre', e => e.map
         const mp = [...document.querySelectorAll('svg.map text:not(.sub)')].filter(e => (e.textContent ?? '').trim()).map(e => e.getBoundingClientRect().height).filter(x => x > 0);
         return { lab: Math.min(...hs), map: Math.min(...mp), b: b && { l: b.left, r: b.right, t: b.top }, a: a && { l: a.left, r: a.right, bo: a.bottom }, d: d && { r: d.right }, ...m0 };
       });
-      check(m.lab >= 8.5 && Math.abs(m.lab - m.map) <= 1.5, `the neck's picked notes' names are ${m.lab.toFixed(1)}px, the map's smallest ${m.map.toFixed(1)}px: not alike, or under the readable 9px`);
+      const full = await pg.evaluate(() => { const n = document.querySelector('.ds-neck'), w = document.querySelector('.dock-scale').getBoundingClientRect(), c = document.querySelector('.ds-side').getBoundingClientRect(); return n.getBoundingClientRect().width >= w.right - c.right - 72 - 3; });
+      check(m.lab >= 8.5 && (full || Math.abs(m.lab - m.map) <= 1.5), `the neck's picked notes' names are ${m.lab.toFixed(1)}px, the map's smallest ${m.map.toFixed(1)}px: not alike with width to spare, or under the readable 9px`);
       const under = (b, h) => b && h && b.t >= h.bo && b.t - h.bo < 20 && b.l < h.r && b.r > h.l;
       check(under(m.b, m.a), `the neck's legend button is not right under the neck's help mark: ${JSON.stringify({ b: m.b, a: m.a })}`);
       check(await pg.$eval('.ds-tools .seg[aria-label="Chord shape"]', g => [...g.querySelectorAll('button')].some(b => b.textContent.trim() === 'Fingers')), 'Fingers is not in the Chord shape group (F64)');
@@ -951,26 +993,14 @@ const gen = await pg.$$eval('aside.panel .pane:not([hidden]) .genre', e => e.map
       if (Math.abs(gap - 60) > 2) bad.push(`unpinned, the book sits ${Math.round(gap)}px from the map's left edge, not 60 (right of its icon)`);
       check(!bad.length, some(bad, 6)); } },
 
-  { name: 'panel-crunch', finding: 'F62', does: 'On a 1440 × 790 laptop the right panel dragged as wide as it goes stops where the map\'s column is 700px: the neck keeps the dock\'s full width with its picked notes\' names readable, and the scale (what the neck shows, the key\'s notes and modes) is behind a mark at the top of the neck\'s left gutter, over its help mark, opening a card as the help mark does (closed at first; a click outside closes it); the page does not scroll. At its usual width the scale stays beside the neck.',
-    async run(t) { const bad = [];
-      let pg = await t.open('/?chord=Fm#0', { viewport: { width: 1440, height: 790 } }); await pg.waitForTimeout(700);
-      if (await pg.$eval('.dock', d => d.classList.contains('crunch'))) bad.push('at the panel\'s usual width the scale has left the neck\'s side');
-      await pg.context().close();
+  { name: 'panel-crunch', finding: 'F62, F156', does: 'On a 1440 × 790 laptop the right panel dragged as wide as it goes stops where the map\'s column is 700px: the neck\'s picked notes\' names stay readable, its controls stand in rows over it, all in the dock\'s width, and the page does not scroll. At the panel\'s usual width the controls are beside the neck.',
+    async run(t) { const bad = [], see = pg => pg.evaluate(() => { const R = q => document.querySelector(q).getBoundingClientRect(), s = R('.ds-side'), n = R('.ds-neck > svg.fd'), d = R('.dock');
+        return { map: R('.diagram').width, beside: s.right <= n.left + 1, over: s.bottom <= n.top + 1, inside: Math.max(...[...document.querySelectorAll('.ds-mode, .ds-tools > *')].map(e => e.getBoundingClientRect().right)) <= d.right, dy: document.documentElement.scrollHeight - innerHeight,
+          lab: Math.min(...[...document.querySelectorAll('.ds-neck .sc-lab:not(.dim)')].map(e => e.getBoundingClientRect().height).filter(x => x > 0)) }; });
+      let pg = await t.open('/?chord=Fm#0', { viewport: { width: 1440, height: 790 } }); await pg.waitForTimeout(700); if (!(await see(pg)).beside) bad.push('at the panel\'s usual width the controls are not beside the neck'); await pg.context().close();
       pg = await t.open('/?chord=Fm#0', { viewport: { width: 1440, height: 790 }, init: `localStorage.setItem('harmonica-settings-v2', JSON.stringify({ panelW: 1200 }))` }); await pg.waitForTimeout(900);
-      const m = await pg.evaluate(() => ({ map: document.querySelector('.diagram').getBoundingClientRect().width, crunch: document.querySelector('.dock').classList.contains('crunch'),
-        card: !!document.querySelector('.ds-neck > .sc-pop:not([hidden]) .scale-card .ds-text'), lab: Math.min(...[...document.querySelectorAll('.ds-neck .sc-lab:not(.dim)')].map(e => e.getBoundingClientRect().height).filter(x => x > 0)),
-        dy: document.documentElement.scrollHeight - innerHeight }));
-      if (m.map < 695) bad.push(`the panel left the map ${Math.round(m.map)}px, under 700`);
-      if (!m.crunch || !m.card) bad.push('short of room, the scale is not behind its mark at the neck\'s left');
-      if (!(m.lab >= 8.5)) bad.push(`the neck's picked notes' names are ${m.lab}px, under the readable size`);
-      if (m.dy > 0) bad.push(`the page scrolls ${m.dy}px`);
-      if (await pg.isVisible('.scale-card')) bad.push('the scale\'s card is open at first');
-      const order = await pg.evaluate(() => { const y = q => document.querySelector(q)?.getBoundingClientRect().top ?? -1; return y('.sc-pop .sc-toggle') < y('.ds-neck > .guide .gd-head'); });
-      if (!order) bad.push('the scale\'s mark is not over the neck\'s help mark');
-      await pg.click('.sc-toggle'); await pg.waitForTimeout(150);
-      if (!(await pg.isVisible('.scale-card .ds-text'))) bad.push('the scale\'s mark does not open its card');
-      await pg.mouse.click(900, 300); await pg.waitForTimeout(150);
-      if (await pg.isVisible('.scale-card')) bad.push('a click outside does not close the scale\'s card');
+      const m = await see(pg); if (m.map < 695) bad.push(`the panel left the map ${Math.round(m.map)}px, under 700`); if (!m.over || !m.inside) bad.push(`short of room, the controls are not in rows over the neck: ${JSON.stringify(m)}`);
+      if (!(m.lab >= 8.5)) bad.push(`the neck's picked notes' names are ${m.lab}px, under the readable size`); if (m.dy > 0) bad.push(`the page scrolls ${m.dy}px`);
       check(!bad.length, some(bad, 6)); } },
 
   { name: 'book-tab', finding: 'F62, F84', does: 'With the book pinned and Chord/Note in front, a help card\'s topic brings the Book tab to the front, on that topic (F84). On a 1440 × 790 laptop, the book pinned goes into the right panel as a tab: the panel shows the tabs Chord/Note, Key and Book, widens to the book\'s width (the map keeping 700px), and holds the book with its search and Contents · Reading. A chord picked on the map leaves the book in front and puts a dot on Chord/Note; Chord/Note shows the chord\'s panel, Book the book again where it was; its scrollbar is at its right and it has no drag edge of its own (the panel\'s edge sizes it); unpinned, the book floats over the map, the tabs go, and its scrollbar and drag edge are as before.',
@@ -1273,7 +1303,7 @@ const gen = await pg.$$eval('aside.panel .pane:not([hidden]) .genre', e => e.map
         return [...s.querySelectorAll('.fd-inlay')].map(c => { const cx = +c.getAttribute('cx'), cy = +c.getAttribute('cy');
           const n = nums.reduce((b, x) => Math.abs(x[1].x + x[1].width / 2 - cx) < Math.abs(b[1].x + b[1].width / 2 - cx) ? x : b);
           const top = Math.min(...[...s.querySelectorAll('.fd-str')].map(l => +l.getAttribute('y1')));
-          return [n[0], cy < top - 12.5]; }); });
+          return [n[0], cy < top - 11.5]; }); });
       const per = mk.reduce((m, [f]) => (m[f] = (m[f] ?? 0) + 1, m), {});
       check(JSON.stringify(per) === JSON.stringify({ 3: 1, 5: 1, 7: 1, 9: 1, 12: 2, 15: 1, 17: 1, 19: 1, 21: 1 }), `the fret markers are not one at 3, 5, 7, 9, 15, 17, 19, 21 and two at 12: ${JSON.stringify(per)}`);
       // (the board's edge not where the small notes end: touching it, they look as if they collide with it)
@@ -1438,7 +1468,7 @@ const gen = await pg.$$eval('aside.panel .pane:not([hidden]) .genre', e => e.map
         const how = ((await pg.textContent('.dock-body .ds-what')) ?? '').replace(/\s+/g, ' ');
         // (the Mixolydian's parent scale named, and the major pentatonic not offered over all three: RNB4)
         if (!how.includes(want) || /minor scale|the pentatonics/.test(how) || !/the [A-G][♯♭]? major scale from/.test(how)) bad.push(`bar ${bar + 1}: "${how.slice(0, 160)}"`); }
-      const chip = pg.locator('.dock-body .modes.blues button', { hasText: 'major pentatonic' });
+      const chip = pg.locator('header .mode-chip', { hasText: 'major pentatonic' });
       if (!(await chip.count())) bad.push('no major pentatonic to pick');
       else { await chip.first().click(); await pg.waitForTimeout(150);
         const n = await pg.$$eval('.dock-body g.boxlab:not(.all):not(.again)', e => e.length);
@@ -1911,7 +1941,7 @@ const gen = await pg.$$eval('aside.panel .pane:not([hidden]) .genre', e => e.map
       for (const k of ['C', '3']) { const pg = await t.open('/#' + k); await pg.click('button[data-level=intermediate]'); await pg.waitForTimeout(150);
         let first = null, vb0 = null;
         for (const c of ['C', 'Dm', 'G7', 'E7', 'Ab', 'F#m7b5', 'Bb', 'Cmaj7']) { await type(pg, c); await pg.waitForTimeout(200);
-          const m = await pg.evaluate(() => { const sv = document.querySelector('.dock-body .ds-neck > svg.fd'), body = document.querySelector('.dock-body'), ft = document.querySelector('.dock-body .ds-foot');
+          const m = await pg.evaluate(() => { const sv = document.querySelector('.dock-body .ds-neck > svg.fd'), body = document.querySelector('.dock-body'), ft = document.querySelector('.dock-body .nk-note');
             if (!sv || !body) return null; const r = sv.getBoundingClientRect(), b = body.getBoundingClientRect(), f = ft?.getBoundingClientRect();
             return { at: [r.x, r.y, r.width, r.height].map(Math.round).join(','), cut: f ? Math.round(f.bottom - b.bottom) : 0, vb: document.querySelector('.mapwrap svg')?.getAttribute('viewBox') }; });
           if (!m) { bad.push(`${k}: no neck with ${c}`); continue; }
@@ -2002,29 +2032,14 @@ const gen = await pg.$$eval('aside.panel .pane:not([hidden]) .genre', e => e.map
       await pg.click('button[data-m="blues"]'); await pg.waitForTimeout(400); await zoomIn();
       await pg.click('button[data-m="key"]'); await pg.waitForTimeout(400); await same('Blues → Key (circle)');
       check(!bad.length, bad.join(' · ')); } },
-  { name: 'blues-scales-steady', finding: 'F74', does: 'In the Blues view at 1440 × 900 and 1920 × 1080, press each of the three scales under the neck\'s words in turn (minor pentatonic, blues scale, major pentatonic): none of the three buttons moves. In the Key view, picking each mode in turn does not move the list of modes. With a chord picked in the Blues, the chord\'s line says the chord (grip, numbering, chord scale), the advice on which scale to use is one line under the scales, and both scroll as one column.',
+  { name: 'blues-scales-steady', finding: 'F74, F165', does: 'At 1440 × 900 and 1920 × 1080, press each of the Blues\' three scales, then each mode in the Key view: no button moves (but the 1px a pressed one goes down), nor the neck, however long the words beside it are. With the blues scale shown, which scale to use over which chords is said beside the neck; with a chord picked it is not.',
     async run(t) { const bad = [];
-      for (const [w, h] of [[1440, 900], [1920, 1080]]) {
-        const pg = await t.open('/?view=blues', { viewport: { width: w, height: h } }); await pg.waitForTimeout(500);
-        const at = () => pg.$$eval('.modes.blues .mode-chip', e => e.map(b => { const r = b.getBoundingClientRect(); return `${Math.round(r.left)},${Math.round(r.top)}`; }).join(' '));
-        const n = await pg.locator('.modes.blues .mode-chip').count(); if (n !== 3) { bad.push(`${w}×${h}: ${n} scale buttons, not 3`); continue; }
-        const a0 = await at();
-        for (let i = 0; i < 3; i++) { await pg.locator('.modes.blues .mode-chip').nth(i).click(); await pg.waitForTimeout(200); const a = await at(); if (a !== a0) bad.push(`${w}×${h}: pressing scale ${i + 1} moves the buttons (${a0} → ${a})`); }
-      }
-      // a chord picked: its line is the chord's (grip, numbering, chord scale); the advice on which scale to use is said
-      // once, under the scales; and the two scroll as one column (F75)
-      const pb = await t.open('/?view=blues', { viewport: { width: 1440, height: 900 } }); await pb.waitForTimeout(400);
-      await pb.locator('button.bar').first().click(); await pb.waitForTimeout(250);
-      const col = await pb.evaluate(() => { const side = document.querySelector('.dock-body .ds-side'), foot = side?.querySelector(':scope > .ds-foot');
-        return { inside: !!foot, scrolls: !!side && getComputedStyle(side).overflowY === 'auto', footTxt: foot?.textContent ?? '', note: document.querySelector('.ds-text .mg-note')?.textContent ?? '' }; });
-      if (!col.inside || !col.scrolls) bad.push('the chord\'s line and the key\'s column are not one scrolling column');
-      if (/players|over all three/i.test(col.footTxt)) bad.push('the chord\'s line still carries the advice on scales');
-      if (!/Over all three chords/.test(col.note)) bad.push('no line on which scale to use under the scales');
-      // the Key view's modes alike: picking one does not move the list
-      const pk = await t.open('/', { viewport: { width: 1440, height: 900 } }); await pk.waitForTimeout(500);
-      const mat = () => pk.$$eval('.ds-text .modes .mode-chip', e => e.map(b => { const r = b.getBoundingClientRect(); return `${Math.round(r.left)},${Math.round(r.top)}`; }).join(' '));
-      const m0 = await mat(), nm = await pk.locator('.ds-text .modes .mode-chip').count();
-      for (let i = 0; i < nm; i++) { await pk.locator('.ds-text .modes .mode-chip').nth(i).click(); await pk.waitForTimeout(150); const m = await mat(); if (m !== m0) { bad.push(`the Key view: picking mode ${i + 1} moves the list of modes`); break; } }
+      for (const [width, height] of [[1440, 900], [1920, 1080]]) for (const [url, n] of [['/?view=blues', 3], ['/', 7]]) {
+        const pg = await t.open(url, { viewport: { width, height } }); await pg.click('button[data-level=intermediate]'); await pg.waitForTimeout(500);
+        const at = () => pg.$$eval('header .mode-chip, .ds-neck > svg.fd', e => e.map(b => { const r = b.getBoundingClientRect(); return `${Math.round(r.left)},${Math.round(r.top)}`; }).join(' ')), has = await pg.locator('header .mode-chip').count(); if (has !== n) { bad.push(`${url}: ${has} buttons, not ${n}`); continue; }
+        const a0 = await at(); for (let i = 0; i < n; i++) { await pg.locator('header .mode-chip').nth(i).click(); await pg.waitForTimeout(250); const a = await at(), n0 = a0.split(/[ ,]/), far = a.split(/[ ,]/).some((v, k) => Math.abs(v - n0[k]) > 1); if (far) bad.push(`${width} ${url}: pressing ${i + 1} moves things (${a0} → ${a})`); }
+        if (n === 3) { const w = () => pg.textContent('.nk-note .ds-what'); if (!/Over all three chords/.test(await w())) bad.push('the advice on the scales is not said'); await pg.locator('button.bar').first().click(); await pg.waitForTimeout(250); if (/Over all three/.test(await w())) bad.push('the chord\'s words carry the advice on scales'); }
+        await pg.close(); }
       check(!bad.length, bad.join(' · ')); } },
 
   { name: 'views-same-zoom', finding: 'F72', does: 'With G picked in C major (the panel open), switch to the Blues and back, at 1440 × 900 and 1920 × 1080: both views open at the same zoom (a triangle is as large in both), so the switch does not zoom in or out. The blues chords are in the Key view\'s major color, all at full strength, on a solid base; with a bar picked the other two lighter.',
@@ -2212,50 +2227,21 @@ const gen = await pg.$$eval('aside.panel .pane:not([hidden]) .genre', e => e.map
         if (Math.abs(u[2] - w[2]) > w[2] * 0.001) bad.push('the zoom changes as the circle turns'); }
       check(!bad.length, bad.join(' · ')); } },
 
-  { name: 'neck-subject', finding: 'F77', does: 'In C major at Intermediate, pick Em: over the neck the scale (C Ionian) and Em are tabs, Em pressed, and the chord\'s controls follow on the same line (F114). Show the move to Am: the tabs read C Ionian | Em → Am, Em pressed, Am in the moves\' color. Press Am: the neck draws Am. The notes button opens a card, "Am on the neck", numbered from A; Esc closes it. Press C Ionian: the neck draws the scale. Type Em again (the chord already picked): the neck draws Em again. On a 13-inch laptop (1280 × 800) at Advanced, with F♯m7♭5 → G shown, the tabs and the controls each fit within the neck, none cut off and nothing over the neck\'s help mark. In the Blues view, a bar picked shows the blues scale and A7 as tabs. On a wide screen (1920 × 1080) the tabs start at the open strings\' column left of the nut (F82).',
-    async run(t) { const bad = [], pg = await t.open('/?chord=Em', { viewport: { width: 1440, height: 900 } });
-      await pg.click('button[data-level=intermediate]'); await pg.waitForTimeout(200);
-      const st = () => pg.evaluate(() => { const sb = document.querySelector('.dock-body .ds-subject'), tl = document.querySelector('.dock-body .ds-tools');
-        return { tabs: sb ? [...sb.querySelectorAll('.pc')].map(b => (b.getAttribute('aria-pressed') === 'true' ? '*' : '') + b.textContent.trim() + '.' + [...b.classList].filter(c => c !== 'pc').join('')).join(' ') : '',
-          own: !!sb && !!tl && Math.abs(sb.getBoundingClientRect().top - tl.getBoundingClientRect().top) <= 1 && tl.getBoundingClientRect().left >= sb.getBoundingClientRect().right,
-          neck: document.querySelector('.dock-body .ds-neck > svg.fd')?.getAttribute('aria-label') ?? '' }; });
-      let s = await st();
-      if (s.tabs !== 'C Ionian.scale *Em.one') bad.push(`Em picked: tabs "${s.tabs}"`);
-      if (!s.own) bad.push('the controls are not on the tabs\' line, after them');
-      await pg.locator('[data-move="out|Am"]').first().click(); await pg.waitForTimeout(200); s = await st();
-      if (s.tabs !== 'C Ionian.scale *Em.selfrom Am.otherto') bad.push(`move shown: tabs "${s.tabs}"`);
-      await pg.click('.dock-body .ds-subject .pc.other'); await pg.waitForTimeout(200); s = await st();
-      if (!/\*Am\.other/.test(s.tabs) || !/neck: Am,/.test(s.neck)) bad.push(`Am pressed: tabs "${s.tabs}", neck "${s.neck}"`);
-      await pg.click('.dock-body .nk-notes-btn'); await pg.waitForTimeout(100);
-      const card = await pg.evaluate(() => { const c = document.querySelector('.nk-notes-card'); return c && !c.hidden ? c.textContent.replace(/\s+/g, ' ') : ''; });
-      if (!/^Am on the neck/.test(card) || !/Numbered from A/.test(card)) bad.push(`notes card: "${card.slice(0, 120)}"`);
-      await pg.keyboard.press('Escape'); await pg.waitForTimeout(100);
-      if (await pg.evaluate(() => !document.querySelector('.nk-notes-card')?.hidden)) bad.push('Esc leaves the notes card open');
-      await pg.click('.dock-body .ds-subject .pc.scale'); await pg.waitForTimeout(200); s = await st();
-      if (!/^\*C Ionian/.test(s.tabs) || !/neck: C Ionian,/.test(s.neck)) bad.push(`scale tab: tabs "${s.tabs}", neck "${s.neck}"`);
-      await type(pg, 'Em'); await pg.waitForTimeout(250); s = await st();
-      if (!/\*Em\./.test(s.tabs) || !/neck: Em,/.test(s.neck)) bad.push(`Em picked again: tabs "${s.tabs}", neck "${s.neck}"`);
-      // (F82) on a wide screen: the tabs start at the open strings' column, the chord's controls under the chord's tab
-      const pw = await t.open('/?chord=Em', { viewport: { width: 1920, height: 1080 } }); await pw.click('button[data-level=intermediate]'); await pw.waitForTimeout(300);
-      const al = await pw.evaluate(() => { const sb = document.querySelector('.dock-body .ds-subject'), first = sb.querySelector('.pc').getBoundingClientRect().left;
-        const open = Math.min(...[...document.querySelectorAll('.dock-body svg.fd circle.sc-dot.dim')].map(c => c.getBoundingClientRect().left));
-        return [Math.round(first - open)]; });
-      if (Math.abs(al[0]) > 3) bad.push(`1920 × 1080: the tabs start ${al[0]}px off the open strings' column`);
-      const pl = await t.open('/', { viewport: { width: 1280, height: 800 } });
-      await pl.click('button[data-level=advanced]'); await type(pl, 'F#m7b5'); await pl.waitForTimeout(200);
-      await pl.locator('[data-move]').first().click(); await pl.waitForTimeout(300);
-      const fit = await pl.evaluate(() => { const nk = document.querySelector('.dock-body .ds-neck'), r = nk.getBoundingClientRect(), out = [];
-        for (const q of ['.ds-subject', '.ds-tools']) { const e = nk.querySelector(q), b = e.getBoundingClientRect();
-          if (e.scrollWidth > e.clientWidth + 1 || b.left < r.left - 1 || [...e.children].some(k => { const kb = k.getBoundingClientRect(); return kb.right > r.right + 1 || kb.left < r.left - 1; })) out.push(q); }
-        const g = document.querySelector('.ds-neck > .guide.in-bar')?.getBoundingClientRect(), sb = nk.querySelector('.ds-subject').getBoundingClientRect();
-        if (g && g.right > sb.left && g.left < sb.right && g.bottom > sb.top && g.top < sb.bottom) out.push('the help mark under the tabs');
-        return out; });
-      if (fit.length) bad.push(`1280 × 800, F♯m7♭5 → G: ${fit.join(', ')} do not fit over the neck`);
-      const pb = await t.open('/?view=blues'); await pb.click('button.root[data-r="9"]').catch(() => {});
-      await pb.locator('button.bar').first().click(); await pb.waitForTimeout(200);
-      const bt = await pb.evaluate(() => [...document.querySelectorAll('.dock-body .ds-subject .pc')].map(b => (b.getAttribute('aria-pressed') === 'true' ? '*' : '') + b.textContent.trim()).join(' '));
-      if (!/minor pentatonic|blues scale/.test(bt) || !/\*A7/.test(bt)) bad.push(`Blues, A7: tabs "${bt}"`);
-      check(!bad.length, some(bad, 6)); } },
+  { name: 'neck-subject', finding: 'F77, F165, F166', does: 'In C major at Intermediate, pick Em: beside the neck a switch, Show Scale (C Ionian, gray) and Show Chord (Em, lit), and under it the bass, the chord\'s shapes and the add button on one line, the triads on the next, and its words, its notes among them. Over the frets the rows are named Key CAGED boxes and Chord CAGED shapes, and the ⓘ of each tells of the five CAGED boxes. Show the move to Am: the chord side reads Em → Am; press Am: the neck draws Am and the words are Am\'s. Press Scale: the neck draws the scale, the chord goes gray and its controls go, and only Key CAGED boxes is left. Type Em again: the neck draws Em again. In the Blues, a bar picked shows the blues scale and A7 the same way.',
+    async run(t) { const bad = [], say = (ok, m) => { if (!ok) bad.push(m); }, pg = await t.open('/?chord=Em', { viewport: { width: 1440, height: 900 } });
+      await pg.click('button[data-level=intermediate]'); await pg.waitForTimeout(300);
+      const st = () => pg.evaluate(() => ({ sides: [...document.querySelectorAll('.ds-mode')].map(e => (e.classList.contains('on') ? '*' : '') + [...e.querySelectorAll('.ds-label, .pc')].map(x => x.textContent.trim()).join(' ')).join(' | '),
+        neck: document.querySelector('.dock-body .ds-neck > svg.fd')?.getAttribute('aria-label') ?? '', first: [...document.querySelectorAll('.ds-line')].map(l => [...l.children].map(e => e.getAttribute('aria-label') ?? (e.querySelector('button') ?? e).firstChild.textContent).join('+')).join('/'), words: (document.querySelector('.ds-what')?.textContent ?? '').replace(/\s+/g, ' '),
+        rows: [...document.querySelectorAll('.boxhead')].map(e => e.querySelector('span').textContent).join(), gray: getComputedStyle(document.querySelector('.ds-mode:not(.on) .pc')).color !== getComputedStyle(document.querySelector('.ds-mode.on .pc')).color }));
+      const see = async (what, sides, neck) => { const s = await st(); say(s.sides === sides, `${what}: "${s.sides}"`); say(s.neck.includes(`neck: ${neck},`), `${what}: ${s.neck}`); say(s.gray, `${what}: the side not shown is not gray`); return s; };
+      let s = await see('Em picked', 'Show Scale: C Ionian | *Show Chord: Em', 'Em'); say(s.first === 'Bass+Chord Shape/Triads', `the controls: "${s.first}"`); say(await pg.locator('.ds-shape .seg + .takeb.put').count() === 1, 'no add button after Fingers'); say(/Notes: E G B/.test(s.words), `the words: ${s.words}`); say(s.rows === 'Key CAGED boxes,Chord CAGED shapes', `the rows: ${s.rows}`); await pg.click('.boxhead.of-chord .info'); await pg.waitForTimeout(200); say(/CAGED/.test(await pg.textContent('.info-pop')), 'the ⓘ does not tell of the boxes'); await pg.keyboard.press('Escape');
+      await pg.locator('[data-move="out|Am"]').first().click(); await pg.waitForTimeout(250); await see('the move shown', 'Show Scale: C Ionian | *Show Chord: Em Am', 'Em');
+      await pg.click('.ds-subject .pc.other'); await pg.waitForTimeout(250); s = await see('Am pressed', 'Show Scale: C Ionian | *Show Chord: Em Am', 'Am'); say(/Notes: A C E/.test(s.words), `Am's words: ${s.words}`);
+      await pg.click('.ds-subject .pc.scale'); await pg.waitForTimeout(250); s = await see('Scale pressed', '*Show Scale: C Ionian | Show Chord: Em Am', 'C Ionian'); say(!s.first && s.rows === 'Key CAGED boxes', `the scale shown: controls "${s.first}", rows ${s.rows}`);
+      await type(pg, 'Em'); await pg.waitForTimeout(250); await see('Em again', 'Show Scale: C Ionian | *Show Chord: Em', 'Em');
+      const pb = await t.open('/?view=blues#9', { viewport: { width: 1440, height: 900 } }); await pb.click('button[data-level=intermediate]'); await pb.locator('button.bar').first().click(); await pb.waitForTimeout(300);
+      const b = await pb.$$eval('.ds-mode', e => e.map(x => (x.classList.contains('on') ? '*' : '') + [...x.querySelectorAll('.pc')].map(y => y.textContent.trim()).join(' ')).join(' | ')); say(/^A minor pentatonic \| \*A7$/.test(b), `in the Blues: "${b}"`);
+      check(!bad.length, some(bad, 8)); } },
   { name: 'chord-view', finding: 'F98', does: 'In C at Intermediate pick Dm: its view has two halves, "ii in C major" and "Dm on its own, in any key"; "Where it goes" shows its first rows and "N more" opens the rest; no progressions are listed there (F142); D Dorian is outlined among the modes and C Ionian is still the one shown. Play ii–V–I in the Key tab: its chords light in turn, the map and the neck follow, and a second click stops it and brings Dm back.',
     async run(t) { const bad = [], pg = await t.open('/?chord=Dm'); await pg.click('button[data-level=intermediate]'); await pg.waitForTimeout(200);
       const heads = await pg.$$eval('aside.panel .phalf', e => e.map(x => x.textContent.trim()));
@@ -2274,24 +2260,22 @@ const gen = await pg.$$eval('aside.panel .pane:not([hidden]) .genre', e => e.map
       if (!/IonianDmDm on/.test(((await pg.locator('.ds-subject').first().textContent().catch(() => '')) ?? '').trim())) bad.push('stopped, the neck does not come back to Dm');
       check(!bad.length, bad.join(' · ')); } },
 
-  { name: 'neck-row', finding: 'F114', does: 'At four window sizes, from 1280 × 720 to 1920 × 1080, at Advanced, type short and long chords and show a move of each: what the neck shows and the chord\'s controls stay on as many lines at a size whatever the chord, nothing laid over anything or cut off (only a long scale\'s name may end in …), and the neck does not move. Where the triads\' strings are in a menu, it opens, 4–2 picks those strings and closes it, and Esc closes it.',
+  { name: 'neck-row', finding: 'F114, F165', does: 'At four window sizes, from 1280 × 720 to 1920 × 1080, at Advanced, type short and long chords and show a move of each: the switch, the chord\'s controls, the words and the fretboard with its ? and legend never lie over each other or past the dock, the ? and the legend stand a clear step off the fretboard (16 to 48px), under the rows\' names, the neck is in the middle of the room right of the controls, and does not move. The strings\' menu opens, 4–2 picks those strings and closes it, and Esc closes it.',
     async run(t) { const bad = [];
-      for (const [width, height] of [[1280, 720], [1366, 650], [1440, 900], [1920, 1080]]) for (const lv of ['advanced']) {
-        const pg = await t.open('/#0', { viewport: { width, height } }); await pg.click(`button[data-level=${lv}]`); await pg.waitForTimeout(200);
-        const looks = new Set(), tops = new Set();
+      for (const [width, height] of [[1280, 720], [1366, 650], [1440, 900], [1920, 1080]]) {
+        const pg = await t.open('/#0', { viewport: { width, height } }); await pg.click('button[data-level=advanced]'); await pg.waitForTimeout(300); await type(pg, 'C'); await pg.waitForTimeout(300); const tops = new Set();
         for (const c of ['Dm', 'F#m7b5', 'Gmaj7', 'Dbmaj7#11']) for (const mv of [false, true]) {
           if (mv) { const b = pg.locator('aside.panel [data-move]:visible'); if (!(await b.count())) continue; await b.first().click(); } else await type(pg, c);
-          await pg.waitForTimeout(200);
-          const s = await pg.evaluate(() => { const R = e => e.getBoundingClientRect(), bar = document.querySelector('.ds-bar'), cell = R(bar.closest('.dock-scale'));
-            const kids = [...bar.querySelectorAll('.ds-subject > *, .ds-tools > *')].filter(e => e.getClientRects().length), hit = [];
-            for (let i = 0; i < kids.length; i++) { const a = R(kids[i]); if (a.right > cell.right + 1) hit.push(`${kids[i].textContent} ${Math.round(a.right - cell.right)}px past the end`);
-              for (const k of kids.slice(i + 1)) { const b = R(k); if (a.left < b.right - 1 && a.right > b.left + 1 && a.top < b.bottom - 1 && a.bottom > b.top + 1) hit.push(`${kids[i].textContent} over ${k.textContent}`); } }
-            const sc = bar.querySelector('.pc.scale'), left = bar.querySelector('.ds-left');
-            return { cls: bar.className, hit, top: Math.round(R(document.querySelector('.ds-neck > svg.fd')).top), cut: sc.scrollWidth > sc.clientWidth + 1 ? sc.clientWidth : 0, leftCut: !!left && left.scrollWidth > left.clientWidth + 1 }; });
-          looks.add(s.cls); tops.add(s.top); if (s.hit.length || s.leftCut || s.cut && s.cut < 60) bad.push(`${width} ${lv} ${c}${mv ? ' →' : ''}: ${[...s.hit, s.leftCut ? 'what the shape leaves out is cut' : '', s.cut ? `scale tab ${s.cut}px` : ''].filter(Boolean).join(', ')}`);
+          await pg.waitForTimeout(250);
+          const o = await pg.evaluate(() => { const R = e => e.getBoundingClientRect(), dock = R(document.querySelector('.dock')), neck = R(document.querySelector('.ds-neck > svg.fd')), hit = [];
+            const kids = [...document.querySelectorAll('.ds-mode, .ds-tools > *, .nk-note, .boxhead, .ds-marks')].filter(e => e.getClientRects().length);
+            kids.forEach((e, i) => { const a = R(e), n = e.textContent.slice(0, 24); if (a.right > dock.right + 1 || a.bottom > dock.bottom + 1) hit.push(`${n} past the dock`);
+              for (const k of kids.slice(i + 1)) { const b = R(k); if (a.left < b.right - 1 && a.right > b.left + 1 && a.top < b.bottom - 1 && a.bottom > b.top + 1) hit.push(`${n} over ${k.textContent.slice(0, 24)}`); } });
+            const g = neck.left - R(document.querySelector('.ds-marks')).right; if (g < 16 || g > 48) hit.push(`the ? is ${Math.round(g)}px off the neck`); const cell = R(document.querySelector('.dock-scale')), names = R(document.querySelector('.ds-side')).right + 72, off = Math.round((neck.left - names) - (cell.right - neck.right)); if (names < neck.left + 1 && Math.abs(off) > 3) hit.push(`the neck is ${off}px off the middle of its room`); return { hit, top: [neck.left, neck.top, neck.width].map(Math.round).join() }; });
+          tops.add(o.top); if (o.hit.length) bad.push(`${width} ${c}${mv ? ' →' : ''}: ${o.hit.join(', ')}`);
         }
-        if (looks.size > 1 || tops.size > 1) bad.push(`${width} ${lv}: the row is ${[...looks].join(' / ')}, the neck's top at ${[...tops].join(', ')}`);
-        if (looks.has('ds-bar menu') && width === 1440) { await type(pg, 'Dm'); await pg.click('.sets-more'); await pg.locator('.set-list button', { hasText: '4–2' }).click(); await pg.waitForTimeout(200);
+        if (tops.size > 1) bad.push(`${width}: the neck at ${[...tops].join(' / ')}`);
+        if (width === 1440) { await type(pg, 'Dm'); await pg.click('.sets-more'); await pg.locator('.set-list button', { hasText: '4–2' }).click(); await pg.waitForTimeout(200);
           const on = await pg.evaluate(() => [document.querySelector('.sets-more').textContent, document.querySelector('.set-list').getClientRects().length].join()); if (on !== '4–2,0') bad.push(`${width}: 4–2 picked from the menu: ${on}`);
           await pg.click('.sets-more'); await pg.keyboard.press('Escape'); if (await pg.$eval('.set-list', e => e.getClientRects().length)) bad.push('Esc leaves the strings\' menu open'); }
         await pg.close();

@@ -9,12 +9,12 @@ import { DEFAULT_ENCODING, cmapAt, levelText, levelsShown, type Encoding } from 
 import { type MapModel, type MapTriangle } from '../core/map';
 import { homeCalled, homeMap, keyDegree, mapRoot, noteTitle, shownNames, shownTriad, tonicName, type Home } from './homeMap';
 import { MODE, MODE_NAMES, isMode, modeStep, type ModeName } from './modes';
-import { beginnerChordName, jobIn, keySpelling, outsideWord } from './chordRead';
+import { beginnerChordName, jobIn, keyPcs, keySpelling, outsideWord, triadQ } from './chordRead';
 import { PALETTE } from '../core/palette';
 import { info, infoOpen, setInfoContext } from './info';
 import { mapHelp, neckHelp, setGuideLevel } from './guide';
 import { bookIcon, closeBook, closedBookIcon, openBookIcon, open as openKB, openFloating, preloadBook, setBook, setFloat, setPanelBox, setWidget, term } from './kbLink';
-import { FN_FILL, FN_WORD, MAJOR_FILL, MINOR_FILL, Pflat, SCALE_INK, renderMap, type Layers, type MapHandle, type MapLayers, type TransitionView } from './mapView';
+import { chordFill, FN_FILL, FN_WORD, inkOver, MAJOR_FILL, MINOR_FILL, Pflat, SCALE_INK, renderMap, type Layers, type MapHandle, type MapLayers, type TransitionView } from './mapView';
 import { SHOWN, type Preview } from './panel';
 import { fromBass, lookOf, moveBetween, readNotes, rootLine, toggleNote } from './chordBuild';
 import { makeComposer, type Offer } from './composer';
@@ -27,7 +27,8 @@ import { purePitch } from './notes';
 import { onBox } from './neck';
 import { NOTATION_TIP, readChord, type TypedChord } from './chordText';
 import { renderKeyBasics } from './keyBasics';
-import { askShape, neckAsks, placeNeckLegend, renderDock, setSideHost, showOnNeck } from './neckDock';
+import { scaleTip } from './scaleTip';
+import { askShape, neckAsks, bluesScale, modeScale, placeNeckLegend, renderDock, showOnNeck } from './neckDock';
 import type { Key, Quality } from './transitions';
 import { renderBlues, renderBluesNote, renderBluesTriad, renderBluesBasics, type BluesPreview } from './bluesPanel';
 import { bluesNumeral, bluesTriadNames } from './bluesContext';
@@ -126,9 +127,9 @@ let bluesChord: number | null = null, bluesBarIdx: number | null = null;   // th
 
 // ---------------------------------------------------------------- layout
 const app = document.getElementById('app')!;
-const rootBtns = H('div', { class: 'roots', role: 'group', 'aria-label': 'Home root' });
+const rootBtns = H('div', { class: 'roots', role: 'group', 'aria-label': 'Key of the blues' });
 /** the Key view's picker: each major key above its relative minor, one column per map, in fifths from C */
-const keyGrid = H('div', { class: 'keygrid', role: 'group', 'aria-label': 'Home key' });
+const keyGrid = H('div', { class: 'keygrid', role: 'group', 'aria-label': 'Key' });
 const layerBar = H('div', { class: 'layers', role: 'group', 'aria-label': 'Layers' });
 const bluesBar = H('div', { class: 'layers', role: 'group', 'aria-label': 'Blues' });
 const modeSeg = H('div', { class: 'tabs', role: 'tablist', 'aria-label': 'View' });
@@ -209,7 +210,7 @@ const chevronH = (open: boolean) => {
 };
 const foldName = (name: string, id: string, go: () => void) => { const chev = H('span', { class: 'fb-chev' }), num = H('span', { class: 'dcount' }), b = H('button', { type: 'button', class: 'dock-name', 'data-dock': id }, name, ...(id === 'composer' ? [num] : []), chev);
   b.addEventListener('click', go); return { b, num, set: (open: boolean) => { chev.replaceChildren(chevronV(!open)); b.setAttribute('aria-expanded', String(open)); b.title = `${open ? 'Fold' : 'Open'} ${name === 'Composer' ? 'the Composer' : 'the neck'}`; } }; };
-const neckName = foldName('On the neck', 'neck', () => { settings.dockOpen = !settings.dockOpen; save(); draw(); composer.draw(); });
+const neckName = foldName('On guitar', 'neck', () => { settings.dockOpen = !settings.dockOpen; save(); draw(); composer.draw(); });
 const compName = foldName('Composer', 'composer', () => openComposer(!settings.composerOpen));
 const dockBar = H('div', { class: 'dock-bar' }, neckName.b);
 const compSec = H('div', { class: 'dock-comp', hidden: '' });
@@ -225,31 +226,7 @@ const dockGrip = H('div', { class: 'dock-grip', role: 'separator', 'aria-orienta
   title: 'Drag to change the height; double-click for the height the neck needs' });
 // the neck's help: at the fretboard's top left, over the string names (put back each time the neck is drawn)
 const neckGuide = neckHelp();
-// short of room (F62): the neck's words and the key's column behind a mark in the gutter at the neck's left, over its
-// help mark, opening a card as the help mark does (closed at first; a click outside or Esc closes it)
-const scaleIcon = () => { const g = S('svg', { viewBox: '0 0 20 20', width: 18, height: 18, 'aria-hidden': 'true' });
-  // a scale is a stair (Italian scala): steps going up
-  g.append(S('path', { d: 'M2.5 17.5h3.75v-3.75h3.75v-3.75h3.75v-3.75h3.75v-3.75', fill: 'none', stroke: 'currentColor', 'stroke-width': 2, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }));
-  return g; };
-const scaleHost = H('div', { class: 'sc-host' });
-const scaleCard = H('div', { class: 'scale-card', role: 'dialog', 'aria-label': 'The scale', hidden: '' }, scaleHost);
-const scaleBtn = H('button', { type: 'button', class: 'lg-btn sc-toggle', 'aria-label': 'The scale, its notes and modes', title: 'The scale: what the neck shows, its notes and modes', 'aria-expanded': 'false' }, scaleIcon());
-const scalePop = H('div', { class: 'sc-pop', hidden: '' }, scaleBtn, scaleCard);
 const dock = H('section', { class: 'dock', 'aria-label': 'The neck and the Composer' }, dockGrip, compSec, H('div', { class: 'dock-neck' }, dockBar, dockBody));
-let crunch = false, scaleOpen = false;
-function syncScaleCard() {
-  scalePop.hidden = !crunch; if (!crunch) scaleOpen = false;
-  scaleCard.hidden = !scaleOpen; scaleBtn.setAttribute('aria-expanded', String(scaleOpen));
-  if (!scaleOpen) return;
-  // floating over the page (nothing clips it): beside the mark, down from it or up where there is more room above
-  Object.assign(scaleCard.style, { top: '', bottom: '', maxHeight: '' });
-  const r = scaleBtn.getBoundingClientRect(), below = innerHeight - r.top - 12, above = r.bottom - 12, up = scaleCard.offsetHeight > below && above > below;
-  Object.assign(scaleCard.style, { left: `${Math.round(r.right + 6)}px`, top: up ? 'auto' : `${Math.round(r.top)}px`,
-    bottom: up ? `${Math.round(innerHeight - r.bottom)}px` : 'auto', maxHeight: `${Math.round(Math.min(420, up ? above : below))}px` });
-}
-scaleBtn.addEventListener('click', e => { e.stopPropagation(); scaleOpen = !scaleOpen; syncScaleCard(); });
-scaleBtn.addEventListener('pointerdown', e => e.stopPropagation());
-popup({ el: () => scalePop, open: () => scaleOpen, close: () => { scaleOpen = false; syncScaleCard(); }, back: () => scaleBtn });
 {
   const bodyH = () => dockBody.getBoundingClientRect().height;
   const setH = (h: number | null) => { settings.dockH = h === null ? null : Math.round(h); fitPanels(); };
@@ -379,7 +356,7 @@ new MutationObserver(() => {
 
 function dockChrome() {
   const on = settings.dockOpen, comp = settings.composerOpen;
-  dock.classList.toggle('folded', !on); dockBody.hidden = !on; syncScaleCard(); neckName.set(on);
+  dock.classList.toggle('folded', !on); dockBody.hidden = !on; neckName.set(on);
   compSec.hidden = !comp; compName.set(comp);
   const host = comp ? compSec : dockBar; if (compName.b.parentElement !== host) { if (comp) host.prepend(compName.b); else host.append(compName.b); }
 }
@@ -387,7 +364,7 @@ function dockChrome() {
 const drawScale = () => renderDock(scaleBox, {
   // (the neck's boxes and its chord scales are the key's: the same seven notes, whichever of them is home)
   T: tonicName(mapRoot(...home), ''), home: { name: tonicName(...place.key), minor: place.key[1] === 'm' }, key: { tonic: tonicName(...place.key), kind: place.key[1] },
-  keyName: homeCalled(...place.key), mode: home[2] ? MODE[home[2]].at : place.key[1] ? 5 : 0, setMode: chooseMode, chord: cardChord, level: settings.level, pair: pairInput(), ...toComposer, bass: overNeckBass,
+  keyName: homeCalled(...place.key), mode: home[2] ? MODE[home[2]].at : place.key[1] ? 5 : 0, setMode: chooseMode, chord: cardChord, level: settings.level, pair: pairInput(), ...toComposer, bass: overNeckBass, strip: scaleStrip,
 });
 // in the blues: the same neck, the blues' scales beside it, and the chord on display or the one picked out (I7, IV7
 // or V7); the lead over it is in the right panel
@@ -399,12 +376,14 @@ const drawBluesNeck = () => {
   renderDock(scaleBox, {
     T: spellUp(root, 2, 3), home: { name: root, minor: true }, key: { tonic: root, kind: 'm' },
     keyName: `${root} blues`, chord: cardChord ?? (r?.ok ? r.chord : null),
-    blues: true, level: settings.level, pair: pairInput(), ...toComposer, bass: name => showCard(name),
+    blues: true, level: settings.level, pair: pairInput(), ...toComposer, bass: name => showCard(name), strip: scaleStrip,
   });
 };
 // the key's box, picked under the map or in the chord shapes: both redraw
 onBox(() => { if (settings.mode === 'blues') drawBluesNeck(); else showCard(cardChord); });
-const homePick = H('span', { class: 'k' }, 'Home');
+const homePick = H('span', { class: 'k' }, 'Key');
+/** beside the key's button: the scale and the modes of its notes (F156) */
+const scaleStrip = H('div', { class: 'strip-host' });
 // the book (F62): its icon at the map's top left, the one way in (the header's button is gone), opens it floating over
 // the map's left side on a wide screen, as the drawer on a narrow one
 // the book's icon (F62): a closed book while the book is closed, an open one (filled) while it is open; a click opens
@@ -437,10 +416,13 @@ const composer = makeComposer({
   },
   show: (c, grip) => { askShape(c, grip); chooseChord(c); },
   sound: (c, grip) => { if (c) askShape(c, grip ?? null); if (settings.mode === 'key') { soundChord(c); return; } if (c) { handle.select(null); handle.chord(typedShape(c), 'pick', null); showCard(c); } else { handle.chord(null); paintBlues(); showCard(null); } },
+  // (a chord wears the color its triangle has on the map; in the blues, its three chords do)
+  fill: c => { const f = settings.mode !== 'blues' ? model && chordFill(c, model, layersNow(), enc(), keyPcs(keyOf()))
+    : triadQ(c) === '' && blues(bluesRoot()).chords.some(x => pcOf(x.root) === pcOf(c.root)) ? MAJOR_FILL : null; return f ? [f, inkOver(f)] : null; },
   // (moved to another key, home goes with it: the same kind of key, the same mode)
   move: tonic => { const r = pcOf(tonic); setHome(settings.mode === 'blues' ? [r, 'm'] : [home[2] ? mod(r - pcOf(keyOf().tonic) + place.key[0], 12) : r, place.key[1]], place.mode); },
   // (its shapes where the map keeps the key's region at the readable size with them, over the neck at its smallest)
-  roomy: () => !wide.matches || svg.getBoundingClientRect().height - COMP_SHAPES - (settings.dockOpen ? NECK_MIN / 2.89 + 62 : 42) - 10 >= mapNeed(),
+  roomy: () => !wide.matches || svg.getBoundingClientRect().height - COMP_SHAPES - (settings.dockOpen ? SIDE_H + 18 : 42) - 10 >= mapNeed(),
   changed: () => { const n = composer?.count() ?? 0; compName.num.textContent = n ? String(n) : ''; requestAnimationFrame(fitPanels); },
 });
 compSec.append(composer.el);
@@ -483,7 +465,7 @@ for (const lv of LEVELS) {
 }
 // a first visit: one line at the end of the switch's row, until a level is picked or the line is closed
 const HINT = 'harmonica-level-hint';
-const levelHint = H('div', { class: 'level-hint', role: 'note' }, H('span', {}, 'New to theory? Try ', H('b', {}, 'Beginner'), '.'));
+const levelHint = H('div', { class: 'level-hint', role: 'note' }, H('span', {}, 'New? Try ', H('b', {}, 'Beginner'), '.'));
 {
   const x = closeButton('Close the hint');
   x.addEventListener('click', () => dropHint());
@@ -503,7 +485,7 @@ syncLevel();
 const fbIcon = S('svg', { viewBox: '0 0 16 16', width: 16, height: 16, 'aria-hidden': 'true' });
 fbIcon.append(S('path', { d: 'M2.5 3.5h11v7.5h-6.5l-3.5 2.5v-2.5h-1z', fill: 'none', stroke: 'currentColor', 'stroke-width': 1.6, 'stroke-linejoin': 'round' }));
 const fbLink = H('a', { class: 'fb-link', target: '_blank', rel: 'noopener', href: '#',
-  title: 'Report a mistake, a bug or an idea (opens a short form; no account needed)' }, fbIcon, 'Send feedback');
+  title: 'Report a mistake, a bug or an idea (opens a short form; no account needed)' }, fbIcon, H('span', { class: 'fb-send' }, 'Send feedback'));
 const where = () => settings.mode === 'blues'
   ? { view: 'blues' as const, level: settings.level, place: `blues in ${bluesRoot()}`, picked: bluesChord === null ? '' : blues(bluesRoot()).chords[bluesChord].name, address: location.href }
   : { view: 'key' as const, level: settings.level, place: keyName(), picked: (s => s.kind === 'none' ? '' : stopName(s))(current()), address: location.href };
@@ -512,19 +494,17 @@ for (const ev of ['pointerdown', 'focus', 'click'] as const) fbLink.addEventList
 
 app.append(
   // one bar: the title, the two views, then the home key; the knowledge base at its right
-  H('header', {}, H('div', { class: 'brand' }, H('div', { class: 'name' }, H('h1', {}, 'Tonnetz'), H('p', { class: 'tagline' }, 'a map of harmony for guitar')), modeSeg, H('div', { class: 'pick' }, homePick, rootBtns, keyGrid)),
+  H('header', {}, H('div', { class: 'brand' }, H('div', { class: 'name' }, H('h1', {}, 'Tonnetz'), H('p', { class: 'tagline' }, 'a map of harmony for guitar')), modeSeg, H('div', { class: 'pick' }, homePick, rootBtns, keyGrid), scaleStrip),
     H('div', { class: 'hd-tools' }, levelSeg, levelHint, fbLink)),
   toolbar, stage);
 
 // side by side (wide screens), each panel scrolls by itself and is never taller than the window below its
 // top, so its end is always reachable while the map stays in view; stacked, the page scrolls as usual
 const wide = matchMedia('(min-width: 1101px)');
-const NECK_MIN = 420;   // the narrowest the neck is drawn (px): its dots 8.6px, their names still read (F33)
+const NECK_MIN = 480;   // the narrowest the neck is drawn (px): its names still read (F33)
+const sideW = (pane: number) => Math.min(398, pane * 0.272 + 118);   // the neck's controls beside it, and the names of its rows (style.css .dock-scale, --side)
+const SIDE_H = 230;   // the height those controls need, with the dock's title over them and three lines of words under (two chords' tabs take a line of the words')
 const COMP_SHAPES = 236;   // the Composer's height with its chords' shapes (px)
-const FOOT_SIDE = 56;   // side by side, the lines about the neck in the key's column: three lines, kept whatever they say
-// side by side: the row over the neck, what it shows and its controls (28px and its margins; twice that where they take
-// two lines, F114), and the dock's padding
-const neckRow = () => dockBody.querySelector('.ds-bar.two') ? 97 : 62;
 /** the map's height (px) that holds the key's region at the readable size, as ⤢ fits it (MAP-8),: measured on the flat map of the Key view, and kept while the circle or the Blues are on, so
  *  the dock does not change its height with them. (Until it is measured: 330, the region in every key) */
 let needPx = 330;
@@ -541,7 +521,7 @@ function mapNeed(): number {
 // (the names' box per unit of font size, a constant of the font, measured once on whichever name the neck shows: so
 // the neck's size does not hang on which chord is shown, nor on whether it shows a picked note at all, LAYOUT-6)
 let labRatio = 0;
-const PICKED_FS = 10.5;   // the picked notes' names on the neck (style.css .fd .sc-lab), in its drawing's units
+const PICKED_FS = 12;   // the picked notes' names on the neck (style.css .fd .sc-lab), in its drawing's units
 function neckScale(): { fixed: number, k: number } | null {
   const nk = dockBody.querySelector<HTMLElement>('.ds-neck'), ns = nk?.querySelector<SVGSVGElement>(':scope > svg.fd');
   const r = ns?.getBoundingClientRect(), vb = ns?.viewBox.baseVal;
@@ -565,12 +545,10 @@ function fitLegend() {
 }
 function fitPanels() {
   // Wide screens: the map fills the window under the page's header and toolbar, and the dock floats over the map's
-  // lower part, folded to its bar or open: it never resizes the map. Open, it is as tall as dragged, or by default as
-  // a neck the dock's full width needs (the neck's drawing is 2.89 times as wide as it is tall; its row of controls
-  // and the padding take neckRow) or as the key's column beside it, whichever is taller, within half the map; and
-  // always (F33) short enough that the map above it holds the key's region at the readable size (mapNeed), down to
-  // the smallest neck that still reads (NECK_MIN). Dragged, up to the map's top 80px. The right column runs beside,
-  // as tall as the map's box
+  // lower part, folded to its bar or open: it never resizes the map. Open, the neck's part is as tall as dragged, or by
+  // default as the neck needs at the width beside its controls, within half the map, and short enough that the map above
+  // holds the key's region at the readable size (mapNeed, F33); never shorter than its controls. The right column runs
+  // beside, as tall as the map's box
   const root = document.documentElement.style;
   const box = document.querySelector('.diagram'), map = document.querySelector('svg.map');
   if (box && map) {
@@ -578,55 +556,29 @@ function fitPanels() {
     root.setProperty('--map-chrome', `${Math.round(b.top + scrollY + (m.top - b.top) + (b.bottom - m.bottom) + 12)}px`);
   }
   if (wide.matches && map) {
-    const paneW = dock.clientWidth - 32, stacked = paneW < 772;
-    // too narrow for the key's column beside the neck: the column floats in its card, the neck takes the dock (F62)
-    if (stacked !== crunch) {
-      crunch = stacked; setSideHost(crunch ? scaleHost : null); dock.classList.toggle('crunch', crunch);
-      if (settings.mode === 'blues') drawBluesNeck(); else drawScale();
-      requestAnimationFrame(fitPanels); return;
-    }
-    // side by side, the dock's title sits over the key's column (style.css), beside the neck's controls
-    dock.classList.toggle('side', !stacked);
-    const neckW = Math.max(NECK_MIN, paneW - 272 - 24);   // the neck's column (the key's is 272px, the gap 24px)
-    const most = Math.max(160, map.getBoundingClientRect().height - 80 - 10 - (dock.offsetHeight - dockBody.offsetHeight));
-    // the key's column: its title's room (30px), what the neck shows (three lines kept, whatever they say: F20), the
-    // table and the modes whole (even where they scroll), and the padding
-    // (its content's height, not its box's: the box stretches with the dock)
-    // (the key's notes and lists by their own height, whatever the column's scroll; what the neck shows above them
-    // counted as three lines whatever it says, so the dock keeps its size as chords are picked: F20)
-    const tx = dockBody.querySelector<HTMLElement>('.ds-text'), tr = tx?.getBoundingClientRect();
-    const text = (tx && tr ? Math.max(0, ...[...tx.children].map(c => c.getBoundingClientRect().bottom - tr.top)) : 0) + 30 + FOOT_SIDE + 10 + 18;
-    const neckNeed = neckW / 2.89 + neckRow();
-    const mapH = map.getBoundingClientRect().height, chromeH = dock.offsetHeight - dockBody.offsetHeight + 10;
-    // the map comes first (F33): above the dock it keeps the key's region whole with every name at its readable size
-    // (what ⤢ keeps, LAYOUT-1, MAP-8); on a short window the dock gives way, down to the smallest neck that still reads
-    const spare = mapH - mapNeed() - chromeH;
-    // Side by side (F62), the height is shared so that the neck draws its picked notes' names as large as the map
-    // above draws its smallest names: with the map's height for the key's region at the readable size N and the
-    // height both share A, the map's names are (A − d)/N times the readable size and the neck's (d − fixed)/k
-    // times, equal at d = (fixed·N + k·A)/(N + k). (The key's column beside the neck scrolls.)
-    const sc = neckScale(), N = mapNeed(), A = mapH - chromeH;
-    // (short of room, the neck has the dock's width, less its gutter, at the proportions it is drawn in)
-    const nsv = dockBody.querySelector('.ds-neck > svg.fd')?.getBoundingClientRect(), asp = nsv?.height ? nsv.width / nsv.height : 2.89;
-    const need = stacked ? (paneW - 38) / asp + (sc ? sc.fixed : neckRow()) : neckNeed;
-    const auto = Math.min(spare, sc ? Math.min((sc.fixed * N + sc.k * A) / (N + sc.k), need, mapH / 2 - chromeH)
-      : stacked ? Math.min(need, mapH / 2 - chromeH) : Math.max(text, Math.min(neckNeed, mapH / 2 - chromeH)));
-    const floor = NECK_MIN / 2.89 + neckRow();
-    root.setProperty('--dock-body-h', `${Math.round(Math.min(most, Math.max(floor, settings.dockH ?? auto)))}px`);
+    // (where the controls and the neck do not fit side by side, the controls stand over it: style.css, by the same width)
+    const paneW = dock.clientWidth - 32, beside = paneW - sideW(paneW) >= NECK_MIN;
+    dock.classList.toggle('side', beside);
+    const mapH = map.getBoundingClientRect().height, chromeH = dock.offsetHeight - dockBody.offsetHeight + 10, most = Math.max(SIDE_H, mapH - 80 - chromeH);
+    const vb = dockBody.querySelector<SVGSVGElement>('.ds-neck > svg.fd')?.viewBox.baseVal, asp = vb?.height ? vb.width / vb.height : 3.75;
+    // the height is shared so that the neck draws its picked notes' names as large as the map above draws its smallest
+    // names (F62): with the map's height for the key's region at the readable size N and the height both share A, the map's
+    // names are (A − d)/N times the readable size and the neck's (d − fixed)/k times, equal at d = (fixed·N + k·A)/(N + k)
+    const sc = neckScale(), N = mapNeed(), A = mapH - chromeH - TOP_H, fixed = sc?.fixed ?? 18;
+    const over = beside ? 0 : fixed - 18, need = (beside ? paneW - sideW(paneW) : paneW) / asp + 18 + over;
+    const auto = Math.min(A - N, need, mapH / 2 - chromeH, sc ? (sc.fixed * N + sc.k * A) / (N + sc.k) : Infinity);
+    const side = dockBody.querySelector<HTMLElement>('.ds-side'), controls = beside ? Math.max(SIDE_H, (side ? [...side.children].filter(e => !e.classList.contains('nk-note')).reduce((b, e) => Math.max(b, (e as HTMLElement).offsetTop + (e as HTMLElement).offsetHeight), 0) - side.offsetTop : 0) + 41) : NECK_MIN / asp + 18 + over;
+    root.setProperty('--dock-body-h', `${Math.round(Math.min(most, Math.max(controls, settings.dockH ?? auto)))}px`);
     root.setProperty('--dock-cover', `${dock.offsetHeight + 10}px`);
-    // side by side: the neck as wide as lets it and its row of controls fill the dock's height down to the padding
-    // (its drawing keeps its proportions; its column's width caps it). The words about it are beside it, so it keeps
-    // its size as chords are picked (F20)
+    // the neck as wide as lets it fill the dock's height (its drawing keeps its proportions; its column's width caps it)
     const nk = dockBody.querySelector<HTMLElement>('.ds-neck'), ns = nk?.querySelector<SVGSVGElement>(':scope > svg.fd'), r = ns?.getBoundingClientRect();
     if (!nk || !ns || !r?.height) root.removeProperty('--neck-w');
     else {
       const top = nk.getBoundingClientRect().top - dockBody.getBoundingClientRect().top + dockBody.scrollTop;
       const h = dockBody.clientHeight - 10 - top - (nk.getBoundingClientRect().height - r.height);
-      root.setProperty('--neck-w', `${Math.round(Math.max(0, h) * r.width / r.height + (crunch ? 38 : 0))}px`);
+      root.setProperty('--neck-w', `${Math.round(Math.max(0, h) * r.width / r.height)}px`);
     }
-    markMore(); syncScaleCard();
   } else {
-    if (crunch) { crunch = false; setSideHost(null); dock.classList.remove('crunch'); if (settings.mode === 'blues') drawBluesNeck(); else drawScale(); syncScaleCard(); }
     root.removeProperty('--dock-body-h'); root.removeProperty('--dock-cover'); root.removeProperty('--neck-w');
     dock.classList.remove('side');
   }
@@ -636,16 +588,10 @@ function fitPanels() {
   else rightCol.style.height = `${Math.round(Math.min(innerHeight - 12, stage.getBoundingClientRect().bottom) - Math.max(12, rightCol.getBoundingClientRect().top))}px`;
   pz.refit(); placeNeckLegend(); requestAnimationFrame(fitLegend);   // the map's free space changed: the key fitted again, unless the user moved the map (U1)
 }
-/** the key's column, where the dock cuts it, fades at its foot until scrolled to its end */
-function markMore() {
-  const tx = dockBody.querySelector<HTMLElement>('.ds-side');
-  tx?.classList.toggle('more', tx.scrollTop + tx.clientHeight < tx.scrollHeight - 2);
-}
-scaleBox.addEventListener('scroll', markMore, true);
 new ResizeObserver(() => requestAnimationFrame(fitPanels)).observe(dock);
 // and when what the dock shows changes (its text's height sets the dock's own)
 new MutationObserver(() => requestAnimationFrame(fitPanels)).observe(scaleBox, { childList: true });
-new MutationObserver(() => { const n = scaleBox.querySelector('.ds-neck'); if (n && neckGuide.el.parentNode !== n) n.append(neckGuide.el); if (n && scalePop.parentNode !== n) n.append(scalePop); })
+new MutationObserver(() => { const n = scaleBox.querySelector('.ds-help'); if (n && neckGuide.el.parentNode !== n) n.append(neckGuide.el); })
   .observe(scaleBox, { childList: true, subtree: true });
 addEventListener('scroll', fitPanels, { passive: true });
 addEventListener('resize', fitPanels);
@@ -664,10 +610,7 @@ const bookOver = () => {
   const b = document.querySelector('.kb')?.getBoundingClientRect(), r = svg.getBoundingClientRect();
   return b?.width && b.left < r.left + 80 && b.right < r.right ? Math.max(0, b.right - r.left) : 0;
 };
-const topRoom = () => {
-  const roomy = svg.clientHeight - dock.offsetHeight - 10 - TOP_H >= needPx;
-  mapTop.classList.toggle('over', !roomy); return roomy ? TOP_H : 0;
-};
+const topRoom = () => TOP_H;
 let lastHome = '', lastKind = '', lastFocus: [number, number, number, number] | null = null;
 // the help and the legend stand in the map's top row (style.css); the legend's card ends above the neck, and scrolls
 // instead of going under it (RR6.5)
@@ -790,7 +733,7 @@ function draw() {
   const named = isBlues ? null : H('button', { type: 'button', class: 'keyname', title: `See ${homeCalled(...home)}: its chords, progressions and ways to other keys` }, homeCalled(...home), H('i', { class: 'turn', 'aria-hidden': 'true' }));
   named?.addEventListener('click', () => { setFront('home'); setPanel(true); });
   mapTitle.replaceChildren(named ?? `Blues in ${bluesRoot()}`, ...(!isBlues && home[2] ? [H('span', { class: 'of' }, `the notes of ${homeCalled(...place.key)}`)] : []));
-  if (isBlues) { drawBlues(); drawBluesNeck(); dockChrome(); return; }
+  if (isBlues) { drawBlues(); drawBluesNeck(); dockChrome(); composer.paint(); return; }
   drawScale();
   dockChrome();
   const m = drawKeyMap();
@@ -801,6 +744,7 @@ function draw() {
   fitOnce();
   showLegend(m.tritone.ends);
   if (settings.circle && !ringMode) handle.circle(1, false);    // redrawn while still sliding: the strip
+  composer.paint();
 }
 // ---------------------------------------------------------------- the circle of fifths
 // The flat map, or the three rings: the same model and renderer on another geometry (src/view/rings.ts), so a
@@ -1562,6 +1506,7 @@ const syncMode = () => {
 NAMES.forEach((n, r) => {
   const b = H('button', { type: 'button', class: 'root', 'data-r': r }, n);
   b.addEventListener('click', () => setHome([r, settings.mode === 'blues' ? 'm' : place.key[1]]));
+  scaleTip(b, () => bluesScale(NAMES[r], 0, settings.level));
   rootBtns.append(b);
 });
 for (let i = 0; i < 12; i++) {
@@ -1570,6 +1515,7 @@ for (let i = 0; i < 12; i++) {
     const b = H('button', { type: 'button', 'data-r': root, 'data-k': k }, tonicName(root, k) + k);
     // (the key already home: the map comes back to its own part, whatever is picked and shown kept, MAP-19)
     b.addEventListener('click', () => { if (!home[2] && home[0] === root && home[1] === k && settings.mode === 'key') { if (!pz.busy()) { seatedAt = null; clearBook = false; pz.reset(...resetView()); } } else setHome([root, k]); });
+    scaleTip(b, () => ({ ...modeScale(tonicName(r, ''), k ? 5 : 0, settings.level), name: `${tonicName(root, k)} ${k ? 'minor' : 'major'}`, more: '' }));
     return b;
   };
   keyGrid.append(H('div', { class: 'pair', 'data-map': r }, key(r, ''), key(m, 'm')));
@@ -1815,6 +1761,7 @@ function restyled() {
   paintSelection();
   showLegend(model.tritone.ends);
   if (settings.circle && !ringMode) handle.circle(1, false);
+  composer.paint();
 }
 
 // ---------------------------------------------------------------- the legend: only what is drawn

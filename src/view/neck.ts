@@ -80,7 +80,7 @@ export function neckFrame(bx: Box, all: Box[], keyName: string, minor: boolean, 
   // neck keeps its size and place as chords and scales are picked, F20)
   // (over the board's top edge, a row for the position markers, F68: 7 more over the top string, clear of its notes
   // and their stars below and of the box names above; the fret numbers' line under the board as before)
-  const Y0 = 46 + 13 + 7, SP = o.sp ?? 15, END = wire(N), W = Math.ceil(END) + 20, NUM = Y0 + 5 * SP + 26, Ht = NUM + 4;
+  const Y0 = 46 + 13 + 7 + 6, SP = o.sp ?? 15, END = wire(N), W = Math.ceil(END) + 20, NUM = Y0 + 5 * SP + 26, Ht = NUM + 4;
   const svg = S('svg', { class: 'fd neck boxneck', viewBox: `0 0 ${W} ${Ht}`, role: 'img', 'aria-label': aria }) as SVGSVGElement;
   const y = (s: number) => Y0 + (5 - s) * SP;
   const EDGE = 10;   // the board's edges, this far past the outer strings: clear of the small notes (radius 7), crossed by the large
@@ -119,11 +119,11 @@ export function neckFrame(bx: Box, all: Box[], keyName: string, minor: boolean, 
   // as a note or a chord; where boxes overlap so much that two names would touch (E major's E and D boxes, a fret
   // apart), they part just enough. A box's copy, 12 frets up, has a button of its own over it (F35): the same name and
   // number, picking the same box, so both light together
-  const PILL = 70, GAP = 3, TOP = 4, PH = 20;
+  const PILL = 70, GAP = 3, TOP = 4, PH = 20, HEAD = 38;   // (the rows' names stand left of them, in the page's own type: neckDock.ts, F166)
   const labs = [...all.map((b, i) => ({ b, i, up: false })), ...all.flatMap((b, i) => (b.again ? [{ b: b.again, i, up: true }] : []))]
     .map(l => ({ ...l, mid: (bandX(l.b)[0] + bandX(l.b)[1]) / 2 })).sort((p, q) => p.mid - q.mid);
   const cxs = labs.map(l => l.mid);
-  const D = PILL + GAP, lo = PILL / 2 + 2, end = W - 2 - PILL / 2, hi = o.all ? end - D : end;
+  const D = PILL + GAP, lo = HEAD + PILL / 2, end = W - 2 - PILL / 2, hi = o.all ? end - D : end;
   for (let it = 0; it < 60; it++) {          // touching neighbours part evenly, each pair a half each way
     for (let j = 1; j < cxs.length; j++) {
       const over = cxs[j - 1] + D - cxs[j];
@@ -143,7 +143,7 @@ export function neckFrame(bx: Box, all: Box[], keyName: string, minor: boolean, 
         : o.chord && sh ? `${o.chord.name} in its ${sh} shape, in the ${b.shape} box (${shapeNo(b.shape)}), ${fretsSaid(b, ' to ')}`
         : `The ${b.shape} box (${no}), ${fretsSaid(b, ' to ')}` });
     // (with a chord: the shape it takes in this box, under the box's name; nothing under a box that offers none, RR2F9)
-    if (o.chord && !why && sh) g.append(S('text', { x: cx, y: top + PH + 12, 'text-anchor': 'middle', class: 'sh' }, `${sh} shape`));
+    if (o.chord && !why && sh) g.append(S('text', { x: cx, y: top + PH + 18, 'text-anchor': 'middle', class: 'sh' }, `${sh} shape`));
     g.append(S('title', {}, up ? `The ${b.shape} box of ${keyName} (box ${no}) 12 frets up, frets ${b.lo}–${b.hi}: the same box moved 12 frets${b.lo === 12 ? ', the 12th fret its new nut' : ''}, the same fingering, an octave higher${o.chord && sh && !why ? `; ${o.chord.name} in its ${sh} shape` : ''}. Click to pick it`
       : why ?? (o.chord && !sh ? `No ${o.chord.name} shape fits ${keyName}’s ${b.shape} box (box ${no}), frets ${b.lo}–${b.hi}`
       : o.chord ? `${o.chord.name} in its ${sh} shape, in ${keyName}’s ${b.shape} box (box ${shapeNo(b.shape)}), ${fretsSaid(b, '–')}`

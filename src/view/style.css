@@ -17,7 +17,9 @@
   --font-display: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
   --display-weight: 600; --display-track: .005em; --display-style: normal; --display-case: none;
   --radius: 14px; --radius-sm: 10px; --shadow: 0 1px 3px rgba(90, 70, 20, 0.10);
+  --maj-soft: #fbe6e2; --min-soft: #e1eaf8;   /* major and minor, as the map's triangles */
   --bass: #5d7c9c; --bass-soft: #d3dce6;   /* the Composer's bass line */
+  --add: #7b3fa0; --add-soft: #f3e9f9; --add-line: #cfaee0;   /* adding to the Composer, the same everywhere (F169) */
   --selected: #3d6457; --card-border: var(--line);
 }
 :root {
@@ -509,6 +511,8 @@ button.alt { font-size: var(--fs-small); border: 1px solid var(--line); backgrou
 button.alt:hover { background: var(--soft); }
 button.alt[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); }
 .cc-shape .mv { color: var(--accent); font-weight: 600; }
+.boxhead { position: absolute; transform: translateY(-50%); display: flex; align-items: center; gap: 4px; font-size: var(--fs-caption); font-weight: 600; line-height: 14px; white-space: nowrap; color: var(--ink-2); }
+.boxhead .info { width: 16px; height: 15px; padding: 0; } .boxhead .info svg { width: 14px; height: 14px; } .boxhead > svg { flex: none; }
 .boxneck .boxlab { cursor: pointer; }
 .boxneck .boxlab rect { fill: var(--card); stroke: var(--line-strong); stroke-width: 1.2; }
 .boxneck .boxlab:hover rect { fill: var(--soft); }
@@ -550,47 +554,39 @@ button.alt[aria-pressed="true"] { border-color: var(--accent); color: var(--acce
 .fd .sc-dot.one { fill: var(--home); stroke: var(--home); }
 .fd .sc-dot.tri { stroke: var(--accent); stroke-width: 2.2; }   /* a triad's note over the shape */
 .fd .sc-dot.dim { fill: var(--line); stroke: var(--line-strong); stroke-width: 1; }
-.fd .sc-lab { font-size: 10.5px; font-weight: 700; fill: var(--ink); pointer-events: none; }
+.fd .sc-lab { font-size: 12px; font-weight: 700; fill: var(--ink); pointer-events: none; }
 .fd .sc-lab.one { fill: var(--card); }
-.fd .sc-lab.dim { font-size: 8.5px; font-weight: 600; fill: var(--faint); }
+.fd .sc-lab.dim { font-size: 9px; font-weight: 600; fill: var(--faint); }
 .fd .sc-iv { font-size: 8px; font-weight: 700; fill: var(--accent); pointer-events: none; }   /* under the name, in the dot */
 .fd .sc-iv.one { fill: var(--card); }
 .fd .fd-finger { fill: var(--ink); stroke: var(--card); stroke-width: 1.5; }
 .fd .fd-finger-n { font-size: 10px; font-weight: 800; fill: var(--card); pointer-events: none; }
-/* the modes in groups, one under the other: each group's name, underlined, over its modes on one line; narrow, so
-   the neck beside them has the room */
-.modes { display: flex; flex-direction: column; gap: 9px; margin: 6px 0 2px; }
-.mode-group { display: flex; flex-direction: column; gap: 5px; }
-.mg-chips { display: flex; flex-wrap: wrap; gap: 4px; }
-.modes:not(.blues) .mg-chips { flex-wrap: nowrap; }
-/* the blues' three scales one to a line, always: wrapped, they jumped when a six-note scale's table widened the column (F74) */
-.modes.blues .mg-chips { flex-direction: column; align-items: flex-start; }
-.modes:not(.blues) .mode-chip { padding: 2px 6px; font-size: var(--fs-small); white-space: nowrap; }
-.mg-label { font-size: var(--fs-small); font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: var(--mute); padding-bottom: 3px; border-bottom: 1px solid var(--line); }
-.mode-chip { font: inherit; font-size: var(--fs-small); border: 1px solid var(--line); background: var(--card); color: var(--ink); border-radius: 999px; padding: 2px 9px; cursor: pointer; }
-.mode-chip:hover { background: var(--soft); }
-/* picked: filled, as every pressed button; the key's own scale: the home's red ring, picked or not */
-.mode-chip[aria-pressed="true"] { background: var(--selected); border-color: var(--selected); color: var(--on-ink); }
-.mode-chip.key { border-color: var(--home); box-shadow: inset 0 0 0 1px var(--home); }
+/* beside the key's button (F156): its modes in rows, Major, Minor, Diminished, tinted as those triads are on the map. The
+   home picked is filled; the key's own mode has the red of home */
+.strip-host { min-width: 0; }
+.scale-strip { display: flex; align-items: center; gap: 8px; font-size: var(--fs-small); }
+/* what a key, a mode or a scale is made of, on pointing at it: its notes over their intervals */
+.scale-tip { position: fixed; z-index: 60; padding: 8px 12px 9px; pointer-events: none; background: var(--card); border: 1px solid var(--line-strong); border-radius: 10px; box-shadow: 0 8px 24px rgba(16, 24, 40, .16); font-size: var(--fs-small); }
+.scale-tip[hidden] { display: none; } .scale-tip p { margin: 0; } .st-name { font-size: var(--fs-ui); font-weight: 700; } .st-more { color: var(--mute); max-width: 260px; }
+.st-notes { display: flex; gap: 4px; margin: 5px 0 4px; } .st-notes > span { min-width: 24px; text-align: center; }
+.st-notes b, .st-notes i { display: block; font-style: normal; line-height: 1.3; } .st-notes b { font-size: var(--fs-body); } .st-notes i { color: var(--ink-2); } .st-notes .home b { color: var(--home); }
+.ss-title { display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: var(--fs-small); color: var(--mute); }
+.ss-modes { display: flex; flex-direction: column; gap: 3px; } .ss-row { display: flex; align-items: center; gap: 3px; height: 20px; }
+/* the major and minor modes level with the key button's major and minor rows, the diminished one in a column of its own (F161) */
+@media (min-width: 1280px) { .ss-modes.keyed { display: grid; grid-template-columns: auto auto; gap: 0 12px; } .keyed > .ss-row { height: 27px; }
+  .keyed > .diminished { grid-column: 2; grid-row: 1 / 3; height: auto; flex-direction: column; justify-content: center; gap: 3px; } .keyed > .diminished .ss-kind { margin: 0; } }
+.ss-kind { font-size: var(--fs-caption); font-weight: 600; color: var(--mute); min-width: 34px; margin-right: 1px; }
+.mode-chip { font: inherit; font-size: var(--fs-small); border: 1px solid var(--line-strong); background: var(--card); color: var(--ink); border-radius: 6px; padding: 0 7px; line-height: 17px; cursor: pointer; white-space: nowrap; box-shadow: 0 1.5px 0 var(--line-strong); }
+.mode-chip:hover { border-color: var(--ink-2); box-shadow: 0 1.5px 0 var(--ink-2); filter: brightness(.97); }
+.mode-chip:active, .mode-chip[aria-pressed="true"] { box-shadow: none; transform: translateY(1px); }
+.mode-chip:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.mode-chip.maj { background: var(--maj-soft); } .mode-chip.min { background: var(--min-soft); } .mode-chip.dim { background: var(--soft); }
 .mode-chip.key b { color: var(--home); }
-/* the picked chord's own scale, outlined: nothing moves by itself (F98) */
-.mode-chip.chord { outline: 2px solid var(--mv-from); outline-offset: 1px; }
-.mode-chip.key[aria-pressed="true"] { background: var(--selected); border-color: var(--home); }
+.mode-chip.chord { border-color: var(--mv-from); box-shadow: 0 0 0 1px var(--mv-from); }
+.mode-chip[aria-pressed="true"] { background: var(--selected); color: var(--on-ink); } .mode-chip[aria-pressed="true"]:not(.chord) { border-color: var(--selected); }
 .mode-chip.key[aria-pressed="true"] b { color: #fca5a5; }
-.mode-chip.inline { font-size: var(--fs-small); padding: 0 7px; line-height: 1.5; vertical-align: baseline; }
-.mode-line { margin: 4px 0 0; }
-.mode-line .fs { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
-/* the scale's notes from home: name, degree, interval */
-table.smap { border-collapse: collapse; width: 100%; margin: 6px 0 10px; font-size: var(--fs-small); text-align: center; }
-table.smap th { text-align: left; font-size: var(--fs-small); font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: var(--mute); padding: 3px 6px 3px 0; white-space: nowrap; }
-table.smap td { padding: 3px 2px; border-bottom: 1px solid var(--line); }
-table.smap tr:last-child td { border-bottom: 0; }
-table.smap tr:first-child td { font-weight: 700; }
-table.smap td.home { color: var(--home); }
-table.smap tr.iv td small { display: block; font-size: var(--fs-caption); color: var(--mute); line-height: 1.1; }
-
-/* ---- the dock: the scale on the neck, under the map and the left column (the right column runs the window's
-   height beside it), pinned to the window's bottom on wide screens. Folded, only its bar shows */
+@media (min-width: 1280px) and (max-width: 1399px) { .mode-chip { padding: 0 3px; } header .mode-chip { font-size: var(--fs-caption); } .scale-strip { gap: 6px; } .keyed > :is(.major, .minor) .ss-kind, .pick > .k { display: none; } .keyed { column-gap: 8px !important; } .keygrid button { min-width: 31px; } }
+.mode-chip.inline { box-shadow: none; font-size: var(--fs-small); padding: 0 7px; line-height: 1.5; vertical-align: baseline; }
 .dock { min-width: 0; border: 1px solid var(--line); border-radius: var(--radius); background: var(--card); box-shadow: 0 -4px 14px rgba(17, 24, 39, .06); }
 .dock[hidden], .dock-body[hidden], .dock-pane[hidden] { display: none; }
 @media (min-width: 1101px) {
@@ -623,48 +619,24 @@ table.smap tr.iv td small { display: block; font-size: var(--fs-caption); color:
   .dock.sizing, .dock.sizing * { user-select: none; -webkit-user-select: none; cursor: ns-resize; }
 }
 .dock-pane { padding: 8px 16px 10px; font-size: var(--fs-ui); container-type: inline-size; }
-/* Side by side (772px and more inside, 272 + 24 + 420 and a margin): at the left, what the neck shows in words (the
-   dock's title over it, main.ts), and under them the key's table and its modes, scrolling by themselves; at the
-   right, the neck and its controls, centered, as large as the dock's height lets it be (the neck's drawing, 664 ×
-   230, is 2.89 times as wide as it is tall; main.ts sets --neck-w so the neck and its row of controls fill the dock's
-   height; until it has, 60px is kept for that row). The words beside the neck, not under it, leave the neck the
-   dock's whole height (F33). Under 772px inside, all stack: the neck, its words, the key's column */
-.dock-scale { display: grid; grid-template-columns: var(--tw) minmax(0, 1fr); grid-template-rows: minmax(0, 1fr);
-  grid-template-areas: "side neck"; column-gap: var(--gap); row-gap: 10px; align-items: start; }
-.dock-scale > .ds-neck { grid-area: neck; } .dock-scale > .ds-side { grid-area: side; display: flex; flex-direction: column; gap: 10px; min-height: 0; }
-.dock-pane { --gap: 36px; --tw: 248px; --nh: var(--neck-w, calc((var(--dock-body-h, 36dvh) - 60px) * 2.89));
-  --cw: calc(100cqw - var(--tw) - var(--gap)); --nw: min(var(--cw), var(--nh)); }
-.dock-scale > .ds-neck { justify-self: center; width: min(100%, max(420px, var(--nw))); }
-@media (min-width: 1101px) {
-  .dock-scale { height: calc(var(--dock-body-h, 36dvh) - 18px); }
-  .dock-scale > .ds-side { align-self: stretch; overflow-y: auto; overscroll-behavior: contain; padding: 0 6px 0 6px; margin-left: -6px; }   /* (room at the left for a mode's ring, which its scrolling would clip) */
-  /* the scale's line two lines tall whichever scale or mode is picked: the list of them under it stays put (F74) */
-  :has(> .ds-foot.of-scale) > .ds-text > .ds-title { min-height: calc(2lh + 4px); }   /* the picked scale's heading: one or two lines */
+/* the neck and, beside it, what it shows and its controls (F156): one narrow column, the same lines whatever is shown. The
+   neck is as large as the dock's height lets it be (main.ts sets --neck-w). Where the two do not fit side by side, the
+   controls stand in rows over the neck */
+.dock-scale { display: grid; --side: min(398px, 27.2cqw + 118px); grid-template-columns: calc(var(--side) - 72px) minmax(0, 1fr); column-gap: 72px; align-items: start; }
+.ds-side { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+.ds-neck { min-width: 0; position: relative; justify-self: center; width: max(480px, min(var(--neck-w, 100cqw), 100cqw - var(--side))); }
+.ds-tools { display: flex; flex-direction: column; gap: 5px; white-space: nowrap; }
+.ds-line { display: flex; flex-wrap: wrap; align-items: center; gap: 5px 8px; } .ds-line > * { flex: none; } .ds-shape { display: inline-flex; align-items: center; gap: 6px; }
+/* (its help and legend: level with the board, a clear step off it) */
+.ds-marks { position: absolute; top: 36%; right: calc(100% + 26px); display: flex; flex-direction: column; gap: 7px; }
+.dock .fd.neck { display: block; width: 100%; max-width: none; }
+@media (min-width: 1101px) { .dock-scale { height: calc(var(--dock-body-h, 36dvh) - 18px); } .dock.side .ds-side { align-self: stretch; box-sizing: border-box; padding-top: 30px; } .dock.side .nk-note { flex: 1; height: auto; min-height: 18px; max-width: 420px; } }
+@container (max-width: 900px) { .ds-label .w { display: none; } }
+@container (max-width: 821px) {
+  .boxhead .w { display: none; } .ds-marks { right: calc(100% + 8px); }
+  .dock-scale { grid-template-columns: minmax(0, 1fr); row-gap: 6px; }
+  .ds-side { flex-flow: row wrap; grid-column: 1 / -1; } .nk-note { flex: 1 1 100%; } .ds-neck { width: auto; justify-self: stretch; margin-left: 38px; }  .dock .fd.neck { min-width: 480px; }
 }
-@container (max-width: 771px) {
-  .dock-scale { grid-template-columns: 1fr; grid-template-rows: none; grid-template-areas: "neck" "side"; height: auto; row-gap: 0; }
-  .dock-scale > .ds-side { overflow: visible; gap: 0; } .ds-side > .ds-text { margin-top: 10px; }
-  .ds-neck { --cw: 100%; --nw: min(100%, var(--nh)); }
-  .dock .dock-scale .fd.neck { min-width: 480px; }
-}
-.ds-tools { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin: 2px 0 4px; }
-.ds-tools { flex-wrap: nowrap; white-space: nowrap; height: 28px; }   /* the same height with or without its buttons: the neck under it never moves */
-.ds-tools .seg, .ds-head .seg { display: inline-flex; }
-.ds-foot { display: flex; flex-direction: column; gap: 2px; }
-@container (min-width: 772px) {
-  .dock-scale > .ds-neck { overflow: visible; }
-  .ds-foot > .ds-what { margin: 0; }
-}
-.ds-foot .ds-row { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; margin-top: 4px; }   /* the shape's and the triads' pickers on one line */
-.ds-foot .ds-row > * { margin: 0; }
-.ds-foot .ds-row { font-size: var(--fs-small); }   /* the caption's size */
-.mg-head { margin: 4px 0 0; font-size: var(--fs-small); font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: var(--mute); display: flex; align-items: center; gap: 4px; }
-.ds-title { margin: 2px 0 6px; }
-.ds-title .info, .ds-title button { vertical-align: middle; margin-left: 4px; }
-.ds-neck .psub { margin: 6px 0 0; }
-/* one size for the neck, whatever is switched on: as wide as its column allows, up to a fixed cap */
-.dock .fd.neck { display: block; width: 100%; min-width: 420px; max-width: none; }   /* as wide as its column (not the side panel's 420px) */
-.ds-neck { overflow-x: auto; }
 
 
 /* the right column: the panel, the window's height beside the map and the dock, scrolling by itself */
@@ -871,7 +843,6 @@ html.kb-tabbed .kb-list.kb-slim { padding-left: 8px; padding-right: 18px; }   /*
   .kb-list { max-height: 32vh; border-right: 0; border-bottom: 1px solid var(--line); }
   .kb-page { padding: 14px 16px 40px; }
 }
-.ds-text .smap { max-width: 460px; }
 
 /* a live piece of the app inside an article (the Key and Blues basics): its own title is the article's */
 .kb-widget { margin: 10px 0; }
@@ -962,13 +933,7 @@ table.harm.over .rub { color: #c2410c; }
 @media (prefers-reduced-motion: reduce) { .map-link { animation: none; stroke-dashoffset: 0; } .map-link-head { animation: none; opacity: 1; } }
 
 /* the neck's help, at the fretboard's top left over the string names: a smaller mark; its card floats (guide.ts) */
-.ds-neck { position: relative; }
-.ds-neck > .guide.in-bar { position: absolute; left: -6px; top: 42px; z-index: 4; }
-/* side by side: a satellite off the fretboard's top-left corner, in the gap between it and the text (32px, more
-   where the neck is narrower than its column), 28px from the fretboard at most */
-@container (min-width: 772px) {
-  .ds-neck > .guide.in-bar { top: 30px; left: calc(-14px - min(28px, (var(--gap) + (var(--cw) - min(var(--cw), max(420px, var(--nw)))) / 2) / 2)); }
-}
+.ds-help { display: inline-flex; } .guide.in-bar { position: relative; z-index: 5; font-size: var(--fs-small); }
 .guide.in-bar .gd-head { width: 28px; height: 28px; box-shadow: none; }
 .guide.in-bar .gd-body { width: 270px; z-index: 30; }
 
@@ -1088,54 +1053,36 @@ body[data-level="beginner"] .ds-neck .sc-lab:not(.dim) { transform: translateY(3
 /* the neck's subject (F77), first in the row over it: the chord in its symbol, or a move's two chords, source
    first, each in its end's color, as on the map (F107), or the scale; the
    one on the neck filled. The row's heading, so a size up from its buttons and bold */
-.ds-subject { display: flex; align-items: center; gap: 6px; height: 28px; margin: 2px 0 0; white-space: nowrap; box-sizing: border-box; }
-.ds-subject .pc { font: inherit; font-size: var(--fs-ui); font-weight: 800; line-height: 1; padding: 4px 12px; height: 28px; box-sizing: border-box;
+.ds-subject { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; white-space: nowrap; }
+.ds-mode { display: flex; align-items: center; gap: 5px; height: 28px; box-sizing: border-box; padding: 0 3px 0 9px; border: 1px solid var(--line-strong); border-radius: 8px; background: var(--card); }
+.ds-label { font-size: var(--fs-small); color: var(--ink); font-weight: 600; }
+/* (the one not shown: gray, and there to click) */
+.ds-mode:not(.on) { background: var(--soft); border-color: transparent; cursor: pointer; } .ds-mode:not(.on) .ds-label { color: var(--mute); font-weight: 400; }
+.ds-mode:not(.on):hover { border-color: var(--line-strong); }
+.ds-subject .pc { font: inherit; font-size: var(--fs-ui); font-weight: 800; line-height: 1; padding: 2px 7px; height: 22px; box-sizing: border-box;
   border-radius: var(--radius-sm); cursor: pointer; background: var(--card); border: 2px solid currentColor;
   display: inline-flex; align-items: center; gap: 5px; }
 .ds-subject .pc.scale { color: var(--ink); } .ds-subject .pc.one { color: var(--mv-from); }   /* the chord picked: its color on the map (F112) */
-.ds-subject .pc-rule { width: 1px; height: 20px; margin: 0 4px; background: var(--line-strong); flex: none; }
 .ds-subject .pc.from { color: var(--mv-from); } .ds-subject .pc.to { color: var(--mv-to); }
 .ds-subject .pc[aria-pressed="true"]:is(.scale) { background: var(--selected); border-color: var(--selected); color: var(--on-ink); }
 .ds-subject .pc[aria-pressed="true"]:is(.from, .one) { background: var(--mv-from); border-color: var(--mv-from); color: var(--on-ink); }
 .ds-subject .pc[aria-pressed="true"].to { background: var(--mv-to); border-color: var(--mv-to); color: var(--on-ink); }
+.ds-subject .ds-mode:not(.on) .pc { background: none; border-color: transparent; color: var(--mute); padding-left: 2px; } .ds-mode:not(.on) .pc-arrow { color: var(--mute); }
 .ds-subject .pc svg { flex: none; }
-.ds-subject .pc-arrow { color: var(--ink); flex: none; }
-/* its notes: a button beside it, and their card under it, as the legend's (F66, F71) */
-.nk-notes { position: relative; display: inline-flex; }
-.ds-subject .ds-left { font-size: var(--fs-small); font-weight: 600; color: var(--mute); margin-left: 2px; }
-.nk-notes-btn { display: grid; place-items: center; width: 28px; height: 28px; padding: 0; color: var(--ink); background: var(--card);
-  border: 1px solid var(--line); border-radius: 50%; cursor: pointer; }
-.nk-notes-btn:hover, .nk-notes-btn[aria-expanded="true"] { background: var(--soft); }
-.nk-notes-card { position: absolute; top: calc(100% + 6px); left: 0; z-index: 20; width: 300px; box-sizing: border-box; padding: 10px 12px;
-  white-space: normal; background: var(--card); border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 8px 24px rgba(16, 24, 40, .12); }
-.nk-notes-card[hidden] { display: none; }
-.nk-notes-card > .gd-title { margin: 0; }
-.nk-notes-card .ds-what { margin: 6px 0 0; }
-.nk-notes-card .ds-what > p { margin: 0 0 4px; }
-.nk-notes-card .warn svg { vertical-align: -2px; margin-right: 4px; }
+.ds-subject .pc-arrow { flex: none; }
+/* what is said of it, under its controls, in the room left there; what does not fit opens from "more" */
+.nk-note { position: relative; height: 22px; }
+.nk-note .ds-what { position: absolute; inset: 0; margin: 0; line-height: 17px; overflow: hidden; color: var(--ink); }
+.nk-note .said + .said::before { content: ' · '; color: var(--mute); } .nk-note .ds-how { color: inherit; } .nk-note .mode-chip { padding-block: 0; line-height: 15px; margin-block: -2px; vertical-align: baseline; } .nk-note .info { margin: -4px 0 -4px 5px; vertical-align: -4px; }
+.nk-note .warn { white-space: nowrap; } .nk-note .warn svg { vertical-align: -2px; margin-right: 4px; }
+.nk-more { position: absolute; right: 0; bottom: 0; z-index: 21; padding: 0 0 0 10px; border: 0; background: var(--card); font: inherit; font-size: var(--fs-small); font-weight: 600; line-height: 18px; color: var(--accent); cursor: pointer; }
+.nk-more[hidden] { display: none; }
+.nk-note.open .ds-what { inset: auto -10px -8px; z-index: 20; padding: 10px 12px 26px; overflow: visible; background: var(--card); border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 8px 24px rgba(16, 24, 40, .12); }
 
 /* the key's home note on the neck: the map's mark, a red star; and its legend's swatches */
 .home-star { fill: var(--home); stroke: var(--card); stroke-width: 1; paint-order: stroke; stroke-linejoin: round; }
-/* short of room (F62): the scale behind a mark at the top of the neck's gutter, over its help mark; its card floats
-   beside the mark (main.ts places it on the window), in the legends' look */
-.sc-pop[hidden], .scale-card[hidden] { display: none; }
-.ds-neck > .sc-pop { position: absolute; left: 0; top: 34px; z-index: 5; }
-.sc-pop .lg-btn { width: 28px; height: 28px; box-shadow: none; }
-.scale-card { position: fixed; z-index: 30; width: 300px; box-sizing: border-box; padding: 10px 12px; overflow-y: auto; overscroll-behavior: contain;
-  background: var(--card); border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 1px 3px rgba(16, 24, 40, .06); font-size: var(--fs-ui); }
-.scale-card .ds-text { margin-top: 10px; }
-.mg-note { margin: 2px 0 0; font-size: var(--fs-small); color: var(--mute); }
-.dock-scale.crunch { grid-template-columns: minmax(0, 1fr); grid-template-areas: "neck"; }
-/* (its help mark and legend button in a gutter at the neck's left, off the fretboard; main.ts widens --neck-w for it) */
-.dock-scale.crunch > .ds-neck { box-sizing: border-box; padding-left: 38px; }
-.dock-scale.crunch > .ds-neck > .guide.in-bar { left: 0; top: 70px; }
-.dock-scale.crunch > .ds-neck > .nk-legend { left: 0; top: 106px; }
-/* the neck's legend, as the map's: a round button at the neck's top right, its card floating beside it */
-/* the neck's legend, as the map's: a round button under the neck's help mark, its card floating beside it */
-.ds-neck > .nk-legend { position: absolute; left: -6px; top: 78px; z-index: 5; }
-@container (min-width: 772px) {
-  .ds-neck > .nk-legend { top: 66px; left: calc(-14px - min(28px, (var(--gap) + (var(--cw) - min(var(--cw), max(420px, var(--nw)))) / 2) / 2)); }
-}
+/* the neck's legend, as the map's: a round button beside the neck's help mark, its card floating beside it */
+.nk-legend { position: relative; z-index: 5; display: inline-flex; }
 .nk-legend .lg-btn { width: 28px; height: 28px; box-shadow: none; }
 .nk-legend .nk-card { position: absolute; top: 0; right: calc(100% + 6px); width: 250px; box-sizing: border-box; padding: 10px 12px;
   background: var(--card); border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 8px 24px rgba(16, 24, 40, .12); }   /* as the help marks' cards (F71) */
@@ -1258,6 +1205,8 @@ svg.map.building :is(g.note, g.tri) { cursor: copy; }
 @media (min-width: 1101px) {
   header { flex-wrap: nowrap; }
   .brand, .pick { flex-wrap: nowrap; }
+  /* the key's scale and modes take the header's middle; what is only said (the tagline) gives way first */
+  .strip-host { margin-left: 6px; }
   .brand .tagline, .kb-open, .tabs button { white-space: nowrap; }
   /* the level switch over the knowledge base (and the first visit's hint beside it): two rows, the key picker's height */
   .hd-tools { display: grid; grid-template-columns: auto auto; justify-content: end; justify-items: start; gap: 4px 6px; }
@@ -1270,21 +1219,6 @@ svg.map.building :is(g.note, g.tri) { cursor: copy; }
   /* the dock: its title and fold at its top left, beside the neck's controls, over the key's column */
   .dock.side:not(.folded) .dock-bar { position: absolute; z-index: 3; left: 8px; top: 7px; padding: 0; gap: 4px; }
   .dock.side:not(.folded) .dock-bar { border-bottom: 0; }
-  .dock.side:not(.folded) .dock-scale > .ds-side { margin-top: 30px; }   /* (under the dock's title: the column scrolls below it) */
-  /* the neck's controls stay whole over a neck narrower than they are: centered, running into the column's margins */
-  .dock.side .ds-tools { justify-content: center; }
-  .dock.side .ds-tools > * { flex: none; }
-  /* the key's column, cut by a short dock: its foot fades, so it reads as one that scrolls (main.ts sets .more) */
-  .ds-side.more { -webkit-mask-image: linear-gradient(to bottom, black calc(100% - 28px), transparent); mask-image: linear-gradient(to bottom, black calc(100% - 28px), transparent); }
-  /* the key's column: its modes in three columns, Major, Minor and Diminished, each over its modes */
-  .ds-text .ds-title { margin: 0 0 2px; }
-  .ds-text table.smap { margin: 2px 0 4px; }
-  .ds-text table.smap td { padding: 2px; }
-  .ds-text table.smap th { padding: 2px 6px 2px 0; }
-  .ds-text .modes:not(.blues) { flex-direction: row; flex-wrap: wrap; gap: 8px; margin-top: 4px; }   /* (Diminished goes under when the column is narrow: its heading is never cut) */
-  .ds-text .modes:not(.blues) .mode-group { flex: none; }
-  .ds-text .modes:not(.blues) .mode-group { gap: 4px; }
-  .ds-text .modes:not(.blues) .mg-chips { flex-direction: column; align-items: flex-start; gap: 4px; }
 }
 
 /* the color code's Distances (F79): its button, a chevron that opens a small menu (TD₁₂ or VL), the menu under it */
@@ -1305,29 +1239,14 @@ svg.map.building :is(g.note, g.tri) { cursor: copy; }
 .dist-menu [aria-checked="true"] .tick { background: var(--ink); }
 .dist-menu [aria-checked="true"] { font-weight: 700; }
 
-/* the row over the neck (F114): what the neck shows, then its controls, on one line; on two where there is no room
-   (neckDock says which, by the room). Short of room for a long name, the scale's tab gives way first */
-.dock .ds-bar > .ds-tools, .dock.side .ds-bar > .ds-tools { justify-content: flex-start; box-sizing: border-box; }
-.ds-bar:not(.two) { display: flex; align-items: center; gap: 14px; margin: 2px 0 6px; box-sizing: border-box; }
-.ds-bar:not(.two) > * { margin: 0; }
-.ds-bar.menu { gap: 5px; }
-.ds-bar.menu .ds-tools .long { display: none; } .ds-tools button .long { white-space: pre; }
-.ds-bar.menu .ds-tools { gap: 5px; } .ds-bar.menu .ds-tools .seg.small button { padding-inline: 5.5px; } .ds-bar.menu .dbass { gap: 3px; } .ds-bar.menu .dbass select { padding: 0; }
-.ds-bar.menu .ds-subject { gap: 5px; } .ds-bar.menu .ds-subject .pc { padding: 4px 8px; } .ds-bar.menu .pc-rule { margin: 0 2px; }
-.ds-bar:not(.two) > .ds-tools { flex: none; }
-.ds-bar:not(.two) > .ds-subject { flex: 0 1 auto; min-width: 0; }
-.ds-bar .ds-subject > * { flex: none; }
-.ds-bar:not(.two) .pc.scale { flex: 0 1 auto; min-width: 48px; display: block; overflow: hidden; text-overflow: ellipsis; }
-.ds-bar:not(.two) .ds-left { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
-.set-list { display: contents; }
-.sets-more { display: none; }
-.ds-bar.menu .sets { position: relative; overflow: visible; }
-.ds-bar.menu .sets-more { min-width: 0; display: inline-flex; align-items: center; gap: 5px; }
-.ds-bar.menu .sets-more[aria-expanded="true"] svg { transform: rotate(180deg); }
-.ds-bar.menu .set-list { display: none; }
-.ds-bar.menu .sets.open .set-list { display: flex; flex-direction: column; position: absolute; top: calc(100% + 6px); right: 0; z-index: 30; min-width: 84px; padding: 4px;
+/* the triads' strings: a menu behind a button that names the set (F114) */
+.ds-tools .sets { position: relative; overflow: visible; } .ds-tools .seg.small button { padding-inline: 7px; min-width: 0; } .ds-line { gap: 5px 6px; } .ds-tools .dbass select { padding-inline: 5px 2px; }
+.sets-more { min-width: 0; display: inline-flex; align-items: center; gap: 5px; }
+.sets-more[aria-expanded="true"] svg { transform: rotate(180deg); }
+.set-list { display: none; }
+.sets.open .set-list { display: flex; flex-direction: column; position: absolute; top: calc(100% + 6px); left: 0; z-index: 30; min-width: 84px; padding: 4px;
   background: var(--card); border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 8px 24px rgba(16, 24, 40, .12); }
-.ds-bar.menu .sets.open .set-list button { border: 0; border-radius: var(--radius-sm); padding: 6px 10px; text-align: left; }
+.sets.open .set-list button { border: 0; border-radius: var(--radius-sm); padding: 6px 10px; text-align: left; }
 
 /* the small-screen notice (F86): over everything, at once; one title, one line, a way past it */
 .small-screen { position: fixed; inset: 0; z-index: 10000; display: grid; place-items: center; padding: 24px; box-sizing: border-box; background: var(--bg); }
@@ -1352,8 +1271,7 @@ svg.map .seam path, .seam-key path { fill: var(--accent); }
 @media (max-width: 1100px) { .map-title { left: 96px; top: 13px; line-height: 34px; padding: 0 8px; border-radius: 8px; background: var(--card); } }
 @media (min-width: 1101px) {
   .mapwrap > .guide { top: 6px; }
-  .maptop:not(.over) { background: var(--card); border-bottom: 1px solid var(--line); }
-  .maptop.over .map-title { padding: 0 8px; line-height: 34px; top: 6px; border-radius: 8px; background: var(--card); }
+  .maptop { background: var(--card); border-bottom: 1px solid var(--line); }
   .mapwrap > .bk-btn { top: 3px; }
   .zoom { flex-direction: row; top: 7px; }
   .mapnav { top: 7px; right: 166px; }
@@ -1365,10 +1283,19 @@ svg.map .seam path, .seam-key path { fill: var(--accent); }
 .keyname .turn { width: 7px; height: 7px; border: solid currentColor; border-width: 2px 2px 0 0; transform: rotate(45deg); margin: 0 2px; }
 .map-title .keyname:hover { background: var(--soft); }
 .map-title .of { margin-left: 8px; font-weight: 400; color: var(--mute); }
+@media (min-width: 1101px) and (max-width: 1759px) { .brand .tagline { display: none; } .brand { gap: 8px; } .pick { margin-left: 4px; gap: 6px; } .keygrid button { min-width: 34px; padding: 3px 2px; } .keygrid { grid-template-columns: repeat(12, minmax(30px, 1fr)); }
+  .hd-tools > .seg.level button { padding: 3px 7px; } header { gap: 8px; }
+  .hd-tools > .level-hint { padding: 2px 2px 2px 6px; } .hd-tools:has(> .level-hint:not([hidden])) > .fb-link { padding: 4px 9px; } .hd-tools:has(> .level-hint:not([hidden])) .fb-send { display: none; } }
+/* (under 1280 px the modes take a row of their own under the key) */
+@media (min-width: 1101px) and (max-width: 1279px) { .brand { flex: 1; min-width: 0; flex-wrap: wrap; row-gap: 5px; } .strip-host { flex-basis: 100%; margin: 0; }
+  .ss-modes { flex-direction: row; gap: 12px; } .ss-title { flex-direction: row; } }
 .keygrid.moded button[aria-pressed="true"] { background: var(--card); color: var(--ink); box-shadow: inset 0 0 0 2px var(--selected); }
 .takeb:hover, .ricon:hover:not(:disabled) { background: var(--soft); }
 .ricon, .takeb { width: 28px; height: 28px; display: grid; place-items: center; padding: 0; border: 1px solid var(--line); border-radius: 6px; background: var(--card); color: var(--ink); cursor: pointer; flex: none; }
-.ricon:disabled, .takeb:disabled { opacity: .35; cursor: default; } .takeb:disabled:hover { background: var(--card); }
+/* what adds to the Composer has a color of its own, wherever it stands: the panel, the boxes, the neck, the map, the Composer (F169) */
+.takeb:not(.swapin), .cg-add .cicon { background: var(--add-soft); border-color: var(--add-line); color: var(--add); }
+.takeb:not(.swapin, :disabled):hover, .cg-add .cicon:hover { background: var(--add); border-color: var(--add); color: var(--on-ink); }
+.ricon:disabled, .takeb:disabled { opacity: .35; cursor: default; } 
 /* the dock's two parts, one on the other, each named by the button that folds it (F123, F145) */
 .dock-bar { display: flex; align-items: center; gap: 4px; padding: 5px 8px; }
 .dock-neck, .dock-comp { position: relative; }
@@ -1382,9 +1309,8 @@ svg.map .seam path, .seam-key path { fill: var(--accent); }
 @keyframes added { 0%, 40% { background: var(--gold); color: var(--ink); } }
 :is(.dock-name, .cicon):focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
 .dbass { display: inline-flex; align-items: center; gap: 5px; font-size: var(--fs-small); color: var(--ink-2); }
-.dbass::before { content: ''; width: 1px; height: 20px; margin: 0 5px 0 0; background: var(--line-strong); }   /* (its own rule: what is added, then what the shape stands on) */
 .dbass select { height: 28px; border: 1px solid var(--card-border); border-radius: var(--radius-sm); background: var(--card); padding: 0 4px; font-size: var(--fs-small); font-weight: 600; color: var(--ink); }
-.addb:hover rect { fill: var(--soft); } .addb:focus-visible { outline: none; } .addb:focus-visible rect { stroke: var(--accent); }
+.addb rect { fill: var(--add-soft); } .addb:hover rect { fill: var(--add); } .addb:hover { color: var(--on-ink) !important; } .addb:focus-visible { outline: none; } .addb:focus-visible rect { stroke: var(--accent); }
 /* the Composer (DO-6, DO-14): its tools in one row, then the timeline, scrolled sideways */
 .dock-pane[hidden], .dock-comp[hidden] { display: none; }
 .composer { outline: none; position: relative; }
@@ -1423,22 +1349,24 @@ svg.map .seam path, .seam-key path { fill: var(--accent); }
 .cline { position: absolute; top: 0; bottom: 0; border-left: 1.5px solid var(--line-strong); padding-left: 12px; font-size: var(--fs-caption); line-height: 16px; color: var(--mute); }
 .cline.end { border-left-width: 4px; }
 .ctick { position: absolute; top: 10px; height: 8px; border-left: 1px solid var(--line-strong); }
-.cslot { position: absolute; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; overflow: hidden; border: 1px solid var(--line-strong); border-radius: 7px; background: var(--card); cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; }
+.cslot { position: absolute; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; overflow: hidden; border: 1px solid var(--line-strong); border-radius: 7px; background: var(--fill, var(--card)); color: var(--fill-ink, inherit); cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; }
 .cslot b { font-size: var(--fs-body); line-height: 18px; white-space: nowrap; }
 .cslot.side { flex-direction: row; gap: 14px; } .cslot.side b { font-size: var(--fs-heading); }
 .cslot em { font-style: normal; font-size: var(--fs-small); color: var(--mute); }
 .cslot .grip { flex: none; display: block; font-family: var(--font-ui); }
+/* (in a color, F164: the shape on a plate of its own, so its dots read over any) */
+.cslot.filled .grip { background: var(--card); border-radius: 5px; } .cslot.filled em { color: inherit; }
 .cslot.rest { background: transparent; border-style: dashed; }
 .cslot.on-over { border-right-style: dashed; border-radius: 7px 0 0 7px; } .cslot.held { border-left-style: dashed; border-radius: 0 7px 7px 0; } .cslot.held.on-over { border-radius: 0; }
 .cslot:hover { border-color: var(--ink-2); }
-.cslot.sel { border-color: var(--mv-from); box-shadow: inset 0 0 0 1px var(--mv-from); }
-.cslot.sounding { background: var(--accent-soft); }
+.cslot.sel { border-color: var(--mv-from); box-shadow: inset 0 0 0 1.5px var(--mv-from), inset 0 0 0 3px var(--card); }
+.cslot.sounding { border-color: var(--accent); box-shadow: inset 0 0 0 2.5px var(--accent), inset 0 0 0 4px var(--card); }
 .cslot.moving { border-style: dashed; box-shadow: none; background: transparent; } .cslot.moving > * { opacity: .25; }
-.cslot.cheld { z-index: 6; margin-top: -5px; pointer-events: none; border: 2px solid var(--mv-from); background: var(--card); box-shadow: 0 10px 22px rgba(16, 24, 40, .32); }
+.cslot.cheld { z-index: 6; margin-top: -5px; pointer-events: none; border: 2px solid var(--mv-from); background: var(--fill, var(--card)); box-shadow: 0 10px 22px rgba(16, 24, 40, .32); }
 .composer.dragging, .composer.dragging * { cursor: grabbing; }
  .cslot.into { outline: 3px solid var(--mv-from); outline-offset: -3px; }
 .clen { position: absolute; right: 0; top: 0; bottom: 0; width: 10px; cursor: ew-resize; }
-.clen::after { content: ''; position: absolute; right: 3px; top: calc(50% - 9px); height: 18px; border-right: 2.5px solid var(--ink-2); border-radius: 2px; opacity: 0; }
+.clen::after { content: ''; position: absolute; right: 5px; top: calc(50% - 9px); height: 18px; border-right: 2.5px solid var(--fill-ink, var(--ink-2)); border-radius: 2px; opacity: 0; }
 .cslot:hover .clen::after, .cslot.sel .clen::after { opacity: 1; }
 .cdrop { position: absolute; top: 14px; width: 6px; margin-left: -1px; border-radius: 3px; background: var(--mv-from); box-shadow: 0 0 0 2px var(--card); z-index: 7; pointer-events: none; }
 .cbassn { position: absolute; height: 16px; border-radius: 4px; background: var(--bass-soft); color: var(--ink); font-size: var(--fs-caption); font-weight: 700; line-height: 16px; padding: 0 6px; overflow: hidden; }
