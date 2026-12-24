@@ -1,7 +1,7 @@
 // @vitest-environment happy-dom
 // The neck under the map (src/view/neckDock.ts), rendered in-process: what it draws in a box, and what it names.
 import { describe, expect, it, vi } from 'vitest';
-import { askShape, bluesScale, DOT, modeScale, pentatonicOf, renderDock, showOnNeck } from '../src/view/neckDock';
+import { askShape, bluesScale, DOT, modeBeside, modeScale, pentatonicOf, renderDock, showOnNeck } from '../src/view/neckDock';
 import { fx, pickBox, wire } from '../src/view/neck';
 import { readChord } from '../src/view/chordText';
 import { boxes, TUNING } from '../src/view/voicings';
@@ -137,6 +137,10 @@ describe('F156: the modes beside the key (MAP-29)', () => {
   });
   it('in every key, each mode’s formula is the standard one', () => {
     const F = ['1 2 3 4 5 6 7', '1 2 ♭3 4 5 6 ♭7', '1 ♭2 ♭3 4 5 ♭6 ♭7', '1 2 3 ♯4 5 6 7', '1 2 3 4 5 6 ♭7', '1 2 ♭3 4 5 ♭6 ♭7', '1 ♭2 ♭3 4 ♭5 ♭6 ♭7'];
+    // beside the major or minor scale on the same root (F174), the notes that differ given both ways
+    expect([0, 1, 2, 3, 4, 5, 6].map(i => modeBeside('C', i))).toEqual(['The C major scale', 'D minor, but with a major 6th: B, not B♭', 'E minor, but with a ♭2: F, not F♯', 'F major, but with a ♯4: B, not B♭', 'G major, but with a ♭7: F, not F♯', 'The A natural minor scale', 'B minor, but with a ♭2 and a ♭5: C and F, not C♯ and F♯']);
+    for (const T of ROOTS) for (let i = 0; i < 7; i++) { const m = modeBeside(T, i).match(/: (.*), not (.*)$/), own = modeScale(T, i).notes.map(n => n[0]); if (!m) continue;
+      m[1].split(' and ').forEach((n, k) => { const o = m[2].split(' and ')[k]; expect(own, `${T} ${i}`).toContain(n); expect(own).not.toContain(o); expect(o[0]).toBe(n[0]); expect([1, 11]).toContain((pcOf(n) - pcOf(o) + 12) % 12); }); }
     for (const T of ROOTS) F.forEach((f, i) => { const m = modeScale(T, i); expect(m.notes.map(n => n[1]).join(' '), m.name).toBe(f); expect(new Set(m.notes.map(n => n[0][0])).size, m.name).toBe(7); });
   });
   it('the modes stand in three groups by the triad on their home, brightest first', () => {

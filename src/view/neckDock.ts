@@ -63,12 +63,11 @@ const sameNotes = (a: TypedChord, b: TypedChord) => pcOf(a.root) === pcOf(b.root
 
 // ---------------------------------------------------------------- the scale and its modes
 const MAJ = [0, 2, 4, 5, 7, 9, 11];
-// the seven modes: the major scale's notes with home on each of its degrees in turn (the standard names, and what
-// sets each apart, against the major or natural minor scale on the same root)
-const MODES: [string, string][] = [
-  ['Ionian', 'the major scale'], ['Dorian', 'minor with a major 6th'], ['Phrygian', 'minor with a ♭2'],
-  ['Lydian', 'major with a ♯4'], ['Mixolydian', 'major with a ♭7'], ['Aeolian', 'the natural minor scale'],
-  ['Locrian', 'diminished: ♭2 and ♭5'],
+// the seven modes: the major scale's notes with home on each of its degrees in turn (the standard names, and the degrees
+// that set each apart from the major or natural minor scale on the same root)
+const MODES: [string, number[], string][] = [
+  ['Ionian', [], ''], ['Dorian', [5], 'a major 6th'], ['Phrygian', [1], 'a ♭2'], ['Lydian', [3], 'a ♯4'],
+  ['Mixolydian', [6], 'a ♭7'], ['Aeolian', [], ''], ['Locrian', [1, 4], 'a ♭2 and a ♭5'],
 ];
 /** the modes by the triad on their home (the 1, 3 and 5 of each), brightest first: indices into MODES. Each
  *  differs from the next by one lowered note (Lydian ♯4 → Ionian → Mixolydian ♭7; Dorian → Aeolian ♭6 → Phrygian ♭2) */
@@ -80,11 +79,19 @@ const LOCRIAN = 6;
 export const pentatonicOf = (mode: number): { name: string; at: number[]; kb: 'majorPentatonic' | 'pentatonic' } | null => mode === LOCRIAN ? null
   : [0, 3, 4].includes(mode) ? { name: 'major pentatonic', at: [0, 1, 2, 4, 5], kb: 'majorPentatonic' } : { name: 'minor pentatonic', at: [0, 2, 3, 4, 6], kb: 'pentatonic' };
 let modeFor = '', modePick = 0;
+/** a mode by the major or minor scale on its own root (T, the key it is spelled in): "F major, but with a ♯4: B, not B♭". The
+ *  notes are left out where the other scale would need a double sharp or flat */
+export function modeBeside(T: string, i: number): string {
+  const at = spellUp(T, i, MAJ[i]), minor = MODE_GROUPS[0][1].indexOf(i) < 0, [, off, what] = MODES[i];
+  if (!off.length) return `The ${pretty(at)} ${minor ? 'natural minor' : 'major'} scale`;
+  const own = off.map(k => pretty(spellUp(T, (i + k) % 7, MAJ[(i + k) % 7]))), plain = off.map(k => pretty(spellUp(at, k, minor ? [0, 2, 3, 5, 7, 8, 10][k] : MAJ[k])));
+  return `${pretty(at)} ${minor ? 'minor' : 'major'}, but with ${what}${[...own, ...plain].some(n => n.length > 2 || /𝄪|𝄫/.test(n)) ? '' : `: ${own.join(' and ')}, not ${plain.join(' and ')}`}`;
+}
 /** a mode of a major key's seven notes (T, the key they spell; i, the note that is home: 0 the major key itself, 5 its
  *  relative minor): its notes from home, each with its interval */
 export function modeScale(T: string, i: number, level?: string): ScaleSaid {
   const root = pretty(spellUp(T, i, MAJ[i]));
-  return { name: `${root} ${MODES[i][0]}`, more: `${MODES[i][1][0].toUpperCase()}${MODES[i][1].slice(1)}`,
+  return { name: `${root} ${MODES[i][0]}`, more: modeBeside(T, i),
     notes: MAJ.map((_, k): [string, string] => { const j = (i + k) % 7, acc = mod(MAJ[j] - MAJ[i], 12) - MAJ[k]; return [pretty(spellUp(T, j, MAJ[j])), level === 'beginner' ? '' : (acc < 0 ? '♭' : acc > 0 ? '♯' : '') + (k + 1)]; }) };
 }
 /** a scale of the blues on a root, said the same way */
@@ -263,7 +270,7 @@ export function renderDock(el: HTMLElement, o: DockInput) {
       const g = MODE_GROUPS.findIndex(([, is]) => is.includes(i));
       const b = H('button', { type: 'button', class: `mode-chip ${['maj', 'min', 'dim'][g]}` + (i === keyMode ? ' key' : '') + (i === chordModeIx ? ' chord' : ''), 'aria-pressed': String(i === modePick) },
         H('b', {}, names[i]), ` ${MODES[i][0]}`);
-      scaleTip(b, () => { const s = modeScale(T, i); return { ...s, more: `${s.more}${i === keyMode ? `: ${keyName}, the key you picked` : ''}${i === chordModeIx ? `. The scale of ${c!.name}, the chord you picked` : ''}` }; });
+      scaleTip(b, () => { const s = modeScale(T, i); return { ...s, more: `${i === keyMode ? `${keyName}, the key you picked` : s.more}${i === chordModeIx ? `. The scale of ${c!.name}, the chord you picked` : ''}` }; });
       b.addEventListener('click', () => turnTo(i));
       return b;
     };
@@ -271,7 +278,7 @@ export function renderDock(el: HTMLElement, o: DockInput) {
       H('div', { class: 'ss-modes keyed' }, ...MODE_GROUPS.map(([g, is]) => H('div', { class: `ss-row ${g.toLowerCase()}`, role: 'group', 'aria-label': `${g} modes` }, H('span', { class: 'ss-kind' }, g), ...is.map(chip))))]));
     if (five) { const out = [1, 2, 3, 4, 5, 6].filter(k => !five.at.includes(k)).map(k => names[(modePick + k) % 7]);
       about.push(`${pretty(scaleName)}: ${beginner ? `the ${keyName} scale` : `${modeRoot} ${MODES[modePick][0]}`} without its ${out.map(n => (beginner ? pretty(n) : `${degree(modeRoot, n)} (${pretty(n)})`)).join(' and ')}`); }
-    else if (!beginner) about.push(isKey ? `${keyName}, the key you picked` : `${MODES[modePick][1]}: the ${keyName} scale from ${pretty(modeRoot)}`,
+    else if (!beginner) about.push(...(isKey ? [`${keyName}, the key you picked`] : [modeBeside(T, modePick), `The notes of ${keyName}`]),
       ...(modePick === LOCRIAN ? [`Its own chord, ${names[6]}°, has no perfect 5th to rest on, so Locrian is a scale to play over ${names[6]}ø7, not a home; and neither the major nor the minor pentatonic lies in it.`] : []));
   }
 
