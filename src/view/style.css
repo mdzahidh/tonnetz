@@ -1317,7 +1317,7 @@ svg.map .seam path, .seam-key path { fill: var(--accent); }
 .composer { outline: none; position: relative; } .composer:focus-visible { box-shadow: inset 0 0 0 2px var(--accent); border-radius: 10px; }
 .cbar { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 9px; padding: 6px 10px; }
 .cicon { width: 29px; height: 29px; display: grid; place-items: center; padding: 0; flex: none; border: 1px solid var(--line); border-radius: 8px; background: var(--card); color: var(--ink); cursor: pointer; }
-.cicon:hover:not(:disabled) { background: var(--soft); }
+.cicon:hover:not(:disabled, .play, [aria-pressed="true"]) { background: var(--soft); }
 .cicon:disabled { opacity: .38; cursor: default; }
 .cicon.play { width: 40px; }
 .cicon.play:not(:disabled), .cicon[aria-pressed="true"] { background: var(--selected); border-color: var(--selected); color: var(--on-ink); }
@@ -1339,7 +1339,7 @@ svg.map .seam path, .seam-key path { fill: var(--accent); }
 .cbpm:focus { outline: 2px solid var(--accent); outline-offset: -1px; }
 .cmenu-host { position: relative; display: inline-flex; }
 .cmenu { position: absolute; z-index: 40; top: calc(100% + 5px); left: -6px; min-width: 220px; padding: 5px; background: var(--card); border: 1px solid var(--line-strong); border-radius: 10px; box-shadow: 0 8px 24px rgba(16, 24, 40, .16); }
-.cg-view .cmenu { left: auto; right: 0; }
+.cg-view .cmenu, .cg-rep .cmenu { left: auto; right: 0; }
 .cmenu button, .cmove { display: flex; gap: 10px; align-items: baseline; width: 100%; padding: 7px 9px; border: 0; border-radius: 7px; background: none; color: var(--ink); font: inherit; font-size: var(--fs-ui); text-align: left; cursor: pointer; }
 .cmenu button:hover, .cmove:hover { background: var(--soft); }
 .cmenu b { min-width: 52px; } .cmenu p { margin: 6px 9px; font-size: var(--fs-ui); }
@@ -1348,9 +1348,16 @@ svg.map .seam path, .seam-key path { fill: var(--accent); }
 .clanes span { position: absolute; left: 10px; }
 .cscroll { flex: 1; min-width: 0; overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain; }
 .ctrack { position: relative; min-width: 100%; cursor: pointer; touch-action: pan-x; user-select: none; -webkit-user-select: none; }
-.cline { position: absolute; top: 0; bottom: 0; border-left: 1.5px solid var(--line-strong); padding-left: 12px; font-size: var(--fs-caption); line-height: 16px; color: var(--mute); }
+.cline { position: absolute; border-left: 1.5px solid var(--line-strong); padding-left: 12px; font-size: var(--fs-caption); line-height: 16px; color: var(--mute); }
+.composer.inrows .clanes { display: none; } .composer.inrows .cscroll { overflow: hidden scroll; overscroll-behavior: contain; } .composer.inrows .ctrack { touch-action: pan-y; }
+.cline.rep { padding-left: 21px; }
+/* a repeat's two signs, ‖: and :‖: the thick line down the row, the thin one and the dots in the strip of bar numbers */
+.crep { position: absolute; z-index: 2; width: 0; pointer-events: none; color: var(--ink); } .crep::before { content: ''; position: absolute; top: 0; bottom: 6px; left: 0; width: 3.5px; background: currentColor; } .crep.z::before { left: -3.500px; }
+.crepg { position: absolute; top: 1px; left: 3px; display: inline-flex; align-items: center; gap: 3px; height: 17px; padding-right: 3px; background: var(--card); cursor: ew-resize; pointer-events: auto; touch-action: none; } .crep.z .crepg { left: auto; right: 3px; padding: 0 0 0 4px; }
+.crepg b { font-size: var(--fs-small); line-height: 16px; white-space: nowrap; }
+.ctimes { display: flex; align-items: center; gap: 8px; padding: 6px 9px; font-size: var(--fs-ui); } .ctimes b { min-width: 20px; text-align: center; } .cmenu .ctimes .cicon { display: grid; width: 30px; height: 28px; padding: 0; border: 1px solid var(--line-strong); }
 .cline.end { border-left-width: 4px; }
-.ctick { position: absolute; top: 10px; height: 8px; border-left: 1px solid var(--line-strong); }
+.ctick { position: absolute; height: 8px; border-left: 1px solid var(--line-strong); }
 .cslot { position: absolute; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; overflow: hidden; border: 1px solid var(--line-strong); border-radius: 7px; background: var(--fill, var(--card)); color: var(--fill-ink, inherit); cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; }
 .cslot b { font-size: var(--fs-body); line-height: 18px; white-space: nowrap; }
 .cslot em { font-style: normal; font-size: var(--fs-small); color: var(--mute); }
@@ -1367,11 +1374,11 @@ svg.map .seam path, .seam-key path { fill: var(--accent); }
 .clen { position: absolute; right: 0; top: 0; bottom: 0; width: 10px; cursor: ew-resize; }
 .clen::after { content: ''; position: absolute; right: 5px; top: calc(50% - 9px); height: 18px; border-right: 2.5px solid var(--fill-ink, var(--ink-2)); border-radius: 2px; opacity: 0; }
 .cslot:hover .clen::after, .cslot.sel .clen::after { opacity: 1; }
-.cdrop { position: absolute; top: 14px; width: 6px; margin-left: -1px; border-radius: 3px; background: var(--mv-from); box-shadow: 0 0 0 2px var(--card); z-index: 7; pointer-events: none; }
+.cdrop { position: absolute; width: 6px; margin-left: -1px; border-radius: 3px; background: var(--mv-from); box-shadow: 0 0 0 2px var(--card); z-index: 7; pointer-events: none; }
 .cbassn { position: absolute; height: 16px; border-radius: 4px; background: var(--bass-soft); color: var(--ink); font-size: var(--fs-caption); font-weight: 700; line-height: 16px; padding: 0 6px; overflow: hidden; }
 .cjoins { position: absolute; left: 0; top: 0; pointer-events: none; } .cjoins line { stroke: var(--bass); stroke-width: 2; }
 /* the marker: where play starts, and what sounds now (F152); a faint one under the pointer shows the beat a press goes to */
-.chead, .cghost { position: absolute; top: 0; bottom: 0; width: 3px; margin-left: -1px; background: var(--accent); z-index: 3; pointer-events: none; }
+.chead, .cghost { position: absolute; width: 3px; margin-left: -1px; background: var(--accent); z-index: 3; pointer-events: none; }
 .chead { box-shadow: 0 0 0 1.5px var(--card); }
 .chead::before, .cghost::before { content: ''; position: absolute; left: -7px; top: 0; width: 17px; height: 17px; background: var(--accent); clip-path: polygon(0 0, 100% 0, 100% 55%, 50% 100%, 0 55%); }
 .cghost { opacity: .4; } .cghost[hidden] { display: none; }
@@ -1380,6 +1387,6 @@ svg.map .seam path, .seam-key path { fill: var(--accent); }
 .dock-comp { container-type: inline-size; }
 .dock-comp .cbar { padding-left: 158px; min-height: 42px; }
 /* one row on a laptop: the tools closer together (F154) */
-@container (max-width: 1060px) { .dock-comp .cbar { padding-left: 146px; padding-right: 8px; column-gap: 7px; } .cbar .cicon { width: 28px; } .cbar .cicon.play { width: 34px; } }
-@container (max-width: 960px) { .dock-comp .cbar { column-gap: 4px; padding-left: 144px; } .cbar .cicon { width: 25px; } .cbar .cicon.play { width: 30px; } .cbar .cgap { display: none; } .cbar .cg-view { margin-left: auto; } .cbar .ck { display: none; } .cgrp .ctempo { padding: 0 2px; } .cgrp > :is(.ctime, .cbeats) { padding: 0 5px; min-width: 0; } }
+@container (max-width: 1060px) { .dock-comp .cbar { padding-left: 146px; padding-right: 8px; column-gap: 5px; } .cbar .cicon { width: 26px; } .cbar .cicon.play { width: 32px; } .cbar .cgap { flex: 0 1 0; margin-left: -5px; } .cbar .cg-view { margin-left: auto; } .cgrp > :is(.ctime, .cbeats) { padding: 0 6px; } }
+@container (max-width: 960px) { .dock-comp .cbar { column-gap: 3px; padding-left: 142px; padding-right: 5px; } .cbar .cicon { width: 23px; } .cbar .cicon.play { width: 28px; } .cbar .cgap { display: none; } .cbar .cg-view { margin-left: auto; } .cbar .ck { display: none; } .cgrp .ctempo { padding: 0 2px; } .cgrp > :is(.ctime, .cbeats) { padding: 0 5px; min-width: 0; } }
 .genre { margin: 14px 0 0; }

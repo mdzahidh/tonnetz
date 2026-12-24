@@ -74,13 +74,15 @@ export function playChords(chords: Sounding[], step: (i: number | null) => void,
 }
 
 // ---------------------------------------------------------------- in time (the Composer)
-export interface Timed { notes: number[] | null; beats: number }
+/** `start`: the beat it stands at on the timeline, where a repeat plays it at another (the metronome counts the bars as written) */
+export interface Timed { notes: number[] | null; beats: number; start?: number }
 /** what sounds when, in beats from `from`: each slot's notes (the rest of one it starts inside), and the metronome's
  *  clicks, the first of each bar marked. Pure */
 export function schedule(slots: Timed[], from: number, meter: number): { notes: { at: number; beats: number; ms: number[] }[]; clicks: { at: number; first: boolean }[]; end: number } {
   let t = 0;
   const notes = slots.flatMap(s => { const a = t; t += s.beats; const b = Math.max(a, from); return s.notes && t > b ? [{ at: b - from, beats: t - b, ms: s.notes }] : []; });
-  const clicks = [...Array(Math.max(0, t - Math.ceil(from))).keys()].map(i => { const q = Math.ceil(from) + i; return { at: q - from, first: q % meter === 0 }; });
+  const clicks: { at: number; first: boolean }[] = []; let u = 0;
+  for (const s of slots) { for (let k = Math.max(0, Math.ceil(from - u)); k < s.beats; k++) clicks.push({ at: u + k - from, first: ((s.start ?? u) + k) % meter === 0 }); u += s.beats; }
   return { notes, clicks, end: Math.max(0, t - from) };
 }
 export interface TimedPlay { bpm: number; meter: number; from: number; click(): boolean; again(): boolean;
@@ -96,30 +98,31 @@ export function heard(c: Pick<AudioContext, 'currentTime' | 'baseLatency'> & Par
   const out = s?.contextTime && s.performanceTime ? s.contextTime + (now - s.performanceTime) / 1000 : said;
   return out > c.currentTime - 1 ? Math.min(said, out) : said;      // (a device that has just woken may report nonsense)
 }
-/** how far ahead the next time round is laid out: past what a page in the background may sleep */
-const AHEAD = 1.5;
-/** play a timeline from a beat; the way to stop it comes back, null where the browser has no sound. Each time round is laid
- *  out whole on the audio clock before the last one ends, so its time is exact however busy the page is; and what is
- *  shown follows what is heard, not what the clock has got to */
+/** how far ahead the sound is laid out: past what a page in the background may sleep */
+const AHEAD = 2.5;
+/** play a timeline from a beat; the way to stop it comes back, null where the browser has no sound. Each time round has its
+ *  place on the audio clock before the last one ends, and its notes are laid out there a little ahead, so their time is
+ *  exact however busy the page is and a long song costs no more than a short one; and what is shown follows what is heard, not what the clock has got to */
 export function playSong(slots: Timed[], o: TimedPlay): (() => void) | null {
   stopPlaying();
   const a = audio(); if (!a) return null;
-  interface Round { t0: number; from: number; plan: ReturnType<typeof schedule>; live: Set<OscillatorNode> }
+  interface Round { t0: number; from: number; plan: ReturnType<typeof schedule>; live: Set<OscillatorNode>; note: number; tick: number }
   const { c, bus } = a, beat = 60 / o.bpm;
   let over = false, raf = 0, lag: number | null = null, cost = 0.03;
   // (after the next paint: how long the chord took from the frame that drew it)
   const paint = new MessageChannel(); let drawnAt = 0;
   paint.port1.onmessage = () => { cost += (Math.min(0.15, (performance.now() - drawnAt) / 1000) - cost) * 0.4; };
-  const lay = (t0: number, from: number): Round => {
-    const plan = schedule(slots, from, o.meter), live = new Set<OscillatorNode>();
+  const lay = (t0: number, from: number): Round => { const r = { t0, from, plan: schedule(slots, from, o.meter), live: new Set<OscillatorNode>(), note: 0, tick: 0 }; feed(r); return r; };
+  /** its notes and clicks up to a little ahead of the clock */
+  const feed = (r: Round) => {
+    const { t0, plan, live } = r, far = c.currentTime + AHEAD;
     const osc = (hz: number, t: number, to: number, shape: (g: AudioParam) => void, w?: PeriodicWave) => {
       const x = c.createOscillator(), g = c.createGain(); if (w) x.setPeriodicWave(w); x.frequency.value = hz; shape(g.gain);
       x.connect(g); g.connect(bus); x.start(t); x.stop(to); live.add(x); x.onended = () => { live.delete(x); g.disconnect(); };
     };
-    for (const n of plan.notes) n.ms.forEach((m, k) => { const t = t0 + n.at * beat + k * 0.012, dur = n.beats * beat;
-      osc(440 * 2 ** ((m - 69) / 12), t, t + dur + 0.1, g => { g.setValueAtTime(0, t); g.linearRampToValueAtTime(k ? 0.6 : 0.95, t + 0.01); g.exponentialRampToValueAtTime(Math.max(0.02, 0.6 * 0.5 ** dur), t + dur * 0.94); g.linearRampToValueAtTime(0, t + dur + 0.04); }, wave!); });
-    if (o.click()) for (const q of plan.clicks) { const t = t0 + q.at * beat; osc(q.first ? 1760 : 1175, t, t + 0.06, g => { g.setValueAtTime(q.first ? 0.8 : 0.5, t); g.exponentialRampToValueAtTime(0.001, t + 0.05); }); }
-    return { t0, from, plan, live };
+    for (let n = plan.notes[r.note]; n && t0 + n.at * beat < far; n = plan.notes[++r.note]) { const { ms, at, beats } = n; if (t0 + (at + beats) * beat > c.currentTime) ms.forEach((m, k) => { const t = t0 + at * beat + k * 0.012, dur = beats * beat;
+      osc(440 * 2 ** ((m - 69) / 12), t, t + dur + 0.1, g => { g.setValueAtTime(0, t); g.linearRampToValueAtTime(k ? 0.6 : 0.95, t + 0.01); g.exponentialRampToValueAtTime(Math.max(0.02, 0.6 * 0.5 ** dur), t + dur * 0.94); g.linearRampToValueAtTime(0, t + dur + 0.04); }, wave!); }); }
+    for (let q = plan.clicks[r.tick]; q && t0 + q.at * beat < far; q = plan.clicks[++r.tick]) { const t = t0 + q.at * beat; if (!o.click() || t < c.currentTime - 0.05) continue; osc(q.first ? 1760 : 1175, t, t + 0.06, g => { g.setValueAtTime(q.first ? 0.8 : 0.5, t); g.exponentialRampToValueAtTime(0.001, t + 0.05); }); }
   };
   /** the time round being heard, and those laid after it */
   const rounds: Round[] = [lay(c.currentTime + 0.05, o.from)], endOf = (r: Round) => r.t0 + r.plan.end * beat;
@@ -128,8 +131,9 @@ export function playSong(slots: Timed[], o: TimedPlay): (() => void) | null {
   const ahead = () => {
     if (over) return;
     while (rounds[1] && rounds[1].t0 < c.currentTime - AHEAD) rounds.shift();      // (a page in the background draws no frames)
-    if (!o.again()) { while (rounds.length > 1 && rounds[1].t0 > c.currentTime) drop(rounds.pop()!, 0); return; }      // (the loop let go: what was laid for it is taken back)
+    if (!o.again()) { rounds.slice(0, rounds[1] && rounds[1].t0 <= c.currentTime ? 2 : 1).forEach(feed); while (rounds.length > 1 && rounds[1].t0 > c.currentTime) drop(rounds.pop()!, 0); return; }      // (the loop let go: what was laid for it is taken back)
     for (let r = rounds[rounds.length - 1]; slots.length && endOf(r) < c.currentTime + AHEAD; r = rounds[rounds.length - 1]) rounds.push(lay(Math.max(endOf(r), c.currentTime + 0.02), 0));
+    rounds.forEach(feed);
   };
   // (the clock standing still, the sound taken away by the system: over, not playing in silence)
   const timer = window.setInterval(() => { stood = c.currentTime === was ? stood + 1 : 0; was = c.currentTime; if (stood > 15) stopNow?.(); else ahead(); }, 200);

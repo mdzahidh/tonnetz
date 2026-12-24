@@ -8,11 +8,14 @@ import { everyGrip, type Frets } from './grips';
 import { pcOf, plainName, pretty, spellUp } from './theory';
 import { fingersFor, LAST_FRET, partsOf, TUNING, voicings } from './voicings';
 
-/** a chord (its name, and the shape chosen for it, if one was) or a rest, and its length */
-export interface Slot { name: string | null; beats: number; grip?: Frets }
+/** a passage played `n` times before what follows (F162); its slots share this very object */
+export interface Repeat { n: number }
+/** a chord (its name, and the shape chosen for it, if one was) or a rest, its length, and the repeat it stands in */
+export interface Slot { name: string | null; beats: number; grip?: Frets; rep?: Repeat }
 export interface Song { slots: Slot[]; at: number }
-/** as many slots as a timeline holds, the longest one, and the tempos a player counts at */
-export const MOST = 96, LONGEST = 16, BPM: [number, number] = [30, 300];
+/** as many slots as a timeline holds (five minutes at 180 a minute is 225 bars), the longest one, the most times a passage
+ *  is played, and the tempos a player counts at */
+export const MOST = 480, LONGEST = 16, TIMES = 32, BPM: [number, number] = [30, 300];
 
 // ---------------------------------------------------------------- shapes
 export const gripText = (g: Frets) => { const xs = g.map(f => (f === null ? 'x' : String(f))); return xs.some(x => x.length > 1) ? xs.join('-') : xs.join(''); };
@@ -47,15 +50,17 @@ export const gripOf = (s: Slot): Frets | null => { const c = s.name ? chordOf(s.
 const plain = (n: string) => n.replace(/♯/g, '#').replace(/♭/g, 'b').replace(/°/g, 'dim');
 /** in an address: each slot its name in plain letters ("r" a rest), its beats where they are not a whole bar, its shape
  *  where one was chosen: "Dm7.2_G7.2_Cmaj7_r.2.". A row of names alone, as links before the Composer had it, reads as a
- *  bar each. Read back, a shape no hand can hold is not taken: the chord gets its usual one */
-export const writeSong = (slots: Slot[], meter: number) => slots.map(s => [s.name ? plain(s.name) : 'r', ...(s.beats !== meter || s.grip ? [s.beats] : []), ...(s.name && s.grip ? [gripText(s.grip)] : [])].join('.')).join('_');
-export const readSong = (text: string, meter: number): Slot[] => text.split('_').slice(0, MOST).flatMap((x): Slot[] => {
+ *  bar each. A passage repeated stands between "x3" (played three times) and "end". Read back, a shape no hand can hold is not taken: the chord gets its usual one */
+export const writeSong = (slots: Slot[], meter: number) => slots.map((s, i) => (s.rep && slots[i - 1]?.rep !== s.rep ? `x${s.rep.n}_` : '') + [s.name ? plain(s.name) : 'r', ...(s.beats !== meter || s.grip ? [s.beats] : []), ...(s.name && s.grip ? [gripText(s.grip)] : [])].join('.') + (s.rep && slots[i + 1]?.rep !== s.rep ? '_end' : '')).join('_');
+export const readSong = (text: string, meter: number): Slot[] => { let rep: Repeat | undefined; const on = () => (rep ? { rep } : {}); return text.split('_').flatMap((x): Slot[] => {
+  const times = /^x(\d+)$/.exec(x); if (times) { const n = Number(times[1]); rep = n >= 2 && n <= TIMES ? { n } : undefined; return []; }
+  if (x === 'end') { rep = undefined; return []; }
   const [n, b, g] = x.split('.'), beats = b === undefined ? meter : Math.round(Number(b));
   if (!(beats >= 1 && beats <= LONGEST)) return [];
-  if (n === 'r') return [{ name: null, beats }];
+  if (n === 'r') return [{ name: null, beats, ...on() }];
   const c = chordOf(n.replace('dim', '°')), grip = c && g ? readGrip(g) : null;
-  return c ? [{ name: c.name, beats, ...(grip && plays(grip, c) && fingersFor(grip) ? { grip } : {}) }] : [];
-});
+  return c ? [{ name: c.name, beats, ...(grip && plays(grip, c) && fingersFor(grip) ? { grip } : {}), ...on() }] : [];
+}).slice(0, MOST); };
 
 // ---------------------------------------------------------------- where things are
 export const startOf = (slots: Slot[], i: number) => slots.slice(0, i).reduce((s, x) => s + x.beats, 0);
@@ -63,14 +68,34 @@ export const lengthOf = (slots: Slot[]) => startOf(slots, slots.length);
 /** the slot sounding at a beat; past the end, the last */
 export const slotAt = (slots: Slot[], beat: number) => { let t = 0; const i = slots.findIndex(s => beat < (t += s.beats)); return i < 0 ? slots.length - 1 : i; };
 
+/** the timeline as it is played, repeats written out: each slot, the beat it sounds at and the beat it stands at, and which
+ *  time round it is, from 1 */
+export interface Pass { i: number; at: number; start: number; round: number }
+export function passes(slots: Slot[]): Pass[] {
+  const out: Pass[] = []; let at = 0, start = 0;
+  for (let i = 0; i < slots.length;) {
+    let j = i + 1; const rep = slots[i].rep; while (rep && slots[j]?.rep === rep) j++;
+    for (let round = 1; round <= (rep?.n ?? 1); round++) { let s = start; for (let k = i; k < j; k++) { out.push({ i: k, at, start: s, round }); at += slots[k].beats; s += slots[k].beats; } }
+    start += lengthOf(slots.slice(i, j)); i = j;
+  }
+  return out;
+}
+/** the pass sounding at a beat of the playing; past the end, the last */
+export function passAt(ps: Pass[], beat: number): Pass { let a = 0, z = ps.length - 1; while (a < z) { const m = (a + z + 1) >> 1; if (ps[m].at <= beat) a = m; else z = m - 1; } return ps[a]; }
+/** how long it is played, in beats, repeats counted; and the beat a place on the timeline is first heard at */
+export const playedLength = (slots: Slot[]) => passes(slots).reduce((s, p) => s + slots[p.i].beats, 0);
+export const heardAt = (slots: Slot[], beat: number) => { if (!slots.length) return 0; if (beat >= lengthOf(slots)) return playedLength(slots); const i = slotAt(slots, beat), p = passes(slots).find(x => x.i === i)!; return p.at + beat - p.start; };
+
 // ---------------------------------------------------------------- the edits
+/** put where they come to stand: what goes in between two chords of a repeat is part of it, and nothing else is */
+const joined = (add: Slot[], before?: Slot, after?: Slot): Slot[] => { const r = before?.rep && before.rep === after?.rep ? before.rep : undefined; return add.map(({ rep: _, ...s }) => (r ? { ...s, rep: r } : s)); };
 const keep = (slots: Slot[], at: number): Song => { const s = slots.slice(0, MOST); return { slots: s, at: s.length ? Math.max(0, Math.min(at, s.length - 1)) : -1 }; };
 /** put in after the slot chosen; the first chord goes into a rest chosen, for as long as the rest was */
 export function put({ slots, at }: Song, add: Slot[]): Song {
   if (!add.length) return { slots, at };
   const here = slots[at], fill = !!here && !here.name && !!add[0].name;
-  if (fill) return keep([...slots.slice(0, at), { ...add[0], beats: here.beats }, ...add.slice(1), ...slots.slice(at + 1)], at + add.length - 1);
-  return keep([...slots.slice(0, at + 1), ...add, ...slots.slice(at + 1)], at + add.length);
+  if (fill) return keep([...slots.slice(0, at), ...joined([{ ...add[0], beats: here.beats }], here, here), ...joined(add.slice(1), here, slots[at + 1]), ...slots.slice(at + 1)], at + add.length - 1);
+  return keep([...slots.slice(0, at + 1), ...joined(add, here, slots[at + 1]), ...slots.slice(at + 1)], at + add.length);
 }
 /** put in where the marker is (F159): into a rest there; else before the chord it stands in, or after it from its half on */
 export function putAt(song: Song, add: Slot[], beat: number): Song {
@@ -79,10 +104,11 @@ export function putAt(song: Song, add: Slot[], beat: number): Song {
   const i = slotAt(slots, beat), here = slots[i], past = beat >= lengthOf(slots);
   if (!past && !here.name && add[0].name) return put({ slots, at: i }, add);
   const gap = past || beat - startOf(slots, i) >= here.beats / 2 ? i + 1 : i;
-  return keep([...slots.slice(0, gap), ...add, ...slots.slice(gap)], gap + add.length - 1);
+  return keep([...slots.slice(0, gap), ...joined(add, slots[gap - 1], slots[gap]), ...slots.slice(gap)], gap + add.length - 1);
 }
+const restFor = (s: Slot, beats: number): Slot => ({ name: null, beats, ...(s.rep ? { rep: s.rep } : {}) });
 /** a chord taken out, its time kept: a rest, and what follows keeps its beat */
-export const clear = ({ slots, at }: Song): Song => keep(slots.map((s, i) => (i === at ? { name: null, beats: s.beats } : s)), at);
+export const clear = ({ slots, at }: Song): Song => keep(slots.map((s, i) => (i === at ? restFor(s, s.beats) : s)), at);
 /** taken out with its time: what follows closes the gap */
 export const remove = ({ slots, at }: Song): Song => keep(slots.filter((_, i) => i !== at), at);
 /** the slot chosen, given another chord or shape, for the same time */
@@ -95,20 +121,49 @@ export function setLength({ slots, at }: Song, to: number): Song {
   const after = slots.slice(at + 1);
   let more = beats - here.beats;
   while (more > 0 && after.length) { const take = Math.min(more, after[0].beats); more -= take; if (take === after[0].beats) after.shift(); else after[0] = { ...after[0], beats: after[0].beats - take }; }
-  if (more < 0 && after.length) { if (after[0].name || after[0].beats - more > LONGEST) after.unshift({ name: null, beats: -more }); else after[0] = { ...after[0], beats: after[0].beats - more }; }
+  if (more < 0 && after.length) { if (after[0].name || after[0].rep !== here.rep || after[0].beats - more > LONGEST) after.unshift(restFor(here, -more)); else after[0] = { ...after[0], beats: after[0].beats - more }; }
   return keep([...slots.slice(0, at), { ...here, beats }, ...after], at);
 }
 /** moved between two others: `gap` counts the places between slots, 0 before the first */
 export function moveTo({ slots, at }: Song, gap: number): Song {
   if (gap === at || gap === at + 1 || !slots[at]) return { slots, at };
   const rest = slots.filter((_, i) => i !== at), to = gap > at ? gap - 1 : gap;
-  return keep([...rest.slice(0, to), slots[at], ...rest.slice(to)], to);
+  // (a repeat of one chord goes along with it, but not into another)
+  const me = slots[at], alone = me.rep && !rest.some(s => s.rep === me.rep) && !(rest[to - 1]?.rep && rest[to - 1].rep === rest[to]?.rep);
+  return keep([...rest.slice(0, to), ...(alone ? [me] : joined([me], rest[to - 1], rest[to])), ...rest.slice(to)], to);
 }
 /** moved onto a rest: it fills the rest's time and leaves one behind */
 export function moveInto({ slots, at }: Song, rest: number): Song {
   const s = slots[at];
   if (!s?.name || !slots[rest] || slots[rest].name) return { slots, at };
-  return keep(slots.map((x, i) => (i === rest ? { ...s, beats: x.beats } : i === at ? { name: null, beats: x.beats } : x)), rest);
+  return keep(slots.map((x, i) => (i === rest ? { ...restFor(x, x.beats), name: s.name, ...(s.grip ? { grip: s.grip } : {}) } : i === at ? restFor(x, x.beats) : x)), rest);
+}
+
+// ---------------------------------------------------------------- repeats
+/** where a repeat begins and ends, as slots, both included */
+export const repeatAt = (slots: Slot[], rep: Repeat): [number, number] => { const i = slots.findIndex(s => s.rep === rep); let j = i; while (slots[j + 1]?.rep === rep) j++; return [i, j]; };
+/** the bar the chosen chord stands in, played twice: widened to whole bars where a chord is held over a barline, and never
+ *  into another repeat */
+export function repeatBar({ slots, at }: Song, meter: number): Song {
+  if (!slots[at] || slots[at].rep) return { slots, at };
+  let a = at, z = at; const on = (i: number) => startOf(slots, i) % meter === 0;
+  while (a > 0 && !on(a) && !slots[a - 1].rep) a--;
+  while (z < slots.length - 1 && !on(z + 1) && !slots[z + 1].rep) z++;
+  const rep = { n: 2 }; return { slots: slots.map((s, i) => (i >= a && i <= z ? { ...s, rep } : s)), at };
+}
+/** played so many times; once: no repeat */
+export function repeatTimes({ slots, at }: Song, old: Repeat, n: number): Song {
+  const rep = { n: Math.min(TIMES, Math.round(n)) };
+  return { slots: slots.map(s => { if (s.rep !== old) return s; const { rep: _, ...bare } = s; return rep.n < 2 ? bare : { ...bare, rep }; }), at };
+}
+/** from one slot to another; as far as the repeats at its sides let it */
+export function repeatSpan({ slots, at }: Song, rep: Repeat, from: number, to: number): Song {
+  const [a, z] = repeatAt(slots, rep), free = (i: number) => !!slots[i] && (!slots[i].rep || slots[i].rep === rep);
+  let x = Math.min(from, z), y = Math.max(to, a);
+  for (let i = a; i >= x; i--) if (!free(i)) { x = i + 1; break; }
+  for (let i = z; i <= y; i++) if (!free(i)) { y = i - 1; break; }
+  if (x > y) return { slots, at };
+  return { slots: slots.map((s, i) => { if (i >= x && i <= y) return { ...s, rep }; if (s.rep !== rep) return s; const { rep: _, ...bare } = s; return bare; }), at };
 }
 
 // ---------------------------------------------------------------- another key
@@ -127,6 +182,6 @@ export function moveSong(slots: Slot[], from: string, to: string): Slot[] {
     if (!s.name) return s;
     const name = moveNames([s.name], from, to)[0], fretted = s.grip?.filter((f): f is number => f !== null) ?? [], low = Math.min(...fretted), high = Math.max(...fretted);
     const by = !fretted.length || low === 0 ? null : [up, up - 12].filter(d => low + d >= 1 && high + d <= 15).sort((a, b) => Math.abs(a) - Math.abs(b))[0];
-    return { name, beats: s.beats, ...(by !== null && by !== undefined ? { grip: s.grip!.map(f => (f === null ? null : f + by)) } : {}) };
+    return { name, beats: s.beats, ...(s.rep ? { rep: s.rep } : {}), ...(by !== null && by !== undefined ? { grip: s.grip!.map(f => (f === null ? null : f + by)) } : {}) };
   });
 }

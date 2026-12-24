@@ -422,6 +422,8 @@ const composer = makeComposer({
   // (moved to another key, home goes with it: the same kind of key, the same mode)
   move: tonic => { const r = pcOf(tonic); setHome(settings.mode === 'blues' ? [r, 'm'] : [home[2] ? mod(r - pcOf(keyOf().tonic) + place.key[0], 12) : r, place.key[1]], place.mode); },
   called: t => { const k = keyOf(); return settings.mode === 'blues' ? `Blues in ${t}` : homeCalled(pcOf(t), k.kind, k.mode); },
+  // (over the neck as it can at least stand, two rows whatever the height; with the neck folded there is room for more)
+  room: h => (wide.matches ? Math.max(2, Math.floor((svg.getBoundingClientRect().height - (settings.dockOpen ? SIDE_H + 18 : 42) - 52 - mapNeed()) / h)) : 3),
   changed: () => { const n = composer?.count() ?? 0; compName.num.textContent = n ? String(n) : ''; requestAnimationFrame(fitPanels); },
 });
 compSec.append(composer.el);
@@ -1876,7 +1878,7 @@ new ResizeObserver(() => { if (bookTab) requestAnimationFrame(() => dispatchEven
 
 // ---------------------------------------------------------------- go
 window.addEventListener('hashchange', () => { const h = parseHash(); if (h && placeId(h) !== placeId(place)) setHome(h.key, h.mode); });
-window.addEventListener('resize', () => { draw(); });
+window.addEventListener('resize', () => { draw(); composer.fit(); });
 // (a link that holds a progression opens on it)
 if (composer.linked) settings.composerOpen = true;
 setFront('home'); setPanel(false); syncLayers(); syncMode(); if (settings.mode === 'blues' && home[1] === '') setHome([settings.bluesRoot, 'm']); else setHome(place.key, place.mode);
