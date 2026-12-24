@@ -90,12 +90,12 @@ export function partsOf(c: TypedChord): { pcs: number[]; bass: number; optional:
 // ---------------------------------------------------------------- the key's five boxes (CAGED)
 /** a box: one of the key's five scale positions, named by the open-chord shape its tonic chord takes there, and
  *  its frets. `up`: the box at the nut where the home chord's shape would need frets below the nut, so that shape is
- *  played only in the box's copy an octave up (R7F3). `again`: on the lowest box, the same box 12 frets up (F35):
- *  the box as it lies at the nut, moved exactly 12 frets, the 12th fret its new nut (12–15 or 12–16), so the same
- *  fingering plays it there */
+ *  played only in the box's copy an octave up (R7F3). `again`: the same box 12 frets up, wherever it is whole on the
+ *  neck (F35, F157): the box moved exactly 12 frets, for the lowest the 12th fret its new nut (12–15 or 12–16), so the
+ *  same fingering plays it there */
 export interface Box { shape: string; lo: number; hi: number; up?: true; again?: Box }
-/** the neck's last fret: 17, the fret marker past 15, so the lowest box's copy (12–16 at most) always fits whole */
-export const LAST_FRET = 17;
+/** the neck's last fret: 22, the usual count on an electric guitar (F157) */
+export const LAST_FRET = 22;
 // each box's frets from the fret e of the major tonic on the low E string (C major, e = 8: E 7–10, D 9–13,
 // C 0–3 (12–15), A 2–6, G 4–8). Each holds an unbroken run of the scale, string to string: the A box takes the
 // one-fret stretch it needs (in C, F on the B string's 6th fret, between E and G)
@@ -109,9 +109,9 @@ const SHAPE_ROOT: Record<string, [number, number]> = { E: [0, 0], A: [1, 0], D: 
 
 /** the key's five boxes up the neck, each at its lowest place. A box that would start at fret −1 is the open
  *  position, frets 0–4: the notes it would have at fret −1 are there 4 frets up on the string below (E major's
- *  G♯: fret 4 of the low E string, not fret −1 of the A string). The lowest comes again an octave up (`again`):
+ *  G♯: fret 4 of the low E string, not fret −1 of the A string). Each that is whole within the neck comes again an octave up (`again`):
  *  the five boxes fill twelve frets, and the cycle starts over at the 12th, which players treat as a new nut:
- *  the copy is the box at the nut moved 12 frets, note for note (its open strings fretted at the 12th) */
+ *  a copy is the box moved 12 frets, note for note (open strings fretted at the 12th) */
 export function boxes(tonic: number, minor: boolean): Box[] {
   const e = mod((minor ? tonic + 3 : tonic) - 4, 12);
   const out = MAJOR_BOXES.map(([n, a, b]): Box => {
@@ -122,9 +122,7 @@ export function boxes(tonic: number, minor: boolean): Box[] {
     const [rs, off] = SHAPE_ROOT[shape], r = mod(tonic - TUNING[rs], 12), plays = lo >= 0 || (r <= top && r + off >= 0);
     return { shape, lo: Math.max(0, lo), hi: top, ...(plays ? {} : { up: true as const }) };
   }).sort((x, y) => x.lo - y.lo);
-  const low = out[0];
-  out[0] = { ...low, again: { shape: low.shape, lo: low.lo + 12, hi: low.hi + 12 } };
-  return out;
+  return out.map(b => (b.hi + 12 > LAST_FRET ? b : { ...b, again: { shape: b.shape, lo: b.lo + 12, hi: b.hi + 12 } }));
 }
 /** the shape a chord takes in one of the key's boxes: the chord's own five shapes lie in the windows boxes() gives
  *  for its root (major, or minor named by the minor chord's shapes), and the box takes the one whose window sits

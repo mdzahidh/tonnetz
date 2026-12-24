@@ -2,7 +2,7 @@
 // The neck under the map (src/view/neckDock.ts), rendered in-process: what it draws in a box, and what it names.
 import { describe, expect, it, vi } from 'vitest';
 import { askShape, renderDock, showOnNeck } from '../src/view/neckDock';
-import { pickBox } from '../src/view/neck';
+import { fx, pickBox, wire } from '../src/view/neck';
 import { readChord } from '../src/view/chordText';
 import { boxes, TUNING } from '../src/view/voicings';
 import { pcOf } from '../src/view/theory';
@@ -49,7 +49,9 @@ describe('RR2F4: the blues scale in a box, as players learn its boxes', () => {
     // (and the box at the nut again 12 frets up, F35: its open strings at the 12th, the ♭5 at the 16th)
     const upOf = (el: HTMLElement) => [0, 1, 2, 3, 4, 5].map(s => dots(el, true).filter(d => d[0] === s).map(d => d[1]).sort((a, b) => a - b).join(' ')).join(' · ');
     expect(upOf(bluesNeck('A', order.indexOf('A')))).toBe('12 15 · 12 15 · 12 13 14 · 12 14 · 13 15 16 · 12 15');
-    expect(upOf(bluesNeck('A', order.indexOf('E')))).toBe(' ·  ·  ·  ·  · ');
+    // (box 1 whole again at 17–20, F157; box 3, 9–13, would need the 25th fret)
+    expect(upOf(bluesNeck('A', order.indexOf('E')))).toBe('17 20 · 17 18 19 · 17 19 · 17 19 20 · 17 20 · 17 20');
+    expect(upOf(bluesNeck('A', order.indexOf('C')))).toBe(' ·  ·  ·  ·  · ');
   });
 });
 
@@ -100,12 +102,12 @@ describe('decision 28 (RR2F16): a minor chord’s form is the “Em shape”, th
     showOnNeck('scale');
     renderDock(scale, { T: 'A', home: { name: 'A', minor: true }, key: { tonic: 'A', kind: 'm' }, keyName: 'A minor', chord: null, level: 'intermediate' });
     const titles = [...scale.querySelectorAll('g.boxlab:not(.all) > title')].map(t => t.textContent ?? '');
-    expect(titles.some(t => /The E box of A minor, frets 4–8, where its home chord takes the Em shape/.test(t)), titles.join(' | ')).toBe(true);
+    expect(titles.some(t => /The E box of A minor, frets 4–8, and again 12 frets up, 16–20, where its home chord takes the Em shape/.test(t)), titles.join(' | ')).toBe(true);
   });
 });
 
 describe('decision 29 (RR2A4): the root-position diminished triad on the low sets is drawn, with its stretch said', () => {
-  it('B° in C major, all four sets along the whole neck: drawn at 7–5–3 and 14–12–10, the caption and the line’s title say it is a stretch', async () => {
+  it('B° in C major, all four sets along the whole neck: drawn at 7–5–3, 19–17–15 and 14–12–10, the caption and the line’s title say it is a stretch', async () => {
     localStorage.setItem('harmonica-neck', JSON.stringify({ shape: false, triads: true, triadSet: -1, all: true }));
     vi.resetModules();
     const dock = await import('../src/view/neckDock'), text = await import('../src/view/chordText');
@@ -115,8 +117,24 @@ describe('decision 29 (RR2A4): the root-position diminished triad on the low set
     dock.renderDock(el, { T: 'C', home: { name: 'C', minor: false }, key: { tonic: 'C', kind: '' }, keyName: 'C major', chord: r.chord, level: 'intermediate' });
     expect(el.textContent).toContain('Root position on strings 6–4 and 5–3: a five-fret stretch near the nut, easier higher up.');
     const titles = [...el.querySelectorAll('polyline.fd-link > title')].map(t => t.textContent);
-    expect(titles.filter(t => t === 'root position: a five-fret stretch near the nut, easier higher up').length).toBe(2);
+    expect(titles.filter(t => t === 'root position: a five-fret stretch near the nut, easier higher up').length).toBe(3);
     localStorage.removeItem('harmonica-neck');
+  });
+});
+
+describe('F157: the 22-fret neck (NECK-4)', () => {
+  it('each fret is narrower than the last, and two dots side by side never touch', () => {
+    for (let f = 2; f <= 22; f++) expect(wire(f) - wire(f - 1), `fret ${f}`).toBeLessThan(wire(f - 1) - wire(f - 2));
+    for (let f = 2; f <= 22; f++) expect(fx(f) - fx(f - 1), `fret ${f}`).toBeGreaterThan(2 * 12.5 + 1);
+  });
+  it('a shape of the Composer in the copy of any box turns the neck to that copy', () => {
+    const r = readChord('C'), c = r.ok ? r.chord : null!;
+    for (const [frets, box] of [[[null, 15, 17, 17, 17, null], 'A'], [[20, 22, 22, 21, 20, 20], 'E']] as const) {
+      pickBox(0); showOnNeck('chord'); askShape(c, [...frets]);
+      const draw = () => { const el = document.createElement('div'); renderDock(el, { T: 'C', home: { name: 'C', minor: false }, key: { tonic: 'C', kind: '' }, keyName: 'C major', chord: c, level: 'intermediate' }); return el; };
+      draw(); const on = [...draw().querySelectorAll('.boxlab.on:not(.all)')];
+      expect(on.map(g => g.querySelector('.l')!.textContent + (g.classList.contains('again') ? ' up' : ''))).toEqual([`${box} up`]);
+    }
   });
 });
 

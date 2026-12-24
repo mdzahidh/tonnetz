@@ -13,13 +13,13 @@ const FRETS = 5, SP = 24;
 
 export function openStrings(st: BookState): HTMLElement {
   const none = { shape: '', lo: 0, hi: 0 } as Box;
-  const f = neckFrame(none, [], 'E', false, 'The neck’s six open strings, and the frets from each to the next', undefined, { shade: false, sp: SP });
+  const f = neckFrame(none, [], 'E', false, 'The neck’s six open strings, and the frets from each to the next', { shade: false, sp: SP });
   const svg = f.svg;
   const right = f.x(FRETS) + 30, top = f.y(5) - 26, bottom = f.y(0) + 34;
   svg.setAttribute('viewBox', `0 ${top} ${right + 150} ${bottom - top}`);
   svg.classList.add('book-open');
-  // (the neck is drawn to fret 15: past fret 5 it is covered, leaving room for the names and the brackets)
-  svg.append(S('rect', { x: right - 8, y: top, width: 400, height: bottom - top, fill: 'var(--card)' }));
+  // (the neck is drawn to its last fret: past fret 5 it is covered, leaving room for the names and the brackets)
+  svg.append(S('rect', { x: right - 8, y: top, width: 900, height: bottom - top, fill: 'var(--card)' }));
   const out = readout();
   out.textContent = `E2 ${OPEN[0].hz.toFixed(2)}, A2 ${OPEN[1].hz.toFixed(2)}, D3 ${OPEN[2].hz.toFixed(2)}, G3 ${OPEN[3].hz.toFixed(2)}, B3 ${OPEN[4].hz.toFixed(2)}, E4 ${OPEN[5].hz.toFixed(2)} Hz: ${OPEN_GAPS.join(' + ')} = 24 frets, two octaves.`;
   // each string: a wide clear band takes the click; its name and pitch at the right

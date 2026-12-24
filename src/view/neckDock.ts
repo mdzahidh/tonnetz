@@ -17,7 +17,7 @@ import { partsOf as parts } from './voicings';
 import type { TypedChord } from './chordText';
 import { info } from './info';
 import { popup } from './popup';
-import { bandX, boxIndex, copyOf, FW, neckFrame, pcAt, pickBox, X0 } from './neck';
+import { bandX, boxIndex, copyOf, neckFrame, pcAt, pickBox, wire, X0 } from './neck';
 import { H, S, warnIcon, starPath } from './svg';
 import { INTERVALS, intervalNote, pcOf, pretty, spellUp } from './theory';
 import type { Key } from './transitions';
@@ -55,7 +55,7 @@ export const neckAsks = (o: { triads?: string; boxes?: 'all' }) => {
  *  there, beside the box's own shapes. It stands until another is asked for; `fresh` until the neck has turned to it */
 let asked: { c: TypedChord; frets: Frets; fresh: boolean } | null = null;
 export const askShape = (c: TypedChord, frets: Frets | null) => { asked = frets && { c, frets, fresh: true }; if (frets) { view = 'chord'; st.shape = true; st.all = false; } };
-/** the lowest box and its copy 12 frets up hold the same shape an octave apart: is the copy's the one chosen (F153)? */
+/** a box and its copy 12 frets up hold the same shape an octave apart: is the copy's the one chosen (F153)? */
 let high = false;
 const sameNotes = (a: TypedChord, b: TypedChord) => pcOf(a.root) === pcOf(b.root) && pcOf(a.bass ?? a.root) === pcOf(b.bass ?? b.root) && a.notes.map(pcOf).join() === b.notes.map(pcOf).join();
 
@@ -287,9 +287,9 @@ export function renderDock(el: HTMLElement, o: DockInput) {
   // pentatonic: F♯ minor's, A major's), two notes on every string (G14)
   const majPent = bl && v === 'scale' && BLUES_SCALES[bluesPick][0] === 'major pentatonic';
   const all = boxes(pcOf(home.name), home.minor && !majPent), bx = all[boxIndex()];
-  // the lowest box comes again 12 frets up (F35), the 12th fret its new nut: picking it lights both, and what is drawn
-  // at the nut is drawn there note for note
-  const copy = copyOf(bx, all), lowCopy = all[0].again ?? null;
+  // a box comes again 12 frets up where the neck holds it whole (F35, F157; for the lowest, the 12th fret is its new nut):
+  // picking it lights both, and what is drawn in the one is drawn in the other note for note
+  const copy = copyOf(bx), lowCopy = all[0].again ?? null, at0 = all.indexOf(bx);
   const inPicked = (frets: (number | null)[]) => inBox(frets, bx) || (!!copy && inBox(frets, copy));
   const one = v === 'chord' ? c!.root : modeRoot;
   const onePc = pcOf(one), homeName = bl ? home.name : names[homeMode], homePc = pcOf(homeName);
@@ -316,7 +316,6 @@ export function renderDock(el: HTMLElement, o: DockInput) {
   // x32010 becomes x-15-14-12-13-12), where a hand holds it there; else the copy's own first shape. Where the home
   // chord's shape would need frets below the nut (B major's C shape, R7F3), that shape is drawn up here: it starts
   // on the 11th fret, a fret under the copy (x-14-13-11-12-11)
-  const copyShapes = shapesIn && lowCopy ? fit(lowCopy) : null;
   const octaveOf = (w: Voicing | null, b: Box): Voicing | null => {
     if (!w) return null;
     const fr = w.frets.map(f => (f === null ? null : f + 12));
@@ -333,10 +332,18 @@ export function renderDock(el: HTMLElement, o: DockInput) {
   if (asked && shapesIn && sameNotes(asked.c, c!)) {
     const fr = asked.frets, low = Math.min(...fr.map(f => f ?? 99)), far = (b: Box) => Math.max(b.lo - low, low - b.hi, 0), holds = all.findIndex(b => inBox(fr, b));
     const to = inPicked(fr) ? all.indexOf(bx) : holds >= 0 ? holds : all.reduce((k, b, i) => far(b) < far(all[k]) ? i : k, 0), key = fr.join();
-    // (the lowest box's shape 12 frets up: that box, its copy chosen, F153)
-    const own = lowCopy ? ownUp() : null, ups = !lowCopy ? [] : own ? [own] : shapesIn[0].length ? shapesIn[0].map(w => octaveOf(w, lowCopy)) : copyShapes!.slice(0, 1), k12 = ups.findIndex(w => w?.frets.join() === key);
-    if (asked.fresh && (k12 >= 0 ? 0 : to) !== boxIndex()) { pickBox(k12 >= 0 ? 0 : to); return; }
-    if (k12 >= 0) { if (asked.fresh) { shapeFor = `${c!.name}|${all[0].lo}`; shapePick = own ? 0 : k12; high = true; asked.fresh = false; } }
+    // (a box's shape 12 frets up: that box, its copy chosen, F153: the box on show if it is its, else one that holds the
+    // shape as it lies, else another's copy)
+    const upIn = (i: number) => { const cp = all[i].again; if (!cp) return -1; const own = i ? null : ownUp(), ups = own ? [own] : shapesIn[i].length ? shapesIn[i].map(w => octaveOf(w, cp)) : fit(cp).slice(0, 1);
+      return ups.findIndex(w => w?.frets.join() === key); };
+    // (a shape lying in a copy that its box does not offer: offered there, 12 frets down)
+    if (!inBox(fr, bx) && holds < 0) {
+      const k = [at0, ...all.keys()].find(i => all[i].again && inBox(fr, all[i].again!) && !(i === 0 && ownUp())), down = fr.map(f => (f === null ? null : f - 12));
+      if (k !== undefined && upIn(k) < 0 && down.every(f => f === null || f >= 0)) shapesIn[k].push({ frets: down, midi: down.flatMap((f, s) => (f === null ? [] : [TUNING[s] + f])), pos: low - 12, fingers: 0, barre: null });
+    }
+    const upBox = upIn(at0) >= 0 ? at0 : inBox(fr, bx) || holds >= 0 ? -1 : all.findIndex((_, i) => upIn(i) >= 0), k12 = upBox < 0 ? -1 : upIn(upBox);
+    if (asked.fresh && (k12 >= 0 ? upBox : to) !== boxIndex()) { pickBox(k12 >= 0 ? upBox : to); return; }
+    if (k12 >= 0) { if (asked.fresh) { shapeFor = `${c!.name}|${all[upBox].lo}`; shapePick = !upBox && ownUp() ? 0 : k12; high = true; asked.fresh = false; } }
     else {
       if (!shapesIn[to].some(w => w.frets.join() === key)) shapesIn[to].push({ frets: fr, midi: fr.flatMap((f, s) => (f === null ? [] : [TUNING[s] + f])), pos: low, fingers: 0, barre: null });
       if (asked.fresh) { shapeFor = `${c!.name}|${bx.lo}`; shapePick = shapesIn[to].findIndex(w => w.frets.join() === key); high = false; asked.fresh = false; }
@@ -355,13 +362,13 @@ export function renderDock(el: HTMLElement, o: DockInput) {
   if (v === 'chord' && shapeOn) { const sel = `${c!.name}|${bx.lo}`; if (shapeFor !== sel) { shapeFor = sel; shapePick = 0; } }
   const shownIn = (i: number) => { const q = shapesIn?.[i]; return q?.length ? q[allOn || all[i] !== bx ? 0 : Math.min(shapePick, q.length - 1)] : null; };
   // (the shape in the copy, said under its button too)
-  const copyV = shapesIn && lowCopy ? ownUp() ?? octaveOf(shownIn(0), lowCopy) ?? copyShapes![0] ?? null : null;
+  const upOf = all.map((b, i) => (shapesIn && b.again ? (i ? null : ownUp()) ?? octaveOf(shownIn(i), b.again) ?? fit(b.again)[0] ?? null : null)), copyV = upOf[at0];
   // (with a shape in both, one of the two is the one chosen: it is what the Composer takes; the other stays in sight, quieter)
-  const lowV = !allOn && copy && copyV ? shownIn(0) : null, up = !allOn && copy && copyV ? !lowV || high : undefined;
+  const lowV = !allOn && copy && copyV ? shownIn(at0) : null, up = !allOn && copy && copyV ? !lowV || high : undefined;
   const why = v === 'chord' ? all.map((b, i) => {
     const shapeOn = !!shapesIn, triOn = triadsOn && !!triT;
-    const c2 = i === 0 ? lowCopy : null;
-    const noShape = shapeOn && !shapesIn![i].length && !(c2 && copyShapes!.length), noTri = triOn && !triAll.some(tr => inBox(tr.frets, b) || (!!c2 && inBox(tr.frets, c2)));
+    const c2 = b.again ?? null;
+    const noShape = shapeOn && !shapesIn![i].length && !(c2 && upOf[i]), noTri = triOn && !triAll.some(tr => inBox(tr.frets, b) || (!!c2 && inBox(tr.frets, c2)));
     if ((shapeOn && !noShape) || (triOn && !noTri) || (!shapeOn && !triOn)) return null;
     const bass = pretty(c!.bass ?? c!.root);
     return [noShape ? `no ${c!.name} shape with ${bass} in the bass fits` : '', noTri ? `no ${triT!.name} triad lies in` : '']
@@ -369,7 +376,7 @@ export function renderDock(el: HTMLElement, o: DockInput) {
   }) : undefined;
   const { svg, x, y } = neckFrame(bx, all, keyName, home.minor && !majPent,
     `The ${keyName} neck: ${v === 'chord' ? c!.name : scaleName}, ${allOn ? 'all boxes' : `the ${bx.shape} box${copy ? ', and again 12 frets up' : ''}`}`,
-    FW, { sp: 30, shade: !allOn, onPick: (_, u) => { high = u; if (st.all) { st.all = false; save(); } }, ...(up === undefined ? {} : { up }), ...(beginner ? {} : { all: { on: allOn, pick: set(() => { st.all = true; }) } }),
+    { sp: 27, shade: !allOn, onPick: (_, u) => { high = u; if (st.all) { st.all = false; save(); } }, ...(up === undefined ? {} : { up }), ...(beginner ? {} : { all: { on: allOn, pick: set(() => { st.all = true; }) } }),
       // a chord other than the tonic takes another shape in each box (G in C's G box is its D shape): name that
       // (named from the voicing drawn there, where one is: Bm in G major's C box, frets 7–10, is the Em-shape barre 799777)
       // (each label from the shape drawn in its box: the one picked in the box on show, the first elsewhere and
@@ -380,12 +387,12 @@ export function renderDock(el: HTMLElement, o: DockInput) {
         // (a minor chord with its perfect 5th, m, m6, m7, m(maj7), m9…, is in its "Em shape" (decision 28); a
         // diminished or half-diminished chord keeps the letter: players have no one name for its form)
         minor: minorChord && c!.formula.includes('5'),
-        ...(lowCopy ? { again: copyV ? shapeOf(copyV, onePc, minorChord, chordShapeIn(all[0], onePc, minorChord)) || '' : !shapesIn ? chordShapeIn(all[0], onePc, minorChord) : '' } : {}) } : undefined,
+        again: all.map((b, i) => { const w = upOf[i], sh = chordShapeIn(b, onePc, minorChord); return w ? shapeOf(w, onePc, minorChord, sh) || '' : shapesIn ? '' : sh; }) } : undefined,
       none: why });
   const inside = (f: number, b = bx) => (f === 0 ? b.lo === 0 : (f >= b.lo && f <= b.hi) || (b === bx && !!copy && f >= copy.lo && f <= copy.hi));
   const bold = new Map<string, number>();       // "string,fret" → pitch class
   const tri = new Set<string>();                // of those, the triads' notes not in the shape
-  const again = new Set<string>();              // of those, the ones in the lowest box's copy 12 frets up (F35)
+  const again = new Set<string>();              // of those, the ones in a box's copy 12 frets up (F35)
   const away = new Set<string>();               // of those, the shape 12 frets from the one chosen (F153)
   const under: SVGElement[] = [];               // drawn under the dots: triads' links, barres
   const invTags: SVGElement[] = [];             // over them (Advanced): each triad's inversion
@@ -415,11 +422,11 @@ export function renderDock(el: HTMLElement, o: DockInput) {
     // the first shape in the box (boxShapes' order); in all boxes, each box's own
     const inThis = shapesIn![all.indexOf(bx)], pickV = shownIn(all.indexOf(bx));
     if (!allOn) gripNow = up ? copyV : pickV;
-    // (and in the lowest box's copy, the same shape an octave up: with that box picked, and with all boxes on)
-    const upV = allOn || copy ? copyV : null;
-    const shown: Voicing[] = [...(allOn ? all.map((_, i) => shownIn(i)).filter((q): q is Voicing => !!q) : pickV ? [pickV] : []), ...(upV ? [upV] : [])];
+    // (and in the box's copy, the same shape an octave up; with all boxes on, in every copy)
+    const upV = allOn ? null : copyV, upAll = allOn ? upOf.filter((q): q is Voicing => !!q) : [];
+    const shown: Voicing[] = [...(allOn ? all.map((_, i) => shownIn(i)).filter((q): q is Voicing => !!q) : pickV ? [pickV] : []), ...(upV ? [upV] : []), ...upAll];
     for (const w of shown) {
-      w.frets.forEach((f, s) => { if (f !== null) { bold.set(`${s},${f}`, mod(TUNING[s] + f, 12)); if (w === upV) again.add(`${s},${f}`); if (up !== undefined && lowV && (w === upV) !== up) away.add(`${s},${f}`); } });
+      w.frets.forEach((f, s) => { if (f !== null) { bold.set(`${s},${f}`, mod(TUNING[s] + f, 12)); if (w === upV || upAll.includes(w)) again.add(`${s},${f}`); if (up !== undefined && lowV && (w === upV) !== up) away.add(`${s},${f}`); } });
       // the hand on it: a barre where the index lies across strings (F 133211, and xx3211's two top strings)
       const g = fingersFor(w.frets) ?? [], on1 = g.flatMap((k, s) => (k === 1 ? [s] : []));
       // (one box only: in all boxes the five shapes overlap, the fingers are not shown, and a barre's line reads as a
@@ -500,7 +507,7 @@ export function renderDock(el: HTMLElement, o: DockInput) {
   for (const s of muted) if (far.includes(s)) strs[s]?.classList.add('muted');
   const xMark = (cx: number, s: number) => { const cy = y(s); svg.append(S('path', { d: `M${cx - 3.5} ${cy - 3.5}l7 7M${cx + 3.5} ${cy - 3.5}l-7 7`, class: 'fd-x' })); };
   for (const s of new Set([...muted])) xMark(X0 - 14, s);
-  for (const s of new Set([...far])) xMark(X0 + FW * LAST_FRET + 11, s);
+  for (const s of new Set([...far])) xMark(wire(LAST_FRET) + 11, s);
   for (const [at, pc] of bold) {
     const [s, f] = at.split(',').map(Number);
     const cls = (pc === onePc ? ' one' : pc === homePc ? ' home' : '') + (tri.has(at) ? ' tri' : '') + (again.has(at) ? ' again' : '');
