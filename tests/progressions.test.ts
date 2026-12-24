@@ -8,7 +8,7 @@ import { nearbyJob, renderChordPanel } from '../src/view/chordPanel';
 import { LEVELS, chordOf, family, keyChords, keySpelling, libraryLinks, readIn, type Level } from '../src/view/chordRead';
 import { tonicName } from '../src/view/homeMap';
 import { voicing } from '../src/view/play';
-import { CADENCES, PROGRESSIONS, chordAt, chordsOf, links, modeOf, progressionsOf, titleOf, upTo } from '../src/view/progressions';
+import { CADENCES, PROGRESSIONS, chordAt, chordsOf, links, modeOf, progressionsOf, titleOf, upTo, shortSet, SHORT } from '../src/view/progressions';
 import { pcOf } from '../src/view/theory';
 import { inKey, voiceMoves, type Key } from '../src/view/transitions';
 
@@ -124,6 +124,18 @@ describe('the lists in a musician’s order (F120)', () => {
   });
 });
 
+describe('the Key tab’s short set (F142)', () => {
+  it('each of its progressions is in the library, once, and none is listed twice', () => {
+    for (const mode of ['major', 'minor'] as const) { const all = SHORT[mode]!.flatMap(([, l]) => l); expect(new Set(all).size).toBe(all.length);
+      for (const n of all) expect(PROGRESSIONS.filter(x => x.mode === mode && x.nums === n).length, `${mode}: ${n}`).toBe(1); }
+  });
+  it('a dozen at most, across genres, more with each level and never fewer', () => {
+    for (const mode of ['major', 'minor'] as const) { const n = LEVELS.map(lv => shortSet(mode, lv).reduce((a, g) => a + g.list.length, 0));
+      expect(n[0]).toBeGreaterThanOrEqual(4); expect(n[1]).toBeGreaterThan(n[0]); expect(n[2]).toBeGreaterThanOrEqual(n[1]); expect(n[2]).toBeLessThanOrEqual(12); expect(shortSet(mode, 'intermediate').length).toBeGreaterThanOrEqual(5); }
+  });
+  it('a mode shows its own few', () => { for (const m of ['dorian', 'phrygian', 'lydian', 'mixolydian'] as const) expect(shortSet(m, 'intermediate')[0].list.length).toBeGreaterThan(1); });
+});
+
 describe('the chord’s view in two halves (PANEL-5)', () => {
   const box = () => document.createElement('aside'), ev = { preview() {}, close() {} };
   const own = (n: string, key: Key, lv: Level) => { const b = box(); renderChordPanel(b, chordOf(n)!, { key, keyName: 'x', homeName: 'x', triad: null, row: null }, lv, ev);
@@ -136,12 +148,12 @@ describe('the chord’s view in two halves (PANEL-5)', () => {
       for (const [t, k] of [['G', ''], ['F', ''], ['A', 'm'], ['E', 'm'], ['D', 'm']] as const) expect(own(n, { tonic: t, kind: k }, lv), `${n} in ${t}${k} ${lv}`).toBe(first);
     }
   });
-  it('cadences and progressions hold the chord, up to the level, and a play button each', () => {
+  it('its cadences hold the chord, up to the level, a play button each; progressions are the key’s (F142)', () => {
     for (const lv of LEVELS) { const b = box(); renderChordPanel(b, chordOf('G7')!, { key: { tonic: 'C', kind: '' }, keyName: 'C major', homeName: 'C', triad: null, row: null }, lv, ev);
       const rows = [...b.querySelectorAll('.prow')];
-      expect(rows.length).toBeGreaterThan(3);
+      expect(rows.length).toBeGreaterThan(1); expect([...b.querySelectorAll('h3')].some(h => /^Progressions/.test(h.textContent!))).toBe(false);
       for (const r of rows) { expect(r.querySelector('.playb')).not.toBeNull(); expect(r.querySelectorAll('.pchip.here').length, r.textContent!).toBeGreaterThan(0);
-        expect([...PROGRESSIONS, ...CADENCES].some(x => titleOf(x) === (r as HTMLElement).dataset.prog && upTo(lv)(x))).toBe(true); } }
+        expect(CADENCES.some(x => titleOf(x) === (r as HTMLElement).dataset.prog && upTo(lv)(x))).toBe(true); } }
   });
   it('a chord’s job in a nearby key, with the way there: Am is also ii in G major (THEORY-14)', () => {
     expect(nearbyJob(chordOf('Am')!, { tonic: 'C', kind: '' })).toBe('Am is also ii in G major: Am → D7 → G.');

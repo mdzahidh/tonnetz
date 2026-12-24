@@ -42,6 +42,7 @@ export const PROGRESSIONS: Progression[] = [
   p('major', B, 'vi IV I V', undefined, ['pop', 'rock'], 'The four-chord loop begun on vi, for a darker start.', true),
   p('major', B, 'I IV V IV', undefined, ['rock', 'pop'], 'Up to V and back down by the way it came.', true),
   p('major', B, 'I V IV I', undefined, ['rock', 'folk'], 'V steps down to IV on the way home, as rock and blues do.'),
+  p('major', B, 'I IV V', 'Three-chord loop', ['rock', 'folk', 'pop'], 'The key’s three major chords, round and round: up to the tension chord, and home.', true),
   p('major', B, 'I IV', 'Two-chord vamp', ['folk', 'gospel', 'rock'], 'Two chords rocking: home’s root is held between them.', true),
   p('major', B, 'I ii IV V', undefined, ['pop', 'folk'], 'ii and IV share two notes and one job, the way to V.', true),
   p('major', B, 'I V ii IV', undefined, ['pop', 'rock'], 'The four-chord loop with ii in vi’s place.', true),
@@ -68,6 +69,7 @@ export const PROGRESSIONS: Progression[] = [
   p('major', M, 'I ii iii IV', undefined, ['pop', 'soul'], 'The key’s chords climbed by step.'),
   p('major', M, 'IV iii ii I', undefined, ['pop', 'soul'], 'The key’s chords stepping down to home.'),
   p('major', M, 'I II IV I', undefined, ['pop', 'rock'], 'II brings the raised 4th, which falls back to 4 in IV.', true),
+  p('major', M, 'I III IV II', undefined, ['soul'], 'Every chord is major: III and II come from outside the key, and each brings a note a half step above the key’s own.', true),
   p('major', M, 'I III IV iv', undefined, ['rock', 'pop'], 'III and iv come from outside the key: 5 rises to ♯5 and 6, then falls back through ♭6.', true),
   p('major', M, 'vi II7 IV I', undefined, ['pop', 'rock'], 'II7 goes to IV, not to V: its raised 4th falls a half step to 4.'),
   p('major', M, 'I I7 IV7 ♯iv°7 I V7', 'Gospel and blues turn', ['blues', 'gospel'], '♯iv°7 lifts IV’s root a half step. Players often put home’s 5 in the bass next, so that it walks 4 ♯4 5.'),
@@ -96,6 +98,7 @@ export const PROGRESSIONS: Progression[] = [
   p('minor', M, 'i ii° V i', undefined, ['classical'], 'ii° is a predominant of the minor key, most often with its 3rd, 4, in the bass.'),
   p('minor', M, 'iiø7 V7 i', 'Minor ii–V–i', ['jazz'], 'The minor key’s ii–V: the ♭5 of iiø7 falls to the root of V7.'),
   p('minor', M, 'i7 iv7 ♭VII7 ♭IIImaj7 ♭VImaj7 iiø7 V7 i7', 'Circle of 5ths in minor', ['jazz', 'soul'], 'iv7–♭VII7–♭IIImaj7 is a ii–V–I of the relative major, iiø7–V7–i7 the minor key’s own.'),
+  p('minor', M, 'iv7 ♭VII7 ♭IIImaj7 ♭VImaj7 iiø7 V7 i', 'Circle of 5ths in minor, from iv', ['jazz'], 'A ii–V–I of the relative major, then the minor key’s own. Every root falls a 5th; from ♭VI to iiø7 the 5th is a diminished one.', true),
   p('minor', M, 'i7 iv7 i7 ♭VI7 V7 i7', 'Minor blues, in brief', ['blues', 'jazz'], '♭VI7 falls a half step to V7: every voice slides down one fret.'),
   p('minor', M, 'i7 viø7 iiø7 V7', 'Minor turnaround', ['jazz'], 'viø7, on the raised 6th, holds all of home’s triad over a new bass.', true),
   p('minor', M, 'i I7 iv V7', undefined, ['blues', 'jazz', 'classical'], 'I7, home with a major 3rd and a ♭7, is the dominant 7th of iv.', true),
@@ -182,6 +185,21 @@ export const chordsOf = (x: { nums: string }, tonic: string) => numerals(x).map(
 const LV: Level[] = [B, M, A];
 export const upTo = (lv: Level) => (x: { level: Level }) => LV.indexOf(x.level) <= LV.indexOf(lv);
 export const modeOf = (key: { kind: string; mode?: Mode }): Mode => key.mode ?? (key.kind ? 'minor' : 'major');
+/** the short set the Key tab shows (F142): a few in common use in each genre, each a different idea; a judgment of practice.
+ *  The rest of the library stays behind the moves of a chord and what can come next */
+export const SHORT: Partial<Record<Mode, [genre: string, nums: string[]][]>> = {
+  major: [['Pop and rock', ['I V vi IV', 'I ♭VII IV I', 'I III IV iv']], ['Folk and rock ’n’ roll', ['I IV V']], ['Blues', ['I7 IV7 I7 V7 IV7 I7']],
+    ['Soul and doo-wop', ['I vi IV V', 'I III IV II']], ['Jazz', ['ii V I', 'ii7 V7 Imaj7', 'Imaj7 vi7 ii7 V7']], ['Classical', ['I V vi iii IV I IV V']]],
+  minor: [['Pop and rock', ['i ♭VI ♭III ♭VII', 'i ♭VII ♭VI ♭VII']], ['Folk', ['i iv V7 i', 'i ♭III IV ♭VI']], ['Blues', ['i7 iv7 i7 ♭VI7 V7 i7']],
+    ['Flamenco and soul', ['i ♭VII ♭VI V']], ['Latin', ['i7 IV7']], ['Jazz', ['iiø7 V7 i', 'iv7 ♭VII7 ♭IIImaj7 ♭VImaj7 iiø7 V7 i']]],
+};
+/** a home's short set by genre, at a level; a mode's, which has few, whole */
+export function shortSet(mode: Mode, lv: Level): { genre: string; list: Progression[] }[] {
+  const all = progressionsOf(mode, lv), s = SHORT[mode];
+  if (!s) return [{ genre: '', list: all }];
+  // (ii–V–I in triads is Beginner's; from Intermediate it is in 7ths, as jazz plays it)
+  return s.map(([genre, nums]) => ({ genre, list: nums.flatMap(n => all.filter(x => x.nums === n)).filter((x, _, l) => !(x.nums === 'ii V I' && l.length > 1)) })).filter(g => g.list.length);
+}
 export const progressionsOf = (mode: Mode, lv: Level) => PROGRESSIONS.filter(x => x.mode === mode).filter(upTo(lv));
 export const cadencesOf = (mode: Mode, lv: Level) => CADENCES.filter(x => x.mode === mode).filter(upTo(lv));
 /** the changes inside a progression, first chord to second, by their numerals; round to the top where it is a loop */

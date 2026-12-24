@@ -27,7 +27,7 @@ Common chords to play next.
   + D7 | I → II7 | in I–II7–V7–I | folk, jazz, classical
   + A7 | I → VI7 | in I–VI7–ii–V7 | jazz, blues
   + D | I → II | in I–II–IV–I | pop, rock
-  + E | I → III | in I–III–IV–iv | rock, pop
+  + E | I → III | in I–III–IV–II | soul, rock, pop
   + C♯°7 | I → ♯i°7 | in I–♯i°7–ii7–V7 | jazz
   + C+ | I → I+ | in I–I+–I6–I7–IV | pop, jazz | ↑
   + D♭ | I → ♭II | in I–♭II–V–I | classical, film
@@ -47,58 +47,14 @@ Chords that come before it in C major: the key’s own first, then those from ou
   + B7 | Deceptive resolution
   + A♭ | ♭VI → I | Borrowed ♭VI home (chromatic mediant)
   + B♭7 | ♭VII7 → I | Backdoor cadence
+  + D | II → I | in I–III–IV–II | soul
   + F♯°7 | ♯iv°7 → I | in I–I7–IV7–♯iv°7–I–V7 | blues, gospel
   + D♭7 | ♭II7 → I | Tritone substitute
-6 more
+7 more
 Stands in for
 Chords that can do the same job: swap one in for variety.
   Em | iii | Also tonic, 2 notes shared | keeps E–G · C → B (−1)
   Am | vi | Also tonic, 2 notes shared | keeps C–E · G → A (+2)
-Progressions
-Chords in a row, in common use, with C among them.
-  Three-chord song: C F G7 C
-  Four-chord loop: C G Am F
-  50s progression: C Am F G
-  ii–V–I: Dm G C
-  + The 12-bar blues, in brief: C7 F7 C7 G7 F7 C7
-  + vi–IV–I–V: Am F C G
-  + I–IV–V–IV: C F G F
-  + I–V–IV–I: C G F C
-  + Two-chord vamp: C F
-  + I–ii–IV–V: C Dm F G
-  + I–V–ii–IV: C G Dm F
-  + I–iii–IV–V: C Em F G
-  + ii–V–I in 7ths: Dm7 G7 Cmaj7
-  + Turnaround: Cmaj7 Am7 Dm7 G7
-  + vi–ii–V–I: Am Dm G C
-  + Mixolydian loop: C B♭ F C
-  + I–IV–vi–V: C F Am G
-  + Pachelbel’s sequence: C G Am Em F C F G
-  + I–♭VI–♭VII–I: C A♭ B♭ C
-  + I–♭III–IV–I: C E♭ F C
-  + I–V–♭VII–IV: C G B♭ F
-  + I–I7–IV–iv: C C7 F Fm
-  + I–III7–vi: C E7 Am
-  + I–II7–V7–I: C D7 G7 C
-  + Turnaround with a dominant VI: C A7 Dm G7
-  + Ragtime progression: C E7 A7 D7 G7 C
-  + Circle of 5ths progression: C F B° Em Am Dm G C
-  + I–ii–iii–IV: C Dm Em F
-  + IV–iii–ii–I: F Em Dm C
-  + I–II–IV–I: C D F C
-  + I–III–IV–iv: C E F Fm
-  + vi–II7–IV–I: Am D7 F C
-  + Gospel and blues turn: C C7 F7 F♯°7 C G7
-  + IV–♯iv°7–V7–I: F F♯°7 G7 C
-  + I–♯i°7–ii7–V7: C C♯°7 Dm7 G7
-  + Backdoor ii–V: Fmaj7 Fm7 B♭7 Cmaj7
-  + Major line cliché: C C+ C6 C7 F
-  + ii–V–I with a tritone substitute: Dm7 D♭7 Cmaj7
-  + Imaj7–VI7–ii7–♭II7: Cmaj7 A7 Dm7 D♭7
-  + iiø7–V7–I: Dø7 G7 C
-  + I–♭II–V–I: C D♭ G C
-  + Major-3rds cycle: Cmaj7 E♭7 A♭maj7 B7 Emaj7 G7
-38 more
 Cadences
 Ways to end a phrase with C.
   Authentic cadence: G7 C
@@ -201,23 +157,6 @@ Chords that come before it in C major: the key’s own first, then those from ou
 Stands in for
 Chords that can do the same job: swap one in for variety.
   F | IV | Also subdominant, 2 notes shared | keeps F–A · D → C (−2)
-Progressions
-Chords in a row, in common use, with Dm among them.
-  ii–V–I: Dm G C
-  I–ii–IV–V: C Dm F G
-  I–V–ii–IV: C G Dm F
-  ii–V–I in 7ths: Dm7 G7 Cmaj7
-  + Turnaround: Cmaj7 Am7 Dm7 G7
-  + vi–ii–V–I: Am Dm G C
-  + Turnaround with a dominant VI: C A7 Dm G7
-  + iii7–vi7–ii7–V7: Em7 Am7 Dm7 G7
-  + Circle of 5ths progression: C F B° Em Am Dm G C
-  + I–ii–iii–IV: C Dm Em F
-  + IV–iii–ii–I: F Em Dm C
-  + I–♯i°7–ii7–V7: C C♯°7 Dm7 G7
-  + ii–V–I with a tritone substitute: Dm7 D♭7 Cmaj7
-  + Imaj7–VI7–ii7–♭II7: Cmaj7 A7 Dm7 D♭7
-10 more
 Keys with this chord
 Dm is also vi in F major: Dm → C7 → F.
 C major (ii) · B♭ major (iii) · F major (vi)
@@ -295,16 +234,6 @@ Chords that come before it in C major: the key’s own first, then those from ou
 Stands in for
 Chords that can do the same job: swap one in for variety.
   C | I | Also tonic, 2 notes shared | keeps E–G · B → C (+1)
-Progressions
-Chords in a row, in common use, with Em among them.
-  I–iii–IV–V: C Em F G
-  Pachelbel’s sequence: C G Am Em F C F G
-  iii7–vi7–ii7–V7: Em7 Am7 Dm7 G7
-  Circle of 5ths progression: C F B° Em Am Dm G C
-  + Royal road (J-pop): F G Em Am
-  + I–ii–iii–IV: C Dm Em F
-  + IV–iii–ii–I: F Em Dm C
-3 more
 Keys with this chord
 Em is also vi in G major: Em → D7 → G.
 D major (ii) · C major (iii) · G major (vi)
@@ -373,8 +302,9 @@ Common chords to play next.
   + Gm | IV → v | Up a whole step
   + Fm | IV → iv | Modal mixture | P
   + B♭7 | IV → ♭VII7 | Descending fifth
+  + D | IV → II | in I–III–IV–II | soul
   + F♯°7 | IV → ♯iv°7 | in IV–♯iv°7–V7–I | gospel, jazz
-4 more
+5 more
 What leads here
 Chords that come before it in C major: the key’s own first, then those from outside.
   C | I → IV | Tonic to subdominant | Home to the subdominant: the first move of I–IV–V–I. | keeps C · E → F (+1), G → A (+2)
@@ -396,39 +326,6 @@ Chords that come before it in C major: the key’s own first, then those from ou
 Stands in for
 Chords that can do the same job: swap one in for variety.
   Dm | ii | Also subdominant, 2 notes shared | keeps F–A · C → D (+2)
-Progressions
-Chords in a row, in common use, with F among them.
-  Three-chord song: C F G7 C
-  Four-chord loop: C G Am F
-  50s progression: C Am F G
-  The 12-bar blues, in brief: C7 F7 C7 G7 F7 C7
-  + vi–IV–I–V: Am F C G
-  + I–IV–V–IV: C F G F
-  + I–V–IV–I: C G F C
-  + Two-chord vamp: C F
-  + I–ii–IV–V: C Dm F G
-  + I–V–ii–IV: C G Dm F
-  + I–iii–IV–V: C Em F G
-  + Mixolydian loop: C B♭ F C
-  + I–IV–vi–V: C F Am G
-  + vi–V–IV–V: Am G F G
-  + IV–V–vi: F G Am
-  + Pachelbel’s sequence: C G Am Em F C F G
-  + I–♭III–IV–I: C E♭ F C
-  + I–V–♭VII–IV: C G B♭ F
-  + I–I7–IV–iv: C C7 F Fm
-  + Circle of 5ths progression: C F B° Em Am Dm G C
-  + Royal road (J-pop): F G Em Am
-  + I–ii–iii–IV: C Dm Em F
-  + IV–iii–ii–I: F Em Dm C
-  + I–II–IV–I: C D F C
-  + I–III–IV–iv: C E F Fm
-  + vi–II7–IV–I: Am D7 F C
-  + Gospel and blues turn: C C7 F7 F♯°7 C G7
-  + IV–♯iv°7–V7–I: F F♯°7 G7 C
-  + Backdoor ii–V: Fmaj7 Fm7 B♭7 Cmaj7
-  + Major line cliché: C C+ C6 C7 F
-26 more
 Cadences
 Ways to end a phrase with F.
   Plagal cadence: F C
@@ -527,40 +424,6 @@ Chords that come before it in C major: the key’s own first, then those from ou
 Stands in for
 Chords that can do the same job: swap one in for variety.
   B° | vii° | Also dominant, 2 notes shared | keeps B–D · G → F (−2)
-Progressions
-Chords in a row, in common use, with G among them.
-  Three-chord song: C F G7 C
-  Four-chord loop: C G Am F
-  50s progression: C Am F G
-  ii–V–I: Dm G C
-  + The 12-bar blues, in brief: C7 F7 C7 G7 F7 C7
-  + vi–IV–I–V: Am F C G
-  + I–IV–V–IV: C F G F
-  + I–V–IV–I: C G F C
-  + I–ii–IV–V: C Dm F G
-  + I–V–ii–IV: C G Dm F
-  + I–iii–IV–V: C Em F G
-  + ii–V–I in 7ths: Dm7 G7 Cmaj7
-  + Turnaround: Cmaj7 Am7 Dm7 G7
-  + vi–ii–V–I: Am Dm G C
-  + I–IV–vi–V: C F Am G
-  + vi–V–IV–V: Am G F G
-  + IV–V–vi: F G Am
-  + Pachelbel’s sequence: C G Am Em F C F G
-  + I–V–♭VII–IV: C G B♭ F
-  + I–II7–V7–I: C D7 G7 C
-  + Turnaround with a dominant VI: C A7 Dm G7
-  + iii7–vi7–ii7–V7: Em7 Am7 Dm7 G7
-  + Ragtime progression: C E7 A7 D7 G7 C
-  + Circle of 5ths progression: C F B° Em Am Dm G C
-  + Royal road (J-pop): F G Em Am
-  + Gospel and blues turn: C C7 F7 F♯°7 C G7
-  + IV–♯iv°7–V7–I: F F♯°7 G7 C
-  + I–♯i°7–ii7–V7: C C♯°7 Dm7 G7
-  + iiø7–V7–I: Dø7 G7 C
-  + I–♭II–V–I: C D♭ G C
-  + Major-3rds cycle: Cmaj7 E♭7 A♭maj7 B7 Emaj7 G7
-27 more
 Cadences
 Ways to end a phrase with G.
   Authentic cadence: G7 C
@@ -654,23 +517,6 @@ Chords that come before it in C major: the key’s own first, then those from ou
 Stands in for
 Chords that can do the same job: swap one in for variety.
   C | I | Also tonic, 2 notes shared | keeps C–E · A → G (−2)
-Progressions
-Chords in a row, in common use, with Am among them.
-  Four-chord loop: C G Am F
-  50s progression: C Am F G
-  vi–IV–I–V: Am F C G
-  Turnaround: Cmaj7 Am7 Dm7 G7
-  + vi–ii–V–I: Am Dm G C
-  + I–IV–vi–V: C F Am G
-  + vi–V–IV–V: Am G F G
-  + IV–V–vi: F G Am
-  + Pachelbel’s sequence: C G Am Em F C F G
-  + I–III7–vi: C E7 Am
-  + iii7–vi7–ii7–V7: Em7 Am7 Dm7 G7
-  + Circle of 5ths progression: C F B° Em Am Dm G C
-  + Royal road (J-pop): F G Em Am
-  + vi–II7–IV–I: Am D7 F C
-10 more
 Cadences
 Ways to end a phrase with Am.
   Deceptive cadence: G7 Am
@@ -741,9 +587,6 @@ Chords that come before it in C major: the key’s own first, then those from ou
 Stands in for
 Chords that can do the same job: swap one in for variety.
   G | V | Also dominant, 2 notes shared | keeps B–D · F → G (+2)
-Progressions
-Chords in a row, in common use, with B° among them.
-  Circle of 5ths progression: C F B° Em Am Dm G C
 B° on its own, in any key
 Where it can resolve
 Its cadences and strong steps, each in the key that gives it.
@@ -792,7 +635,7 @@ Common chords to play next.
   + E7 | Imaj7 → III7 | in I–III7–vi | pop, soul, jazz
   + D7 | Imaj7 → II7 | in I–II7–V7–I | folk, jazz, classical
   + D | Imaj7 → II | in I–II–IV–I | pop, rock
-  + E | Imaj7 → III | in I–III–IV–iv | rock, pop
+  + E | Imaj7 → III | in I–III–IV–II | soul, rock, pop
   + D♭ | Imaj7 → ♭II | in I–♭II–V–I | classical, film
 11 more
 What leads here
@@ -805,55 +648,13 @@ Chords that come before it in C major: the key’s own first, then those from ou
   Fm | iv → Imaj7 | Minor plagal cadence | The iv borrowed from the parallel minor: its ♭6 sinks a half step to the 5th. | keeps C · F → E (−1), A♭ → G (−1)
   B♭ | ♭VII → Imaj7 | Mixolydian cadence | From a whole step below, as in rock (♭VII–I, or I–♭VII–IV–I): a gentler close with no leading tone. With a 7th, ♭VII7–I (often iv–♭VII7–I), it is jazz’s backdoor cadence. | B♭ → B (+1), D → C (−2), F → E (−1)
   B♭7 | ♭VII7 → Imaj7 | in IVmaj7–iv7–♭VII7–Imaj7 | jazz, soul | Backdoor ii–V. iv7 and ♭VII7 are borrowed from the parallel minor, and ♭VII7 steps up to home. | B♭ → B (+1), D → C (−2), F → E (−1), A♭ → G (−1)
-  D♭7 | ♭II7 → Imaj7 | Tritone substitute | The dominant’s tritone over a bass a half step above the tonic: the jazz alternative to V7. | D♭ → C (−1), F → E (−1), A♭ → G (−1)
+  + D | II → Imaj7 | in I–III–IV–II | soul
+  + D♭7 | ♭II7 → Imaj7 | Tritone substitute
+2 more
 Stands in for
 Chords that can do the same job: swap one in for variety.
   Em | iii | Also tonic, 3 notes shared | keeps E–G–B · C → B (−1)
   Am | vi | Also tonic, 2 notes shared | keeps C–E · G → A (+2), B → C (+1)
-Progressions
-Chords in a row, in common use, with Cmaj7 among them.
-  Three-chord song: C F G7 C
-  Four-chord loop: C G Am F
-  50s progression: C Am F G
-  ii–V–I: Dm G C
-  + vi–IV–I–V: Am F C G
-  + I–IV–V–IV: C F G F
-  + I–V–IV–I: C G F C
-  + Two-chord vamp: C F
-  + I–ii–IV–V: C Dm F G
-  + I–V–ii–IV: C G Dm F
-  + I–iii–IV–V: C Em F G
-  + ii–V–I in 7ths: Dm7 G7 Cmaj7
-  + Turnaround: Cmaj7 Am7 Dm7 G7
-  + vi–ii–V–I: Am Dm G C
-  + Mixolydian loop: C B♭ F C
-  + I–IV–vi–V: C F Am G
-  + Pachelbel’s sequence: C G Am Em F C F G
-  + I–♭VI–♭VII–I: C A♭ B♭ C
-  + I–♭III–IV–I: C E♭ F C
-  + I–V–♭VII–IV: C G B♭ F
-  + I–I7–IV–iv: C C7 F Fm
-  + I–III7–vi: C E7 Am
-  + I–II7–V7–I: C D7 G7 C
-  + Turnaround with a dominant VI: C A7 Dm G7
-  + Ragtime progression: C E7 A7 D7 G7 C
-  + Circle of 5ths progression: C F B° Em Am Dm G C
-  + I–ii–iii–IV: C Dm Em F
-  + IV–iii–ii–I: F Em Dm C
-  + I–II–IV–I: C D F C
-  + I–III–IV–iv: C E F Fm
-  + vi–II7–IV–I: Am D7 F C
-  + Gospel and blues turn: C C7 F7 F♯°7 C G7
-  + IV–♯iv°7–V7–I: F F♯°7 G7 C
-  + I–♯i°7–ii7–V7: C C♯°7 Dm7 G7
-  + Backdoor ii–V: Fmaj7 Fm7 B♭7 Cmaj7
-  + Major line cliché: C C+ C6 C7 F
-  + ii–V–I with a tritone substitute: Dm7 D♭7 Cmaj7
-  + Imaj7–VI7–ii7–♭II7: Cmaj7 A7 Dm7 D♭7
-  + iiø7–V7–I: Dø7 G7 C
-  + I–♭II–V–I: C D♭ G C
-  + Major-3rds cycle: Cmaj7 E♭7 A♭maj7 B7 Emaj7 G7
-37 more
 Cadences
 Ways to end a phrase with Cmaj7.
   Authentic cadence: G7 C
@@ -929,23 +730,6 @@ Chords that come before it in C major: the key’s own first, then those from ou
 Stands in for
 Chords that can do the same job: swap one in for variety.
   F | IV | Also subdominant, 3 notes shared | keeps F–A–C · D → C (−2)
-Progressions
-Chords in a row, in common use, with Dm7 among them.
-  ii–V–I: Dm G C
-  I–ii–IV–V: C Dm F G
-  I–V–ii–IV: C G Dm F
-  ii–V–I in 7ths: Dm7 G7 Cmaj7
-  + Turnaround: Cmaj7 Am7 Dm7 G7
-  + vi–ii–V–I: Am Dm G C
-  + Turnaround with a dominant VI: C A7 Dm G7
-  + iii7–vi7–ii7–V7: Em7 Am7 Dm7 G7
-  + Circle of 5ths progression: C F B° Em Am Dm G C
-  + I–ii–iii–IV: C Dm Em F
-  + IV–iii–ii–I: F Em Dm C
-  + I–♯i°7–ii7–V7: C C♯°7 Dm7 G7
-  + ii–V–I with a tritone substitute: Dm7 D♭7 Cmaj7
-  + Imaj7–VI7–ii7–♭II7: Cmaj7 A7 Dm7 D♭7
-10 more
 Dm7 on its own, in any key
 Color it
 The same root, other colors: add a 6th, a 7th, a 9th, or suspend the 3rd.
@@ -1009,16 +793,6 @@ Chords that come before it in C major: the key’s own first, then those from ou
 Stands in for
 Chords that can do the same job: swap one in for variety.
   C | I | Also tonic, 2 notes shared | keeps E–G · B → C (+1), D → C (−2)
-Progressions
-Chords in a row, in common use, with Em7 among them.
-  I–iii–IV–V: C Em F G
-  Pachelbel’s sequence: C G Am Em F C F G
-  iii7–vi7–ii7–V7: Em7 Am7 Dm7 G7
-  Circle of 5ths progression: C F B° Em Am Dm G C
-  + Royal road (J-pop): F G Em Am
-  + I–ii–iii–IV: C Dm Em F
-  + IV–iii–ii–I: F Em Dm C
-3 more
 Em7 on its own, in any key
 Color it
 The same root, other colors: add a 6th, a 7th, a 9th, or suspend the 3rd.
@@ -1072,6 +846,7 @@ Common chords to play next.
   Em | IVmaj7 → iii | in IV–iii–ii–I | pop, soul | The key’s chords stepping down to home. | keeps E · F → E (−1), A → G (−2), C → B (−1)
   B° | IVmaj7 → vii° | Predominant to dominant | IV–vii°: vii° is V7 without its root, so this is IV–V7 in lighter dress; also a step in the fifths sequence IV–vii°–iii–vi. | keeps F · A → B (+2), C → B (−1), E → D (−2)
   Fm7 | IVmaj7 → iv7 | in IVmaj7–iv7–♭VII7–Imaj7 | jazz, soul | Backdoor ii–V. iv7 and ♭VII7 are borrowed from the parallel minor, and ♭VII7 steps up to home. | keeps F–C · A → A♭ (−1), E → E♭ (−1)
+  D | IVmaj7 → II | in I–III–IV–II | soul | Every chord is major: III and II come from outside the key, and each brings a note a half step above the key’s own. | keeps A · F → F♯ (+1), C → D (+2), E → D (−2)
 What leads here
 Chords that come before it in C major: the key’s own first, then those from outside.
   C | I → IVmaj7 | Tonic to subdominant | Home to the subdominant: the first move of I–IV–V–I. | keeps C–E · G → F (−2)
@@ -1082,7 +857,7 @@ Chords that come before it in C major: the key’s own first, then those from ou
   C7 | V7/IV → IVmaj7 | Secondary dominant | Its leading tone, E, is held as the new major 7th. | keeps C–E · G → F (−2), B♭ → A (−1)
   B♭ | ♭VII → IVmaj7 | in I–♭VII–IV–I | rock, pop | Mixolydian loop. Two falls of a 4th, ♭VII to IV to I: the plagal move twice, with no leading tone. | keeps F · B♭ → A (−1), D → C (−2)
   E♭ | ♭III → IVmaj7 | in I–♭III–IV–I | rock, blues | ♭III is borrowed from the parallel minor; the roots are notes of the minor pentatonic. | E♭ → E (+1), G → F (−2), B♭ → A (−1)
-  + E | III → IVmaj7 | in I–III–IV–iv | rock, pop
+  + E | III → IVmaj7 | in I–III–IV–II | soul, rock, pop
   + D | II → IVmaj7 | in I–II–IV–I | pop, rock
   + D7 | II7 → IVmaj7 | in vi–II7–IV–I | pop, rock
   + G♭7 | subV7/IV → IVmaj7 | Tritone substitute
@@ -1090,37 +865,6 @@ Chords that come before it in C major: the key’s own first, then those from ou
 Stands in for
 Chords that can do the same job: swap one in for variety.
   Dm | ii | Also subdominant, 2 notes shared | keeps F–A · C → D (+2), E → F (+1)
-Progressions
-Chords in a row, in common use, with Fmaj7 among them.
-  Three-chord song: C F G7 C
-  Four-chord loop: C G Am F
-  50s progression: C Am F G
-  vi–IV–I–V: Am F C G
-  + I–IV–V–IV: C F G F
-  + I–V–IV–I: C G F C
-  + Two-chord vamp: C F
-  + I–ii–IV–V: C Dm F G
-  + I–V–ii–IV: C G Dm F
-  + I–iii–IV–V: C Em F G
-  + Mixolydian loop: C B♭ F C
-  + I–IV–vi–V: C F Am G
-  + vi–V–IV–V: Am G F G
-  + IV–V–vi: F G Am
-  + Pachelbel’s sequence: C G Am Em F C F G
-  + I–♭III–IV–I: C E♭ F C
-  + I–V–♭VII–IV: C G B♭ F
-  + I–I7–IV–iv: C C7 F Fm
-  + Circle of 5ths progression: C F B° Em Am Dm G C
-  + Royal road (J-pop): F G Em Am
-  + I–ii–iii–IV: C Dm Em F
-  + IV–iii–ii–I: F Em Dm C
-  + I–II–IV–I: C D F C
-  + I–III–IV–iv: C E F Fm
-  + vi–II7–IV–I: Am D7 F C
-  + IV–♯iv°7–V7–I: F F♯°7 G7 C
-  + Backdoor ii–V: Fmaj7 Fm7 B♭7 Cmaj7
-  + Major line cliché: C C+ C6 C7 F
-24 more
 Cadences
 Ways to end a phrase with Fmaj7.
   Plagal cadence: F C
@@ -1197,40 +941,6 @@ Stands in for
 Chords that can do the same job: swap one in for variety.
   B° | vii° | Also dominant, 3 notes shared | keeps B–D–F · G → F (−2)
   D♭7 | ♭II7 | Tritone substitute | The same tritone (B–F) over a root a tritone away: it resolves to the same chord. | G → A♭ (+1), D → D♭ (−1)
-Progressions
-Chords in a row, in common use, with G7 or its triad among them.
-  Three-chord song: C F G7 C
-  Four-chord loop: C G Am F
-  50s progression: C Am F G
-  ii–V–I: Dm G C
-  + The 12-bar blues, in brief: C7 F7 C7 G7 F7 C7
-  + vi–IV–I–V: Am F C G
-  + I–IV–V–IV: C F G F
-  + I–V–IV–I: C G F C
-  + I–ii–IV–V: C Dm F G
-  + I–V–ii–IV: C G Dm F
-  + I–iii–IV–V: C Em F G
-  + ii–V–I in 7ths: Dm7 G7 Cmaj7
-  + Turnaround: Cmaj7 Am7 Dm7 G7
-  + vi–ii–V–I: Am Dm G C
-  + I–IV–vi–V: C F Am G
-  + vi–V–IV–V: Am G F G
-  + IV–V–vi: F G Am
-  + Pachelbel’s sequence: C G Am Em F C F G
-  + I–V–♭VII–IV: C G B♭ F
-  + I–II7–V7–I: C D7 G7 C
-  + Turnaround with a dominant VI: C A7 Dm G7
-  + iii7–vi7–ii7–V7: Em7 Am7 Dm7 G7
-  + Ragtime progression: C E7 A7 D7 G7 C
-  + Circle of 5ths progression: C F B° Em Am Dm G C
-  + Royal road (J-pop): F G Em Am
-  + Gospel and blues turn: C C7 F7 F♯°7 C G7
-  + IV–♯iv°7–V7–I: F F♯°7 G7 C
-  + I–♯i°7–ii7–V7: C C♯°7 Dm7 G7
-  + iiø7–V7–I: Dø7 G7 C
-  + I–♭II–V–I: C D♭ G C
-  + Major-3rds cycle: Cmaj7 E♭7 A♭maj7 B7 Emaj7 G7
-27 more
 Cadences
 Ways to end a phrase with G7.
   Authentic cadence: G7 C
@@ -1304,23 +1014,6 @@ Stands in for
 Chords that can do the same job: swap one in for variety.
   C | I | Also tonic, 3 notes shared | keeps C–E–G · A → G (−2)
   Em | iii | Also tonic, 2 notes shared | keeps E–G · A → G (−2), C → B (−1)
-Progressions
-Chords in a row, in common use, with Am7 among them.
-  Four-chord loop: C G Am F
-  50s progression: C Am F G
-  vi–IV–I–V: Am F C G
-  Turnaround: Cmaj7 Am7 Dm7 G7
-  + vi–ii–V–I: Am Dm G C
-  + I–IV–vi–V: C F Am G
-  + vi–V–IV–V: Am G F G
-  + IV–V–vi: F G Am
-  + Pachelbel’s sequence: C G Am Em F C F G
-  + I–III7–vi: C E7 Am
-  + iii7–vi7–ii7–V7: Em7 Am7 Dm7 G7
-  + Circle of 5ths progression: C F B° Em Am Dm G C
-  + Royal road (J-pop): F G Em Am
-  + vi–II7–IV–I: Am D7 F C
-10 more
 Cadences
 Ways to end a phrase with Am7.
   Deceptive cadence: G7 Am
@@ -1381,9 +1074,6 @@ Chords that come before it in C major: the key’s own first, then those from ou
 Stands in for
 Chords that can do the same job: swap one in for variety.
   G | V | Also dominant, 2 notes shared | keeps B–D · F → G (+2), A → G (−2)
-Progressions
-Chords in a row, in common use, with Bø7 among them.
-  Circle of 5ths progression: C F B° Em Am Dm G C
 Bø7 on its own, in any key
 Where it can resolve
 Its cadences and strong steps, each in the key that gives it.
@@ -1504,11 +1194,6 @@ Chords that come before it in C major: the key’s own first, then those from ou
   C+ | I+ → iv | Secondary dominant | Its 3rd rises a half step to F: for a moment Fm is treated as home. | E → F (+1)
   E♭7 | ♭III7 → iv | Deceptive resolution | It points at the chord a 5th below, but the bass steps up to Fm instead. | E♭ → F (+2), G → A♭ (+1), B♭ → A♭ (−2), D♭ → C (−1)
   G♭7 | subV7/iv → iv | Tritone substitute | The same tritone as the dominant 7th, with the bass a half step above the target. | G♭ → F (−1), B♭ → A♭ (−2), D♭ → C (−1), F♭ (E) → F (+1)
-Progressions
-Chords in a row, in common use, with Fm among them.
-  I–I7–IV–iv: C C7 F Fm
-  I–III–IV–iv: C E F Fm
-  Backdoor ii–V: Fmaj7 Fm7 B♭7 Cmaj7
 Cadences
 Ways to end a phrase with Fm.
   Minor plagal cadence: Fm C
@@ -1585,10 +1270,6 @@ Chords that come before it in C major: the key’s own first, then those from ou
   D♭ | ♭II → ♭VI | Up a 5th | The root rises a 5th: the circle of 5ths run backward, a softer, lighter move. | keeps A♭ · D♭ → C (−1), F → E♭ (−2)
   E♭ | ♭III → ♭VI | Down a 5th | The root falls a 5th (up a 4th): the strongest root motion, one step around the circle of 5ths. | keeps E♭ · G → A♭ (+1), B♭ → C (+2)
   A7 | subV7/♭VI → ♭VI | Tritone substitute | The same tritone as the dominant 7th, with the bass a half step above the target. | A → A♭ (−1), C♯ → C (−1), E → E♭ (−1), G → A♭ (+1)
-Progressions
-Chords in a row, in common use, with A♭ among them.
-  I–♭VI–♭VII–I: C A♭ B♭ C
-  Major-3rds cycle: Cmaj7 E♭7 A♭maj7 B7 Emaj7 G7
 Cadences
 Ways to end a phrase with A♭.
   Aeolian cadence: A♭ B♭ C
@@ -1676,12 +1357,6 @@ Chords that come before it in C major: the key’s own first, then those from ou
   A7 | VI7 → ♭VII | Deceptive resolution | It points at the chord a 5th below, but the bass steps up to B♭ instead. | A → B♭ (+1), C♯ → D (+1), E → F (+1), G → F (−2)
   E♭ | ♭III → ♭VII | Up a 5th | The root rises a 5th: the circle of 5ths run backward, a softer, lighter move. | keeps B♭ · E♭ → D (−1), G → F (−2)
   B7 | subV7/♭VII → ♭VII | Tritone substitute | The same tritone as the dominant 7th, with the bass a half step above the target. | B → B♭ (−1), D♯ → D (−1), F♯ → F (−1), A → B♭ (+1)
-Progressions
-Chords in a row, in common use, with B♭ among them.
-  Mixolydian loop: C B♭ F C
-  I–♭VI–♭VII–I: C A♭ B♭ C
-  I–V–♭VII–IV: C G B♭ F
-  Backdoor ii–V: Fmaj7 Fm7 B♭7 Cmaj7
 Cadences
 Ways to end a phrase with B♭.
   Mixolydian cadence: B♭ C
@@ -1768,10 +1443,6 @@ Chords that come before it in C major: the key’s own first, then those from ou
   D | II → ♭III | Up a half step | The root rises a half step. | D → E♭ (+1), F♯ → G (+1), A → B♭ (+1)
   Dø7 | iiø7 → ♭III | Leading-tone 7th | A dominant 9th without its root: every note steps into the major chord a half step up. | D → E♭ (+1), F → E♭ (−2), A♭ → G (−1), C → B♭ (−2)
   E7 | subV7/♭III → ♭III | Tritone substitute | The same tritone as the dominant 7th, with the bass a half step above the target. | E → E♭ (−1), G♯ → G (−1), B → B♭ (−1), D → E♭ (+1)
-Progressions
-Chords in a row, in common use, with E♭ among them.
-  I–♭III–IV–I: C E♭ F C
-  Major-3rds cycle: Cmaj7 E♭7 A♭maj7 B7 Emaj7 G7
 Keys with this chord
 E♭ major (I) · B♭ major (IV) · A♭ major (V)
 C minor (♭III) · G minor (♭VI) · F minor (♭VII) · A♭ minor (V)
@@ -1847,11 +1518,6 @@ Chords that come before it in C major: the key’s own first, then those from ou
   A♭7 | V7/♭II → ♭II | Secondary dominant | Its 3rd rises a half step to D♭: for a moment D♭ is treated as home. | keeps A♭ · C → D♭ (+1), E♭ → D♭ (−2), G♭ → F (−1) | tritone: 6 half steps | +1 | −1 | C | G♭ | D♭ | F
   C | I → ♭II | in I–♭II–V–I | classical, film | ♭II, the Neapolitan, is a predominant a half step above home, at home in minor keys and used in major ones too. | C → D♭ (+1), E → F (+1), G → A♭ (+1)
   D7 | subV7/♭II → ♭II | Tritone substitute | The same tritone as the dominant 7th, with the bass a half step above the target. | D → D♭ (−1), F♯ → F (−1), A → A♭ (−1), C → D♭ (+1)
-Progressions
-Chords in a row, in common use, with D♭ among them.
-  ii–V–I with a tritone substitute: Dm7 D♭7 Cmaj7
-  Imaj7–VI7–ii7–♭II7: Cmaj7 A7 Dm7 D♭7
-  I–♭II–V–I: C D♭ G C
 Cadences
 Ways to end a phrase with D♭.
   Tritone substitute: D♭7 C
@@ -1926,17 +1592,13 @@ Where it can go next, the strongest first.
   Gm | II → v | Down a 5th | The root falls a 5th (up a 4th): the strongest root motion, one step around the circle of 5ths. | keeps D · F♯ → G (+1), A → B♭ (+1)
   E♭ | II → ♭III | Up a half step | The root rises a half step. | D → E♭ (+1), F♯ → G (+1), A → B♭ (+1)
   F | II → IV | in I–II–IV–I | pop, rock | II brings the raised 4th, which falls back to 4 in IV. | keeps A · D → C (−2), F♯ → F (−1)
+  C | II → I | in I–III–IV–II | home | soul | Every chord is major: III and II come from outside the key, and each brings a note a half step above the key’s own. | D → C (−2), F♯ → E (−2), A → G (−2)
 What leads here
 Chords that come before it in C major: the key’s own first, then those from outside.
   A7 | V7/II → II | Secondary dominant | Its 3rd rises a half step to D: for a moment D is treated as home. | keeps A · C♯ → D (+1), E → D (−2), G → F♯ (−1) | tritone: 6 half steps | +1 | −1 | C♯ | G | D | F♯
   C | I → II | in I–II–IV–I | pop, rock | II brings the raised 4th, which falls back to 4 in IV. | C → D (+2), E → F♯ (+2), G → A (+2)
+  F | IV → II | in I–III–IV–II | soul | Every chord is major: III and II come from outside the key, and each brings a note a half step above the key’s own. | keeps A · F → F♯ (+1), C → D (+2)
   E♭7 | subV7/II → II | Tritone substitute | The same tritone as the dominant 7th, with the bass a half step above the target. | E♭ → D (−1), G → F♯ (−1), B♭ → A (−1), D♭ → D (+1)
-Progressions
-Chords in a row, in common use, with D among them.
-  I–II7–V7–I: C D7 G7 C
-  Ragtime progression: C E7 A7 D7 G7 C
-  I–II–IV–I: C D F C
-  vi–II7–IV–I: Am D7 F C
 Keys with this chord
 D major (I) · A major (IV) · G major (V)
 B minor (♭III) · F♯ minor (♭VI) · E minor (♭VII) · G minor (V)
@@ -2010,14 +1672,8 @@ Where it can go next, the strongest first.
 What leads here
 Chords that come before it in C major: the key’s own first, then those from outside.
   B7 | V7/III → III | Secondary dominant | Its 3rd rises a half step to E: for a moment E is treated as home. | keeps B · D♯ → E (+1), F♯ → E (−2), A → G♯ (−1) | tritone: 6 half steps | +1 | −1 | D♯ | A | E | G♯
-  C | I → III | in I–III–IV–iv | rock, pop | III and iv come from outside the key: 5 rises to ♯5 and 6, then falls back through ♭6. | keeps E · C → B (−1), G → G♯ (+1)
+  C | I → III | in I–III–IV–II | soul, rock, pop | Every chord is major: III and II come from outside the key, and each brings a note a half step above the key’s own. | keeps E · C → B (−1), G → G♯ (+1)
   F7 | subV7/III → III | Tritone substitute | The same tritone as the dominant 7th, with the bass a half step above the target. | F → E (−1), A → G♯ (−1), C → B (−1), E♭ → E (+1)
-Progressions
-Chords in a row, in common use, with E among them.
-  I–III7–vi: C E7 Am
-  Ragtime progression: C E7 A7 D7 G7 C
-  I–III–IV–iv: C E F Fm
-  Major-3rds cycle: Cmaj7 E♭7 A♭maj7 B7 Emaj7 G7
 Keys with this chord
 E major (I) · B major (IV) · A major (V)
 C♯ minor (♭III) · G♯ minor (♭VI) · F♯ minor (♭VII) · A minor (V)
@@ -2090,11 +1746,6 @@ What leads here
 Chords that come before it in C major: the key’s own first, then those from outside.
   E7 | V7/VI → VI | Secondary dominant | Its 3rd rises a half step to A: for a moment A is treated as home. | keeps E · G♯ → A (+1), B → A (−2), D → C♯ (−1) | tritone: 6 half steps | +1 | −1 | G♯ | D | A | C♯
   B♭7 | subV7/VI → VI | Tritone substitute | The same tritone as the dominant 7th, with the bass a half step above the target. | B♭ → A (−1), D → C♯ (−1), F → E (−1), A♭ → A (+1)
-Progressions
-Chords in a row, in common use, with A among them.
-  Turnaround with a dominant VI: C A7 Dm G7
-  Ragtime progression: C E7 A7 D7 G7 C
-  Imaj7–VI7–ii7–♭II7: Cmaj7 A7 Dm7 D♭7
 Keys with this chord
 A major (I) · E major (IV) · D major (V)
 F♯ minor (♭III) · C♯ minor (♭VI) · B minor (♭VII) · D minor (V)
@@ -2167,9 +1818,6 @@ What leads here
 Chords that come before it in C major: the key’s own first, then those from outside.
   F♯7 | Dominant 7th | Its 3rd rises a half step to B: for a moment B is treated as home. | keeps F♯ · A♯ → B (+1), C♯ → B (−2), E → D♯ (−1) | tritone: 6 half steps | +1 | −1 | A♯ | E | B | D♯
   C7 | Tritone substitute | The same tritone as the dominant 7th, with the bass a half step above the target. | C → B (−1), E → D♯ (−1), G → F♯ (−1), B♭ → B (+1)
-Progressions
-Chords in a row, in common use, with B among them.
-  Major-3rds cycle: Cmaj7 E♭7 A♭maj7 B7 Emaj7 G7
 Keys with this chord
 B major (I) · F♯ major (IV) · E major (V)
 G♯ minor (♭III) · D♯ minor (♭VI) · C♯ minor (♭VII) · E minor (V)
@@ -2318,12 +1966,6 @@ Chords that come before it in C major: the key’s own first, then those from ou
   C | I → II7 | in I–II7–V7–I | folk, jazz, classical | II7 is the dominant 7th of V: the dominant’s own dominant. | keeps C · E → D (−2), G → F♯ (−1)
   Am | vi → II7 | in vi–II7–IV–I | pop, rock | II7 goes to IV, not to V: its raised 4th falls a half step to 4. | keeps A–C · E → D (−2)
   E♭7 | subV7/II → II7 | Tritone substitute | The same tritone as the dominant 7th, with the bass a half step above the target. | E♭ → D (−1), G → F♯ (−1), B♭ → A (−1), D♭ → C (−1)
-Progressions
-Chords in a row, in common use, with D7 among them.
-  I–II7–V7–I: C D7 G7 C
-  Ragtime progression: C E7 A7 D7 G7 C
-  I–II–IV–I: C D F C
-  vi–II7–IV–I: Am D7 F C
 D7 on its own, in any key
 Color it
 The same root, other colors: add a 6th, a 7th, a 9th, or suspend the 3rd.
@@ -2383,11 +2025,6 @@ Chords that come before it in C major: the key’s own first, then those from ou
   Bm7♭5 | viiø7 → III7 | Minor ii–V, applied | III7 gets its own iiø7: with vi after it, the ii–V–i of the relative minor. | keeps B–D · F → E (−1), A → G♯ (−1)
   C | I → III7 | in I–III7–vi | pop, soul, jazz | III7 is the dominant 7th of vi. | keeps E · C → B (−1), G → G♯ (+1)
   F7 | subV7/III → III7 | Tritone substitute | The same tritone as the dominant 7th, with the bass a half step above the target. | F → E (−1), A → G♯ (−1), C → B (−1), E♭ → D (−1)
-Progressions
-Chords in a row, in common use, with E7 among them.
-  I–III7–vi: C E7 Am
-  Ragtime progression: C E7 A7 D7 G7 C
-  I–III–IV–iv: C E F Fm
 E7 on its own, in any key
 Color it
 The same root, other colors: add a 6th, a 7th, a 9th, or suspend the 3rd.
@@ -2448,11 +2085,6 @@ Chords that come before it in C major: the key’s own first, then those from ou
   C | I → VI7 | in I–VI7–ii–V7 | jazz, blues | Turnaround with a dominant VI. VI7 is the dominant 7th of ii, so the pull starts a chord earlier. | keeps E–G · C → C♯ (+1)
   Cmaj7 | Imaj7 → VI7 | in Imaj7–VI7–ii7–♭II7 | jazz | The turnaround with a tritone substitute for its last chord. | keeps E–G · C → C♯ (+1), B → A (−2)
   B♭7 | subV7/VI → VI7 | Tritone substitute | The same tritone as the dominant 7th, with the bass a half step above the target. | B♭ → A (−1), D → C♯ (−1), F → E (−1), A♭ → G (−1)
-Progressions
-Chords in a row, in common use, with A7 among them.
-  Turnaround with a dominant VI: C A7 Dm G7
-  Ragtime progression: C E7 A7 D7 G7 C
-  Imaj7–VI7–ii7–♭II7: Cmaj7 A7 Dm7 D♭7
 A7 on its own, in any key
 Color it
 The same root, other colors: add a 6th, a 7th, a 9th, or suspend the 3rd.
@@ -2515,45 +2147,6 @@ Chords that come before it in C major: the key’s own first, then those from ou
   F7 | IV7 → I7 | plagal return (blues) | IV7–I7: in a 12-bar blues, bars 6–7. | keeps C · F → G (+2), A → B♭ (+1), E♭ → E (+1)
   Gm7 | v7 → I7 | a ii–V into IV | I7 gets its own ii: with IV after it, the ii–V–I of IV. | keeps G–B♭ · D → C (−2), F → E (−1)
   D♭7 | ♭II7 → I7 | Tritone substitute | The dominant’s tritone over a bass a half step above the tonic: the jazz alternative to V7. | D♭ → C (−1), F → E (−1), A♭ → G (−1), C♭ (B) → B♭ (−1)
-Progressions
-Chords in a row, in common use, with C7 among them.
-  Three-chord song: C F G7 C
-  Four-chord loop: C G Am F
-  50s progression: C Am F G
-  ii–V–I: Dm G C
-  + The 12-bar blues, in brief: C7 F7 C7 G7 F7 C7
-  + vi–IV–I–V: Am F C G
-  + I–IV–V–IV: C F G F
-  + I–V–IV–I: C G F C
-  + Two-chord vamp: C F
-  + I–ii–IV–V: C Dm F G
-  + I–V–ii–IV: C G Dm F
-  + I–iii–IV–V: C Em F G
-  + vi–ii–V–I: Am Dm G C
-  + Mixolydian loop: C B♭ F C
-  + I–IV–vi–V: C F Am G
-  + Pachelbel’s sequence: C G Am Em F C F G
-  + I–♭VI–♭VII–I: C A♭ B♭ C
-  + I–♭III–IV–I: C E♭ F C
-  + I–V–♭VII–IV: C G B♭ F
-  + I–I7–IV–iv: C C7 F Fm
-  + I–III7–vi: C E7 Am
-  + I–II7–V7–I: C D7 G7 C
-  + Turnaround with a dominant VI: C A7 Dm G7
-  + Ragtime progression: C E7 A7 D7 G7 C
-  + Circle of 5ths progression: C F B° Em Am Dm G C
-  + I–ii–iii–IV: C Dm Em F
-  + IV–iii–ii–I: F Em Dm C
-  + I–II–IV–I: C D F C
-  + I–III–IV–iv: C E F Fm
-  + vi–II7–IV–I: Am D7 F C
-  + Gospel and blues turn: C C7 F7 F♯°7 C G7
-  + IV–♯iv°7–V7–I: F F♯°7 G7 C
-  + I–♯i°7–ii7–V7: C C♯°7 Dm7 G7
-  + Major line cliché: C C+ C6 C7 F
-  + iiø7–V7–I: Dø7 G7 C
-  + I–♭II–V–I: C D♭ G C
-32 more
 Cadences
 Ways to end a phrase with C7.
   Authentic cadence: G7 C
@@ -2620,11 +2213,6 @@ Chords that come before it in C major: the key’s own first, then those from ou
   A♭7 | V7/♭II → ♭II7 | Secondary dominant | Its 3rd, C, falls a half step to the new 7th, C♭: the guide-tone line of jazz. | keeps A♭ · C → C♭ (B) (−1), E♭ → D♭ (−2), G♭ → F (−1)
   Dm7 | ii7 → ♭II7 | in ii7–♭II7–Imaj7 | jazz | ii–V–I with a tritone substitute. ♭II7 holds the dominant’s tritone, and the bass falls to home by half steps. | keeps F · D → D♭ (−1), A → A♭ (−1), C → C♭ (B) (−1)
   D7 | subV7/♭II → ♭II7 | Tritone substitute | The same tritone as the dominant 7th, with the bass a half step above the target. | D → D♭ (−1), F♯ → F (−1), A → A♭ (−1), C → C♭ (B) (−1)
-Progressions
-Chords in a row, in common use, with D♭7 among them.
-  ii–V–I with a tritone substitute: Dm7 D♭7 Cmaj7
-  Imaj7–VI7–ii7–♭II7: Cmaj7 A7 Dm7 D♭7
-  I–♭II–V–I: C D♭ G C
 Cadences
 Ways to end a phrase with D♭7.
   Tritone substitute: D♭7 C
@@ -2683,9 +2271,6 @@ What leads here
 Chords that come before it in C major: the key’s own first, then those from outside.
   E♭7 | V7/♭VI → ♭VI7 | Secondary dominant | Its 3rd, G, falls a half step to the new 7th, G♭: the guide-tone line of jazz. | keeps E♭ · G → G♭ (−1), B♭ → A♭ (−2), D♭ → C (−1)
   A7 | subV7/♭VI → ♭VI7 | Tritone substitute | The same tritone as the dominant 7th, with the bass a half step above the target. | A → A♭ (−1), C♯ → C (−1), E → E♭ (−1), G → G♭ (−1)
-Progressions
-Chords in a row, in common use, with A♭7 among them.
-  I–♭VI–♭VII–I: C A♭ B♭ C
 Cadences
 Ways to end a phrase with A♭7.
   Aeolian cadence: A♭ B♭ C
@@ -2744,10 +2329,6 @@ What leads here
 Chords that come before it in C major: the key’s own first, then those from outside.
   F | IV → ♯iv°7 | in IV–♯iv°7–V7–I | gospel, jazz | The bass climbs by half steps, 4 ♯4 5; ♯iv°7 is the leading-tone chord of V. | keeps A–C · F → F♯ (+1)
   F7 | IV7 → ♯iv°7 | in I–I7–IV7–♯iv°7–I–V7 | blues, gospel | Gospel and blues turn. ♯iv°7 lifts IV’s root a half step. Players often put home’s 5 in the bass next, so that it walks 4 ♯4 5. | keeps A–C–E♭ · F → F♯ (+1)
-Progressions
-Chords in a row, in common use, with F♯°7 among them.
-  Gospel and blues turn: C C7 F7 F♯°7 C G7
-  IV–♯iv°7–V7–I: F F♯°7 G7 C
 F♯°7 on its own, in any key
 Where it pulls
 Where its own notes lead, read from its own root.
@@ -2798,7 +2379,7 @@ Common chords to play next.
   + D7 | I6 → II7 | in I–II7–V7–I | folk, jazz, classical
   + A7 | I6 → VI7 | in I–VI7–ii–V7 | jazz, blues | ↑
   + D | I6 → II | in I–II–IV–I | pop, rock
-  + E | I6 → III | in I–III–IV–iv | rock, pop
+  + E | I6 → III | in I–III–IV–II | soul, rock, pop
   + D♭ | I6 → ♭II | in I–♭II–V–I | classical, film
   + E♭7 | I6 → ♭III7 | in Imaj7–♭III7–♭VImaj7–VII7–IIImaj7–V7 | jazz
 9 more
@@ -2812,51 +2393,14 @@ Chords that come before it in C major: the key’s own first, then those from ou
   Fm | iv → I6 | Minor plagal cadence | The iv borrowed from the parallel minor: its ♭6 sinks a half step to the 5th. | keeps C · F → E (−1), A♭ → G (−1)
   B♭ | ♭VII → I6 | Mixolydian cadence | From a whole step below, as in rock (♭VII–I, or I–♭VII–IV–I): a gentler close with no leading tone. With a 7th, ♭VII7–I (often iv–♭VII7–I), it is jazz’s backdoor cadence. | B♭ → A (−1), D → C (−2), F → E (−1)
   C+ | I+ → I6 | in I–I+–I6–I7–IV | pop, jazz | Major line cliché. One voice climbs by half steps over a held chord: 5 ♯5 6 ♭7. The ♭7 then falls a half step to 6, the 3rd of IV. | keeps C–E · G♯ → G (−1)
+  + D | II → I6 | in I–III–IV–II | soul
   + B♭7 | ♭VII7 → I6 | in IVmaj7–iv7–♭VII7–Imaj7 | jazz, soul
   + D♭7 | ♭II7 → I6 | Tritone substitute
-2 more
+3 more
 Stands in for
 Chords that can do the same job: swap one in for variety.
   Em | iii | Also tonic, 2 notes shared | keeps E–G · C → B (−1), A → G (−2)
   Am | vi | Also tonic, 3 notes shared | keeps C–E–A · G → A (+2)
-Progressions
-Chords in a row, in common use, with C6 among them.
-  Three-chord song: C F G7 C
-  Four-chord loop: C G Am F
-  50s progression: C Am F G
-  ii–V–I: Dm G C
-  + vi–IV–I–V: Am F C G
-  + I–IV–V–IV: C F G F
-  + I–V–IV–I: C G F C
-  + Two-chord vamp: C F
-  + I–ii–IV–V: C Dm F G
-  + I–V–ii–IV: C G Dm F
-  + I–iii–IV–V: C Em F G
-  + vi–ii–V–I: Am Dm G C
-  + Mixolydian loop: C B♭ F C
-  + I–IV–vi–V: C F Am G
-  + Pachelbel’s sequence: C G Am Em F C F G
-  + I–♭VI–♭VII–I: C A♭ B♭ C
-  + I–♭III–IV–I: C E♭ F C
-  + I–V–♭VII–IV: C G B♭ F
-  + I–I7–IV–iv: C C7 F Fm
-  + I–III7–vi: C E7 Am
-  + I–II7–V7–I: C D7 G7 C
-  + Turnaround with a dominant VI: C A7 Dm G7
-  + Ragtime progression: C E7 A7 D7 G7 C
-  + Circle of 5ths progression: C F B° Em Am Dm G C
-  + I–ii–iii–IV: C Dm Em F
-  + IV–iii–ii–I: F Em Dm C
-  + I–II–IV–I: C D F C
-  + I–III–IV–iv: C E F Fm
-  + vi–II7–IV–I: Am D7 F C
-  + Gospel and blues turn: C C7 F7 F♯°7 C G7
-  + IV–♯iv°7–V7–I: F F♯°7 G7 C
-  + I–♯i°7–ii7–V7: C C♯°7 Dm7 G7
-  + Major line cliché: C C+ C6 C7 F
-  + iiø7–V7–I: Dø7 G7 C
-  + I–♭II–V–I: C D♭ G C
-31 more
 Cadences
 Ways to end a phrase with C6.
   Authentic cadence: G7 C
@@ -2920,6 +2464,7 @@ Common chords to play next.
   B° | IV6 → vii° | Predominant to dominant | IV–vii°: vii° is V7 without its root, so this is IV–V7 in lighter dress; also a step in the fifths sequence IV–vii°–iii–vi. | keeps F–D · A → B (+2), C → B (−1)
   B♭ | IV6 → ♭VII | Down a 5th | The root falls a 5th (up a 4th): the strongest root motion, one step around the circle of 5ths. | keeps F–D · A → B♭ (+1), C → B♭ (−2)
   Fm | IV6 → iv | in I–I7–IV–iv | gospel, pop, jazz | A line falls inside the chords, 1 ♭7 6 ♭6, on its way to 5. | keeps F–C · A → A♭ (−1), D → C (−2)
+  D | IV6 → II | in I–III–IV–II | soul | Every chord is major: III and II come from outside the key, and each brings a note a half step above the key’s own. | keeps A–D · F → F♯ (+1), C → D (+2)
 What leads here
 Chords that come before it in C major: the key’s own first, then those from outside.
   C | I → IV6 | Tonic to subdominant | Home to the subdominant: the first move of I–IV–V–I. | keeps C · E → F (+1), G → F (−2)
@@ -2930,7 +2475,7 @@ Chords that come before it in C major: the key’s own first, then those from ou
   C7 | V7/IV → IV6 | Secondary dominant | keeps C · E → D (−2), G → F (−2), B♭ → A (−1)
   B♭ | ♭VII → IV6 | in I–♭VII–IV–I | rock, pop | Mixolydian loop. Two falls of a 4th, ♭VII to IV to I: the plagal move twice, with no leading tone. | keeps D–F · B♭ → A (−1)
   E♭ | ♭III → IV6 | in I–♭III–IV–I | rock, blues | ♭III is borrowed from the parallel minor; the roots are notes of the minor pentatonic. | E♭ → D (−1), G → F (−2), B♭ → A (−1)
-  + E | III → IV6 | in I–III–IV–iv | rock, pop
+  + E | III → IV6 | in I–III–IV–II | soul, rock, pop
   + D | II → IV6 | in I–II–IV–I | pop, rock
   + D7 | II7 → IV6 | in vi–II7–IV–I | pop, rock
   + G♭7 | subV7/IV → IV6 | Tritone substitute
@@ -2938,36 +2483,6 @@ Chords that come before it in C major: the key’s own first, then those from ou
 Stands in for
 Chords that can do the same job: swap one in for variety.
   Dm | ii | Also subdominant, 3 notes shared | keeps F–A–D · C → D (+2)
-Progressions
-Chords in a row, in common use, with F6 among them.
-  Three-chord song: C F G7 C
-  Four-chord loop: C G Am F
-  50s progression: C Am F G
-  vi–IV–I–V: Am F C G
-  + I–IV–V–IV: C F G F
-  + I–V–IV–I: C G F C
-  + Two-chord vamp: C F
-  + I–ii–IV–V: C Dm F G
-  + I–V–ii–IV: C G Dm F
-  + I–iii–IV–V: C Em F G
-  + Mixolydian loop: C B♭ F C
-  + I–IV–vi–V: C F Am G
-  + vi–V–IV–V: Am G F G
-  + IV–V–vi: F G Am
-  + Pachelbel’s sequence: C G Am Em F C F G
-  + I–♭III–IV–I: C E♭ F C
-  + I–V–♭VII–IV: C G B♭ F
-  + I–I7–IV–iv: C C7 F Fm
-  + Circle of 5ths progression: C F B° Em Am Dm G C
-  + Royal road (J-pop): F G Em Am
-  + I–ii–iii–IV: C Dm Em F
-  + IV–iii–ii–I: F Em Dm C
-  + I–II–IV–I: C D F C
-  + I–III–IV–iv: C E F Fm
-  + vi–II7–IV–I: Am D7 F C
-  + IV–♯iv°7–V7–I: F F♯°7 G7 C
-  + Major line cliché: C C+ C6 C7 F
-23 more
 Cadences
 Ways to end a phrase with F6.
   Plagal cadence: F C
@@ -3029,7 +2544,7 @@ Common chords to play next.
   + D7 | Iadd9 → II7 | in I–II7–V7–I | folk, jazz, classical
   + A7 | Iadd9 → VI7 | in I–VI7–ii–V7 | jazz, blues
   + D | Iadd9 → II | in I–II–IV–I | pop, rock
-  + E | Iadd9 → III | in I–III–IV–iv | rock, pop
+  + E | Iadd9 → III | in I–III–IV–II | soul, rock, pop
   + D♭ | Iadd9 → ♭II | in I–♭II–V–I | classical, film
   + E♭7 | Iadd9 → ♭III7 | in Imaj7–♭III7–♭VImaj7–VII7–IIImaj7–V7 | jazz
 9 more
@@ -3042,50 +2557,14 @@ Chords that come before it in C major: the key’s own first, then those from ou
   B° | vii° → Iadd9 | Leading-tone chord | Dominant function without the dominant’s root: its root, the leading tone, rises a half step to the tonic. | keeps D · B → C (+1), F → E (−1)
   Fm | iv → Iadd9 | Minor plagal cadence | The iv borrowed from the parallel minor: its ♭6 sinks a half step to the 5th. | keeps C · F → E (−1), A♭ → G (−1)
   B♭ | ♭VII → Iadd9 | Mixolydian cadence | From a whole step below, as in rock (♭VII–I, or I–♭VII–IV–I): a gentler close with no leading tone. With a 7th, ♭VII7–I (often iv–♭VII7–I), it is jazz’s backdoor cadence. | keeps D · B♭ → C (+2), F → E (−1)
-  B♭7 | ♭VII7 → Iadd9 | in IVmaj7–iv7–♭VII7–Imaj7 | jazz, soul | Backdoor ii–V. iv7 and ♭VII7 are borrowed from the parallel minor, and ♭VII7 steps up to home. | keeps D · B♭ → C (+2), F → E (−1), A♭ → G (−1)
-  D♭7 | ♭II7 → Iadd9 | Tritone substitute | The dominant’s tritone over a bass a half step above the tonic: the jazz alternative to V7. | D♭ → D (+1), F → E (−1), A♭ → G (−1), C♭ (B) → C (+1)
+  D | II → Iadd9 | in I–III–IV–II | soul | Every chord is major: III and II come from outside the key, and each brings a note a half step above the key’s own. | keeps D · F♯ → G (+1), A → G (−2)
+  + B♭7 | ♭VII7 → Iadd9 | in IVmaj7–iv7–♭VII7–Imaj7 | jazz, soul
+  + D♭7 | ♭II7 → Iadd9 | Tritone substitute
+2 more
 Stands in for
 Chords that can do the same job: swap one in for variety.
   Em | iii | Also tonic, 2 notes shared | keeps E–G · C → B (−1), D → E (+2)
   Am | vi | Also tonic, 2 notes shared | keeps C–E · G → A (+2), D → C (−2)
-Progressions
-Chords in a row, in common use, with Cadd9 among them.
-  Three-chord song: C F G7 C
-  Four-chord loop: C G Am F
-  50s progression: C Am F G
-  ii–V–I: Dm G C
-  + vi–IV–I–V: Am F C G
-  + I–IV–V–IV: C F G F
-  + I–V–IV–I: C G F C
-  + Two-chord vamp: C F
-  + I–ii–IV–V: C Dm F G
-  + I–V–ii–IV: C G Dm F
-  + I–iii–IV–V: C Em F G
-  + vi–ii–V–I: Am Dm G C
-  + Mixolydian loop: C B♭ F C
-  + I–IV–vi–V: C F Am G
-  + Pachelbel’s sequence: C G Am Em F C F G
-  + I–♭VI–♭VII–I: C A♭ B♭ C
-  + I–♭III–IV–I: C E♭ F C
-  + I–V–♭VII–IV: C G B♭ F
-  + I–I7–IV–iv: C C7 F Fm
-  + I–III7–vi: C E7 Am
-  + I–II7–V7–I: C D7 G7 C
-  + Turnaround with a dominant VI: C A7 Dm G7
-  + Ragtime progression: C E7 A7 D7 G7 C
-  + Circle of 5ths progression: C F B° Em Am Dm G C
-  + I–ii–iii–IV: C Dm Em F
-  + IV–iii–ii–I: F Em Dm C
-  + I–II–IV–I: C D F C
-  + I–III–IV–iv: C E F Fm
-  + vi–II7–IV–I: Am D7 F C
-  + Gospel and blues turn: C C7 F7 F♯°7 C G7
-  + IV–♯iv°7–V7–I: F F♯°7 G7 C
-  + I–♯i°7–ii7–V7: C C♯°7 Dm7 G7
-  + Major line cliché: C C+ C6 C7 F
-  + iiø7–V7–I: Dø7 G7 C
-  + I–♭II–V–I: C D♭ G C
-31 more
 Cadences
 Ways to end a phrase with Cadd9.
   Authentic cadence: G7 C
@@ -3241,7 +2720,7 @@ Common chords to play next.
   + F7 | I → II7 | in I–II7–V7–I | folk, jazz, classical
   + C7 | I → VI7 | in I–VI7–ii–V7 | jazz, blues
   + F | I → II | in I–II–IV–I | pop, rock
-  + G | I → III | in I–III–IV–iv | rock, pop
+  + G | I → III | in I–III–IV–II | soul, rock, pop
   + E°7 | I → ♯i°7 | in I–♯i°7–ii7–V7 | jazz
   + E♭+ | I → I+ | in I–I+–I6–I7–IV | pop, jazz | ↑
   + F♭ | I → ♭II | in I–♭II–V–I | classical, film
@@ -3261,58 +2740,14 @@ Chords that come before it in E♭ major: the key’s own first, then those from
   + D7 | Deceptive resolution
   + C♭ | ♭VI → I | Borrowed ♭VI home (chromatic mediant)
   + D♭7 | ♭VII7 → I | Backdoor cadence
+  + F | II → I | in I–III–IV–II | soul
   + A°7 | ♯iv°7 → I | in I–I7–IV7–♯iv°7–I–V7 | blues, gospel
   + E7 | ♭II7 → I | Tritone substitute
-6 more
+7 more
 Stands in for
 Chords that can do the same job: swap one in for variety.
   Gm | iii | Also tonic, 2 notes shared | keeps G–B♭ · E♭ → D (−1)
   Cm | vi | Also tonic, 2 notes shared | keeps E♭–G · B♭ → C (+2)
-Progressions
-Chords in a row, in common use, with E♭ among them.
-  Three-chord song: E♭ A♭ B♭7 E♭
-  Four-chord loop: E♭ B♭ Cm A♭
-  50s progression: E♭ Cm A♭ B♭
-  ii–V–I: Fm B♭ E♭
-  + The 12-bar blues, in brief: E♭7 A♭7 E♭7 B♭7 A♭7 E♭7
-  + vi–IV–I–V: Cm A♭ E♭ B♭
-  + I–IV–V–IV: E♭ A♭ B♭ A♭
-  + I–V–IV–I: E♭ B♭ A♭ E♭
-  + Two-chord vamp: E♭ A♭
-  + I–ii–IV–V: E♭ Fm A♭ B♭
-  + I–V–ii–IV: E♭ B♭ Fm A♭
-  + I–iii–IV–V: E♭ Gm A♭ B♭
-  + ii–V–I in 7ths: Fm7 B♭7 E♭maj7
-  + Turnaround: E♭maj7 Cm7 Fm7 B♭7
-  + vi–ii–V–I: Cm Fm B♭ E♭
-  + Mixolydian loop: E♭ D♭ A♭ E♭
-  + I–IV–vi–V: E♭ A♭ Cm B♭
-  + Pachelbel’s sequence: E♭ B♭ Cm Gm A♭ E♭ A♭ B♭
-  + I–♭VI–♭VII–I: E♭ C♭ D♭ E♭
-  + I–♭III–IV–I: E♭ G♭ A♭ E♭
-  + I–V–♭VII–IV: E♭ B♭ D♭ A♭
-  + I–I7–IV–iv: E♭ E♭7 A♭ A♭m
-  + I–III7–vi: E♭ G7 Cm
-  + I–II7–V7–I: E♭ F7 B♭7 E♭
-  + Turnaround with a dominant VI: E♭ C7 Fm B♭7
-  + Ragtime progression: E♭ G7 C7 F7 B♭7 E♭
-  + Circle of 5ths progression: E♭ A♭ D° Gm Cm Fm B♭ E♭
-  + I–ii–iii–IV: E♭ Fm Gm A♭
-  + IV–iii–ii–I: A♭ Gm Fm E♭
-  + I–II–IV–I: E♭ F A♭ E♭
-  + I–III–IV–iv: E♭ G A♭ A♭m
-  + vi–II7–IV–I: Cm F7 A♭ E♭
-  + Gospel and blues turn: E♭ E♭7 A♭7 A°7 E♭ B♭7
-  + IV–♯iv°7–V7–I: A♭ A°7 B♭7 E♭
-  + I–♯i°7–ii7–V7: E♭ E°7 Fm7 B♭7
-  + Backdoor ii–V: A♭maj7 A♭m7 D♭7 E♭maj7
-  + Major line cliché: E♭ E♭+ E♭6 E♭7 A♭
-  + ii–V–I with a tritone substitute: Fm7 E7 E♭maj7
-  + Imaj7–VI7–ii7–♭II7: E♭maj7 C7 Fm7 E7
-  + iiø7–V7–I: Fø7 B♭7 E♭
-  + I–♭II–V–I: E♭ F♭ B♭ E♭
-  + Major-3rds cycle: E♭maj7 G♭7 C♭maj7 D7 Gmaj7 B♭7
-38 more
 Cadences
 Ways to end a phrase with E♭.
   Authentic cadence: B♭7 E♭
@@ -3415,23 +2850,6 @@ Chords that come before it in E♭ major: the key’s own first, then those from
 Stands in for
 Chords that can do the same job: swap one in for variety.
   A♭ | IV | Also subdominant, 2 notes shared | keeps A♭–C · F → E♭ (−2)
-Progressions
-Chords in a row, in common use, with Fm among them.
-  ii–V–I: Fm B♭ E♭
-  I–ii–IV–V: E♭ Fm A♭ B♭
-  I–V–ii–IV: E♭ B♭ Fm A♭
-  ii–V–I in 7ths: Fm7 B♭7 E♭maj7
-  + Turnaround: E♭maj7 Cm7 Fm7 B♭7
-  + vi–ii–V–I: Cm Fm B♭ E♭
-  + Turnaround with a dominant VI: E♭ C7 Fm B♭7
-  + iii7–vi7–ii7–V7: Gm7 Cm7 Fm7 B♭7
-  + Circle of 5ths progression: E♭ A♭ D° Gm Cm Fm B♭ E♭
-  + I–ii–iii–IV: E♭ Fm Gm A♭
-  + IV–iii–ii–I: A♭ Gm Fm E♭
-  + I–♯i°7–ii7–V7: E♭ E°7 Fm7 B♭7
-  + ii–V–I with a tritone substitute: Fm7 E7 E♭maj7
-  + Imaj7–VI7–ii7–♭II7: E♭maj7 C7 Fm7 E7
-10 more
 Keys with this chord
 Fm is also vi in A♭ major: Fm → E♭7 → A♭.
 E♭ major (ii) · D♭ major (iii) · A♭ major (vi)
@@ -3509,16 +2927,6 @@ Chords that come before it in E♭ major: the key’s own first, then those from
 Stands in for
 Chords that can do the same job: swap one in for variety.
   E♭ | I | Also tonic, 2 notes shared | keeps G–B♭ · D → E♭ (+1)
-Progressions
-Chords in a row, in common use, with Gm among them.
-  I–iii–IV–V: E♭ Gm A♭ B♭
-  Pachelbel’s sequence: E♭ B♭ Cm Gm A♭ E♭ A♭ B♭
-  iii7–vi7–ii7–V7: Gm7 Cm7 Fm7 B♭7
-  Circle of 5ths progression: E♭ A♭ D° Gm Cm Fm B♭ E♭
-  + Royal road (J-pop): A♭ B♭ Gm Cm
-  + I–ii–iii–IV: E♭ Fm Gm A♭
-  + IV–iii–ii–I: A♭ Gm Fm E♭
-3 more
 Keys with this chord
 Gm is also vi in B♭ major: Gm → F7 → B♭.
 F major (ii) · E♭ major (iii) · B♭ major (vi)
@@ -3587,8 +2995,9 @@ Common chords to play next.
   + B♭m | IV → v | Up a whole step
   + A♭m | IV → iv | Modal mixture | P
   + D♭7 | IV → ♭VII7 | Descending fifth
+  + F | IV → II | in I–III–IV–II | soul
   + A°7 | IV → ♯iv°7 | in IV–♯iv°7–V7–I | gospel, jazz
-4 more
+5 more
 What leads here
 Chords that come before it in E♭ major: the key’s own first, then those from outside.
   E♭ | I → IV | Tonic to subdominant | Home to the subdominant: the first move of I–IV–V–I. | keeps E♭ · G → A♭ (+1), B♭ → C (+2)
@@ -3610,39 +3019,6 @@ Chords that come before it in E♭ major: the key’s own first, then those from
 Stands in for
 Chords that can do the same job: swap one in for variety.
   Fm | ii | Also subdominant, 2 notes shared | keeps A♭–C · E♭ → F (+2)
-Progressions
-Chords in a row, in common use, with A♭ among them.
-  Three-chord song: E♭ A♭ B♭7 E♭
-  Four-chord loop: E♭ B♭ Cm A♭
-  50s progression: E♭ Cm A♭ B♭
-  The 12-bar blues, in brief: E♭7 A♭7 E♭7 B♭7 A♭7 E♭7
-  + vi–IV–I–V: Cm A♭ E♭ B♭
-  + I–IV–V–IV: E♭ A♭ B♭ A♭
-  + I–V–IV–I: E♭ B♭ A♭ E♭
-  + Two-chord vamp: E♭ A♭
-  + I–ii–IV–V: E♭ Fm A♭ B♭
-  + I–V–ii–IV: E♭ B♭ Fm A♭
-  + I–iii–IV–V: E♭ Gm A♭ B♭
-  + Mixolydian loop: E♭ D♭ A♭ E♭
-  + I–IV–vi–V: E♭ A♭ Cm B♭
-  + vi–V–IV–V: Cm B♭ A♭ B♭
-  + IV–V–vi: A♭ B♭ Cm
-  + Pachelbel’s sequence: E♭ B♭ Cm Gm A♭ E♭ A♭ B♭
-  + I–♭III–IV–I: E♭ G♭ A♭ E♭
-  + I–V–♭VII–IV: E♭ B♭ D♭ A♭
-  + I–I7–IV–iv: E♭ E♭7 A♭ A♭m
-  + Circle of 5ths progression: E♭ A♭ D° Gm Cm Fm B♭ E♭
-  + Royal road (J-pop): A♭ B♭ Gm Cm
-  + I–ii–iii–IV: E♭ Fm Gm A♭
-  + IV–iii–ii–I: A♭ Gm Fm E♭
-  + I–II–IV–I: E♭ F A♭ E♭
-  + I–III–IV–iv: E♭ G A♭ A♭m
-  + vi–II7–IV–I: Cm F7 A♭ E♭
-  + Gospel and blues turn: E♭ E♭7 A♭7 A°7 E♭ B♭7
-  + IV–♯iv°7–V7–I: A♭ A°7 B♭7 E♭
-  + Backdoor ii–V: A♭maj7 A♭m7 D♭7 E♭maj7
-  + Major line cliché: E♭ E♭+ E♭6 E♭7 A♭
-26 more
 Cadences
 Ways to end a phrase with A♭.
   Plagal cadence: A♭ E♭
@@ -3741,40 +3117,6 @@ Chords that come before it in E♭ major: the key’s own first, then those from
 Stands in for
 Chords that can do the same job: swap one in for variety.
   D° | vii° | Also dominant, 2 notes shared | keeps D–F · B♭ → A♭ (−2)
-Progressions
-Chords in a row, in common use, with B♭ among them.
-  Three-chord song: E♭ A♭ B♭7 E♭
-  Four-chord loop: E♭ B♭ Cm A♭
-  50s progression: E♭ Cm A♭ B♭
-  ii–V–I: Fm B♭ E♭
-  + The 12-bar blues, in brief: E♭7 A♭7 E♭7 B♭7 A♭7 E♭7
-  + vi–IV–I–V: Cm A♭ E♭ B♭
-  + I–IV–V–IV: E♭ A♭ B♭ A♭
-  + I–V–IV–I: E♭ B♭ A♭ E♭
-  + I–ii–IV–V: E♭ Fm A♭ B♭
-  + I–V–ii–IV: E♭ B♭ Fm A♭
-  + I–iii–IV–V: E♭ Gm A♭ B♭
-  + ii–V–I in 7ths: Fm7 B♭7 E♭maj7
-  + Turnaround: E♭maj7 Cm7 Fm7 B♭7
-  + vi–ii–V–I: Cm Fm B♭ E♭
-  + I–IV–vi–V: E♭ A♭ Cm B♭
-  + vi–V–IV–V: Cm B♭ A♭ B♭
-  + IV–V–vi: A♭ B♭ Cm
-  + Pachelbel’s sequence: E♭ B♭ Cm Gm A♭ E♭ A♭ B♭
-  + I–V–♭VII–IV: E♭ B♭ D♭ A♭
-  + I–II7–V7–I: E♭ F7 B♭7 E♭
-  + Turnaround with a dominant VI: E♭ C7 Fm B♭7
-  + iii7–vi7–ii7–V7: Gm7 Cm7 Fm7 B♭7
-  + Ragtime progression: E♭ G7 C7 F7 B♭7 E♭
-  + Circle of 5ths progression: E♭ A♭ D° Gm Cm Fm B♭ E♭
-  + Royal road (J-pop): A♭ B♭ Gm Cm
-  + Gospel and blues turn: E♭ E♭7 A♭7 A°7 E♭ B♭7
-  + IV–♯iv°7–V7–I: A♭ A°7 B♭7 E♭
-  + I–♯i°7–ii7–V7: E♭ E°7 Fm7 B♭7
-  + iiø7–V7–I: Fø7 B♭7 E♭
-  + I–♭II–V–I: E♭ F♭ B♭ E♭
-  + Major-3rds cycle: E♭maj7 G♭7 C♭maj7 D7 Gmaj7 B♭7
-27 more
 Cadences
 Ways to end a phrase with B♭.
   Authentic cadence: B♭7 E♭
@@ -3868,23 +3210,6 @@ Chords that come before it in E♭ major: the key’s own first, then those from
 Stands in for
 Chords that can do the same job: swap one in for variety.
   E♭ | I | Also tonic, 2 notes shared | keeps E♭–G · C → B♭ (−2)
-Progressions
-Chords in a row, in common use, with Cm among them.
-  Four-chord loop: E♭ B♭ Cm A♭
-  50s progression: E♭ Cm A♭ B♭
-  vi–IV–I–V: Cm A♭ E♭ B♭
-  Turnaround: E♭maj7 Cm7 Fm7 B♭7
-  + vi–ii–V–I: Cm Fm B♭ E♭
-  + I–IV–vi–V: E♭ A♭ Cm B♭
-  + vi–V–IV–V: Cm B♭ A♭ B♭
-  + IV–V–vi: A♭ B♭ Cm
-  + Pachelbel’s sequence: E♭ B♭ Cm Gm A♭ E♭ A♭ B♭
-  + I–III7–vi: E♭ G7 Cm
-  + iii7–vi7–ii7–V7: Gm7 Cm7 Fm7 B♭7
-  + Circle of 5ths progression: E♭ A♭ D° Gm Cm Fm B♭ E♭
-  + Royal road (J-pop): A♭ B♭ Gm Cm
-  + vi–II7–IV–I: Cm F7 A♭ E♭
-10 more
 Cadences
 Ways to end a phrase with Cm.
   Deceptive cadence: B♭7 Cm
@@ -3955,9 +3280,6 @@ Chords that come before it in E♭ major: the key’s own first, then those from
 Stands in for
 Chords that can do the same job: swap one in for variety.
   B♭ | V | Also dominant, 2 notes shared | keeps D–F · A♭ → B♭ (+2)
-Progressions
-Chords in a row, in common use, with D° among them.
-  Circle of 5ths progression: E♭ A♭ D° Gm Cm Fm B♭ E♭
 D° on its own, in any key
 Where it can resolve
 Its cadences and strong steps, each in the key that gives it.
@@ -4006,7 +3328,7 @@ Common chords to play next.
   + G7 | Imaj7 → III7 | in I–III7–vi | pop, soul, jazz
   + F7 | Imaj7 → II7 | in I–II7–V7–I | folk, jazz, classical
   + F | Imaj7 → II | in I–II–IV–I | pop, rock
-  + G | Imaj7 → III | in I–III–IV–iv | rock, pop
+  + G | Imaj7 → III | in I–III–IV–II | soul, rock, pop
   + F♭ | Imaj7 → ♭II | in I–♭II–V–I | classical, film
 11 more
 What leads here
@@ -4019,55 +3341,13 @@ Chords that come before it in E♭ major: the key’s own first, then those from
   A♭m | iv → Imaj7 | Minor plagal cadence | The iv borrowed from the parallel minor: its ♭6 sinks a half step to the 5th. | keeps E♭ · A♭ → G (−1), C♭ (B) → B♭ (−1)
   D♭ | ♭VII → Imaj7 | Mixolydian cadence | From a whole step below, as in rock (♭VII–I, or I–♭VII–IV–I): a gentler close with no leading tone. With a 7th, ♭VII7–I (often iv–♭VII7–I), it is jazz’s backdoor cadence. | D♭ → D (+1), F → E♭ (−2), A♭ → G (−1)
   D♭7 | ♭VII7 → Imaj7 | in IVmaj7–iv7–♭VII7–Imaj7 | jazz, soul | Backdoor ii–V. iv7 and ♭VII7 are borrowed from the parallel minor, and ♭VII7 steps up to home. | D♭ → D (+1), F → E♭ (−2), A♭ → G (−1), C♭ (B) → B♭ (−1)
-  E7 | ♭II7 → Imaj7 | Tritone substitute | The dominant’s tritone over a bass a half step above the tonic: the jazz alternative to V7. | keeps D · E → E♭ (−1), G♯ → G (−1), B → B♭ (−1)
+  + F | II → Imaj7 | in I–III–IV–II | soul
+  + E7 | ♭II7 → Imaj7 | Tritone substitute
+2 more
 Stands in for
 Chords that can do the same job: swap one in for variety.
   Gm | iii | Also tonic, 3 notes shared | keeps G–B♭–D · E♭ → D (−1)
   Cm | vi | Also tonic, 2 notes shared | keeps E♭–G · B♭ → C (+2), D → E♭ (+1)
-Progressions
-Chords in a row, in common use, with E♭maj7 among them.
-  Three-chord song: E♭ A♭ B♭7 E♭
-  Four-chord loop: E♭ B♭ Cm A♭
-  50s progression: E♭ Cm A♭ B♭
-  ii–V–I: Fm B♭ E♭
-  + vi–IV–I–V: Cm A♭ E♭ B♭
-  + I–IV–V–IV: E♭ A♭ B♭ A♭
-  + I–V–IV–I: E♭ B♭ A♭ E♭
-  + Two-chord vamp: E♭ A♭
-  + I–ii–IV–V: E♭ Fm A♭ B♭
-  + I–V–ii–IV: E♭ B♭ Fm A♭
-  + I–iii–IV–V: E♭ Gm A♭ B♭
-  + ii–V–I in 7ths: Fm7 B♭7 E♭maj7
-  + Turnaround: E♭maj7 Cm7 Fm7 B♭7
-  + vi–ii–V–I: Cm Fm B♭ E♭
-  + Mixolydian loop: E♭ D♭ A♭ E♭
-  + I–IV–vi–V: E♭ A♭ Cm B♭
-  + Pachelbel’s sequence: E♭ B♭ Cm Gm A♭ E♭ A♭ B♭
-  + I–♭VI–♭VII–I: E♭ C♭ D♭ E♭
-  + I–♭III–IV–I: E♭ G♭ A♭ E♭
-  + I–V–♭VII–IV: E♭ B♭ D♭ A♭
-  + I–I7–IV–iv: E♭ E♭7 A♭ A♭m
-  + I–III7–vi: E♭ G7 Cm
-  + I–II7–V7–I: E♭ F7 B♭7 E♭
-  + Turnaround with a dominant VI: E♭ C7 Fm B♭7
-  + Ragtime progression: E♭ G7 C7 F7 B♭7 E♭
-  + Circle of 5ths progression: E♭ A♭ D° Gm Cm Fm B♭ E♭
-  + I–ii–iii–IV: E♭ Fm Gm A♭
-  + IV–iii–ii–I: A♭ Gm Fm E♭
-  + I–II–IV–I: E♭ F A♭ E♭
-  + I–III–IV–iv: E♭ G A♭ A♭m
-  + vi–II7–IV–I: Cm F7 A♭ E♭
-  + Gospel and blues turn: E♭ E♭7 A♭7 A°7 E♭ B♭7
-  + IV–♯iv°7–V7–I: A♭ A°7 B♭7 E♭
-  + I–♯i°7–ii7–V7: E♭ E°7 Fm7 B♭7
-  + Backdoor ii–V: A♭maj7 A♭m7 D♭7 E♭maj7
-  + Major line cliché: E♭ E♭+ E♭6 E♭7 A♭
-  + ii–V–I with a tritone substitute: Fm7 E7 E♭maj7
-  + Imaj7–VI7–ii7–♭II7: E♭maj7 C7 Fm7 E7
-  + iiø7–V7–I: Fø7 B♭7 E♭
-  + I–♭II–V–I: E♭ F♭ B♭ E♭
-  + Major-3rds cycle: E♭maj7 G♭7 C♭maj7 D7 Gmaj7 B♭7
-37 more
 Cadences
 Ways to end a phrase with E♭maj7.
   Authentic cadence: B♭7 E♭
@@ -4143,23 +3423,6 @@ Chords that come before it in E♭ major: the key’s own first, then those from
 Stands in for
 Chords that can do the same job: swap one in for variety.
   A♭ | IV | Also subdominant, 3 notes shared | keeps A♭–C–E♭ · F → E♭ (−2)
-Progressions
-Chords in a row, in common use, with Fm7 among them.
-  ii–V–I: Fm B♭ E♭
-  I–ii–IV–V: E♭ Fm A♭ B♭
-  I–V–ii–IV: E♭ B♭ Fm A♭
-  ii–V–I in 7ths: Fm7 B♭7 E♭maj7
-  + Turnaround: E♭maj7 Cm7 Fm7 B♭7
-  + vi–ii–V–I: Cm Fm B♭ E♭
-  + Turnaround with a dominant VI: E♭ C7 Fm B♭7
-  + iii7–vi7–ii7–V7: Gm7 Cm7 Fm7 B♭7
-  + Circle of 5ths progression: E♭ A♭ D° Gm Cm Fm B♭ E♭
-  + I–ii–iii–IV: E♭ Fm Gm A♭
-  + IV–iii–ii–I: A♭ Gm Fm E♭
-  + I–♯i°7–ii7–V7: E♭ E°7 Fm7 B♭7
-  + ii–V–I with a tritone substitute: Fm7 E7 E♭maj7
-  + Imaj7–VI7–ii7–♭II7: E♭maj7 C7 Fm7 E7
-10 more
 Fm7 on its own, in any key
 Color it
 The same root, other colors: add a 6th, a 7th, a 9th, or suspend the 3rd.
@@ -4223,16 +3486,6 @@ Chords that come before it in E♭ major: the key’s own first, then those from
 Stands in for
 Chords that can do the same job: swap one in for variety.
   E♭ | I | Also tonic, 2 notes shared | keeps G–B♭ · D → E♭ (+1), F → E♭ (−2)
-Progressions
-Chords in a row, in common use, with Gm7 among them.
-  I–iii–IV–V: E♭ Gm A♭ B♭
-  Pachelbel’s sequence: E♭ B♭ Cm Gm A♭ E♭ A♭ B♭
-  iii7–vi7–ii7–V7: Gm7 Cm7 Fm7 B♭7
-  Circle of 5ths progression: E♭ A♭ D° Gm Cm Fm B♭ E♭
-  + Royal road (J-pop): A♭ B♭ Gm Cm
-  + I–ii–iii–IV: E♭ Fm Gm A♭
-  + IV–iii–ii–I: A♭ Gm Fm E♭
-3 more
 Gm7 on its own, in any key
 Color it
 The same root, other colors: add a 6th, a 7th, a 9th, or suspend the 3rd.
@@ -4286,6 +3539,7 @@ Common chords to play next.
   Gm | IVmaj7 → iii | in IV–iii–ii–I | pop, soul | The key’s chords stepping down to home. | keeps G · A♭ → G (−1), C → B♭ (−2), E♭ → D (−1)
   D° | IVmaj7 → vii° | Predominant to dominant | IV–vii°: vii° is V7 without its root, so this is IV–V7 in lighter dress; also a step in the fifths sequence IV–vii°–iii–vi. | keeps A♭ · C → D (+2), E♭ → D (−1), G → F (−2)
   A♭m7 | IVmaj7 → iv7 | in IVmaj7–iv7–♭VII7–Imaj7 | jazz, soul | Backdoor ii–V. iv7 and ♭VII7 are borrowed from the parallel minor, and ♭VII7 steps up to home. | keeps A♭–E♭ · C → C♭ (B) (−1), G → G♭ (−1)
+  F | IVmaj7 → II | in I–III–IV–II | soul | Every chord is major: III and II come from outside the key, and each brings a note a half step above the key’s own. | keeps C · A♭ → A (+1), E♭ → F (+2), G → F (−2)
 What leads here
 Chords that come before it in E♭ major: the key’s own first, then those from outside.
   E♭ | I → IVmaj7 | Tonic to subdominant | Home to the subdominant: the first move of I–IV–V–I. | keeps E♭–G · B♭ → A♭ (−2)
@@ -4296,7 +3550,7 @@ Chords that come before it in E♭ major: the key’s own first, then those from
   E♭7 | V7/IV → IVmaj7 | Secondary dominant | Its leading tone, G, is held as the new major 7th. | keeps E♭–G · B♭ → A♭ (−2), D♭ → C (−1)
   D♭ | ♭VII → IVmaj7 | in I–♭VII–IV–I | rock, pop | Mixolydian loop. Two falls of a 4th, ♭VII to IV to I: the plagal move twice, with no leading tone. | keeps A♭ · D♭ → C (−1), F → E♭ (−2)
   G♭ | ♭III → IVmaj7 | in I–♭III–IV–I | rock, blues | ♭III is borrowed from the parallel minor; the roots are notes of the minor pentatonic. | G♭ → G (+1), B♭ → A♭ (−2), D♭ → C (−1)
-  + G | III → IVmaj7 | in I–III–IV–iv | rock, pop
+  + G | III → IVmaj7 | in I–III–IV–II | soul, rock, pop
   + F | II → IVmaj7 | in I–II–IV–I | pop, rock
   + F7 | II7 → IVmaj7 | in vi–II7–IV–I | pop, rock
   + A7 | subV7/IV → IVmaj7 | Tritone substitute
@@ -4304,37 +3558,6 @@ Chords that come before it in E♭ major: the key’s own first, then those from
 Stands in for
 Chords that can do the same job: swap one in for variety.
   Fm | ii | Also subdominant, 2 notes shared | keeps A♭–C · E♭ → F (+2), G → A♭ (+1)
-Progressions
-Chords in a row, in common use, with A♭maj7 among them.
-  Three-chord song: E♭ A♭ B♭7 E♭
-  Four-chord loop: E♭ B♭ Cm A♭
-  50s progression: E♭ Cm A♭ B♭
-  vi–IV–I–V: Cm A♭ E♭ B♭
-  + I–IV–V–IV: E♭ A♭ B♭ A♭
-  + I–V–IV–I: E♭ B♭ A♭ E♭
-  + Two-chord vamp: E♭ A♭
-  + I–ii–IV–V: E♭ Fm A♭ B♭
-  + I–V–ii–IV: E♭ B♭ Fm A♭
-  + I–iii–IV–V: E♭ Gm A♭ B♭
-  + Mixolydian loop: E♭ D♭ A♭ E♭
-  + I–IV–vi–V: E♭ A♭ Cm B♭
-  + vi–V–IV–V: Cm B♭ A♭ B♭
-  + IV–V–vi: A♭ B♭ Cm
-  + Pachelbel’s sequence: E♭ B♭ Cm Gm A♭ E♭ A♭ B♭
-  + I–♭III–IV–I: E♭ G♭ A♭ E♭
-  + I–V–♭VII–IV: E♭ B♭ D♭ A♭
-  + I–I7–IV–iv: E♭ E♭7 A♭ A♭m
-  + Circle of 5ths progression: E♭ A♭ D° Gm Cm Fm B♭ E♭
-  + Royal road (J-pop): A♭ B♭ Gm Cm
-  + I–ii–iii–IV: E♭ Fm Gm A♭
-  + IV–iii–ii–I: A♭ Gm Fm E♭
-  + I–II–IV–I: E♭ F A♭ E♭
-  + I–III–IV–iv: E♭ G A♭ A♭m
-  + vi–II7–IV–I: Cm F7 A♭ E♭
-  + IV–♯iv°7–V7–I: A♭ A°7 B♭7 E♭
-  + Backdoor ii–V: A♭maj7 A♭m7 D♭7 E♭maj7
-  + Major line cliché: E♭ E♭+ E♭6 E♭7 A♭
-24 more
 Cadences
 Ways to end a phrase with A♭maj7.
   Plagal cadence: A♭ E♭
@@ -4411,40 +3634,6 @@ Stands in for
 Chords that can do the same job: swap one in for variety.
   D° | vii° | Also dominant, 3 notes shared | keeps D–F–A♭ · B♭ → A♭ (−2)
   E7 | ♭II7 | Tritone substitute | The same tritone (D–A♭) over a root a tritone away: it resolves to the same chord. | B♭ → B (+1), F → E (−1)
-Progressions
-Chords in a row, in common use, with B♭7 or its triad among them.
-  Three-chord song: E♭ A♭ B♭7 E♭
-  Four-chord loop: E♭ B♭ Cm A♭
-  50s progression: E♭ Cm A♭ B♭
-  ii–V–I: Fm B♭ E♭
-  + The 12-bar blues, in brief: E♭7 A♭7 E♭7 B♭7 A♭7 E♭7
-  + vi–IV–I–V: Cm A♭ E♭ B♭
-  + I–IV–V–IV: E♭ A♭ B♭ A♭
-  + I–V–IV–I: E♭ B♭ A♭ E♭
-  + I–ii–IV–V: E♭ Fm A♭ B♭
-  + I–V–ii–IV: E♭ B♭ Fm A♭
-  + I–iii–IV–V: E♭ Gm A♭ B♭
-  + ii–V–I in 7ths: Fm7 B♭7 E♭maj7
-  + Turnaround: E♭maj7 Cm7 Fm7 B♭7
-  + vi–ii–V–I: Cm Fm B♭ E♭
-  + I–IV–vi–V: E♭ A♭ Cm B♭
-  + vi–V–IV–V: Cm B♭ A♭ B♭
-  + IV–V–vi: A♭ B♭ Cm
-  + Pachelbel’s sequence: E♭ B♭ Cm Gm A♭ E♭ A♭ B♭
-  + I–V–♭VII–IV: E♭ B♭ D♭ A♭
-  + I–II7–V7–I: E♭ F7 B♭7 E♭
-  + Turnaround with a dominant VI: E♭ C7 Fm B♭7
-  + iii7–vi7–ii7–V7: Gm7 Cm7 Fm7 B♭7
-  + Ragtime progression: E♭ G7 C7 F7 B♭7 E♭
-  + Circle of 5ths progression: E♭ A♭ D° Gm Cm Fm B♭ E♭
-  + Royal road (J-pop): A♭ B♭ Gm Cm
-  + Gospel and blues turn: E♭ E♭7 A♭7 A°7 E♭ B♭7
-  + IV–♯iv°7–V7–I: A♭ A°7 B♭7 E♭
-  + I–♯i°7–ii7–V7: E♭ E°7 Fm7 B♭7
-  + iiø7–V7–I: Fø7 B♭7 E♭
-  + I–♭II–V–I: E♭ F♭ B♭ E♭
-  + Major-3rds cycle: E♭maj7 G♭7 C♭maj7 D7 Gmaj7 B♭7
-27 more
 Cadences
 Ways to end a phrase with B♭7.
   Authentic cadence: B♭7 E♭
@@ -4518,23 +3707,6 @@ Stands in for
 Chords that can do the same job: swap one in for variety.
   E♭ | I | Also tonic, 3 notes shared | keeps E♭–G–B♭ · C → B♭ (−2)
   Gm | iii | Also tonic, 2 notes shared | keeps G–B♭ · C → B♭ (−2), E♭ → D (−1)
-Progressions
-Chords in a row, in common use, with Cm7 among them.
-  Four-chord loop: E♭ B♭ Cm A♭
-  50s progression: E♭ Cm A♭ B♭
-  vi–IV–I–V: Cm A♭ E♭ B♭
-  Turnaround: E♭maj7 Cm7 Fm7 B♭7
-  + vi–ii–V–I: Cm Fm B♭ E♭
-  + I–IV–vi–V: E♭ A♭ Cm B♭
-  + vi–V–IV–V: Cm B♭ A♭ B♭
-  + IV–V–vi: A♭ B♭ Cm
-  + Pachelbel’s sequence: E♭ B♭ Cm Gm A♭ E♭ A♭ B♭
-  + I–III7–vi: E♭ G7 Cm
-  + iii7–vi7–ii7–V7: Gm7 Cm7 Fm7 B♭7
-  + Circle of 5ths progression: E♭ A♭ D° Gm Cm Fm B♭ E♭
-  + Royal road (J-pop): A♭ B♭ Gm Cm
-  + vi–II7–IV–I: Cm F7 A♭ E♭
-10 more
 Cadences
 Ways to end a phrase with Cm7.
   Deceptive cadence: B♭7 Cm
@@ -4595,9 +3767,6 @@ Chords that come before it in E♭ major: the key’s own first, then those from
 Stands in for
 Chords that can do the same job: swap one in for variety.
   B♭ | V | Also dominant, 2 notes shared | keeps D–F · A♭ → B♭ (+2), C → B♭ (−2)
-Progressions
-Chords in a row, in common use, with Dø7 among them.
-  Circle of 5ths progression: E♭ A♭ D° Gm Cm Fm B♭ E♭
 Dø7 on its own, in any key
 Where it can resolve
 Its cadences and strong steps, each in the key that gives it.
@@ -4718,11 +3887,6 @@ Chords that come before it in E♭ major: the key’s own first, then those from
   E♭+ | I+ → iv | Secondary dominant | Its 3rd rises a half step to A♭: for a moment A♭m is treated as home. | G → A♭ (+1)
   G♭7 | ♭III7 → iv | Deceptive resolution | It points at the chord a 5th below, but the bass steps up to A♭m instead. | G♭ → A♭ (+2), B♭ → C♭ (B) (+1), D♭ → C♭ (B) (−2), F♭ (E) → E♭ (−1)
   A7 | subV7/iv → iv | Tritone substitute | The same tritone as the dominant 7th, with the bass a half step above the target. | A → A♭ (−1), C♯ → C♭ (B) (−2), E → E♭ (−1), G → A♭ (+1)
-Progressions
-Chords in a row, in common use, with A♭m among them.
-  I–I7–IV–iv: E♭ E♭7 A♭ A♭m
-  I–III–IV–iv: E♭ G A♭ A♭m
-  Backdoor ii–V: A♭maj7 A♭m7 D♭7 E♭maj7
 Cadences
 Ways to end a phrase with A♭m.
   Minor plagal cadence: A♭m E♭
@@ -4796,10 +3960,6 @@ Chords that come before it in E♭ major: the key’s own first, then those from
   B♭7 | V7 → ♭VI | Deceptive cadence to ♭VI | The leading tone rises as in V7 → I, but the bass steps up a half step to ♭VI. | B♭ → C♭ (B) (+1), D → E♭ (+1), F → G♭ (+1), A♭ → G♭ (−2)
   A♭m | iv → ♭VI | Down a 3rd | iv and ♭VI share two notes, both from the parallel minor. | keeps C♭ (B)–E♭ · A♭ → G♭ (−2)
   C7 | subV7/♭VI → ♭VI | Tritone substitute | The same tritone as the dominant 7th, with the bass a half step above the target. | C → C♭ (B) (−1), E → E♭ (−1), G → G♭ (−1), B♭ → C♭ (B) (+1)
-Progressions
-Chords in a row, in common use, with C♭ among them.
-  I–♭VI–♭VII–I: E♭ C♭ D♭ E♭
-  Major-3rds cycle: E♭maj7 G♭7 C♭maj7 D7 Gmaj7 B♭7
 Cadences
 Ways to end a phrase with C♭.
   Aeolian cadence: C♭ D♭ E♭
@@ -4883,12 +4043,6 @@ Chords that come before it in E♭ major: the key’s own first, then those from
   C7 | VI7 → ♭VII | Deceptive resolution | It points at the chord a 5th below, but the bass steps up to D♭ instead. | C → D♭ (+1), E → F (+1), G → A♭ (+1), B♭ → A♭ (−2)
   G♭ | ♭III → ♭VII | Up a 5th | The root rises a 5th: the circle of 5ths run backward, a softer, lighter move. | keeps D♭ · G♭ → F (−1), B♭ → A♭ (−2)
   D7 | subV7/♭VII → ♭VII | Tritone substitute | The same tritone as the dominant 7th, with the bass a half step above the target. | D → D♭ (−1), F♯ → F (−1), A → A♭ (−1), C → D♭ (+1)
-Progressions
-Chords in a row, in common use, with D♭ among them.
-  Mixolydian loop: E♭ D♭ A♭ E♭
-  I–♭VI–♭VII–I: E♭ C♭ D♭ E♭
-  I–V–♭VII–IV: E♭ B♭ D♭ A♭
-  Backdoor ii–V: A♭maj7 A♭m7 D♭7 E♭maj7
 Cadences
 Ways to end a phrase with D♭.
   Mixolydian cadence: D♭ E♭
@@ -4974,10 +4128,6 @@ Chords that come before it in E♭ major: the key’s own first, then those from
   F | II → ♭III | Up a half step | The root rises a half step. | F → G♭ (+1), A → B♭ (+1), C → D♭ (+1)
   Fø7 | iiø7 → ♭III | Leading-tone 7th | A dominant 9th without its root: every note steps into the major chord a half step up. | F → G♭ (+1), A♭ → G♭ (−2), C♭ (B) → B♭ (−1), E♭ → D♭ (−2)
   G7 | subV7/♭III → ♭III | Tritone substitute | The same tritone as the dominant 7th, with the bass a half step above the target. | G → G♭ (−1), B → B♭ (−1), D → D♭ (−1), F → G♭ (+1)
-Progressions
-Chords in a row, in common use, with G♭ among them.
-  I–♭III–IV–I: E♭ G♭ A♭ E♭
-  Major-3rds cycle: E♭maj7 G♭7 C♭maj7 D7 Gmaj7 B♭7
 Keys with this chord
 G♭ major (I) · D♭ major (IV) · C♭ major (V)
 E♭ minor (♭III) · B♭ minor (♭VI) · A♭ minor (♭VII) · B minor (V, written F♯)
@@ -5052,11 +4202,6 @@ Chords that come before it in E♭ major: the key’s own first, then those from
   B7 | V7/♭II → ♭II | Secondary dominant | Its 3rd rises a half step to F♭: for a moment F♭ is treated as home. | tritone: 6 half steps | +1 | −1 | E♭ | B𝄫 | F♭ | A♭
   E♭ | I → ♭II | in I–♭II–V–I | classical, film | ♭II, the Neapolitan, is a predominant a half step above home, at home in minor keys and used in major ones too. | E♭ → F♭ (E) (+1), G → A♭ (+1), B♭ → C♭ (B) (+1)
   F7 | subV7/♭II → ♭II | Tritone substitute | The same tritone as the dominant 7th, with the bass a half step above the target. | F → F♭ (E) (−1), A → A♭ (−1), C → C♭ (B) (−1), E♭ → F♭ (E) (+1)
-Progressions
-Chords in a row, in common use, with F♭ among them.
-  ii–V–I with a tritone substitute: Fm7 E7 E♭maj7
-  Imaj7–VI7–ii7–♭II7: E♭maj7 C7 Fm7 E7
-  I–♭II–V–I: E♭ F♭ B♭ E♭
 Cadences
 Ways to end a phrase with F♭.
   Tritone substitute: E7 E♭
@@ -5127,17 +4272,13 @@ Where it can go next, the strongest first.
   B♭m | II → v | Down a 5th | The root falls a 5th (up a 4th): the strongest root motion, one step around the circle of 5ths. | keeps F · A → B♭ (+1), C → D♭ (+1)
   G♭ | II → ♭III | Up a half step | The root rises a half step. | F → G♭ (+1), A → B♭ (+1), C → D♭ (+1)
   A♭ | II → IV | in I–II–IV–I | pop, rock | II brings the raised 4th, which falls back to 4 in IV. | keeps C · F → E♭ (−2), A → A♭ (−1)
+  E♭ | II → I | in I–III–IV–II | home | soul | Every chord is major: III and II come from outside the key, and each brings a note a half step above the key’s own. | F → E♭ (−2), A → G (−2), C → B♭ (−2)
 What leads here
 Chords that come before it in E♭ major: the key’s own first, then those from outside.
   C7 | V7/II → II | Secondary dominant | Its 3rd rises a half step to F: for a moment F is treated as home. | keeps C · E → F (+1), G → F (−2), B♭ → A (−1) | tritone: 6 half steps | +1 | −1 | E | B♭ | F | A
   E♭ | I → II | in I–II–IV–I | pop, rock | II brings the raised 4th, which falls back to 4 in IV. | E♭ → F (+2), G → A (+2), B♭ → C (+2)
+  A♭ | IV → II | in I–III–IV–II | soul | Every chord is major: III and II come from outside the key, and each brings a note a half step above the key’s own. | keeps C · A♭ → A (+1), E♭ → F (+2)
   G♭7 | subV7/II → II | Tritone substitute | The same tritone as the dominant 7th, with the bass a half step above the target. | G♭ → F (−1), B♭ → A (−1), D♭ → C (−1), F♭ (E) → F (+1)
-Progressions
-Chords in a row, in common use, with F among them.
-  I–II7–V7–I: E♭ F7 B♭7 E♭
-  Ragtime progression: E♭ G7 C7 F7 B♭7 E♭
-  I–II–IV–I: E♭ F A♭ E♭
-  vi–II7–IV–I: Cm F7 A♭ E♭
 Keys with this chord
 F major (I) · C major (IV) · B♭ major (V)
 D minor (♭III) · A minor (♭VI) · G minor (♭VII) · B♭ minor (V)
@@ -5211,14 +4352,8 @@ Where it can go next, the strongest first.
 What leads here
 Chords that come before it in E♭ major: the key’s own first, then those from outside.
   D7 | V7/III → III | Secondary dominant | Its 3rd rises a half step to G: for a moment G is treated as home. | keeps D · F♯ → G (+1), A → G (−2), C → B (−1) | tritone: 6 half steps | +1 | −1 | F♯ | C | G | B
-  E♭ | I → III | in I–III–IV–iv | rock, pop | III and iv come from outside the key: 5 rises to ♯5 and 6, then falls back through ♭6. | keeps G · E♭ → D (−1), B♭ → B (+1)
+  E♭ | I → III | in I–III–IV–II | soul, rock, pop | Every chord is major: III and II come from outside the key, and each brings a note a half step above the key’s own. | keeps G · E♭ → D (−1), B♭ → B (+1)
   A♭7 | subV7/III → III | Tritone substitute | The same tritone as the dominant 7th, with the bass a half step above the target. | A♭ → G (−1), C → B (−1), E♭ → D (−1), G♭ → G (+1)
-Progressions
-Chords in a row, in common use, with G among them.
-  I–III7–vi: E♭ G7 Cm
-  Ragtime progression: E♭ G7 C7 F7 B♭7 E♭
-  I–III–IV–iv: E♭ G A♭ A♭m
-  Major-3rds cycle: E♭maj7 G♭7 C♭maj7 D7 Gmaj7 B♭7
 Keys with this chord
 G major (I) · D major (IV) · C major (V)
 E minor (♭III) · B minor (♭VI) · A minor (♭VII) · C minor (V)
@@ -5291,11 +4426,6 @@ What leads here
 Chords that come before it in E♭ major: the key’s own first, then those from outside.
   G7 | V7/VI → VI | Secondary dominant | Its 3rd rises a half step to C: for a moment C is treated as home. | keeps G · B → C (+1), D → C (−2), F → E (−1) | tritone: 6 half steps | +1 | −1 | B | F | C | E
   D♭7 | subV7/VI → VI | Tritone substitute | The same tritone as the dominant 7th, with the bass a half step above the target. | D♭ → C (−1), F → E (−1), A♭ → G (−1), C♭ (B) → C (+1)
-Progressions
-Chords in a row, in common use, with C among them.
-  Turnaround with a dominant VI: E♭ C7 Fm B♭7
-  Ragtime progression: E♭ G7 C7 F7 B♭7 E♭
-  Imaj7–VI7–ii7–♭II7: E♭maj7 C7 Fm7 E7
 Keys with this chord
 C major (I) · G major (IV) · F major (V)
 A minor (♭III) · E minor (♭VI) · D minor (♭VII) · F minor (V)
@@ -5368,9 +4498,6 @@ What leads here
 Chords that come before it in E♭ major: the key’s own first, then those from outside.
   A7 | Dominant 7th | Its 3rd rises a half step to D: for a moment D is treated as home. | keeps A · C♯ → D (+1), E → D (−2), G → F♯ (−1) | tritone: 6 half steps | +1 | −1 | C♯ | G | D | F♯
   E♭7 | Tritone substitute | The same tritone as the dominant 7th, with the bass a half step above the target. | E♭ → D (−1), G → F♯ (−1), B♭ → A (−1), D♭ → D (+1)
-Progressions
-Chords in a row, in common use, with D among them.
-  Major-3rds cycle: E♭maj7 G♭7 C♭maj7 D7 Gmaj7 B♭7
 Keys with this chord
 D major (I) · A major (IV) · G major (V)
 B minor (♭III) · F♯ minor (♭VI) · E minor (♭VII) · G minor (V)
@@ -5519,12 +4646,6 @@ Chords that come before it in E♭ major: the key’s own first, then those from
   E♭ | I → II7 | in I–II7–V7–I | folk, jazz, classical | II7 is the dominant 7th of V: the dominant’s own dominant. | keeps E♭ · G → F (−2), B♭ → A (−1)
   Cm | vi → II7 | in vi–II7–IV–I | pop, rock | II7 goes to IV, not to V: its raised 4th falls a half step to 4. | keeps C–E♭ · G → F (−2)
   G♭7 | subV7/II → II7 | Tritone substitute | The same tritone as the dominant 7th, with the bass a half step above the target. | G♭ → F (−1), B♭ → A (−1), D♭ → C (−1), F♭ (E) → E♭ (−1)
-Progressions
-Chords in a row, in common use, with F7 among them.
-  I–II7–V7–I: E♭ F7 B♭7 E♭
-  Ragtime progression: E♭ G7 C7 F7 B♭7 E♭
-  I–II–IV–I: E♭ F A♭ E♭
-  vi–II7–IV–I: Cm F7 A♭ E♭
 F7 on its own, in any key
 Color it
 The same root, other colors: add a 6th, a 7th, a 9th, or suspend the 3rd.
@@ -5584,11 +4705,6 @@ Chords that come before it in E♭ major: the key’s own first, then those from
   Dm7♭5 | viiø7 → III7 | Minor ii–V, applied | III7 gets its own iiø7: with vi after it, the ii–V–i of the relative minor. | keeps D–F · A♭ → G (−1), C → B (−1)
   E♭ | I → III7 | in I–III7–vi | pop, soul, jazz | III7 is the dominant 7th of vi. | keeps G · E♭ → D (−1), B♭ → B (+1)
   A♭7 | subV7/III → III7 | Tritone substitute | The same tritone as the dominant 7th, with the bass a half step above the target. | A♭ → G (−1), C → B (−1), E♭ → D (−1), G♭ → F (−1)
-Progressions
-Chords in a row, in common use, with G7 among them.
-  I–III7–vi: E♭ G7 Cm
-  Ragtime progression: E♭ G7 C7 F7 B♭7 E♭
-  I–III–IV–iv: E♭ G A♭ A♭m
 G7 on its own, in any key
 Color it
 The same root, other colors: add a 6th, a 7th, a 9th, or suspend the 3rd.
@@ -5649,11 +4765,6 @@ Chords that come before it in E♭ major: the key’s own first, then those from
   E♭ | I → VI7 | in I–VI7–ii–V7 | jazz, blues | Turnaround with a dominant VI. VI7 is the dominant 7th of ii, so the pull starts a chord earlier. | keeps G–B♭ · E♭ → E (+1)
   E♭maj7 | Imaj7 → VI7 | in Imaj7–VI7–ii7–♭II7 | jazz | The turnaround with a tritone substitute for its last chord. | keeps G–B♭ · E♭ → E (+1), D → C (−2)
   D♭7 | subV7/VI → VI7 | Tritone substitute | The same tritone as the dominant 7th, with the bass a half step above the target. | D♭ → C (−1), F → E (−1), A♭ → G (−1), C♭ (B) → B♭ (−1)
-Progressions
-Chords in a row, in common use, with C7 among them.
-  Turnaround with a dominant VI: E♭ C7 Fm B♭7
-  Ragtime progression: E♭ G7 C7 F7 B♭7 E♭
-  Imaj7–VI7–ii7–♭II7: E♭maj7 C7 Fm7 E7
 C7 on its own, in any key
 Color it
 The same root, other colors: add a 6th, a 7th, a 9th, or suspend the 3rd.
@@ -5716,45 +4827,6 @@ Chords that come before it in E♭ major: the key’s own first, then those from
   A♭7 | IV7 → I7 | plagal return (blues) | IV7–I7: in a 12-bar blues, bars 6–7. | keeps E♭ · A♭ → B♭ (+2), C → D♭ (+1), G♭ → G (+1)
   B♭m7 | v7 → I7 | a ii–V into IV | I7 gets its own ii: with IV after it, the ii–V–I of IV. | keeps B♭–D♭ · F → E♭ (−2), A♭ → G (−1)
   E7 | ♭II7 → I7 | Tritone substitute | The dominant’s tritone over a bass a half step above the tonic: the jazz alternative to V7. | E → E♭ (−1), G♯ → G (−1), B → B♭ (−1), D → D♭ (−1)
-Progressions
-Chords in a row, in common use, with E♭7 among them.
-  Three-chord song: E♭ A♭ B♭7 E♭
-  Four-chord loop: E♭ B♭ Cm A♭
-  50s progression: E♭ Cm A♭ B♭
-  ii–V–I: Fm B♭ E♭
-  + The 12-bar blues, in brief: E♭7 A♭7 E♭7 B♭7 A♭7 E♭7
-  + vi–IV–I–V: Cm A♭ E♭ B♭
-  + I–IV–V–IV: E♭ A♭ B♭ A♭
-  + I–V–IV–I: E♭ B♭ A♭ E♭
-  + Two-chord vamp: E♭ A♭
-  + I–ii–IV–V: E♭ Fm A♭ B♭
-  + I–V–ii–IV: E♭ B♭ Fm A♭
-  + I–iii–IV–V: E♭ Gm A♭ B♭
-  + vi–ii–V–I: Cm Fm B♭ E♭
-  + Mixolydian loop: E♭ D♭ A♭ E♭
-  + I–IV–vi–V: E♭ A♭ Cm B♭
-  + Pachelbel’s sequence: E♭ B♭ Cm Gm A♭ E♭ A♭ B♭
-  + I–♭VI–♭VII–I: E♭ C♭ D♭ E♭
-  + I–♭III–IV–I: E♭ G♭ A♭ E♭
-  + I–V–♭VII–IV: E♭ B♭ D♭ A♭
-  + I–I7–IV–iv: E♭ E♭7 A♭ A♭m
-  + I–III7–vi: E♭ G7 Cm
-  + I–II7–V7–I: E♭ F7 B♭7 E♭
-  + Turnaround with a dominant VI: E♭ C7 Fm B♭7
-  + Ragtime progression: E♭ G7 C7 F7 B♭7 E♭
-  + Circle of 5ths progression: E♭ A♭ D° Gm Cm Fm B♭ E♭
-  + I–ii–iii–IV: E♭ Fm Gm A♭
-  + IV–iii–ii–I: A♭ Gm Fm E♭
-  + I–II–IV–I: E♭ F A♭ E♭
-  + I–III–IV–iv: E♭ G A♭ A♭m
-  + vi–II7–IV–I: Cm F7 A♭ E♭
-  + Gospel and blues turn: E♭ E♭7 A♭7 A°7 E♭ B♭7
-  + IV–♯iv°7–V7–I: A♭ A°7 B♭7 E♭
-  + I–♯i°7–ii7–V7: E♭ E°7 Fm7 B♭7
-  + Major line cliché: E♭ E♭+ E♭6 E♭7 A♭
-  + iiø7–V7–I: Fø7 B♭7 E♭
-  + I–♭II–V–I: E♭ F♭ B♭ E♭
-32 more
 Cadences
 Ways to end a phrase with E♭7.
   Authentic cadence: B♭7 E♭
@@ -5821,11 +4893,6 @@ Chords that come before it in E♭ major: the key’s own first, then those from
   B7 | V7/♭II → ♭II7 | Secondary dominant | Its 3rd, D♯, falls a half step to the new 7th, D: the guide-tone line of jazz. | keeps B · D♯ → D (−1), F♯ → E (−2), A → G♯ (−1)
   Fm7 | ii7 → ♭II7 | in ii7–♭II7–Imaj7 | jazz | ii–V–I with a tritone substitute. ♭II7 holds the dominant’s tritone, and the bass falls to home by half steps. | F → E (−1), C → B (−1), E♭ → D (−1)
   F7 | subV7/♭II → ♭II7 | Tritone substitute | The same tritone as the dominant 7th, with the bass a half step above the target. | F → E (−1), A → G♯ (−1), C → B (−1), E♭ → D (−1)
-Progressions
-Chords in a row, in common use, with E7 among them.
-  ii–V–I with a tritone substitute: Fm7 E7 E♭maj7
-  Imaj7–VI7–ii7–♭II7: E♭maj7 C7 Fm7 E7
-  I–♭II–V–I: E♭ F♭ B♭ E♭
 Cadences
 Ways to end a phrase with E7.
   Tritone substitute: E7 E♭
@@ -5884,9 +4951,6 @@ What leads here
 Chords that come before it in E♭ major: the key’s own first, then those from outside.
   F♯7 | V7/♭VI → ♭VI7 | Secondary dominant | Its 3rd, A♯, falls a half step to the new 7th, A: the guide-tone line of jazz. | keeps F♯ · A♯ → A (−1), C♯ → B (−2), E → D♯ (−1)
   C7 | subV7/♭VI → ♭VI7 | Tritone substitute | The same tritone as the dominant 7th, with the bass a half step above the target. | C → B (−1), E → D♯ (−1), G → F♯ (−1), B♭ → A (−1)
-Progressions
-Chords in a row, in common use, with B7 among them.
-  I–♭VI–♭VII–I: E♭ C♭ D♭ E♭
 Cadences
 Ways to end a phrase with B7.
   Aeolian cadence: C♭ D♭ E♭
@@ -5945,10 +5009,6 @@ What leads here
 Chords that come before it in E♭ major: the key’s own first, then those from outside.
   A♭ | IV → ♯iv°7 | in IV–♯iv°7–V7–I | gospel, jazz | The bass climbs by half steps, 4 ♯4 5; ♯iv°7 is the leading-tone chord of V. | keeps C–E♭ · A♭ → A (+1)
   A♭7 | IV7 → ♯iv°7 | in I–I7–IV7–♯iv°7–I–V7 | blues, gospel | Gospel and blues turn. ♯iv°7 lifts IV’s root a half step. Players often put home’s 5 in the bass next, so that it walks 4 ♯4 5. | keeps C–E♭–G♭ · A♭ → A (+1)
-Progressions
-Chords in a row, in common use, with A°7 among them.
-  Gospel and blues turn: E♭ E♭7 A♭7 A°7 E♭ B♭7
-  IV–♯iv°7–V7–I: A♭ A°7 B♭7 E♭
 A°7 on its own, in any key
 Where it pulls
 Where its own notes lead, read from its own root.
@@ -5999,7 +5059,7 @@ Common chords to play next.
   + F7 | I6 → II7 | in I–II7–V7–I | folk, jazz, classical
   + C7 | I6 → VI7 | in I–VI7–ii–V7 | jazz, blues | ↑
   + F | I6 → II | in I–II–IV–I | pop, rock
-  + G | I6 → III | in I–III–IV–iv | rock, pop
+  + G | I6 → III | in I–III–IV–II | soul, rock, pop
   + F♭ | I6 → ♭II | in I–♭II–V–I | classical, film
   + G♭7 | I6 → ♭III7 | in Imaj7–♭III7–♭VImaj7–VII7–IIImaj7–V7 | jazz
 9 more
@@ -6013,51 +5073,14 @@ Chords that come before it in E♭ major: the key’s own first, then those from
   A♭m | iv → I6 | Minor plagal cadence | The iv borrowed from the parallel minor: its ♭6 sinks a half step to the 5th. | keeps E♭ · A♭ → G (−1), C♭ (B) → B♭ (−1)
   D♭ | ♭VII → I6 | Mixolydian cadence | From a whole step below, as in rock (♭VII–I, or I–♭VII–IV–I): a gentler close with no leading tone. With a 7th, ♭VII7–I (often iv–♭VII7–I), it is jazz’s backdoor cadence. | D♭ → C (−1), F → E♭ (−2), A♭ → G (−1)
   E♭+ | I+ → I6 | in I–I+–I6–I7–IV | pop, jazz | Major line cliché. One voice climbs by half steps over a held chord: 5 ♯5 6 ♭7. The ♭7 then falls a half step to 6, the 3rd of IV. | keeps E♭–G · B → B♭ (−1)
+  + F | II → I6 | in I–III–IV–II | soul
   + D♭7 | ♭VII7 → I6 | in IVmaj7–iv7–♭VII7–Imaj7 | jazz, soul
   + E7 | ♭II7 → I6 | Tritone substitute
-2 more
+3 more
 Stands in for
 Chords that can do the same job: swap one in for variety.
   Gm | iii | Also tonic, 2 notes shared | keeps G–B♭ · E♭ → D (−1), C → B♭ (−2)
   Cm | vi | Also tonic, 3 notes shared | keeps E♭–G–C · B♭ → C (+2)
-Progressions
-Chords in a row, in common use, with E♭6 among them.
-  Three-chord song: E♭ A♭ B♭7 E♭
-  Four-chord loop: E♭ B♭ Cm A♭
-  50s progression: E♭ Cm A♭ B♭
-  ii–V–I: Fm B♭ E♭
-  + vi–IV–I–V: Cm A♭ E♭ B♭
-  + I–IV–V–IV: E♭ A♭ B♭ A♭
-  + I–V–IV–I: E♭ B♭ A♭ E♭
-  + Two-chord vamp: E♭ A♭
-  + I–ii–IV–V: E♭ Fm A♭ B♭
-  + I–V–ii–IV: E♭ B♭ Fm A♭
-  + I–iii–IV–V: E♭ Gm A♭ B♭
-  + vi–ii–V–I: Cm Fm B♭ E♭
-  + Mixolydian loop: E♭ D♭ A♭ E♭
-  + I–IV–vi–V: E♭ A♭ Cm B♭
-  + Pachelbel’s sequence: E♭ B♭ Cm Gm A♭ E♭ A♭ B♭
-  + I–♭VI–♭VII–I: E♭ C♭ D♭ E♭
-  + I–♭III–IV–I: E♭ G♭ A♭ E♭
-  + I–V–♭VII–IV: E♭ B♭ D♭ A♭
-  + I–I7–IV–iv: E♭ E♭7 A♭ A♭m
-  + I–III7–vi: E♭ G7 Cm
-  + I–II7–V7–I: E♭ F7 B♭7 E♭
-  + Turnaround with a dominant VI: E♭ C7 Fm B♭7
-  + Ragtime progression: E♭ G7 C7 F7 B♭7 E♭
-  + Circle of 5ths progression: E♭ A♭ D° Gm Cm Fm B♭ E♭
-  + I–ii–iii–IV: E♭ Fm Gm A♭
-  + IV–iii–ii–I: A♭ Gm Fm E♭
-  + I–II–IV–I: E♭ F A♭ E♭
-  + I–III–IV–iv: E♭ G A♭ A♭m
-  + vi–II7–IV–I: Cm F7 A♭ E♭
-  + Gospel and blues turn: E♭ E♭7 A♭7 A°7 E♭ B♭7
-  + IV–♯iv°7–V7–I: A♭ A°7 B♭7 E♭
-  + I–♯i°7–ii7–V7: E♭ E°7 Fm7 B♭7
-  + Major line cliché: E♭ E♭+ E♭6 E♭7 A♭
-  + iiø7–V7–I: Fø7 B♭7 E♭
-  + I–♭II–V–I: E♭ F♭ B♭ E♭
-31 more
 Cadences
 Ways to end a phrase with E♭6.
   Authentic cadence: B♭7 E♭
@@ -6121,6 +5144,7 @@ Common chords to play next.
   D° | IV6 → vii° | Predominant to dominant | IV–vii°: vii° is V7 without its root, so this is IV–V7 in lighter dress; also a step in the fifths sequence IV–vii°–iii–vi. | keeps A♭–F · C → D (+2), E♭ → D (−1)
   D♭ | IV6 → ♭VII | Down a 5th | The root falls a 5th (up a 4th): the strongest root motion, one step around the circle of 5ths. | keeps A♭–F · C → D♭ (+1), E♭ → D♭ (−2)
   A♭m | IV6 → iv | in I–I7–IV–iv | gospel, pop, jazz | A line falls inside the chords, 1 ♭7 6 ♭6, on its way to 5. | keeps A♭–E♭ · C → C♭ (B) (−1), F → E♭ (−2)
+  F | IV6 → II | in I–III–IV–II | soul | Every chord is major: III and II come from outside the key, and each brings a note a half step above the key’s own. | keeps C–F · A♭ → A (+1), E♭ → F (+2)
 What leads here
 Chords that come before it in E♭ major: the key’s own first, then those from outside.
   E♭ | I → IV6 | Tonic to subdominant | Home to the subdominant: the first move of I–IV–V–I. | keeps E♭ · G → A♭ (+1), B♭ → A♭ (−2)
@@ -6131,7 +5155,7 @@ Chords that come before it in E♭ major: the key’s own first, then those from
   E♭7 | V7/IV → IV6 | Secondary dominant | keeps E♭ · G → F (−2), B♭ → A♭ (−2), D♭ → C (−1)
   D♭ | ♭VII → IV6 | in I–♭VII–IV–I | rock, pop | Mixolydian loop. Two falls of a 4th, ♭VII to IV to I: the plagal move twice, with no leading tone. | keeps F–A♭ · D♭ → C (−1)
   G♭ | ♭III → IV6 | in I–♭III–IV–I | rock, blues | ♭III is borrowed from the parallel minor; the roots are notes of the minor pentatonic. | G♭ → F (−1), B♭ → A♭ (−2), D♭ → C (−1)
-  + G | III → IV6 | in I–III–IV–iv | rock, pop
+  + G | III → IV6 | in I–III–IV–II | soul, rock, pop
   + F | II → IV6 | in I–II–IV–I | pop, rock
   + F7 | II7 → IV6 | in vi–II7–IV–I | pop, rock
   + A7 | subV7/IV → IV6 | Tritone substitute
@@ -6139,36 +5163,6 @@ Chords that come before it in E♭ major: the key’s own first, then those from
 Stands in for
 Chords that can do the same job: swap one in for variety.
   Fm | ii | Also subdominant, 3 notes shared | keeps A♭–C–F · E♭ → F (+2)
-Progressions
-Chords in a row, in common use, with A♭6 among them.
-  Three-chord song: E♭ A♭ B♭7 E♭
-  Four-chord loop: E♭ B♭ Cm A♭
-  50s progression: E♭ Cm A♭ B♭
-  vi–IV–I–V: Cm A♭ E♭ B♭
-  + I–IV–V–IV: E♭ A♭ B♭ A♭
-  + I–V–IV–I: E♭ B♭ A♭ E♭
-  + Two-chord vamp: E♭ A♭
-  + I–ii–IV–V: E♭ Fm A♭ B♭
-  + I–V–ii–IV: E♭ B♭ Fm A♭
-  + I–iii–IV–V: E♭ Gm A♭ B♭
-  + Mixolydian loop: E♭ D♭ A♭ E♭
-  + I–IV–vi–V: E♭ A♭ Cm B♭
-  + vi–V–IV–V: Cm B♭ A♭ B♭
-  + IV–V–vi: A♭ B♭ Cm
-  + Pachelbel’s sequence: E♭ B♭ Cm Gm A♭ E♭ A♭ B♭
-  + I–♭III–IV–I: E♭ G♭ A♭ E♭
-  + I–V–♭VII–IV: E♭ B♭ D♭ A♭
-  + I–I7–IV–iv: E♭ E♭7 A♭ A♭m
-  + Circle of 5ths progression: E♭ A♭ D° Gm Cm Fm B♭ E♭
-  + Royal road (J-pop): A♭ B♭ Gm Cm
-  + I–ii–iii–IV: E♭ Fm Gm A♭
-  + IV–iii–ii–I: A♭ Gm Fm E♭
-  + I–II–IV–I: E♭ F A♭ E♭
-  + I–III–IV–iv: E♭ G A♭ A♭m
-  + vi–II7–IV–I: Cm F7 A♭ E♭
-  + IV–♯iv°7–V7–I: A♭ A°7 B♭7 E♭
-  + Major line cliché: E♭ E♭+ E♭6 E♭7 A♭
-23 more
 Cadences
 Ways to end a phrase with A♭6.
   Plagal cadence: A♭ E♭
@@ -6230,7 +5224,7 @@ Common chords to play next.
   + F7 | Iadd9 → II7 | in I–II7–V7–I | folk, jazz, classical
   + C7 | Iadd9 → VI7 | in I–VI7–ii–V7 | jazz, blues
   + F | Iadd9 → II | in I–II–IV–I | pop, rock
-  + G | Iadd9 → III | in I–III–IV–iv | rock, pop
+  + G | Iadd9 → III | in I–III–IV–II | soul, rock, pop
   + F♭ | Iadd9 → ♭II | in I–♭II–V–I | classical, film
   + G♭7 | Iadd9 → ♭III7 | in Imaj7–♭III7–♭VImaj7–VII7–IIImaj7–V7 | jazz
 9 more
@@ -6243,50 +5237,14 @@ Chords that come before it in E♭ major: the key’s own first, then those from
   D° | vii° → Iadd9 | Leading-tone chord | Dominant function without the dominant’s root: its root, the leading tone, rises a half step to the tonic. | keeps F · D → E♭ (+1), A♭ → G (−1)
   A♭m | iv → Iadd9 | Minor plagal cadence | The iv borrowed from the parallel minor: its ♭6 sinks a half step to the 5th. | keeps E♭ · A♭ → G (−1), C♭ (B) → B♭ (−1)
   D♭ | ♭VII → Iadd9 | Mixolydian cadence | From a whole step below, as in rock (♭VII–I, or I–♭VII–IV–I): a gentler close with no leading tone. With a 7th, ♭VII7–I (often iv–♭VII7–I), it is jazz’s backdoor cadence. | keeps F · D♭ → E♭ (+2), A♭ → G (−1)
-  D♭7 | ♭VII7 → Iadd9 | in IVmaj7–iv7–♭VII7–Imaj7 | jazz, soul | Backdoor ii–V. iv7 and ♭VII7 are borrowed from the parallel minor, and ♭VII7 steps up to home. | keeps F · D♭ → E♭ (+2), A♭ → G (−1), C♭ (B) → B♭ (−1)
-  E7 | ♭II7 → Iadd9 | Tritone substitute | The dominant’s tritone over a bass a half step above the tonic: the jazz alternative to V7. | E → F (+1), G♯ → G (−1), B → B♭ (−1), D → E♭ (+1)
+  F | II → Iadd9 | in I–III–IV–II | soul | Every chord is major: III and II come from outside the key, and each brings a note a half step above the key’s own. | keeps F · A → B♭ (+1), C → B♭ (−2)
+  + D♭7 | ♭VII7 → Iadd9 | in IVmaj7–iv7–♭VII7–Imaj7 | jazz, soul
+  + E7 | ♭II7 → Iadd9 | Tritone substitute
+2 more
 Stands in for
 Chords that can do the same job: swap one in for variety.
   Gm | iii | Also tonic, 2 notes shared | keeps G–B♭ · E♭ → D (−1), F → G (+2)
   Cm | vi | Also tonic, 2 notes shared | keeps E♭–G · B♭ → C (+2), F → E♭ (−2)
-Progressions
-Chords in a row, in common use, with E♭add9 among them.
-  Three-chord song: E♭ A♭ B♭7 E♭
-  Four-chord loop: E♭ B♭ Cm A♭
-  50s progression: E♭ Cm A♭ B♭
-  ii–V–I: Fm B♭ E♭
-  + vi–IV–I–V: Cm A♭ E♭ B♭
-  + I–IV–V–IV: E♭ A♭ B♭ A♭
-  + I–V–IV–I: E♭ B♭ A♭ E♭
-  + Two-chord vamp: E♭ A♭
-  + I–ii–IV–V: E♭ Fm A♭ B♭
-  + I–V–ii–IV: E♭ B♭ Fm A♭
-  + I–iii–IV–V: E♭ Gm A♭ B♭
-  + vi–ii–V–I: Cm Fm B♭ E♭
-  + Mixolydian loop: E♭ D♭ A♭ E♭
-  + I–IV–vi–V: E♭ A♭ Cm B♭
-  + Pachelbel’s sequence: E♭ B♭ Cm Gm A♭ E♭ A♭ B♭
-  + I–♭VI–♭VII–I: E♭ C♭ D♭ E♭
-  + I–♭III–IV–I: E♭ G♭ A♭ E♭
-  + I–V–♭VII–IV: E♭ B♭ D♭ A♭
-  + I–I7–IV–iv: E♭ E♭7 A♭ A♭m
-  + I–III7–vi: E♭ G7 Cm
-  + I–II7–V7–I: E♭ F7 B♭7 E♭
-  + Turnaround with a dominant VI: E♭ C7 Fm B♭7
-  + Ragtime progression: E♭ G7 C7 F7 B♭7 E♭
-  + Circle of 5ths progression: E♭ A♭ D° Gm Cm Fm B♭ E♭
-  + I–ii–iii–IV: E♭ Fm Gm A♭
-  + IV–iii–ii–I: A♭ Gm Fm E♭
-  + I–II–IV–I: E♭ F A♭ E♭
-  + I–III–IV–iv: E♭ G A♭ A♭m
-  + vi–II7–IV–I: Cm F7 A♭ E♭
-  + Gospel and blues turn: E♭ E♭7 A♭7 A°7 E♭ B♭7
-  + IV–♯iv°7–V7–I: A♭ A°7 B♭7 E♭
-  + I–♯i°7–ii7–V7: E♭ E°7 Fm7 B♭7
-  + Major line cliché: E♭ E♭+ E♭6 E♭7 A♭
-  + iiø7–V7–I: Fø7 B♭7 E♭
-  + I–♭II–V–I: E♭ F♭ B♭ E♭
-31 more
 Cadences
 Ways to end a phrase with E♭add9.
   Authentic cadence: B♭7 E♭
@@ -6432,7 +5390,8 @@ Common chords to play next.
   A | i → ♭III | Relative major | R | The same seven notes, re-rooted on the brighter chord. | brightening: same seven notes, re-rooted | keeps A–C♯ · F♯ → E (−2)
   C♯m | i → v | Tonic to minor dominant | Home to v; without a leading tone v will not pull back strongly. | keeps C♯ · F♯ → E (−2), A → G♯ (−1)
   E7 | i → ♭VII7 | Down a whole step | The bass steps down a whole step: the first step of the Andalusian cadence i–♭VII–♭VI–V. | the Andalusian descent begins: home steps down a whole step | F♯ → E (−2), A → G♯ (−1), C♯ → D (+1)
-  F♯mMaj7 | i → i(maj7) | in i–i(maj7)–i7–i6 | jazz, pop, film | Minor line cliché. One voice falls by half steps over a held chord: 1 7 ♭7 6. | keeps F♯–A–C♯
+  Bm7 | i → iv7 | Tonic to subdominant | Home to the subdominant. | keeps F♯–A · C♯ → D (+1)
+  + F♯mMaj7 | i → i(maj7) | in i–i(maj7)–i7–i6 | jazz, pop, film
   + E♯°7 | i → vii°7 | in i–vii°7–i | classical
   + G♯° | i → ii° | Tonic to predominant
   + F♯7 | i → I7 | i becomes V7 of iv
@@ -6441,7 +5400,7 @@ Common chords to play next.
   + D7 | i → ♭VI7 | in i7–iv7–i7–♭VI7–V7–i7 | blues, jazz
   + D♯ø7 | in i7–viø7–iiø7–V7 | jazz
   + B7 | i → IV7 | in i7–IV7 | jazz, soul
-8 more
+9 more
 What leads here
 Chords that come before it in F♯ minor: the key’s own first, then those from outside.
   C♯7 | V7 → i | Authentic cadence | Harmonic minor raises the 7th to make a leading tone; V7–i is the strongest close. | keeps C♯ · E♯ → F♯ (+1), G♯ → A (+1), B → A (−2) | tritone: 6 half steps | +1 | −2 | E♯ | B | F♯ | A
@@ -6460,38 +5419,6 @@ Stands in for
 Chords that can do the same job: swap one in for variety.
   A | ♭III | Also tonic, 2 notes shared | keeps A–C♯ · F♯ → E (−2)
   D | ♭VI | ♭VI stands in for i, 2 notes shared | That is why V → ♭VI is the deceptive cadence: ♭VI takes the place of i. | keeps F♯–A · C♯ → D (+1)
-Progressions
-Chords in a row, in common use, with F♯m among them.
-  i–iv–V7–i: F♯m Bm C♯7 F♯m
-  Andalusian cadence: F♯m E D C♯
-  i–♭VI–♭III–♭VII: F♯m D A E
-  i–♭VII–♭VI–♭VII: F♯m E D E
-  + i–♭VI–♭VII–i: F♯m D E F♯m
-  + i–iv: F♯m Bm
-  + i–iv–v–i: F♯m Bm C♯m F♯m
-  + i–♭III–♭VII–♭VI: F♯m A E D
-  + i–v–♭VI–♭VII: F♯m C♯m D E
-  + i–♭VI–iv–V: F♯m D Bm C♯
-  + i–♭VII–♭III–♭VI–iv–V: F♯m E A D Bm C♯
-  + i–♭III–iv–V: F♯m A Bm C♯
-  + i–ii°–V–i: F♯m G♯° C♯ F♯m
-  + Minor ii–V–i: G♯ø7 C♯7 F♯m
-  + Circle of 5ths in minor: F♯m7 Bm7 E7 Amaj7 Dmaj7 G♯ø7 C♯7 F♯m7
-  + Minor blues, in brief: F♯m7 Bm7 F♯m7 D7 C♯7 F♯m7
-  + Minor turnaround: F♯m7 D♯ø7 G♯ø7 C♯7
-  + i–I7–iv–V7: F♯m F♯7 Bm C♯7
-  + i–♭VII7–♭III: F♯m E7 A
-  + i–♭III–IV–♭VI: F♯m A B D
-  + i–♭III–♭VII–IV: F♯m A E B
-  + Dorian vamp: F♯m B
-  + i7–IV7: F♯m7 B7
-  + i–♭VII–iv: F♯m E Bm
-  + Minor blues with V7–iv7: F♯m7 Bm7 F♯m7 C♯7 Bm7 F♯m7
-  + Minor line cliché: F♯m F♯mMaj7 F♯m7 F♯m6
-  + i–vii°7–i: F♯m E♯°7 F♯m
-  + iv–♭II–V–i: Bm G C♯ F♯m
-  + viø7–II7–V7–i: D♯ø7 G♯7 C♯7 F♯m
-25 more
 Cadences
 Ways to end a phrase with F♯m.
   Authentic cadence: C♯7 F♯m
@@ -6567,12 +5494,6 @@ Chords that come before it in F♯ minor: the key’s own first, then those from
 Stands in for
 Chords that can do the same job: swap one in for variety.
   Bm | iv | Also subdominant, 2 notes shared | keeps B–D · G♯ → F♯ (−2)
-Progressions
-Chords in a row, in common use, with G♯° among them.
-  i–ii°–V–i: F♯m G♯° C♯ F♯m
-  Minor ii–V–i: G♯ø7 C♯7 F♯m
-  Circle of 5ths in minor: F♯m7 Bm7 E7 Amaj7 Dmaj7 G♯ø7 C♯7 F♯m7
-  Minor turnaround: F♯m7 D♯ø7 G♯ø7 C♯7
 G♯° on its own, in any key
 Where it can resolve
 Its cadences and strong steps, each in the key that gives it.
@@ -6624,17 +5545,6 @@ Chords that come before it in F♯ minor: the key’s own first, then those from
 Stands in for
 Chords that can do the same job: swap one in for variety.
   F♯m | i | Also tonic, 2 notes shared | keeps A–C♯ · E → F♯ (+2)
-Progressions
-Chords in a row, in common use, with A among them.
-  i–♭VI–♭III–♭VII: F♯m D A E
-  i–♭III–♭VII–♭VI: F♯m A E D
-  i–♭VII–♭III–♭VI–iv–V: F♯m E A D Bm C♯
-  i–♭III–iv–V: F♯m A Bm C♯
-  + Circle of 5ths in minor: F♯m7 Bm7 E7 Amaj7 Dmaj7 G♯ø7 C♯7 F♯m7
-  + i–♭VII7–♭III: F♯m E7 A
-  + i–♭III–IV–♭VI: F♯m A B D
-  + i–♭III–♭VII–IV: F♯m A E B
-4 more
 Keys with this chord
 A is also ♭VI in C♯ minor: A → G♯7 → C♯m.
 A major (I) · E major (IV) · D major (V)
@@ -6724,21 +5634,6 @@ Stands in for
 Chords that can do the same job: swap one in for variety.
   G♯° | ii° | Also subdominant, 2 notes shared | keeps B–D · F♯ → G♯ (+2)
   D | ♭VI | Also subdominant, 2 notes shared | keeps D–F♯ · B → A (−2)
-Progressions
-Chords in a row, in common use, with Bm among them.
-  i–iv–V7–i: F♯m Bm C♯7 F♯m
-  i–iv: F♯m Bm
-  i–iv–v–i: F♯m Bm C♯m F♯m
-  i–♭VI–iv–V: F♯m D Bm C♯
-  + i–♭VII–♭III–♭VI–iv–V: F♯m E A D Bm C♯
-  + i–♭III–iv–V: F♯m A Bm C♯
-  + Circle of 5ths in minor: F♯m7 Bm7 E7 Amaj7 Dmaj7 G♯ø7 C♯7 F♯m7
-  + Minor blues, in brief: F♯m7 Bm7 F♯m7 D7 C♯7 F♯m7
-  + i–I7–iv–V7: F♯m F♯7 Bm C♯7
-  + i–♭VII–iv: F♯m E Bm
-  + Minor blues with V7–iv7: F♯m7 Bm7 F♯m7 C♯7 Bm7 F♯m7
-  + iv–♭II–V–i: Bm G C♯ F♯m
-8 more
 Cadences
 Ways to end a phrase with Bm.
   Plagal cadence: Bm F♯m
@@ -6818,10 +5713,6 @@ Stands in for
 Chords that can do the same job: swap one in for variety.
   C♯ | V | Also dominant, 2 notes shared | keeps C♯–G♯ · E → E♯ (+1)
   E | ♭VII | Also dominant, 2 notes shared | keeps E–G♯ · C♯ → B (−2)
-Progressions
-Chords in a row, in common use, with C♯m among them.
-  i–iv–v–i: F♯m Bm C♯m F♯m
-  i–v–♭VI–♭VII: F♯m C♯m D E
 Keys with this chord
 C♯m is also i in C♯ minor: G♯7 → C♯m.
 B major (ii) · A major (iii) · E major (vi)
@@ -6901,23 +5792,6 @@ Chords that come before it in F♯ minor: the key’s own first, then those from
 Stands in for
 Chords that can do the same job: swap one in for variety.
   C♯m | v | Also dominant, 2 notes shared | keeps C♯–G♯ · E♯ → E (−1)
-Progressions
-Chords in a row, in common use, with C♯ among them.
-  i–iv–V7–i: F♯m Bm C♯7 F♯m
-  Andalusian cadence: F♯m E D C♯
-  i–♭VI–iv–V: F♯m D Bm C♯
-  i–♭VII–♭III–♭VI–iv–V: F♯m E A D Bm C♯
-  + i–♭III–iv–V: F♯m A Bm C♯
-  + i–ii°–V–i: F♯m G♯° C♯ F♯m
-  + Minor ii–V–i: G♯ø7 C♯7 F♯m
-  + Circle of 5ths in minor: F♯m7 Bm7 E7 Amaj7 Dmaj7 G♯ø7 C♯7 F♯m7
-  + Minor blues, in brief: F♯m7 Bm7 F♯m7 D7 C♯7 F♯m7
-  + Minor turnaround: F♯m7 D♯ø7 G♯ø7 C♯7
-  + i–I7–iv–V7: F♯m F♯7 Bm C♯7
-  + Minor blues with V7–iv7: F♯m7 Bm7 F♯m7 C♯7 Bm7 F♯m7
-  + iv–♭II–V–i: Bm G C♯ F♯m
-  + viø7–II7–V7–i: D♯ø7 G♯7 C♯7 F♯m
-10 more
 Cadences
 Ways to end a phrase with C♯.
   Authentic cadence: C♯7 F♯m
@@ -7014,20 +5888,6 @@ Stands in for
 Chords that can do the same job: swap one in for variety.
   F♯m | i | ♭VI stands in for i, 2 notes shared | That is why V → ♭VI is the deceptive cadence: ♭VI takes the place of i. | keeps F♯–A · D → C♯ (−1)
   Bm | iv | Also subdominant, 2 notes shared | keeps D–F♯ · A → B (+2)
-Progressions
-Chords in a row, in common use, with D among them.
-  Andalusian cadence: F♯m E D C♯
-  i–♭VI–♭III–♭VII: F♯m D A E
-  i–♭VII–♭VI–♭VII: F♯m E D E
-  i–♭VI–♭VII–i: F♯m D E F♯m
-  + i–♭III–♭VII–♭VI: F♯m A E D
-  + i–v–♭VI–♭VII: F♯m C♯m D E
-  + i–♭VI–iv–V: F♯m D Bm C♯
-  + i–♭VII–♭III–♭VI–iv–V: F♯m E A D Bm C♯
-  + Circle of 5ths in minor: F♯m7 Bm7 E7 Amaj7 Dmaj7 G♯ø7 C♯7 F♯m7
-  + Minor blues, in brief: F♯m7 Bm7 F♯m7 D7 C♯7 F♯m7
-  + i–♭III–IV–♭VI: F♯m A B D
-7 more
 Cadences
 Ways to end a phrase with D.
   Deceptive cadence: C♯7 D
@@ -7121,20 +5981,6 @@ Chords that come before it in F♯ minor: the key’s own first, then those from
 Stands in for
 Chords that can do the same job: swap one in for variety.
   C♯m | v | Also dominant, 2 notes shared | keeps E–G♯ · B → C♯ (+2)
-Progressions
-Chords in a row, in common use, with E among them.
-  Andalusian cadence: F♯m E D C♯
-  i–♭VI–♭III–♭VII: F♯m D A E
-  i–♭VII–♭VI–♭VII: F♯m E D E
-  i–♭VI–♭VII–i: F♯m D E F♯m
-  + i–♭III–♭VII–♭VI: F♯m A E D
-  + i–v–♭VI–♭VII: F♯m C♯m D E
-  + i–♭VII–♭III–♭VI–iv–V: F♯m E A D Bm C♯
-  + Circle of 5ths in minor: F♯m7 Bm7 E7 Amaj7 Dmaj7 G♯ø7 C♯7 F♯m7
-  + i–♭VII7–♭III: F♯m E7 A
-  + i–♭III–♭VII–IV: F♯m A E B
-  + i–♭VII–iv: F♯m E Bm
-7 more
 Cadences
 Ways to end a phrase with E.
   Aeolian cadence: D E F♯m
@@ -7241,38 +6087,6 @@ Stands in for
 Chords that can do the same job: swap one in for variety.
   A | ♭III | Also tonic, 3 notes shared | keeps A–C♯–E · F♯ → E (−2)
   D | ♭VI | ♭VI stands in for i, 2 notes shared | That is why V → ♭VI is the deceptive cadence: ♭VI takes the place of i. | keeps F♯–A · C♯ → D (+1), E → D (−2)
-Progressions
-Chords in a row, in common use, with F♯m7 among them.
-  i–iv–V7–i: F♯m Bm C♯7 F♯m
-  Andalusian cadence: F♯m E D C♯
-  i–♭VI–♭III–♭VII: F♯m D A E
-  i–♭VII–♭VI–♭VII: F♯m E D E
-  + i–♭VI–♭VII–i: F♯m D E F♯m
-  + i–iv: F♯m Bm
-  + i–iv–v–i: F♯m Bm C♯m F♯m
-  + i–♭III–♭VII–♭VI: F♯m A E D
-  + i–v–♭VI–♭VII: F♯m C♯m D E
-  + i–♭VI–iv–V: F♯m D Bm C♯
-  + i–♭VII–♭III–♭VI–iv–V: F♯m E A D Bm C♯
-  + i–♭III–iv–V: F♯m A Bm C♯
-  + i–ii°–V–i: F♯m G♯° C♯ F♯m
-  + Minor ii–V–i: G♯ø7 C♯7 F♯m
-  + Circle of 5ths in minor: F♯m7 Bm7 E7 Amaj7 Dmaj7 G♯ø7 C♯7 F♯m7
-  + Minor blues, in brief: F♯m7 Bm7 F♯m7 D7 C♯7 F♯m7
-  + Minor turnaround: F♯m7 D♯ø7 G♯ø7 C♯7
-  + i–I7–iv–V7: F♯m F♯7 Bm C♯7
-  + i–♭VII7–♭III: F♯m E7 A
-  + i–♭III–IV–♭VI: F♯m A B D
-  + i–♭III–♭VII–IV: F♯m A E B
-  + Dorian vamp: F♯m B
-  + i7–IV7: F♯m7 B7
-  + i–♭VII–iv: F♯m E Bm
-  + Minor blues with V7–iv7: F♯m7 Bm7 F♯m7 C♯7 Bm7 F♯m7
-  + Minor line cliché: F♯m F♯mMaj7 F♯m7 F♯m6
-  + i–vii°7–i: F♯m E♯°7 F♯m
-  + iv–♭II–V–i: Bm G C♯ F♯m
-  + viø7–II7–V7–i: D♯ø7 G♯7 C♯7 F♯m
-25 more
 Cadences
 Ways to end a phrase with F♯m7.
   Authentic cadence: C♯7 F♯m
@@ -7341,12 +6155,6 @@ Stands in for
 Chords that can do the same job: swap one in for variety.
   Bm | iv | Also subdominant, 3 notes shared | keeps B–D–F♯ · G♯ → F♯ (−2)
   D | ♭VI | Also subdominant, 2 notes shared | keeps D–F♯ · G♯ → A (+1), B → A (−2)
-Progressions
-Chords in a row, in common use, with G♯ø7 among them.
-  i–ii°–V–i: F♯m G♯° C♯ F♯m
-  Minor ii–V–i: G♯ø7 C♯7 F♯m
-  Circle of 5ths in minor: F♯m7 Bm7 E7 Amaj7 Dmaj7 G♯ø7 C♯7 F♯m7
-  Minor turnaround: F♯m7 D♯ø7 G♯ø7 C♯7
 G♯ø7 on its own, in any key
 Where it can resolve
 Its cadences and strong steps, each in the key that gives it.
@@ -7396,17 +6204,6 @@ Chords that come before it in F♯ minor: the key’s own first, then those from
 Stands in for
 Chords that can do the same job: swap one in for variety.
   F♯m | i | Also tonic, 2 notes shared | keeps A–C♯ · E → F♯ (+2), G♯ → A (+1)
-Progressions
-Chords in a row, in common use, with Amaj7 among them.
-  i–♭VI–♭III–♭VII: F♯m D A E
-  i–♭III–♭VII–♭VI: F♯m A E D
-  i–♭VII–♭III–♭VI–iv–V: F♯m E A D Bm C♯
-  i–♭III–iv–V: F♯m A Bm C♯
-  + Circle of 5ths in minor: F♯m7 Bm7 E7 Amaj7 Dmaj7 G♯ø7 C♯7 F♯m7
-  + i–♭VII7–♭III: F♯m E7 A
-  + i–♭III–IV–♭VI: F♯m A B D
-  + i–♭III–♭VII–IV: F♯m A E B
-4 more
 Amaj7 on its own, in any key
 Color it
 The same root, other colors: add a 6th, a 7th, a 9th, or suspend the 3rd.
@@ -7471,21 +6268,6 @@ Stands in for
 Chords that can do the same job: swap one in for variety.
   G♯° | ii° | Also subdominant, 2 notes shared | keeps B–D · F♯ → G♯ (+2), A → G♯ (−1)
   D | ♭VI | Also subdominant, 3 notes shared | keeps D–F♯–A · B → A (−2)
-Progressions
-Chords in a row, in common use, with Bm7 among them.
-  i–iv–V7–i: F♯m Bm C♯7 F♯m
-  i–iv: F♯m Bm
-  i–iv–v–i: F♯m Bm C♯m F♯m
-  i–♭VI–iv–V: F♯m D Bm C♯
-  + i–♭VII–♭III–♭VI–iv–V: F♯m E A D Bm C♯
-  + i–♭III–iv–V: F♯m A Bm C♯
-  + Circle of 5ths in minor: F♯m7 Bm7 E7 Amaj7 Dmaj7 G♯ø7 C♯7 F♯m7
-  + Minor blues, in brief: F♯m7 Bm7 F♯m7 D7 C♯7 F♯m7
-  + i–I7–iv–V7: F♯m F♯7 Bm C♯7
-  + i–♭VII–iv: F♯m E Bm
-  + Minor blues with V7–iv7: F♯m7 Bm7 F♯m7 C♯7 Bm7 F♯m7
-  + iv–♭II–V–i: Bm G C♯ F♯m
-8 more
 Cadences
 Ways to end a phrase with Bm7.
   Plagal cadence: Bm F♯m
@@ -7561,23 +6343,6 @@ Chords that can do the same job: swap one in for variety.
   C♯m | v | Also dominant, 2 notes shared | keeps C♯–G♯ · E♯ → E (−1), B → C♯ (+2)
   E | ♭VII | Also dominant, 2 notes shared | keeps G♯–B · C♯ → B (−2), E♯ → E (−1)
   G7 | ♭II7 | Tritone substitute | The same tritone (E♯–B) over a root a tritone away: it resolves to the same chord. | C♯ → D (+1), G♯ → G (−1)
-Progressions
-Chords in a row, in common use, with C♯7 or its triad among them.
-  i–iv–V7–i: F♯m Bm C♯7 F♯m
-  Andalusian cadence: F♯m E D C♯
-  i–♭VI–iv–V: F♯m D Bm C♯
-  i–♭VII–♭III–♭VI–iv–V: F♯m E A D Bm C♯
-  + i–♭III–iv–V: F♯m A Bm C♯
-  + i–ii°–V–i: F♯m G♯° C♯ F♯m
-  + Minor ii–V–i: G♯ø7 C♯7 F♯m
-  + Circle of 5ths in minor: F♯m7 Bm7 E7 Amaj7 Dmaj7 G♯ø7 C♯7 F♯m7
-  + Minor blues, in brief: F♯m7 Bm7 F♯m7 D7 C♯7 F♯m7
-  + Minor turnaround: F♯m7 D♯ø7 G♯ø7 C♯7
-  + i–I7–iv–V7: F♯m F♯7 Bm C♯7
-  + Minor blues with V7–iv7: F♯m7 Bm7 F♯m7 C♯7 Bm7 F♯m7
-  + iv–♭II–V–i: Bm G C♯ F♯m
-  + viø7–II7–V7–i: D♯ø7 G♯7 C♯7 F♯m
-10 more
 Cadences
 Ways to end a phrase with C♯7.
   Authentic cadence: C♯7 F♯m
@@ -7653,19 +6418,6 @@ Stands in for
 Chords that can do the same job: swap one in for variety.
   F♯m | i | ♭VI stands in for i, 3 notes shared | That is why V → ♭VI is the deceptive cadence: ♭VI takes the place of i. | keeps F♯–A–C♯ · D → C♯ (−1)
   Bm | iv | Also subdominant, 2 notes shared | keeps D–F♯ · A → B (+2), C♯ → D (+1)
-Progressions
-Chords in a row, in common use, with Dmaj7 among them.
-  Andalusian cadence: F♯m E D C♯
-  i–♭VI–♭III–♭VII: F♯m D A E
-  i–♭VII–♭VI–♭VII: F♯m E D E
-  i–♭VI–♭VII–i: F♯m D E F♯m
-  + i–♭III–♭VII–♭VI: F♯m A E D
-  + i–v–♭VI–♭VII: F♯m C♯m D E
-  + i–♭VI–iv–V: F♯m D Bm C♯
-  + i–♭VII–♭III–♭VI–iv–V: F♯m E A D Bm C♯
-  + Circle of 5ths in minor: F♯m7 Bm7 E7 Amaj7 Dmaj7 G♯ø7 C♯7 F♯m7
-  + i–♭III–IV–♭VI: F♯m A B D
-6 more
 Cadences
 Ways to end a phrase with Dmaj7.
   Deceptive cadence: C♯7 D
@@ -7733,20 +6485,6 @@ Stands in for
 Chords that can do the same job: swap one in for variety.
   C♯m | v | Also dominant, 2 notes shared | keeps E–G♯ · B → C♯ (+2), D → C♯ (−1)
   B♭7 | subV7/♭III | Tritone substitute | The same tritone (G♯–D) over a root a tritone away: it resolves to the same chord. | E → F (+1), B → B♭ (−1)
-Progressions
-Chords in a row, in common use, with E7 among them.
-  Andalusian cadence: F♯m E D C♯
-  i–♭VI–♭III–♭VII: F♯m D A E
-  i–♭VII–♭VI–♭VII: F♯m E D E
-  i–♭VI–♭VII–i: F♯m D E F♯m
-  + i–♭III–♭VII–♭VI: F♯m A E D
-  + i–v–♭VI–♭VII: F♯m C♯m D E
-  + i–♭VII–♭III–♭VI–iv–V: F♯m E A D Bm C♯
-  + Circle of 5ths in minor: F♯m7 Bm7 E7 Amaj7 Dmaj7 G♯ø7 C♯7 F♯m7
-  + i–♭VII7–♭III: F♯m E7 A
-  + i–♭III–♭VII–IV: F♯m A E B
-  + i–♭VII–iv: F♯m E Bm
-7 more
 Cadences
 Ways to end a phrase with E7.
   Aeolian cadence: D E F♯m
@@ -7802,9 +6540,6 @@ Stands in for
 Chords that can do the same job: swap one in for variety.
   C♯ | V | Also dominant, 2 notes shared | keeps E♯–G♯ · B → C♯ (+2)
   E | ♭VII | Also dominant, 2 notes shared | keeps G♯–B · E♯ → E (−1)
-Progressions
-Chords in a row, in common use, with E♯° among them.
-  i–vii°7–i: F♯m E♯°7 F♯m
 Cadences
 Ways to end a phrase with E♯°.
   Leading-tone 7th home: E♯°7 F♯m
@@ -7855,9 +6590,6 @@ Chords that come before it in F♯ minor: the key’s own first, then those from
   E | ♭VII → I | Mixolydian cadence | The rock close: up a whole step to home, as in ♭VI → ♭VII → I. | E → F♯ (+2), G♯ → A♯ (+2), B → C♯ (+2)
   B | IV → I | Plagal cadence | The “Amen” close: the root rises a 5th to home, and the key’s 4th falls to its 3rd. | keeps F♯ · B → A♯ (−1), D♯ → C♯ (−2)
   G7 | ♭II7 → I | Tritone substitute | The dominant’s tritone over a bass a half step above the tonic; like V7 it resolves into either mode. | G → F♯ (−1), B → A♯ (−1), D → C♯ (−1), F → F♯ (+1)
-Progressions
-Chords in a row, in common use, with F♯ among them.
-  i–I7–iv–V7: F♯m F♯7 Bm C♯7
 Cadences
 Ways to end a phrase with F♯.
   Picardy third: C♯7 F♯
@@ -7941,12 +6673,6 @@ Chords that come before it in F♯ minor: the key’s own first, then those from
   A | ♭III → IV | Up a whole step | The root rises a whole step: no note is shared, every voice moves. | A → B (+2), C♯ → D♯ (+2), E → F♯ (+2)
   E | ♭VII → IV | Up a 5th | The root rises a 5th: the circle of 5ths run backward, a softer, lighter move. | keeps B · E → D♯ (−1), G♯ → F♯ (−2)
   C7 | subV7/IV → IV | Tritone substitute | The same tritone as the dominant 7th, with the bass a half step above the target. | C → B (−1), E → D♯ (−1), G → F♯ (−1), B♭ → B (+1)
-Progressions
-Chords in a row, in common use, with B among them.
-  i–♭III–IV–♭VI: F♯m A B D
-  i–♭III–♭VII–IV: F♯m A E B
-  Dorian vamp: F♯m B
-  i7–IV7: F♯m7 B7
 Keys with this chord
 B major (I) · F♯ major (IV) · E major (V)
 G♯ minor (♭III) · D♯ minor (♭VI) · C♯ minor (♭VII) · E minor (V)
@@ -8022,9 +6748,6 @@ Chords that come before it in F♯ minor: the key’s own first, then those from
   D7 | V7/♭II → ♭II | Secondary dominant | Its 3rd rises a half step to G: for a moment G is treated as home. | keeps D · F♯ → G (+1), A → G (−2), C → B (−1) | tritone: 6 half steps | +1 | −1 | F♯ | C | G | B
   Bm | iv → ♭II | in iv–♭II–V–i | classical, film | ♭II, the Neapolitan, is a predominant a half step above home. | keeps B–D · F♯ → G (+1)
   G♯7 | subV7/♭II → ♭II | Tritone substitute | The same tritone as the dominant 7th, with the bass a half step above the target. | G♯ → G (−1), B♯ (C) → B (−1), D♯ → D (−1), F♯ → G (+1)
-Progressions
-Chords in a row, in common use, with G among them.
-  iv–♭II–V–i: Bm G C♯ F♯m
 Cadences
 Ways to end a phrase with G.
   Tritone substitute: G7 F♯m
@@ -8102,9 +6825,6 @@ What leads here
 Chords that come before it in F♯ minor: the key’s own first, then those from outside.
   D♯7 | V7/II → II | Secondary dominant | Its 3rd rises a half step to G♯: for a moment G♯ is treated as home. | keeps D♯ · F𝄪 (G) → G♯ (+1), A♯ → G♯ (−2), C♯ → B♯ (C) (−1) | tritone: 6 half steps | +1 | −1 | F𝄪 | C♯ | G♯ | B♯
   A7 | subV7/II → II | Tritone substitute | The same tritone as the dominant 7th, with the bass a half step above the target. | A → G♯ (−1), C♯ → B♯ (C) (−1), E → D♯ (−1), G → G♯ (+1)
-Progressions
-Chords in a row, in common use, with G♯ among them.
-  viø7–II7–V7–i: D♯ø7 G♯7 C♯7 F♯m
 Keys with this chord
 A♭ major (I, written A♭) · E♭ major (IV, written A♭) · C♯ major (V)
 F minor (♭III, written A♭) · C minor (♭VI, written A♭) · A♯ minor (♭VII) · C♯ minor (V)
@@ -8182,9 +6902,6 @@ Chords that come before it in F♯ minor: the key’s own first, then those from
   D♯7 | V7/II → II7 | Secondary dominant | Its 3rd, F𝄪, falls a half step to the new 7th, F♯: the guide-tone line of jazz. | keeps D♯ · F𝄪 (G) → F♯ (−1), A♯ → G♯ (−2), C♯ → B♯ (C) (−1)
   D♯ø7 | in viø7–II7–V7–i | jazz, classical | viø7 and II7 are a minor ii–V into V. | keeps D♯–F♯ · A → G♯ (−1), C♯ → B♯ (C) (−1)
   A7 | subV7/II → II7 | Tritone substitute | The same tritone as the dominant 7th, with the bass a half step above the target. | A → G♯ (−1), C♯ → B♯ (C) (−1), E → D♯ (−1), G → F♯ (−1)
-Progressions
-Chords in a row, in common use, with G♯7 among them.
-  viø7–II7–V7–i: D♯ø7 G♯7 C♯7 F♯m
 G♯7 on its own, in any key
 Color it
 The same root, other colors: add a 6th, a 7th, a 9th, or suspend the 3rd.
@@ -8242,19 +6959,6 @@ Chords that come before it in F♯ minor: the key’s own first, then those from
   A | ♭III → ♭VI7 | Descending fifth | ♭III–♭VI in the circle of fifths. | keeps A · C♯ → D (+1), E → D (−2)
   F♯m7 | i7 → ♭VI7 | in i7–iv7–i7–♭VI7–V7–i7 | blues, jazz | Minor blues, in brief. ♭VI7 falls a half step to V7: every voice slides down one fret. | keeps F♯–A · C♯ → C (−1), E → D (−2)
   E♭7 | subV7/♭VI → ♭VI7 | Tritone substitute | The same tritone as the dominant 7th, with the bass a half step above the target. | E♭ → D (−1), G → F♯ (−1), B♭ → A (−1), D♭ → C (−1)
-Progressions
-Chords in a row, in common use, with D7 among them.
-  Andalusian cadence: F♯m E D C♯
-  i–♭VI–♭III–♭VII: F♯m D A E
-  i–♭VII–♭VI–♭VII: F♯m E D E
-  i–♭VI–♭VII–i: F♯m D E F♯m
-  + i–♭III–♭VII–♭VI: F♯m A E D
-  + i–v–♭VI–♭VII: F♯m C♯m D E
-  + i–♭VI–iv–V: F♯m D Bm C♯
-  + i–♭VII–♭III–♭VI–iv–V: F♯m E A D Bm C♯
-  + Minor blues, in brief: F♯m7 Bm7 F♯m7 D7 C♯7 F♯m7
-  + i–♭III–IV–♭VI: F♯m A B D
-6 more
 Cadences
 Ways to end a phrase with D7.
   Deceptive cadence: C♯7 D
@@ -8313,9 +7017,6 @@ What leads here
 Chords that come before it in F♯ minor: the key’s own first, then those from outside.
   D7 | V7/♭II → ♭II7 | Secondary dominant | Its 3rd, F♯, falls a half step to the new 7th, F: the guide-tone line of jazz. | keeps D · F♯ → F (−1), A → G (−2), C → B (−1)
   G♯7 | subV7/♭II → ♭II7 | Tritone substitute | The same tritone as the dominant 7th, with the bass a half step above the target. | G♯ → G (−1), B♯ (C) → B (−1), D♯ → D (−1), F♯ → F (−1)
-Progressions
-Chords in a row, in common use, with G7 among them.
-  iv–♭II–V–i: Bm G C♯ F♯m
 Cadences
 Ways to end a phrase with G7.
   Tritone substitute: G7 F♯m
@@ -8386,33 +7087,6 @@ Chords that come before it in F♯ minor: the key’s own first, then those from
   C♯m | v → i6 | Natural-minor v | No leading tone, so its pull home is weak and modal: a succession more than a cadence. | natural minor's own v: its ♭7 is a whole step below 1, so it moves without pulling | keeps C♯ · E → D♯ (−1), G♯ → A (+1)
   F♯m7 | i7 → i6 | in i–i(maj7)–i7–i6 | jazz, pop, film | Minor line cliché. One voice falls by half steps over a held chord: 1 7 ♭7 6. | keeps F♯–A–C♯ · E → D♯ (−1)
   G7 | ♭II7 → i6 | Tritone substitute | The dominant’s tritone over a bass a half step above the tonic. | the tritone substitute: ♭2 slides down to 1 | G → A (+2), B → C♯ (+2), D → D♯ (+1), F → F♯ (+1)
-Progressions
-Chords in a row, in common use, with F♯m6 among them.
-  i–iv–V7–i: F♯m Bm C♯7 F♯m
-  Andalusian cadence: F♯m E D C♯
-  i–♭VI–♭III–♭VII: F♯m D A E
-  i–♭VII–♭VI–♭VII: F♯m E D E
-  + i–♭VI–♭VII–i: F♯m D E F♯m
-  + i–iv: F♯m Bm
-  + i–iv–v–i: F♯m Bm C♯m F♯m
-  + i–♭III–♭VII–♭VI: F♯m A E D
-  + i–v–♭VI–♭VII: F♯m C♯m D E
-  + i–♭VI–iv–V: F♯m D Bm C♯
-  + i–♭VII–♭III–♭VI–iv–V: F♯m E A D Bm C♯
-  + i–♭III–iv–V: F♯m A Bm C♯
-  + i–ii°–V–i: F♯m G♯° C♯ F♯m
-  + Minor ii–V–i: G♯ø7 C♯7 F♯m
-  + i–I7–iv–V7: F♯m F♯7 Bm C♯7
-  + i–♭VII7–♭III: F♯m E7 A
-  + i–♭III–IV–♭VI: F♯m A B D
-  + i–♭III–♭VII–IV: F♯m A E B
-  + Dorian vamp: F♯m B
-  + i–♭VII–iv: F♯m E Bm
-  + Minor line cliché: F♯m F♯mMaj7 F♯m7 F♯m6
-  + i–vii°7–i: F♯m E♯°7 F♯m
-  + iv–♭II–V–i: Bm G C♯ F♯m
-  + viø7–II7–V7–i: D♯ø7 G♯7 C♯7 F♯m
-20 more
 Cadences
 Ways to end a phrase with F♯m6.
   Authentic cadence: C♯7 F♯m
@@ -8493,33 +7167,6 @@ Stands in for
 Chords that can do the same job: swap one in for variety.
   A | ♭III | Also tonic, 2 notes shared | keeps A–C♯ · F♯ → E (−2), E♯ → E (−1)
   D | ♭VI | ♭VI stands in for i, 2 notes shared | That is why V → ♭VI is the deceptive cadence: ♭VI takes the place of i. | keeps F♯–A · C♯ → D (+1), E♯ → F♯ (+1)
-Progressions
-Chords in a row, in common use, with F♯mMaj7 among them.
-  i–iv–V7–i: F♯m Bm C♯7 F♯m
-  Andalusian cadence: F♯m E D C♯
-  i–♭VI–♭III–♭VII: F♯m D A E
-  i–♭VII–♭VI–♭VII: F♯m E D E
-  + i–♭VI–♭VII–i: F♯m D E F♯m
-  + i–iv: F♯m Bm
-  + i–iv–v–i: F♯m Bm C♯m F♯m
-  + i–♭III–♭VII–♭VI: F♯m A E D
-  + i–v–♭VI–♭VII: F♯m C♯m D E
-  + i–♭VI–iv–V: F♯m D Bm C♯
-  + i–♭VII–♭III–♭VI–iv–V: F♯m E A D Bm C♯
-  + i–♭III–iv–V: F♯m A Bm C♯
-  + i–ii°–V–i: F♯m G♯° C♯ F♯m
-  + Minor ii–V–i: G♯ø7 C♯7 F♯m
-  + i–I7–iv–V7: F♯m F♯7 Bm C♯7
-  + i–♭VII7–♭III: F♯m E7 A
-  + i–♭III–IV–♭VI: F♯m A B D
-  + i–♭III–♭VII–IV: F♯m A E B
-  + Dorian vamp: F♯m B
-  + i–♭VII–iv: F♯m E Bm
-  + Minor line cliché: F♯m F♯mMaj7 F♯m7 F♯m6
-  + i–vii°7–i: F♯m E♯°7 F♯m
-  + iv–♭II–V–i: Bm G C♯ F♯m
-  + viø7–II7–V7–i: D♯ø7 G♯7 C♯7 F♯m
-20 more
 Cadences
 Ways to end a phrase with F♯mMaj7.
   Authentic cadence: C♯7 F♯m
@@ -8624,7 +7271,8 @@ Common chords to play next.
   C | i → ♭III | Relative major | R | The same seven notes, re-rooted on the brighter chord. | brightening: same seven notes, re-rooted | keeps C–E · A → G (−2)
   Em | i → v | Tonic to minor dominant | Home to v; without a leading tone v will not pull back strongly. | keeps E · A → G (−2), C → B (−1)
   G7 | i → ♭VII7 | Down a whole step | The bass steps down a whole step: the first step of the Andalusian cadence i–♭VII–♭VI–V. | the Andalusian descent begins: home steps down a whole step | A → G (−2), C → B (−1), E → F (+1)
-  AmMaj7 | i → i(maj7) | in i–i(maj7)–i7–i6 | jazz, pop, film | Minor line cliché. One voice falls by half steps over a held chord: 1 7 ♭7 6. | keeps A–C–E
+  Dm7 | i → iv7 | Tonic to subdominant | Home to the subdominant. | keeps A–C · E → F (+1)
+  + AmMaj7 | i → i(maj7) | in i–i(maj7)–i7–i6 | jazz, pop, film
   + G♯°7 | i → vii°7 | in i–vii°7–i | classical
   + B° | i → ii° | Tonic to predominant
   + A7 | i → I7 | i becomes V7 of iv
@@ -8633,7 +7281,7 @@ Common chords to play next.
   + F7 | i → ♭VI7 | in i7–iv7–i7–♭VI7–V7–i7 | blues, jazz
   + F♯ø7 | in i7–viø7–iiø7–V7 | jazz
   + D7 | i → IV7 | in i7–IV7 | jazz, soul
-8 more
+9 more
 What leads here
 Chords that come before it in A minor: the key’s own first, then those from outside.
   E7 | V7 → i | Authentic cadence | Harmonic minor raises the 7th to make a leading tone; V7–i is the strongest close. | keeps E · G♯ → A (+1), B → C (+1), D → C (−2) | tritone: 6 half steps | +1 | −2 | G♯ | D | A | C
@@ -8652,38 +7300,6 @@ Stands in for
 Chords that can do the same job: swap one in for variety.
   C | ♭III | Also tonic, 2 notes shared | keeps C–E · A → G (−2)
   F | ♭VI | ♭VI stands in for i, 2 notes shared | That is why V → ♭VI is the deceptive cadence: ♭VI takes the place of i. | keeps A–C · E → F (+1)
-Progressions
-Chords in a row, in common use, with Am among them.
-  i–iv–V7–i: Am Dm E7 Am
-  Andalusian cadence: Am G F E
-  i–♭VI–♭III–♭VII: Am F C G
-  i–♭VII–♭VI–♭VII: Am G F G
-  + i–♭VI–♭VII–i: Am F G Am
-  + i–iv: Am Dm
-  + i–iv–v–i: Am Dm Em Am
-  + i–♭III–♭VII–♭VI: Am C G F
-  + i–v–♭VI–♭VII: Am Em F G
-  + i–♭VI–iv–V: Am F Dm E
-  + i–♭VII–♭III–♭VI–iv–V: Am G C F Dm E
-  + i–♭III–iv–V: Am C Dm E
-  + i–ii°–V–i: Am B° E Am
-  + Minor ii–V–i: Bø7 E7 Am
-  + Circle of 5ths in minor: Am7 Dm7 G7 Cmaj7 Fmaj7 Bø7 E7 Am7
-  + Minor blues, in brief: Am7 Dm7 Am7 F7 E7 Am7
-  + Minor turnaround: Am7 F♯ø7 Bø7 E7
-  + i–I7–iv–V7: Am A7 Dm E7
-  + i–♭VII7–♭III: Am G7 C
-  + i–♭III–IV–♭VI: Am C D F
-  + i–♭III–♭VII–IV: Am C G D
-  + Dorian vamp: Am D
-  + i7–IV7: Am7 D7
-  + i–♭VII–iv: Am G Dm
-  + Minor blues with V7–iv7: Am7 Dm7 Am7 E7 Dm7 Am7
-  + Minor line cliché: Am AmMaj7 Am7 Am6
-  + i–vii°7–i: Am G♯°7 Am
-  + iv–♭II–V–i: Dm B♭ E Am
-  + viø7–II7–V7–i: F♯ø7 B7 E7 Am
-25 more
 Cadences
 Ways to end a phrase with Am.
   Authentic cadence: E7 Am
@@ -8759,12 +7375,6 @@ Chords that come before it in A minor: the key’s own first, then those from ou
 Stands in for
 Chords that can do the same job: swap one in for variety.
   Dm | iv | Also subdominant, 2 notes shared | keeps D–F · B → A (−2)
-Progressions
-Chords in a row, in common use, with B° among them.
-  i–ii°–V–i: Am B° E Am
-  Minor ii–V–i: Bø7 E7 Am
-  Circle of 5ths in minor: Am7 Dm7 G7 Cmaj7 Fmaj7 Bø7 E7 Am7
-  Minor turnaround: Am7 F♯ø7 Bø7 E7
 B° on its own, in any key
 Where it can resolve
 Its cadences and strong steps, each in the key that gives it.
@@ -8816,17 +7426,6 @@ Chords that come before it in A minor: the key’s own first, then those from ou
 Stands in for
 Chords that can do the same job: swap one in for variety.
   Am | i | Also tonic, 2 notes shared | keeps C–E · G → A (+2)
-Progressions
-Chords in a row, in common use, with C among them.
-  i–♭VI–♭III–♭VII: Am F C G
-  i–♭III–♭VII–♭VI: Am C G F
-  i–♭VII–♭III–♭VI–iv–V: Am G C F Dm E
-  i–♭III–iv–V: Am C Dm E
-  + Circle of 5ths in minor: Am7 Dm7 G7 Cmaj7 Fmaj7 Bø7 E7 Am7
-  + i–♭VII7–♭III: Am G7 C
-  + i–♭III–IV–♭VI: Am C D F
-  + i–♭III–♭VII–IV: Am C G D
-4 more
 Keys with this chord
 C is also ♭VI in E minor: C → B7 → Em.
 C major (I) · G major (IV) · F major (V)
@@ -8916,21 +7515,6 @@ Stands in for
 Chords that can do the same job: swap one in for variety.
   B° | ii° | Also subdominant, 2 notes shared | keeps D–F · A → B (+2)
   F | ♭VI | Also subdominant, 2 notes shared | keeps F–A · D → C (−2)
-Progressions
-Chords in a row, in common use, with Dm among them.
-  i–iv–V7–i: Am Dm E7 Am
-  i–iv: Am Dm
-  i–iv–v–i: Am Dm Em Am
-  i–♭VI–iv–V: Am F Dm E
-  + i–♭VII–♭III–♭VI–iv–V: Am G C F Dm E
-  + i–♭III–iv–V: Am C Dm E
-  + Circle of 5ths in minor: Am7 Dm7 G7 Cmaj7 Fmaj7 Bø7 E7 Am7
-  + Minor blues, in brief: Am7 Dm7 Am7 F7 E7 Am7
-  + i–I7–iv–V7: Am A7 Dm E7
-  + i–♭VII–iv: Am G Dm
-  + Minor blues with V7–iv7: Am7 Dm7 Am7 E7 Dm7 Am7
-  + iv–♭II–V–i: Dm B♭ E Am
-8 more
 Cadences
 Ways to end a phrase with Dm.
   Plagal cadence: Dm Am
@@ -9010,10 +7594,6 @@ Stands in for
 Chords that can do the same job: swap one in for variety.
   E | V | Also dominant, 2 notes shared | keeps E–B · G → G♯ (+1)
   G | ♭VII | Also dominant, 2 notes shared | keeps G–B · E → D (−2)
-Progressions
-Chords in a row, in common use, with Em among them.
-  i–iv–v–i: Am Dm Em Am
-  i–v–♭VI–♭VII: Am Em F G
 Keys with this chord
 Em is also i in E minor: B7 → Em.
 D major (ii) · C major (iii) · G major (vi)
@@ -9093,23 +7673,6 @@ Chords that come before it in A minor: the key’s own first, then those from ou
 Stands in for
 Chords that can do the same job: swap one in for variety.
   Em | v | Also dominant, 2 notes shared | keeps E–B · G♯ → G (−1)
-Progressions
-Chords in a row, in common use, with E among them.
-  i–iv–V7–i: Am Dm E7 Am
-  Andalusian cadence: Am G F E
-  i–♭VI–iv–V: Am F Dm E
-  i–♭VII–♭III–♭VI–iv–V: Am G C F Dm E
-  + i–♭III–iv–V: Am C Dm E
-  + i–ii°–V–i: Am B° E Am
-  + Minor ii–V–i: Bø7 E7 Am
-  + Circle of 5ths in minor: Am7 Dm7 G7 Cmaj7 Fmaj7 Bø7 E7 Am7
-  + Minor blues, in brief: Am7 Dm7 Am7 F7 E7 Am7
-  + Minor turnaround: Am7 F♯ø7 Bø7 E7
-  + i–I7–iv–V7: Am A7 Dm E7
-  + Minor blues with V7–iv7: Am7 Dm7 Am7 E7 Dm7 Am7
-  + iv–♭II–V–i: Dm B♭ E Am
-  + viø7–II7–V7–i: F♯ø7 B7 E7 Am
-10 more
 Cadences
 Ways to end a phrase with E.
   Authentic cadence: E7 Am
@@ -9206,20 +7769,6 @@ Stands in for
 Chords that can do the same job: swap one in for variety.
   Am | i | ♭VI stands in for i, 2 notes shared | That is why V → ♭VI is the deceptive cadence: ♭VI takes the place of i. | keeps A–C · F → E (−1)
   Dm | iv | Also subdominant, 2 notes shared | keeps F–A · C → D (+2)
-Progressions
-Chords in a row, in common use, with F among them.
-  Andalusian cadence: Am G F E
-  i–♭VI–♭III–♭VII: Am F C G
-  i–♭VII–♭VI–♭VII: Am G F G
-  i–♭VI–♭VII–i: Am F G Am
-  + i–♭III–♭VII–♭VI: Am C G F
-  + i–v–♭VI–♭VII: Am Em F G
-  + i–♭VI–iv–V: Am F Dm E
-  + i–♭VII–♭III–♭VI–iv–V: Am G C F Dm E
-  + Circle of 5ths in minor: Am7 Dm7 G7 Cmaj7 Fmaj7 Bø7 E7 Am7
-  + Minor blues, in brief: Am7 Dm7 Am7 F7 E7 Am7
-  + i–♭III–IV–♭VI: Am C D F
-7 more
 Cadences
 Ways to end a phrase with F.
   Deceptive cadence: E7 F
@@ -9313,20 +7862,6 @@ Chords that come before it in A minor: the key’s own first, then those from ou
 Stands in for
 Chords that can do the same job: swap one in for variety.
   Em | v | Also dominant, 2 notes shared | keeps G–B · D → E (+2)
-Progressions
-Chords in a row, in common use, with G among them.
-  Andalusian cadence: Am G F E
-  i–♭VI–♭III–♭VII: Am F C G
-  i–♭VII–♭VI–♭VII: Am G F G
-  i–♭VI–♭VII–i: Am F G Am
-  + i–♭III–♭VII–♭VI: Am C G F
-  + i–v–♭VI–♭VII: Am Em F G
-  + i–♭VII–♭III–♭VI–iv–V: Am G C F Dm E
-  + Circle of 5ths in minor: Am7 Dm7 G7 Cmaj7 Fmaj7 Bø7 E7 Am7
-  + i–♭VII7–♭III: Am G7 C
-  + i–♭III–♭VII–IV: Am C G D
-  + i–♭VII–iv: Am G Dm
-7 more
 Cadences
 Ways to end a phrase with G.
   Aeolian cadence: F G Am
@@ -9433,38 +7968,6 @@ Stands in for
 Chords that can do the same job: swap one in for variety.
   C | ♭III | Also tonic, 3 notes shared | keeps C–E–G · A → G (−2)
   F | ♭VI | ♭VI stands in for i, 2 notes shared | That is why V → ♭VI is the deceptive cadence: ♭VI takes the place of i. | keeps A–C · E → F (+1), G → F (−2)
-Progressions
-Chords in a row, in common use, with Am7 among them.
-  i–iv–V7–i: Am Dm E7 Am
-  Andalusian cadence: Am G F E
-  i–♭VI–♭III–♭VII: Am F C G
-  i–♭VII–♭VI–♭VII: Am G F G
-  + i–♭VI–♭VII–i: Am F G Am
-  + i–iv: Am Dm
-  + i–iv–v–i: Am Dm Em Am
-  + i–♭III–♭VII–♭VI: Am C G F
-  + i–v–♭VI–♭VII: Am Em F G
-  + i–♭VI–iv–V: Am F Dm E
-  + i–♭VII–♭III–♭VI–iv–V: Am G C F Dm E
-  + i–♭III–iv–V: Am C Dm E
-  + i–ii°–V–i: Am B° E Am
-  + Minor ii–V–i: Bø7 E7 Am
-  + Circle of 5ths in minor: Am7 Dm7 G7 Cmaj7 Fmaj7 Bø7 E7 Am7
-  + Minor blues, in brief: Am7 Dm7 Am7 F7 E7 Am7
-  + Minor turnaround: Am7 F♯ø7 Bø7 E7
-  + i–I7–iv–V7: Am A7 Dm E7
-  + i–♭VII7–♭III: Am G7 C
-  + i–♭III–IV–♭VI: Am C D F
-  + i–♭III–♭VII–IV: Am C G D
-  + Dorian vamp: Am D
-  + i7–IV7: Am7 D7
-  + i–♭VII–iv: Am G Dm
-  + Minor blues with V7–iv7: Am7 Dm7 Am7 E7 Dm7 Am7
-  + Minor line cliché: Am AmMaj7 Am7 Am6
-  + i–vii°7–i: Am G♯°7 Am
-  + iv–♭II–V–i: Dm B♭ E Am
-  + viø7–II7–V7–i: F♯ø7 B7 E7 Am
-25 more
 Cadences
 Ways to end a phrase with Am7.
   Authentic cadence: E7 Am
@@ -9533,12 +8036,6 @@ Stands in for
 Chords that can do the same job: swap one in for variety.
   Dm | iv | Also subdominant, 3 notes shared | keeps D–F–A · B → A (−2)
   F | ♭VI | Also subdominant, 2 notes shared | keeps F–A · B → C (+1), D → C (−2)
-Progressions
-Chords in a row, in common use, with Bø7 among them.
-  i–ii°–V–i: Am B° E Am
-  Minor ii–V–i: Bø7 E7 Am
-  Circle of 5ths in minor: Am7 Dm7 G7 Cmaj7 Fmaj7 Bø7 E7 Am7
-  Minor turnaround: Am7 F♯ø7 Bø7 E7
 Bø7 on its own, in any key
 Where it can resolve
 Its cadences and strong steps, each in the key that gives it.
@@ -9588,17 +8085,6 @@ Chords that come before it in A minor: the key’s own first, then those from ou
 Stands in for
 Chords that can do the same job: swap one in for variety.
   Am | i | Also tonic, 2 notes shared | keeps C–E · G → A (+2), B → C (+1)
-Progressions
-Chords in a row, in common use, with Cmaj7 among them.
-  i–♭VI–♭III–♭VII: Am F C G
-  i–♭III–♭VII–♭VI: Am C G F
-  i–♭VII–♭III–♭VI–iv–V: Am G C F Dm E
-  i–♭III–iv–V: Am C Dm E
-  + Circle of 5ths in minor: Am7 Dm7 G7 Cmaj7 Fmaj7 Bø7 E7 Am7
-  + i–♭VII7–♭III: Am G7 C
-  + i–♭III–IV–♭VI: Am C D F
-  + i–♭III–♭VII–IV: Am C G D
-4 more
 Cmaj7 on its own, in any key
 Color it
 The same root, other colors: add a 6th, a 7th, a 9th, or suspend the 3rd.
@@ -9663,21 +8149,6 @@ Stands in for
 Chords that can do the same job: swap one in for variety.
   B° | ii° | Also subdominant, 2 notes shared | keeps D–F · A → B (+2), C → B (−1)
   F | ♭VI | Also subdominant, 3 notes shared | keeps F–A–C · D → C (−2)
-Progressions
-Chords in a row, in common use, with Dm7 among them.
-  i–iv–V7–i: Am Dm E7 Am
-  i–iv: Am Dm
-  i–iv–v–i: Am Dm Em Am
-  i–♭VI–iv–V: Am F Dm E
-  + i–♭VII–♭III–♭VI–iv–V: Am G C F Dm E
-  + i–♭III–iv–V: Am C Dm E
-  + Circle of 5ths in minor: Am7 Dm7 G7 Cmaj7 Fmaj7 Bø7 E7 Am7
-  + Minor blues, in brief: Am7 Dm7 Am7 F7 E7 Am7
-  + i–I7–iv–V7: Am A7 Dm E7
-  + i–♭VII–iv: Am G Dm
-  + Minor blues with V7–iv7: Am7 Dm7 Am7 E7 Dm7 Am7
-  + iv–♭II–V–i: Dm B♭ E Am
-8 more
 Cadences
 Ways to end a phrase with Dm7.
   Plagal cadence: Dm Am
@@ -9753,23 +8224,6 @@ Chords that can do the same job: swap one in for variety.
   Em | v | Also dominant, 2 notes shared | keeps E–B · G♯ → G (−1), D → E (+2)
   G | ♭VII | Also dominant, 2 notes shared | keeps B–D · E → D (−2), G♯ → G (−1)
   B♭7 | ♭II7 | Tritone substitute | The same tritone (G♯–D) over a root a tritone away: it resolves to the same chord. | E → F (+1), B → B♭ (−1)
-Progressions
-Chords in a row, in common use, with E7 or its triad among them.
-  i–iv–V7–i: Am Dm E7 Am
-  Andalusian cadence: Am G F E
-  i–♭VI–iv–V: Am F Dm E
-  i–♭VII–♭III–♭VI–iv–V: Am G C F Dm E
-  + i–♭III–iv–V: Am C Dm E
-  + i–ii°–V–i: Am B° E Am
-  + Minor ii–V–i: Bø7 E7 Am
-  + Circle of 5ths in minor: Am7 Dm7 G7 Cmaj7 Fmaj7 Bø7 E7 Am7
-  + Minor blues, in brief: Am7 Dm7 Am7 F7 E7 Am7
-  + Minor turnaround: Am7 F♯ø7 Bø7 E7
-  + i–I7–iv–V7: Am A7 Dm E7
-  + Minor blues with V7–iv7: Am7 Dm7 Am7 E7 Dm7 Am7
-  + iv–♭II–V–i: Dm B♭ E Am
-  + viø7–II7–V7–i: F♯ø7 B7 E7 Am
-10 more
 Cadences
 Ways to end a phrase with E7.
   Authentic cadence: E7 Am
@@ -9845,19 +8299,6 @@ Stands in for
 Chords that can do the same job: swap one in for variety.
   Am | i | ♭VI stands in for i, 3 notes shared | That is why V → ♭VI is the deceptive cadence: ♭VI takes the place of i. | keeps A–C–E · F → E (−1)
   Dm | iv | Also subdominant, 2 notes shared | keeps F–A · C → D (+2), E → F (+1)
-Progressions
-Chords in a row, in common use, with Fmaj7 among them.
-  Andalusian cadence: Am G F E
-  i–♭VI–♭III–♭VII: Am F C G
-  i–♭VII–♭VI–♭VII: Am G F G
-  i–♭VI–♭VII–i: Am F G Am
-  + i–♭III–♭VII–♭VI: Am C G F
-  + i–v–♭VI–♭VII: Am Em F G
-  + i–♭VI–iv–V: Am F Dm E
-  + i–♭VII–♭III–♭VI–iv–V: Am G C F Dm E
-  + Circle of 5ths in minor: Am7 Dm7 G7 Cmaj7 Fmaj7 Bø7 E7 Am7
-  + i–♭III–IV–♭VI: Am C D F
-6 more
 Cadences
 Ways to end a phrase with Fmaj7.
   Deceptive cadence: E7 F
@@ -9925,20 +8366,6 @@ Stands in for
 Chords that can do the same job: swap one in for variety.
   Em | v | Also dominant, 2 notes shared | keeps G–B · D → E (+2), F → E (−1)
   D♭7 | subV7/♭III | Tritone substitute | The same tritone (B–F) over a root a tritone away: it resolves to the same chord. | G → A♭ (+1), D → D♭ (−1)
-Progressions
-Chords in a row, in common use, with G7 among them.
-  Andalusian cadence: Am G F E
-  i–♭VI–♭III–♭VII: Am F C G
-  i–♭VII–♭VI–♭VII: Am G F G
-  i–♭VI–♭VII–i: Am F G Am
-  + i–♭III–♭VII–♭VI: Am C G F
-  + i–v–♭VI–♭VII: Am Em F G
-  + i–♭VII–♭III–♭VI–iv–V: Am G C F Dm E
-  + Circle of 5ths in minor: Am7 Dm7 G7 Cmaj7 Fmaj7 Bø7 E7 Am7
-  + i–♭VII7–♭III: Am G7 C
-  + i–♭III–♭VII–IV: Am C G D
-  + i–♭VII–iv: Am G Dm
-7 more
 Cadences
 Ways to end a phrase with G7.
   Aeolian cadence: F G Am
@@ -9994,9 +8421,6 @@ Stands in for
 Chords that can do the same job: swap one in for variety.
   E | V | Also dominant, 2 notes shared | keeps G♯–B · D → E (+2)
   G | ♭VII | Also dominant, 2 notes shared | keeps B–D · G♯ → G (−1)
-Progressions
-Chords in a row, in common use, with G♯° among them.
-  i–vii°7–i: Am G♯°7 Am
 Cadences
 Ways to end a phrase with G♯°.
   Leading-tone 7th home: G♯°7 Am
@@ -10047,9 +8471,6 @@ Chords that come before it in A minor: the key’s own first, then those from ou
   G | ♭VII → I | Mixolydian cadence | The rock close: up a whole step to home, as in ♭VI → ♭VII → I. | G → A (+2), B → C♯ (+2), D → E (+2)
   D | IV → I | Plagal cadence | The “Amen” close: the root rises a 5th to home, and the key’s 4th falls to its 3rd. | keeps A · D → C♯ (−1), F♯ → E (−2)
   B♭7 | ♭II7 → I | Tritone substitute | The dominant’s tritone over a bass a half step above the tonic; like V7 it resolves into either mode. | B♭ → A (−1), D → C♯ (−1), F → E (−1), A♭ → A (+1)
-Progressions
-Chords in a row, in common use, with A among them.
-  i–I7–iv–V7: Am A7 Dm E7
 Cadences
 Ways to end a phrase with A.
   Picardy third: E7 A
@@ -10133,12 +8554,6 @@ Chords that come before it in A minor: the key’s own first, then those from ou
   C | ♭III → IV | Up a whole step | The root rises a whole step: no note is shared, every voice moves. | C → D (+2), E → F♯ (+2), G → A (+2)
   G | ♭VII → IV | Up a 5th | The root rises a 5th: the circle of 5ths run backward, a softer, lighter move. | keeps D · G → F♯ (−1), B → A (−2)
   E♭7 | subV7/IV → IV | Tritone substitute | The same tritone as the dominant 7th, with the bass a half step above the target. | E♭ → D (−1), G → F♯ (−1), B♭ → A (−1), D♭ → D (+1)
-Progressions
-Chords in a row, in common use, with D among them.
-  i–♭III–IV–♭VI: Am C D F
-  i–♭III–♭VII–IV: Am C G D
-  Dorian vamp: Am D
-  i7–IV7: Am7 D7
 Keys with this chord
 D major (I) · A major (IV) · G major (V)
 B minor (♭III) · F♯ minor (♭VI) · E minor (♭VII) · G minor (V)
@@ -10214,9 +8629,6 @@ Chords that come before it in A minor: the key’s own first, then those from ou
   F7 | V7/♭II → ♭II | Secondary dominant | Its 3rd rises a half step to B♭: for a moment B♭ is treated as home. | keeps F · A → B♭ (+1), C → B♭ (−2), E♭ → D (−1) | tritone: 6 half steps | +1 | −1 | A | E♭ | B♭ | D
   Dm | iv → ♭II | in iv–♭II–V–i | classical, film | ♭II, the Neapolitan, is a predominant a half step above home. | keeps D–F · A → B♭ (+1)
   B7 | subV7/♭II → ♭II | Tritone substitute | The same tritone as the dominant 7th, with the bass a half step above the target. | B → B♭ (−1), D♯ → D (−1), F♯ → F (−1), A → B♭ (+1)
-Progressions
-Chords in a row, in common use, with B♭ among them.
-  iv–♭II–V–i: Dm B♭ E Am
 Cadences
 Ways to end a phrase with B♭.
   Tritone substitute: B♭7 Am
@@ -10294,9 +8706,6 @@ What leads here
 Chords that come before it in A minor: the key’s own first, then those from outside.
   F♯7 | V7/II → II | Secondary dominant | Its 3rd rises a half step to B: for a moment B is treated as home. | keeps F♯ · A♯ → B (+1), C♯ → B (−2), E → D♯ (−1) | tritone: 6 half steps | +1 | −1 | A♯ | E | B | D♯
   C7 | subV7/II → II | Tritone substitute | The same tritone as the dominant 7th, with the bass a half step above the target. | C → B (−1), E → D♯ (−1), G → F♯ (−1), B♭ → B (+1)
-Progressions
-Chords in a row, in common use, with B among them.
-  viø7–II7–V7–i: F♯ø7 B7 E7 Am
 Keys with this chord
 B major (I) · F♯ major (IV) · E major (V)
 G♯ minor (♭III) · D♯ minor (♭VI) · C♯ minor (♭VII) · E minor (V)
@@ -10374,9 +8783,6 @@ Chords that come before it in A minor: the key’s own first, then those from ou
   F♯7 | V7/II → II7 | Secondary dominant | Its 3rd, A♯, falls a half step to the new 7th, A: the guide-tone line of jazz. | keeps F♯ · A♯ → A (−1), C♯ → B (−2), E → D♯ (−1)
   F♯ø7 | in viø7–II7–V7–i | jazz, classical | viø7 and II7 are a minor ii–V into V. | keeps F♯–A · C → B (−1), E → D♯ (−1)
   C7 | subV7/II → II7 | Tritone substitute | The same tritone as the dominant 7th, with the bass a half step above the target. | C → B (−1), E → D♯ (−1), G → F♯ (−1), B♭ → A (−1)
-Progressions
-Chords in a row, in common use, with B7 among them.
-  viø7–II7–V7–i: F♯ø7 B7 E7 Am
 B7 on its own, in any key
 Color it
 The same root, other colors: add a 6th, a 7th, a 9th, or suspend the 3rd.
@@ -10434,19 +8840,6 @@ Chords that come before it in A minor: the key’s own first, then those from ou
   C | ♭III → ♭VI7 | Descending fifth | ♭III–♭VI in the circle of fifths. | keeps C · E → F (+1), G → F (−2)
   Am7 | i7 → ♭VI7 | in i7–iv7–i7–♭VI7–V7–i7 | blues, jazz | Minor blues, in brief. ♭VI7 falls a half step to V7: every voice slides down one fret. | keeps A–C · E → E♭ (−1), G → F (−2)
   G♭7 | subV7/♭VI → ♭VI7 | Tritone substitute | The same tritone as the dominant 7th, with the bass a half step above the target. | G♭ → F (−1), B♭ → A (−1), D♭ → C (−1), F♭ (E) → E♭ (−1)
-Progressions
-Chords in a row, in common use, with F7 among them.
-  Andalusian cadence: Am G F E
-  i–♭VI–♭III–♭VII: Am F C G
-  i–♭VII–♭VI–♭VII: Am G F G
-  i–♭VI–♭VII–i: Am F G Am
-  + i–♭III–♭VII–♭VI: Am C G F
-  + i–v–♭VI–♭VII: Am Em F G
-  + i–♭VI–iv–V: Am F Dm E
-  + i–♭VII–♭III–♭VI–iv–V: Am G C F Dm E
-  + Minor blues, in brief: Am7 Dm7 Am7 F7 E7 Am7
-  + i–♭III–IV–♭VI: Am C D F
-6 more
 Cadences
 Ways to end a phrase with F7.
   Deceptive cadence: E7 F
@@ -10505,9 +8898,6 @@ What leads here
 Chords that come before it in A minor: the key’s own first, then those from outside.
   F7 | V7/♭II → ♭II7 | Secondary dominant | Its 3rd, A, falls a half step to the new 7th, A♭: the guide-tone line of jazz. | keeps F · A → A♭ (−1), C → B♭ (−2), E♭ → D (−1)
   B7 | subV7/♭II → ♭II7 | Tritone substitute | The same tritone as the dominant 7th, with the bass a half step above the target. | B → B♭ (−1), D♯ → D (−1), F♯ → F (−1), A → A♭ (−1)
-Progressions
-Chords in a row, in common use, with B♭7 among them.
-  iv–♭II–V–i: Dm B♭ E Am
 Cadences
 Ways to end a phrase with B♭7.
   Tritone substitute: B♭7 Am
@@ -10578,33 +8968,6 @@ Chords that come before it in A minor: the key’s own first, then those from ou
   Em | v → i6 | Natural-minor v | No leading tone, so its pull home is weak and modal: a succession more than a cadence. | natural minor's own v: its ♭7 is a whole step below 1, so it moves without pulling | keeps E · G → F♯ (−1), B → C (+1)
   Am7 | i7 → i6 | in i–i(maj7)–i7–i6 | jazz, pop, film | Minor line cliché. One voice falls by half steps over a held chord: 1 7 ♭7 6. | keeps A–C–E · G → F♯ (−1)
   B♭7 | ♭II7 → i6 | Tritone substitute | The dominant’s tritone over a bass a half step above the tonic. | the tritone substitute: ♭2 slides down to 1 | B♭ → C (+2), D → E (+2), F → F♯ (+1), A♭ → A (+1)
-Progressions
-Chords in a row, in common use, with Am6 among them.
-  i–iv–V7–i: Am Dm E7 Am
-  Andalusian cadence: Am G F E
-  i–♭VI–♭III–♭VII: Am F C G
-  i–♭VII–♭VI–♭VII: Am G F G
-  + i–♭VI–♭VII–i: Am F G Am
-  + i–iv: Am Dm
-  + i–iv–v–i: Am Dm Em Am
-  + i–♭III–♭VII–♭VI: Am C G F
-  + i–v–♭VI–♭VII: Am Em F G
-  + i–♭VI–iv–V: Am F Dm E
-  + i–♭VII–♭III–♭VI–iv–V: Am G C F Dm E
-  + i–♭III–iv–V: Am C Dm E
-  + i–ii°–V–i: Am B° E Am
-  + Minor ii–V–i: Bø7 E7 Am
-  + i–I7–iv–V7: Am A7 Dm E7
-  + i–♭VII7–♭III: Am G7 C
-  + i–♭III–IV–♭VI: Am C D F
-  + i–♭III–♭VII–IV: Am C G D
-  + Dorian vamp: Am D
-  + i–♭VII–iv: Am G Dm
-  + Minor line cliché: Am AmMaj7 Am7 Am6
-  + i–vii°7–i: Am G♯°7 Am
-  + iv–♭II–V–i: Dm B♭ E Am
-  + viø7–II7–V7–i: F♯ø7 B7 E7 Am
-20 more
 Cadences
 Ways to end a phrase with Am6.
   Authentic cadence: E7 Am
@@ -10685,33 +9048,6 @@ Stands in for
 Chords that can do the same job: swap one in for variety.
   C | ♭III | Also tonic, 2 notes shared | keeps C–E · A → G (−2), G♯ → G (−1)
   F | ♭VI | ♭VI stands in for i, 2 notes shared | That is why V → ♭VI is the deceptive cadence: ♭VI takes the place of i. | keeps A–C · E → F (+1), G♯ → A (+1)
-Progressions
-Chords in a row, in common use, with AmMaj7 among them.
-  i–iv–V7–i: Am Dm E7 Am
-  Andalusian cadence: Am G F E
-  i–♭VI–♭III–♭VII: Am F C G
-  i–♭VII–♭VI–♭VII: Am G F G
-  + i–♭VI–♭VII–i: Am F G Am
-  + i–iv: Am Dm
-  + i–iv–v–i: Am Dm Em Am
-  + i–♭III–♭VII–♭VI: Am C G F
-  + i–v–♭VI–♭VII: Am Em F G
-  + i–♭VI–iv–V: Am F Dm E
-  + i–♭VII–♭III–♭VI–iv–V: Am G C F Dm E
-  + i–♭III–iv–V: Am C Dm E
-  + i–ii°–V–i: Am B° E Am
-  + Minor ii–V–i: Bø7 E7 Am
-  + i–I7–iv–V7: Am A7 Dm E7
-  + i–♭VII7–♭III: Am G7 C
-  + i–♭III–IV–♭VI: Am C D F
-  + i–♭III–♭VII–IV: Am C G D
-  + Dorian vamp: Am D
-  + i–♭VII–iv: Am G Dm
-  + Minor line cliché: Am AmMaj7 Am7 Am6
-  + i–vii°7–i: Am G♯°7 Am
-  + iv–♭II–V–i: Dm B♭ E Am
-  + viø7–II7–V7–i: F♯ø7 B7 E7 Am
-20 more
 Cadences
 Ways to end a phrase with AmMaj7.
   Authentic cadence: E7 Am

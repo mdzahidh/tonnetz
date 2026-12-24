@@ -143,7 +143,7 @@ export const SCENARIOS = [
       const q = await t.open('/#4'); await q.waitForTimeout(500); await press(q, 'all'); whole(await look(q), 'E major'); await q.click('button[data-m="blues"]'); await q.waitForTimeout(500); await press(q, 'all'); whole(await look(q), 'the Blues');
       say(await pg.$eval('.mapnav button path', e => e.getAttribute('d')) !== await pg.$eval('.rc-fold path', e => e.getAttribute('d')) && await pg.isVisible('.mapnav .clock svg'), 'Back looks like the panel\'s fold');
       check(!bad.length, bad.join('; ')); } },
-  { name: 'click-shows', finding: 'F139, F124', does: 'In C pick G7. Click C in one of its progressions: the move G7 → C is shown on the map, the neck and a card, the panel stays on G7; click it again: gone. Double-click it: C is picked. In the Key tab click F: it is shown alone with "Go to F" and the key stays; Go picks it. Press the + beside a move: both chords are in the progression, once each when the row already ends on the first.',
+  { name: 'click-shows', finding: 'F139, F124', does: 'In C pick G7. Click C in one of its cadences: the move G7 → C is shown on the map, the neck and a card, the panel stays on G7; click it again: gone. Double-click it: C is picked. In the Key tab click F: it is shown alone with "Go to F" and the key stays; Go picks it. Press the + beside a move: both chords are in the progression, once each when the row already ends on the first.',
     async run(t) { const bad = [], pg = await t.open('/?chord=G7#0'), say = (ok, m) => { if (!ok) bad.push(m); }; await pg.waitForTimeout(500);
       const head = () => pg.$eval('aside.panel .pane:not([hidden]) h2', e => e.textContent), card = () => pg.$$eval('.line-card b', e => e[0]?.textContent ?? '');
       const chip = pg.locator('aside.panel .pane:not([hidden]) .prow:not([hidden]) .pchip.here + .pchip.mv').first(), to = await chip.locator('b').textContent();
@@ -196,14 +196,14 @@ export const SCENARIOS = [
       await pg.keyboard.press('Escape'); await wait(); say(await pg.locator('.build[aria-pressed="true"]').count() === 0 && await box('#chord-in') === 'Am7', 'Esc does not stop building, or loses the chord');
       await pg.fill('#chord-in', ''); await wait(); say(/^C major/.test(await head()), `emptied: ${await head()}`);
       check(!bad.length, bad.join('; ')); } },
-  { name: 'key-view', finding: 'F99', does: 'In C at Intermediate with Dm picked, press the key\'s name over the map: the panel shows C major, its chords by job, Change key, progressions, endings and chords from outside. Choose jazz: only jazz progressions. Click Am there: it is shown, the key stays; double-click it: Am is picked on the map; press the name again: the key is back, still on jazz. Pick G major under Change key: one note changes, the way there (C Am D7 G) plays with its chords lit, and "Make G major home" goes there with the way back to C still shown. At Beginner there are no numerals and no chords from outside.',
+  { name: 'key-view', finding: 'F99', does: 'In C at Intermediate with Dm picked, press the key\'s name over the map: the panel shows C major, its chords by job, Change key, progressions, endings and chords from outside. A dozen progressions at most, by genre. Click Am there: it is shown, the key stays; double-click it: Am is picked on the map; press the name again: the key is back. Pick G major under Change key: one note changes, the way there (C Am D7 G) plays with its chords lit, and "Make G major home" goes there with the way back to C still shown. At Beginner there are no numerals and no chords from outside.',
     async run(t) { const bad = [], pg = await t.open('/?chord=Dm#0'), say = (ok, m) => { if (!ok) bad.push(m); }; await pg.waitForTimeout(500);
       const txt = () => pg.textContent('aside.panel .pane:not([hidden])'), heads = () => pg.$$eval('aside.panel .pane:not([hidden]) h3', e => e.map(x => x.firstChild.textContent).join('|'));
       await pg.click('.keyname'); await pg.waitForTimeout(300);
       say(await heads() === 'Chords of the key|Change key|Progressions|Ways to end a phrase|Chords from outside', `its parts are ${await heads()}`);
-      await pg.selectOption('aside.panel select[aria-label="Style"]', 'jazz'); const st = await pg.$$eval('aside.panel .kstyle + div .prow:not([hidden]) .styles', e => e.map(x => x.textContent)); say(st.length > 1 && st.every(x => /jazz/.test(x)), `jazz shows ${st.join(' / ')}`);
+const gen = await pg.$$eval('aside.panel .pane:not([hidden]) .genre', e => e.map(x => x.textContent)), n = await pg.locator('aside.panel .pane:not([hidden]) .genre + .prows .prow').count(); say(gen.length >= 5 && gen.includes('Jazz') && gen.includes('Blues') && n >= gen.length && n <= 12, `the genres: ${gen.join(', ')}, ${n} progressions`);
       await pg.click('aside.panel .kjob .pchip:has-text("Am")'); await pg.waitForTimeout(400); say(/^C major/.test(await txt()), 'one click on Am leaves the key'); await pg.dblclick('aside.panel .kjob .pchip:has-text("Am")'); await pg.waitForTimeout(400); say(/^Am/.test(await txt()), 'Am is not picked');
-      await pg.click('.keyname'); await pg.waitForTimeout(200); say(/^C major/.test(await txt()), 'the name does not bring the key back'); say(await pg.inputValue('aside.panel select[aria-label="Style"]') === 'jazz', 'the style chosen is forgotten');
+      await pg.click('.keyname'); await pg.waitForTimeout(200); say(/^C major/.test(await txt()), 'the name does not bring the key back');
       await pg.click('.kpick:has-text("G major")'); say(/One note changes: F becomes F♯/.test(await txt()), 'no change of notes told');
       const row = pg.locator('.kchange .prow').first(); say((await row.locator('.pchip b').allTextContents()).join(' ') === 'C Am D7 G', 'not C Am D7 G');
       await row.locator('.playb').click(); await pg.waitForTimeout(500); say(await row.locator('.pchip.sounding').count() === 1, 'no chord lit while it plays'); await row.locator('.playb').click();
@@ -2183,18 +2183,19 @@ export const SCENARIOS = [
       const bt = await pb.evaluate(() => [...document.querySelectorAll('.dock-body .ds-subject .pc')].map(b => (b.getAttribute('aria-pressed') === 'true' ? '*' : '') + b.textContent.trim()).join(' '));
       if (!/minor pentatonic|blues scale/.test(bt) || !/\*A7/.test(bt)) bad.push(`Blues, A7: tabs "${bt}"`);
       check(!bad.length, some(bad, 6)); } },
-  { name: 'chord-view', finding: 'F98', does: 'In C at Intermediate pick Dm: its view has two halves, "ii in C major" and "Dm on its own, in any key"; "Where it goes" and "Progressions" show their first rows and "N more" opens the rest; D Dorian is outlined among the modes and C Ionian is still the one shown. Play a progression: its chords light in turn, the map and the neck follow, and a second click stops it and brings Dm back.',
+  { name: 'chord-view', finding: 'F98', does: 'In C at Intermediate pick Dm: its view has two halves, "ii in C major" and "Dm on its own, in any key"; "Where it goes" shows its first rows and "N more" opens the rest; no progressions are listed there (F142); D Dorian is outlined among the modes and C Ionian is still the one shown. Play ii–V–I in the Key tab: its chords light in turn, the map and the neck follow, and a second click stops it and brings Dm back.',
     async run(t) { const bad = [], pg = await t.open('/?chord=Dm'); await pg.click('button[data-level=intermediate]'); await pg.waitForTimeout(200);
       const heads = await pg.$$eval('aside.panel .phalf', e => e.map(x => x.textContent.trim()));
       if (!/^ii in C major/.test(heads[0] ?? '') || heads[1] !== 'Dm on its own, in any key') bad.push(`the halves read ${heads.join(' / ')}`);
-      for (const h of ['Where it goes', 'Progressions']) { const sec = pg.locator('section.csec', { hasText: h }).first(), rows = sec.locator('.mrow, .prow'), all = await rows.count(), vis = async () => rows.evaluateAll(e => e.filter(x => x.getClientRects().length).length);
+      if (await pg.locator('.pane-pick section.csec h3', { hasText: 'Progressions' }).count()) bad.push('the chord\'s view lists progressions');
+      for (const h of ['Where it goes']) { const sec = pg.locator('section.csec', { hasText: h }).first(), rows = sec.locator('.mrow, .prow'), all = await rows.count(), vis = async () => rows.evaluateAll(e => e.filter(x => x.getClientRects().length).length);
         const v0 = await vis(); await sec.locator('.mmore').click(); if (!(v0 < all) || await vis() !== all) bad.push(`"${h}": ${v0} of ${all} rows, then ${await vis()}`); }
       const chips = await pg.$$eval('.mode-chip', e => e.map(x => [x.textContent.trim(), x.classList.contains('chord'), x.getAttribute('aria-pressed')].join()));
       if (!chips.includes('D Dorian,true,false') || !chips.includes('C Ionian,false,true')) bad.push(`the modes: ${chips.join(' ')}`);
-      const row = pg.locator('.prow[data-prog="ii–V–I"]').first(), play = row.locator('.playb'); await play.click(); await pg.waitForTimeout(1500);
+      await pg.click('[data-tab=home]'); const row = pg.locator('.pane-home .prow[data-prog="ii7–V7–Imaj7"]').first(), play = row.locator('.playb'); await play.click(); await pg.waitForTimeout(1500);
       const lit = await row.locator('.pchip.sounding b').allTextContents(), neck = await pg.locator('.ds-subject').first().textContent().catch(() => '');
-      if (lit.join() !== 'G') bad.push(`after a beat ${lit.join() || 'nothing'} is lit, not G`);
-      if (!/IonianGG on/.test(neck ?? '')) bad.push(`the neck shows "${neck}" while G sounds`);
+      if (lit.join() !== 'G7') bad.push(`after a beat ${lit.join() || 'nothing'} is lit, not G7`);
+      if (!/IonianG7G7 on/.test(neck ?? '')) bad.push(`the neck shows "${neck}" while G sounds`);
       await play.click(); await pg.waitForTimeout(150);
       if (await pg.locator('.pchip.sounding').count()) bad.push('stopped, a chord is still lit');
       if (!/IonianDmDm on/.test(((await pg.locator('.ds-subject').first().textContent().catch(() => '')) ?? '').trim())) bad.push('stopped, the neck does not come back to Dm');

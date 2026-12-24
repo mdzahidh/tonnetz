@@ -277,7 +277,7 @@ describe('summaries name their subject, and each ⓘ opens its own article', () 
       .map(m => [m[2] ?? m[5], m[3] ?? m[6]]));
     const EXPECT: Record<string, string> = {
       'Where it goes': 'function', 'What leads here': 'into', 'Chromatic moves': 'chromatic', 'Stands in for': 'function',
-      'Color it': 'tensions', Cadences: 'cadence', Progressions: 'progressions', 'Keys with this chord': 'keys', 'The 12-bar form': 'twelveBar',
+      'Color it': 'tensions', Cadences: 'cadence', 'Keys with this chord': 'keys', 'The 12-bar form': 'twelveBar',
       'Out of ${c.name}': 'bluesMoves', 'Into ${c.name}': 'bluesMoves', 'Substitutes into ${c.name}': 'bluesSubs',
       'Three roots (I, IV, V)': 'fundamentals', 'Their 7th chords': 'harmonic7', 'The ${st.root} minor pentatonic': 'pentatonic',
       'The ${st.root} major pentatonic': 'majorPentatonic', 'The lead over ${c.name}': 'fit', 'Bends and slides, most played first': 'bends',

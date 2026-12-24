@@ -1385,3 +1385,4 @@ svg.map .seam path, .seam-key path { fill: var(--accent); }
 .rowbar .rl { font-size: var(--fs-small); color: var(--ink-2); }
 .pchip.next { border-style: dashed; }
 .rowbtn .rcount:not(:empty) { margin-left: 6px; }
+.genre { margin: 14px 0 0; }

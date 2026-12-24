@@ -23,18 +23,14 @@ Back to C major
 Make G major home
 Progressions
 Chords in a row, in common use.
-  Three-chord song folk, rock, pop C F G7 C
-  Four-chord loop pop, rock C G Am F
-  50s progression pop, soul C Am F G
-  Dm – G – C jazz, pop, classical Dm G C
-  + Am – F – C – G pop, rock Am F C G
-  + C – F – G – F rock, pop C F G F
-  + C – G – F – C rock, folk C G F C
-  + Two-chord vamp folk, gospel, rock C F
-  + C – Dm – F – G pop, folk C Dm F G
-  + C – G – Dm – F pop, rock C G Dm F
-  + C – Em – F – G pop, folk C Em F G
-7 more
+Pop and rock
+  Four-chord loop C G Am F
+Folk and rock ’n’ roll
+  Three-chord loop C F G
+Soul and doo-wop
+  50s progression C Am F G
+Jazz
+  Dm – G – C Dm G C
 Ways to end a phrase
   The full stop G7 C
   The “amen” ending F C
@@ -69,15 +65,13 @@ Back to A minor
 Make C major home
 Progressions
 Chords in a row, in common use.
-  Am – Dm – E7 – Am folk, classical, pop Am Dm E7 Am
-  Andalusian cadence flamenco, rock, pop Am G F E
-  Am – F – C – G pop, rock Am F C G
-  Am – G – F – G rock, pop Am G F G
-  + Am – F – G – Am rock, film Am F G Am
-  + Am – Dm folk, soul, blues Am Dm
-  + Am – Dm – Em – Am folk, pop, rock Am Dm Em Am
-  + Am – C – G – F pop, rock Am C G F
-4 more
+Pop and rock
+  Am – F – C – G Am F C G
+  Am – G – F – G Am G F G
+Folk
+  Am – Dm – E7 – Am Am Dm E7 Am
+Flamenco and soul
+  Andalusian cadence Am G F E
 Ways to end a phrase
   The full stop E7 Am
   The “amen” ending Dm Am
@@ -109,18 +103,14 @@ Back to E♭ major
 Make G minor home
 Progressions
 Chords in a row, in common use.
-  Three-chord song folk, rock, pop E♭ A♭ B♭7 E♭
-  Four-chord loop pop, rock E♭ B♭ Cm A♭
-  50s progression pop, soul E♭ Cm A♭ B♭
-  Fm – B♭ – E♭ jazz, pop, classical Fm B♭ E♭
-  + Cm – A♭ – E♭ – B♭ pop, rock Cm A♭ E♭ B♭
-  + E♭ – A♭ – B♭ – A♭ rock, pop E♭ A♭ B♭ A♭
-  + E♭ – B♭ – A♭ – E♭ rock, folk E♭ B♭ A♭ E♭
-  + Two-chord vamp folk, gospel, rock E♭ A♭
-  + E♭ – Fm – A♭ – B♭ pop, folk E♭ Fm A♭ B♭
-  + E♭ – B♭ – Fm – A♭ pop, rock E♭ B♭ Fm A♭
-  + E♭ – Gm – A♭ – B♭ pop, folk E♭ Gm A♭ B♭
-7 more
+Pop and rock
+  Four-chord loop E♭ B♭ Cm A♭
+Folk and rock ’n’ roll
+  Three-chord loop E♭ A♭ B♭
+Soul and doo-wop
+  50s progression E♭ Cm A♭ B♭
+Jazz
+  Fm – B♭ – E♭ Fm B♭ E♭
 Ways to end a phrase
   The full stop B♭7 E♭
   The “amen” ending A♭ E♭

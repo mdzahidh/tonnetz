@@ -70,11 +70,11 @@ describe('a chord read with a mode as home (THEORY-16)', () => {
       for (const m of [...r.goes, ...r.leads]) if (/Authentic|Predominant|To the dominant|Tonic to|subdominant|parallel minor|Neapolitan|Backdoor|leading tone, a half/i.test(`${m.term} ${m.why ?? ''}`)) bad.push(`${homeCalled(...h)} ${y.root}${y.q}: ${m.other.name} ${m.term}`); }
     expect(bad.slice(0, 10)).toEqual([]);
   }, 60_000);
-  it('its panel shows the mode’s progressions, counted from home, and names no key but the mode', () => {
+  it('its panel shows the mode’s cadence, counted from home, and names no key but the mode', () => {
     const box = document.createElement('aside'), key: Key = { tonic: 'G', kind: '', mode: 'mixolydian' };
     renderChordPanel(box, chordOf('F')!, { key, keyName: 'G Mixolydian', homeName: 'G', triad: null, row: null }, 'intermediate', { preview() {}, close() {} });
     expect(box.querySelector('.phalf')!.textContent).toBe('♭VII in G Mixolydian');
-    expect([...box.querySelectorAll('.prow')].map(x => (x as HTMLElement).dataset.prog)).toEqual(expect.arrayContaining(['I–♭VII', 'I–♭VII–IV–I']));
+    expect([...box.querySelectorAll('.prow')].map(x => (x as HTMLElement).dataset.prog)).toEqual(['♭VII–I']);
   });
   it('a note is numbered from home, and only home and the mode’s own note are said to be anything', () => {
     const G: Key = { tonic: 'G', kind: '', mode: 'mixolydian' }, f = noteInKey(G, 'F'), b = noteInKey(G, 'B');

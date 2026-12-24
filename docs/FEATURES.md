@@ -146,7 +146,7 @@ these tables, so keep the format exactly.
 |---|---|---|
 | chord-panel | The panel for any chord: what it is, its job, where it goes, what leads here, smoothest moves, stands in for, color it, keys (`chordPanel.ts`) | PANEL-1, PANEL-2, PANEL-3 |
 | key-story-data | The moves' lines from the bundled key-story data (`transitions.ts`, `keyStory.ts`) | PANEL-4 |
-| chord-view | The chord's view in two halves: in the key (next, before, stand-ins, cadences, progressions, keys), and on its own (`chordPanel.ts`) | PANEL-5, PANEL-9 |
+| chord-view | The chord's view in two halves: in the key (next, before, stand-ins, cadences, keys), and on its own (`chordPanel.ts`) | PANEL-5, PANEL-9 |
 | key-view | The key's view, in its own tab | PANEL-6 |
 | panel-tabs | The right panel's tabs: Chord/Note, Key or Blues, and the pinned book; one scale of headings in all of them | PANEL-7, PANEL-8 |
 
@@ -164,7 +164,7 @@ these tables, so keep the format exactly.
 | map-copies | Every copy of a note or chord picked, pointed at or moved to as one; a move's other chord drawn next to the one picked; whatever is lit is named, past the map's edge too (`copies.ts`, `mapView.ts`) | MAP-16, MAP-17, MODEL-8 |
 | full-torus | The map is the whole torus laid flat, in the Key and Blues views, going round as it is dragged (`torus.ts`) | MAP-18 |
 | move-card | A move's card: floats, drags, folds to its name (`lineDiagram.ts`, `main.ts`); its two ends in their colors, here and everywhere a move is drawn | MAP-21, MAP-27, MAP-24, MAP-25 |
-| key-panel | With nothing picked, the key itself: its chords by job, progressions by style and ways to end a phrase to play, chords from outside, and the way to another key and back (`keyPanel.ts`, `changeKey.ts`) | PANEL-6, COMP-3 |
+| key-panel | With nothing picked, the key itself: its chords by job, a short set of progressions by genre and ways to end a phrase to play, chords from outside, and the way to another key and back (`keyPanel.ts`, `changeKey.ts`) | PANEL-6, COMP-3 |
 | mode-home | A mode as home: the star, the numbers, the numerals, the progressions and the title all count from it (`modes.ts`) | THEORY-16, MAP-19 |
 | map-title | The map's top row: the home it counts from, named, and what acts on the map | MAP-19, MAP-20, MAP-22 |
 | outside-labels | Numbers and numerals on what is lit outside the key (not yet built) | MAP-20 |
@@ -246,6 +246,7 @@ these tables, so keep the format exactly.
 | play-progression | A click plays a progression, on the map and the neck too (`play.ts`, `progRow.ts`) | COMP-2 |
 | change-key | The way from one key to another and back | COMP-3 |
 | compose-row | What can come next in the row, stock progressions, another key | COMP-4 |
+| short-set | A few progressions by genre in the Key tab (`progressions.ts`) | COMP-6 |
 | add-to-row | A + beside every move, progression and cadence | COMP-5 |
 
 ### USER — Show and filter, never decide

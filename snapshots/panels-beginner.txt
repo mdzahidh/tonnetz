@@ -29,20 +29,6 @@ Chords that lead nicely into C.
   + B♭ | The rock way home: from a step below
   + F7 | Back home from the 4 chord, blues style
 4 more
-Progressions
-Chords in a row, in common use, with C among them.
-  Three-chord song: C F G7 C
-  Four-chord loop: C G Am F
-  50s progression: C Am F G
-  + Dm – G – C: Dm G C
-  + Am – F – C – G: Am F C G
-  + C – F – G – F: C F G F
-  + C – G – F – C: C G F C
-  + Two-chord vamp: C F
-  + C – Dm – F – G: C Dm F G
-  + C – G – Dm – F: C G Dm F
-  + C – Em – F – G: C Em F G
-8 more
 Cadences
 Ways to end a phrase with C.
   The full stop: G7 C
@@ -80,11 +66,6 @@ Chords that lead nicely into Dm.
   + A7 | Its own pull chord
   + Gm7 | Rises a 5th: a soft, light move
 3 more
-Progressions
-Chords in a row, in common use, with Dm among them.
-  Dm – G – C: Dm G C
-  C – Dm – F – G: C Dm F G
-  C – G – Dm – F: C G Dm F
 Dm on its own, in any key
 Smoothest moves
 One note moves; the others stay.
@@ -111,9 +92,6 @@ Chords that lead nicely into Em.
   C | Home to a stand-in for it | keeps E–G · C → B (−1)
   Am | Rises a 5th: a soft, light move | keeps E · A → G (−2), C → B (−1)
   B7 | Its own pull chord | keeps B · D♯ → E (+1), F♯ → G (+1), A → G (−2)
-Progressions
-Chords in a row, in common use, with Em among them.
-  C – Em – F – G: C Em F G
 Em on its own, in any key
 Smoothest moves
 One note moves; the others stay.
@@ -150,19 +128,6 @@ Chords that lead nicely into F.
   + C7 | Its own pull chord
   + B♭ | Rises a 5th: a soft, light move
 4 more
-Progressions
-Chords in a row, in common use, with F among them.
-  Three-chord song: C F G7 C
-  Four-chord loop: C G Am F
-  50s progression: C Am F G
-  + Am – F – C – G: Am F C G
-  + C – F – G – F: C F G F
-  + C – G – F – C: C G F C
-  + Two-chord vamp: C F
-  + C – Dm – F – G: C Dm F G
-  + C – G – Dm – F: C G Dm F
-  + C – Em – F – G: C Em F G
-7 more
 Cadences
 Ways to end a phrase with F.
   The “amen” ending: F C
@@ -200,19 +165,6 @@ Chords that lead nicely into G.
   + D7 | Its own pull chord
   + D♭ | On to the tension chord
 3 more
-Progressions
-Chords in a row, in common use, with G among them.
-  Three-chord song: C F G7 C
-  Four-chord loop: C G Am F
-  50s progression: C Am F G
-  + Dm – G – C: Dm G C
-  + Am – F – C – G: Am F C G
-  + C – F – G – F: C F G F
-  + C – G – F – C: C G F C
-  + C – Dm – F – G: C Dm F G
-  + C – G – Dm – F: C G Dm F
-  + C – Em – F – G: C Em F G
-7 more
 Cadences
 Ways to end a phrase with G.
   The full stop: G7 C
@@ -250,11 +202,6 @@ Chords that lead nicely into Am.
   + G | Surprise: Am instead of home
   + E7 | Its own pull chord
 3 more
-Progressions
-Chords in a row, in common use, with Am among them.
-  Four-chord loop: C G Am F
-  50s progression: C Am F G
-  Am – F – C – G: Am F C G
 Cadences
 Ways to end a phrase with Am.
   The surprise ending: G7 Am
@@ -319,20 +266,6 @@ Chords that lead nicely into Cmaj7.
   + Fm | The “amen” ending: a soft way home
   + B♭ | The rock way home: from a step below
 3 more
-Progressions
-Chords in a row, in common use, with Cmaj7 among them.
-  Three-chord song: C F G7 C
-  Four-chord loop: C G Am F
-  50s progression: C Am F G
-  + Dm – G – C: Dm G C
-  + Am – F – C – G: Am F C G
-  + C – F – G – F: C F G F
-  + C – G – F – C: C G F C
-  + Two-chord vamp: C F
-  + C – Dm – F – G: C Dm F G
-  + C – G – Dm – F: C G Dm F
-  + C – Em – F – G: C Em F G
-8 more
 Cadences
 Ways to end a phrase with Cmaj7.
   The full stop: G7 C
@@ -368,11 +301,6 @@ Chords that lead nicely into Dm7.
   + G | Used in pop and rock
   + A7 | Its own pull chord
 2 more
-Progressions
-Chords in a row, in common use, with Dm7 among them.
-  Dm – G – C: Dm G C
-  C – Dm – F – G: C Dm F G
-  C – G – Dm – F: C G Dm F
 Dm7 on its own, in any key
 Smoothest moves
 One note moves; the others stay.
@@ -403,9 +331,6 @@ Chords that lead nicely into Em7.
   C | Home to a stand-in for it | keeps E–G · C → B (−1)
   Am | Rises a 5th: a soft, light move | keeps E · A → G (−2), C → B (−1)
   B7 | Its own pull chord | keeps B · D♯ → D (−1), F♯ → E (−2), A → G (−2)
-Progressions
-Chords in a row, in common use, with Em7 among them.
-  C – Em – F – G: C Em F G
 Em7 on its own, in any key
 Smoothest moves
 One note moves; the others stay.
@@ -444,19 +369,6 @@ Chords that lead nicely into Fmaj7.
   + Dm | Used in pop and folk
   + C7 | Its own pull chord
 3 more
-Progressions
-Chords in a row, in common use, with Fmaj7 among them.
-  Three-chord song: C F G7 C
-  Four-chord loop: C G Am F
-  50s progression: C Am F G
-  + Am – F – C – G: Am F C G
-  + C – F – G – F: C F G F
-  + C – G – F – C: C G F C
-  + Two-chord vamp: C F
-  + C – Dm – F – G: C Dm F G
-  + C – G – Dm – F: C G Dm F
-  + C – Em – F – G: C Em F G
-7 more
 Cadences
 Ways to end a phrase with Fmaj7.
   The “amen” ending: F C
@@ -494,19 +406,6 @@ Chords that lead nicely into G7.
   + D7 | Its own pull chord
   + C7 | To the tension chord, blues style
 2 more
-Progressions
-Chords in a row, in common use, with G7 or its triad among them.
-  Three-chord song: C F G7 C
-  Four-chord loop: C G Am F
-  50s progression: C Am F G
-  + Dm – G – C: Dm G C
-  + Am – F – C – G: Am F C G
-  + C – F – G – F: C F G F
-  + C – G – F – C: C G F C
-  + C – Dm – F – G: C Dm F G
-  + C – G – Dm – F: C G Dm F
-  + C – Em – F – G: C Em F G
-7 more
 Cadences
 Ways to end a phrase with G7.
   The full stop: G7 C
@@ -545,11 +444,6 @@ Chords that lead nicely into Am7.
   Em | Falls a 5th: a strong, natural move | keeps E–G · B → C (+1)
   G7 | Surprise: Am7 instead of home | keeps G · B → A (−2), D → C (−2), F → E (−1)
   E7 | Its own pull chord | keeps E · G♯ → G (−1), B → A (−2), D → C (−2)
-Progressions
-Chords in a row, in common use, with Am7 among them.
-  Four-chord loop: C G Am F
-  50s progression: C Am F G
-  Am – F – C – G: Am F C G
 Cadences
 Ways to end a phrase with Am7.
   The surprise ending: G7 Am
@@ -971,20 +865,6 @@ Chords that lead nicely into C7.
   G7 | Home, blues style | keeps G · B → B♭ (−1), D → C (−2), F → E (−1)
   C | Home leans toward the 4 chord | keeps C–E–G
   F7 | Back to the home chord, blues style | keeps C · F → G (+2), A → B♭ (+1), E♭ → E (+1)
-Progressions
-Chords in a row, in common use, with C7 among them.
-  Three-chord song: C F G7 C
-  Four-chord loop: C G Am F
-  50s progression: C Am F G
-  + Dm – G – C: Dm G C
-  + Am – F – C – G: Am F C G
-  + C – F – G – F: C F G F
-  + C – G – F – C: C G F C
-  + Two-chord vamp: C F
-  + C – Dm – F – G: C Dm F G
-  + C – G – Dm – F: C G Dm F
-  + C – Em – F – G: C Em F G
-8 more
 Cadences
 Ways to end a phrase with C7.
   The full stop: G7 C
@@ -1118,20 +998,6 @@ Chords that lead nicely into C6.
   + Fm | The “amen” ending: a soft way home
   + B♭ | The rock way home: from a step below
 3 more
-Progressions
-Chords in a row, in common use, with C6 among them.
-  Three-chord song: C F G7 C
-  Four-chord loop: C G Am F
-  50s progression: C Am F G
-  + Dm – G – C: Dm G C
-  + Am – F – C – G: Am F C G
-  + C – F – G – F: C F G F
-  + C – G – F – C: C G F C
-  + Two-chord vamp: C F
-  + C – Dm – F – G: C Dm F G
-  + C – G – Dm – F: C G Dm F
-  + C – Em – F – G: C Em F G
-8 more
 Cadences
 Ways to end a phrase with C6.
   The full stop: G7 C
@@ -1173,19 +1039,6 @@ Chords that lead nicely into F6.
   + Dm | Used in pop and folk
   + C7 | Its own pull chord
 3 more
-Progressions
-Chords in a row, in common use, with F6 among them.
-  Three-chord song: C F G7 C
-  Four-chord loop: C G Am F
-  50s progression: C Am F G
-  + Am – F – C – G: Am F C G
-  + C – F – G – F: C F G F
-  + C – G – F – C: C G F C
-  + Two-chord vamp: C F
-  + C – Dm – F – G: C Dm F G
-  + C – G – Dm – F: C G Dm F
-  + C – Em – F – G: C Em F G
-7 more
 Cadences
 Ways to end a phrase with F6.
   The “amen” ending: F C
@@ -1228,20 +1081,6 @@ Chords that lead nicely into Cadd9.
   + Fm | The “amen” ending: a soft way home
   + B♭ | The rock way home: from a step below
 3 more
-Progressions
-Chords in a row, in common use, with Cadd9 among them.
-  Three-chord song: C F G7 C
-  Four-chord loop: C G Am F
-  50s progression: C Am F G
-  + Dm – G – C: Dm G C
-  + Am – F – C – G: Am F C G
-  + C – F – G – F: C F G F
-  + C – G – F – C: C G F C
-  + Two-chord vamp: C F
-  + C – Dm – F – G: C Dm F G
-  + C – G – Dm – F: C G Dm F
-  + C – Em – F – G: C Em F G
-8 more
 Cadences
 Ways to end a phrase with Cadd9.
   The full stop: G7 C
@@ -1336,20 +1175,6 @@ Chords that lead nicely into E♭.
   + D♭ | The rock way home: from a step below
   + A♭7 | Back home from the 4 chord, blues style
 4 more
-Progressions
-Chords in a row, in common use, with E♭ among them.
-  Three-chord song: E♭ A♭ B♭7 E♭
-  Four-chord loop: E♭ B♭ Cm A♭
-  50s progression: E♭ Cm A♭ B♭
-  + Fm – B♭ – E♭: Fm B♭ E♭
-  + Cm – A♭ – E♭ – B♭: Cm A♭ E♭ B♭
-  + E♭ – A♭ – B♭ – A♭: E♭ A♭ B♭ A♭
-  + E♭ – B♭ – A♭ – E♭: E♭ B♭ A♭ E♭
-  + Two-chord vamp: E♭ A♭
-  + E♭ – Fm – A♭ – B♭: E♭ Fm A♭ B♭
-  + E♭ – B♭ – Fm – A♭: E♭ B♭ Fm A♭
-  + E♭ – Gm – A♭ – B♭: E♭ Gm A♭ B♭
-8 more
 Cadences
 Ways to end a phrase with E♭.
   The full stop: B♭7 E♭
@@ -1387,11 +1212,6 @@ Chords that lead nicely into Fm.
   + C7 | Its own pull chord
   + B♭m7 | Rises a 5th: a soft, light move
 3 more
-Progressions
-Chords in a row, in common use, with Fm among them.
-  Fm – B♭ – E♭: Fm B♭ E♭
-  E♭ – Fm – A♭ – B♭: E♭ Fm A♭ B♭
-  E♭ – B♭ – Fm – A♭: E♭ B♭ Fm A♭
 Fm on its own, in any key
 Smoothest moves
 One note moves; the others stay.
@@ -1418,9 +1238,6 @@ Chords that lead nicely into Gm.
   E♭ | Home to a stand-in for it | keeps G–B♭ · E♭ → D (−1)
   Cm | Rises a 5th: a soft, light move | keeps G · C → B♭ (−2), E♭ → D (−1)
   D7 | Its own pull chord | keeps D · F♯ → G (+1), A → B♭ (+1), C → B♭ (−2)
-Progressions
-Chords in a row, in common use, with Gm among them.
-  E♭ – Gm – A♭ – B♭: E♭ Gm A♭ B♭
 Gm on its own, in any key
 Smoothest moves
 One note moves; the others stay.
@@ -1457,19 +1274,6 @@ Chords that lead nicely into A♭.
   + E♭7 | Its own pull chord
   + D♭ | Rises a 5th: a soft, light move
 4 more
-Progressions
-Chords in a row, in common use, with A♭ among them.
-  Three-chord song: E♭ A♭ B♭7 E♭
-  Four-chord loop: E♭ B♭ Cm A♭
-  50s progression: E♭ Cm A♭ B♭
-  + Cm – A♭ – E♭ – B♭: Cm A♭ E♭ B♭
-  + E♭ – A♭ – B♭ – A♭: E♭ A♭ B♭ A♭
-  + E♭ – B♭ – A♭ – E♭: E♭ B♭ A♭ E♭
-  + Two-chord vamp: E♭ A♭
-  + E♭ – Fm – A♭ – B♭: E♭ Fm A♭ B♭
-  + E♭ – B♭ – Fm – A♭: E♭ B♭ Fm A♭
-  + E♭ – Gm – A♭ – B♭: E♭ Gm A♭ B♭
-7 more
 Cadences
 Ways to end a phrase with A♭.
   The “amen” ending: A♭ E♭
@@ -1507,19 +1311,6 @@ Chords that lead nicely into B♭.
   + F7 | Its own pull chord
   + E | On to the tension chord
 3 more
-Progressions
-Chords in a row, in common use, with B♭ among them.
-  Three-chord song: E♭ A♭ B♭7 E♭
-  Four-chord loop: E♭ B♭ Cm A♭
-  50s progression: E♭ Cm A♭ B♭
-  + Fm – B♭ – E♭: Fm B♭ E♭
-  + Cm – A♭ – E♭ – B♭: Cm A♭ E♭ B♭
-  + E♭ – A♭ – B♭ – A♭: E♭ A♭ B♭ A♭
-  + E♭ – B♭ – A♭ – E♭: E♭ B♭ A♭ E♭
-  + E♭ – Fm – A♭ – B♭: E♭ Fm A♭ B♭
-  + E♭ – B♭ – Fm – A♭: E♭ B♭ Fm A♭
-  + E♭ – Gm – A♭ – B♭: E♭ Gm A♭ B♭
-7 more
 Cadences
 Ways to end a phrase with B♭.
   The full stop: B♭7 E♭
@@ -1557,11 +1348,6 @@ Chords that lead nicely into Cm.
   + B♭ | Surprise: Cm instead of home
   + G7 | Its own pull chord
 3 more
-Progressions
-Chords in a row, in common use, with Cm among them.
-  Four-chord loop: E♭ B♭ Cm A♭
-  50s progression: E♭ Cm A♭ B♭
-  Cm – A♭ – E♭ – B♭: Cm A♭ E♭ B♭
 Cadences
 Ways to end a phrase with Cm.
   The surprise ending: B♭7 Cm
@@ -1626,20 +1412,6 @@ Chords that lead nicely into E♭maj7.
   + A♭m | The “amen” ending: a soft way home
   + D♭ | The rock way home: from a step below
 3 more
-Progressions
-Chords in a row, in common use, with E♭maj7 among them.
-  Three-chord song: E♭ A♭ B♭7 E♭
-  Four-chord loop: E♭ B♭ Cm A♭
-  50s progression: E♭ Cm A♭ B♭
-  + Fm – B♭ – E♭: Fm B♭ E♭
-  + Cm – A♭ – E♭ – B♭: Cm A♭ E♭ B♭
-  + E♭ – A♭ – B♭ – A♭: E♭ A♭ B♭ A♭
-  + E♭ – B♭ – A♭ – E♭: E♭ B♭ A♭ E♭
-  + Two-chord vamp: E♭ A♭
-  + E♭ – Fm – A♭ – B♭: E♭ Fm A♭ B♭
-  + E♭ – B♭ – Fm – A♭: E♭ B♭ Fm A♭
-  + E♭ – Gm – A♭ – B♭: E♭ Gm A♭ B♭
-8 more
 Cadences
 Ways to end a phrase with E♭maj7.
   The full stop: B♭7 E♭
@@ -1675,11 +1447,6 @@ Chords that lead nicely into Fm7.
   + B♭ | Used in pop and rock
   + C7 | Its own pull chord
 2 more
-Progressions
-Chords in a row, in common use, with Fm7 among them.
-  Fm – B♭ – E♭: Fm B♭ E♭
-  E♭ – Fm – A♭ – B♭: E♭ Fm A♭ B♭
-  E♭ – B♭ – Fm – A♭: E♭ B♭ Fm A♭
 Fm7 on its own, in any key
 Smoothest moves
 One note moves; the others stay.
@@ -1710,9 +1477,6 @@ Chords that lead nicely into Gm7.
   E♭ | Home to a stand-in for it | keeps G–B♭ · E♭ → D (−1)
   Cm | Rises a 5th: a soft, light move | keeps G · C → B♭ (−2), E♭ → D (−1)
   D7 | Its own pull chord | keeps D · F♯ → F (−1), A → G (−2), C → B♭ (−2)
-Progressions
-Chords in a row, in common use, with Gm7 among them.
-  E♭ – Gm – A♭ – B♭: E♭ Gm A♭ B♭
 Gm7 on its own, in any key
 Smoothest moves
 One note moves; the others stay.
@@ -1751,19 +1515,6 @@ Chords that lead nicely into A♭maj7.
   + Fm | Used in pop and folk
   + E♭7 | Its own pull chord
 3 more
-Progressions
-Chords in a row, in common use, with A♭maj7 among them.
-  Three-chord song: E♭ A♭ B♭7 E♭
-  Four-chord loop: E♭ B♭ Cm A♭
-  50s progression: E♭ Cm A♭ B♭
-  + Cm – A♭ – E♭ – B♭: Cm A♭ E♭ B♭
-  + E♭ – A♭ – B♭ – A♭: E♭ A♭ B♭ A♭
-  + E♭ – B♭ – A♭ – E♭: E♭ B♭ A♭ E♭
-  + Two-chord vamp: E♭ A♭
-  + E♭ – Fm – A♭ – B♭: E♭ Fm A♭ B♭
-  + E♭ – B♭ – Fm – A♭: E♭ B♭ Fm A♭
-  + E♭ – Gm – A♭ – B♭: E♭ Gm A♭ B♭
-7 more
 Cadences
 Ways to end a phrase with A♭maj7.
   The “amen” ending: A♭ E♭
@@ -1801,19 +1552,6 @@ Chords that lead nicely into B♭7.
   + F7 | Its own pull chord
   + E♭7 | To the tension chord, blues style
 2 more
-Progressions
-Chords in a row, in common use, with B♭7 or its triad among them.
-  Three-chord song: E♭ A♭ B♭7 E♭
-  Four-chord loop: E♭ B♭ Cm A♭
-  50s progression: E♭ Cm A♭ B♭
-  + Fm – B♭ – E♭: Fm B♭ E♭
-  + Cm – A♭ – E♭ – B♭: Cm A♭ E♭ B♭
-  + E♭ – A♭ – B♭ – A♭: E♭ A♭ B♭ A♭
-  + E♭ – B♭ – A♭ – E♭: E♭ B♭ A♭ E♭
-  + E♭ – Fm – A♭ – B♭: E♭ Fm A♭ B♭
-  + E♭ – B♭ – Fm – A♭: E♭ B♭ Fm A♭
-  + E♭ – Gm – A♭ – B♭: E♭ Gm A♭ B♭
-7 more
 Cadences
 Ways to end a phrase with B♭7.
   The full stop: B♭7 E♭
@@ -1852,11 +1590,6 @@ Chords that lead nicely into Cm7.
   Gm | Falls a 5th: a strong, natural move | keeps G–B♭ · D → E♭ (+1)
   B♭7 | Surprise: Cm7 instead of home | keeps B♭ · D → C (−2), F → E♭ (−2), A♭ → G (−1)
   G7 | Its own pull chord | keeps G · B → B♭ (−1), D → C (−2), F → E♭ (−2)
-Progressions
-Chords in a row, in common use, with Cm7 among them.
-  Four-chord loop: E♭ B♭ Cm A♭
-  50s progression: E♭ Cm A♭ B♭
-  Cm – A♭ – E♭ – B♭: Cm A♭ E♭ B♭
 Cadences
 Ways to end a phrase with Cm7.
   The surprise ending: B♭7 Cm
@@ -2280,20 +2013,6 @@ Chords that lead nicely into E♭7.
   B♭7 | Home, blues style | keeps B♭ · D → D♭ (−1), F → E♭ (−2), A♭ → G (−1)
   E♭ | Home leans toward the 4 chord | keeps E♭–G–B♭
   A♭7 | Back to the home chord, blues style | keeps E♭ · A♭ → B♭ (+2), C → D♭ (+1), G♭ → G (+1)
-Progressions
-Chords in a row, in common use, with E♭7 among them.
-  Three-chord song: E♭ A♭ B♭7 E♭
-  Four-chord loop: E♭ B♭ Cm A♭
-  50s progression: E♭ Cm A♭ B♭
-  + Fm – B♭ – E♭: Fm B♭ E♭
-  + Cm – A♭ – E♭ – B♭: Cm A♭ E♭ B♭
-  + E♭ – A♭ – B♭ – A♭: E♭ A♭ B♭ A♭
-  + E♭ – B♭ – A♭ – E♭: E♭ B♭ A♭ E♭
-  + Two-chord vamp: E♭ A♭
-  + E♭ – Fm – A♭ – B♭: E♭ Fm A♭ B♭
-  + E♭ – B♭ – Fm – A♭: E♭ B♭ Fm A♭
-  + E♭ – Gm – A♭ – B♭: E♭ Gm A♭ B♭
-8 more
 Cadences
 Ways to end a phrase with E♭7.
   The full stop: B♭7 E♭
@@ -2427,20 +2146,6 @@ Chords that lead nicely into E♭6.
   + A♭m | The “amen” ending: a soft way home
   + D♭ | The rock way home: from a step below
 3 more
-Progressions
-Chords in a row, in common use, with E♭6 among them.
-  Three-chord song: E♭ A♭ B♭7 E♭
-  Four-chord loop: E♭ B♭ Cm A♭
-  50s progression: E♭ Cm A♭ B♭
-  + Fm – B♭ – E♭: Fm B♭ E♭
-  + Cm – A♭ – E♭ – B♭: Cm A♭ E♭ B♭
-  + E♭ – A♭ – B♭ – A♭: E♭ A♭ B♭ A♭
-  + E♭ – B♭ – A♭ – E♭: E♭ B♭ A♭ E♭
-  + Two-chord vamp: E♭ A♭
-  + E♭ – Fm – A♭ – B♭: E♭ Fm A♭ B♭
-  + E♭ – B♭ – Fm – A♭: E♭ B♭ Fm A♭
-  + E♭ – Gm – A♭ – B♭: E♭ Gm A♭ B♭
-8 more
 Cadences
 Ways to end a phrase with E♭6.
   The full stop: B♭7 E♭
@@ -2482,19 +2187,6 @@ Chords that lead nicely into A♭6.
   + Fm | Used in pop and folk
   + E♭7 | Its own pull chord
 3 more
-Progressions
-Chords in a row, in common use, with A♭6 among them.
-  Three-chord song: E♭ A♭ B♭7 E♭
-  Four-chord loop: E♭ B♭ Cm A♭
-  50s progression: E♭ Cm A♭ B♭
-  + Cm – A♭ – E♭ – B♭: Cm A♭ E♭ B♭
-  + E♭ – A♭ – B♭ – A♭: E♭ A♭ B♭ A♭
-  + E♭ – B♭ – A♭ – E♭: E♭ B♭ A♭ E♭
-  + Two-chord vamp: E♭ A♭
-  + E♭ – Fm – A♭ – B♭: E♭ Fm A♭ B♭
-  + E♭ – B♭ – Fm – A♭: E♭ B♭ Fm A♭
-  + E♭ – Gm – A♭ – B♭: E♭ Gm A♭ B♭
-7 more
 Cadences
 Ways to end a phrase with A♭6.
   The “amen” ending: A♭ E♭
@@ -2537,20 +2229,6 @@ Chords that lead nicely into E♭add9.
   + A♭m | The “amen” ending: a soft way home
   + D♭ | The rock way home: from a step below
 3 more
-Progressions
-Chords in a row, in common use, with E♭add9 among them.
-  Three-chord song: E♭ A♭ B♭7 E♭
-  Four-chord loop: E♭ B♭ Cm A♭
-  50s progression: E♭ Cm A♭ B♭
-  + Fm – B♭ – E♭: Fm B♭ E♭
-  + Cm – A♭ – E♭ – B♭: Cm A♭ E♭ B♭
-  + E♭ – A♭ – B♭ – A♭: E♭ A♭ B♭ A♭
-  + E♭ – B♭ – A♭ – E♭: E♭ B♭ A♭ E♭
-  + Two-chord vamp: E♭ A♭
-  + E♭ – Fm – A♭ – B♭: E♭ Fm A♭ B♭
-  + E♭ – B♭ – Fm – A♭: E♭ B♭ Fm A♭
-  + E♭ – Gm – A♭ – B♭: E♭ Gm A♭ B♭
-8 more
 Cadences
 Ways to end a phrase with E♭add9.
   The full stop: B♭7 E♭
@@ -2646,17 +2324,6 @@ Chords that lead nicely into F♯m.
   + C♯m | Back home, gently
   + D | Used in pop and rock
 4 more
-Progressions
-Chords in a row, in common use, with F♯m among them.
-  F♯m – Bm – C♯7 – F♯m: F♯m Bm C♯7 F♯m
-  Andalusian cadence: F♯m E D C♯
-  F♯m – D – A – E: F♯m D A E
-  + F♯m – E – D – E: F♯m E D E
-  + F♯m – D – E – F♯m: F♯m D E F♯m
-  + F♯m – Bm: F♯m Bm
-  + F♯m – Bm – C♯m – F♯m: F♯m Bm C♯m F♯m
-  + F♯m – A – E – D: F♯m A E D
-5 more
 Cadences
 Ways to end a phrase with F♯m.
   The full stop: C♯7 F♯m
@@ -2717,10 +2384,6 @@ Chords that lead nicely into A.
   + G♯° | Steps up into the next chord
   + G | Up a whole step
 4 more
-Progressions
-Chords in a row, in common use, with A among them.
-  F♯m – D – A – E: F♯m D A E
-  F♯m – A – E – D: F♯m A E D
 A on its own, in any key
 Smoothest moves
 One note moves; the others stay.
@@ -2753,11 +2416,6 @@ Chords that lead nicely into Bm.
   D | A close neighbor: two notes shared | keeps D–F♯ · A → B (+2)
   A | Up a whole step | A → B (+2), C♯ → D (+1), E → F♯ (+2)
   F♯7 | Its own pull chord | keeps F♯ · A♯ → B (+1), C♯ → D (+1), E → D (−2)
-Progressions
-Chords in a row, in common use, with Bm among them.
-  F♯m – Bm – C♯7 – F♯m: F♯m Bm C♯7 F♯m
-  F♯m – Bm: F♯m Bm
-  F♯m – Bm – C♯m – F♯m: F♯m Bm C♯m F♯m
 Cadences
 Ways to end a phrase with Bm.
   The “amen” ending: Bm F♯m
@@ -2787,9 +2445,6 @@ Chords that lead nicely into C♯m.
   Bm | Up a whole step | B → C♯ (+2), D → E (+2), F♯ → G♯ (+2)
   F♯m | Leaving home | keeps C♯ · F♯ → E (−2), A → G♯ (−1)
   G♯7 | Its own pull chord | keeps G♯ · B♯ (C) → C♯ (+1), D♯ → E (+1), F♯ → E (−2)
-Progressions
-Chords in a row, in common use, with C♯m among them.
-  F♯m – Bm – C♯m – F♯m: F♯m Bm C♯m F♯m
 C♯m on its own, in any key
 Smoothest moves
 One note moves; the others stay.
@@ -2820,10 +2475,6 @@ Chords that lead nicely into C♯.
   + G♯7 | Its own pull chord
   + G | On to the tension chord
 3 more
-Progressions
-Chords in a row, in common use, with C♯ among them.
-  F♯m – Bm – C♯7 – F♯m: F♯m Bm C♯7 F♯m
-  Andalusian cadence: F♯m E D C♯
 Cadences
 Ways to end a phrase with C♯.
   The full stop: C♯7 F♯m
@@ -2864,14 +2515,6 @@ Chords that lead nicely into D.
   + A7 | Its own pull chord
   + G | Rises a 5th: a soft, light move
 3 more
-Progressions
-Chords in a row, in common use, with D among them.
-  Andalusian cadence: F♯m E D C♯
-  F♯m – D – A – E: F♯m D A E
-  F♯m – E – D – E: F♯m E D E
-  + F♯m – D – E – F♯m: F♯m D E F♯m
-  + F♯m – A – E – D: F♯m A E D
-2 more
 Cadences
 Ways to end a phrase with D.
   The surprise ending: C♯7 D
@@ -2905,14 +2548,6 @@ Chords that lead nicely into E.
   A | Rises a 5th: a soft, light move | keeps E · A → G♯ (−1), C♯ → B (−2)
   + Bm | Falls a 5th: a strong, natural move
   + B7 | Its own pull chord
-2 more
-Progressions
-Chords in a row, in common use, with E among them.
-  Andalusian cadence: F♯m E D C♯
-  F♯m – D – A – E: F♯m D A E
-  F♯m – E – D – E: F♯m E D E
-  + F♯m – D – E – F♯m: F♯m D E F♯m
-  + F♯m – A – E – D: F♯m A E D
 2 more
 E on its own, in any key
 Smoothest moves
@@ -2951,17 +2586,6 @@ Chords that lead nicely into F♯m7.
   + C♯m | Back home, gently
   + Amaj7 | Its relative: most notes shared, other mood
   + D | Used in pop and rock
-5 more
-Progressions
-Chords in a row, in common use, with F♯m7 among them.
-  F♯m – Bm – C♯7 – F♯m: F♯m Bm C♯7 F♯m
-  Andalusian cadence: F♯m E D C♯
-  F♯m – D – A – E: F♯m D A E
-  + F♯m – E – D – E: F♯m E D E
-  + F♯m – D – E – F♯m: F♯m D E F♯m
-  + F♯m – Bm: F♯m Bm
-  + F♯m – Bm – C♯m – F♯m: F♯m Bm C♯m F♯m
-  + F♯m – A – E – D: F♯m A E D
 5 more
 Cadences
 Ways to end a phrase with F♯m7.
@@ -3028,10 +2652,6 @@ Chords that lead nicely into Amaj7.
   E | Falls a 5th: a strong, natural move | keeps E–G♯ · B → A (−2)
   F♯m | Other mood: two notes shared | keeps A–C♯ · F♯ → E (−2)
   D | The “amen” move: a soft landing | keeps A · D → C♯ (−1), F♯ → E (−2)
-Progressions
-Chords in a row, in common use, with Amaj7 among them.
-  F♯m – D – A – E: F♯m D A E
-  F♯m – A – E – D: F♯m A E D
 Amaj7 on its own, in any key
 Smoothest moves
 One note moves; the others stay.
@@ -3060,11 +2680,6 @@ Chords that lead nicely into Bm7.
   F♯m | Leaving home | keeps F♯–A · C♯ → D (+1)
   D | A close neighbor: three notes shared | keeps D–F♯–A
   F♯7 | Its own pull chord | keeps F♯ · A♯ → A (−1), C♯ → B (−2), E → D (−2)
-Progressions
-Chords in a row, in common use, with Bm7 among them.
-  F♯m – Bm – C♯7 – F♯m: F♯m Bm C♯7 F♯m
-  F♯m – Bm: F♯m Bm
-  F♯m – Bm – C♯m – F♯m: F♯m Bm C♯m F♯m
 Cadences
 Ways to end a phrase with Bm7.
   The “amen” ending: Bm F♯m
@@ -3103,10 +2718,6 @@ Chords that lead nicely into C♯7.
   + G♯° | The run-up to the tension chord
   + G♯7 | Its own pull chord
 2 more
-Progressions
-Chords in a row, in common use, with C♯7 or its triad among them.
-  F♯m – Bm – C♯7 – F♯m: F♯m Bm C♯7 F♯m
-  Andalusian cadence: F♯m E D C♯
 Cadences
 Ways to end a phrase with C♯7.
   The full stop: C♯7 F♯m
@@ -3152,14 +2763,6 @@ Chords that lead nicely into Dmaj7.
   + F♯m | Used in pop and rock
   + A7 | Its own pull chord
 2 more
-Progressions
-Chords in a row, in common use, with Dmaj7 among them.
-  Andalusian cadence: F♯m E D C♯
-  F♯m – D – A – E: F♯m D A E
-  F♯m – E – D – E: F♯m E D E
-  + F♯m – D – E – F♯m: F♯m D E F♯m
-  + F♯m – A – E – D: F♯m A E D
-2 more
 Cadences
 Ways to end a phrase with Dmaj7.
   The surprise ending: C♯7 D
@@ -3193,14 +2796,6 @@ Chords that lead nicely into E7.
   Bm | Falls a 5th: a strong, natural move | keeps B–D · F♯ → E (−2)
   + A | Used in pop and rock
   + B7 | Its own pull chord
-2 more
-Progressions
-Chords in a row, in common use, with E7 among them.
-  Andalusian cadence: F♯m E D C♯
-  F♯m – D – A – E: F♯m D A E
-  F♯m – E – D – E: F♯m E D E
-  + F♯m – D – E – F♯m: F♯m D E F♯m
-  + F♯m – A – E – D: F♯m A E D
 2 more
 E7 on its own, in any key
 Smoothest moves
@@ -3381,14 +2976,6 @@ What leads here
 Chords that lead nicely into D7.
   A7 | Its own pull chord | keeps A · C♯ → C (−1), E → D (−2), G → F♯ (−1)
   A | Falls a 5th: a strong, natural move | keeps A · C♯ → D (+1), E → D (−2)
-Progressions
-Chords in a row, in common use, with D7 among them.
-  Andalusian cadence: F♯m E D C♯
-  F♯m – D – A – E: F♯m D A E
-  F♯m – E – D – E: F♯m E D E
-  + F♯m – D – E – F♯m: F♯m D E F♯m
-  + F♯m – A – E – D: F♯m A E D
-2 more
 Cadences
 Ways to end a phrase with D7.
   The surprise ending: C♯7 D
@@ -3463,17 +3050,6 @@ Chords that lead nicely into F♯m6.
   + F°7 | Steps up into home
   + C♯m | Back home, gently
 3 more
-Progressions
-Chords in a row, in common use, with F♯m6 among them.
-  F♯m – Bm – C♯7 – F♯m: F♯m Bm C♯7 F♯m
-  Andalusian cadence: F♯m E D C♯
-  F♯m – D – A – E: F♯m D A E
-  + F♯m – E – D – E: F♯m E D E
-  + F♯m – D – E – F♯m: F♯m D E F♯m
-  + F♯m – Bm: F♯m Bm
-  + F♯m – Bm – C♯m – F♯m: F♯m Bm C♯m F♯m
-  + F♯m – A – E – D: F♯m A E D
-5 more
 Cadences
 Ways to end a phrase with F♯m6.
   The full stop: C♯7 F♯m
@@ -3512,17 +3088,6 @@ Chords that lead nicely into F♯mMaj7.
   + E | Used in pop and rock
   + D | Used in pop and rock
 2 more
-Progressions
-Chords in a row, in common use, with F♯mMaj7 among them.
-  F♯m – Bm – C♯7 – F♯m: F♯m Bm C♯7 F♯m
-  Andalusian cadence: F♯m E D C♯
-  F♯m – D – A – E: F♯m D A E
-  + F♯m – E – D – E: F♯m E D E
-  + F♯m – D – E – F♯m: F♯m D E F♯m
-  + F♯m – Bm: F♯m Bm
-  + F♯m – Bm – C♯m – F♯m: F♯m Bm C♯m F♯m
-  + F♯m – A – E – D: F♯m A E D
-5 more
 Cadences
 Ways to end a phrase with F♯mMaj7.
   The full stop: C♯7 F♯m
@@ -3589,17 +3154,6 @@ Chords that lead nicely into Am.
   + Em | Back home, gently
   + F | Used in pop and rock
 4 more
-Progressions
-Chords in a row, in common use, with Am among them.
-  Am – Dm – E7 – Am: Am Dm E7 Am
-  Andalusian cadence: Am G F E
-  Am – F – C – G: Am F C G
-  + Am – G – F – G: Am G F G
-  + Am – F – G – Am: Am F G Am
-  + Am – Dm: Am Dm
-  + Am – Dm – Em – Am: Am Dm Em Am
-  + Am – C – G – F: Am C G F
-5 more
 Cadences
 Ways to end a phrase with Am.
   The full stop: E7 Am
@@ -3660,10 +3214,6 @@ Chords that lead nicely into C.
   + B° | Steps up into the next chord
   + B♭ | Up a whole step
 4 more
-Progressions
-Chords in a row, in common use, with C among them.
-  Am – F – C – G: Am F C G
-  Am – C – G – F: Am C G F
 C on its own, in any key
 Smoothest moves
 One note moves; the others stay.
@@ -3696,11 +3246,6 @@ Chords that lead nicely into Dm.
   F | A close neighbor: two notes shared | keeps F–A · C → D (+2)
   C | Up a whole step | C → D (+2), E → F (+1), G → A (+2)
   A7 | Its own pull chord | keeps A · C♯ → D (+1), E → F (+1), G → F (−2)
-Progressions
-Chords in a row, in common use, with Dm among them.
-  Am – Dm – E7 – Am: Am Dm E7 Am
-  Am – Dm: Am Dm
-  Am – Dm – Em – Am: Am Dm Em Am
 Cadences
 Ways to end a phrase with Dm.
   The “amen” ending: Dm Am
@@ -3730,9 +3275,6 @@ Chords that lead nicely into Em.
   Dm | Up a whole step | D → E (+2), F → G (+2), A → B (+2)
   Am | Leaving home | keeps E · A → G (−2), C → B (−1)
   B7 | Its own pull chord | keeps B · D♯ → E (+1), F♯ → G (+1), A → G (−2)
-Progressions
-Chords in a row, in common use, with Em among them.
-  Am – Dm – Em – Am: Am Dm Em Am
 Em on its own, in any key
 Smoothest moves
 One note moves; the others stay.
@@ -3763,10 +3305,6 @@ Chords that lead nicely into E.
   + B7 | Its own pull chord
   + B♭ | On to the tension chord
 3 more
-Progressions
-Chords in a row, in common use, with E among them.
-  Am – Dm – E7 – Am: Am Dm E7 Am
-  Andalusian cadence: Am G F E
 Cadences
 Ways to end a phrase with E.
   The full stop: E7 Am
@@ -3807,14 +3345,6 @@ Chords that lead nicely into F.
   + C7 | Its own pull chord
   + B♭ | Rises a 5th: a soft, light move
 3 more
-Progressions
-Chords in a row, in common use, with F among them.
-  Andalusian cadence: Am G F E
-  Am – F – C – G: Am F C G
-  Am – G – F – G: Am G F G
-  + Am – F – G – Am: Am F G Am
-  + Am – C – G – F: Am C G F
-2 more
 Cadences
 Ways to end a phrase with F.
   The surprise ending: E7 F
@@ -3848,14 +3378,6 @@ Chords that lead nicely into G.
   C | Rises a 5th: a soft, light move | keeps G · C → B (−1), E → D (−2)
   + Dm | Falls a 5th: a strong, natural move
   + D7 | Its own pull chord
-2 more
-Progressions
-Chords in a row, in common use, with G among them.
-  Andalusian cadence: Am G F E
-  Am – F – C – G: Am F C G
-  Am – G – F – G: Am G F G
-  + Am – F – G – Am: Am F G Am
-  + Am – C – G – F: Am C G F
 2 more
 G on its own, in any key
 Smoothest moves
@@ -3894,17 +3416,6 @@ Chords that lead nicely into Am7.
   + Em | Back home, gently
   + Cmaj7 | Its relative: most notes shared, other mood
   + F | Used in pop and rock
-5 more
-Progressions
-Chords in a row, in common use, with Am7 among them.
-  Am – Dm – E7 – Am: Am Dm E7 Am
-  Andalusian cadence: Am G F E
-  Am – F – C – G: Am F C G
-  + Am – G – F – G: Am G F G
-  + Am – F – G – Am: Am F G Am
-  + Am – Dm: Am Dm
-  + Am – Dm – Em – Am: Am Dm Em Am
-  + Am – C – G – F: Am C G F
 5 more
 Cadences
 Ways to end a phrase with Am7.
@@ -3971,10 +3482,6 @@ Chords that lead nicely into Cmaj7.
   G | Falls a 5th: a strong, natural move | keeps G–B · D → C (−2)
   Am | Other mood: two notes shared | keeps C–E · A → G (−2)
   F | The “amen” move: a soft landing | keeps C · F → E (−1), A → G (−2)
-Progressions
-Chords in a row, in common use, with Cmaj7 among them.
-  Am – F – C – G: Am F C G
-  Am – C – G – F: Am C G F
 Cmaj7 on its own, in any key
 Smoothest moves
 One note moves; the others stay.
@@ -4003,11 +3510,6 @@ Chords that lead nicely into Dm7.
   Am | Leaving home | keeps A–C · E → F (+1)
   F | A close neighbor: three notes shared | keeps F–A–C
   A7 | Its own pull chord | keeps A · C♯ → C (−1), E → D (−2), G → F (−2)
-Progressions
-Chords in a row, in common use, with Dm7 among them.
-  Am – Dm – E7 – Am: Am Dm E7 Am
-  Am – Dm: Am Dm
-  Am – Dm – Em – Am: Am Dm Em Am
 Cadences
 Ways to end a phrase with Dm7.
   The “amen” ending: Dm Am
@@ -4046,10 +3548,6 @@ Chords that lead nicely into E7.
   + B° | The run-up to the tension chord
   + B7 | Its own pull chord
 2 more
-Progressions
-Chords in a row, in common use, with E7 or its triad among them.
-  Am – Dm – E7 – Am: Am Dm E7 Am
-  Andalusian cadence: Am G F E
 Cadences
 Ways to end a phrase with E7.
   The full stop: E7 Am
@@ -4095,14 +3593,6 @@ Chords that lead nicely into Fmaj7.
   + Am | Used in pop and rock
   + C7 | Its own pull chord
 2 more
-Progressions
-Chords in a row, in common use, with Fmaj7 among them.
-  Andalusian cadence: Am G F E
-  Am – F – C – G: Am F C G
-  Am – G – F – G: Am G F G
-  + Am – F – G – Am: Am F G Am
-  + Am – C – G – F: Am C G F
-2 more
 Cadences
 Ways to end a phrase with Fmaj7.
   The surprise ending: E7 F
@@ -4136,14 +3626,6 @@ Chords that lead nicely into G7.
   Dm | Falls a 5th: a strong, natural move | keeps D–F · A → G (−2)
   + C | Used in pop and rock
   + D7 | Its own pull chord
-2 more
-Progressions
-Chords in a row, in common use, with G7 among them.
-  Andalusian cadence: Am G F E
-  Am – F – C – G: Am F C G
-  Am – G – F – G: Am G F G
-  + Am – F – G – Am: Am F G Am
-  + Am – C – G – F: Am C G F
 2 more
 G7 on its own, in any key
 Smoothest moves
@@ -4324,14 +3806,6 @@ What leads here
 Chords that lead nicely into F7.
   C7 | Its own pull chord | keeps C · E → E♭ (−1), G → F (−2), B♭ → A (−1)
   C | Falls a 5th: a strong, natural move | keeps C · E → F (+1), G → F (−2)
-Progressions
-Chords in a row, in common use, with F7 among them.
-  Andalusian cadence: Am G F E
-  Am – F – C – G: Am F C G
-  Am – G – F – G: Am G F G
-  + Am – F – G – Am: Am F G Am
-  + Am – C – G – F: Am C G F
-2 more
 Cadences
 Ways to end a phrase with F7.
   The surprise ending: E7 F
@@ -4406,17 +3880,6 @@ Chords that lead nicely into Am6.
   + G♯°7 | Steps up into home
   + Em | Back home, gently
 3 more
-Progressions
-Chords in a row, in common use, with Am6 among them.
-  Am – Dm – E7 – Am: Am Dm E7 Am
-  Andalusian cadence: Am G F E
-  Am – F – C – G: Am F C G
-  + Am – G – F – G: Am G F G
-  + Am – F – G – Am: Am F G Am
-  + Am – Dm: Am Dm
-  + Am – Dm – Em – Am: Am Dm Em Am
-  + Am – C – G – F: Am C G F
-5 more
 Cadences
 Ways to end a phrase with Am6.
   The full stop: E7 Am
@@ -4455,17 +3918,6 @@ Chords that lead nicely into AmMaj7.
   + G | Used in pop and rock
   + F | Used in pop and rock
 2 more
-Progressions
-Chords in a row, in common use, with AmMaj7 among them.
-  Am – Dm – E7 – Am: Am Dm E7 Am
-  Andalusian cadence: Am G F E
-  Am – F – C – G: Am F C G
-  + Am – G – F – G: Am G F G
-  + Am – F – G – Am: Am F G Am
-  + Am – Dm: Am Dm
-  + Am – Dm – Em – Am: Am Dm Em Am
-  + Am – C – G – F: Am C G F
-5 more
 Cadences
 Ways to end a phrase with AmMaj7.
   The full stop: E7 Am

@@ -8,7 +8,7 @@ import { atLeast, beginnerChordName, chordOf, keyChords, type Level } from './ch
 import type { TypedChord } from './chordText';
 import { tonicName } from './homeMap';
 import { MODE, scaleOf } from './modes';
-import { cadencesOf, chordAt, modeOf, progressionsOf, type Style } from './progressions';
+import { cadencesOf, chordAt, modeOf, shortSet } from './progressions';
 import { chordsRow, progRow, showChip, type PlayEvents } from './progRow';
 import { H } from './svg';
 import { functionOf, pcOf, pretty, spellUp } from './theory';
@@ -69,8 +69,6 @@ const same = (a: KeyId, b: KeyId) => pcOf(a.tonic) === pcOf(b.tonic) && a.kind =
 const asNamed = (k: KeyId): KeyId => ({ tonic: tonicName(pcOf(k.tonic), k.kind), kind: k.kind });
 /** the key the user is looking at going to: kept while the app is open, so that home can move there and the way back shows */
 let going: KeyId | null = null;
-/** the style whose progressions are listed: kept as the tabs are turned (F118) */
-let style = '';
 
 export function renderKeyPanel(box: HTMLElement, key: Key, keyName: string, lv: Level, ev: KeyEvents, to?: KeyId | null) {
   const beginner = lv === 'beginner', mode = modeOf(key), steps = scaleOf(key);
@@ -89,15 +87,9 @@ export function renderKeyPanel(box: HTMLElement, key: Key, keyName: string, lv: 
   if (!key.mode) box.append(section('Change key', 'changeKey', changeKey()));
 
   // ---- what is played in it
-  const progs = progressionsOf(mode, lv), cads = cadencesOf(mode, lv);
-  // (one style's progressions, or all of them)
-  const plist = H('div'), all = [...new Set(progs.flatMap(p => p.styles))].sort(), show = (st: string) => plist.replaceChildren(list(progs.filter(p => !st || p.styles.includes(st as Style)).map(p => progRow(p, key, lv, ev)), beginner ? 4 : 5, 'prows'));
-  const styles = H('p', { class: 'about kstyle' }, 'Chords in a row, in common use.');
-  if (progs.length > 6) { const by = H('select', { class: 'kany', 'aria-label': 'Style' }, H('option', { value: '' }, 'All styles'), ...all.map(x => H('option', { value: x }, x))) as HTMLSelectElement;
-    if (all.includes(style as Style)) by.value = style;
-    by.addEventListener('change', () => { style = by.value; show(style); }); styles.append(' ', by); }
-  show(progs.length > 6 && all.includes(style as Style) ? style : '');
-  box.append(section('Progressions', 'progressions', styles, plist),
+  // (one short set for the key, by genre: F142)
+  const cads = cadencesOf(mode, lv), sets = shortSet(mode, lv).flatMap(g => [...(g.genre ? [H('p', { class: 'khd genre' }, H('b', {}, g.genre))] : []), H('div', { class: 'prows' }, ...g.list.map(p => progRow(g.genre ? { ...p, styles: [] } : p, key, lv, ev)))]);
+  box.append(section('Progressions', 'progressions', H('p', { class: 'about' }, 'Chords in a row, in common use.'), ...sets),
     section('Ways to end a phrase', 'cadence', list(cads.map(c => progRow(c, key, lv, ev)), beginner ? 3 : 4, 'prows')));
   const outside = chordsFromOutside(key, lv);
   if (outside.length) box.append(section('Chords from outside', 'toAny', ...rows(outside)));
