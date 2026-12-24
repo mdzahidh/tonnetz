@@ -78,6 +78,7 @@
     "scenarios": [
       "first-load",
       "pick-chord",
+      "panel-tabs",
       "type-chord",
       "levels",
       "info-popups",

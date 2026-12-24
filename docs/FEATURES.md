@@ -142,7 +142,8 @@ these tables, so keep the format exactly.
 | chord-panel | The panel for any chord: what it is, its job, where it goes, what leads here, smoothest moves, stands in for, color it, keys (`chordPanel.ts`) | PANEL-1, PANEL-2, PANEL-3 |
 | key-story-data | The moves' lines from the bundled key-story data (`transitions.ts`, `keyStory.ts`) | PANEL-4 |
 | chord-view | The chord's view in two halves: in the key (next, before, stand-ins, cadences, progressions, keys), and on its own (`chordPanel.ts`) | PANEL-5 |
-| key-view | The key's view, when nothing is picked (not yet built) | PANEL-6 |
+| key-view | The key's view, in its own tab | PANEL-6 |
+| panel-tabs | The right panel's tabs: Chord/Note, Key or Blues, and the pinned book; one scale of headings in all of them | PANEL-7, PANEL-8 |
 
 ### NOTE — The note look-up
 
@@ -165,7 +166,7 @@ these tables, so keep the format exactly.
 | circle-of-fifths | The map rolled into the circle of fifths: the rows slide into one strip, which closes into the ring (`rings.ts`) | MAP-2, MAP-5 |
 | map-halo | The lattice going on past the map's window, fading out: the window is a view on an endless plane (`mapView.ts`, F32) | MAP-10 |
 | key-slide | A new key slides the window across the plane to its home, the old map fading out as the new one comes in; on the circle of fifths, the circle turns (`panzoom.ts` slide, `fadeOver.ts`, `main.ts` fitOnce, `rings.ts` turnedRings, F34, F39) | MAP-11 |
-| zoom-pan | Zoom, pan and Back; the zoom kept when the key changes; ⤢ back to the top three rows (centered between the key and its relative) or the whole circle (`panzoom.ts`) | MAP-3, MAP-6, MAP-8, MAP-9, MAP-12, MAP-13, MAP-23 |
+| zoom-pan | Zoom, pan and Back; the zoom kept when the key changes; one button centers the view on the pick or the key, another shows the whole map round it (`panzoom.ts`) | MAP-3, MAP-6, MAP-8, MAP-9, MAP-12, MAP-13, MAP-23, LAYOUT-19, LAYOUT-20 |
 | layers-legend | Layers to show or hide, the names on one line with a second spelling under them, the color code (Distances with its TD₁₂ or VL menu), and the legend of what is shown, kept above the neck (`main.ts`) | MAP-4, LAYOUT-7, MAP-14, MAP-15, MAP-26 |
 
 ### LAYOUT — Layout and readability
@@ -238,8 +239,8 @@ these tables, so keep the format exactly.
 |---|---|---|
 | progression-library | The progressions and cadences every view reads (`progressions.ts`) | COMP-1 |
 | play-progression | A click plays a progression, on the map and the neck too (`play.ts`, `progRow.ts`) | COMP-2 |
-| change-key | The way from one key to another and back (not yet built) | COMP-3 |
-| compose-row | What can come next in the row, stock progressions, another key (not yet built) | COMP-4 |
+| change-key | The way from one key to another and back | COMP-3 |
+| compose-row | What can come next in the row, stock progressions, another key | COMP-4 |
 
 ### USER — Show and filter, never decide
 

@@ -133,21 +133,27 @@ const lineSlot = H('div', { class: 'line-slot' });
 // Fit as four corners framing the view
 const zoomIcon = (d: string) => { const g = S('svg', { viewBox: '0 0 16 16', width: 16, height: 16, 'aria-hidden': 'true' });
   g.append(S('path', { d, fill: 'none', stroke: 'currentColor', 'stroke-width': 1.8, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' })); return g; };
+/** the zoom's magnifier, its handle to the lower right */
+const LENS = 'M7 1.8a5.2 5.2 0 1 0 0 10.4a5.2 5.2 0 1 0 0-10.4M10.8 10.8L14.4 14.4';
 const zoomBar = H('div', { class: 'zoom' },
-  H('button', { class: 'btn icon', type: 'button', 'data-z': '1.4', 'aria-label': 'Zoom in', title: `Zoom in (or ${/Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent) ? '⌘' : 'Ctrl'} + scroll, or pinch; scroll to move)` }, zoomIcon('M8 3v10M3 8h10')),
-  H('button', { class: 'btn icon', type: 'button', 'data-z': '0.714', 'aria-label': 'Zoom out', title: 'Zoom out' }, zoomIcon('M3 8h10')),
-  H('button', { class: 'btn icon', type: 'button', 'data-z': '0', 'aria-label': 'Fit', title: 'Fit: back to the key (on the circle, the whole circle)' }, zoomIcon('M2.5 6V2.5H6M10 2.5h3.5V6M13.5 10v3.5H10M6 13.5H2.5V10')));
+  H('button', { class: 'btn icon', type: 'button', 'data-z': '1.4', 'aria-label': 'Zoom in', title: `Zoom in (or ${/Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent) ? '⌘' : 'Ctrl'} + scroll, or pinch; scroll to move)` }, zoomIcon(LENS + 'M7 4.8v4.4M4.8 7h4.4')),
+  H('button', { class: 'btn icon', type: 'button', 'data-z': '0.714', 'aria-label': 'Zoom out', title: 'Zoom out' }, zoomIcon(LENS + 'M4.8 7h4.4')),
+  H('button', { class: 'btn icon', type: 'button', 'data-z': '0', 'aria-label': 'Center the view', title: 'Center the view on the key, or on what is picked or shown (on the circle, the whole circle)' }, zoomIcon('M2.5 5.5V2.5H5.5M10.5 2.5h3v3M13.5 10.5v3h-3M5.5 13.5h-3v-3M8 6.2v3.6M6.2 8h3.6')),
+  H('button', { class: 'btn icon', type: 'button', 'data-z': 'all', 'aria-label': 'The whole map', title: 'The whole map, every chord once, with the same in its middle' }, zoomIcon('M4.6 3.5H15l-3.6 9H1zM8 6.7v2.6M6.7 8h2.6')));
 // back and forward through the chords picked (the trail: see remember())
 const navIcon = (back: boolean) => {
   const g = S('svg', { viewBox: '0 0 16 16', width: 16, height: 16, 'aria-hidden': 'true' });
-  g.append(S('path', { d: back ? 'M10 3 L5 8 L10 13' : 'M6 3 L11 8 L6 13', fill: 'none', stroke: 'currentColor', 'stroke-width': 2, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }));
+  g.append(S('path', { d: back ? 'M14 8H2.5M7 3.2 L2.2 8 L7 12.8' : 'M2 8H13.5M9 3.2 L13.8 8 L9 12.8', fill: 'none', stroke: 'currentColor', 'stroke-width': 2, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }));
   return g;
 };
 const backBtn = H('button', { type: 'button', class: 'btn icon', 'aria-label': 'Back' }, navIcon(true));
 const fwdBtn = H('button', { type: 'button', class: 'btn icon', 'aria-label': 'Forward' }, navIcon(false));
 backBtn.addEventListener('click', () => goStop(stopAt - 1));
 fwdBtn.addEventListener('click', () => goStop(stopAt + 1));
-const navBar = H('div', { class: 'mapnav', role: 'group', 'aria-label': 'Back and forward through the chords picked' }, backBtn, fwdBtn);
+// (a clock between the two: they step through what was picked before; a chevron alone folds or opens, F127)
+const clock = S('svg', { viewBox: '0 0 16 16', width: 16, height: 16, 'aria-hidden': 'true' });
+clock.append(S('path', { d: 'M8 1.8a6.2 6.2 0 1 0 0 12.4a6.2 6.2 0 1 0 0-12.4M8 4.6V8l2.4 1.6', fill: 'none', stroke: 'currentColor', 'stroke-width': 1.6, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }));
+const navBar = H('div', { class: 'mapnav', role: 'group', 'aria-label': 'Back and forward through the chords picked' }, backBtn, H('span', { class: 'clock' }, clock), fwdBtn);
 const legend = H('div', { class: 'legend' });
 // at the map's left: the legend; by the map's top-left corner, its help (articles, and a tip)
 const guideCard = mapHelp();
@@ -173,7 +179,9 @@ new MutationObserver(() => requestAnimationFrame(fitLegend)).observe(legend, { c
 legendBtn.addEventListener('click', () => { legendOpen = !legendOpen; syncLegend(); });
 popup({ el: () => mapSide, open: () => legendOpen, close: () => { legendOpen = false; syncLegend(); }, back: () => legendBtn });
 syncLegend();
-const panel = H('aside', { class: 'panel', 'aria-live': 'polite' });
+// what is picked (a chord, a note), and the home key's own view: two panes of one panel, one on show (F118)
+const pickPane = H('div', { class: 'pane pane-pick' }), homePane = H('div', { class: 'pane pane-home', hidden: '' });
+const panel = H('aside', { class: 'panel', 'aria-live': 'polite' }, pickPane, homePane);
 // the Key and Blues basics: articles in the knowledge base, drawn live for the home on screen
 setWidget('keyBasics', el => renderKeyBasics(el, tonicName(mapRoot(...home), ''), { name: tonicName(...home), minor: home[1] === 'm' }));
 setWidget('bluesBasics', el => renderBluesBasics(el, { root: bluesRoot(), chord: bluesChord }));
@@ -266,31 +274,58 @@ const MAP_MIN = 700;
 const rcFold = H('button', { type: 'button', class: 'rc-fold' });
 const rcEdge = H('div', { class: 'rc-edge', role: 'separator', 'aria-orientation': 'vertical', 'aria-label': 'The panel’s width', tabindex: '0',
   title: 'Drag to change the width; double-click for the usual width' });
-// the book pinned on a laptop (F62): a tab of this panel. Its tabs: Details (the panel's own) and the book; picked
-// out while the book is in front, Details gets a dot
-const tabDetails = H('button', { type: 'button', class: 'rc-tab', 'aria-pressed': 'false' }, 'Details');
-const tabBook = H('button', { type: 'button', class: 'rc-tab', 'aria-pressed': 'true' }, bookIcon(16), 'Book');
-const rcTabs = H('div', { class: 'rc-tabs', role: 'tablist', hidden: '' }, tabDetails, tabBook);
-const rightCol = H('div', { class: 'rightcol folded' }, rcEdge, rcFold, H('span', { class: 'rc-label', 'aria-hidden': 'true' }, 'Details'), rcTabs, panel);
-let bookTab = false, bookFront = false;
+// its tabs (F118): Chord/Note (what is picked), Key (or Blues: home's own view), and the book while it is pinned (F62).
+// A pick brings Chord/Note forward, except over the book being read: there its tab gets a dot. Folded, they stand down
+// the rail, and one pressed opens the panel on it
+type Tab = 'pick' | 'home' | 'book';
+const tabBtn = (t: Tab, ...label: (string | Node)[]) => { const b = H('button', { type: 'button', class: 'rc-tab', role: 'tab', 'data-tab': t, 'aria-selected': 'false' }, ...label);
+  b.addEventListener('click', e => { e.stopPropagation(); setFront(t); if (!panelOpen) setPanel(true); }); return b; };
+const tabPick = tabBtn('pick', 'Chord/Note'), tabHome = tabBtn('home', 'Key'), tabBook = tabBtn('book', bookIcon(16), 'Book');
+tabBook.hidden = true;
+const rcTabs = H('div', { class: 'rc-tabs', role: 'tablist', 'aria-label': 'The panel' }, tabPick, tabHome, tabBook);
+const rightCol = H('div', { class: 'rightcol folded' }, rcEdge, rcFold, rcTabs, panel);
+let bookTab = false, bookFront = false, pane: 'pick' | 'home' = 'home';
+/** how far down each pane was read, while the other is on show */
+const readAt = { pick: 0, home: 0 };
 const BOOK_W = 544;   // the book's width (kb.ts PIN_W): while it is in front, the panel is at least as wide
-function setFront(book: boolean) {
+const syncTabs = () => { for (const b of [tabPick, tabHome, tabBook]) b.setAttribute('aria-selected', String(b.dataset.tab === (bookTab && bookFront ? 'book' : pane))); };
+/** the pane on show, under the book if the book is in front. Home's is drawn only while it is on show */
+function setPane(t: 'pick' | 'home') {
+  if (t !== pane) {
+    readAt[pane] = panel.scrollTop; pane = t;
+    if (t === 'home') drawHomePane(); else homePane.replaceChildren();
+    if (t === 'pick' && !pickPane.childElementCount) pickPane.append(H('p', { class: 'hint' }, 'Click on a chord or a note on the map and find out more about it.'));
+  }
+  pickPane.hidden = t !== 'pick'; homePane.hidden = t !== 'home'; panel.scrollTop = readAt[t];
+  syncTabs();
+}
+/** after a pick or a redraw: a new pick comes forward, the last one gone brings home's view; else the tab stays */
+let pickedNow = false, lastPick = '';
+function followPick(pick: string, now: string) {
+  if (now !== shownFor) { readAt.pick = 0; if (pane === 'pick') panel.scrollTop = 0; if (now.split('|')[0] !== shownFor.split('|')[0]) { readAt.home = 0; if (pane === 'home') panel.scrollTop = 0; } shownFor = now; }
+  const to = pick && (pickedNow || pick !== lastPick) ? 'pick' : !pick && lastPick ? 'home' : pane;
+  pickedNow = false; lastPick = pick;
+  if (!pick) pickPane.replaceChildren();
+  if (to === 'home' && pane === 'home') drawHomePane();
+  setPane(to);
+}
+function setFront(t: Tab) {
+  const book = t === 'book';
   bookFront = book;
-  tabBook.setAttribute('aria-pressed', String(book)); tabDetails.setAttribute('aria-pressed', String(!book));
-  if (!book) tabDetails.classList.remove('new');
+  if (t !== 'book') setPane(t);
+  syncTabs();
+  if (t === 'pick') tabPick.classList.remove('new');
   document.documentElement.classList.toggle('kb-away', bookTab && !book);
   rightCol.classList.toggle('book-front', bookTab && book);
   sizePanel();
   requestAnimationFrame(() => requestAnimationFrame(() => dispatchEvent(new Event('kb-relayout'))));
 }
-tabDetails.addEventListener('click', e => { e.stopPropagation(); setFront(false); });
-tabBook.addEventListener('click', e => { e.stopPropagation(); setFront(true); });
 // an article opened while the book is pinned: its tab to the front, the panel unfolded (F84)
-addEventListener('kb-front', () => { if (!bookTab) return; if (!panelOpen) setPanel(true); if (!bookFront) setFront(true); });
+addEventListener('kb-front', () => { if (!bookTab) return; if (!panelOpen) setPanel(true); if (!bookFront) setFront('book'); });
 addEventListener('kb-tab', e => {
-  bookTab = (e as CustomEvent<boolean>).detail; rcTabs.hidden = !bookTab;
+  bookTab = (e as CustomEvent<boolean>).detail; tabBook.hidden = !bookTab;
   if (bookTab && !panelOpen) setPanel(true);
-  setFront(bookTab);
+  setFront(bookTab ? 'book' : pane);
 });
 let panelOpen = false;
 function setPanel(open: boolean) {
@@ -329,16 +364,15 @@ rightCol.addEventListener('click', () => { if (!panelOpen && wide.matches) setPa
     else if (e.key === 'Enter') { e.preventDefault(); setW(null); save(); }
   });
 }
-// it opens when something new comes to show: a panel that holds more than the hint, for a selection it has not
-// opened for yet (so a fold holds until the next chord or note)
+// it opens when something new comes to show: a chord or a note it has not opened for yet (so a fold holds until the
+// next one), or the blues' form
 let openedFor = '';
 new MutationObserver(() => {
-  // (the key's own view opens nothing: at the start the map has the room, and its name over the map opens the view)
-  const only = (settings.mode === 'key' && !typed && !selected && !selNote) || (panel.childElementCount === 1 && panel.firstElementChild!.classList.contains('hint'));
-  if (only || !panel.childElementCount) { openedFor = ''; return; }
+  // (the key's own view opens nothing: at the start the map has the room, and its tab or its name over the map opens it)
+  if (settings.mode === 'key' && !typed && !selected && !selNote) { openedFor = ''; return; }
   const k = [settings.mode, home.join(), typed?.name, selected ? triadOf(selected).names.join() + triadOf(selected).kind : '', selNote?.join(), bluesChord, bluesBarIdx].join('|');
-  if (k !== openedFor) { openedFor = k; if (!panelOpen) setPanel(true); if (bookTab && bookFront) tabDetails.classList.add('new'); }
-}).observe(panel, { childList: true });
+  if (k !== openedFor) { openedFor = k; if (!panelOpen) setPanel(true); if (bookTab && bookFront && (selected || selNote || typed)) tabPick.classList.add('new'); }
+}).observe(panel, { childList: true, subtree: true });
 
 function dockChrome() {
   dock.classList.toggle('folded', !settings.dockOpen); dockBody.hidden = !settings.dockOpen; syncScaleCard();
@@ -584,8 +618,15 @@ requestAnimationFrame(fitPanels);
 // ---------------------------------------------------------------- the map
 // a fit keeps the map clear of what lies over it (wide screens): the dock at its bottom
 const pz = panZoom(svg, () => wide.matches
-  ? { left: 0, top: topRoom(), bottom: dock.offsetHeight + 10 }   // (the legend floats over the map and takes none of its room, F62)
+  ? { left: clearBook ? bookOver() : 0, top: topRoom(), bottom: dock.offsetHeight + 10 }   // (the legend floats over the map and takes none of its room, F62)
   : { left: 0, bottom: 0 });
+/** a book floating over the map's left: how much of the map it covers, once the view was centered beside it (F128) */
+let clearBook = false;
+const bookOver = () => {
+  if (!document.documentElement.classList.contains('kb-float')) return 0;
+  const b = document.querySelector('.kb')?.getBoundingClientRect(), r = svg.getBoundingClientRect();
+  return b?.width && b.left < r.left + 80 && b.right < r.right ? Math.max(0, b.right - r.left) : 0;
+};
 const topRoom = () => {
   const roomy = svg.clientHeight - dock.offsetHeight - 10 - TOP_H >= needPx;
   mapTop.classList.toggle('over', !roomy); return roomy ? TOP_H : 0;
@@ -604,8 +645,35 @@ zoomBar.addEventListener('click', e => {
   if (!z) return;
   if (+z) { pz.zoom(+z, handle.focus()); return; }
   if (pz.busy()) return;                                        // on the way to or from the circle: its own camera
-  pz.reset(...resetView());
+  centerView(z === 'all');
 });
+/** the torus drawn round what the view was centered on (F128), kept while the user leaves the view as it is */
+let seatedAt: TorusWindow | null = null;
+type Box = [number, number, number, number];
+/** what is picked, with the move shown, in map units; null with nothing picked */
+function focusBox(): Box | null {
+  const f = selected || selNote || typed ? handle.focus() : null; if (!f) return null;
+  const bs = shownPv ? handle.moveBoxes() : [];
+  if (!bs.length) return [f[0] - 0.9, f[1] - 0.8, 1.8, 1.6];
+  const x = Math.min(...bs.map(b => b.x)), y = Math.min(...bs.map(b => b.y));
+  return [x, y, Math.max(...bs.map(b => b.x + b.width)) - x, Math.max(...bs.map(b => b.y + b.height)) - y];
+}
+/** the view centered in the map's free space on what is picked or shown, else on the key; or the whole torus, cut so
+ *  that the same stands in its middle (F128) */
+function centerView(whole: boolean) {
+  clearBook = true;
+  if (!onTorus()) { pz.reset(...resetView()); return; }
+  const f = focusBox();
+  const w = f ? { center: Math.round((f[0] + f[2] / 2) / xy([1, 0])[0] * 2) / 2, bottom: Math.round(rowAt(-(f[1] + f[3] / 2)) - 1.5) } : homeNear(keyMap().flat, torusAt!);
+  seatedAt = f && w; moveTorus(w);
+  if (whole) {
+    const ps = model.notes.map(n => Pflat([n.a, n.b])), pad = 0.75, x = Math.min(...ps.map(p => p[0])) - pad, y = Math.min(...ps.map(p => p[1])) - pad;
+    pz.reset(handle.box, [x, y, Math.max(...ps.map(p => p[0])) + pad - x, Math.max(...ps.map(p => p[1])) + pad - y]);
+  } else if (f) {
+    const k = mapHomeView(), W = Math.max(k[2], f[2] + 1), H2 = Math.max(k[3], f[3] + 1);
+    pz.reset(handle.box, [f[0] + f[2] / 2 - W / 2, f[1] + f[3] / 2 - H2 / 2, W, H2], { most: readableMost, keep: () => f });
+  } else pz.reset(...resetView());
+}
 /** what ⤢ shows, and what switching between the Key and Blues views opens on (F28): in the Blues, its chords and
  *  leads; on the circle, the whole circle; on the map, its top three rows (F27) */
 function resetView(): [[number, number, number, number], [number, number, number, number]?, Limit?] {
@@ -677,12 +745,13 @@ function mapHomeView(): [number, number, number, number] {
 function draw() {
   home = homeAt(place);      // (the level or the view may have changed: a mode waits at Beginner and in the blues)
   const isBlues = settings.mode === 'blues';
+  tabHome.textContent = isBlues ? 'Blues' : 'Key';
   layerBar.hidden = isBlues; bluesBar.hidden = !isBlues; keyGrid.hidden = isBlues; rootBtns.hidden = !isBlues;
   requestAnimationFrame(fitPanels);
   guideCard.setMode(isBlues); neckGuide.setMode(isBlues);
   // (the key's name opens the key's own view, PANEL-6)
   const named = isBlues ? null : H('button', { type: 'button', class: 'keyname', title: `See ${homeCalled(...home)}: its chords, progressions and ways to other keys` }, homeCalled(...home), H('i', { class: 'turn', 'aria-hidden': 'true' }));
-  named?.addEventListener('click', () => { select(null); if (bookTab && bookFront) setFront(false); setPanel(true); });
+  named?.addEventListener('click', () => { setFront('home'); setPanel(true); });
   mapTitle.replaceChildren(named ?? `Blues in ${bluesRoot()}`, ...(!isBlues && home[2] ? [H('span', { class: 'of' }, `the notes of ${homeCalled(...place.key)}`)] : []));
   if (isBlues) { drawBlues(); drawBluesNeck(); dockChrome(); return; }
   drawScale();
@@ -812,9 +881,13 @@ function followSeam() {
   const c = (vb[0] + vb[2] / 2) / xy([1, 0])[0], r = rowAt(-pz.middle()[1]) - 1.5, was = torusAt;   // (the row that would put the torus in the middle of the view)
   const side = Math.abs(c - was.center) >= 0.75, up = Math.abs(r - was.bottom) >= 0.8;
   // (a view the user has not moved shows the key's own part whole; moved, the torus is drawn round it)
-  const w = !pz.moved() ? homeNear(keyMap().flat, { center: c, bottom: r })
+  const w = !pz.moved() && seatedAt ? seatedAt : !pz.moved() ? homeNear(keyMap().flat, { center: c, bottom: r })
     : { center: side ? Math.round(c * 2) / 2 : was.center, bottom: up ? Math.round(r) : was.bottom };
-  if (w.center === was.center && w.bottom === was.bottom) return;
+  moveTorus(w);
+}
+/** the torus drawn from another place round: what is picked, and any move shown, with it */
+function moveTorus(w: TorusWindow) {
+  if (!torusAt || (w.center === torusAt.center && w.bottom === torusAt.bottom)) return;
   torusAt = w;
   if (selNote) selNote = aroundNote(w, selNote);
   if (pinAt) { const p = pinAt[0], q = aroundNote(w, p); pinAt = pinAt.map(([a, b]) => [a + q[0] - p[0], b + q[1] - p[1]] as Pt); }
@@ -841,6 +914,7 @@ function fitOnce(focus: [number, number, number, number] = handle.keyBox) {
   // round the new key at once, the old drawing fading out over it where it stood, and the view eases across, the halo
   // spanning both on the way so no empty page shows. On the rings the circle turns instead
   if (key !== lastHome) {
+    if (seatedAt) seatedAt = lastKind === kind ? torusAt : null;   // (centered on a pick: the torus went along to the new key)
     if (lastFocus && lastKind === kind) {
       const dx = focus[0] - lastFocus[0], dy = focus[1] - lastFocus[1];
       if (kind.endsWith('rings') && lastTk !== null) { pz.shift(dx, dy); turnRings(ringTurnDeg(lastTk, keyMap().tk)); }
@@ -938,27 +1012,34 @@ function paintBlues() {
   else if (bluesChord !== null) { const p = bluesAt[bluesChord]; handle.select({ place: ['up', ...p], edges: [], extra: [sevAt(p)] }); }
   if (shownPv) paintMove(shownPv);
 }
+let homeChord: number | null = null;
 function drawBlues() {
   shownPv = null;
   drawBluesMap();
-  const b = blues(bluesRoot());
   if (selected || selNote) showBluesSelection();
   else {
     lineSlot.replaceChildren();
-    renderBlues(panel, { root: bluesRoot(), relMajor: spellUp(bluesRoot(), 2, 3), chord: bluesChord, bar: bluesBarIdx, lead: bluesLead(), level: settings.level }, {
-      bar: i => { const c = b.chords.indexOf(b.form[i]); [bluesBarIdx, bluesChord] = bluesBarIdx === i ? [null, null] : [i, c]; draw(); },
-      preview: showMove,
-    });
     paintBlues();
     showCard(null);
   }
-  const now = `blues|${home.join()}|${selected ? selected.place.join() : selNote ? 'n' + selNote.join() : bluesChord}`;
-  if (now !== shownFor) { panel.scrollTop = 0; shownFor = now; }
+  const pick = selected ? selected.place.join() : selNote ? 'n' + selNote.join() : '';
+  if (!pick && bluesChord !== homeChord) readAt.home = panel.scrollTop = 0;      // (another chord of the three: its panel from the top)
+  homeChord = bluesChord;
+  followPick(pick, `blues ${home.join()}|${pick}`);
   syncBluesBar();
   // fit the blues' own region (its chords, their ♭7s, both pentatonics' notes), each note whole (F16); zooming out
   // still reaches the whole map
   fitOnce(bluesFit ?? undefined);
   showBluesLegend();
+}
+/** home's own view, in its tab: the key's (or the mode's), or the blues' */
+function drawHomePane() {
+  if (settings.mode !== 'blues') { renderKeyPanel(homePane, keyOf(), keyName(), settings.level, keyEv); return; }
+  const b = blues(bluesRoot());
+  renderBlues(homePane, { root: bluesRoot(), relMajor: spellUp(bluesRoot(), 2, 3), chord: bluesChord, bar: bluesBarIdx, lead: bluesLead(), level: settings.level }, {
+    bar: i => { const c = b.chords.indexOf(b.form[i]); [bluesBarIdx, bluesChord] = bluesBarIdx === i ? [null, null] : [i, c]; selected = null; selNote = null; draw(); },
+    preview: showMove,
+  });
 }
 /** a chord or a note clicked in the blues: what it is in the blues, and only that */
 function showBluesSelection() {
@@ -966,7 +1047,7 @@ function showBluesSelection() {
   lineSlot.replaceChildren();
   if (selNote) {
     const { name: nm, alt } = noteNames(selNote);
-    renderBluesNote(panel, root, nm, alt, () => selectNote(null), settings.level);
+    renderBluesNote(pickPane, root, nm, alt, () => selectNote(null), settings.level);
     paintBlues();
     showCard(null);
     return;
@@ -975,7 +1056,7 @@ function showBluesSelection() {
   if (!t) { draw(); return; }
   // (named from the blues' root, as the map's notes are: F♯ is the VI in A, not G♭: R7F1)
   const tr = triadOf(t), bn = bluesTriadNames(root, t.row.root, tr.kind), nm = bn[0] + tr.kind;
-  renderBluesTriad(panel, root, nm, qualityName(tr), bn[0], tr.kind, bn, () => select(null));
+  renderBluesTriad(pickPane, root, nm, qualityName(tr), bn[0], tr.kind, bn, () => select(null));
   paintBlues();
   showCard(nm);
 }
@@ -1068,7 +1149,7 @@ let pinAt: Pt[] | null = null;
 const clearTyped = () => { if (!fromTyping) pinAt = null; if (!fromTyping && chordIn.value) { chordIn.value = ''; chordIn.classList.remove('bad'); chordErr.replaceChildren(); } };
 // (in the blues a new pick also clears a move's two chords from under the neck; B11)
 // (a chord picked, even the one already picked, is what the user wants to see: the neck turns to it, F77)
-function select(t: MapTriangle | null) { if (t) showOnNeck('chord'); clearTyped(); selected = t; selNote = null; typed = null; if (settings.mode === 'blues') { bluesChord = bluesBarIdx = null; neckPair = null; draw(); } else { showSelection(); remember(); } }
+function select(t: MapTriangle | null) { pickedNow = !!t; if (t) showOnNeck('chord'); clearTyped(); selected = t; selNote = null; typed = null; if (settings.mode === 'blues') { bluesChord = bluesBarIdx = null; neckPair = null; draw(); } else { showSelection(); remember(); } }
 /** a note's names as the map draws it where it was clicked (C♯ in a blues in A, G in E major), not the lattice's own
  *  spelling (D♭, F𝄪): the panel is titled by the name the user clicked */
 // (Beginner: the one name the map draws, the key's or the fret's plain one: R7E6; the Blues view keeps its own)
@@ -1077,7 +1158,7 @@ const noteNames = (p: Pt) => {
   // (a key's own note is titled as the map draws it, by the key's spelling alone: G♯ in A minor; decision 21, RR2E15)
   return settings.mode === 'blues' ? shownNames(ns) : noteTitle(ns, fret(p), !!n?.used, settings.level, home);
 };
-function selectNote(p: Pt | null) { clearTyped(); selNote = p; selected = null; typed = null; if (settings.mode === 'blues') { bluesChord = bluesBarIdx = null; neckPair = null; draw(); } else { showSelection(); remember(); } }
+function selectNote(p: Pt | null) { pickedNow = !!p; clearTyped(); selNote = p; selected = null; typed = null; if (settings.mode === 'blues') { bluesChord = bluesBarIdx = null; neckPair = null; draw(); } else { showSelection(); remember(); } }
 
 // ---------------------------------------------------------------- back and forth
 // Every chord (or note) gone to in the Key view is a stop on a trail: Back and Forward step along it, as a
@@ -1330,20 +1411,20 @@ function paintSelection() {
 function showSelection() {
   lineSlot.replaceChildren(); shownPv = null; noteChord = null; neckPair = null;
   const t = selected, tr = t ? triadOf(t) : null;
-  // a new chord, note or key starts at the top of the panel; a redraw of the same one keeps its scroll
-  const now = `${home.join()}|${typed ? 'typed ' + typed.name : tr ? tr.names.join() + tr.kind : selNote ? 'note ' + selNote.join() : ''}`;
-  if (now !== shownFor) { panel.scrollTop = 0; shownFor = now; }
+  // a new chord, note or key starts at the top of its tab; a redraw of the same one keeps its scroll
+  const pick = typed ? 'typed ' + typed.name : tr ? tr.names.join() + tr.kind : selNote ? 'note ' + selNote.join() : '';
+  const follow = () => followPick(pick, `${home.join()}|${pick}`);
   if (typed) {   // a chord typed in the toolbar: drawn on the map from the tonic, its own panel
     const c = typed;
-    renderChordPanel(panel, c, chordCtx(null, null), settings.level, chordEv);
+    renderChordPanel(pickPane, c, chordCtx(null, null), settings.level, chordEv); follow();
     paintSelection();
     showCard(typed);
     return;
   }
   if (selNote) {   // a note: its own panel; a chord row draws the chord on the map from it
     const { name: nm, alt } = noteNames(selNote);
-    renderNotePanel(panel, nm, alt, keyDegree(nm, fret(selNote), ...home), keyOf(), keyName(),
-      { chord: c => { noteChord = c; handle.chord(c && { ...c, notes: readName(c.name)?.notes }); showCard(c?.name ?? null); }, close: () => selectNote(null) }, settings.level, pureLines(selNote, nm));
+    renderNotePanel(pickPane, nm, alt, keyDegree(nm, fret(selNote), ...home), keyOf(), keyName(),
+      { chord: c => { noteChord = c; handle.chord(c && { ...c, notes: readName(c.name)?.notes }); showCard(c?.name ?? null); }, close: () => selectNote(null) }, settings.level, pureLines(selNote, nm)); follow();
     paintSelection();
     showCard(null);
     return;
@@ -1353,10 +1434,10 @@ function showSelection() {
   const picked = tr ? (settings.level === 'beginner' && !chordIn.value ? beginnerChordName(triadName(tr), keyOf()) : triadName(tr)) : '';
   const rc = tr && readName(picked);
   if (!t || !tr || !rc) {
-    renderKeyPanel(panel, keyOf(), keyName(), settings.level, keyEv);
+    follow();
     handle.select(null); showCard(null); return;
   }
-  renderChordPanel(panel, rc, chordCtx(tr, t.row), settings.level, chordEv);
+  renderChordPanel(pickPane, rc, chordCtx(tr, t.row), settings.level, chordEv); follow();
   paintSelection();
   showCard(settings.level === 'beginner' && !chordIn.value ? picked : tr.names[0] + tr.kind);
 }
@@ -1424,7 +1505,7 @@ for (let i = 0; i < 12; i++) {
   const key = (root: number, k: '' | 'm') => {
     const b = H('button', { type: 'button', 'data-r': root, 'data-k': k }, tonicName(root, k) + k);
     // (the key already home: the map comes back to its own part, whatever is picked and shown kept, MAP-19)
-    b.addEventListener('click', () => { if (!home[2] && home[0] === root && home[1] === k && settings.mode === 'key') { if (!pz.busy()) pz.reset(...resetView()); } else setHome([root, k]); });
+    b.addEventListener('click', () => { if (!home[2] && home[0] === root && home[1] === k && settings.mode === 'key') { if (!pz.busy()) { seatedAt = null; clearBook = false; pz.reset(...resetView()); } } else setHome([root, k]); });
     return b;
   };
   keyGrid.append(H('div', { class: 'pair', 'data-map': r }, key(r, ''), key(m, 'm')));
@@ -1440,7 +1521,7 @@ function syncPicker() {
 // ---------------------------------------------------------------- the layers
 const toggles: ['scale', string][] = [['scale', 'Scale boundary']];
 const colorSeg = H('div', { class: 'seg', role: 'group', 'aria-label': 'Color code' });
-([['fn', 'function'], ['mm', 'major/minor']] as const).forEach(([v, l]) => {
+([['fn', 'Functions'], ['mm', 'Major/Minor']] as const).forEach(([v, l]) => {
   const b = H('button', { type: 'button', 'data-c': v, title: v === 'mm' ? 'Major chords red, minor blue'
     : 'Each chord of the key by its job: home (at rest), away, or tension that pulls home' }, l);
   b.addEventListener('click', () => { if (settings.level === 'beginner') settings.colorB = v; else settings.layers.color = v; restyled(); });
@@ -1673,7 +1754,7 @@ new ResizeObserver(() => { if (bookTab) requestAnimationFrame(() => dispatchEven
 // ---------------------------------------------------------------- go
 window.addEventListener('hashchange', () => { const h = parseHash(); if (h && placeId(h) !== placeId(place)) setHome(h.key, h.mode); });
 window.addEventListener('resize', () => draw());
-setPanel(false); syncLayers(); syncMode(); if (settings.mode === 'blues' && home[1] === '') setHome([settings.bluesRoot, 'm']); else setHome(place.key, place.mode);
+setFront('home'); setPanel(false); syncLayers(); syncMode(); if (settings.mode === 'blues' && home[1] === '') setHome([settings.bluesRoot, 'm']); else setHome(place.key, place.mode);
 // once the dock has its height (the first layout done), fit the map again, clear of it
 requestAnimationFrame(() => requestAnimationFrame(() => pz.zoom(0)));
 // the book loads in the background once the first view is up: it never holds up the map (F47)

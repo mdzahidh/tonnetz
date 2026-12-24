@@ -4,7 +4,7 @@ summary: The color code paints each chord by its function, its quality (major or
 group: The map
 ---
 
-Major/minor tells the two triangles apart: major chords (▲) light red, minor chords (▼) light blue. Tonal and voice-leading paint by distance: dark blue is close to home and bright yellow is far. Color by [[td|tonal distance]] (this app’s own measure) to see which chords have simple ratios to home, or by voice-leading distance to see which chords are a small move of the voices away. The dots then show the other distance, so both are always visible.
+**Major/Minor** tells the two triangles apart: major chords (▲) light red, minor chords (▼) light blue. Tonal and voice-leading paint by distance: dark blue is close to home and bright yellow is far. Color by [[td|tonal distance]] (this app’s own measure) to see which chords have simple ratios to home, or by voice-leading distance to see which chords are a small move of the voices away. The dots then show the other distance, so both are always visible.
 
 ## The math
 

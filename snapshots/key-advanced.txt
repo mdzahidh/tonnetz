@@ -11,6 +11,19 @@ They lead away from home, and on to the dominant.
 Dominant
 G V B° vii°
 They pull back home.
+Change key
+The closely related keys, or any other.
+A minor G major F major E minor D minor
+One note changes: F becomes F♯.
+Chords in both
+C I = IV Em iii = vi G V = I Am vi = ii
+To G major
+  Through Am, in both keys C I Am vi = ii D7 V7 G I Am is vi in C major and ii in G major: the pivot chord. D7 then makes the new home.
+  Straight to D7 C I D7 V7 G I C is IV in G major already. D7 is the new key’s dominant: its leading tone, F♯, rises to G.
+Back to C major
+  Through Am, in both keys G I Am ii = vi G7 V7 C I Am is ii in G major and vi in C major: the pivot chord. G7 then makes the new home.
+  G turns into G7 G I G7 V7 C I Add the ♭7, F, and home is C major’s dominant.
+Make G major home
 Progressions
 Chords in a row, in common use.
   Three-chord song folk, rock, pop C I F IV G7 V7 C I Away from home, to the tension chord, and home: the three major chords of the key.
@@ -85,19 +98,6 @@ D♭ ♭II D♭7 ♭II7
 Leading-tone 7ths
 C♯°7 → Dm D♯°7 → Em E°7 → F F♯°7 → G G♯°7 → Am
 Diminished 7ths a half step below a chord of the key.
-Change key
-The closely related keys, or any other.
-A minor G major F major E minor D minor
-One note changes: F becomes F♯.
-Chords in both
-C I = IV Em iii = vi G V = I Am vi = ii
-To G major
-  Through Am, in both keys C I Am vi = ii D7 V7 G I Am is vi in C major and ii in G major: the pivot chord. D7 then makes the new home.
-  Straight to D7 C I D7 V7 G I C is IV in G major already. D7 is the new key’s dominant: its leading tone, F♯, rises to G.
-Back to C major
-  Through Am, in both keys G I Am ii = vi G7 V7 C I Am is ii in G major and vi in C major: the pivot chord. G7 then makes the new home.
-  G turns into G7 G I G7 V7 C I Add the ♭7, F, and home is C major’s dominant.
-Make G major home
 
 A minor key
 A 1 · B 2 · C ♭3 · D 4 · E 5 · F ♭6 · G ♭7
@@ -115,6 +115,19 @@ They hold G♯, the raised 7th, which pulls back home.
 A softer way home
 Em v G ♭VII
 No leading tone: the sound of natural minor.
+Change key
+The closely related keys, or any other.
+C major E minor D minor G major F major
+The same seven notes, with home on another one.
+Chords in both
+Am i = vi C ♭III = I Dm iv = ii Em v = iii F ♭VI = IV G ♭VII = V
+To C major
+  Through Dm, in both keys Am i Dm iv = ii G7 V7 C I Dm is iv in A minor and ii in C major: the pivot chord. G7 then makes the new home.
+  Straight to G7 Am i G7 V7 C I Am is vi in C major already. G7 is the new key’s dominant: its leading tone, B, rises to C.
+Back to A minor
+  Through Dm, in both keys C I Dm ii = iv E7 V7 Am i Dm is ii in C major and iv in A minor: the pivot chord. E7 then makes the new home.
+  Straight to E7 C I E7 V7 Am i C is ♭III in A minor already. E7 is the new key’s dominant: its leading tone, G♯, rises to A.
+Make C major home
 Progressions
 Chords in a row, in common use.
   i–iv–V7–i folk, classical, pop Am i Dm iv E7 V7 Am i The minor key’s three chords. V takes the raised 7th, the leading tone.
@@ -170,19 +183,6 @@ B♭ ♭II B♭7 ♭II7
 Leading-tone 7ths
 C♯°7 → Dm D♯°7 → E E°7 → F F♯°7 → G
 Diminished 7ths a half step below a chord of the key.
-Change key
-The closely related keys, or any other.
-C major E minor D minor G major F major
-The same seven notes, with home on another one.
-Chords in both
-Am i = vi C ♭III = I Dm iv = ii Em v = iii F ♭VI = IV G ♭VII = V
-To C major
-  Through Dm, in both keys Am i Dm iv = ii G7 V7 C I Dm is iv in A minor and ii in C major: the pivot chord. G7 then makes the new home.
-  Straight to G7 Am i G7 V7 C I Am is vi in C major already. G7 is the new key’s dominant: its leading tone, B, rises to C.
-Back to A minor
-  Through Dm, in both keys C I Dm ii = iv E7 V7 Am i Dm is ii in C major and iv in A minor: the pivot chord. E7 then makes the new home.
-  Straight to E7 C I E7 V7 Am i C is ♭III in A minor already. E7 is the new key’s dominant: its leading tone, G♯, rises to A.
-Make C major home
 
 E♭ major key
 E♭ 1 · F 2 · G 3 · A♭ 4 · B♭ 5 · C 6 · D 7
@@ -197,6 +197,19 @@ They lead away from home, and on to the dominant.
 Dominant
 B♭ V D° vii°
 They pull back home.
+Change key
+The closely related keys, or any other.
+C minor B♭ major A♭ major G minor F minor
+One note changes: A♭ becomes A.
+Chords in both
+E♭ I = ♭VI Gm iii = i B♭ V = ♭III Cm vi = iv
+To G minor
+  Through Cm, in both keys E♭ I Cm vi = iv D7 V7 Gm i Cm is vi in E♭ major and iv in G minor: the pivot chord. D7 then makes the new home.
+  Straight to D7 E♭ I D7 V7 Gm i E♭ is ♭VI in G minor already. D7 is the new key’s dominant: its leading tone, F♯, rises to G.
+Back to E♭ major
+  Through Cm, in both keys Gm i Cm iv = vi B♭7 V7 E♭ I Cm is iv in G minor and vi in E♭ major: the pivot chord. B♭7 then makes the new home.
+  Straight to B♭7 Gm i B♭7 V7 E♭ I Gm is iii in E♭ major already. B♭7 is the new key’s dominant: its leading tone, D, rises to E♭.
+Make G minor home
 Progressions
 Chords in a row, in common use.
   Three-chord song folk, rock, pop E♭ I A♭ IV B♭7 V7 E♭ I Away from home, to the tension chord, and home: the three major chords of the key.
@@ -271,16 +284,3 @@ F♭ ♭II E7 ♭II7
 Leading-tone 7ths
 E°7 → Fm F♯°7 → Gm G°7 → A♭ A°7 → B♭ B°7 → Cm
 Diminished 7ths a half step below a chord of the key.
-Change key
-The closely related keys, or any other.
-C minor B♭ major A♭ major G minor F minor
-One note changes: A♭ becomes A.
-Chords in both
-E♭ I = ♭VI Gm iii = i B♭ V = ♭III Cm vi = iv
-To G minor
-  Through Cm, in both keys E♭ I Cm vi = iv D7 V7 Gm i Cm is vi in E♭ major and iv in G minor: the pivot chord. D7 then makes the new home.
-  Straight to D7 E♭ I D7 V7 Gm i E♭ is ♭VI in G minor already. D7 is the new key’s dominant: its leading tone, F♯, rises to G.
-Back to E♭ major
-  Through Cm, in both keys Gm i Cm iv = vi B♭7 V7 E♭ I Cm is iv in G minor and vi in E♭ major: the pivot chord. B♭7 then makes the new home.
-  Straight to B♭7 Gm i B♭7 V7 E♭ I Gm is iii in E♭ major already. B♭7 is the new key’s dominant: its leading tone, D, rises to E♭.
-Make G minor home

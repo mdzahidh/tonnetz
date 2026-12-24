@@ -8,6 +8,19 @@ Away from home
 Dm F
 Tension: pulls home
 G B°
+Change key
+Keys with almost the same notes.
+A minor G major F major E minor D minor
+One note changes: F becomes F♯.
+Chords in both
+C Em G Am
+To G major
+  Through Am, in both keys C Am D7 G D7 is the tension chord of G.
+  Straight to D7 C D7 G D7 is the tension chord of G.
+Back to C major
+  Through Am, in both keys G Am G7 C G7 is the tension chord of C.
+  G turns into G7 G G7 C G7 is the tension chord of C.
+Make G major home
 Progressions
 Chords in a row, in common use.
   Three-chord song folk, rock, pop C F G7 C
@@ -27,19 +40,6 @@ Ways to end a phrase
   The “amen” ending F C
   Left open, like a question C G
   The surprise ending G7 Am
-Change key
-Keys with almost the same notes.
-A minor G major F major E minor D minor
-One note changes: F becomes F♯.
-Chords in both
-C Em G Am
-To G major
-  Through Am, in both keys C Am D7 G D7 is the tension chord of G.
-  Straight to D7 C D7 G D7 is the tension chord of G.
-Back to C major
-  Through Am, in both keys G Am G7 C G7 is the tension chord of C.
-  G turns into G7 G G7 C G7 is the tension chord of C.
-Make G major home
 
 A minor key
 A · B · C · D · E · F · G
@@ -54,6 +54,19 @@ E G♯°
 These two use G♯ in place of G: it is one fret under home.
 A gentler pull home
 Em G
+Change key
+Keys with almost the same notes.
+C major E minor D minor G major F major
+The same seven notes, with home on another one.
+Chords in both
+Am C Dm Em F G
+To C major
+  Through Dm, in both keys Am Dm G7 C G7 is the tension chord of C.
+  Straight to G7 Am G7 C G7 is the tension chord of C.
+Back to A minor
+  Through Dm, in both keys C Dm E7 Am E7 is the tension chord of Am.
+  Straight to E7 C E7 Am E7 is the tension chord of Am.
+Make C major home
 Progressions
 Chords in a row, in common use.
   Am – Dm – E7 – Am folk, classical, pop Am Dm E7 Am
@@ -70,19 +83,6 @@ Ways to end a phrase
   The “amen” ending Dm Am
   Left open, like a question Dm E
   The surprise ending E7 F
-Change key
-Keys with almost the same notes.
-C major E minor D minor G major F major
-The same seven notes, with home on another one.
-Chords in both
-Am C Dm Em F G
-To C major
-  Through Dm, in both keys Am Dm G7 C G7 is the tension chord of C.
-  Straight to G7 Am G7 C G7 is the tension chord of C.
-Back to A minor
-  Through Dm, in both keys C Dm E7 Am E7 is the tension chord of Am.
-  Straight to E7 C E7 Am E7 is the tension chord of Am.
-Make C major home
 
 E♭ major key
 E♭ · F · G · A♭ · B♭ · C · D
@@ -94,6 +94,19 @@ Away from home
 Fm A♭
 Tension: pulls home
 B♭ D°
+Change key
+Keys with almost the same notes.
+C minor B♭ major A♭ major G minor F minor
+One note changes: A♭ becomes A.
+Chords in both
+E♭ Gm B♭ Cm
+To G minor
+  Through Cm, in both keys E♭ Cm D7 Gm D7 is the tension chord of Gm.
+  Straight to D7 E♭ D7 Gm D7 is the tension chord of Gm.
+Back to E♭ major
+  Through Cm, in both keys Gm Cm B♭7 E♭ B♭7 is the tension chord of E♭.
+  Straight to B♭7 Gm B♭7 E♭ B♭7 is the tension chord of E♭.
+Make G minor home
 Progressions
 Chords in a row, in common use.
   Three-chord song folk, rock, pop E♭ A♭ B♭7 E♭
@@ -113,16 +126,3 @@ Ways to end a phrase
   The “amen” ending A♭ E♭
   Left open, like a question E♭ B♭
   The surprise ending B♭7 Cm
-Change key
-Keys with almost the same notes.
-C minor B♭ major A♭ major G minor F minor
-One note changes: A♭ becomes A.
-Chords in both
-E♭ Gm B♭ Cm
-To G minor
-  Through Cm, in both keys E♭ Cm D7 Gm D7 is the tension chord of Gm.
-  Straight to D7 E♭ D7 Gm D7 is the tension chord of Gm.
-Back to E♭ major
-  Through Cm, in both keys Gm Cm B♭7 E♭ B♭7 is the tension chord of E♭.
-  Straight to B♭7 Gm B♭7 E♭ B♭7 is the tension chord of E♭.
-Make G minor home

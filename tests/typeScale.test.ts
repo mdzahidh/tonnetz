@@ -14,13 +14,20 @@ describe('the type scale (F63)', () => {
     expect(px[0]).toBe(11);
     expect([...px].sort((a, b) => a - b)).toEqual(px);
   });
+  it('the panel’s headings step down (F121)', () => {
+    const css = readFileSync('src/view/style.css', 'utf8'), px = (sel: string) => { const rule = css.match(new RegExp(`(?:^|\\n)${sel.replace(/\./g, '\\.')} \\{([^}]*)\\}`))![1];
+      const n = rule.match(/font-size: var\(--(fs-[a-z]+)\)/)![1]; return Number(css.match(new RegExp(`--${n}: ([0-9.]+)px`))![1]); };
+    const steps = ['.phead h2', '.panel .phalf', '.psec h3', '.khd'].map(px);
+    expect(steps.every((v, i) => !i || v < steps[i - 1])).toBe(true);
+    expect(px('.csec .shead')).toBe(steps[3]);
+  });
   it('every HTML text size uses one of them', () => {
     const raw: string[] = [];
     for (const f of FILES) for (const m of readFileSync(f, 'utf8').matchAll(/([^{}]*)\{([^{}]*)\}/g)) {
       if (m[2].includes('fill:')) continue;
       for (const d of m[2].matchAll(/font-size:\s*([^;}]+)/g)) {
         const v = d[1].trim();
-        if (/^var\(--(fs-[a-z]+|head-size)\)$/.test(v) || /em$|%$|^inherit$/.test(v)) continue;
+        if (/^var\(--(fs-[a-z]+)\)$/.test(v) || /em$|%$|^inherit$/.test(v)) continue;
         raw.push(`${f}: ${m[1].trim().slice(-50)} { font-size: ${v} }`);
       }
     }

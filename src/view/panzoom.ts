@@ -87,7 +87,7 @@ export function panZoom(svg: SVGSVGElement, inset: () => { left: number; right?:
   };
   // the middle of the map's visible part: clear of what lies over it (the legend at the left, the dock at the bottom)
   const middle = () => {
-    const r = svg.getBoundingClientRect(), i = inset(), L = Math.min(i.left, r.width / 3), R = Math.min(i.right ?? 0, r.width / 3), B = Math.min(i.bottom, r.height * 0.75), T = i.top ?? 0;
+    const r = svg.getBoundingClientRect(), i = inset(), L = Math.min(i.left, r.width * 0.65), R = Math.min(i.right ?? 0, r.width / 3), B = Math.min(i.bottom, r.height * 0.75), T = i.top ?? 0;
     return [r.left + L + (r.width - L - R) / 2, r.top + T + (r.height - T - B) / 2];
   };
   // an eased glide over ~280ms (at once where the system asks for less motion); a gesture or a drag stops it
@@ -204,7 +204,7 @@ export function panZoom(svg: SVGSVGElement, inset: () => { left: number; right?:
   // the box whole and centered in the part of the map not under the insets, the view widened to match
   // (at most `most` map units a pixel: then the box's middle stays in the middle and its edges go)
   const fitted = (box: [number, number, number, number], limit: Limit | null = null) => {
-    const most = limit?.most() ?? Infinity, r = svg.getBoundingClientRect(), i = inset(), L = Math.min(i.left, r.width / 3), R = Math.min(i.right ?? 0, r.width / 3), B = Math.min(i.bottom, r.height * 0.75), T = i.top ?? 0;
+    const most = limit?.most() ?? Infinity, r = svg.getBoundingClientRect(), i = inset(), L = Math.min(i.left, r.width * 0.65), R = Math.min(i.right ?? 0, r.width / 3), B = Math.min(i.bottom, r.height * 0.75), T = i.top ?? 0;
     if ((!L && !R && !T && !B && most === Infinity) || !r.width || !r.height) return [...box];
     const w = r.width - L - R, h = r.height - T - B, need = Math.max(box[2] / w, box[3] / h), k = limit?.keep?.();
     // never so far in that `keep` does not fit: it holds what the view is for (the key's own chords)

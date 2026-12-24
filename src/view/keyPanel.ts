@@ -69,6 +69,8 @@ const same = (a: KeyId, b: KeyId) => pcOf(a.tonic) === pcOf(b.tonic) && a.kind =
 const asNamed = (k: KeyId): KeyId => ({ tonic: tonicName(pcOf(k.tonic), k.kind), kind: k.kind });
 /** the key the user is looking at going to: kept while the app is open, so that home can move there and the way back shows */
 let going: KeyId | null = null;
+/** the style whose progressions are listed: kept as the tabs are turned (F118) */
+let style = '';
 
 export function renderKeyPanel(box: HTMLElement, key: Key, keyName: string, lv: Level, ev: KeyEvents, to?: KeyId | null) {
   const beginner = lv === 'beginner', mode = modeOf(key), steps = scaleOf(key);
@@ -82,40 +84,46 @@ export function renderKeyPanel(box: HTMLElement, key: Key, keyName: string, lv: 
   const rows = (l: KeyRow[]) => l.filter(r => r.chords.length).map(r => H('div', { class: 'kjob' }, H('p', { class: 'khd' }, H('b', {}, beginner ? r.plain : r.label)),
     H('div', { class: 'pchips' }, ...r.chords.map(chip)), ...((beginner ? r.note : r.about) ? [H('p', { class: 'about' }, (beginner ? r.note : r.about)!)] : [])));
   box.append(section('Chords of the key', 'keyChords', ...rows(chordsByJob(key))));
+  // ---- change key, right after its chords (F116)
+  // (the ways between keys are major's and minor's; a mode has no dominant of its own to go by)
+  if (!key.mode) box.append(section('Change key', 'changeKey', changeKey()));
+
+  // ---- what is played in it
   const progs = progressionsOf(mode, lv), cads = cadencesOf(mode, lv);
   // (one style's progressions, or all of them)
   const plist = H('div'), all = [...new Set(progs.flatMap(p => p.styles))].sort(), show = (st: string) => plist.replaceChildren(list(progs.filter(p => !st || p.styles.includes(st as Style)).map(p => progRow(p, key, lv, ev)), beginner ? 4 : 5, 'prows'));
   const styles = H('p', { class: 'about kstyle' }, 'Chords in a row, in common use.');
   if (progs.length > 6) { const by = H('select', { class: 'kany', 'aria-label': 'Style' }, H('option', { value: '' }, 'All styles'), ...all.map(x => H('option', { value: x }, x))) as HTMLSelectElement;
-    by.addEventListener('change', () => show(by.value)); styles.append(' ', by); }
-  show('');
+    if (all.includes(style as Style)) by.value = style;
+    by.addEventListener('change', () => { style = by.value; show(style); }); styles.append(' ', by); }
+  show(progs.length > 6 && all.includes(style as Style) ? style : '');
   box.append(section('Progressions', 'progressions', styles, plist),
     section('Ways to end a phrase', 'cadence', list(cads.map(c => progRow(c, key, lv, ev)), beginner ? 3 : 4, 'prows')));
   const outside = chordsFromOutside(key, lv);
   if (outside.length) box.append(section('Chords from outside', 'toAny', ...rows(outside)));
-  if (key.mode) return;          // (the ways between keys are major's and minor's; a mode has no dominant of its own to go by)
 
-  // ---- change key
-  const from = idOf(key), near = nearKeys(from).map(asNamed), slot = H('div', { class: 'kchange' });
-  if (going && same(going, from)) going = null;
-  const pick = (k: KeyId | null) => { going = k; draw(); };
-  const row = (r: Route) => chordsRow({ id: r.name, title: r.name, about: beginner ? r.plain : r.about, chords: r.chords, names: r.chords.map(nameOf), under: beginner ? [] : r.nums }, ev);
-  const draw = () => {
-    const t = going && (!beginner || near.some(n => same(n, going!))) ? going : null;
-    const keys = near.map(k => { const b = H('button', { type: 'button', class: 'pchip kpick', 'aria-pressed': String(!!t && same(k, t)) }, H('b', {}, calledKey(k))); b.addEventListener('click', () => pick(t && same(k, t) ? null : k)); return b; });
-    const sel = H('select', { class: 'kany', 'aria-label': 'Another key' }, H('option', { value: '' }, 'Another key …'),
-      ...(['', 'm'] as const).flatMap(k => [...Array(12).keys()].map(i => asNamed({ tonic: tonicName(mod(i * 7 + pcOf(from.tonic), 12), k), kind: k }))).filter(k => !same(k, from))
-        .map(k => H('option', { value: calledKey(k), ...(t && same(k, t) ? { selected: '' } : {}) }, calledKey(k)))) as HTMLSelectElement;
-    sel.addEventListener('change', () => { const [tonic, m] = sel.value.split(' '); pick(sel.value ? { tonic, kind: m === 'minor' ? 'm' : '' } : null); });
-    slot.replaceChildren(H('p', { class: 'about' }, beginner ? 'Keys with almost the same notes.' : 'The closely related keys, or any other.'), H('div', { class: 'pchips' }, ...keys, ...(beginner ? [] : [sel])));
-    if (!t) return;
-    const sh = sharedChords(from, t), go = H('button', { type: 'button', class: 'kgo' }, `Make ${calledKey(t)} home`);
-    go.addEventListener('click', () => { going = from; ev.home(t); });
-    slot.append(H('p', { class: 'plain' }, changeLine(from, t)),
-      ...(sh.length ? [H('div', { class: 'kjob' }, H('p', { class: 'khd' }, H('b', {}, 'Chords in both')), H('div', { class: 'pchips' }, ...sh.map(s => chip({ c: s.chord, under: `${s.from} = ${s.to}` }))))] : []),
-      H('p', { class: 'khd' }, H('b', {}, `To ${calledKey(t)}`)), list(routes(from, t, lv).map(row), 2, 'prows'),
-      H('p', { class: 'khd' }, H('b', {}, `Back to ${calledKey(from)}`)), list(routes(t, from, lv).map(row), 2, 'prows'), go);
-  };
-  draw();
-  box.append(section('Change key', 'changeKey', slot));
+  function changeKey(): HTMLElement {
+    const from = idOf(key), near = nearKeys(from).map(asNamed), slot = H('div', { class: 'kchange' });
+    if (going && same(going, from)) going = null;
+    const pick = (k: KeyId | null) => { going = k; draw(); };
+    const row = (r: Route) => chordsRow({ id: r.name, title: r.name, about: beginner ? r.plain : r.about, chords: r.chords, names: r.chords.map(nameOf), under: beginner ? [] : r.nums }, ev);
+    const draw = () => {
+      const t = going && (!beginner || near.some(n => same(n, going!))) ? going : null;
+      const keys = near.map(k => { const b = H('button', { type: 'button', class: 'pchip kpick', 'aria-pressed': String(!!t && same(k, t)) }, H('b', {}, calledKey(k))); b.addEventListener('click', () => pick(t && same(k, t) ? null : k)); return b; });
+      const sel = H('select', { class: 'kany', 'aria-label': 'Another key' }, H('option', { value: '' }, 'Another key …'),
+        ...(['', 'm'] as const).flatMap(k => [...Array(12).keys()].map(i => asNamed({ tonic: tonicName(mod(i * 7 + pcOf(from.tonic), 12), k), kind: k }))).filter(k => !same(k, from))
+          .map(k => H('option', { value: calledKey(k), ...(t && same(k, t) ? { selected: '' } : {}) }, calledKey(k)))) as HTMLSelectElement;
+      sel.addEventListener('change', () => { const [tonic, m] = sel.value.split(' '); pick(sel.value ? { tonic, kind: m === 'minor' ? 'm' : '' } : null); });
+      slot.replaceChildren(H('p', { class: 'about' }, beginner ? 'Keys with almost the same notes.' : 'The closely related keys, or any other.'), H('div', { class: 'pchips' }, ...keys, ...(beginner ? [] : [sel])));
+      if (!t) return;
+      const sh = sharedChords(from, t), go = H('button', { type: 'button', class: 'kgo' }, `Make ${calledKey(t)} home`);
+      go.addEventListener('click', () => { going = from; ev.home(t); });
+      slot.append(H('p', { class: 'plain' }, changeLine(from, t)),
+        ...(sh.length ? [H('div', { class: 'kjob' }, H('p', { class: 'khd' }, H('b', {}, 'Chords in both')), H('div', { class: 'pchips' }, ...sh.map(s => chip({ c: s.chord, under: `${s.from} = ${s.to}` }))))] : []),
+        H('p', { class: 'khd' }, H('b', {}, `To ${calledKey(t)}`)), list(routes(from, t, lv).map(row), 2, 'prows'),
+        H('p', { class: 'khd' }, H('b', {}, `Back to ${calledKey(from)}`)), list(routes(t, from, lv).map(row), 2, 'prows'), go);
+    };
+    draw();
+    return slot;
+  }
 }

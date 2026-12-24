@@ -116,14 +116,41 @@ export const SCENARIOS = [
         return [...document.querySelectorAll('svg.map g.note:not(.rep)')].filter(g => { const q = g.querySelector('circle').getBoundingClientRect(); return bs.some(b => b.left < q.right - 3 && b.right > q.left + 3 && b.top < q.bottom - 3 && b.bottom > q.top + 3); }).map(g => g.textContent.trim()); });
       if (under.length) bad.push(`under the map's top row: ${under.join(', ')}`);
       check(!bad.length, bad.join('; ')); } },
-  { name: 'key-view', finding: 'F99', does: 'In C at Intermediate with Dm picked, press the key\'s name over the map: the panel shows C major, its chords by job, progressions, endings, chords from outside and Change key. Choose jazz: only jazz progressions. Click Am there: Am is picked on the map; press the name again: the key is back. Pick G major under Change key: one note changes, the way there (C Am D7 G) plays with its chords lit, and "Make G major home" goes there with the way back to C still shown. At Beginner there are no numerals and no chords from outside.',
+  { name: 'panel-tabs', finding: 'F116, F117, F118', does: 'The panel starts folded, its tabs Chord/Note and Key down the rail. Press Key: it opens on C major. Pick Dm on the map: Chord/Note comes forward with Dm. Show its move to G, press Key and Chord/Note again: Dm is still picked, the move still shown and its row still pressed. Esc: nothing picked, the key is back; Chord/Note then says what to click. In the Blues the second tab is Blues.',
+    async run(t) { const bad = [], pg = await t.open('/#0'), say = (ok, m) => { if (!ok) bad.push(m); }; await pg.waitForTimeout(500);
+      const txt = () => pg.textContent('aside.panel .pane:not([hidden])'), tabs = () => pg.$$eval('.rc-tab:not([hidden])', e => e.map(x => x.textContent + (x.getAttribute('aria-selected') === 'true' ? '*' : '')).join('|'));
+      say(await pg.isVisible('.rightcol.folded [data-tab=home]') && await pg.isVisible('.rightcol.folded [data-tab=pick]'), 'the folded panel shows no tabs');
+      await pg.click('[data-tab=home]'); await pg.waitForTimeout(300); say(!await pg.$('.rightcol.folded') && /^C major/.test(await txt()), 'Key does not open the panel on the key');
+      await pg.locator('.mapwrap svg g.tri').filter({ hasText: 'Dm' }).first().click({ force: true }); await pg.waitForTimeout(300); say(/^Dm/.test(await txt()) && await tabs() === 'Chord/Note*|Key', `Dm picked: ${await tabs()}, ${(await txt()).slice(0, 12)}`);
+      await pg.click('[data-move="out|G"]'); await pg.waitForTimeout(600); await pg.click('[data-tab=home]'); await pg.waitForTimeout(200); say(/^C major/.test(await txt()) && await pg.isVisible('.line-card'), 'Key drops the move');
+      await pg.click('[data-tab=pick]'); await pg.waitForTimeout(200); say(/^Dm/.test(await txt()) && await pg.getAttribute('[data-move="out|G"]', 'aria-pressed') === 'true', 'Chord/Note is not as it was left');
+      await pg.keyboard.press('Escape'); await pg.waitForTimeout(200); say(/^C major/.test(await txt()), 'with nothing picked the key is not back');
+      await pg.click('[data-tab=pick]'); say(/Click on a chord or a note/.test(await txt()), 'Chord/Note, empty, does not say what to click');
+      await pg.click('button[data-m="blues"]'); await pg.waitForTimeout(400); await pg.click('[data-tab=home]'); say(/Blues\*/.test(await tabs()) && /^Blues in A/.test(await txt()), `Blues: ${await tabs()}`);
+      check(!bad.length, bad.join('; ')); } },
+  { name: 'center-view', finding: 'F127, F128', does: 'With Dm picked in C, drag the map away and press Center the view: Dm stands in the middle of the map\'s free space. Press The whole map: every chord once more, the torus whole with even room at its sides, Dm in its middle; the same with nothing picked, the key in the middle, and in the Blues. A book open over the map is kept clear of. The history\'s arrows are not the panel\'s chevron.',
+    async run(t) { const bad = [], say = (ok, m) => { if (!ok) bad.push(m); };
+      const look = (pg, sel) => pg.evaluate(sel => { const m = document.querySelector('svg.map').getBoundingClientRect(), top = document.querySelector('.maptop').getBoundingClientRect(), d = document.querySelector('.dock').getBoundingClientRect(), k = document.documentElement.classList.contains('kb-float') ? document.querySelector('aside.kb').getBoundingClientRect() : null;
+        const f = { l: k?.width ? k.right : m.left, r: m.right, t: top.bottom, b: d.top }, ns = [...document.querySelectorAll('svg.map g.note circle')].map(c => c.getBoundingClientRect()), un = q => ({ l: Math.min(...q.map(r => r.left)), r: Math.max(...q.map(r => r.right)), t: Math.min(...q.map(r => r.top)), b: Math.max(...q.map(r => r.bottom)) });
+        const s = sel ? un([...document.querySelectorAll('svg.map g.sel line')].map(e => e.getBoundingClientRect())) : null; return { f, all: un(ns), s, mid: [(f.l + f.r) / 2, (f.t + f.b) / 2] }; }, sel);
+      const press = async (pg, z) => { await pg.click(`.zoom [data-z="${z}"]`); await pg.waitForTimeout(700); };
+      const whole = (o, what) => { const { f, all: a } = o; say(a.l >= f.l && a.r <= f.r && a.t >= f.t && a.b <= f.b, `${what}: the whole map is cut (${[a.l, a.t, a.r, a.b].map(Math.round)} in ${[f.l, f.t, f.r, f.b].map(Math.round)})`); say(Math.abs((a.l - f.l) - (f.r - a.r)) < 6 && Math.abs((a.t - f.t) - (f.b - a.b)) < 6, `${what}: its margins are uneven`); };
+      const pg = await t.open('/?chord=Dm#0'); await pg.waitForTimeout(500); await pg.mouse.move(500, 420); await pg.mouse.down(); await pg.mouse.move(250, 330, { steps: 8 }); await pg.mouse.up(); await pg.waitForTimeout(600);
+      const near = (o, dx, dy, what) => say(Math.abs((o.s.l + o.s.r) / 2 - o.mid[0]) < dx && Math.abs((o.s.t + o.s.b) / 2 - o.mid[1]) < dy, `${what}: Dm is ${Math.round((o.s.l + o.s.r) / 2 - o.mid[0])}, ${Math.round((o.s.t + o.s.b) / 2 - o.mid[1])} px off the middle`);
+      await press(pg, '0'); near(await look(pg, true), 30, 30, 'centered');
+      await press(pg, 'all'); const a = await look(pg, true); whole(a, 'Dm'); near(a, 60, 40, 'the whole map');
+      await pg.click('.mapwrap > .bk-btn'); await pg.waitForTimeout(500); await press(pg, '0'); near(await look(pg, true), 30, 30, 'beside the book');
+      const q = await t.open('/#4'); await q.waitForTimeout(500); await press(q, 'all'); whole(await look(q), 'E major'); await q.click('button[data-m="blues"]'); await q.waitForTimeout(500); await press(q, 'all'); whole(await look(q), 'the Blues');
+      say(await pg.$eval('.mapnav button path', e => e.getAttribute('d')) !== await pg.$eval('.rc-fold path', e => e.getAttribute('d')) && await pg.isVisible('.mapnav .clock svg'), 'Back looks like the panel\'s fold');
+      check(!bad.length, bad.join('; ')); } },
+  { name: 'key-view', finding: 'F99', does: 'In C at Intermediate with Dm picked, press the key\'s name over the map: the panel shows C major, its chords by job, Change key, progressions, endings and chords from outside. Choose jazz: only jazz progressions. Click Am there: Am is picked on the map; press the name again: the key is back, still on jazz. Pick G major under Change key: one note changes, the way there (C Am D7 G) plays with its chords lit, and "Make G major home" goes there with the way back to C still shown. At Beginner there are no numerals and no chords from outside.',
     async run(t) { const bad = [], pg = await t.open('/?chord=Dm#0'), say = (ok, m) => { if (!ok) bad.push(m); }; await pg.waitForTimeout(500);
-      const txt = () => pg.textContent('aside.panel'), heads = () => pg.$$eval('aside.panel h3', e => e.map(x => x.firstChild.textContent).join('|'));
+      const txt = () => pg.textContent('aside.panel .pane:not([hidden])'), heads = () => pg.$$eval('aside.panel .pane:not([hidden]) h3', e => e.map(x => x.firstChild.textContent).join('|'));
       await pg.click('.keyname'); await pg.waitForTimeout(300);
-      say(await heads() === 'Chords of the key|Progressions|Ways to end a phrase|Chords from outside|Change key', `its parts are ${await heads()}`);
+      say(await heads() === 'Chords of the key|Change key|Progressions|Ways to end a phrase|Chords from outside', `its parts are ${await heads()}`);
       await pg.selectOption('aside.panel select[aria-label="Style"]', 'jazz'); const st = await pg.$$eval('aside.panel .kstyle + div .prow:not([hidden]) .styles', e => e.map(x => x.textContent)); say(st.length > 1 && st.every(x => /jazz/.test(x)), `jazz shows ${st.join(' / ')}`);
       await pg.click('aside.panel .kjob .pchip:has-text("Am")'); await pg.waitForTimeout(400); say(/^Am/.test(await txt()), 'Am is not picked');
-      await pg.click('.keyname'); await pg.waitForTimeout(200); say(/^C major/.test(await txt()), 'the name does not bring the key back');
+      await pg.click('.keyname'); await pg.waitForTimeout(200); say(/^C major/.test(await txt()), 'the name does not bring the key back'); say(await pg.inputValue('aside.panel select[aria-label="Style"]') === 'jazz', 'the style chosen is forgotten');
       await pg.click('.kpick:has-text("G major")'); say(/One note changes: F becomes F♯/.test(await txt()), 'no change of notes told');
       const row = pg.locator('.kchange .prow').first(); say((await row.locator('.pchip b').allTextContents()).join(' ') === 'C Am D7 G', 'not C Am D7 G');
       await row.locator('.playb').click(); await pg.waitForTimeout(500); say(await row.locator('.pchip.sounding').count() === 1, 'no chord lit while it plays'); await row.locator('.playb').click();
@@ -136,7 +163,7 @@ export const SCENARIOS = [
       await pg.click('.rowbtn'); await b('Add C').click(); say(await row() === 'C', `after adding C the row is ${await row()}`);
       await pg.locator('.rowbar .next:has-text("F")').first().click(); await pg.waitForTimeout(300); say(await row() === 'C F' && /^F/.test(await pg.textContent('aside.panel')), `F: ${await row()}`);
       await pg.locator('.rowbar .next:has-text("G")').first().click(); await pg.waitForTimeout(300); const r3 = await row(); say(/^C F G7?$/.test(r3), `G: ${r3}`);
-      await pg.click('.keyname'); await pg.click('aside.panel .prow[data-prog="I–V–vi–IV"] .takeb'); await pg.waitForTimeout(200); say(await row() === `${r3} C G Am F`, `with the four chords: ${await row()}`);
+      await pg.click('.keyname'); await pg.click('aside.panel .pane-home .prow[data-prog="I–V–vi–IV"] .takeb'); await pg.waitForTimeout(200); say(await row() === `${r3} C G Am F`, `with the four chords: ${await row()}`);
       await pg.click('.rowbar .playb'); await pg.waitForTimeout(500); say(await pg.locator('.rchips .sounding').count() === 1 && await pg.locator('svg.map g.sel, svg.map g.chord').count() > 0, 'nothing is lit while it plays'); await pg.click('.rowbar .playb'); await pg.waitForTimeout(200);
       await pg.click('.ricon[aria-label="Move F earlier"]'); say(/C G F Am$/.test(await row()), `F earlier: ${await row()}`); await pg.click('.ricon[aria-label="Take F out"]'); say(/C G Am$/.test(await row()), `F out: ${await row()}`);
       await b('Undo').click(); await b('Undo').click(); say(/C G Am F$/.test(await row()), `undone: ${await row()}`);
@@ -803,14 +830,14 @@ export const SCENARIOS = [
       if (await pg.isVisible('.scale-card')) bad.push('a click outside does not close the scale\'s card');
       check(!bad.length, some(bad, 6)); } },
 
-  { name: 'book-tab', finding: 'F62, F84', does: 'With the book pinned and Details in front, a help card\'s topic brings the Book tab to the front, on that topic (F84). On a 1440 × 790 laptop, the book pinned goes into the right panel as a tab: the panel shows the tabs Details and Book, widens to the book\'s width (the map keeping 700px), and holds the book with its search and Contents · Reading. A chord picked on the map leaves the book in front and puts a dot on Details; Details shows the chord\'s panel, Book the book again where it was; its scrollbar is at its right and it has no drag edge of its own (the panel\'s edge sizes it); unpinned, the book floats over the map, the tabs go, and its scrollbar and drag edge are as before.',
+  { name: 'book-tab', finding: 'F62, F84', does: 'With the book pinned and Chord/Note in front, a help card\'s topic brings the Book tab to the front, on that topic (F84). On a 1440 × 790 laptop, the book pinned goes into the right panel as a tab: the panel shows the tabs Chord/Note, Key and Book, widens to the book\'s width (the map keeping 700px), and holds the book with its search and Contents · Reading. A chord picked on the map leaves the book in front and puts a dot on Chord/Note; Chord/Note shows the chord\'s panel, Book the book again where it was; its scrollbar is at its right and it has no drag edge of its own (the panel\'s edge sizes it); unpinned, the book floats over the map, the tabs go, and its scrollbar and drag edge are as before.',
     async run(t) { const bad = [];
       const pg = await t.open('/', { viewport: { width: 1440, height: 790 }, init: () => localStorage.setItem('tonnetz-book-pinned', '1') });
       await pg.click('.mapwrap > .bk-btn'); await pg.waitForSelector('html.kb-tabbed', { timeout: 5000 }).catch(() => bad.push('pinned on a laptop, the book is not a tab of the panel'));
       await pg.waitForTimeout(500);
       const g = await pg.evaluate(() => { const k = document.querySelector('aside.kb').getBoundingClientRect(), c = document.querySelector('.rightcol').getBoundingClientRect(), tb = document.querySelector('.rc-tabs');
-        return { inside: k.left >= c.left - 1 && k.right <= c.right + 1 && k.top >= c.top - 1, tabs: !!tb && !tb.hidden, w: c.width, map: document.querySelector('.diagram').getBoundingClientRect().width, search: !!document.querySelector('aside.kb .kb-search') }; });
-      if (!g.tabs) bad.push('the panel shows no Details and Book tabs');
+        return { inside: k.left >= c.left - 1 && k.right <= c.right + 1 && k.top >= c.top - 1, tabs: [...tb.querySelectorAll('.rc-tab:not([hidden])')].map(x => x.textContent).join(), w: c.width, map: document.querySelector('.diagram').getBoundingClientRect().width, search: !!document.querySelector('aside.kb .kb-search') }; });
+      if (g.tabs !== 'Chord/Note,Key,Book') bad.push(`the panel's tabs are ${g.tabs}`);
       if (!g.inside) bad.push('the book is not in the panel\'s box');
       if (g.w < 540) bad.push(`with the book in front the panel is ${Math.round(g.w)}px wide, under the book's 544`);
       if (g.map < 695) bad.push(`the map keeps ${Math.round(g.map)}px, under 700`);
@@ -820,28 +847,28 @@ export const SCENARIOS = [
       if (s1.bar !== 'right' || s1.edge) bad.push(`as a tab, the book's scrollbar is at its ${s1.bar} and its drag edge ${s1.edge ? 'shows' : 'is gone'}: the bar belongs at the right, the edge gone`);
       await pg.locator('.mapwrap svg g.tri').filter({ hasText: 'Dm' }).first().click({ force: true }); await pg.waitForTimeout(300);
       if (!(await pg.isVisible('aside.kb'))) bad.push('a chord picked on the map took the book away');
-      if (!(await pg.$('.rc-tab.new'))) bad.push('a chord picked while reading puts no dot on Details');
-      await pg.click('.rc-tab:has-text("Details")'); await pg.waitForTimeout(250);
-      if (await pg.isVisible('aside.kb')) bad.push('Details does not bring the panel in front');
-      if (!/Dm/.test((await pg.textContent('aside.panel')) ?? '')) bad.push('Details does not show the chord picked');
-      // (F84) with Details in front, a help card's topic brings the Book tab to the front, on that article
+      if (!(await pg.$('.rc-tab.new'))) bad.push('a chord picked while reading puts no dot on Chord/Note');
+      await pg.click('[data-tab=pick]'); await pg.waitForTimeout(250);
+      if (await pg.isVisible('aside.kb')) bad.push('Chord/Note does not bring the panel in front');
+      if (!/Dm/.test((await pg.textContent('aside.panel')) ?? '')) bad.push('Chord/Note does not show the chord picked');
+      // (F84) with Chord/Note in front, a help card's topic brings the Book tab to the front, on that article
       await pg.click('.mapwrap > .guide .gd-head'); await pg.waitForTimeout(150);
       { const at = () => pg.evaluate(() => (document.querySelector('.kb-page h2')?.textContent ?? '') + '|' + (document.querySelector('.kb-list [aria-current="true"]')?.textContent ?? ''));
         const before = await at(), lk = pg.locator('.mapwrap .gd-links button').first(), want = ((await lk.textContent()) ?? '').trim(); await lk.click(); await pg.waitForTimeout(300);
-        if (!(await pg.isVisible('aside.kb')) || await pg.getAttribute('.rc-tab:has-text("Book")', 'aria-pressed') !== 'true') bad.push('pinned, with Details in front, a help card\'s topic does not bring the Book tab to the front');
+        if (!(await pg.isVisible('aside.kb')) || await pg.getAttribute('[data-tab=book]', 'aria-selected') !== 'true') bad.push('pinned, with Chord/Note in front, a help card\'s topic does not bring the Book tab to the front');
         else if (await at() === before) bad.push(`the book did not turn to "${want}"`); }
-      await pg.click('.rc-tab:has-text("Details")'); await pg.waitForTimeout(250);
-      await pg.click('.rc-tab:has-text("Book")'); await pg.waitForTimeout(250);
+      await pg.click('[data-tab=pick]'); await pg.waitForTimeout(250);
+      await pg.click('[data-tab=book]'); await pg.waitForTimeout(250);
       if (!(await pg.isVisible('aside.kb'))) bad.push('Book does not bring the book back');
       // pinned, the book is part of the layout, not a floating window: Esc leaves it open (F66)
       await pg.click('aside.kb .kb-page'); await pg.keyboard.press('Escape'); await pg.waitForTimeout(200);
       if (!(await pg.isVisible('aside.kb'))) bad.push('Esc closed the pinned book: only a floating window closes on Esc');
       await pg.click('.mapwrap > .bk-btn'); await pg.waitForTimeout(300);
-      if (await pg.isVisible('aside.kb') || await pg.isVisible('.rc-tabs')) bad.push('pinned, the book icon does not close the book');
+      if (await pg.isVisible('aside.kb') || await pg.isVisible('[data-tab=book]')) bad.push('pinned, the book icon does not close the book');
       await pg.click('.mapwrap > .bk-btn'); await pg.waitForTimeout(500);
-      if (!(await pg.isVisible('.rc-tabs'))) bad.push('opened again, the pinned book is not back in its tab');
+      if (!(await pg.isVisible('[data-tab=book]'))) bad.push('opened again, the pinned book is not back in its tab');
       await pg.click('.kb-pin'); await pg.waitForTimeout(400);
-      if (await pg.isVisible('.rc-tabs')) bad.push('unpinned, the tabs stay');
+      if (await pg.isVisible('[data-tab=book]')) bad.push('unpinned, the Book tab stays');
       const left = await pg.evaluate(() => document.querySelector('aside.kb').getBoundingClientRect().left - document.querySelector('.mapwrap').getBoundingClientRect().left);
       if (Math.abs(left - 60) > 3) bad.push(`unpinned, the book is ${Math.round(left)}px from the map's left, not floating right of its icon`);
       await pg.waitForTimeout(200); const s2 = await side();
@@ -2157,7 +2184,7 @@ export const SCENARIOS = [
       const e3 = pg.locator('.mapwrap svg g.note', { hasText: /^E \(3\)$/ }).first(); await e3.click(); await pg.waitForTimeout(150); if (!/^From C: VL 4.*TD₁₂ 2\.37/.test(await dist())) bad.push(`the note E's details: "${await dist()}"`);
       await pg.click('button[data-level=beginner]'); await pg.waitForTimeout(150); if (await dist()) bad.push(`Beginner's note details give distances: "${await dist()}"`); await pg.click('button[data-level=intermediate]'); await pg.waitForTimeout(150);
       const colors = await pg.$$eval('.layers .color .seg button[data-c]', e => e.filter(x => x.getClientRects().length).map(x => x.textContent.trim()));
-      if (colors.join(',') !== 'function,major/minor,Distances') bad.push(`Color: ${colors.join(', ')}`);
+      if (colors.join(',') !== 'Functions,Major/Minor,Distances') bad.push(`Color: ${colors.join(', ')}`);
       await pg.click('button[data-c=dist]'); await pg.waitForTimeout(150);
       if (!/tonal distance \(TD₁₂\)/.test(await pg.textContent('.legend'))) bad.push('Distances does not color by TD₁₂ at first');
       await pg.click('.dist-more'); await pg.waitForTimeout(100);
