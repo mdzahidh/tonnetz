@@ -16,13 +16,13 @@ The root first: a letter A–G, then # for sharp or b for flat (F#, Bb; ## and b
 
 Or list the notes from the bottom, separated by spaces or commas: C E G Bb. If they spell a chord in any inversion it is named (E G C is C/E); otherwise the first note is the root. The root is the note the letters stack in 3rds from, so a diminished 7th or an augmented triad, which sounds the same from any of its notes, is named by its spelling: D F A♭ B is B°7/D (B D F A♭), and E G♯ C is C+/E.
 
-A chord can also be built on the map: ⌘ or Ctrl + click its notes, or press the button with the note and the plus, beside the box, and click them. A click on a note already in the chord takes it out. The first note is the bass.
+The box always holds the chord on display: a chord clicked on the map is written there too. A chord can also be built on the map: press the button with the note and the plus, beside the box, and click its notes, or click a chord to start from it; or ⌘ or Ctrl + click notes at any time. A click on a note already in the chord takes it out. The first note is the bass.
 
 The same notes can have two names: C6 (C E G A) with A in the bass is Am7. The name follows the lowest note and what the chord does in the song.
 
 **The bass.** Any note of a chord can be the lowest. With the root lowest a triad or a 7th chord is in root position; with the 3rd, in 1st inversion (C/E); with the 5th, in 2nd inversion (C/G); with the 7th, in 3rd inversion (C7/B♭). The chord keeps its name and its notes, so the map does not change; the neck shows the shapes that have that note at the bottom.
 
-**From one chord to another.** The box marked “to” takes a second chord: the map, the neck and a card show which notes stay and how far the others move. The arrows beside it swap the two.
+**From one chord to another.** The box marked “to” takes a second chord: the map, the neck and a card show which notes stay and how far the others move. It has its own button to build the chord on the map. The arrows beside it swap the two. A click on a move in the panel is a quick look: it shows that move alone, and your own comes back when you close it.
 
 ## The math
 

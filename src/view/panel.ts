@@ -9,7 +9,9 @@ import { type TypedChord } from './chordText';
 import { voiceMoves, type AnyIn, type Quality, type VoiceMove } from './transitions';
 import { H, S } from './svg';
 /** a move to show on the map: the other chord, which way it goes, and its voices (note names) */
-export interface Preview { name: string; root: string; quality: Quality; dir: 'in' | 'out'; held: string[]; moves: VoiceMove[];
+export interface Preview {
+  /** a chord shown by itself beside the pick, not a move to it */
+  look?: true; name: string; root: string; quality: Quality; dir: 'in' | 'out'; held: string[]; moves: VoiceMove[];
   /** any other chord (a half-step move's): its tones as lattice steps from its root, in place of the quality's shape */
   shape?: Pt[];
   /** the selected chord, the move's other end (filled in by the panel) */

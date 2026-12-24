@@ -24,7 +24,7 @@ Aliases (files in `tests/`):
 
 | alias | file | alias | file |
 |---|---|---|---|
-| chord-build | tests/chordBuild.test.ts | | |
+| chord-build | tests/chordBuild.test.ts | tag-place | tests/tagPlace.test.ts |
 | core | tests/core.test.ts | theory | tests/theory.test.ts |
 | trans | tests/transitions.test.ts | res | tests/resolutions.test.ts |
 | panel | tests/chordPanel.test.ts | chord-text | tests/chordText.test.ts |
@@ -141,10 +141,11 @@ Aliases (files in `tests/`):
 | DO-6 | A user can put chords in a row, hear and see the progression, and keep it: in the address, so a link holds it, and in the browser. | G2, G5, G11 | S | ✅ | row · `ui-check: my-progression` |
 | DO-7 | The address carries the whole state (view, key, chord or note, level), so a teacher can share or project exactly what is on screen. | G2 | S | 🟡 | manual: open a copied address in a new window |
 | DO-8 | Sound plays only when the user starts it, with a click; nothing plays on its own. It is synthesized in the browser, and nothing is loaded for it. | G2, G10 | M | ✅ | `sound: drawing every chapter (at Advanced, which draws every figure and sound) opens no audio context; a play button’s click does`, `book: the sound plays the harmonics drawn, at n × 110 Hz, at most −18 dBFS, and every note ends` |
-| DO-9 | One click on a chord or a move in the panel shows it on the map, the neck and a card, and picks nothing: the panel stays where it is. A double click, or Go on the card, goes there. The same in every tab (F139). | G9, G12, G2 | M | ✅ | `ui-check: click-shows`, `ui-check: key-view` |
-| DO-10 | Any chord can be built note by note on the map: a click with ⌘ or Ctrl, or with Build on, puts a note in or takes it out, and the chord is named at once by its bass and letters; at Intermediate its other name over the same bass is given too (F129). | G2, G12 | M | ✅ | `chord-build: a chord built note by note (F129)`, `ui-check: build-chord` |
+| DO-9 | A quick look: one click on a chord or a move in the panel shows it on the map, the neck and a card, one at a time, and chooses nothing; the same click again, or closing the card, brings back what was there. A double click, or Go on the card, chooses it. The same in every tab (F139, F143). | G9, G12, G2 | M | ✅ | `ui-check: click-shows`, `ui-check: chord-boxes`, `ui-check: key-view` |
+| DO-10 | Any chord can be built on the map, for either box: with its Build on, a click on a note puts it in or takes it out, and a click on a chord puts that chord in; ⌘ or Ctrl + click does so for the first box at any time. The chord is named at once by its bass and letters, one note alone as unfinished ("C …"); at Intermediate its other name over the same bass is given too (F129, F143). | G2, G12 | M | ✅ | `chord-build: a chord built note by note (F129)`, `ui-check: build-chord`, `ui-check: chord-boxes` |
 | DO-11 | The move between any two chords can be seen, whether or not it has a name: what stays, what moves and how the root goes. A name is given only where the panel's own lists give one (F126). | G5, G12, G1 | M | ✅ | `chord-build: from any chord to any other (F126)`, `ui-check: any-move` |
 | DO-12 | Any note of a chord can be put in the bass, with the standard word for the inversion; the map, which shows no order of notes, does not change, and the neck shows shapes on that bass (F130). | G3, G5, G12 | M | ✅ | `chord-build: the bass (F130)`, `ui-check: any-move` |
+| DO-13 | The two boxes say what is chosen, however it was chosen: a chord typed, clicked or built is written in the first; "to" holds only what the user put there, waits in grey during a quick look, and comes back after it. Each has its chord's color on the map (F143). | G9, G12 | M | ✅ | `ui-check: chord-boxes`, `ui-check: any-move` |
 
 ## G3: True to the guitar
 
@@ -272,7 +273,7 @@ Aliases (files in `tests/`):
 | MAP-28 | Dragging the map follows the hand without a stutter, and a map let go while it moves glides to rest; a press stops it, a hand that stopped first leaves it still, and nothing glides where the system asks for less motion (F110). | G10, G2 | S | ✅ | `slide: the map let go while dragging glides to rest (F110, MAP-28)` |
 | MAP-25 | The only badges on the map are P, R and L, on a picked triad's three edges; a picked chord's half-step moves are rows in the panel, never marks on its notes (F109). | G9, G5 | S | ✅ | `ui-check: map-badges` |
 | MAP-26 | A name on the map is one line, the name and its numeral or number, "G (V)", "D (2)"; a chord or note with two spellings has the other one small under it, never beside it. The leading spelling is the key's, else the one that spells the chords around it (D over F♯, never G♭) (F103). The name of a picked chord, or of a move's other chord, is clear of every note and name. | G9, G1 | M | ✅ | `ui-check: map-names`, `ui-check: chord-label` |
-| MAP-20 | Whatever a move or a pick lights outside the key is lettered as fully as what is in it (F100): each note with its number in the key (♭2, ♯4), the chord, where it has a triangle on the map, with its numeral and its word (THEORY-15). A lit chord's notes go by the chord's names, the map's own small under one that differs, C♭ over B (7) (F91); a note of both chords of a move by the picked one's. | G9, G1, G2 | M | ✅ | `ui-check: outside-named` |
+| MAP-20 | Whatever a move or a pick lights outside the key is lettered as fully as what is in it (F100): each note with its number in the key (♭2, ♯4), the chord, where it has a triangle on the map, with its numeral, and its word (THEORY-15) on a tag outside the triangle, in the chord’s color, over no note, badge or lit name, never too small to read and never under the neck or a card (F141). A lit chord's notes go by the chord's names, the map's own small under one that differs, C♭ over B (7) (F91); a note of both chords of a move by the picked one's. | G9, G1, G2 | M | ✅ | `ui-check: outside-named`, `ui-check: why-tags`, `tag-place: a tag outside its triangle (F141)` |
 
 ## G6: Every screen used well
 

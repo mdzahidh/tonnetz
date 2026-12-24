@@ -1,6 +1,7 @@
 // Draws the neighborhood map (SPEC §6) from the core's MapModel. Same layers, sizes and inks as
 // neighbourMap() in reference/book_widgets.js. A click on a chord is reported; select() then draws the
 // chord's outline and the P/R/L badge on each edge; a move picked in the panel is drawn over it.
+import { placeTag, type Block } from './tagPlace';
 import { fret, spell, tri, xy, type Pt, type TriKind } from '../core/cd';
 import { colourOf, inkOf, level, relLum, type Encoding } from '../core/colour';
 import type { MapModel, MapNote, MapTriangle } from '../core/map';
@@ -25,6 +26,8 @@ export interface Layers {
   color: 'off' | 'mm' | 'td' | 'vl' | 'fn';   // off: bare (the blues view); mm: major / minor; td, vl: the book's Parula code; fn: function in the key
   /** what a lit chord is in the key (F91, F100): its notes as it spells them, its numeral, and from outside the key the word why */
   tell?: (name: string) => { notes: string[]; num: string; word: string } | null;
+  /** what lies over the map, on screen (F141) */
+  over?: () => DOMRect[];
   /** the learner's level: how much the map says (Beginner: no faded names, one spelling per note, no fret counts) */
   level?: 'beginner' | 'intermediate' | 'advanced';
   /** Beginner: the one name a chord is drawn with (the key's own spelling; `oneChordName`) */
@@ -50,6 +53,8 @@ export const BARE_FILL = '#f1f3f6';
 export const MAJOR_FILL = '#fbe0de', MINOR_FILL = '#dce8fb';
 /** the scale boundary's ink: its own color, apart from a picked chord's outline and a move's two ends */
 export const SCALE_INK = '#0f766e';
+/** the one watcher of each map's zoom, for its tags' size (F141) */
+const tagWatch = new WeakMap<SVGSVGElement, MutationObserver>();
 const FS = 0.2, NR = 0.4;                       // font size and note radius, lattice units
 /** a chord's or note's name on the map (F103): the name, large, and its number or numeral beside it on one line, made
  *  smaller only where the two would not fit in `room`; under it, small, its other spelling, if it has one */
@@ -182,6 +187,8 @@ export interface MapHandle {
   chord(c: { name: string; root: number; shape: Pt[]; notes?: string[]; dir?: 'in' | 'out' } | null, look?: 'pick' | 'move', at?: Pt[] | null): void;
   /** where the move shown last drew its other chord (lattice points, in the shape's order), null with none */
   moveAt(): Pt[] | null;
+  /** something over the map came, went or changed size: a tag under it is placed again (F141) */
+  retag(): void;
   /** what the move on show draws, in map units: its two chords' notes, its arrows and their numbers */
   moveBoxes(): DOMRect[];
   /** draw the blues over the map; returns the region to fit: its chords, their ♭7s and both pentatonics' notes */
@@ -225,14 +232,14 @@ export function renderMap(svg: SVGSVGElement, m: MapModel, enc: Encoding, L: Lay
   const pat = patternDefs(svg, 0.17);
   const root = S('g'), layer = (cls: string) => { const g = S('g', { class: cls }); root.append(g); return g; };
   const gHalo = layer('halo'), gTris = layer('tris'), gEdges = layer('edges'), gKey = layer('key'), gTt = layer('tritone'), gBluesBase = layer('blues-base'),
-    gSel = layer('sel'), gPick = layer('pick'), gMoveBase = layer('trans-base'), gNotes = layer('notes'), gDim = layer('dim'), gMove = layer('trans'), gBadge = layer('badges'), gBlues = layer('blues'),
+    gSel = layer('sel'), gPick = layer('pick'), gMoveBase = layer('trans-base'), gNotes = layer('notes'), gDim = layer('dim'), gMove = layer('trans'), gBadge = layer('badges'), gTag = layer('tags'), gBlues = layer('blues'),
     gLink = layer('links');
   // while a move shows, all but its two chords steps back one notch (F115): the map's ground laid thinly over it, once
   // under what the pick and the move draw (chords, lines, the scale boundary), once over the notes. What the scale
   // boundary has already set back goes back twice. Holes are left where the two chords lie: relight()
   const gBack = S('g', { class: 'back', 'pointer-events': 'none' }), gBackNotes = S('g', { class: 'back', 'pointer-events': 'none' });
   gSel.before(gBack); gDim.after(gBackNotes);
-  gLink.setAttribute('pointer-events', 'none');
+  gLink.setAttribute('pointer-events', 'none'); gTag.setAttribute('pointer-events', 'none');
   gMoveBase.setAttribute('pointer-events', 'none'); gMove.setAttribute('pointer-events', 'none'); gPick.setAttribute('pointer-events', 'none');
   gBluesBase.setAttribute('pointer-events', 'none'); gBlues.setAttribute('pointer-events', 'none');
   gHalo.setAttribute('pointer-events', 'none'); gHalo.setAttribute('aria-hidden', 'true');
@@ -282,7 +289,7 @@ export function renderMap(svg: SVGSVGElement, m: MapModel, enc: Encoding, L: Lay
   // ---- what is lit wears its own names (F91, F100, MAP-20): the triangle of a chord picked, or of a move's other chord,
   // its name with its numeral, and from outside the key why it is there; each of its notes the chord's name for it, the
   // map's own small under one that differs (C♭ over B). A note of both chords goes by the picked one's
-  interface Worn { q: Pt[]; name: string }
+  interface Worn { q: Pt[]; name: string; ink?: string }
   let wornSel: Worn | null = null, wornMove: Worn | null = null;
   const hiddenBy: SVGElement[] = [];
   /** a chord's first triangle on the lattice, if it has one */
@@ -311,10 +318,10 @@ export function renderMap(svg: SVGSVGElement, m: MapModel, enc: Encoding, L: Lay
       const e = w && wears(w.q), is = e && L.tell(w!.name);
       if (!w || !e || !is || seen.has(e.g)) continue;
       seen.add(e.g);
-      if (!e.faded && w.q.length === 3 && !is.word && own(e.g)[0]?.firstChild?.textContent === drawn(w.name)) continue;    // the map's own says it
+      if (!e.faded && w.q.length === 3 && own(e.g)[0]?.textContent === drawn(w.name) + (is.num ? ` (${is.num})` : '')) continue;    // the map's own says it
       const [cx, cy] = centroidPt(tri(...e.place)).slice(0, 2) as Pt, [x, y] = P([cx, cy]);
-      put(e.g, (into, fill) => nameLines(into, x, y + (is.word ? (e.place[0] === 'up' ? FS * 0.3 : -FS * 0.05) : FS * 0.45), drawn(w.name), is.num, short(is.word),
-        FS * 1.5, 0.94, { fill, 'text-anchor': 'middle' }, { fill, 'text-anchor': 'middle' }, 1.15));
+      put(e.g, (into, fill) => nameLines(into, x, y + FS * 0.45, drawn(w.name), is.num, '',
+        FS * 1.5, 0.94, { fill, 'text-anchor': 'middle' }, { fill, 'text-anchor': 'middle' }));
     }
     for (const w of [wornSel, wornMove]) for (const nm of (w && L.tell(w.name)?.notes) ?? []) for (const p of w!.q.filter(p => fret(p) === pcOf(nm))) {
       const e = noteEls.find(n => n.a === p[0] && n.b === p[1]), n = m.notes.find(n => n.a === p[0] && n.b === p[1]);
@@ -327,6 +334,49 @@ export function renderMap(svg: SVGSVGElement, m: MapModel, enc: Encoding, L: Lay
         { fill: 'var(--map-ink)', 'text-anchor': 'middle' }, { fill: 'var(--mute)', 'text-anchor': 'middle' }));
     }
   }
+
+  // why a lit chord from outside the key is there (F100), on a tag just outside its triangle (F141), in the color of its end
+  // of the move; never under its size on screen however far out the map is zoomed
+  let tagSize = 0, tagBoxes: Block[] = [];
+  /** what lies over the map (the neck, a move's card, the book), and the page past its edges, in the map's units */
+  const over = (): Block[] => {
+    const m = svg.getScreenCTM?.()?.inverse(), r = svg.getBoundingClientRect?.(); if (!m || !r?.width) return [];
+    return [...(L.over?.() ?? []), new DOMRect(r.left - 2000, r.top - 2000, 2000, r.height + 4000), new DOMRect(r.right, r.top - 2000, 2000, r.height + 4000), new DOMRect(r.left - 2000, r.top - 2000, r.width + 4000, 2000), new DOMRect(r.left - 2000, r.bottom, r.width + 4000, 2000)]
+      .filter(b => b.width && b.height).map(b => ({ x: m.a * b.left + m.e, y: m.d * b.top + m.f, w: m.a * b.width, h: m.d * b.height, cost: 14 }));
+  };
+  /** a tag that something now covers, or gone small, is placed again; else it stays where it is */
+  function retag() {
+    if (!tagSize) return;
+    const o = over(), hid = tagBoxes.some(t => o.some(b => Math.min(t.x + t.w, b.x + b.w) - Math.max(t.x, b.x) > 0.02 && Math.min(t.y + t.h, b.y + b.h) - Math.max(t.y, b.y) > 0.02));
+    if (hid || Math.abs(sizeNow() / tagSize - 1) >= 0.04) tags();
+  }
+  const perPx = () => { const v = svg.getAttribute('viewBox')?.split(' ').map(Number), r = svg.getBoundingClientRect?.(); return v && r?.width && r.height ? Math.max(v[2] / r.width, v[3] / r.height) : 0; };
+  const sizeNow = () => Math.min(Math.max(FS * 0.95, 13 * perPx()), FS * 2.2);
+  function tags() {
+    gTag.replaceChildren(); tagSize = 0; tagBoxes = [];
+    if (!L.torus || !L.tell) return;
+    const said = new Set<string>(), jobs = [wornMove, wornSel].flatMap(w => { const t = w && firstTri(w.q), word = t && L.tell!(w!.name)?.word, k = t && vkey(t); if (!w || !t || !word || said.has(k!)) return []; said.add(k!); return [{ w, t: t.map(P) as Pt[], word: short(word) }]; });
+    if (!jobs.length) return;
+    const fs = tagSize = sizeNow(), h = fs * 1.5, blocks: Block[] = over(), lit = new Set([...litSel, ...litMove]);
+    const near = (x: number, y: number) => jobs.some(j => { const [a, b] = j.t.reduce(([u, v], p) => [u + p[0] / 3, v + p[1] / 3], [0, 0]); return Math.hypot(x - a, y - b) < 5.5; });
+    const box = (e: SVGElement, cost: number) => { const b = (e as SVGGraphicsElement).getBBox?.(); if (b && b.width) blocks.push({ x: b.x, y: b.y, w: b.width, h: b.height, cost }); };
+    for (const n of noteEls) { const [x, y] = P([n.a, n.b]), r = nr([n.a, n.b]) * (lit.has(id([n.a, n.b])) ? 1.25 : 1); if (near(x, y)) blocks.push({ x: x - r, y: y - r, w: r * 2, h: r * 2, cost: 12 }); }
+    for (const t of triEls) { const q = tri(...t.place), [x, y] = centroidPt(q); const [cx, cy] = P([x, y]); if (near(cx, cy)) t.g.querySelectorAll<SVGElement>('text').forEach(e => { if (e.style.display !== 'none') box(e, lit.has(vkey(q)) ? 8 : e.classList.contains('sub') || t.faded ? 1.5 : 3); }); }
+    [gPick, gMove].forEach(l => l.querySelectorAll<SVGElement>('text, rect, circle').forEach(e => { if (e.tagName !== 'circle' || !e.closest('.body')) box(e, 6); })); gBadge.querySelectorAll<SVGElement>('circle').forEach(e => box(e, 8));
+    gMove.querySelectorAll<SVGPathElement>('path').forEach(e => { const l = e.getTotalLength?.() ?? 0; for (let i = 0; l && i <= 24; i++) { const p = e.getPointAtLength(l * i / 24); blocks.push({ x: p.x - 0.04, y: p.y - 0.04, w: 0.08, h: 0.08, cost: 1.2 }); } });
+    [gSel, gPick, gMoveBase].forEach(l => l.querySelectorAll<SVGElement>('line').forEach(e => { const [x1, y1, x2, y2] = ['x1', 'y1', 'x2', 'y2'].map(k => Number(e.getAttribute(k))); for (let i = 1; i < 12; i++) blocks.push({ x: x1 + (x2 - x1) * i / 12 - 0.03, y: y1 + (y2 - y1) * i / 12 - 0.03, w: 0.06, h: 0.06, cost: 1 }); }));
+    for (const j of jobs) {
+      const w = [...j.word].length * fs * 0.54 + fs * 0.9, s = placeTag(j.t, w, h, blocks, NR * 1.25), ink = j.w.ink ?? PICK, g = S('g', { class: 'why' });
+      g.append(S('line', { x1: s.from[0], y1: s.from[1], x2: s.x, y2: s.y, stroke: ink, 'stroke-width': fs * 0.22 }),
+        S('rect', { x: s.x - w / 2, y: s.y - h / 2, width: w, height: h, rx: h * 0.28, fill: ink, stroke: 'var(--map-bg)', 'stroke-width': fs * 0.12 }),
+        S('text', { x: s.x, y: s.y + fs * 0.34, 'font-size': fs, 'font-weight': 600, fill: 'var(--map-bg)', 'text-anchor': 'middle' }, j.word));
+      const at = { x: s.x - w / 2, y: s.y - h / 2, w, h, cost: 9 }; gTag.append(g); blocks.push(at); tagBoxes.push(at);
+    }
+  }
+  tagWatch.get(svg)?.disconnect();
+  if (L.torus && typeof MutationObserver !== 'undefined') { let wait = 0;
+    const o = new MutationObserver(() => { if (!tagSize) return; clearTimeout(wait); wait = window.setTimeout(retag, 120); }); o.observe(svg, { attributeFilter: ['viewBox'] }); tagWatch.set(svg, o); }
+  const tagged = <A extends unknown[]>(f: (...a: A) => void) => (...a: A) => { f(...a); tags(); };
 
   const beginner = L.level === 'beginner', advanced = L.level === 'advanced';
   // a minor 3rd on the lattice: the ↘ step (+1, −1) either way
@@ -688,7 +738,7 @@ export function renderMap(svg: SVGSVGElement, m: MapModel, enc: Encoding, L: Lay
       if (is && vkey(c) === f3) {      // (the lit chord's own name, numeral and word, as on the map: F100)
         layer.append(S('polygon', { points: pts(c), fill: fill ?? 'var(--map-bare)', 'fill-opacity': 0.6, class: 'past' }));
         const g = S('g', { class: 'worn' }), ink = { fill: 'var(--map-ink)', 'text-anchor': 'middle' }; layer.append(g);
-        nameLines(g, x, y + (is.word ? (kind === 'up' ? FS * 0.3 : -FS * 0.05) : FS * 0.45), drawn(name), is.num, short(is.word), FS * 1.5, 1, ink, ink, 1.15);
+        nameLines(g, x, y + FS * 0.45, drawn(name), is.num, '', FS * 1.5, 1, ink, ink);
         continue;
       }
       layer.append(S('polygon', { points: pts(c), fill: fill ?? 'var(--map-bare)', 'fill-opacity': 0.6, class: 'past' }),
@@ -760,7 +810,7 @@ export function renderMap(svg: SVGSVGElement, m: MapModel, enc: Encoding, L: Lay
       other = m.notes.filter(n => fret([n.a, n.b]) === t.root).map(n => t.shape.map(([da, db]) => [n.a + da, n.b + db] as Pt)).sort((u, w) => rank(w) - rank(u))[0];
     }
     if (!other) return;
-    moveQ = other; wornMove = { q: other, name: t.name }; dress();
+    moveQ = other; wornMove = { q: other, name: t.name, ink: t.dir === 'in' ? 'var(--mv-from)' : 'var(--mv-to)' }; dress();
     const others: Pt[][] = [other, ...twins(other)];
     // the substitute's tritone, two minor 3rds on one line; its dominant's, the next two, only where that dominant is
     // the move's other chord (G7 → D♭7), never in a move it is not part of (F96, F108)
@@ -852,7 +902,7 @@ export function renderMap(svg: SVGSVGElement, m: MapModel, enc: Encoding, L: Lay
     if (!q) return;
     if (look === 'move') moveQ = q;
     chordAt = centroid(q.filter(on).length ? q.filter(on) : q);
-    if (look === 'pick') { pickQ = q; wornSel = { q, name: c.name }; } else wornMove = { q, name: c.name };
+    if (look === 'pick') { pickQ = q; wornSel = { q, name: c.name }; } else wornMove = { q, name: c.name, ink: c.dir === 'in' ? 'var(--mv-from)' : 'var(--mv-to)' };
     dress();
     // a move's other end draws only what lies on the map; a picked chord draws a tone past the edge as a ghost
     const shown = (p: Pt) => on(p) || look === 'pick';
@@ -974,7 +1024,7 @@ export function renderMap(svg: SVGSVGElement, m: MapModel, enc: Encoding, L: Lay
   // renderer then rolls up (rings.ts, stripModel). Progress runs 0 (the map) … 1 (the strip).
   const bMid = m.triangles.find(t => t.star)?.place[2] ?? 0;
   const [ox, oy] = Pflat([0, 0]), [px, py] = Pflat([4, -1]), dUp: Pt = [px - ox, py - oy];
-  const faders = [gHalo, gKey, gTt, gDim, gBluesBase, gSel, gMoveBase, gMove, gBadge, gBlues, gLink, gBack, gBackNotes];   // (the lattice's lines go with their rows)
+  const faders = [gHalo, gKey, gTt, gDim, gBluesBase, gSel, gMoveBase, gMove, gBadge, gTag, gBlues, gLink, gBack, gBackNotes];   // (the lattice's lines go with their rows)
   let prog = 0, raf = 0, copies: { g: SVGElement; sign: number }[] | null = null;
   const ease = (t: number) => { t = Math.max(0, Math.min(1, t)); return t * t * (3 - 2 * t); };
   const base = new Map<SVGElement, number>();
@@ -1065,5 +1115,5 @@ export function renderMap(svg: SVGSVGElement, m: MapModel, enc: Encoding, L: Lay
   // (a slide to a new key, F34: the halo spans the old key's window too, so the view never crosses empty page)
   const halo = (cover: Pt[] | null) => { if (!geo) drawHalo(cover ?? []); };
   const layers = () => ({ root, defs: svg.querySelector('defs')!, halo: gHalo, content: [...root.children].filter(g => g !== gHalo) as SVGGElement[] });
-  return { box, keyBox, select, transition, selectNote, chord, blues, circle, focus, halo, layers, moveAt: () => moveQ, moveBoxes: () => [gSel, gPick, gMove].flatMap(l => [...l.querySelectorAll<SVGGraphicsElement>('circle, path, text')].filter(e => e.getClientRects().length).map(e => e.getBBox())) };
+  return { box, keyBox, select: tagged(select), transition: tagged(transition), selectNote: tagged(selectNote), chord: tagged(chord), retag, blues, circle, focus, halo, layers, moveAt: () => moveQ, moveBoxes: () => [gSel, gPick, gMove].flatMap(l => [...l.querySelectorAll<SVGGraphicsElement>('circle, path, text')].filter(e => e.getClientRects().length).map(e => e.getBBox())) };
 }
