@@ -3,7 +3,10 @@
 // Checked against a brute force written apart from the code, over every pair of the 36 triads (12 roots × major,
 // minor, diminished), and on every respelling of a chord on the map (comma twins, other names, octaves).
 import { describe, expect, it } from 'vitest';
-import { chord, etdFret, fret, td12, type Kind, type Pt } from '../src/core/cd';
+import { chord, distances, etdFret, fret, NAMES, td12, vl, type Kind, type Pt } from '../src/core/cd';
+import { chordOf } from '../src/view/chordRead';
+import { pcOf } from '../src/view/theory';
+import { voiceMoves } from '../src/view/transitions';
 
 const KINDS: Kind[] = ['', 'm', '°'];
 const ALL = Array.from({ length: 12 }, (_, r) => KINDS.map(k => ({ r, k, X: chord(r, k) }))).flat();
@@ -65,5 +68,23 @@ describe('TD₁₂: the distance on the frets', () => {
     expect(em.moves.map(m => `${m.from}→${m.to}`)).toEqual(['C→B']);
     expect(f2(td12(C, chord(5, '')).total)).toBe('4.77');
     expect(f2(td12(C, chord(7, '')).total)).toBe('4.77');
+  });
+});
+
+describe('the distances of a move, chords of any sizes (decision 41, F148)', () => {
+  const SYM = ['', 'm', '°', '+', 'sus4', '7', 'm7', 'maj7', 'ø7', '°7', '6', '9', 'm9', '13'], pcs = (n: string) => [...new Set(chordOf(n)!.notes.map(pcOf))], d = (a: string, b: string) => distances(pcs(a), pcs(b));
+  const near = (a: string, b: string) => { const x = d(a, b); return [x.vl, x.td12.toFixed(2)]; };
+  it('between triads they are VL and TD₁₂ themselves', () => {
+    for (let r = 0; r < 12; r++) for (const p of ['', 'm', '°'] as const) for (const q of ['', 'm', '°'] as const) { const X = chord(0, p), Y = chord(r, q), x = distances(X.map(fret), Y.map(fret));
+      expect(x.vl).toBe(vl(X, Y).total); expect(x.td12).toBeCloseTo(td12(X, Y).total, 9); }
+  });
+  it('known moves: G7 to C and to F, C to C7', () => { expect(near('G7', 'C')).toEqual([4, '4.81']); expect(near('G7', 'F')[0]).toBe(5); expect(near('C', 'C7')).toEqual([2, '2.46']); });
+  it('VL is the frets on the card’s arrows wherever they reach every note, and both are the same either way round', () => {
+    let seen = 0;
+    for (const p of SYM) for (const q of SYM) for (let r = 0; r < 12; r++) { const a = 'C' + p, b = NAMES[r] + q, A = chordOf(a)!, B = chordOf(b)!, x = d(a, b), y = d(b, a);
+      expect(x.vl, `${a} ${b}`).toBe(y.vl); expect(x.td12).toBeCloseTo(y.td12, 9);
+      if (A.notes.length < B.notes.length || A.notes.length > 5) continue;
+      seen++; expect(x.vl, `${a} → ${b}`).toBe(voiceMoves(A.notes, B.notes).moves.reduce((s, v) => s + Math.abs(v.frets), 0)); }
+    expect(seen).toBeGreaterThan(800);
   });
 });

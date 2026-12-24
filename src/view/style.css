@@ -364,10 +364,10 @@ svg.ttd { display: block; margin: 6px 0 2px; max-width: 100%; height: auto; over
 /* a row whose move is shown on the map: the map's blue */
 .move[aria-pressed="true"], .irow[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); box-shadow: inset 0 0 0 1px var(--accent); }
 
-/* the line diagram of a picked move: a card at the map's lower left (F113) */
-.line-slot { position: absolute; left: 10px; bottom: 10px; pointer-events: none; }
+/* the line diagram of a picked move: a card at the map's top right, under its buttons (F150) */
+.line-slot { position: absolute; right: 48px; top: 52px; pointer-events: none; }
 .line-card { pointer-events: auto; background: var(--card); border: 1px solid var(--line); border-radius: 10px;   /* the theme's card, as every other card (F83) */
-  box-shadow: 0 8px 24px rgba(16, 24, 40, .12); padding: 6px 10px 4px; }
+  box-shadow: 0 8px 24px rgba(16, 24, 40, .12); padding: 2px 10px 8px; }
 .lc-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: var(--fs-ui); }
 svg.line-diagram { display: block; overflow: visible; }
 .line-diagram .ax { stroke: var(--mute); stroke-width: 1; }
@@ -455,6 +455,7 @@ ul.facts { margin: 4px 0 0; padding-left: 18px; display: grid; gap: 4px; }
 .fd .fd-x { stroke: #dc2626; stroke-width: 2; stroke-linecap: round; }   /* a muted string: red, wherever a shape is drawn */
 .fd .fd-open { fill: var(--card); stroke: var(--ink); stroke-width: 1.6; }
 .fd .fd-open.fd-root { fill: var(--home); stroke: var(--home); }   /* the root red, as on the neck */
+.fd .away { opacity: .38; }   /* the same shape 12 frets away from the one chosen (F153) */
 .fd .fd-barre { stroke: var(--ink); stroke-opacity: 0.3; stroke-width: 20; stroke-linecap: round; }
 .fd .fd-dot { fill: var(--card); stroke: var(--ink); stroke-width: 1.6; }
 .fd .fd-dot.fd-root { fill: var(--home); stroke: var(--home); }
@@ -533,13 +534,14 @@ button.alt[aria-pressed="true"] { border-color: var(--accent); color: var(--acce
 .line-card .lc-head.dragging { cursor: grabbing; }
 .line-card .lc-grip { color: var(--mute); flex: none; margin-right: 2px; }
 .lc-head b { flex: 1; white-space: nowrap; }
-.lc-fold { display: grid; place-items: center; width: 28px; height: 28px; margin: 0 -8px 0 -10px; padding: 0; border: 0; border-radius: 6px; background: none; color: var(--ink); cursor: pointer; }
+.lc-fold { display: grid; place-items: center; width: 28px; height: 28px; margin: 0 -8px 0 0; padding: 0; border: 0; border-radius: 6px; background: none; color: var(--ink); cursor: pointer; }
 .lc-fold:hover { background: var(--soft); }
 .lc-fold:focus-visible { outline: 2px solid var(--accent); }
 .line-card.folded > :not(.lc-head) { display: none; }
 /* going to the move's other chord: the card's one action */
-.lc-foot { display: flex; justify-content: flex-end; margin-top: 6px; }
-.lc-go { font: inherit; font-size: var(--fs-small); font-weight: 600; color: var(--on-ink); background: var(--accent); border: 0; border-radius: var(--radius-sm); padding: 6px 12px; cursor: pointer; }
+.lc-foot { display: flex; align-items: center; gap: 12px; margin-top: 4px; } .lc-foot .lc-go { margin-left: auto; }
+.lc-dist { display: inline-flex; align-items: center; gap: 5px; font-size: var(--fs-small); white-space: nowrap; } .lc-dist .info + b { margin-left: 7px; }
+.lc-go { font: inherit; font-size: var(--fs-small); font-weight: 600; color: var(--on-ink); background: var(--accent); border: 0; border-radius: var(--radius-sm); padding: 4px 10px; cursor: pointer; }
 .lc-go:hover { background: var(--accent-strong); }
 .lc-go::after { content: ' →'; }
 /* the neck under the map: the key's notes as a dim backdrop (home tinted red); the notes shown bold, the 1 red,
@@ -605,7 +607,7 @@ table.smap tr.iv td small { display: block; font-size: var(--fs-caption); color:
   .mapside > .legend .keys { flex-direction: column; gap: 7px; }
   .mapside > .legend .ckey { flex-direction: column; gap: 10px; }
   .mapside > .legend .cb { width: 100%; }
-  .line-slot { bottom: var(--dock-cover, 10px); }
+  .line-slot { right: 10px; top: 56px; }
   /* a fixed height (main.ts sets it from the dock's width), so switching what the dock shows never resizes the map */
   .dock-body { height: var(--dock-body-h, 36dvh); overflow-y: auto; overscroll-behavior: contain; }
 }
@@ -613,7 +615,7 @@ table.smap tr.iv td small { display: block; font-size: var(--fs-caption); color:
 /* the grip on the dock's top edge: drag it for the dock's height (wide screens, open) */
 .dock-grip { display: none; }
 @media (min-width: 1101px) {
-  .dock:not(.folded) .dock-grip { display: block; position: absolute; left: 0; right: 0; top: -7px; height: 14px; cursor: ns-resize; z-index: 2; touch-action: none; }
+  .dock:not(.folded) .dock-grip { display: block; position: absolute; left: 0; right: 0; top: -7px; height: 14px; cursor: ns-resize; z-index: 4; touch-action: none; }
   .dock-grip::after { content: ''; position: absolute; left: 50%; top: 3px; width: 48px; height: 8px; margin-left: -24px; border-radius: 4px;
     background: var(--mute); border: 2px solid var(--card); box-sizing: border-box; }
   .dock-grip:hover::after, .dock.sizing .dock-grip::after { background: var(--ink); }
@@ -635,7 +637,7 @@ table.smap tr.iv td small { display: block; font-size: var(--fs-caption); color:
 .dock-scale > .ds-neck { justify-self: center; width: min(100%, max(420px, var(--nw))); }
 @media (min-width: 1101px) {
   .dock-scale { height: calc(var(--dock-body-h, 36dvh) - 18px); }
-  .dock-scale > .ds-side { align-self: stretch; overflow-y: auto; overscroll-behavior: contain; padding-right: 6px; }
+  .dock-scale > .ds-side { align-self: stretch; overflow-y: auto; overscroll-behavior: contain; padding: 0 6px 0 6px; margin-left: -6px; }   /* (room at the left for a mode's ring, which its scrolling would clip) */
   /* the scale's line two lines tall whichever scale or mode is picked: the list of them under it stays put (F74) */
   :has(> .ds-foot.of-scale) > .ds-text > .ds-title { min-height: calc(2lh + 4px); }   /* the picked scale's heading: one or two lines */
 }
@@ -1044,7 +1046,7 @@ table.harm.over .rub { color: #c2410c; }
 /* a chord shown, not gone to (F139): as a move's other chord is on the map */
 .pchip.mv[aria-pressed="true"] { border-color: var(--mv-to); box-shadow: 0 0 0 1px var(--mv-to) inset; }
 .pchip.mv { user-select: none; -webkit-user-select: none; }
-.lc-say { margin: 6px 0 0; font-size: var(--fs-small); color: var(--ink-2); max-width: 330px; }
+.lc-say { margin: 6px 0 0; font-size: var(--fs-small); color: var(--ink-2); max-width: 260px; }
 /* the note in the bass (F130) */
 .twins { margin: 6px 0 0; }
 .pchip.sounding { background: var(--selected); border-color: var(--selected); color: var(--on-ink); }
@@ -1070,7 +1072,6 @@ table.harm.over .rub { color: #c2410c; }
 /* the level switch in the top bar */
 .seg.level button { min-width: 0; padding: 6px 11px; font: inherit; font-size: var(--fs-ui); }
 
-.lc-vl { font-weight: 500; color: var(--mute); }
 .layers .tg[hidden], .seg button[hidden] { display: none; }
 /* the neck by level: Beginner reads names only in the dots; Advanced rings the chord scale's avoid notes red */
 body[data-level="beginner"] .ds-neck .sc-iv { display: none; }
@@ -1238,11 +1239,19 @@ header { padding: 0 0 6px; }
 .ricon.build[aria-pressed="true"], .ricon.build[aria-pressed="true"]:hover { background: var(--selected); border-color: var(--selected); color: var(--on-ink); }
 svg.map.building :is(g.note, g.tri) { cursor: copy; }
 /* the boxes' chords in the map's colors: where a move starts, where it lands; the one being built outlined (F143) */
-.cinput.on { border-color: var(--mv-from); color: var(--mv-from); font-weight: 600; }
-.cinput.to.on { border-color: var(--mv-to); color: var(--mv-to); }
-.cinput.target, .cinput.target:focus { outline: 2.5px solid var(--mv-from); outline-offset: 1px; }
-.cinput.to.target, .cinput.to.target:focus { outline-color: var(--mv-to); }
-.cinput.to.waits { border-color: var(--line-strong); color: var(--mute); font-weight: 400; }
+.cinput.on { color: var(--mv-from); font-weight: 600; }
+.cinput.to.on { color: var(--mv-to); }
+.cinput.to.waits { color: var(--mute); font-weight: 400; }
+/* a box and what acts on its chord, build and add, are one control (F151); its edge carries the chord's color */
+.cgroup { display: inline-flex; align-items: stretch; border: 1px solid var(--line-strong); border-radius: var(--radius-sm); background: var(--card); overflow: hidden; }
+.cgroup .cinput, .cgroup .cinput:focus { border: 0; border-radius: 0; outline: none; background: transparent; }
+.cgroup > :is(.ricon, .takeb) { height: auto; min-height: 28px; border: 0; border-left: 1px solid var(--line); border-radius: 0; }
+.cgroup > :is(.ricon, .takeb):focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.cgroup:has(.cinput.on) { border-color: var(--mv-from); } .cgroup.to:has(.cinput.on) { border-color: var(--mv-to); }
+.cgroup:has(.cinput.waits) { border-color: var(--line-strong); } .cgroup:has(.cinput.bad) { border-color: #b42318; }
+.cgroup:has(.cinput:focus) { outline: 2px solid var(--accent); outline-offset: -1px; }
+.cgroup:has(.cinput.target) { outline: 2.5px solid var(--mv-from); outline-offset: 1px; } .cgroup.to:has(.cinput.target) { outline-color: var(--mv-to); }
+.chordbox > .swap { margin: 0 10px; }
 .toolbar .layers .vsep { margin: 0 8px 0 2px; }
 @media (max-width: 1420px) { .toolbar .cinput { width: 6em; } .layers .color > .k { display: none; }
   .toolbar .layers { gap: 4px; padding: 6px 8px; } .chordbox, .tobox { gap: 4px; } .toolbar .layers .vsep { margin: 0 4px 0 0; } .toolbar .toggle { padding: 3px 7px 3px 6px; } .toolbar .cinput { padding: 4px 8px; } }
@@ -1259,7 +1268,7 @@ svg.map.building :is(g.note, g.tri) { cursor: copy; }
   .hd-tools > .level-hint .x-close { margin: -2px 0; }
   .hd-tools > .fb-link { grid-column: 2; justify-self: end; padding: 4px 14px; }
   /* the dock: its title and fold at its top left, beside the neck's controls, over the key's column */
-  .dock.side:not(.folded) > .dock-bar { position: absolute; z-index: 3; left: 8px; top: 7px; padding: 0; gap: 4px; }
+  .dock.side:not(.folded) .dock-bar { position: absolute; z-index: 3; left: 8px; top: 7px; padding: 0; gap: 4px; }
   .dock.side:not(.folded) .dock-bar { border-bottom: 0; }
   .dock.side:not(.folded) .dock-scale > .ds-side { margin-top: 30px; }   /* (under the dock's title: the column scrolls below it) */
   /* the neck's controls stay whole over a neck narrower than they are: centered, running into the column's margins */
@@ -1301,10 +1310,10 @@ svg.map.building :is(g.note, g.tri) { cursor: copy; }
 .dock .ds-bar > .ds-tools, .dock.side .ds-bar > .ds-tools { justify-content: flex-start; box-sizing: border-box; }
 .ds-bar:not(.two) { display: flex; align-items: center; gap: 14px; margin: 2px 0 6px; box-sizing: border-box; }
 .ds-bar:not(.two) > * { margin: 0; }
-.ds-bar.menu { gap: 7px; }
+.ds-bar.menu { gap: 5px; }
 .ds-bar.menu .ds-tools .long { display: none; } .ds-tools button .long { white-space: pre; }
 .ds-bar.menu .ds-tools { gap: 5px; } .ds-bar.menu .ds-tools .seg.small button { padding-inline: 5.5px; } .ds-bar.menu .dbass { gap: 3px; } .ds-bar.menu .dbass select { padding: 0; }
-.ds-bar.menu .ds-subject { gap: 5px; } .ds-bar.menu .ds-subject .pc { padding: 4px 9px; } .ds-bar.menu .pc-rule { margin: 0 2px; }
+.ds-bar.menu .ds-subject { gap: 5px; } .ds-bar.menu .ds-subject .pc { padding: 4px 8px; } .ds-bar.menu .pc-rule { margin: 0 2px; }
 .ds-bar:not(.two) > .ds-tools { flex: none; }
 .ds-bar:not(.two) > .ds-subject { flex: 0 1 auto; min-width: 0; }
 .ds-bar .ds-subject > * { flex: none; }
@@ -1359,27 +1368,26 @@ svg.map .seam path, .seam-key path { fill: var(--accent); }
 .keygrid.moded button[aria-pressed="true"] { background: var(--card); color: var(--ink); box-shadow: inset 0 0 0 2px var(--selected); }
 .takeb:hover, .ricon:hover:not(:disabled) { background: var(--soft); }
 .ricon, .takeb { width: 28px; height: 28px; display: grid; place-items: center; padding: 0; border: 1px solid var(--line); border-radius: 6px; background: var(--card); color: var(--ink); cursor: pointer; flex: none; }
-.ricon:disabled { opacity: .35; cursor: default; }
-/* the dock's two tabs, and its fold (F123) */
-.dock-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 6px 10px; }
-.dock-tabs { display: flex; gap: 2px; }
-.dock-tabs button { font: inherit; font-size: var(--fs-ui); font-weight: 600; line-height: 20px; padding: 4px 10px; border: 0; border-radius: 9px; background: none; color: var(--ink-2); cursor: pointer; white-space: nowrap; }
-.dock-tabs button:hover { background: var(--soft); }
-.dock-tabs button[aria-selected="true"] { background: var(--selected); color: var(--on-ink); }
-.dcount:not(:empty) { margin-left: 6px; font-weight: 700; }
-.dock-tabs .added { animation: added 1.2s ease-out; }
+.ricon:disabled, .takeb:disabled { opacity: .35; cursor: default; } .takeb:disabled:hover { background: var(--card); }
+/* the dock's two parts, one on the other, each named by the button that folds it (F123, F145) */
+.dock-bar { display: flex; align-items: center; gap: 4px; padding: 5px 8px; }
+.dock-neck, .dock-comp { position: relative; }
+.dock-comp:not([hidden]) + .dock-neck { border-top: 1px solid var(--line-strong); }
+.dock-comp > .dock-name { position: absolute; left: 8px; top: 7px; z-index: 3; }
+.dock-name { display: inline-flex; align-items: center; gap: 5px; font: inherit; font-size: var(--fs-ui); font-weight: 700; line-height: 20px; padding: 4px 6px; border: 0; border-radius: 8px; background: none; color: var(--ink); cursor: pointer; white-space: nowrap; }
+.dock-name:hover { background: var(--soft); }
+.fb-chev { display: grid; place-items: center; }
+.dcount { padding: 0 6px; border-radius: 9px; background: var(--selected); color: var(--on-ink); font-size: var(--fs-small); line-height: 18px; } .dcount:empty { display: none; }
+.dock-name.added { animation: added 1.2s ease-out; }
 @keyframes added { 0%, 40% { background: var(--gold); color: var(--ink); } }
-.dock-fold { display: grid; place-items: center; width: 28px; height: 28px; padding: 0; border: 0; border-radius: 8px; background: none; color: var(--ink); cursor: pointer; flex: none; }
-.dock-fold:hover { background: var(--soft); }
-:is(.dock-tabs button, .dock-fold, .cicon):focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+:is(.dock-name, .cicon):focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
 .dbass { display: inline-flex; align-items: center; gap: 5px; font-size: var(--fs-small); color: var(--ink-2); }
+.dbass::before { content: ''; width: 1px; height: 20px; margin: 0 5px 0 0; background: var(--line-strong); }   /* (its own rule: what is added, then what the shape stands on) */
 .dbass select { height: 28px; border: 1px solid var(--card-border); border-radius: var(--radius-sm); background: var(--card); padding: 0 4px; font-size: var(--fs-small); font-weight: 600; color: var(--ink); }
-.addb circle:nth-of-type(2) { transition: fill .15s; } .addb:hover circle:nth-of-type(2) { fill: var(--soft); }
+.addb:hover rect { fill: var(--soft); } .addb:focus-visible { outline: none; } .addb:focus-visible rect { stroke: var(--accent); }
 /* the Composer (DO-6, DO-14): its tools in one row, then the timeline, scrolled sideways */
-.dock-pane[hidden], .composer[hidden] { display: none; }
+.dock-pane[hidden], .dock-comp[hidden] { display: none; }
 .composer { outline: none; position: relative; }
-.dock.composing .dock-body { height: auto; overflow: visible; }
-.dock.composing .dock-grip { display: none; }
 .cbar { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 3px; padding: 6px 10px; }
 .cicon { width: 29px; height: 29px; display: grid; place-items: center; padding: 0; flex: none; border: 1px solid var(--line); border-radius: 8px; background: var(--card); color: var(--ink); cursor: pointer; }
 .cicon:hover:not(:disabled) { background: var(--soft); }
@@ -1389,6 +1397,7 @@ svg.map .seam path, .seam-key path { fill: var(--accent); }
 .csep { width: 1px; height: 20px; background: var(--line-strong); margin: 0 2px; }
 .cgap { flex: 1; }
 .ck, .cbeats { font-size: var(--fs-small); color: var(--ink-2); }
+.ctime { font-size: var(--fs-small); color: var(--ink-2); font-variant-numeric: tabular-nums; white-space: nowrap; margin-left: 5px; } .ctime b { color: var(--ink); font-weight: 600; } .ctime[hidden] { display: none; }
 .cbeats { min-width: 46px; text-align: center; } .cbeats b { color: var(--ink); font-size: var(--fs-ui); margin-right: 4px; }
 .cbpm, .cmeter { height: 29px; border: 1px solid var(--line); border-radius: 8px; background: var(--card); color: var(--ink); font: inherit; font-size: var(--fs-ui); font-weight: 600; }
 .cbpm { width: 44px; text-align: center; padding: 0; } .cmeter { padding: 0 3px; }
@@ -1403,10 +1412,10 @@ svg.map .seam path, .seam-key path { fill: var(--accent); }
 .clanes { position: relative; width: 48px; flex: none; border-right: 1px solid var(--line); font-size: var(--fs-small); color: var(--ink-2); }
 .clanes span { position: absolute; left: 10px; }
 .cscroll { flex: 1; min-width: 0; overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain; }
-.ctrack { position: relative; min-width: 100%; }
-.cline { position: absolute; top: 0; bottom: 0; border-left: 1.5px solid var(--line-strong); padding-left: 5px; font-size: var(--fs-caption); line-height: 16px; color: var(--mute); }
+.ctrack { position: relative; min-width: 100%; cursor: pointer; touch-action: pan-x; user-select: none; -webkit-user-select: none; }
+.cline { position: absolute; top: 0; bottom: 0; border-left: 1.5px solid var(--line-strong); padding-left: 12px; font-size: var(--fs-caption); line-height: 16px; color: var(--mute); }
 .cline.end { border-left-width: 4px; }
-.ctick { position: absolute; top: 11px; height: 6px; border-left: 1px solid var(--line-strong); }
+.ctick { position: absolute; top: 10px; height: 8px; border-left: 1px solid var(--line-strong); }
 .cslot { position: absolute; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; overflow: hidden; border: 1px solid var(--line-strong); border-radius: 7px; background: var(--card); cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; }
 .cslot b { font-size: var(--fs-body); line-height: 18px; white-space: nowrap; }
 .cslot.side { flex-direction: row; gap: 14px; } .cslot.side b { font-size: var(--fs-heading); }
@@ -1417,15 +1426,26 @@ svg.map .seam path, .seam-key path { fill: var(--accent); }
 .cslot:hover { border-color: var(--ink-2); }
 .cslot.sel { border-color: var(--mv-from); box-shadow: inset 0 0 0 1px var(--mv-from); }
 .cslot.sounding { background: var(--accent-soft); }
-.cslot.moving { opacity: .4; } .cslot.into { outline: 3px solid var(--mv-from); outline-offset: -3px; }
+.cslot.moving { border-style: dashed; box-shadow: none; background: transparent; } .cslot.moving > * { opacity: .25; }
+.cslot.cheld { z-index: 6; margin-top: -5px; pointer-events: none; border: 2px solid var(--mv-from); background: var(--card); box-shadow: 0 10px 22px rgba(16, 24, 40, .32); }
+.composer.dragging, .composer.dragging * { cursor: grabbing; }
+ .cslot.into { outline: 3px solid var(--mv-from); outline-offset: -3px; }
 .clen { position: absolute; right: 0; top: 0; bottom: 0; width: 10px; cursor: ew-resize; }
 .clen::after { content: ''; position: absolute; right: 3px; top: calc(50% - 9px); height: 18px; border-right: 2.5px solid var(--ink-2); border-radius: 2px; opacity: 0; }
 .cslot:hover .clen::after, .cslot.sel .clen::after { opacity: 1; }
-.cdrop { position: absolute; top: 14px; width: 4px; border-radius: 2px; background: var(--mv-from); z-index: 4; pointer-events: none; }
+.cdrop { position: absolute; top: 14px; width: 6px; margin-left: -1px; border-radius: 3px; background: var(--mv-from); box-shadow: 0 0 0 2px var(--card); z-index: 7; pointer-events: none; }
 .cbassn { position: absolute; height: 16px; border-radius: 4px; background: var(--bass-soft); color: var(--ink); font-size: var(--fs-caption); font-weight: 700; line-height: 16px; padding: 0 6px; overflow: hidden; }
 .cjoins { position: absolute; left: 0; top: 0; pointer-events: none; } .cjoins line { stroke: var(--bass); stroke-width: 2; }
-.chead { position: absolute; top: 0; bottom: 0; width: 2px; background: var(--home); z-index: 3; pointer-events: none; }
-.chead::before { content: ''; position: absolute; left: -5px; top: 0; border: 6px solid transparent; border-top-color: var(--home); }
+/* the marker: where play starts, and what sounds now (F152); a faint one under the pointer shows the beat a press goes to */
+.chead, .cghost { position: absolute; top: 0; bottom: 0; width: 3px; margin-left: -1px; background: var(--accent); z-index: 3; pointer-events: none; }
+.chead { box-shadow: 0 0 0 1.5px var(--card); }
+.chead::before, .cghost::before { content: ''; position: absolute; left: -7px; top: 0; width: 17px; height: 17px; background: var(--accent); clip-path: polygon(0 0, 100% 0, 100% 55%, 50% 100%, 0 55%); }
+.cghost { opacity: .4; } .cghost[hidden] { display: none; }
 .cempty { position: absolute; left: 14px; top: 20px; margin: 0; font-size: var(--fs-ui); color: var(--ink-2); white-space: nowrap; }
-.dock.side.composing > .dock-body .cbar { padding-left: 256px; min-height: 42px; }
+.clength { display: inline-flex; align-items: center; gap: 3px; }
+.dock-comp { container-type: inline-size; }
+.dock-comp .cbar { padding-left: 158px; min-height: 42px; }
+/* one row on a laptop: the tools closer together (F154) */
+@container (max-width: 1060px) { .dock-comp .cbar { padding-left: 152px; padding-right: 8px; column-gap: 1px; } .cbar .cicon { width: 27px; } .cbar .cicon.play { width: 32px; } .cbar .csep { margin: 0; } .cbar .ck { display: none; }
+  .cbar .cbpm { width: 36px; } .cbar .cbeats { min-width: 0; padding: 0 1px; } .cbar .cbeats b { margin-right: 3px; } .clength { gap: 1px; } .cbar .ctime { margin-left: 3px; } }
 .genre { margin: 14px 0 0; }

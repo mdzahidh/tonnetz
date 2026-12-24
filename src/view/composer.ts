@@ -1,4 +1,4 @@
-// The Composer (DO-6, DO-14, COMP-4; F123, F125): the user's own progression in time, a tab beside the neck in both views.
+// The Composer (DO-6, DO-14, COMP-4; F123, F125): the user's own progression in time, over the neck in both views.
 // Chords and rests stand on a timeline in beats and bars, each chord with the shape it is played in and, under them, the
 // bass line those shapes make. It says what is there and nothing about what it means: a chord's job in the key is a reading,
 // and the panel gives it to whoever asks (G12). The chord chosen here is the chord chosen everywhere (F136): the map, the
@@ -11,7 +11,7 @@ import type { Frets } from './grips';
 import { tonicName } from './homeMap';
 import { playSong } from './play';
 import { popup } from './popup';
-import { sameChord } from './progRow';
+import { addIcon, sameChord } from './progRow';
 import { BPM, change, clear, gripOf, lengthOf, LONGEST, moveInto, moveSong, moveTo, pitches, put, readSong, remove, setLength, slotAt, startOf, writeSong, type Slot, type Song } from './song';
 import { H, S } from './svg';
 import { pcOf, pretty } from './theory';
@@ -27,6 +27,8 @@ interface Host {
   /** the chord sounding, on the map and the neck; null when it stops */
   sound(c: TypedChord | null, grip?: Frets | null): void;
   move(tonic: string): void;
+  /** is there height for the chords' shapes, with the map still readable */
+  roomy(): boolean;
   /** its height, or how many chords it holds, changed */
   changed(): void;
 }
@@ -35,8 +37,8 @@ const ICON: Record<string, string> = {
   start: 'M4 4v9 #M13 4v9L6.5 8.5z', play: '#M5 3.5l9 5-9 5z', pause: '#M4.6 4h2.6v9H4.6z #M9.8 4h2.6v9H9.8z', stop: '#M4.5 4.5h8v8h-8z',
   loop: 'M3 8V7a3 3 0 0 1 3-3h7M11 1.8 13.4 4 11 6.2M14 9v1a3 3 0 0 1-3 3H4M6 10.8 3.6 13 6 15.2', click: 'M6 3h5l2.5 11h-10zM8.5 10.5 13 4',
   undo: 'M6 3 3 6l3 3M3 6h7a3.5 3.5 0 0 1 0 7H7', redo: 'M11 3l3 3-3 3M14 6H7a3.5 3.5 0 0 0 0 7h3', minus: 'M4 8.5h9', plus: 'M4 8.5h9M8.5 4v9',
-  add: 'M3.4 4.5h4.8a1.6 1.6 0 0 1 1.6 1.6v4.8a1.6 1.6 0 0 1-1.6 1.6H3.4a1.6 1.6 0 0 1-1.6-1.6V6.100a1.6 1.6 0 0 1 1.6-1.6z M13.6 6v5 M11.300 8.5h4.600',
   rest: 'M5 2.5l3.6 4-2 2 2.8 3.3c-2.6-1-4 .5-2 2.7 M13.6 6v5 M11.100 8.5h5', clear: 'M6.2 13.5 2.6 9.9a1 1 0 0 1 0-1.4L8 3.100a1 1 0 0 1 1.4 0l4 4a1 1 0 0 1 0 1.4l-5 5z M5.4 5.700l5.3 5.300 M8 13.5h6.5',
+  left: 'M10 4h4.200v9H10z M7.200 8.5H2.400 M4.900 6 2.400 8.500 4.900 11', right: 'M7 4H2.800v9H7z M9.800 8.5h4.800 M12.100 6l2.500 2.500-2.500 2.500',
   del: 'M3 4.7h11 M6.5 4.5V3h4v1.5 M4.3 4.7l.7 9.3h7l.7-9.3 M7 7.3v4 M10 7.3v4', shapes: 'M3 4h11 M3 8.5h11 M3 13h11 M6 4v9 M11 4v9',
   more: '#M8.5 2.6a1.5 1.5 0 1 1 0 3a1.5 1.5 0 1 1 0-3z #M8.5 7a1.5 1.5 0 1 1 0 3a1.5 1.5 0 1 1 0-3z #M8.5 11.4a1.5 1.5 0 1 1 0 3a1.5 1.5 0 1 1 0-3z',
 };
@@ -46,7 +48,9 @@ const icon = (k: string) => { const g = S('svg', { viewBox: '0 0 17 17', width: 
 const MAC = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent), CMD = MAC ? '⌘' : 'Ctrl+';
 
 export function makeComposer(host: Host) {
-  let song: Song = { slots: [], at: -1 }, meter = 4, bpm = TEMPO, loop = false, click = false, shapes = true;
+  let song: Song = { slots: [], at: -1 }, meter = 4, bpm = TEMPO, loop = false, click = false;
+  /** with the chords' shapes or without, as the user chose; null: as there is height for them */
+  let wants: boolean | null = null, shapes = true;
   let past: Song[] = [], next: Song[] = [], clip: Slot | null = null, menu: 'add' | 'more' | null = null;
   /** where it was paused, in beats, and the slot it was started from; `stop` while it plays */
   let paused: number | null = null, from = 0, stop: (() => void) | null = null;
@@ -54,11 +58,11 @@ export function makeComposer(host: Host) {
   const q = new URLSearchParams(location.search), linked = q.get('row');
   const time = (m: unknown, b: unknown) => { if (Number(m) === 3) meter = 3; const t = Math.round(Number(b)); if (t) bpm = Math.max(BPM[0], Math.min(BPM[1], t)); };
   const take = (text: string) => { song = { slots: readSong(text, meter), at: 0 }; if (!song.slots.length) song.at = -1; };
-  try { const s = JSON.parse(localStorage.getItem(STORE) || '{}'); shapes = s.shapes !== false; if (linked === null) { time(s.meter, s.bpm); take(String(s.row ?? '')); } } catch { /* no storage */ }
+  try { const s = JSON.parse(localStorage.getItem(STORE) || '{}'); wants = typeof s.shapes === 'boolean' ? s.shapes : null; if (linked === null) { time(s.meter, s.bpm); take(String(s.row ?? '')); } } catch { /* no storage */ }
   if (linked !== null) { time(q.get('meter'), q.get('bpm')); take(linked); }
   function keep() {
     const row = writeSong(song.slots, meter), on = host.read().open && song.slots.length > 0;
-    try { localStorage.setItem(STORE, JSON.stringify({ row, meter, bpm, shapes })); } catch { /* no storage */ }
+    try { localStorage.setItem(STORE, JSON.stringify({ row, meter, bpm, shapes: wants })); } catch { /* no storage */ }
     const u = new URL(location.href), set = (k: string, v: string) => { if (on && v) u.searchParams.set(k, v); else u.searchParams.delete(k); };
     set('row', row); set('meter', meter === 4 ? '' : String(meter)); set('bpm', bpm === TEMPO ? '' : String(bpm));
     if (u.href !== location.href) try { history.replaceState(history.state, '', u); } catch { /* the browser limits how often */ }
@@ -71,20 +75,21 @@ export function makeComposer(host: Host) {
   const here = (): Slot | undefined => song.slots[song.at];
   const called = (n: string) => { const { key, lv } = host.read(); return lv === 'beginner' ? beginnerChordName(n, key) : n; };
   // where each beat stands: a bar is as wide as its shortest chord needs, so every shape can be read
-  let perBeat: number[] = [], barX: number[] = [0];
+  const EDGE = 10;   // room at the left for the marker on the first beat
+  let perBeat: number[] = [], barX: number[] = [EDGE];
   function measure() {
     const bars = Math.max(1, Math.ceil(lengthOf(song.slots) / meter));
     perBeat = Array(bars).fill(shapes ? 46 : 36);
     song.slots.forEach((s, i) => { if (!s.name) return;
       const a = startOf(song.slots, i), k = Math.floor(a / meter), seg = Math.min(s.beats, (k + 1) * meter - a), g = shapes ? gripOf(s) : null;
       perBeat[k] = Math.max(perBeat[k], Math.ceil(Math.max(g ? gripWidth(g) + 9 : 0, called(s.name).length * 9.5 + 16) / seg)); });
-    barX = [0]; perBeat.forEach((w, i) => barX.push(barX[i] + w * meter));
+    barX = [EDGE]; perBeat.forEach((w, i) => barX.push(barX[i] + w * meter));
   }
   const X = (b: number) => { const k = Math.min(perBeat.length - 1, Math.floor(b / meter)); return barX[k] + (b - k * meter) * perBeat[k]; };
   const beatAt = (x: number) => { let k = barX.findIndex((_, i) => x < barX[i + 1]); if (k < 0) k = perBeat.length - 1; return Math.max(0, k * meter + (x - barX[k]) / perBeat[k]); };
 
   const btn = (k: string, label: string, go: () => void, o: { cls?: string; on?: boolean; off?: boolean } = {}) => {
-    const b = H('button', { type: 'button', class: 'cicon ' + (o.cls ?? ''), title: label, 'aria-label': label.replace(/ \([^)]*\)$/, ''), ...(o.on === undefined ? {} : { 'aria-pressed': String(o.on) }) }, icon(k));
+    const b = H('button', { type: 'button', class: 'cicon ' + (o.cls ?? ''), title: label, 'aria-label': label.replace(/ \([^)]*\)$/, ''), ...(o.on === undefined ? {} : { 'aria-pressed': String(o.on) }) }, k === 'add' ? addIcon(18) : icon(k));
     b.disabled = !!o.off; b.addEventListener('click', () => { go(); el.focus({ preventScroll: true }); }); return b; };
   const sep = () => H('span', { class: 'csep', 'aria-hidden': 'true' });
   function menuOf(kind: 'add' | 'more', b: HTMLElement, items: () => (Node)[]) {
@@ -96,7 +101,7 @@ export function makeComposer(host: Host) {
     const s = here(), lone = !s, { key } = host.read();
     const tempo = H('input', { type: 'text', inputmode: 'numeric', class: 'cbpm', 'aria-label': 'Beats a minute', title: 'Tempo: type a number', value: String(bpm) });
     tempo.addEventListener('focus', () => tempo.select());
-    tempo.addEventListener('change', () => { const v = Math.round(Number(tempo.value)); if (v) bpm = Math.max(BPM[0], Math.min(BPM[1], v)); tempo.value = String(bpm); keep(); if (stop) { pause(); play(); } });
+    tempo.addEventListener('change', () => { const v = Math.round(Number(tempo.value)); if (v) bpm = Math.max(BPM[0], Math.min(BPM[1], v)); tempo.value = String(bpm); keep(); if (stop) { pause(); play(); } else drawBar(); });
     tempo.addEventListener('keydown', e => { e.stopPropagation(); if (e.key === 'Enter') { tempo.blur(); el.focus({ preventScroll: true }); } });
     const m = H('select', { class: 'cmeter', 'aria-label': 'Meter', title: 'Meter: beats in a bar' }, ...[3, 4].map(k => H('option', { value: k, ...(k === meter ? { selected: '' } : {}) }, `${k}/4`))) as HTMLSelectElement;
     m.addEventListener('change', () => { halt(); meter = Number(m.value); keep(); draw(); });
@@ -108,20 +113,25 @@ export function makeComposer(host: Host) {
       btn('start', 'To the start', () => { halt(); choose(0); }, { off: lone }), btn(stop ? 'pause' : 'play', stop ? 'Pause (Space)' : 'Play from here (Space)', toggle, { cls: 'play', off: lone }),
       btn('stop', 'Stop, and back to where it started', back, { off: !stop && paused === null }),
       btn('loop', 'Loop: play it round and round', () => { loop = !loop; drawBar(); }, { on: loop }), btn('click', 'Metronome', () => { click = !click; drawBar(); if (stop) { pause(); play(); } }, { on: click }),
-      tempo, H('span', { class: 'ck' }, 'bpm'), m, sep(),
+      tempo, H('span', { class: 'ck' }, 'bpm'), m, H('span', { class: 'ctime', title: 'Time at the marker, and of the whole', ...(lone ? { hidden: '' } : {}) }, H('b', {}, clock(at())), ` / ${clock(lengthOf(song.slots))}`), sep(),
       menuOf('add', btn('add', 'Add a chord', () => { menu = menu === 'add' ? null : 'add'; drawBar(); }), () => { const os = host.offers();
         return os.length ? os.map(o => line(() => { menu = null; add([{ name: o.c.name, beats: meter }], true); }, H('b', {}, called(o.c.name)), H('span', {}, o.what))) : [H('p', {}, 'Pick a chord on the map, or type one in the Chord box.')]; }),
       btn('rest', 'Insert a rest', () => add([{ name: null, beats: meter }], true)), btn('clear', 'Clear: leave a rest, so what follows keeps its beat (⌫)', () => edit(clear), { off: !s?.name }),
       btn('del', 'Delete: take it out and close the gap (⇧⌫)', () => edit(remove), { off: lone }), sep(),
-      btn('minus', 'Shorter by a beat', () => edit(x => setLength(x, s!.beats - 1)), { off: lone || s.beats < 2 }), H('span', { class: 'cbeats', 'aria-live': 'polite' }, H('b', {}, s ? String(s.beats) : '–'), s?.beats === 1 ? 'beat' : 'beats'),
-      btn('plus', 'Longer by a beat, taken from what follows', () => edit(x => setLength(x, s!.beats + 1)), { off: lone || s.beats >= LONGEST }), sep(),
+      btn('left', 'Move it earlier, before the one at its left (⇧←)', () => edit(x => moveTo(x, x.at - 1)), { off: lone || song.at < 1 }), btn('right', 'Move it later, after the one at its right (⇧→)', () => edit(x => moveTo(x, x.at + 2)), { off: lone || song.at >= song.slots.length - 1 }), sep(),
+      H('span', { class: 'clength' }, btn('minus', 'Shorter by a beat', () => edit(x => setLength(x, s!.beats - 1)), { off: lone || s.beats < 2 }), H('span', { class: 'cbeats', 'aria-live': 'polite' }, H('b', {}, s ? String(s.beats) : '–'), s?.beats === 1 ? 'beat' : 'beats'),
+      btn('plus', 'Longer by a beat, taken from what follows', () => edit(x => setLength(x, s!.beats + 1)), { off: lone || s.beats >= LONGEST })), sep(),
       btn('undo', `Undo (${CMD}Z)`, () => step(past, next), { off: !past.length }), btn('redo', `Redo (${MAC ? '⇧⌘Z' : 'Ctrl+Shift+Z'})`, () => step(next, past), { off: !next.length }),
-      H('span', { class: 'cgap' }), btn('shapes', shapes ? 'Hide the chords’ shapes: names only' : 'Show the chords’ shapes', () => { shapes = !shapes; keep(); draw(); }, { on: shapes }),
+      H('span', { class: 'cgap' }), btn('shapes', shapes ? 'Hide the chords’ shapes: names only' : 'Show the chords’ shapes', () => { wants = !shapes; keep(); draw(); }, { on: shapes }),
       menuOf('more', btn('more', 'More: another key, a link, start again', () => { menu = menu === 'more' ? null : 'more'; drawBar(); }), () => [...(lone ? [] : [move, link]), line(() => { menu = null; edit(() => ({ slots: [], at: -1 })); }, 'Take everything out')]));
   }
-  const TOP = 18, BASS = 40;
+  /** beats as time at the tempo, as a player's transport shows it (F155): 0:05 */
+  const clock = (beats: number) => { const s = Math.floor(beats * 60 / bpm + 1e-6); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; };
+  const at = () => paused ?? (song.slots.length ? startOf(song.slots, song.at) : 0);
+  const TOP = 20, BASS = 40;
   function draw() {
-    drawBar(); measure();
+    if (!host.read().open) { host.changed(); return; }
+    shapes = wants ?? host.roomy(); drawBar(); measure();
     const { slots, at } = song, tall = shapes ? GRIP_H + 21 : 30, by = TOP + tall + 7, bars = perBeat.length, inside: (Node)[] = [];
     el.classList.toggle('names', !shapes);
     lanes.replaceChildren(H('span', { style: `top:${by + 12}px`, title: 'The lowest note of each shape, higher where it is higher in pitch' }, 'Bass'));
@@ -151,11 +161,11 @@ export function makeComposer(host: Host) {
       inside.push(H('div', { class: 'cbassn', style: `left:${x0}px;top:${top}px;width:${w}px`, title: 'The lowest note of this shape' }, n ? pretty(n) : ''));
     });
     if (!slots.length) inside.push(H('p', { class: 'cempty' }, 'Add a chord here, or press + on a chord on the map, on the neck or in the panel.'));
-    inside.push(joins, H('div', { class: 'chead', ...(slots.length ? {} : { hidden: '' }) }));
+    inside.push(joins, H('div', { class: 'cghost', hidden: '' }), H('div', { class: 'chead', ...(slots.length ? {} : { hidden: '' }) }));
     track.replaceChildren(...inside); head(paused ?? (slots.length ? startOf(slots, at) : 0));
     host.changed();
   }
-  const head = (beat: number) => { const h = track.querySelector<HTMLElement>('.chead'); if (h) h.style.left = `${X(beat)}px`; };
+  const head = (beat: number) => { const h = track.querySelector<HTMLElement>('.chead'); if (h) h.style.left = `${X(beat)}px`; const t = bar.querySelector('.ctime b'), s = clock(beat); if (t && t.textContent !== s) t.textContent = s; };
   /** the slot at hand marked and in sight, without drawing the rest again */
   function mark(i: number, on = false) {
     track.querySelectorAll<HTMLElement>('.cslot').forEach(b => { const me = Number(b.dataset.i) === i; b.classList.toggle('sel', me); b.classList.toggle('sounding', me && on); });
@@ -178,9 +188,14 @@ export function makeComposer(host: Host) {
   function drag(e: PointerEvent, moved: (x: number, far: boolean) => void, done: (far: boolean) => void) {
     if (e.button) return;
     e.preventDefault(); e.stopPropagation(); el.focus({ preventScroll: true });
-    const x0 = e.clientX; let far = false;
-    const mv = (v: PointerEvent) => { far ||= Math.abs(v.clientX - x0) > 5; moved(v.clientX - track.getBoundingClientRect().left, far); };
-    const end = (v: Event) => { removeEventListener('pointermove', mv); removeEventListener('pointerup', end); removeEventListener('pointercancel', end); done(far && v.type === 'pointerup'); };
+    const x0 = e.clientX; let far = false, at = x0, turn = 0;
+    const tell = () => moved(at - track.getBoundingClientRect().left, far);
+    const mv = (v: PointerEvent) => { at = v.clientX; far ||= Math.abs(at - x0) > 5; tell(); };
+    // held at either end of the window, the timeline runs on under it (F154)
+    const run = () => { turn = requestAnimationFrame(run); if (!far) return; const r = scroll.getBoundingClientRect(), by = Math.min(0, at - r.left - 45) + Math.max(0, at - r.right + 45), was = scroll.scrollLeft;
+      if (by) scroll.scrollLeft += Math.sign(by) * Math.min(14, 2 + Math.abs(by) / 4); if (scroll.scrollLeft !== was) tell(); };
+    turn = requestAnimationFrame(run);
+    const end = (v: Event) => { cancelAnimationFrame(turn); removeEventListener('pointermove', mv); removeEventListener('pointerup', end); removeEventListener('pointercancel', end); done(far && v.type === 'pointerup'); };
     addEventListener('pointermove', mv); addEventListener('pointerup', end); addEventListener('pointercancel', end);
   }
   function stretch(e: PointerEvent, i: number) {
@@ -189,21 +204,35 @@ export function makeComposer(host: Host) {
       ok => { song = was; if (ok) edit(() => to); else draw(); });
   }
   function grab(e: PointerEvent, i: number) {
-    halt(); let gap: number | null = null, rest: number | null = null;
+    halt(); let gap: number | null = null, rest: number | null = null, held: HTMLElement | null = null;
+    // what is held, lifted off the timeline, goes with the pointer; its place stays as an outline (F154)
+    const box = e.currentTarget as HTMLElement, hold = e.clientX - box.getBoundingClientRect().left;
     const wipe = () => track.querySelectorAll('.cdrop, .into').forEach(m => { if (m.classList.contains('cdrop')) m.remove(); else m.classList.remove('into'); });
     drag(e, (x, far) => {
       if (!far) return;
+      if (!held) { held = box.cloneNode(true) as HTMLElement; held.classList.add('cheld'); held.removeAttribute('data-i'); track.append(held); el.classList.add('dragging'); }
+      held.style.left = `${x - hold}px`;
       wipe(); gap = rest = null; track.querySelectorAll<HTMLElement>(`.cslot[data-i="${i}"]`).forEach(b => b.classList.add('moving'));
       const { slots } = song, b = beatAt(x), k = b >= lengthOf(slots) ? slots.length : slotAt(slots, b), s = slots[k];
       if (s && k !== i && !s.name && slots[i].name) { rest = k; track.querySelectorAll(`.cslot[data-i="${k}"]`).forEach(m => m.classList.add('into')); return; }
       const g = s && b - startOf(slots, k) > s.beats / 2 ? k + 1 : k;
       if (g === i || g === i + 1) return;
       gap = g; track.append(H('div', { class: 'cdrop', style: `left:${X(Math.min(startOf(slots, g), lengthOf(slots) - 1e-9)) - 1}px;height:${(shapes ? GRIP_H + 21 : 30) + 8}px` }));
-    }, ok => { wipe(); if (!ok) { choose(i); return; } const s = { ...song, at: i }; if (rest !== null) edit(() => moveInto(s, rest!)); else if (gap !== null) edit(() => moveTo(s, gap!)); else choose(i); });
+    }, ok => { wipe(); held?.remove(); el.classList.remove('dragging'); if (!ok) { choose(i); return; } track.querySelectorAll('.moving').forEach(b => b.classList.remove('moving')); const s = { ...song, at: i }; if (rest !== null) edit(() => moveInto(s, rest!)); else if (gap !== null) edit(() => moveTo(s, gap!)); else choose(i); });
   }
-  // a press on the ruler: play from that beat
-  track.addEventListener('pointerdown', e => { const r = track.getBoundingClientRect(); if (e.target !== track && !(e.target as Element).matches('.cline, .ctick') || !song.slots.length || e.clientY - r.top > TOP) return;
-    const b = Math.min(Math.floor(beatAt(e.clientX - r.left) + 0.25), lengthOf(song.slots) - 1); choose(slotAt(song.slots, b)); paused = b; from = b; drawBar(); head(b); });
+  // a press anywhere but on a chord: the marker goes to the nearest beat, and follows a drag; under the pointer, a faint one
+  // shows where it would land (F152)
+  const nearest = (clientX: number) => Math.min(Math.round(beatAt(clientX - track.getBoundingClientRect().left)), lengthOf(song.slots) - 1);
+  const ghost = (b: number | null) => { const g = track.querySelector<HTMLElement>('.cghost'); if (!g) return; g.hidden = b === null; if (b !== null) g.style.left = `${X(b)}px`; };
+  const free = (e: Event) => song.slots.length > 0 && !(e.target as Element).closest('.cslot');
+  track.addEventListener('pointermove', e => ghost(!e.buttons && e.pointerType !== 'touch' && free(e) ? nearest(e.clientX) : null));
+  track.addEventListener('pointerleave', () => ghost(null));
+  track.addEventListener('pointerdown', e => {
+    if (!free(e) || e.button) return;
+    halt(); ghost(null); let b = nearest(e.clientX); head(b);
+    drag(e, x => { b = Math.min(Math.round(beatAt(x)), lengthOf(song.slots) - 1); head(b); },
+      () => { choose(slotAt(song.slots, b)); paused = b; from = b; drawBar(); head(b); });
+  });
 
   // ---- played
   function play() {
@@ -229,12 +258,13 @@ export function makeComposer(host: Host) {
     else if (cmd && k === 'y') step(next, past);
     else if (cmd && k === 'c' && s) clip = s; else if (cmd && k === 'x' && s) { clip = s; edit(remove); } else if (cmd && k === 'v' && clip) add([clip], true);
     else if (cmd || e.metaKey || e.ctrlKey) return;
+    else if (e.shiftKey && k === 'arrowleft') { if (song.at > 0) edit(x => moveTo(x, x.at - 1)); } else if (e.shiftKey && k === 'arrowright') { if (s && song.at < song.slots.length - 1) edit(x => moveTo(x, x.at + 2)); }
     else if (k === ' ') toggle(); else if (k === 'arrowleft') choose(song.at - 1); else if (k === 'arrowright') choose(song.at + 1); else if (k === 'home') choose(0); else if (k === 'end') choose(song.slots.length - 1);
     else if ((k === 'backspace' || k === 'delete') && s) edit(e.shiftKey || !s.name ? remove : clear);
     else return;
     e.preventDefault(); e.stopPropagation();
   });
-  return { el, linked: linked !== null && song.slots.length > 0, draw, keep, halt, count: () => song.slots.filter(s => s.name).length,
+  return { el, /** the window's height changed: with or without the shapes */ fit() { if (host.read().open && !stop && shapes !== (wants ?? host.roomy())) draw(); }, linked: linked !== null && song.slots.length > 0, draw, keep, halt, count: () => song.slots.filter(s => s.name).length,
     /** chords put in from anywhere else in the app: where they begin on the very chord chosen here, it is not put in twice (F124) */
     take(cs: TypedChord[]) { const s = here(), on = s?.name ? chordOf(s.name) : null, all = on && cs.length > 1 && sameChord(cs[0], on) ? cs.slice(1) : cs; add(all.map(c => ({ name: c.name, beats: meter })), false); },
     /** the chord on the neck, in the shape drawn there */

@@ -1,6 +1,6 @@
 ---
 title: The two rulers, VL and TD₁₂
-summary: The two rulers, VL and TD₁₂, derived in full: where the fret prices come from, the five groups of interval they fall into, pure TD against TD₁₂, and how chords of different sizes would be compared.
+summary: The two rulers, VL and TD₁₂, derived in full: where the fret prices come from, the five groups of interval they fall into, pure TD against TD₁₂, and how chords of different sizes are compared.
 group: The map
 see: td, vl, color, fiveLimit, intervalInversion
 ---
@@ -98,7 +98,7 @@ C to F minor is the same story. Pure, E to A♭ against a pure F minor is 32/25 
 
 ## Chords of different sizes
 
-A triad and a 7th chord cannot be linked one to one. The rule the model takes (not yet used by the app, which compares triads only): each note of the larger chord gets one partner in the smaller, a shared note is its own partner, and every note of the smaller chord is used, so a note may double. The least sum is the distance; between equal sizes it is TD₁₂ as above, and it is symmetric. Only the doubling is borrowed from four-part writing, where a complete V7 resolves to a tonic with a tripled root; the routes are the model's own. C to C7: C, E and G held, G to B♭, 2.46. G to C: 4.77. G7 to C: G held, B to E, D to G, F to C, 4.81, where a hand sends F to E and B to C.
+A triad and a 7th chord cannot be linked one to one. The rule the model takes (the app uses it for the two distances on a move's card; its colors compare triads only): each note of the larger chord gets one partner in the smaller, a shared note is its own partner, and every note of the smaller chord is used, so a note may double. The least sum is the distance; between equal sizes it is TD₁₂ as above, and it is symmetric. Only the doubling is borrowed from four-part writing, where a complete V7 resolves to a tonic with a tripled root; the routes are the model's own. C to C7: C, E and G held, G to B♭, 2.46. G to C: 4.77. G7 to C: G held, B to E, D to G, F to C, 4.81, where a hand sends F to E and B to C.
 
 The prices' quirk shows again: a major 3rd and a 5th (2.37 + 1.60 = 3.97) cost less than a half step (4.04). So an added note can open a cheaper route. C7 to C minor: B♭ takes E♭ by a 4th and frees E to double C by a 3rd, 3.97 against 4.04 for C to C minor. That is rare and small: of the dominant, major and minor 7th chords against triads lacking the 7th, one pair in eighteen comes out nearer than its triad, by at most 0.41 (C minor 7th to B, 7.20 against 7.61). A mean per move falls in two pairs out of three, and in most of them (384 of the 648) the total did not fall at all: the added note's own cheap link spread the same cost over more moves. So G7 to C would come out nearer than G to C only because the added F links by a cheap 5th. The mean reads what kind of moves a change makes; the sum, how far it goes.
 

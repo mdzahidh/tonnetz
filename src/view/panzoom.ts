@@ -31,7 +31,7 @@ export interface PanZoom {
    *  moves with it (the key's window, F39). At once where the system asks for less motion */
   slide(dx: number, dy: number, done?: () => void, step?: (e: number) => void): void;
   /** slide just far enough that `box` is whole in the free part of the map, the zoom kept; nothing moves if it already
-   *  is, or cannot be. `clear`: boxes to bring out sideways from under a card at the view's left, where there is room */
+   *  is, or cannot be. `clear`: boxes to bring out sideways from under a card at the view's left or right, where there is room */
   show(box: [number, number, number, number], clear?: { over: DOMRect; boxes: DOMRect[] }): void;
   /** whether a slide is under way */
   sliding(): boolean;
@@ -254,10 +254,11 @@ export function panZoom(svg: SVGSVGElement, inset: () => { left: number; right?:
       const len = [(r.width - i.left - (i.right ?? 0)) * s, (r.height - (i.top ?? 0) - i.bottom) * s];
       let [dx, dy] = [0, 1].map(k => box[k + 2] > len[k] ? 0 : Math.min(0, box[k] - at[k]) || Math.max(0, box[k] + box[k + 2] - at[k] - len[k]));
       if (clear) {
-        const [l] = toUser(clear.over.left, clear.over.top), [cr, top] = toUser(clear.over.right, clear.over.top), gap = 8 * s;
-        const under = clear.boxes.filter(b => b.y + b.height - dy > top && b.x + b.width - dx > l && b.x - dx < cr + gap);
-        const more = under.length ? cr + gap - Math.min(...under.map(b => b.x - dx)) : 0;
-        if (more > 0 && Math.max(...clear.boxes.map(b => b.x + b.width)) - dx + more <= x + len[0]) dx -= more;
+        const [l, top] = toUser(clear.over.left, clear.over.top), [cr, foot] = toUser(clear.over.right, clear.over.bottom), gap = 8 * s;
+        const under = clear.boxes.filter(b => b.y + b.height - dy > top && b.y - dy < foot && b.x + b.width - dx > l - gap && b.x - dx < cr + gap);
+        const right = l + cr > 2 * x + len[0];   // a card at the right sends them left, one at the left sends them right
+        const more = !under.length ? 0 : right ? Math.max(...under.map(b => b.x + b.width - dx)) - (l - gap) : cr + gap - Math.min(...under.map(b => b.x - dx));
+        if (more > 0 && (right ? Math.min(...clear.boxes.map(b => b.x)) - dx - more >= x : Math.max(...clear.boxes.map(b => b.x + b.width)) - dx + more <= x + len[0])) dx += right ? more : -more;
       }
       if (Math.hypot(dx, dy) > s) this.slide(dx, dy);
     },

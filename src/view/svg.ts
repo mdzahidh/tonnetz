@@ -56,3 +56,5 @@ export const starPath = (cx: number, cy: number, r: number) => Array.from({ leng
 /** the home star, drawn (not the ★ glyph, which each font draws its own way): where a ★ of type size `fs` would sit
  *  with its baseline at y */
 export const homeStar = (x: number, y: number, fs: number) => S('path', { d: starPath(x, y - fs * 0.36, fs * 0.44), fill: HOME, 'pointer-events': 'none', class: 'map-star' });
+/** the one mark for "add to the Composer", wherever it stands (F147): a note, and a plus */
+export const ADD_HEAD = { cx: 4.4, cy: 12.3, rx: 2.5, ry: 2 }, ADD_LINES = 'M6.7 12V2.6c.5 1.9 3.300 2 3 4.900M12 8.700v5.200M9.400 11.300h5.200';

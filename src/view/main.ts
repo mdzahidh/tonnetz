@@ -4,7 +4,7 @@
 import { count, startCounting } from './analytics';
 import { feedbackUrl } from './feedback';
 import { popup } from './popup';
-import { NAMES, fret, mod, name, names, tri, xy, type Pt, type Row } from '../core/cd';
+import { distances, NAMES, fret, mod, name, names, tri, xy, type Pt, type Row } from '../core/cd';
 import { DEFAULT_ENCODING, cmapAt, levelText, levelsShown, type Encoding } from '../core/colour';
 import { type MapModel, type MapTriangle } from '../core/map';
 import { homeCalled, homeMap, keyDegree, mapRoot, noteTitle, shownNames, shownTriad, tonicName, type Home } from './homeMap';
@@ -18,7 +18,7 @@ import { FN_FILL, FN_WORD, MAJOR_FILL, MINOR_FILL, Pflat, SCALE_INK, renderMap, 
 import { SHOWN, type Preview } from './panel';
 import { fromBass, lookOf, moveBetween, readNotes, rootLine, toggleNote } from './chordBuild';
 import { makeComposer, type Offer } from './composer';
-import { drawn } from './progRow';
+import { addButton, drawn } from './progRow';
 import { renderKeyPanel, type KeyEvents } from './keyPanel';
 import { LEVELS, renderChordPanel, type ChordCtx, type ChordEvents, type Level } from './chordPanel';
 import { lineCard } from './lineDiagram';
@@ -49,8 +49,8 @@ let bluesFit: [number, number, number, number] | null = null;
 const STORE = 'harmonica-settings-v2';
 const BARE: Layers = { scale: false, color: 'off' };
 const settings = { layers: { ...BARE, color: 'mm' } as Layers, mode: 'key' as 'key' | 'blues', penta: false, major: false, lead: false, dockOpen: true, circle: false,
-  /** which of the dock's two tabs is in front */
-  dockTab: 'neck' as 'neck' | 'composer',
+  /** the Composer, over the neck, open (each folds by itself) */
+  composerOpen: false,
   /** the dock's height, as dragged (null: as tall as a neck the dock's full width needs) */
   dockH: null as number | null,
   /** the right panel's width, as dragged (null: its usual width) */
@@ -77,7 +77,7 @@ try {
   if (s.distColor === 'vl' || s.distColor === 'td') settings.distColor = s.distColor;
   else if (settings.layers.color === 'vl') settings.distColor = 'vl';
   if (typeof s.dockOpen === 'boolean') settings.dockOpen = s.dockOpen;
-  if (s.dockTab === 'composer') settings.dockTab = 'composer';
+  settings.composerOpen = s.composerOpen === true;
   if (typeof s.dockH === 'number') settings.dockH = s.dockH;
   if (typeof s.panelW === 'number') settings.panelW = s.panelW;
   settings.moveFolded = s.moveFolded === true;
@@ -193,8 +193,8 @@ setWidget('bluesBasics', el => renderBluesBasics(el, { root: bluesRoot(), chord:
 // the intervals at a glance: the book's own table (Chapter 5, F37), the same component in the lookup
 
 // ---------------------------------------------------------------- the dock
-// under the map: two tabs, the neck (the scale or the chord on display, in the key's boxes) and the Composer (the user's
-// own progression in time). Its tabs stay when it folds
+// under the map, one on the other, each folding by itself: the Composer (the user's own progression in time) and the neck
+// (the scale or the chord on display, in the key's boxes). Folded, the Composer is a button in the neck's title row
 const scaleBox = H('section', { class: 'dock-pane' });
 const chevronV = (up: boolean) => {
   const s = S('svg', { viewBox: '0 0 16 16', width: 16, height: 16, 'aria-hidden': 'true' });
@@ -207,18 +207,16 @@ const chevronH = (open: boolean) => {
   s.append(S('path', { d: open ? 'M6 3 L11 8 L6 13' : 'M10 3 L5 8 L10 13', fill: 'none', stroke: 'currentColor', 'stroke-width': 2, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }));
   return s;
 };
-type DockTab = typeof settings.dockTab;
-const dockTabs = (['neck', 'composer'] as DockTab[]).map(t => { const b = H('button', { type: 'button', role: 'tab', 'data-dock': t }, t === 'neck' ? 'On the neck' : 'Composer', ...(t === 'composer' ? [H('span', { class: 'dcount' })] : []));
-  b.addEventListener('click', () => setDock(t)); return b; });
-const dockFold = H('button', { type: 'button', class: 'dock-fold' });
-dockFold.addEventListener('click', () => { settings.dockOpen = !settings.dockOpen; if (!settings.dockOpen) composer.halt(); save(); draw(); composer.keep(); });
-const dockBar = H('div', { class: 'dock-bar' }, H('div', { class: 'dock-tabs', role: 'tablist', 'aria-label': 'Under the map' }, ...dockTabs), dockFold);
-/** a tab to the front, the dock opened for it */
-function setDock(t: DockTab) {
-  if (t === settings.dockTab && settings.dockOpen) return;
-  if (t !== 'composer') composer.halt();
-  settings.dockTab = t; settings.dockOpen = true; save(); draw(); composer.keep();
-  if (t === 'composer') { composer.draw(); composer.el.focus({ preventScroll: true }); }
+const foldName = (name: string, id: string, go: () => void) => { const chev = H('span', { class: 'fb-chev' }), num = H('span', { class: 'dcount' }), b = H('button', { type: 'button', class: 'dock-name', 'data-dock': id }, name, ...(id === 'composer' ? [num] : []), chev);
+  b.addEventListener('click', go); return { b, num, set: (open: boolean) => { chev.replaceChildren(chevronV(!open)); b.setAttribute('aria-expanded', String(open)); b.title = `${open ? 'Fold' : 'Open'} ${name === 'Composer' ? 'the Composer' : 'the neck'}`; } }; };
+const neckName = foldName('On the neck', 'neck', () => { settings.dockOpen = !settings.dockOpen; save(); draw(); composer.draw(); });
+const compName = foldName('Composer', 'composer', () => openComposer(!settings.composerOpen));
+const dockBar = H('div', { class: 'dock-bar' }, neckName.b);
+const compSec = H('div', { class: 'dock-comp', hidden: '' });
+function openComposer(on: boolean) {
+  if (!on) composer.halt();
+  settings.composerOpen = on; save(); dockChrome(); composer.keep(); composer.draw();
+  if (on) composer.el.focus({ preventScroll: true }); else compName.b.focus({ preventScroll: true });
 }
 const dockBody = H('div', { class: 'dock-body' }, scaleBox);
 // its height: a grip on its top edge, dragged (or the arrow keys); a double click (or Enter) gives back the height
@@ -237,7 +235,7 @@ const scaleHost = H('div', { class: 'sc-host' });
 const scaleCard = H('div', { class: 'scale-card', role: 'dialog', 'aria-label': 'The scale', hidden: '' }, scaleHost);
 const scaleBtn = H('button', { type: 'button', class: 'lg-btn sc-toggle', 'aria-label': 'The scale, its notes and modes', title: 'The scale: what the neck shows, its notes and modes', 'aria-expanded': 'false' }, scaleIcon());
 const scalePop = H('div', { class: 'sc-pop', hidden: '' }, scaleBtn, scaleCard);
-const dock = H('section', { class: 'dock', 'aria-label': 'The neck and the Composer' }, dockGrip, dockBar, dockBody);
+const dock = H('section', { class: 'dock', 'aria-label': 'The neck and the Composer' }, dockGrip, compSec, H('div', { class: 'dock-neck' }, dockBar, dockBody));
 let crunch = false, scaleOpen = false;
 function syncScaleCard() {
   scalePop.hidden = !crunch; if (!crunch) scaleOpen = false;
@@ -379,13 +377,11 @@ new MutationObserver(() => {
   if (k !== openedFor) { openedFor = k; if (!panelOpen) setPanel(true); if (bookTab && bookFront && (selected || selNote || typed)) tabPick.classList.add('new'); }
 }).observe(panel, { childList: true, subtree: true });
 
-const composing = () => settings.dockTab === 'composer' && settings.dockOpen;
 function dockChrome() {
-  const on = settings.dockOpen;
-  dock.classList.toggle('folded', !on); dock.classList.toggle('composing', composing()); dockBody.hidden = !on; syncScaleCard();
-  scaleBox.hidden = composing(); composer.el.hidden = !composing();
-  dockTabs.forEach(b => b.setAttribute('aria-selected', String(on && b.dataset.dock === settings.dockTab)));
-  dockFold.replaceChildren(chevronV(!on)); dockFold.setAttribute('aria-expanded', String(on)); dockFold.title = on ? 'Fold it away' : 'Open it'; dockFold.setAttribute('aria-label', dockFold.title);
+  const on = settings.dockOpen, comp = settings.composerOpen;
+  dock.classList.toggle('folded', !on); dockBody.hidden = !on; syncScaleCard(); neckName.set(on);
+  compSec.hidden = !comp; compName.set(comp);
+  const host = comp ? compSec : dockBar; if (compName.b.parentElement !== host) { if (comp) host.prepend(compName.b); else host.append(compName.b); }
 }
 // the neck under the map: the key's scale (or a mode) or the chord on display, in the picked box or all five
 const drawScale = () => renderDock(scaleBox, {
@@ -432,7 +428,7 @@ const mapwrap = H('div', { class: 'mapwrap' }, svg, mapTop, bookBtn, mapSide, gu
 const toolbar = H('div', { class: 'toolbar' }, layerBar, bluesBar);
 /** the Composer (DO-6, DO-14): the user's own progression in time, the dock's other tab, in both views */
 const composer = makeComposer({
-  read: () => ({ key: settings.mode === 'blues' ? { tonic: bluesRoot(), kind: 'm' } : keyOf(), lv: settings.level, open: composing() }),
+  read: () => ({ key: settings.mode === 'blues' ? { tonic: bluesRoot(), kind: 'm' } : keyOf(), lv: settings.level, open: settings.composerOpen }),
   offers: () => {
     const all: Offer[] = [], add = (c: TypedChord | null, what: string) => { if (c && !all.some(o => o.c.name === c.name)) all.push({ c, what }); };
     if (settings.mode === 'blues') { const c = cardChord ?? (bluesChord === null ? null : readName(blues(bluesRoot()).chords[bluesChord].name)); add(c, 'on display'); return all; }
@@ -443,9 +439,11 @@ const composer = makeComposer({
   sound: (c, grip) => { if (c) askShape(c, grip ?? null); if (settings.mode === 'key') { soundChord(c); return; } if (c) { handle.select(null); handle.chord(typedShape(c), 'pick', null); showCard(c); } else { handle.chord(null); paintBlues(); showCard(null); } },
   // (moved to another key, home goes with it: the same kind of key, the same mode)
   move: tonic => { const r = pcOf(tonic); setHome(settings.mode === 'blues' ? [r, 'm'] : [home[2] ? mod(r - pcOf(keyOf().tonic) + place.key[0], 12) : r, place.key[1]], place.mode); },
-  changed: () => { const n = composer?.count() ?? 0; dockTabs[1].querySelector('.dcount')!.textContent = n ? String(n) : ''; requestAnimationFrame(fitPanels); },
+  // (its shapes where the map keeps the key's region at the readable size with them, over the neck at its smallest)
+  roomy: () => !wide.matches || svg.getBoundingClientRect().height - COMP_SHAPES - (settings.dockOpen ? NECK_MIN / 2.89 + 62 : 42) - 10 >= mapNeed(),
+  changed: () => { const n = composer?.count() ?? 0; compName.num.textContent = n ? String(n) : ''; requestAnimationFrame(fitPanels); },
 });
-dockBody.append(composer.el);
+compSec.append(composer.el);
 /** a chord chosen on the timeline, chosen in the view it is seen in: in the blues, one of its three where it is one */
 function chooseChord(c: TypedChord) {
   if (settings.mode === 'key') { chordEv.pick?.(c); return; }
@@ -454,7 +452,7 @@ function chooseChord(c: TypedChord) {
   if (i < 0) { handle.select(null); handle.chord(typedShape(c), 'pick', null); showCard(c); }
 }
 /** what was added is said where the user is: the Composer's tab counts it, and lights for a moment */
-function flashComposer() { const b = dockTabs[1]; b.classList.remove('added'); void b.offsetWidth; b.classList.add('added'); }
+function flashComposer() { const b = compName.b; b.classList.remove('added'); void b.offsetWidth; b.classList.add('added'); }
 function takeChords(cs: TypedChord[]) { composer.take(cs); flashComposer(); }
 const toComposer = {
   take: (c: TypedChord, grip: (number | null)[] | null) => { composer.addShape(c, grip); flashComposer(); },
@@ -522,6 +520,7 @@ app.append(
 // top, so its end is always reachable while the map stays in view; stacked, the page scrolls as usual
 const wide = matchMedia('(min-width: 1101px)');
 const NECK_MIN = 420;   // the narrowest the neck is drawn (px): its dots 8.6px, their names still read (F33)
+const COMP_SHAPES = 236;   // the Composer's height with its chords' shapes (px)
 const FOOT_SIDE = 56;   // side by side, the lines about the neck in the key's column: three lines, kept whatever they say
 // side by side: the row over the neck, what it shows and its controls (28px and its margins; twice that where they take
 // two lines, F114), and the dock's padding
@@ -578,11 +577,7 @@ function fitPanels() {
     const b = box.getBoundingClientRect(), m = map.getBoundingClientRect();
     root.setProperty('--map-chrome', `${Math.round(b.top + scrollY + (m.top - b.top) + (b.bottom - m.bottom) + 12)}px`);
   }
-  if (wide.matches && map && composing()) {
-    // the Composer is as tall as what it draws, so the map keeps the rest
-    dock.classList.add('side');
-    root.setProperty('--dock-body-h', `${composer.el.offsetHeight}px`); root.setProperty('--dock-cover', `${dock.offsetHeight + 10}px`);
-  } else if (wide.matches && map) {
+  if (wide.matches && map) {
     const paneW = dock.clientWidth - 32, stacked = paneW < 772;
     // too narrow for the key's column beside the neck: the column floats in its card, the neck takes the dock (F62)
     if (stacked !== crunch) {
@@ -647,7 +642,7 @@ function markMore() {
   tx?.classList.toggle('more', tx.scrollTop + tx.clientHeight < tx.scrollHeight - 2);
 }
 scaleBox.addEventListener('scroll', markMore, true);
-new ResizeObserver(fitPanels).observe(dock);
+new ResizeObserver(() => requestAnimationFrame(fitPanels)).observe(dock);
 // and when what the dock shows changes (its text's height sets the dock's own)
 new MutationObserver(() => requestAnimationFrame(fitPanels)).observe(scaleBox, { childList: true });
 new MutationObserver(() => { const n = scaleBox.querySelector('.ds-neck'); if (n && neckGuide.el.parentNode !== n) n.append(neckGuide.el); if (n && scalePop.parentNode !== n) n.append(scalePop); })
@@ -1157,7 +1152,7 @@ function setHome(h: KeyHome, mode?: ModeName) {
   const moveAt = () => stays && settings.mode === 'key' ? panel.querySelector<HTMLElement>('[data-move][aria-pressed="true"]')?.dataset.move : undefined, shown = moveAt();
   place = { key: h, ...(mode ? { mode } : {}) }; home = homeAt(place);
   if (settings.mode === 'blues' && h[0] !== settings.bluesRoot) { settings.bluesRoot = h[0]; save(); }
-  history.replaceState(null, '', `#${placeId(place)}`);
+  try { history.replaceState(null, '', `#${placeId(place)}`); } catch { /* the browser limits how often */ }
   syncPicker(); draw(); composer.draw();
   // (the move shown stays too, named from the new home, where it is one of the chord's moves there: D6)
   const row = shown && !moveAt() ? [...panel.querySelectorAll<HTMLElement>('[data-move]')].find(e => e.dataset.move === shown) : null;
@@ -1369,16 +1364,16 @@ function showMove(p: BluesPreview | null, say?: string) {
     panel.querySelectorAll('.bar.hl').forEach(b => b.classList.remove('hl'));
     if (settings.mode === 'key') endLook(); else { unpress(); showMove(null); }
   }, settings.mode === 'key' ? { name: p.name, act: () => goTo(p) } : undefined, say);
-  // Intermediate up: the move's voice-leading distance, the frets on its arrows added up. Only between chords of
-  // as many notes, where the arrows pair every note one to one (each card's sum is then the least pairing, VL);
-  // with a note added or dropped (C → Cadd9) VL is not defined, and the card says none
-  const sameSize = !added.length && !dropped.length && pcs(src.name).length === pcs(dst.name).length;
-  if (settings.level !== 'beginner' && sameSize) card.querySelector('.lc-head b')?.append(H('span', { class: 'lc-vl', title: 'Voice-leading distance: the frets the moving voices travel in all' },
-    ` · VL ${p.moves.reduce((a, v) => a + Math.abs(v.frets), 0)}`));
+  // Intermediate up: how far the move goes, by both measures (F148)
+  if (settings.level !== 'beginner') {
+    const uniq = (nm: string) => [...new Set(pcs(nm).map(pcOf))], d = distances(uniq(src.name), uniq(dst.name));
+    let foot = card.querySelector('.lc-foot'); if (!foot) { foot = H('div', { class: 'lc-foot' }); card.append(foot); }
+    foot.prepend(H('span', { class: 'lc-dist' }, H('b', {}, `VL ${d.vl}`), info('vl'), H('b', {}, `TD₁₂ ${d.td12.toFixed(2)}`), info('td')));
+  }
   putCard(card);
 }
 /** the other chord may stand past the edge of the view (a tritone substitute, a row above), or either chord under the
- *  move's card at the map's bottom left (F113): the view slides just enough */
+ *  move's card at the map's top right (F150): the view slides just enough */
 function showOther() {
   const q = handle.moveAt();
   if (!q || !onTorus()) return;
@@ -1386,7 +1381,7 @@ function showOther() {
   const card = !cardAt.x && !cardAt.y ? lineSlot.firstElementChild?.getBoundingClientRect() : undefined;
   pz.show([x, y, Math.max(...xs) + pad - x, Math.max(...ys) + pad - y], card && { over: card, boxes: handle.moveBoxes() });
 }
-// the transition card starts at the map's bottom left (F113), clear of a book open over the map there; dragged by its head, it keeps its place
+// the transition card starts at the map's top right, under its buttons (F150), clear of a book open over the map there; dragged by its head, it keeps its place
 // for the next one, always inside the map
 let cardAt = { x: 0, y: 0 };
 function moveCard(dx: number, dy: number) {
@@ -1394,7 +1389,7 @@ function moveCard(dx: number, dy: number) {
   if (!card) return;
   const wrap = lineSlot.parentElement!.getBoundingClientRect();
   const book = document.documentElement.classList.contains('kb-float') ? document.querySelector('.kb')?.getBoundingClientRect() : undefined;
-  lineSlot.style.left = book?.width && book.left < wrap.left + 60 && book.right < wrap.right - 60 ? `${Math.round(book.right - wrap.left + 10)}px` : '';
+  lineSlot.style.right = book?.width && book.right > wrap.right - 60 && book.left > wrap.left + 60 && book.top < wrap.top + 200 ? `${Math.round(wrap.right - book.left + 10)}px` : '';
   const r = card.getBoundingClientRect();
   const home = { left: r.left - cardAt.x, top: r.top - cardAt.y };   // where it sits undragged
   const clamp = (v: number, lo: number, hi: number) => Math.min(Math.max(v, lo), Math.max(lo, hi));
@@ -1417,7 +1412,7 @@ function foldable(card: HTMLElement) {
     settings.moveFolded = !settings.moveFolded; save(); sync();
     moveCard(0, top - card.getBoundingClientRect().top);
   });
-  card.querySelector('.lc-head b')!.before(b); sync();   // at the head's left, the end the card is held by (F113): a narrower card leaves it where it is
+  card.querySelector('.lc-head b')!.after(b); sync();   // at the head's right, the end the card is held by (F150): a narrower card leaves it where it is
 }
 function draggable(card: HTMLElement) {
   const head = card.querySelector<HTMLElement>('.lc-head')!;
@@ -1522,7 +1517,7 @@ function tellChord(name: string) {
 /** what lies over the map: the strip of its buttons, the neck, a move's card, a book open there (a tag keeps clear of it, F141) */
 const overMap = () => { const r = svg.getBoundingClientRect(), book = document.documentElement.classList.contains('kb-float') ? document.querySelector('.kb') : null;
   return [new DOMRect(r.left, r.top, r.width, topRoom()), ...[dock, lineSlot.firstElementChild, book].flatMap(e => e ? [e.getBoundingClientRect()] : [])]; };
-new ResizeObserver(() => { if (settings.mode === 'key') handle?.retag(); }).observe(dock);
+new ResizeObserver(() => requestAnimationFrame(() => { if (settings.mode === 'key') handle?.retag(); })).observe(dock);
 const typedShape = (c: TypedChord) => ({ name: c.name, root: pcOf(c.root), shape: c.shape, notes: c.notes });
 const readName = (n: string) => { const r = readChord(n); return r.ok ? r.chord : null; };
 /** the chord the selection itself shows, when no row is picked */
@@ -1673,13 +1668,15 @@ chordIn.addEventListener('input', () => { pinAt = null; readTyped(); });
 chordIn.addEventListener('keydown', e => { if (e.key === 'Enter') readTyped(); });
 // ---- the two boxes (F143): the first holds the chord on display, whichever way it was chosen: typed, clicked or built;
 // the second, "to", a chord to go to, once there is one to start from. While it holds one, each chord chosen shows its way there
-const boxIcon = () => drawn('M6.5 12.2a2.3 2.1 0 1 1-4.6 0a2.3 2.1 0 1 1 4.6 0M6.5 12V2.5M12 6.2v6M9 9.2h6');
+// (build: three of the map's notes joined into a chord, F147)
+const boxIcon = () => { const g = drawn('M4.300 10.800 7 5.600M9 5.600l2.700 5.200M5.300 12.500h5.400', 17); g.append(...([[8, 3.700, 0], [3.300, 12.500, 1], [12.700, 12.500, 1]] as const).map(([cx, cy, f]) => S('circle', { cx, cy, r: 2.100, fill: f ? 'currentColor' : 'none', stroke: 'currentColor', 'stroke-width': 1.600 }))); return g; };
 const buildBtn = H('button', { type: 'button', class: 'ricon build', 'aria-pressed': 'false', 'aria-label': 'Build the chord on the map' }, boxIcon());
 const toBuild = H('button', { type: 'button', class: 'ricon build to', 'aria-pressed': 'false', 'aria-label': 'Build the chord to go to on the map' }, boxIcon());
 const toIn = H('input', { type: 'text', class: 'cinput to', id: 'chord-to', placeholder: 'G7 …', title: 'A chord to go to: see how the notes move from the chord on display to this one',
   autocomplete: 'off', autocapitalize: 'off', spellcheck: 'false', 'aria-label': 'To this chord' });
 const swapBtn = H('button', { type: 'button', class: 'ricon swap', title: 'Turn it round: from the second chord to the first', 'aria-label': 'Swap the two chords' }, drawn('M3 5.5h9.5M9.8 2.8l2.8 2.7-2.8 2.7M13 10.5H3.5M6.2 7.8 3.4 10.5l2.8 2.7'));
-const toBox = H('span', { class: 'tobox' }, H('label', { class: 'k', for: 'chord-to' }, 'to'), toIn, toBuild, swapBtn);
+const addFrom = addButton('this chord', () => { const c = sourceChord(); if (c) takeChords([c]); }), addTo = addButton('the chord to go to', () => { const c = toChord(); if (c) takeChords([c]); });
+const toBox = H('span', { class: 'tobox' }, H('label', { class: 'k', for: 'chord-to' }, 'To'), H('span', { class: 'cgroup to' }, toIn, toBuild, addTo));
 const sourceChord = (): TypedChord | null => { const b = baseChord(); return typeof b === 'string' ? readName(b) : b; };
 /** the one note a chord being built in "to" has so far: no chord yet, so the box says "C …" (C alone would be C major) */
 let toNote: string | null = null;
@@ -1697,7 +1694,7 @@ function syncTo() {
   if (!src && !selNote) { toIn.value = ''; toNote = null; }
   if (!src && building === 'to') { building = null; syncBuild(); }
   const c = toChord(), r = readChord(toIn.value);
-  toIn.disabled = !src; toBuild.disabled = !src; toBox.classList.toggle('off', !src); swapBtn.disabled = !src || !c;
+  toIn.disabled = !src; toBuild.disabled = !src; toBox.classList.toggle('off', !src); swapBtn.disabled = addTo.disabled = !src || !c; addFrom.disabled = !src;
   toIn.classList.toggle('bad', !!src && !toNote && !r.ok && !!r.error); toIn.classList.toggle('on', !!src && !!c); chordIn.classList.toggle('on', !!src);
   // (a quick look stands in for the move to it: it waits, in grey)
   toIn.classList.toggle('waits', !!c && (!!shownAlone || !!shownPv && !isOwn(shownPv)));
@@ -1796,7 +1793,7 @@ function syncChordList() {
     .map(v => H('option', { value: v })));
 }
 syncChordList();
-const chordBoxEl = H('span', { class: 'chordbox' }, chordList, H('label', { class: 'k', for: 'chord-in' }, 'Chord'), chordIn, buildBtn, info('chordText'), toBox, chordErr);
+const chordBoxEl = H('span', { class: 'chordbox' }, chordList, info('chordText'), H('label', { class: 'k', for: 'chord-in' }, 'Chord'), H('span', { class: 'cgroup' }, chordIn, buildBtn, addFrom), swapBtn, toBox, chordErr);
 layerBar.append(H('span', { class: 'chordgroup' }, H('span', { class: 'vsep', 'aria-hidden': 'true' }), chordBoxEl));   // wraps with its divider
 // (the distances' menu beside the segment, which clips what overflows it)
 const colorGroup = H('span', { class: 'color' }, H('span', { class: 'k' }, 'Color'), info('color'), colorSeg, distMenu);
@@ -1934,9 +1931,10 @@ new ResizeObserver(() => { if (bookTab) requestAnimationFrame(() => dispatchEven
 
 // ---------------------------------------------------------------- go
 window.addEventListener('hashchange', () => { const h = parseHash(); if (h && placeId(h) !== placeId(place)) setHome(h.key, h.mode); });
-window.addEventListener('resize', () => draw());
+window.addEventListener('resize', () => { draw(); composer.fit(); });
+requestAnimationFrame(() => requestAnimationFrame(() => composer.fit()));   // the map's height settles after the first draw: with the shapes or without from then on, not from the first press (F152)
 // (a link that holds a progression opens on it)
-if (composer.linked) { settings.dockTab = 'composer'; settings.dockOpen = true; }
+if (composer.linked) settings.composerOpen = true;
 setFront('home'); setPanel(false); syncLayers(); syncMode(); if (settings.mode === 'blues' && home[1] === '') setHome([settings.bluesRoot, 'm']); else setHome(place.key, place.mode);
 // once the dock has its height (the first layout done), fit the map again, clear of it
 requestAnimationFrame(() => requestAnimationFrame(() => pz.zoom(0)));

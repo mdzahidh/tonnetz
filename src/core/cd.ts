@@ -91,6 +91,24 @@ export function td12(X: Pt[], Y: Pt[]) {
   const moves = links.map(([a, b]) => ({ from: NAMES[a], to: NAMES[b], fromF: a, toF: b, cost12: etdFret[mod(b - a, 12)] }));
   return { total, moves, held: [...shared].map(f => NAMES[f]), pure: td(X, Y).total };
 }
+/** The two distances between chords of any sizes, on their pitch classes (decision 41, the covering rule): each note of the
+ *  larger chord gets one partner in the smaller, a shared note is its own, and every note of the smaller is used, so a note
+ *  may double; the least sum. `vl` adds up the frets the notes move, `td12` the links' prices (etdFret); each takes its own
+ *  best partners. Between chords of one size these are VL and TD₁₂ as above; and both are the same either way round. */
+export function distances(A: number[], B: number[]): { vl: number; td12: number } {
+  const [X, Y] = A.length >= B.length ? [A, B] : [B, A];
+  const least = (price: (a: number, b: number) => number) => {
+    let best = Infinity;
+    const walk = (i: number, sum: number, used: number) => {
+      if (sum >= best - 1e-12) return;
+      if (i === X.length) { if (used === (1 << Y.length) - 1) best = sum; return; }
+      const own = Y.indexOf(X[i]);
+      if (own >= 0) walk(i + 1, sum, used | 1 << own); else Y.forEach((y, j) => walk(i + 1, sum + price(X[i], y), used | 1 << j));
+    };
+    walk(0, 0, 0); return best;
+  };
+  return { vl: least(short), td12: least((a, b) => etdFret[mod(b - a, 12)]) };
+}
 export const group = (v: number, t: number) => (v <= 2 ? 'smooth' : 'leap') + ', ' + (t < 5.5 ? 'near' : t < 7.5 ? 'far' : 'remote');
 
 // ---------------------------------------------------------------- geometry (SPEC §3, locked)

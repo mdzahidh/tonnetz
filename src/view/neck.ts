@@ -49,7 +49,9 @@ export interface Frame { svg: SVGSVGElement; x: (f: number) => number; y: (s: nu
 /** the bare strip with the key's boxes, the picked one (`bx`) shaded; the caller adds its dots. A click on a box's
  *  name, or on the neck near a box, picks it */
 export interface FrameOpts {
-  sp?: number; shade?: boolean; onPick?: (i: number) => void;
+  sp?: number; shade?: boolean; onPick?: (i: number, up: boolean) => void;
+  /** with a chord's shape in both the lowest box and its copy: is the copy's the one chosen (F153)? Without it both are lit */
+  up?: boolean;
   /** an "All boxes" pill at the row's right end, after the boxes' names: on when the whole neck is shown */
   all?: { on: boolean; pick: () => void };
   /** a chord on display: each box named by the shape the chord takes there (shapes[i] for all[i]), not the key's;
@@ -64,7 +66,7 @@ export const copyOf = (bx: Box, all: Box[]) => (bx === all[0] ? all[0].again ?? 
 const fretsSaid = (b: Box, to: string) => `frets ${b.lo}${to}${b.hi}` + (b.again ? `, and again 12 frets up, ${b.again.lo}${to}${b.again.hi}` : '');
 export function neckFrame(bx: Box, all: Box[], keyName: string, minor: boolean, aria: string, fw = FW, o: FrameOpts = {}): Frame {
   const FW = fw, x = (f: number) => fx(f, fw), narrow = fw < FW_NARROW + 1, shade = o.shade ?? true;
-  const pick = (i: number) => { o.onPick?.(i); pickBox(i); };
+  const pick = (i: number, up = false) => { o.onPick?.(i, up); pickBox(i); };
   // the fret numbers under the low string, clear of its dots (radius 12.5, with the box shading 9 below the string);
   // room past fret 15 for a muted string's mark at that end
   // (the box names in one line on the wide neck, so the frame starts higher; two lines on the narrow one)
@@ -80,7 +82,7 @@ export function neckFrame(bx: Box, all: Box[], keyName: string, minor: boolean, 
   const copy = all[0]?.again;
   // (all boxes on: no frames, F68: five overlapping frames beside the frets were a layer of lines over the board;
   // the box names over the neck say where each box lies)
-  if (shade) for (const b of [bx, ...(bx === all[0] && copy ? [copy] : [])]) svg.append(band(b, y(5) - EDGE, y(0) + EDGE, fw));
+  if (shade) for (const b of [bx, ...(bx === all[0] && copy ? [copy] : [])]) { const r = band(b, y(5) - EDGE, y(0) + EDGE, fw); if (o.up !== undefined && copy && bx === all[0] && o.up !== (b === copy)) r.classList.add('away'); svg.append(r); }
   // the neck drawn as an illustration of a guitar's (F68): the frets as quiet bars, one soft solid tone with no edge,
   // there when looked for; the strings as steel, as thick as their gauges, with a light line along each (and the
   // winding on the three wound ones), clearer than the frets; the notes clearest of all
@@ -103,7 +105,7 @@ export function neckFrame(bx: Box, all: Box[], keyName: string, minor: boolean, 
     // (the lowest box's copy, above the 12th fret, picks the lowest box)
     const mids = all.map(b => (b.lo + b.hi) / 2), near = (i: number) => Math.min(Math.abs(mids[i] - at), i === 0 && copy ? Math.abs((copy.lo + copy.hi) / 2 - at) : Infinity);
     all.forEach((_, i) => { if (near(i) < near(best)) best = i; });
-    if (!o.none?.[best]) pick(best);
+    if (!o.none?.[best]) pick(best, best === 0 && !!copy && Math.abs((copy.lo + copy.hi) / 2 - at) < Math.abs(mids[0] - at));
   });
   // each box's name over the middle of its box, "A (4) box" in one line (in two on the narrow neck, "A (4)" over
   // "box"), with a scale or a chord alike (F19); with a chord, the shape the chord takes there under it in small type,
@@ -125,7 +127,7 @@ export function neckFrame(bx: Box, all: Box[], keyName: string, minor: boolean, 
     for (let j = 0; j < cxs.length; j++) cxs[j] = Math.min(hi, Math.max(lo, cxs[j]));
   }
   for (const [k, { b, i, up }] of labs.entries()) {
-    const cx = cxs[k], top = TOP, on = shade && all[i] === bx, no = shapeNo(b.shape);
+    const cx = cxs[k], top = TOP, on = shade && all[i] === bx && (o.up === undefined || i > 0 || o.up === up), no = shapeNo(b.shape);
     // a minor chord's form by the players' name, "Em shape", "Am shape" (decision 28); the box keeps its letter
     const shL = (up ? o.chord?.again : undefined) ?? o.chord?.shapes[i] ?? b.shape, sh = shL && o.chord?.minor ? `${shL}m` : shL, home = `${b.shape}${minor ? 'm' : ''}`;
     const why = o.none?.[i] ?? null;
@@ -148,7 +150,7 @@ export function neckFrame(bx: Box, all: Box[], keyName: string, minor: boolean, 
     t.append(S('tspan', { class: 'l' }, b.shape), S('tspan', { class: 'n', dx: 2 }, `(${no})`));
     if (narrow) g.append(t, S('text', { x: cx, y: top + 25, 'text-anchor': 'middle', class: 'w' }, word));
     else { t.append(S('tspan', { class: 'w', dx: 4 }, word)); t.setAttribute('y', String(top + 14)); g.append(t); }
-    const go = (e: Event) => { e.stopPropagation(); if (!why) pick(i); };
+    const go = (e: Event) => { e.stopPropagation(); if (!why) pick(i, up); };
     g.addEventListener('click', go);
     g.addEventListener('keydown', e => { if ((e as KeyboardEvent).key === 'Enter' || (e as KeyboardEvent).key === ' ') { e.preventDefault(); go(e); } });
     svg.append(g);

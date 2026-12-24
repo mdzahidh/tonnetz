@@ -5,7 +5,7 @@ import { beginnerChordName, type Level } from './chordRead';
 import type { TypedChord } from './chordText';
 import { playChords, stopPlaying } from './play';
 import { chordsOf, numerals, titleOf, type Style } from './progressions';
-import { H, S } from './svg';
+import { ADD_HEAD, ADD_LINES, H, S } from './svg';
 import { pcOf } from './theory';
 import type { Key } from './transitions';
 
@@ -39,17 +39,18 @@ export function playButton(label: string, chords: () => TypedChord[], chips: () 
 }
 /** a small line drawing for a button, in the text's color */
 export const drawn = (d: string, size = 16) => { const g = S('svg', { viewBox: '0 0 16 16', width: size, height: size, 'aria-hidden': 'true' }); g.append(S('path', { d, fill: 'none', stroke: 'currentColor', 'stroke-width': 2, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' })); return g; };
-const PLUS = 'M8 3v10M3 8h10';
+export const addIcon = (size = 17) => { const g = drawn(ADD_LINES, size); g.prepend(S('ellipse', { ...ADD_HEAD, fill: 'currentColor' })); return g; };
+/** the button that carries it */
+export function addButton(what: string, go: () => void, cls = '') {
+  const b = H('button', { type: 'button', class: `takeb ${cls}`.trim(), title: `Add ${what} to the Composer`, 'aria-label': `Add ${what} to the Composer` }, addIcon());
+  b.addEventListener('click', go);
+  return b;
+}
 /** a chord named in a panel: a click shows it, a second click no longer, a double click goes there (F139) */
 export function showChip(b: HTMLElement, c: TypedChord, name: string, ev: PlayEvents, dir?: 'in' | 'out') {
   b.classList.add('mv'); b.setAttribute('aria-pressed', 'false'); b.title = `Click to show ${dir ? 'the move' : name} on the map and the neck; double-click to go to ${name}`;
   b.addEventListener('click', () => { const on = b.getAttribute('aria-pressed') !== 'true'; ev.show?.(on ? c : null, dir); b.setAttribute('aria-pressed', String(on)); });
   b.addEventListener('dblclick', e => { e.preventDefault(); ev.pick?.(c); });
-  return b;
-}
-export function takeButton(title: string, go: () => void) {
-  const b = H('button', { type: 'button', class: 'takeb', title: 'Add to the Composer', 'aria-label': `Add ${title} to the Composer` }, drawn(PLUS));
-  b.addEventListener('click', go);
   return b;
 }
 export interface Shown { nums: string; name?: string; plain?: string; styles?: Style[]; about: string; loop?: true }
@@ -78,5 +79,5 @@ export function chordsRow(r: { id: string; title: string; styles?: string[]; abo
   return H('div', { class: 'prow', 'data-prog': r.id },
     playButton(title, () => cs, () => chips, ev),
     H('div', { class: 'ptxt' }, H('p', { class: 'phd' }, H('b', {}, title), ...(r.styles?.length ? [H('span', { class: 'styles' }, r.styles.join(', '))] : [])),
-      H('div', { class: 'pchips' }, ...chips), ...(r.about ? [H('p', { class: 'about' }, r.about)] : [])), ...(ev.take ? [takeButton(title, () => ev.take!(cs))] : []));
+      H('div', { class: 'pchips' }, ...chips), ...(r.about ? [H('p', { class: 'about' }, r.about)] : [])), ...(ev.take ? [addButton(title, () => ev.take!(cs))] : []));
 }

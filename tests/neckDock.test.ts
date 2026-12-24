@@ -1,7 +1,7 @@
 // @vitest-environment happy-dom
 // The neck under the map (src/view/neckDock.ts), rendered in-process: what it draws in a box, and what it names.
 import { describe, expect, it, vi } from 'vitest';
-import { renderDock, showOnNeck } from '../src/view/neckDock';
+import { askShape, renderDock, showOnNeck } from '../src/view/neckDock';
 import { pickBox } from '../src/view/neck';
 import { readChord } from '../src/view/chordText';
 import { boxes, TUNING } from '../src/view/voicings';
@@ -148,6 +148,26 @@ describe('F35: the lowest box again, 12 frets up (NECK-4)', () => {
     // (B major: the home chord's C shape needs fret −1 at the nut (R7F3), so up here it is that shape, from the 11th)
     expect(shape('B', 'B', 0)[1]).toBe('x 14 13 11 12 11');
   });
+});
+
+describe('F153: the same shape 12 frets up is a place of its own (NECK-4)', () => {
+  const r = readChord('C'), c = r.ok ? r.chord : null!, given: (string | undefined)[] = [];
+  const draw = () => { const el = document.createElement('div');
+    renderDock(el, { T: 'C', home: { name: 'C', minor: false }, key: { tonic: 'C', kind: '' }, keyName: 'C major', chord: c, level: 'intermediate', take: (_c: unknown, g: (number | null)[] | null) => { given.push(g?.map(f => f ?? 'x').join(' ')); } } as unknown as Parameters<typeof renderDock>[1]); return el; };
+  const lit = (el: HTMLElement) => [...el.querySelectorAll('.boxlab.on:not(.all)')].map(g => (g.classList.contains('again') ? 'up' : 'low')).join();
+  const quiet = (el: HTMLElement) => [...new Set([...el.querySelectorAll('g.sc-note.away')].map(g => (g.classList.contains('again') ? 'up' : 'low')))].join();
+  const click = (el: HTMLElement, q: string) => el.querySelector(q)!.dispatchEvent(new Event('click', { bubbles: true }));
+  it('either is chosen by its own button; the other is quieter; the add button gives the one chosen', () => {
+    pickBox(0); showOnNeck('chord'); let el = draw(); click(el, '.boxlab:not(.again):not(.all)'); el = draw();
+    expect([lit(el), quiet(el)]).toEqual(['low', 'up']); click(el, '.put');
+    click(el, '.boxlab.again'); el = draw(); expect([lit(el), quiet(el)]).toEqual(['up', 'low']); click(el, '.put');
+    expect(given).toEqual(['x 3 2 0 1 0', 'x 15 14 12 13 12']);
+  });
+  it('a chord of the Composer with the shape up there turns the neck to it, and back', () => {
+    askShape(c, [null, 3, 2, 0, 1, 0]); expect(lit(draw())).toBe('low');
+    askShape(c, [null, 15, 14, 12, 13, 12]); expect(lit(draw())).toBe('up');
+  });
+  it('a scale lights both, as one box', () => { showOnNeck('scale'); expect(lit(draw())).toBe('low,up'); showOnNeck('chord'); });
 });
 
 describe('a string a triad shown plays is never marked muted (Zahid, 2026-12-15)', () => {

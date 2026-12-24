@@ -16,9 +16,13 @@ export interface LineMove {
   added?: string[]; dropped?: string[];
 }
 
-const U = 24, PADL = 64, PADR = 18, TT = ['#c53030', '#7c3aed'];
+const FULL = { U: 24, PADL: 64, PADR: 18, TOP: 40, GAP: 62, FOOT: 32, R: 6, UP: 12, DOWN: 22 },
+  SMALL = { U: 18, PADL: 50, PADR: 8, TOP: 27, GAP: 46, FOOT: 22, R: 5, UP: 10, DOWN: 18 };
+const TT = ['#c53030', '#7c3aed'];
 
-export function lineDiagram(m: LineMove) {
+/** `small`: the card on the map, drawn closer together (F150); the book's figures have the page's width */
+export function lineDiagram(m: LineMove, small = false) {
+  const { U, PADL, PADR, TOP, GAP, FOOT, R, UP, DOWN } = small ? SMALL : FULL;
   // the target chord in close position from its root (0 … 11 half steps); each source voice sits where its
   // move starts, the target note minus the move (a held note on the target note itself)
   const at = (n: string) => mod(pcOf(n) - pcOf(m.dst.root), 12);
@@ -31,7 +35,7 @@ export function lineDiagram(m: LineMove) {
   // bracketed over the top line in its own color, its two notes' names in that color: these are what pull
   const tts: [typeof voices[number], typeof voices[number]][] = [];
   voices.forEach((u, i) => voices.slice(i + 1).forEach(w => { if (mod(pcOf(u.from) - pcOf(w.from), 12) === 6) tts.push(u.a < w.a ? [u, w] : [w, u]); }));
-  const Y1 = 40 + 16 * tts.length, Y2 = Y1 + 62, H_ = Y2 + 32;
+  const Y1 = TOP + 16 * tts.length, Y2 = Y1 + GAP, H_ = Y2 + FOOT;
   const ttOf = (v: typeof voices[number]) => tts.findIndex(p => p.includes(v));
   const x = (st: number) => PADL + (st - lo) * U, W = x(hi) + PADR;
   const svg = S('svg', { class: 'line-diagram', width: W, height: H_, viewBox: `0 0 ${W} ${H_}`, role: 'img',
@@ -43,10 +47,10 @@ export function lineDiagram(m: LineMove) {
   for (const [y, name, cls] of [[Y1, m.src.name, 'src'], [Y2, m.dst.name, 'dst']] as [number, string, string][]) {
     el('line', { x1: x(lo), y1: y, x2: x(hi), y2: y, class: 'ax' });
     for (let st = lo; st <= hi; st++) el('line', { x1: x(st), y1: y - 3, x2: x(st), y2: y + 3, class: 'ax' });
-    el('text', { x: 8, y: y + 5, class: `cn ${cls}` }, name);
+    el('text', { x: small ? 0 : 8, y: y + 5, class: `cn ${cls}` }, name);
   }
   tts.forEach(([u, w], i) => {
-    const y = Y1 - 26 - 16 * i, c = TT[i % 2];
+    const y = Y1 - UP - 14 - 16 * i, c = TT[i % 2];
     el('path', { d: `M${x(u.a)} ${y + 5} V${y} H${x(w.a)} V${y + 5}`, class: 'ttb', style: `stroke:${c}` });
     // one tritone: its label over the middle; two interlock (one's middle is the other's end), so each is
     // labeled just left of its bracket
@@ -67,21 +71,21 @@ export function lineDiagram(m: LineMove) {
       el('text', { x: lx + (dx > 0 ? -7 : 7), y: ly + 4, class: 'fr', 'text-anchor': dx > 0 ? 'end' : 'start' },
         `${v.frets > 0 ? '+' : '−'}${Math.abs(v.frets)}`);
     }
-    el('circle', { cx: x1, cy: Y1, r: 6, class: 'n src' });
-    el('text', { x: x1, y: Y1 - 12, class: 'nm', ...(red ? { style: `fill:${TT[ti % 2]}` } : {}) }, v.from);
+    el('circle', { cx: x1, cy: Y1, r: R, class: 'n src' });
+    el('text', { x: x1, y: Y1 - UP, class: 'nm', ...(red ? { style: `fill:${TT[ti % 2]}` } : {}) }, v.from);
   }
   for (const b of new Set(voices.map(v => v.b))) {
-    el('circle', { cx: x(b), cy: Y2, r: 6, class: 'n dst' });
-    el('text', { x: x(b), y: Y2 + 22, class: 'nm' }, voices.find(v => v.b === b)!.to);
+    el('circle', { cx: x(b), cy: Y2, r: R, class: 'n dst' });
+    el('text', { x: x(b), y: Y2 + DOWN, class: 'nm' }, voices.find(v => v.b === b)!.to);
   }
   // a note added (no arrow comes to it) or dropped (no arrow leaves it): the note alone on its line
   for (const v of added) if (!voices.some(u => u.b === v.b)) {
-    el('circle', { cx: x(v.b), cy: Y2, r: 6, class: 'n dst' });
-    el('text', { x: x(v.b), y: Y2 + 22, class: 'nm' }, v.n);
+    el('circle', { cx: x(v.b), cy: Y2, r: R, class: 'n dst' });
+    el('text', { x: x(v.b), y: Y2 + DOWN, class: 'nm' }, v.n);
   }
   for (const v of dropped) if (!voices.some(u => u.a === v.a)) {
-    el('circle', { cx: x(v.a), cy: Y1, r: 6, class: 'n src' });
-    el('text', { x: x(v.a), y: Y1 - 12, class: 'nm' }, v.n);
+    el('circle', { cx: x(v.a), cy: Y1, r: R, class: 'n src' });
+    el('text', { x: x(v.a), y: Y1 - UP, class: 'nm' }, v.n);
   }
   return svg;
 }
@@ -97,6 +101,6 @@ export function lineCard(m: LineMove | { alone: string }, close: () => void, go?
   const goB = go ? H('button', { type: 'button', class: 'lc-go', title: `Make ${go.name} the chord on display` }, `Go to ${go.name}`) : null;
   goB?.addEventListener('click', go!.act);
   return H('div', { class: 'line-card' }, H('div', { class: 'lc-head', title: 'Drag to move' }, g, H('b', {}, ...('alone' in m ? [H('span', { class: 'mv-to' }, m.alone)] : [H('span', { class: 'mv-from' }, m.src.name), ' → ', H('span', { class: 'mv-to' }, m.dst.name)])), x),
-    ...('alone' in m ? [] : [lineDiagram(m)]), ...(say ? [H('p', { class: 'lc-say' }, say)] : []),
+    ...('alone' in m ? [] : [lineDiagram(m, true)]), ...(say ? [H('p', { class: 'lc-say' }, say)] : []),
     ...(goB ? [H('div', { class: 'lc-foot' }, goB)] : []));
 }

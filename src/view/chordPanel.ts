@@ -10,7 +10,7 @@ import { atLeast, chordOf, keySpelling, outsideWord, asLeadingTone7, readIn, say
 import { type TypedChord } from './chordText';
 import { info } from './info';
 import { cadencesOf, modeOf } from './progressions';
-import { holds, progRow, takeButton, type PlayEvents } from './progRow';
+import { holds, progRow, addButton, type PlayEvents } from './progRow';
 import { glyph } from './notePanel';
 import { previews, resolveSection, tritoneDiagram, type PanelEvents, type Preview } from './panel';
 import { H, warnIcon } from './svg';
@@ -63,7 +63,7 @@ function moveRow(m: MoveData, lv: Level, ev: PanelEvents & PlayEvents, here: Her
   const pair = [chordOf(here.name), chordOf(m.other.name)];
   if (!ev.take || !pair[0] || !pair[1]) return b;
   const cs = (out ? pair : pair.reverse()) as TypedChord[];
-  return H('div', { class: 'mline' }, b, takeButton(`${cs[0].name} → ${cs[1].name}`, () => ev.take!(cs)));
+  return H('div', { class: 'mline' }, b, addButton(`${cs[0].name} → ${cs[1].name}`, () => ev.take!(cs)));
 }
 /** the type's name for a chord with no card of its own, by its formula, as lead sheets name it; '' where none is usual */
 const TYPE_NAMES: Record<string, string> = {
