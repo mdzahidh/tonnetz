@@ -5,9 +5,11 @@
 // own root (D Dorian counts from D: 1 2 ♭3 4 5 6 ♭7) or the chord's root (G7: 1 3 5 ♭7, the other notes as
 // tensions 9 11 13). The key's home is marked by a red star at each of its dots. Beside the neck, the scale's
 // table and its modes. The chord's scale and its avoid notes are here too, on the chord.
-import { asLeadingTone7 } from './chordRead';
+import { asLeadingTone7, saysLess } from './chordRead';
+import { withBass } from './chordBuild';
+import type { Frets } from './grips';
 import { alsoPlain } from './homeMap';
-import { saysLess } from './chordRead';
+import { drawn } from './progRow';
 import { mod } from '../core/cd';
 import { isStandard } from './grips';
 import { bluesChordScale, chordScale, triadsIn, triadsOver, type ChordScale } from './chordScale';
@@ -15,7 +17,7 @@ import { partsOf as parts } from './voicings';
 import type { TypedChord } from './chordText';
 import { info } from './info';
 import { popup } from './popup';
-import { bandX, boxIndex, copyOf, FW, neckFrame, pcAt, X0 } from './neck';
+import { bandX, boxIndex, copyOf, FW, neckFrame, pcAt, pickBox, X0 } from './neck';
 import { H, S, warnIcon, starPath } from './svg';
 import { INTERVALS, intervalNote, pcOf, pretty, spellUp } from './theory';
 import type { Key } from './transitions';
@@ -49,6 +51,11 @@ export const neckAsks = (o: { triads?: string; boxes?: 'all' }) => {
   if (o.boxes === 'all') st.all = true;
   view = 'chord'; save();
 };
+/** a chord asked for in one shape (chosen in the Composer, F136): the neck turns to the box that holds it and shows it
+ *  there, beside the box's own shapes. It stands until another is asked for; `fresh` until the neck has turned to it */
+let asked: { c: TypedChord; frets: Frets; fresh: boolean } | null = null;
+export const askShape = (c: TypedChord, frets: Frets | null) => { asked = frets && { c, frets, fresh: true }; if (frets) { view = 'chord'; st.shape = true; st.all = false; } };
+const sameNotes = (a: TypedChord, b: TypedChord) => pcOf(a.root) === pcOf(b.root) && pcOf(a.bass ?? a.root) === pcOf(b.bass ?? b.root) && a.notes.map(pcOf).join() === b.notes.map(pcOf).join();
 
 // ---------------------------------------------------------------- the scale and its modes
 const MAJ = [0, 2, 4, 5, 7, 9, 11];
@@ -124,6 +131,13 @@ export interface DockInput {
   level?: 'beginner' | 'intermediate' | 'advanced';
   /** a move on show: its two chords, source first, each in its end's color, as on the map (F107); the one pressed is on the neck, and a click turns the neck to the other */
   pair?: { items: { name: string; role: 'sel' | 'other' }[]; on: number; pick(i: number): void };
+  /** the chord over another of its notes (F130, F144): the neck then shows the shapes that stand on it */
+  bass?(name: string): void;
+  /** the chord on the neck put in the Composer, in the shape drawn (null: none is) */
+  take?(c: TypedChord, frets: Frets | null): void;
+  /** the chord chosen on the Composer's timeline, by name, where this shape could take its place; and that done */
+  canTake?(c: TypedChord, frets: Frets): string | null;
+  reshape?(c: TypedChord, frets: Frets): void;
 }
 
 // the Blues view's scales, as frets above its root: what the text beside the neck offers in place of the modes
@@ -295,6 +309,14 @@ export function renderDock(el: HTMLElement, o: DockInput) {
   const p = v === 'chord' ? parts(c!) : null;
   const fit = (b: typeof bx) => boxShapes(p!.pcs, p!.bass, p!.optional, b, p!.voice, !beginner);     // drop-3 voicings from Intermediate (decision 9)
   const shapesIn = v === 'chord' && shapeOn ? all.map(b => fit(b)) : null;
+  // (the shape asked for: its box, else the nearest one, and the shape itself where the box does not offer it)
+  if (asked && shapesIn && sameNotes(asked.c, c!)) {
+    const fr = asked.frets, low = Math.min(...fr.map(f => f ?? 99)), far = (b: Box) => Math.max(b.lo - low, low - b.hi, 0), holds = all.findIndex(b => inBox(fr, b));
+    const to = inPicked(fr) ? all.indexOf(bx) : holds >= 0 ? holds : all.reduce((k, b, i) => far(b) < far(all[k]) ? i : k, 0), key = fr.join();
+    if (asked.fresh && to !== boxIndex()) { pickBox(to); return; }
+    if (!shapesIn[to].some(w => w.frets.join() === key)) shapesIn[to].push({ frets: fr, midi: fr.flatMap((f, s) => (f === null ? [] : [TUNING[s] + f])), pos: low, fingers: 0, barre: null });
+    if (asked.fresh) { shapeFor = `${c!.name}|${bx.lo}`; shapePick = shapesIn[to].findIndex(w => w.frets.join() === key); asked.fresh = false; }
+  }
   // the chord's triads (a chord of four notes or more offers the triads inside it, G7: G and B°); where the set
   // picked has none here, the first that has one is shown (the pick itself is kept for the next chord)
   const own = v === 'chord' && sc ? triadsIn(c!, sc) : [];
@@ -620,6 +642,12 @@ export function renderDock(el: HTMLElement, o: DockInput) {
     if (!st.triads) groups[1].classList.add('idle');
     // Beginner: the shape and its fingers; the triads come later
     if (beginner) groups.splice(1, 1);
+    // which of its notes is the lowest (F130, F144): here, because it changes the shape, the box and the strings
+    if (o.bass && !less && c!.notes.length < 7) {
+      const low = c!.bass ?? c!.root, sel = H('select', { 'aria-label': 'The note in the bass' }, ...c!.notes.map(n => H('option', { value: withBass(c!, n), ...(pcOf(n) === pcOf(low) ? { selected: '' } : {}) }, alsoPlain(pretty(n), o.key)))) as HTMLSelectElement;
+      sel.addEventListener('change', () => o.bass!(sel.value));
+      groups.unshift(H('label', { class: 'dbass', title: 'The lowest note: the shapes shown are the ones that stand on it' }, 'Bass', sel));
+    }
   }
   // ---- the neck's subject (F77): what it draws, named over it, first in the row of its controls, so it stays with
   // the neck when the column beside it folds away: the chord in its symbol, or a move's two chords, source → target, in
@@ -691,11 +719,19 @@ export function renderDock(el: HTMLElement, o: DockInput) {
     notesEl = H('span', { class: 'nk-notes' }, btn, card);
   }
   // (F111) what the shape drawn leaves out of the chord, beside its name: "no 9th"; nothing where it is whole
+  // the chord as it stands on the neck, into the Composer; or in place of the one chosen there, where that is this chord
+  const puts: HTMLElement[] = [];
+  if (v === 'chord' && c && o.take) {
+    const fr = gripNow?.frets ?? null, small = (cls: string, d: string, tip: string, go: () => void) => { const b = H('button', { type: 'button', class: `takeb ${cls}`, title: tip, 'aria-label': tip }, drawn(d)); b.addEventListener('click', go); return b; };
+    puts.push(small('put', 'M8 3v10M3 8h10', `Add ${c.name} to the Composer${fr ? ' in this shape' : ''}`, () => { o.take!(c, fr); redraw(); }));
+    const old = fr && o.canTake?.(c, fr);
+    if (old) puts.push(small('swapin', 'M3 5.5h9.5M9.8 2.8l2.8 2.7-2.8 2.7M13 10.5H3.5M6.2 7.8 3.4 10.500l2.8 2.7', `Use this shape for the ${old} chosen in the Composer`, () => { o.reshape!(c, fr); redraw(); }));
+  }
   const leaves = v === 'chord' && left.length ? [H('span', { class: 'ds-left' }, `no ${left.map(ordinal).join(', ')}`)] : [];
   setsMore.addEventListener('click', () => { setsOpen = !setsOpen; syncSets(); });
   syncSets = () => { setsMore.setAttribute('aria-expanded', String(setsOpen)); setsMore.parentElement?.classList.toggle('open', setsOpen); };
   syncSets();
-  const subject = H('div', { class: 'ds-subject', role: 'group', 'aria-label': 'What the neck shows' }, ...chips, ...(notesEl ? [notesEl] : []), ...leaves);
+  const subject = H('div', { class: 'ds-subject', role: 'group', 'aria-label': 'What the neck shows' }, ...chips, ...puts, ...(notesEl ? [notesEl] : []), ...leaves);
   const tools = H('div', { class: 'ds-tools' }, ...groups);
   // (F82) the tabs start where the board's notes do, at the open strings' column left of the nut (a share of the
   // neck's width, so at any size). The chord's controls follow on the same line (F114). How the line is laid out goes

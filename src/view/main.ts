@@ -17,7 +17,7 @@ import { bookIcon, closeBook, closedBookIcon, openBookIcon, open as openKB, open
 import { FN_FILL, FN_WORD, MAJOR_FILL, MINOR_FILL, Pflat, SCALE_INK, renderMap, type Layers, type MapHandle, type MapLayers, type TransitionView } from './mapView';
 import { SHOWN, type Preview } from './panel';
 import { fromBass, lookOf, moveBetween, readNotes, rootLine, toggleNote } from './chordBuild';
-import { makeRowBar } from './rowBar';
+import { makeComposer, type Offer } from './composer';
 import { drawn } from './progRow';
 import { renderKeyPanel, type KeyEvents } from './keyPanel';
 import { LEVELS, renderChordPanel, type ChordCtx, type ChordEvents, type Level } from './chordPanel';
@@ -27,7 +27,7 @@ import { purePitch } from './notes';
 import { onBox } from './neck';
 import { NOTATION_TIP, readChord, type TypedChord } from './chordText';
 import { renderKeyBasics } from './keyBasics';
-import { neckAsks, placeNeckLegend, renderDock, setSideHost, showOnNeck } from './neckDock';
+import { askShape, neckAsks, placeNeckLegend, renderDock, setSideHost, showOnNeck } from './neckDock';
 import type { Key, Quality } from './transitions';
 import { renderBlues, renderBluesNote, renderBluesTriad, renderBluesBasics, type BluesPreview } from './bluesPanel';
 import { bluesNumeral, bluesTriadNames } from './bluesContext';
@@ -49,6 +49,8 @@ let bluesFit: [number, number, number, number] | null = null;
 const STORE = 'harmonica-settings-v2';
 const BARE: Layers = { scale: false, color: 'off' };
 const settings = { layers: { ...BARE, color: 'mm' } as Layers, mode: 'key' as 'key' | 'blues', penta: false, major: false, lead: false, dockOpen: true, circle: false,
+  /** which of the dock's two tabs is in front */
+  dockTab: 'neck' as 'neck' | 'composer',
   /** the dock's height, as dragged (null: as tall as a neck the dock's full width needs) */
   dockH: null as number | null,
   /** the right panel's width, as dragged (null: its usual width) */
@@ -75,6 +77,7 @@ try {
   if (s.distColor === 'vl' || s.distColor === 'td') settings.distColor = s.distColor;
   else if (settings.layers.color === 'vl') settings.distColor = 'vl';
   if (typeof s.dockOpen === 'boolean') settings.dockOpen = s.dockOpen;
+  if (s.dockTab === 'composer') settings.dockTab = 'composer';
   if (typeof s.dockH === 'number') settings.dockH = s.dockH;
   if (typeof s.panelW === 'number') settings.panelW = s.panelW;
   settings.moveFolded = s.moveFolded === true;
@@ -99,6 +102,7 @@ function layersNow(): Layers {
     ...(home[1] ? { numeralAs: bluesNumeral } : {}),
     home: [...home] as Home,
     // the key's diminished chord has no triangle: its label opens it, as typing its name does
+    add: n => { const c = readName(n); if (c) takeChords([c]); },
     pickDim: () => { chordIn.value = `${model.tritone.ends[0]}°`; pinAt = null; readTyped(); } };
 }
 
@@ -187,12 +191,10 @@ const panel = H('aside', { class: 'panel', 'aria-live': 'polite' }, pickPane, ho
 setWidget('keyBasics', el => renderKeyBasics(el, tonicName(mapRoot(...home), ''), { name: tonicName(...home), minor: home[1] === 'm' }));
 setWidget('bluesBasics', el => renderBluesBasics(el, { root: bluesRoot(), chord: bluesChord }));
 // the intervals at a glance: the book's own table (Chapter 5, F37), the same component in the lookup
-type Fold = 'dockOpen';
-const toggle = (k: Fold) => { settings[k] = !settings[k]; save(); draw(); };
 
 // ---------------------------------------------------------------- the dock
-// under the map and the left column: the scale on the neck (its notes and modes in the key's boxes). Its
-// bar stays when it folds
+// under the map: two tabs, the neck (the scale or the chord on display, in the key's boxes) and the Composer (the user's
+// own progression in time). Its tabs stay when it folds
 const scaleBox = H('section', { class: 'dock-pane' });
 const chevronV = (up: boolean) => {
   const s = S('svg', { viewBox: '0 0 16 16', width: 16, height: 16, 'aria-hidden': 'true' });
@@ -205,17 +207,19 @@ const chevronH = (open: boolean) => {
   s.append(S('path', { d: open ? 'M6 3 L11 8 L6 13' : 'M10 3 L5 8 L10 13', fill: 'none', stroke: 'currentColor', 'stroke-width': 2, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }));
   return s;
 };
-/** a fold bar: the whole bar a button, its name and a chevron at the right (up opens, down folds) */
-function foldBar(k: Fold, cls: string) {
-  const name = H('span', { class: 'fb-name' }), chev = H('span', { class: 'fb-chev' });
-  const b = H('button', { type: 'button', class: 'foldbar ' + cls }, name, chev);
-  b.addEventListener('click', () => toggle(k));
-  return { el: b, set(title: string, open: boolean) {
-    name.textContent = title; chev.replaceChildren(chevronV(!open));
-    b.setAttribute('aria-expanded', String(open)); b.title = `${open ? 'Fold' : 'Open'} ${title}`;
-  } };
+type DockTab = typeof settings.dockTab;
+const dockTabs = (['neck', 'composer'] as DockTab[]).map(t => { const b = H('button', { type: 'button', role: 'tab', 'data-dock': t }, t === 'neck' ? 'On the neck' : 'Composer', ...(t === 'composer' ? [H('span', { class: 'dcount' })] : []));
+  b.addEventListener('click', () => setDock(t)); return b; });
+const dockFold = H('button', { type: 'button', class: 'dock-fold' });
+dockFold.addEventListener('click', () => { settings.dockOpen = !settings.dockOpen; if (!settings.dockOpen) composer.halt(); save(); draw(); composer.keep(); });
+const dockBar = H('div', { class: 'dock-bar' }, H('div', { class: 'dock-tabs', role: 'tablist', 'aria-label': 'Under the map' }, ...dockTabs), dockFold);
+/** a tab to the front, the dock opened for it */
+function setDock(t: DockTab) {
+  if (t === settings.dockTab && settings.dockOpen) return;
+  if (t !== 'composer') composer.halt();
+  settings.dockTab = t; settings.dockOpen = true; save(); draw(); composer.keep();
+  if (t === 'composer') { composer.draw(); composer.el.focus({ preventScroll: true }); }
 }
-const dockBar = foldBar('dockOpen', 'dock-bar');
 const dockBody = H('div', { class: 'dock-body' }, scaleBox);
 // its height: a grip on its top edge, dragged (or the arrow keys); a double click (or Enter) gives back the height
 // the neck needs
@@ -233,7 +237,7 @@ const scaleHost = H('div', { class: 'sc-host' });
 const scaleCard = H('div', { class: 'scale-card', role: 'dialog', 'aria-label': 'The scale', hidden: '' }, scaleHost);
 const scaleBtn = H('button', { type: 'button', class: 'lg-btn sc-toggle', 'aria-label': 'The scale, its notes and modes', title: 'The scale: what the neck shows, its notes and modes', 'aria-expanded': 'false' }, scaleIcon());
 const scalePop = H('div', { class: 'sc-pop', hidden: '' }, scaleBtn, scaleCard);
-const dock = H('section', { class: 'dock', 'aria-label': 'On the neck' }, dockGrip, dockBar.el, dockBody);
+const dock = H('section', { class: 'dock', 'aria-label': 'The neck and the Composer' }, dockGrip, dockBar, dockBody);
 let crunch = false, scaleOpen = false;
 function syncScaleCard() {
   scalePop.hidden = !crunch; if (!crunch) scaleOpen = false;
@@ -375,15 +379,19 @@ new MutationObserver(() => {
   if (k !== openedFor) { openedFor = k; if (!panelOpen) setPanel(true); if (bookTab && bookFront && (selected || selNote || typed)) tabPick.classList.add('new'); }
 }).observe(panel, { childList: true, subtree: true });
 
+const composing = () => settings.dockTab === 'composer' && settings.dockOpen;
 function dockChrome() {
-  dock.classList.toggle('folded', !settings.dockOpen); dockBody.hidden = !settings.dockOpen; syncScaleCard();
-  dockBar.set(`On the neck · ${settings.mode === 'blues' ? `blues in ${bluesRoot()}` : keyName()}`, settings.dockOpen);
+  const on = settings.dockOpen;
+  dock.classList.toggle('folded', !on); dock.classList.toggle('composing', composing()); dockBody.hidden = !on; syncScaleCard();
+  scaleBox.hidden = composing(); composer.el.hidden = !composing();
+  dockTabs.forEach(b => b.setAttribute('aria-selected', String(on && b.dataset.dock === settings.dockTab)));
+  dockFold.replaceChildren(chevronV(!on)); dockFold.setAttribute('aria-expanded', String(on)); dockFold.title = on ? 'Fold it away' : 'Open it'; dockFold.setAttribute('aria-label', dockFold.title);
 }
 // the neck under the map: the key's scale (or a mode) or the chord on display, in the picked box or all five
 const drawScale = () => renderDock(scaleBox, {
   // (the neck's boxes and its chord scales are the key's: the same seven notes, whichever of them is home)
   T: tonicName(mapRoot(...home), ''), home: { name: tonicName(...place.key), minor: place.key[1] === 'm' }, key: { tonic: tonicName(...place.key), kind: place.key[1] },
-  keyName: homeCalled(...place.key), mode: home[2] ? MODE[home[2]].at : place.key[1] ? 5 : 0, setMode: chooseMode, chord: cardChord, level: settings.level, pair: pairInput(),
+  keyName: homeCalled(...place.key), mode: home[2] ? MODE[home[2]].at : place.key[1] ? 5 : 0, setMode: chooseMode, chord: cardChord, level: settings.level, pair: pairInput(), ...toComposer, bass: overNeckBass,
 });
 // in the blues: the same neck, the blues' scales beside it, and the chord on display or the one picked out (I7, IV7
 // or V7); the lead over it is in the right panel
@@ -395,7 +403,7 @@ const drawBluesNeck = () => {
   renderDock(scaleBox, {
     T: spellUp(root, 2, 3), home: { name: root, minor: true }, key: { tonic: root, kind: 'm' },
     keyName: `${root} blues`, chord: cardChord ?? (r?.ok ? r.chord : null),
-    blues: true, level: settings.level, pair: pairInput(),
+    blues: true, level: settings.level, pair: pairInput(), ...toComposer, bass: name => showCard(name),
   });
 };
 // the key's box, picked under the map or in the chord shapes: both redraw
@@ -422,14 +430,43 @@ const mapwrap = H('div', { class: 'mapwrap' }, svg, mapTop, bookBtn, mapSide, gu
 // the map's toolbar (the layers, the Chord box, the color code) runs the page's width over the map and the panel, in
 // one row where it fits: the Chord box drives the panel as much as the map, and the map keeps the height (F33)
 const toolbar = H('div', { class: 'toolbar' }, layerBar, bluesBar);
-/** the user's own progression, a strip under the toolbar, open while its button is pressed (DO-6) */
-const rowBar = makeRowBar({
-  read: () => ({ key: keyOf(), keyName: keyName(), lv: settings.level, shown: cardChord?.name ?? null, on: settings.mode === 'key' }),
-  sound: c => soundChord(c), pick: c => chordEv.pick?.(c),
+/** the Composer (DO-6, DO-14): the user's own progression in time, the dock's other tab, in both views */
+const composer = makeComposer({
+  read: () => ({ key: settings.mode === 'blues' ? { tonic: bluesRoot(), kind: 'm' } : keyOf(), lv: settings.level, open: composing() }),
+  offers: () => {
+    const all: Offer[] = [], add = (c: TypedChord | null, what: string) => { if (c && !all.some(o => o.c.name === c.name)) all.push({ c, what }); };
+    if (settings.mode === 'blues') { const c = cardChord ?? (bluesChord === null ? null : readName(blues(bluesRoot()).chords[bluesChord].name)); add(c, 'on display'); return all; }
+    const own = sourceChord(), look = shownAlone ?? (shownPv && !isOwn(shownPv) ? readName(shownPv.name) : null);
+    add(own, 'on display'); add(look, 'the quick look'); add(toChord(), 'in the “to” box'); return all;
+  },
+  show: (c, grip) => { askShape(c, grip); chooseChord(c); },
+  sound: (c, grip) => { if (c) askShape(c, grip ?? null); if (settings.mode === 'key') { soundChord(c); return; } if (c) { handle.select(null); handle.chord(typedShape(c), 'pick', null); showCard(c); } else { handle.chord(null); paintBlues(); showCard(null); } },
   // (moved to another key, home goes with it: the same kind of key, the same mode)
-  move: tonic => { const r = pcOf(tonic); setHome([home[2] ? mod(r - pcOf(keyOf().tonic) + place.key[0], 12) : r, place.key[1]], place.mode); },
-  resized: () => requestAnimationFrame(fitPanels),
+  move: tonic => { const r = pcOf(tonic); setHome(settings.mode === 'blues' ? [r, 'm'] : [home[2] ? mod(r - pcOf(keyOf().tonic) + place.key[0], 12) : r, place.key[1]], place.mode); },
+  changed: () => { const n = composer?.count() ?? 0; dockTabs[1].querySelector('.dcount')!.textContent = n ? String(n) : ''; requestAnimationFrame(fitPanels); },
 });
+dockBody.append(composer.el);
+/** a chord chosen on the timeline, chosen in the view it is seen in: in the blues, one of its three where it is one */
+function chooseChord(c: TypedChord) {
+  if (settings.mode === 'key') { chordEv.pick?.(c); return; }
+  const i = blues(bluesRoot()).chords.findIndex(x => pcOf(x.root) === pcOf(c.root) && readName(x.name)!.notes.map(pcOf).join() === c.notes.map(pcOf).join());
+  selected = null; selNote = null; bluesBarIdx = null; bluesChord = i < 0 ? null : i; draw();
+  if (i < 0) { handle.select(null); handle.chord(typedShape(c), 'pick', null); showCard(c); }
+}
+/** what was added is said where the user is: the Composer's tab counts it, and lights for a moment */
+function flashComposer() { const b = dockTabs[1]; b.classList.remove('added'); void b.offsetWidth; b.classList.add('added'); }
+function takeChords(cs: TypedChord[]) { composer.take(cs); flashComposer(); }
+const toComposer = {
+  take: (c: TypedChord, grip: (number | null)[] | null) => { composer.addShape(c, grip); flashComposer(); },
+  canTake: (c: TypedChord, grip: (number | null)[]) => composer.canTake(c, grip),
+  reshape: (c: TypedChord, grip: (number | null)[]) => { composer.reshape(c, grip); flashComposer(); },
+};
+/** another bass for the chord on the neck (F144): the one chosen, the one it goes to, or the one looked at */
+const overNeckBass = (name: string) => {
+  const c = readName(name), src = sourceChord();
+  if (!c) return;
+  if (neckPair?.on === 'other' && isOwn(shownPv)) setTo(name); else if (cardChord && src && cardChord.name !== src.name) showListed(c); else overBass(name);
+};
 const stage = H('div', { class: 'stage three' },
   H('section', { class: 'diagram' }, mapwrap),
   rightCol, dock);
@@ -443,7 +480,7 @@ const LEVEL_TIP: Record<Level, string> = {
 };
 for (const lv of LEVELS) {
   const b = H('button', { type: 'button', 'data-level': lv, title: LEVEL_TIP[lv] }, lv[0].toUpperCase() + lv.slice(1));
-  b.addEventListener('click', () => { if (settings.level !== lv) count(`level-${lv}`); settings.level = lv; save(); syncLevel(); syncChordList(); syncLayers(); draw(); rowBar.sync(); dispatchEvent(new Event('level-change')); });
+  b.addEventListener('click', () => { if (settings.level !== lv) count(`level-${lv}`); settings.level = lv; save(); syncLevel(); syncChordList(); syncLayers(); draw(); composer.draw(); dispatchEvent(new Event('level-change')); });
   levelSeg.append(b);
 }
 // a first visit: one line at the end of the switch's row, until a level is picked or the line is closed
@@ -479,7 +516,7 @@ app.append(
   // one bar: the title, the two views, then the home key; the knowledge base at its right
   H('header', {}, H('div', { class: 'brand' }, H('div', { class: 'name' }, H('h1', {}, 'Tonnetz'), H('p', { class: 'tagline' }, 'a map of harmony for guitar')), modeSeg, H('div', { class: 'pick' }, homePick, rootBtns, keyGrid)),
     H('div', { class: 'hd-tools' }, levelSeg, levelHint, fbLink)),
-  toolbar, rowBar.el, stage);
+  toolbar, stage);
 
 // side by side (wide screens), each panel scrolls by itself and is never taller than the window below its
 // top, so its end is always reachable while the map stays in view; stacked, the page scrolls as usual
@@ -541,7 +578,11 @@ function fitPanels() {
     const b = box.getBoundingClientRect(), m = map.getBoundingClientRect();
     root.setProperty('--map-chrome', `${Math.round(b.top + scrollY + (m.top - b.top) + (b.bottom - m.bottom) + 12)}px`);
   }
-  if (wide.matches && map) {
+  if (wide.matches && map && composing()) {
+    // the Composer is as tall as what it draws, so the map keeps the rest
+    dock.classList.add('side');
+    root.setProperty('--dock-body-h', `${composer.el.offsetHeight}px`); root.setProperty('--dock-cover', `${dock.offsetHeight + 10}px`);
+  } else if (wide.matches && map) {
     const paneW = dock.clientWidth - 32, stacked = paneW < 772;
     // too narrow for the key's column beside the neck: the column floats in its card, the neck takes the dock (F62)
     if (stacked !== crunch) {
@@ -1117,7 +1158,7 @@ function setHome(h: KeyHome, mode?: ModeName) {
   place = { key: h, ...(mode ? { mode } : {}) }; home = homeAt(place);
   if (settings.mode === 'blues' && h[0] !== settings.bluesRoot) { settings.bluesRoot = h[0]; save(); }
   history.replaceState(null, '', `#${placeId(place)}`);
-  syncPicker(); draw(); rowBar.sync();
+  syncPicker(); draw(); composer.draw();
   // (the move shown stays too, named from the new home, where it is one of the chord's moves there: D6)
   const row = shown && !moveAt() ? [...panel.querySelectorAll<HTMLElement>('[data-move]')].find(e => e.dataset.move === shown) : null;
   if (row) { row.hidden = false; row.click(); }
@@ -1396,8 +1437,8 @@ function draggable(card: HTMLElement) {
 const chordCtx = (triad: Triad | null, row: Row | null): ChordCtx =>
   ({ key: keyOf(), keyName: keyName(), homeName: homeName(), triad, row });
 /** the key's own view, with nothing picked (F99, PANEL-6): its chords are picked from it, and another key made home */
-const keyEv: KeyEvents = { take: cs => rowBar.take(cs), show: showListed, sound: c => soundChord(c), pick: c => chordEv.pick?.(c), home: k => setHome([pcOf(k.tonic), k.kind]) };
-const chordEv: ChordEvents = { preview: p => p ? showMove(p) : endLook(), close: () => select(null), go: p => goTo(p), take: cs => rowBar.take(cs), show: showListed, bass: name => overBass(name),
+const keyEv: KeyEvents = { take: takeChords, show: showListed, sound: c => soundChord(c), pick: c => chordEv.pick?.(c), home: k => setHome([pcOf(k.tonic), k.kind]) };
+const chordEv: ChordEvents = { preview: p => p ? showMove(p) : endLook(), close: () => select(null), go: p => goTo(p), take: takeChords, show: showListed,
   sound: soundChord, pick: c => goTo({ name: c.name, root: c.root, quality: '', shape: c.type?.sym === '' || c.type?.sym === 'm' ? undefined : c.shape, ...(c.type?.sym === 'm' ? { quality: 'm' as Quality } : {}), dir: 'out', held: [], moves: [] }) };
 /** a chord of a progression as it sounds: drawn on the map and the neck; null: what was picked comes back */
 function soundChord(c: TypedChord | null) {
@@ -1490,7 +1531,7 @@ let cardChord: TypedChord | null = null;
 function showCard(c: TypedChord | string | null) {
   const chord = typeof c === 'string' ? readName(c) : c;
   if (chord && chord.name !== cardChord?.name) showOnNeck('chord');     // a new chord: the neck shows it
-  cardChord = chord; rowBar.sync();
+  cardChord = chord;
   syncShowing();
   if (settings.mode === 'key') drawScale(); else if (chord) drawBluesNeck();
   dockChrome();
@@ -1501,7 +1542,7 @@ function syncShowing() {
   row?.classList.add('showing');     // (the chord chosen has its box, F143)
 }
 // a click on the map's background (not on a chord or a badge) clears the selection
-svg.addEventListener('click', e => { if (!building && !(e.target as Element).closest('.tri, .badge, .note')) select(null); });
+svg.addEventListener('click', e => { if (!building && !(e.target as Element).closest('.tri, .badge, .note, .addb')) select(null); });
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && building && !infoOpen()) { arm(building); return; } if (e.key === 'Escape' && !infoOpen() && (selected || selNote || typed || shownAlone)) select(null); });
 setInfoContext(() => {
   const rows: Row[] = homeMap(home[0], home[1], 0, home[2]).neighbourhood;
@@ -1756,7 +1797,7 @@ function syncChordList() {
 }
 syncChordList();
 const chordBoxEl = H('span', { class: 'chordbox' }, chordList, H('label', { class: 'k', for: 'chord-in' }, 'Chord'), chordIn, buildBtn, info('chordText'), toBox, chordErr);
-layerBar.append(H('span', { class: 'chordgroup' }, H('span', { class: 'vsep', 'aria-hidden': 'true' }), chordBoxEl), rowBar.button);   // wraps with its divider
+layerBar.append(H('span', { class: 'chordgroup' }, H('span', { class: 'vsep', 'aria-hidden': 'true' }), chordBoxEl));   // wraps with its divider
 // (the distances' menu beside the segment, which clips what overflows it)
 const colorGroup = H('span', { class: 'color' }, H('span', { class: 'k' }, 'Color'), info('color'), colorSeg, distMenu);
 layerBar.append(colorGroup);
@@ -1894,6 +1935,8 @@ new ResizeObserver(() => { if (bookTab) requestAnimationFrame(() => dispatchEven
 // ---------------------------------------------------------------- go
 window.addEventListener('hashchange', () => { const h = parseHash(); if (h && placeId(h) !== placeId(place)) setHome(h.key, h.mode); });
 window.addEventListener('resize', () => draw());
+// (a link that holds a progression opens on it)
+if (composer.linked) { settings.dockTab = 'composer'; settings.dockOpen = true; }
 setFront('home'); setPanel(false); syncLayers(); syncMode(); if (settings.mode === 'blues' && home[1] === '') setHome([settings.bluesRoot, 'm']); else setHome(place.key, place.mode);
 // once the dock has its height (the first layout done), fit the map again, clear of it
 requestAnimationFrame(() => requestAnimationFrame(() => pz.zoom(0)));
@@ -1919,7 +1962,7 @@ startCounting();
     const best = mm.notes.filter(n => fret([n.a, n.b]) === pc).sort((u, w) => Math.hypot(u.a - a0, u.b - b0) - Math.hypot(w.a - a0, w.b - b0))[0];
     if (best) selectNote([best.a, best.b]);
   }
-  opened = true; syncAddress();
+  opened = true; syncAddress(); composer.keep();
 }
 
 // (F86) this version is made for a laptop or a desktop: a screen or window clearly too small gets a notice first

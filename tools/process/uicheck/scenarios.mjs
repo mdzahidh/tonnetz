@@ -78,7 +78,7 @@ export const SCENARIOS = [
       check(await pg.$$eval('.mapwrap svg g.tri', e => e.length) >= 20, 'the map has fewer than 20 chords');
       check(await pg.$$eval('header button[data-r][data-k]', e => e.length) === 24, 'the header does not offer 24 keys');
       check(await pg.evaluate(() => document.body.dataset.level) === 'intermediate', 'the level does not start at Intermediate');
-      check((await pg.textContent('.dock-bar')).includes('C major'), 'the neck is not titled C major');
+      check((await pg.getAttribute('svg.fd.neck', 'aria-label')).includes('The C major neck'), 'the neck is not titled C major');
       check((await pg.textContent('header h1')).trim() === 'Tonnetz' && await pg.title() === 'Tonnetz', 'the app is not named Tonnetz in the header and the title');
       check((await pg.textContent('header .tagline')).trim() === 'a map of harmony for guitar', 'no subtitle beside the name');
       check(!/\bHarmonica\b/.test(await pg.textContent('body')), 'the old name "Harmonica" is on screen'); } },
@@ -143,7 +143,7 @@ export const SCENARIOS = [
       const q = await t.open('/#4'); await q.waitForTimeout(500); await press(q, 'all'); whole(await look(q), 'E major'); await q.click('button[data-m="blues"]'); await q.waitForTimeout(500); await press(q, 'all'); whole(await look(q), 'the Blues');
       say(await pg.$eval('.mapnav button path', e => e.getAttribute('d')) !== await pg.$eval('.rc-fold path', e => e.getAttribute('d')) && await pg.isVisible('.mapnav .clock svg'), 'Back looks like the panel\'s fold');
       check(!bad.length, bad.join('; ')); } },
-  { name: 'click-shows', finding: 'F139, F124', does: 'In C pick G7. Click C in one of its cadences: the move G7 → C is shown on the map, the neck and a card, the panel stays on G7; click it again: gone. Double-click it: C is picked. In the Key tab click F: it is shown alone with "Go to F" and the key stays; Go picks it. Press the + beside a move: both chords are in the progression, once each when the row already ends on the first.',
+  { name: 'click-shows', finding: 'F139, F124', does: 'In C pick G7. Click C in one of its cadences: the move G7 → C is shown on the map, the neck and a card, the panel stays on G7; click it again: gone. Double-click it: C is picked. In the Key tab click F: it is shown alone with "Go to F" and the key stays; Go picks it. Press the + beside a move: both chords are in the Composer, once each when the row already ends on the first.',
     async run(t) { const bad = [], pg = await t.open('/?chord=G7#0'), say = (ok, m) => { if (!ok) bad.push(m); }; await pg.waitForTimeout(500);
       const head = () => pg.$eval('aside.panel .pane:not([hidden]) h2', e => e.textContent), card = () => pg.$$eval('.line-card b', e => e[0]?.textContent ?? '');
       const chip = pg.locator('aside.panel .pane:not([hidden]) .prow:not([hidden]) .pchip.here + .pchip.mv').first(), to = await chip.locator('b').textContent();
@@ -152,11 +152,11 @@ export const SCENARIOS = [
       await chip.dblclick(); await pg.waitForTimeout(500); say((await head()).startsWith(to), `a double click goes to ${await head()}`);
       await pg.click('[data-tab=home]'); const f = pg.locator('aside.panel .kjob .pchip', { hasText: 'F' }).first(); await f.click(); await pg.waitForTimeout(400); say(/^C major/.test(await head()), 'one click leaves the key'); say(await card() === 'F', `alone, the card says ${await card()}`);
       await pg.locator('.line-card button', { hasText: 'Go to F' }).click(); await pg.waitForTimeout(500); say(/^F/.test(await head()), 'Go does not go');
-      const row = () => pg.$$eval('.rchips .pchip b', e => e.map(x => x.textContent).join(' ')), line = pg.locator('aside.panel .pane:not([hidden]) .mline').first(), n = await line.locator('.mhead b').first().textContent();
+      const row = () => pg.$$eval('.ctrack .cslot:not(.held) > b', e => e.map(x => x.textContent).join(' ')), line = pg.locator('aside.panel .pane:not([hidden]) .mline').first(), n = await line.locator('.mhead b').first().textContent();
       await line.locator('.takeb').click(); await pg.waitForTimeout(300); say(await row() === `F ${n}`, `with the +: ${await row()}`);
-      const again = pg.locator('aside.panel .pane:not([hidden]) .mline').first(); await pg.locator('.rchips .pchip').first().click(); await pg.waitForTimeout(300); await again.locator('.takeb').click(); await pg.waitForTimeout(300); say(await row() === `F ${n} ${n}`, `joined: ${await row()}`);
+      const again = pg.locator('aside.panel .pane:not([hidden]) .mline').first(); await pg.click('[data-dock=composer]'); await pg.locator('.cslot').first().click(); await pg.waitForTimeout(400); await again.locator('.takeb').click(); await pg.waitForTimeout(300); say(await row() === `F ${n} ${n}`, `joined: ${await row()}`);
       check(!bad.length, bad.join('; ')); } },
-  { name: 'any-move', finding: 'F126, F130', does: 'In C pick Am and write F#m7 in "to": the move Am → F♯m7 is shown on the map, the neck and a card that says how the root goes. Swap: it runs from F♯m7 to Am. Pick another chord: the way from it to the same chord is shown. A copied address opens the same. Take C, choose E for its bass: C/E, 1st inversion, at the same place on the map; choose C: plain C. At 1280 px the toolbar keeps one row, and nothing in it moves when a chord is picked.',
+  { name: 'any-move', finding: 'F126, F130', does: 'In C pick Am and write F#m7 in "to": the move Am → F♯m7 is shown on the map, the neck and a card that says how the root goes. Swap: it runs from F♯m7 to Am. Pick another chord: the way from it to the same chord is shown. A copied address opens the same. Take C, choose E for its bass over the neck: C/E, the panel says 1st inversion, at the same place on the map; choose C: plain C. At 1280 px the toolbar keeps one row, and nothing in it moves when a chord is picked.',
     async run(t) { const bad = [], pg = await t.open('/?chord=Am#0', { viewport: { width: 1280, height: 800 } }), say = (ok, m) => { if (!ok) bad.push(m); }; await pg.waitForTimeout(500);
       const card = () => pg.$$eval('.line-card', e => e[0]?.textContent ?? ''), head = () => pg.$eval('aside.panel .pane:not([hidden]) h2', e => e.textContent);
       await pg.fill('#chord-to', 'F#m7'); await pg.waitForTimeout(500); let c = await card(); say(/Am → F♯m7/.test(c) && /The root goes down a minor 3rd/.test(c), `the card: ${c}`); say(/^Am/.test(await head()), 'the chord on display changed');
@@ -165,8 +165,8 @@ export const SCENARIOS = [
       await pg.fill('#chord-in', 'E7'); await pg.waitForTimeout(600); say(/E7 → Am/.test(await card()), `from E7: ${await card()}`);
       await pg.keyboard.press('Escape'); await pg.mouse.move(5, 5); await pg.fill('#chord-in', 'C'); await pg.waitForTimeout(400);
       const names = () => pg.$$eval('svg.map .note', e => e.length); await names();
-      await pg.locator('.cbass button', { hasText: 'E' }).click(); await pg.waitForTimeout(500); say(/^C\/E/.test(await head()) && await pg.locator('.cbass .inv').textContent() === '1st inversion', `with E in the bass: ${await head()}`);
-      await pg.locator('.cbass button', { hasText: 'C' }).click(); await pg.waitForTimeout(500); say(/^C(?!\/)/.test(await head()), `back to the root: ${await head()}`);
+      await pg.selectOption('.dbass select', { label: 'E' }); await pg.waitForTimeout(500); say(/^C\/E/.test(await head()) && /^1st inversion/.test(await pg.textContent('.cinv')) && /C\/E,/.test(await pg.getAttribute('svg.fd.neck', 'aria-label')), `with E in the bass: ${await head()}`);
+      await pg.selectOption('.dbass select', { label: 'C' }); await pg.waitForTimeout(500); say(/^C(?!\/)/.test(await head()), `back to the root: ${await head()}`);
       const p = await t.open('/#0', { viewport: { width: 1280, height: 800 } }), at = () => p.$$eval('.toolbar .layers > *', e => e.filter(x => x.offsetWidth).map(x => { const r = x.getBoundingClientRect(); return `${Math.round(r.left)},${Math.round(r.top + r.height / 2)}`; })); await p.waitForTimeout(400);
       const h = await p.$eval('.toolbar', e => e.offsetHeight), a = await at(); say(h < 70, `the toolbar is ${h}px tall: it wraps`); await type(p, 'Dm7'); await p.waitForTimeout(400); say(JSON.stringify(await at()) === JSON.stringify(a), 'the toolbar moves when a chord is picked');
       check(!bad.length, bad.join('; ')); } },
@@ -210,19 +210,39 @@ const gen = await pg.$$eval('aside.panel .pane:not([hidden]) .genre', e => e.map
       await pg.click('.kgo'); await pg.waitForTimeout(900); say(/^G major/.test(await pg.textContent('.map-title')) && /^G major/.test(await txt()) && /Back to G major/.test(await txt()) && /To C major/.test(await txt()), 'G major is not home, or the way back is gone');
       await pg.click('button[data-level=beginner]'); await pg.waitForTimeout(300); say(!/from outside/.test(await heads()) && !await pg.locator('aside.panel .pchip small').count(), 'Beginner reads numerals or outside chords');
       check(!bad.length, bad.join('; ')); } },
-  { name: 'my-progression', finding: 'F95', does: 'In C open Progression, pick C and add it, then take F and G7 from "After …", and put a whole progression in with the + beside it. Play it: a chord is lit in the strip and drawn on the map. Move a chord earlier, take one out, undo. Move the row to E: home is E and the chords are E A B7 ... The address holds it: a new window shows the same row. Clear empties it, and Undo brings it back.',
+  { name: 'composer', finding: 'F95, F123, F125, F136', does: 'In C pick C and press the + beside its name on the map: the Composer’s tab counts 1. Open it, add F and G7 from the Chord box with Add a chord, and I–V–vi–IV with the + in the Key tab. Clear a chord: a rest, nothing else moves; delete it: the gap closes; undo twice. Make a chord longer: the next is shorter. Drag the last chord to the front. Click a chord: the panel, the map and the neck show it. Move it all to E: home is E. The address opens the same in a new window, and Take everything out empties it.',
     async run(t) { const bad = [], pg = await t.open('/?chord=C#0'), say = (ok, m) => { if (!ok) bad.push(m); }; await pg.waitForTimeout(500);
-      const row = (p = pg) => p.$$eval('.rchips .pchip b', e => e.map(x => x.textContent).join(' ')), b = n => pg.locator(`.rowbar button:has-text("${n}")`).first();
-      await pg.click('.rowbtn'); await b('Add C').click(); say(await row() === 'C', `after adding C the row is ${await row()}`);
-      await pg.locator('.rowbar .next:has-text("F")').first().click(); await pg.waitForTimeout(300); say(await row() === 'C F' && /^F/.test(await pg.textContent('aside.panel')), `F: ${await row()}`);
-      await pg.locator('.rowbar .next:has-text("G")').first().click(); await pg.waitForTimeout(300); const r3 = await row(); say(/^C F G7?$/.test(r3), `G: ${r3}`);
-      await pg.click('.keyname'); await pg.click('aside.panel .pane-home .prow[data-prog="I–V–vi–IV"] .takeb'); await pg.waitForTimeout(200); say(await row() === `${r3} C G Am F`, `with the four chords: ${await row()}`);
-      await pg.click('.rowbar .playb'); await pg.waitForTimeout(500); say(await pg.locator('.rchips .sounding').count() === 1 && await pg.locator('svg.map g.sel, svg.map g.chord').count() > 0, 'nothing is lit while it plays'); await pg.click('.rowbar .playb'); await pg.waitForTimeout(200);
-      await pg.click('.ricon[aria-label="Move F earlier"]'); say(/C G F Am$/.test(await row()), `F earlier: ${await row()}`); await pg.click('.ricon[aria-label="Take F out"]'); say(/C G Am$/.test(await row()), `F out: ${await row()}`);
-      await b('Undo').click(); await b('Undo').click(); say(/C G Am F$/.test(await row()), `undone: ${await row()}`);
-      await pg.selectOption('.rowbar select[aria-label="Move it to another key"]', 'E'); await pg.waitForTimeout(900); say(/^E A B7? E B C♯m A$/.test(await row()) && /^E major/.test(await pg.textContent('.map-title')), `in E: ${await row()}, ${await pg.textContent('.map-title')}`);
+      const row = (p = pg) => p.$$eval('.ctrack .cslot:not(.held)', e => e.map(x => x.querySelector('b')?.textContent ?? 'rest').join(' ')), tool = n => pg.click(`.cbar [aria-label="${n}"]`), len = () => pg.textContent('.cbeats b'), head = () => pg.$eval('aside.panel .pane:not([hidden]) h2', e => e.textContent);
+      await pg.locator('svg.map .addb').click(); await pg.waitForTimeout(200); say(await pg.textContent('.dcount') === '1', 'the + on the map adds nothing'); await pg.click('[data-dock=composer]'); say(await row() === 'C', `after the +: ${await row()}`);
+      for (const n of ['F', 'G7']) { await type(pg, n); await pg.waitForTimeout(300); await tool('Add a chord'); await pg.locator('.cmenu button').first().click(); await pg.waitForTimeout(300); } say(await row() === 'C F G7', `with F and G7: ${await row()}`);
+      await pg.click('[data-tab=home]'); await pg.click('aside.panel .pane-home .prow[data-prog="I–V–vi–IV"] .takeb'); await pg.waitForTimeout(300); say(await row() === 'C F G7 C G Am F', `with the four chords: ${await row()}`);
+      const at = i => pg.locator('.ctrack .cslot').nth(i), left = i => at(i).evaluate(e => e.offsetLeft), was = await left(6);
+      await at(4).click(); await pg.waitForTimeout(400); say(/^G/.test(await head()) && (await pg.getAttribute('svg.fd.neck', 'aria-label')).includes(': G,'), `clicked G: ${await head()}`);
+      say(!/tonic|dominant|tension|home|\b(IV|V7?|vi|ii|iii)\b/.test(await pg.textContent('.ctrack')), 'the timeline says what a chord means');
+      await tool('Clear: leave a rest, so what follows keeps its beat'); say(await row() === 'C F G7 C rest Am F' && await left(6) === was, `cleared: ${await row()}`); await tool('Delete: take it out and close the gap'); say(await row() === 'C F G7 C Am F', `deleted: ${await row()}`);
+      await pg.keyboard.press('ControlOrMeta+z'); await pg.keyboard.press('ControlOrMeta+z'); say(await row() === 'C F G7 C G Am F', `undone: ${await row()}`);
+      await at(0).click(); await tool('Longer by a beat, taken from what follows'); say(await len() === '5', `longer: ${await len()}`); await tool('Undo');
+      const a = await at(3).boundingBox(), z = await at(0).boundingBox(); await pg.mouse.move(a.x + 20, a.y + 10); await pg.mouse.down(); await pg.mouse.move(a.x - 60, a.y + 10); await pg.mouse.move(z.x + 8, z.y + 10, { steps: 6 }); say(await pg.locator('.cdrop').count() === 1, 'no mark where it lands'); await pg.mouse.up(); await pg.waitForTimeout(300); say(await row() === 'C C F G7 G Am F', `dragged: ${await row()}`); await tool('Undo');
+      await tool('More: another key, a link, start again'); await pg.selectOption('.cmove', 'E'); await pg.waitForTimeout(900); say(await row() === 'E A B7 E B C♯m A' && /^E major/.test(await pg.textContent('.map-title')), `in E: ${await row()}, ${await pg.textContent('.map-title')}`);
       const url = new URL(pg.url()), q = await t.open(url.pathname + url.search + url.hash); await q.waitForTimeout(500); say(await row(q) === await row(), `the link opens ${await row(q)}`);
-      await b('Clear').click(); say(await row() === '', 'Clear leaves chords'); await b('Undo').click(); say(/^E A/.test(await row()), 'Undo does not bring it back');
+      await tool('More: another key, a link, start again'); await pg.locator('.cmenu button', { hasText: 'Take everything out' }).click(); say(await row() === '', 'chords are left'); await tool('Undo'); say(/^E A/.test(await row()), 'undo does not bring it back');
+      check(!bad.length, bad.join('; ')); } },
+  { name: 'composer-play', finding: 'F122, F125', does: 'Open C and Am, two beats each, at 240 beats a minute. Space plays: the cursor runs, the chord sounding is lit in the Composer and drawn on the map. Space pauses where it is and Stop goes back to the start. Loop: it goes round. Without it, it ends by itself. A 3 in the meter makes bars of three. The Blues view has the same Composer.',
+    async run(t) { const bad = [], pg = await t.open('/?row=C.2_Am.2&bpm=240#0'), say = (ok, m) => { if (!ok) bad.push(m); }; await pg.waitForTimeout(500);
+      const cur = () => pg.$eval('.chead', e => parseFloat(e.style.left)), on = () => pg.$$eval('.cslot.sounding b', e => e.map(x => x.textContent).join()), playing = () => pg.locator('.cbar [aria-label="Pause"]').count();
+      await pg.locator('.cslot').first().click(); const c0 = await cur(); await pg.keyboard.press('Space'); await pg.waitForFunction(() => document.querySelector('.cslot.sounding b')?.textContent === 'Am', null, { timeout: 3000 }).catch(() => bad.push('Am is never lit')); say(await cur() > c0 && await pg.locator('svg.map g.sel, svg.map g.chord').count() > 0, 'the cursor or the map stands still');
+      if (await playing()) await pg.keyboard.press('Space'); say(!await playing() && !await on(), 'Space does not pause'); if (await pg.isEnabled('.cbar [aria-label="Stop, and back to where it started"]')) await pg.click('.cbar [aria-label="Stop, and back to where it started"]'); say(await cur() === c0, 'Stop does not go back');
+      await pg.click('.cbar [aria-label="Loop: play it round and round"]'); await pg.keyboard.press('Space'); await pg.waitForTimeout(1800); say(await playing() === 1, 'the loop ends'); await pg.click('.cbar [aria-label="Loop: play it round and round"]'); await pg.waitForTimeout(1600); say(!await playing() && await cur() === c0, 'it does not end by itself');
+      await pg.selectOption('.cmeter', '3'); say(await pg.locator('.cline').count() === 3, `${await pg.locator('.cline').count()} barlines for four beats in three`);
+      await pg.click('button[data-m=blues]'); await pg.waitForTimeout(500); await pg.locator('.cslot', { hasText: 'Am' }).first().click(); await pg.waitForTimeout(300); say(await pg.locator('.cslot').count() >= 2, 'the Blues view has no Composer');
+      check(!bad.length, bad.join('; ')); } },
+  { name: 'neck-to-composer', finding: 'F125, F136, F144', does: 'In C pick F and turn the neck to its second box: press + over the neck, and the Composer holds F in exactly that shape. Pick it there again later: the neck shows that shape. Choose A for its bass on the neck and press the swap: the chord in the Composer is F/A, its bass line starts on A.',
+    async run(t) { const bad = [], pg = await t.open('/?chord=F#0'), say = (ok, m) => { if (!ok) bad.push(m); }; await pg.waitForTimeout(500);
+      const dots = () => pg.$$eval('svg.fd.neck .sc-note:not(.again) title', e => e.map(x => x.textContent.match(/string (\d), fret (\d+)/).slice(1).join(':')).sort().join(' ')), small = () => pg.getAttribute('.cslot .grip', 'aria-label');
+      await pg.locator('svg.fd.neck .boxlab').nth(1).click(); await pg.waitForTimeout(400); const d = await dots(); await pg.click('.ds-subject .takeb.put'); await pg.click('[data-dock=composer]');
+      const g = (await small()).split(': ')[1].split(' '), same = g.flatMap((f, i) => f === 'x' ? [] : [`${6 - i}:${f}`]).sort().join(' '); say(same === d, `the neck has ${d}, the Composer ${same}`);
+      await type(pg, 'C'); await pg.waitForTimeout(300); await pg.locator('.cslot').first().click(); await pg.waitForTimeout(400); await pg.click('[data-dock=neck]'); await pg.waitForTimeout(300); say(await dots() === d, `picked again, the neck has ${await dots()}`);
+      await pg.selectOption('.dbass select', { label: 'A' }); await pg.waitForTimeout(500); await pg.click('.ds-subject .takeb.swapin'); await pg.click('[data-dock=composer]'); await pg.waitForTimeout(200); say(await pg.textContent('.cslot b') === 'F/A' && await pg.textContent('.cbassn') === 'A', `swapped: ${await pg.textContent('.cslot b')}`);
       check(!bad.length, bad.join('; ')); } },
   { name: 'mode-home', finding: 'F100', does: 'With F picked in C major and its move to G shown, press Mixolydian under Modes: the title reads G Mixolydian, the notes of C major; the star is on G, F is ♭7 on the map and on the neck, the panel says ♭VII in G Mixolydian, the map has not moved, F and its move are still shown. Press the C button: C major again, F still picked. Press Aeolian: it is A minor. At Beginner the mode waits, and it is back at Intermediate; the address brings it back in a new window.',
     async run(t) { const bad = [], pg = await t.open('/?chord=F#0'); await pg.waitForTimeout(500);
@@ -363,8 +383,8 @@ const gen = await pg.$$eval('aside.panel .pane:not([hidden]) .genre', e => e.map
         if (!(h.chord >= want.chord_name_px - 0.001 && h.note >= want.note_name_px - 0.001)) bad.push(`${where}: the smallest chord name is ${h.chord.toFixed(1)}px high (at least ${want.chord_name_px}) and the smallest note name ${h.note.toFixed(1)}px (at least ${want.note_name_px})`); };
       await measure('as it opens');
       await pg.click('.rightcol .rc-fold'); await measure('with the details panel open');
-      await pg.click('.dock-bar'); await measure('with the neck folded');
-      await pg.click('.dock-bar'); await measure('with the neck open again');
+      await pg.click('.dock-fold'); await measure('with the neck folded');
+      await pg.click('.dock-fold'); await measure('with the neck open again');
       check(!bad.length, some(bad, 4)); } },
 
   { name: 'pick-key', does: 'Click each of the 24 keys: the map, the neck, the address and the map’s screen-reader name (spelled as the key) follow, with no error.',
@@ -373,7 +393,7 @@ const gen = await pg.$$eval('aside.panel .pane:not([hidden]) .genre', e => e.map
         await pg.click(`header button[data-r="${k.r}"][data-k="${k.k}"]`);
         check(await pg.evaluate(() => location.hash) === `#${k.r}${k.k}`, `${k.label}: the address did not follow`);
         check(await pg.$$eval('.mapwrap svg g.tri', e => e.length) >= 20, `${k.label}: the map is not drawn`);
-        const bar = await pg.textContent('.dock-bar'), tonic = k.k === 'm' ? k.label.slice(0, -1) : k.label;
+        const bar = await pg.getAttribute('svg.fd.neck', 'aria-label'), tonic = k.k === 'm' ? k.label.slice(0, -1) : k.label;
         check(bar.includes(`${tonic} ${k.k === 'm' ? 'minor' : 'major'}`), `${k.label}: the neck is titled "${bar.trim()}"`);
         // (the map's accessible name spells the key as the key list does: D♭ major, not C♯: M7)
         const aria = await pg.getAttribute('svg.map', 'aria-label');
@@ -1176,7 +1196,7 @@ const gen = await pg.$$eval('aside.panel .pane:not([hidden]) .genre', e => e.map
       check(roots.length === 12, `${roots.length} roots offered`);
       for (const r of roots) { await pg.click(`button.root[data-r="${r}"]`); const name = (await pg.textContent(`button.root[data-r="${r}"]`)).trim();
         check(await pg.$$eval('button.bar', e => e.length) === 12, `${name}: not 12 bars`);
-        check((await pg.textContent('.dock-bar')).includes(`blues in ${name}`), `${name}: the neck is titled "${(await pg.textContent('.dock-bar')).trim()}"`);
+        check((await pg.getAttribute('svg.fd.neck', 'aria-label')).includes(`The ${name} blues neck`), `${name}: the neck is "${await pg.getAttribute('svg.fd.neck', 'aria-label')}"`);
         const first = (await pg.textContent('button.bar')).trim(); check(first.startsWith(`${name}7`), `${name}: bar 1 reads "${first}"`); }
       await pg.click('button.bar'); check((await panelText(pg)).length > 100, 'clicking a bar opens nothing'); } },
 
@@ -1692,7 +1712,7 @@ const gen = await pg.$$eval('aside.panel .pane:not([hidden]) .genre', e => e.map
         if (lt && !names.some(l => l[0] === lt)) bad.push(`key ${r}${k}: no note drawn as ${lt}`);
         await pg.click('button[data-level=advanced]');
         const tips = await pg.$$eval('.mapwrap svg g.note circle > title', e => e.map(x => x.textContent));
-        const tonic = await pg.evaluate(() => document.querySelector('.dock-bar')?.textContent.match(/· ([A-G][♯♭]?) (major|minor)/)?.[1] ?? '');
+        const tonic = await pg.evaluate(() => document.querySelector('svg.fd.neck')?.getAttribute('aria-label').match(/^The ([A-G][♯♭]?) (major|minor)/)?.[1] ?? '');
         if (!tips.some(x => new RegExp(`^${tonic}: 1/1 \\(1 on the lattice\\) above ${tonic}, 0\\.0¢`).test(x))) bad.push(`key ${r}${k}: no hover reads ${tonic} as 1/1 above ${tonic}`);
         // one tooltip per note, and every ratio folded into the octave, as the panel gives it (RB5)
         const many = await pg.$$eval('.mapwrap svg g.note circle', cs => cs.filter(c => c.querySelectorAll(':scope > title').length > 1).length);

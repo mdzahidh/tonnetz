@@ -85,10 +85,11 @@ these tables, so keep the format exactly.
 | build-chord | A chord from clicked notes, and its other name (`chordBuild.ts`) | DO-10 |
 | any-move | A second chord in "to": the move there from the chord on display, and swapped (`chordBuild.ts`) | DO-11 |
 | chord-boxes | The chord on display and the one to go to, each in its box, typed, clicked or built (`main.ts`) | DO-13 |
-| bass-note | The chord's lowest note chosen, and its inversion (`chordPanel.ts`) | DO-12 |
+| bass-note | The chord's lowest note chosen over the neck, and its inversion in the panel (`neckDock.ts`, `chordPanel.ts`) | DO-12 |
 | first-step | What a first-time visitor sees | DO-4 |
 | sound | Hearing a chord, a move, a progression; in the book, sound the reader starts | DO-5, DO-8 |
-| progression | A row of chords to build, hear, loop, continue, move to another key and keep (`row.ts`, `rowBar.ts`) | DO-6, COMP-4 |
+| composer | The user's own progression in time: a timeline of chords, shapes and bass line to build, hear, loop, move to another key and keep (`song.ts`, `composer.ts`, `gripDraw.ts`, `play.ts`) | DO-6, DO-14, COMP-4, COMP-7 |
+| add-anywhere | A + on the map's picked chord and on the neck's shape; the chord chosen on the timeline chosen everywhere | DO-15 |
 | share-link | An address that opens exactly this state | DO-7 |
 
 ### NECK — The neck and its boxes
@@ -245,7 +246,7 @@ these tables, so keep the format exactly.
 | progression-library | The progressions and cadences every view reads (`progressions.ts`) | COMP-1 |
 | play-progression | A click plays a progression, on the map and the neck too (`play.ts`, `progRow.ts`) | COMP-2 |
 | change-key | The way from one key to another and back | COMP-3 |
-| compose-row | What can come next in the row, stock progressions, another key | COMP-4 |
+| compose-next | What can come next after a chord of the timeline, stock progressions, another key | COMP-4 |
 | short-set | A few progressions by genre in the Key tab (`progressions.ts`) | COMP-6 |
 | add-to-row | A + beside every move, progression and cadence | COMP-5 |
 

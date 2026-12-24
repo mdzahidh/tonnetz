@@ -38,6 +38,8 @@ export interface Layers {
   numeralAs?: (n: string) => string;
   /** the key's diminished chord, clicked on its label (it has no triangle: finding M6) */
   pickDim?: () => void;
+  /** the picked chord put in the Composer (DO-14): a small + beside its name */
+  add?: (name: string) => void;
   /** the whole torus (torus.ts, F89), as the map is but on the way to the circle of fifths: copies are named at every level and picked where they are, and each carries the
    *  whole interaction, its badges and its arrows too */
   torus?: boolean;
@@ -307,13 +309,16 @@ export function renderMap(svg: SVGSVGElement, m: MapModel, enc: Encoding, L: Lay
   /** the chord's name is written in its first triangle, on the map or past its edge */
   const named = (q: Pt[]) => !!(L.torus && L.tell && L.home && firstTri(q));
   const wears = (q: Pt[]) => { const t = L.torus && L.tell ? firstTri(q) : null, k = t && vkey(t); return k ? triEls.find(e => vkey(tri(...e.place)) === k) ?? null : null; };
-  function dress() {
+  function dress() { dressed(); const e = wornSel && L.add && wears(wornSel.q), t = e && [...e.g.querySelectorAll<SVGTextElement>('text')].filter(x => x.style.display !== 'none' && !/^[★\s]*$/.test(x.textContent ?? ''))[0], b = t && t.getBBox();
+    if (wornSel && b?.width) addMark(wornSel.name, b.x + b.width + FS * 0.25, b.y + b.height * 0.52); }
+  function dressed() {
     root.querySelectorAll('.tris .worn, .notes .worn').forEach(e => e.remove()); hiddenBy.splice(0).forEach(e => { e.style.display = ''; });
     if (!L.torus || !L.tell || !L.home) return;
     const own = (g: SVGElement) => [...g.querySelectorAll<SVGElement>('text')].filter(e => !/^[★\s]*$/.test(e.textContent ?? ''));
     const put = (g: SVGElement, draw: (into: SVGElement, fill: string) => void) => { const old = own(g), fill = old[0]?.getAttribute('fill') ?? 'var(--map-ink)';
       old.forEach(e => { e.style.display = 'none'; hiddenBy.push(e); }); const w = S('g', { class: 'worn', 'pointer-events': 'none' }); draw(w, fill); g.append(w); };
     const seen = new Set<SVGElement>();
+    gBadge.querySelector('.addb')?.remove();
     for (const w of [wornMove, wornSel]) {
       const e = w && wears(w.q), is = e && L.tell(w!.name);
       if (!w || !e || !is || seen.has(e.g)) continue;
@@ -668,6 +673,16 @@ export function renderMap(svg: SVGSVGElement, m: MapModel, enc: Encoding, L: Lay
     layer.append(g);
     return true;
   }
+  /** the + beside a picked chord's name, its left edge at x (DO-14) */
+  function addMark(name: string, x: number, y: number) {
+    gBadge.querySelector('.addb')?.remove();
+    if (!L.add || !L.torus) return;
+    const r = FS * 0.62, cx = x + r, g = S('g', { class: 'addb', role: 'button', tabindex: '0', 'aria-label': `Add ${name} to the Composer`, cursor: 'pointer' }), go = (e: Event) => { e.stopPropagation(); e.preventDefault(); L.add!(name); };
+    g.append(S('title', {}, `Add ${name} to the Composer`), S('circle', { cx, cy: y, r: r * 1.7, fill: 'transparent' }), S('circle', { cx, cy: y, r, fill: 'var(--card)', stroke: PICK, 'stroke-width': FS * 0.13 }),
+      S('path', { d: `M${cx - r * 0.5} ${y}h${r}M${cx} ${y - r * 0.5}v${r}`, stroke: PICK, 'stroke-width': FS * 0.17, 'stroke-linecap': 'round' }));
+    g.addEventListener('click', go); g.addEventListener('dblclick', e => e.stopPropagation()); g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') go(e); });
+    gBadge.append(g);
+  }
   const bodies = (on: boolean) => [gSel, gPick].forEach(l => l.querySelectorAll<SVGElement>('.body').forEach(g => { g.style.display = on ? '' : 'none'; }));
   let selPlace: [TriKind, number, number] | null = null, selPoint: Pt | null = null, selExtra: Pt[] = [];
   let chordAt: [number, number] | null = null;
@@ -941,7 +956,7 @@ export function renderMap(svg: SVGSVGElement, m: MapModel, enc: Encoding, L: Lay
       // (a plain triad picked on its own triangle needs no name: the map's is there)
       const ownTri = pick && q.length === 3 && !!tr && m.triangles.some(t => vkey(tri(...t.place)) === vkey(q) && t.names.some(n => n === c.name));
       const label = c.name + (L.torus && L.tell?.(c.name)?.num ? ` (${L.tell(c.name)!.num})` : '');
-      if (!tr && plate(pick ? gPick : gMove, q, label, ink)) continue;
+      if (!tr && plate(pick ? gPick : gMove, q, label, ink)) { const b = pick && gPick.querySelector<SVGRectElement>('.pname.plate:last-of-type rect')?.getBBox(); if (b && b.width) addMark(c.name, b.x + b.width + FS * 0.2, b.y + b.height / 2); continue; }
       if (!ownTri && !named(q)) (pick ? gPick : gMove).append(S('text', { x: lx, y: ly + FS * 0.35, 'font-size': FS * (L.torus ? 1.2 : 0.95), 'font-weight': 700, fill: ink, 'text-anchor': 'middle', class: 'pname',
         stroke: 'var(--map-bg)', 'stroke-width': FS * 0.3, 'paint-order': 'stroke' }, label));
     }

@@ -1,6 +1,6 @@
 // A progression or a cadence as the panels show it: its name or numerals, its styles, its chords in the key, and a play
 // button (COMP-2). The chord at hand is marked; while it plays, the chord sounding is lit here and drawn on the map and
-// the neck. One look wherever it stands: the chord's view, the key's view, the row.
+// the neck. One look wherever it stands: the chord's view, the key's view.
 import { beginnerChordName, type Level } from './chordRead';
 import type { TypedChord } from './chordText';
 import { playChords, stopPlaying } from './play';
@@ -17,13 +17,13 @@ export interface PlayEvents {
   /** a chord shown, and nothing picked (one click, F139): the move from the chord at hand or into it where the two stand side
    *  by side, else the chord alone; null: no longer */
   show?(c: TypedChord | null, dir?: 'in' | 'out'): void;
-  /** its chords put in the user's own row (DO-6) */
+  /** its chords put in the Composer (DO-6) */
   take?(cs: TypedChord[]): void;
 }
 export const playIcon = (on: boolean) => { const g = S('svg', { viewBox: '0 0 16 16', width: 14, height: 14, 'aria-hidden': 'true' });
   g.append(on ? S('rect', { x: 3.5, y: 3.5, width: 9, height: 9, rx: 1.5, fill: 'currentColor' }) : S('path', { d: 'M4.5 2.8v10.4L13 8z', fill: 'currentColor' })); return g; };
 /** a play button for chords, and the lit chip of each as it sounds */
-export function playButton(label: string, chords: () => TypedChord[], chips: () => HTMLElement[], ev: PlayEvents, sec?: number, again?: () => boolean) {
+export function playButton(label: string, chords: () => TypedChord[], chips: () => HTMLElement[], ev: PlayEvents) {
   const b = H('button', { type: 'button', class: 'playb' }, playIcon(false));
   const sync = (on: boolean) => { b.replaceChildren(playIcon(on)); b.setAttribute('aria-pressed', String(on)); b.title = on ? 'Stop' : `Play ${label}`; b.setAttribute('aria-label', b.title); };
   sync(false);
@@ -32,7 +32,7 @@ export function playButton(label: string, chords: () => TypedChord[], chips: () 
     if (b.getAttribute('aria-pressed') === 'true') { stopPlaying(); return; }
     const cs = chords();
     if (!cs.length) return;
-    const ok = playChords(cs, i => { chips().forEach((x, k) => x.classList.toggle('sounding', k === i)); if (i === null) sync(false); ev.sound?.(i === null ? null : cs[i]); }, sec, again);
+    const ok = playChords(cs, i => { chips().forEach((x, k) => x.classList.toggle('sounding', k === i)); if (i === null) sync(false); ev.sound?.(i === null ? null : cs[i]); });
     sync(ok);
   });
   return b;
@@ -48,7 +48,7 @@ export function showChip(b: HTMLElement, c: TypedChord, name: string, ev: PlayEv
   return b;
 }
 export function takeButton(title: string, go: () => void) {
-  const b = H('button', { type: 'button', class: 'takeb', title: 'Add these chords to your progression', 'aria-label': `Add ${title} to your progression` }, drawn(PLUS));
+  const b = H('button', { type: 'button', class: 'takeb', title: 'Add to the Composer', 'aria-label': `Add ${title} to the Composer` }, drawn(PLUS));
   b.addEventListener('click', go);
   return b;
 }

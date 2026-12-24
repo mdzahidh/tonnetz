@@ -5,7 +5,7 @@
 // "Where it goes" and "What leads here" are function (what players and composers do next); "Smoothest moves" is voice leading
 // (what the hand does cheaply). Each move is listed once, in the section of the question it answers, with its
 // numerals in the home key. A row shows its move on the map and the neck; the card's Go goes there.
-import { inversionOf, sameNotes, withBass } from './chordBuild';
+import { inversionOf, sameNotes } from './chordBuild';
 import { atLeast, chordOf, keySpelling, outsideWord, asLeadingTone7, readIn, saysLess, type ChordCtx, type Level, type MoveData } from './chordRead';
 import { type TypedChord } from './chordText';
 import { info } from './info';
@@ -23,9 +23,7 @@ import { countMinor, inKey, numeralFor, ofNumeral, voiceMoves, type Key, type Vo
 export { LEVELS, type ChordCtx, type Level } from './chordRead';
 /** how many rows a list shows at first at each level; the rest open on a click (ARCH D5, rule 10) */
 const CAP: Record<Level, number> = { beginner: 3, intermediate: 5, advanced: 8 };
-export interface ChordEvents extends PanelEvents, PlayEvents {
-  /** another of its notes chosen for the bass: the chord's new name (F130) */
-  bass?(name: string): void }
+export interface ChordEvents extends PanelEvents, PlayEvents {}
 
 // ---------------------------------------------------------------- plain words for Beginner
 // ---------------------------------------------------------------- one move: a row
@@ -117,11 +115,9 @@ export function renderChordPanel(box: HTMLElement, typed: TypedChord, ctx: Chord
       ...(c.type ? [H('p', { class: 'about' }, beginner ? PLAIN_USE[c.type.sym] ?? '' : c.type.use)] : []))));
   const twins = mid ? sameNotes(typed) : [];
   if (twins.length) box.append(H('p', { class: 'plain twins' }, 'The same notes: ', ...twins.flatMap((t, i) => [...(i ? [', '] : []), H('b', {}, t)]), '.'));
-  // which of its notes is the lowest (F130): the neck then shows the shapes that stand on it
-  if (!less && typed.notes.length < 6) { const low = typed.bass ?? typed.root, inv = beginner ? '' : inversionOf(typed);
-    box.append(H('div', { class: 'cbass' }, H('span', { class: 'k' }, beginner ? 'Lowest note' : 'Bass'), H('span', { class: 'seg', role: 'group', 'aria-label': 'The note in the bass' },
-      ...(c.foreignBass ? typed.notes.filter(n => pcOf(n) !== pcOf(typed.bass!)) : typed.notes).map(n => { const b = H('button', { type: 'button', 'aria-pressed': String(pcOf(n) === pcOf(low)), title: `${withBass(typed, n)}: ${pretty(n)} the lowest note` }, alsoPlain(n, ctx.key));
-        b.addEventListener('click', () => { if (pcOf(n) !== pcOf(low)) events.bass?.(withBass(typed, n)); }); return b; })), ...(inv ? [H('span', { class: 'inv' }, inv)] : []))); }
+  // where it stands on its lowest note, in the standard word (its bass is chosen on the neck, F144)
+  const inv = beginner ? '' : inversionOf(typed);
+  if (inv && typed.bass) box.append(H('p', { class: 'plain cinv' }, `${inv[0].toUpperCase()}${inv.slice(1)}: ${pretty(typed.bass)} is the lowest note.`));
   const j = rd.job;
   if (!j) return;
 

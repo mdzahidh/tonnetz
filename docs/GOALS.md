@@ -159,8 +159,9 @@ These bind every change, and CLAUDE.md's *What counts as correct* states the sta
 
 - **In:** harmony as a guitarist meets it: keys, chords, their functions and moves, scales and modes, the
   neck and its shapes, the blues, tuning and the harmonic series as the ground beneath them.
-- **Out, for now:** rhythm and time, notation and tab editing, ear training as drills, other instruments'
-  fingerings, accounts and stored user data. (Sound, and building a progression, are *in* and not yet built:
+- **In since 2026-12-23 (the Composer):** a progression in time: beats, bars, tempo and rests, each chord with its shape.
+- **Out, for now:** rhythm within a chord (strumming, picking), notation and tab editing, ear training as drills, other instruments'
+  fingerings, accounts and stored user data. (Sound, and building a progression, are *in*:
   see §7b.)
 
 ## 3. Tensions, and how they are resolved
@@ -182,7 +183,7 @@ These bind every change, and CLAUDE.md's *What counts as correct* states the sta
 | **G7 (artful) vs G10 (light).** | Motion is allowed only as the answer to an action, and it ends. Nothing animates, redraws or runs on a timer while the user is not acting. |
 | **G4, G8 and what comes next (a growing knowledge base, sound) vs G10 (a small, quick first load).** | What the first view does not need is loaded when it is asked for. The first load has a size budget (`audit.json`, `budgets`). |
 | **G11 (offer what comes next) vs G1 (no rule of the app's own).** | A library can hide what it lacks. So a chord's own pulls are always shown, whatever the library holds; a row says its style and never how common it is; and progressions can be added. |
-| **G11 (compose) vs G5 (no clutter) and the scope.** | The app helps choose chords. It does not write songs, reharmonize by itself, or edit rhythm, tab or notation. |
+| **G11 (compose) vs G5 (no clutter) and the scope.** | The app helps choose chords. It does not write songs, reharmonize by itself, or edit strumming, tab or notation. The Composer holds chords in time and has a tab of its own, out of the way until it is opened. |
 | **G12 (the musician decides) vs G2 (a beginner needs a place to start).** | A short list with the simplest option first is help, not a decision: its reason is given, the rest is a click away, and nothing happens until the user picks. |
 | **A pure browser app (ARCH §7) vs G10.** | With no server, every computation runs on the user's device, so the budgets are also held on a processor four times slower than the desktop's. |
 
@@ -296,7 +297,6 @@ work against a goal, goals not yet backed, and feedback that points at a goal or
 | Gap | Goal | Requirement |
 |---|---|---|
 | Sound: a chord, a move or a progression cannot be heard. "Understand, compose, experiment" without hearing is half the instrument, and a teacher needs it most. | G2, G5 | DO-5 |
-| Composing: there is nowhere to put chords in a row and keep them. | G11, G2 | DO-6, COMP-1 to COMP-4 |
 | The whole app has not been read against G12 yet: defaults, orders, suggestions, anything that changes by itself. | G12 | USER-1 to USER-3 |
 | A link that carries the whole state, for a teacher to share or project. | G2 | DO-7 |
 | A compact Advanced view for the professional. | G5 | LVL-4 |

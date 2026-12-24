@@ -2,7 +2,7 @@
 // sus and diminished kinds). A grip on this list is offered first in a box where it fits; any other playable shape
 // is still shown, with no claim that it is "the" shape (VOIC-2, RR3.5). Pure: no DOM.
 
-type Frets = (number | null)[];
+export type Frets = (number | null)[];
 const x = null;
 
 /** the open grips, exactly as charts write them, with the fingers taught for them where those differ from the
@@ -72,6 +72,9 @@ export function standardness(fr: Frets): 0 | 1 | 2 {
   return MOVABLE.some(t => t.every((o, s) => (o === null ? fr[s] === null : fr[s] === r + o && r + o > 0))) ? 1 : 0;
 }
 export const isStandard = (fr: Frets) => standardness(fr) > 0;
+/** every taught grip on the neck: the open chords as written, the movable shapes at each fret they are played from */
+export const everyGrip = (): Frets[] => [...OPEN.map(([c]) => [...c].map(v => (v === 'x' ? null : Number(v)))),
+  ...MOVABLE.flatMap(t => [...Array(12).keys()].map(r => t.map(o => (o === null ? null : r + 1 + o))).filter(g => g.every(f => f === null || f >= 1)))];
 /** the fingers methods teach for movable grips where they differ from one finger per fret: a ring-finger barre (Gm7
  *  3x333x: 2 x 3 3 3; C9 x32333: 2 1 3 3 3; RNA6, RNA9), the E-form 7♭9 with the little finger on top (1 3 1 2 1 4,
  *  RNA8), the index across two strings (xxx557: 1 1 3, RNA11) */

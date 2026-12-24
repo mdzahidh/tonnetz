@@ -1,0 +1,73 @@
+// The Composer's timeline (DO-6, DO-14, COMP-4): what each edit does, kept in an address, moved to another key, given its
+// shapes, and laid out in time.
+import { describe, expect, it } from 'vitest';
+import { chordOf } from '../src/view/chordRead';
+import { tonicName } from '../src/view/homeMap';
+import { schedule } from '../src/view/play';
+import { chordsOf, modeOf, progressionsOf } from '../src/view/progressions';
+import { clear, gripText, lengthOf, LONGEST, MOST, moveInto, moveNames, moveSong, moveTo, plays, put, readSong, remove, setLength, slotAt, usualGrip, writeSong, type Song } from '../src/view/song';
+import { pcOf } from '../src/view/theory';
+import { numeralFor, type Key } from '../src/view/transitions';
+import { fingersFor } from '../src/view/voicings';
+
+const KEYS: Key[] = [...Array(12).keys()].flatMap(r => (['', 'm'] as const).map((kind): Key => ({ tonic: tonicName(r, kind), kind })));
+const names = (key: Key) => progressionsOf(modeOf(key), 'advanced').map(p => chordsOf(p, key.tonic).map(c => c.name));
+const pcs = (n: string) => chordOf(n)!.notes.map(pcOf).sort((a, b) => a - b).join();
+
+const song = (text: string, at = 0): Song => ({ slots: readSong(text, 4), at }), out = (s: Song) => writeSong(s.slots, 4), total = (s: Song) => lengthOf(s.slots);
+describe('the timeline (DO-6, DO-14)', () => {
+  it('every progression of the library, in every key, comes back from an address as it went in', () => {
+    for (const k of KEYS) for (const r of names(k)) { const u = new URL('https://example.org/'); u.searchParams.set('row', writeSong(r.map((name, i) => ({ name, beats: 1 + i % 5 })), 4)); expect(readSong(new URL(u.href).searchParams.get('row')!, 4).map(s => [s.name, s.beats])).toEqual(r.map((n, i) => [n, 1 + i % 5])); }
+    for (const n of ['G7/B', 'F♯m7', 'B♭maj7', 'Csus4', 'C7sus4', 'E7♯9', 'A♭6', 'Bø7', 'C+', 'D9', 'AmMaj7']) expect(readSong(writeSong([{ name: chordOf(n)!.name, beats: 4 }], 4), 4)[0].name).toBe(chordOf(n)!.name);
+  });
+  it('a link from before the Composer, names alone, opens as a bar each', () => {
+    expect(readSong('Dm7_G7_Cmaj7', 4)).toEqual([{ name: 'Dm7', beats: 4 }, { name: 'G7', beats: 4 }, { name: 'Cmaj7', beats: 4 }]); expect(readSong('C', 3)[0].beats).toBe(3);
+  });
+  it('what does not read is left out: a name, a length, a shape that is not the chord’s; and a timeline has an end', () => {
+    expect(readSong('C_<b>_zz_G7_', 4).map(s => s.name)).toEqual(['C', 'G7']); expect(readSong('', 4)).toEqual([]); expect(readSong(Array(500).fill('C').join('_'), 4).length).toBe(MOST);
+    expect(readSong('C.0_C.99_C.x_C.2', 4)).toEqual([{ name: 'C', beats: 2 }]);
+    expect(readSong('C.4.x32010_C.4.320003_C.4.zz_G/B.2.x20033_r.2', 4)).toEqual([{ name: 'C', beats: 4, grip: [null, 3, 2, 0, 1, 0] }, { name: 'C', beats: 4 }, { name: 'C', beats: 4 }, { name: 'G/B', beats: 2, grip: [null, 2, 0, 0, 3, 3] }, { name: null, beats: 2 }]);
+  });
+  it('a chord goes in after the one chosen, or into a rest for as long as the rest was', () => {
+    expect(out(put(song('C_G', 0), [{ name: 'Am', beats: 4 }]))).toBe('C_Am_G'); expect(out(put(song('C_r.2_G', 1), [{ name: 'Am', beats: 4 }]))).toBe('C_Am.2_G');
+    expect(put({ slots: [], at: -1 }, [{ name: 'C', beats: 4 }])).toEqual({ slots: [{ name: 'C', beats: 4 }], at: 0 });
+  });
+  it('clear leaves a rest and delete closes the gap', () => { expect(out(clear(song('C_G.2_Am', 1)))).toBe('C_r.2_Am'); expect(out(remove(song('C_G.2_Am', 1)))).toBe('C_Am'); expect(remove(song('C'))).toEqual({ slots: [], at: -1 }); });
+  it('a longer chord takes its beats from what follows and a shorter one leaves a rest: every later chord keeps its beat', () => {
+    expect(out(setLength(song('C_G_Am'), 6))).toBe('C.6_G.2_Am'); expect(out(setLength(song('C_G_Am'), 8))).toBe('C.8_Am'); expect(out(setLength(song('C_G_Am'), 3))).toBe('C.3_r.1_G_Am'); expect(out(setLength(song('C_r.2_Am'), 3))).toBe('C.3_r.3_Am');
+    for (let n = 1; n <= 12; n++) expect(total(setLength(song('C_G_Am'), n)), String(n)).toBe(12);
+    expect(total(setLength(song('C_G', 1), 7))).toBe(11); expect(setLength(song('C'), 99).slots[0].beats).toBe(LONGEST); expect(setLength(song('C'), 0).slots[0].beats).toBe(1);
+  });
+  it('a chord dragged goes between two others, or into a rest and leaves one behind; no beat is lost', () => {
+    expect(moveTo(song('C_G_Am', 2), 0)).toMatchObject({ at: 0 }); expect(out(moveTo(song('C_G_Am', 2), 0))).toBe('Am_C_G'); expect(out(moveTo(song('C_G_Am', 0), 3))).toBe('G_Am_C'); expect(out(moveTo(song('C_G_Am', 1), 2))).toBe('C_G_Am');
+    expect(out(moveInto(song('C_G_r.2_Am', 0), 2))).toBe('r.4_G_C.2_Am'.replace('r.4', 'r')); expect(out(moveInto(song('C_G', 0), 1))).toBe('C_G');
+  });
+  it('which slot sounds at a beat', () => { const s = song('C.2_G.1_Am').slots; expect([0, 1.9, 2, 3, 6.9, 7, 50].map(b => slotAt(s, b))).toEqual([0, 0, 1, 2, 2, 2, 2]); });
+  it('moved to another key, every chord is the same distance on and keeps its numeral', () => {
+    for (const a of KEYS) for (const b of KEYS) if (a.kind === b.kind) { const by = pcOf(b.tonic) - pcOf(a.tonic) + 12;
+      for (const r of names(a).slice(0, 12)) moveNames(r, a.tonic, b.tonic).forEach((n, i) => { const at = `${r[i]} from ${a.tonic} to ${b.tonic}: ${n}`;
+        expect(chordOf(n), at).toBeTruthy(); expect(pcs(n), at).toBe(chordOf(r[i])!.notes.map(x => (pcOf(x) + by) % 12).sort((x, y) => x - y).join()); expect(numeralFor(b, chordOf(n)!), at).toBe(numeralFor(a, chordOf(r[i])!)); }); }
+    expect(moveNames(['C', 'Am7', 'G7/B', 'B♭'], 'C', 'E')).toEqual(['E', 'C♯m7', 'B7/D♯', 'D']);
+  });
+  it('a shape moves with its chord where the hand can keep it, else the chord takes its usual one', () => {
+    expect(writeSong(moveSong(readSong('F.4.133211_C.4.x32010_r', 4), 'C', 'D'), 4)).toBe('G.4.355433_D_r');
+    for (const b of KEYS) for (const s of moveSong(readSong('F.4.133211_Dm7.4.x57565_G7.4.353433', 4), 'C', b.tonic)) expect(s.grip && plays(s.grip, chordOf(s.name!)!), s.name!).toBe(true);
+  });
+});
+describe('the shape a chord is given (DO-14)', () => {
+  it('is the one a method book shows first', () => {
+    const want: Record<string, string> = { C: 'x32010', Am: 'x02210', G: '320003', F: '133211', Dm: 'xx0231', E: '022100', Bm: 'x24432', 'G/B': 'x20003', 'D/F♯': '200232', 'C/G': '332010', G7: '320001', B7: 'x21202', Gm7: '353333', C9: 'x32333', Bø7: 'x2323x', 'F♯m': '244222' };
+    for (const [n, g] of Object.entries(want)) expect(gripText(usualGrip(chordOf(n)!)!), n).toBe(g);
+  });
+  it('plays the chord, and only the chord, over its own bass, for every chord of the library in every key', () => {
+    for (const k of KEYS) for (const n of new Set(names(k).flat())) { const c = chordOf(n)!, g = usualGrip(c); expect(g && plays(g, c) && fingersFor(g), `${n}: ${g}`).toBeTruthy(); }
+  });
+});
+describe('played in time (DO-5, DO-14)', () => {
+  const s = [{ notes: [48], beats: 2 }, { notes: null, beats: 1 }, { notes: [55], beats: 4 }];
+  it('each chord sounds on its beat for its length, a rest is silent, and the metronome marks each bar', () => {
+    expect(schedule(s, 0, 4)).toEqual({ notes: [{ at: 0, beats: 2, ms: [48] }, { at: 3, beats: 4, ms: [55] }], clicks: [0, 1, 2, 3, 4, 5, 6].map(at => ({ at, first: at % 4 === 0 })), end: 7 });
+    expect(schedule(s, 0, 3).clicks.filter(c => c.first).map(c => c.at)).toEqual([0, 3, 6]);
+  });
+  it('from the middle of a chord, the rest of it sounds', () => { const p = schedule(s, 4.5, 4); expect(p.notes).toEqual([{ at: 0, beats: 2.5, ms: [55] }]); expect(p.clicks[0]).toEqual({ at: 0.5, first: false }); expect(p.end).toBe(2.5); });
+});
