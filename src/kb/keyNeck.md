@@ -9,7 +9,7 @@ The panel under the map shows the key on a guitar in standard tuning, high E on 
 
 ## Two layers
 
-- **The backdrop:** the key's seven notes over the whole neck, small and dim. A red star marks the key's home wherever it is, as on the map.
+- **The backdrop:** the key's seven notes over the whole neck, small and dim. With a chord shown, a red star marks the key's home wherever it is, as on the map; with the scale shown, its red 1 is the home.
 - **On top, drawn bold:** what you are looking at, either the scale (or one of its [[modes|modes]]) or the chord on display. The tabs beside the neck name both, the one drawn pressed; click the other to switch (with a move shown, its two chords, one at a time). It is shown in the box picked, or with **All boxes** over the whole neck. Click a box's name to pick it ("C (3) box"); with a chord on display, the shape the chord takes in each box is written under its name ("E shape", or "Em shape" for a minor chord, with no number: the numbers belong to the boxes, and F in the C box is played in the E shape); the same box is used everywhere in the app ([[boxes]]).
 
 ## Labels and the 1
@@ -23,6 +23,8 @@ The dim backdrop names each note by letter; the notes drawn bold carry their int
 Intervals are named by letter: in C, D♯ and E♭ are the same fret but count as ♯2 and ♭3. See [[intervals]].
 
 **Full or Pentatonic:** the switch beside the scale's name keeps its five steadiest notes and dims the other two. Over a major home (Ionian, Lydian, Mixolydian) that is the major pentatonic, 1 2 3 5 6; over a minor one (Aeolian, Dorian, Phrygian) the minor pentatonic, 1 ♭3 4 5 ♭7. The two notes left out are the ones that tell those three modes apart, so one pentatonic serves all three. Locrian has no perfect 5th and holds neither. See [[majorPentatonic]] and [[pentatonic]].
+
+**A minor key's three scales:** with a minor key as home the switch offers Natural, Harmonic and, at Advanced, Melodic. They share five notes and differ in the 6th and 7th. In A minor: natural has F and G; **harmonic** raises the 7th to G♯, a half step below home, so the V chord is E or E7; **melodic** raises the 6th as well, F♯ and G♯, which closes the wide step from F to G♯. Classical writers use it going up and the natural coming down; jazz players use it both ways. The notes raised are marked, and in a box each is the natural minor's note moved up a fret. Home stays where it is: a song in a minor key moves between the three. See [[chordScale]].
 
 ## A chord
 

@@ -3,6 +3,7 @@
 import { describe, expect, it, vi } from 'vitest';
 import { askShape, bluesScale, DOT, modeBeside, modeScale, pentatonicOf, renderDock, showOnNeck } from '../src/view/neckDock';
 import { fx, pickBox, wire } from '../src/view/neck';
+import { chordOf } from '../src/view/chordRead';
 import { readChord } from '../src/view/chordText';
 import { boxes, TUNING } from '../src/view/voicings';
 import { pcOf } from '../src/view/theory';
@@ -122,6 +123,14 @@ describe('decision 29 (RR2A4): the root-position diminished triad on the low set
   });
 });
 
+describe('F176: one home', () => {
+  it('the home star stands over a chord, not over the scale (NECK-3, F176)', () => {
+    const stars = (view: 'scale' | 'chord', name: string | null, mode = 0, blues = false) => { const el = document.createElement('div'); showOnNeck(view);
+      renderDock(el, { T: 'C', home: { name: 'C', minor: false }, key: { tonic: 'C', kind: '' }, keyName: 'C major', chord: name ? chordOf(name) : null, level: 'intermediate', mode, ...(blues ? { blues: true } : {}) }); return el.querySelectorAll('svg.fd > .home-star').length; };
+    expect(stars('scale', null)).toBe(0); expect(stars('scale', 'G7')).toBe(0); expect(stars('scale', null, 3)).toBe(0); expect(stars('chord', 'G7')).toBeGreaterThan(5); expect(stars('chord', 'C')).toBeGreaterThan(5);
+  });
+});
+
 describe('F156: the modes beside the key (MAP-29)', () => {
   const strip = (tonic: string, minor: boolean, T: string, mode: number, level: 'beginner' | 'intermediate' = 'intermediate') => {
     const el = document.createElement('div'), host = document.createElement('div');
@@ -143,9 +152,10 @@ describe('F156: the modes beside the key (MAP-29)', () => {
       m[1].split(' and ').forEach((n, k) => { const o = m[2].split(' and ')[k]; expect(own, `${T} ${i}`).toContain(n); expect(own).not.toContain(o); expect(o[0]).toBe(n[0]); expect([1, 11]).toContain((pcOf(n) - pcOf(o) + 12) % 12); }); }
     for (const T of ROOTS) F.forEach((f, i) => { const m = modeScale(T, i); expect(m.notes.map(n => n[1]).join(' '), m.name).toBe(f); expect(new Set(m.notes.map(n => n[0][0])).size, m.name).toBe(7); });
   });
-  it('the modes stand in three groups by the triad on their home, brightest first', () => {
-    const rows = [...strip('C', false, 'C', 0).querySelectorAll('.ss-row')].map(r => r.querySelector('.ss-kind')!.textContent + ': ' + [...r.querySelectorAll('.mode-chip')].map(b => b.querySelector('b')!.textContent + b.lastChild!.textContent).join(', '));
-    expect(rows).toEqual(['Major: F Lydian, C Ionian, G Mixolydian', 'Minor: D Dorian, A Aeolian, E Phrygian', 'Diminished: B Locrian']);
+  it('the modes stand in one line, in the key’s own order from its home, each marked by the triad on it (F177)', () => {
+    const line = (T: string, minor: boolean) => [...strip(T, minor, minor ? 'C' : T, minor ? 5 : 0).querySelectorAll('.mode-line .mode-chip')].map(b => `${b.textContent} ${b.classList[1]}`).join(', ');
+    expect(line('C', false)).toBe('C Ionian maj, D Dorian min, E Phrygian min, F Lydian maj, G Mixolydian maj, A Aeolian min, B Locrian dim');
+    expect(line('A', true)).toBe('A Aeolian min, B Locrian dim, C Ionian maj, D Dorian min, E Phrygian min, F Lydian maj, G Mixolydian maj');
   });
   it('Beginner has no modes to turn to', () => { expect(strip('C', false, 'C', 0, 'beginner').querySelectorAll('.mode-chip').length).toBe(0); });
 });
@@ -278,9 +288,41 @@ describe('F171: the pentatonic in a mode (NECK-10)', () => {
       for (let s = 1; s <= 6; s++) expect(on.filter(n => n[0] === s).length, `${tonic}, box ${b}, string ${s}`).toBe(2);
       expect([...ivs].sort()).toEqual((minor ? ['1', '♭3', '4', '5', '♭7'] : ['1', '2', '3', '5', '6']).sort());
       expect(el.querySelector('.nk-note')!.textContent).toContain(minor ? 'without its 2' : 'without its 4');
-      press('Full'); expect(new Set([...el.querySelectorAll('.sc-note .sc-iv')].map(e => e.textContent)).size).toBe(7);
+      press(minor ? 'Natural' : 'Full'); expect(new Set([...el.querySelectorAll('.sc-note .sc-iv')].map(e => e.textContent)).size).toBe(7);
     }
     pickBox(0);
+  });
+});
+
+describe('F178: harmonic and melodic minor, and a chord’s own scale (NECK-11)', () => {
+  const dock = (T: string, tonic: string, minor: boolean, chord: string | null, level: 'beginner' | 'intermediate' | 'advanced') => { const el = document.createElement('div');
+    const draw = () => renderDock(el, { T, home: { name: tonic, minor }, key: { tonic, kind: minor ? 'm' : '' }, keyName: `${tonic} ${minor ? 'minor' : 'major'}`, chord: chord ? chordOf(chord) : null, level });
+    draw(); const seg = () => [...el.querySelectorAll<HTMLButtonElement>('.ds-row .seg button')];
+    return { el, seg: () => seg().map(b => b.textContent), press: (t: string) => { seg().find(b => b.textContent === t)!.click(); }, ivs: () => new Set([...el.querySelectorAll('.sc-note .sc-iv')].map(e => e.textContent)), names: () => new Set([...el.querySelectorAll('.sc-note .sc-lab')].map(e => e.textContent)),
+      at: () => [...el.querySelectorAll('.sc-note:not(.again) > title')].map(x => x.textContent!.match(/string (\d), fret (\d+)/)!.slice(1).map(Number)) }; };
+  it('a minor home has Natural, Harmonic and, at Advanced, Melodic; a major one Full; Beginner is offered neither', () => {
+    showOnNeck('scale');
+    expect(dock('C', 'A', true, null, 'intermediate').seg()).toEqual(['Natural', 'Harmonic', 'Pentatonic']); expect(dock('C', 'A', true, null, 'advanced').seg()).toEqual(['Natural', 'Harmonic', 'Melodic', 'Pentatonic']);
+    expect(dock('C', 'C', false, null, 'advanced').seg()).toEqual(['Full', 'Pentatonic']); for (const m of [true, false]) expect(dock('C', m ? 'A' : 'C', m, null, 'beginner').seg()).not.toContain('Harmonic');
+  });
+  it('in all twelve minor keys and every box: the right degrees, seven letters, as many notes as the natural, a fret from the box at most', () => {
+    const want = { Natural: '1 2 ♭3 4 5 ♭6 ♭7', Harmonic: '1 2 ♭3 4 5 ♭6 7', Melodic: '1 2 ♭3 4 5 6 7' };
+    for (const T of ROOTS) { const tonic = modeScale(T, 5).notes[0][0]; for (let b = 0; b < 5; b++) { pickBox(b); let count = 0;
+      for (const [f, degs] of Object.entries(want)) { const d = dock(T, tonic, true, null, 'advanced'); d.press(f); const w = `${tonic} ${f}, box ${b}`;
+        expect([...d.ivs()].sort(), w).toEqual(degs.split(' ').sort()); expect(new Set([...d.names()].map(n => n![0])).size, w).toBe(7);
+        const at = d.at(); if (f === 'Natural') count = at.length; else expect(Math.abs(at.length - count), w).toBeLessThanOrEqual(1); expect(new Set(at.map(String)).size, w).toBe(at.length);
+        const bx = boxes(pcOf(tonic), true)[b]; for (const [, fr] of at) { expect(fr, w).toBeGreaterThanOrEqual(Math.max(0, bx.lo - 1)); expect(fr, w).toBeLessThanOrEqual(bx.hi + 1); }
+        expect(d.el.querySelectorAll('.home-star').length, w).toBe(0); expect(d.el.querySelectorAll('.sc-note > .moved').length > 0, w).toBe(f !== 'Natural'); } } }
+    pickBox(0); const d = dock('C', 'A', true, null, 'advanced'); d.press('Harmonic'); expect(d.el.querySelector('.nk-note')!.textContent).toContain('A natural minor with its 7th raised: G♯, not G'); expect(d.el.querySelector('.pc.scale')!.textContent).toBe('A harmonic minor'); d.press('Natural');
+  });
+  it('a chord’s own scale, no mode of the key, is pressed to see it: counted from the chord’s root, with home starred; the home scale’s name brings it back', () => {
+    for (const [T, tonic, minor, chord, name, degs, moved] of [['C', 'A', true, 'E7', 'E Phrygian dominant', '1 ♭2 3 4 5 ♭6 ♭7', 'G♯'], ['C', 'C', false, 'D♭7', 'D♭ Lydian dominant', '1 2 3 ♯4 5 6 ♭7', 'E♭ A♭ B♭'], ['E♭', 'C', true, 'G7', 'G Phrygian dominant', '1 ♭2 3 4 5 ♭6 ♭7', 'B']] as const) {
+      showOnNeck('chord'); const d = dock(T, tonic, minor, chord, 'intermediate'), b = d.el.querySelector<HTMLButtonElement>('.nk-note .own')!; expect(b.textContent).toBe(name); b.click();
+      expect([...d.ivs()].sort(), chord).toEqual(degs.split(' ').sort()); expect([...d.el.querySelectorAll('.pc.scale')].map(e => `${e.textContent} ${e.getAttribute('aria-pressed')}`)[1]).toBe(`${name} true`); expect(d.el.querySelectorAll('.home-star').length > 0, chord).toBe(chord !== 'D♭7');      // (D♭ Lydian dominant has a C♭ and no C)
+      expect(new Set([...d.el.querySelectorAll('.sc-note > .sc-dot.moved')].map(e => e.parentElement!.querySelector('.sc-lab')!.textContent)), chord).toEqual(new Set(moved.split(' ')));
+      d.el.querySelector<HTMLButtonElement>('.pc.scale')!.click(); expect(d.el.querySelectorAll('.pc.scale').length).toBe(1); expect(d.el.querySelectorAll('.home-star').length).toBe(0);
+    }
+    showOnNeck('chord'); expect(dock('C', 'C', false, 'G7', 'intermediate').el.querySelector('.nk-note .own')).toBe(null); showOnNeck('scale');
   });
 });
 

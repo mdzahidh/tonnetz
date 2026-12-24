@@ -217,6 +217,21 @@ export function scaleInBox(pcs: number[], b: Box): [number, number][] {
   }
   return out;
 }
+/** how each of a scale's notes becomes another scale's, in frets: the notes they share stay, and the rest are matched where
+ *  they move least (A natural minor to harmonic: G up 1) */
+export function scaleShift(from: number[], to: number[]): Map<number, number> {
+  const a = from.filter(p => !to.includes(p)).sort((x, y) => x - y), b = to.filter(p => !from.includes(p)).sort((x, y) => x - y), step = (p: number, q: number) => mod(q - p + 6, 12) - 6;
+  const turn = (k: number) => a.map((p, i) => step(p, b[(i + k) % b.length])), cost = (l: number[]) => l.reduce((s, d) => s + Math.abs(d), 0);
+  const best = a.length && a.length === b.length ? b.map((_, k) => turn(k)).reduce((m, l) => (cost(l) < cost(m) ? l : m)) : [];
+  return new Map(from.map(p => [p, a.includes(p) ? best[a.indexOf(p)] ?? 0 : 0]));
+}
+/** a scale beside the key's own, in a box: the box's own pattern with the notes that differ moved in place, as players learn
+ *  harmonic minor from the natural; a note moved past the nut is played on the string below */
+export function alteredInBox(key: number[], pcs: number[], b: Box): [number, number][] {
+  const by = scaleShift(key, pcs);
+  return scaleInBox(key, b).flatMap(([s, f]): [number, number][] => { const g = f + by.get(mod(TUNING[s] + f, 12))!;
+    return g > LAST_FRET ? [] : g >= 0 ? [[s, g]] : s ? [[s - 1, g + TUNING[s] - TUNING[s - 1]]] : []; });
+}
 /** the blues scale in a box as players learn it (RR2F4): the box's minor pentatonic, and each ♭5 once, on the string
  *  of the 4 just below it, a fret past the box where the box ends there (A blues, box 1 at frets 5–8: the 5th string
  *  5 6 7, the 3rd string 5 7 8; box 2 at 7–10: the 6th and 1st strings 8 10 11), never the 7-note box's own band,
