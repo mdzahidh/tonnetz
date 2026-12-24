@@ -8,6 +8,18 @@ chords in a row. The foundation that answers this is written first: [GOALS](docs
 the app coherent. Nothing is deployed until all of them are built (Zahid, 2026-12-22).
 **All built 2026-12-23;** they wait for Zahid's look.
 
+**Next, from his first look (feedback F116 to F138, 2026-12-23):**
+
+| | Milestone | What you can do then | State |
+|---|---|---|---|
+| D1 | **Find your way** | The panel in tabs (Chord/Note, Key, Book), Change key near the top, clear headings, lists in a musician's order, clearer map buttons, two ways to center the view | built 2026-12-23 |
+| D2 | **Any chord, any move** | Build a chord by clicking its notes, choose its bass, see the move between any two chords, add anything from the chord's view to the progression | next |
+| D3 | **The Composer** | A tab beside the neck, in the Key and Blues views: bars, meter, tempo, full editing and playback, a guitar's sound, the bass line; a mock-up first | |
+| D4 | **Shapes along the neck** | The shapes there are for the next chord, to filter and choose from; discussed first | |
+| D5 | **Out to other software** | MIDI and MusicXML | |
+
+The published version is tagged v0.1; this work is on the branch `next`.
+
 | | Milestone | What you can do then | How you judge it | Requirements |
 |---|---|---|---|---|
 | C0 | **Nothing false** | Trust today's lists: no sentence false of its chord, and no dominant hidden (G7 → C in A minor) | Pick C in A minor; F7, C7 and Dm7 in their keys | THEORY-3, THEORY-10, SAY-3 |

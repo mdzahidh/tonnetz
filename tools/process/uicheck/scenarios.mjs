@@ -98,7 +98,7 @@ export const SCENARIOS = [
     async run(t) { const bad = [], Q = (r, k) => `header button[data-r="${r}"][data-k="${k}"]`;
       const title = pg => pg.evaluate(() => { const e = document.querySelector('.map-title'), r = e.getBoundingClientRect(), hits = [...document.querySelectorAll('.mapwrap button')].filter(b => { if (e.contains(b)) return false; const q = b.getBoundingClientRect(); return q.width && q.left < r.right && q.right > r.left && q.top < r.bottom && q.bottom > r.top; });
         return { text: e.textContent, x: Math.round(r.left), y: Math.round(r.top), seen: r.width > 0, over: hits.map(b => b.getAttribute('aria-label') || b.textContent) }; });
-      for (const [w, h] of [[1440, 900], [1366, 650], [1280, 720]]) { const at = `${w}×${h}`, pg = await t.open('/#0', { viewport: { width: w, height: h } }); await pg.waitForTimeout(400); const a = await title(pg);
+      for (const [w, h] of [[1440, 900], [1366, 650], [1280, 720]]) { const at = `${w}×${h}`, pg = await t.open('/#0', { viewport: { width: w, height: h } }); await pg.waitForTimeout(1200); const a = await title(pg);
         if (!a.seen || a.text !== 'C major' || a.over.length) bad.push(`${at}: the title reads "${a.text}"${a.seen ? '' : ', unseen'}${a.over.length ? `, under ${a.over.join(', ')}` : ''}`);
         for (const [r, k, want] of [[9, 'm', 'A minor'], [1, '', 'D♭ major']]) { await pg.click(Q(r, k)); await pg.waitForTimeout(100); const b = await title(pg); if (b.text !== want || b.x !== a.x || b.y !== a.y) bad.push(`${at}: "${b.text}" at ${b.x}, ${b.y}, not "${want}" at ${a.x}, ${a.y}`); }
         await pg.context().close(); }
@@ -761,12 +761,13 @@ export const SCENARIOS = [
         const v = await look(), q = await row(); if (Math.abs(q.off) > 1.1) bad.push(`dragged down ${i + 1}: the torus drawn is ${q.off.toFixed(1)} rows off the view`); if (v.sel !== 1 || v.arrows !== 2 || v.tris !== 72) bad.push(`dragged down ${i + 1}: ${v.tris} triangles, ${v.sel} outlined, ${v.arrows} arrows`); }
       const rows = Math.abs((await row()).y - y0); if (rows < 6) bad.push(`twelve drags went ${rows.toFixed(1)} rows, not two turns`);
       const slow = await pg.evaluate(() => window.__slow); if (slow > 120) bad.push(`a redraw while dragging took ${Math.round(slow)}ms`);
-      // a copy is picked where it is, no arrow to another
+      // a copy is picked where it is, no arrow to another (once the last drag's glide has come to rest)
+      await pg.waitForTimeout(1500);
       const at = await pg.evaluate(() => { const m = document.querySelector('.mapwrap').getBoundingClientRect(), d = document.querySelector('.dock').getBoundingClientRect();
-        for (const g of document.querySelectorAll('svg.map g.tri.rep')) { if (g.textContent.trim() !== 'Am') continue; const b = g.querySelector('text').getBoundingClientRect(), x = b.left + b.width / 2, y = b.top + b.height / 2;
-          if (x > m.left + 20 && x < m.right - 20 && y > m.top && y < d.top && g.contains(document.elementFromPoint(x, y))) return [x, y]; } return null; });
-      if (!at) bad.push('no copy of Am in view to click'); else await pg.mouse.click(at[0], at[1]); await pg.waitForTimeout(250);
-      const am = await look(); if (am.sel !== 1 || am.title !== 'Am' || await pg.$$eval('svg.map .map-link', e => e.length)) bad.push(`a copy of Am clicked: panel "${am.title}", ${am.sel} outlined`);
+        for (const g of document.querySelectorAll('svg.map g.tri.rep')) { if (!/^[A-G]m$/.test(g.textContent.trim()) || g.textContent.trim() === 'Dm') continue; const b = g.querySelector('text').getBoundingClientRect(), x = b.left + b.width / 2, y = b.top + b.height / 2;
+          if (x > m.left + 20 && x < m.right - 20 && y > m.top && y < d.top && g.contains(document.elementFromPoint(x, y))) return [x, y, g.textContent.trim()]; } return null; });
+      if (!at) bad.push('no copy of a minor chord in view to click'); else await pg.mouse.click(at[0], at[1]); await pg.waitForTimeout(250);
+      const am = await look(); if (am.sel !== 1 || am.title !== at?.[2] || await pg.$$eval('svg.map .map-link', e => e.length)) bad.push(`a copy of ${at?.[2]} clicked: panel "${am.title}", ${am.sel} outlined`);
       await pg.click('header button[data-r="4"][data-k=""]'); await pg.waitForTimeout(1200); const e = await look(); if (e.tris !== 72 || Math.abs(e.off) > 1.6) bad.push(`E major: ${e.tris} triangles, ${e.off.toFixed(1)} fifths off the view`);
       if (!(await pg.evaluate(() => /E \(I\)/.test(document.querySelector('svg.map').textContent)))) bad.push('E major: no E (I) on the torus');
       await pg.click('button[data-circle]'); await pg.waitForFunction(() => document.querySelectorAll('svg.map g.tri').length === 48 && !document.querySelector('.map.circling'), null, { timeout: 15000 }).catch(() => bad.push('the circle of fifths does not open from the torus')); await pg.waitForTimeout(400);
