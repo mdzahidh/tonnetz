@@ -1353,11 +1353,8 @@ svg.map .seam path, .seam-key path { fill: var(--accent); }
 .ctick { position: absolute; top: 10px; height: 8px; border-left: 1px solid var(--line-strong); }
 .cslot { position: absolute; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; overflow: hidden; border: 1px solid var(--line-strong); border-radius: 7px; background: var(--fill, var(--card)); color: var(--fill-ink, inherit); cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; }
 .cslot b { font-size: var(--fs-body); line-height: 18px; white-space: nowrap; }
-.cslot.side { flex-direction: row; gap: 14px; } .cslot.side b { font-size: var(--fs-heading); }
 .cslot em { font-style: normal; font-size: var(--fs-small); color: var(--mute); }
-.cslot .grip { flex: none; display: block; font-family: var(--font-ui); }
-/* (in a color, F164: the shape on a plate of its own, so its dots read over any) */
-.cslot.filled .grip { background: var(--card); border-radius: 5px; } .cslot.filled em { color: inherit; }
+.cslot.filled em { color: inherit; }
 .cslot.rest { background: transparent; border-style: dashed; }
 .cslot.on-over { border-right-style: dashed; border-radius: 7px 0 0 7px; } .cslot.held { border-left-style: dashed; border-radius: 0 7px 7px 0; } .cslot.held.on-over { border-radius: 0; }
 .cslot:hover { border-color: var(--ink-2); }

@@ -1,9 +1,11 @@
 // @vitest-environment happy-dom
-// The Composer's chords in the map's colors (F164).
+// The Composer's chords in the map's colors (F164, F173).
 import { describe, expect, it } from 'vitest';
-import { DEFAULT_ENCODING } from '../src/core/colour';
+import { distances } from '../src/core/cd';
+import { colourOf, DEFAULT_ENCODING } from '../src/core/colour';
 import { chordOf, keyPcs } from '../src/view/chordRead';
 import { homeMap, tonicName } from '../src/view/homeMap';
+import { pcOf } from '../src/view/theory';
 import { chordFill, FN_FILL, MAJOR_FILL, MINOR_FILL, triFill } from '../src/view/mapView';
 
 type Code = 'fn' | 'mm' | 'td' | 'vl';
@@ -11,12 +13,19 @@ const fillIn = (r: number, k: '' | 'm', color: Code) => { const m = homeMap(r, k
   return { m, tri: (t: (typeof m.triangles)[number]) => triFill(t, L, enc), of: (n: string) => chordFill(chordOf(n)!, m, L, enc, keyPcs({ tonic: tonicName(r, k), kind: k })) }; };
 
 describe('F164: a chord in the Composer wears its color on the map (DO-14)', () => {
-  it('in every key and every color code, each triad and its 7th chord have the triangle’s color', () => {
+  it('in every key and every color code, each triad has its triangle’s color; its 7th chord too by quality, its own by distance', () => {
     for (let r = 0; r < 12; r++) for (const k of ['', 'm'] as const) for (const color of ['mm', 'td', 'vl'] as const) {
       const f = fillIn(r, k, color);
       for (const t of f.m.triangles.filter(x => !x.faded)) { const n = t.names[0]; if (!chordOf(n)) continue;
-        expect(f.of(n), `${n} in ${tonicName(r, k)}${k}, ${color}`).toBe(f.tri(t)); expect(f.of(`${n}7`)).toBe(f.tri(t)); }
+        expect(f.of(n), `${n} in ${tonicName(r, k)}${k}, ${color}`).toBe(f.tri(t)); 
+          const own = distances(chordOf(tonicName(r, k) + k)!.notes.map(pcOf), chordOf(`${n}7`)!.notes.map(pcOf));      // (what the card of a move from home says)
+          expect(f.of(`${n}7`), `${n}7 in ${tonicName(r, k)}${k}, ${color}`).toBe(color === 'mm' ? f.tri(t) : colourOf(own.vl, own.td12, { ...DEFAULT_ENCODING, colour_by: color })); }
     }
+  });
+  it('by distance every chord has a color, triad or not (F173), and G7 is not as near C as G is', () => {
+    const { of } = fillIn(0, '', 'td');
+    for (const n of ['B°', 'Bm7♭5', 'Gsus4', 'Caug', 'C5']) expect(of(n), n).not.toBe(null);
+    expect(distances([0, 4, 7], [7, 11, 2, 5]).td12).toBeGreaterThan(distances([0, 4, 7], [7, 11, 2]).td12); expect(of('G7')).not.toBe(of('G'));
   });
   it('major and minor; none where there is no major or minor triad', () => {
     const { of } = fillIn(0, '', 'mm');

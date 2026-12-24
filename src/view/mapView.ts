@@ -2,7 +2,7 @@
 // neighbourMap() in reference/book_widgets.js. A click on a chord is reported; select() then draws the
 // chord's outline and the P/R/L badge on each edge; a move picked in the panel is drawn over it.
 import { placeTag, type Block } from './tagPlace';
-import { fret, spell, tri, xy, type Pt, type TriKind } from '../core/cd';
+import { distances, fret, spell, tri, xy, type Pt, type TriKind } from '../core/cd';
 import { colourOf, inkOf, level, relLum, type Encoding } from '../core/colour';
 import type { MapModel, MapNote, MapTriangle } from '../core/map';
 import { dimLabel } from './homeMap';
@@ -64,10 +64,16 @@ export function triFill(t: MapTriangle, L: Pick<Layers, 'color' | 'home'>, enc: 
   if (L.color !== 'fn' || !t.numeral) return BARE_FILL;
   return (L.home?.[2] ? (t.home ? FN_FILL.tonic : undefined) : fnFill(t.numeral, L.home?.[1] === 'm')) ?? BARE_FILL;
 }
-/** a chord's color anywhere but on the map (the Composer's boxes, F164): its triad's triangle's, a 7th chord's too. None
- *  for a chord with no major or minor triad; none by function for one with a note from outside the key, whose job is not
- *  its triad's (C7 in C is V7/IV, not home) */
+/** a chord's color anywhere but on the map (the Composer's boxes, F164, F173). By distance, its own: from home's triad to
+ *  all its notes, as the card of a move counts it; for a triad, its triangle's. Else its triad's triangle's, a 7th chord's
+ *  too: none for a chord with no major or minor triad; none by function for one with a note from outside the key, whose job
+ *  is not its triad's (C7 in C is V7/IV, not home) */
 export function chordFill(c: TypedChord, m: MapModel, L: Pick<Layers, 'color' | 'home'>, enc: Encoding, keyNotes: number[]): string | null {
+  if (L.color === 'td' || L.color === 'vl') {
+    const h = m.triangles.find(t => t.home); if (!h) return null;
+    const r = h.row.root, d = distances([r, r + (h.place[0] === 'dn' ? 3 : 4), r + 7].map(n => n % 12), [...new Set(c.notes.map(pcOf))]);
+    return colourOf(d.vl, d.td12, enc);
+  }
   const q = triadQ(c); if (q !== '' && q !== 'm') return null;
   if (L.color === 'fn' && !c.notes.every(n => keyNotes.includes(pcOf(n)))) return null;
   const its = m.triangles.filter(t => t.row.root === pcOf(c.root) && (t.place[0] === 'dn') === (q === 'm')), t = its.find(x => !x.faded) ?? its[0], f = t ? triFill(t, L, enc) : BARE_FILL;

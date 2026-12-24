@@ -422,8 +422,6 @@ const composer = makeComposer({
   // (moved to another key, home goes with it: the same kind of key, the same mode)
   move: tonic => { const r = pcOf(tonic); setHome(settings.mode === 'blues' ? [r, 'm'] : [home[2] ? mod(r - pcOf(keyOf().tonic) + place.key[0], 12) : r, place.key[1]], place.mode); },
   called: t => { const k = keyOf(); return settings.mode === 'blues' ? `Blues in ${t}` : homeCalled(pcOf(t), k.kind, k.mode); },
-  // (its shapes where the map keeps the key's region at the readable size with them, over the neck at its smallest)
-  roomy: () => !wide.matches || svg.getBoundingClientRect().height - COMP_SHAPES - (settings.dockOpen ? SIDE_H + 18 : 42) - 10 >= mapNeed(),
   changed: () => { const n = composer?.count() ?? 0; compName.num.textContent = n ? String(n) : ''; requestAnimationFrame(fitPanels); },
 });
 compSec.append(composer.el);
@@ -505,7 +503,6 @@ const wide = matchMedia('(min-width: 1101px)');
 const NECK_MIN = 480;   // the narrowest the neck is drawn (px): its names still read (F33)
 const sideW = (pane: number) => Math.min(398, pane * 0.272 + 118);   // the neck's controls beside it, and the names of its rows (style.css .dock-scale, --side)
 const SIDE_H = 230;   // the height those controls need, with the dock's title over them and three lines of words under (two chords' tabs take a line of the words')
-const COMP_SHAPES = 236;   // the Composer's height with its chords' shapes (px)
 /** the map's height (px) that holds the key's region at the readable size, as ⤢ fits it (MAP-8),: measured on the flat map of the Key view, and kept while the circle or the Blues are on, so
  *  the dock does not change its height with them. (Until it is measured: 330, the region in every key) */
 let needPx = 330;
@@ -1879,8 +1876,7 @@ new ResizeObserver(() => { if (bookTab) requestAnimationFrame(() => dispatchEven
 
 // ---------------------------------------------------------------- go
 window.addEventListener('hashchange', () => { const h = parseHash(); if (h && placeId(h) !== placeId(place)) setHome(h.key, h.mode); });
-window.addEventListener('resize', () => { draw(); composer.fit(); });
-requestAnimationFrame(() => requestAnimationFrame(() => composer.fit()));   // the map's height settles after the first draw: with the shapes or without from then on, not from the first press (F152)
+window.addEventListener('resize', () => { draw(); });
 // (a link that holds a progression opens on it)
 if (composer.linked) settings.composerOpen = true;
 setFront('home'); setPanel(false); syncLayers(); syncMode(); if (settings.mode === 'blues' && home[1] === '') setHome([settings.bluesRoot, 'm']); else setHome(place.key, place.mode);
