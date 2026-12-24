@@ -32,9 +32,9 @@ type View = 'scale' | 'chord';
 // set: the triads' string set, 0 the three low strings (6–4) … 3 the three high (3–1), −1 all. It opens on the top
 // three, where triads are first taught and where players comp (decision 10); kept as "triadSet", so a choice made
 // before that gives way to it
-interface State { shape: boolean; triads: boolean; set: number; all: boolean; fingers: boolean }
+interface State { shape: boolean; triads: boolean; set: number; all: boolean; fingers: boolean; five: boolean }
 const STORE = 'harmonica-neck';
-const st: State = { shape: true, triads: false, set: 3, all: false, fingers: false };
+const st: State = { shape: true, triads: false, set: 3, all: false, fingers: false, five: false };
 try {
   const kept = JSON.parse(localStorage.getItem(STORE) ?? '{}');
   kept.set = kept.triadSet;
@@ -73,6 +73,11 @@ const MODES: [string, string][] = [
  *  differs from the next by one lowered note (Lydian ♯4 → Ionian → Mixolydian ♭7; Dorian → Aeolian ♭6 → Phrygian ♭2) */
 const MODE_GROUPS: [string, number[]][] = [['Major', [3, 0, 4]], ['Minor', [1, 5, 2]], ['Diminished', [6]]];
 const LOCRIAN = 6;
+/** the pentatonic that lies in a mode, as degrees (0 the home) of its seven notes (F171): over a major 3rd and a perfect
+ *  5th the major pentatonic, 1 2 3 5 6; over a minor 3rd and a perfect 5th the minor one, 1 ♭3 4 5 ♭7. Both leave out just the
+ *  two notes that differ from mode to mode of their kind. Locrian, with no perfect 5th, holds neither */
+export const pentatonicOf = (mode: number): { name: string; at: number[]; kb: 'majorPentatonic' | 'pentatonic' } | null => mode === LOCRIAN ? null
+  : [0, 3, 4].includes(mode) ? { name: 'major pentatonic', at: [0, 1, 2, 4, 5], kb: 'majorPentatonic' } : { name: 'minor pentatonic', at: [0, 2, 3, 4, 6], kb: 'pentatonic' };
 let modeFor = '', modePick = 0;
 /** a mode of a major key's seven notes (T, the key they spell; i, the note that is home: 0 the major key itself, 5 its
  *  relative minor): its notes from home, each with its interval */
@@ -226,6 +231,7 @@ export function renderDock(el: HTMLElement, o: DockInput) {
   const bl = o.blues;
   const modeRoot = bl ? home.name : names[modePick];
   const spell = (pc: number) => intervalNote(home.name, pc - pcOf(home.name));
+  const five = !bl && st.five ? pentatonicOf(modePick) : null;
   let scaleName: string, showPcs: number[], backPcs: number[], strip: HTMLElement;
   const about: string[] = [];                // what is said of the scale, on the neck's words
   if (bl) {
@@ -246,6 +252,7 @@ export function renderDock(el: HTMLElement, o: DockInput) {
     strip = H('div', { class: 'scale-strip', role: 'group', 'aria-label': 'Scales' }, ...(beginner ? [] : [H('span', { class: 'ss-title' }, 'Scales', info(id)), H('div', { class: 'ss-modes' }, ...BLUES_SCALES.map((_, i) => H('div', { class: 'ss-row' }, chip(i))))]));
   } else {
     scaleName = `${modeRoot} ${MODES[modePick][0]}`; showPcs = names.map(pcOf); backPcs = showPcs;
+    if (five) { scaleName = `${modeRoot} ${five.name}`; showPcs = five.at.map(k => pcOf(names[(modePick + k) % 7])); }
 
     // ---- beside the key's button (F156): the modes of its seven notes, grouped by the triad on their home, each a button
     // that makes it the home; its notes and intervals are said when it is pointed at, as the key's own are
@@ -261,7 +268,9 @@ export function renderDock(el: HTMLElement, o: DockInput) {
     };
     strip = H('div', { class: 'scale-strip', role: 'group', 'aria-label': 'Modes' }, ...(beginner ? [] : [H('span', { class: 'ss-title' }, 'Modes', info('modes')),
       H('div', { class: 'ss-modes keyed' }, ...MODE_GROUPS.map(([g, is]) => H('div', { class: `ss-row ${g.toLowerCase()}`, role: 'group', 'aria-label': `${g} modes` }, H('span', { class: 'ss-kind' }, g), ...is.map(chip))))]));
-    if (!beginner) about.push(isKey ? `${keyName}, the key you picked` : `${MODES[modePick][1]}: the ${keyName} scale from ${pretty(modeRoot)}`,
+    if (five) { const out = [1, 2, 3, 4, 5, 6].filter(k => !five.at.includes(k)).map(k => names[(modePick + k) % 7]);
+      about.push(`${pretty(scaleName)}: ${beginner ? `the ${keyName} scale` : `${modeRoot} ${MODES[modePick][0]}`} without its ${out.map(n => (beginner ? pretty(n) : `${degree(modeRoot, n)} (${pretty(n)})`)).join(' and ')}`); }
+    else if (!beginner) about.push(isKey ? `${keyName}, the key you picked` : `${MODES[modePick][1]}: the ${keyName} scale from ${pretty(modeRoot)}`,
       ...(modePick === LOCRIAN ? [`Its own chord, ${names[6]}°, has no perfect 5th to rest on, so Locrian is a scale to play over ${names[6]}ø7, not a home.`] : []));
   }
 
@@ -671,7 +680,7 @@ export function renderDock(el: HTMLElement, o: DockInput) {
     return b;
   };
   // the scale (or mode) picked, first: the neck's other subject, a tab like the chord's
-  const scaleLabel = cap(beginner && !bl ? `the ${keyName} scale` : scaleName);
+  const scaleLabel = cap(beginner && !bl ? `the ${keyName} scale` : bl ? scaleName : `${modeRoot} ${MODES[modePick][0]}`);
   const scaleChip = H('button', { type: 'button', class: 'pc scale', 'aria-pressed': String(v === 'scale'), title: `Show ${scaleLabel} on the neck` }, scaleLabel);
   scaleChip.addEventListener('click', () => { view = 'scale'; redraw(); });
   const chips: (HTMLElement | SVGElement)[] = [scaleChip];
@@ -709,7 +718,7 @@ export function renderDock(el: HTMLElement, o: DockInput) {
   const subjectName = v === 'chord' ? (pr0 => pr0 ? pr0.items[pr0.on].name : c!.name)(o.pair) : scaleLabel;
   // (what the triads drawn need said comes with it; their choice, where there are two, stays with the controls)
   for (const e of caption) if (!(e as HTMLElement).classList.contains('alts')) lines.push([H('span', { class: 'cc-said' }, e.textContent ?? '')]);
-  const said = H('div', { class: 'ds-what' }, ...lines.map((l, i) => H('span', { class: 'said' }, ...l, ...(i === lines.length - 1 ? [info('keyNeck')] : []))));
+  const said = H('div', { class: 'ds-what' }, ...lines.map((l, i) => H('span', { class: 'said' }, ...l, ...(i === lines.length - 1 ? [info(v === 'scale' && five ? five.kb : 'keyNeck')] : []))));
   const moreB = H('button', { type: 'button', class: 'nk-more', hidden: '' }), note = H('div', { class: 'nk-note', role: 'note', 'aria-label': `About ${subjectName} on the neck` }, said, moreB);
   syncNote = () => { note.classList.toggle('open', noteOpen); moreB.hidden = !noteOpen && said.scrollHeight <= said.clientHeight + 2; moreB.textContent = noteOpen ? 'less' : 'more'; moreB.setAttribute('aria-expanded', String(noteOpen)); };
   moreB.addEventListener('click', () => { noteOpen = !noteOpen; syncNote(); });
@@ -729,7 +738,10 @@ export function renderDock(el: HTMLElement, o: DockInput) {
   // neck's top left, as at the map's: its help and its legend
   const side = (label: string, kind: View, ...kids: Node[]) => { const e = H('div', { class: `ds-mode${v === kind ? ' on' : ''}` }, H('span', { class: 'ds-label' }, H('span', { class: 'w' }, 'Show '), label), ...kids);
     e.addEventListener('click', ev => { if (v !== kind && !(ev.target as Element).closest('button')) { view = kind; redraw(); } }); return e; };
-  const subject = H('div', { class: 'ds-subject', role: 'group', 'aria-label': 'What the neck shows: the scale or the chord' }, side('Scale:', 'scale', scaleChip),
+  // (all seven notes, or the pentatonic in them: the blues has its own three scales to pick from, over the map)
+  const pent = pentatonicOf(modePick), howMany = H('div', { class: 'seg small', role: 'group', 'aria-label': 'How much of the scale' }, pressed('Full', !five, 'All seven notes of the scale', () => { st.five = false; }),
+    pressed('Pentatonic', !!five, pent ? `The ${pretty(modeRoot)} ${pent.name}: ${pent.at.map(k => pretty(names[(modePick + k) % 7])).join(' ')}` : 'Locrian has no perfect 5th, so neither pentatonic lies in it', () => { st.five = true; }, !pent));
+  const subject = H('div', { class: 'ds-subject', role: 'group', 'aria-label': 'What the neck shows: the scale or the chord' }, H('div', { class: 'ds-row' }, side('Scale:', 'scale', scaleChip), ...(v === 'scale' && !bl ? [howMany] : [])),
     ...(c ? [side('Chord:', 'chord', ...chips.slice(1).filter(e => !e.classList.contains('pc-rule')))] : []));
   const legendEl = neckKey(), marks = H('div', { class: 'ds-marks' }, H('span', { class: 'ds-help' }), ...(legendEl ? [legendEl] : []));
   // (the bass with the shapes: it decides which there are; after them what puts the chord in the Composer in just this

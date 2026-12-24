@@ -22,6 +22,8 @@ The dim backdrop names each note by letter; the notes drawn bold carry their int
 
 Intervals are named by letter: in C, D♯ and E♭ are the same fret but count as ♯2 and ♭3. See [[intervals]].
 
+**Full or Pentatonic:** the switch beside the scale's name keeps its five steadiest notes and dims the other two. Over a major home (Ionian, Lydian, Mixolydian) that is the major pentatonic, 1 2 3 5 6; over a minor one (Aeolian, Dorian, Phrygian) the minor pentatonic, 1 ♭3 4 5 ♭7. The two notes left out are the ones that tell those three modes apart, so one pentatonic serves all three. Locrian has no perfect 5th and holds neither. See [[majorPentatonic]] and [[pentatonic]].
+
 ## A chord
 
 The switch beside the neck shows the scale or the chord, one at a time; the other side is gray, and a click turns to it. Over the frets, the row Key CAGED boxes names the key's boxes and the row Chord CAGED shapes the shape the chord takes in each.

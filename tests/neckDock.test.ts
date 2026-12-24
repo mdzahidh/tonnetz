@@ -1,7 +1,7 @@
 // @vitest-environment happy-dom
 // The neck under the map (src/view/neckDock.ts), rendered in-process: what it draws in a box, and what it names.
 import { describe, expect, it, vi } from 'vitest';
-import { askShape, bluesScale, DOT, modeScale, renderDock, showOnNeck } from '../src/view/neckDock';
+import { askShape, bluesScale, DOT, modeScale, pentatonicOf, renderDock, showOnNeck } from '../src/view/neckDock';
 import { fx, pickBox, wire } from '../src/view/neck';
 import { readChord } from '../src/view/chordText';
 import { boxes, TUNING } from '../src/view/voicings';
@@ -257,5 +257,25 @@ describe('NECK-3: the neck counts from the root as guitarists do, home in one re
       expect([...degs].sort((a, c) => order.indexOf(a) - order.indexOf(c)).join(' '), `${root}${minor ? 'm' : ''} box ${b + 1}`).toBe(want);
       for (const g of notes) if (g.querySelector('.sc-iv')!.textContent!.trim() === '1') expect(g.classList.contains('one'), `${root} box ${b + 1}`).toBe(true);
     }
+  });
+});
+
+describe('F171: the pentatonic in a mode (NECK-10)', () => {
+  const NAMES = ['Ionian', 'Dorian', 'Phrygian', 'Lydian', 'Mixolydian', 'Aeolian', 'Locrian'];
+  it('is the standard one in every key and mode: 1 2 3 5 6 over a major 3rd, 1 ♭3 4 5 ♭7 over a minor 3rd, none in Locrian', () => {
+    for (const T of ROOTS) NAMES.forEach((m, i) => { const p = pentatonicOf(i), iv = modeScale(T, i).notes.map(n => n[1]);
+      expect(p && p.at.map(k => iv[k]).join(' '), `${T}: ${m}`).toBe(i === 6 ? null : [0, 3, 4].includes(i) ? '1 2 3 5 6' : '1 ♭3 4 5 ♭7'); });
+  });
+  it('on the neck: two notes on every string of every box, all of them the scale’s; Full brings the seven back', () => {
+    for (const [T, tonic, minor] of [['C', 'C', false], ['F♯', 'F♯', false], ['C', 'A', true], ['E♭', 'C', true]] as const) for (let b = 0; b < 5; b++) {
+      pickBox(b); const el = document.createElement('div'), draw = () => renderDock(el, { T, home: { name: tonic, minor }, key: { tonic, kind: minor ? 'm' : '' }, keyName: `${tonic} ${minor ? 'minor' : 'major'}`, chord: null, level: 'intermediate' });
+      const press = (t: string) => { [...el.querySelectorAll<HTMLButtonElement>('.ds-row .seg button')].find(x => x.textContent === t)!.click(); draw(); };
+      draw(); press('Pentatonic'); const on = [...el.querySelectorAll('.sc-note:not(.again) > title')].map(t => t.textContent!.match(/string (\d), fret (\d+)/)!.slice(1).map(Number)), ivs = new Set([...el.querySelectorAll('.sc-note .sc-iv')].map(e => e.textContent));
+      for (let s = 1; s <= 6; s++) expect(on.filter(n => n[0] === s).length, `${tonic}, box ${b}, string ${s}`).toBe(2);
+      expect([...ivs].sort()).toEqual((minor ? ['1', '♭3', '4', '5', '♭7'] : ['1', '2', '3', '5', '6']).sort());
+      expect(el.querySelector('.nk-note')!.textContent).toContain(minor ? 'without its 2' : 'without its 4');
+      press('Full'); expect(new Set([...el.querySelectorAll('.sc-note .sc-iv')].map(e => e.textContent)).size).toBe(7);
+    }
+    pickBox(0);
   });
 });

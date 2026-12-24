@@ -897,7 +897,7 @@ table.harm.over .rub { color: #c2410c; }
 
 /* the neck's controls: a control that does not apply now is dimmed, not removed, so the row never shifts; the
    triads' strings, dim while the triads are off, still pick a set (and turn the triads on) */
-.ds-tools .seg button.off { opacity: .4; cursor: default; }
+:is(.ds-tools, .ds-row) .seg button.off { opacity: .4; cursor: default; }
 .ds-tools .seg.sets.idle button:not(:first-child) { color: var(--mute); }
 
 /* ---- the guide: a help mark at the map's top left; open, its card drops over the legend */
@@ -1054,6 +1054,7 @@ body[data-level="beginner"] .ds-neck .sc-lab:not(.dim) { transform: translateY(3
    first, each in its end's color, as on the map (F107), or the scale; the
    one on the neck filled. The row's heading, so a size up from its buttons and bold */
 .ds-subject { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; white-space: nowrap; }
+.ds-row { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; }
 .ds-mode { display: flex; align-items: center; gap: 5px; height: 28px; box-sizing: border-box; padding: 0 3px 0 9px; border: 1px solid var(--line-strong); border-radius: 8px; background: var(--card); }
 .ds-label { font-size: var(--fs-small); color: var(--ink); font-weight: 600; }
 /* (the one not shown: gray, and there to click) */
@@ -1240,7 +1241,7 @@ svg.map.building :is(g.note, g.tri) { cursor: copy; }
 .dist-menu [aria-checked="true"] { font-weight: 700; }
 
 /* the triads' strings: a menu behind a button that names the set (F114) */
-.ds-tools .sets { position: relative; overflow: visible; } .ds-tools .seg.small button { padding-inline: 7px; min-width: 0; } .ds-line { gap: 5px 6px; } .ds-tools .dbass select { padding-inline: 5px 2px; }
+.ds-tools .sets { position: relative; overflow: visible; } :is(.ds-tools, .ds-row) .seg.small button { padding-inline: 7px; min-width: 0; } .ds-line { gap: 5px 6px; } .ds-tools .dbass select { padding-inline: 5px 2px; }
 .sets-more { min-width: 0; display: inline-flex; align-items: center; gap: 5px; }
 .sets-more[aria-expanded="true"] svg { transform: rotate(180deg); }
 .set-list { display: none; }
