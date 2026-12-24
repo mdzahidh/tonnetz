@@ -68,10 +68,10 @@ export const NECK_TIPS: Tip[] = [
     { text: 'Drag the neck’s top edge to make it taller or shorter; double-click it for the height it needs.', kb: 'keyNeck' },
     { text: 'Click a box’s name over the neck to see the key, and the chord, under the hand there. All boxes shows the whole neck.', kb: 'boxes',
       plain: 'Click a box’s name over the neck to see the key, and the chord, under the hand there.' },
-    { text: 'In the Triad tab, strings 6–4 puts the chord on the three thickest strings; 5–3, 4–2 and 3–1 move it up the string sets.', kb: 'closeTriads', min: 'intermediate' },
+    { text: 'Triads on strings 6–4 puts the chord on the three thickest strings; 5–3, 4–2 and 3–1 move it up the string sets.', kb: 'closeTriads', min: 'intermediate' },
     { text: 'Where a box holds more than one shape of the chord, the numbers beside Shape switch between them.', kb: 'voicings' },
     { text: 'Fingers shows how players finger the shape: 1 is the index, 4 the little finger; a bar is one finger across strings, most often the index.', kb: 'voicings' },
-    { text: 'The chord’s scale, written beside the neck, is a button when it is one of the key’s modes: it makes that mode the home.', kb: 'chordScale', min: 'intermediate' },
+    { text: 'The chord’s scale, written beside the neck, is a button: it puts that scale beside the home’s, to compare.', kb: 'chordScale', min: 'intermediate' },
     { text: 'Pick another mode beside the key’s button: the same seven notes, counted from a new home, on the map and in the panel too. The key’s button brings the key back.', kb: 'modes', min: 'intermediate' },
   ]),
   ...pool('key', 'lore', [

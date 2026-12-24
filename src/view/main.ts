@@ -123,7 +123,7 @@ let selected: MapTriangle | null = null;          // the chord clicked on the ma
 let selNote: Pt | null = null;                    // or the note clicked on it
 let typed: TypedChord | null = null;              // or the chord typed in the toolbar
 /** a move on show, for the neck: the selection's chord and the other one, which comes first, which is on the neck */
-let neckPair: { sel: TypedChord; other: TypedChord; srcFirst: boolean; on: 'sel' | 'other' } | null = null;
+let neckPair: { sel: TypedChord; other: TypedChord; srcFirst: boolean; on: 'sel' | 'other'; own: boolean; arrow: boolean } | null = null;
 let bluesChord: number | null = null, bluesBarIdx: number | null = null;   // the blues view: I7 / IV7 / V7 picked out, and the bar clicked
 
 // ---------------------------------------------------------------- layout
@@ -365,7 +365,7 @@ function dockChrome() {
 const drawScale = () => renderDock(scaleBox, {
   // (the neck's boxes and its chord scales are the key's: the same seven notes, whichever of them is home)
   T: tonicName(mapRoot(...home), ''), home: { name: tonicName(...place.key), minor: place.key[1] === 'm' }, key: { tonic: tonicName(...place.key), kind: place.key[1] },
-  keyName: homeCalled(...place.key), mode: home[2] ? MODE[home[2]].at : place.key[1] ? 5 : 0, setMode: chooseMode, chord: cardChord, level: settings.level, pair: pairInput(), ...toComposer, bass: overNeckBass, strip: scaleStrip,
+  keyName: homeCalled(...place.key), mode: home[2] ? MODE[home[2]].at : place.key[1] ? 5 : 0, setMode: chooseMode, chord: cardChord, level: settings.level, pair: pairInput(), ...(shownAlone ? { close: () => showListed(null) } : {}), ...toComposer, bass: overNeckBass, strip: scaleStrip,
 });
 // in the blues: the same neck, the blues' scales beside it, and the chord on display or the one picked out (I7, IV7
 // or V7); the lead over it is in the right panel
@@ -377,7 +377,7 @@ const drawBluesNeck = () => {
   renderDock(scaleBox, {
     T: spellUp(root, 2, 3), home: { name: root, minor: true }, key: { tonic: root, kind: 'm' },
     keyName: `${root} blues`, chord: cardChord ?? (r?.ok ? r.chord : null),
-    blues: true, level: settings.level, pair: pairInput(), ...toComposer, bass: name => showCard(name), strip: scaleStrip,
+    blues: true, level: settings.level, pair: pairInput(), ...toComposer, bass: name => { const c = readName(name); if (neckPair && c) neckPair[neckPair.on] = c; showCard(c); }, strip: scaleStrip,
   });
 };
 // the key's box, picked under the map or in the chord shapes: both redraw
@@ -447,7 +447,12 @@ const toComposer = {
 const overNeckBass = (name: string) => {
   const c = readName(name), src = sourceChord();
   if (!c) return;
-  if (neckPair?.on === 'other' && isOwn(shownPv)) setTo(name); else if (cardChord && src && cardChord.name !== src.name) showListed(c); else overBass(name);
+  const np = neckPair, look = shownPv;
+  if (np?.on === 'other') { if (np.own) { setTo(name); if (neckPair) { neckPair.on = 'other'; showCard(neckPair.other); } } else { np.other = c; showCard(c); } return; }
+  if (cardChord && src && cardChord.name !== src.name) { showListed(c); return; }
+  overBass(name);
+  // (what is looked at beside it stays, in the voicing it has)
+  if (np && !np.own && look) { const here = sourceChord(), other = readName(look.name); if (here && other) { if (look.look) showListed(other); else showMove(moveBetween(here, other, look.dir ?? 'out')); const now = neckPair as typeof np | null; if (now) { now.other = np.other; now.on = 'sel'; showCard(now.sel); } } }
 };
 const stage = H('div', { class: 'stage three' },
   H('section', { class: 'diagram' }, mapwrap),
@@ -1254,7 +1259,7 @@ function pairInput() {
   const np = neckPair;
   if (!np) return undefined;
   const order: ('sel' | 'other')[] = np.srcFirst ? ['sel', 'other'] : ['other', 'sel'];
-  return { items: order.map(r => ({ name: np[r].name, role: r })), on: order.indexOf(np.on),
+  return { items: order.map(r => ({ name: np[r].name, role: r, ...(r === 'other' && !np.own ? { close: closeMove } : {}) })), on: order.indexOf(np.on), arrow: np.arrow,
     pick: (i: number) => { np.on = order[i]; showCard(np[np.on]); } };
 }          // the move shown on the map, to draw again on a redrawn map
 let noteChord: Parameters<MapHandle['chord']>[0] = null;   // a note panel's chord, drawn from the note
@@ -1264,6 +1269,11 @@ function paintMove(p: BluesPreview | null) {
   else handle.transition(p && transitionView(p));
 }
 const unpress = () => panel.querySelectorAll(SHOWN).forEach(b => b.setAttribute('aria-pressed', 'false'));
+/** what is only looked at goes, wherever its ✕ is pressed: on the map's card or on the neck (F184) */
+const closeMove = () => {
+  panel.querySelectorAll('.bar.hl').forEach(b => b.classList.remove('hl'));
+  if (settings.mode === 'key') endLook(); else { unpress(); showMove(null); }
+};
 /** a chord shown by itself with nothing picked for a move to start from (F139) */
 let shownAlone: TypedChord | null = null;
 /** the box whose chord the map's clicks build (F143) */
@@ -1278,7 +1288,7 @@ function showListed(c: TypedChord | null, dir?: 'in' | 'out') {
   showMove(null);
   showOnNeck('chord');
   // (beside a pick it is drawn as a move's other chord is, with no arrow)
-  if (here) { shownPv = { name: c.name, root: c.root, ...lookOf(c), dir: 'out', held: [], moves: [], look: true }; paintMove(shownPv); }
+  if (here) { shownPv = { name: c.name, root: c.root, ...lookOf(c), dir: 'out', held: [], moves: [], look: true }; paintMove(shownPv); neckPair = { sel: here, other: c, srcFirst: true, on: 'other', own: false, arrow: false }; }
   else { shownAlone = c; paintSelection(); }
   showCard(c);
   putCard(lineCard({ alone: c.name }, () => showListed(null), { name: c.name, act: () => chordEv.pick?.(c) })); syncTo();
@@ -1296,7 +1306,7 @@ function showMove(p: BluesPreview | null, say?: string) {
   paintMove(p);
   // the neck stays on the selection; the move's two chords, side by side over it, turn it to the other and back
   const selC = p?.here ? readName(p.here.name) : null, othC = p ? readName(p.name) : null;
-  neckPair = selC && othC ? { sel: selC, other: othC, srcFirst: p!.dir !== 'in', on: 'sel' } : null;
+  neckPair = selC && othC ? { sel: selC, other: othC, srcFirst: p!.dir !== 'in', on: 'sel', own: settings.mode === 'key' && isOwn(p), arrow: true } : null;
   showCard(neckPair ? neckPair.sel : p ? p.name : baseChord());
   if (!p || !p.here) { lineSlot.replaceChildren(); showOther(); return; }
   const other = { name: p.name, root: p.root, quality: p.quality };
@@ -1305,10 +1315,7 @@ function showMove(p: BluesPreview | null, say?: string) {
   const pcs = (nm: string) => readName(nm)?.notes ?? [], into = new Set([...p.held, ...p.moves.map(v => v.to)].map(pcOf)),
     outOf = new Set([...p.held, ...p.moves.map(v => v.from)].map(pcOf));
   const added = pcs(dst.name).filter(n => !into.has(pcOf(n))), dropped = pcs(src.name).filter(n => !outOf.has(pcOf(n)));
-  const card = lineCard({ src, dst, held: p.held, moves: p.moves, added, dropped }, () => {
-    panel.querySelectorAll('.bar.hl').forEach(b => b.classList.remove('hl'));
-    if (settings.mode === 'key') endLook(); else { unpress(); showMove(null); }
-  }, settings.mode === 'key' ? { name: p.name, act: () => goTo(p) } : undefined, say);
+  const card = lineCard({ src, dst, held: p.held, moves: p.moves, added, dropped }, neckPair?.own ? null : closeMove, settings.mode === 'key' ? { name: p.name, act: () => { const c = neckPair?.other; if (c && c.name !== p.name) goNamed(c.name, handle.moveAt()?.[0]); else goTo(p); } } : undefined, say);
   // Intermediate up: how far the move goes, by both measures (F148)
   if (settings.level !== 'beginner') {
     const uniq = (nm: string) => [...new Set(pcs(nm).map(pcOf))], d = distances(uniq(src.name), uniq(dst.name));
@@ -1623,7 +1630,10 @@ const toIn = H('input', { type: 'text', class: 'cinput to', id: 'chord-to', plac
   autocomplete: 'off', autocapitalize: 'off', spellcheck: 'false', 'aria-label': 'To this chord' });
 const swapBtn = H('button', { type: 'button', class: 'ricon swap', title: 'Turn it round: from the second chord to the first', 'aria-label': 'Swap the two chords' }, drawn('M3 5.5h9.5M9.8 2.8l2.8 2.7-2.8 2.7M13 10.5H3.5M6.2 7.8 3.4 10.5l2.8 2.7'));
 const addFrom = addButton('this chord', () => { const c = sourceChord(); if (c) takeChords([c]); }), addTo = addButton('the chord to go to', () => { const c = toChord(); if (c) takeChords([c]); });
-const toBox = H('span', { class: 'tobox' }, H('label', { class: 'k', for: 'chord-to' }, 'To'), H('span', { class: 'cgroup to' }, toIn, toBuild, addTo));
+// (its ✕, in the box while it holds a chord: the one way the chord to go to is taken away, F184; a look at another chord stays)
+const toClear = closeButton('Take away the chord to go to', 'Take it away'); toClear.classList.add('cclear');
+toClear.addEventListener('click', () => { if (shownPv && !isOwn(shownPv)) { toIn.value = ''; toNote = null; syncTo(); } else setTo(''); toIn.focus(); });
+const toBox = H('span', { class: 'tobox' }, H('label', { class: 'k', for: 'chord-to' }, 'To'), H('span', { class: 'cgroup to' }, toIn, toClear, toBuild, addTo));
 const sourceChord = (): TypedChord | null => { const b = baseChord(); return typeof b === 'string' ? readName(b) : b; };
 /** the one note a chord being built in "to" has so far: no chord yet, so the box says "C …" (C alone would be C major) */
 let toNote: string | null = null;
@@ -1641,6 +1651,7 @@ function syncTo() {
   if (!src && !selNote) { toIn.value = ''; toNote = null; }
   if (!src && building === 'to') { building = null; syncBuild(); }
   const c = toChord(), r = readChord(toIn.value);
+  toClear.hidden = !src || !toIn.value;
   toIn.disabled = !src; toBuild.disabled = !src; toBox.classList.toggle('off', !src); swapBtn.disabled = addTo.disabled = !src || !c; addFrom.disabled = !src;
   toIn.classList.toggle('bad', !!src && !toNote && !r.ok && !!r.error); toIn.classList.toggle('on', !!src && !!c); chordIn.classList.toggle('on', !!src);
   // (a quick look stands in for the move to it: it waits, in grey)
@@ -1661,14 +1672,9 @@ function followTo() {
   if (row) { row.hidden = false; if (row.getAttribute('aria-pressed') !== 'true') row.click(); }
   else { unpress(); showMove(moveBetween(src, c, 'out'), rootLine(src, c, keyOf(), settings.level)); }
 }
-/** a quick look ends (the same click again, or its card closed): the move written in the boxes comes back; that move itself
- *  closed: "to" is empty again */
-function endLook() {
-  const own = isOwn(shownPv);
-  if (own) toIn.value = '';
-  unpress(); showMove(null);
-  if (!own) followTo(); else syncTo();
-}
+/** a quick look ends (the same click again, or its ✕): the move written in the boxes comes back. The chord in "to" is the user's
+ *  own: only its box takes it away (F184) */
+function endLook() { unpress(); showMove(null); followTo(); }
 /** what is in "to", however it got there: typed, clicked or built */
 function setTo(text: string, note: string | null = null) {
   toNote = note; toIn.value = note ? `${note} …` : text;

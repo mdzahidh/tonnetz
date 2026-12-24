@@ -91,16 +91,16 @@ export function lineDiagram(m: LineMove, small = false) {
 }
 
 /** the card on the map that holds the diagram: a grip to drag it by, a title, the diagram, a close button */
-export function lineCard(m: LineMove | { alone: string }, close: () => void, go?: { name: string; act: () => void }, say?: string) {
+export function lineCard(m: LineMove | { alone: string }, close: (() => void) | null, go?: { name: string; act: () => void }, say?: string) {
   const x = closeButton('Close');
-  x.addEventListener('click', close);
+  if (close) x.addEventListener('click', close);
   // a grip: the head drags the card around the map
   const g = S('svg', { viewBox: '0 0 10 16', width: 10, height: 16, class: 'lc-grip', 'aria-hidden': 'true' });
   for (const cx of [2.5, 7.5]) for (const cy of [3, 8, 13]) g.append(S('circle', { cx, cy, r: 1.5, fill: 'currentColor' }));
   // going there: the move was only shown; this makes its other chord the one picked (Back returns)
   const goB = go ? H('button', { type: 'button', class: 'lc-go', title: `Make ${go.name} the chord on display` }, `Go to ${go.name}`) : null;
   goB?.addEventListener('click', go!.act);
-  return H('div', { class: 'line-card' }, H('div', { class: 'lc-head', title: 'Drag to move' }, g, H('b', {}, ...('alone' in m ? [H('span', { class: 'mv-to' }, m.alone)] : [H('span', { class: 'mv-from' }, m.src.name), ' → ', H('span', { class: 'mv-to' }, m.dst.name)])), x),
+  return H('div', { class: 'line-card' }, H('div', { class: 'lc-head', title: 'Drag to move' }, g, H('b', {}, ...('alone' in m ? [H('span', { class: 'mv-to' }, m.alone)] : [H('span', { class: 'mv-from' }, m.src.name), ' → ', H('span', { class: 'mv-to' }, m.dst.name)])), ...(close ? [x] : [])),
     ...('alone' in m ? [] : [lineDiagram(m, true)]), ...(say ? [H('p', { class: 'lc-say' }, say)] : []),
     ...(goB ? [H('div', { class: 'lc-foot' }, goB)] : []));
 }

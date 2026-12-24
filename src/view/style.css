@@ -1069,6 +1069,13 @@ body[data-level="beginner"] .ds-neck .sc-lab:not(.dim) { transform: translateY(3
 .ds-subject .pc[aria-pressed="true"].to { background: var(--mv-to); border-color: var(--mv-to); color: var(--on-ink); }
 .ds-subject .pc svg { flex: none; }
 .ds-subject .pc-arrow { flex: none; }
+.alts.ds-pick { margin: 0; gap: 5px; }
+/* what is only looked at: a broken outline round its name and its ✕ (F184); the user's own has a whole one, and no ✕ */
+.pc-temp { display: inline-flex; align-items: center; height: 24px; box-sizing: border-box; border: 2px dashed var(--ink); border-radius: var(--radius-sm); padding: 1px; color: var(--ink); }
+.pc-temp.from { border-color: var(--mv-from); color: var(--mv-from); } .pc-temp.to { border-color: var(--mv-to); color: var(--mv-to); }
+.ds-subject .pc-temp .pc { height: 18px; border: 0; padding: 0 3px 0 5px; border-radius: 3px 0 0 3px; }
+.pc-temp .x-close { width: 20px; height: 18px; border-radius: 0 3px 3px 0; color: inherit; } .pc-temp .x-close svg { width: 14px; height: 14px; }
+.pc-temp.on .x-close { background: var(--selected); color: var(--on-ink); } .pc-temp.on.from .x-close { background: var(--mv-from); } .pc-temp.on.to .x-close { background: var(--mv-to); }
 /* what is said of it, under its controls, in the room left there; what does not fit opens from "more" */
 .nk-note { position: relative; height: 22px; }
 .nk-note .ds-what { position: absolute; inset: 0; margin: 0; line-height: 17px; overflow: hidden; color: var(--ink); }
@@ -1193,6 +1200,7 @@ svg.map.building :is(g.note, g.tri) { cursor: copy; }
 .cgroup .cinput, .cgroup .cinput:focus { border: 0; border-radius: 0; outline: none; background: transparent; }
 .cgroup > :is(.ricon, .takeb) { height: auto; min-height: 28px; border: 0; border-left: 1px solid var(--line); border-radius: 0; }
 .cgroup > :is(.ricon, .takeb):focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.cclear { width: 22px; height: auto; margin-left: -22px; border-radius: 0; } .cclear svg { width: 14px; height: 14px; } .cgroup.to:has(.cclear:not([hidden])) .cinput { padding-right: 22px; } .cclear[hidden] { display: none; }
 .cgroup:has(.cinput.on) { border-color: var(--mv-from); } .cgroup.to:has(.cinput.on) { border-color: var(--mv-to); }
 .cgroup:has(.cinput.waits) { border-color: var(--line-strong); } .cgroup:has(.cinput.bad) { border-color: #b42318; }
 .cgroup:has(.cinput:focus) { outline: 2px solid var(--accent); outline-offset: -1px; }

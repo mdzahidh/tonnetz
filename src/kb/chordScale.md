@@ -16,6 +16,6 @@ see: modes, avoidNote, closeTriads, upperTriads, voicings
 
 **Numbers count from the chord's root**, not from home: in G, B is the 3 ([[intervals]]).
 
-**In the app:** with a chord picked, the notes button beside its name over the neck opens its notes and its scale; where that scale is a mode of the key, its button among the modes is outlined. Its [[closeTriads|triads]] are there too. The triads that voice its tensions are in [[upperTriads]].
+**In the app:** with a chord picked, its notes and its scale are written beside the neck; press the scale's name to see it beside the home's, to compare. Where it is a mode of the key, its button among the modes is outlined. **Triads**, over the chord's name there, shows its [[closeTriads|triads]]. The triads that voice its tensions are in [[upperTriads]].
 
 The chord's shape in the key's box is drawn on [[keyNeck|the neck]] under the map.
