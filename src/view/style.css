@@ -1070,6 +1070,11 @@ body[data-level="beginner"] .ds-neck .sc-lab:not(.dim) { transform: translateY(3
 .ds-subject .pc svg { flex: none; }
 .ds-subject .pc-arrow { flex: none; }
 .alts.ds-pick { margin: 0; gap: 5px; }
+/* both chords on the neck (F188), in the map's colors for a move */
+.fd .tr .sc-dot, .tr-key { fill: var(--card); stroke-width: 2.6; } .fd .tr.from .sc-dot, .tr-key.from { stroke: var(--mv-from); } .fd .tr.to .sc-dot, .tr-key.to { stroke: var(--mv-to); }
+.fd .tr.held .sc-dot, .tr-key.held { stroke: var(--mv-from); } .tr-in { fill: none; stroke: var(--mv-to); stroke-width: 2.2; }
+.tr-line { fill: none; stroke: var(--mv-to); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.tr-n { font-size: 12.5px; font-weight: 700; fill: var(--mv-to); stroke: var(--card); stroke-width: 3px; paint-order: stroke; }
 /* what is only looked at: a broken outline round its name and its ✕ (F184); the user's own has a whole one, and no ✕ */
 .pc-temp { display: inline-flex; align-items: center; height: 24px; box-sizing: border-box; border: 2px dashed var(--ink); border-radius: var(--radius-sm); padding: 1px; color: var(--ink); }
 .pc-temp.from { border-color: var(--mv-from); color: var(--mv-from); } .pc-temp.to { border-color: var(--mv-to); color: var(--mv-to); }
