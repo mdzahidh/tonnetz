@@ -37,7 +37,7 @@ interface Host {
 }
 const STORE = 'tonnetz-row', TEMPO = 92;
 const ICON: Record<string, string> = {
-  start: 'M4 4v9 #M13 4v9L6.5 8.5z', play: '#M5 3.5l9 5-9 5z', pause: '#M4.6 4h2.6v9H4.6z #M9.8 4h2.6v9H9.8z', stop: '#M4.5 4.5h8v8h-8z',
+  start: 'M4 4v9 #M13 4v9L6.5 8.5z', end: 'M13 4v9 #M4 4v9l6.5-4.5z', play: '#M5 3.5l9 5-9 5z', pause: '#M4.6 4h2.6v9H4.6z #M9.8 4h2.6v9H9.8z', stop: '#M4.5 4.5h8v8h-8z',
   loop: 'M3 8V7a3 3 0 0 1 3-3h7M11 1.8 13.4 4 11 6.2M14 9v1a3 3 0 0 1-3 3H4M6 10.8 3.6 13 6 15.2', click: 'M6 3h5l2.5 11h-10zM8.5 10.5 13 4',
   undo: 'M6 3 3 6l3 3M3 6h7a3.5 3.5 0 0 1 0 7H7', redo: 'M11 3l3 3-3 3M14 6H7a3.5 3.5 0 0 0 0 7h3', minus: 'M4 8.5h9', plus: 'M4 8.5h9M8.5 4v9',
   rest: 'M5 2.5l3.6 4-2 2 2.8 3.3c-2.6-1-4 .5-2 2.7 M13.6 6v5 M11.100 8.5h5', clear: 'M6.2 13.5 2.6 9.9a1 1 0 0 1 0-1.4L8 3.100a1 1 0 0 1 1.4 0l4 4a1 1 0 0 1 0 1.4l-5 5z M5.4 5.700l5.3 5.300 M8 13.5h6.5',
@@ -133,7 +133,7 @@ export function makeComposer(host: Host) {
     const group = (name: string, cls: string, ...kids: Node[]) => H('div', { class: `cgrp ${cls}`, role: 'group', 'aria-label': name }, ...kids);
     bar.replaceChildren(
       group('Play', 'cg-play', btn('start', 'To the start', () => { halt(); choose(0); }, { off: lone }), btn(stop ? 'pause' : 'play', stop ? 'Pause (Space)' : 'Play from here (Space)', toggle, { cls: 'play', off: lone }),
-        btn('stop', 'Stop, and back to where it started', back, { off: !stop && paused === null }), btn('loop', 'Loop: play it round and round', () => { loop = !loop; drawBar(); }, { on: loop }),
+        btn('stop', 'Stop, and back to where it started', back, { off: !stop && paused === null }), btn('end', 'To the end', toEnd, { off: lone }), btn('loop', 'Loop: play it round and round', () => { loop = !loop; drawBar(); }, { on: loop }),
         H('span', { class: 'ctime', title: 'Time at the marker, and of the whole, repeats counted' }, H('b', {}, clock(stop ? played : heardAt(song.slots, at()))), ` / ${clock(playedLength(song.slots))}`)),
       group('Tempo and meter', 'cg-count', H('label', { class: 'ctempo' }, tempo, H('span', { class: 'ck' }, 'bpm')), m, btn('click', 'Metronome', () => { click = !click; drawBar(); if (stop) { pause(); play(); } }, { on: click })),
       group('Add at the marker', 'cg-add', menuOf('add', btn('add', 'Add a chord', () => { menu = menu === 'add' ? null : 'add'; drawBar(); }), () => { const os = host.offers();
@@ -238,6 +238,8 @@ export function makeComposer(host: Host) {
   // a rest is left with the marker on it, to be filled; a gap closed, with the marker where it closed
   const wipe = () => edit(clear, true, s => startOf(s.slots, s.at)), cut = () => { const b = song.slots.length ? startOf(song.slots, song.at) : 0; edit(remove, true, () => b); };
   function choose(i: number) { halt(); paused = null; song = { ...song, at: Math.max(0, Math.min(song.slots.length - 1, i)) }; draw(); reveal(); tellOut(); tell(); }
+  /** the marker after the last chord, where the next one goes (F187) */
+  function toEnd() { choose(song.slots.length - 1); from = paused = lengthOf(song.slots); drawBar(); head(paused); }
   // a chord dragged: between two others, or onto a rest; its right edge: its length. A press without a drag chooses it
   function drag(e: PointerEvent, moved: (x: number, far: boolean, y: number) => void, done: (far: boolean) => void) {
     if (e.button) return;
@@ -322,21 +324,21 @@ export function makeComposer(host: Host) {
 
   el.addEventListener('keydown', e => {
     if ((e.target as Element).matches('input, select') || menu) return;
-    const k = e.key.toLowerCase(), cmd = MAC ? e.metaKey : e.ctrlKey, s = here(), onButton = (e.target as Element).closest('button') && (k === ' ' || k === 'enter');
+    const k = e.key.toLowerCase(), cmd = MAC ? e.metaKey : e.ctrlKey, s = here(), onButton = (e.target as Element).closest('button') && k === 'enter';
     if (onButton || e.altKey) return;
     if (cmd && k === 'z') { if (e.shiftKey) step(next, past); else step(past, next); }
     else if (cmd && k === 'y') step(next, past);
     else if (cmd && k === 'c' && s) clip = s; else if (cmd && k === 'x' && s) { clip = s; cut(); } else if (cmd && k === 'v' && clip) add([clip], true);
     else if (cmd || e.metaKey || e.ctrlKey) return;
     else if (e.shiftKey && k === 'arrowleft') { if (song.at > 0) edit(x => moveTo(x, x.at - 1)); } else if (e.shiftKey && k === 'arrowright') { if (s && song.at < song.slots.length - 1) edit(x => moveTo(x, x.at + 2)); }
-    else if (k === ' ') toggle(); else if (k === 'arrowleft') choose(song.at - 1); else if (k === 'arrowright') choose(song.at + 1); else if (k === 'home') choose(0); else if (k === 'end') choose(song.slots.length - 1);
+    else if (k === 'arrowleft') choose(song.at - 1); else if (k === 'arrowright') choose(song.at + 1); else if (k === 'home') choose(0); else if (k === 'end') toEnd();
     else if ((k === 'backspace' || k === 'delete') && s) { if (e.shiftKey || !s.name) cut(); else wipe(); }
     else return;
     e.preventDefault(); e.stopPropagation();
   });
   // (in rows: laid out again when the window's width, or the room over the neck, changes)
   new ResizeObserver(() => { if (rows && !stop && scroll.clientWidth && scroll.clientWidth !== wide) requestAnimationFrame(draw); }).observe(scroll);
-  return { el, /** the window's height changed */ fit() { if (rows && host.read().open) scroll.style.height = `${Math.min(barL[barL.length - 1] + 1, host.room(rowH())) * rowH()}px`; }, linked: linked !== null && song.slots.length > 0, draw, paint, keep: () => keep(false), halt, count: () => song.slots.filter(s => s.name).length,
+  return { el, /** the window's height changed */ fit() { if (rows && host.read().open) scroll.style.height = `${Math.min(barL[barL.length - 1] + 1, host.room(rowH())) * rowH()}px`; }, linked: linked !== null && song.slots.length > 0, draw, paint, keep: () => keep(false), halt, /** played, or paused where it is: Space, from anywhere (F187) */ toggle, count: () => song.slots.filter(s => s.name).length,
     /** chords put in from anywhere else in the app: where they begin on the very chord chosen here, it is not put in twice (F124) */
     take(cs: TypedChord[]) { const s = here(), on = s?.name ? chordOf(s.name) : null, all = on && cs.length > 1 && sameChord(cs[0], on) ? cs.slice(1) : cs; add(all.map(c => ({ name: c.name, beats: meter })), false, all !== cs); },
     /** the chord on the neck, in the shape drawn there */

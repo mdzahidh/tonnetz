@@ -93,6 +93,7 @@ these tables, so keep the format exactly.
 | guitar-sound | The Composer and the progressions on a recorded guitar: nylon, clean electric, jazz electric (`guitars.ts`, `play.ts`) | DO-8, DO-5 |
 | composer-song | A whole song: passages repeated a set number of times, and rows as on a page (`song.ts`, `composer.ts`) | DO-18 |
 | dock-stack | The Composer over the neck, each folding by itself (`main.ts`) | DO-16 |
+| space-plays | Space plays and pauses the Composer from anywhere (`spaceKey.ts`, `main.ts`) | DO-19 |
 | add-anywhere | A + on the map's picked chord and on the neck's shape; the chord chosen on the timeline chosen everywhere | DO-15 |
 | share-link | An address that opens exactly this state | DO-7 |
 

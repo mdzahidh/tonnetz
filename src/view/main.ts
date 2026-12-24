@@ -19,6 +19,7 @@ import { SHOWN, type Preview } from './panel';
 import { fromBass, lookOf, moveBetween, readNotes, rootLine, toggleNote } from './chordBuild';
 import { makeComposer, type Offer } from './composer';
 import { playedLater, soonPlayed } from './guitars';
+import { onSpace } from './spaceKey';
 import { addButton, drawn } from './progRow';
 import { renderKeyPanel, type KeyEvents } from './keyPanel';
 import { LEVELS, renderChordPanel, type ChordCtx, type ChordEvents, type Level } from './chordPanel';
@@ -1386,7 +1387,7 @@ const chordCtx = (triad: Triad | null, row: Row | null): ChordCtx =>
 /** the key's own view, with nothing picked (F99, PANEL-6): its chords are picked from it, and another key made home */
 const keyEv: KeyEvents = { take: takeChords, show: showListed, sound: c => soundChord(c), pick: c => chordEv.pick?.(c), home: k => setHome([pcOf(k.tonic), k.kind]) };
 const chordEv: ChordEvents = { preview: p => p ? showMove(p) : endLook(), close: () => select(null), go: p => goTo(p), take: takeChords, show: showListed,
-  sound: soundChord, pick: c => goTo({ name: c.name, root: c.root, quality: '', shape: c.type?.sym === '' || c.type?.sym === 'm' ? undefined : c.shape, ...(c.type?.sym === 'm' ? { quality: 'm' as Quality } : {}), dir: 'out', held: [], moves: [] }) };
+  sound: soundChord, pick: c => goTo({ name: c.name, root: c.root, quality: '', shape: !c.bass && (c.type?.sym === '' || c.type?.sym === 'm') ? undefined : c.shape, ...(!c.bass && c.type?.sym === 'm' ? { quality: 'm' as Quality } : {}), dir: 'out', held: [], moves: [] }) };
 /** a chord of a progression as it sounds: drawn on the map and the neck; null: what was picked comes back */
 function soundChord(c: TypedChord | null) {
   if (c) { unpress(); lineSlot.replaceChildren(); shownPv = null; shownAlone = null; neckPair = null; handle.select(null); handle.chord(typedShape(c), 'pick', null); showCard(c); }
@@ -1889,6 +1890,8 @@ window.addEventListener('resize', () => { draw(); composer.fit(); });
 // (a link that holds a progression opens on it)
 if (composer.linked) settings.composerOpen = true;
 if (settings.composerOpen) playedLater();
+// Space plays and pauses the Composer from anywhere (F187); folded, it opens, so that what sounds is in sight
+onSpace(() => { if (!composer.count()) return false; if (!settings.composerOpen) openComposer(true); composer.toggle(); return true; });
 setFront('home'); setPanel(false); syncLayers(); syncMode(); if (settings.mode === 'blues' && home[1] === '') setHome([settings.bluesRoot, 'm']); else setHome(place.key, place.mode);
 // once the dock has its height (the first layout done), fit the map again, clear of it
 requestAnimationFrame(() => requestAnimationFrame(() => pz.zoom(0)));

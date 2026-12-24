@@ -375,6 +375,9 @@ describe('two of a kind to compare (F182, F183, F184; NECK-12, NECK-13)', () => 
           pickBox(b); showOnNeck('chord'); d.draw(); } }
       d.press('.boxlab.all'); expect(d.el.querySelector('.put'), `${name}: every box`).toBe(null); d.press('.boxlab:not(.all)'); d.press('[aria-label="How much of the chord"] button', 'Full');
     }
+    // (a shape of the Composer is shown as what it is; the user's own Full or Triads comes back with the next chord)
+    { const which = () => d.el.querySelector('[aria-label="How much of the chord"] [aria-pressed="true"]')!.textContent, d = make({ chord: chordOf('F') }); d.press('.ds-both button', 'Triads'); expect(which()).toBe('Triads');
+      askShape(chordOf('F')!, [1, 3, 3, 2, 1, 1]); d.draw(); d.draw(); expect(which()).toBe('Full'); d.draw({ chord: chordOf('G') }); expect(which()).toBe('Triads'); d.press('.ds-both button', 'Full'); askShape(chordOf('F')!, null); }
     expect(n).toBeGreaterThan(60); expect([...names]).toEqual(expect.arrayContaining(['C', 'C/E', 'C/G', 'Am/C'])); pickBox(0); showOnNeck('scale');
   });  it('a control stands with what it is for: the fingers with the chord, never with a scale; what both chords share over their names, what is one’s own under them', () => {
     pickBox(0); showOnNeck('scale'); const d = make({ chord: chordOf('F'), pair: pairOf(0), bass() {} }), has = (t: string) => [...d.el.querySelectorAll('button')].some(b => b.textContent === t);

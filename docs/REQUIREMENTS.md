@@ -27,7 +27,7 @@ Aliases (files in `tests/`):
 | chord-build | tests/chordBuild.test.ts | tag-place | tests/tagPlace.test.ts |
 | color | tests/chordFill.test.ts |  |  |
 | repeats | tests/repeats.test.ts |  |  |
-| guitars | tests/guitars.test.ts |  |  |
+| guitars | tests/guitars.test.ts | space | tests/spaceKey.test.ts |
 | core | tests/core.test.ts | theory | tests/theory.test.ts |
 | trans | tests/transitions.test.ts | res | tests/resolutions.test.ts |
 | panel | tests/chordPanel.test.ts | chord-text | tests/chordText.test.ts |
@@ -154,6 +154,7 @@ Aliases (files in `tests/`):
 | DO-15 | One chord is chosen at a time, the same everywhere: chosen on the timeline it is chosen on the map, the neck and in the panel, in the shape it has there; and a chord on the map, on the neck (in exactly the shape drawn) or in the panel or written in either box goes to the timeline with one press, on the same mark everywhere, a note with a plus in a color no other button has (F125, F136, F147, F169). | G9, G11, G3 | M | ✅ | `ui-check: add-icon`, `ui-check: composer`, `ui-check: neck-to-composer` |
 | DO-16 | The Composer lies on the neck, both in sight at once, each folding by itself; folded, the Composer is a button in the neck's title row and takes no height. The chords' small shapes show by themselves only where the map keeps the key's region readable with them; the user's own choice stands over that (F145). | G9, G6, G3 | M | ✅ | `ui-check: dock-stack` |
 | DO-18 | The Composer holds a whole song, five minutes and more, and stays light: a passage is repeated by the signs of print, ‖: and :‖, a set number of times (2 to 32) and then left, its signs dragged to where it starts and ends; repeats do not stand in one another. The time and the playing count every round, and while it plays the sign says which one it is. It opens as one long row; a button lays it out in rows of whole bars, as on a page, the barlines under one another, scrolled up and down, two rows over the neck and more where there is room, and playing keeps the row that sounds in sight (F162). | G11, G10, G3 | M | ✅ | `repeats: a passage repeated (F162, DO-18)` · `ui-check: composer-repeat` · `ui-check: composer-rows` |
+| DO-19 | Space plays the Composer and pauses it, wherever the user is in the app, in both views; folded, it opens, so that what sounds is in sight; empty, nothing happens. Space keeps its own work in a text box and on a control reached with the keyboard. The marker goes to the start and to the end by a button and by a key, and what is added at the end follows the last chord (F187). | G11, G9 | S | ✅ | `space: Space plays from anywhere (F187, DO-19)`, `ui-check: space-plays` |
 
 ## G3: True to the guitar
 

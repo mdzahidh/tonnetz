@@ -57,8 +57,10 @@ export const neckAsks = (o: { triads?: string; boxes?: 'all' }) => {
 };
 /** a chord asked for in one shape (chosen in the Composer, F136): the neck turns to the box that holds it and shows it
  *  there, beside the box's own shapes. It stands until another is asked for; `fresh` until the neck has turned to it */
-let asked: { c: TypedChord; frets: Frets; fresh: boolean } | null = null;
-export const askShape = (c: TypedChord, frets: Frets | null) => { asked = frets && { c, frets, fresh: true }; if (frets) { view = 'chord'; st.triads = threeOn(frets) >= 0; st.all = false; } };
+let asked: { c: TypedChord; frets: Frets; fresh: boolean;
+  /** full or triads, for as long as this chord is on show: the user's own choice stands and comes back with the next chord */
+  triads?: boolean } | null = null;
+export const askShape = (c: TypedChord, frets: Frets | null) => { asked = frets && { c, frets, fresh: true, triads: threeOn(frets) >= 0 }; if (frets) { view = 'chord'; st.all = false; } };
 /** the string set of a grip on three strings side by side, as a triad is played; −1 for any other */
 const threeOn = (g: Frets) => { const on = g.flatMap((f, s) => (f === null ? [] : [s])); return on.length === 3 && on[2] - on[0] === 2 ? on[0] : -1; };
 /** a box and its copy 12 frets up hold the same shape an octave apart: is the copy's the one chosen (F153)? */
@@ -237,7 +239,7 @@ export function renderDock(el: HTMLElement, o: DockInput) {
   if (beginner && !o.blues) modePick = home.minor ? 5 : 0;
   { const now = [c?.name, ...(o.pair?.items.map(x => x.name) ?? [])]; if (c) for (const k of [...picks.keys()]) if (!now.includes(k)) picks.delete(k); }
   let fromSong: number[] | null = null;
-  const triadsOn = st.triads && !beginner, shapeOn = !triadsOn, allOn = st.all && !beginner;
+  const triadsOn = (asked && c && sameNotes(asked.c, c) ? asked.triads ?? st.triads : st.triads) && !beginner, shapeOn = !triadsOn, allOn = st.all && !beginner;
   const redraw = () => renderDock(el, o);
   const set = (f: () => void) => () => { f(); save(); redraw(); };
   const names = MAJ.map((f, i) => pretty(spellUp(T, i, f)));        // T major, from T: the key's seven notes
@@ -398,7 +400,7 @@ export function renderDock(el: HTMLElement, o: DockInput) {
   if (asked?.fresh && triadsOn && v === 'chord' && sameNotes(asked.c, c!)) {
     const set = threeOn(asked.frets), fr = asked.frets.slice(set, set + 3).join(), is = own.map(q => closeTriads(q.pcs, LAST_FRET).find(t => t.set === set && t.frets.join() === fr)), k = is.findIndex(Boolean), tr = is[k];
     const lies = (b: Box) => inBox(tr!.frets, b), lowAt = tr ? lies(bx) ? at0 : all.findIndex(lies) : -1, box = !tr ? -1 : lowAt >= 0 ? lowAt : [at0, ...all.keys()].find(i => all[i].again && lies(all[i].again!)) ?? -1;
-    if (box < 0) { st.triads = false; redraw(); return; }
+    if (box < 0) { asked.triads = false; redraw(); return; }
     st.set = set;
     if (box !== boxIndex()) { pickBox(box); return; }
     high = lowAt < 0; asked.fresh = false; setPick(c!, 'triad', k); fromSong = tr!.frets;
@@ -816,8 +818,8 @@ export function renderDock(el: HTMLElement, o: DockInput) {
   const howMany = H('div', { class: 'seg small', role: 'group', 'aria-label': minors ? 'Which minor scale' : 'How much of the scale' }, ...(minors ? [how('Natural', 'natural'), how('Harmonic', 'harmonic'), ...(advanced ? [how('Melodic', 'melodic')] : [])] : [pressed('Full', !five, 'All seven notes of the scale', () => { if (cmp) cmp.five = false; else st.five = false; })]),
     pressed('Pentatonic', !!five, pent ? `The ${pretty(modeRoot)} ${pent.name}: ${pent.at.map(k => pretty(names[(mp + k) % 7])).join(' ')}` : 'Locrian has no perfect 5th, so neither pentatonic lies in it', () => { if (cmp) cmp.five = true; else st.five = true; }, !pent));
   // (the same for the chord: its full shapes, or the triads in it, one or the other, F183)
-  const howFull = H('div', { class: 'seg small', role: 'group', 'aria-label': 'How much of the chord' }, pressed('Full', !triadsOn, 'The whole chord, in the shapes it takes', () => { st.triads = false; }),
-    pressed('Triads', triadsOn, less ? 'No triads are named in these notes' : 'Three notes on three strings side by side, in every inversion', () => { st.triads = true; }, less && !triadsOn));
+  const howFull = H('div', { class: 'seg small', role: 'group', 'aria-label': 'How much of the chord' }, pressed('Full', !triadsOn, 'The whole chord, in the shapes it takes', () => { st.triads = false; delete asked?.triads; }),
+    pressed('Triads', triadsOn, less ? 'No triads are named in these notes' : 'Three notes on three strings side by side, in every inversion', () => { st.triads = true; delete asked?.triads; }, less && !triadsOn));
   // where a control stands says what it is for: over the names, what holds for both of the two (chords: full or triads, on which
   // strings, the fingers); under them, what is the picked one's own (its bass, its shape, how much of the scale)
   const line = (...k: (HTMLElement | SVGElement)[]) => H('div', { class: 'ds-row' }, ...k);
