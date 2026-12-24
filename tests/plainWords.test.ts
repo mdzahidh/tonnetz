@@ -104,7 +104,7 @@ describe('Beginner’s tips (RR5.4, H5)', () => {
   });
   it('the tips held back are the ones whose control or term Beginner lacks: the lead marks, both pentatonics, the triads, the modes, the scale choice, the ♯9', () => {
     expect(ALL.filter(t => t.min === 'intermediate').map(t => t.text.slice(0, 22))).toEqual([
-      'Lead over the chord ma', 'Turn on both pentatoni', 'The “Hendrix chord”, E', 'Triads 6–4 puts the ch', 'The chord’s scale, wri',
+      'Lead over the chord ma', 'Turn on both pentatoni', 'The “Hendrix chord”, E', 'In the Triad tab, stri', 'The chord’s scale, wri',
       'Pick another mode besi', 'Santana’s “Oye Como Va', '“Scarborough Fair” is ', '“Sweet Home Alabama” c', 'Pick a scale beside th']);
   });
   // F14, goal G8, requirement DEEP-5: meaning sparks curiosity, in small doses, at every level

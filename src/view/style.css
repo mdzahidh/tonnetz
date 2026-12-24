@@ -511,8 +511,9 @@ button.alt { font-size: var(--fs-small); border: 1px solid var(--line); backgrou
 button.alt:hover { background: var(--soft); }
 button.alt[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); }
 .cc-shape .mv { color: var(--accent); font-weight: 600; }
-.boxhead { position: absolute; transform: translateY(-50%); display: flex; align-items: center; gap: 4px; font-size: var(--fs-caption); font-weight: 600; line-height: 14px; white-space: nowrap; color: var(--ink-2); }
-.boxhead .info { width: 16px; height: 15px; padding: 0; } .boxhead .info svg { width: 14px; height: 14px; } .boxhead > svg { flex: none; }
+.boxhead { position: absolute; transform: translateY(-50%); display: flex; align-items: center; gap: 4px; font-size: var(--fs-caption); line-height: 13px; white-space: nowrap; color: var(--mute); }
+.boxhead .info { width: 16px; height: 15px; margin-block: -2px; padding: 0; } .boxhead .info svg { width: 14px; height: 14px; }
+.boxrule { position: absolute; left: -92px; right: 0; border-top: 1px solid var(--line); pointer-events: none; }
 .boxneck .boxlab { cursor: pointer; }
 .boxneck .boxlab rect { fill: var(--card); stroke: var(--line-strong); stroke-width: 1.2; }
 .boxneck .boxlab:hover rect { fill: var(--soft); }
@@ -631,12 +632,11 @@ button.alt[aria-pressed="true"] { border-color: var(--accent); color: var(--acce
 .ds-side { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
 .ds-neck { min-width: 0; position: relative; justify-self: center; width: max(480px, min(var(--neck-w, 100cqw), 100cqw - var(--side))); }
 .ds-tools { display: flex; flex-direction: column; gap: 5px; white-space: nowrap; }
-.ds-line { display: flex; flex-wrap: wrap; align-items: center; gap: 5px 8px; } .ds-line > * { flex: none; } .ds-shape { display: inline-flex; align-items: center; gap: 6px; }
+.ds-line { display: flex; flex-wrap: wrap; align-items: center; gap: 5px 8px; } .ds-line > * { flex: none; }
 /* (its help and legend: level with the board, a clear step off it) */
 .ds-marks { position: absolute; top: 36%; right: calc(100% + 26px); display: flex; flex-direction: column; gap: 7px; }
-.dock .fd.neck { display: block; width: 100%; max-width: none; }
+.dock .fd.neck { display: block; width: 100%; max-width: none; margin-top: 0; }
 @media (min-width: 1101px) { .dock-scale { height: calc(var(--dock-body-h, 36dvh) - 18px); } .dock.side .ds-side { align-self: stretch; box-sizing: border-box; padding-top: 30px; } .dock.side .nk-note { flex: 1; height: auto; min-height: 18px; max-width: 420px; } }
-@container (max-width: 900px) { .ds-label .w { display: none; } }
 @container (max-width: 821px) {
   .boxhead .w { display: none; } .ds-marks { right: calc(100% + 8px); }
   .dock-scale { grid-template-columns: minmax(0, 1fr); row-gap: 6px; }
@@ -903,7 +903,6 @@ table.harm.over .rub { color: #c2410c; }
 /* the neck's controls: a control that does not apply now is dimmed, not removed, so the row never shifts; the
    triads' strings, dim while the triads are off, still pick a set (and turn the triads on) */
 :is(.ds-tools, .ds-row) .seg button.off { opacity: .4; cursor: default; }
-.ds-tools .seg.sets.idle button:not(:first-child) { color: var(--mute); }
 
 /* ---- the guide: a help mark at the map's top left; open, its card drops over the legend */
 .mapwrap > .guide { position: absolute; left: 58px; top: 13px; z-index: 7;   /* over the dock (6): its card too */ font-size: var(--fs-small); color: var(--ink); }
@@ -1060,11 +1059,6 @@ body[data-level="beginner"] .ds-neck .sc-lab:not(.dim) { transform: translateY(3
    one on the neck filled. The row's heading, so a size up from its buttons and bold */
 .ds-subject { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; white-space: nowrap; }
 .ds-row { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; }
-.ds-mode { display: flex; align-items: center; gap: 5px; height: 28px; box-sizing: border-box; padding: 0 3px 0 9px; border: 1px solid var(--line-strong); border-radius: 8px; background: var(--card); }
-.ds-label { font-size: var(--fs-small); color: var(--ink); font-weight: 600; }
-/* (the one not shown: gray, and there to click) */
-.ds-mode:not(.on) { background: var(--soft); border-color: transparent; cursor: pointer; } .ds-mode:not(.on) .ds-label { color: var(--mute); font-weight: 400; }
-.ds-mode:not(.on):hover { border-color: var(--line-strong); }
 .ds-subject .pc { font: inherit; font-size: var(--fs-ui); font-weight: 800; line-height: 1; padding: 2px 7px; height: 22px; box-sizing: border-box;
   border-radius: var(--radius-sm); cursor: pointer; background: var(--card); border: 2px solid currentColor;
   display: inline-flex; align-items: center; gap: 5px; }
@@ -1073,7 +1067,6 @@ body[data-level="beginner"] .ds-neck .sc-lab:not(.dim) { transform: translateY(3
 .ds-subject .pc[aria-pressed="true"]:is(.scale) { background: var(--selected); border-color: var(--selected); color: var(--on-ink); }
 .ds-subject .pc[aria-pressed="true"]:is(.from, .one) { background: var(--mv-from); border-color: var(--mv-from); color: var(--on-ink); }
 .ds-subject .pc[aria-pressed="true"].to { background: var(--mv-to); border-color: var(--mv-to); color: var(--on-ink); }
-.ds-subject .ds-mode:not(.on) .pc { background: none; border-color: transparent; color: var(--mute); padding-left: 2px; } .ds-mode:not(.on) .pc-arrow { color: var(--mute); }
 .ds-subject .pc svg { flex: none; }
 .ds-subject .pc-arrow { flex: none; }
 /* what is said of it, under its controls, in the room left there; what does not fit opens from "more" */
@@ -1245,14 +1238,14 @@ svg.map.building :is(g.note, g.tri) { cursor: copy; }
 .dist-menu [aria-checked="true"] .tick { background: var(--ink); }
 .dist-menu [aria-checked="true"] { font-weight: 700; }
 
-/* the triads' strings: a menu behind a button that names the set (F114) */
-.ds-tools .sets { position: relative; overflow: visible; } :is(.ds-tools, .ds-row) .seg.small button { padding-inline: 7px; min-width: 0; } .ds-line { gap: 5px 6px; } .ds-tools :is(.dbass, .dsound) select { padding-inline: 5px 2px; }
-.sets-more { min-width: 0; display: inline-flex; align-items: center; gap: 5px; }
-.sets-more[aria-expanded="true"] svg { transform: rotate(180deg); }
-.set-list { display: none; }
-.sets.open .set-list { display: flex; flex-direction: column; position: absolute; top: calc(100% + 6px); left: 0; z-index: 30; min-width: 84px; padding: 4px;
-  background: var(--card); border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 8px 24px rgba(16, 24, 40, .12); }
-.sets.open .set-list button { border: 0; border-radius: var(--radius-sm); padding: 6px 10px; text-align: left; }
+/* what the guitar has whatever it shows, over the tabs (F181); a line under the tabs; under it, the tab's own */
+.ds-set { width: fit-content; display: flex; align-items: center; gap: 6px 10px; } .ds-set .dsound select { padding-inline: 5px 2px; }
+.ds-tabs { display: flex; gap: 2px; margin-top: 2px; border-bottom: 1px solid var(--line-strong); }
+.ds-tabs button { font: inherit; font-size: var(--fs-ui); font-weight: 600; line-height: 26px; padding: 0 14px; margin-bottom: -1px; border: 1px solid transparent; border-radius: 8px 8px 0 0; background: none; color: var(--ink-2); cursor: pointer; }
+.ds-tabs button:hover:not([aria-disabled]) { background: var(--soft); } .ds-tabs button[aria-disabled] { opacity: .45; cursor: default; }
+.ds-tabs button[aria-selected="true"] { background: var(--card); color: var(--ink); font-weight: 700; border-color: var(--line-strong); border-bottom-color: var(--card); box-shadow: inset 0 2.5px 0 var(--selected); }
+.ds-pick { display: inline-flex; align-items: center; gap: 5px; font-size: var(--fs-small); color: var(--ink-2); }
+:is(.ds-tools, .ds-row, .ds-set) .seg.small button { padding-inline: 7px; min-width: 0; } .ds-line { gap: 5px 8px; } .ds-tools .dbass select { padding-inline: 5px 2px; }
 
 /* the small-screen notice (F86): over everything, at once; one title, one line, a way past it */
 .small-screen { position: fixed; inset: 0; z-index: 10000; display: grid; place-items: center; padding: 24px; box-sizing: border-box; background: var(--bg); }

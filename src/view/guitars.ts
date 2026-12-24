@@ -1,5 +1,7 @@
 // The instrument's sound (F132): made in the browser, or one of three recorded guitars, which come with the app and are
-// loaded when one is chosen (or was, on an earlier visit), never before. Each is one file, its notes one after another
+// the nylon-string first (F181).
+// One is loaded when it is wanted, never with the page: when the Composer opens, when it is chosen, or at the first Play
+// (one chosen on an earlier visit, a moment after the page). Each is one file, its notes one after another
 // (sounds.json: the MIDI number, where its slot begins, how long it is); the notes between are the nearest one, played a
 // little faster or slower, three frets at most. How they were made: scripts/make_sounds.py.
 import index from '../assets/sound/sounds.json';
@@ -9,14 +11,14 @@ import nylon from '../assets/sound/nylon.mp3';
 import { H } from './svg';
 
 export type Sound = 'synth' | 'nylon' | 'clean' | 'jazz';
-export const SOUNDS: [Sound, string][] = [['synth', 'Synth'], ['nylon', 'Nylon guitar'], ['clean', 'Clean electric'], ['jazz', 'Jazz electric']];
+export const SOUNDS: [Sound, string][] = [['nylon', 'Nylon guitar'], ['clean', 'Clean electric'], ['jazz', 'Jazz electric'], ['synth', 'Synth']];
 const FILE = { nylon, clean, jazz }, STORE = 'tonnetz-sound', RATE = 44100;
 /** a recorded note: its MIDI number, and where in the file it is struck and ends (s) */
 export interface Struck { key: number; at: number; end: number }
 export interface Guitar { buffer: AudioBuffer; notes: Struck[] }
 
-let chosen: Sound = 'synth';
-try { const s = localStorage.getItem(STORE); if (SOUNDS.some(([k]) => k === s)) chosen = s as Sound; } catch { /* no storage */ }
+let chosen: Sound = 'nylon', kept = false;
+try { const s = localStorage.getItem(STORE); if (SOUNDS.some(([k]) => k === s)) { chosen = s as Sound; kept = true; } } catch { /* no storage */ }
 const got = new Map<Sound, Guitar>(), coming = new Map<Sound, Promise<void>>(), failed = new Set<Sound>();
 
 /** where each note is struck: the files' decoders put it up to a twentieth of a second late, each its own, so it is looked for */
@@ -30,6 +32,7 @@ export function struck(data: Float32Array, slots: number[][], rate = RATE): Stru
   });
 }
 export const nearest = (notes: Struck[], midi: number) => notes.reduce((a, n) => (Math.abs(n.key - midi) < Math.abs(a.key - midi) ? n : a));
+let tell = () => {};   // the picker on the page: says that one is on its way
 function load(s: Sound): Promise<void> {
   if (s === 'synth' || got.has(s)) return Promise.resolve();
   if (!coming.has(s)) {
@@ -39,12 +42,17 @@ function load(s: Sound): Promise<void> {
       .then(b => new OfflineAudioContext(1, 1, RATE).decodeAudioData(b)).then(buffer => { got.set(s, { buffer, notes: struck(buffer.getChannelData(0), index[s], buffer.sampleRate) }); })
       .catch(() => { failed.add(s); }).finally(() => { coming.delete(s); }));
   }
-  return coming.get(s)!;
+  tell(); return coming.get(s)!;
 }
 /** the guitar to play on; null: the synth (chosen, or in place of one that could not be loaded) */
 export const guitar = () => got.get(chosen) ?? null;
 /** what to wait for before the first note; null when there is nothing to wait for */
 export const arriving = (): Promise<void> | null => (chosen === 'synth' || got.has(chosen) || failed.has(chosen) ? null : load(chosen));
+
+/** something is about to be played (the Composer is open): the sound chosen is fetched, so the first Play does not wait */
+export const soonPlayed = () => { void arriving(); };
+/** the same on a page that opens with something to play: once it is drawn, so the sound never holds the page up */
+export const playedLater = () => addEventListener('load', () => setTimeout(soonPlayed, 1500));
 
 /** the choice of sound, beside the neck: a ring turns while one is on its way */
 export function soundPicker(): HTMLElement {
@@ -53,7 +61,6 @@ export function soundPicker(): HTMLElement {
   const show = () => { const busy = coming.has(chosen); state.replaceChildren(...(busy ? [H('span', { class: 'spin' }), 'Loading'] : failed.has(chosen) ? ['Not loaded: the synth plays'] : [])); };
   const wait = () => { const p = coming.get(chosen); show(); if (p) void p.then(() => { if (el.isConnected) show(); }); };
   pick.addEventListener('change', () => { chosen = pick.value as Sound; failed.delete(chosen); try { localStorage.setItem(STORE, chosen); } catch { /* no storage */ } void load(chosen); wait(); });
-  wait(); return el;
+  tell = wait; wait(); return el;
 }
-// (chosen on an earlier visit: fetched once the page is drawn, so the first Play does not wait)
-if (chosen !== 'synth') addEventListener('load', () => setTimeout(() => void load(chosen), 1500));
+if (kept) playedLater();   // (chosen on an earlier visit)

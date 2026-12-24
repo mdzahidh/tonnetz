@@ -161,8 +161,8 @@ describe('F156: the modes beside the key (MAP-29)', () => {
 });
 
 describe('F157: the 22-fret neck (NECK-4)', () => {
-  it('each fret is narrower than the last, and two dots side by side never touch', () => {
-    for (let f = 2; f <= 22; f++) expect(wire(f) - wire(f - 1), `fret ${f}`).toBeLessThan(wire(f - 1) - wire(f - 2));
+  it('every fret is drawn equally wide (F179), and two dots side by side never touch', () => {
+    for (let f = 2; f <= 22; f++) expect(wire(f) - wire(f - 1), `fret ${f}`).toBeCloseTo(wire(f - 1) - wire(f - 2), 6);
     for (let f = 2; f <= 22; f++) expect(fx(f) - fx(f - 1), `fret ${f}`).toBeGreaterThan(2 * DOT + 3);
   });
   it('two picked notes on neighboring strings never touch, outlines and all', () => {
@@ -232,12 +232,12 @@ describe('F153: the same shape 12 frets up is a place of its own (NECK-4)', () =
 });
 
 describe('a string a triad shown plays is never marked muted (Zahid, 2026-12-15)', () => {
-  it('in six keys (A minor first, where it was seen), the shape and the triads on each string set in every box: no x on a string with a triad note', async () => {
+  it('in six keys (A minor first, where it was seen), the Triad tab on each string set in every box (a tab of its own, F181: no shape under it): no x on a string with a triad note', async () => {
     const bad: string[] = [];
     let seen = 0;
     for (let set = 0; set < 4; set++) {
       // (the neck reads its settings once, as it loads)
-      localStorage.setItem('harmonica-neck', JSON.stringify({ shape: true, triads: true, triadSet: set, all: false }));
+      localStorage.setItem('harmonica-neck', JSON.stringify({ triads: true, triadSet: set, all: false }));
       vi.resetModules();
       const dock = await import('../src/view/neckDock'), nk = await import('../src/view/neck'), text = await import('../src/view/chordText');
       for (const [tonic, minor] of [['A', true], ['C', false], ['E♭', false], ['F♯', true], ['B♭', false], ['E', true]] as const) for (const name of ['D♯m', 'C', 'G7']) {
@@ -248,7 +248,7 @@ describe('a string a triad shown plays is never marked muted (Zahid, 2026-12-15)
           dock.renderDock(el, { T: tonic, home: { name: tonic, minor }, key: { tonic, kind: minor ? 'm' : '' }, keyName: `${tonic} ${minor ? 'minor' : 'major'}`, chord: r.chord, level: 'intermediate' });
           const xs = new Set([...el.querySelectorAll('path.fd-x')].map(p => Math.round(Number(/^M[\d.-]+ ([\d.-]+)/.exec(p.getAttribute('d')!)![1]) + 3.5)));
           const triY = new Set([...el.querySelectorAll('polyline.fd-link')].flatMap(l => l.getAttribute('points')!.split(' ').map(q => Math.round(Number(q.split(',')[1])))));
-          if (xs.size && triY.size) seen++;
+          if (triY.size) seen++;
           for (const yy of triY) if (xs.has(yy)) bad.push(`${name} in ${tonic}${minor ? 'm' : ''}, box ${box}, set ${set}: a string with a triad note is marked muted`);
         }
       }

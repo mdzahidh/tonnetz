@@ -18,6 +18,7 @@ import { chordFill, FN_FILL, FN_WORD, inkOver, MAJOR_FILL, MINOR_FILL, Pflat, SC
 import { SHOWN, type Preview } from './panel';
 import { fromBass, lookOf, moveBetween, readNotes, rootLine, toggleNote } from './chordBuild';
 import { makeComposer, type Offer } from './composer';
+import { playedLater, soonPlayed } from './guitars';
 import { addButton, drawn } from './progRow';
 import { renderKeyPanel, type KeyEvents } from './keyPanel';
 import { LEVELS, renderChordPanel, type ChordCtx, type ChordEvents, type Level } from './chordPanel';
@@ -216,7 +217,7 @@ const dockBar = H('div', { class: 'dock-bar' }, neckName.b);
 const compSec = H('div', { class: 'dock-comp', hidden: '' });
 function openComposer(on: boolean) {
   if (!on) composer.halt();
-  settings.composerOpen = on; save(); dockChrome(); composer.keep(); composer.draw();
+  settings.composerOpen = on; save(); if (on) soonPlayed(); dockChrome(); composer.keep(); composer.draw();
   if (on) composer.el.focus({ preventScroll: true }); else compName.b.focus({ preventScroll: true });
 }
 const dockBody = H('div', { class: 'dock-body' }, scaleBox);
@@ -1881,6 +1882,7 @@ window.addEventListener('hashchange', () => { const h = parseHash(); if (h && pl
 window.addEventListener('resize', () => { draw(); composer.fit(); });
 // (a link that holds a progression opens on it)
 if (composer.linked) settings.composerOpen = true;
+if (settings.composerOpen) playedLater();
 setFront('home'); setPanel(false); syncLayers(); syncMode(); if (settings.mode === 'blues' && home[1] === '') setHome([settings.bluesRoot, 'm']); else setHome(place.key, place.mode);
 // once the dock has its height (the first layout done), fit the map again, clear of it
 requestAnimationFrame(() => requestAnimationFrame(() => pz.zoom(0)));

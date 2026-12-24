@@ -32,14 +32,12 @@ export const onBox = (f: () => void) => { listeners.push(f); };
 export const shapeNo = (shape: string) => 'EDCAG'.indexOf(shape) + 1;
 
 // ---------------------------------------------------------------- the strip
-/** where the nut is, and the last fret's width, which leaves its dots clear of each other */
+/** where the nut is */
 export const X0 = 58, N = LAST_FRET;
-const LAST_W = 26.5;
-/** the fret wires' places. On a guitar each fret is 2^(-1/12) as wide as the one before, 0.944, because equal steps of pitch
- *  are equal ratios of string; at 22 frets the last would be 0.30 of the first, too narrow for two notes side by side. So they
- *  narrow by half that rate, 2^(-1/24) (F157): the look of a guitar, with room for every dot */
-const R = 2 ** (-1 / 24), W1 = LAST_W / R ** (N - 1);
-export const wire = (f: number) => X0 + W1 * (1 - R ** f) / (1 - R);
+/** the fret wires' places: every fret as wide, as chord charts and tab draw them (F179). On a guitar each is 0.944 of the one
+ *  before; drawn so, the high frets have no room for two notes side by side */
+const FRET_W = 36.5;
+export const wire = (f: number) => X0 + FRET_W * f;
 /** a box's frets as x coordinates: from the fret wire below it (or left of the nut) to its top fret */
 export const bandX = (b: Box) => [b.lo === 0 ? X0 - 28 : wire(b.lo - 1), wire(b.hi)];
 /** a box's frets as a shaded band in a square frame: the board's stretch between its two frets (F68) */
