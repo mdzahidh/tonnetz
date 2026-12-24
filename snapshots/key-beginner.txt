@@ -24,15 +24,15 @@ Make G major home
 Progressions
 Chords in a row, in common use.
   Three-chord song folk, rock, pop C F G7 C
-  C – F – G – F rock, pop C F G F
   Four-chord loop pop, rock C G Am F
-  Am – F – C – G pop, rock Am F C G
-  + 50s progression pop, soul C Am F G
+  50s progression pop, soul C Am F G
+  Dm – G – C jazz, pop, classical Dm G C
+  + Am – F – C – G pop, rock Am F C G
+  + C – F – G – F rock, pop C F G F
   + C – G – F – C rock, folk C G F C
   + Two-chord vamp folk, gospel, rock C F
-  + C – G – Dm – F pop, rock C G Dm F
   + C – Dm – F – G pop, folk C Dm F G
-  + Dm – G – C jazz, pop, classical Dm G C
+  + C – G – Dm – F pop, rock C G Dm F
   + C – Em – F – G pop, folk C Em F G
 7 more
 Ways to end a phrase
@@ -110,15 +110,15 @@ Make G minor home
 Progressions
 Chords in a row, in common use.
   Three-chord song folk, rock, pop E♭ A♭ B♭7 E♭
-  E♭ – A♭ – B♭ – A♭ rock, pop E♭ A♭ B♭ A♭
   Four-chord loop pop, rock E♭ B♭ Cm A♭
-  Cm – A♭ – E♭ – B♭ pop, rock Cm A♭ E♭ B♭
-  + 50s progression pop, soul E♭ Cm A♭ B♭
+  50s progression pop, soul E♭ Cm A♭ B♭
+  Fm – B♭ – E♭ jazz, pop, classical Fm B♭ E♭
+  + Cm – A♭ – E♭ – B♭ pop, rock Cm A♭ E♭ B♭
+  + E♭ – A♭ – B♭ – A♭ rock, pop E♭ A♭ B♭ A♭
   + E♭ – B♭ – A♭ – E♭ rock, folk E♭ B♭ A♭ E♭
   + Two-chord vamp folk, gospel, rock E♭ A♭
-  + E♭ – B♭ – Fm – A♭ pop, rock E♭ B♭ Fm A♭
   + E♭ – Fm – A♭ – B♭ pop, folk E♭ Fm A♭ B♭
-  + Fm – B♭ – E♭ jazz, pop, classical Fm B♭ E♭
+  + E♭ – B♭ – Fm – A♭ pop, rock E♭ B♭ Fm A♭
   + E♭ – Gm – A♭ – B♭ pop, folk E♭ Gm A♭ B♭
 7 more
 Ways to end a phrase

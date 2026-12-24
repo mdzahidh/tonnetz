@@ -1,7 +1,7 @@
 // The chord panel: one layout for any chord, picked on the map or typed in. It asks the same questions in the same order
 // at every level, and a higher level only adds rows, sections and terms. Two halves (F98, PANEL-5):
-//   in the key: what it is · its job · where it goes · what leads here · stands in for · cadences · progressions · keys
-//   on its own, in any key: where it pulls · smoothest moves · chromatic moves · color it (the same root)
+//   in the key: what it is · its job · where it goes · what leads here · stands in for · progressions · cadences · keys
+//   on its own, in any key: color it (the same root) · where it pulls · smoothest moves · chromatic moves
 // "Where it goes" and "What leads here" are function (what players and composers do next); "Smoothest moves" is voice leading
 // (what the hand does cheaply). Each move is listed once, in the section of the question it answers, with its
 // numerals in the home key. A row shows its move on the map and the neck; the card's Go goes there.
@@ -14,7 +14,8 @@ import { glyph } from './notePanel';
 import { previews, resolveSection, tritoneDiagram, type PanelEvents, type Preview } from './panel';
 import { H, warnIcon } from './svg';
 import { alsoPlain } from './homeMap';
-import { keysOf, spellUp } from './theory';
+import { keysOf, pcOf, spellUp } from './theory';
+import { mod } from '../core/cd';
 import { PLAIN_NAME, PLAIN_USE, plainDegree, plainJob, plainMove } from './plainWords';
 import { countMinor, inKey, numeralFor, ofNumeral, voiceMoves, type Key, type VoiceMove } from './transitions';
 
@@ -160,10 +161,12 @@ export function renderChordPanel(box: HTMLElement, typed: TypedChord, ctx: Chord
 
   // ---- 6. the cadences and the progressions it is part of
   if (!less && !c.foreignBass) {
+    const has7th = pcOf(c.root) === mod(pcOf(ctx.key.tonic) + 7, 12) && c.notes.length > 3;
     const mode = modeOf(ctx.key), mine = { root: c.root, notes: c.notes }, row = (x: Parameters<typeof progRow>[0]) => progRow(x, ctx.key, lv, events, mine);
-    const cads = cadencesOf(mode, lv).filter(x => holds(x, ctx.key, mine)), progs = progressionsOf(mode, lv).filter(x => holds(x, ctx.key, mine));
+    // (a half cadence rests on the plain V: V7 is not at rest)
+    const cads = cadencesOf(mode, lv).filter(x => holds(x, ctx.key, mine) && !(x.name === 'Half cadence' && has7th)), progs = progressionsOf(mode, lv).filter(x => holds(x, ctx.key, mine));
+    if (progs.length) box.append(section('Progressions', 'progressions', H('p', { class: 'about' }, `Chords in a row, in common use, with ${c.name}${has7th ? ' or its triad' : ''} among them.`), list(progs.map(row), beginner ? 3 : 4, 'prows')));
     if (cads.length) box.append(section('Cadences', 'cadence', H('p', { class: 'about' }, `Ways to end a phrase with ${c.name}.`), list(cads.map(row), beginner ? 2 : 3, 'prows')));
-    if (progs.length) box.append(section('Progressions', 'progressions', H('p', { class: 'about' }, `Chords in a row, in common use, with ${c.name} among them.`), list(progs.map(row), beginner ? 3 : 4, 'prows')));
   }
 
   // ---- 7. its job in a nearby key, and the keys that hold it (a plain triad)
@@ -192,14 +195,14 @@ export function renderChordPanel(box: HTMLElement, typed: TypedChord, ctx: Chord
   if (rd.chroma.length) own.push(section('Chromatic moves', 'chromatic',
     H('p', { class: 'about' }, 'Color shifts by one or no shared note: the sound of film scores.'),
     list(rd.chroma.map(m => moveRow(m, lv, ev, near)), 3)));
-  // ---- 11. color it: the same root as other chord types
+  // ---- 11. color it: the same root as other chord types; first in this half, as the change a guitarist makes most (F120)
   const chips = rd.colors.map(v => {
     const b = H('button', { type: 'button', class: 'mchip', title: `${v.type?.name ?? v.name}: ${v.type?.use ?? ''} Click to show it on the map and the neck` }, v.name);
     const s = v.type?.sym, q = s === '' || s === 'm' || s === '7' || s === 'm7' || s === '°' || s === '°7' ? s : null;
     const vm = voiceMoves(c.notes, v.notes);
     return previews(b, { name: v.name, root: v.root, quality: q ?? '', ...(q === null ? { shape: v.shape } : {}), dir: 'out', ...vm }, ev);
   });
-  if (chips.length) own.push(section('Color it', 'tensions',
+  if (chips.length) own.unshift(section('Color it', 'tensions',
     H('p', { class: 'about' }, `The same root, other colors: add a 6th, a 7th, a 9th, or suspend the 3rd.`), H('div', { class: 'mchips' }, ...chips)));
   if (own.length) box.append(half(`${c.name} on its own, in any key`), ...own);
 }

@@ -589,6 +589,9 @@ The key’s chords that hold F
 F
 (IV)
 its root
+Fmaj7
+(IVmaj7)
+its root
 G7
 (V7)
 its 7th
@@ -598,11 +601,6 @@ its 3rd
 B°
 (vii°)
 its 5th
-The key’s chords on F
-F
-(IV)
-Fmaj7
-(IVmaj7)
 Worth knowing
 One end of the scale’s tritone (7–4): the restless interval in V7 and vii° that pulls home.
 Any key
@@ -720,17 +718,15 @@ The key’s chords that hold C
 C
 (I)
 its root
+Cmaj7
+(Imaj7)
+its root
 F
 (IV)
 its 5th
 Am
 (vi)
 its 3rd
-The key’s chords on C
-C
-(I)
-Cmaj7
-(Imaj7)
 Worth knowing
 Home: every chord of the key is heard against C.
 Any key
@@ -849,23 +845,18 @@ Degrees count from the tonic, C, against the major scale.
 Dominant
 : stable.
 The key’s chords that hold G
+G
+(V)
+its root
+G7
+(V7)
+its root
 C
 (I)
 its 5th
-G
-(V)
-its root
-G7
-(V7)
-its root
 Em
 (iii)
 its 3rd
-The key’s chords on G
-G
-(V)
-G7
-(V7)
 Any key
 Chords with G as the root, the simplest first. Each shape is the chord on the map’s lattice.
 Triads
@@ -982,23 +973,21 @@ Degrees count from the tonic, C, against the major scale.
 Supertonic
 : tends to 1.
 The key’s chords that hold D
+Dm
+(ii)
+its root
+Dm7
+(ii7)
+its root
 G
 (V)
 its 5th
 G7
 (V7)
 its 5th
-Dm
-(ii)
-its root
 B°
 (vii°)
 its 3rd
-The key’s chords on D
-Dm
-(ii)
-Dm7
-(ii7)
 Any key
 Chords with D as the root, the simplest first. Each shape is the chord on the map’s lattice.
 Triads
@@ -1115,20 +1104,18 @@ Degrees count from the tonic, C, against the major scale.
 Submediant
 : tends down to 5.
 The key’s chords that hold A
-F
-(IV)
-its 3rd
 Am
 (vi)
 its root
+Am7
+(vi7)
+its root
+F
+(IV)
+its 3rd
 Dm
 (ii)
 its 5th
-The key’s chords on A
-Am
-(vi)
-Am7
-(vi7)
 Any key
 Chords with A as the root, the simplest first. Each shape is the chord on the map’s lattice.
 Triads
@@ -1245,20 +1232,18 @@ Degrees count from the tonic, C, against the major scale.
 Mediant
 : stable; makes the key major.
 The key’s chords that hold E
+Em
+(iii)
+its root
+Em7
+(iii7)
+its root
 C
 (I)
 its 3rd
 Am
 (vi)
 its 5th
-Em
-(iii)
-its root
-The key’s chords on E
-Em
-(iii)
-Em7
-(iii7)
 Any key
 Chords with E as the root, the simplest first. Each shape is the chord on the map’s lattice.
 Triads
@@ -1375,6 +1360,12 @@ Degrees count from the tonic, C, against the major scale.
 Leading tone
 : a half step under the tonic; tends up to 1.
 The key’s chords that hold B
+B°
+(vii°)
+its root
+Bø7
+(viiø7)
+its root
 G
 (V)
 its 3rd
@@ -1384,14 +1375,6 @@ its 3rd
 Em
 (iii)
 its 5th
-B°
-(vii°)
-its root
-The key’s chords on B
-B°
-(vii°)
-Bø7
-(viiø7)
 Worth knowing
 One end of the scale’s tritone (7–4): the restless interval in V7 and vii° that pulls home.
 Any key
@@ -2666,20 +2649,18 @@ Degrees count from the tonic, C♯, against the major scale.
 Submediant
 : tends down a half step to 5.
 The key’s chords that hold A
-F♯m
-(iv)
-its 3rd
 A
 (♭VI)
 its root
+Amaj7
+(♭VImaj7)
+its root
+F♯m
+(iv)
+its 3rd
 D♯°
 (ii°)
 its 5th
-The key’s chords on A
-A
-(♭VI)
-Amaj7
-(♭VImaj7)
 Worth knowing
 One end of the natural minor’s tritone (2–♭6), the one in ii° and iiø7: ♭6 falls to 5, so it leads to the dominant. V7’s own tritone takes the raised 7th: 7–4.
 Any key
@@ -2798,20 +2779,18 @@ Degrees count from the tonic, C♯, against the major scale.
 Mediant
 : stable; makes the key minor.
 The key’s chords that hold E
+E
+(♭III)
+its root
+Emaj7
+(♭IIImaj7)
+its root
 C♯m
 (i)
 its 3rd
 A
 (♭VI)
 its 5th
-E
-(♭III)
-its root
-The key’s chords on E
-E
-(♭III)
-Emaj7
-(♭IIImaj7)
 Any key
 Chords with E as the root, the simplest first. Each shape is the chord on the map’s lattice.
 Triads
@@ -2928,20 +2907,18 @@ Degrees count from the tonic, C♯, against the major scale.
 Subtonic
 : a whole step under the tonic; no leading-tone pull.
 The key’s chords that hold B
-E
-(♭III)
-its 5th
 B
 (♭VII)
 its root
+B7
+(♭VII7)
+its root
+E
+(♭III)
+its 5th
 G♯m
 (v)
 its 3rd
-The key’s chords on B
-B
-(♭VII)
-B7
-(♭VII7)
 Worth knowing
 Raised a half step it becomes the leading tone (as in the minor key’s V).
 Any key
@@ -3063,6 +3040,9 @@ The key’s chords that hold F♯
 F♯m
 (iv)
 its root
+F♯m7
+(iv7)
+its root
 G♯7
 (V7)
 its 7th
@@ -3072,11 +3052,6 @@ its 5th
 D♯°
 (ii°)
 its 3rd
-The key’s chords on F♯
-F♯m
-(iv)
-F♯m7
-(iv7)
 Any key
 Chords with F♯ as the root, the simplest first. Each shape is the chord on the map’s lattice.
 Triads
@@ -3192,17 +3167,15 @@ The key’s chords that hold C♯
 C♯m
 (i)
 its root
+C♯m7
+(i7)
+its root
 F♯m
 (iv)
 its 5th
 A
 (♭VI)
 its 3rd
-The key’s chords on C♯
-C♯m
-(i)
-C♯m7
-(i7)
 Worth knowing
 Home: every chord of the key is heard against C♯.
 Any key
@@ -3321,32 +3294,24 @@ Degrees count from the tonic, C♯, against the major scale.
 Dominant
 : stable.
 The key’s chords that hold G♯
+G♯
+(V)
+its root, with the raised 7th (harmonic minor)
+G♯7
+(V7)
+its root, with the raised 7th (harmonic minor)
+G♯m
+(v)
+its root
+G♯m7
+(v7)
+its root
 C♯m
 (i)
 its 5th
-G♯
-(V)
-its root
-G♯7
-(V7)
-its root
 E
 (♭III)
 its 3rd
-G♯m
-(v)
-its root
-The key’s chords on G♯
-G♯m
-(v)
-G♯m7
-(v7)
-G♯
-(V)
-with the raised 7th (harmonic minor)
-G♯7
-(V7)
-with the raised 7th (harmonic minor)
 Any key
 Chords with G♯ as the root, the simplest first. Each shape is the chord on the map’s lattice.
 Triads
@@ -3463,6 +3428,12 @@ Degrees count from the tonic, C♯, against the major scale.
 Supertonic
 : tends to 1.
 The key’s chords that hold D♯
+D♯°
+(ii°)
+its root
+D♯ø7
+(iiø7)
+its root
 G♯
 (V)
 its 5th
@@ -3475,14 +3446,6 @@ its 3rd
 G♯m
 (v)
 its 5th
-D♯°
-(ii°)
-its root
-The key’s chords on D♯
-D♯°
-(ii°)
-D♯ø7
-(iiø7)
 Worth knowing
 One end of the natural minor’s tritone (2–♭6), the one in ii° and iiø7: ♭6 falls to 5, so it leads to the dominant. V7’s own tritone takes the raised 7th: 7–4.
 Any key
@@ -4409,6 +4372,9 @@ The key’s chords that hold A♭
 A♭
 (IV)
 its root
+A♭maj7
+(IVmaj7)
+its root
 B♭7
 (V7)
 its 7th
@@ -4418,11 +4384,6 @@ its 3rd
 D°
 (vii°)
 its 5th
-The key’s chords on A♭
-A♭
-(IV)
-A♭maj7
-(IVmaj7)
 Worth knowing
 One end of the scale’s tritone (7–4): the restless interval in V7 and vii° that pulls home.
 Any key
@@ -4540,17 +4501,15 @@ The key’s chords that hold E♭
 E♭
 (I)
 its root
+E♭maj7
+(Imaj7)
+its root
 A♭
 (IV)
 its 5th
 Cm
 (vi)
 its 3rd
-The key’s chords on E♭
-E♭
-(I)
-E♭maj7
-(Imaj7)
 Worth knowing
 Home: every chord of the key is heard against E♭.
 Any key
@@ -4669,23 +4628,18 @@ Degrees count from the tonic, E♭, against the major scale.
 Dominant
 : stable.
 The key’s chords that hold B♭
+B♭
+(V)
+its root
+B♭7
+(V7)
+its root
 E♭
 (I)
 its 5th
-B♭
-(V)
-its root
-B♭7
-(V7)
-its root
 Gm
 (iii)
 its 3rd
-The key’s chords on B♭
-B♭
-(V)
-B♭7
-(V7)
 Any key
 Chords with B♭ as the root, the simplest first. Each shape is the chord on the map’s lattice.
 Triads
@@ -4802,23 +4756,21 @@ Degrees count from the tonic, E♭, against the major scale.
 Supertonic
 : tends to 1.
 The key’s chords that hold F
+Fm
+(ii)
+its root
+Fm7
+(ii7)
+its root
 B♭
 (V)
 its 5th
 B♭7
 (V7)
 its 5th
-Fm
-(ii)
-its root
 D°
 (vii°)
 its 3rd
-The key’s chords on F
-Fm
-(ii)
-Fm7
-(ii7)
 Any key
 Chords with F as the root, the simplest first. Each shape is the chord on the map’s lattice.
 Triads
@@ -4935,20 +4887,18 @@ Degrees count from the tonic, E♭, against the major scale.
 Submediant
 : tends down to 5.
 The key’s chords that hold C
-A♭
-(IV)
-its 3rd
 Cm
 (vi)
 its root
+Cm7
+(vi7)
+its root
+A♭
+(IV)
+its 3rd
 Fm
 (ii)
 its 5th
-The key’s chords on C
-Cm
-(vi)
-Cm7
-(vi7)
 Any key
 Chords with C as the root, the simplest first. Each shape is the chord on the map’s lattice.
 Triads
@@ -5065,20 +5015,18 @@ Degrees count from the tonic, E♭, against the major scale.
 Mediant
 : stable; makes the key major.
 The key’s chords that hold G
+Gm
+(iii)
+its root
+Gm7
+(iii7)
+its root
 E♭
 (I)
 its 3rd
 Cm
 (vi)
 its 5th
-Gm
-(iii)
-its root
-The key’s chords on G
-Gm
-(iii)
-Gm7
-(iii7)
 Any key
 Chords with G as the root, the simplest first. Each shape is the chord on the map’s lattice.
 Triads
@@ -5195,6 +5143,12 @@ Degrees count from the tonic, E♭, against the major scale.
 Leading tone
 : a half step under the tonic; tends up to 1.
 The key’s chords that hold D
+D°
+(vii°)
+its root
+Dø7
+(viiø7)
+its root
 B♭
 (V)
 its 3rd
@@ -5204,14 +5158,6 @@ its 3rd
 Gm
 (iii)
 its 5th
-D°
-(vii°)
-its root
-The key’s chords on D
-D°
-(vii°)
-Dø7
-(viiø7)
 Worth knowing
 One end of the scale’s tritone (7–4): the restless interval in V7 and vii° that pulls home.
 Any key
@@ -6486,20 +6432,18 @@ Degrees count from the tonic, D♯, against the major scale.
 Submediant
 : tends down a half step to 5.
 The key’s chords that hold B
-G♯m
-(iv)
-its 3rd
 B
 (♭VI)
 its root
+Bmaj7
+(♭VImaj7)
+its root
+G♯m
+(iv)
+its 3rd
 E♯°
 (ii°)
 its 5th
-The key’s chords on B
-B
-(♭VI)
-Bmaj7
-(♭VImaj7)
 Worth knowing
 One end of the natural minor’s tritone (2–♭6), the one in ii° and iiø7: ♭6 falls to 5, so it leads to the dominant. V7’s own tritone takes the raised 7th: 7–4.
 Any key
@@ -6618,20 +6562,18 @@ Degrees count from the tonic, D♯, against the major scale.
 Mediant
 : stable; makes the key minor.
 The key’s chords that hold F♯
+F♯
+(♭III)
+its root
+F♯maj7
+(♭IIImaj7)
+its root
 D♯m
 (i)
 its 3rd
 B
 (♭VI)
 its 5th
-F♯
-(♭III)
-its root
-The key’s chords on F♯
-F♯
-(♭III)
-F♯maj7
-(♭IIImaj7)
 Any key
 Chords with F♯ as the root, the simplest first. Each shape is the chord on the map’s lattice.
 Triads
@@ -6748,20 +6690,18 @@ Degrees count from the tonic, D♯, against the major scale.
 Subtonic
 : a whole step under the tonic; no leading-tone pull.
 The key’s chords that hold C♯
-F♯
-(♭III)
-its 5th
 C♯
 (♭VII)
 its root
+C♯7
+(♭VII7)
+its root
+F♯
+(♭III)
+its 5th
 A♯m
 (v)
 its 3rd
-The key’s chords on C♯
-C♯
-(♭VII)
-C♯7
-(♭VII7)
 Worth knowing
 Raised a half step it becomes the leading tone (as in the minor key’s V).
 Any key
@@ -6883,6 +6823,9 @@ The key’s chords that hold G♯
 G♯m
 (iv)
 its root
+G♯m7
+(iv7)
+its root
 A♯7
 (V7)
 its 7th
@@ -6892,11 +6835,6 @@ its 5th
 E♯°
 (ii°)
 its 3rd
-The key’s chords on G♯
-G♯m
-(iv)
-G♯m7
-(iv7)
 Any key
 Chords with G♯ as the root, the simplest first. Each shape is the chord on the map’s lattice.
 Triads
@@ -7012,17 +6950,15 @@ The key’s chords that hold D♯
 D♯m
 (i)
 its root
+D♯m7
+(i7)
+its root
 G♯m
 (iv)
 its 5th
 B
 (♭VI)
 its 3rd
-The key’s chords on D♯
-D♯m
-(i)
-D♯m7
-(i7)
 Worth knowing
 Home: every chord of the key is heard against D♯.
 Any key
@@ -7141,32 +7077,24 @@ Degrees count from the tonic, D♯, against the major scale.
 Dominant
 : stable.
 The key’s chords that hold A♯
+A♯
+(V)
+its root, with the raised 7th (harmonic minor)
+A♯7
+(V7)
+its root, with the raised 7th (harmonic minor)
+A♯m
+(v)
+its root
+A♯m7
+(v7)
+its root
 D♯m
 (i)
 its 5th
-A♯
-(V)
-its root
-A♯7
-(V7)
-its root
 F♯
 (♭III)
 its 3rd
-A♯m
-(v)
-its root
-The key’s chords on A♯
-A♯m
-(v)
-A♯m7
-(v7)
-A♯
-(V)
-with the raised 7th (harmonic minor)
-A♯7
-(V7)
-with the raised 7th (harmonic minor)
 Any key
 Chords with A♯ as the root, the simplest first. Each shape is the chord on the map’s lattice.
 Triads
@@ -7283,6 +7211,12 @@ Degrees count from the tonic, D♯, against the major scale.
 Supertonic
 : tends to 1.
 The key’s chords that hold E♯
+E♯°
+(ii°)
+its root
+E♯ø7
+(iiø7)
+its root
 A♯
 (V)
 its 5th
@@ -7295,14 +7229,6 @@ its 3rd
 A♯m
 (v)
 its 5th
-E♯°
-(ii°)
-its root
-The key’s chords on E♯
-E♯°
-(ii°)
-E♯ø7
-(iiø7)
 Worth knowing
 One end of the natural minor’s tritone (2–♭6), the one in ii° and iiø7: ♭6 falls to 5, so it leads to the dominant. V7’s own tritone takes the raised 7th: 7–4.
 Any key
@@ -8232,20 +8158,18 @@ Degrees count from the tonic, F♯, against the major scale.
 Submediant
 : tends down a half step to 5.
 The key’s chords that hold D
-Bm
-(iv)
-its 3rd
 D
 (♭VI)
 its root
+Dmaj7
+(♭VImaj7)
+its root
+Bm
+(iv)
+its 3rd
 G♯°
 (ii°)
 its 5th
-The key’s chords on D
-D
-(♭VI)
-Dmaj7
-(♭VImaj7)
 Worth knowing
 One end of the natural minor’s tritone (2–♭6), the one in ii° and iiø7: ♭6 falls to 5, so it leads to the dominant. V7’s own tritone takes the raised 7th: 7–4.
 Any key
@@ -8364,20 +8288,18 @@ Degrees count from the tonic, F♯, against the major scale.
 Mediant
 : stable; makes the key minor.
 The key’s chords that hold A
+A
+(♭III)
+its root
+Amaj7
+(♭IIImaj7)
+its root
 F♯m
 (i)
 its 3rd
 D
 (♭VI)
 its 5th
-A
-(♭III)
-its root
-The key’s chords on A
-A
-(♭III)
-Amaj7
-(♭IIImaj7)
 Any key
 Chords with A as the root, the simplest first. Each shape is the chord on the map’s lattice.
 Triads
@@ -8494,20 +8416,18 @@ Degrees count from the tonic, F♯, against the major scale.
 Subtonic
 : a whole step under the tonic; no leading-tone pull.
 The key’s chords that hold E
-A
-(♭III)
-its 5th
 E
 (♭VII)
 its root
+E7
+(♭VII7)
+its root
+A
+(♭III)
+its 5th
 C♯m
 (v)
 its 3rd
-The key’s chords on E
-E
-(♭VII)
-E7
-(♭VII7)
 Worth knowing
 Raised a half step it becomes the leading tone (as in the minor key’s V).
 Any key
@@ -8629,6 +8549,9 @@ The key’s chords that hold B
 Bm
 (iv)
 its root
+Bm7
+(iv7)
+its root
 C♯7
 (V7)
 its 7th
@@ -8638,11 +8561,6 @@ its 5th
 G♯°
 (ii°)
 its 3rd
-The key’s chords on B
-Bm
-(iv)
-Bm7
-(iv7)
 Any key
 Chords with B as the root, the simplest first. Each shape is the chord on the map’s lattice.
 Triads
@@ -8758,17 +8676,15 @@ The key’s chords that hold F♯
 F♯m
 (i)
 its root
+F♯m7
+(i7)
+its root
 Bm
 (iv)
 its 5th
 D
 (♭VI)
 its 3rd
-The key’s chords on F♯
-F♯m
-(i)
-F♯m7
-(i7)
 Worth knowing
 Home: every chord of the key is heard against F♯.
 Any key
@@ -8887,32 +8803,24 @@ Degrees count from the tonic, F♯, against the major scale.
 Dominant
 : stable.
 The key’s chords that hold C♯
+C♯
+(V)
+its root, with the raised 7th (harmonic minor)
+C♯7
+(V7)
+its root, with the raised 7th (harmonic minor)
+C♯m
+(v)
+its root
+C♯m7
+(v7)
+its root
 F♯m
 (i)
 its 5th
-C♯
-(V)
-its root
-C♯7
-(V7)
-its root
 A
 (♭III)
 its 3rd
-C♯m
-(v)
-its root
-The key’s chords on C♯
-C♯m
-(v)
-C♯m7
-(v7)
-C♯
-(V)
-with the raised 7th (harmonic minor)
-C♯7
-(V7)
-with the raised 7th (harmonic minor)
 Any key
 Chords with C♯ as the root, the simplest first. Each shape is the chord on the map’s lattice.
 Triads
@@ -9029,6 +8937,12 @@ Degrees count from the tonic, F♯, against the major scale.
 Supertonic
 : tends to 1.
 The key’s chords that hold G♯
+G♯°
+(ii°)
+its root
+G♯ø7
+(iiø7)
+its root
 C♯
 (V)
 its 5th
@@ -9041,14 +8955,6 @@ its 3rd
 C♯m
 (v)
 its 5th
-G♯°
-(ii°)
-its root
-The key’s chords on G♯
-G♯°
-(ii°)
-G♯ø7
-(iiø7)
 Worth knowing
 One end of the natural minor’s tritone (2–♭6), the one in ii° and iiø7: ♭6 falls to 5, so it leads to the dominant. V7’s own tritone takes the raised 7th: 7–4.
 Any key
@@ -9978,20 +9884,18 @@ Degrees count from the tonic, A, against the major scale.
 Submediant
 : tends down a half step to 5.
 The key’s chords that hold F
-Dm
-(iv)
-its 3rd
 F
 (♭VI)
 its root
+Fmaj7
+(♭VImaj7)
+its root
+Dm
+(iv)
+its 3rd
 B°
 (ii°)
 its 5th
-The key’s chords on F
-F
-(♭VI)
-Fmaj7
-(♭VImaj7)
 Worth knowing
 One end of the natural minor’s tritone (2–♭6), the one in ii° and iiø7: ♭6 falls to 5, so it leads to the dominant. V7’s own tritone takes the raised 7th: 7–4.
 Any key
@@ -10110,20 +10014,18 @@ Degrees count from the tonic, A, against the major scale.
 Mediant
 : stable; makes the key minor.
 The key’s chords that hold C
+C
+(♭III)
+its root
+Cmaj7
+(♭IIImaj7)
+its root
 Am
 (i)
 its 3rd
 F
 (♭VI)
 its 5th
-C
-(♭III)
-its root
-The key’s chords on C
-C
-(♭III)
-Cmaj7
-(♭IIImaj7)
 Any key
 Chords with C as the root, the simplest first. Each shape is the chord on the map’s lattice.
 Triads
@@ -10240,20 +10142,18 @@ Degrees count from the tonic, A, against the major scale.
 Subtonic
 : a whole step under the tonic; no leading-tone pull.
 The key’s chords that hold G
-C
-(♭III)
-its 5th
 G
 (♭VII)
 its root
+G7
+(♭VII7)
+its root
+C
+(♭III)
+its 5th
 Em
 (v)
 its 3rd
-The key’s chords on G
-G
-(♭VII)
-G7
-(♭VII7)
 Worth knowing
 Raised a half step it becomes the leading tone (as in the minor key’s V).
 Any key
@@ -10375,6 +10275,9 @@ The key’s chords that hold D
 Dm
 (iv)
 its root
+Dm7
+(iv7)
+its root
 E7
 (V7)
 its 7th
@@ -10384,11 +10287,6 @@ its 5th
 B°
 (ii°)
 its 3rd
-The key’s chords on D
-Dm
-(iv)
-Dm7
-(iv7)
 Any key
 Chords with D as the root, the simplest first. Each shape is the chord on the map’s lattice.
 Triads
@@ -10504,17 +10402,15 @@ The key’s chords that hold A
 Am
 (i)
 its root
+Am7
+(i7)
+its root
 Dm
 (iv)
 its 5th
 F
 (♭VI)
 its 3rd
-The key’s chords on A
-Am
-(i)
-Am7
-(i7)
 Worth knowing
 Home: every chord of the key is heard against A.
 Any key
@@ -10633,32 +10529,24 @@ Degrees count from the tonic, A, against the major scale.
 Dominant
 : stable.
 The key’s chords that hold E
+E
+(V)
+its root, with the raised 7th (harmonic minor)
+E7
+(V7)
+its root, with the raised 7th (harmonic minor)
+Em
+(v)
+its root
+Em7
+(v7)
+its root
 Am
 (i)
 its 5th
-E
-(V)
-its root
-E7
-(V7)
-its root
 C
 (♭III)
 its 3rd
-Em
-(v)
-its root
-The key’s chords on E
-Em
-(v)
-Em7
-(v7)
-E
-(V)
-with the raised 7th (harmonic minor)
-E7
-(V7)
-with the raised 7th (harmonic minor)
 Any key
 Chords with E as the root, the simplest first. Each shape is the chord on the map’s lattice.
 Triads
@@ -10775,6 +10663,12 @@ Degrees count from the tonic, A, against the major scale.
 Supertonic
 : tends to 1.
 The key’s chords that hold B
+B°
+(ii°)
+its root
+Bø7
+(iiø7)
+its root
 E
 (V)
 its 5th
@@ -10787,14 +10681,6 @@ its 3rd
 Em
 (v)
 its 5th
-B°
-(ii°)
-its root
-The key’s chords on B
-B°
-(ii°)
-Bø7
-(iiø7)
 Worth knowing
 One end of the natural minor’s tritone (2–♭6), the one in ii° and iiø7: ♭6 falls to 5, so it leads to the dominant. V7’s own tritone takes the raised 7th: 7–4.
 Any key

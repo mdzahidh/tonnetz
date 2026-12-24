@@ -60,7 +60,7 @@ describe('the read of C0 (Fable, 2026-12-22)', () => {
     for (const lv of LEVELS) { expect(names(read('F9', C, lv).goes)).toContain('C'); for (const n of ['C9', 'C13', 'C7/E']) expect(names(read(n, C, lv).leads)).toEqual(expect.arrayContaining(['G7', 'F7'])); }
   });
   it('the key’s own ways in stay on a level’s short list: F → C and F → G7 at Beginner, B♭ → C at Intermediate', () => {
-    expect(names(read('C', C, 'beginner').leads).slice(0, 3)).toEqual(['G7', 'G', 'F']); expect(names(read('G7', C, 'beginner').leads).slice(0, 3)).toEqual(['F', 'Dm', 'C']);
+    expect(names(read('C', C, 'beginner').leads).slice(0, 3)).toEqual(['G7', 'G', 'F']); expect(names(read('G7', C, 'beginner').leads).slice(0, 3)).toEqual(['Dm', 'F', 'C']);
     expect(names(read('C', C, 'intermediate').leads)).toContain('B♭');
   });
   it('one move has one name from both ends: Gm7 → C7 in C, Em7♭5 → A7 in A minor; no row says F → C7 → F', () => {

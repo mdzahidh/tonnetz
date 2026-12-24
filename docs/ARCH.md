@@ -298,8 +298,8 @@ the links of the library's progressions. `tests/progressions.test.ts` holds it b
 1. **The moves layer takes no key.** Its functions have no key among their arguments, so no key can hide what they find.
 2. **The key and practice layers add and annotate; they return every move they were given.** A move with no job in the
    home key keeps its plain name, or is named in the key it belongs to.
-3. **Two halves, one set of facts.** A chord's view has what it does *in the key* (role, next, before, stand-ins, cadences,
-   progressions, the keys that hold it), read from the key and practice layers and from the pulls that land on a chord
+3. **Two halves, one set of facts.** A chord's view has what it does *in the key* (role, next, before, stand-ins, progressions,
+   cadences, the keys that hold it), read from the key and practice layers and from the pulls that land on a chord
    of the key; and what it does *on its own, in any key* (pulls, smoothest moves, the same root), read from the moves
    layer alone and the same in all keys. "Next" and "Before" are one relation read from either end. A step in the first
    half that is also in the second carries its mark. Neither half has rows or filters of its own.
@@ -314,7 +314,10 @@ the links of the library's progressions. `tests/progressions.test.ts` holds it b
    that is in the key; the key's other moves; secondary dominants and borrowed chords; moves of one style; moves to
    other keys. For a chord from outside: its way back into the key first (B♭7 → C before B♭7 → E♭; F7 → C before
    F7 → B♭), then its own pull; it may have no way back, and then says none. The order within a tier is written once,
-   in the data. (This replaces "a chord's own dominant 7th first", F46.)
+   in the data. (This replaces "a chord's own dominant 7th first", F46.) Among the key's own moves (F120): one with a
+   name of its own, in use in a progression or a cadence, then the other named ones; then the way that surprises; then
+   those known only from a progression; a diminished or augmented triad last. "In use" is read off the whole library, so
+   a list keeps its order from level to level.
 8. **A pull can go unused.** In the blues C7 is home. The Blues view reads the same layers with the blues' progressions
    first; the Key view keeps the order of rule 7 and tags them.
 9. **Smoothness alone puts no move in "Next" or "Before".** A move that is both smooth and has a job (C → Am) shows in both

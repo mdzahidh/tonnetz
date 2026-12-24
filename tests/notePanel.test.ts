@@ -95,10 +95,11 @@ describe('the note panel and the map’s note names, all 24 keys at the three le
     expect(some(all.filter(p => p.lv === 'beginner' && /\btonic\b/.test(p.text)).map(p => `${p.key} ${p.title}`))).toBe('');
     expect(all.find(p => p.key === 'C' && p.lv === 'advanced' && p.title === 'C' && p.at === '0,0')?.pure).toEqual(['Home: 1/1.']);
   });
-  it('RR2E15: in a minor key the chords on the 5th list the key’s V beside v, as the chords that hold it do', () => {
+  it('RR2E15, F120: a minor key’s 5th lists the chords on it first, the key’s V before v, and each chord once', () => {
     const fifth = all.filter(p => p.minor && p.lv !== 'beginner' && /^Degree 5 of/.test(p.heading));
     expect(fifth.length).toBeGreaterThan(0);
-    expect(some(fifth.filter(p => !/The key’s chords on \S+\n(.*\n)*?\S+\n\(V\)\n/.test(p.text)).map(p => `${p.key} ${p.title}`))).toBe('');
+    expect(some(fifth.filter(p => !/The key’s chords that hold \S+\n\S+\n\(V\)\n/.test(p.text)).map(p => `${p.key} ${p.title}`))).toBe('');
+    expect(some(fifth.filter(p => (p.text.match(/\n\(V\)\n/g) ?? []).length !== 1).map(p => `${p.key} ${p.title}`))).toBe('');
   });
   it('RR3H3: the chord list is on a root players write, and a title that is not that root says so in its "also"', () => {
     const listOn = (p: Shown) => p.text.match(/^Chords built on (\S+)$/m)?.[1] ?? p.text.match(/^Chords with (\S+) as the root/m)?.[1] ?? '';

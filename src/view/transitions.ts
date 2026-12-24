@@ -413,6 +413,7 @@ export function voiceMoves(src: string[], dst: string[]) {
 export interface Everyday { from: [number, number, string]; to: [number, number, string]; term: string; why: string; mid?: true; rank: number }
 export const EVERYDAY: Record<'' | 'm', Everyday[]> = {
   '': [
+    { from: [5, 9, 'm'], to: [4, 7, ''], term: 'To the dominant', why: 'vi–V: the bass steps down to the dominant, and no note is shared.', rank: 1.5 },
     { from: [3, 5, '7'], to: [0, 0, ''], term: 'plagal return (blues)', why: 'IV7–I: home again from the blues’ IV7, whose ♭7 is the key’s ♭3.', rank: -3 },
     { from: [3, 5, '7'], to: [0, 0, '7'], term: 'plagal return (blues)', why: 'IV7–I7: in a 12-bar blues, bars 6–7.', rank: -2.5 },
     { from: [4, 7, '7'], to: [3, 5, '7'], term: 'V7 back to IV7 (blues)', why: 'V7–IV7: bars 9–10 of a 12-bar blues, stepping back to IV7 on the way home.', rank: 2.5 },

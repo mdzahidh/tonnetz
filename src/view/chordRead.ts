@@ -311,14 +311,15 @@ export function readIn(c: TypedChord, ctx: ChordCtx, lv: Level): ChordReading {
   const plain = c.notes.length === 3 && triadQ(c) !== null, exact = t.filter(e => pid(e.from) === me || pid(e.to) === me), kin = t.filter(e => e.used && e.ff !== e.tf && (e.ff === mf || e.tf === mf) && !exact.includes(e))
     // (said by its use: the names of triads' moves are the triads' own; and a 7th from outside the key is its own chord, Gmaj7 in C)
     .filter(e => (plain || ofKey(ctx.key, c.notes)) && [e.from, e.to].every(x => /^(m|°|7|maj7|m7|ø7|m7♭5)?$/.test(x.name.slice(x.root.length)))).map((e): Link => ({ ...e, say: byUse(lib.get(`${pid(e.from)}>${pid(e.to)}`)![0]), weak: true }));
+  const usedIn = (e: Link) => { const u = lib.get(`${pid(e.from)}>${pid(e.to)}`); return u ? { used: u } : {}; };
   for (const e of [...exact, ...kin]) {
     const g0 = e.named && pid(e.from) === me ? at(goes, e.to) : undefined;
     if (g0) Object.assign(g0, { term: e.say.term, why: e.say.why, story: undefined });
-    if (mine(e.from, e.ff, e) && !at(goes, e.to) && news(gf, e.tf, e)) goes.push({ ...facts(c, e.to), dir: 'out', other: otherOf(e.to), ...e.say, nums: numsOf(ctx.key, c, e.to), home: isHomeChord(e.to, ctx.key), rank: 200 + e.at });
+    if (mine(e.from, e.ff, e) && !at(goes, e.to) && news(gf, e.tf, e)) goes.push({ ...facts(c, e.to), dir: 'out', other: otherOf(e.to), ...e.say, nums: numsOf(ctx.key, c, e.to), home: isHomeChord(e.to, ctx.key), rank: 200 + e.at, ...usedIn(e) });
     if (mine(e.to, e.tf, e)) {
       const l = at(leads, e.from);
       if (l) { if (e.say.term !== l.term && (!e.weak || e.named || /^on the way/.test(l.term))) Object.assign(l, { term: e.say.term, why: e.say.why, story: e.say.story }); }
-      else if (news(lf, e.ff, e)) leads.push({ ...facts(e.from, c), dir: 'in', other: otherOf(e.from), ...e.say, nums: numsOf(ctx.key, e.from, c), landsHome: own.job.isHome, rank: 200 + e.at });
+      else if (news(lf, e.ff, e)) leads.push({ ...facts(e.from, c), dir: 'in', other: otherOf(e.from), ...e.say, nums: numsOf(ctx.key, e.from, c), landsHome: own.job.isHome, rank: 200 + e.at, ...usedIn(e) });
     }
   }
   // (each row knows the progressions it is a link of)
@@ -328,7 +329,12 @@ export function readIn(c: TypedChord, ctx: ChordCtx, lv: Level): ChordReading {
   for (const m of [...goes, ...leads]) if (m.dir === 'out') { const s = [...smooth.smooth, ...smooth.steps].find(x => pid(x.other) === pid(m.other)); if (s?.badge) m.also = s.badge; }
   const tier = (m: Raw, i: number) => ({ m, i, t: tierOf(m, c, ctx.key, own.job!.inside || own.job!.isHome) });
   const order = (l: Raw[]) => l.map(tier).sort((a, b) => a.t - b.t || a.i - b.i).map(x => x.m);
-  return own.finish(own.job.inside || own.job.isHome ? order(goes) : goes, order(leads));
+  // (Beginner's lists leave out, from both ends, what only surprises from outside the key, and altered triads: they come with
+  // the next level, D5 rule 10)
+  const early = (m: Raw) => { const from = m.dir === 'in' ? m.other : c, alt = (o: { name: string }) => /\+$/.test(o.name);
+    return lv !== 'beginner' || alt(c) || !alt(m.other) && (ofKey(ctx.key, from.notes) || !/^(Deceptive resolution|Leading-tone 7th)/.test(m.term)); };
+  const g = goes.filter(early), l = leads.filter(early);
+  return own.finish(own.job.inside || own.job.isHome ? order(g) : g, order(l));
 }
 type Raw = MoveData & { rank?: number };
 const pid = (o: { name: string; root: string }) => `${pcOf(o.root)}|${o.name.slice(o.root.length).replace(/^m7♭5$/, 'ø7')}`;
@@ -351,8 +357,20 @@ function tierOf(m: Raw, c: TypedChord, key: Key, inside: boolean): number {
   // (a mode's cadence onto its home)
   if (key.mode && own && /cadence/i.test(m.term) && pcOf(to.root) === pcOf(key.tonic)) return 0;
   if (dom && (inside ? own : true)) return 0;
-  // (among the key's own, a link of a progression in use first; the way that surprises after the one expected; then those known by their use alone)
-  return own ? 1 + (m.used ? 0 : 0.5) + (/^Deceptive/.test(m.term) ? 0.2 : /^in /.test(m.term) ? 0.3 : 0) : m.dir === 'out' && !inside ? 2 : 3;
+  // (among the key's own: a move with a name of its own, one in use in a progression or a cadence first; the way that surprises
+  // after the one expected; then those known only from a progression; a diminished or an augmented triad, which players seldom choose, last.
+  // Read off the whole library, so that a list keeps its order from level to level, F120)
+  if (own) return 1 + (/^in /.test(m.term) ? 0.5 : inUse(key).has(`${pid(from)}>${pid(to)}`) || /^To the dominant/.test(m.term) ? 0 : 0.2) + (/^Deceptive/.test(m.term) ? 0.2 : 0) + (/[°+]$/.test(o.name) ? 0.6 : 0);
+  return m.dir === 'out' && !inside ? 2 : 3;
+}
+/** the changes of every progression and cadence of the key, at any level: a chord and its 7th alike */
+const IN_USE = new Map<string, Set<string>>();
+function inUse(key: Key): Set<string> {
+  const k = `${key.tonic}${key.kind}${key.mode ?? ''}`; let u = IN_USE.get(k);
+  if (!u) { IN_USE.set(k, u = new Set());
+    for (const x of [...progressionsOf(modeOf(key), 'advanced').flatMap(links), ...cadencesOf(modeOf(key), 'advanced').flatMap(c => { const n = numerals(c); return n.slice(1).map((b, i) => [n[i], b] as [string, string]); })])
+      { const [a, b] = x.map(n => pid(chordAt(key.tonic, n))); for (const f of [a, a.replace(/\|7$/, '|')]) for (const t of [b, b.replace(/\|7$/, '|')]) u.add(`${f}>${t}`); } }
+  return u;
 }
 const has7 = (o: { name: string; root: string }) => /^(7|9|13|7♭9)$/.test(o.name.slice(o.root.length));
 /** the links of the progressions in use in the key, at the level: "from>to" → the progressions */

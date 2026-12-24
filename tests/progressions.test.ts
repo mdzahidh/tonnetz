@@ -5,12 +5,12 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { mod } from '../src/core/cd';
 import { nearbyJob, renderChordPanel } from '../src/view/chordPanel';
-import { LEVELS, chordOf, family, keySpelling, libraryLinks, readIn, type Level } from '../src/view/chordRead';
+import { LEVELS, chordOf, family, keyChords, keySpelling, libraryLinks, readIn, type Level } from '../src/view/chordRead';
 import { tonicName } from '../src/view/homeMap';
 import { voicing } from '../src/view/play';
 import { CADENCES, PROGRESSIONS, chordAt, chordsOf, links, modeOf, progressionsOf, titleOf, upTo } from '../src/view/progressions';
 import { pcOf } from '../src/view/theory';
-import { voiceMoves, type Key } from '../src/view/transitions';
+import { inKey, voiceMoves, type Key } from '../src/view/transitions';
 
 const KEYS: Key[] = [...Array(12).keys()].flatMap(r => (['', 'm'] as const).map(kind => ({ tonic: tonicName(r, kind), kind })));
 const READ = new Map<string, ReturnType<typeof readIn>>();
@@ -98,6 +98,29 @@ describe('one fact, both ways (THEORY-11, THEORY-12)', () => {
       const inside = read(c.name, key, lv).leads.map(m => m.other.notes.every(x => sc.includes(pcOf(x))));
       expect(inside.lastIndexOf(true) < inside.length && inside.slice(inside.indexOf(false) < 0 ? inside.length : inside.indexOf(false)).every(x => !x), `${c.name} in ${key.tonic}${key.kind} ${lv}`).toBe(true);
     }
+  });
+});
+
+describe('the lists in a musician’s order (F120)', () => {
+  const C: Key = { tonic: 'C', kind: '' }, Am: Key = { tonic: 'A', kind: 'm' }, first = (n: string, key: Key, lv: Level, dir: 'goes' | 'leads', k = 3) => read(n, key, lv)[dir].slice(0, k).map(m => m.other.name);
+  it('a move with a name of its own comes before one known only from a progression, in every key', () => {
+    for (const key of KEYS) for (const lv of LEVELS) for (const n of key.kind ? ['i', 'iv', 'V', '♭VI', '♭III', '♭VII'] : ['I', 'ii', 'iii', 'IV', 'V', 'vi']) for (const dir of ['goes', 'leads'] as const) {
+      const c = chordAt(key.tonic, n), l = read(c.name, key, lv)[dir].filter(m => inKey(key, m.other.notes) && !/[°+]$/.test(m.other.name)).map(m => /^in /.test(m.term));
+      expect(l.includes(true) ? l.slice(l.indexOf(true)).every(Boolean) : true, `${c.name} ${dir} in ${key.tonic}${key.kind} ${lv}`).toBe(true); }
+  });
+  it('the way to the dominant shows among the first', () => {
+    for (const lv of LEVELS) { expect(first('Dm', C, lv, 'goes')).toContain('G'); expect(first('Am', C, lv, 'goes', 4)).toContain('G');
+      expect(first('Dm', Am, lv, 'goes')[0]).toBe('E'); expect(first('Am', Am, lv, 'goes', 6)).toContain('E'); }
+    expect(first('E7', Am, 'intermediate', 'leads', 5)).toContain('Am');
+  });
+  it('every Beginner row that is known by its use says where; none of them surprises from outside, none is augmented', () => {
+    for (const key of KEYS) for (const y of keyChords(key)) { const r = read(y.root + y.q, key, 'beginner');
+      for (const m of [...r.goes, ...r.leads]) if (/^in /.test(m.term)) expect(m.used?.length, `${y.root}${y.q}: ${m.other.name}`).toBeGreaterThan(0);
+      for (const m of r.leads) { expect(m.other.name).not.toMatch(/\+$/); if (/^Deceptive resolution/.test(m.term)) expect(inKey(key, m.other.notes, true), `${m.other.name} → ${y.root}${y.q}`).toBe(true); } }
+  });
+  it('the first four progressions in major are four ideas: three chords, the loop, the 50s, ii–V–I; the blues is fifth', () => {
+    expect(progressionsOf('major', 'beginner').slice(0, 4).map(titleOf)).toEqual(['I–IV–V7–I', 'I–V–vi–IV', 'I–vi–IV–V', 'ii–V–I']);
+    expect(titleOf(progressionsOf('major', 'intermediate')[4])).toBe('I7–IV7–I7–V7–IV7–I7');
   });
 });
 

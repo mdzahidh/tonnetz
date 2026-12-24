@@ -27,46 +27,46 @@ Make G major home
 Progressions
 Chords in a row, in common use.
   Three-chord song folk, rock, pop C I F IV G7 V7 C I Away from home, to the tension chord, and home: the three major chords of the key.
-  I–IV–V–IV rock, pop C I F IV G V F IV Up to V and back down by the way it came.
   Four-chord loop pop, rock C I G V Am vi F IV Four chords that go round: IV leads back to I with home’s own note held.
-  vi–IV–I–V pop, rock Am vi F IV C I G V The four-chord loop begun on vi, for a darker start.
   50s progression pop, soul C I Am vi F IV G V Doo-wop’s loop: home, its relative minor, and the walk back up through IV and V.
+  ii–V–I jazz, pop, classical Dm ii G V C I Two falls of a 5th that land on home.
+  The 12-bar blues, in brief blues C7 I7 F7 IV7 C7 I7 G7 V7 F7 IV7 C7 I7 All three chords are dominant 7ths, and home is one of them.
+  + vi–IV–I–V pop, rock Am vi F IV C I G V The four-chord loop begun on vi, for a darker start.
+  + I–IV–V–IV rock, pop C I F IV G V F IV Up to V and back down by the way it came.
   + I–V–IV–I rock, folk C I G V F IV C I V steps down to IV on the way home, as rock and blues do.
   + Two-chord vamp folk, gospel, rock C I F IV Two chords rocking: home’s root is held between them.
-  + I–V–ii–IV pop, rock C I G V Dm ii F IV The four-chord loop with ii in vi’s place.
   + I–ii–IV–V pop, folk C I Dm ii F IV G V ii and IV share two notes and one job, the way to V.
-  + ii–V–I jazz, pop, classical Dm ii G V C I Two falls of a 5th that land on home.
+  + I–V–ii–IV pop, rock C I G V Dm ii F IV The four-chord loop with ii in vi’s place.
   + I–iii–IV–V pop, folk C I Em iii F IV G V iii keeps two of home’s notes before the climb to V.
-  + Pachelbel’s sequence classical, pop C I G V Am vi Em iii F IV C I F IV G V One pattern three times, a 3rd lower each time: the bass falls a 4th and steps up. Then V turns it back to home.
-  + Royal road (J-pop) pop F IV G V Em iii Am vi V goes to iii in place of I, so the loop never quite comes home.
-  + I–IV–vi–V pop, rock C I F IV Am vi G V The four-chord loop in another order: V leads back to I each time round.
-  + IV–V–vi pop, film F IV G V Am vi The bass climbs by step, and vi takes the place of home.
-  + vi–V–IV–V rock, pop Am vi G V F IV G V Down by step and back, around vi.
-  + I–ii–iii–IV pop, soul C I Dm ii Em iii F IV The key’s chords climbed by step.
-  + IV–iii–ii–I pop, soul F IV Em iii Dm ii C I The key’s chords stepping down to home.
-  + vi–ii–V–I jazz, pop Am vi Dm ii G V C I Falls of a 5th from vi all the way home.
-  + Circle of 5ths progression classical, jazz C I F IV B° vii° Em iii Am vi Dm ii G V C I Every root falls a 5th; from IV to vii° the 5th is a diminished one, which keeps the chain in the key.
-  + ii–V–I jazz Dm7 ii7 G7 V7 Cmaj7 Imaj7 The 7th of each chord falls to the 3rd of the next, and home keeps its major 7th.
+  + ii–V–I in 7ths jazz Dm7 ii7 G7 V7 Cmaj7 Imaj7 The 7th of each chord falls to the 3rd of the next, and home keeps its major 7th.
   + Turnaround jazz, pop Cmaj7 Imaj7 Am7 vi7 Dm7 ii7 G7 V7 Four chords that turn back to the top: vi, ii and V fall by 5ths.
-  + iii7–vi7–ii7–V7 jazz Em7 iii7 Am7 vi7 Dm7 ii7 G7 V7 The turnaround with iii7 in place of home.
-  + Turnaround with a dominant VI jazz, blues C I A7 VI7 Dm ii G7 V7 VI7 is the dominant 7th of ii, so the pull starts a chord earlier.
-  + Ragtime progression jazz, folk C I E7 III7 A7 VI7 D7 II7 G7 V7 C I A chain of dominant 7ths, each the dominant of the next.
-  + I–II7–V7–I folk, jazz, classical C I D7 II7 G7 V7 C I II7 is the dominant 7th of V: the dominant’s own dominant.
-  + I–II–IV–I pop, rock C I D II F IV C I II brings the raised 4th, which falls back to 4 in IV.
-  + I–I7–IV–iv gospel, pop, jazz C I C7 I7 F IV Fm iv A line falls inside the chords, 1 ♭7 6 ♭6, on its way to 5.
-  + I–III–IV–iv rock, pop C I E III F IV Fm iv III and iv come from outside the key: 5 rises to ♯5 and 6, then falls back through ♭6.
-  + I–III7–vi pop, soul, jazz C I E7 III7 Am vi III7 is the dominant 7th of vi.
+  + vi–ii–V–I jazz, pop Am vi Dm ii G V C I Falls of a 5th from vi all the way home.
   + Mixolydian loop rock C I B♭ ♭VII F IV C I Two falls of a 4th, ♭VII to IV to I: the plagal move twice, with no leading tone.
-  + I–V–♭VII–IV rock, pop C I G V B♭ ♭VII F IV The Mixolydian loop with V in front.
+  + I–IV–vi–V pop, rock C I F IV Am vi G V The four-chord loop in another order: V leads back to I each time round.
+  + vi–V–IV–V rock, pop Am vi G V F IV G V Down by step and back, around vi.
+  + IV–V–vi pop, film F IV G V Am vi The bass climbs by step, and vi takes the place of home.
+  + Pachelbel’s sequence classical, pop C I G V Am vi Em iii F IV C I F IV G V The bass falls a 4th three times, starting a 3rd lower each time; then IV and V lead back to home.
   + I–♭VI–♭VII–I rock, film C I A♭ ♭VI B♭ ♭VII C I Two major chords borrowed from the parallel minor climb by whole steps to home.
   + I–♭III–IV–I rock, blues C I E♭ ♭III F IV C I ♭III is borrowed from the parallel minor; the roots are notes of the minor pentatonic.
-  + The 12-bar blues, in brief blues C7 I7 F7 IV7 C7 I7 G7 V7 F7 IV7 C7 I7 All three chords are dominant 7ths, and home is one of them.
+  + I–V–♭VII–IV rock, pop C I G V B♭ ♭VII F IV The Mixolydian loop with V in front.
+  + I–I7–IV–iv gospel, pop, jazz C I C7 I7 F IV Fm iv A line falls inside the chords, 1 ♭7 6 ♭6, on its way to 5.
+  + I–III7–vi pop, soul, jazz C I E7 III7 Am vi III7 is the dominant 7th of vi.
+  + I–II7–V7–I folk, jazz, classical C I D7 II7 G7 V7 C I II7 is the dominant 7th of V: the dominant’s own dominant.
+  + Turnaround with a dominant VI jazz, blues C I A7 VI7 Dm ii G7 V7 VI7 is the dominant 7th of ii, so the pull starts a chord earlier.
+  + iii7–vi7–ii7–V7 jazz Em7 iii7 Am7 vi7 Dm7 ii7 G7 V7 The turnaround with iii7 in place of home.
+  + Ragtime progression jazz, folk C I E7 III7 A7 VI7 D7 II7 G7 V7 C I A chain of dominant 7ths, each the dominant of the next.
+  + Circle of 5ths progression classical, jazz C I F IV B° vii° Em iii Am vi Dm ii G V C I Every root falls a 5th; from IV to vii° the 5th is a diminished one, which keeps the chain in the key.
+  + Royal road (J-pop) pop F IV G V Em iii Am vi V goes to iii in place of I, so the loop never quite comes home.
+  + I–ii–iii–IV pop, soul C I Dm ii Em iii F IV The key’s chords climbed by step.
+  + IV–iii–ii–I pop, soul F IV Em iii Dm ii C I The key’s chords stepping down to home.
+  + I–II–IV–I pop, rock C I D II F IV C I II brings the raised 4th, which falls back to 4 in IV.
+  + I–III–IV–iv rock, pop C I E III F IV Fm iv III and iv come from outside the key: 5 rises to ♯5 and 6, then falls back through ♭6.
+  + vi–II7–IV–I pop, rock Am vi D7 II7 F IV C I II7 goes to IV, not to V: its raised 4th falls a half step to 4.
   + Gospel and blues turn blues, gospel C I C7 I7 F7 IV7 F♯°7 ♯iv°7 C I G7 V7 ♯iv°7 lifts IV’s root a half step. Players often put home’s 5 in the bass next, so that it walks 4 ♯4 5.
   + IV–♯iv°7–V7–I gospel, jazz F IV F♯°7 ♯iv°7 G7 V7 C I The bass climbs by half steps, 4 ♯4 5; ♯iv°7 is the leading-tone chord of V.
   + I–♯i°7–ii7–V7 jazz C I C♯°7 ♯i°7 Dm7 ii7 G7 V7 ♯i°7 fills the step between I and ii: it is the leading-tone chord of ii.
   + Backdoor ii–V jazz, soul Fmaj7 IVmaj7 Fm7 iv7 B♭7 ♭VII7 Cmaj7 Imaj7 iv7 and ♭VII7 are borrowed from the parallel minor, and ♭VII7 steps up to home.
   + Major line cliché pop, jazz C I C+ I+ C6 I6 C7 I7 F IV One voice climbs by half steps over a held chord: 5 ♯5 6 ♭7. The ♭7 then falls a half step to 6, the 3rd of IV.
-  + vi–II7–IV–I pop, rock Am vi D7 II7 F IV C I II7 goes to IV, not to V: its raised 4th falls a half step to 4.
 36 more
 Ways to end a phrase
   Authentic cadence G7 V7 C I The full close: the leading tone, 7, rises to 1, and V7’s own 7th, the key’s 4, falls to 3.
@@ -190,46 +190,46 @@ Make G minor home
 Progressions
 Chords in a row, in common use.
   Three-chord song folk, rock, pop E♭ I A♭ IV B♭7 V7 E♭ I Away from home, to the tension chord, and home: the three major chords of the key.
-  I–IV–V–IV rock, pop E♭ I A♭ IV B♭ V A♭ IV Up to V and back down by the way it came.
   Four-chord loop pop, rock E♭ I B♭ V Cm vi A♭ IV Four chords that go round: IV leads back to I with home’s own note held.
-  vi–IV–I–V pop, rock Cm vi A♭ IV E♭ I B♭ V The four-chord loop begun on vi, for a darker start.
   50s progression pop, soul E♭ I Cm vi A♭ IV B♭ V Doo-wop’s loop: home, its relative minor, and the walk back up through IV and V.
+  ii–V–I jazz, pop, classical Fm ii B♭ V E♭ I Two falls of a 5th that land on home.
+  The 12-bar blues, in brief blues E♭7 I7 A♭7 IV7 E♭7 I7 B♭7 V7 A♭7 IV7 E♭7 I7 All three chords are dominant 7ths, and home is one of them.
+  + vi–IV–I–V pop, rock Cm vi A♭ IV E♭ I B♭ V The four-chord loop begun on vi, for a darker start.
+  + I–IV–V–IV rock, pop E♭ I A♭ IV B♭ V A♭ IV Up to V and back down by the way it came.
   + I–V–IV–I rock, folk E♭ I B♭ V A♭ IV E♭ I V steps down to IV on the way home, as rock and blues do.
   + Two-chord vamp folk, gospel, rock E♭ I A♭ IV Two chords rocking: home’s root is held between them.
-  + I–V–ii–IV pop, rock E♭ I B♭ V Fm ii A♭ IV The four-chord loop with ii in vi’s place.
   + I–ii–IV–V pop, folk E♭ I Fm ii A♭ IV B♭ V ii and IV share two notes and one job, the way to V.
-  + ii–V–I jazz, pop, classical Fm ii B♭ V E♭ I Two falls of a 5th that land on home.
+  + I–V–ii–IV pop, rock E♭ I B♭ V Fm ii A♭ IV The four-chord loop with ii in vi’s place.
   + I–iii–IV–V pop, folk E♭ I Gm iii A♭ IV B♭ V iii keeps two of home’s notes before the climb to V.
-  + Pachelbel’s sequence classical, pop E♭ I B♭ V Cm vi Gm iii A♭ IV E♭ I A♭ IV B♭ V One pattern three times, a 3rd lower each time: the bass falls a 4th and steps up. Then V turns it back to home.
-  + Royal road (J-pop) pop A♭ IV B♭ V Gm iii Cm vi V goes to iii in place of I, so the loop never quite comes home.
-  + I–IV–vi–V pop, rock E♭ I A♭ IV Cm vi B♭ V The four-chord loop in another order: V leads back to I each time round.
-  + IV–V–vi pop, film A♭ IV B♭ V Cm vi The bass climbs by step, and vi takes the place of home.
-  + vi–V–IV–V rock, pop Cm vi B♭ V A♭ IV B♭ V Down by step and back, around vi.
-  + I–ii–iii–IV pop, soul E♭ I Fm ii Gm iii A♭ IV The key’s chords climbed by step.
-  + IV–iii–ii–I pop, soul A♭ IV Gm iii Fm ii E♭ I The key’s chords stepping down to home.
-  + vi–ii–V–I jazz, pop Cm vi Fm ii B♭ V E♭ I Falls of a 5th from vi all the way home.
-  + Circle of 5ths progression classical, jazz E♭ I A♭ IV D° vii° Gm iii Cm vi Fm ii B♭ V E♭ I Every root falls a 5th; from IV to vii° the 5th is a diminished one, which keeps the chain in the key.
-  + ii–V–I jazz Fm7 ii7 B♭7 V7 E♭maj7 Imaj7 The 7th of each chord falls to the 3rd of the next, and home keeps its major 7th.
+  + ii–V–I in 7ths jazz Fm7 ii7 B♭7 V7 E♭maj7 Imaj7 The 7th of each chord falls to the 3rd of the next, and home keeps its major 7th.
   + Turnaround jazz, pop E♭maj7 Imaj7 Cm7 vi7 Fm7 ii7 B♭7 V7 Four chords that turn back to the top: vi, ii and V fall by 5ths.
-  + iii7–vi7–ii7–V7 jazz Gm7 iii7 Cm7 vi7 Fm7 ii7 B♭7 V7 The turnaround with iii7 in place of home.
-  + Turnaround with a dominant VI jazz, blues E♭ I C7 VI7 Fm ii B♭7 V7 VI7 is the dominant 7th of ii, so the pull starts a chord earlier.
-  + Ragtime progression jazz, folk E♭ I G7 III7 C7 VI7 F7 II7 B♭7 V7 E♭ I A chain of dominant 7ths, each the dominant of the next.
-  + I–II7–V7–I folk, jazz, classical E♭ I F7 II7 B♭7 V7 E♭ I II7 is the dominant 7th of V: the dominant’s own dominant.
-  + I–II–IV–I pop, rock E♭ I F II A♭ IV E♭ I II brings the raised 4th, which falls back to 4 in IV.
-  + I–I7–IV–iv gospel, pop, jazz E♭ I E♭7 I7 A♭ IV A♭m iv A line falls inside the chords, 1 ♭7 6 ♭6, on its way to 5.
-  + I–III–IV–iv rock, pop E♭ I G III A♭ IV A♭m iv III and iv come from outside the key: 5 rises to ♯5 and 6, then falls back through ♭6.
-  + I–III7–vi pop, soul, jazz E♭ I G7 III7 Cm vi III7 is the dominant 7th of vi.
+  + vi–ii–V–I jazz, pop Cm vi Fm ii B♭ V E♭ I Falls of a 5th from vi all the way home.
   + Mixolydian loop rock E♭ I D♭ ♭VII A♭ IV E♭ I Two falls of a 4th, ♭VII to IV to I: the plagal move twice, with no leading tone.
-  + I–V–♭VII–IV rock, pop E♭ I B♭ V D♭ ♭VII A♭ IV The Mixolydian loop with V in front.
+  + I–IV–vi–V pop, rock E♭ I A♭ IV Cm vi B♭ V The four-chord loop in another order: V leads back to I each time round.
+  + vi–V–IV–V rock, pop Cm vi B♭ V A♭ IV B♭ V Down by step and back, around vi.
+  + IV–V–vi pop, film A♭ IV B♭ V Cm vi The bass climbs by step, and vi takes the place of home.
+  + Pachelbel’s sequence classical, pop E♭ I B♭ V Cm vi Gm iii A♭ IV E♭ I A♭ IV B♭ V The bass falls a 4th three times, starting a 3rd lower each time; then IV and V lead back to home.
   + I–♭VI–♭VII–I rock, film E♭ I C♭ ♭VI D♭ ♭VII E♭ I Two major chords borrowed from the parallel minor climb by whole steps to home.
   + I–♭III–IV–I rock, blues E♭ I G♭ ♭III A♭ IV E♭ I ♭III is borrowed from the parallel minor; the roots are notes of the minor pentatonic.
-  + The 12-bar blues, in brief blues E♭7 I7 A♭7 IV7 E♭7 I7 B♭7 V7 A♭7 IV7 E♭7 I7 All three chords are dominant 7ths, and home is one of them.
+  + I–V–♭VII–IV rock, pop E♭ I B♭ V D♭ ♭VII A♭ IV The Mixolydian loop with V in front.
+  + I–I7–IV–iv gospel, pop, jazz E♭ I E♭7 I7 A♭ IV A♭m iv A line falls inside the chords, 1 ♭7 6 ♭6, on its way to 5.
+  + I–III7–vi pop, soul, jazz E♭ I G7 III7 Cm vi III7 is the dominant 7th of vi.
+  + I–II7–V7–I folk, jazz, classical E♭ I F7 II7 B♭7 V7 E♭ I II7 is the dominant 7th of V: the dominant’s own dominant.
+  + Turnaround with a dominant VI jazz, blues E♭ I C7 VI7 Fm ii B♭7 V7 VI7 is the dominant 7th of ii, so the pull starts a chord earlier.
+  + iii7–vi7–ii7–V7 jazz Gm7 iii7 Cm7 vi7 Fm7 ii7 B♭7 V7 The turnaround with iii7 in place of home.
+  + Ragtime progression jazz, folk E♭ I G7 III7 C7 VI7 F7 II7 B♭7 V7 E♭ I A chain of dominant 7ths, each the dominant of the next.
+  + Circle of 5ths progression classical, jazz E♭ I A♭ IV D° vii° Gm iii Cm vi Fm ii B♭ V E♭ I Every root falls a 5th; from IV to vii° the 5th is a diminished one, which keeps the chain in the key.
+  + Royal road (J-pop) pop A♭ IV B♭ V Gm iii Cm vi V goes to iii in place of I, so the loop never quite comes home.
+  + I–ii–iii–IV pop, soul E♭ I Fm ii Gm iii A♭ IV The key’s chords climbed by step.
+  + IV–iii–ii–I pop, soul A♭ IV Gm iii Fm ii E♭ I The key’s chords stepping down to home.
+  + I–II–IV–I pop, rock E♭ I F II A♭ IV E♭ I II brings the raised 4th, which falls back to 4 in IV.
+  + I–III–IV–iv rock, pop E♭ I G III A♭ IV A♭m iv III and iv come from outside the key: 5 rises to ♯5 and 6, then falls back through ♭6.
+  + vi–II7–IV–I pop, rock Cm vi F7 II7 A♭ IV E♭ I II7 goes to IV, not to V: its raised 4th falls a half step to 4.
   + Gospel and blues turn blues, gospel E♭ I E♭7 I7 A♭7 IV7 A°7 ♯iv°7 E♭ I B♭7 V7 ♯iv°7 lifts IV’s root a half step. Players often put home’s 5 in the bass next, so that it walks 4 ♯4 5.
   + IV–♯iv°7–V7–I gospel, jazz A♭ IV A°7 ♯iv°7 B♭7 V7 E♭ I The bass climbs by half steps, 4 ♯4 5; ♯iv°7 is the leading-tone chord of V.
   + I–♯i°7–ii7–V7 jazz E♭ I E°7 ♯i°7 Fm7 ii7 B♭7 V7 ♯i°7 fills the step between I and ii: it is the leading-tone chord of ii.
   + Backdoor ii–V jazz, soul A♭maj7 IVmaj7 A♭m7 iv7 D♭7 ♭VII7 E♭maj7 Imaj7 iv7 and ♭VII7 are borrowed from the parallel minor, and ♭VII7 steps up to home.
   + Major line cliché pop, jazz E♭ I E♭+ I+ E♭6 I6 E♭7 I7 A♭ IV One voice climbs by half steps over a held chord: 5 ♯5 6 ♭7. The ♭7 then falls a half step to 6, the 3rd of IV.
-  + vi–II7–IV–I pop, rock Cm vi F7 II7 A♭ IV E♭ I II7 goes to IV, not to V: its raised 4th falls a half step to 4.
 36 more
 Ways to end a phrase
   Authentic cadence B♭7 V7 E♭ I The full close: the leading tone, 7, rises to 1, and V7’s own 7th, the key’s 4, falls to 3.

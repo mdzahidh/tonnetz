@@ -138,9 +138,9 @@ Note 5 of C major
 G in C major
 Degrees count from home, C, against the major scale.
 Chords in C major with G in them
-C
 G
 G7
+C
 Em
 Chords built on G
 Triads
@@ -160,9 +160,9 @@ Note 2 of C major
 D in C major
 Degrees count from home, C, against the major scale.
 Chords in C major with D in them
+Dm
 G
 G7
-Dm
 B°
 Chords built on D
 Triads
@@ -182,8 +182,8 @@ Note 6 of C major
 A in C major
 Degrees count from home, C, against the major scale.
 Chords in C major with A in them
-F
 Am
+F
 Dm
 Chords built on A
 Triads
@@ -203,9 +203,9 @@ Note 3 of C major
 E in C major
 Degrees count from home, C, against the major scale.
 Chords in C major with E in them
+Em
 C
 Am
-Em
 Chords built on E
 Triads
 E
@@ -224,10 +224,10 @@ Note 7 of C major
 B in C major
 Degrees count from home, C, against the major scale.
 Chords in C major with B in them
+B°
 G
 G7
 Em
-B°
 Chords built on B
 Triads
 B
@@ -339,8 +339,8 @@ Note ♭6 of C♯ minor
 A in C♯ minor
 Degrees count from home, C♯, against the major scale.
 Chords in C♯ minor with A in them
-F♯m
 A
+F♯m
 D♯°
 Chords built on A
 Triads
@@ -360,9 +360,9 @@ Note ♭3 of C♯ minor
 E in C♯ minor
 Degrees count from home, C♯, against the major scale.
 Chords in C♯ minor with E in them
+E
 C♯m
 A
-E
 Chords built on E
 Triads
 E
@@ -381,8 +381,8 @@ Note ♭7 of C♯ minor
 B in C♯ minor
 Degrees count from home, C♯, against the major scale.
 Chords in C♯ minor with B in them
-E
 B
+E
 G♯m
 Chords built on B
 Triads
@@ -445,11 +445,11 @@ Note 5 of C♯ minor
 G♯ in C♯ minor
 Degrees count from home, C♯, against the major scale.
 Chords in C♯ minor with G♯ in them
-C♯m
 G♯
 G♯7
-E
 G♯m
+C♯m
+E
 Chords built on G♯
 Triads
 G♯
@@ -468,11 +468,11 @@ Note 2 of C♯ minor
 D♯ in C♯ minor
 Degrees count from home, C♯, against the major scale.
 Chords in C♯ minor with D♯ in them
+D♯°
 G♯
 G♯7
 B
 G♯m
-D♯°
 Chords built on D♯
 Triads
 D♯
@@ -624,9 +624,9 @@ Note 5 of E♭ major
 B♭ in E♭ major
 Degrees count from home, E♭, against the major scale.
 Chords in E♭ major with B♭ in them
-E♭
 B♭
 B♭7
+E♭
 Gm
 Chords built on B♭
 Triads
@@ -646,9 +646,9 @@ Note 2 of E♭ major
 F in E♭ major
 Degrees count from home, E♭, against the major scale.
 Chords in E♭ major with F in them
+Fm
 B♭
 B♭7
-Fm
 D°
 Chords built on F
 Triads
@@ -668,8 +668,8 @@ Note 6 of E♭ major
 C in E♭ major
 Degrees count from home, E♭, against the major scale.
 Chords in E♭ major with C in them
-A♭
 Cm
+A♭
 Fm
 Chords built on C
 Triads
@@ -689,9 +689,9 @@ Note 3 of E♭ major
 G in E♭ major
 Degrees count from home, E♭, against the major scale.
 Chords in E♭ major with G in them
+Gm
 E♭
 Cm
-Gm
 Chords built on G
 Triads
 G
@@ -710,10 +710,10 @@ Note 7 of E♭ major
 D in E♭ major
 Degrees count from home, E♭, against the major scale.
 Chords in E♭ major with D in them
+D°
 B♭
 B♭7
 Gm
-D°
 Chords built on D
 Triads
 D
@@ -825,8 +825,8 @@ Note ♭6 of D♯ minor
 B in D♯ minor
 Degrees count from home, D♯, against the major scale.
 Chords in D♯ minor with B in them
-G♯m
 B
+G♯m
 E♯°
 Chords built on B
 Triads
@@ -846,9 +846,9 @@ Note ♭3 of D♯ minor
 F♯ in D♯ minor
 Degrees count from home, D♯, against the major scale.
 Chords in D♯ minor with F♯ in them
+F♯
 D♯m
 B
-F♯
 Chords built on F♯
 Triads
 F♯
@@ -867,8 +867,8 @@ Note ♭7 of D♯ minor
 C♯ in D♯ minor
 Degrees count from home, D♯, against the major scale.
 Chords in D♯ minor with C♯ in them
-F♯
 C♯
+F♯
 A♯m
 Chords built on C♯
 Triads
@@ -931,11 +931,11 @@ Note 5 of D♯ minor
 A♯ in D♯ minor
 Degrees count from home, D♯, against the major scale.
 Chords in D♯ minor with A♯ in them
-D♯m
 A♯
 A♯7
-F♯
 A♯m
+D♯m
+F♯
 Chords built on A♯
 Triads
 A♯
@@ -954,11 +954,11 @@ Note 2 of D♯ minor
 E♯ in D♯ minor
 Degrees count from home, D♯, against the major scale.
 Chords in D♯ minor with E♯ in them
+E♯°
 A♯
 A♯7
 C♯
 A♯m
-E♯°
 Chords built on F
 Triads
 F
@@ -1070,8 +1070,8 @@ Note ♭6 of F♯ minor
 D in F♯ minor
 Degrees count from home, F♯, against the major scale.
 Chords in F♯ minor with D in them
-Bm
 D
+Bm
 G♯°
 Chords built on D
 Triads
@@ -1091,9 +1091,9 @@ Note ♭3 of F♯ minor
 A in F♯ minor
 Degrees count from home, F♯, against the major scale.
 Chords in F♯ minor with A in them
+A
 F♯m
 D
-A
 Chords built on A
 Triads
 A
@@ -1112,8 +1112,8 @@ Note ♭7 of F♯ minor
 E in F♯ minor
 Degrees count from home, F♯, against the major scale.
 Chords in F♯ minor with E in them
-A
 E
+A
 C♯m
 Chords built on E
 Triads
@@ -1176,11 +1176,11 @@ Note 5 of F♯ minor
 C♯ in F♯ minor
 Degrees count from home, F♯, against the major scale.
 Chords in F♯ minor with C♯ in them
-F♯m
 C♯
 C♯7
-A
 C♯m
+F♯m
+A
 Chords built on C♯
 Triads
 C♯
@@ -1199,11 +1199,11 @@ Note 2 of F♯ minor
 G♯ in F♯ minor
 Degrees count from home, F♯, against the major scale.
 Chords in F♯ minor with G♯ in them
+G♯°
 C♯
 C♯7
 E
 C♯m
-G♯°
 Chords built on G♯
 Triads
 G♯
@@ -1315,8 +1315,8 @@ Note ♭6 of A minor
 F in A minor
 Degrees count from home, A, against the major scale.
 Chords in A minor with F in them
-Dm
 F
+Dm
 B°
 Chords built on F
 Triads
@@ -1336,9 +1336,9 @@ Note ♭3 of A minor
 C in A minor
 Degrees count from home, A, against the major scale.
 Chords in A minor with C in them
+C
 Am
 F
-C
 Chords built on C
 Triads
 C
@@ -1357,8 +1357,8 @@ Note ♭7 of A minor
 G in A minor
 Degrees count from home, A, against the major scale.
 Chords in A minor with G in them
-C
 G
+C
 Em
 Chords built on G
 Triads
@@ -1421,11 +1421,11 @@ Note 5 of A minor
 E in A minor
 Degrees count from home, A, against the major scale.
 Chords in A minor with E in them
-Am
 E
 E7
-C
 Em
+Am
+C
 Chords built on E
 Triads
 E
@@ -1444,11 +1444,11 @@ Note 2 of A minor
 B in A minor
 Degrees count from home, A, against the major scale.
 Chords in A minor with B in them
+B°
 E
 E7
 G
 Em
-B°
 Chords built on B
 Triads
 B

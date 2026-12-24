@@ -91,10 +91,13 @@ export function renderNotePanel(box: HTMLElement, note: string, alt: string | un
   else if (!k.onScale) keyBody.push(H('div', { class: 'outside' },
     H('p', {}, beginner ? 'It is not one of the key’s seven notes.' : k.off ?? 'A chromatic note here: it passes between the scale’s notes.')));
   else if (k.name && !beginner) keyBody.push(H('p', { class: 'prole' }, H('b', {}, k.name[0].toUpperCase() + k.name.slice(1)), `: ${k.tendency}.`));
-  if (k.inChords.length) keyBody.push(sec(beginner ? `Chords in ${keyName} with ${n} in them` : `The key’s chords that hold ${n}`, H('ol', { class: 'into plain' },
-    ...k.inChords.map(c => chordRow(c.chord, c.numeral, c.root, c.quality, beginner ? '' : `its ${c.part}`)))));
-  if (k.onIt.length && !beginner) keyBody.push(sec(`The key’s chords on ${n}`, H('ol', { class: 'into plain' },
-    ...k.onIt.map(c => chordRow(c.chord, c.numeral, c.root, c.quality, (c.quality === '7' || c.quality === '') && key.kind === 'm' && !key.mode && (pcOf(c.root) - pcOf(key.tonic) + 12) % 12 === 7 ? 'with the raised 7th (harmonic minor)' : ''   /* only V and V7 hold it (R7E1) */)))));
+  // the key's chords that hold it, in one list: those built on it first (a minor key's V and V7 before its v and v7, F120)
+  const fifth = key.kind === 'm' && !key.mode && mod(pc - pcOf(key.tonic), 12) === 7, big = (q: string) => fifth && (q === '' || q === '7');
+  const on = beginner ? [] : [...k.onIt].sort((a, b) => +big(b.quality) - +big(a.quality)), had = new Set(on.map(c => pretty(c.chord)));
+  const held = [...k.inChords].sort((a, b) => +(pcOf(b.root) === pc) - +(pcOf(a.root) === pc) || (pcOf(a.root) === pc ? +big(b.quality) - +big(a.quality) : 0)).filter(c => !had.has(pretty(c.chord)));
+  if (on.length + held.length) keyBody.push(sec(beginner ? `Chords in ${keyName} with ${n} in them` : `The key’s chords that hold ${n}`, H('ol', { class: 'into plain' },
+    ...on.map(c => chordRow(c.chord, c.numeral, c.root, c.quality, `its root${big(c.quality) ? ', with the raised 7th (harmonic minor)' : ''}`)),   /* only V and V7 hold it (R7E1) */
+    ...held.map(c => chordRow(c.chord, c.numeral, c.root, c.quality, beginner ? '' : `its ${c.part}`)))));
   if (k.facts.length && !beginner) keyBody.push(sec('Worth knowing', H('ul', { class: 'facts' }, ...k.facts.map(f => H('li', {}, f)))));
   // its pure pitch: Advanced only, from the lattice point clicked (N5)
   if (adv && pure?.length) keyBody.push(sec('Pure pitch', H('ul', { class: 'facts' }, ...pure.map(f => H('li', {}, f)))));
