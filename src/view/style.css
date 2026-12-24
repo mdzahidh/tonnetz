@@ -1241,7 +1241,7 @@ svg.map.building :is(g.note, g.tri) { cursor: copy; }
 .dist-menu [aria-checked="true"] { font-weight: 700; }
 
 /* the triads' strings: a menu behind a button that names the set (F114) */
-.ds-tools .sets { position: relative; overflow: visible; } :is(.ds-tools, .ds-row) .seg.small button { padding-inline: 7px; min-width: 0; } .ds-line { gap: 5px 6px; } .ds-tools .dbass select { padding-inline: 5px 2px; }
+.ds-tools .sets { position: relative; overflow: visible; } :is(.ds-tools, .ds-row) .seg.small button { padding-inline: 7px; min-width: 0; } .ds-line { gap: 5px 6px; } .ds-tools :is(.dbass, .dsound) select { padding-inline: 5px 2px; }
 .sets-more { min-width: 0; display: inline-flex; align-items: center; gap: 5px; }
 .sets-more[aria-expanded="true"] svg { transform: rotate(180deg); }
 .set-list { display: none; }
@@ -1309,8 +1309,9 @@ svg.map .seam path, .seam-key path { fill: var(--accent); }
 .dock-name.added { animation: added 1.2s ease-out; }
 @keyframes added { 0%, 40% { background: var(--gold); color: var(--ink); } }
 :is(.dock-name, .cicon):focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
-.dbass { display: inline-flex; align-items: center; gap: 5px; font-size: var(--fs-small); color: var(--ink-2); }
-.dbass select { height: 28px; border: 1px solid var(--card-border); border-radius: var(--radius-sm); background: var(--card); padding: 0 4px; font-size: var(--fs-small); font-weight: 600; color: var(--ink); }
+.dbass, .dsound { display: inline-flex; align-items: center; gap: 5px; font-size: var(--fs-small); color: var(--ink-2); }
+.snd-state { display: inline-flex; align-items: center; gap: 5px; } .snd-state:empty { display: none; }
+:is(.dbass, .dsound) select { height: 28px; border: 1px solid var(--card-border); border-radius: var(--radius-sm); background: var(--card); padding: 0 4px; font-size: var(--fs-small); font-weight: 600; color: var(--ink); }
 .addb rect { fill: var(--add-soft); } .addb:hover rect { fill: var(--add); } .addb:hover { color: var(--on-ink) !important; } .addb:focus-visible { outline: none; } .addb:focus-visible rect { stroke: var(--accent); }
 /* the Composer (DO-6, DO-14): its tools in one row, then the timeline, scrolled sideways */
 .dock-pane[hidden], .dock-comp[hidden] { display: none; }

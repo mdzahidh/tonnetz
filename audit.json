@@ -116,6 +116,10 @@
     "shipped_kb_gzip": 250
   },
   "allowed_hosts": {
+    "fetch(": {
+      "file": "src/view/guitars.ts",
+      "why": "the app's own recorded guitar, a file of the app itself, when the user chooses it (F132, 2026-12-24)"
+    },
     "cloud.umami.is": {
       "file": "src/view/analytics.ts",
       "why": "anonymous visit counts, no cookie, on the published site only (Zahid, 2026-12-17)"

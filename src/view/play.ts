@@ -1,6 +1,7 @@
-// Chords in a row, heard (COMP-2, DO-5): synthesized in the browser, nothing loaded, started only by a click (DO-8). What
+// Chords in a row, heard (COMP-2, DO-5): synthesized in the browser or on a recorded guitar (guitars.ts, F132), started only by a click (DO-8). What
 // is heard is what is said: from chord to chord each voice moves as the app's voice line says (voiceMoves), over the
-// chord's bass. `voicing` is pure; the rest is Web Audio, one oscillator a note.
+// chord's bass. `voicing` is pure; the rest is Web Audio, one source a note.
+import { arriving, guitar, nearest } from './guitars';
 import { pcOf } from './theory';
 import { voiceMoves } from './transitions';
 
@@ -48,28 +49,46 @@ function audio(): { c: AudioContext; bus: GainNode } | null {
   const bus = ctx.createGain(); bus.connect(out!); if (ctx.state !== 'running') void ctx.resume();      // (suspended; or, in Safari, interrupted by a call)
   return { c: ctx, bus };
 }
+type Live = Set<AudioScheduledSourceNode>;
+/** one note on the guitar chosen, let ring for its time and then stopped by the hand; false: there is none, the synth plays it */
+function pluck(c: AudioContext, bus: AudioNode, live: Live, midi: number, t: number, dur: number, loud: number): boolean {
+  const gt = guitar(); if (!gt) return false;
+  const n = nearest(gt.notes, midi), rate = 2 ** ((midi - n.key) / 12), x = c.createBufferSource(), g = c.createGain(), end = Math.min(t + dur, t + (n.end - n.at) / rate);
+  x.buffer = gt.buffer; x.playbackRate.value = rate; g.gain.setValueAtTime(loud, t); g.gain.setValueAtTime(loud, Math.max(t, end - 0.03)); g.gain.linearRampToValueAtTime(0, end + 0.07);
+  x.connect(g); g.connect(bus); x.start(t, n.at); x.stop(end + 0.1); live.add(x); x.onended = () => { live.delete(x); g.disconnect(); };
+  return true;
+}
+/** begun at once, or when the guitar chosen has come; the way to stop it, before or after */
+function whenReady(begin: () => (() => void) | null, stopped: () => void): () => void {
+  const w = arriving(); if (!w) return begin() ?? (() => {});
+  let off = false, stop: (() => void) | null = null;
+  stopNow = () => { off = true; stopNow = null; stopped(); };
+  void w.then(() => { if (!off) { stopNow = null; stop = begin(); } });
+  return () => { if (stop) stop(); else { off = true; stopNow = null; } };
+}
 /** play the chords, `sec` seconds each; `step(i)` as each begins, `step(null)` once at the end or when stopped. Call it inside the click handler: Safari starts sound only there */
 export function playChords(chords: Sounding[], step: (i: number | null) => void, sec = 1.15): boolean {
   stopPlaying();
   const a = audio(); if (!a) return false;
-  const { c, bus } = a, live = new Set<OscillatorNode>(), timers: number[] = [], vs = voicing(chords);
+  const { c, bus } = a, live: Live = new Set(), timers: number[] = [], vs = voicing(chords);
   let over = false;
   const end = () => { if (over) return; over = true; stopNow = null; timers.forEach(clearTimeout); const t = c.currentTime;
     bus.gain.setValueAtTime(1, t); bus.gain.linearRampToValueAtTime(0, t + 0.06); live.forEach(o => { try { o.stop(t + 0.08); } catch { /* done */ } }); step(null); };
-  stopNow = end;
   const chord = (i: number) => {
     if (over) return;
     step(i);
     const t0 = c.currentTime + 0.02, dur = sec * (i === vs.length - 1 ? 1.8 : 1);
     vs[i].forEach((m, k) => {
-      const o = c.createOscillator(), g = c.createGain(), t = t0 + k * 0.014;      // a light strum, the bass first
+      const t = t0 + k * 0.014;      // a light strum, the bass first
+      if (pluck(c, bus, live, m, t, dur, k ? 1 : 1.2)) return;
+      const o = c.createOscillator(), g = c.createGain();
       o.setPeriodicWave(wave!); o.frequency.value = 440 * 2 ** ((m - 69) / 12);
       g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(k ? 0.6 : 0.9, t + 0.012); g.gain.exponentialRampToValueAtTime(0.2, t + dur * 0.9); g.gain.linearRampToValueAtTime(0, t + dur + 0.05);
       o.connect(g); g.connect(bus); o.start(t); o.stop(t + dur + 0.1); live.add(o); o.onended = () => live.delete(o);
     });
     timers.push(window.setTimeout(() => { if (i + 1 < vs.length) chord(i + 1); else end(); }, dur * 1000));
   };
-  chord(0);
+  whenReady(() => { stopNow = end; chord(0); return end; }, () => step(null));
   return true;
 }
 
@@ -105,14 +124,16 @@ const AHEAD = 2.5;
  *  exact however busy the page is and a long song costs no more than a short one; and what is shown follows what is heard, not what the clock has got to */
 export function playSong(slots: Timed[], o: TimedPlay): (() => void) | null {
   stopPlaying();
-  const a = audio(); if (!a) return null;
-  interface Round { t0: number; from: number; plan: ReturnType<typeof schedule>; live: Set<OscillatorNode>; note: number; tick: number }
+  const a = audio(); return a && whenReady(() => runSong(a, slots, o), () => o.done(false));
+}
+function runSong(a: { c: AudioContext; bus: GainNode }, slots: Timed[], o: TimedPlay): () => void {
+  interface Round { t0: number; from: number; plan: ReturnType<typeof schedule>; live: Live; note: number; tick: number }
   const { c, bus } = a, beat = 60 / o.bpm;
   let over = false, raf = 0, lag: number | null = null, cost = 0.03;
   // (after the next paint: how long the chord took from the frame that drew it)
   const paint = new MessageChannel(); let drawnAt = 0;
   paint.port1.onmessage = () => { cost += (Math.min(0.15, (performance.now() - drawnAt) / 1000) - cost) * 0.4; };
-  const lay = (t0: number, from: number): Round => { const r = { t0, from, plan: schedule(slots, from, o.meter), live: new Set<OscillatorNode>(), note: 0, tick: 0 }; feed(r); return r; };
+  const lay = (t0: number, from: number): Round => { const r = { t0, from, plan: schedule(slots, from, o.meter), live: new Set() as Live, note: 0, tick: 0 }; feed(r); return r; };
   /** its notes and clicks up to a little ahead of the clock */
   const feed = (r: Round) => {
     const { t0, plan, live } = r, far = c.currentTime + AHEAD;
@@ -120,7 +141,7 @@ export function playSong(slots: Timed[], o: TimedPlay): (() => void) | null {
       const x = c.createOscillator(), g = c.createGain(); if (w) x.setPeriodicWave(w); x.frequency.value = hz; shape(g.gain);
       x.connect(g); g.connect(bus); x.start(t); x.stop(to); live.add(x); x.onended = () => { live.delete(x); g.disconnect(); };
     };
-    for (let n = plan.notes[r.note]; n && t0 + n.at * beat < far; n = plan.notes[++r.note]) { const { ms, at, beats } = n; if (t0 + (at + beats) * beat > c.currentTime) ms.forEach((m, k) => { const t = t0 + at * beat + k * 0.012, dur = beats * beat;
+    for (let n = plan.notes[r.note]; n && t0 + n.at * beat < far; n = plan.notes[++r.note]) { const { ms, at, beats } = n; if (t0 + (at + beats) * beat > c.currentTime) ms.forEach((m, k) => { const t = t0 + at * beat + k * 0.012, dur = beats * beat; if (pluck(c, bus, live, m, t, dur, k ? 1 : 1.2)) return;
       osc(440 * 2 ** ((m - 69) / 12), t, t + dur + 0.1, g => { g.setValueAtTime(0, t); g.linearRampToValueAtTime(k ? 0.6 : 0.95, t + 0.01); g.exponentialRampToValueAtTime(Math.max(0.02, 0.6 * 0.5 ** dur), t + dur * 0.94); g.linearRampToValueAtTime(0, t + dur + 0.04); }, wave!); }); }
     for (let q = plan.clicks[r.tick]; q && t0 + q.at * beat < far; q = plan.clicks[++r.tick]) { const t = t0 + q.at * beat; if (!o.click() || t < c.currentTime - 0.05) continue; osc(q.first ? 1760 : 1175, t, t + 0.06, g => { g.setValueAtTime(q.first ? 0.8 : 0.5, t); g.exponentialRampToValueAtTime(0.001, t + 0.05); }); }
   };

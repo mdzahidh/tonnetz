@@ -5,6 +5,7 @@
 // own root (D Dorian counts from D: 1 2 ♭3 4 5 6 ♭7) or the chord's root (G7: 1 3 5 ♭7, the other notes as
 // tensions 9 11 13). The key's home is marked by a red star at each of its dots. Beside the neck, the scale's
 // table and its modes. The chord's scale and its avoid notes are here too, on the chord.
+import { soundPicker } from './guitars';
 import { asLeadingTone7, saysLess } from './chordRead';
 import { withBass } from './chordBuild';
 import type { Frets } from './grips';
@@ -748,7 +749,7 @@ export function renderDock(el: HTMLElement, o: DockInput) {
   // shape; the triads, another thing to see, on a line of their own)
   const line = (...k: Node[]) => (k.length ? [H('div', { class: 'ds-line' }, ...k)] : []), sets = groups.filter(g => g.classList.contains('sets'));
   const shaped = groups.filter(g => !sets.includes(g)), last = shaped.pop();
-  const tools = H('div', { class: 'ds-tools' }, ...line(...shaped, ...(last ? [H('span', { class: 'ds-shape' }, last, ...puts)] : [])), ...line(...sets, ...caption.filter(e => (e as HTMLElement).classList.contains('alts'))));
+  const tools = H('div', { class: 'ds-tools' }, ...line(...shaped, ...(last ? [H('span', { class: 'ds-shape' }, last, ...puts)] : [])), ...line(...sets, ...caption.filter(e => (e as HTMLElement).classList.contains('alts')), soundPicker()));
   // the two rows over the frets say whose they are, each with the article on the boxes (F166)
   const head = (cls: string, t: string) => { const a = S('svg', { viewBox: '0 0 14 10', width: 14, height: 10, 'aria-hidden': 'true' });
     a.append(S('path', { d: 'M1 5h11M8.500 1.500 12 5 8.500 8.500', fill: 'none', stroke: 'currentColor', 'stroke-width': 1.6, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' })); return H('div', { class: `boxhead ${cls}` }, info('boxes'), H('span', {}, t.split(' ')[0], H('span', { class: 'w' }, t.slice(t.indexOf(' ')))), a); };
