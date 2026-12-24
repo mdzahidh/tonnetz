@@ -421,6 +421,7 @@ const composer = makeComposer({
     : triadQ(c) === '' && blues(bluesRoot()).chords.some(x => pcOf(x.root) === pcOf(c.root)) ? MAJOR_FILL : null; return f ? [f, inkOver(f)] : null; },
   // (moved to another key, home goes with it: the same kind of key, the same mode)
   move: tonic => { const r = pcOf(tonic); setHome(settings.mode === 'blues' ? [r, 'm'] : [home[2] ? mod(r - pcOf(keyOf().tonic) + place.key[0], 12) : r, place.key[1]], place.mode); },
+  called: t => { const k = keyOf(); return settings.mode === 'blues' ? `Blues in ${t}` : homeCalled(pcOf(t), k.kind, k.mode); },
   // (its shapes where the map keeps the key's region at the readable size with them, over the neck at its smallest)
   roomy: () => !wide.matches || svg.getBoundingClientRect().height - COMP_SHAPES - (settings.dockOpen ? SIDE_H + 18 : 42) - 10 >= mapNeed(),
   changed: () => { const n = composer?.count() ?? 0; compName.num.textContent = n ? String(n) : ''; requestAnimationFrame(fitPanels); },

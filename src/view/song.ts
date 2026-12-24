@@ -6,7 +6,7 @@ import { chordOf } from './chordRead';
 import type { TypedChord } from './chordText';
 import { everyGrip, type Frets } from './grips';
 import { pcOf, plainName, pretty, spellUp } from './theory';
-import { fingersFor, partsOf, TUNING, voicings } from './voicings';
+import { fingersFor, LAST_FRET, partsOf, TUNING, voicings } from './voicings';
 
 /** a chord (its name, and the shape chosen for it, if one was) or a rest, and its length */
 export interface Slot { name: string | null; beats: number; grip?: Frets }
@@ -18,7 +18,7 @@ export const MOST = 96, LONGEST = 16, BPM: [number, number] = [30, 300];
 export const gripText = (g: Frets) => { const xs = g.map(f => (f === null ? 'x' : String(f))); return xs.some(x => x.length > 1) ? xs.join('-') : xs.join(''); };
 export const readGrip = (s: string): Frets | null => {
   const xs = s.includes('-') ? s.split('-') : [...s];
-  return xs.length === 6 && xs.every(x => x === 'x' || /^\d{1,2}$/.test(x) && Number(x) <= 24) ? xs.map(x => (x === 'x' ? null : Number(x))) : null;
+  return xs.length === 6 && xs.every(x => x === 'x' || /^\d{1,2}$/.test(x) && Number(x) <= LAST_FRET) ? xs.map(x => (x === 'x' ? null : Number(x))) : null;
 };
 export const pitches = (g: Frets) => g.flatMap((f, s) => (f === null ? [] : [TUNING[s] + f]));
 /** does the shape play the chord: only its notes, three strings or more, its lowest note in the bass */
@@ -44,17 +44,17 @@ export function usualGrip(c: TypedChord): Frets | null {
 export const gripOf = (s: Slot): Frets | null => { const c = s.name ? chordOf(s.name) : null; return c && (s.grip && plays(s.grip, c) ? s.grip : usualGrip(c)); };
 
 // ---------------------------------------------------------------- the address
-const plain = (n: string) => n.replace(/♯/g, '#').replace(/♭/g, 'b').replace(/°/g, 'dim').replace(/ø7/g, 'm7b5');
+const plain = (n: string) => n.replace(/♯/g, '#').replace(/♭/g, 'b').replace(/°/g, 'dim');
 /** in an address: each slot its name in plain letters ("r" a rest), its beats where they are not a whole bar, its shape
  *  where one was chosen: "Dm7.2_G7.2_Cmaj7_r.2.". A row of names alone, as links before the Composer had it, reads as a
- *  bar each */
+ *  bar each. Read back, a shape no hand can hold is not taken: the chord gets its usual one */
 export const writeSong = (slots: Slot[], meter: number) => slots.map(s => [s.name ? plain(s.name) : 'r', ...(s.beats !== meter || s.grip ? [s.beats] : []), ...(s.name && s.grip ? [gripText(s.grip)] : [])].join('.')).join('_');
 export const readSong = (text: string, meter: number): Slot[] => text.split('_').slice(0, MOST).flatMap((x): Slot[] => {
   const [n, b, g] = x.split('.'), beats = b === undefined ? meter : Math.round(Number(b));
   if (!(beats >= 1 && beats <= LONGEST)) return [];
   if (n === 'r') return [{ name: null, beats }];
-  const c = chordOf(n.replace('dim', '°').replace('m7b5', 'ø7')), grip = c && g ? readGrip(g) : null;
-  return c ? [{ name: c.name, beats, ...(grip && plays(grip, c) ? { grip } : {}) }] : [];
+  const c = chordOf(n.replace('dim', '°')), grip = c && g ? readGrip(g) : null;
+  return c ? [{ name: c.name, beats, ...(grip && plays(grip, c) && fingersFor(grip) ? { grip } : {}) }] : [];
 });
 
 // ---------------------------------------------------------------- where things are

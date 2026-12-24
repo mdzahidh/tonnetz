@@ -271,7 +271,7 @@ export function renderDock(el: HTMLElement, o: DockInput) {
     if (five) { const out = [1, 2, 3, 4, 5, 6].filter(k => !five.at.includes(k)).map(k => names[(modePick + k) % 7]);
       about.push(`${pretty(scaleName)}: ${beginner ? `the ${keyName} scale` : `${modeRoot} ${MODES[modePick][0]}`} without its ${out.map(n => (beginner ? pretty(n) : `${degree(modeRoot, n)} (${pretty(n)})`)).join(' and ')}`); }
     else if (!beginner) about.push(isKey ? `${keyName}, the key you picked` : `${MODES[modePick][1]}: the ${keyName} scale from ${pretty(modeRoot)}`,
-      ...(modePick === LOCRIAN ? [`Its own chord, ${names[6]}°, has no perfect 5th to rest on, so Locrian is a scale to play over ${names[6]}ø7, not a home.`] : []));
+      ...(modePick === LOCRIAN ? [`Its own chord, ${names[6]}°, has no perfect 5th to rest on, so Locrian is a scale to play over ${names[6]}ø7, not a home; and neither the major nor the minor pentatonic lies in it.`] : []));
   }
 
   // ---- what is shown: the 1, each note's name and label, the notes drawn bold
@@ -404,7 +404,7 @@ export function renderDock(el: HTMLElement, o: DockInput) {
     // learn its boxes: RR2F4)
     const notes: [number, number][] = allOn
       ? [0, 1, 2, 3, 4, 5].flatMap(s => [...Array(LAST_FRET + 1).keys()].filter(f => showPcs.includes(pcAt(s, f))).map(f => [s, f] as [number, number]))
-      : (nut => [...nut, ...(copy ? nut.map(([s, f]) => { again.add(`${s},${f + 12}`); return [s, f + 12] as [number, number]; }) : [])])(
+      : (nut => [...nut, ...(copy ? nut.filter(([, f]) => f + 12 <= LAST_FRET).map(([s, f]) => { again.add(`${s},${f + 12}`); return [s, f + 12] as [number, number]; }) : [])])(
         bl && BLUES_SCALES[bluesPick][0] === 'blues scale' ? bluesInBox(pcOf(modeRoot), bx) : scaleInBox(showPcs, bx));
     for (const [s, f] of notes) bold.set(`${s},${f}`, pcAt(s, f));
   }

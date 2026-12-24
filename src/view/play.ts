@@ -45,7 +45,7 @@ function audio(): { c: AudioContext; bus: GainNode } | null {
     const lim = ctx.createDynamicsCompressor(); lim.threshold.value = -9; lim.ratio.value = 12;
     out = ctx.createGain(); out.gain.value = 0.16; out.connect(lim); lim.connect(ctx.destination);
   }
-  const bus = ctx.createGain(); bus.connect(out!); if (ctx.state === 'suspended') void ctx.resume();
+  const bus = ctx.createGain(); bus.connect(out!); if (ctx.state !== 'running') void ctx.resume();      // (suspended; or, in Safari, interrupted by a call)
   return { c: ctx, bus };
 }
 /** play the chords, `sec` seconds each; `step(i)` as each begins, `step(null)` once at the end or when stopped. Call it inside the click handler: Safari starts sound only there */
@@ -124,12 +124,15 @@ export function playSong(slots: Timed[], o: TimedPlay): (() => void) | null {
   /** the time round being heard, and those laid after it */
   const rounds: Round[] = [lay(c.currentTime + 0.05, o.from)], endOf = (r: Round) => r.t0 + r.plan.end * beat;
   const drop = (r: Round, t: number) => r.live.forEach(x => { try { x.stop(t); } catch { /* done */ } });
+  let stood = 0, was = -1;
   const ahead = () => {
     if (over) return;
+    while (rounds[1] && rounds[1].t0 < c.currentTime - AHEAD) rounds.shift();      // (a page in the background draws no frames)
     if (!o.again()) { while (rounds.length > 1 && rounds[1].t0 > c.currentTime) drop(rounds.pop()!, 0); return; }      // (the loop let go: what was laid for it is taken back)
     for (let r = rounds[rounds.length - 1]; slots.length && endOf(r) < c.currentTime + AHEAD; r = rounds[rounds.length - 1]) rounds.push(lay(Math.max(endOf(r), c.currentTime + 0.02), 0));
   };
-  const timer = window.setInterval(ahead, 200);
+  // (the clock standing still, the sound taken away by the system: over, not playing in silence)
+  const timer = window.setInterval(() => { stood = c.currentTime === was ? stood + 1 : 0; was = c.currentTime; if (stood > 15) stopNow?.(); else ahead(); }, 200);
   const halt = () => { if (over) return; over = true; stopNow = null; cancelAnimationFrame(raf); clearInterval(timer); paint.port1.close(); const t = c.currentTime;
     bus.gain.setValueAtTime(1, t); bus.gain.linearRampToValueAtTime(0, t + 0.05); rounds.forEach(r => drop(r, t + 0.06)); };
   const frame = () => {

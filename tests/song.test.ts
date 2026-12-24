@@ -8,7 +8,7 @@ import { chordsOf, modeOf, progressionsOf } from '../src/view/progressions';
 import { clear, gripText, lengthOf, LONGEST, MOST, moveInto, moveNames, moveSong, moveTo, plays, put, putAt, readSong, remove, setLength, slotAt, usualGrip, writeSong, type Song } from '../src/view/song';
 import { pcOf } from '../src/view/theory';
 import { numeralFor, type Key } from '../src/view/transitions';
-import { fingersFor } from '../src/view/voicings';
+import { boxes, boxShapes, fingersFor, partsOf } from '../src/view/voicings';
 
 const KEYS: Key[] = [...Array(12).keys()].flatMap(r => (['', 'm'] as const).map((kind): Key => ({ tonic: tonicName(r, kind), kind })));
 const names = (key: Key) => progressionsOf(modeOf(key), 'advanced').map(p => chordsOf(p, key.tonic).map(c => c.name));
@@ -92,4 +92,16 @@ describe('what is heard now (DO-5)', () => {
     expect(heard({ currentTime: 10, baseLatency: 0.01, getOutputTimestamp: () => ({ contextTime: 0, performanceTime: 0 }) }, 5000)).toBeCloseTo(9.99);
     expect(heard({ currentTime: 10, baseLatency: 0.01, getOutputTimestamp: () => ({ contextTime: 2, performanceTime: 5000 }) }, 5000)).toBeCloseTo(9.99);
   });
+});
+
+describe('what a link may carry (DO-6)', () => {
+  it('a shape no hand can hold, or past the last fret, is not taken: the chord gets its usual one; a held one is', () => {
+    for (const g of ['x-3-14-0-13-0', 'x-3-2-0-1-24']) expect(readSong(`C.4.${g}`, 4)[0].grip, g).toBeUndefined();
+    expect(readSong('C.4.x32010', 4)[0].grip).toEqual([null, 3, 2, 0, 1, 0]);
+  });
+  it('every shape the neck offers in a box comes back from a link as it was', () => {
+    for (const n of ['C', 'F♯m', 'B♭7', 'E7♯9', 'Gmaj7', 'Dm7♭5', 'A13', 'F6/9'.replace('/', '')]) { const c = chordOf(n); if (!c) continue; const p = partsOf(c);
+      for (const b of boxes(0, false)) for (const v of boxShapes(p.pcs, p.bass, p.optional, b, p.voice, true).filter(x => plays(x.frets, c))) { const s = [{ name: c.name, beats: 4, grip: v.frets }]; expect(readSong(writeSong(s, 4), 4), `${n} ${v.frets}`).toEqual(s); } }
+  });
+  it('a half-diminished chord keeps the name it was written with', () => { for (const n of ['Dm7♭5', 'Dø7', 'F♯m7♭5']) { const c = chordOf(n)!; expect(readSong(writeSong([{ name: c.name, beats: 4 }], 4), 4)[0].name).toBe(c.name); } });
 });

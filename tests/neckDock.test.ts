@@ -279,3 +279,9 @@ describe('F171: the pentatonic in a mode (NECK-10)', () => {
     pickBox(0);
   });
 });
+
+it('the blues scale in every key and box: no note past the last fret (review 2026-12-24)', async () => {
+  for (const root of ROOTS) { for (let b = 0; b < 5; b++) for (const t of bluesNeck(root, b).querySelectorAll('.sc-note > title')) expect(Number(t.textContent!.match(/fret (\d+)/)![1]), `${root}, box ${b}: ${t.textContent}`).toBeLessThanOrEqual(22);
+    await new Promise(r => setTimeout(r)); }      // (what each drawing left for the next frame is let go)
+  pickBox(0);
+});
