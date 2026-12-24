@@ -1388,13 +1388,20 @@ svg.map .seam path, .seam-key path { fill: var(--accent); }
 /* the Composer (DO-6, DO-14): its tools in one row, then the timeline, scrolled sideways */
 .dock-pane[hidden], .dock-comp[hidden] { display: none; }
 .composer { outline: none; position: relative; }
-.cbar { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 3px; padding: 6px 10px; }
+.cbar { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 9px; padding: 6px 10px; }
 .cicon { width: 29px; height: 29px; display: grid; place-items: center; padding: 0; flex: none; border: 1px solid var(--line); border-radius: 8px; background: var(--card); color: var(--ink); cursor: pointer; }
 .cicon:hover:not(:disabled) { background: var(--soft); }
 .cicon:disabled { opacity: .38; cursor: default; }
 .cicon.play { width: 40px; }
 .cicon.play:not(:disabled), .cicon[aria-pressed="true"] { background: var(--selected); border-color: var(--selected); color: var(--on-ink); }
-.csep { width: 1px; height: 20px; background: var(--line-strong); margin: 0 2px; }
+/* its tools in groups, each one joined control, as a chord box is (F158, F151); the chosen chord's in that chord's color */
+.cgrp { display: inline-flex; align-items: stretch; height: 30px; box-sizing: border-box; border: 1px solid var(--line-strong); border-radius: 8px; background: var(--card); }
+.cgrp.cg-chord.on { border-color: var(--mv-from); }
+.cgrp > *, .cgrp .cmenu-host > .cicon { height: auto; border: 0; border-radius: 0; } .cgrp > * + * { border-left: 1px solid var(--line); }
+.cgrp > :first-child, .cgrp > :first-child > .cicon { border-top-left-radius: 7px; border-bottom-left-radius: 7px; } .cgrp > :last-child, .cgrp > :last-child > .cicon { border-top-right-radius: 7px; border-bottom-right-radius: 7px; }
+.cgrp .cicon:disabled { opacity: 1; color: var(--faint); }
+.cgrp > :is(.ctime, .cbeats, .ctempo) { display: inline-flex; align-items: center; justify-content: center; padding: 0 8px; margin: 0; white-space: pre; }
+.cgrp .ctempo { gap: 3px; padding: 0 8px 0 2px; } .cgrp .cbpm { width: 36px; height: 24px; border: 0; background: none; } .cgrp .cmeter { background-color: transparent; }
 .cgap { flex: 1; }
 .ck, .cbeats { font-size: var(--fs-small); color: var(--ink-2); }
 .ctime { font-size: var(--fs-small); color: var(--ink-2); font-variant-numeric: tabular-nums; white-space: nowrap; margin-left: 5px; } .ctime b { color: var(--ink); font-weight: 600; } .ctime[hidden] { display: none; }
@@ -1446,6 +1453,6 @@ svg.map .seam path, .seam-key path { fill: var(--accent); }
 .dock-comp { container-type: inline-size; }
 .dock-comp .cbar { padding-left: 158px; min-height: 42px; }
 /* one row on a laptop: the tools closer together (F154) */
-@container (max-width: 1060px) { .dock-comp .cbar { padding-left: 152px; padding-right: 8px; column-gap: 1px; } .cbar .cicon { width: 27px; } .cbar .cicon.play { width: 32px; } .cbar .csep { margin: 0; } .cbar .ck { display: none; }
-  .cbar .cbpm { width: 36px; } .cbar .cbeats { min-width: 0; padding: 0 1px; } .cbar .cbeats b { margin-right: 3px; } .clength { gap: 1px; } .cbar .ctime { margin-left: 3px; } }
+@container (max-width: 1060px) { .dock-comp .cbar { padding-left: 146px; padding-right: 8px; column-gap: 7px; } .cbar .cicon { width: 28px; } .cbar .cicon.play { width: 34px; } }
+@container (max-width: 960px) { .dock-comp .cbar { column-gap: 4px; padding-left: 144px; } .cbar .cicon { width: 25px; } .cbar .cicon.play { width: 30px; } .cbar .cgap { display: none; } .cbar .cg-view { margin-left: auto; } .cbar .ck { display: none; } .cgrp .ctempo { padding: 0 2px; } .cgrp > :is(.ctime, .cbeats) { padding: 0 5px; min-width: 0; } }
 .genre { margin: 14px 0 0; }

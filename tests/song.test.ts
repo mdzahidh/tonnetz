@@ -5,7 +5,7 @@ import { chordOf } from '../src/view/chordRead';
 import { tonicName } from '../src/view/homeMap';
 import { schedule } from '../src/view/play';
 import { chordsOf, modeOf, progressionsOf } from '../src/view/progressions';
-import { clear, gripText, lengthOf, LONGEST, MOST, moveInto, moveNames, moveSong, moveTo, plays, put, readSong, remove, setLength, slotAt, usualGrip, writeSong, type Song } from '../src/view/song';
+import { clear, gripText, lengthOf, LONGEST, MOST, moveInto, moveNames, moveSong, moveTo, plays, put, putAt, readSong, remove, setLength, slotAt, usualGrip, writeSong, type Song } from '../src/view/song';
 import { pcOf } from '../src/view/theory';
 import { numeralFor, type Key } from '../src/view/transitions';
 import { fingersFor } from '../src/view/voicings';
@@ -52,6 +52,19 @@ describe('the timeline (DO-6, DO-14)', () => {
   it('a shape moves with its chord where the hand can keep it, else the chord takes its usual one', () => {
     expect(writeSong(moveSong(readSong('F.4.133211_C.4.x32010_r', 4), 'C', 'D'), 4)).toBe('G.4.355433_D_r');
     for (const b of KEYS) for (const s of moveSong(readSong('F.4.133211_Dm7.4.x57565_G7.4.353433', 4), 'C', b.tonic)) expect(s.grip && plays(s.grip, chordOf(s.name!)!), s.name!).toBe(true);
+  });
+});
+describe('put in at the marker (DO-14, F159)', () => {
+  const row = (t: string) => readSong(t, 4), names = (s: { slots: { name: string | null }[] }) => s.slots.map(x => x.name ?? 'r').join(' ');
+  const G = [{ name: 'G', beats: 4 }];
+  it('before the chord from its start to under its half, after it from the half on; at the end, last', () => {
+    const s = { slots: row('C.4_F.4'), at: 0 };
+    expect([0, 1, 2, 3, 4, 5, 6, 8].map(b => names(putAt(s, G, b)))).toEqual(['G C F', 'G C F', 'C G F', 'C G F', 'C G F', 'C G F', 'C F G', 'C F G']);
+    expect(putAt(s, G, 5).at).toBe(1); expect(names(putAt({ slots: [], at: -1 }, G, 0))).toBe('G');
+  });
+  it('into a rest under the marker, for its time; past a rest at the end, after it', () => {
+    const s = { slots: row('C.4_r.2_F.4'), at: 0 }, to = putAt(s, G, 5); expect([names(to), to.slots[1].beats]).toEqual(['C G F', 2]);
+    expect(names(putAt({ slots: row('C.4_r.4'), at: 1 }, G, 8))).toBe('C r G');
   });
 });
 describe('the shape a chord is given (DO-14)', () => {

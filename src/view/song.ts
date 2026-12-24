@@ -72,6 +72,15 @@ export function put({ slots, at }: Song, add: Slot[]): Song {
   if (fill) return keep([...slots.slice(0, at), { ...add[0], beats: here.beats }, ...add.slice(1), ...slots.slice(at + 1)], at + add.length - 1);
   return keep([...slots.slice(0, at + 1), ...add, ...slots.slice(at + 1)], at + add.length);
 }
+/** put in where the marker is (F159): into a rest there; else before the chord it stands in, or after it from its half on */
+export function putAt(song: Song, add: Slot[], beat: number): Song {
+  const { slots } = song;
+  if (!add.length || !slots.length) return put(song, add);
+  const i = slotAt(slots, beat), here = slots[i], past = beat >= lengthOf(slots);
+  if (!past && !here.name && add[0].name) return put({ slots, at: i }, add);
+  const gap = past || beat - startOf(slots, i) >= here.beats / 2 ? i + 1 : i;
+  return keep([...slots.slice(0, gap), ...add, ...slots.slice(gap)], gap + add.length - 1);
+}
 /** a chord taken out, its time kept: a rest, and what follows keeps its beat */
 export const clear = ({ slots, at }: Song): Song => keep(slots.map((s, i) => (i === at ? { name: null, beats: s.beats } : s)), at);
 /** taken out with its time: what follows closes the gap */
