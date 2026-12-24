@@ -741,7 +741,7 @@ export function renderDock(el: HTMLElement, o: DockInput) {
   const head = (cls: string, t: string) => { const a = S('svg', { viewBox: '0 0 14 10', width: 14, height: 10, 'aria-hidden': 'true' });
     a.append(S('path', { d: 'M1 5h11M8.500 1.500 12 5 8.500 8.500', fill: 'none', stroke: 'currentColor', 'stroke-width': 1.6, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' })); return H('div', { class: `boxhead ${cls}` }, info('boxes'), H('span', {}, t.split(' ')[0], H('span', { class: 'w' }, t.slice(t.indexOf(' ')))), a); };
   const vb = svg.viewBox.baseVal, heads = [head('of-key', 'Key CAGED boxes'), ...(v === 'chord' ? [head('of-chord', 'Chord CAGED shapes')] : [])];
-  heads.forEach((h, i) => { h.style.top = `${[14, 38][i] / vb.height * 100}%`; h.style.right = `${100 - 34 / vb.width * 100}%`; });
+  heads.forEach((h, i) => { h.style.top = `${[15, 39][i] / vb.height * 100}%`; h.style.right = `${100 - 34 / vb.width * 100}%`; });
   el.replaceChildren(...(o.strip ? [] : [strip]), H('div', { class: 'dock-scale' }, H('div', { class: 'ds-side' }, subject, ...(tools.childElementCount ? [tools] : []), note), H('div', { class: 'ds-neck' }, svg, ...heads, marks)));
   o.strip?.replaceChildren(strip);
 }

@@ -84,38 +84,68 @@ export function schedule(slots: Timed[], from: number, meter: number): { notes: 
   return { notes, clicks, end: Math.max(0, t - from) };
 }
 export interface TimedPlay { bpm: number; meter: number; from: number; click(): boolean; again(): boolean;
-  /** the beat sounding, on every frame */
-  tick(beat: number): void;
+  /** on every frame, the beat heard, and the beat whose chord to draw now: a little on, by the time a new chord takes to
+   *  be drawn, so that it is seen as it is heard. True when a new one was drawn (it is timed) */
+  tick(beat: number, draw: number): boolean;
   /** over without being stopped by its own button: at its end, or (false) because something else started to play */
   done(ended: boolean): void }
+/** the moment of the audio clock being heard now: what the clock says has been worked out reaches the ear only after the
+ *  browser's and the device's delay (some 10 to 40 ms from a computer's own speakers, 200 and more over Bluetooth) */
+export function heard(c: Pick<AudioContext, 'currentTime' | 'baseLatency'> & Partial<Pick<AudioContext, 'outputLatency' | 'getOutputTimestamp'>>, now = performance.now()): number {
+  const said = c.currentTime - (c.baseLatency || 0) - (c.outputLatency || 0), s = c.getOutputTimestamp?.();
+  const out = s?.contextTime && s.performanceTime ? s.contextTime + (now - s.performanceTime) / 1000 : said;
+  return out > c.currentTime - 1 ? Math.min(said, out) : said;      // (a device that has just woken may report nonsense)
+}
+/** how far ahead the next time round is laid out: past what a page in the background may sleep */
+const AHEAD = 1.5;
 /** play a timeline from a beat; the way to stop it comes back, null where the browser has no sound. Each time round is laid
- *  out whole on the audio clock, so its time is exact however busy the page is */
+ *  out whole on the audio clock before the last one ends, so its time is exact however busy the page is; and what is
+ *  shown follows what is heard, not what the clock has got to */
 export function playSong(slots: Timed[], o: TimedPlay): (() => void) | null {
   stopPlaying();
   const a = audio(); if (!a) return null;
-  const { c, bus } = a, beat = 60 / o.bpm, live = new Set<OscillatorNode>();
-  let over = false, raf = 0, t0 = c.currentTime + 0.08, from = o.from, plan = schedule(slots, from, o.meter);
-  const osc = (hz: number, t: number, to: number, shape: (g: AudioParam) => void, w?: PeriodicWave) => {
-    const x = c.createOscillator(), g = c.createGain(); if (w) x.setPeriodicWave(w); x.frequency.value = hz; shape(g.gain);
-    x.connect(g); g.connect(bus); x.start(t); x.stop(to); live.add(x); x.onended = () => { live.delete(x); g.disconnect(); };
-  };
-  const lay = () => {
+  interface Round { t0: number; from: number; plan: ReturnType<typeof schedule>; live: Set<OscillatorNode> }
+  const { c, bus } = a, beat = 60 / o.bpm;
+  let over = false, raf = 0, lag: number | null = null, cost = 0.03;
+  // (after the next paint: how long the chord took from the frame that drew it)
+  const paint = new MessageChannel(); let drawnAt = 0;
+  paint.port1.onmessage = () => { cost += (Math.min(0.15, (performance.now() - drawnAt) / 1000) - cost) * 0.4; };
+  const lay = (t0: number, from: number): Round => {
+    const plan = schedule(slots, from, o.meter), live = new Set<OscillatorNode>();
+    const osc = (hz: number, t: number, to: number, shape: (g: AudioParam) => void, w?: PeriodicWave) => {
+      const x = c.createOscillator(), g = c.createGain(); if (w) x.setPeriodicWave(w); x.frequency.value = hz; shape(g.gain);
+      x.connect(g); g.connect(bus); x.start(t); x.stop(to); live.add(x); x.onended = () => { live.delete(x); g.disconnect(); };
+    };
     for (const n of plan.notes) n.ms.forEach((m, k) => { const t = t0 + n.at * beat + k * 0.012, dur = n.beats * beat;
       osc(440 * 2 ** ((m - 69) / 12), t, t + dur + 0.1, g => { g.setValueAtTime(0, t); g.linearRampToValueAtTime(k ? 0.6 : 0.95, t + 0.01); g.exponentialRampToValueAtTime(Math.max(0.02, 0.6 * 0.5 ** dur), t + dur * 0.94); g.linearRampToValueAtTime(0, t + dur + 0.04); }, wave!); });
     if (o.click()) for (const q of plan.clicks) { const t = t0 + q.at * beat; osc(q.first ? 1760 : 1175, t, t + 0.06, g => { g.setValueAtTime(q.first ? 0.8 : 0.5, t); g.exponentialRampToValueAtTime(0.001, t + 0.05); }); }
+    return { t0, from, plan, live };
   };
-  const halt = () => { if (over) return; over = true; stopNow = null; cancelAnimationFrame(raf); const t = c.currentTime;
-    bus.gain.setValueAtTime(1, t); bus.gain.linearRampToValueAtTime(0, t + 0.05); live.forEach(x => { try { x.stop(t + 0.06); } catch { /* done */ } }); };
+  /** the time round being heard, and those laid after it */
+  const rounds: Round[] = [lay(c.currentTime + 0.05, o.from)], endOf = (r: Round) => r.t0 + r.plan.end * beat;
+  const drop = (r: Round, t: number) => r.live.forEach(x => { try { x.stop(t); } catch { /* done */ } });
+  const ahead = () => {
+    if (over) return;
+    if (!o.again()) { while (rounds.length > 1 && rounds[1].t0 > c.currentTime) drop(rounds.pop()!, 0); return; }      // (the loop let go: what was laid for it is taken back)
+    for (let r = rounds[rounds.length - 1]; slots.length && endOf(r) < c.currentTime + AHEAD; r = rounds[rounds.length - 1]) rounds.push(lay(Math.max(endOf(r), c.currentTime + 0.02), 0));
+  };
+  const timer = window.setInterval(ahead, 200);
+  const halt = () => { if (over) return; over = true; stopNow = null; cancelAnimationFrame(raf); clearInterval(timer); paint.port1.close(); const t = c.currentTime;
+    bus.gain.setValueAtTime(1, t); bus.gain.linearRampToValueAtTime(0, t + 0.05); rounds.forEach(r => drop(r, t + 0.06)); };
   const frame = () => {
     if (over) return;
-    const at = Math.max(0, (c.currentTime - t0) / beat);
-    if (at >= plan.end) {
-      if (!o.again()) { halt(); o.done(true); return; }
-      t0 += plan.end * beat; from = 0; plan = schedule(slots, 0, o.meter); if (t0 < c.currentTime) t0 = c.currentTime + 0.02;   // (a hidden page's frames wait)
-      lay(); o.tick(0);
-    } else o.tick(from + at);
+    ahead();
+    // (the delay read smoothly: a device reports it in steps, and the marker would shake)
+    const d = c.currentTime - heard(c); lag = lag === null || Math.abs(d - lag) > 0.08 ? d : lag + (d - lag) * 0.1;
+    const now = c.currentTime - lag + 1 / 60;      // (drawn now, seen a frame later)
+    while (rounds[1] && now >= rounds[1].t0) rounds.shift();
+    const r = rounds[0], at = (now - r.t0) / beat;
+    if (at >= r.plan.end && !rounds[1]) { halt(); o.done(true); return; }
+    // (nothing is lit before its sound: from the first chord on, a frame is a sixtieth of a second, half of it on average already gone)
+    const soon = now - 1 / 60 + cost + 1 / 120, s = rounds[1] && soon >= rounds[1].t0 ? rounds[1] : r, clip = (x: Round, t: number) => x.from + Math.max(0, Math.min((t - x.t0) / beat, x.plan.end - 1e-6));
+    if (soon >= r.t0) { const from = performance.now(); if (o.tick(clip(r, now), clip(s, soon)) && !over) requestAnimationFrame(() => { drawnAt = from; paint.port2.postMessage(0); }); }
     raf = requestAnimationFrame(frame);
   };
-  lay(); stopNow = () => { halt(); o.done(false); }; raf = requestAnimationFrame(frame);
+  stopNow = () => { halt(); o.done(false); }; raf = requestAnimationFrame(frame);
   return halt;
 }

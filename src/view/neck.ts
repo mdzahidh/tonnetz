@@ -119,7 +119,7 @@ export function neckFrame(bx: Box, all: Box[], keyName: string, minor: boolean, 
   // as a note or a chord; where boxes overlap so much that two names would touch (E major's E and D boxes, a fret
   // apart), they part just enough. A box's copy, 12 frets up, has a button of its own over it (F35): the same name and
   // number, picking the same box, so both light together
-  const PILL = 70, GAP = 3, TOP = 4, PH = 20, HEAD = 38;   // (the rows' names stand left of them, in the page's own type: neckDock.ts, F166)
+  const PILL = 70, GAP = 3, TOP = 4, PH = 22, HEAD = 38;   // (the rows' names stand left of them, in the page's own type: neckDock.ts, F166)
   const labs = [...all.map((b, i) => ({ b, i, up: false })), ...all.flatMap((b, i) => (b.again ? [{ b: b.again, i, up: true }] : []))]
     .map(l => ({ ...l, mid: (bandX(l.b)[0] + bandX(l.b)[1]) / 2 })).sort((p, q) => p.mid - q.mid);
   const cxs = labs.map(l => l.mid);
@@ -143,7 +143,7 @@ export function neckFrame(bx: Box, all: Box[], keyName: string, minor: boolean, 
         : o.chord && sh ? `${o.chord.name} in its ${sh} shape, in the ${b.shape} box (${shapeNo(b.shape)}), ${fretsSaid(b, ' to ')}`
         : `The ${b.shape} box (${no}), ${fretsSaid(b, ' to ')}` });
     // (with a chord: the shape it takes in this box, under the box's name; nothing under a box that offers none, RR2F9)
-    if (o.chord && !why && sh) g.append(S('text', { x: cx, y: top + PH + 18, 'text-anchor': 'middle', class: 'sh' }, `${sh} shape`));
+    if (o.chord && !why && sh) g.append(S('text', { x: cx, y: top + PH + 17, 'text-anchor': 'middle', class: 'sh' }, `${sh} shape`));
     g.append(S('title', {}, up ? `The ${b.shape} box of ${keyName} (box ${no}) 12 frets up, frets ${b.lo}–${b.hi}: the same box moved 12 frets${b.lo === 12 ? ', the 12th fret its new nut' : ''}, the same fingering, an octave higher${o.chord && sh && !why ? `; ${o.chord.name} in its ${sh} shape` : ''}. Click to pick it`
       : why ?? (o.chord && !sh ? `No ${o.chord.name} shape fits ${keyName}’s ${b.shape} box (box ${no}), frets ${b.lo}–${b.hi}`
       : o.chord ? `${o.chord.name} in its ${sh} shape, in ${keyName}’s ${b.shape} box (box ${shapeNo(b.shape)}), ${fretsSaid(b, '–')}`

@@ -61,7 +61,7 @@ if (has('--bisect')) {
 const stepping = has('--stepping');
 // how many scenarios run at once (--jobs N; 1 runs them one by one), and those that are timed, so run alone
 const JOBS = Math.max(1, Number(val('--jobs') ?? 4) || 4);
-const TIMED = new Set(['speed-first-view', 'speed-response', 'idle-quiet', 'smooth-pan-zoom', 'no-growth', 'key-slide']);
+const TIMED = new Set(['composer-sync', 'speed-first-view', 'speed-response', 'idle-quiet', 'smooth-pan-zoom', 'no-growth', 'key-slide']);
 
 const freePort = () => new Promise(res => { const s = createServer(); s.listen(0, '127.0.0.1', () => { const p = s.address().port; s.close(() => res(p)); }); });
 const port = await freePort(), base = `http://127.0.0.1:${port}`;
@@ -95,14 +95,14 @@ for (const target of targets) {
         if (target === 'chromium') { pg.cdp = await ctx.newCDPSession(pg); if (cpu > 1) await pg.cdp.send('Emulation.setCPUThrottlingRate', { rate: cpu }); }
         pg.setDefaultTimeout(8000); await pg.goto(base + path); await pg.waitForSelector('.mapwrap svg g.tri'); pages.push(ctx); return pg; } };
     let ok = true, detail = '';
-    try { await s.run(t); if (errors.length) throw new Error(`the browser logged: ${errors.slice(0, 3).join(' | ')}`); }
+    try { const saw = await s.run(t); if (typeof saw === 'string') detail = saw; if (errors.length) throw new Error(`the browser logged: ${errors.slice(0, 3).join(' | ')}`); }
     catch (e) { ok = false; detail = String(e.message || e).split('\n')[0].slice(0, 600); }
     for (const c of pages) if (!(swept && s.name.startsWith('sweep'))) await c.close().catch(() => {});
     const known = !ok && !!s.finding && openIds.has(s.finding);
     tr.scenarios[s.name] = { ok, known, finding: s.finding || '', ms: Date.now() - t0, detail };
     if (s.name === 'ui-rules') tr.rules = rules;
     if (!ok && (!known || stepping)) failed++;   // (stepping: any failure is a bad commit)
-    lines.set(s.name, `  ${ok ? '✓' : known ? '○' : '✗'} ${s.name.padEnd(22)} ${String(Date.now() - t0).padStart(6)}ms${ok ? '' : `  ${known ? `known (${s.finding}): ` : ''}${detail.slice(0, 220)}`}`);
+    lines.set(s.name, `  ${ok ? '✓' : known ? '○' : '✗'} ${s.name.padEnd(22)} ${String(Date.now() - t0).padStart(6)}ms${ok ? detail && `  ${detail.slice(0, 220)}` : `  ${known ? `known (${s.finding}): ` : ''}${detail.slice(0, 220)}`}`);
   };
   // several scenarios at once (each in its own browser context); the timed ones after, alone, so their timings hold
   const timed = list.filter(s => TIMED.has(s.name)), rest = list.filter(s => !TIMED.has(s.name)), queue = [...rest];

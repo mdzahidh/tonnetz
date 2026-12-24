@@ -253,10 +253,10 @@ export function makeComposer(host: Host) {
     const end = paused !== null && paused >= lengthOf(song.slots), b0 = end ? 0 : at(); if (end || paused === null) from = b0;   // (at the very end: from the top)
     let was = -1;
     stop = playSong(song.slots.map(s => { const g = gripOf(s); return { notes: g && pitches(g), beats: s.beats }; }), { bpm, meter, from: b0, click: () => click, again: () => loop,
-      tick: b => { paused = b; head(b); const i = slotAt(song.slots, b), x = X(b) - scroll.scrollLeft; if (x > scroll.clientWidth - 90 || x < 0) scroll.scrollLeft = Math.max(0, X(b) - 60);
-        if (i === was) return; was = i; song = { ...song, at: i }; mark(i, true); const s = song.slots[i], c = s.name ? chordOf(s.name) : null; if (c) host.sound(c, gripOf(s)); },
+      tick: (b, soon) => { paused = b; head(b); const i = slotAt(song.slots, soon), x = X(b) - scroll.scrollLeft; if (x > scroll.clientWidth - 90 || x < 0) scroll.scrollLeft = Math.max(0, X(b) - 60);
+        if (i === was) return false; was = i; song = { ...song, at: i }; mark(i, true); const s = song.slots[i], c = s.name ? chordOf(s.name) : null; if (c) host.sound(c, gripOf(s)); return true; },
       done: ended => { stop = null; if (ended) back(); else { paused = null; draw(); } } });
-    drawBar(); mark(song.at, true);
+    drawBar();
   }
   function halt() { if (!stop) return; stop(); stop = null; host.sound(null); }
   function pause() { const b = paused; halt(); paused = b; draw(); }

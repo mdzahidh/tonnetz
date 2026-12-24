@@ -3,7 +3,7 @@
 import { describe, expect, it } from 'vitest';
 import { chordOf } from '../src/view/chordRead';
 import { tonicName } from '../src/view/homeMap';
-import { schedule } from '../src/view/play';
+import { heard, schedule } from '../src/view/play';
 import { chordsOf, modeOf, progressionsOf } from '../src/view/progressions';
 import { clear, gripText, lengthOf, LONGEST, MOST, moveInto, moveNames, moveSong, moveTo, plays, put, putAt, readSong, remove, setLength, slotAt, usualGrip, writeSong, type Song } from '../src/view/song';
 import { pcOf } from '../src/view/theory';
@@ -83,4 +83,13 @@ describe('played in time (DO-5, DO-14)', () => {
     expect(schedule(s, 0, 3).clicks.filter(c => c.first).map(c => c.at)).toEqual([0, 3, 6]);
   });
   it('from the middle of a chord, the rest of it sounds', () => { const p = schedule(s, 4.5, 4); expect(p.notes).toEqual([{ at: 0, beats: 2.5, ms: [55] }]); expect(p.clicks[0]).toEqual({ at: 0.5, first: false }); expect(p.end).toBe(2.5); });
+});
+
+describe('what is heard now (DO-5)', () => {
+  it('is the clock less the browser’s and the device’s delay, by whichever report says more; a report that makes no sense is left out', () => {
+    expect(heard({ currentTime: 10, baseLatency: 0.01, outputLatency: 0.2 }, 0)).toBeCloseTo(9.79);
+    expect(heard({ currentTime: 10, baseLatency: 0.01, getOutputTimestamp: () => ({ contextTime: 9.7, performanceTime: 1000 }) }, 1100)).toBeCloseTo(9.8);
+    expect(heard({ currentTime: 10, baseLatency: 0.01, getOutputTimestamp: () => ({ contextTime: 0, performanceTime: 0 }) }, 5000)).toBeCloseTo(9.99);
+    expect(heard({ currentTime: 10, baseLatency: 0.01, getOutputTimestamp: () => ({ contextTime: 2, performanceTime: 5000 }) }, 5000)).toBeCloseTo(9.99);
+  });
 });
