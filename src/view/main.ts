@@ -525,7 +525,7 @@ const NECK_MIN = 420;   // the narrowest the neck is drawn (px): its dots 8.6px,
 const FOOT_SIDE = 56;   // side by side, the lines about the neck in the key's column: three lines, kept whatever they say
 // side by side: the row over the neck, what it shows and its controls (28px and its margins; twice that where they take
 // two lines, F114), and the dock's padding
-const neckRow = () => dockBody.querySelector('.ds-bar.two') ? 90 : 62;
+const neckRow = () => dockBody.querySelector('.ds-bar.two') ? 97 : 62;
 /** the map's height (px) that holds the key's region at the readable size, as ⤢ fits it (MAP-8),: measured on the flat map of the Key view, and kept while the circle or the Blues are on, so
  *  the dock does not change its height with them. (Until it is measured: 330, the region in every key) */
 let needPx = 330;

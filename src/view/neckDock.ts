@@ -163,7 +163,7 @@ export const placeNeckLegend = () => requestAnimationFrame(() => { placeLegend()
 /** the chord's controls under its tab (F82), placed again as the neck changes size */
 let alignTools = () => {};
 /** the room beside the key's column from which the row over the neck is one line, whole, or with the triads' strings in a menu */
-const ROW_WHOLE = 1000, ROW_MENU = 605, ROW_ROOM = 622;
+const ROW_WHOLE = 1150, ROW_MENU = 630, ROW_ROOM = 676;
 const chevronDown = () => { const s = S('svg', { viewBox: '0 0 12 12', width: 12, height: 12, 'aria-hidden': 'true' });
   s.append(S('path', { d: 'M2.5 4.5 6 8l3.5-3.5', fill: 'none', stroke: 'currentColor', 'stroke-width': 2, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' })); return s; };
 let setsOpen = false, syncSets = () => {};
@@ -639,6 +639,8 @@ export function renderDock(el: HTMLElement, o: DockInput) {
 
     ];
     groups[1].classList.add('sets');
+    // ("Shape" alone where the row is short of room: the chord's name stands beside it)
+    groups[0].querySelector('button')!.replaceChildren(H('span', { class: 'long' }, 'Chord '), 'Shape');
     if (!st.triads) groups[1].classList.add('idle');
     // Beginner: the shape and its fingers; the triads come later
     if (beginner) groups.splice(1, 1);
@@ -744,6 +746,9 @@ export function renderDock(el: HTMLElement, o: DockInput) {
     const grid = neck.parentElement!, col = parseFloat(getComputedStyle(grid).gridTemplateColumns.split(' ').pop()!) || grid.clientWidth;
     const lines = col >= ROW_WHOLE ? 'whole' : col >= ROW_MENU ? 'menu' : 'two';
     bar.className = `ds-bar ${lines}`;
+    // (on two lines the bass stands with the chord, where there is room)
+    const low = bar.querySelector('.dbass'), host = lines === 'two' ? subject : tools;
+    if (low && low.parentElement !== host) { if (host === tools) tools.prepend(low); else (subject.querySelector('.nk-notes') ?? subject.lastElementChild!).after(low); }
     subject.style.paddingLeft = `${Math.max(0, (X0 - 14 - 7) / svg.viewBox.baseVal.width * svg.getBoundingClientRect().width)}px`;
     // (a neck narrower than its column, on a short window: the line starts further left, as far as it needs)
     const tabs = parseFloat(subject.style.paddingLeft), right = grid.getBoundingClientRect().right, left = neck.getBoundingClientRect().left + (parseFloat(getComputedStyle(neck).paddingLeft) || 0);

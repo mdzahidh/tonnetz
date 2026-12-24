@@ -1301,7 +1301,9 @@ svg.map.building :is(g.note, g.tri) { cursor: copy; }
 .dock .ds-bar > .ds-tools, .dock.side .ds-bar > .ds-tools { justify-content: flex-start; box-sizing: border-box; }
 .ds-bar:not(.two) { display: flex; align-items: center; gap: 14px; margin: 2px 0 6px; box-sizing: border-box; }
 .ds-bar:not(.two) > * { margin: 0; }
-.ds-bar.menu { gap: 10px; }
+.ds-bar.menu { gap: 7px; }
+.ds-bar.menu .ds-tools .long { display: none; } .ds-tools button .long { white-space: pre; }
+.ds-bar.menu .ds-tools { gap: 5px; } .ds-bar.menu .ds-tools .seg.small button { padding-inline: 5.5px; } .ds-bar.menu .dbass { gap: 3px; } .ds-bar.menu .dbass select { padding: 0; }
 .ds-bar.menu .ds-subject { gap: 5px; } .ds-bar.menu .ds-subject .pc { padding: 4px 9px; } .ds-bar.menu .pc-rule { margin: 0 2px; }
 .ds-bar:not(.two) > .ds-tools { flex: none; }
 .ds-bar:not(.two) > .ds-subject { flex: 0 1 auto; min-width: 0; }
