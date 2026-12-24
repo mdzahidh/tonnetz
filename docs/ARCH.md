@@ -181,7 +181,7 @@ timings are not shared with other work.
 
 ## 6. Branches and deploy
 
-Work happens on the working branch (`key-story` today). `main` is what is published:
+Work happens on the working branch (`next`; `key-story` until v0.1). A published version is tagged on `main` (v0.1: 2026-12-19). `main` is what is published:
 `.github/workflows/deploy.yml` runs the golden check, the tests and the build on every push to `main`, and
 publishes `dist/` to GitHub Pages. `bin/deploy` is the only way `main` moves.
 

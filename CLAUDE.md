@@ -54,7 +54,7 @@ Retired (Zahid, 2026-12-18; paused since 2026-12-14): `ERRATA.md` is gone and no
 
 ## Branches and deploy
 
-- **The working branch** (`key-story` today) takes all new work, in this checkout. `bin/run` serves it with hot reload; `bin/run build` serves the production build.
+- **The working branch** (`next` since 2026-12-23; `key-story` before, left at v0.1) takes all new work, in this checkout. `bin/run` serves it with hot reload; `bin/run build` serves the production build.
 - **`main`** is what is published: every push to it is built and published to GitHub Pages by `.github/workflows/deploy.yml`. Never commit to `main` directly.
 - **Deploy** = `bin/deploy`: the tests, the full ui-check (both browsers) and the audit, then `main` fast-forwards to the working branch and both are pushed. `bin/deploy --quick` walks only the ui-check's smoke set (for a small change; the nightly walks the rest). A check that has already passed on exactly this code (committed, nothing uncommitted) is not run again, so run the checks on the commit, then deploy: it publishes at once. It refuses while a High finding is open (`AUDIT.md` §2). `bin/deploy --check` only says whether a deploy would go through. Deploy only when Zahid says so.
 
