@@ -58,7 +58,7 @@ describe('Beginner’s chord panel in plain, true words (RR5.1, K35)', () => {
     }
     expect([...bad]).toEqual([]);
     expect(rows).toBeGreaterThan(5000); expect(heads).toBeGreaterThan(200);
-  }, 60_000);
+  });
 
   it('"One note moves a half step" is true of every half-step row: one note of the chord, one fret', () => {
     for (const root of ROOTS) for (const t of CHORD_TYPES) {
@@ -198,7 +198,7 @@ describe('only the key’s V is "the tension chord" (RR5.10)', () => {
     }
     expect([...bad]).toEqual([]);
     expect(n).toBeGreaterThan(300);
-  }, 60_000);
+  });
   it('a chord with a major 7th on the 5th degree takes no dominant move at any level: Gmaj7 = G B D F♯ has no tritone, and F♯ is outside C major', () => {
     for (const k of KEYS) for (const sym of ['maj7', 'maj9']) for (const lv of ['beginner', 'intermediate', 'advanced'] as const) {
       const five = spellUp(k.key.tonic, 4, 7), c = read(five + sym), r = readIn(c, k, lv);
