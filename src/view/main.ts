@@ -15,8 +15,10 @@ import { info, infoOpen, setInfoContext } from './info';
 import { mapHelp, neckHelp, setGuideLevel } from './guide';
 import { bookIcon, closeBook, closedBookIcon, openBookIcon, open as openKB, openFloating, preloadBook, setBook, setFloat, setPanelBox, setWidget, term } from './kbLink';
 import { FN_FILL, FN_WORD, MAJOR_FILL, MINOR_FILL, Pflat, SCALE_INK, renderMap, type Layers, type MapHandle, type MapLayers, type TransitionView } from './mapView';
-import { type Preview } from './panel';
+import { SHOWN, type Preview } from './panel';
+import { fromBass, lookOf, moveBetween, readNotes, rootLine, toggleNote } from './chordBuild';
 import { makeRowBar } from './rowBar';
+import { drawn } from './progRow';
 import { renderKeyPanel, type KeyEvents } from './keyPanel';
 import { LEVELS, renderChordPanel, type ChordCtx, type ChordEvents, type Level } from './chordPanel';
 import { lineCard } from './lineDiagram';
@@ -652,7 +654,7 @@ let seatedAt: TorusWindow | null = null;
 type Box = [number, number, number, number];
 /** what is picked, with the move shown, in map units; null with nothing picked */
 function focusBox(): Box | null {
-  const f = selected || selNote || typed ? handle.focus() : null; if (!f) return null;
+  const f = selected || selNote || typed || shownAlone ? handle.focus() : null; if (!f) return null;
   const bs = shownPv ? handle.moveBoxes() : [];
   if (!bs.length) return [f[0] - 0.9, f[1] - 0.8, 1.8, 1.6];
   const x = Math.min(...bs.map(b => b.x)), y = Math.min(...bs.map(b => b.y));
@@ -1252,7 +1254,7 @@ function goTo(p: Preview) {
 function showRow(key: string) {
   const b = panel.querySelector<HTMLElement>(`[data-move="${CSS.escape(key)}"]`);
   if (!b) return false;
-  b.hidden = false;      // (behind "N more": shown where it stands)
+  b.hidden = false;     // (behind "N more": shown where it stands)
   b.click(); b.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
   return true;
 }
@@ -1281,8 +1283,32 @@ function paintMove(p: BluesPreview | null) {
   if (p?.away) { handle.transition(null); handle.chord({ name: p.name, root: pcOf(p.root), shape: SHAPE[p.quality], notes: readName(p.name)?.notes, dir: p.dir }, 'move'); }
   else handle.transition(p && transitionView(p));
 }
+const unpress = () => panel.querySelectorAll(SHOWN).forEach(b => b.setAttribute('aria-pressed', 'false'));
+/** a chord shown by itself with nothing picked for a move to start from (F139) */
+let shownAlone: TypedChord | null = null;
+/** a chord of a list clicked: the move between it and the chord at hand where they stand side by side, else the chord alone,
+ *  on the map, the neck and a card with Go; what is picked stays (F139) */
+function showListed(c: TypedChord | null, dir?: 'in' | 'out') {
+  unpress(); shownAlone = null;
+  const base = baseChord(), here = typeof base === 'string' ? readName(base) : base;
+  if (c && dir && here) { showMove(moveBetween(here, c, dir)); return; }
+  showMove(null);
+  if (!c) { if (!here) paintSelection(); return; }
+  showOnNeck('chord');
+  // (beside a pick it is drawn as a move's other chord is, with no arrow)
+  if (here) { shownPv = { name: c.name, root: c.root, ...lookOf(c), dir: 'out', held: [], moves: [] }; paintMove(shownPv); }
+  else { shownAlone = c; paintSelection(); }
+  showCard(c);
+  putCard(lineCard({ alone: c.name }, () => showListed(null), { name: c.name, act: () => chordEv.pick?.(c) }));
+}
+function putCard(card: HTMLElement) {
+  lineSlot.replaceChildren(card); foldable(card); draggable(card);
+  requestAnimationFrame(() => { moveCard(0, 0); showOther(); });   // a card of another size keeps the place, inside the map
+}
 /** a move picked in the panel: drawn on the map, and as a line diagram in a card on it */
-function showMove(p: BluesPreview | null) {
+function showMove(p: BluesPreview | null, say?: string) {
+  shownAlone = null;
+  if (toIn.value && (!p || p.dir !== 'out' || readName(toIn.value)?.name !== p.name)) { toIn.value = ''; syncTo(); }     // (another move, or none: "to" no longer says what is shown)
   shownPv = p; if (p) showOnNeck('chord');
   // a move into the selection is drawn from it; a ii–V into the chord before it (the blues), as its shape alone
   paintMove(p);
@@ -1298,20 +1324,17 @@ function showMove(p: BluesPreview | null) {
     outOf = new Set([...p.held, ...p.moves.map(v => v.from)].map(pcOf));
   const added = pcs(dst.name).filter(n => !into.has(pcOf(n))), dropped = pcs(src.name).filter(n => !outOf.has(pcOf(n)));
   const card = lineCard({ src, dst, held: p.held, moves: p.moves, added, dropped }, () => {
-    panel.querySelectorAll('[aria-pressed="true"]:is(.move, .irow, .srow, .mrow, .mchip)').forEach(b => b.setAttribute('aria-pressed', 'false'));
+    unpress();
     panel.querySelectorAll('.bar.hl').forEach(b => b.classList.remove('hl'));
     showMove(null);
-  }, settings.mode === 'key' ? { name: p.name, act: () => goTo(p) } : undefined);
+  }, settings.mode === 'key' ? { name: p.name, act: () => goTo(p) } : undefined, say);
   // Intermediate up: the move's voice-leading distance, the frets on its arrows added up. Only between chords of
   // as many notes, where the arrows pair every note one to one (each card's sum is then the least pairing, VL);
   // with a note added or dropped (C → Cadd9) VL is not defined, and the card says none
   const sameSize = !added.length && !dropped.length && pcs(src.name).length === pcs(dst.name).length;
   if (settings.level !== 'beginner' && sameSize) card.querySelector('.lc-head b')?.append(H('span', { class: 'lc-vl', title: 'Voice-leading distance: the frets the moving voices travel in all' },
     ` · VL ${p.moves.reduce((a, v) => a + Math.abs(v.frets), 0)}`));
-  lineSlot.replaceChildren(card);
-  foldable(card);
-  draggable(card);
-  requestAnimationFrame(() => { moveCard(0, 0); showOther(); });   // a card of another size keeps the place, inside the map
+  putCard(card);
 }
 /** the other chord may stand past the edge of the view (a tritone substitute, a row above), or either chord under the
  *  move's card at the map's bottom left (F113): the view slides just enough */
@@ -1373,12 +1396,12 @@ function draggable(card: HTMLElement) {
 const chordCtx = (triad: Triad | null, row: Row | null): ChordCtx =>
   ({ key: keyOf(), keyName: keyName(), homeName: homeName(), triad, row });
 /** the key's own view, with nothing picked (F99, PANEL-6): its chords are picked from it, and another key made home */
-const keyEv: KeyEvents = { take: cs => rowBar.take(cs), sound: c => soundChord(c), pick: c => chordEv.pick?.(c), home: k => setHome([pcOf(k.tonic), k.kind]) };
-const chordEv: ChordEvents = { preview: showMove, close: () => select(null), go: p => goTo(p), take: cs => rowBar.take(cs),
+const keyEv: KeyEvents = { take: cs => rowBar.take(cs), show: showListed, sound: c => soundChord(c), pick: c => chordEv.pick?.(c), home: k => setHome([pcOf(k.tonic), k.kind]) };
+const chordEv: ChordEvents = { preview: showMove, close: () => select(null), go: p => goTo(p), take: cs => rowBar.take(cs), show: showListed, bass: name => overBass(name),
   sound: soundChord, pick: c => goTo({ name: c.name, root: c.root, quality: '', shape: c.type?.sym === '' || c.type?.sym === 'm' ? undefined : c.shape, ...(c.type?.sym === 'm' ? { quality: 'm' as Quality } : {}), dir: 'out', held: [], moves: [] }) };
 /** a chord of a progression as it sounds: drawn on the map and the neck; null: what was picked comes back */
 function soundChord(c: TypedChord | null) {
-  if (c) { lineSlot.replaceChildren(); shownPv = null; neckPair = null; handle.select(null); handle.chord(typedShape(c), 'pick', null); showCard(c); }
+  if (c) { unpress(); lineSlot.replaceChildren(); shownPv = null; shownAlone = null; neckPair = null; handle.select(null); handle.chord(typedShape(c), 'pick', null); showCard(c); }
   else { paintSelection(); showCard(baseChord()); }
 }
 /** a note's pure pitch, for the Advanced note panel, from the lattice point clicked (notes.ts, `purePitch`) */
@@ -1405,11 +1428,12 @@ function paintSelection() {
       place: selected.place, name: triadName(tr),
       edges: moves(tr).map(m => ({ edge: m.edge.map(([a, b]) => [a + off[0], b + off[1]]) as [Pt, Pt], label: m.key, tip: moveTip(tr, m), show: () => { if (!showRow(`out|${triadName(m.target)}`)) follow(m); }, go: () => follow(m) })),
     });
-  } else handle.select(null);
+  } else { handle.select(null); handle.chord(shownAlone && typedShape(shownAlone), 'pick', null); }
   if (shownPv) paintMove(shownPv);
 }
 function showSelection() {
-  lineSlot.replaceChildren(); shownPv = null; noteChord = null; neckPair = null;
+  lineSlot.replaceChildren(); shownPv = null; shownAlone = null; noteChord = null; neckPair = null;
+  requestAnimationFrame(syncAddress);
   const t = selected, tr = t ? triadOf(t) : null;
   // a new chord, note or key starts at the top of its tab; a redraw of the same one keeps its scroll
   const pick = typed ? 'typed ' + typed.name : tr ? tr.names.join() + tr.kind : selNote ? 'note ' + selNote.join() : '';
@@ -1418,7 +1442,7 @@ function showSelection() {
     const c = typed;
     renderChordPanel(pickPane, c, chordCtx(null, null), settings.level, chordEv); follow();
     paintSelection();
-    showCard(typed);
+    showCard(typed); followTo();
     return;
   }
   if (selNote) {   // a note: its own panel; a chord row draws the chord on the map from it
@@ -1426,7 +1450,7 @@ function showSelection() {
     renderNotePanel(pickPane, nm, alt, keyDegree(nm, fret(selNote), ...home), keyOf(), keyName(),
       { chord: c => { noteChord = c; handle.chord(c && { ...c, notes: readName(c.name)?.notes }); showCard(c?.name ?? null); }, close: () => selectNote(null) }, settings.level, pureLines(selNote, nm)); follow();
     paintSelection();
-    showCard(null);
+    showCard(null); syncTo();
     return;
   }
   // (Beginner: the chord opens under the one name the map drew for it, G and not A𝄫: finding RSA4)
@@ -1435,11 +1459,11 @@ function showSelection() {
   const rc = tr && readName(picked);
   if (!t || !tr || !rc) {
     follow();
-    handle.select(null); showCard(null); return;
+    handle.select(null); showCard(null); syncTo(); return;
   }
   renderChordPanel(pickPane, rc, chordCtx(tr, t.row), settings.level, chordEv); follow();
   paintSelection();
-  showCard(settings.level === 'beginner' && !chordIn.value ? picked : tr.names[0] + tr.kind);
+  showCard(settings.level === 'beginner' && !chordIn.value ? picked : tr.names[0] + tr.kind); followTo();
 }
 
 // ---------------------------------------------------------------- one chord on display
@@ -1469,12 +1493,12 @@ function showCard(c: TypedChord | string | null) {
 }
 function syncShowing() {
   document.querySelectorAll('.showing').forEach(e => e.classList.remove('showing'));
-  const row = panel.querySelector('[aria-pressed="true"]:is(.move, .irow, .trow, .srow, .mrow, .mchip)');
+  const row = panel.querySelector(SHOWN);
   (row ?? (typed ? chordBoxEl : null))?.classList.add('showing');     // the panel's own chord needs no frame
 }
 // a click on the map's background (not on a chord or a badge) clears the selection
 svg.addEventListener('click', e => { if (!(e.target as Element).closest('.tri, .badge, .note')) select(null); });
-document.addEventListener('keydown', e => { if (e.key === 'Escape' && !infoOpen() && (selected || selNote || typed)) select(null); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !infoOpen() && (selected || selNote || typed || shownAlone)) select(null); });
 setInfoContext(() => {
   const rows: Row[] = homeMap(home[0], home[1], 0, home[2]).neighbourhood;
   return { home: [home[0], home[1]], homeName: homeName(), keyName: keyName(), rows, sel: selected ? shownTriad(selected, ...home) : null, selRow: selected?.row ?? null, level: settings.level, ...(home[2] ? { mode: true } : {}) };
@@ -1579,7 +1603,7 @@ circleBtn.addEventListener('click', () => {
 layerBar.append(H('span', { class: 'tg' }, circleBtn, info('circle')));
 // a chord typed in: read as you type and shown at once; the map and panel keep the last chord read while the
 // text cannot be read, and the message below says why. A click on the map selects something else instead.
-const chordIn = H('input', { type: 'text', class: 'cinput', id: 'chord-in', placeholder: 'Cmaj7, G7/B …', title: NOTATION_TIP,
+const chordIn = H('input', { type: 'text', class: 'cinput', id: 'chord-in', placeholder: 'Cmaj7 …', title: NOTATION_TIP,
   spellcheck: 'false', autocomplete: 'off', autocapitalize: 'off', autocorrect: 'off' });
 const chordErr = H('p', { class: 'cerr bar-err', 'aria-live': 'polite' });
 function readTyped() {
@@ -1601,6 +1625,74 @@ function readTyped() {
 }
 chordIn.addEventListener('input', () => { pinAt = null; readTyped(); });
 chordIn.addEventListener('keydown', e => { if (e.key === 'Enter') readTyped(); });
+// ---- from this chord to that one (F126): a second box beside the first, for the chord to go to. While it holds one, each
+// chord picked shows its way there
+const toIn = H('input', { type: 'text', class: 'cinput to', id: 'chord-to', placeholder: 'G7 …', title: 'A chord to go to: see how the notes move from the chord on display to this one',
+  autocomplete: 'off', autocapitalize: 'off', spellcheck: 'false', 'aria-label': 'To this chord' });
+const swapBtn = H('button', { type: 'button', class: 'ricon swap', title: 'Turn it round: from the second chord to the first', 'aria-label': 'Swap the two chords' }, drawn('M3 5.5h9.5M9.8 2.8l2.8 2.7-2.8 2.7M13 10.5H3.5M6.2 7.8 3.4 10.5l2.8 2.7'));
+const toBox = H('span', { class: 'tobox' }, H('label', { class: 'k', for: 'chord-to' }, 'to'), toIn, swapBtn);
+const sourceChord = (): TypedChord | null => { const b = baseChord(); return typeof b === 'string' ? readName(b) : b; };
+function syncTo() {
+  const src = sourceChord(), r = readChord(toIn.value); if (!src) toIn.value = '';
+  // (a chord picked on the map stands in the box in grey: the one "to" starts from)
+  chordIn.placeholder = src?.name ?? 'Cmaj7 …';
+  toIn.disabled = !src; toBox.classList.toggle('off', !src); swapBtn.disabled = !src || !r.ok;
+  toIn.classList.toggle('bad', !!src && !r.ok && !!r.error);
+  requestAnimationFrame(syncAddress);
+}
+/** the move from the chord on display to the one in "to": as its row in the panel shows it where it has one, else by what is
+ *  true of any two chords */
+function followTo() {
+  syncTo();
+  const src = sourceChord(), r = readChord(toIn.value);
+  if (!src || !r.ok) return;
+  if (r.chord.name === src.name) { toIn.value = ''; syncTo(); return; }
+  const row = panel.querySelector<HTMLElement>(`[data-move="${CSS.escape(`out|${r.chord.name}`)}"]`);
+  if (row) { row.hidden = false; if (row.getAttribute('aria-pressed') !== 'true') row.click(); }
+  else { unpress(); showMove(moveBetween(src, r.chord, 'out'), rootLine(src, r.chord, keyOf(), settings.level)); }
+}
+toIn.addEventListener('input', () => { const r = readChord(toIn.value); if (r.ok) followTo(); else { const was = toIn.value; if (shownPv) showListed(null); toIn.value = was; syncTo(); } });
+toIn.addEventListener('keydown', e => { if (e.key === 'Enter') followTo(); });
+swapBtn.addEventListener('click', () => { const src = sourceChord(), r = readChord(toIn.value); if (!src || !r.ok) return; toIn.value = src.name; goNamed(r.chord.name); });
+
+/** a chord by its name or its notes, picked where it stands nearest `at` (a point of the lattice); none: near home */
+function goNamed(text: string, at?: Pt) {
+  const r = readChord(text); if (!r.ok) return;
+  const c = r.chord, f = c.formula.join(' ');
+  if (at && (f === '1 3 5' || f === '1 ♭3 5') && !c.bass) { const t = nearest(c.root, f === '1 3 5' ? '' : 'm', ...at); if (t) { chordIn.value = ''; select(t); return; } }
+  // (where the shape holds the point, it is drawn through it)
+  const i = at ? c.shape.findIndex(s => fret([c.shape[0][0] + s[0], c.shape[0][1] + s[1]]) === mod(fret(at) - pcOf(c.root) + fret(c.shape[0]), 12)) : -1;
+  chordIn.value = c.name; pinAt = at && i >= 0 ? c.shape.map(s => [at[0] - c.shape[i][0] + s[0], at[1] - c.shape[i][1] + s[1]] as Pt) : null; readTyped();
+}
+/** another of the chord's notes in the bass (F130): the same place on the map, which shows no order; the neck changes */
+const whereNow = (): Pt | undefined => pinAt?.[0] ?? (selected ? (selected.place[0] === 'up' ? [selected.place[1], selected.place[2]] : [selected.place[1], selected.place[2] + 1]) : undefined);
+const overBass = (name: string) => goNamed(name, whereNow());
+
+// ---- a chord built note by note (F129): ⌘ + click (Ctrl off the Mac) on a note of the map, or plain clicks with Build on
+const MAC = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent);
+let building = false;
+const buildBtn = H('button', { type: 'button', class: 'ricon build', 'aria-pressed': 'false', 'aria-label': 'Build a chord note by note' }, drawn('M6.5 12.2a2.3 2.1 0 1 1-4.6 0a2.3 2.1 0 1 1 4.6 0M6.5 12V2.5M12 6.2v6M9 9.2h6'));
+const syncBuild = () => { buildBtn.setAttribute('aria-pressed', String(building)); svg.classList.toggle('building', building);
+  buildBtn.title = building ? 'Building: a click on a note of the map adds it, or takes it out. Click here when done' : `Build a chord: click its notes on the map (or ${MAC ? '⌘' : 'Ctrl'} + click them at any time)`; };
+buildBtn.addEventListener('click', () => { building = !building; syncBuild(); }); syncBuild();
+svg.addEventListener('click', e => {
+  const n = (e.target as Element).closest<SVGElement>('g.note'); if (!n || settings.mode !== 'key' || e.defaultPrevented || !(building || (MAC ? e.metaKey : e.ctrlKey))) return;
+  e.stopPropagation(); e.preventDefault();
+  const p = n.dataset.n!.split(',').map(Number) as Pt, { name, alt } = noteNames(p), src = sourceChord();
+  const was = src ? fromBass(src) : selNote ? [noteNames(selNote).name] : [], now = toggleNote(was, name, alt);
+  if (!now.length) { select(null); return; }
+  if (now.length === 1) { const q = model.notes.filter(x => fret([x.a, x.b]) === pcOf(now[0])).sort((u, w) => Math.hypot(u.a - p[0], u.b - p[1]) - Math.hypot(w.a - p[0], w.b - p[1]))[0]; if (q) selectNote([q.a, q.b]); return; }
+  const c = readNotes(now); if (c) goNamed(c.name, now.length > was.length ? p : whereNow());
+}, true);
+
+/** what is picked, and the chord it goes to, in the address: a copied link opens the same (DO-7) */
+let opened = false;
+function syncAddress() {
+  if (!opened) return;
+  const u = new URL(location.href), src = settings.mode === 'key' ? sourceChord() : null, set = (k: string, v: string) => { if (v) u.searchParams.set(k, v.replace(/♯/g, '#').replace(/♭/g, 'b')); else u.searchParams.delete(k); };
+  set('chord', src?.name ?? ''); set('to', src && readChord(toIn.value).ok ? toIn.value.trim() : ''); set('note', !src && selNote && settings.mode === 'key' ? noteNames(selNote).name : '');
+  if (u.href !== location.href) try { history.replaceState(history.state, '', u); } catch { /* the browser limits how often */ }
+}
 // Beginner: typing offers the key's own chords and their 7ths (any chord is still read)
 const chordList = H('datalist', { id: 'chord-list' });
 function syncChordList() {
@@ -1615,7 +1707,7 @@ function syncChordList() {
     .map(v => H('option', { value: v })));
 }
 syncChordList();
-chordBoxEl = H('span', { class: 'chordbox' }, chordList, H('label', { class: 'k', for: 'chord-in' }, 'Chord'), chordIn, info('chordText'), chordErr);
+chordBoxEl = H('span', { class: 'chordbox' }, chordList, H('label', { class: 'k', for: 'chord-in' }, 'Chord'), chordIn, buildBtn, info('chordText'), toBox, chordErr);
 layerBar.append(H('span', { class: 'chordgroup' }, H('span', { class: 'vsep', 'aria-hidden': 'true' }), chordBoxEl), rowBar.button);   // wraps with its divider
 // (the distances' menu beside the segment, which clips what overflows it)
 const colorGroup = H('span', { class: 'color' }, H('span', { class: 'k' }, 'Color'), info('color'), colorSeg, distMenu);
@@ -1766,10 +1858,12 @@ startCounting();
   if (k) openKB(k.startsWith('book:') && !k.includes('#') && sec ? `${k}#${sec}` : k);
 }
 { // a link can open a chord: ?chord=Am selects it on the map (Key view)
-  const c = new URLSearchParams(location.search).get('chord')?.match(/^([A-G][♯♭#b]?)(m?)$/);
+  const q = new URLSearchParams(location.search), any = q.get('chord') ?? '', c = any.match(/^([A-G][♯♭#b]?)(m?)$/);
   if (c && settings.mode === 'key') goChord(c[1].replace('#', '♯').replace(/(?<=.)b$/, '♭'), c[2] as '' | 'm');
   // ?note=C selects the drawn copy of that note nearest the home chord (Key view)
   const nq = new URLSearchParams(location.search).get('note')?.match(/^([A-G][♯♭#b]?)$/);
+  if (!c && any && settings.mode === 'key') goNamed(any);
+  if (any && q.get('to')) { toIn.value = q.get('to')!; followTo(); }
   const mm = settings.mode === 'key' ? model : undefined;   // drawn by setHome above
   if (nq && mm) {
     const pc = pcOf(nq[1].replace('#', '♯').replace(/(?<=.)b$/, '♭')), star = mm.triangles.find(t => t.star)?.place;
@@ -1777,6 +1871,7 @@ startCounting();
     const best = mm.notes.filter(n => fret([n.a, n.b]) === pc).sort((u, w) => Math.hypot(u.a - a0, u.b - b0) - Math.hypot(w.a - a0, w.b - b0))[0];
     if (best) selectNote([best.a, best.b]);
   }
+  opened = true; syncAddress();
 }
 
 // (F86) this version is made for a laptop or a desktop: a screen or window clearly too small gets a notice first

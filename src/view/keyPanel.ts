@@ -9,7 +9,7 @@ import type { TypedChord } from './chordText';
 import { tonicName } from './homeMap';
 import { MODE, scaleOf } from './modes';
 import { cadencesOf, chordAt, modeOf, progressionsOf, type Style } from './progressions';
-import { chordsRow, progRow, type PlayEvents } from './progRow';
+import { chordsRow, progRow, showChip, type PlayEvents } from './progRow';
 import { H } from './svg';
 import { functionOf, pcOf, pretty, spellUp } from './theory';
 import { countMinor, inKey, numeralOf, type Key } from './transitions';
@@ -79,8 +79,8 @@ export function renderKeyPanel(box: HTMLElement, key: Key, keyName: string, lv: 
   box.replaceChildren(H('div', { class: 'phead' }, H('h2', {}, keyName, H('span', { class: 'sub' }, key.mode ? 'mode' : 'key'))),
     H('p', { class: 'pnotes' }, ...steps.flatMap((s, d) => [...(d ? [' · '] : []), H('b', {}, pretty(spellUp(key.tonic, d, s))), ...(beginner ? [] : [` ${nums[s]}`])])),
     H('p', { class: 'hint' }, 'Click on a chord or a note and find out more about them.'));
-  const chip = ({ c, under }: { c: TypedChord; under: string }) => { const n = nameOf(c), b = H('button', { type: 'button', class: 'pchip', title: `Go to ${n}` }, H('b', {}, n), ...(beginner || !under ? [] : [H('small', {}, under)]));
-    b.addEventListener('click', () => ev.pick?.(c)); return b; };
+  const chip = ({ c, under }: { c: TypedChord; under: string }) => { const n = nameOf(c), b = H('button', { type: 'button', class: 'pchip' }, H('b', {}, n), ...(beginner || !under ? [] : [H('small', {}, under)]));
+    return showChip(b, c, n, ev); };
   const rows = (l: KeyRow[]) => l.filter(r => r.chords.length).map(r => H('div', { class: 'kjob' }, H('p', { class: 'khd' }, H('b', {}, beginner ? r.plain : r.label)),
     H('div', { class: 'pchips' }, ...r.chords.map(chip)), ...((beginner ? r.note : r.about) ? [H('p', { class: 'about' }, (beginner ? r.note : r.about)!)] : [])));
   box.append(section('Chords of the key', 'keyChords', ...rows(chordsByJob(key))));

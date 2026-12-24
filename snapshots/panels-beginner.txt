@@ -2,6 +2,10 @@
 C major
 C · E · G
 Bright and stable: the chord a major key is built on.
+Lowest note
+C
+E
+G
 Home chord of C major
 Where the music rests.
 Where it goes
@@ -55,6 +59,10 @@ One note moves; the others stay.
 Dm minor
 D · F · A
 The darker twin: the chord a minor key is built on.
+Lowest note
+D
+F
+A
 In C major: the 2 chord
 Moves away from home.
 Where it goes
@@ -88,6 +96,10 @@ One note moves; the others stay.
 Em minor
 E · G · B
 The darker twin: the chord a minor key is built on.
+Lowest note
+E
+G
+B
 In C major: the 3 chord
 Restful: it shares two notes with home and can stand in for it.
 Where it goes
@@ -113,6 +125,10 @@ One note moves; the others stay.
 F major
 F · A · C
 Bright and stable: the chord a major key is built on.
+Lowest note
+F
+A
+C
 In C major: the 4 chord
 Moves away from home.
 Where it goes
@@ -161,6 +177,10 @@ One note moves; the others stay.
 G major
 G · B · D
 Bright and stable: the chord a major key is built on.
+Lowest note
+G
+B
+D
 In C major: the 5 chord
 The tension chord: it pulls you home.
 Where it goes
@@ -209,6 +229,10 @@ One note moves; the others stay.
 Am minor
 A · C · E
 The darker twin: the chord a minor key is built on.
+Lowest note
+A
+C
+E
 In C major: the 6 chord
 Restful: it shares two notes with home and can stand in for it.
 Where it goes
@@ -245,6 +269,10 @@ One note moves; the others stay.
 B° diminished
 B · D · F
 Tense and unstable: it does not rest, it leads on to another chord.
+Lowest note
+B
+D
+F
 In C major: the chord on the 7th degree
 A tension chord too: like the major chord on the 5th, it pulls you home.
 Where it goes
@@ -264,6 +292,11 @@ One note moves; the others stay.
 Cmaj7 major 7th
 C · E · G · B
 Soft and open: a gentle, jazzy major chord.
+Lowest note
+C
+E
+G
+B
 Home chord of C major
 Where the music rests.
 Where it goes
@@ -315,6 +348,11 @@ One note moves; the others stay.
 Dm7 minor 7th
 D · F · A · C
 Mellow: a softer minor chord, at home in jazz, funk and soul.
+Lowest note
+D
+F
+A
+C
 In C major: the 2 chord
 Moves away from home.
 Where it goes
@@ -349,6 +387,11 @@ One note moves; the others stay.
 Em7 minor 7th
 E · G · B · D
 Mellow: a softer minor chord, at home in jazz, funk and soul.
+Lowest note
+E
+G
+B
+D
 In C major: the 3 chord
 Restful: it shares two notes with home and can stand in for it.
 Where it goes
@@ -377,6 +420,11 @@ One note moves; the others stay.
 Fmaj7 major 7th
 F · A · C · E
 Soft and open: a gentle, jazzy major chord.
+Lowest note
+F
+A
+C
+E
 In C major: the 4 chord
 Moves away from home.
 Where it goes
@@ -422,6 +470,11 @@ One note moves; the others stay.
 G7 dominant 7th
 G · B · D · F
 Restless: it wants to move on, most often to the chord a 5th below. In a blues, all three chords are this type.
+Lowest note
+G
+B
+D
+F
 In C major: the 5 chord
 The tension chord: it pulls you home.
 Where it goes
@@ -474,6 +527,11 @@ One note moves; the others stay.
 Am7 minor 7th
 A · C · E · G
 Mellow: a softer minor chord, at home in jazz, funk and soul.
+Lowest note
+A
+C
+E
+G
 In C major: the 6 chord
 Restful: it shares three notes with home and can stand in for it.
 Where it goes
@@ -509,6 +567,11 @@ One note moves; the others stay.
 Bø7 minor 7th flat 5 (m7♭5)
 B · D · F · A
 Dark and tense: in a minor key it starts the run-up to home.
+Lowest note
+B
+D
+F
+A
 In C major: the chord on the 7th degree
 A tension chord too: like the major chord on the 5th, it pulls you home.
 Where it goes
@@ -530,6 +593,10 @@ One note moves; the others stay.
 Cm minor
 C · E♭ · G
 The darker twin: the chord a minor key is built on.
+Lowest note
+C
+E♭
+G
 Outside C major
 Home, turned minor: it borrows a note from outside the key.
 Where it goes
@@ -551,6 +618,10 @@ One note moves; the others stay.
 Fm minor
 F · A♭ · C
 The darker twin: the chord a minor key is built on.
+Lowest note
+F
+A♭
+C
 Outside C major
 Borrowed from C minor: it borrows a note from outside the key.
 Where it goes
@@ -573,6 +644,10 @@ One note moves; the others stay.
 A♭ major
 A♭ · C · E♭
 Bright and stable: the chord a major key is built on.
+Lowest note
+A♭
+C
+E♭
 Outside C major
 Borrowed from C minor: it borrows two notes from outside the key.
 Where it goes
@@ -595,6 +670,10 @@ One note moves; the others stay.
 B♭ major
 B♭ · D · F
 Bright and stable: the chord a major key is built on.
+Lowest note
+B♭
+D
+F
 Outside C major
 Borrowed from C minor: it borrows a note from outside the key.
 Where it goes
@@ -618,6 +697,10 @@ One note moves; the others stay.
 E♭ major
 E♭ · G · B♭
 Bright and stable: the chord a major key is built on.
+Lowest note
+E♭
+G
+B♭
 Outside C major
 Borrowed from C minor: it borrows two notes from outside the key.
 Where it goes
@@ -639,6 +722,10 @@ One note moves; the others stay.
 D♭ major
 D♭ · F · A♭
 Bright and stable: the chord a major key is built on.
+Lowest note
+D♭
+F
+A♭
 Outside C major
 A half step above home: it borrows two notes from outside the key.
 Where it goes
@@ -658,6 +745,10 @@ One note moves; the others stay.
 D major
 D · F♯ · A
 Bright and stable: the chord a major key is built on.
+Lowest note
+D
+F♯
+A
 Outside C major
 The pull chord of G: it borrows a note from outside the key.
 Where it goes
@@ -678,6 +769,10 @@ One note moves; the others stay.
 E major
 E · G♯ · B
 Bright and stable: the chord a major key is built on.
+Lowest note
+E
+G♯
+B
 Outside C major
 The pull chord of Am: it borrows a note from outside the key.
 Where it goes
@@ -698,6 +793,10 @@ One note moves; the others stay.
 A major
 A · C♯ · E
 Bright and stable: the chord a major key is built on.
+Lowest note
+A
+C♯
+E
 Outside C major
 The pull chord of Dm: it borrows a note from outside the key.
 Where it goes
@@ -717,6 +816,10 @@ One note moves; the others stay.
 B major
 B · D♯ · F♯
 Bright and stable: the chord a major key is built on.
+Lowest note
+B
+D♯
+F♯
 Outside C major
 The pull chord of Em: it borrows two notes from outside the key.
 Where it goes
@@ -737,6 +840,10 @@ One note moves; the others stay.
 Gm minor
 G · B♭ · D
 The darker twin: the chord a minor key is built on.
+Lowest note
+G
+B♭
+D
 Outside C major
 Borrowed from C minor: it borrows a note from outside the key.
 Where it goes
@@ -757,6 +864,11 @@ One note moves; the others stay.
 D7 dominant 7th
 D · F♯ · A · C
 Restless: it wants to move on, most often to the chord a 5th below. In a blues, all three chords are this type.
+Lowest note
+D
+F♯
+A
+C
 Outside C major
 The pull chord of G: it borrows a note from outside the key.
 Where it goes
@@ -782,6 +894,11 @@ One note moves; the others stay.
 E7 dominant 7th
 E · G♯ · B · D
 Restless: it wants to move on, most often to the chord a 5th below. In a blues, all three chords are this type.
+Lowest note
+E
+G♯
+B
+D
 Outside C major
 The pull chord of Am: it borrows a note from outside the key.
 Where it goes
@@ -807,6 +924,11 @@ One note moves; the others stay.
 A7 dominant 7th
 A · C♯ · E · G
 Restless: it wants to move on, most often to the chord a 5th below. In a blues, all three chords are this type.
+Lowest note
+A
+C♯
+E
+G
 Outside C major
 The pull chord of Dm: it borrows a note from outside the key.
 Where it goes
@@ -832,6 +954,11 @@ One note moves; the others stay.
 C7 dominant 7th
 C · E · G · B♭
 Restless: it wants to move on, most often to the chord a 5th below. In a blues, all three chords are this type.
+Lowest note
+C
+E
+G
+B♭
 Outside C major
 The pull chord of F: it borrows a note from outside the key.
 Where it goes
@@ -879,6 +1006,11 @@ One note moves; the others stay.
 D♭7 dominant 7th
 D♭ · F · A♭ · C♭ (B)
 Restless: it wants to move on, most often to the chord a 5th below. In a blues, all three chords are this type.
+Lowest note
+D♭
+F
+A♭
+C♭ (B)
 Outside C major
 It uses notes from outside the key.
 Where it goes
@@ -903,6 +1035,11 @@ One note moves; the others stay.
 A♭7 dominant 7th
 A♭ · C · E♭ · G♭
 Restless: it wants to move on, most often to the chord a 5th below. In a blues, all three chords are this type.
+Lowest note
+A♭
+C
+E♭
+G♭
 Outside C major
 It uses notes from outside the key.
 Where it goes
@@ -928,6 +1065,11 @@ One note moves; the others stay.
 F♯°7 diminished 7th
 F♯ · A · C · E♭
 Very tense: a passing chord between two others, not one to rest on.
+Lowest note
+F♯
+A
+C
+E♭
 Outside C major
 It uses notes from outside the key.
 Where it goes
@@ -951,6 +1093,11 @@ One note moves; the others stay.
 C6 major 6th
 C · E · G · A
 A sweet major chord: swing endings and old pop.
+Lowest note
+C
+E
+G
+A
 Home chord of C major
 Where the music rests.
 Where it goes
@@ -1004,6 +1151,11 @@ One note moves; the others stay.
 F6 major 6th
 F · A · C · D
 A sweet major chord: swing endings and old pop.
+Lowest note
+F
+A
+C
+D
 In C major: the 4 chord
 Moves away from home.
 Where it goes
@@ -1051,6 +1203,11 @@ One note moves; the others stay.
 Cadd9 added 9th
 C · E · G · D
 A major chord with one added note, the 9th: shimmering pop guitar.
+Lowest note
+C
+E
+G
+D
 Home chord of C major
 Where the music rests.
 Where it goes
@@ -1095,6 +1252,10 @@ Ways to end a phrase with Cadd9.
 Gsus4 suspended 4th
 G · C · D
 No 3rd: neither major nor minor. Its 4th usually falls back to the 3rd.
+Lowest note
+G
+C
+D
 In C major: the 5 chord
 Where it goes
 Common chords to play after Gsus4.
@@ -1109,6 +1270,11 @@ One note moves; the others stay.
 ### G7sus4 in C
 G7sus4 dominant 7th sus4
 G · C · D · F
+Lowest note
+G
+C
+D
+F
 In C major: the 5 chord
 Where it goes
 Common chords to play after G7sus4.
@@ -1123,6 +1289,10 @@ One note moves; the others stay.
 G+ augmented
 G · B · D♯
 Unsettled: one note is pushed up, a step toward the next chord.
+Lowest note
+G
+B
+D♯
 Outside C major
 It uses notes from outside the key.
 Where it goes
@@ -1139,6 +1309,10 @@ One note moves; the others stay.
 E♭ major
 E♭ · G · B♭
 Bright and stable: the chord a major key is built on.
+Lowest note
+E♭
+G
+B♭
 Home chord of E♭ major
 Where the music rests.
 Where it goes
@@ -1192,6 +1366,10 @@ One note moves; the others stay.
 Fm minor
 F · A♭ · C
 The darker twin: the chord a minor key is built on.
+Lowest note
+F
+A♭
+C
 In E♭ major: the 2 chord
 Moves away from home.
 Where it goes
@@ -1225,6 +1403,10 @@ One note moves; the others stay.
 Gm minor
 G · B♭ · D
 The darker twin: the chord a minor key is built on.
+Lowest note
+G
+B♭
+D
 In E♭ major: the 3 chord
 Restful: it shares two notes with home and can stand in for it.
 Where it goes
@@ -1250,6 +1432,10 @@ One note moves; the others stay.
 A♭ major
 A♭ · C · E♭
 Bright and stable: the chord a major key is built on.
+Lowest note
+A♭
+C
+E♭
 In E♭ major: the 4 chord
 Moves away from home.
 Where it goes
@@ -1298,6 +1484,10 @@ One note moves; the others stay.
 B♭ major
 B♭ · D · F
 Bright and stable: the chord a major key is built on.
+Lowest note
+B♭
+D
+F
 In E♭ major: the 5 chord
 The tension chord: it pulls you home.
 Where it goes
@@ -1346,6 +1536,10 @@ One note moves; the others stay.
 Cm minor
 C · E♭ · G
 The darker twin: the chord a minor key is built on.
+Lowest note
+C
+E♭
+G
 In E♭ major: the 6 chord
 Restful: it shares two notes with home and can stand in for it.
 Where it goes
@@ -1382,6 +1576,10 @@ One note moves; the others stay.
 D° diminished
 D · F · A♭
 Tense and unstable: it does not rest, it leads on to another chord.
+Lowest note
+D
+F
+A♭
 In E♭ major: the chord on the 7th degree
 A tension chord too: like the major chord on the 5th, it pulls you home.
 Where it goes
@@ -1401,6 +1599,11 @@ One note moves; the others stay.
 E♭maj7 major 7th
 E♭ · G · B♭ · D
 Soft and open: a gentle, jazzy major chord.
+Lowest note
+E♭
+G
+B♭
+D
 Home chord of E♭ major
 Where the music rests.
 Where it goes
@@ -1452,6 +1655,11 @@ One note moves; the others stay.
 Fm7 minor 7th
 F · A♭ · C · E♭
 Mellow: a softer minor chord, at home in jazz, funk and soul.
+Lowest note
+F
+A♭
+C
+E♭
 In E♭ major: the 2 chord
 Moves away from home.
 Where it goes
@@ -1486,6 +1694,11 @@ One note moves; the others stay.
 Gm7 minor 7th
 G · B♭ · D · F
 Mellow: a softer minor chord, at home in jazz, funk and soul.
+Lowest note
+G
+B♭
+D
+F
 In E♭ major: the 3 chord
 Restful: it shares two notes with home and can stand in for it.
 Where it goes
@@ -1514,6 +1727,11 @@ One note moves; the others stay.
 A♭maj7 major 7th
 A♭ · C · E♭ · G
 Soft and open: a gentle, jazzy major chord.
+Lowest note
+A♭
+C
+E♭
+G
 In E♭ major: the 4 chord
 Moves away from home.
 Where it goes
@@ -1559,6 +1777,11 @@ One note moves; the others stay.
 B♭7 dominant 7th
 B♭ · D · F · A♭
 Restless: it wants to move on, most often to the chord a 5th below. In a blues, all three chords are this type.
+Lowest note
+B♭
+D
+F
+A♭
 In E♭ major: the 5 chord
 The tension chord: it pulls you home.
 Where it goes
@@ -1611,6 +1834,11 @@ One note moves; the others stay.
 Cm7 minor 7th
 C · E♭ · G · B♭
 Mellow: a softer minor chord, at home in jazz, funk and soul.
+Lowest note
+C
+E♭
+G
+B♭
 In E♭ major: the 6 chord
 Restful: it shares three notes with home and can stand in for it.
 Where it goes
@@ -1646,6 +1874,11 @@ One note moves; the others stay.
 Dø7 minor 7th flat 5 (m7♭5)
 D · F · A♭ · C
 Dark and tense: in a minor key it starts the run-up to home.
+Lowest note
+D
+F
+A♭
+C
 In E♭ major: the chord on the 7th degree
 A tension chord too: like the major chord on the 5th, it pulls you home.
 Where it goes
@@ -1667,6 +1900,10 @@ One note moves; the others stay.
 E♭m minor
 E♭ · G♭ · B♭
 The darker twin: the chord a minor key is built on.
+Lowest note
+E♭
+G♭
+B♭
 Outside E♭ major
 Home, turned minor: it borrows a note from outside the key.
 Where it goes
@@ -1688,6 +1925,10 @@ One note moves; the others stay.
 A♭m minor
 A♭ · C♭ (B) · E♭
 The darker twin: the chord a minor key is built on.
+Lowest note
+A♭
+C♭ (B)
+E♭
 Outside E♭ major
 Borrowed from E♭ minor: it borrows a note from outside the key.
 Where it goes
@@ -1710,6 +1951,10 @@ One note moves; the others stay.
 B major
 B · D♯ · F♯
 Bright and stable: the chord a major key is built on.
+Lowest note
+B
+D♯
+F♯
 Outside E♭ major
 Borrowed from E♭ minor: it borrows two notes from outside the key.
 Where it goes
@@ -1733,6 +1978,10 @@ One note moves; the others stay.
 D♭ major
 D♭ · F · A♭
 Bright and stable: the chord a major key is built on.
+Lowest note
+D♭
+F
+A♭
 Outside E♭ major
 Borrowed from E♭ minor: it borrows a note from outside the key.
 Where it goes
@@ -1756,6 +2005,10 @@ One note moves; the others stay.
 G♭ major
 G♭ · B♭ · D♭
 Bright and stable: the chord a major key is built on.
+Lowest note
+G♭
+B♭
+D♭
 Outside E♭ major
 Borrowed from E♭ minor: it borrows two notes from outside the key.
 Where it goes
@@ -1777,6 +2030,10 @@ One note moves; the others stay.
 E major
 E · G♯ · B
 Bright and stable: the chord a major key is built on.
+Lowest note
+E
+G♯
+B
 Outside E♭ major
 A half step above home: it borrows two notes from outside the key.
 Where it goes
@@ -1797,6 +2054,10 @@ One note moves; the others stay.
 F major
 F · A · C
 Bright and stable: the chord a major key is built on.
+Lowest note
+F
+A
+C
 Outside E♭ major
 The pull chord of B♭: it borrows a note from outside the key.
 Where it goes
@@ -1817,6 +2078,10 @@ One note moves; the others stay.
 G major
 G · B · D
 Bright and stable: the chord a major key is built on.
+Lowest note
+G
+B
+D
 Outside E♭ major
 The pull chord of Cm: it borrows a note from outside the key.
 Where it goes
@@ -1837,6 +2102,10 @@ One note moves; the others stay.
 C major
 C · E · G
 Bright and stable: the chord a major key is built on.
+Lowest note
+C
+E
+G
 Outside E♭ major
 The pull chord of Fm: it borrows a note from outside the key.
 Where it goes
@@ -1856,6 +2125,10 @@ One note moves; the others stay.
 D major
 D · F♯ · A
 Bright and stable: the chord a major key is built on.
+Lowest note
+D
+F♯
+A
 Outside E♭ major
 The pull chord of Gm: it borrows two notes from outside the key.
 Where it goes
@@ -1876,6 +2149,10 @@ One note moves; the others stay.
 B♭m minor
 B♭ · D♭ · F
 The darker twin: the chord a minor key is built on.
+Lowest note
+B♭
+D♭
+F
 Outside E♭ major
 Borrowed from E♭ minor: it borrows a note from outside the key.
 Where it goes
@@ -1896,6 +2173,11 @@ One note moves; the others stay.
 F7 dominant 7th
 F · A · C · E♭
 Restless: it wants to move on, most often to the chord a 5th below. In a blues, all three chords are this type.
+Lowest note
+F
+A
+C
+E♭
 Outside E♭ major
 The pull chord of B♭: it borrows a note from outside the key.
 Where it goes
@@ -1921,6 +2203,11 @@ One note moves; the others stay.
 G7 dominant 7th
 G · B · D · F
 Restless: it wants to move on, most often to the chord a 5th below. In a blues, all three chords are this type.
+Lowest note
+G
+B
+D
+F
 Outside E♭ major
 The pull chord of Cm: it borrows a note from outside the key.
 Where it goes
@@ -1946,6 +2233,11 @@ One note moves; the others stay.
 C7 dominant 7th
 C · E · G · B♭
 Restless: it wants to move on, most often to the chord a 5th below. In a blues, all three chords are this type.
+Lowest note
+C
+E
+G
+B♭
 Outside E♭ major
 The pull chord of Fm: it borrows a note from outside the key.
 Where it goes
@@ -1971,6 +2263,11 @@ One note moves; the others stay.
 E♭7 dominant 7th
 E♭ · G · B♭ · D♭
 Restless: it wants to move on, most often to the chord a 5th below. In a blues, all three chords are this type.
+Lowest note
+E♭
+G
+B♭
+D♭
 Outside E♭ major
 The pull chord of A♭: it borrows a note from outside the key.
 Where it goes
@@ -2018,6 +2315,11 @@ One note moves; the others stay.
 E7 dominant 7th
 E · G♯ · B · D
 Restless: it wants to move on, most often to the chord a 5th below. In a blues, all three chords are this type.
+Lowest note
+E
+G♯
+B
+D
 Outside E♭ major
 It uses notes from outside the key.
 Where it goes
@@ -2042,6 +2344,11 @@ One note moves; the others stay.
 B7 dominant 7th
 B · D♯ · F♯ · A
 Restless: it wants to move on, most often to the chord a 5th below. In a blues, all three chords are this type.
+Lowest note
+B
+D♯
+F♯
+A
 Outside E♭ major
 It uses notes from outside the key.
 Where it goes
@@ -2067,6 +2374,11 @@ One note moves; the others stay.
 A°7 diminished 7th
 A · C · E♭ · G♭
 Very tense: a passing chord between two others, not one to rest on.
+Lowest note
+A
+C
+E♭
+G♭
 Outside E♭ major
 It uses notes from outside the key.
 Where it goes
@@ -2090,6 +2402,11 @@ One note moves; the others stay.
 E♭6 major 6th
 E♭ · G · B♭ · C
 A sweet major chord: swing endings and old pop.
+Lowest note
+E♭
+G
+B♭
+C
 Home chord of E♭ major
 Where the music rests.
 Where it goes
@@ -2143,6 +2460,11 @@ One note moves; the others stay.
 A♭6 major 6th
 A♭ · C · E♭ · F
 A sweet major chord: swing endings and old pop.
+Lowest note
+A♭
+C
+E♭
+F
 In E♭ major: the 4 chord
 Moves away from home.
 Where it goes
@@ -2190,6 +2512,11 @@ One note moves; the others stay.
 E♭add9 added 9th
 E♭ · G · B♭ · F
 A major chord with one added note, the 9th: shimmering pop guitar.
+Lowest note
+E♭
+G
+B♭
+F
 Home chord of E♭ major
 Where the music rests.
 Where it goes
@@ -2234,6 +2561,10 @@ Ways to end a phrase with E♭add9.
 B♭sus4 suspended 4th
 B♭ · E♭ · F
 No 3rd: neither major nor minor. Its 4th usually falls back to the 3rd.
+Lowest note
+B♭
+E♭
+F
 In E♭ major: the 5 chord
 Where it goes
 Common chords to play after B♭sus4.
@@ -2248,6 +2579,11 @@ One note moves; the others stay.
 ### B♭7sus4 in E♭
 B♭7sus4 dominant 7th sus4
 B♭ · E♭ · F · A♭
+Lowest note
+B♭
+E♭
+F
+A♭
 In E♭ major: the 5 chord
 Where it goes
 Common chords to play after B♭7sus4.
@@ -2262,6 +2598,10 @@ One note moves; the others stay.
 B♭+ augmented
 B♭ · D · F♯
 Unsettled: one note is pushed up, a step toward the next chord.
+Lowest note
+B♭
+D
+F♯
 Outside E♭ major
 It uses notes from outside the key.
 Where it goes
@@ -2278,6 +2618,10 @@ One note moves; the others stay.
 F♯m minor
 F♯ · A · C♯
 The darker twin: the chord a minor key is built on.
+Lowest note
+F♯
+A
+C♯
 Home chord of F♯ minor
 Where the music rests.
 Where it goes
@@ -2328,6 +2672,10 @@ One note moves; the others stay.
 G♯° diminished
 G♯ · B · D
 Tense and unstable: it does not rest, it leads on to another chord.
+Lowest note
+G♯
+B
+D
 In F♯ minor: the 2 chord
 Moves away from home.
 Where it goes
@@ -2348,6 +2696,10 @@ One note moves; the others stay.
 A major
 A · C♯ · E
 Bright and stable: the chord a major key is built on.
+Lowest note
+A
+C♯
+E
 In F♯ minor: the ♭3 chord
 Restful: it shares two notes with home and can stand in for it.
 Where it goes
@@ -2380,6 +2732,10 @@ One note moves; the others stay.
 Bm minor
 B · D · F♯
 The darker twin: the chord a minor key is built on.
+Lowest note
+B
+D
+F♯
 In F♯ minor: the 4 chord
 Moves away from home.
 Where it goes
@@ -2417,6 +2773,10 @@ One note moves; the others stay.
 C♯m minor
 C♯ · E · G♯
 The darker twin: the chord a minor key is built on.
+Lowest note
+C♯
+E
+G♯
 In F♯ minor: the 5 chord
 Leans toward home, more softly than the major chord on the 5th.
 Where it goes
@@ -2441,6 +2801,10 @@ One note moves; the others stay.
 C♯ major
 C♯ · E♯ · G♯
 Bright and stable: the chord a major key is built on.
+Lowest note
+C♯
+E♯
+G♯
 In F♯ minor: the 5 chord
 The tension chord: it pulls you home.
 Where it goes
@@ -2476,6 +2840,10 @@ One note moves; the others stay.
 D major
 D · F♯ · A
 Bright and stable: the chord a major key is built on.
+Lowest note
+D
+F♯
+A
 In F♯ minor: the ♭6 chord
 Moves away from home.
 Where it goes
@@ -2518,6 +2886,10 @@ One note moves; the others stay.
 E major
 E · G♯ · B
 Bright and stable: the chord a major key is built on.
+Lowest note
+E
+G♯
+B
 In F♯ minor: the chord on the ♭7
 Leans toward home, more softly than the major chord on the 5th.
 Where it goes
@@ -2553,6 +2925,11 @@ One note moves; the others stay.
 F♯m7 minor 7th
 F♯ · A · C♯ · E
 Mellow: a softer minor chord, at home in jazz, funk and soul.
+Lowest note
+F♯
+A
+C♯
+E
 Home chord of F♯ minor
 Where the music rests.
 Where it goes
@@ -2604,6 +2981,11 @@ One note moves; the others stay.
 G♯ø7 minor 7th flat 5 (m7♭5)
 G♯ · B · D · F♯
 Dark and tense: in a minor key it starts the run-up to home.
+Lowest note
+G♯
+B
+D
+F♯
 In F♯ minor: the 2 chord
 Moves away from home.
 Where it goes
@@ -2627,6 +3009,11 @@ One note moves; the others stay.
 Amaj7 major 7th
 A · C♯ · E · G♯
 Soft and open: a gentle, jazzy major chord.
+Lowest note
+A
+C♯
+E
+G♯
 In F♯ minor: the ♭3 chord
 Restful: it shares two notes with home and can stand in for it.
 Where it goes
@@ -2655,6 +3042,11 @@ One note moves; the others stay.
 Bm7 minor 7th
 B · D · F♯ · A
 Mellow: a softer minor chord, at home in jazz, funk and soul.
+Lowest note
+B
+D
+F♯
+A
 In F♯ minor: the 4 chord
 Moves away from home.
 Where it goes
@@ -2691,6 +3083,11 @@ One note moves; the others stay.
 C♯7 dominant 7th
 C♯ · E♯ · G♯ · B
 Restless: it wants to move on, most often to the chord a 5th below. In a blues, all three chords are this type.
+Lowest note
+C♯
+E♯
+G♯
+B
 In F♯ minor: the 5 chord
 The tension chord: it pulls you home.
 Where it goes
@@ -2730,6 +3127,11 @@ One note moves; the others stay.
 Dmaj7 major 7th
 D · F♯ · A · C♯
 Soft and open: a gentle, jazzy major chord.
+Lowest note
+D
+F♯
+A
+C♯
 In F♯ minor: the ♭6 chord
 Moves away from home.
 Where it goes
@@ -2771,6 +3173,11 @@ One note moves; the others stay.
 E7 dominant 7th
 E · G♯ · B · D
 Restless: it wants to move on, most often to the chord a 5th below. In a blues, all three chords are this type.
+Lowest note
+E
+G♯
+B
+D
 In F♯ minor: the chord on the ♭7
 The tension chord of A, the relative major: it pulls there, not home.
 Where it goes
@@ -2811,6 +3218,10 @@ One note moves; the others stay.
 E♯° diminished
 E♯ · G♯ · B
 Tense and unstable: it does not rest, it leads on to another chord.
+Lowest note
+E♯
+G♯
+B
 In F♯ minor: the chord on the raised 7th
 A tension chord too: like the major chord on the 5th, it pulls you home.
 Where it goes
@@ -2825,6 +3236,10 @@ One note moves; the others stay.
 F♯ major
 F♯ · A♯ · C♯
 Bright and stable: the chord a major key is built on.
+Lowest note
+F♯
+A♯
+C♯
 Outside F♯ minor
 Home, turned major: it borrows a note from outside the key.
 Where it goes
@@ -2846,6 +3261,10 @@ One note moves; the others stay.
 B major
 B · D♯ · F♯
 Bright and stable: the chord a major key is built on.
+Lowest note
+B
+D♯
+F♯
 Outside F♯ minor
 Borrowed from F♯ major: it borrows a note from outside the key.
 Where it goes
@@ -2867,6 +3286,10 @@ One note moves; the others stay.
 G major
 G · B · D
 Bright and stable: the chord a major key is built on.
+Lowest note
+G
+B
+D
 Outside F♯ minor
 A half step above home: it borrows a note from outside the key.
 Where it goes
@@ -2888,6 +3311,10 @@ One note moves; the others stay.
 G♯ major
 G♯ · B♯ (C) · D♯
 Bright and stable: the chord a major key is built on.
+Lowest note
+G♯
+B♯ (C)
+D♯
 Outside F♯ minor
 The pull chord of C♯: it borrows two notes from outside the key.
 Where it goes
@@ -2909,6 +3336,11 @@ One note moves; the others stay.
 G♯7 dominant 7th
 G♯ · B♯ (C) · D♯ · F♯
 Restless: it wants to move on, most often to the chord a 5th below. In a blues, all three chords are this type.
+Lowest note
+G♯
+B♯ (C)
+D♯
+F♯
 Outside F♯ minor
 The pull chord of C♯: it borrows two notes from outside the key.
 Where it goes
@@ -2934,6 +3366,11 @@ One note moves; the others stay.
 D7 dominant 7th
 D · F♯ · A · C
 Restless: it wants to move on, most often to the chord a 5th below. In a blues, all three chords are this type.
+Lowest note
+D
+F♯
+A
+C
 Outside F♯ minor
 It uses notes from outside the key.
 Where it goes
@@ -2971,6 +3408,11 @@ One note moves; the others stay.
 G7 dominant 7th
 G · B · D · F
 Restless: it wants to move on, most often to the chord a 5th below. In a blues, all three chords are this type.
+Lowest note
+G
+B
+D
+F
 Outside F♯ minor
 It uses notes from outside the key.
 Where it goes
@@ -2995,6 +3437,11 @@ One note moves; the others stay.
 F♯m6 minor 6th
 F♯ · A · C♯ · D♯
 A minor chord with an added 6th: bittersweet, a jazz sound.
+Lowest note
+F♯
+A
+C♯
+D♯
 Home chord of F♯ minor
 With D♯ from outside F♯ minor.
 Where it goes
@@ -3041,6 +3488,11 @@ One note moves; the others stay.
 ### F♯mMaj7 in F♯m
 F♯mMaj7 minor-major 7th
 F♯ · A · C♯ · E♯
+Lowest note
+F♯
+A
+C♯
+E♯
 Home chord of F♯ minor
 Where the music rests.
 Where it goes
@@ -3085,6 +3537,10 @@ One note moves; the others stay.
 Em minor
 E · G · B
 The darker twin: the chord a minor key is built on.
+Lowest note
+E
+G
+B
 Outside F♯ minor
 It uses notes from outside the key.
 Where it goes
@@ -3105,6 +3561,10 @@ One note moves; the others stay.
 Am minor
 A · C · E
 The darker twin: the chord a minor key is built on.
+Lowest note
+A
+C
+E
 Home chord of A minor
 Where the music rests.
 Where it goes
@@ -3155,6 +3615,10 @@ One note moves; the others stay.
 B° diminished
 B · D · F
 Tense and unstable: it does not rest, it leads on to another chord.
+Lowest note
+B
+D
+F
 In A minor: the 2 chord
 Moves away from home.
 Where it goes
@@ -3175,6 +3639,10 @@ One note moves; the others stay.
 C major
 C · E · G
 Bright and stable: the chord a major key is built on.
+Lowest note
+C
+E
+G
 In A minor: the ♭3 chord
 Restful: it shares two notes with home and can stand in for it.
 Where it goes
@@ -3207,6 +3675,10 @@ One note moves; the others stay.
 Dm minor
 D · F · A
 The darker twin: the chord a minor key is built on.
+Lowest note
+D
+F
+A
 In A minor: the 4 chord
 Moves away from home.
 Where it goes
@@ -3244,6 +3716,10 @@ One note moves; the others stay.
 Em minor
 E · G · B
 The darker twin: the chord a minor key is built on.
+Lowest note
+E
+G
+B
 In A minor: the 5 chord
 Leans toward home, more softly than the major chord on the 5th.
 Where it goes
@@ -3268,6 +3744,10 @@ One note moves; the others stay.
 E major
 E · G♯ · B
 Bright and stable: the chord a major key is built on.
+Lowest note
+E
+G♯
+B
 In A minor: the 5 chord
 The tension chord: it pulls you home.
 Where it goes
@@ -3303,6 +3783,10 @@ One note moves; the others stay.
 F major
 F · A · C
 Bright and stable: the chord a major key is built on.
+Lowest note
+F
+A
+C
 In A minor: the ♭6 chord
 Moves away from home.
 Where it goes
@@ -3345,6 +3829,10 @@ One note moves; the others stay.
 G major
 G · B · D
 Bright and stable: the chord a major key is built on.
+Lowest note
+G
+B
+D
 In A minor: the chord on the ♭7
 Leans toward home, more softly than the major chord on the 5th.
 Where it goes
@@ -3380,6 +3868,11 @@ One note moves; the others stay.
 Am7 minor 7th
 A · C · E · G
 Mellow: a softer minor chord, at home in jazz, funk and soul.
+Lowest note
+A
+C
+E
+G
 Home chord of A minor
 Where the music rests.
 Where it goes
@@ -3431,6 +3924,11 @@ One note moves; the others stay.
 Bø7 minor 7th flat 5 (m7♭5)
 B · D · F · A
 Dark and tense: in a minor key it starts the run-up to home.
+Lowest note
+B
+D
+F
+A
 In A minor: the 2 chord
 Moves away from home.
 Where it goes
@@ -3454,6 +3952,11 @@ One note moves; the others stay.
 Cmaj7 major 7th
 C · E · G · B
 Soft and open: a gentle, jazzy major chord.
+Lowest note
+C
+E
+G
+B
 In A minor: the ♭3 chord
 Restful: it shares two notes with home and can stand in for it.
 Where it goes
@@ -3482,6 +3985,11 @@ One note moves; the others stay.
 Dm7 minor 7th
 D · F · A · C
 Mellow: a softer minor chord, at home in jazz, funk and soul.
+Lowest note
+D
+F
+A
+C
 In A minor: the 4 chord
 Moves away from home.
 Where it goes
@@ -3518,6 +4026,11 @@ One note moves; the others stay.
 E7 dominant 7th
 E · G♯ · B · D
 Restless: it wants to move on, most often to the chord a 5th below. In a blues, all three chords are this type.
+Lowest note
+E
+G♯
+B
+D
 In A minor: the 5 chord
 The tension chord: it pulls you home.
 Where it goes
@@ -3557,6 +4070,11 @@ One note moves; the others stay.
 Fmaj7 major 7th
 F · A · C · E
 Soft and open: a gentle, jazzy major chord.
+Lowest note
+F
+A
+C
+E
 In A minor: the ♭6 chord
 Moves away from home.
 Where it goes
@@ -3598,6 +4116,11 @@ One note moves; the others stay.
 G7 dominant 7th
 G · B · D · F
 Restless: it wants to move on, most often to the chord a 5th below. In a blues, all three chords are this type.
+Lowest note
+G
+B
+D
+F
 In A minor: the chord on the ♭7
 The tension chord of C, the relative major: it pulls there, not home.
 Where it goes
@@ -3638,6 +4161,10 @@ One note moves; the others stay.
 G♯° diminished
 G♯ · B · D
 Tense and unstable: it does not rest, it leads on to another chord.
+Lowest note
+G♯
+B
+D
 In A minor: the chord on the raised 7th
 A tension chord too: like the major chord on the 5th, it pulls you home.
 Where it goes
@@ -3652,6 +4179,10 @@ One note moves; the others stay.
 A major
 A · C♯ · E
 Bright and stable: the chord a major key is built on.
+Lowest note
+A
+C♯
+E
 Outside A minor
 Home, turned major: it borrows a note from outside the key.
 Where it goes
@@ -3673,6 +4204,10 @@ One note moves; the others stay.
 D major
 D · F♯ · A
 Bright and stable: the chord a major key is built on.
+Lowest note
+D
+F♯
+A
 Outside A minor
 Borrowed from A major: it borrows a note from outside the key.
 Where it goes
@@ -3694,6 +4229,10 @@ One note moves; the others stay.
 B♭ major
 B♭ · D · F
 Bright and stable: the chord a major key is built on.
+Lowest note
+B♭
+D
+F
 Outside A minor
 A half step above home: it borrows a note from outside the key.
 Where it goes
@@ -3715,6 +4254,10 @@ One note moves; the others stay.
 B major
 B · D♯ · F♯
 Bright and stable: the chord a major key is built on.
+Lowest note
+B
+D♯
+F♯
 Outside A minor
 The pull chord of E: it borrows two notes from outside the key.
 Where it goes
@@ -3736,6 +4279,11 @@ One note moves; the others stay.
 B7 dominant 7th
 B · D♯ · F♯ · A
 Restless: it wants to move on, most often to the chord a 5th below. In a blues, all three chords are this type.
+Lowest note
+B
+D♯
+F♯
+A
 Outside A minor
 The pull chord of E: it borrows two notes from outside the key.
 Where it goes
@@ -3761,6 +4309,11 @@ One note moves; the others stay.
 F7 dominant 7th
 F · A · C · E♭
 Restless: it wants to move on, most often to the chord a 5th below. In a blues, all three chords are this type.
+Lowest note
+F
+A
+C
+E♭
 Outside A minor
 It uses notes from outside the key.
 Where it goes
@@ -3798,6 +4351,11 @@ One note moves; the others stay.
 B♭7 dominant 7th
 B♭ · D · F · A♭
 Restless: it wants to move on, most often to the chord a 5th below. In a blues, all three chords are this type.
+Lowest note
+B♭
+D
+F
+A♭
 Outside A minor
 It uses notes from outside the key.
 Where it goes
@@ -3822,6 +4380,11 @@ One note moves; the others stay.
 Am6 minor 6th
 A · C · E · F♯
 A minor chord with an added 6th: bittersweet, a jazz sound.
+Lowest note
+A
+C
+E
+F♯
 Home chord of A minor
 With F♯ from outside A minor.
 Where it goes
@@ -3868,6 +4431,11 @@ One note moves; the others stay.
 ### AmMaj7 in Am
 AmMaj7 minor-major 7th
 A · C · E · G♯
+Lowest note
+A
+C
+E
+G♯
 Home chord of A minor
 Where the music rests.
 Where it goes
@@ -3912,6 +4480,10 @@ One note moves; the others stay.
 Gm minor
 G · B♭ · D
 The darker twin: the chord a minor key is built on.
+Lowest note
+G
+B♭
+D
 Outside A minor
 It uses notes from outside the key.
 Where it goes

@@ -1006,6 +1006,11 @@ table.harm.over .rub { color: #c2410c; }
 .mrows { display: flex; flex-direction: column; gap: 5px; margin-top: 6px; }
 .mrow { display: flex; gap: 10px; align-items: flex-start; width: 100%; text-align: left; font: inherit; font-size: var(--fs-ui); color: var(--ink);
   border: 1px solid var(--line); background: var(--card); border-radius: var(--radius-sm); padding: 7px 10px; cursor: pointer; }
+/* a move and its + (F124), as a progression has it */
+.mline { display: flex; align-items: flex-start; gap: 6px; }
+.mline > .mrow { flex: 1; width: auto; min-width: 0; }
+.mline > .takeb { margin-top: 5px; }
+.mline:has(> .mrow[hidden]) { display: none; }
 .mrow:hover { border-color: var(--line-strong); background: var(--soft); }
 .mrow[aria-pressed="true"] { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent) inset; }
 .mbadge { width: 22px; height: 22px; border-radius: 50%; background: var(--ink); color: var(--on-ink); font-weight: 700; font-size: var(--fs-small);
@@ -1043,6 +1048,15 @@ table.harm.over .rub { color: #c2410c; }
 .pchip small { font-size: var(--fs-small); color: var(--mute); }
 .pchip:hover { background: var(--soft); border-color: var(--line-strong); }
 .pchip.here { border-color: var(--mv-from); box-shadow: 0 0 0 1px var(--mv-from) inset; }
+/* a chord shown, not gone to (F139): as a move's other chord is on the map */
+.pchip.mv[aria-pressed="true"] { border-color: var(--mv-to); box-shadow: 0 0 0 1px var(--mv-to) inset; }
+.pchip.mv { user-select: none; -webkit-user-select: none; }
+.lc-say { margin: 6px 0 0; font-size: var(--fs-small); color: var(--ink-2); max-width: 330px; }
+/* the note in the bass (F130) */
+.cbass { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.cbass .seg button { padding: 3px 12px; min-width: 34px; font-size: var(--fs-ui); font-weight: 600; }
+.cbass .inv { font-size: var(--fs-small); color: var(--mute); }
+.twins { margin: 6px 0 0; }
 .pchip.sounding { background: var(--selected); border-color: var(--selected); color: var(--on-ink); }
 .pchip.sounding small { color: inherit; }
 .playb { flex: none; width: 30px; height: 30px; border-radius: 50%; border: 1px solid var(--line-strong); background: var(--card); color: var(--ink); display: grid; place-items: center; padding: 0; cursor: pointer; }
@@ -1225,6 +1239,15 @@ header { padding: 0 0 6px; }
 .toolbar .toggle { padding: 3px 10px 3px 8px; }
 .toolbar .seg button { padding: 4px 9px; }
 .toolbar .cinput { width: 8.5em; padding: 4px 10px; }
+/* the chord to go to (F126): always there, so nothing moves; quiet until there is a chord to start from */
+.tobox { display: inline-flex; align-items: center; gap: 6px; }
+.toolbar .cinput.to { width: 5.2em; }
+.tobox.off { opacity: .55; }
+.cinput:disabled { cursor: default; background: transparent; }
+.ricon:disabled { color: var(--faint); cursor: default; }
+.ricon.build[aria-pressed="true"], .ricon.build[aria-pressed="true"]:hover { background: var(--selected); border-color: var(--selected); color: var(--on-ink); }
+svg.map.building g.note { cursor: copy; }
+@media (max-width: 1420px) { .toolbar .cinput { width: 6em; } .layers .color > .k { display: none; } }
 .toolbar .layers .vsep { margin: 0 8px 0 2px; }
 @media (min-width: 1101px) {
   header { flex-wrap: nowrap; }

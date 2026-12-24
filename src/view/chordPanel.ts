@@ -5,16 +5,17 @@
 // "Where it goes" and "What leads here" are function (what players and composers do next); "Smoothest moves" is voice leading
 // (what the hand does cheaply). Each move is listed once, in the section of the question it answers, with its
 // numerals in the home key. A row shows its move on the map and the neck; the card's Go goes there.
-import { atLeast, keySpelling, outsideWord, asLeadingTone7, readIn, saysLess, type ChordCtx, type Level, type MoveData } from './chordRead';
+import { inversionOf, sameNotes, withBass } from './chordBuild';
+import { atLeast, chordOf, keySpelling, outsideWord, asLeadingTone7, readIn, saysLess, type ChordCtx, type Level, type MoveData } from './chordRead';
 import { type TypedChord } from './chordText';
 import { info } from './info';
 import { cadencesOf, modeOf, progressionsOf } from './progressions';
-import { holds, progRow, type PlayEvents } from './progRow';
+import { holds, progRow, takeButton, type PlayEvents } from './progRow';
 import { glyph } from './notePanel';
 import { previews, resolveSection, tritoneDiagram, type PanelEvents, type Preview } from './panel';
 import { H, warnIcon } from './svg';
 import { alsoPlain } from './homeMap';
-import { keysOf, pcOf, spellUp } from './theory';
+import { keysOf, pcOf, pretty, spellUp } from './theory';
 import { mod } from '../core/cd';
 import { PLAIN_NAME, PLAIN_USE, plainDegree, plainJob, plainMove } from './plainWords';
 import { countMinor, inKey, numeralFor, ofNumeral, voiceMoves, type Key, type VoiceMove } from './transitions';
@@ -22,7 +23,9 @@ import { countMinor, inKey, numeralFor, ofNumeral, voiceMoves, type Key, type Vo
 export { LEVELS, type ChordCtx, type Level } from './chordRead';
 /** how many rows a list shows at first at each level; the rest open on a click (ARCH D5, rule 10) */
 const CAP: Record<Level, number> = { beginner: 3, intermediate: 5, advanced: 8 };
-export interface ChordEvents extends PanelEvents, PlayEvents {}
+export interface ChordEvents extends PanelEvents, PlayEvents {
+  /** another of its notes chosen for the bass: the chord's new name (F130) */
+  bass?(name: string): void }
 
 // ---------------------------------------------------------------- plain words for Beginner
 // ---------------------------------------------------------------- one move: a row
@@ -31,7 +34,7 @@ const voiceText = (held: string[], mv: VoiceMove[], key: { tonic: string; kind: 
 
 /** the panel's chord, at the near end of every row, and the key's tonic */
 interface Here { name: string; root: string; notes: string[]; tonic: string; kind: string }
-function moveRow(m: MoveData, lv: Level, ev: PanelEvents, here: Here) {
+function moveRow(m: MoveData, lv: Level, ev: PanelEvents & PlayEvents, here: Here) {
   const beginner = lv === 'beginner', of = (t: string) => ofNumeral(t, lv === 'advanced');
   // (Beginner names each chord as players write it, so a chord and its other mood can differ in name on one fret, A♭
   // and G♯m: no text bridges the two names, decision 26; the row names no note kept where they spell it two ways)
@@ -57,7 +60,12 @@ function moveRow(m: MoveData, lv: Level, ev: PanelEvents, here: Here) {
   const q = m.other.q;
   const p: Preview = { name: m.other.name, root: m.other.root, quality: q ?? '', ...(q === null ? { shape: m.other.shape } : {}),
     dir: m.dir, held: m.held, moves: m.moves };
-  return previews(b, p, ev);
+  previews(b, p, ev);
+  // (its two chords, in the order they are played, for the user's progression: F124)
+  const pair = [chordOf(here.name), chordOf(m.other.name)];
+  if (!ev.take || !pair[0] || !pair[1]) return b;
+  const cs = (out ? pair : pair.reverse()) as TypedChord[];
+  return H('div', { class: 'mline' }, b, takeButton(`${cs[0].name} → ${cs[1].name}`, () => ev.take!(cs)));
 }
 /** the type's name for a chord with no card of its own, by its formula, as lead sheets name it; '' where none is usual */
 const TYPE_NAMES: Record<string, string> = {
@@ -76,9 +84,10 @@ export const section = (title: string, kb: string | null, ...body: (Node | null)
 export const list = (rows: HTMLElement[], cap: number, cls = 'mrows') => {
   const box = H('div', { class: cls }, ...rows);
   if (rows.length <= cap + 1) return box;
-  rows.slice(cap).forEach(x => { x.hidden = true; });
+  const own = (x: HTMLElement) => x.querySelector<HTMLElement>(':scope > .mrow') ?? x;     // (a move's row stands in a line with its +)
+  rows.slice(cap).forEach(x => { own(x).hidden = true; });
   const b = H('button', { type: 'button', class: 'mmore' }, `${rows.length - cap} more`);
-  b.addEventListener('click', () => { rows.forEach(x => { x.hidden = false; }); b.remove(); });
+  b.addEventListener('click', () => { rows.forEach(x => { own(x).hidden = false; }); b.remove(); });
   box.append(b);
   return box;
 };
@@ -90,7 +99,7 @@ export function renderChordPanel(box: HTMLElement, typed: TypedChord, ctx: Chord
   // (typed under the other name of the key's notes, C♯ in D♭ major: headed as typed, read as the key writes it, R7D4)
   const ks = keySpelling(typed, ctx.key, lv), c = ks ?? typed;
   const here = { name: c.name, root: c.root, quality: ctx.triad?.kind ?? '' };
-  const ev: PanelEvents = { ...events, preview: p => events.preview(p && { ...p, here }), ...(events.go ? { go: (p: Preview) => events.go!({ ...p, here }) } : {}) };
+  const ev: PanelEvents & PlayEvents = { ...events, preview: p => events.preview(p && { ...p, here }), ...(events.go ? { go: (p: Preview) => events.go!({ ...p, here }) } : {}) };
   const beginner = lv === 'beginner', adv = atLeast(lv, 'advanced'), mid = atLeast(lv, 'intermediate');
   const less = saysLess(c), rd = readIn(c, ctx, lv);
   const cap = CAP[lv];
@@ -104,8 +113,15 @@ export function renderChordPanel(box: HTMLElement, typed: TypedChord, ctx: Chord
   box.append(H('div', { class: 'phead' }, H('h2', {}, typed.written ?? typed.name, H('span', { class: 'sub' }, typed.written ? [c.name, kind].filter(Boolean).join(', ') : kind))),
     H('div', { class: 'typed' }, glyph(c.shape), H('div', {},
       H('p', { class: 'pnotes' }, ...typed.notes.flatMap((n, i) => [...(i ? [' · '] : []), H('b', {}, alsoPlain(n, ctx.key)), ...(beginner && !less ? [] : [` ${typed.formula[i]}`])]),
-        ...(typed.bass ? [` · bass ${typed.bass}`] : [])),
+        ...(typed.bass && less ? [` · bass ${typed.bass}`] : [])),
       ...(c.type ? [H('p', { class: 'about' }, beginner ? PLAIN_USE[c.type.sym] ?? '' : c.type.use)] : []))));
+  const twins = mid ? sameNotes(typed) : [];
+  if (twins.length) box.append(H('p', { class: 'plain twins' }, 'The same notes: ', ...twins.flatMap((t, i) => [...(i ? [', '] : []), H('b', {}, t)]), '.'));
+  // which of its notes is the lowest (F130): the neck then shows the shapes that stand on it
+  if (!less && typed.notes.length < 6) { const low = typed.bass ?? typed.root, inv = beginner ? '' : inversionOf(typed);
+    box.append(H('div', { class: 'cbass' }, H('span', { class: 'k' }, beginner ? 'Lowest note' : 'Bass'), H('span', { class: 'seg', role: 'group', 'aria-label': 'The note in the bass' },
+      ...(c.foreignBass ? typed.notes.filter(n => pcOf(n) !== pcOf(typed.bass!)) : typed.notes).map(n => { const b = H('button', { type: 'button', 'aria-pressed': String(pcOf(n) === pcOf(low)), title: `${withBass(typed, n)}: ${pretty(n)} the lowest note` }, alsoPlain(n, ctx.key));
+        b.addEventListener('click', () => { if (pcOf(n) !== pcOf(low)) events.bass?.(withBass(typed, n)); }); return b; })), ...(inv ? [H('span', { class: 'inv' }, inv)] : []))); }
   const j = rd.job;
   if (!j) return;
 
@@ -135,6 +151,8 @@ export function renderChordPanel(box: HTMLElement, typed: TypedChord, ctx: Chord
     if (beginner) job.append(H('p', { class: 'plain' }, plainJob(j, c, ctx.key)));
     else if (j.why.length) job.append(H('ul', { class: 'outside' }, ...j.why.map(w => H('li', {}, H('b', {}, w.head), `: ${ofNumeral(w.why, adv)}`))));
   }
+  // (what a bass can change: the tonic over its 5th, before V)
+  if (mid && !ctx.key.mode && j.isHome && c.notes.length === 3 && c.bass && pcOf(c.bass) === pcOf(c.notes[2])) job.append(H('p', { class: 'plain' }, `Right before ${spellUp(ctx.key.tonic, 4, 7)}, with its 5th in the bass, it is usually heard as part of the dominant (the cadential 6/4), not as home.`));
   if (mid && ctx.row && !ctx.row.home) job.append(H('p', { class: 'pdist' }, `From ${ctx.homeName}: `,
     H('b', {}, `VL ${ctx.row.vl}`), info('vl'), ' · ', H('b', {}, `TD₁₂ ${ctx.row.td12.toFixed(2)}`), info('td')));
   // ======== in the key

@@ -12,8 +12,11 @@ import type { Key } from './transitions';
 export interface PlayEvents {
   /** the chord sounding, for the map and the neck; null when it stops */
   sound?(c: TypedChord | null): void;
-  /** a chord of the progression picked */
+  /** a chord gone to (a double click, or Go) */
   pick?(c: TypedChord): void;
+  /** a chord shown, and nothing picked (one click, F139): the move from the chord at hand or into it where the two stand side
+   *  by side, else the chord alone; null: no longer */
+  show?(c: TypedChord | null, dir?: 'in' | 'out'): void;
   /** its chords put in the user's own row (DO-6) */
   take?(cs: TypedChord[]): void;
 }
@@ -37,12 +40,19 @@ export function playButton(label: string, chords: () => TypedChord[], chips: () 
 /** a small line drawing for a button, in the text's color */
 export const drawn = (d: string, size = 16) => { const g = S('svg', { viewBox: '0 0 16 16', width: size, height: size, 'aria-hidden': 'true' }); g.append(S('path', { d, fill: 'none', stroke: 'currentColor', 'stroke-width': 2, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' })); return g; };
 const PLUS = 'M8 3v10M3 8h10';
-function takeButton(title: string, go: () => void) {
+/** a chord named in a panel: a click shows it, a second click no longer, a double click goes there (F139) */
+export function showChip(b: HTMLElement, c: TypedChord, name: string, ev: PlayEvents, dir?: 'in' | 'out') {
+  b.classList.add('mv'); b.setAttribute('aria-pressed', 'false'); b.title = `Click to show ${dir ? 'the move' : name} on the map and the neck; double-click to go to ${name}`;
+  b.addEventListener('click', () => { const on = b.getAttribute('aria-pressed') !== 'true'; ev.show?.(on ? c : null, dir); b.setAttribute('aria-pressed', String(on)); });
+  b.addEventListener('dblclick', e => { e.preventDefault(); ev.pick?.(c); });
+  return b;
+}
+export function takeButton(title: string, go: () => void) {
   const b = H('button', { type: 'button', class: 'takeb', title: 'Add these chords to your progression', 'aria-label': `Add ${title} to your progression` }, drawn(PLUS));
   b.addEventListener('click', go);
   return b;
 }
-export interface Shown { nums: string; name?: string; plain?: string; styles?: Style[]; about: string }
+export interface Shown { nums: string; name?: string; plain?: string; styles?: Style[]; about: string; loop?: true }
 /** the chord at hand among a progression's, itself or its own 7th or triad */
 export const holds = (x: { nums: string }, key: Key, c: { root: string; notes: string[] }) => chordsOf(x, key.tonic).some(k => sameChord(k, c));
 export const sameChord = (k: { root: string; notes: string[] }, c: { root: string; notes: string[] }) => pcOf(k.root) === pcOf(c.root)
@@ -52,15 +62,18 @@ export function progRow(x: Shown, key: Key, lv: Level, ev: PlayEvents, here?: { 
   const names = cs.map(c => beginner ? beginnerChordName(c.name, key) : c.name);
   // (Beginner reads no numerals, not in a name either: decision 25)
   const name = beginner && /[IiVv]–/.test(x.name ?? '') ? undefined : x.name, title = (beginner && x.plain) || (name ?? (beginner ? names.join(' – ') : titleOf(x)));
-  return chordsRow({ id: titleOf(x), title, styles: x.styles ?? [], about: beginner ? '' : x.about, chords: cs, names, under: beginner ? [] : ns }, ev, here);
+  return chordsRow({ id: titleOf(x), title, styles: x.styles ?? [], about: beginner ? '' : x.about, chords: cs, names, under: beginner ? [] : ns, loop: x.loop }, ev, here);
 }
 /** chords in a row, to hear and to pick: a progression, a cadence, the way to another key */
-export function chordsRow(r: { id: string; title: string; styles?: string[]; about: string; chords: TypedChord[]; names: string[]; under: string[] }, ev: PlayEvents, here?: { root: string; notes: string[] }) {
+export function chordsRow(r: { id: string; title: string; styles?: string[]; about: string; chords: TypedChord[]; names: string[]; under: string[]; loop?: boolean }, ev: PlayEvents, here?: { root: string; notes: string[] }) {
   const { chords: cs, names, title } = r;
+  // (the chord at hand shows nothing new: a click on it takes back what is shown. A chord beside it is a move, the way it is
+  // played; round a loop the last chord stands before the first)
+  const isHere = (i: number) => { const k = r.loop ? (i + cs.length) % cs.length : i; return !!here && !!cs[k] && sameChord(cs[k], here); };
   const chips = cs.map((c, i) => {
-    const b = H('button', { type: 'button', class: 'pchip' + (here && sameChord(c, here) ? ' here' : ''), title: `Go to ${names[i]}` }, H('b', {}, names[i]), ...(r.under[i] ? [H('small', {}, r.under[i])] : []));
-    b.addEventListener('click', () => ev.pick?.(c));
-    return b;
+    const b = H('button', { type: 'button', class: 'pchip' + (isHere(i) ? ' here' : '') }, H('b', {}, names[i]), ...(r.under[i] ? [H('small', {}, r.under[i])] : []));
+    if (isHere(i)) { b.title = `${names[i]}, the chord on display`; b.addEventListener('click', () => ev.show?.(null)); return b; }
+    return showChip(b, c, names[i], ev, isHere(i - 1) ? 'out' : isHere(i + 1) ? 'in' : undefined);
   });
   return H('div', { class: 'prow', 'data-prog': r.id },
     playButton(title, () => cs, () => chips, ev),

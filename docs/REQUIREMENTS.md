@@ -24,6 +24,7 @@ Aliases (files in `tests/`):
 
 | alias | file | alias | file |
 |---|---|---|---|
+| chord-build | tests/chordBuild.test.ts | | |
 | core | tests/core.test.ts | theory | tests/theory.test.ts |
 | trans | tests/transitions.test.ts | res | tests/resolutions.test.ts |
 | panel | tests/chordPanel.test.ts | chord-text | tests/chordText.test.ts |
@@ -140,6 +141,10 @@ Aliases (files in `tests/`):
 | DO-6 | A user can put chords in a row, hear and see the progression, and keep it: in the address, so a link holds it, and in the browser. | G2, G5, G11 | S | ✅ | row · `ui-check: my-progression` |
 | DO-7 | The address carries the whole state (view, key, chord or note, level), so a teacher can share or project exactly what is on screen. | G2 | S | 🟡 | manual: open a copied address in a new window |
 | DO-8 | Sound plays only when the user starts it, with a click; nothing plays on its own. It is synthesized in the browser, and nothing is loaded for it. | G2, G10 | M | ✅ | `sound: drawing every chapter (at Advanced, which draws every figure and sound) opens no audio context; a play button’s click does`, `book: the sound plays the harmonics drawn, at n × 110 Hz, at most −18 dBFS, and every note ends` |
+| DO-9 | One click on a chord or a move in the panel shows it on the map, the neck and a card, and picks nothing: the panel stays where it is. A double click, or Go on the card, goes there. The same in every tab (F139). | G9, G12, G2 | M | ✅ | `ui-check: click-shows`, `ui-check: key-view` |
+| DO-10 | Any chord can be built note by note on the map: a click with ⌘ or Ctrl, or with Build on, puts a note in or takes it out, and the chord is named at once by its bass and letters; at Intermediate its other name over the same bass is given too (F129). | G2, G12 | M | ✅ | `chord-build: a chord built note by note (F129)`, `ui-check: build-chord` |
+| DO-11 | The move between any two chords can be seen, whether or not it has a name: what stays, what moves and how the root goes. A name is given only where the panel's own lists give one (F126). | G5, G12, G1 | M | ✅ | `chord-build: from any chord to any other (F126)`, `ui-check: any-move` |
+| DO-12 | Any note of a chord can be put in the bass, with the standard word for the inversion; the map, which shows no order of notes, does not change, and the neck shows shapes on that bass (F130). | G3, G5, G12 | M | ✅ | `chord-build: the bass (F130)`, `ui-check: any-move` |
 
 ## G3: True to the guitar
 
@@ -394,6 +399,7 @@ production build, in both browsers, and the slow runs on a processor four times 
 | COMP-2 | Any progression or cadence shown can be played with a click, each voice moving as the app says it moves, and followed on the map and the neck as it plays. | G11, G2 | M | ✅ | `progressions: what is heard is what is said (COMP-2)`, `ui-check: chord-view` |
 | COMP-3 | Change key: for any two keys, how many notes differ, the chords they share, and at least one route there and one back, each playable: through a shared chord where there is one, else through a borrowed chord or the new dominant. No single score of nearness is shown. | G11, G5, G1 | M | ✅ | key-panel · `ui-check: key-view` |
 | COMP-4 | From the last chord of the row (DO-6), what can come next is offered from the same facts as the chord's view; a stock progression can be dropped in, and the row moved to another key, home with it. | G11 | S | ✅ | row · `ui-check: my-progression` |
+| COMP-5 | Every move, progression and cadence in the panel can be added to the user's progression in the order it is played; where the row already ends on its first chord, that chord is not doubled (F124). | G11, G12 | M | ✅ | `ui-check: click-shows`, `ui-check: my-progression` |
 
 ## G12: The musician decides
 

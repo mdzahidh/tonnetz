@@ -14,6 +14,8 @@ export interface Preview { name: string; root: string; quality: Quality; dir: 'i
   shape?: Pt[];
   /** the selected chord, the move's other end (filled in by the panel) */
   here?: { name: string; root: string; quality: Quality } }
+/** what a click in the panel presses to show a chord or a move: one at a time (F139) */
+export const SHOWN = '[aria-pressed="true"]:is(.move, .irow, .trow, .srow, .mrow, .mchip, .pchip.mv)';
 export interface PanelEvents { preview(p: Preview | null): void; close(): void;
   /** go to the move's other chord, as the card's Go does (a double click on its row) */
   go?(p: Preview): void }
@@ -26,7 +28,7 @@ export function previews(b: HTMLElement, p: Preview, ev: PanelEvents) {
   if (!b.title) b.title = 'Show this move on the map';
   b.addEventListener('click', () => {
     const on = b.getAttribute('aria-pressed') !== 'true';
-    b.closest('.panel, aside, body')!.querySelectorAll('[aria-pressed="true"].move, [aria-pressed="true"].irow, [aria-pressed="true"].trow, [aria-pressed="true"].srow, [aria-pressed="true"].mrow, [aria-pressed="true"].mchip').forEach(x => x.setAttribute('aria-pressed', 'false'));
+    b.closest('.panel, aside, body')!.querySelectorAll(SHOWN).forEach(x => x.setAttribute('aria-pressed', 'false'));
     b.setAttribute('aria-pressed', String(on));
     ev.preview(on ? p : null);
   });

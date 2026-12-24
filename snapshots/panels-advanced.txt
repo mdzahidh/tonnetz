@@ -2,6 +2,11 @@
 C major
 C 1 · E 3 · G 5
 Bright and stable: home in a major key, and its I, IV and V.
+Bass
+C
+E
+G
+root position
 Home chord of C major · tonic
 Where it goes
 Common chords to play next.
@@ -162,6 +167,11 @@ Color shifts by one or no shared note: the sound of film scores.
 Dm minor
 D 1 · F ♭3 · A 5
 The darker twin: home in a minor key, and ii, iii, vi in a major one.
+Bass
+D
+F
+A
+root position
 ii in C major · subdominant
 From C: VL 5 · TD₁₂ 4.81
 Where it goes
@@ -256,6 +266,11 @@ Color shifts by one or no shared note: the sound of film scores.
 Em minor
 E 1 · G ♭3 · B 5
 The darker twin: home in a minor key, and ii, iii, vi in a major one.
+Bass
+E
+G
+B
+root position
 iii in C major · tonic
 From C: VL 1 · TD₁₂ 4.04
 Where it goes
@@ -338,6 +353,11 @@ Color shifts by one or no shared note: the sound of film scores.
 F major
 F 1 · A 3 · C 5
 Bright and stable: home in a major key, and its I, IV and V.
+Bass
+F
+A
+C
+root position
 IV in C major · subdominant
 From C: VL 3 · TD₁₂ 4.77
 Where it goes
@@ -469,6 +489,11 @@ Color shifts by one or no shared note: the sound of film scores.
 G major
 G 1 · B 3 · D 5
 Bright and stable: home in a major key, and its I, IV and V.
+Bass
+G
+B
+D
+root position
 V in C major · dominant
 From C: VL 3 · TD₁₂ 4.77
 Where it goes
@@ -599,6 +624,11 @@ Color shifts by one or no shared note: the sound of film scores.
 Am minor
 A 1 · C ♭3 · E 5
 The darker twin: home in a minor key, and ii, iii, vi in a major one.
+Bass
+A
+C
+E
+root position
 vi in C major · tonic
 From C: VL 2 · TD₁₂ 3.17
 Where it goes
@@ -692,6 +722,11 @@ Color shifts by one or no shared note: the sound of film scores.
 B° diminished
 B 1 · D ♭3 · F ♭5
 Two minor 3rds; its ♭5 is a tritone: vii° of a major key, a dominant without its root.
+Bass
+B
+D
+F
+root position
 vii° in C major · dominant
 Where it goes
 Common chords to play next.
@@ -731,6 +766,12 @@ Rarely used
 Cmaj7 major 7th
 C 1 · E 3 · G 5 · B 7
 Soft and open: I and IV in jazz, ballads and bossa nova.
+Bass
+C
+E
+G
+B
+root position
 Home chord of C major · tonic
 Where it goes
 Common chords to play next.
@@ -857,6 +898,13 @@ Rarely used
 Dm7 minor 7th
 D 1 · F ♭3 · A 5 · C ♭7
 Mellow: ii in ii–V–I, and the funk and soul vamp.
+The same notes: F6/D .
+Bass
+D
+F
+A
+C
+root position
 ii7 in C major · subdominant
 Where it goes
 Common chords to play next.
@@ -934,6 +982,13 @@ Rarely used
 Em7 minor 7th
 E 1 · G ♭3 · B 5 · D ♭7
 Mellow: ii in ii–V–I, and the funk and soul vamp.
+The same notes: G6/E .
+Bass
+E
+G
+B
+D
+root position
 iii7 in C major · tonic
 Where it goes
 Common chords to play next.
@@ -1000,6 +1055,12 @@ Rarely used
 Fmaj7 major 7th
 F 1 · A 3 · C 5 · E 7
 Soft and open: I and IV in jazz, ballads and bossa nova.
+Bass
+F
+A
+C
+E
+root position
 IVmaj7 in C major · subdominant
 Where it goes
 Common chords to play next.
@@ -1096,6 +1157,12 @@ Rarely used
 G7 dominant 7th
 G 1 · B 3 · D 5 · F ♭7
 Its tritone (3 and ♭7) wants to resolve: it leads to the chord a fifth below. The blues’ I, IV and V.
+Bass
+G
+B
+D
+F
+root position
 V7 in C major · dominant
 Where it goes
 Common chords to play next.
@@ -1207,6 +1274,13 @@ Voice leading: one note moves, the rest stay.
 Am7 minor 7th
 A 1 · C ♭3 · E 5 · G ♭7
 Mellow: ii in ii–V–I, and the funk and soul vamp.
+The same notes: C6/A .
+Bass
+A
+C
+E
+G
+root position
 vi7 in C major · tonic
 Where it goes
 Common chords to play next.
@@ -1286,6 +1360,13 @@ Rarely used
 Bø7 half-diminished 7th (m7♭5)
 B 1 · D ♭3 · F ♭5 · A ♭7
 ii of a minor key: the minor ii–V–i starts here.
+The same notes: Dm6/B .
+Bass
+B
+D
+F
+A
+root position
 viiø7 in C major · dominant
 Where it goes
 Common chords to play next.
@@ -1327,6 +1408,11 @@ Rarely used
 Cm minor
 C 1 · E♭ ♭3 · G 5
 The darker twin: home in a minor key, and ii, iii, vi in a major one.
+Bass
+C
+E♭
+G
+root position
 Outside C major · i · borrowed
 Parallel minor : i, borrowed from the parallel minor: home turns dark without the root moving.
 Close by : On the app’s own measure of tonal distance, TD₁₂ 4.04 from C, as low as some of the key’s own chords.
@@ -1394,6 +1480,11 @@ Color shifts by one or no shared note: the sound of film scores.
 Fm minor
 F 1 · A♭ ♭3 · C 5
 The darker twin: home in a minor key, and ii, iii, vi in a major one.
+Bass
+F
+A♭
+C
+root position
 Outside C major · iv · borrowed
 Minor iv : From the parallel minor (modal mixture): iv → I is the minor plagal cadence, its ♭6 sinking to 5.
 From C: VL 2 · TD₁₂ 5.54
@@ -1469,6 +1560,11 @@ Color shifts by one or no shared note: the sound of film scores.
 A♭ major
 A♭ 1 · C 3 · E♭ 5
 Bright and stable: home in a major key, and its I, IV and V.
+Bass
+A♭
+C
+E♭
+root position
 Outside C major · ♭VI · borrowed
 Borrowed ♭VI : From the parallel minor: ♭VI–♭VII–I is the Aeolian cadence of film and rock.
 Close by : On the app’s own measure of tonal distance, TD₁₂ 4.74 from C, as low as some of the key’s own chords.
@@ -1553,6 +1649,11 @@ Color shifts by one or no shared note: the sound of film scores.
 B♭ major
 B♭ 1 · D 3 · F 5
 Bright and stable: home in a major key, and its I, IV and V.
+Bass
+B♭
+D
+F
+root position
 Outside C major · ♭VII · borrowed
 Borrowed ♭VII : From the parallel minor or Mixolydian: ♭VII → I is the Mixolydian cadence, ♭7 rising a whole step to 1 (with a 7th, ♭VII7 → I, jazz’s backdoor).
 From C: VL 6 · TD₁₂ 7.23
@@ -1642,6 +1743,11 @@ Color shifts by one or no shared note: the sound of film scores.
 E♭ major
 E♭ 1 · G 3 · B♭ 5
 Bright and stable: home in a major key, and its I, IV and V.
+Bass
+E♭
+G
+B♭
+root position
 Outside C major · ♭III · borrowed
 Borrowed ♭III : From the parallel minor (modal mixture); common in rock, as in I–♭III–IV.
 From C: VL 3 · TD₁₂ 7.21
@@ -1722,6 +1828,11 @@ Color shifts by one or no shared note: the sound of film scores.
 D♭ major
 D♭ 1 · F 3 · A♭ 5
 Bright and stable: home in a major key, and its I, IV and V.
+Bass
+D♭
+F
+A♭
+root position
 Outside C major · ♭II · Neapolitan
 Neapolitan : ♭II: a predominant a half step above home, usually in first inversion, on its way to V.
 From C: VL 3 · TD₁₂ 8.00
@@ -1800,6 +1911,11 @@ Color shifts by one or no shared note: the sound of film scores.
 D major
 D 1 · F♯ 3 · A 5
 Bright and stable: home in a major key, and its I, IV and V.
+Bass
+D
+F♯
+A
+root position
 Outside C major · II · dominant of G
 V of V : A secondary dominant: its 3rd, F♯, is a leading tone to G, so for a moment G is treated as home (D → G, V/V → V).
 From C: VL 6 · TD₁₂ 7.23
@@ -1877,6 +1993,11 @@ Color shifts by one or no shared note: the sound of film scores.
 E major
 E 1 · G♯ 3 · B 5
 Bright and stable: home in a major key, and its I, IV and V.
+Bass
+E
+G♯
+B
+root position
 Outside C major · III · dominant of Am
 V of vi : A secondary dominant: its 3rd, G♯, is a leading tone to A, so for a moment Am is treated as home (E → Am, V/vi → vi).
 Close by : On the app’s own measure of tonal distance, TD₁₂ 4.74 from C, as low as some of the key’s own chords.
@@ -1953,6 +2074,11 @@ Color shifts by one or no shared note: the sound of film scores.
 A major
 A 1 · C♯ 3 · E 5
 Bright and stable: home in a major key, and its I, IV and V.
+Bass
+A
+C♯
+E
+root position
 Outside C major · VI · dominant of Dm
 V of ii : A secondary dominant: its 3rd, C♯, is a leading tone to D, so for a moment Dm is treated as home (A → Dm, V/ii → ii).
 From C: VL 3 · TD₁₂ 7.21
@@ -2025,6 +2151,11 @@ Color shifts by one or no shared note: the sound of film scores.
 B major
 B 1 · D♯ 3 · F♯ 5
 Bright and stable: home in a major key, and its I, IV and V.
+Bass
+B
+D♯
+F♯
+root position
 Outside C major · dominant of Em
 V of iii : A secondary dominant: its 3rd, D♯, is a leading tone to E, so for a moment Em is treated as home (B → Em, V/iii → iii).
 From C: VL 3 · TD₁₂ 8.00
@@ -2095,6 +2226,11 @@ Color shifts by one or no shared note: the sound of film scores.
 Gm minor
 G 1 · B♭ ♭3 · D 5
 The darker twin: home in a minor key, and ii, iii, vi in a major one.
+Bass
+G
+B♭
+D
+root position
 Outside C major · v · borrowed
 Mixolydian v : The dominant without its leading tone, from the parallel minor or Mixolydian: a soft, modal pull home.
 From C: VL 4 · TD₁₂ 6.34
@@ -2158,6 +2294,12 @@ Color shifts by one or no shared note: the sound of film scores.
 D7 dominant 7th
 D 1 · F♯ 3 · A 5 · C ♭7
 Its tritone (3 and ♭7) wants to resolve: it leads to the chord a fifth below. The blues’ I, IV and V.
+Bass
+D
+F♯
+A
+C
+root position
 Outside C major · II7 · dominant of G
 V of V : A secondary dominant: its 3rd, F♯, is a leading tone to G, so for a moment G is treated as home (D → G, V/V → V).
 Where it goes
@@ -2220,6 +2362,12 @@ Voice leading: one note moves, the rest stay.
 E7 dominant 7th
 E 1 · G♯ 3 · B 5 · D ♭7
 Its tritone (3 and ♭7) wants to resolve: it leads to the chord a fifth below. The blues’ I, IV and V.
+Bass
+E
+G♯
+B
+D
+root position
 Outside C major · III7 · dominant of Am
 V of vi : A secondary dominant: its 3rd, G♯, is a leading tone to A, so for a moment Am is treated as home (E → Am, V/vi → vi).
 Where it goes
@@ -2278,6 +2426,12 @@ Voice leading: one note moves, the rest stay.
 A7 dominant 7th
 A 1 · C♯ 3 · E 5 · G ♭7
 Its tritone (3 and ♭7) wants to resolve: it leads to the chord a fifth below. The blues’ I, IV and V.
+Bass
+A
+C♯
+E
+G
+root position
 Outside C major · VI7 · dominant of Dm
 V of ii : A secondary dominant: its 3rd, C♯, is a leading tone to D, so for a moment Dm is treated as home (A → Dm, V/ii → ii).
 Where it goes
@@ -2337,6 +2491,12 @@ Voice leading: one note moves, the rest stay.
 C7 dominant 7th
 C 1 · E 3 · G 5 · B♭ ♭7
 Its tritone (3 and ♭7) wants to resolve: it leads to the chord a fifth below. The blues’ I, IV and V.
+Bass
+C
+E
+G
+B♭
+root position
 Outside C major · I7 · dominant of F
 V of IV : A secondary dominant: its 3rd, E, is a leading tone to F, so for a moment F is treated as home (C → F, V/IV → IV).
 Where it goes
@@ -2442,6 +2602,12 @@ Voice leading: one note moves, the rest stay.
 D♭7 dominant 7th
 D♭ 1 · F 3 · A♭ 5 · C♭ (B) ♭7
 Its tritone (3 and ♭7) wants to resolve: it leads to the chord a fifth below. The blues’ I, IV and V.
+Bass
+D♭
+F
+A♭
+C♭ (B)
+root position
 Outside C major · ♭II7 · tritone substitute, to C
 Where it goes
 Where it can go next, the strongest first.
@@ -2500,6 +2666,12 @@ Voice leading: one note moves, the rest stay.
 A♭7 dominant 7th
 A♭ 1 · C 3 · E♭ 5 · G♭ ♭7
 Its tritone (3 and ♭7) wants to resolve: it leads to the chord a fifth below. The blues’ I, IV and V.
+Bass
+A♭
+C
+E♭
+G♭
+root position
 Outside C major · ♭VI7 · tritone substitute, to G
 Where it goes
 Where it can go next, the strongest first.
@@ -2556,6 +2728,12 @@ Voice leading: one note moves, the rest stay.
 F♯°7 diminished 7th
 F♯ 1 · A ♭3 · C ♭5 · E♭ 𝄫7
 Three minor 3rds splitting the octave in four, two tritones: a passing and leading-tone chord.
+Bass
+F♯
+A
+C
+E♭
+root position
 Outside C major · ♯iv°7 · leading-tone chord of G
 Where it goes
 Where it can go next, the strongest first.
@@ -2597,6 +2775,12 @@ Voice leading: one note moves, the rest stay.
 C6 major 6th
 C 1 · E 3 · G 5 · A 6
 Sweet and settled, most often as the home chord: swing endings and old pop.
+The same notes: Am7/C .
+Bass
+C
+E
+G
+A
 Home chord of C major · tonic
 Where it goes
 Common chords to play next.
@@ -2719,6 +2903,12 @@ Rarely used
 F6 major 6th
 F 1 · A 3 · C 5 · D 6
 Sweet and settled, most often as the home chord: swing endings and old pop.
+The same notes: Dm7/F .
+Bass
+F
+A
+C
+D
 IV6 in C major · subdominant
 Where it goes
 Common chords to play next.
@@ -2817,6 +3007,11 @@ Rarely used
 Cadd9 added 9th
 C 1 · E 3 · G 5 · D 9
 Major with a 9 and no 7th: shimmering pop and worship guitar.
+Bass
+C
+E
+G
+D
 Home chord of C major · tonic
 Where it goes
 Common chords to play next.
@@ -2927,6 +3122,11 @@ Relative minor
 Gsus4 suspended 4th
 G 1 · C 4 · D 5
 No 3rd: neither major nor minor. The 4 usually falls to 3 (Vsus4–V).
+The same notes: Csus2/G .
+Bass
+G
+C
+D
 Vsus4 in C major
 Where it goes
 Common chords to play next.
@@ -2948,6 +3148,11 @@ Voice leading: one note moves, the rest stay.
 ### G7sus4 in C
 G7sus4 dominant 7th sus4
 G 1 · C 4 · D 5 · F ♭7
+Bass
+G
+C
+D
+F
 V7sus4 in C major
 The dominant without its leading tone: a softer pull home, to C directly or with its 3rd first (G7sus4 → G7 → C).
 Where it goes
@@ -2968,6 +3173,11 @@ Sus dominant
 G+ augmented
 G 1 · B 3 · D♯ ♯5
 Two major 3rds: the ♯5 pushes up, a step toward the next chord.
+Bass
+G
+B
+D♯
+root position
 Outside C major · V+
 Where it goes
 Where it can go next, the strongest first.
@@ -3006,6 +3216,11 @@ Rarely used
 E♭ major
 E♭ 1 · G 3 · B♭ 5
 Bright and stable: home in a major key, and its I, IV and V.
+Bass
+E♭
+G
+B♭
+root position
 Home chord of E♭ major · tonic
 Where it goes
 Common chords to play next.
@@ -3166,6 +3381,11 @@ Color shifts by one or no shared note: the sound of film scores.
 Fm minor
 F 1 · A♭ ♭3 · C 5
 The darker twin: home in a minor key, and ii, iii, vi in a major one.
+Bass
+F
+A♭
+C
+root position
 ii in E♭ major · subdominant
 From E♭: VL 5 · TD₁₂ 4.81
 Where it goes
@@ -3260,6 +3480,11 @@ Color shifts by one or no shared note: the sound of film scores.
 Gm minor
 G 1 · B♭ ♭3 · D 5
 The darker twin: home in a minor key, and ii, iii, vi in a major one.
+Bass
+G
+B♭
+D
+root position
 iii in E♭ major · tonic
 From E♭: VL 1 · TD₁₂ 4.04
 Where it goes
@@ -3342,6 +3567,11 @@ Color shifts by one or no shared note: the sound of film scores.
 A♭ major
 A♭ 1 · C 3 · E♭ 5
 Bright and stable: home in a major key, and its I, IV and V.
+Bass
+A♭
+C
+E♭
+root position
 IV in E♭ major · subdominant
 From E♭: VL 3 · TD₁₂ 4.77
 Where it goes
@@ -3473,6 +3703,11 @@ Color shifts by one or no shared note: the sound of film scores.
 B♭ major
 B♭ 1 · D 3 · F 5
 Bright and stable: home in a major key, and its I, IV and V.
+Bass
+B♭
+D
+F
+root position
 V in E♭ major · dominant
 From E♭: VL 3 · TD₁₂ 4.77
 Where it goes
@@ -3603,6 +3838,11 @@ Color shifts by one or no shared note: the sound of film scores.
 Cm minor
 C 1 · E♭ ♭3 · G 5
 The darker twin: home in a minor key, and ii, iii, vi in a major one.
+Bass
+C
+E♭
+G
+root position
 vi in E♭ major · tonic
 From E♭: VL 2 · TD₁₂ 3.17
 Where it goes
@@ -3696,6 +3936,11 @@ Color shifts by one or no shared note: the sound of film scores.
 D° diminished
 D 1 · F ♭3 · A♭ ♭5
 Two minor 3rds; its ♭5 is a tritone: vii° of a major key, a dominant without its root.
+Bass
+D
+F
+A♭
+root position
 vii° in E♭ major · dominant
 Where it goes
 Common chords to play next.
@@ -3735,6 +3980,12 @@ Rarely used
 E♭maj7 major 7th
 E♭ 1 · G 3 · B♭ 5 · D 7
 Soft and open: I and IV in jazz, ballads and bossa nova.
+Bass
+E♭
+G
+B♭
+D
+root position
 Home chord of E♭ major · tonic
 Where it goes
 Common chords to play next.
@@ -3861,6 +4112,13 @@ Rarely used
 Fm7 minor 7th
 F 1 · A♭ ♭3 · C 5 · E♭ ♭7
 Mellow: ii in ii–V–I, and the funk and soul vamp.
+The same notes: A♭6/F .
+Bass
+F
+A♭
+C
+E♭
+root position
 ii7 in E♭ major · subdominant
 Where it goes
 Common chords to play next.
@@ -3938,6 +4196,13 @@ Rarely used
 Gm7 minor 7th
 G 1 · B♭ ♭3 · D 5 · F ♭7
 Mellow: ii in ii–V–I, and the funk and soul vamp.
+The same notes: B♭6/G .
+Bass
+G
+B♭
+D
+F
+root position
 iii7 in E♭ major · tonic
 Where it goes
 Common chords to play next.
@@ -4004,6 +4269,12 @@ Rarely used
 A♭maj7 major 7th
 A♭ 1 · C 3 · E♭ 5 · G 7
 Soft and open: I and IV in jazz, ballads and bossa nova.
+Bass
+A♭
+C
+E♭
+G
+root position
 IVmaj7 in E♭ major · subdominant
 Where it goes
 Common chords to play next.
@@ -4100,6 +4371,12 @@ Rarely used
 B♭7 dominant 7th
 B♭ 1 · D 3 · F 5 · A♭ ♭7
 Its tritone (3 and ♭7) wants to resolve: it leads to the chord a fifth below. The blues’ I, IV and V.
+Bass
+B♭
+D
+F
+A♭
+root position
 V7 in E♭ major · dominant
 Where it goes
 Common chords to play next.
@@ -4211,6 +4488,13 @@ Voice leading: one note moves, the rest stay.
 Cm7 minor 7th
 C 1 · E♭ ♭3 · G 5 · B♭ ♭7
 Mellow: ii in ii–V–I, and the funk and soul vamp.
+The same notes: E♭6/C .
+Bass
+C
+E♭
+G
+B♭
+root position
 vi7 in E♭ major · tonic
 Where it goes
 Common chords to play next.
@@ -4290,6 +4574,13 @@ Rarely used
 Dø7 half-diminished 7th (m7♭5)
 D 1 · F ♭3 · A♭ ♭5 · C ♭7
 ii of a minor key: the minor ii–V–i starts here.
+The same notes: Fm6/D .
+Bass
+D
+F
+A♭
+C
+root position
 viiø7 in E♭ major · dominant
 Where it goes
 Common chords to play next.
@@ -4331,6 +4622,11 @@ Rarely used
 E♭m minor
 E♭ 1 · G♭ ♭3 · B♭ 5
 The darker twin: home in a minor key, and ii, iii, vi in a major one.
+Bass
+E♭
+G♭
+B♭
+root position
 Outside E♭ major · i · borrowed
 Parallel minor : i, borrowed from the parallel minor: home turns dark without the root moving.
 Close by : On the app’s own measure of tonal distance, TD₁₂ 4.04 from E♭, as low as some of the key’s own chords.
@@ -4398,6 +4694,11 @@ Color shifts by one or no shared note: the sound of film scores.
 A♭m minor
 A♭ 1 · C♭ (B) ♭3 · E♭ 5
 The darker twin: home in a minor key, and ii, iii, vi in a major one.
+Bass
+A♭
+C♭ (B)
+E♭
+root position
 Outside E♭ major · iv · borrowed
 Minor iv : From the parallel minor (modal mixture): iv → I is the minor plagal cadence, its ♭6 sinking to 5.
 From E♭: VL 2 · TD₁₂ 5.54
@@ -4473,6 +4774,11 @@ Color shifts by one or no shared note: the sound of film scores.
 B major
 B 1 · D♯ 3 · F♯ 5
 Bright and stable: home in a major key, and its I, IV and V.
+Bass
+B
+D♯
+F♯
+root position
 In E♭ major it is written C♭ (C♭ E♭ G♭).
 Outside E♭ major · ♭VI · borrowed
 Borrowed ♭VI : From the parallel minor: ♭VI–♭VII–I is the Aeolian cadence of film and rock.
@@ -4550,6 +4856,11 @@ Color shifts by one or no shared note: the sound of film scores.
 D♭ major
 D♭ 1 · F 3 · A♭ 5
 Bright and stable: home in a major key, and its I, IV and V.
+Bass
+D♭
+F
+A♭
+root position
 Outside E♭ major · ♭VII · borrowed
 Borrowed ♭VII : From the parallel minor or Mixolydian: ♭VII → I is the Mixolydian cadence, ♭7 rising a whole step to 1 (with a 7th, ♭VII7 → I, jazz’s backdoor).
 From E♭: VL 6 · TD₁₂ 7.23
@@ -4639,6 +4950,11 @@ Color shifts by one or no shared note: the sound of film scores.
 G♭ major
 G♭ 1 · B♭ 3 · D♭ 5
 Bright and stable: home in a major key, and its I, IV and V.
+Bass
+G♭
+B♭
+D♭
+root position
 Outside E♭ major · ♭III · borrowed
 Borrowed ♭III : From the parallel minor (modal mixture); common in rock, as in I–♭III–IV.
 From E♭: VL 3 · TD₁₂ 7.21
@@ -4718,6 +5034,11 @@ Color shifts by one or no shared note: the sound of film scores.
 E major
 E 1 · G♯ 3 · B 5
 Bright and stable: home in a major key, and its I, IV and V.
+Bass
+E
+G♯
+B
+root position
 In E♭ major it is written F♭ (F♭ A♭ C♭).
 Outside E♭ major · ♭II · Neapolitan
 Neapolitan : ♭II: a predominant a half step above home, usually in first inversion, on its way to V.
@@ -4791,6 +5112,11 @@ Color shifts by one or no shared note: the sound of film scores.
 F major
 F 1 · A 3 · C 5
 Bright and stable: home in a major key, and its I, IV and V.
+Bass
+F
+A
+C
+root position
 Outside E♭ major · II · dominant of B♭
 V of V : A secondary dominant: its 3rd, A, is a leading tone to B♭, so for a moment B♭ is treated as home (F → B♭, V/V → V).
 From E♭: VL 6 · TD₁₂ 7.23
@@ -4868,6 +5194,11 @@ Color shifts by one or no shared note: the sound of film scores.
 G major
 G 1 · B 3 · D 5
 Bright and stable: home in a major key, and its I, IV and V.
+Bass
+G
+B
+D
+root position
 Outside E♭ major · III · dominant of Cm
 V of vi : A secondary dominant: its 3rd, B, is a leading tone to C, so for a moment Cm is treated as home (G → Cm, V/vi → vi).
 Close by : On the app’s own measure of tonal distance, TD₁₂ 4.74 from E♭, as low as some of the key’s own chords.
@@ -4944,6 +5275,11 @@ Color shifts by one or no shared note: the sound of film scores.
 C major
 C 1 · E 3 · G 5
 Bright and stable: home in a major key, and its I, IV and V.
+Bass
+C
+E
+G
+root position
 Outside E♭ major · VI · dominant of Fm
 V of ii : A secondary dominant: its 3rd, E, is a leading tone to F, so for a moment Fm is treated as home (C → Fm, V/ii → ii).
 From E♭: VL 3 · TD₁₂ 7.21
@@ -5016,6 +5352,11 @@ Color shifts by one or no shared note: the sound of film scores.
 D major
 D 1 · F♯ 3 · A 5
 Bright and stable: home in a major key, and its I, IV and V.
+Bass
+D
+F♯
+A
+root position
 Outside E♭ major · dominant of Gm
 V of iii : A secondary dominant: its 3rd, F♯, is a leading tone to G, so for a moment Gm is treated as home (D → Gm, V/iii → iii).
 From E♭: VL 3 · TD₁₂ 8.00
@@ -5086,6 +5427,11 @@ Color shifts by one or no shared note: the sound of film scores.
 B♭m minor
 B♭ 1 · D♭ ♭3 · F 5
 The darker twin: home in a minor key, and ii, iii, vi in a major one.
+Bass
+B♭
+D♭
+F
+root position
 Outside E♭ major · v · borrowed
 Mixolydian v : The dominant without its leading tone, from the parallel minor or Mixolydian: a soft, modal pull home.
 From E♭: VL 4 · TD₁₂ 6.34
@@ -5149,6 +5495,12 @@ Color shifts by one or no shared note: the sound of film scores.
 F7 dominant 7th
 F 1 · A 3 · C 5 · E♭ ♭7
 Its tritone (3 and ♭7) wants to resolve: it leads to the chord a fifth below. The blues’ I, IV and V.
+Bass
+F
+A
+C
+E♭
+root position
 Outside E♭ major · II7 · dominant of B♭
 V of V : A secondary dominant: its 3rd, A, is a leading tone to B♭, so for a moment B♭ is treated as home (F → B♭, V/V → V).
 Where it goes
@@ -5211,6 +5563,12 @@ Voice leading: one note moves, the rest stay.
 G7 dominant 7th
 G 1 · B 3 · D 5 · F ♭7
 Its tritone (3 and ♭7) wants to resolve: it leads to the chord a fifth below. The blues’ I, IV and V.
+Bass
+G
+B
+D
+F
+root position
 Outside E♭ major · III7 · dominant of Cm
 V of vi : A secondary dominant: its 3rd, B, is a leading tone to C, so for a moment Cm is treated as home (G → Cm, V/vi → vi).
 Where it goes
@@ -5269,6 +5627,12 @@ Voice leading: one note moves, the rest stay.
 C7 dominant 7th
 C 1 · E 3 · G 5 · B♭ ♭7
 Its tritone (3 and ♭7) wants to resolve: it leads to the chord a fifth below. The blues’ I, IV and V.
+Bass
+C
+E
+G
+B♭
+root position
 Outside E♭ major · VI7 · dominant of Fm
 V of ii : A secondary dominant: its 3rd, E, is a leading tone to F, so for a moment Fm is treated as home (C → Fm, V/ii → ii).
 Where it goes
@@ -5328,6 +5692,12 @@ Voice leading: one note moves, the rest stay.
 E♭7 dominant 7th
 E♭ 1 · G 3 · B♭ 5 · D♭ ♭7
 Its tritone (3 and ♭7) wants to resolve: it leads to the chord a fifth below. The blues’ I, IV and V.
+Bass
+E♭
+G
+B♭
+D♭
+root position
 Outside E♭ major · I7 · dominant of A♭
 V of IV : A secondary dominant: its 3rd, G, is a leading tone to A♭, so for a moment A♭ is treated as home (E♭ → A♭, V/IV → IV).
 Where it goes
@@ -5433,6 +5803,12 @@ Voice leading: one note moves, the rest stay.
 E7 dominant 7th
 E 1 · G♯ 3 · B 5 · D ♭7
 Its tritone (3 and ♭7) wants to resolve: it leads to the chord a fifth below. The blues’ I, IV and V.
+Bass
+E
+G♯
+B
+D
+root position
 Outside E♭ major · ♭II7 · tritone substitute, to E♭
 Where it goes
 Where it can go next, the strongest first.
@@ -5491,6 +5867,12 @@ Voice leading: one note moves, the rest stay.
 B7 dominant 7th
 B 1 · D♯ 3 · F♯ 5 · A ♭7
 Its tritone (3 and ♭7) wants to resolve: it leads to the chord a fifth below. The blues’ I, IV and V.
+Bass
+B
+D♯
+F♯
+A
+root position
 Outside E♭ major · ♭VI7 · tritone substitute, to B♭
 Where it goes
 Where it can go next, the strongest first.
@@ -5547,6 +5929,12 @@ Voice leading: one note moves, the rest stay.
 A°7 diminished 7th
 A 1 · C ♭3 · E♭ ♭5 · G♭ 𝄫7
 Three minor 3rds splitting the octave in four, two tritones: a passing and leading-tone chord.
+Bass
+A
+C
+E♭
+G♭
+root position
 Outside E♭ major · ♯iv°7 · leading-tone chord of B♭
 Where it goes
 Where it can go next, the strongest first.
@@ -5588,6 +5976,12 @@ Voice leading: one note moves, the rest stay.
 E♭6 major 6th
 E♭ 1 · G 3 · B♭ 5 · C 6
 Sweet and settled, most often as the home chord: swing endings and old pop.
+The same notes: Cm7/E♭ .
+Bass
+E♭
+G
+B♭
+C
 Home chord of E♭ major · tonic
 Where it goes
 Common chords to play next.
@@ -5710,6 +6104,12 @@ Rarely used
 A♭6 major 6th
 A♭ 1 · C 3 · E♭ 5 · F 6
 Sweet and settled, most often as the home chord: swing endings and old pop.
+The same notes: Fm7/A♭ .
+Bass
+A♭
+C
+E♭
+F
 IV6 in E♭ major · subdominant
 Where it goes
 Common chords to play next.
@@ -5808,6 +6208,11 @@ Rarely used
 E♭add9 added 9th
 E♭ 1 · G 3 · B♭ 5 · F 9
 Major with a 9 and no 7th: shimmering pop and worship guitar.
+Bass
+E♭
+G
+B♭
+F
 Home chord of E♭ major · tonic
 Where it goes
 Common chords to play next.
@@ -5918,6 +6323,11 @@ Relative minor
 B♭sus4 suspended 4th
 B♭ 1 · E♭ 4 · F 5
 No 3rd: neither major nor minor. The 4 usually falls to 3 (Vsus4–V).
+The same notes: E♭sus2/B♭ .
+Bass
+B♭
+E♭
+F
 Vsus4 in E♭ major
 Where it goes
 Common chords to play next.
@@ -5939,6 +6349,11 @@ Voice leading: one note moves, the rest stay.
 ### B♭7sus4 in E♭
 B♭7sus4 dominant 7th sus4
 B♭ 1 · E♭ 4 · F 5 · A♭ ♭7
+Bass
+B♭
+E♭
+F
+A♭
 V7sus4 in E♭ major
 The dominant without its leading tone: a softer pull home, to E♭ directly or with its 3rd first (B♭7sus4 → B♭7 → E♭).
 Where it goes
@@ -5959,6 +6374,11 @@ Sus dominant
 B♭+ augmented
 B♭ 1 · D 3 · F♯ ♯5
 Two major 3rds: the ♯5 pushes up, a step toward the next chord.
+Bass
+B♭
+D
+F♯
+root position
 Outside E♭ major · V+
 Where it goes
 Where it can go next, the strongest first.
@@ -5997,6 +6417,11 @@ Rarely used
 F♯m minor
 F♯ 1 · A ♭3 · C♯ 5
 The darker twin: home in a minor key, and ii, iii, vi in a major one.
+Bass
+F♯
+A
+C♯
+root position
 Home chord of F♯ minor · tonic
 Where it goes
 Common chords to play next.
@@ -6123,6 +6548,11 @@ Color shifts by one or no shared note: the sound of film scores.
 G♯° diminished
 G♯ 1 · B ♭3 · D ♭5
 Two minor 3rds; its ♭5 is a tritone: vii° of a major key, a dominant without its root.
+Bass
+G♯
+B
+D
+root position
 ii° in F♯ minor · subdominant
 Where it goes
 Common chords to play next.
@@ -6165,6 +6595,11 @@ Rarely used
 A major
 A 1 · C♯ 3 · E 5
 Bright and stable: home in a major key, and its I, IV and V.
+Bass
+A
+C♯
+E
+root position
 ♭III in F♯ minor · tonic
 From F♯m: VL 2 · TD₁₂ 3.17
 Where it goes
@@ -6257,6 +6692,11 @@ Color shifts by one or no shared note: the sound of film scores.
 Bm minor
 B 1 · D ♭3 · F♯ 5
 The darker twin: home in a minor key, and ii, iii, vi in a major one.
+Bass
+B
+D
+F♯
+root position
 iv in F♯ minor · subdominant
 From F♯m: VL 3 · TD₁₂ 4.77
 Where it goes
@@ -6351,6 +6791,11 @@ Color shifts by one or no shared note: the sound of film scores.
 C♯m minor
 C♯ 1 · E ♭3 · G♯ 5
 The darker twin: home in a minor key, and ii, iii, vi in a major one.
+Bass
+C♯
+E
+G♯
+root position
 v in F♯ minor · dominant
 No leading tone: a weak, modal pull home.
 From F♯m: VL 3 · TD₁₂ 4.77
@@ -6425,6 +6870,11 @@ Color shifts by one or no shared note: the sound of film scores.
 C♯ major
 C♯ 1 · E♯ 3 · G♯ 5
 Bright and stable: home in a major key, and its I, IV and V.
+Bass
+C♯
+E♯
+G♯
+root position
 V in F♯ minor · dominant
 Uses the raised 7th, E♯: the leading tone, a half step under F♯.
 From F♯m: VL 2 · TD₁₂ 5.54
@@ -6530,6 +6980,11 @@ Color shifts by one or no shared note: the sound of film scores.
 D major
 D 1 · F♯ 3 · A 5
 Bright and stable: home in a major key, and its I, IV and V.
+Bass
+D
+F♯
+A
+root position
 ♭VI in F♯ minor · subdominant
 From F♯m: VL 1 · TD₁₂ 4.04
 Where it goes
@@ -6634,6 +7089,11 @@ Color shifts by one or no shared note: the sound of film scores.
 E major
 E 1 · G♯ 3 · B 5
 Bright and stable: home in a major key, and its I, IV and V.
+Bass
+E
+G♯
+B
+root position
 ♭VII in F♯ minor · dominant
 No leading tone: a weak, modal pull home. It is also V of ♭III (E → A).
 From F♯m: VL 5 · TD₁₂ 4.81
@@ -6735,6 +7195,13 @@ Color shifts by one or no shared note: the sound of film scores.
 F♯m7 minor 7th
 F♯ 1 · A ♭3 · C♯ 5 · E ♭7
 Mellow: ii in ii–V–I, and the funk and soul vamp.
+The same notes: A6/F♯ .
+Bass
+F♯
+A
+C♯
+E
+root position
 Home chord of F♯ minor · tonic
 Where it goes
 Common chords to play next.
@@ -6850,6 +7317,13 @@ Rarely used
 G♯ø7 half-diminished 7th (m7♭5)
 G♯ 1 · B ♭3 · D ♭5 · F♯ ♭7
 ii of a minor key: the minor ii–V–i starts here.
+The same notes: Bm6/G♯ .
+Bass
+G♯
+B
+D
+F♯
+root position
 iiø7 in F♯ minor · subdominant
 Where it goes
 Common chords to play next.
@@ -6897,6 +7371,12 @@ Rarely used
 Amaj7 major 7th
 A 1 · C♯ 3 · E 5 · G♯ 7
 Soft and open: I and IV in jazz, ballads and bossa nova.
+Bass
+A
+C♯
+E
+G♯
+root position
 ♭IIImaj7 in F♯ minor · tonic
 Where it goes
 Common chords to play next.
@@ -6960,6 +7440,13 @@ Rarely used
 Bm7 minor 7th
 B 1 · D ♭3 · F♯ 5 · A ♭7
 Mellow: ii in ii–V–I, and the funk and soul vamp.
+The same notes: D6/B .
+Bass
+B
+D
+F♯
+A
+root position
 iv7 in F♯ minor · subdominant
 Where it goes
 Common chords to play next.
@@ -7039,6 +7526,12 @@ Rarely used
 C♯7 dominant 7th
 C♯ 1 · E♯ 3 · G♯ 5 · B ♭7
 Its tritone (3 and ♭7) wants to resolve: it leads to the chord a fifth below. The blues’ I, IV and V.
+Bass
+C♯
+E♯
+G♯
+B
+root position
 V7 in F♯ minor · dominant
 Uses the raised 7th, E♯: the leading tone, a half step under F♯.
 Where it goes
@@ -7128,6 +7621,12 @@ Voice leading: one note moves, the rest stay.
 Dmaj7 major 7th
 D 1 · F♯ 3 · A 5 · C♯ 7
 Soft and open: I and IV in jazz, ballads and bossa nova.
+Bass
+D
+F♯
+A
+C♯
+root position
 ♭VImaj7 in F♯ minor · subdominant
 Where it goes
 Common chords to play next.
@@ -7204,6 +7703,12 @@ Rarely used
 E7 dominant 7th
 E 1 · G♯ 3 · B 5 · D ♭7
 Its tritone (3 and ♭7) wants to resolve: it leads to the chord a fifth below. The blues’ I, IV and V.
+Bass
+E
+G♯
+B
+D
+root position
 ♭VII7 in F♯ minor · dominant
 No leading tone: a weak, modal pull home. It is also V of ♭III (E → A).
 Where it goes
@@ -7283,6 +7788,11 @@ Voice leading: one note moves, the rest stay.
 E♯° diminished
 E♯ 1 · G♯ ♭3 · B ♭5
 Two minor 3rds; its ♭5 is a tritone: vii° of a major key, a dominant without its root.
+Bass
+E♯
+G♯
+B
+root position
 vii° in F♯ minor · dominant
 Where it goes
 Common chords to play next.
@@ -7320,6 +7830,11 @@ Rarely used
 F♯ major
 F♯ 1 · A♯ 3 · C♯ 5
 Bright and stable: home in a major key, and its I, IV and V.
+Bass
+F♯
+A♯
+C♯
+root position
 Outside F♯ minor · I · borrowed
 Picardy third : The parallel major’s tonic: a minor piece that ends on it closes bright.
 V of iv : A secondary dominant: its 3rd, A♯, is a leading tone to B, so for a moment Bm is treated as home (F♯ → Bm, V/iv → iv).
@@ -7402,6 +7917,11 @@ Color shifts by one or no shared note: the sound of film scores.
 B major
 B 1 · D♯ 3 · F♯ 5
 Bright and stable: home in a major key, and its I, IV and V.
+Bass
+B
+D♯
+F♯
+root position
 Outside F♯ minor · IV · borrowed
 Dorian IV : The raised 6th of melodic minor and Dorian turns iv major: the bright i–IV of folk, soul and rock.
 V of ♭VII : A secondary dominant: its 3rd, D♯, is a leading tone to E, so for a moment E is treated as home (B → E, V/♭VII → ♭VII).
@@ -7483,6 +8003,11 @@ Color shifts by one or no shared note: the sound of film scores.
 G major
 G 1 · B 3 · D 5
 Bright and stable: home in a major key, and its I, IV and V.
+Bass
+G
+B
+D
+root position
 Outside F♯ minor · ♭II · Neapolitan
 Neapolitan : ♭II: a predominant a half step above home, usually in first inversion, on its way to V.
 From F♯m: VL 4 · TD₁₂ 8.44
@@ -7559,6 +8084,11 @@ Color shifts by one or no shared note: the sound of film scores.
 G♯ major
 G♯ 1 · B♯ (C) 3 · D♯ 5
 Bright and stable: home in a major key, and its I, IV and V.
+Bass
+G♯
+B♯ (C)
+D♯
+root position
 Outside F♯ minor · II · dominant of C♯
 V of V : A secondary dominant: its 3rd, B♯, is a leading tone to C♯, so for a moment C♯ is treated as home (G♯ → C♯, V/V → V).
 From F♯m: VL 5 · TD₁₂ 6.51
@@ -7631,6 +8161,12 @@ Color shifts by one or no shared note: the sound of film scores.
 G♯7 dominant 7th
 G♯ 1 · B♯ (C) 3 · D♯ 5 · F♯ ♭7
 Its tritone (3 and ♭7) wants to resolve: it leads to the chord a fifth below. The blues’ I, IV and V.
+Bass
+G♯
+B♯ (C)
+D♯
+F♯
+root position
 Outside F♯ minor · II7 · dominant of C♯
 V of V : A secondary dominant: its 3rd, B♯, is a leading tone to C♯, so for a moment C♯ is treated as home (G♯ → C♯, V/V → V).
 Where it goes
@@ -7687,6 +8223,12 @@ Voice leading: one note moves, the rest stay.
 D7 dominant 7th
 D 1 · F♯ 3 · A 5 · C ♭7
 Its tritone (3 and ♭7) wants to resolve: it leads to the chord a fifth below. The blues’ I, IV and V.
+Bass
+D
+F♯
+A
+C
+root position
 Outside F♯ minor · ♭VI7 · tritone substitute, to C♯
 Where it goes
 Where it can go next, the strongest first.
@@ -7755,6 +8297,12 @@ Voice leading: one note moves, the rest stay.
 G7 dominant 7th
 G 1 · B 3 · D 5 · F ♭7
 Its tritone (3 and ♭7) wants to resolve: it leads to the chord a fifth below. The blues’ I, IV and V.
+Bass
+G
+B
+D
+F
+root position
 Outside F♯ minor · ♭II7 · tritone substitute, to F♯m
 Where it goes
 Where it can go next, the strongest first.
@@ -7809,6 +8357,12 @@ Voice leading: one note moves, the rest stay.
 F♯m6 minor 6th
 F♯ 1 · A ♭3 · C♯ 5 · D♯ 6
 Minor with a major 6th (the Dorian 6th): bittersweet, often a jazz minor home chord; film noir.
+The same notes: D♯ø7/F♯ .
+Bass
+F♯
+A
+C♯
+D♯
 Home chord of F♯ minor
 With D♯ from outside F♯ minor.
 Where it goes
@@ -7902,6 +8456,12 @@ Rarely used
 ### F♯mMaj7 in F♯m
 F♯mMaj7 minor-major 7th
 F♯ 1 · A ♭3 · C♯ 5 · E♯ 7
+Bass
+F♯
+A
+C♯
+E♯
+root position
 Home chord of F♯ minor · tonic
 Where it goes
 Common chords to play next.
@@ -7986,6 +8546,11 @@ Rarely used
 Em minor
 E 1 · G ♭3 · B 5
 The darker twin: home in a minor key, and ii, iii, vi in a major one.
+Bass
+E
+G
+B
+root position
 Outside F♯ minor
 From F♯m: VL 6 · TD₁₂ 7.23
 Where it goes
@@ -8044,6 +8609,11 @@ Color shifts by one or no shared note: the sound of film scores.
 Am minor
 A 1 · C ♭3 · E 5
 The darker twin: home in a minor key, and ii, iii, vi in a major one.
+Bass
+A
+C
+E
+root position
 Home chord of A minor · tonic
 Where it goes
 Common chords to play next.
@@ -8170,6 +8740,11 @@ Color shifts by one or no shared note: the sound of film scores.
 B° diminished
 B 1 · D ♭3 · F ♭5
 Two minor 3rds; its ♭5 is a tritone: vii° of a major key, a dominant without its root.
+Bass
+B
+D
+F
+root position
 ii° in A minor · subdominant
 Where it goes
 Common chords to play next.
@@ -8212,6 +8787,11 @@ Rarely used
 C major
 C 1 · E 3 · G 5
 Bright and stable: home in a major key, and its I, IV and V.
+Bass
+C
+E
+G
+root position
 ♭III in A minor · tonic
 From Am: VL 2 · TD₁₂ 3.17
 Where it goes
@@ -8304,6 +8884,11 @@ Color shifts by one or no shared note: the sound of film scores.
 Dm minor
 D 1 · F ♭3 · A 5
 The darker twin: home in a minor key, and ii, iii, vi in a major one.
+Bass
+D
+F
+A
+root position
 iv in A minor · subdominant
 From Am: VL 3 · TD₁₂ 4.77
 Where it goes
@@ -8398,6 +8983,11 @@ Color shifts by one or no shared note: the sound of film scores.
 Em minor
 E 1 · G ♭3 · B 5
 The darker twin: home in a minor key, and ii, iii, vi in a major one.
+Bass
+E
+G
+B
+root position
 v in A minor · dominant
 No leading tone: a weak, modal pull home.
 From Am: VL 3 · TD₁₂ 4.77
@@ -8472,6 +9062,11 @@ Color shifts by one or no shared note: the sound of film scores.
 E major
 E 1 · G♯ 3 · B 5
 Bright and stable: home in a major key, and its I, IV and V.
+Bass
+E
+G♯
+B
+root position
 V in A minor · dominant
 Uses the raised 7th, G♯: the leading tone, a half step under A.
 From Am: VL 2 · TD₁₂ 5.54
@@ -8577,6 +9172,11 @@ Color shifts by one or no shared note: the sound of film scores.
 F major
 F 1 · A 3 · C 5
 Bright and stable: home in a major key, and its I, IV and V.
+Bass
+F
+A
+C
+root position
 ♭VI in A minor · subdominant
 From Am: VL 1 · TD₁₂ 4.04
 Where it goes
@@ -8681,6 +9281,11 @@ Color shifts by one or no shared note: the sound of film scores.
 G major
 G 1 · B 3 · D 5
 Bright and stable: home in a major key, and its I, IV and V.
+Bass
+G
+B
+D
+root position
 ♭VII in A minor · dominant
 No leading tone: a weak, modal pull home. It is also V of ♭III (G → C).
 From Am: VL 5 · TD₁₂ 4.81
@@ -8782,6 +9387,13 @@ Color shifts by one or no shared note: the sound of film scores.
 Am7 minor 7th
 A 1 · C ♭3 · E 5 · G ♭7
 Mellow: ii in ii–V–I, and the funk and soul vamp.
+The same notes: C6/A .
+Bass
+A
+C
+E
+G
+root position
 Home chord of A minor · tonic
 Where it goes
 Common chords to play next.
@@ -8897,6 +9509,13 @@ Rarely used
 Bø7 half-diminished 7th (m7♭5)
 B 1 · D ♭3 · F ♭5 · A ♭7
 ii of a minor key: the minor ii–V–i starts here.
+The same notes: Dm6/B .
+Bass
+B
+D
+F
+A
+root position
 iiø7 in A minor · subdominant
 Where it goes
 Common chords to play next.
@@ -8944,6 +9563,12 @@ Rarely used
 Cmaj7 major 7th
 C 1 · E 3 · G 5 · B 7
 Soft and open: I and IV in jazz, ballads and bossa nova.
+Bass
+C
+E
+G
+B
+root position
 ♭IIImaj7 in A minor · tonic
 Where it goes
 Common chords to play next.
@@ -9007,6 +9632,13 @@ Rarely used
 Dm7 minor 7th
 D 1 · F ♭3 · A 5 · C ♭7
 Mellow: ii in ii–V–I, and the funk and soul vamp.
+The same notes: F6/D .
+Bass
+D
+F
+A
+C
+root position
 iv7 in A minor · subdominant
 Where it goes
 Common chords to play next.
@@ -9086,6 +9718,12 @@ Rarely used
 E7 dominant 7th
 E 1 · G♯ 3 · B 5 · D ♭7
 Its tritone (3 and ♭7) wants to resolve: it leads to the chord a fifth below. The blues’ I, IV and V.
+Bass
+E
+G♯
+B
+D
+root position
 V7 in A minor · dominant
 Uses the raised 7th, G♯: the leading tone, a half step under A.
 Where it goes
@@ -9175,6 +9813,12 @@ Voice leading: one note moves, the rest stay.
 Fmaj7 major 7th
 F 1 · A 3 · C 5 · E 7
 Soft and open: I and IV in jazz, ballads and bossa nova.
+Bass
+F
+A
+C
+E
+root position
 ♭VImaj7 in A minor · subdominant
 Where it goes
 Common chords to play next.
@@ -9251,6 +9895,12 @@ Rarely used
 G7 dominant 7th
 G 1 · B 3 · D 5 · F ♭7
 Its tritone (3 and ♭7) wants to resolve: it leads to the chord a fifth below. The blues’ I, IV and V.
+Bass
+G
+B
+D
+F
+root position
 ♭VII7 in A minor · dominant
 No leading tone: a weak, modal pull home. It is also V of ♭III (G → C).
 Where it goes
@@ -9330,6 +9980,11 @@ Voice leading: one note moves, the rest stay.
 G♯° diminished
 G♯ 1 · B ♭3 · D ♭5
 Two minor 3rds; its ♭5 is a tritone: vii° of a major key, a dominant without its root.
+Bass
+G♯
+B
+D
+root position
 vii° in A minor · dominant
 Where it goes
 Common chords to play next.
@@ -9367,6 +10022,11 @@ Rarely used
 A major
 A 1 · C♯ 3 · E 5
 Bright and stable: home in a major key, and its I, IV and V.
+Bass
+A
+C♯
+E
+root position
 Outside A minor · I · borrowed
 Picardy third : The parallel major’s tonic: a minor piece that ends on it closes bright.
 V of iv : A secondary dominant: its 3rd, C♯, is a leading tone to D, so for a moment Dm is treated as home (A → Dm, V/iv → iv).
@@ -9449,6 +10109,11 @@ Color shifts by one or no shared note: the sound of film scores.
 D major
 D 1 · F♯ 3 · A 5
 Bright and stable: home in a major key, and its I, IV and V.
+Bass
+D
+F♯
+A
+root position
 Outside A minor · IV · borrowed
 Dorian IV : The raised 6th of melodic minor and Dorian turns iv major: the bright i–IV of folk, soul and rock.
 V of ♭VII : A secondary dominant: its 3rd, F♯, is a leading tone to G, so for a moment G is treated as home (D → G, V/♭VII → ♭VII).
@@ -9530,6 +10195,11 @@ Color shifts by one or no shared note: the sound of film scores.
 B♭ major
 B♭ 1 · D 3 · F 5
 Bright and stable: home in a major key, and its I, IV and V.
+Bass
+B♭
+D
+F
+root position
 Outside A minor · ♭II · Neapolitan
 Neapolitan : ♭II: a predominant a half step above home, usually in first inversion, on its way to V.
 From Am: VL 4 · TD₁₂ 8.44
@@ -9606,6 +10276,11 @@ Color shifts by one or no shared note: the sound of film scores.
 B major
 B 1 · D♯ 3 · F♯ 5
 Bright and stable: home in a major key, and its I, IV and V.
+Bass
+B
+D♯
+F♯
+root position
 Outside A minor · II · dominant of E
 V of V : A secondary dominant: its 3rd, D♯, is a leading tone to E, so for a moment E is treated as home (B → E, V/V → V).
 From Am: VL 5 · TD₁₂ 6.51
@@ -9678,6 +10353,12 @@ Color shifts by one or no shared note: the sound of film scores.
 B7 dominant 7th
 B 1 · D♯ 3 · F♯ 5 · A ♭7
 Its tritone (3 and ♭7) wants to resolve: it leads to the chord a fifth below. The blues’ I, IV and V.
+Bass
+B
+D♯
+F♯
+A
+root position
 Outside A minor · II7 · dominant of E
 V of V : A secondary dominant: its 3rd, D♯, is a leading tone to E, so for a moment E is treated as home (B → E, V/V → V).
 Where it goes
@@ -9734,6 +10415,12 @@ Voice leading: one note moves, the rest stay.
 F7 dominant 7th
 F 1 · A 3 · C 5 · E♭ ♭7
 Its tritone (3 and ♭7) wants to resolve: it leads to the chord a fifth below. The blues’ I, IV and V.
+Bass
+F
+A
+C
+E♭
+root position
 Outside A minor · ♭VI7 · tritone substitute, to E
 Where it goes
 Where it can go next, the strongest first.
@@ -9802,6 +10489,12 @@ Voice leading: one note moves, the rest stay.
 B♭7 dominant 7th
 B♭ 1 · D 3 · F 5 · A♭ ♭7
 Its tritone (3 and ♭7) wants to resolve: it leads to the chord a fifth below. The blues’ I, IV and V.
+Bass
+B♭
+D
+F
+A♭
+root position
 Outside A minor · ♭II7 · tritone substitute, to Am
 Where it goes
 Where it can go next, the strongest first.
@@ -9856,6 +10549,12 @@ Voice leading: one note moves, the rest stay.
 Am6 minor 6th
 A 1 · C ♭3 · E 5 · F♯ 6
 Minor with a major 6th (the Dorian 6th): bittersweet, often a jazz minor home chord; film noir.
+The same notes: F♯ø7/A .
+Bass
+A
+C
+E
+F♯
 Home chord of A minor
 With F♯ from outside A minor.
 Where it goes
@@ -9949,6 +10648,12 @@ Rarely used
 ### AmMaj7 in Am
 AmMaj7 minor-major 7th
 A 1 · C ♭3 · E 5 · G♯ 7
+Bass
+A
+C
+E
+G♯
+root position
 Home chord of A minor · tonic
 Where it goes
 Common chords to play next.
@@ -10033,6 +10738,11 @@ Rarely used
 Gm minor
 G 1 · B♭ ♭3 · D 5
 The darker twin: home in a minor key, and ii, iii, vi in a major one.
+Bass
+G
+B♭
+D
+root position
 Outside A minor
 From Am: VL 6 · TD₁₂ 7.23
 Where it goes

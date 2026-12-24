@@ -13,8 +13,8 @@ the app coherent. Nothing is deployed until all of them are built (Zahid, 2026-1
 | | Milestone | What you can do then | State |
 |---|---|---|---|
 | D1 | **Find your way** | The panel in tabs (Chord/Note, Key, Book), Change key near the top, clear headings, lists in a musician's order, clearer map buttons, two ways to center the view | built 2026-12-23 |
-| D2 | **Any chord, any move** | Build a chord by clicking its notes, choose its bass, see the move between any two chords, add anything from the chord's view to the progression | next |
-| D3 | **The Composer** | A tab beside the neck, in the Key and Blues views: bars, meter, tempo, full editing and playback, a guitar's sound, the bass line; a mock-up first | |
+| D2 | **Any chord, any move** | Build a chord by clicking its notes, choose its bass, see the move between any two chords, add anything from the chord's view to the progression | built 2026-12-23 |
+| D3 | **The Composer** | A tab beside the neck, in the Key and Blues views: bars, meter, tempo, full editing and playback, a guitar's sound, the bass line; a mock-up first | next |
 | D4 | **Shapes along the neck** | The shapes there are for the next chord, to filter and choose from; discussed first | |
 | D5 | **Out to other software** | MIDI and MusicXML | |
 

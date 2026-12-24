@@ -6,7 +6,7 @@ import { beginnerChordName, chordOf, type Level } from './chordRead';
 import type { TypedChord } from './chordText';
 import { tonicName } from './homeMap';
 import { stopPlaying } from './play';
-import { drawn, playButton } from './progRow';
+import { drawn, playButton, sameChord } from './progRow';
 import { moveRowTo, nextFrom, readRow, ROW_MAX, writeRow } from './row';
 import { H } from './svg';
 import { pcOf } from './theory';
@@ -26,7 +26,7 @@ export function makeRowBar(host: Host) {
   if (fromLink !== null) { row = readRow(fromLink); open = row.length > 0; }
   at = row.length - 1;
   const el = H('section', { class: 'rowbar', 'aria-label': 'Your progression' });
-  const count = H('b', { class: 'rcount' }), button = H('button', { type: 'button', class: 'toggle rowbtn', title: 'Put chords one after another, hear them and keep them' }, 'My progression', count);
+  const count = H('b', { class: 'rcount' }), button = H('button', { type: 'button', class: 'toggle rowbtn', title: 'Put chords one after another, hear them and keep them' }, 'Progression', count);
   button.addEventListener('click', () => { open = !open; if (!open) stopPlaying(); keep(); draw(); });
   const keep = () => {
     try { localStorage.setItem(STORE, JSON.stringify({ row: writeRow(row), open })); } catch { /* no storage */ }
@@ -71,5 +71,6 @@ export function makeRowBar(host: Host) {
   }
   /** drawn again when the key, the level or the chord on display is another; not while it plays, which lights its own chips */
   function sync() { if (playing) return; const { key, lv, shown, on } = host.read(); if (JSON.stringify([key, lv, shown, on]) !== was) draw(); }
-  return { el, button, sync, take: (cs: TypedChord[]) => put(cs.map(c => c.name)) };
+  return { el, button, sync, /** chords put in after the one marked; where they begin on that very chord it is not put in twice (F124) */
+    take: (cs: TypedChord[]) => { const last = at >= 0 ? chordOf(row[at]) : null, add = last && cs.length > 1 && sameChord(cs[0], last) ? cs.slice(1) : cs; put(add.map(c => c.name)); } };
 }

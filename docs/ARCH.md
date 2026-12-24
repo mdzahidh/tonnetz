@@ -57,6 +57,7 @@ Three rules hold the structure together:
 | `smallScreen.ts` | The small-screen notice (F86): over the app on a screen or window clearly too small for this version, with what it needs and "Continue anyway" for the visit |
 | `halfSteps.ts` | Moves that change one note by a half step |
 | `chordText.ts` | A typed chord symbol or note list, read and placed on the lattice; notes that spell no named chord are marked `unnamed`, a slash bass that is not a chord tone `foreignBass` |
+| `chordBuild.ts` | Pure: a chord built note by note, its bass and inversion, the same notes under another name, and the move between any two chords |
 | `chordRead.ts` | Everything the chord panel claims about a chord in the home key, as data: its job (numeral, function, role, why it is outside), where it goes, what leads here, its smoothest and chromatic moves, what it stands in for, its colors. Swept by the unit tests; `chordPanel.ts` only draws it. Notes the app cannot name get nothing (`saysLess`), and the neck gives them no scale. A role needs its premises (`jobIn`): the chord is a kind the panel knows (`knownKind`) and holds the triad the role is read from (`triadQ`); a bass outside the chord (`foreignBass`, G7/C♯) gets no numeral, role or key move. One spelling rule (SPELL-2) on every row: a chord from outside the key is spelled from what it does, and a root players do not write (a double flat or sharp; F♭ C♭ E♯ B♯ the key lacks) takes the player's name, its notes respelled from it (`asPlayed`); a section lists a chord once, matched by pitch (`byPitch`); a root on a pitch of the key's scale takes the scale's letter, and the row's numeral is read again. A major key's borrowed ♭VI goes to V, ♭VII and I, and ♭II to V, from Intermediate. A row whose shortest motion moves a voice by an augmented 2nd says so, from Intermediate (`augSecond`, decision 1) |
 | `modes.ts` | Pure: the four modes that can be home besides major and minor: degree, home chord, scale, the note that makes each |
 | `changeKey.ts` | Pure: the notes two keys differ by, the chords they share, and the ways from one to the other (a pivot chord, a borrowed one, the new dominant) |
@@ -241,7 +242,8 @@ knowledge base, a progression editor) has to fit, or load on demand.
 
 **Decided:** the published site counts its visits with Umami Cloud, a cookieless counter: one page view per visit
 and three kinds of named action (opening the book, switching to the Key or Blues view, changing the level). It sends nothing personal and nothing a user
-typed, picked or played, and sets no cookie, so no consent banner is needed. It is the one exception to D1's "no
+typed, picked or played, and sets no cookie, so no consent banner is needed. The app's address holds the key, the chord and the progression, so it is
+not sent: the count carries the page's bare path. It is the one exception to D1's "no
 network use": `src/view/analytics.ts` loads it only when the page is served from the published host, so local
 runs, tests and the ui-check send nothing; the audit's `offline` check allows that host in that file alone
 (`audit.json` `allowed_hosts`). Google Analytics was considered and set aside: it sets cookies, which in the EU

@@ -81,6 +81,10 @@ these tables, so keep the format exactly.
 | click-to-ask | Click a chord or a note and read the answer in the home key (`mapView.ts`, `chordPanel.ts`, `notePanel.ts`) | DO-1 |
 | move-preview | A move drawn on the map and the neck (`panel.ts`, `lineDiagram.ts`, `neckDock.ts`) | DO-2 |
 | chord-box | The box that reads a typed chord symbol or note list, a slash chord as the chord it makes on its bass (F/G as G9sus4) (`chordText.ts`) | DO-3 |
+| click-shows | One click shows, a double click or Go goes, in every tab (`panel.ts`, `progRow.ts`) | DO-9 |
+| build-chord | A chord from clicked notes, and its other name (`chordBuild.ts`) | DO-10 |
+| any-move | A second chord in "to": the move there from the chord on display, and swapped (`chordBuild.ts`) | DO-11 |
+| bass-note | The chord's lowest note chosen, and its inversion (`chordPanel.ts`) | DO-12 |
 | first-step | What a first-time visitor sees | DO-4 |
 | sound | Hearing a chord, a move, a progression; in the book, sound the reader starts | DO-5, DO-8 |
 | progression | A row of chords to build, hear, loop, continue, move to another key and keep (`row.ts`, `rowBar.ts`) | DO-6, COMP-4 |
@@ -241,6 +245,7 @@ these tables, so keep the format exactly.
 | play-progression | A click plays a progression, on the map and the neck too (`play.ts`, `progRow.ts`) | COMP-2 |
 | change-key | The way from one key to another and back | COMP-3 |
 | compose-row | What can come next in the row, stock progressions, another key | COMP-4 |
+| add-to-row | A + beside every move, progression and cadence | COMP-5 |
 
 ### USER — Show and filter, never decide
 
