@@ -240,3 +240,9 @@ these tables, so keep the format exactly.
 | play-progression | A click plays a progression, on the map and the neck too (`play.ts`, `progRow.ts`) | COMP-2 |
 | change-key | The way from one key to another and back (not yet built) | COMP-3 |
 | compose-row | What can come next in the row, stock progressions, another key (not yet built) | COMP-4 |
+
+### USER — Show and filter, never decide
+
+| Feature | What you can use | Requirements |
+|---|---|---|
+| your-choice | Options with their reasons, to filter and pick from; nothing chosen or changed for you | USER-1, USER-2, USER-3 |

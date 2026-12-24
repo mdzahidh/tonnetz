@@ -52,6 +52,7 @@ way. This is the app's premise (Zahid, feedback F14, 2026-12-14).
 | **G9** | **Consistent and familiar** | Two similar activities work the same way. A control looks like what it does and works as people expect. One musical thing has one name, one look and one color everywhere, in every common browser. |
 | **G10** | **Fast and light** | The app runs fast and smoothly in the browser and uses no more of the user's machine (processor, memory, battery, data) than the task needs. An engineering goal, given by Zahid on 2026-12-13 (feedback F6). |
 | **G11** | **A place to compose** | Start from any chord, hear what can come next, build a progression, and move to another key. The app offers what musicians do and says why it works; the user makes the music. (Zahid, feedback F95, 2026-12-22.) |
+| **G12** | **The musician decides** | The app is here to help, to show and to filter. It never decides for the musician or the composer, and does nothing magical or surprising. (Zahid, feedback F138, 2026-12-23.) |
 
 ### The foundation
 
@@ -127,6 +128,15 @@ trusted), G9 (one fact, one name) and G11 (composing is choosing the next move).
 D6 in [ARCH.md](ARCH.md); its requirements are THEORY-10 to THEORY-16. The milestones are in
 [ROADMAP.md](../ROADMAP.md).
 
+### Principles that follow from G12
+
+- **Only the user changes the music.** Nothing enters, leaves or changes in a progression, and the home key and the
+  chosen chord do not move, unless the user did it.
+- **Options, not answers.** What the app offers comes with its reason and its alternatives, and the user can filter it.
+  It says what an option does, and never that it is the one to choose.
+- **An order says what it orders by.** Something has to come first in a list; the reader can tell why it does.
+- **A default is seen, and easily changed.** The shape on the neck is the shape that is played and added.
+
 ### Principles that follow from G1
 
 These bind every change, and CLAUDE.md's *What counts as correct* states the standard they are checked against.
@@ -173,11 +183,12 @@ These bind every change, and CLAUDE.md's *What counts as correct* states the sta
 | **G4, G8 and what comes next (a growing knowledge base, sound) vs G10 (a small, quick first load).** | What the first view does not need is loaded when it is asked for. The first load has a size budget (`audit.json`, `budgets`). |
 | **G11 (offer what comes next) vs G1 (no rule of the app's own).** | A library can hide what it lacks. So a chord's own pulls are always shown, whatever the library holds; a row says its style and never how common it is; and progressions can be added. |
 | **G11 (compose) vs G5 (no clutter) and the scope.** | The app helps choose chords. It does not write songs, reharmonize by itself, or edit rhythm, tab or notation. |
+| **G12 (the musician decides) vs G2 (a beginner needs a place to start).** | A short list with the simplest option first is help, not a decision: its reason is given, the rest is a click away, and nothing happens until the user picks. |
 | **A pure browser app (ARCH §7) vs G10.** | With no server, every computation runs on the user's device, so the budgets are also held on a processor four times slower than the desktop's. |
 
 ## 4. Terms
 
-- **Goal:** an outcome the app exists for (G1 to G11).
+- **Goal:** an outcome the app exists for (G1 to G12).
 - **Capability:** a group of features that together serve a goal (for example *NECK, the neck and its
   boxes*). The headings in REQUIREMENTS.md.
 - **Feature:** something a user can use (for example `info-popup`), named in [FEATURES.md](FEATURES.md) under
@@ -234,6 +245,8 @@ G10 Fast and light
 └── PERF    Speed and weight
 G11 A place to compose
 └── COMP    Progressions, keys and the row
+G12 The musician decides
+└── USER    Show and filter, never decide
 ```
 
 ## 6. Health score
@@ -284,6 +297,7 @@ work against a goal, goals not yet backed, and feedback that points at a goal or
 |---|---|---|
 | Sound: a chord, a move or a progression cannot be heard. "Understand, compose, experiment" without hearing is half the instrument, and a teacher needs it most. | G2, G5 | DO-5 |
 | Composing: there is nowhere to put chords in a row and keep them. | G11, G2 | DO-6, COMP-1 to COMP-4 |
+| The whole app has not been read against G12 yet: defaults, orders, suggestions, anything that changes by itself. | G12 | USER-1 to USER-3 |
 | A link that carries the whole state, for a teacher to share or project. | G2 | DO-7 |
 | A compact Advanced view for the professional. | G5 | LVL-4 |
 | Tablet layout; a usable phone layout. | G6 | LAYOUT-2, LAYOUT-3 |

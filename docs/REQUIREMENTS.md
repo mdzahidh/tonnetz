@@ -389,3 +389,13 @@ production build, in both browsers, and the slow runs on a processor four times 
 | COMP-2 | Any progression or cadence shown can be played with a click, each voice moving as the app says it moves, and followed on the map and the neck as it plays. | G11, G2 | M | ✅ | `progressions: what is heard is what is said (COMP-2)`, `ui-check: chord-view` |
 | COMP-3 | Change key: for any two keys, how many notes differ, the chords they share, and at least one route there and one back, each playable: through a shared chord where there is one, else through a borrowed chord or the new dominant. No single score of nearness is shown. | G11, G5, G1 | M | ✅ | key-panel · `ui-check: key-view` |
 | COMP-4 | From the last chord of the row (DO-6), what can come next is offered from the same facts as the chord's view; a stock progression can be dropped in, and the row moved to another key, home with it. | G11 | S | ✅ | row · `ui-check: my-progression` |
+
+## G12: The musician decides
+
+### USER — Show and filter, never decide
+
+| ID | Requirement | Goals | Pri | Status | Verified by |
+|---|---|---|---|---|---|
+| USER-1 | Nothing enters, leaves or changes in the user's progression, and the home key and the chosen chord do not change, unless the user did it. | G12, G11 | M | 🟡 | manual: the G12 audit |
+| USER-2 | What is offered (a next chord, a route, a shape, a bass) comes with its reason and its alternatives; no text calls one the best or the right choice, and an ordered list says, or plainly shows, what it is ordered by. | G12, G1 | M | 🟡 | manual: the G12 audit |
+| USER-3 | A default is visible and can be changed, and what is on screen is what is played, added and kept. | G12, G9 | M | 🟡 | manual: the G12 audit |
