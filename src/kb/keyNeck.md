@@ -39,7 +39,7 @@ The legend button at the neck's top left lists the marks on show.
 
 ## From one chord to the next
 
-With a move shown, **Transition** draws both chords at once, in the map's colors: the first in orange, the second in blue, a note that stays on its string in both rings. An arrow runs along each string that moves, with its half steps, a fret each. Click either chord's name to try another shape for it, and see how the hand's work changes.
+With a move shown, **Transition** draws both chords at once, in the map's colors: the first in orange, the second in blue, a note that stays on its string in both rings. An arrow runs along each string that moves, with its half steps, a fret each. Click either chord's name to try another shape for it, and see how the hand's work changes. **Fingers** shows how to hold the first one.
 
 The map and the neck answer two questions. The map shows the shortest way from the notes of one chord to the notes of the other, whatever the octave. The neck shows what each string does between two shapes. From E7 (020100) to Am (x02210) the map takes D down to C; in these two shapes the open D string goes up to E, and the C comes from the B beside it. A string played in only one of the two has no arrow. With **Triads** on, both chords are on the same three strings, where the two answers are closest. See [[vl]].
 

@@ -573,7 +573,11 @@ export function renderDock(el: HTMLElement, o: DockInput) {
     if (mutedFar) mutedFar = keep(mutedFar);
   }
   if (both) { for (const m of [bold, fingerAt]) m.clear(); for (const m of [tri, again, away]) m.clear(); under.length = tagged.length = linked.length = muted.length = 0; mutedFar = null;
-    for (const m of both.moves) for (const f of [m.from, m.to]) if (f !== null) bold.set(`${m.s},${f}`, pcAt(m.s, f)); }
+    for (const m of both.moves) for (const f of [m.from, m.to]) if (f !== null) bold.set(`${m.s},${f}`, pcAt(m.s, f));
+    // (the fingers of the first chord alone, how to hold what one leaves, with its barre: which finger goes where is the player's, F191)
+    if (st.fingers) { const g = fingersFor(both.a) ?? [], on1 = g.flatMap((k, s) => (k === 1 ? [s] : []));
+      if (on1.length > 1) under.push(S('line', { x1: x(both.a[on1[0]]!), y1: y(on1[0]), x2: x(both.a[on1[0]]!), y2: y(on1[on1.length - 1]), class: 'fd-barre' }));
+      g.forEach((k, s) => { if (k !== null && !(k === 1 && s !== on1[0])) fingerAt.set(`${s},${both.a[s]}`, k); }); } }
   // ---- the dots: the backdrop (the key's notes, small and dim), then the notes shown
   const label = nameOf;
   // the key's home note: the map's mark, a red star, at the dot's upper left (clear of the finger badge and the
@@ -613,6 +617,10 @@ export function renderDock(el: HTMLElement, o: DockInput) {
     const dot = (s: number, f: number, cls: string, name: string, iv: string, tip: string) => { const g = S('g', { class: `sc-note tr ${cls}` });
       g.append(S('title', {}, `${tip} (string ${6 - s}, fret ${f})`), S('circle', { cx: x(f), cy: y(s), r: DOT, class: 'sc-dot tr-dot' }), ...(cls === 'held' ? [S('circle', { cx: x(f), cy: y(s), r: DOT - 2.6, class: 'tr-in' })] : []),
         S('text', { x: x(f), y: y(s) + (iv ? 0.2 : 4), class: 'sc-lab', 'text-anchor': 'middle' }, name), S('text', { x: x(f), y: y(s) + 8.2, class: 'sc-iv', 'text-anchor': 'middle' }, iv)); svg.append(g);
+      const k = cls === 'to' ? undefined : fingerAt.get(`${s},${f}`);
+      if (k) { const cx = x(f) + DOT + 4.2;     // (a little nearer than on a chord alone: the string's next note may be one fret up)
+        g.append(S('circle', { cx, cy: y(s), r: 6.6, class: 'fd-finger' }), S('text', { x: cx, y: y(s) + 3.4, class: 'fd-finger-n', 'text-anchor': 'middle' }, String(k)));
+        g.querySelector('title')!.textContent += `; finger ${k}`; }
       if (pcAt(s, f) === homePc) homeStar(x(f), y(s), DOT); };
     const arrows: SVGElement[] = [];
     for (const { s, from, to } of both.moves) {
@@ -879,7 +887,7 @@ export function renderDock(el: HTMLElement, o: DockInput) {
   const tabs = H('div', { class: 'ds-tabs', role: 'tablist', 'aria-label': 'What the neck shows' },
     tab('Scale', v === 'scale', bl ? 'The scale on the neck' : 'The scale of the key or the mode', () => { view = 'scale'; }),
     tab('Chord', v === 'chord', c ? `${c.name}: its shapes${beginner ? '' : ' and its triads'}` : 'Pick a chord to see its shapes', () => { view = 'chord'; }, !c));
-  const fingersOff = v !== 'chord' || allOn || !!both || triadsOn && !triNow, settings = H('div', { class: 'ds-set' }, soundPicker()), fingers = H('div', { class: 'seg small' }, pressed('Fingers', st.fingers, fingersOff ? 'The fingers to play with: they show on one shape in one box' : 'The fingers to play the shape with: 1 index, 2 middle, 3 ring, 4 little', () => { st.fingers = !st.fingers; }, fingersOff));
+  const fingersOff = v !== 'chord' || allOn || !both && triadsOn && !triNow, settings = H('div', { class: 'ds-set' }, soundPicker()), fingers = H('div', { class: 'seg small' }, pressed('Fingers', st.fingers, fingersOff ? 'The fingers to play with: they show on one shape in one box' : both ? `The fingers for ${both.ca.name}, the chord you start from: 1 index, 2 middle, 3 ring, 4 little` : 'The fingers to play the shape with: 1 index, 2 middle, 3 ring, 4 little', () => { st.fingers = !st.fingers; }, fingersOff));
   // (all seven notes, or the pentatonic in them: the blues has its own three scales to pick from, over the map)
   const pent = pentatonicOf(mp), how = (l: string, f: string) => pressed(l, !five && form === f, `${modeRoot} ${f} minor: ${[5, 6, 0, 1, 2, 3, 4].map(i => minorNames(f)[i]).join(' ')}`, () => { st.five = false; st.form = f; });
   const howMany = H('div', { class: 'seg small', role: 'group', 'aria-label': minors ? 'Which minor scale' : 'How much of the scale' }, ...(minors ? [how('Natural', 'natural'), how('Harmonic', 'harmonic'), ...(advanced ? [how('Melodic', 'melodic')] : [])] : [pressed('Full', !five, 'All seven notes of the scale', () => { if (cmp) cmp.five = false; else st.five = false; })]),
