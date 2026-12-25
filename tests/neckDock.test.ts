@@ -1,5 +1,6 @@
 // @vitest-environment happy-dom
 // The neck under the map (src/view/neckDock.ts), rendered in-process: what it draws in a box, and what it names.
+import { fingerMoves } from '../src/view/shapeMoves';
 import { describe, expect, it, vi } from 'vitest';
 import { askShape, stringMoves, bluesScale, DOT, modeBeside, modeScale, pentatonicOf, renderDock, showOnNeck } from '../src/view/neckDock';
 import { boxIndex, fx, pickBox, wire } from '../src/view/neck';
@@ -440,7 +441,7 @@ describe('two of a kind to compare (F182, F183, F184; NECK-12, NECK-13)', () => 
     const before = (a: string, b: string) => !!(d.el.querySelector(a)!.compareDocumentPosition(d.el.querySelector(b)!) & Node.DOCUMENT_POSITION_FOLLOWING);
     expect(before('.ds-both .seg', '.ds-subject .pc')).toBe(true); expect(before('.ds-subject .pc', '.dbass')).toBe(true); expect(before('.ds-subject .pc', '[aria-label="Shape"]')).toBe(true);
     d.press('.ds-both button', 'Triads'); expect(before('[aria-label="Strings"]', '.ds-subject .pc')).toBe(true); d.press('.ds-both button', 'Full'); showOnNeck('scale');
-  });  it('F188: both chords at once: each in the shape it has alone, an arrow for each string that moves, its half steps the frets between; triads on the same three strings', async () => {
+  });  it('F188: both chords at once: each in the shape it has alone, an arrow for each finger that moves, clear of the notes; triads on the same three strings', async () => {
     const both = (el: HTMLElement) => [...el.querySelectorAll('.ds-both button')].find(b => b.textContent === 'Transition') as HTMLButtonElement; let arrows = 0, held = 0, fingered = 0;
     for (const [from, to] of [['E7', 'Am'], ['G', 'C'], ['Dm7', 'G7'], ['F', 'C/E']]) for (let b = 0; b < 5; b++) {
       await new Promise(r => setTimeout(r, 20));      // (what each drawing left for the next frame is let go)
@@ -451,17 +452,17 @@ describe('two of a kind to compare (F182, F183, F184; NECK-12, NECK-13)', () => 
         const said = (d.el.querySelector('.ds-grip')?.textContent ?? '').match(/^\S+ ([\dx-]+) → \S+ ([\dx-]+)$/); if (!said) { expect(d.words(), w).toMatch(/^No shape of/); both(d.el).click(); continue; }
         const read = (t: string) => (t.includes('-') ? t.split('-') : [...t]).map(f => (f === 'x' ? null : Number(f))), [p, q] = [read(said[1]), read(said[2])], ms = stringMoves(p, q);
         if (alone.every(g => Math.min(...read(g).map(f => f ?? 99)) < 12)) expect([said[1], said[2]], w).toEqual(alone);
-        expect([...d.el.querySelectorAll('.tr-arrow .tr-n')].map(e => Number(e.textContent!.replace('−', '-').replace('+', ''))), w).toEqual(ms.filter(m => m.from !== null && m.to !== null && m.from !== m.to).map(m => m.to! - m.from!));
+        const hand = fingerMoves(p, q); if (!hand) { expect(d.el.querySelector('.tr-arrow, .tr-finger'), w).toBe(null); expect(d.words(), w).toContain('No fingering'); }
         const n = (c: string) => d.el.querySelectorAll(`.sc-note.${c}`).length; expect(n('held'), w).toBe(ms.filter(m => m.from === m.to).length); expect(n('from') + n('held'), w).toBe(p.filter(f => f !== null).length); expect(n('to') + n('held'), w).toBe(q.filter(f => f !== null).length);
-        // (F191: the fingers stay to be had, on the first chord alone, clear of every other note)
-        const fg = [...d.el.querySelectorAll<HTMLButtonElement>('.ds-both button')].find(b => b.textContent === 'Fingers')!; expect(fg.getAttribute('aria-disabled') ?? String(fg.disabled), w).not.toBe('true'); fg.click();
-        const has = (c: string) => d.el.querySelectorAll(`.sc-note.${c} .fd-finger`).length, num = (e: Element, a: string) => Number(e.getAttribute(a)); expect(has('to'), w).toBe(0); expect(has('from') + has('held'), w).toBe(new Set((fingersFor(p) ?? []).filter(k => k !== null).map((k, i) => (k === 1 ? '1' : `${k}/${i}`))).size); fingered += has('from') + has('held');
-        for (const b of d.el.querySelectorAll('.fd-finger')) for (const o of d.el.querySelectorAll('.tr-dot')) if (o.parentElement !== b.parentElement) expect(Math.hypot(num(b, 'cx') - num(o, 'cx'), num(b, 'cy') - num(o, 'cy')), w).toBeGreaterThanOrEqual(num(b, 'r') + num(o, 'r') - 0.01);
-        [...d.el.querySelectorAll<HTMLButtonElement>('.ds-both button')].find(b => b.textContent === 'Fingers')!.click(); expect(d.el.querySelector('.fd-finger'), w).toBe(null);
+        // (F201: every finger once, on its arrow or by its note, clear of the notes)
+        const no = (q: string) => [...d.el.querySelectorAll(`${q} .fd-finger-n`)].map(e => Number(e.textContent)).sort(), num = (e: Element, a: string) => Number(e.getAttribute(a));
+        expect(no('.tr-arrow'), w).toEqual((hand ?? []).filter(m => m.how === 'slide' || m.how === 'jump').map(m => m.k)); expect(no('.tr-finger'), w).toEqual((hand ?? []).filter(m => m.how !== 'slide' && m.how !== 'jump').map(m => m.k)); fingered += no('.fd').length;
+        for (const b of d.el.querySelectorAll('.tr-arrow .fd-finger')) for (const o of d.el.querySelectorAll('.tr-dot')) expect(Math.hypot(num(b, 'cx') - num(o, 'cx'), num(b, 'cy') - num(o, 'cy')), w).toBeGreaterThanOrEqual(num(o, 'r') + 3);
+        { const f = [...d.el.querySelectorAll<HTMLButtonElement>('.ds-both button')].find(b => b.textContent === 'Fingers')!; expect(f.getAttribute('aria-disabled'), w).toBe('true'); }
         arrows += d.el.querySelectorAll('.tr-arrow').length; held += n('held'); both(d.el).click(); expect(d.el.querySelector('.tr'), w).toBe(null); }
       d.draw({ chord: chordOf(from), pair: pr(0) }); d.press('.ds-both button', 'Triads'); both(d.el).click();
       for (const set of ['6–4', '5–3', '4–2', '3–1']) { d.press('[aria-label="Strings"] button', set); const sides = (c: string) => [...d.el.querySelectorAll(`.sc-note.${c} title, .sc-note.held title`)].map(e => Number(e.textContent!.match(/string (\d)/)![1])).sort().join(''), want = { '6–4': '456', '5–3': '345', '4–2': '234', '3–1': '123' }[set];
-        expect([sides('from'), sides('to')], `${w}, ${set}`).toEqual([want, want]); for (const a of d.el.querySelectorAll('.tr-arrow .tr-n')) expect(Math.abs(Number(a.textContent!.replace('−', '-').replace('+', ''))), `${w}, ${set}`).toBeLessThanOrEqual(7); }
+        expect([sides('from'), sides('to')], `${w}, ${set}`).toEqual([want, want]); }
       d.press('.boxlab.all'); expect(both(d.el).getAttribute('aria-pressed')).toBe('false'); d.press('.boxlab:not(.all)'); d.press('.ds-both button', 'Full');
     }
     expect(fingered).toBeGreaterThan(40); expect(arrows).toBeGreaterThan(50); expect(held).toBeGreaterThan(10); expect(both(make({ chord: chordOf('C') }).el)).toBe(undefined); pickBox(0); showOnNeck('scale');

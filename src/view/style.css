@@ -911,7 +911,7 @@ table.harm.over .rub { color: #c2410c; }
 
 /* the neck's controls: a control that does not apply now is dimmed, not removed, so the row never shifts; the
    triads' strings, dim while the triads are off, still pick a set (and turn the triads on) */
-:is(.ds-tools, .ds-row) .seg button.off { opacity: .4; cursor: default; }
+:is(.ds-tools, .ds-row) .seg button.off { opacity: .4; cursor: default; } .ds-row .seg button.off[aria-pressed="true"] { opacity: .7; }
 
 /* ---- the guide: a help mark at the map's top left; open, its card drops over the legend */
 .mapwrap > .guide { position: absolute; left: 58px; top: 13px; z-index: 7;   /* over the dock (6): its card too */ font-size: var(--fs-small); color: var(--ink); }
@@ -1085,7 +1085,8 @@ body[data-level="beginner"] .ds-neck .sc-lab:not(.dim) { transform: translateY(3
 .fd .tr .sc-dot, .tr-key { fill: var(--card); stroke-width: 2.6; } .fd .tr.from .sc-dot, .tr-key.from { stroke: var(--mv-from); } .fd .tr.to .sc-dot, .tr-key.to { stroke: var(--mv-to); }
 .fd .tr.held .sc-dot, .tr-key.held { stroke: var(--mv-from); } .tr-in { fill: none; stroke: var(--mv-to); stroke-width: 2.2; }
 .tr-line { fill: none; stroke: var(--mv-to); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-.tr-n { font-size: 12.5px; font-weight: 700; fill: var(--mv-to); stroke: var(--card); stroke-width: 3px; paint-order: stroke; }
+.tr-arrow.slide .tr-line { stroke-width: 2.4; } .tr-arrow.jump .tr-line:not(.head), .tr-line.far { stroke-dasharray: 5 4; }
+.fd .fd-barre.from { stroke: var(--mv-from); } .fd .fd-barre.to { stroke: var(--mv-to); }
 /* what is only looked at: a broken outline round its name and its ✕ (F184); the user's own has a whole one, and no ✕ */
 /* what is only looked at: one broken frame round its name and its ✕, a button each, a line between them; only the name fills when it is the
    one shown, and the ✕ is a clear step from it (F196, F198) */

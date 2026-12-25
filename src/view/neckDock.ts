@@ -22,6 +22,7 @@ import { scaleTip, type ScaleSaid } from './scaleTip';
 import { boxIndex, copyOf, frameOf, neckFrame, pcAt, pickBox, turnBox, wire, X0 } from './neck';
 import { closeButton, H, S, warnIcon, starPath } from './svg';
 import { INTERVALS, intervalNote, pcOf, pretty, spellUp } from './theory';
+import { fingerMoves, voiceWords } from './shapeMoves';
 import type { Key } from './transitions';
 import { alteredInBox, bluesInBox, boxes, boxShapes, chordShapeIn, closeTriads, fingersFor, fretString, inBox, LAST_FRET, scaleInBox, shapeOf, TUNING, type Box, type Voicing } from './voicings';
 
@@ -603,12 +604,12 @@ export function renderDock(el: HTMLElement, o: DockInput) {
     muted.splice(0, muted.length, ...keep(muted));
     if (mutedFar) mutedFar = keep(mutedFar);
   }
+  const hand = both ? fingerMoves(both.a, both.b) : null;
   if (both) { for (const m of [bold, fingerAt]) m.clear(); for (const m of [tri, again, away]) m.clear(); under.length = tagged.length = linked.length = muted.length = 0; mutedFar = null;
     for (const m of both.moves) for (const f of [m.from, m.to]) if (f !== null) bold.set(`${m.s},${f}`, pcAt(m.s, f));
-    // (the fingers of the first chord alone, how to hold what one leaves, with its barre: which finger goes where is the player's, F191)
-    if (st.fingers) { const g = fingersFor(both.a) ?? [], on1 = g.flatMap((k, s) => (k === 1 ? [s] : []));
-      if (on1.length > 1) under.push(S('line', { x1: x(both.a[on1[0]]!), y1: y(on1[0]), x2: x(both.a[on1[0]]!), y2: y(on1[on1.length - 1]), class: 'fd-barre' }));
-      g.forEach((k, s) => { if (k !== null && !(k === 1 && s !== on1[0])) fingerAt.set(`${s},${both.a[s]}`, k); }); } }
+    // (a finger laid across several strings, in each of the two)
+    if (hand) for (const [fr, cls] of [[both.a, 'from'], [both.b, 'to']] as const) { const on1 = fingersFor(fr)!.flatMap((k, s) => (k === 1 ? [s] : []));
+      if (on1.length > 1) under.push(S('line', { x1: x(fr[on1[0]]!), y1: y(on1[0]), x2: x(fr[on1[0]]!), y2: y(on1[on1.length - 1]), class: `fd-barre ${cls}` })); } }
   // ---- the dots: the backdrop (the key's notes, small and dim), then the notes shown
   const label = nameOf;
   // the key's home note: the map's mark, a red star, at the dot's upper left (clear of the finger badge and the
@@ -642,31 +643,40 @@ export function renderDock(el: HTMLElement, o: DockInput) {
   for (const s of new Set([...muted])) xMark(X0 - 14, s);
   for (const s of new Set([...far])) xMark(wire(LAST_FRET) + 11, s);
   // the first chord in its color, the second in its own, as on the map (F107); a note both have on the same string stays, in
-  // both rings; an arrow along each string that moves, with its half steps, a fret each
+  // both rings; an arrow for each finger, with its number, from where it is to where it goes: whole along its own string, broken where it
+  // leaves it (F201). What the notes do is said in words (shapeMoves.ts): by string they are neither the voices nor the fingers
   if (both) {
     const as = (ch: TypedChord, pc: number) => { const i = ch.notes.findIndex(n => pcOf(n) === pc); return i < 0 ? ['', ''] : [pretty(ch.notes[i]), ch.formula[i]]; };
     const dot = (s: number, f: number, cls: string, name: string, iv: string, tip: string) => { const g = S('g', { class: `sc-note tr ${cls}` });
       g.append(S('title', {}, `${tip} (string ${6 - s}, fret ${f})`), S('circle', { cx: x(f), cy: y(s), r: DOT, class: 'sc-dot tr-dot' }), ...(cls === 'held' ? [S('circle', { cx: x(f), cy: y(s), r: DOT - 2.6, class: 'tr-in' })] : []),
         S('text', { x: x(f), y: y(s) + (iv ? 0.2 : 4), class: 'sc-lab', 'text-anchor': 'middle' }, name), S('text', { x: x(f), y: y(s) + 8.2, class: 'sc-iv', 'text-anchor': 'middle' }, iv)); svg.append(g);
-      const k = cls === 'to' ? undefined : fingerAt.get(`${s},${f}`);
-      if (k) { const cx = x(f) + DOT + 4.2;     // (a little nearer than on a chord alone: the string's next note may be one fret up)
-        g.append(S('circle', { cx, cy: y(s), r: 6.6, class: 'fd-finger' }), S('text', { x: cx, y: y(s) + 3.4, class: 'fd-finger-n', 'text-anchor': 'middle' }, String(k)));
-        g.querySelector('title')!.textContent += `; finger ${k}`; }
       if (pcAt(s, f) === homePc) homeStar(x(f), y(s), DOT); };
-    const arrows: SVGElement[] = [];
     for (const { s, from, to } of both.moves) {
       const p = from === null ? null : as(both.ca, pcAt(s, from)), q = to === null ? null : as(both.cb, pcAt(s, to));
       if (from !== null && from === to) { dot(s, from, 'held', q![0], '', `${q![0]} stays: ${p![1]} of ${both.ca.name}, ${q![1]} of ${both.cb.name}`); continue; }
       if (from !== null) dot(s, from, 'from', p![0], p![1], `${p![0]}: ${p![1]} of ${both.ca.name}${to === null ? `; this string is not played in ${both.cb.name}` : ''}`);
       if (to !== null) dot(s, to, 'to', q![0], q![1], `${q![0]}: ${q![1]} of ${both.cb.name}${from === null ? `; this string is not played in ${both.ca.name}` : ''}`);
-      if (from === null || to === null) continue;
-      const d = to - from, k = Math.sign(d), x1 = x(from) + k * 8, x2 = x(to) - k * 9.5, y1 = y(s) - DOT + 1.5, mid = (x1 + x2) / 2, top = y1 - 10;
-      const g = S('g', { class: 'tr-arrow' }), ang = Math.atan2(y1 - top, x2 - mid), hd = (t: number) => `${(x2 - 5.5 * Math.cos(ang + t)).toFixed(1)} ${(y1 - 5.5 * Math.sin(ang + t)).toFixed(1)}`;
-      g.append(S('title', {}, `${p![0]} → ${q![0]}: ${Math.abs(d)} half step${Math.abs(d) > 1 ? 's' : ''} ${d > 0 ? 'up' : 'down'} on string ${6 - s}`), S('path', { d: `M${x1} ${y1}Q${mid} ${top} ${x2} ${y1}`, class: 'tr-line' }), S('path', { d: `M${hd(0.55)}L${x2} ${y1}L${hd(-0.55)}`, class: 'tr-line' }),
-        S('text', { x: d % 2 ? mid : mid - k * (x(2) - x(1)) / 2, y: y1 - 4, class: 'tr-n', 'text-anchor': 'middle' }, `${d > 0 ? '+' : '−'}${Math.abs(d)}`));
-      arrows.push(g);
     }
-    svg.append(...arrows);
+    const spots = [...bold.keys()].map(k => { const [s, f] = k.split(',').map(Number); return [x(f), y(s)]; }), badges: number[][] = [];
+    const clear = (px: number, py: number, r: number, but: number[][] = []) => Math.min(...spots.filter(q => !but.some(e => e[0] === q[0] && e[1] === q[1])).map(q => Math.hypot(q[0] - px, q[1] - py) - DOT - r), ...badges.map(q => Math.hypot(q[0] - px, q[1] - py) - 7 - r));
+    const badge = (k: number, [cx, cy]: number[]) => { badges.push([cx, cy]); return [S('circle', { cx, cy, r: 6.6, class: 'fd-finger' }), S('text', { x: cx, y: cy + 3.4, class: 'fd-finger-n', 'text-anchor': 'middle' }, String(k))]; };
+    const where = (q: { s: number; f: number }) => `string ${6 - q.s}, ${q.f ? `fret ${q.f}` : 'open'}`;
+    const ways = (hand ?? []).filter(m => m.how === 'slide' || m.how === 'jump');
+    for (const m of ways) {
+      const A = [x(m.from!.f), y(m.from!.s)], B = [x(m.to!.f), y(m.to!.s)], len = Math.hypot(B[0] - A[0], B[1] - A[1]), n = [(B[1] - A[1]) / len, -(B[0] - A[0]) / len], up = n[1] > 0 ? -1 : 1;
+      // (the bend and the place of the number that keep both clear of the notes and of the other numbers)
+      let best: { c: number[]; q: number[]; score: number } | null = null;
+      for (const bend of (len < 56 && m.how === 'jump' ? [54, -54, 66, -66, 44, -44] : [26, -26, 40, -40, 56, -56, 14, -14]).map(v => v * up)) { const c = [(A[0] + B[0]) / 2 + n[0] * bend, (A[1] + B[1]) / 2 + n[1] * bend], on = (t: number) => [0, 1].map(i => (1 - t) ** 2 * A[i] + 2 * t * (1 - t) * c[i] + t * t * B[i]);
+        const line = Math.min(4, ...[0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8].map(t => clear(...(on(t) as [number, number]), 1, [A, B]))), edge = Math.min(0, c[1] / 2 + (A[1] + B[1]) / 4 - 8);
+        for (const t of [0.5, 0.42, 0.58, 0.34, 0.66]) { const q = on(t), score = Math.min(1, clear(q[0], q[1], 6.6)) * 3 + line / 2 + edge - Math.abs(bend) / 200; if (!best || score > best.score + 1e-6) best = { c, q, score }; } }
+      const { c, q } = best!, cut = (P: number[], by: number) => { const l = Math.hypot(c[0] - P[0], c[1] - P[1]); return [P[0] + (c[0] - P[0]) * by / l, P[1] + (c[1] - P[1]) * by / l]; }, P = cut(A, DOT + 1.5), Q = cut(B, DOT + 3), ang = Math.atan2(Q[1] - c[1], Q[0] - c[0]);
+      const hd = (t: number) => `${(Q[0] - 6 * Math.cos(ang + t)).toFixed(1)} ${(Q[1] - 6 * Math.sin(ang + t)).toFixed(1)}`, g = S('g', { class: `tr-arrow ${m.how}` });
+      g.append(S('title', {}, `Finger ${m.k}: ${where(m.from!)} → ${where(m.to!)}${m.how === 'slide' ? '; it can slide along the string' : ''}`), S('path', { d: `M${P[0].toFixed(1)} ${P[1].toFixed(1)}Q${c[0].toFixed(1)} ${c[1].toFixed(1)} ${Q[0].toFixed(1)} ${Q[1].toFixed(1)}`, class: 'tr-line' }), S('path', { d: `M${hd(0.5)}L${Q[0].toFixed(1)} ${Q[1].toFixed(1)}L${hd(-0.5)}`, class: 'tr-line head' }), ...badge(m.k, q));
+      svg.append(g);
+    }
+    // (a finger that stays, lifts or lands: its number alone, beside its note)
+    for (const m of (hand ?? []).filter(m => !ways.includes(m))) { const at = (m.from ?? m.to)!, r = DOT + 4.2, q = [0, 180, 45, 135, -45, -135].map(d => [x(at.f) + r * Math.cos(d * Math.PI / 180), y(at.s) + r * Math.sin(d * Math.PI / 180)]).map((p, i) => ({ p, c: Math.min(1, clear(p[0], p[1], 6.6, [[x(at.f), y(at.s)]])) - i / 100 })).sort((a, b) => b.c - a.c)[0].p;
+      const g = S('g', { class: `tr-finger ${m.how}` }); g.append(S('title', {}, `Finger ${m.k} ${m.how === 'stay' ? 'stays' : m.how === 'lift' ? 'lifts' : 'comes down'}: ${where(at)}`), ...badge(m.k, q)); svg.append(g); }
   }
   if (!both) for (const [at, pc] of bold) {
     const [s, f] = at.split(',').map(Number);
@@ -749,7 +759,9 @@ export function renderDock(el: HTMLElement, o: DockInput) {
     const ring = (cls: string) => sw(S('circle', { cx: 14, cy: 8, r: 6.5, class: `tr-key ${cls}` }), ...(cls === 'held' ? [S('circle', { cx: 14, cy: 8, r: 4, class: 'tr-in' })] : []));
     const items = [
       ...(both ? [item(ring('from'), both.ca.name), item(ring('to'), both.cb.name), ...(both.moves.some(m => m.from === m.to) ? [item(ring('held'), 'the same note on the same string: it stays')] : []),
-        ...(both.moves.some(m => m.from !== null && m.to !== null && m.from !== m.to) ? [item(sw(S('text', { x: 14, y: 12, class: 'tr-n', 'text-anchor': 'middle' }, '+1')), 'how far a string’s note moves, in half steps, a fret each')] : [])] : []),
+        ...(hand ? [item(sw(S('circle', { cx: 14, cy: 8, r: 6.6, class: 'fd-finger' }), S('text', { x: 14, y: 11.4, class: 'fd-finger-n', 'text-anchor': 'middle' }, '1')), 'the finger, in a usual fingering: 1 index, 2 middle, 3 ring, 4 little')] : []),
+        ...(hand?.some(m => m.how === 'slide') ? [item(sw(S('path', { d: 'M2 8h23M20 4l5 4-5 4', class: 'tr-line' })), 'a finger that moves along its string')] : []),
+        ...(hand?.some(m => m.how === 'jump') ? [item(sw(S('path', { d: 'M2 8h21', class: 'tr-line far' }), S('path', { d: 'M20 4l5 4-5 4', class: 'tr-line' })), 'a finger that goes to another string')] : [])] : []),
       ...(homeSeen ? [item(sw(S('path', { d: starPath(14, 8, 7), class: 'home-star' })), `home: ${pretty(homeName)}${homeMode === keyMode || bl ? ', the key’s home note' : `, home of ${homeName} ${MODES[homeMode][0]}`}`)] : []),
       ...(rootSeen ? [item(sw(S('circle', { cx: 14, cy: 8, r: 7, class: 'key-root' })),
         `the 1: ${pretty(one)}, the ${v === 'chord' ? 'chord’s root' : 'scale’s first note'}`)] : []),
@@ -876,10 +888,8 @@ export function renderDock(el: HTMLElement, o: DockInput) {
   const lines: (string | Node)[][] = [];
   if (v === 'chord') {
     if (gripNow && !both) lines.push([H('span', { class: 'ds-grip' }, `${fretString(gripNow)}, ${isStandard(gripNow.frets) ? 'a standard grip' : 'a shape that fits'}${left.length ? `, without its ${left.map(ordinal).join(' and ')}` : ''}`)]);
-    if (both) { const nm = (s: number, f: number, ch: TypedChord) => pretty(ch.notes.find(n => pcOf(n) === pcAt(s, f)) ?? ''), str = (g: Frets) => fretString({ frets: g } as Voicing), held = both.moves.filter(m => m.from === m.to), go = both.moves.filter(m => m.from !== null && m.to !== null && m.from !== m.to);
-      lines.push([H('span', { class: 'ds-grip' }, `${both.ca.name} ${str(both.a)} → ${both.cb.name} ${str(both.b)}`)]);
-      if (go.length) lines.push([go.map(m => `${nm(m.s, m.from!, both.ca)} → ${nm(m.s, m.to!, both.cb)} ${m.to! > m.from! ? '+' : '−'}${Math.abs(m.to! - m.from!)}`).join(', ')]);
-      if (held.length) lines.push([`${[...new Set(held.map(m => nm(m.s, m.to!, both.cb)))].join(' and ')} stay${new Set(held.map(m => pcAt(m.s, m.to!))).size > 1 ? '' : 's'}`]); }
+    if (both) { const str = (g: Frets) => fretString({ frets: g } as Voicing);
+      lines.push([H('span', { class: 'ds-grip' }, `${both.ca.name} ${str(both.a)} → ${both.cb.name} ${str(both.b)}`)], ...(hand ? [] : [['No fingering to offer for one of these, so no arrows']]), ...voiceWords(both.ca, both.a, both.cb, both.b, o.key, beginner).map(l => [l])); }
     else if (st.both && other) lines.unshift([triadsOn ? 'No triads to move between here' : `No shape of ${myGrip ? other.name : c!.name} in this box: try another`]);
     if (!both && triNow && triT) lines.push([H('span', { class: 'ds-grip' }, `${fretString({ frets: triGrip! } as Voicing)}, ${triT.name} in ${invTag(triT.pcs, triNow.inv)[1].replace(/^the (.*) in the bass$/, 'close position, its $1 in the bass')}`)]);
     if (!both) lines.push([`Notes: ${c!.notes.map(n => alsoPlain(pretty(n), o.key)).join(' ')}`]);
@@ -920,7 +930,7 @@ export function renderDock(el: HTMLElement, o: DockInput) {
   const tabs = H('div', { class: 'ds-tabs', role: 'tablist', 'aria-label': 'What the neck shows' },
     tab('Scale', v === 'scale', bl ? 'The scale on the neck' : 'The scale of the key or the mode', () => { view = 'scale'; }),
     tab('Chord', v === 'chord', c ? `${c.name}: its shapes${beginner ? '' : ' and its triads'}` : 'Pick a chord to see its shapes', () => { view = 'chord'; }, !c));
-  const fingersOff = v !== 'chord' || allOn || !both && triadsOn && !triNow, settings = H('div', { class: 'ds-set' }, soundPicker()), fingers = H('div', { class: 'seg small' }, pressed('Fingers', st.fingers, fingersOff ? 'The fingers to play with: they show on one shape in one box' : both ? `The fingers for ${both.ca.name}, the chord you start from: 1 index, 2 middle, 3 ring, 4 little` : 'The fingers to play the shape with: 1 index, 2 middle, 3 ring, 4 little', () => { st.fingers = !st.fingers; }, fingersOff));
+  const fingersOff = v !== 'chord' || allOn || !both && triadsOn && !triNow, settings = H('div', { class: 'ds-set' }, soundPicker()), fingers = H('div', { class: 'seg small' }, pressed('Fingers', both ? !!hand : st.fingers, fingersOff ? 'The fingers to play with: they show on one shape in one box' : both ? 'Transition shows which finger goes where, so the fingers are always on with it' : 'The fingers to play the shape with: 1 index, 2 middle, 3 ring, 4 little', () => { st.fingers = !st.fingers; }, fingersOff || !!both));
   // (all seven notes, or the pentatonic in them: the blues has its own three scales to pick from, over the map)
   const pent = pentatonicOf(mp), how = (l: string, f: string) => pressed(l, !five && form === f, `${modeRoot} ${f} minor: ${[5, 6, 0, 1, 2, 3, 4].map(i => minorNames(f)[i]).join(' ')}`, () => { st.five = false; st.form = f; });
   const howMany = H('div', { class: 'seg small', role: 'group', 'aria-label': minors ? 'Which minor scale' : 'How much of the scale' }, ...(minors ? [how('Natural', 'natural'), how('Harmonic', 'harmonic'), ...(advanced ? [how('Melodic', 'melodic')] : [])] : [pressed('Full', !five, 'All seven notes of the scale', () => { if (cmp) cmp.five = false; else st.five = false; })]),
@@ -931,7 +941,7 @@ export function renderDock(el: HTMLElement, o: DockInput) {
   // where a control stands says what it is for: over the names, what holds for both of the two (chords: full or triads, on which
   // strings; the fingers); under them, what is the picked one's own (its bass, its shape, how much of the scale)
   // (with two chords: both at once. In one box and, for triads, on one set of strings: a shape goes to a shape)
-  const way = o.pair ? [H('div', { class: 'seg small' }, pressed('Transition', st.both, `Both chords on the neck, and how each string moves from ${o.pair.items[0].name} to ${o.pair.items[1].name}`, () => { st.both = !st.both; if (st.both) { st.all = false; if (st.set < 0) st.set = 3; } }))] : [];
+  const way = o.pair ? [H('div', { class: 'seg small' }, pressed('Transition', st.both, `Both chords on the neck, and which finger goes where from ${o.pair.items[0].name} to ${o.pair.items[1].name}`, () => { st.both = !st.both; if (st.both) { st.all = false; if (st.set < 0) st.set = 3; } }))] : [];
   const line = (...k: (HTMLElement | SVGElement)[]) => H('div', { class: 'ds-row' }, ...k);
   // the chords in columns (F199): under each what is its own. The one chosen has its bass (or which triad), what puts it in the Composer,
   // and its shapes; with both on show the other has its button too
