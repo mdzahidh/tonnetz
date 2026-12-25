@@ -1078,6 +1078,10 @@ body[data-level="beginner"] .ds-neck .sc-lab:not(.dim) { transform: translateY(3
 .ds-subject .pc[aria-pressed="true"].to { background: var(--mv-to); border-color: var(--mv-to); color: var(--on-ink); }
 .ds-subject .pc svg { flex: none; }
 .ds-subject .pc-arrow { flex: none; }
+.ds-both { display: flex; flex-direction: column; gap: 5px; } .ds-both .ds-row { flex-wrap: nowrap; }
+/* (a short window: one row while there are no strings to pick, the map needs the height more) */
+@media (max-height: 700px) { .ds-both { flex-flow: row wrap; gap: 5px 6px; } }
+ @container (max-width: 1010px) { .ds-both .ds-pick { font-size: 0; gap: 0; } }   /* (beside Triads: narrow, the numbers say it without the word) */
 .alts.ds-pick { margin: 0; gap: 5px; }
 /* both chords on the neck (F188), in the map's colors for a move */
 .fd .tr .sc-dot, .tr-key { fill: var(--card); stroke-width: 2.6; } .fd .tr.from .sc-dot, .tr-key.from { stroke: var(--mv-from); } .fd .tr.to .sc-dot, .tr-key.to { stroke: var(--mv-to); }
@@ -1085,11 +1089,10 @@ body[data-level="beginner"] .ds-neck .sc-lab:not(.dim) { transform: translateY(3
 .tr-line { fill: none; stroke: var(--mv-to); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .tr-n { font-size: 12.5px; font-weight: 700; fill: var(--mv-to); stroke: var(--card); stroke-width: 3px; paint-order: stroke; }
 /* what is only looked at: a broken outline round its name and its ✕ (F184); the user's own has a whole one, and no ✕ */
-.pc-temp { display: inline-flex; align-items: center; height: 24px; box-sizing: border-box; border: 2px dashed var(--ink); border-radius: var(--radius-sm); padding: 1px; color: var(--ink); }
-.pc-temp.from { border-color: var(--mv-from); color: var(--mv-from); } .pc-temp.to { border-color: var(--mv-to); color: var(--mv-to); }
-.ds-subject .pc-temp .pc { height: 18px; border: 0; padding: 0 3px 0 5px; border-radius: 3px 0 0 3px; }
-.pc-temp .x-close { width: 20px; height: 18px; border-radius: 0 3px 3px 0; color: inherit; } .pc-temp .x-close svg { width: 14px; height: 14px; }
-.pc-temp.on .x-close { background: var(--selected); color: var(--on-ink); } .pc-temp.on.from .x-close { background: var(--mv-from); } .pc-temp.on.to .x-close { background: var(--mv-to); }
+.pc-temp { display: inline-flex; align-items: center; gap: 9px; }
+.ds-subject .pc-temp .pc { height: 22px; border: 2px dashed var(--ink); } .ds-subject .pc-temp.from .pc { border-color: var(--mv-from); } .ds-subject .pc-temp.to .pc { border-color: var(--mv-to); }
+.ds-subject .pc-temp.on .pc { background-clip: padding-box; box-shadow: inset 0 0 0 1.5px var(--card); }
+.pc-temp .x-close { width: 24px; height: 24px; margin: -1px 0; } .pc-temp .x-close svg { width: 14px; height: 14px; }   /* a button of its own, a clear step from the name pressed to turn to the chord (F196) */
 /* what is said of it, under its controls, in the room left there; what does not fit opens from "more" */
 .nk-note { position: relative; height: 22px; }
 .nk-note .ds-what { position: absolute; inset: 0; margin: 0; line-height: 17px; overflow: hidden; color: var(--ink); }

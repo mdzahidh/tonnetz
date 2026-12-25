@@ -365,6 +365,21 @@ describe('two of a kind to compare (F182, F183, F184; NECK-12, NECK-13)', () => 
     // another key: its boxes are others, and nothing is kept
     d.draw({ T: 'D', home: { name: 'D', minor: false }, key: { tonic: 'D', kind: '' }, keyName: 'D major' }); const box = boxIndex(); turn('E7', 0); expect(boxIndex()).toBe(box); pickBox(0); showOnNeck('scale');
   });
+  it('F195: the strings chosen for triads stand beside Triads and hold from chord to chord; a box pressed that has none on them changes them in sight', async () => {
+    let turned = 0, gave = 0;
+    for (const set of ['6–4', '5–3', '4–2', '3–1']) for (let b = 0; b < 5; b++) {
+      make({ home: { name: 'D', minor: false } }); await new Promise(r => setTimeout(r, 5));
+      pickBox(b); showOnNeck('chord'); const d = make({ chord: chordOf('F7'), pair: { items: [{ name: 'F7', role: 'sel' }, { name: 'Bbmaj7', role: 'other' }], on: 0, arrow: true, pick() {} } }), both = (n: string, on: number) => d.draw({ chord: chordOf(n), pair: { items: [{ name: 'F7', role: 'sel' }, { name: 'Bbmaj7', role: 'other' }], on, arrow: true, pick() {} } });
+      const rows = () => [...d.el.querySelectorAll('.ds-both > .ds-row')].map(r => [...r.querySelectorAll('[aria-label="Strings"], button')].map(x => x.getAttribute('aria-label') ?? x.textContent)), now = () => d.el.querySelector('[aria-label="Strings"] [aria-pressed="true"]')?.textContent;
+      const low = rows()[1].join(); d.press('.ds-both button', 'Triads'); expect(rows()[0].slice(0, 3)).toEqual(['Full', 'Triads', 'Strings']); expect(rows()[1].join(), 'the row under it as it was').toBe(low);
+      const btn = [...d.el.querySelectorAll<HTMLButtonElement>('[aria-label="Strings"] button')].find(x => x.textContent === set)!;
+      if (!btn.hasAttribute('aria-disabled')) { btn.click(); for (const n of ['B♭maj7', 'F7', 'B♭maj7', 'Dm7']) { const was = boxIndex(); both(n, n === 'F7' ? 0 : 1); expect(now(), `${n}, box ${b}`).toBe(set); if (boxIndex() !== was) turned++;
+        const on = [...d.el.querySelectorAll('.sc-note:not(.away) title')].map(e => e.textContent!.match(/string (\d)/)![1]); expect(new Set(on).size, `${n} on ${set}`).toBe(3); } }
+      for (let i = 0; i < 5; i++) { d.el.querySelectorAll('.boxlab:not(.all):not(.again)')[i].dispatchEvent(new MouseEvent('click', { bubbles: true })); d.draw(); const s = now(); if (s !== set) gave++; showOnNeck('scale'); d.draw(); showOnNeck('chord'); d.draw(); expect(now(), 'as it was left').toBe(s); }
+      d.press('.ds-both button', 'Full');
+    }
+    expect(turned).toBeGreaterThan(0); expect(gave).toBeGreaterThan(0); pickBox(0); showOnNeck('scale');
+  });
   it('only what is looked at has a ✕ and a broken outline; the user’s own has neither', () => {
     showOnNeck('chord'); let gone = 0; const d = make({ chord: chordOf('F'), pair: pairOf(0, () => { gone++; }) });
     expect(d.chips()).toBe('F* ~C'); expect(d.el.querySelectorAll('.ds-subject .x-close').length).toBe(1); d.press('.ds-subject .x-close'); expect(gone).toBe(1);

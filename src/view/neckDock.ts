@@ -360,6 +360,12 @@ export function renderDock(el: HTMLElement, o: DockInput) {
   if (!probing) {
     const on = v === 'chord' ? c!.name : '', at = places.get(on);
     if (on !== seen && at && !asked?.fresh && !allOn) { turnBox(at.box); high = at.up; }
+    // (the strings chosen for triads hold from chord to chord: one with no triad on them in this box is shown in the nearest that has one, F195)
+    const q = on && on !== seen && triadsOn && !st.both && !allOn && st.set >= 0 && !asked?.fresh && sc ? triadsIn(c!, sc) : [];
+    if (q.length) {
+      const ts = closeTriads(q[Math.min(pickOf(c!, 'triad'), q.length - 1)].pcs, LAST_FRET).filter(x => x.set === st.set), lies = (b: Box) => ts.some(x => inBox(x.frets, b) || (!!b.again && inBox(x.frets, b.again))), now = all[boxIndex()];
+      if (!lies(now)) { const to = all.map((b, i) => ({ i, far: Math.abs(b.lo - now.lo) })).filter(x => lies(all[x.i])).sort((x, y) => x.far - y.far)[0]; if (to) { turnBox(to.i); high = false; } }
+    }
     seen = on;
   }
   const bx = all[probing ? probed.box : boxIndex()];
@@ -442,6 +448,8 @@ export function renderDock(el: HTMLElement, o: DockInput) {
   const here = triAll.filter(tr => allOn || inPicked(tr.frets));
   const hasSet = SETS.map((_, k) => here.some(tr => tr.set === k));
   const setNow = st.set < 0 ? (here.length ? -1 : null) : hasSet[st.set] ? st.set : (k => k >= 0 ? k : null)(hasSet.indexOf(true));
+  // (a box pressed that has none on these strings: the strings shown are the ones chosen from here on, F195)
+  if (!probing && !st.both && triT && setNow !== null && setNow >= 0 && setNow !== st.set) { st.set = setNow; save(); }
   // one of the triads is the one chosen, as one of the shapes is (F183), where one box and one set of strings are on show: the
   // others there stay in sight, quieter. In a box and its copy, the box pressed says which (F153)
   const triSet = triadsOn && !allOn && setNow !== null && setNow >= 0 ? here.filter(tr => tr.set === setNow) : [], triLow = triSet.filter(tr => inBox(tr.frets, bx)), triHigh = triSet.filter(tr => copy && inBox(tr.frets, copy));
@@ -919,12 +927,12 @@ export function renderDock(el: HTMLElement, o: DockInput) {
   const howFull = H('div', { class: 'seg small', role: 'group', 'aria-label': 'How much of the chord' }, pressed('Full', !triadsOn, 'The whole chord, in the shapes it takes', () => { st.triads = false; delete asked?.triads; }),
     pressed('Triads', triadsOn, less ? 'No triads are named in these notes' : 'Three notes on three strings side by side, in every inversion', () => { st.triads = true; delete asked?.triads; }, less && !triadsOn));
   // where a control stands says what it is for: over the names, what holds for both of the two (chords: full or triads, on which
-  // strings, the fingers); under them, what is the picked one's own (its bass, its shape, how much of the scale)
+  // strings, beside Triads, whose they are; the fingers); under them, what is the picked one's own (its bass, its shape, how much of the scale)
   // (with two chords: both at once. In one box and, for triads, on one set of strings: a shape goes to a shape)
   const way = o.pair ? [H('div', { class: 'seg small' }, pressed('Transition', st.both, `Both chords on the neck, and how each string moves from ${o.pair.items[0].name} to ${o.pair.items[1].name}`, () => { st.both = !st.both; if (st.both) { st.all = false; if (st.set < 0) st.set = 3; } }))] : [];
   const line = (...k: (HTMLElement | SVGElement)[]) => H('div', { class: 'ds-row' }, ...k);
   const subject = H('div', { class: 'ds-subject' }, ...(v === 'scale' ? [line(scaleChip, ...besideChip), ...(!bl && !ownSc ? [line(howMany)] : [])]
-    : [H('div', { class: 'ds-row ds-both' }, ...(beginner ? [] : [howFull]), fingers, ...way, ...strings), line(...chips.slice(1).filter(e => !e.classList.contains('pc-rule')))]));
+    : [H('div', { class: 'ds-both' }, ...(beginner ? [] : [line(howFull, ...strings)]), line(fingers, ...way)), line(...chips.slice(1).filter(e => !e.classList.contains('pc-rule')))]));
   const legendEl = neckKey(), marks = H('div', { class: 'ds-marks' }, H('span', { class: 'ds-help' }), ...(legendEl ? [legendEl] : []));
   // (the bass with the shapes: it decides which there are; after them what puts the chord in the Composer in just this shape)
   const kids = [...groups, ...caption.filter(e => (e as HTMLElement).classList.contains('alts')), ...puts], tools = H('div', { class: 'ds-tools' }, ...(kids.length ? [H('div', { class: 'ds-line' }, ...kids)] : []));
