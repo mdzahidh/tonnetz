@@ -43,7 +43,7 @@ With a move shown, **Transition** draws both chords at once, in the map's colors
 
 The words say what the voices do, paired from the lowest to the highest. The map shows where notes pull and the least they could move; a pair of shapes fixes the octaves, so it may move more, and a note may find its resolution in another octave or not at all. In G7 → C, 320001 → x32010 takes F down to E on top; 353433 → 8 10 10 9 8 8 has that E only an octave higher. Click either chord's name to try another shape for it, and compare.
 
-The map and the neck answer two questions. The map shows the shortest way from the notes of one chord to the notes of the other, whatever the octave. The neck shows what each string does between two shapes. From E7 (020100) to Am (x02210) the map takes D down to C; in these two shapes the open D string goes up to E, and the C comes from the B beside it. A string played in only one of the two has no arrow. With **Triads** on, both chords are on the same three strings, where the two answers are closest. See [[vl]].
+The map and the neck answer two questions. The map shows the shortest way from the notes of one chord to the notes of the other, whatever the octave: that total, VL, is the same in every shape. The neck shows what these two shapes do, and that changes with the box and the shape you pick for each. See [[vl]].
 
 ## More on the chord
 

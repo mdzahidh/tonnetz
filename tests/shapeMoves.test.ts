@@ -28,6 +28,12 @@ describe('between two shapes (F201)', () => {
     expect(says('G7', G7, 'C', [X, 3, X, 0, 1, X]).at(-1)).toMatch(/in all \(C without its E\)$/);
     expect(pulls(chord('Dm7'), [X, X, 0, 2, 1, 1], chord('G7'), G7, C)).toEqual([{ from: 'C', to: 'B', off: 0 }]);
   });
+  it('the book’s and the VL article’s counts: C to A minor in three pairs of shapes, 2, 5 and 10, VL 2 in each', () => {
+    const all = (a: Frets, b: Frets) => voicePairs(a, b).reduce((n, [p, q]) => n + Math.abs(p - q), 0), top: Frets = [X, X, X, 0, 1, 0];
+    expect([all(top, [X, X, X, 2, 1, 0]), all(Copen, [X, 0, 2, 2, 1, 0]), all(Copen, [5, 7, 7, 5, 5, 5])]).toEqual([2, 5, 10]);
+    expect(voicePairs(Copen, [X, 0, 2, 2, 1, 0]).map(([p, q]) => q - p)).toEqual([-3, 0, 2, 0, 0]); expect(voicePairs(Copen, [5, 7, 7, 5, 5, 5]).map(([p, q]) => q - p)).toEqual([-3, 0, 2, 0, 0, 5]);
+    for (const b of [[X, X, X, 2, 1, 0], [X, 0, 2, 2, 1, 0], [5, 7, 7, 5, 5, 5]] as Frets[]) expect(says('C', b.length && b[0] === X && b[1] === X ? top : Copen, 'Am', b).at(-1)).toMatch(/is 2 \(VL\)$/);
+  });
   it('two shapes with all their notes never move less than VL; the voices never cross, and every note has a part', () => {
     let n = 0; const bs = boxes(0, false);
     for (const [a, b] of [['G7', 'C'], ['Dm7', 'G7'], ['C', 'Am'], ['F', 'G'], ['E7', 'Am'], ['C', 'F'], ['Cmaj7', 'Fmaj7'], ['C', 'G7'], ['Bdim', 'Am7'], ['Gsus4', 'G']]) {

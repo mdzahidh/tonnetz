@@ -10,6 +10,7 @@ after:
   - get from any major or minor chord to three neighbors by moving one note
   - name the three flips, P, R and L, and say which note each one moves
   - count how many frets a chord change moves in all
+  - tell the least the notes could move (VL) from what two shapes really move
 terms: [common-tone, voice-leading, moves, vl, halfSteps, neo-riemannian]
 next: ch15
 absorbs: [moves@flips, halfSteps@one-fret, vl@vl, readings@in-a-key]
@@ -130,7 +131,26 @@ Send each note of the first chord to a different note of the second, by the shor
 | G | C down 1, E down 2; G held | 3 |
 | D | every note up 2 | 6 |
 
-Up to 2, the app calls a change smooth: no note goes far, and at least one is held. At 6, the whole hand has moved.
+Up to 2, the app calls a change smooth: no note goes far, and at least one is held. At 6, as from C to D, every note has moved.
+
+## The same change in your shapes {#by-shape}
+
+VL belongs to the two chords, not to where you play them. It is the least their notes could move, and it is the same all over the neck. What your voices really move depends on the two shapes. Pair the notes of one shape with the notes of the next, from the lowest to the highest, and add up the frets:
+
+| C to A minor, VL 2 | What the voices do | In all |
+|---|---|---|
+| xxx010 to xxx210 | G up 2; C and E stay | 2 |
+| x32010 to x02210 | the low C down 3 to A, G up 2; E, C and E stay | 5 |
+| x32010 to 577555 | the same, and the top E also gives a new high A, 5 up | 10 |
+
+The chords are the same in all three rows, and so are the notes' names. The first pair of shapes moves as little as VL says is possible. The other two hold more notes, some of them twice, and those have to go somewhere too. A shape that has all its chord's notes can match VL or move more, never less. One that leaves a note out can move less, since that note is not there to move.
+
+So three numbers answer three questions. **VL** is the least the notes could move. The **tonal distance** of [[brB]] is how closely related the notes are. Both stay the same in every shape. The **movement of your voices** is what these two shapes do, and you choose it.
+
+Few half steps are not always few finger moves. Slide a barre chord up two frets and every voice moves, yet the hand keeps its shape. A smoother pair of shapes may ask every finger to change strings. Players choose between the two all the time: by the melody on top, by the bass, and by what the hand can reach.
+
+::show map key=C chord=C
+  > Opens the map with C picked. Type Am in the To box, then press Transition beside the neck: the arrows show where the fingers go, and the words count what the voices do. Try another box for either chord and watch the count change while VL stays 2.
 
 :::math VL, defined | How exactly does the app count the frets?
 
@@ -142,7 +162,7 @@ For two three-note chords X and Y, VL is the smallest sum of d over the 3! = 6 w
 
 C to G: {0, 4, 7} to {7, 11, 2}. The best pairing is 7 → 7 (0), 0 → 11 (1) and 4 → 2 (2): VL = 3.
 
-Two things VL does not see. It ignores octaves, so it counts the move a voice *could* make, not the one your grip makes. And it counts frets only: a half step costs 1 whether or not the two notes are closely related. [[brB]] sets a second ruler beside it.
+Two things VL does not see. It ignores octaves, so it counts the move a voice *could* make, not the one your grip makes, which the section above counts. And it counts frets only: a half step costs 1 whether or not the two notes are closely related. [[brB]] sets a second ruler beside it.
 
 :::
 
@@ -194,7 +214,7 @@ The flips are gentle. Nothing in them insists. But some changes sound like they 
 
 {worked out} Flipping a triangle over an edge keeps two notes and moves the third, one fret for P and L and two for R, and turns major into minor or back. VL adds up the frets every note moves, paired the cheapest way: 3 from C to F or to G.
 
-{practice} Voice leading is the craft of keeping each note's steps small. P, R and L are neo-Riemannian theory's names; VL is the usual measure of how far the voices move.
+{practice} Voice leading is the craft of keeping each note's steps small. P, R and L are neo-Riemannian theory's names; VL is the least the voices could move, whatever the shapes; what they do move depends on the shapes you play.
 
 <!-- sources (checked 2026-12-15):
 - Neo-Riemannian theory: https://en.wikipedia.org/wiki/Neo-Riemannian_theory (named after Hugo Riemann (1849–1919); ideas credited to "David Lewin, Brian Hyer, Richard Cohn, and Henry Klumpenhouwer"; the revival "originated with David Lewin"; "The P transformation exchanges a triad for its parallel", "The R transformation exchanges a triad for its relative", "The L transformation exchanges a major triad for its mediant, or a minor triad for its submediant").
