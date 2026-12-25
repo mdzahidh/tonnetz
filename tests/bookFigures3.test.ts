@@ -305,7 +305,7 @@ describe('the figures in a page answer their controls', () => {
   });
   it('two-shapes, and every chord grid: the high E on top, the nut at the left (F203)', async () => {
     const { pairsOf } = await import('../src/book/figures/twoShapes'), { gripGrid } = await import('../src/book/figures/gripGrid'), num = (e: Element, a: string) => Number(e.getAttribute(a));
-    expect(pairsOf('xxx010>xxx210,x32010>x02210,x32010>577555,x-x-10-9-8-8>xx7555').map(p => p.total)).toEqual([2, 5, 10, 8]);
+    expect(pairsOf('xxx010>xxx210,x32010>x02210,x32010>577555,x-x-10-9-8-8>xx7555').map(p => p.total)).toEqual([2, 5, 5, 13]);
     const { el: f } = await mount('two-shapes', { chords: 'C,Am', shapes: 'xxx010>xxx210,x32010>x02210,x32010>577555' }), twos = [...f.querySelectorAll('.book-two')]; expect(twos.length).toBe(3);
     for (const t of twos) { const names = [...t.querySelectorAll('.book-neck-name')]; expect(names.map(e => num(e, 'y'))).toEqual([...names.map(e => num(e, 'y'))].sort((a, b) => b - a)); expect(names.length).toBe(6); }
     expect([...twos[1].querySelectorAll('.book-two-n')].map(e => e.textContent)).toEqual(['−3', '+2']); expect(twos[1].querySelectorAll('.held').length).toBe(3);

@@ -25,15 +25,28 @@ export function fingerMoves(a: Frets, b: Frets): FingerMove[] | null {
 }
 
 const pitches = (fr: Frets) => fr.flatMap((f, s) => (f === null ? [] : [TUNING[s] + f])).sort((x, y) => x - y);
-/** the voices of two shapes, low to high, as [from, to] in MIDI: no two cross, every note of each has a part, and together they move the
- *  least. With more notes on one side, two go to one or one to two */
-export function voicePairs(a: Frets, b: Frets): [number, number][] {
-  const p = pitches(a), q = pitches(b), cost = p.map(() => q.map(() => Infinity)), back = p.map(() => q.map(() => [0, 0]));
-  p.forEach((x, i) => q.forEach((y, j) => {
-    const [c, di, dj] = !i && !j ? [0, 0, 0] : ([[1, 1], [1, 0], [0, 1]].filter(([m, n]) => i >= m && j >= n).map(([m, n]) => [cost[i - m][j - n], m, n]).sort((m, n) => m[0] - n[0])[0]);
-    cost[i][j] = c + Math.abs(x - y); back[i][j] = [di, dj]; }));
-  const out: [number, number][] = []; let i = p.length - 1, j = q.length - 1;
-  for (;;) { out.unshift([p[i], q[j]]); if (!i && !j) return out; const [m, n] = back[i][j]; i -= m; j -= n; }
+export interface Voices { /** the voices that carry on, low to high, [from, to] in MIDI */ pairs: [number, number][]; /** notes that come in, or drop out */ added: number[]; dropped: number[]; total: number }
+/** the voices of two shapes. As many carry on as the smaller shape has notes; no two cross, and together they move the least. The fuller
+ *  shape's other notes come in, or drop out: no voice leaps to a string that was silent (F204). Of two ways as short, more notes held */
+export function voicesOf(a: Frets, b: Frets): Voices {
+  const p = pitches(a), q = pitches(b), flip = p.length > q.length, [s, l] = flip ? [q, p] : [p, q], step = (x: number, y: number) => Math.abs(x - y) + (x === y ? 0 : 0.001);
+  const cost = Array.from({ length: s.length + 1 }, (_, i) => Array.from({ length: l.length + 1 }, () => (i ? Infinity : 0)));
+  for (let i = 1; i <= s.length; i++) for (let j = i; j <= l.length; j++) cost[i][j] = Math.min(cost[i][j - 1], cost[i - 1][j - 1] + step(s[i - 1], l[j - 1]));
+  const pairs: [number, number][] = [], left: number[] = [];
+  for (let i = s.length, j = l.length; j > 0; j--) { if (i && cost[i][j] === cost[i - 1][j - 1] + step(s[i - 1], l[j - 1])) { pairs.unshift(flip ? [l[j - 1], s[i - 1]] : [s[i - 1], l[j - 1]]); i--; } else left.unshift(l[j - 1]); }
+  return { pairs, added: flip ? [] : left, dropped: flip ? left : [], total: pairs.reduce((n, [x, y]) => n + Math.abs(x - y), 0) };
+}
+/** the voices that carry on have every note of both chords: only then is VL the least they could move */
+export const carriesAll = (ca: TypedChord, cb: TypedChord, v: Voices) => ([[ca, 0], [cb, 1]] as const).every(([c, k]) => { const has = new Set(v.pairs.map(x => mod(x[k], 12))); return c.notes.every(n => has.has(pcOf(n))); });
+export const vlOf = (ca: TypedChord, cb: TypedChord) => wayNotes(ca, cb).moves.reduce((t, m) => t + Math.abs(m.frets), 0);
+
+/** of the shapes a chord can take on this neck, the one whose voices move least from (or into) a given shape: only those that carry every note
+ *  of both; of equals, the one that loses fewer notes, then whose top note moves less, then the nearest to the hand */
+export function leastMove<T extends { frets: Frets }>(fixed: Frets, cf: TypedChord, cm: TypedChord, into: boolean, shapes: T[]): { shape: T; total: number } | null {
+  const pos = (g: Frets) => Math.min(...g.filter((f): f is number => !!f)), rank = shapes.flatMap(shape => { const v = into ? voicesOf(shape.frets, fixed) : voicesOf(fixed, shape.frets); if (!(into ? carriesAll(cm, cf, v) : carriesAll(cf, cm, v))) return [];
+    const top = Math.abs(Math.max(...pitches(shape.frets)) - Math.max(...pitches(fixed))); return [{ shape, total: v.total, by: [v.total, (into ? v.added : v.dropped).length, top, Math.abs(pos(shape.frets) - pos(fixed))] }]; });
+  const best = rank.sort((x, y) => x.by.map((n, i) => n - y.by[i]).find(n => n) ?? 0)[0];
+  return best ? { shape: best.shape, total: best.total } : null;
 }
 
 export interface Pull { from: string; to: string; /** 0: in place; n: the note it pulls to is n octaves higher (or lower); null: not in the shape */ off: number | null }
@@ -47,16 +60,16 @@ export function pulls(ca: TypedChord, a: Frets, cb: TypedChord, b: Frets, key: K
     return [{ from: m.from, to: m.to, off: offs.length ? offs[0] : null }]; });
 }
 
-/** the words for the voices: the pulls first, then every voice low to high, and how far they move in all beside the least the notes could
- *  (VL), where both shapes have all their chord's notes */
-export function voiceWords(ca: TypedChord, a: Frets, cb: TypedChord, b: Frets, key: Key, beginner: boolean): string[] {
-  const name = (c: TypedChord, m: number) => pretty(c.notes.find(n => pcOf(n) === mod(m, 12)) ?? ''), out: string[] = [], ps = pulls(ca, a, cb, b, key), way = (x: Pull) => `${pretty(x.from)} → ${pretty(x.to)}`;
-  const good = ps.filter(x => x.off === 0); if (good.length) out.push(`${good.map(way).join(' and ')} ${good.length > 1 ? 'resolve' : 'resolves'}`);
-  for (const x of ps) if (x.off === null) out.push(`${pretty(x.from)} pulls to ${pretty(x.to)}, which this ${cb.name} leaves out`);
-    else if (x.off) out.push(`${way(x)}: the ${pretty(x.to)} comes ${Math.abs(x.off) === 1 ? 'an octave' : `${Math.abs(x.off)} octaves`} ${x.off > 0 ? 'higher' : 'lower'}`);
-  const vs = voicePairs(a, b), all = vs.reduce((t, [x, y]) => t + Math.abs(x - y), 0), least = wayNotes(ca, cb).moves.reduce((t, m) => t + Math.abs(m.frets), 0);
-  const gone = [[ca, a], [cb, b]].flatMap(([c, g]) => { const has = new Set(pitches(g as Frets).map(x => mod(x, 12))), no = (c as TypedChord).notes.filter(n => !has.has(pcOf(n))); return no.length ? [`${(c as TypedChord).name} without its ${no.map(pretty).join(' and ')}`] : []; });
-  out.push(`Voices, low to high: ${vs.map(([x, y]) => (x === y ? `${name(ca, x)} stays` : `${name(ca, x)} → ${name(cb, y)} ${y > x ? '+' : '−'}${Math.abs(y - x)}`)).join(', ')}`);
-  out.push(`${all} half step${all === 1 ? '' : 's'} in all${gone.length ? ` (${gone.join(', ')})` : beginner ? '' : `; the least these notes allow is ${least} (VL)`}`);
-  return out;
+export interface VoiceSaid { /** the moves alone, "C → A (−3)" */ moves: string[]; total: number; /** the least the notes allow, where these voices can be held to it */ vl: number | null; pulls: string[]; more: string[] }
+/** what to say of the voices, each a line of its own: the moves and their total; whether each pull is answered; what comes in, drops out or
+ *  is left out of a shape */
+export function voiceSaid(ca: TypedChord, a: Frets, cb: TypedChord, b: Frets, key: Key): VoiceSaid {
+  const name = (c: TypedChord, m: number) => pretty(c.notes.find(n => pcOf(n) === mod(m, 12)) ?? ''), ps = pulls(ca, a, cb, b, key), way = (x: Pull) => `${pretty(x.from)} → ${pretty(x.to)}`, said: string[] = [], more: string[] = [], v = voicesOf(a, b);
+  const good = ps.filter(x => x.off === 0); if (good.length) said.push(`${good.map(way).join(' and ')} ${good.length > 1 ? 'resolve' : 'resolves'}`);
+  for (const x of ps) if (x.off === null) said.push(`${pretty(x.from)} pulls to ${pretty(x.to)}, which this ${cb.name} leaves out`);
+    else if (x.off) said.push(`${way(x)}: the ${pretty(x.to)} comes ${Math.abs(x.off) === 1 ? 'an octave' : `${Math.abs(x.off)} octaves`} ${x.off > 0 ? 'higher' : 'lower'}`);
+  if (v.added.length) more.push(`Comes in: ${v.added.map(m => name(cb, m)).join(', ')}`);
+  if (v.dropped.length) more.push(`Drops out: ${v.dropped.map(m => name(ca, m)).join(', ')}`);
+  for (const [c, g] of [[ca, a], [cb, b]] as const) { const has = new Set(pitches(g).map(x => mod(x, 12))), no = c.notes.filter(n => !has.has(pcOf(n))); if (no.length) more.push(`${c.name} without its ${no.map(pretty).join(' and ')}`); }
+  return { moves: v.pairs.filter(([x, y]) => x !== y).map(([x, y]) => `${name(ca, x)} → ${name(cb, y)} (${y > x ? '+' : '−'}${Math.abs(y - x)})`), total: v.total, vl: carriesAll(ca, cb, v) ? vlOf(ca, cb) : null, pulls: said, more };
 }

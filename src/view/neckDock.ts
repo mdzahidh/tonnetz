@@ -19,10 +19,10 @@ import { readChord, type TypedChord } from './chordText';
 import { info } from './info';
 import { popup } from './popup';
 import { scaleTip, type ScaleSaid } from './scaleTip';
-import { boxIndex, copyOf, frameOf, neckFrame, pcAt, pickBox, turnBox, wire, X0 } from './neck';
+import { boxIndex, copyOf, frameOf, neckFrame, pcAt, pickBox, shapeNo, turnBox, wire, X0 } from './neck';
 import { closeButton, H, S, warnIcon, starPath } from './svg';
 import { INTERVALS, intervalNote, pcOf, pretty, spellUp } from './theory';
-import { fingerMoves, voiceWords } from './shapeMoves';
+import { fingerMoves, leastMove, voiceSaid } from './shapeMoves';
 import type { Key } from './transitions';
 import { alteredInBox, bluesInBox, boxes, boxShapes, chordShapeIn, closeTriads, fingersFor, fretString, inBox, LAST_FRET, scaleInBox, shapeOf, TUNING, type Box, type Voicing } from './voicings';
 
@@ -493,8 +493,28 @@ export function renderDock(el: HTMLElement, o: DockInput) {
     // (where only one of the two has its shape 12 frets up as well, both are shown in the lower place)
     const low = (g: Frets) => Math.min(...g.map(f => f ?? 99)), down = (g: Frets, h: Frets) => (so.box === at0 && so.up === high && low(g) >= 12 && low(g) - low(h) > 7 ? g.map(f => (f === null ? null : f - 12)) : g);
     const mine = down(me, its), theirs = down(its, me), [a, b] = pr2.on ? [theirs, mine] : [mine, theirs], [ca, cb] = pr2.on ? [other, c!] : [c!, other];
-    return { a, b, ca, cb, mine, theirs, other, theirTriad: so.name, moves: stringMoves(a, b) };
+    return { a, b, ca, cb, mine, theirs, other, theirTriad: so.name, theirTriadPcs: so.triad, theirBox: { box: so.box, up: so.up }, moves: stringMoves(a, b) };
   })();
+  // with both on show, the shape of the chord being tried (the one only looked at, else the second) whose voices move least from the other's as
+  // it stands, over the whole neck, and what shows it (F202, F204): offered, never chosen for the player
+  const leastShape = () => {
+    if (!both || !pr2) return null;
+    const m = pr2.items[1].close || !pr2.items[0].close ? 1 : 0, into = m === 0, [cm, cf, fixed] = m ? [both.cb, both.ca, both.a] : [both.ca, both.cb, both.b], mine = m === pr2.on;
+    interface At { frets: Frets; box: number; up: boolean; k: number; key: string }
+    const q = parts(cm), tri = mine ? triT && { pcs: triT.pcs, name: triT.name } : null, pcs3 = triadsOn ? tri?.pcs ?? both.theirTriadPcs : null, name3 = tri?.name ?? both.theirTriad;
+    const lift = (fr: Frets, b: Box) => { const up = fr.map(f => (f === null ? null : f + 12)); return inBox(up, b) && fingersFor(up) ? up : null; };
+    const at = all.flatMap((b, i): At[] => {
+      if (triadsOn) return (pcs3 ? closeTriads(pcs3, LAST_FRET) : []).filter(x => x.set === st.set && inBox(x.frets, b)).map((x, k) => ({ frets: Array.from({ length: 6 }, (_, s) => x.frets[s - x.set] ?? null), box: i, up: false, k, key: `${name3} ${st.set} ${b.lo}` }));
+      return boxShapes(q.pcs, q.bass, q.optional, b, q.voice, !beginner).flatMap((w, k) => { const up = b.again && !b.up ? lift(w.frets, b.again) : null; return [{ frets: w.frets, box: i, up: false, k, key: `${b.lo}` }, ...(up ? [{ frets: up, box: i, up: true, k, key: `${b.lo}` }] : [])]; });
+    });
+    const at3 = (c: TypedChord, g: Frets): TypedChord => { if (!triadsOn) return c; const has = new Set(g.flatMap((f, s) => (f === null ? [] : [pcAt(s, f)]))), ix = c.notes.flatMap((n, i) => (has.has(pcOf(n)) ? [i] : [])); return { ...c, notes: ix.map(i => c.notes[i]), formula: ix.map(i => c.formula[i]) }; };
+    const now = m ? both.b : both.a, best = leastMove(fixed, at3(cf, fixed), at3(cm, now), into, at); if (!best) return null;
+    const { box, up, k, key: slot } = best.shape, b = all[box], many = at.filter(x => x.box === box && !x.up).length > 1;
+    const go = H('button', { type: 'button', class: 'mode-chip least', title: `Show ${cm.name} in this shape: ${fretString({ frets: best.shape.frets } as Voicing)}` }, `${cm.name}, ${b.shape} (${shapeNo(b.shape)}) box${up ? ' 12 frets up' : ''}${many ? `, shape ${k + 1}` : ''}`);
+    go.addEventListener('click', () => { if (mine) places.set(cf.name, both.theirBox); places.set(cm.name, { box, up }); setPick(cm, slot, k); if (mine) { turnBox(box); high = up; } redraw(); });
+    const count = (g: Frets) => g.filter(f => f !== null).length;
+    return { total: best.total, fewer: count(now) - count(best.shape.frets), go, into, fixed: cf, moving: cm };
+  };
   const { svg, x, y } = neckFrame(bx, all, keyName, home.minor && !majPent,
     `The ${keyName} neck: ${v === 'chord' ? c!.name : scaleName}, ${allOn ? 'all boxes' : `the ${bx.shape} box${copy ? ', and again 12 frets up' : ''}`}`,
     { sp: 30, shade: !allOn, onPick: (_, u) => { high = u; if (st.all) { st.all = false; save(); } }, ...(up === undefined ? {} : { up }), ...(beginner ? {} : { all: { on: allOn, pick: set(() => { st.all = true; st.both = false; }) } }),
@@ -888,8 +908,11 @@ export function renderDock(el: HTMLElement, o: DockInput) {
   const lines: (string | Node)[][] = [];
   if (v === 'chord') {
     if (gripNow && !both) lines.push([H('span', { class: 'ds-grip' }, `${fretString(gripNow)}, ${isStandard(gripNow.frets) ? 'a standard grip' : 'a shape that fits'}${left.length ? `, without its ${left.map(ordinal).join(' and ')}` : ''}`)]);
-    if (both) { const str = (g: Frets) => fretString({ frets: g } as Voicing);
-      lines.push([H('span', { class: 'ds-grip' }, `${both.ca.name} ${str(both.a)} → ${both.cb.name} ${str(both.b)}`)], ...(hand ? [] : [['No fingering to offer for one of these, so no arrows']]), ...voiceWords(both.ca, both.a, both.cb, both.b, o.key, beginner).map(l => [l])); }
+    if (both) { const str = (g: Frets) => fretString({ frets: g } as Voicing), v = voiceSaid(both.ca, both.a, both.cb, both.b, o.key), n = (k: number) => `${k} half step${k === 1 ? '' : 's'}`, ls = leastShape(), more = !!ls && ls.total < v.total;
+      lines.push([H('b', {}, beginner ? 'The voices' : 'Voice leading'), info('vl'), ` ${v.moves.length ? v.moves.join(', ') : 'every voice stays'}. Total `, H('b', { class: more ? 'vl-more' : '' }, n(v.total))]);
+      if (!beginner && v.vl !== null && v.vl < v.total) lines.push([H('b', {}, 'Least possible'), `: ${v.vl} (VL)`]);
+      if (ls && (more || v.vl !== null || triadsOn)) lines.push(more ? [H('b', {}, `Least ${ls.into ? 'into' : 'from'} this ${ls.fixed.name}`), `: ${ls.total}, with `, ls.go, ls.fewer > 0 ? `, ${ls.fewer} note${ls.fewer > 1 ? 's' : ''} fewer` : ''] : [H('b', {}, `Least ${ls.into ? 'into' : 'from'} this ${ls.fixed.name}`), `: ${ls.moving.name} as it is here`]);
+      lines.push(...[...v.pulls, ...v.more].map(l => [l]), [H('span', { class: 'ds-grip' }, `${both.ca.name} ${str(both.a)} → ${both.cb.name} ${str(both.b)}`)], ...(hand ? [] : [['No fingering to offer for one of these, so no arrows']])); }
     else if (st.both && other) lines.unshift([triadsOn ? 'No triads to move between here' : `No shape of ${myGrip ? other.name : c!.name} in this box: try another`]);
     if (!both && triNow && triT) lines.push([H('span', { class: 'ds-grip' }, `${fretString({ frets: triGrip! } as Voicing)}, ${triT.name} in ${invTag(triT.pcs, triNow.inv)[1].replace(/^the (.*) in the bass$/, 'close position, its $1 in the bass')}`)]);
     if (!both) lines.push([`Notes: ${c!.notes.map(n => alsoPlain(pretty(n), o.key)).join(' ')}`]);

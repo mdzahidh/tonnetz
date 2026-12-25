@@ -1104,7 +1104,9 @@ body[data-level="beginner"] .ds-neck .sc-lab:not(.dim) { transform: translateY(3
 /* what is said of it, under its controls, in the room left there; what does not fit opens from "more" */
 .nk-note { position: relative; height: 22px; }
 .nk-note .ds-what { position: absolute; inset: 0; margin: 0; line-height: 17px; overflow: hidden; color: var(--ink); max-height: max(17px, round(down, 100%, 17px)); }   /* (whole lines only) */
-.nk-note .said + .said::before { content: ' · '; color: var(--mute); } .nk-note .ds-how { color: inherit; } .nk-note .mode-chip { padding-block: 0; line-height: 15px; margin-block: -2px; vertical-align: baseline; } .nk-note .info { margin: -4px 0 -4px 5px; vertical-align: -4px; }
+/* each a line of its own with a dot, to be read at a glance (F204) */
+.nk-note .said { display: block; position: relative; padding-left: 12px; } .nk-note .said::before { content: ''; position: absolute; left: 1px; top: 6.5px; width: 4px; height: 4px; border-radius: 50%; background: var(--ink-2); }
+.nk-note .vl-more { color: var(--warn); } .nk-note .said b + .info { margin-inline: 3px; } .nk-note .ds-how { color: inherit; } .nk-note .mode-chip { padding-block: 0; line-height: 15px; margin-block: -2px; vertical-align: baseline; } .nk-note .info { margin: -4px 0 -4px 5px; vertical-align: -4px; }
 .nk-note .warn { white-space: nowrap; } .nk-note .warn svg { vertical-align: -2px; margin-right: 4px; }
 .nk-more { position: absolute; right: 0; bottom: 0; z-index: 21; padding: 0 0 0 10px; border: 0; background: var(--card); font: inherit; font-size: var(--fs-small); font-weight: 600; line-height: 18px; color: var(--accent); cursor: pointer; }
 .nk-more[hidden] { display: none; }

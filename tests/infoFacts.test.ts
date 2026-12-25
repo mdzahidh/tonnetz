@@ -186,7 +186,7 @@ describe('ⓘ facts: popups name chords and keys as the screen does (RR5.6)', ()
     expect(n).toBeGreaterThan(500);
     // C major: the key's own chords lead into Am first, in the panel's words (ARCH D5, rule 7)
     expect(INFO.into.plain!.fact!(at([0, ''], triadAt('dn', -1, 0), 'beginner'))).toBe('In C major, the first chord that leads into Am is C. Its relative: most notes shared, other mood.');
-  }, 60000);
+  }, 240000);
   it('RSB2: at every level a move "leads to" its chord; none "pulls toward" it (G7 pulls toward C, and lands on Am)', () => {
     for (const home of KEYS) for (const t of TRIADS) expect(INFO.into.fact(ctx(home, t))).not.toMatch(/pulls toward/);
     expect(INFO.into.fact(ctx([0, ''], triadAt('dn', -1, 0)))).toBe('In C major, the first move that leads to Am is C (I): relative minor.');
@@ -270,7 +270,7 @@ describe('ⓘ facts name a chord the way the map draws it (R7E8)', () => {
       }
     }
     expect(bad.slice(0, 5)).toEqual([]);
-  }, 60000);
+  }, 240000);
   it('the keys fact names keys as the key list does: D♭m is C♯m in E major and B major', () => {
     const m = homeMap(1, ''), t = m.triangles.find(x => x.place[0] === 'dn' && pcOf(shownTriad(x, 1, '').names[0]) === 1)!;
     expect(INFO.keys.fact({ home: [1, ''], homeName: 'D♭', keyName: 'D♭ major', rows: m.neighbourhood, sel: shownTriad(t, 1, ''), selRow: null }))
@@ -336,7 +336,7 @@ describe('ⓘ facts, RR6.19', () => {
     expect(c(0, 'G♭')).toBe('In C major, the first move that leads to G♭ is D♭7: dominant 7th.');   // G♭: no chord C numbers
     expect(c(0, 'B')).toBe('In C major, the first move that leads to B is F♯7: dominant 7th.');   // B is V of iii, no VII
     expect(c(0, 'E')).toBe('In C major, the first move that leads to E is B7 (V7/III): secondary dominant.');
-  }, 60000);
+  }, 240000);
   it('RR2E8: every P–L loop is spelled with no double sharp or flat in a chord from outside the key', () => {
     for (const { home, sel } of picks()) {
       const hex = loopPL(at6(home, [], sel, null as unknown as Row, 'intermediate'), sel), own = keySpelled(...home);

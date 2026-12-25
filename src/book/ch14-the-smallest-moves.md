@@ -135,23 +135,25 @@ Up to 2, the app calls a change smooth: no note goes far, and at least one is he
 
 ## The same change in your shapes {#by-shape}
 
-VL belongs to the two chords, not to where you play them. It is the least their notes could move, and it is the same all over the neck. What your voices really move depends on the two shapes. Pair the notes of one shape with the notes of the next, from the lowest to the highest, and add up the frets:
+VL belongs to the two chords, not to where you play them. It is the least their notes could move, and it is the same all over the neck: 2 for C to A minor. What your voices really move depends on the two shapes.
 
-::figure two-shapes chords=C,Am shapes=xxx010>xxx210,x32010>x02210,x32010>577555
-  > C to A minor in three places, on the neck as the app draws it: the high E string on top, the nut at the left. C is orange, A minor blue, and a note that stays put wears both rings. Each line is a voice with its half steps; 0 is the same note on another string. Click one to hear it.
+Hold C on the top four strings: x-x-10-9-8-8. Here are three ways on to A minor, all within reach.
 
-- **The top three strings**, xxx010 to xxx210. G goes up 2. C and E stay. 2 in all.
-- **The open chords**, x32010 to x02210. The low C goes down 3 to A and G goes up 2. E, C and E stay. 5 in all.
-- **Up to the 5th fret**, x32010 to 577555. The same five voices, and the top E also gives a new high A, 5 up. 10 in all.
+::figure two-shapes chords=C,Am shapes=x-x-10-9-8-8>x-x-10-9-10-8,x-x-10-9-8-8>x-x-7-9-10-8,x-x-10-9-8-8>xx7555
+  > The neck as the app draws it, frets 5 to 10: the high E string on top. C is orange, A minor blue, and a note that stays wears both rings. Each arrow is a voice with its half steps. Click one to hear it.
 
-The chords are the same in all three, and so are the notes' names. The first pair of shapes moves as little as VL says is possible. The other two hold more notes, some of them twice, and those have to go somewhere too. A shape that has all its chord's notes can match VL or move more, never less. One that leaves a note out can move less, since that note is not there to move.
+- **The least: 2.** Only G moves, up to A. The little finger comes down and the rest stay. That is VL itself. The price is the bass: C stays under the chord, so it is Am/C.
+- **A in the bass: 5.** The low C goes down 3 to A. E and the top C still ring through. But every finger has to change its place.
+- **The easy slide: 13.** The first and third fingers slide down three frets, the second lifts. The hand hardly works, yet every voice falls and the top note drops from C to A.
 
-So three numbers answer three questions. **VL** is the least the notes could move. The **tonal distance** of [[brB]] is how closely related the notes are. Both stay the same in every shape. The **movement of your voices** is what these two shapes do, and you choose it.
+None of the three is the right one. The first is the smoothest, the second keeps the root in the bass, the third is the easiest to finger. You choose by the bass you want, by the melody on top, and by what your hand can reach.
 
-Few half steps are not always few finger moves. Slide a barre chord up two frets and every voice moves, yet the hand keeps its shape. A smoother pair of shapes may ask every finger to change strings. Players choose between the two all the time: by the melody on top, by the bass, and by what the hand can reach.
+If the next shape has more strings, the extra notes simply **come in**. No voice jumps to them. A shape with all its chord's notes can match VL or move more, never less. One that leaves a note out can move less, since that note is not there to move.
+
+So three numbers answer three questions. **VL** is the least the notes could move. The **tonal distance** of [[brB]] is how closely related the notes are. Both stay the same in every shape. The **voice leading** of two shapes is how far your voices really go.
 
 ::show map key=C chord=C
-  > Opens the map with C picked. Type Am in the To box, then press Transition beside the neck: the arrows show where the fingers go, and the words count what the voices do. Try another box for either chord and watch the count change while VL stays 2.
+  > Opens the map with C picked. Type Am in the To box, then press Transition beside the neck: the arrows show where the fingers go, and the words count what the voices do and name the shape that moves least. Try another box for either chord and watch the count change while VL stays 2.
 
 :::math VL, defined | How exactly does the app count the frets?
 

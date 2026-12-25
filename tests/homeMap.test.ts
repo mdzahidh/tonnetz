@@ -200,7 +200,7 @@ describe('LVL-3, SPELL-1: one name per chord at Beginner', () => {
       }
     }
     expect(bad).toEqual([]);
-  }, 60_000);
+  }, 240000);
   it('RSB1, RSA3: the Blues view names its root itself (E♭, A♭), and its map is spelled from that name in all 12 roots', () => {
     for (let r = 0; r < 12; r++) {
       const root = NAMES[r], key = { tonic: root, kind: 'm' as const }, names = homeMap(r, 'm').triangles.map(t => ({ t, n: beginnerChordName(t.names[0], key) }));

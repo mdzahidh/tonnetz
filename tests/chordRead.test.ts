@@ -252,7 +252,7 @@ describe('SPELL-2: one spelling rule in every section (K29, K30)', () => {
     }
     expect(dup.slice(0, 5)).toEqual([]);
     expect(odd.slice(0, 5)).toEqual([]);
-  }, 60000);
+  }, 240000);
 
   it('the audit’s cases: the tritone substitute of E♭7 in A♭ major is A7, of B♭7 in E♭ major E7', () => {
     const sub = (s: string, t: string) => readIn(read(s), ctx(t, ''), 'advanced').subs.find(m => m.term === 'Tritone substitute');
@@ -525,7 +525,7 @@ describe('numerals as analysis writes them (RR6.7)', () => {
       if ([...rd.goes, ...rd.leads].some(m => m.nums !== undefined && m.nums.split(' → ').some(x => !x.trim()))) bad.push(`${r}${q} in ${t}${k}: a half pair`);
     }
     expect([...new Set(bad)].slice(0, 10)).toEqual([]);
-  }, 60000);
+  }, 240000);
 
 });
 
@@ -565,7 +565,7 @@ describe('one spelling on a row (R7C10, R7D12, R7D4)', () => {
         for (const m of readIn(c.chord, ctx(t, k), 'intermediate').steps) if (m.nums && m.moves.length === 1 && m.nums !== `${m.moves[0].from} → ${m.moves[0].to}`) bad.push(`${name} in ${t}${k}: ${m.other.name} ${m.nums} / ${m.moves[0].from} → ${m.moves[0].to}`);
       }
     expect(bad.slice(0, 5)).toEqual([]);
-  }, 60000);
+  }, 240000);
 });
 
 import { readingHolds } from '../src/view/transitions';

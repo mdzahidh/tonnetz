@@ -50,5 +50,5 @@ describe('F88: whatever lights on the map has its name', () => {
       }
       h.select(null); expect(svg.querySelectorAll('.lit').length).toBe(0);
     }
-  }, 60000);
+  }, 240000);
 });

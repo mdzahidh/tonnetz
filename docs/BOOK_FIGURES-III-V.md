@@ -289,9 +289,9 @@ B3 G4 = planks 4, 5, 6, 8, 10, 16 of G0.
 ### `two-shapes` (14d, F203) · still, small necks
 
 **Shows.** Two chords' shapes on one small neck, one neck for each pair of shapes: the first orange, the second blue, a note in the same place
-in both rings, and a line for each voice, paired low to high (`voicePairs`), with its half steps. The high E on top and the nut at the left, as
+in both rings, and a line for each voice, paired low to high (`voicesOf`), with its half steps. The high E on top and the nut at the left, as
 the app's neck. **The reader** clicks one to hear both shapes. **Parameters.** `chords=C,Am shapes=x32010>x02210,…` (low E first; past fret 9
-with hyphens). **Numbers.** 2, 5 and 10 half steps, VL 2.
+with hyphens). **Numbers.** From C x-x-10-9-8-8: 2, 5 and 13 half steps, VL 2.
 
 ### `box-grips` (18b) · still, chord grids from the app's neck
 

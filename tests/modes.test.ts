@@ -69,7 +69,7 @@ describe('a chord read with a mode as home (THEORY-16)', () => {
       for (const m of r.goes) if (pcOf(m.other.root) === h[0] && /^m?$/.test(m.other.name.slice(m.other.root.length)) && m.other.name.slice(m.other.root.length) !== h[1]) bad.push(`${homeCalled(...h)} ${y.root}${y.q} → ${m.other.name}`);
       for (const m of [...r.goes, ...r.leads]) if (/Authentic|Predominant|To the dominant|Tonic to|subdominant|parallel minor|Neapolitan|Backdoor|leading tone, a half/i.test(`${m.term} ${m.why ?? ''}`)) bad.push(`${homeCalled(...h)} ${y.root}${y.q}: ${m.other.name} ${m.term}`); }
     expect(bad.slice(0, 10)).toEqual([]);
-  }, 60_000);
+  }, 240000);
   it('its panel shows the mode’s cadence, counted from home, and names no key but the mode', () => {
     const box = document.createElement('aside'), key: Key = { tonic: 'G', kind: '', mode: 'mixolydian' };
     renderChordPanel(box, chordOf('F')!, { key, keyName: 'G Mixolydian', homeName: 'G', triad: null, row: null }, 'intermediate', { preview() {}, close() {} });

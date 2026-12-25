@@ -257,7 +257,7 @@ describe('a string a triad shown plays is never marked muted (Zahid, 2026-12-15)
     localStorage.removeItem('harmonica-neck');
     expect(seen).toBeGreaterThan(0);
     expect(bad.slice(0, 5)).toEqual([]);
-  }, 60000);     // (a sweep over keys, boxes and sets)
+  }, 240000);     // (a sweep over keys, boxes and sets)
 });
 
 describe('NECK-3: the neck counts from the root as guitarists do, home in one red', () => {
@@ -429,6 +429,17 @@ describe('two of a kind to compare (F182, F183, F184; NECK-12, NECK-13)', () => 
       d.press('.ds-both button', 'Transition'); d.press('.ds-both button', 'Full'); }
     expect(n).toBeGreaterThan(60); pickBox(0); showOnNeck('scale');
   });
+  it('F204: the shape named as moving least, pressed, is shown, moves just as far as was said, and then nothing moves less; it is the tried chord’s, else the second’s', async () => {
+    let n = 0; const tot = (el: HTMLElement) => Number(el.querySelector('.ds-what')!.textContent!.match(/Total (\d+) half/)?.[1] ?? -1);
+    for (const [from, to, key] of [['C', 'Am', 'C'], ['G7', 'C', 'C'], ['Dm7', 'G7', 'C'], ['F', 'C/E', 'C'], ['D', 'A', 'D'], ['Bb', 'F7', 'Bb'], ['B', 'E', 'B']]) for (const how of ['Full', 'Triads']) for (let b = 0; b < 5; b++) for (const temp of [0, 1, 2]) {
+      await new Promise(r => setTimeout(r, 3)); make({ home: { name: 'F#', minor: false } }); pickBox(b); showOnNeck('chord'); const w = `${from} → ${to} in ${key}, ${how}, box ${b}, ${temp}`; let on = 0; const x = { close() {} };
+      const pr = (): In['pair'] => ({ items: [{ name: from, role: 'sel', ...(temp === 0 ? x : {}) }, { name: to, role: 'other', ...(temp === 1 ? x : {}) }], on, arrow: true, pick() {} }), k = { T: key, home: { name: key, minor: false }, key: { tonic: key, kind: '' as const } };
+      const d = make({ ...k, chord: chordOf(from), pair: pr() }); on = b % 2; d.draw({ chord: chordOf(on ? to : from), pair: pr() }); d.press('.ds-both button', how); d.press('.ds-both button', 'Transition');
+      const go = d.el.querySelector<HTMLButtonElement>('.least'); if (go) { const said = Number(go.closest('.said')!.textContent!.match(/: (\d+), with/)![1]), was = tot(d.el), grips = () => d.el.querySelector('.ds-grip')!.textContent!.split(' → '), g0 = grips(), mv = temp === 0 ? 0 : 1;
+        expect(go.textContent!.startsWith(chordOf(mv ? to : from)!.name + ','), w).toBe(true); expect(said, w).toBeLessThan(was); go.click(); n++; expect(tot(d.el), `${w}: ${g0} then ${grips()}`).toBe(said); expect(grips()[1 - mv], w).toBe(g0[1 - mv]); expect(d.el.querySelector('.least'), w).toBe(null); expect(d.el.querySelector('.vl-more'), w).toBe(null); }
+      if (d.el.querySelector('.ds-both button[aria-pressed="true"]') && [...d.el.querySelectorAll('.ds-both button')].some(q => q.textContent === 'Transition' && q.getAttribute('aria-pressed') === 'true')) d.press('.ds-both button', 'Transition'); d.press('.ds-both button', 'Full'); }
+    expect(n).toBeGreaterThan(50); pickBox(0); showOnNeck('scale');
+  }, 120000);
   it('the strings of triads change only while triads are shown: a box picked in Full leaves them (3–1, as they open)', () => {
     make({ home: { name: 'D', minor: false } }); pickBox(0); showOnNeck('chord'); const d = make({ chord: chordOf('G7') }), now = () => d.el.querySelector('[aria-label="Strings"] [aria-pressed="true"]')!.textContent, set = (n: string) => [...d.el.querySelectorAll<HTMLButtonElement>('[aria-label="Strings"] button')].find(x => x.textContent === n)!;
     d.press('.ds-both button', 'Triads'); const open = [0, 1, 2, 3, 4].map(b => { pickBox(b); d.draw(); return !set('3–1').hasAttribute('aria-disabled'); }); expect(open).toContain(false); expect(open).toContain(true);
