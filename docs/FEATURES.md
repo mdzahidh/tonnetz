@@ -157,6 +157,7 @@ these tables, so keep the format exactly.
 |---|---|---|
 | chord-panel | The panel for any chord: what it is, its job, where it goes, what leads here, smoothest moves, stands in for, color it, keys (`chordPanel.ts`) | PANEL-1, PANEL-2, PANEL-3 |
 | key-story-data | The moves' lines from the bundled key-story data (`transitions.ts`, `keyStory.ts`) | PANEL-4 |
+| your-pair | The user's two chords in the panel: the first, the way between them by level, the second; Keep on a look's card (`wayPanel.ts`) | PANEL-10, DO-9 |
 | chord-view | The chord's view in two halves: in the key (next, before, stand-ins, cadences, keys), and on its own (`chordPanel.ts`) | PANEL-5, PANEL-9 |
 | key-view | The key's view, in its own tab | PANEL-6 |
 | panel-tabs | The right panel's tabs: Chord/Note, Key or Blues, and the pinned book; one scale of headings in all of them | PANEL-7, PANEL-8 |

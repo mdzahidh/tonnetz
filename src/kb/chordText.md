@@ -22,7 +22,7 @@ The same notes can have two names: C6 (C E G A) with A in the bass is Am7. The n
 
 **The bass.** Any note of a chord can be the lowest. With the root lowest a triad or a 7th chord is in root position; with the 3rd, in 1st inversion (C/E); with the 5th, in 2nd inversion (C/G); with the 7th, in 3rd inversion (C7/B♭). The chord keeps its name and its notes, so the map does not change; the neck shows the shapes that have that note at the bottom.
 
-**From one chord to another.** The box marked “to” takes a second chord: the map, the neck and a card show which notes stay and how far the others move. It has its own button to build the chord on the map. The arrows beside it swap the two. A click on a move in the panel is a quick look: it shows that move alone, and your own comes back when you close it.
+**From one chord to another.** The box marked “to” takes a second chord: the map and the neck show which notes stay and how far the others move, and the right panel tells the way: what it does in the key, what each note does, and from Intermediate the scale over each chord. The panel then has three parts: the first chord, the way, and the second. A move you only look at has a small card on the map instead; **Keep** on it puts its two chords in the boxes. It has its own button to build the chord on the map. The arrows beside it swap the two. A click on a move in the panel is a quick look: it shows that move alone, and your own comes back when you close it.
 
 ## The math
 

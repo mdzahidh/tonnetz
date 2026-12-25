@@ -549,6 +549,13 @@ button.alt[aria-pressed="true"] { border-color: var(--accent); color: var(--acce
 .lc-go { font: inherit; font-size: var(--fs-small); font-weight: 600; color: var(--on-ink); background: var(--accent); border: 0; border-radius: var(--radius-sm); padding: 4px 10px; cursor: pointer; }
 .lc-go:hover { background: var(--accent-strong); }
 .lc-go::after { content: ' →'; }
+.lc-foot:has(.lc-keep) { gap: 7px; } .lc-foot .lc-keep + .lc-go { margin-left: 0; padding-inline: 8px; }
+.lc-keep { margin-left: auto; font: inherit; font-size: var(--fs-small); font-weight: 600; color: var(--accent); background: var(--card); border: 1px solid var(--accent); border-radius: var(--radius-sm); padding: 3px 8px; cursor: pointer; } .lc-keep:hover { background: var(--soft); }
+/* the user's two chords in the panel: the first, the way, the second (F189) */
+.way-tabs { margin: 0 0 12px; } .way-tabs button { white-space: nowrap; padding: 0 12px; flex: 0 1 auto; overflow: hidden; text-overflow: ellipsis; } .way-tabs button:nth-child(2) { flex-shrink: 0; }
+.way-dia svg { max-width: 100%; height: auto; } .panel .way-head { margin: 4px 0 8px; } .mline > .way-head { flex: 1; min-width: 0; }
+.way-rows { margin: 8px 0 4px; } .way-row { margin: 3px 0; line-height: 1.45; }
+.way-notes { list-style: none; margin: 8px 0 6px; padding: 0; } .way-notes li { margin: 4px 0; line-height: 1.4; } .way-why { display: block; color: var(--ink-2); }
 /* the neck under the map: the key's notes as a dim backdrop (home tinted red); the notes shown bold, the 1 red,
    the key's home (where it is not the 1) ringed red */
 .fd .sc-dot { fill: var(--card); stroke: var(--ink); stroke-width: 1.5; }

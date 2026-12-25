@@ -91,7 +91,7 @@ export function lineDiagram(m: LineMove, small = false) {
 }
 
 /** the card on the map that holds the diagram: a grip to drag it by, a title, the diagram, a close button */
-export function lineCard(m: LineMove | { alone: string }, close: (() => void) | null, go?: { name: string; act: () => void }, say?: string) {
+export function lineCard(m: LineMove | { alone: string }, close: (() => void) | null, go?: { name: string; act: () => void }, say?: string, keep?: () => void) {
   const x = closeButton('Close');
   if (close) x.addEventListener('click', close);
   // a grip: the head drags the card around the map
@@ -100,7 +100,10 @@ export function lineCard(m: LineMove | { alone: string }, close: (() => void) | 
   // going there: the move was only shown; this makes its other chord the one picked (Back returns)
   const goB = go ? H('button', { type: 'button', class: 'lc-go', title: `Make ${go.name} the chord on display` }, `Go to ${go.name}`) : null;
   goB?.addEventListener('click', go!.act);
+  // keeping it: the two chords looked at become the user's own two, and the panel tells their whole way (F189)
+  const keepB = keep ? H('button', { type: 'button', class: 'lc-keep', title: 'Put these two chords in the boxes, and read their way in the panel' }, 'Keep') : null;
+  keepB?.addEventListener('click', keep!);
   return H('div', { class: 'line-card' }, H('div', { class: 'lc-head', title: 'Drag to move' }, g, H('b', {}, ...('alone' in m ? [H('span', { class: 'mv-to' }, m.alone)] : [H('span', { class: 'mv-from' }, m.src.name), ' → ', H('span', { class: 'mv-to' }, m.dst.name)])), ...(close ? [x] : [])),
     ...('alone' in m ? [] : [lineDiagram(m, true)]), ...(say ? [H('p', { class: 'lc-say' }, say)] : []),
-    ...(goB ? [H('div', { class: 'lc-foot' }, goB)] : []));
+    ...(goB || keepB ? [H('div', { class: 'lc-foot' }, ...[keepB, goB].filter((x): x is HTMLButtonElement => !!x))] : []));
 }

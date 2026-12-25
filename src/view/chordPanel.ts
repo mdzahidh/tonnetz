@@ -32,7 +32,7 @@ const voiceText = (held: string[], mv: VoiceMove[], key: { tonic: string; kind: 
 
 /** the panel's chord, at the near end of every row, and the key's tonic */
 interface Here { name: string; root: string; notes: string[]; tonic: string; kind: string }
-function moveRow(m: MoveData, lv: Level, ev: PanelEvents & PlayEvents, here: Here) {
+export function moveRow(m: MoveData, lv: Level, ev: PanelEvents & PlayEvents, here: Here) {
   const beginner = lv === 'beginner', of = (t: string) => ofNumeral(t, lv === 'advanced');
   // (Beginner names each chord as players write it, so a chord and its other mood can differ in name on one fret, A♭
   // and G♯m: no text bridges the two names, decision 26; the row names no note kept where they spell it two ways)

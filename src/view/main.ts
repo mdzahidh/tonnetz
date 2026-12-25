@@ -16,7 +16,7 @@ import { mapHelp, neckHelp, setGuideLevel } from './guide';
 import { bookIcon, closeBook, closedBookIcon, openBookIcon, open as openKB, openFloating, preloadBook, setBook, setFloat, setPanelBox, setWidget, term } from './kbLink';
 import { chordFill, FN_FILL, FN_WORD, inkOver, MAJOR_FILL, MINOR_FILL, Pflat, SCALE_INK, renderMap, type Layers, type MapHandle, type MapLayers, type TransitionView } from './mapView';
 import { SHOWN, type Preview } from './panel';
-import { fromBass, lookOf, moveBetween, readNotes, rootLine, toggleNote } from './chordBuild';
+import { fromBass, lookOf, moveBetween, readNotes, toggleNote } from './chordBuild';
 import { makeComposer, type Offer } from './composer';
 import { playedLater, soonPlayed } from './guitars';
 import { onSpace } from './spaceKey';
@@ -24,6 +24,7 @@ import { addButton, drawn } from './progRow';
 import { renderKeyPanel, type KeyEvents } from './keyPanel';
 import { LEVELS, renderChordPanel, type ChordCtx, type ChordEvents, type Level } from './chordPanel';
 import { lineCard } from './lineDiagram';
+import { renderWay, wayLine } from './wayPanel';
 import { renderNotePanel } from './notePanel';
 import { purePitch } from './notes';
 import { onBox } from './neck';
@@ -1263,9 +1264,19 @@ function pairInput() {
   return { items: order.map(r => ({ name: np[r].name, role: r, ...(r === 'other' && !np.own ? { close: closeMove } : {}) })), on: order.indexOf(np.on), arrow: np.arrow,
     pick: (i: number) => { np.on = order[i]; showCard(np[np.on]); } };
 }          // the move shown on the map, to draw again on a redrawn map
+/** a look that starts from the user's second chord, on its part of the panel (F189): that chord, and where the pair had drawn it.
+ *  While it lasts the map shows it as the one picked; then the pair comes back */
+let lookBase: TypedChord | null = null, lookAt: Pt[] | null = null;
+const sameChord = (a: TypedChord | null, b: TypedChord | null) => !!a && !!b && pcOf(a.root) === pcOf(b.root) && a.name.slice(a.root.length) === b.name.slice(b.root.length);
+function setLookBase(c: TypedChord | null) {
+  const src = sourceChord(), to = pairTo(src), far = !!c && !!to && !sameChord(c, src) && sameChord(c, to);
+  if (far) { if (!lookBase) lookAt = shownPv && isOwn(shownPv) ? handle.moveAt() : null; lookBase = to; }
+  else if (lookBase) { lookBase = null; lookAt = null; shownPv = null; paintSelection(); }
+}
 let noteChord: Parameters<MapHandle['chord']>[0] = null;   // a note panel's chord, drawn from the note
 /** a move on the map: its other chord, or its transition from the selection */
 function paintMove(p: BluesPreview | null) {
+  if (p && lookBase) { handle.select(null); handle.chord(typedShape(lookBase), 'pick', lookAt); }
   if (p?.away) { handle.transition(null); handle.chord({ name: p.name, root: pcOf(p.root), shape: SHAPE[p.quality], notes: readName(p.name)?.notes, dir: p.dir }, 'move'); }
   else handle.transition(p && transitionView(p));
 }
@@ -1284,23 +1295,31 @@ let building: 'from' | 'to' | null = null;
 function showListed(c: TypedChord | null, dir?: 'in' | 'out') {
   if (!c) { endLook(); return; }
   unpress(); shownAlone = null;
-  const base = baseChord(), here = typeof base === 'string' ? readName(base) : base;
+  const here = (pane === 'pick' && part === 'to' && pairTo(sourceChord())) || sourceChord();
   if (dir && here) { showMove(moveBetween(here, c, dir)); return; }
-  showMove(null);
+  showMove(null); setLookBase(here);
   showOnNeck('chord');
   // (beside a pick it is drawn as a move's other chord is, with no arrow)
   if (here) { shownPv = { name: c.name, root: c.root, ...lookOf(c), dir: 'out', held: [], moves: [], look: true }; paintMove(shownPv); neckPair = { sel: here, other: c, srcFirst: true, on: 'other', own: false, arrow: false }; }
   else { shownAlone = c; paintSelection(); }
   showCard(c);
-  putCard(lineCard({ alone: c.name }, () => showListed(null), { name: c.name, act: () => chordEv.pick?.(c) })); syncTo();
+  putCard(lineCard({ alone: c.name }, () => showListed(null), { name: c.name, act: () => chordEv.pick?.(c) }, undefined, here ? keepPair : undefined)); syncTo();
 }
 function putCard(card: HTMLElement) {
   lineSlot.replaceChildren(card); foldable(card); draggable(card);
   requestAnimationFrame(() => { moveCard(0, 0); showOther(); handle.retag(); });   // a card of another size keeps the place, inside the map
 }
+/** the two chords looked at become the user's own two, in the boxes, and the panel turns to the way between them (F189) */
+function keepPair() {
+  const np = neckPair; if (!np) return;
+  const [a, b] = np.srcFirst ? [np.sel, np.other] : [np.other, np.sel], src = sourceChord(), at = np.srcFirst ? lookAt?.[0] : handle.moveAt()?.[0];
+  toNote = null; toIn.value = b.name; pairOn = false; pickedNow = true;
+  if (src && a.name === src.name) showSelection(); else goNamed(a.name, at);
+}
 /** a move picked in the panel: drawn on the map, and as a line diagram in a card on it */
-function showMove(p: BluesPreview | null, say?: string) {
+function showMove(p: BluesPreview | null) {
   const alone = shownAlone; shownAlone = null; if (!p && alone) paintSelection();
+  setLookBase(p?.here ? readName(p.here.name) : null);
   shownPv = p; if (p) showOnNeck('chord');
   if (settings.mode === 'key') syncTo();
   // a move into the selection is drawn from it; a ii–V into the chord before it (the blues), as its shape alone
@@ -1309,14 +1328,17 @@ function showMove(p: BluesPreview | null, say?: string) {
   const selC = p?.here ? readName(p.here.name) : null, othC = p ? readName(p.name) : null;
   neckPair = selC && othC ? { sel: selC, other: othC, srcFirst: p!.dir !== 'in', on: 'sel', own: settings.mode === 'key' && isOwn(p), arrow: true } : null;
   showCard(neckPair ? neckPair.sel : p ? p.name : baseChord());
-  if (!p || !p.here) { lineSlot.replaceChildren(); showOther(); return; }
+  // (the user's own two have their part of the panel, which says all of this and more: the card is for looks, F189)
+  if (!p || !p.here || neckPair?.own) { lineSlot.replaceChildren(); showOther(); return; }
   const other = { name: p.name, root: p.root, quality: p.quality };
   const [src, dst] = p.dir === 'in' ? [other, p.here] : [p.here, other];
   // a note the move adds (C → Cadd9: D) or drops, which no voice leads to or from: on the card with no arrow
   const pcs = (nm: string) => readName(nm)?.notes ?? [], into = new Set([...p.held, ...p.moves.map(v => v.to)].map(pcOf)),
     outOf = new Set([...p.held, ...p.moves.map(v => v.from)].map(pcOf));
   const added = pcs(dst.name).filter(n => !into.has(pcOf(n))), dropped = pcs(src.name).filter(n => !outOf.has(pcOf(n)));
-  const card = lineCard({ src, dst, held: p.held, moves: p.moves, added, dropped }, neckPair?.own ? null : closeMove, settings.mode === 'key' ? { name: p.name, act: () => { const c = neckPair?.other; if (c && c.name !== p.name) goNamed(c.name, handle.moveAt()?.[0]); else goTo(p); } } : undefined, say);
+  // (its line is the first of what the panel's part would say)
+  const [s, d] = [src, dst].map(x => readName(x.name)), say = settings.mode === 'key' && s && d ? wayLine(s, d, chordCtx(null, null), settings.level) : '';
+  const card = lineCard({ src, dst, held: p.held, moves: p.moves, added, dropped }, closeMove, settings.mode === 'key' ? { name: p.name, act: () => { const c = neckPair?.other; if (c && c.name !== p.name) goNamed(c.name, handle.moveAt()?.[0]); else goTo(p); } } : undefined, say, settings.mode === 'key' && neckPair ? keepPair : undefined);
   // Intermediate up: how far the move goes, by both measures (F148)
   if (settings.level !== 'beginner') {
     const uniq = (nm: string) => [...new Set(pcs(nm).map(pcOf))], d = distances(uniq(src.name), uniq(dst.name));
@@ -1415,21 +1437,43 @@ function paintSelection() {
     const tr = triadOf(selected), off = torusOff(selected);
     handle.select({
       place: selected.place, name: triadName(tr),
-      edges: moves(tr).map(m => ({ edge: m.edge.map(([a, b]) => [a + off[0], b + off[1]]) as [Pt, Pt], label: m.key, tip: moveTip(tr, m), show: () => { if (!showRow(`out|${triadName(m.target)}`)) follow(m); }, go: () => follow(m) })),
+      edges: moves(tr).map(m => ({ edge: m.edge.map(([a, b]) => [a + off[0], b + off[1]]) as [Pt, Pt], label: m.key, tip: moveTip(tr, m), show: () => { if (pairOn && part !== 'from' || !showRow(`out|${triadName(m.target)}`)) { const x = readName(triadName(m.target)), src = sourceChord(); if (pairOn && x && src) { unpress(); showMove(moveBetween(src, x, 'out')); } else follow(m); } }, go: () => follow(m) })),
     });
   } else { handle.select(null); handle.chord(shownAlone && typedShape(shownAlone), 'pick', null); }
   if (shownPv) paintMove(shownPv);
 }
+// ---- the user's two chords in the panel (F189): the first, the way to the second, the second, a part each while "to" holds a
+// chord. Writing it opens the way; after that the open part stays, whatever chord is chosen
+type Part = 'from' | 'way' | 'to';
+let part: Part = 'from', pairOn = false;
+/** the chord in "to", where the panel has two chords to tell of */
+const pairTo = (src: TypedChord | null): TypedChord | null => { const c = src && toChord(); return c && c.name !== src!.name ? c : null; };
+function renderPick(c: TypedChord, ctx: ChordCtx) {
+  const to = pairTo(c);
+  if (to && !pairOn) part = 'way';
+  pairOn = !!to;
+  if (!to || part === 'from') renderChordPanel(pickPane, c, ctx, settings.level, chordEv);
+  else if (part === 'way') renderWay(pickPane, c, to, ctx, settings.level, chordEv);
+  else {
+    const f = to.formula.join(' '), t = f === '1 3 5' || f === '1 ♭3 5' ? to.bass ? null : nearest(to.root, f === '1 3 5' ? '' : 'm', ...(selected ? [selected.place[1], selected.place[2]] : [0, 0]) as Pt, true) : null;
+    renderChordPanel(pickPane, to, t ? chordCtx(triadOf(t), t.row) : chordCtx(null, null), settings.level, chordEv);
+  }
+  if (!to) return;
+  const tab = (p: Part, title: string, ...kids: (Node | string)[]) => { const b = H('button', { type: 'button', role: 'tab', 'aria-selected': String(part === p), 'data-part': p, title }, ...kids);
+    b.addEventListener('click', () => { if (part !== p) { part = p; pickedNow = true; showSelection(); } }); return b; };
+  const A = () => H('span', { class: 'mv-from' }, c.name), B = () => H('span', { class: 'mv-to' }, to.name);
+  pickPane.prepend(H('div', { class: 'ds-tabs way-tabs', role: 'tablist', 'aria-label': 'Your two chords' }, tab('from', `${c.name}, on its own and in the key`, A()), tab('way', `The way from ${c.name} to ${to.name}`, A(), ' → ', B()), tab('to', `${to.name}, on its own and in the key`, B())));
+}
 function showSelection() {
-  lineSlot.replaceChildren(); shownPv = null; shownAlone = null; noteChord = null; neckPair = null;
+  lineSlot.replaceChildren(); shownPv = null; shownAlone = null; noteChord = null; neckPair = null; lookBase = null; lookAt = null;
   requestAnimationFrame(syncAddress);
   const t = selected, tr = t ? triadOf(t) : null;
   // a new chord, note or key starts at the top of its tab; a redraw of the same one keeps its scroll
   const pick = typed ? 'typed ' + typed.name : tr ? tr.names.join() + tr.kind : selNote ? 'note ' + selNote.join() : '';
-  const follow = () => followPick(pick, `${home.join()}|${pick}`);
+  const follow = () => followPick(pick, `${home.join()}|${pick}|${tr || typed ? pairTo(sourceChord()) ? part : '' : ''}`);
   if (typed) {   // a chord typed in the toolbar: drawn on the map from the tonic, its own panel
     const c = typed;
-    renderChordPanel(pickPane, c, chordCtx(null, null), settings.level, chordEv); follow();
+    renderPick(c, chordCtx(null, null)); follow();
     paintSelection();
     showCard(typed); followTo();
     return;
@@ -1450,7 +1494,7 @@ function showSelection() {
     follow();
     handle.select(null); showCard(null); syncTo(); return;
   }
-  renderChordPanel(pickPane, rc, chordCtx(tr, t.row), settings.level, chordEv); follow();
+  renderPick(rc, chordCtx(tr, t.row)); follow();
   paintSelection();
   showCard(settings.level === 'beginner' && !wrote ? picked : tr.names[0] + tr.kind); followTo();
 }
@@ -1660,7 +1704,7 @@ function syncTo() {
   requestAnimationFrame(syncAddress);
 }
 /** is this the move to the chord in "to"? */
-const isOwn = (p: BluesPreview | null) => !!p && p.dir === 'out' && !!toChord() && readName(p.name)?.name === toChord()!.name && !p.look;
+const isOwn = (p: BluesPreview | null) => !!p && !lookBase && p.dir === 'out' && !!toChord() && readName(p.name)?.name === toChord()!.name && !p.look;
 /** the move from the chord on display to the one in "to": as its row in the panel shows it where it has one, else by what is
  *  true of any two chords */
 function followTo() {
@@ -1669,9 +1713,9 @@ function followTo() {
   if (src && toNote) { unpress(); showMove(null); shownPv = { name: toNote, root: toNote, quality: '', shape: [[0, 0]], dir: 'out', held: [], moves: [] }; paintMove(shownPv); return; }
   if (!src || !c) return;
   if (c.name === src.name) { toIn.value = ''; syncTo(); return; }
-  const row = panel.querySelector<HTMLElement>(`[data-move="${CSS.escape(`out|${c.name}`)}"]`);
+  const row = part === 'from' ? panel.querySelector<HTMLElement>(`[data-move="${CSS.escape(`out|${c.name}`)}"]`) : null;
   if (row) { row.hidden = false; if (row.getAttribute('aria-pressed') !== 'true') row.click(); }
-  else { unpress(); showMove(moveBetween(src, c, 'out'), rootLine(src, c, keyOf(), settings.level)); }
+  else { unpress(); showMove(moveBetween(src, c, 'out')); }
 }
 /** a quick look ends (the same click again, or its ✕): the move written in the boxes comes back. The chord in "to" is the user's
  *  own: only its box takes it away (F184) */
@@ -1679,7 +1723,9 @@ function endLook() { unpress(); showMove(null); followTo(); }
 /** what is in "to", however it got there: typed, clicked or built */
 function setTo(text: string, note: string | null = null) {
   toNote = note; toIn.value = note ? `${note} …` : text;
-  if (note || toChord()) followTo(); else { unpress(); showMove(null); syncTo(); }
+  // (the panel's parts come, change and go with it; a chord first written there brings the way forward)
+  if (!pairOn && !note && pairTo(sourceChord())) pickedNow = true;
+  if (sourceChord()) showSelection(); else syncTo();
 }
 toIn.addEventListener('input', () => setTo(toIn.value));
 toIn.addEventListener('keydown', e => { if (e.key === 'Enter' && toChord()) followTo(); });
