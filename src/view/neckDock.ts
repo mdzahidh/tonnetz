@@ -860,9 +860,9 @@ export function renderDock(el: HTMLElement, o: DockInput) {
     const pr = o.pair;
     pr.items.forEach((it, i) => {
       if (i && pr.arrow) {
-        const arrow = S('svg', { viewBox: '0 0 16 16', width: 16, height: 16, class: 'pc-arrow', 'aria-hidden': 'true' });
-        arrow.append(S('path', { d: 'M2 8h11M9 4l4 4-4 4', fill: 'none', stroke: 'currentColor', 'stroke-width': 1.8, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }));
-        chips.push(arrow);
+        // (as long as the room between the two names: its line is drawn by the box, only the head is a picture)
+        const head = S('svg', { viewBox: '0 0 8 12', width: 8, height: 12 }); head.append(S('path', { d: 'M2 2l4.5 4L2 10', fill: 'none', stroke: 'currentColor', 'stroke-width': 1.8, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }));
+        chips.push(H('span', { class: 'pc-arrow', 'aria-hidden': 'true' }, head));
       }
       const b = chip(it.name, it.role, v === 'chord' && pr.on === i, () => { view = 'chord'; if (pr.on === i) redraw(); else pr.pick(i); }, i ? ' to' : ' from');
       chips.push(it.close ? passing(b, it.name, it.close) : b);
@@ -940,7 +940,7 @@ export function renderDock(el: HTMLElement, o: DockInput) {
     const mine = putsOf(c!, both?.mine ?? (triadsOn ? triGrip : gripNow?.frets ?? null), triT?.name), cells = chips.slice(1).filter(e => !e.classList.contains('pc-rule'));
     if (!o.pair) return H('div', { class: 'pc-grid solo' }, group(...cells), H('div', { class: 'ds-tools' }, group(...bassEl, ...alt3, ...shapes, ...mine)));
     const on = o.pair.on, arrow = cells.find(e => e.classList.contains('pc-arrow')), names = cells.filter(e => e !== arrow), its = both ? putsOf(both.other, both.theirs, both.theirTriad) : [];
-    return H('div', { class: 'pc-grid' }, ...names.map((e, i) => H('div', { class: `pc-cell c${i}` }, e)), ...(arrow ? [arrow] : []),
+    return H('div', { class: 'pc-grid' }, ...names.map((e, i) => H('div', { class: `pc-cell c${i}` }, e, ...(!i && arrow ? [arrow] : []))),
       H('div', { class: `ds-tools c${on}` }, group(...bassEl, ...alt3, ...mine), ...(shapes.length ? [group(...shapes)] : [])), ...(its.length ? [H('div', { class: `ds-tools its c${1 - on}` }, group(...its))] : []));
   };
   const subject = H('div', { class: 'ds-subject' }, ...(v === 'scale' ? [line(scaleChip, ...besideChip), ...(!bl && !ownSc ? [line(howMany)] : [])]
