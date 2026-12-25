@@ -40,10 +40,11 @@ const FRET_W = 36.5;
 export const wire = (f: number) => X0 + FRET_W * f;
 /** a box's frets as x coordinates: from the fret wire below it (or left of the nut) to its top fret */
 export const bandX = (b: Box) => [b.lo === 0 ? X0 - 28 : wire(b.lo - 1), wire(b.hi)];
-/** a box's frets as a shaded band in a square frame: the board's stretch between its two frets (F68) */
-export function band(b: Box, y1: number, y2: number) {
-  const [x1, x2] = bandX(b);
-  return S('rect', { x: x1, y: y1, width: x2 - x1, height: y2 - y1, class: 'fd-box' });
+/** the picked box's frame: rounded, floating a little clear of the board on every side (F190). y1 and y2 are the outer strings */
+export const frameOf = (b: Box, y1: number, y2: number) => { const [x1, x2] = bandX(b); return { x1: x1 - 3, x2: x2 + 3, y1: y1 - 16, y2: y2 + 16 }; };
+function band(b: Box, top: number, low: number) {
+  const { x1, x2, y1, y2 } = frameOf(b, top, low);
+  return S('rect', { x: x1, y: y1, width: x2 - x1, height: y2 - y1, rx: 9, class: 'fd-box' });
 }
 /** the centre of fret f (for an open string, clear of the nut on its left, with room for a label on its own left) */
 export const fx = (f: number) => (f === 0 ? X0 - 14 : (wire(f - 1) + wire(f)) / 2);
@@ -85,7 +86,6 @@ export function neckFrame(bx: Box, all: Box[], keyName: string, minor: boolean, 
   const copy = bx.again;
   // (all boxes on: no frames, F68: five overlapping frames beside the frets were a layer of lines over the board;
   // the box names over the neck say where each box lies)
-  if (shade) for (const b of [bx, ...(copy ? [copy] : [])]) { const r = band(b, y(5) - EDGE, y(0) + EDGE); if (o.up !== undefined && copy && o.up !== (b === copy)) r.classList.add('away'); svg.append(r); }
   // the neck drawn as an illustration of a guitar's (F68): the frets as quiet bars, one soft solid tone with no edge,
   // there when looked for; the strings as steel, as thick as their gauges, with a light line along each (and the
   // winding on the three wound ones), clearer than the frets; the notes clearest of all
@@ -98,10 +98,12 @@ export function neckFrame(bx: Box, all: Box[], keyName: string, minor: boolean, 
     // (right after its string: hidden with it when the string is muted)
     S('line', { x1: X0, y1: y(s) - GAUGE[s] * 0.2, x2: END, y2: y(s) - GAUGE[s] * 0.2, class: 'fd-sheen' + (s < 3 ? ' wound' : ''), style: `--g: ${GAUGE[s] * (s < 3 ? 0.55 : 0.35)}` }));
   svg.append(S('line', { x1: X0, y1: y(5) - EDGE, x2: X0, y2: y(0) + EDGE, class: 'fd-nut' }));
+  // (the frame over the board and its strings, under the notes)
+  if (shade) for (const b of [bx, ...(copy ? [copy] : [])]) { const r = band(b, y(5), y(0)); if (o.up !== undefined && copy && o.up !== (b === copy)) r.classList.add('away'); svg.append(r); }
   // the fret numbers under the board; along its top edge the position markers, as on the side of a guitar's neck: one
   // dot at 3, 5, 7, 9, 15, 17, 19 and 21, two at the 12th (the octave)
   for (const f of [3, 5, 7, 9, 12, 15, 17, 19, 21]) svg.append(S('text', { x: x(f), y: NUM, class: 'fd-num', 'text-anchor': 'middle' }, `${f}`),
-    ...(f % 12 ? [0] : [-4, 4]).map(dx => S('circle', { cx: x(f) + dx, cy: y(5) - 19, r: 2.4, class: 'fd-inlay' })));
+    ...(f % 12 ? [0] : [-4, 4]).map(dx => S('circle', { cx: x(f) + dx, cy: y(5) - 21.5, r: 2.4, class: 'fd-inlay' })));
   svg.addEventListener('click', e => {
     const r = svg.getBoundingClientRect(), at = (e.clientX - r.left) * (W / r.width);
     // (a box or a copy, whichever has its middle nearest)

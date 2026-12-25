@@ -495,7 +495,7 @@ ul.facts { margin: 4px 0 0; padding-left: 18px; display: grid; gap: 4px; }
 .fd.neck .fd-link { fill: none; stroke: var(--accent); stroke-opacity: .28; stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
 .fd.neck .nshape:hover .fd-link { stroke-opacity: .6; }
 .cc-count { margin: 8px 0 0; }
-.fd .fd-box { fill: var(--accent); fill-opacity: .08; stroke: var(--accent); stroke-opacity: .45; stroke-width: 1.2; }   /* the picked box: a soft shade in a square frame, on the board's edges and its two frets (F68) */
+.fd .fd-box { fill: var(--accent); fill-opacity: .07; stroke: var(--accent); stroke-opacity: .75; stroke-width: 1.6; }   /* the picked box: a soft shade in a rounded frame that floats clear of the board (F190); all boxes: none */
 .fd .fd-copy-hit { fill: transparent; }
 .fd .fd-scale { fill: var(--card); stroke: var(--mute); stroke-width: 1.3; }
 .fd .fd-far { fill: var(--faint); }

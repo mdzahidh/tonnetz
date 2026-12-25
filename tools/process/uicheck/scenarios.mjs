@@ -1389,6 +1389,10 @@ const gen = await pg.$$eval('aside.panel .pane:not([hidden]) .genre', e => e.map
       check(await pg.$$eval('.dock-body g.boxlab.again', e => e.length) === 4, 'not four boxes again 12 frets up'); check(await pg.$$eval('.dock-body .fd-fret', e => { const x = e.map(l => +l.getAttribute('x1')); return x.length === 22 && x.every((v, i) => i < 2 || Math.abs(v - x[i - 1] - x[i - 1] + x[i - 2]) < 0.01); }), 'not 22 frets, all equally wide'); check(await pg.$('.dock-body g.boxlab.all'), 'no "all boxes"');
       const other = pg.locator('.dock-body g.boxlab:not(.all):not(.on)').first(), label = await other.textContent(); await other.click(); await pg.waitForTimeout(100);
       check((await pg.textContent('.dock-body g.boxlab.on')) === label, 'the clicked box is not the picked one');
+      // the picked box's frame is rounded and floats clear of the board, off the markers and the fret numbers (F190)
+      const fr = await pg.$eval('.dock-body svg.neck', s => { const b = q => s.querySelector(q).getBBox(), f = b('.fd-box'), n = b('.fd-nut'), num = b('.fd-num'), dot = b('.fd-inlay');
+        return +s.querySelector('.fd-box').getAttribute('rx') > 4 && f.y < n.y - 2 && f.y + f.height > n.y + n.height + 2 && f.y > dot.y + dot.height && f.y + f.height < num.y + num.height / 2; });
+      check(fr, 'the picked box has no rounded frame clear of the board');
       // a barre is drawn in one box (the hand's grip), never with all boxes on, where its line would join far notes
       let barres = 0; const n = await pg.locator('.dock-body g.boxlab:not(.all):not(.again)').count();
       for (let i = 0; i < n; i++) { await pg.locator('.dock-body g.boxlab:not(.all):not(.again)').nth(i).click(); await pg.waitForTimeout(80); barres += await pg.$$eval('.dock-body .fd-barre', e => e.length); }
