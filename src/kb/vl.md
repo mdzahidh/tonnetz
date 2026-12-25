@@ -18,7 +18,7 @@ VL belongs to the two chords, not to where they are played: it is the least thei
 
 The voices are paired low to high. Where one shape has more notes, the others come in or drop out, and are not counted. When the voices that carry on have all the notes of both chords, they match VL or move more, never less.
 
-With **Transition** on, the neck counts this for the two shapes shown, and names the shape whose voices would move least; press it to see it. Few half steps are not always few finger moves, nor always the bass you want. The tonal distance ([[td|TD₁₂]]) is, like VL, the same in every shape.
+With **Transition** on, the neck counts this for the two shapes shown. **see why** lists every voice, and a button shows the smoothest shape. Few half steps are not always few finger moves, nor always the bass you want. The tonal distance ([[td|TD₁₂]]) is, like VL, the same in every shape.
 
 ## The math
 

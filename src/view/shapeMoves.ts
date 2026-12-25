@@ -60,7 +60,9 @@ export function pulls(ca: TypedChord, a: Frets, cb: TypedChord, b: Frets, key: K
     return [{ from: m.from, to: m.to, off: offs.length ? offs[0] : null }]; });
 }
 
-export interface VoiceSaid { /** the moves alone, "C → A (−3)" */ moves: string[]; total: number; /** the least the notes allow, where these voices can be held to it */ vl: number | null; pulls: string[]; more: string[] }
+/** +2, −3, 0 */
+export const steps = (n: number) => (n ? `${n > 0 ? '+' : '−'}${Math.abs(n)}` : '0');
+export interface VoiceSaid { /** every voice, low to high: the note it leaves, the one it goes to, its half steps; '' for one that comes in or drops out */ rows: { from: string; to: string; by: number }[]; total: number; /** the least the notes allow, where these voices can be held to it */ vl: number | null; /** how the least is reached, octaves aside: the notes that move, and those that stay */ least: string; pulls: string[]; more: string[] }
 /** what to say of the voices, each a line of its own: the moves and their total; whether each pull is answered; what comes in, drops out or
  *  is left out of a shape */
 export function voiceSaid(ca: TypedChord, a: Frets, cb: TypedChord, b: Frets, key: Key): VoiceSaid {
@@ -71,5 +73,7 @@ export function voiceSaid(ca: TypedChord, a: Frets, cb: TypedChord, b: Frets, ke
   if (v.added.length) more.push(`Comes in: ${v.added.map(m => name(cb, m)).join(', ')}`);
   if (v.dropped.length) more.push(`Drops out: ${v.dropped.map(m => name(ca, m)).join(', ')}`);
   for (const [c, g] of [[ca, a], [cb, b]] as const) { const has = new Set(pitches(g).map(x => mod(x, 12))), no = c.notes.filter(n => !has.has(pcOf(n))); if (no.length) more.push(`${c.name} without its ${no.map(pretty).join(' and ')}`); }
-  return { moves: v.pairs.filter(([x, y]) => x !== y).map(([x, y]) => `${name(ca, x)} → ${name(cb, y)} (${y > x ? '+' : '−'}${Math.abs(y - x)})`), total: v.total, vl: carriesAll(ca, cb, v) ? vlOf(ca, cb) : null, pulls: said, more };
+  const rows = [...v.pairs.map(([x, y]) => ({ at: v.added.length ? y : x, from: name(ca, x), to: name(cb, y), by: y - x })), ...v.added.map(y => ({ at: y, from: '', to: name(cb, y), by: 0 })), ...v.dropped.map(x => ({ at: x, from: name(ca, x), to: '', by: 0 }))].sort((x, y) => x.at - y.at).map(({ from, to, by }) => ({ from, to, by }));
+  const w = wayNotes(ca, cb), least = [w.moves.map(m => `${pretty(m.from)} → ${pretty(m.to)} (${steps(m.frets)})`).join(', '), w.held.length ? `${w.held.map(pretty).join(' and ')} stay${w.held.length > 1 ? '' : 's'}` : ''].filter(Boolean).join('; ');
+  return { rows, total: v.total, vl: carriesAll(ca, cb, v) ? vlOf(ca, cb) : null, least, pulls: said, more };
 }

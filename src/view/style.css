@@ -1068,44 +1068,53 @@ body[data-level="beginner"] .ds-neck .sc-lab:not(.dim) { transform: translateY(3
    one on the neck filled. The row's heading, so a size up from its buttons and bold */
 .ds-subject { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; white-space: nowrap; }
 .ds-row { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; }
-.ds-subject .pc { font: inherit; font-size: var(--fs-ui); font-weight: 800; line-height: 1; padding: 2px 7px; height: 22px; box-sizing: border-box;
+.ds-subject .pc { font: inherit; font-size: var(--fs-ui); font-weight: 800; line-height: 1; padding: 0 8px; height: 26px; box-sizing: border-box; max-width: 100%;
   border-radius: var(--radius-sm); cursor: pointer; background: var(--card); border: 2px solid currentColor;
-  display: inline-flex; align-items: center; gap: 5px; }
+  display: inline-flex; flex-wrap: wrap; align-items: center; align-content: center; gap: 0 5px; }
+/* (its shape under its name, small and quieter, a line of its own in a chip made for two: it never spills, however long, and a chip with a
+   name alone is as high, F205, F207) */
+.ds-subject .pc-grid .pc { height: 30px; flex-direction: column; flex-wrap: nowrap; align-items: flex-start; justify-content: center; gap: 0; padding: 0 6px 1px; line-height: 13px; position: relative; } .ds-subject .pc-grid .pc-temp .pc { padding: 0 6px 1px 5px; } .pc-grid .pc-temp .x-close { width: 26px; } .pc-grid .pc-temp { height: 30px; }
+.pc-grid .pc:has(svg) { padding-right: 24px; } .pc-grid .pc > svg { position: absolute; right: 6px; top: 50%; margin-top: -7px; }
+.ds-subject .pc[data-grip]::after { content: '(' attr(data-grip) ')'; font-size: var(--fs-caption); line-height: 11px; font-weight: 500; opacity: .85; white-space: nowrap; letter-spacing: -.2px; }
 .ds-subject .pc.scale { color: var(--ink); } .ds-subject .pc.one { color: var(--mv-from); }   /* the chord picked: its color on the map (F112) */
 .ds-subject .pc.from { color: var(--mv-from); } .ds-subject .pc.to { color: var(--mv-to); }
 .ds-subject .pc[aria-pressed="true"]:is(.scale) { background: var(--selected); border-color: var(--selected); color: var(--on-ink); }
 .ds-subject .pc[aria-pressed="true"]:is(.from, .one) { background: var(--mv-from); border-color: var(--mv-from); color: var(--on-ink); }
 .ds-subject .pc[aria-pressed="true"].to { background: var(--mv-to); border-color: var(--mv-to); color: var(--on-ink); }
 .ds-subject .pc svg { flex: none; }
-.pc-arrow { position: relative; flex: 1; min-width: 14px; height: 12px; } .pc-arrow::before { content: ''; position: absolute; inset: 5.1px 2px auto 0; height: 1.8px; border-radius: 1px; background: currentColor; } .pc-arrow svg { position: absolute; right: 0; top: 0; }
+.pc-arrow { position: relative; flex: 1; min-width: 12px; height: 12px; } .pc-arrow::before { content: ''; position: absolute; inset: 5.1px 2px auto 0; height: 1.8px; border-radius: 1px; background: currentColor; } .pc-arrow svg { position: absolute; right: 0; top: 0; }
 .ds-both { display: flex; flex-direction: column; gap: 5px; } .ds-both .ds-row { flex-wrap: nowrap; }
  @container (max-width: 1010px) { .pc-grid:not(.solo) .dbass .dl { display: none; } }   /* (narrow: the note over its chord says it without the word) */
 .alts.ds-pick { margin: 0; gap: 5px; }
 /* both chords on the neck (F188), in the map's colors for a move */
 .fd .tr .sc-dot, .tr-key { fill: var(--card); stroke-width: 2.6; } .fd .tr.from .sc-dot, .tr-key.from { stroke: var(--mv-from); } .fd .tr.to .sc-dot, .tr-key.to { stroke: var(--mv-to); }
 .fd .tr.held .sc-dot, .tr-key.held { stroke: var(--mv-from); } .tr-in { fill: none; stroke: var(--mv-to); stroke-width: 2.2; }
-.tr-line { fill: none; stroke: var(--mv-to); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-.tr-arrow.slide .tr-line { stroke-width: 2.4; } .tr-arrow.jump .tr-line:not(.head), .tr-line.far { stroke-dasharray: 5 4; }
+.tr-line { fill: none; stroke: var(--ink); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .fd .fd-barre.from { stroke: var(--mv-from); } .fd .fd-barre.to { stroke: var(--mv-to); }
 /* what is only looked at: a broken outline round its name and its ✕ (F184); the user's own has a whole one, and no ✕ */
 /* what is only looked at: one broken frame round its name and its ✕, a button each, a line between them; only the name fills when it is the
    one shown, and the ✕ is a clear step from it (F196, F198) */
-.pc-temp { display: inline-flex; align-items: stretch; height: 26px; margin: -2px 0; box-sizing: border-box; border: 2px dashed var(--ink); border-radius: 9px; overflow: hidden; }
+.pc-temp { display: inline-flex; align-items: stretch; height: 26px; max-width: 100%; box-sizing: border-box; border: 2px dashed var(--ink); border-radius: 9px; overflow: hidden; }
 .pc-temp.from { border-color: var(--mv-from); color: var(--mv-from); } .pc-temp.to { border-color: var(--mv-to); color: var(--mv-to); }
-.ds-subject .pc-temp .pc { height: auto; border: 0; border-radius: 0; padding: 0 11px 0 8px; }
+.ds-subject .pc-temp .pc, .ds-subject .pc-grid .pc-temp .pc { height: auto; min-width: 0; border: 0; border-radius: 0; padding: 0 9px 0 7px; } .pc-temp .x-close { flex: none; }
 .pc-temp .x-close { width: 28px; height: auto; border-radius: 0; border-left: 1.5px solid currentColor; color: inherit; } .pc-temp .x-close svg { width: 13px; height: 13px; }
 /* the two chords in columns, under each what is its own (F199), in one line, so that the dock is as high with a chord as with none and
    neither the map nor the Composer moves as one is picked. The line under the second starts under its name, and reaches left where it is long */
-.pc-grid { display: grid; grid-template-columns: minmax(0, 1fr) 22px minmax(0, 1fr); gap: 6px 4px; align-content: start; align-items: center; width: 100%; max-width: 340px; min-height: 58px; } .ds-subject:has(.pc-grid) { align-self: stretch; }
-.pc-grid.solo { display: flex; flex-direction: column; align-items: flex-start; } .pc-grid > * { grid-row: 1; min-width: 0; } .pc-cell { display: flex; align-items: center; gap: 7px; } .pc-cell > :first-child { flex: none; }
-.pc-grid > .c0 { grid-column: 1; } .pc-grid > .pc-cell.c0 { grid-column: 1 / 3; padding-right: 3px; } .pc-grid > .c1 { grid-column: 3; } .pc-grid .takeb.off { opacity: .4; cursor: default; } .pc-grid .dbass select { max-width: 66px; }
-.pc-grid > .ds-tools { grid-row: 2; grid-column: 1 / -1; flex-direction: row; justify-self: start; } .pc-grid > .ds-tools.c1 { justify-self: end; min-width: calc(50% - 15px); }
+.pc-grid { --c1: calc(50% - 15px); display: grid; grid-template-columns: minmax(0, 1fr) 18px var(--c1); gap: 3px 4px; align-content: start; align-items: center; width: 100%; max-width: 340px; min-height: 61px; margin: -1px 0 -2px; } .ds-subject:has(.pc-grid) { align-self: stretch; }
+.pc-grid.solo { display: flex; flex-direction: column; align-items: flex-start; } .pc-grid > * { grid-row: 1; min-width: 0; } .pc-cell { display: flex; align-items: center; gap: 5px; } .pc-cell > :first-child { flex: 0 1 auto; }
+.pc-grid > .c0 { grid-column: 1; } .pc-grid > .pc-cell.c0 { grid-column: 1 / 3; } .pc-grid > .c1 { grid-column: 3; } .pc-grid .takeb.off { opacity: .4; cursor: default; } .pc-grid .dbass select { max-width: 66px; }
+.pc-grid > .ds-tools { grid-row: 2; grid-column: 1 / -1; flex-direction: row; justify-self: start; } .pc-grid > .ds-tools.c1 { justify-self: end; min-width: var(--c1); }
+/* (the one with a ✕ has the room for it: set for the two, so that nothing moves as one turns between them) */
+.pc-grid:has(.pc-cell.c1 .x-close) { --c1: max(141px, 50% - 15px); width: calc(100% + 12px); } .pc-grid:has(.pc-cell.c0 .x-close) { --c1: min(116px, 50% - 15px); width: calc(100% + 12px); }
 .pc-grid:not(.solo) .ds-line { flex-wrap: nowrap; gap: 5px; } .pc-grid:not(.solo) .dl { display: none; } .pc-grid:has([aria-label="Shape"] button:nth-child(4)) > .its.c1 { min-width: 0; }
 /* what is said of it, under its controls, in the room left there; what does not fit opens from "more" */
 .nk-note { position: relative; height: 22px; }
 .nk-note .ds-what { position: absolute; inset: 0; margin: 0; line-height: 17px; overflow: hidden; color: var(--ink); max-height: max(17px, round(down, 100%, 17px)); }   /* (whole lines only) */
 /* each a line of its own with a dot, to be read at a glance (F204) */
 .nk-note .said { display: block; position: relative; padding-left: 12px; } .nk-note .said::before { content: ''; position: absolute; left: 1px; top: 6.5px; width: 4px; height: 4px; border-radius: 50%; background: var(--ink-2); }
+.nk-note .gr { font-size: var(--fs-small); color: var(--ink-2); } .vl-see { padding: 0 2px; border: 0; background: none; font: inherit; font-weight: 600; color: var(--accent); cursor: pointer; }
+.vl-why { display: none; position: absolute; left: -10px; bottom: -8px; z-index: 22; padding: 10px 14px; background: var(--card); border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 8px 24px rgba(16, 24, 40, .12); } .vl-why.open { display: flex; gap: 18px; } .vl-why p { margin: 2px 0 0; width: 118px; white-space: normal; line-height: 1.4; }
+.vl-why table { border-collapse: collapse; } .vl-why :is(th, td) { padding: 2px 18px 2px 0; text-align: left; line-height: 17px; color: var(--ink-2); } .vl-why :is(th, td):last-child { padding-right: 0; text-align: right; } .vl-why th { color: var(--ink); } .vl-why th:nth-child(1) { color: var(--mv-from); } .vl-why th:nth-child(2) { color: var(--mv-to); } .vl-why .go td, .vl-why .sum td { color: var(--ink); font-weight: 600; } .vl-why .sum td { border-top: 1px solid var(--line-strong); }
 .nk-note .vl-more { color: var(--warn); } .nk-note .said b + .info { margin-inline: 3px; } .nk-note .ds-how { color: inherit; } .nk-note .mode-chip { padding-block: 0; line-height: 15px; margin-block: -2px; vertical-align: baseline; } .nk-note .info { margin: -4px 0 -4px 5px; vertical-align: -4px; }
 .nk-note .warn { white-space: nowrap; } .nk-note .warn svg { vertical-align: -2px; margin-right: 4px; }
 .nk-more { position: absolute; right: 0; bottom: 0; z-index: 21; padding: 0 0 0 10px; border: 0; background: var(--card); font: inherit; font-size: var(--fs-small); font-weight: 600; line-height: 18px; color: var(--accent); cursor: pointer; }

@@ -22,7 +22,7 @@ import { scaleTip, type ScaleSaid } from './scaleTip';
 import { boxIndex, copyOf, frameOf, neckFrame, pcAt, pickBox, shapeNo, turnBox, wire, X0 } from './neck';
 import { closeButton, H, S, warnIcon, starPath } from './svg';
 import { INTERVALS, intervalNote, pcOf, pretty, spellUp } from './theory';
-import { fingerMoves, leastMove, voiceSaid } from './shapeMoves';
+import { fingerMoves, leastMove, steps, voiceSaid } from './shapeMoves';
 import type { Key } from './transitions';
 import { alteredInBox, bluesInBox, boxes, boxShapes, chordShapeIn, closeTriads, fingersFor, fretString, inBox, LAST_FRET, scaleInBox, shapeOf, TUNING, type Box, type Voicing } from './voicings';
 
@@ -224,6 +224,9 @@ popup({ el: () => document.querySelector('.nk-legend'), open: () => nkLegendOpen
 let noteOpen = false, syncNote = () => {};
 popup({ el: () => document.querySelector('.nk-note'), open: () => noteOpen && !!document.querySelector('.nk-note'),
   close: () => { noteOpen = false; syncNote(); }, back: () => document.querySelector<HTMLElement>('.nk-more') });
+// the working behind the voices' total, a small table (F205), open until a click outside it
+let whyOpen = false, syncWhy = () => {};
+popup({ el: () => document.querySelector('.vl-why'), open: () => whyOpen && !!document.querySelector('.vl-why'), close: () => { whyOpen = false; syncWhy(); }, back: () => document.querySelector<HTMLElement>('.vl-see') });
 new ResizeObserver(() => requestAnimationFrame(() => syncNote())).observe(document.body);
 /** a picked note's radius, in the drawing's units: two on neighboring strings (30 apart) or frets keep a clear gap, outlines and all */
 export const DOT = 11.5;
@@ -510,10 +513,11 @@ export function renderDock(el: HTMLElement, o: DockInput) {
     const at3 = (c: TypedChord, g: Frets): TypedChord => { if (!triadsOn) return c; const has = new Set(g.flatMap((f, s) => (f === null ? [] : [pcAt(s, f)]))), ix = c.notes.flatMap((n, i) => (has.has(pcOf(n)) ? [i] : [])); return { ...c, notes: ix.map(i => c.notes[i]), formula: ix.map(i => c.formula[i]) }; };
     const now = m ? both.b : both.a, best = leastMove(fixed, at3(cf, fixed), at3(cm, now), into, at); if (!best) return null;
     const { box, up, k, key: slot } = best.shape, b = all[box], many = at.filter(x => x.box === box && !x.up).length > 1;
-    const go = H('button', { type: 'button', class: 'mode-chip least', title: `Show ${cm.name} in this shape: ${fretString({ frets: best.shape.frets } as Voicing)}` }, `${cm.name}, ${b.shape} (${shapeNo(b.shape)}) box${up ? ' 12 frets up' : ''}${many ? `, shape ${k + 1}` : ''}`);
-    go.addEventListener('click', () => { if (mine) places.set(cf.name, both.theirBox); places.set(cm.name, { box, up }); setPick(cm, slot, k); if (mine) { turnBox(box); high = up; } redraw(); });
-    const count = (g: Frets) => g.filter(f => f !== null).length;
-    return { total: best.total, fewer: count(now) - count(best.shape.frets), go, into, fixed: cf, moving: cm };
+    const less = (g => g.filter(f => f !== null).length)(now) - best.shape.frets.filter(f => f !== null).length;
+    const go = H('button', { type: 'button', class: 'mode-chip least', 'data-total': best.total, title: `${fretString({ frets: best.shape.frets } as Voicing)}, the ${b.shape} (${shapeNo(b.shape)}) box${up ? ' 12 frets up' : ''}${many ? `, shape ${k + 1}` : ''}: ${best.total} half step${best.total === 1 ? '' : 's'}${less > 0 ? `, ${less} note${less > 1 ? 's' : ''} fewer` : ''}` }, `Show me the smoothest ${cm.name}`);
+    // (and it is the chord chosen from then on, F205)
+    go.addEventListener('click', () => { if (mine) places.set(cf.name, both.theirBox); places.set(cm.name, { box, up }); setPick(cm, slot, k); if (mine) { turnBox(box); high = up; redraw(); } else pr2.pick(m); });
+    return { total: best.total, go, into, fixed: cf, moving: cm };
   };
   const { svg, x, y } = neckFrame(bx, all, keyName, home.minor && !majPent,
     `The ${keyName} neck: ${v === 'chord' ? c!.name : scaleName}, ${allOn ? 'all boxes' : `the ${bx.shape} box${copy ? ', and again 12 frets up' : ''}`}`,
@@ -635,7 +639,7 @@ export function renderDock(el: HTMLElement, o: DockInput) {
   // the key's home note: the map's mark, a red star, at the dot's upper left (clear of the finger badge and the
   // inversion tag at its right); red rings are the avoid notes', a red fill the 1
   let homeSeen = false;
-  const homes: [number, number, number][] = [];     // [x, y, the dot's radius]: each star placed once all is drawn
+  const keepOff: [number, number, number][] = [], homes: [number, number, number][] = [];     // [x, y, the dot's radius]: each star placed once all is drawn
   // (over a chord alone: with the scale shown its red 1 is home already, F176)
   const homeStar = (cx: number, cy: number, r: number) => { if (v === 'scale' && pcOf(scaleRoot) === homePc) return; homeSeen = true; homes.push([cx, cy, r]); };
   for (let s = 0; s < 6; s++) for (let f = 0; f <= LAST_FRET; f++) {
@@ -663,8 +667,8 @@ export function renderDock(el: HTMLElement, o: DockInput) {
   for (const s of new Set([...muted])) xMark(X0 - 14, s);
   for (const s of new Set([...far])) xMark(wire(LAST_FRET) + 11, s);
   // the first chord in its color, the second in its own, as on the map (F107); a note both have on the same string stays, in
-  // both rings; an arrow for each finger, with its number, from where it is to where it goes: whole along its own string, broken where it
-  // leaves it (F201). What the notes do is said in words (shapeMoves.ts): by string they are neither the voices nor the fingers
+  // both rings; an arrow for each finger, with its number, from where it is to where it goes: in the ink of the finger numbers,
+  // since the map's blue arrows are notes (F201, F206). What the notes do is said in words (shapeMoves.ts): by string they are neither the voices nor the fingers
   if (both) {
     const as = (ch: TypedChord, pc: number) => { const i = ch.notes.findIndex(n => pcOf(n) === pc); return i < 0 ? ['', ''] : [pretty(ch.notes[i]), ch.formula[i]]; };
     const dot = (s: number, f: number, cls: string, name: string, iv: string, tip: string) => { const g = S('g', { class: `sc-note tr ${cls}` });
@@ -677,7 +681,7 @@ export function renderDock(el: HTMLElement, o: DockInput) {
       if (from !== null) dot(s, from, 'from', p![0], p![1], `${p![0]}: ${p![1]} of ${both.ca.name}${to === null ? `; this string is not played in ${both.cb.name}` : ''}`);
       if (to !== null) dot(s, to, 'to', q![0], q![1], `${q![0]}: ${q![1]} of ${both.cb.name}${from === null ? `; this string is not played in ${both.ca.name}` : ''}`);
     }
-    const spots = [...bold.keys()].map(k => { const [s, f] = k.split(',').map(Number); return [x(f), y(s)]; }), badges: number[][] = [];
+    const spots = [...bold.keys()].map(k => { const [s, f] = k.split(',').map(Number); return [x(f), y(s)]; }), badges: number[][] = [], drawn1: number[][] = [];     // (drawn1: points along the arrows drawn so far)
     const clear = (px: number, py: number, r: number, but: number[][] = []) => Math.min(...spots.filter(q => !but.some(e => e[0] === q[0] && e[1] === q[1])).map(q => Math.hypot(q[0] - px, q[1] - py) - DOT - r), ...badges.map(q => Math.hypot(q[0] - px, q[1] - py) - 7 - r));
     const badge = (k: number, [cx, cy]: number[]) => { badges.push([cx, cy]); return [S('circle', { cx, cy, r: 6.6, class: 'fd-finger' }), S('text', { x: cx, y: cy + 3.4, class: 'fd-finger-n', 'text-anchor': 'middle' }, String(k))]; };
     const where = (q: { s: number; f: number }) => `string ${6 - q.s}, ${q.f ? `fret ${q.f}` : 'open'}`;
@@ -686,17 +690,20 @@ export function renderDock(el: HTMLElement, o: DockInput) {
       const A = [x(m.from!.f), y(m.from!.s)], B = [x(m.to!.f), y(m.to!.s)], len = Math.hypot(B[0] - A[0], B[1] - A[1]), n = [(B[1] - A[1]) / len, -(B[0] - A[0]) / len], up = n[1] > 0 ? -1 : 1;
       // (the bend and the place of the number that keep both clear of the notes and of the other numbers)
       let best: { c: number[]; q: number[]; score: number } | null = null;
+      const far = (px: number, py: number) => Math.min(99, ...drawn1.map(q => Math.hypot(q[0] - px, q[1] - py)));
       for (const bend of (len < 56 && m.how === 'jump' ? [54, -54, 66, -66, 44, -44] : [26, -26, 40, -40, 56, -56, 14, -14]).map(v => v * up)) { const c = [(A[0] + B[0]) / 2 + n[0] * bend, (A[1] + B[1]) / 2 + n[1] * bend], on = (t: number) => [0, 1].map(i => (1 - t) ** 2 * A[i] + 2 * t * (1 - t) * c[i] + t * t * B[i]);
-        const line = Math.min(4, ...[0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8].map(t => clear(...(on(t) as [number, number]), 1, [A, B]))), edge = Math.min(0, c[1] / 2 + (A[1] + B[1]) / 4 - 8);
-        for (const t of [0.5, 0.42, 0.58, 0.34, 0.66]) { const q = on(t), score = Math.min(1, clear(q[0], q[1], 6.6)) * 3 + line / 2 + edge - Math.abs(bend) / 200; if (!best || score > best.score + 1e-6) best = { c, q, score }; } }
+        const pts = [0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8].map(on), line = Math.min(4, ...pts.map(q => clear(q[0], q[1], 1, [A, B]))), apart = Math.min(8, ...pts.map(q => far(q[0], q[1]))), edge = Math.min(0, c[1] / 2 + (A[1] + B[1]) / 4 - 8) + Math.min(0, c[0] / 2 + (A[0] + B[0]) / 4 - x(0));
+        for (const t of [0.5, 0.42, 0.58, 0.34, 0.66]) { const q = on(t), room = clear(q[0], q[1], 6.6), score = Math.min(1, room) * 3 + Math.min(12, room) / 6 + line / 2 + apart / 4 + Math.min(8, far(q[0], q[1]) - 8) / 4 + edge - Math.abs(bend) / 200; if (!best || score > best.score + 1e-6) best = { c, q, score }; } }
       const { c, q } = best!, cut = (P: number[], by: number) => { const l = Math.hypot(c[0] - P[0], c[1] - P[1]); return [P[0] + (c[0] - P[0]) * by / l, P[1] + (c[1] - P[1]) * by / l]; }, P = cut(A, DOT + 1.5), Q = cut(B, DOT + 3), ang = Math.atan2(Q[1] - c[1], Q[0] - c[0]);
       const hd = (t: number) => `${(Q[0] - 6 * Math.cos(ang + t)).toFixed(1)} ${(Q[1] - 6 * Math.sin(ang + t)).toFixed(1)}`, g = S('g', { class: `tr-arrow ${m.how}` });
       g.append(S('title', {}, `Finger ${m.k}: ${where(m.from!)} → ${where(m.to!)}${m.how === 'slide' ? '; it can slide along the string' : ''}`), S('path', { d: `M${P[0].toFixed(1)} ${P[1].toFixed(1)}Q${c[0].toFixed(1)} ${c[1].toFixed(1)} ${Q[0].toFixed(1)} ${Q[1].toFixed(1)}`, class: 'tr-line' }), S('path', { d: `M${hd(0.5)}L${Q[0].toFixed(1)} ${Q[1].toFixed(1)}L${hd(-0.5)}`, class: 'tr-line head' }), ...badge(m.k, q));
-      svg.append(g);
+      svg.append(g); for (let k = 0; k <= 12; k++) { const t = k / 12; drawn1.push([0, 1].map(i => (1 - t) ** 2 * P[i] + 2 * t * (1 - t) * c[i] + t * t * Q[i])); }
     }
     // (a finger that stays, lifts or lands: its number alone, beside its note)
-    for (const m of (hand ?? []).filter(m => !ways.includes(m))) { const at = (m.from ?? m.to)!, r = DOT + 4.2, q = [0, 180, 45, 135, -45, -135].map(d => [x(at.f) + r * Math.cos(d * Math.PI / 180), y(at.s) + r * Math.sin(d * Math.PI / 180)]).map((p, i) => ({ p, c: Math.min(1, clear(p[0], p[1], 6.6, [[x(at.f), y(at.s)]])) - i / 100 })).sort((a, b) => b.c - a.c)[0].p;
+    for (const m of (hand ?? []).filter(m => !ways.includes(m))) { const at = (m.from ?? m.to)!, r = DOT + 4.2, q = [0, 180, 45, 135, -45, -135].map(d => [x(at.f) + r * Math.cos(d * Math.PI / 180), y(at.s) + r * Math.sin(d * Math.PI / 180)]).map((p, i) => ({ p, c: Math.min(1, clear(p[0], p[1], 6.6, [[x(at.f), y(at.s)]]), ...drawn1.map(q => Math.hypot(q[0] - p[0], q[1] - p[1]) - 8)) - i / 100 })).sort((a, b) => b.c - a.c)[0].p;
       const g = S('g', { class: `tr-finger ${m.how}` }); g.append(S('title', {}, `Finger ${m.k} ${m.how === 'stay' ? 'stays' : m.how === 'lift' ? 'lifts' : 'comes down'}: ${where(at)}`), ...badge(m.k, q)); svg.append(g); }
+    // (the home stars keep clear of the numbers and the arrows)
+    keepOff.push(...badges.map(([bx1, by1]) => [bx1, by1, 7] as [number, number, number]), ...drawn1.map(([px, py]) => [px, py, 1.5] as [number, number, number]));
   }
   if (!both) for (const [at, pc] of bold) {
     const [s, f] = at.split(',').map(Number);
@@ -756,6 +763,7 @@ export function renderDock(el: HTMLElement, o: DockInput) {
       invTags.push(t); obst.push([mx + dx, my + dy, R]);
     }
     // the home stars, at the corner of their dot clearest of the rest (the dot itself aside)
+    obst.push(...keepOff);
     for (const [hx, hy, r] of homes) {
       const k = r * 0.95, sr = r > 10 ? 5.5 : 4.6;
       const corners: [number, number][] = [[-k, -k], [k, -k], [-k, k], [k, k]];
@@ -780,8 +788,7 @@ export function renderDock(el: HTMLElement, o: DockInput) {
     const items = [
       ...(both ? [item(ring('from'), both.ca.name), item(ring('to'), both.cb.name), ...(both.moves.some(m => m.from === m.to) ? [item(ring('held'), 'the same note on the same string: it stays')] : []),
         ...(hand ? [item(sw(S('circle', { cx: 14, cy: 8, r: 6.6, class: 'fd-finger' }), S('text', { x: 14, y: 11.4, class: 'fd-finger-n', 'text-anchor': 'middle' }, '1')), 'the finger, in a usual fingering: 1 index, 2 middle, 3 ring, 4 little')] : []),
-        ...(hand?.some(m => m.how === 'slide') ? [item(sw(S('path', { d: 'M2 8h23M20 4l5 4-5 4', class: 'tr-line' })), 'a finger that moves along its string')] : []),
-        ...(hand?.some(m => m.how === 'jump') ? [item(sw(S('path', { d: 'M2 8h21', class: 'tr-line far' }), S('path', { d: 'M20 4l5 4-5 4', class: 'tr-line' })), 'a finger that goes to another string')] : [])] : []),
+        ...(hand?.some(m => m.how === 'slide' || m.how === 'jump') ? [item(sw(S('path', { d: 'M2 8h23M20 4l5 4-5 4', class: 'tr-line' })), 'where that finger goes')] : [])] : []),
       ...(homeSeen ? [item(sw(S('path', { d: starPath(14, 8, 7), class: 'home-star' })), `home: ${pretty(homeName)}${homeMode === keyMode || bl ? ', the key’s home note' : `, home of ${homeName} ${MODES[homeMode][0]}`}`)] : []),
       ...(rootSeen ? [item(sw(S('circle', { cx: 14, cy: 8, r: 7, class: 'key-root' })),
         `the 1: ${pretty(one)}, the ${v === 'chord' ? 'chord’s root' : 'scale’s first note'}`)] : []),
@@ -868,9 +875,11 @@ export function renderDock(el: HTMLElement, o: DockInput) {
   };
   const ownRef = () => { const b = H('button', { type: 'button', class: 'mode-chip inline own', title: `Show ${ownName} on the neck, beside ${homeLabel}` }, ownName!); b.addEventListener('click', compare); return b; };
   const outside = !!sc?.outside && !bl && !(c && asLeadingTone7(c, o.key));   // (B°7 in A minor is the key's G♯°7)
+  // (its shape as drawn beside its name, small: x32010, F205. Written by the style sheet, so the name alone is the button's text)
   const chip = (name: string, role: 'sel' | 'other' | 'one', on: boolean, go: () => void, end = '') => {
+    const fr = both ? (end === ' to' ? both.b : both.a) : on ? (triadsOn ? triGrip : gripNow?.frets) : null, grip = fr ? fretString({ frets: fr } as Voicing) : '';
     const b = H('button', { type: 'button', class: `pc ${role}${end}`, 'aria-pressed': String(on),
-      title: outside && role !== 'other' && c?.name === name ? `${name}: outside ${keyName}` : `Show ${name} on the neck` }, name,
+      title: outside && role !== 'other' && c?.name === name ? `${name}: outside ${keyName}` : `Show ${name} on the neck`, ...(grip ? { 'data-grip': grip, 'aria-label': `${name}, ${grip}` } : {}) }, name,
       ...(outside && role !== 'other' && c?.name === name ? [warnIcon(14)] : []));
     b.addEventListener('click', go);
     return b;
@@ -905,16 +914,21 @@ export function renderDock(el: HTMLElement, o: DockInput) {
   // leaves out, said: C11 without its 3rd, Cm13 without its 5th and 11, decision 24)
   const sounded = gripNow ? new Set(gripNow.frets.flatMap((f, s) => (f === null ? [] : [pcAt(s, f)]))) : new Set<number>();
   const left = gripNow && c ? c.formula.filter((_, i) => !sounded.has(pcOf(c.notes[i]))) : [];
-  const lines: (string | Node)[][] = [];
+  const lines: (string | Node)[][] = []; let work: HTMLElement | null = null;     // (the table behind the voices' total)
   if (v === 'chord') {
-    if (gripNow && !both) lines.push([H('span', { class: 'ds-grip' }, `${fretString(gripNow)}, ${isStandard(gripNow.frets) ? 'a standard grip' : 'a shape that fits'}${left.length ? `, without its ${left.map(ordinal).join(' and ')}` : ''}`)]);
-    if (both) { const str = (g: Frets) => fretString({ frets: g } as Voicing), v = voiceSaid(both.ca, both.a, both.cb, both.b, o.key), n = (k: number) => `${k} half step${k === 1 ? '' : 's'}`, ls = leastShape(), more = !!ls && ls.total < v.total;
-      lines.push([H('b', {}, beginner ? 'The voices' : 'Voice leading'), info('vl'), ` ${v.moves.length ? v.moves.join(', ') : 'every voice stays'}. Total `, H('b', { class: more ? 'vl-more' : '' }, n(v.total))]);
-      if (!beginner && v.vl !== null && v.vl < v.total) lines.push([H('b', {}, 'Least possible'), `: ${v.vl} (VL)`]);
-      if (ls && (more || v.vl !== null || triadsOn)) lines.push(more ? [H('b', {}, `Least ${ls.into ? 'into' : 'from'} this ${ls.fixed.name}`), `: ${ls.total}, with `, ls.go, ls.fewer > 0 ? `, ${ls.fewer} note${ls.fewer > 1 ? 's' : ''} fewer` : ''] : [H('b', {}, `Least ${ls.into ? 'into' : 'from'} this ${ls.fixed.name}`), `: ${ls.moving.name} as it is here`]);
-      lines.push(...[...v.pulls, ...v.more].map(l => [l]), [H('span', { class: 'ds-grip' }, `${both.ca.name} ${str(both.a)} → ${both.cb.name} ${str(both.b)}`)], ...(hand ? [] : [['No fingering to offer for one of these, so no arrows']])); }
+    if (gripNow && !both) lines.push([H('span', { class: 'ds-grip' }, `${isStandard(gripNow.frets) ? 'A standard grip' : 'A shape that fits'}${left.length ? `, without its ${left.map(ordinal).join(' and ')}` : ''}`)]);
+    if (both) {
+      const v = voiceSaid(both.ca, both.a, both.cb, both.b, o.key), n = `${v.total} half step${v.total === 1 ? '' : 's'}`, ls = leastShape(), more = !!ls && ls.total < v.total, vl = beginner ? null : v.vl, code = (g: Frets) => H('span', { class: 'gr' }, `(${fretString({ frets: g } as Voicing)})`);
+      const see = H('button', { type: 'button', class: 'vl-see', 'aria-expanded': String(whyOpen) }, 'see why'); see.addEventListener('click', () => { whyOpen = !whyOpen; syncWhy(); });
+      const row = (cells: string[], cls = '', tag: 'td' | 'th' = 'td') => H('tr', { class: cls }, ...cells.map(x => H(tag, {}, x)));
+      work = H('div', { class: 'vl-why', role: 'dialog', 'aria-label': `Why ${n}` }, H('table', {}, row([both.ca.name, both.cb.name, 'Half steps'], '', 'th'), ...[...v.rows].reverse().map(x => row([x.from || '–', x.to || '–', !x.from ? 'comes in' : !x.to ? 'drops out' : x.by ? steps(x.by) : 'stays'], x.by ? 'go' : '')), row(['Total', '', String(v.total)], 'sum')),
+        ...(vl === null ? [] : [H('p', {}, H('b', {}, `Least possible: ${vl}`), ` (VL). ${v.least}, octaves aside.`)]));
+      lines.push([H('b', {}, beginner ? 'The voices' : 'Voice leading'), ...(beginner ? [] : [info('vl')]), ' total ', H('b', { class: more ? 'vl-more' : '' }, n), vl === null ? '' : vl < v.total ? `, least possible is ${vl} (VL)` : ', the least possible (VL)', ' ', see]);
+      if (ls && more) lines.push([`${ls.into ? 'Into' : 'From'} this ${ls.fixed.name} `, code(ls.into ? both.b : both.a), ' ', ls.go]);
+      else if (ls && (v.vl !== null || triadsOn)) lines.push([`The smoothest ${ls.moving.name} ${ls.into ? 'into' : 'from'} this ${ls.fixed.name}`]);
+      lines.push(...[...v.pulls, ...v.more].map(l => [l]), ...(hand ? [] : [['No fingering to offer for one of these, so no arrows']])); }
     else if (st.both && other) lines.unshift([triadsOn ? 'No triads to move between here' : `No shape of ${myGrip ? other.name : c!.name} in this box: try another`]);
-    if (!both && triNow && triT) lines.push([H('span', { class: 'ds-grip' }, `${fretString({ frets: triGrip! } as Voicing)}, ${triT.name} in ${invTag(triT.pcs, triNow.inv)[1].replace(/^the (.*) in the bass$/, 'close position, its $1 in the bass')}`)]);
+    if (!both && triNow && triT) lines.push([H('span', { class: 'ds-grip' }, `${triT.name} in ${invTag(triT.pcs, triNow.inv)[1].replace(/^the (.*) in the bass$/, 'close position, its $1 in the bass')}`)]);
     if (!both) lines.push([`Notes: ${c!.notes.map(n => alsoPlain(pretty(n), o.key)).join(' ')}`]);
     if (outside) lines.push([H('span', { class: 'warn' }, warnIcon(), `Outside ${keyName}`)]);
     else if (beginner) lines.push([`In ${keyName}`]);
@@ -929,8 +943,9 @@ export function renderDock(el: HTMLElement, o: DockInput) {
   const subjectName = v === 'chord' ? (pr0 => pr0 ? pr0.items[pr0.on].name : c!.name)(o.pair) : scaleLabel;
   // (what the triads drawn need said comes with it; their choice, where there are two, stays with the controls)
   for (const e of caption) if (!(e as HTMLElement).classList.contains('alts')) lines.push([H('span', { class: 'cc-said' }, e.textContent ?? '')]);
-  const said = H('div', { class: 'ds-what' }, ...lines.map((l, i) => H('span', { class: 'said' }, ...l, ...(i === lines.length - 1 ? [info(v === 'scale' && five ? five.kb : 'keyNeck')] : []))));
-  const moreB = H('button', { type: 'button', class: 'nk-more', hidden: '' }), note = H('div', { class: 'nk-note', role: 'note', 'aria-label': `About ${subjectName} on the neck` }, said, moreB);
+  const said = H('div', { class: 'ds-what' }, ...lines.map((l, i) => H('span', { class: 'said' }, ...l, ...(!i && v === 'scale' && five ? [info(five.kb)] : []))));      // (what the neck is, the ? beside it says)
+  const moreB = H('button', { type: 'button', class: 'nk-more', hidden: '' }), note = H('div', { class: 'nk-note', role: 'note', 'aria-label': `About ${subjectName} on the neck` }, said, moreB, ...(work ? [work] : [])); if (!work && !probing) whyOpen = false;
+  syncWhy = () => { work?.classList.toggle('open', whyOpen); note.querySelector('.vl-see')?.setAttribute('aria-expanded', String(whyOpen)); }; syncWhy();
   syncNote = () => { note.classList.toggle('open', noteOpen); moreB.hidden = !noteOpen && said.scrollHeight <= said.clientHeight + 2; moreB.textContent = noteOpen ? 'less' : 'more'; moreB.setAttribute('aria-expanded', String(noteOpen)); };
   moreB.addEventListener('click', () => { noteOpen = !noteOpen; syncNote(); });
   requestAnimationFrame(() => syncNote());

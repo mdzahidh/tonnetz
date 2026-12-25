@@ -3,11 +3,11 @@
 import { describe, expect, it } from 'vitest';
 import { readChord, type TypedChord } from '../src/view/chordText';
 import type { Frets } from '../src/view/grips';
-import { fingerMoves, pulls, carriesAll, leastMove, vlOf, voiceSaid, voicesOf } from '../src/view/shapeMoves';
+import { fingerMoves, pulls, carriesAll, leastMove, steps, vlOf, voiceSaid, voicesOf } from '../src/view/shapeMoves';
 import { boxes, boxShapes, partsOf } from '../src/view/voicings';
 
 const X = null, chord = (n: string): TypedChord => { const r = readChord(n); if (!r.ok) throw new Error(n); return r.chord; };
-const C = { tonic: 'C', kind: '' } as const, says = (a: string, x: Frets, b: string, y: Frets) => voiceSaid(chord(a), x, chord(b), y, C);
+const C = { tonic: 'C', kind: '' } as const, says = (a: string, x: Frets, b: string, y: Frets) => { const { rows, least, ...q } = voiceSaid(chord(a), x, chord(b), y, C); void least; return { moves: rows.filter(r => r.by).map(r => `${r.from} → ${r.to} (${steps(r.by)})`), ...q }; };
 const F7C: Frets = [X, 3, 1, 2, 1, 1], GmBb: Frets = [6, 5, 5, 7, 8, X], G7: Frets = [3, 2, 0, 0, 0, 1], Copen: Frets = [X, 3, 2, 0, 1, 0];
 
 describe('between two shapes (F201)', () => {
@@ -21,6 +21,9 @@ describe('between two shapes (F201)', () => {
   it('a note on a string that was silent comes in; no voice leaps to it (F204)', () => {
     expect(says('C', [8, 7, 5, 5, 5, X], 'Am', [5, 7, 7, 5, 5, 5])).toEqual({ moves: ['C → A (−3)', 'G → A (+2)'], total: 5, vl: 2, pulls: [], more: ['Comes in: A'] });
     expect(says('Am', [5, 7, 7, 5, 5, 5], 'C', [8, 7, 5, 5, 5, X])).toEqual({ moves: ['A → C (+3)', 'A → G (−2)'], total: 5, vl: 2, pulls: [], more: ['Drops out: A'] });
+  });
+  it('the table behind the total: every voice, and what comes in, low to high; and how the least is reached (F205)', () => {
+    const q = voiceSaid(chord('C'), Copen, chord('Am'), [5, 7, 7, 5, 5, 5], C); expect(q.rows.map(r => `${r.from}>${r.to} ${r.by}`)).toEqual(['C>A -3', 'E>E 0', 'G>A 2', 'C>C 0', 'E>E 0', '>A 0']); expect(q.rows.reduce((n, r) => n + Math.abs(r.by), 0)).toBe(q.total); expect(q.least).toBe('G → A (+2); C and E stay');
   });
   it('the leading tone and the 7th: resolved in place, in another octave, or left out', () => {
     expect(says('G7', G7, 'C', Copen).pulls).toEqual(['B → C and F → E resolve']);
