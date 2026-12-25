@@ -137,13 +137,14 @@ Up to 2, the app calls a change smooth: no note goes far, and at least one is he
 
 VL belongs to the two chords, not to where you play them. It is the least their notes could move, and it is the same all over the neck. What your voices really move depends on the two shapes. Pair the notes of one shape with the notes of the next, from the lowest to the highest, and add up the frets:
 
-| C to A minor, VL 2 | What the voices do | In all |
-|---|---|---|
-| xxx010 to xxx210 | G up 2; C and E stay | 2 |
-| x32010 to x02210 | the low C down 3 to A, G up 2; E, C and E stay | 5 |
-| x32010 to 577555 | the same, and the top E also gives a new high A, 5 up | 10 |
+::figure two-shapes chords=C,Am shapes=xxx010>xxx210,x32010>x02210,x32010>577555
+  > C to A minor in three places, on the neck as the app draws it: the high E string on top, the nut at the left. C is orange, A minor blue, and a note that stays put wears both rings. Each line is a voice with its half steps; 0 is the same note on another string. Click one to hear it.
 
-The chords are the same in all three rows, and so are the notes' names. The first pair of shapes moves as little as VL says is possible. The other two hold more notes, some of them twice, and those have to go somewhere too. A shape that has all its chord's notes can match VL or move more, never less. One that leaves a note out can move less, since that note is not there to move.
+- **The top three strings**, xxx010 to xxx210. G goes up 2. C and E stay. 2 in all.
+- **The open chords**, x32010 to x02210. The low C goes down 3 to A and G goes up 2. E, C and E stay. 5 in all.
+- **Up to the 5th fret**, x32010 to 577555. The same five voices, and the top E also gives a new high A, 5 up. 10 in all.
+
+The chords are the same in all three, and so are the notes' names. The first pair of shapes moves as little as VL says is possible. The other two hold more notes, some of them twice, and those have to go somewhere too. A shape that has all its chord's notes can match VL or move more, never less. One that leaves a note out can move less, since that note is not there to move.
 
 So three numbers answer three questions. **VL** is the least the notes could move. The **tonal distance** of [[brB]] is how closely related the notes are. Both stay the same in every shape. The **movement of your voices** is what these two shapes do, and you choose it.
 

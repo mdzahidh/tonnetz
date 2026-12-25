@@ -1332,7 +1332,7 @@ const gen = await pg.$$eval('aside.panel .pane:not([hidden]) .genre', e => e.map
         'chord-scale': f => f.locator('.book-seg button[data-v="G7"]').click(), 'added-note': f => f.locator('.book-seg button[data-v="D"]').click(),
         'upper-triads': f => f.locator('.book-grip').nth(2).click(), 'twelve-bars': f => f.locator('.book-bar').nth(4).click(),
         'blues-box': f => f.locator('.book-btn[aria-label^="Next"], g.book-bend .book-bend-t').first().click(), 'blues-fit': f => f.locator('.book-bar').nth(4).click(),
-        'guide-tones': f => f.locator('.book-bar').nth(4).click(), platform: f => f.locator('.book-seg button[data-v=frets]').click() };
+        'guide-tones': f => f.locator('.book-bar').nth(4).click(), 'two-shapes': f => f.locator('.book-two').nth(1).click(), platform: f => f.locator('.book-seg button[data-v=frets]').click() };
       const overlaps = el => { const ts = [...el.querySelectorAll('svg text')].filter(x => x.textContent.trim() && x.getBoundingClientRect().width > 0 && getComputedStyle(x).visibility !== 'hidden' && !x.closest('[hidden]')), bad = [];
         for (let i = 0; i < ts.length; i++) for (let j = i + 1; j < ts.length; j++) { if (ts[i].parentNode === ts[j].parentNode && ts[i].parentNode.matches?.('g[data-n], g.note')) continue;   // (one note's two spellings, stacked by design)
           const a = ts[i].getBoundingClientRect(), c = ts[j].getBoundingClientRect();

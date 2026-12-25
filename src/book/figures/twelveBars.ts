@@ -13,6 +13,7 @@ import { tone } from '../listen';
 import { midiHz } from '../listen35';
 import { bar, choice, frame, playButton, readout, svgBox } from './kit';
 import { at, lattice } from './lattice';
+import { gripGrid } from './gripGrid';
 import type { BookState } from './state';
 
 /** one bar's chord: a blues chord, or one slipped in (B♭7 in bar 12) */
@@ -67,26 +68,9 @@ export function bluesStrip(st: BookState, level: Level, form0: BarChord[], o: { 
     setForm(f) { stopRun(); form = f; draw(); pick(Math.min(cur, 11)); } };
 }
 
-/** a chord grid, the chart's way: six strings upright, low E on the left, four frets from the nut (or from the
- *  shape's lowest fret, numbered), a dot for each fretted note, o for an open string, x for one not played */
+/** the bar's chord as a small grid, lying as the app's neck does (F203), its grip written under it */
 export function gripSvg(v: Voicing, name: string) {
-  const fr = v.frets, played = fr.filter((f): f is number => f !== null && f > 0);
-  const base = played.length && Math.max(...played) > 4 ? Math.min(...played) : 1;
-  const svg = svgBox(120, 150, `${name}: ${fretString(v)}`, 'book-gridsvg');
-  const X = (s: number) => 22 + s * 17, Y = (k: number) => 34 + k * 24;
-  svg.append(S('text', { x: 64.5, y: 14, 'text-anchor': 'middle', class: 'book-grid-name' }, name));
-  if (base === 1) svg.append(S('line', { x1: X(0), y1: Y(0), x2: X(5), y2: Y(0), class: 'book-neck-nut' }));
-  else svg.append(S('text', { x: X(5) + 8, y: Y(0) + 16, class: 'book-neck-num' }, `${base}`));
-  for (let k = 0; k <= 4; k++) svg.append(S('line', { x1: X(0), y1: Y(k), x2: X(5), y2: Y(k), class: 'book-neck-fret' }));
-  for (let s = 0; s < 6; s++) {
-    svg.append(S('line', { x1: X(s), y1: Y(0), x2: X(s), y2: Y(4), class: 'book-neck-str' }));
-    const f = fr[s];
-    if (f === null) svg.append(S('path', { d: `M${X(s) - 4} ${Y(0) - 13}l8 8m0 -8l-8 8`, class: 'book-grid-x' }));
-    else if (f === 0) svg.append(S('circle', { cx: X(s), cy: Y(0) - 9, r: 4, class: 'book-grid-o' }));
-    else svg.append(S('circle', { cx: X(s), cy: Y(f - base + 1) - 12, r: 6.5, class: 'book-grid-dot' }));
-  }
-  svg.append(S('text', { x: 64.5, y: 146, 'text-anchor': 'middle', class: 'book-grid-frets' }, fretString(v)));
-  return svg;
+  return H('div', { class: 'book-gridsvg' }, gripGrid(v.frets, { title: name }), H('span', { class: 'book-grid-frets' }, fretString(v)));
 }
 
 export function twelveBars(st: BookState, p: Record<string, string>, level: Level): HTMLElement {

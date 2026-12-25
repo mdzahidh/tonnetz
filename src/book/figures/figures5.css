@@ -13,13 +13,9 @@
 .book-bar-num { margin-left: auto; font-size: var(--fs-small); font-weight: 600; color: var(--ink-2); }
 .book-12side { display: flex; flex-wrap: wrap; align-items: center; gap: 18px; }
 .book-12side .book-rootrow { width: 300px; max-width: 100%; }
-.book-gridbox { width: 120px; }
+.book-gridbox { width: 180px; } .book-gridsvg { display: grid; justify-items: center; } .book-gridsvg svg { width: 100%; }
 .book-gridsvg text { font-family: var(--font-ui); }
-.book-grid-name { font-size: 14px; font-weight: 700; fill: var(--ink); }
-.book-grid-frets { font-size: 12px; font-weight: 600; fill: var(--ink-2); }
-.book-grid-dot { fill: var(--ink); }
-.book-grid-o { fill: none; stroke: var(--ink); stroke-width: 1.5; }
-.book-grid-x { stroke: var(--ink); stroke-width: 1.8; stroke-linecap: round; }
+.book-grid-frets { font-size: var(--fs-small); font-weight: 600; color: var(--ink-2); }
 .book-dnum { font-size: 11.5px; font-weight: 600; fill: var(--ink-2); }
 .book-mark { stroke-width: 1.4; }
 .book-mark.fit { fill: #e6f4ea; stroke: #15803d; }

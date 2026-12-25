@@ -7,6 +7,7 @@ import { flip } from './flip';
 import { moveDiagram } from './moveDiagram';
 import { partFive } from './partFive';
 import { neckTriads } from './neckTriads';
+import { twoShapes } from './twoShapes';
 import { neckSixths } from './neckSixths';
 import { dominantOfFigure } from './dominantOf';
 import { sharedTritone } from './sharedTritone';
@@ -24,6 +25,7 @@ export function partThree(id: string, st: BookState, p: Record<string, string>, 
     case 'flip': return flip(st, p, level);
     case 'move-diagram': return moveDiagram(st, p, level);
     case 'neck-triads': return neckTriads(st, p, level);
+    case 'two-shapes': return twoShapes(st, p);
     case 'dominant-of': return dominantOfFigure(st, p, level);
     case 'tritone-pull': return tritonePull(st, p, level);
     case 'torus-3d': return torus3d(st, p, level);

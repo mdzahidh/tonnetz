@@ -286,11 +286,18 @@ C4 = 261.63); 5 5 3 = C4 E4 G4 = planks 4, 5, 6 (261.63, 327.03, 392.44 Hz); 9 8
 4, 5, 6, 8, 10 of C1; E 022100 = planks 2, 3, 4, 5, 6, 8 of E1 (Chapter 3's `open-e`); G 320003 = G2 B2 D3 G3
 B3 G4 = planks 4, 5, 6, 8, 10, 16 of G0.
 
+### `two-shapes` (14d, F203) · still, small necks
+
+**Shows.** Two chords' shapes on one small neck, one neck for each pair of shapes: the first orange, the second blue, a note in the same place
+in both rings, and a line for each voice, paired low to high (`voicePairs`), with its half steps. The high E on top and the nut at the left, as
+the app's neck. **The reader** clicks one to hear both shapes. **Parameters.** `chords=C,Am shapes=x32010>x02210,…` (low E first; past fret 9
+with hyphens). **Numbers.** 2, 5 and 10 half steps, VL 2.
+
 ### `box-grips` (18b) · still, chord grids from the app's neck
 
 **Shows.** One chord in each of the key's five boxes, as five chord grids in a row, each headed by its box and
-the shape the chord takes there ("A box · E shape"), with the fret number beside the grid and doubled notes
-marked by their degree (1, 3, 5) under each string.
+the shape the chord takes there ("A box · E shape"), with the fret number under the grid (it lies as the
+neck does, F203) and doubled notes marked by their degree (1, 3, 5) at each string's end.
 
 **The reader** clicks a grid to hear it (strummed low to high).
 

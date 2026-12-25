@@ -303,6 +303,14 @@ describe('the figures in a page answer their controls', () => {
       el.remove();
     }
   });
+  it('two-shapes, and every chord grid: the high E on top, the nut at the left (F203)', async () => {
+    const { pairsOf } = await import('../src/book/figures/twoShapes'), { gripGrid } = await import('../src/book/figures/gripGrid'), num = (e: Element, a: string) => Number(e.getAttribute(a));
+    expect(pairsOf('xxx010>xxx210,x32010>x02210,x32010>577555,x-x-10-9-8-8>xx7555').map(p => p.total)).toEqual([2, 5, 10, 8]);
+    const { el: f } = await mount('two-shapes', { chords: 'C,Am', shapes: 'xxx010>xxx210,x32010>x02210,x32010>577555' }), twos = [...f.querySelectorAll('.book-two')]; expect(twos.length).toBe(3);
+    for (const t of twos) { const names = [...t.querySelectorAll('.book-neck-name')]; expect(names.map(e => num(e, 'y'))).toEqual([...names.map(e => num(e, 'y'))].sort((a, b) => b - a)); expect(names.length).toBe(6); }
+    expect([...twos[1].querySelectorAll('.book-two-n')].map(e => e.textContent)).toEqual(['−3', '+2']); expect(twos[1].querySelectorAll('.held').length).toBe(3);
+    const g = gripGrid([null, 3, 2, 0, 1, 0]), d = [...g.querySelectorAll('.book-grid-dot')].map(e => [num(e, 'cx'), num(e, 'cy')]); expect(d[0][0]).toBeGreaterThan(d[1][0]); expect(d[1][0]).toBeGreaterThan(d[2][0]); expect(d[0][1]).toBeGreaterThan(d[1][1]); expect(d[1][1]).toBeGreaterThan(d[2][1]);
+  });
   it('neck-triads steps; dominant-of, rings, two-rulers and chord-scale redraw on a pick', async () => {
     const n = await mount('neck-triads', { key: 'C', chords: 'C,Am,F,Dm', set: '3-1' });
     (n.el.querySelector('.book-btn[aria-label="Next step"]') as HTMLButtonElement).click();
