@@ -2540,7 +2540,7 @@ const gen = await pg.$$eval('aside.panel .pane:not([hidden]) .genre', e => e.map
       else { await b2.scrollIntoViewIfNeeded(); await b2.click(); await pg.waitForTimeout(500);
         const on = await pg.$$eval('.dock-body .ds-both button[aria-pressed="true"]', e => e.map(b => b.textContent.trim()));
         const all = await pg.evaluate(() => document.querySelector('.dock-body .boxlab.all')?.getAttribute('aria-pressed'));
-        if (!on.includes('Triads') || !on.includes('3–1') || all !== 'true') bad.push(`Chapter 18\'s Show me: pressed ${on.join(', ')}; All boxes ${all}`); }
+        on.push(...await pg.$$eval('select[aria-label="Strings"] option:checked', e => e.map(o => o.textContent))); if (!on.includes('Triads') || !on.includes('3–1') || all !== 'true') bad.push(`Chapter 18\'s Show me: pressed ${on.join(', ')}; All boxes ${all}`); }
       check(!bad.length, some(bad, 4)); } },
   { name: 'small-screen', finding: 'F86', does: 'On a phone (390 × 844) a notice covers the app at once: "Tonnetz needs a bigger screen", a laptop or desktop at least 1280 × 720, best at 1920 × 1080. "Continue anyway" lets the visitor in, and the notice stays away for the visit (after a reload too). A laptop\'s window (1280 × 690, 1366 × 650) never sees it. A window too narrow (1000 × 800) gets it, and loses it once widened.',
     async run(t) { const bad = [], pg = await t.open('/', { viewport: PHONE, mobile: true }); await pg.waitForTimeout(300);
