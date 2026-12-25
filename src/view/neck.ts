@@ -22,6 +22,8 @@ export function pickBox(i: number) {
   try { localStorage.setItem('harmonica-box', String(i)); } catch { /* no storage */ }
   for (const f of listeners) f();
 }
+/** the box turned to by the neck itself, as it draws: nothing else is told */
+export function turnBox(i: number) { picked = i; try { localStorage.setItem('harmonica-box', String(i)); } catch { /* no storage */ } }
 /** call f whenever the box changes (the views that show it redraw) */
 export const onBox = (f: () => void) => { listeners.push(f); };
 

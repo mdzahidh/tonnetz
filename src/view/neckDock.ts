@@ -19,7 +19,7 @@ import { readChord, type TypedChord } from './chordText';
 import { info } from './info';
 import { popup } from './popup';
 import { scaleTip, type ScaleSaid } from './scaleTip';
-import { boxIndex, copyOf, frameOf, neckFrame, pcAt, pickBox, wire, X0 } from './neck';
+import { boxIndex, copyOf, frameOf, neckFrame, pcAt, pickBox, turnBox, wire, X0 } from './neck';
 import { closeButton, H, S, warnIcon, starPath } from './svg';
 import { INTERVALS, intervalNote, pcOf, pretty, spellUp } from './theory';
 import type { Key } from './transitions';
@@ -176,6 +176,8 @@ export interface DockInput {
   pair?: { items: { name: string; role: 'sel' | 'other';
     /** only looked at (F184): this takes it away, here and wherever it was asked for. None: the user's own, which only the user removes */
     close?(): void }[]; on: number; arrow: boolean; pick(i: number): void };
+  /** the user's own two chords, by name: what was picked for them on the neck stays while another is looked at (F192) */
+  keep?: string[];
   /** the same for a chord looked at with none beside it */
   close?(): void;
   /** the chord over another of its notes (F130, F144): the neck then shows the shapes that stand on it */
@@ -196,10 +198,15 @@ const BLUES_SCALES: [string, number[], string, Parameters<typeof info>[0]][] = [
 const BLUES_BACK = [0, 2, 3, 4, 5, 6, 7, 9, 10];     // the backdrop: both pentatonics and the ♭5
 let bluesPick = 0;
 /** what was picked for each chord on show (F182): its shape in each box, its triad on each string set. Kept while the chord is
- *  one of the two, so turning from one to the other shows two voicings side by side; a new chord starts from its first */
+ *  one of the two (or of the user's own two, while another is looked at), so turning from one to the other shows two voicings side by side; a new chord starts from its first */
 const picks = new Map<string, Map<string, number>>();
 const pickOf = (c: TypedChord, what: string) => picks.get(c.name)?.get(what) ?? 0;
 const setPick = (c: TypedChord, what: string, n: number) => { if (!picks.has(c.name)) picks.set(c.name, new Map()); picks.get(c.name)!.set(what, n); };
+
+/** where each of the two chords was last seen: its box, and whether 12 frets up (F192). Turning back to a chord turns the neck back
+ *  there; a chord not seen yet starts in the box on show. As the picks, kept for the two and in one key */
+const places = new Map<string, { box: number; up: boolean }>();
+let placedIn = '', seen = '';
 
 // the neck's legend: a card from its button, as the help mark's (F66): closed at first; a click outside or Esc closes it
 /** the open legend card's placing, kept for the one observer below (the neck is drawn afresh on every change) */
@@ -236,11 +243,12 @@ const chartFrets = (c: string) => (c.includes('-') ? c.split('-') : [...c]).map(
 export interface StringMove { s: number; from: number | null; to: number | null }
 export const stringMoves = (a: Frets, b: Frets): StringMove[] => a.flatMap((f, s) => (f === null && b[s] === null ? [] : [{ s, from: f, to: b[s] }]));
 /** the shape the other of the two chords has on this neck, found by the same steps as the one drawn, which stop there */
-interface Shaped { grip: Frets | null; triad: number[] | null }
-let probing = false, probed: Shaped = { grip: null, triad: null };
+interface Shaped { grip: Frets | null; triad: number[] | null; box: number; up: boolean }
+let probing = false, probed: Shaped = { grip: null, triad: null, box: 0, up: false };
 function shapeOfOther(o: DockInput, c: TypedChord): Shaped {
-  const was = asked; if (asked?.fresh) asked = null;
-  probing = true; probed = { grip: null, triad: null }; try { renderDock(document.createElement('div'), { ...o, chord: c, strip: undefined }); } finally { probing = false; asked = was; }
+  const was = asked, wasHigh = high, at = places.get(c.name); if (asked?.fresh) asked = null;
+  if (at) high = at.up;
+  probing = true; probed = { grip: null, triad: null, box: at?.box ?? boxIndex(), up: high }; try { renderDock(document.createElement('div'), { ...o, chord: c, strip: undefined }); } finally { probing = false; asked = was; high = wasHigh; }
   return probed;
 }
 
@@ -249,7 +257,11 @@ export function renderDock(el: HTMLElement, o: DockInput) {
   const beginner = o.level === 'beginner', advanced = o.level === 'advanced';
   // Beginner: the key's own scale (no modes to turn to), the chord's shape alone (no triads), one box at a time
   if (beginner && !o.blues) modePick = home.minor ? 5 : 0;
-  { const now = [c?.name, ...(o.pair?.items.map(x => x.name) ?? [])]; if (c) for (const k of [...picks.keys()]) if (!now.includes(k)) picks.delete(k); }
+  if (!probing) {
+    const now = [c?.name, ...(o.pair?.items.map(x => x.name) ?? []), ...(o.keep ?? [])], where = `${home.name}|${home.minor}`;
+    if (placedIn !== where) { placedIn = where; places.clear(); picks.clear(); }
+    if (c) for (const m of [picks, places]) for (const k of [...m.keys()]) if (!now.includes(k)) m.delete(k);
+  }
   let fromSong: number[] | null = null;
   const triadsOn = (asked && c && sameNotes(asked.c, c) ? asked.triads ?? st.triads : st.triads) && !beginner, shapeOn = !triadsOn, allOn = st.all && !beginner;
   const redraw = () => renderDock(el, o);
@@ -342,7 +354,14 @@ export function renderDock(el: HTMLElement, o: DockInput) {
   // the major pentatonic in its own five boxes, those of the minor pentatonic three frets below (A major
   // pentatonic: F♯ minor's, A major's), two notes on every string (G14)
   const majPent = bl && v === 'scale' && BLUES_SCALES[bluesPick][0] === 'major pentatonic';
-  const all = boxes(pcOf(home.name), home.minor && !majPent), bx = all[boxIndex()];
+  const all = boxes(pcOf(home.name), home.minor && !majPent);
+  // (turned back to one of the two chords: the neck goes back to where it was seen, F192)
+  if (!probing) {
+    const on = v === 'chord' ? c!.name : '', at = places.get(on);
+    if (on !== seen && at && !asked?.fresh && !allOn) { turnBox(at.box); high = at.up; }
+    seen = on;
+  }
+  const bx = all[probing ? probed.box : boxIndex()];
   // a box comes again 12 frets up where the neck holds it whole (F35, F157; for the lowest, the 12th fret is its new nut):
   // picking it lights both, and what is drawn in the one is drawn in the other note for note
   const copy = copyOf(bx), lowCopy = all[0].again ?? null, at0 = all.indexOf(bx);
@@ -446,7 +465,8 @@ export function renderDock(el: HTMLElement, o: DockInput) {
   }) : undefined;
   // ---- both chords at once (F188): the first of the two and the second, each in the shape it has here
   const myGrip: Frets | null = v !== 'chord' || allOn ? null : triadsOn ? triGrip : (up ? copyV : shownIn(at0))?.frets ?? null;
-  if (probing) { probed = { grip: myGrip, triad: triT?.pcs ?? null }; return; }
+  if (probing) { probed = { ...probed, grip: myGrip, triad: triT?.pcs ?? null }; return; }
+  if (v === 'chord' && !allOn) places.set(c!.name, { box: at0, up: high });
   const pr2 = v === 'chord' && o.pair ? o.pair : null, other2 = pr2 && st.both && !allOn ? readChord(pr2.items[1 - pr2.on].name) : null, other = other2?.ok ? other2.chord : null;
   const both = (() => {
     if (!pr2 || !other) return null;
@@ -461,7 +481,7 @@ export function renderDock(el: HTMLElement, o: DockInput) {
     }
     if (!me || !its) return null;
     // (where only one of the two has its shape 12 frets up as well, both are shown in the lower place)
-    const low = (g: Frets) => Math.min(...g.map(f => f ?? 99)), down = (g: Frets, h: Frets) => (low(g) >= 12 && low(g) - low(h) > 7 ? g.map(f => (f === null ? null : f - 12)) : g);
+    const low = (g: Frets) => Math.min(...g.map(f => f ?? 99)), down = (g: Frets, h: Frets) => (so.box === at0 && so.up === high && low(g) >= 12 && low(g) - low(h) > 7 ? g.map(f => (f === null ? null : f - 12)) : g);
     const mine = down(me, its), theirs = down(its, me), [a, b] = pr2.on ? [theirs, mine] : [mine, theirs], [ca, cb] = pr2.on ? [other, c!] : [c!, other];
     return { a, b, ca, cb, mine, moves: stringMoves(a, b) };
   })();
@@ -481,6 +501,8 @@ export function renderDock(el: HTMLElement, o: DockInput) {
         minor: minorChord && c!.formula.includes('5'),
         again: all.map((b, i) => { const w = upOf[i], sh = chordShapeIn(b, onePc, minorChord); return w ? shapeOf(w, onePc, minorChord, sh) || '' : shapesIn ? '' : sh; }) } : undefined,
       none: why });
+  // (with both on show, the frame is where the picked one's shape lies: its box's copy is empty)
+  if (both) { const fs = [...svg.querySelectorAll('.fd-box')], bs = [bx, copy]; if (bs.some(b => b && inBox(both.mine, b))) fs.forEach((f, i) => { if (!inBox(both.mine, bs[i]!)) f.remove(); }); }
   const inside = (f: number, b = bx) => (f === 0 ? b.lo === 0 : (f >= b.lo && f <= b.hi) || (b === bx && !!copy && f >= copy.lo && f <= copy.hi));
   const bold = new Map<string, number>();       // "string,fret" → pitch class
   const tri = new Set<string>();                // of those, the triads' notes not in the shape

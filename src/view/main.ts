@@ -366,7 +366,7 @@ function dockChrome() {
 const drawScale = () => renderDock(scaleBox, {
   // (the neck's boxes and its chord scales are the key's: the same seven notes, whichever of them is home)
   T: tonicName(mapRoot(...home), ''), home: { name: tonicName(...place.key), minor: place.key[1] === 'm' }, key: { tonic: tonicName(...place.key), kind: place.key[1] },
-  keyName: homeCalled(...place.key), mode: home[2] ? MODE[home[2]].at : place.key[1] ? 5 : 0, setMode: chooseMode, chord: cardChord, level: settings.level, pair: pairInput(), ...(shownAlone ? { close: () => showListed(null) } : {}), ...toComposer, bass: overNeckBass, strip: scaleStrip,
+  keyName: homeCalled(...place.key), mode: home[2] ? MODE[home[2]].at : place.key[1] ? 5 : 0, setMode: chooseMode, chord: cardChord, level: settings.level, pair: pairInput(), keep: [sourceChord()?.name, toChord()?.name].filter((n): n is string => !!n), ...(shownAlone ? { close: () => showListed(null) } : {}), ...toComposer, bass: overNeckBass, strip: scaleStrip,
 });
 // in the blues: the same neck, the blues' scales beside it, and the chord on display or the one picked out (I7, IV7
 // or V7); the lead over it is in the right panel

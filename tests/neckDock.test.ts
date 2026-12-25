@@ -2,7 +2,7 @@
 // The neck under the map (src/view/neckDock.ts), rendered in-process: what it draws in a box, and what it names.
 import { describe, expect, it, vi } from 'vitest';
 import { askShape, stringMoves, bluesScale, DOT, modeBeside, modeScale, pentatonicOf, renderDock, showOnNeck } from '../src/view/neckDock';
-import { fx, pickBox, wire } from '../src/view/neck';
+import { boxIndex, fx, pickBox, wire } from '../src/view/neck';
 import { chordOf } from '../src/view/chordRead';
 import { readChord } from '../src/view/chordText';
 import { boxes, fingersFor, TUNING } from '../src/view/voicings';
@@ -346,6 +346,25 @@ describe('two of a kind to compare (F182, F183, F184; NECK-12, NECK-13)', () => 
     d.draw({ chord: chordOf('F'), pair: pairOf(0) }); expect(grip()).toBe(f2);
     d.draw({ chord: chordOf('G'), pair: undefined }); d.draw({ chord: chordOf('F') }); expect(grip()).toBe(f1);
   });
+  it('F192: each of the two chords keeps its own box, its shape there and which of a box’s two places; a chord not seen yet starts in the box on show', () => {
+    pickBox(0); showOnNeck('chord'); const d = make({ chord: chordOf('E7'), pair: { ...pairOf(0)!, items: [{ name: 'E7', role: 'sel' }, { name: 'Am', role: 'other' }] }, keep: ['E7', 'Am'] }), two = d.el;
+    const turn = (n: string, on: number, more: Partial<In> = {}) => d.draw({ chord: chordOf(n), pair: { items: [{ name: 'E7', role: 'sel' }, { name: 'Am', role: 'other' }], on, arrow: true, pick() {} }, ...more });
+    const lab = (up = false) => [...two.querySelectorAll<SVGGElement>('.boxlab:not(.all)')].filter(g => g.classList.contains('again') === up), press = (i: number, up = false) => { lab(up)[i].dispatchEvent(new MouseEvent('click', { bubbles: true })); d.draw(); };
+    const at = () => [d.words().split(/[,·]/)[0].trim(), [...two.querySelectorAll('.boxlab.on')].map(g => g.getAttribute('aria-label')!.match(/frets? .*$/)![0]).join()].join(' | ');
+    press(2); const s = two.querySelectorAll<HTMLElement>('.ds-pick [aria-label="Shape"] button'); s[1]?.click(); const e7 = at();
+    turn('Am', 1); expect(boxIndex(), 'not seen yet: the box on show').toBe(2); press(4); const am = at(); expect(am).not.toBe(e7);
+    turn('E7', 0); expect(at()).toBe(e7); turn('Am', 1); expect(at()).toBe(am);
+    // a look at another chord, the scale, and back: each is where it was
+    d.draw({ chord: chordOf('F'), pair: { items: [{ name: 'E7', role: 'sel' }, { name: 'F', role: 'other' }], on: 1, arrow: true, pick() {} } }); press(0); turn('Am', 1); expect(at()).toBe(am);
+    showOnNeck('scale'); d.draw(); press(1); showOnNeck('chord'); turn('E7', 0); expect(at()).toBe(e7);
+    // the same box, one of them 12 frets up
+    press(0, true); const up = at(); turn('Am', 1); press(0); turn('E7', 0); expect(at()).toBe(up);
+    // both at once: each from its own place, the arrows between the two shapes as they lie
+    press(2); turn('Am', 1); press(4); const b = [...two.querySelectorAll<HTMLElement>('.ds-both button')].find(x => x.textContent === 'Transition')!; const mine = at().split(' | ')[0]; b.click(); expect(d.words()).toContain(mine);
+    [...two.querySelectorAll<HTMLElement>('.ds-both button')].find(x => x.textContent === 'Transition')!.click();
+    // another key: its boxes are others, and nothing is kept
+    d.draw({ T: 'D', home: { name: 'D', minor: false }, key: { tonic: 'D', kind: '' }, keyName: 'D major' }); const box = boxIndex(); turn('E7', 0); expect(boxIndex()).toBe(box); pickBox(0); showOnNeck('scale');
+  });
   it('only what is looked at has a ✕ and a broken outline; the user’s own has neither', () => {
     showOnNeck('chord'); let gone = 0; const d = make({ chord: chordOf('F'), pair: pairOf(0, () => { gone++; }) });
     expect(d.chips()).toBe('F* ~C'); expect(d.el.querySelectorAll('.ds-subject .x-close').length).toBe(1); d.press('.ds-subject .x-close'); expect(gone).toBe(1);
@@ -389,6 +408,7 @@ describe('two of a kind to compare (F182, F183, F184; NECK-12, NECK-13)', () => 
     const both = (el: HTMLElement) => [...el.querySelectorAll('.ds-both button')].find(b => b.textContent === 'Transition') as HTMLButtonElement; let arrows = 0, held = 0, fingered = 0;
     for (const [from, to] of [['E7', 'Am'], ['G', 'C'], ['Dm7', 'G7'], ['F', 'C/E']]) for (let b = 0; b < 5; b++) {
       await new Promise(r => setTimeout(r, 20));      // (what each drawing left for the next frame is let go)
+      make({ home: { name: 'D', minor: false } });    // (another key: where the last pair stood is forgotten, F192)
       pickBox(b); showOnNeck('chord'); const w = `${from} → ${to}, box ${b}`, pr = (on: number): In['pair'] => ({ items: [{ name: from, role: 'sel' }, { name: to, role: 'other' }], on, arrow: true, pick() {} });
       const d = make({ chord: chordOf(from), pair: pr(0) }), alone = [d.words().split(',')[0]]; d.draw({ chord: chordOf(to), pair: pr(1) }); alone.push(d.words().split(',')[0]);
       for (const on of [0, 1]) { d.draw({ chord: chordOf(on ? to : from), pair: pr(on) }); both(d.el).click();
