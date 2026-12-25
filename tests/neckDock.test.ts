@@ -428,6 +428,12 @@ describe('two of a kind to compare (F182, F183, F184; NECK-12, NECK-13)', () => 
       d.press('.ds-both button', 'Transition'); d.press('.ds-both button', 'Full'); }
     expect(n).toBeGreaterThan(60); pickBox(0); showOnNeck('scale');
   });
+  it('the strings of triads change only while triads are shown: a box picked in Full leaves them (3–1, as they open)', () => {
+    make({ home: { name: 'D', minor: false } }); pickBox(0); showOnNeck('chord'); const d = make({ chord: chordOf('G7') }), now = () => d.el.querySelector('[aria-label="Strings"] [aria-pressed="true"]')!.textContent, set = (n: string) => [...d.el.querySelectorAll<HTMLButtonElement>('[aria-label="Strings"] button')].find(x => x.textContent === n)!;
+    d.press('.ds-both button', 'Triads'); const open = [0, 1, 2, 3, 4].map(b => { pickBox(b); d.draw(); return !set('3–1').hasAttribute('aria-disabled'); }); expect(open).toContain(false); expect(open).toContain(true);
+    const [no, yes] = [open.indexOf(false), open.indexOf(true)]; pickBox(yes); d.draw(); set('3–1').click(); d.press('.ds-both button', 'Full'); pickBox(no); d.draw(); pickBox(yes); d.draw(); d.press('.ds-both button', 'Triads'); expect(now()).toBe('3–1');
+    d.press('.ds-both button', 'Full'); pickBox(0); showOnNeck('scale');
+  });
   it('a control stands with what it is for: the fingers with the chord, never with a scale; what both chords share over their names, what is one’s own under them', () => {
     pickBox(0); showOnNeck('scale'); const d = make({ chord: chordOf('F'), pair: pairOf(0), bass() {} }), has = (t: string) => [...d.el.querySelectorAll('button')].some(b => b.textContent === t);
     expect(has('Fingers')).toBe(false); showOnNeck('chord'); d.draw(); expect(has('Fingers')).toBe(true);

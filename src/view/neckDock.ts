@@ -449,7 +449,7 @@ export function renderDock(el: HTMLElement, o: DockInput) {
   const hasSet = SETS.map((_, k) => here.some(tr => tr.set === k));
   const setNow = st.set < 0 ? (here.length ? -1 : null) : hasSet[st.set] ? st.set : (k => k >= 0 ? k : null)(hasSet.indexOf(true));
   // (a box pressed that has none on these strings: the strings shown are the ones chosen from here on, F195)
-  if (!probing && !st.both && triT && setNow !== null && setNow >= 0 && setNow !== st.set) { st.set = setNow; save(); }
+  if (!probing && triadsOn && !st.both && triT && setNow !== null && setNow >= 0 && setNow !== st.set) { st.set = setNow; save(); }
   // one of the triads is the one chosen, as one of the shapes is (F183), where one box and one set of strings are on show: the
   // others there stay in sight, quieter. In a box and its copy, the box pressed says which (F153)
   const triSet = triadsOn && !allOn && setNow !== null && setNow >= 0 ? here.filter(tr => tr.set === setNow) : [], triLow = triSet.filter(tr => inBox(tr.frets, bx)), triHigh = triSet.filter(tr => copy && inBox(tr.frets, copy));

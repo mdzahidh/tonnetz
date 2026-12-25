@@ -1093,13 +1093,13 @@ body[data-level="beginner"] .ds-neck .sc-lab:not(.dim) { transform: translateY(3
 .pc-temp.from { border-color: var(--mv-from); color: var(--mv-from); } .pc-temp.to { border-color: var(--mv-to); color: var(--mv-to); }
 .ds-subject .pc-temp .pc { height: auto; border: 0; border-radius: 0; padding: 0 11px 0 8px; }
 .pc-temp .x-close { width: 28px; height: auto; border-radius: 0; border-left: 1.5px solid currentColor; color: inherit; } .pc-temp .x-close svg { width: 13px; height: 13px; }
-/* the two chords in columns, under each what is its own (F199). The height is kept for two lines, so that the neck beside it stays where it
-   is; on a short window what is under the chosen one takes the whole width, in one line */
-.pc-grid { display: grid; grid-template-columns: minmax(0, 1fr) 22px minmax(0, 1fr); gap: 6px 4px; align-content: start; align-items: center; width: 100%; max-width: 340px; min-height: 88px; } .ds-subject:has(.pc-grid) { align-self: stretch; } .ds-both:has(.ds-row + .ds-row) + .pc-grid { min-height: 58px; }
+/* the two chords in columns, under each what is its own (F199), in one line, so that the dock is as high with a chord as with none and
+   neither the map nor the Composer moves as one is picked. The line under the second starts under its name, and reaches left where it is long */
+.pc-grid { display: grid; grid-template-columns: minmax(0, 1fr) 22px minmax(0, 1fr); gap: 6px 4px; align-content: start; align-items: center; width: 100%; max-width: 340px; min-height: 58px; } .ds-subject:has(.pc-grid) { align-self: stretch; }
 .pc-grid.solo { display: flex; flex-direction: column; align-items: flex-start; } .pc-grid > * { grid-row: 1; min-width: 0; } .pc-grid > .pc-arrow { grid-column: 2; }
-.pc-grid > .c0 { grid-column: 1; } .pc-grid > .c1 { grid-column: 3; } .pc-grid > .ds-tools { grid-row: 2; align-self: start; } .pc-grid .takeb.off { opacity: .4; cursor: default; } .pc-grid:not(.solo) .ds-line { flex-wrap: nowrap; gap: 5px; } .pc-grid .dbass select { max-width: 66px; }
-@media (max-height: 700px) { .pc-grid { min-height: 58px; } .pc-grid > .ds-tools { grid-column: 1 / -1; flex-direction: row; justify-self: start; } .pc-grid > .ds-tools.c1 { justify-self: end; min-width: calc(50% - 15px); }
-  .pc-grid:not(.solo) .dl { display: none; } .pc-grid:has([aria-label="Shape"] button:nth-child(4)) > .its.c1 { min-width: 0; } }
+.pc-grid > .c0 { grid-column: 1; } .pc-grid > .c1 { grid-column: 3; } .pc-grid .takeb.off { opacity: .4; cursor: default; } .pc-grid .dbass select { max-width: 66px; }
+.pc-grid > .ds-tools { grid-row: 2; grid-column: 1 / -1; flex-direction: row; justify-self: start; } .pc-grid > .ds-tools.c1 { justify-self: end; min-width: calc(50% - 15px); }
+.pc-grid:not(.solo) .ds-line { flex-wrap: nowrap; gap: 5px; } .pc-grid:not(.solo) .dl { display: none; } .pc-grid:has([aria-label="Shape"] button:nth-child(4)) > .its.c1 { min-width: 0; }
 /* what is said of it, under its controls, in the room left there; what does not fit opens from "more" */
 .nk-note { position: relative; height: 22px; }
 .nk-note .ds-what { position: absolute; inset: 0; margin: 0; line-height: 17px; overflow: hidden; color: var(--ink); max-height: max(17px, round(down, 100%, 17px)); }   /* (whole lines only) */
