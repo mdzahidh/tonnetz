@@ -5,7 +5,7 @@ import { chordOf, type Level } from './chordRead';
 import { readChord, typeOf, type TypedChord } from './chordText';
 import type { Preview } from './panel';
 import { pcOf, pretty } from './theory';
-import { countMinor, numeralFor, voiceMoves, type Key, type Quality } from './transitions';
+import { numeralFor, shownNumeral, voiceMoves, type Key, type Quality } from './transitions';
 
 const plain = (s: string) => s.replace(/♯/g, '#').replace(/♭/g, 'b');
 /** a chord's notes from the bottom: its bass, then the others from the root up */
@@ -63,6 +63,6 @@ const STEP = ['stays', 'goes up a half step', 'goes up a whole step', 'goes up a
 export function rootLine(from: TypedChord, to: TypedChord, key: Key, lv: Level): string {
   const d = mod(pcOf(to.root) - pcOf(from.root), 12), n = d > 6 ? 12 - d : d;
   if (lv === 'beginner') return d ? `The root moves ${n} fret${n > 1 ? 's' : ''} ${d > 6 ? 'down' : 'up'}.` : 'The root stays.';
-  const [x, y] = [from, to].map(c => countMinor(numeralFor(key, c)));
+  const [x, y] = [from, to].map(c => shownNumeral(numeralFor(key, c), key));
   return `${x && y ? `${x} → ${y} · ` : ''}The root ${STEP[d]}.`;
 }

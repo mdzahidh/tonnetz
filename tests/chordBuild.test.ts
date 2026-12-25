@@ -55,6 +55,17 @@ describe('from any chord to any other (F126)', () => {
     expect(rootLine(read('Am'), read('F#m7'), C, 'beginner')).toBe('The root moves 3 frets down.'); expect(rootLine(read('C'), read('Db'), C, 'beginner')).toBe('The root moves 1 fret up.');
     expect(rootLine(read('C'), read('C7'), C, 'beginner')).toBe('The root stays.');
   });
+  it('its numerals count from the major scale in every key: a flat only where the root is lower than that degree', () => {
+    const DEG: Record<string, number> = { I: 0, II: 2, III: 4, IV: 5, V: 7, VI: 9, VII: 11 }; let seen = 0;
+    for (const tonic of ['C', 'D♭', 'D', 'E♭', 'E', 'F', 'F♯', 'G', 'A♭', 'A', 'B♭', 'B']) for (const kind of ['', 'm'] as const)
+      for (const r of ['C', 'D♭', 'D', 'E♭', 'E', 'F', 'F♯', 'G', 'A♭', 'A', 'B♭', 'B']) for (const q of ['', 'm', '7']) {
+        if (r === tonic) continue;
+        const m = rootLine(read(tonic + kind), read(r + q), { tonic, kind }, 'intermediate').match(/→ ([♭♯]?)([IViv]+)/); if (!m) continue;
+        seen++; expect((DEG[m[2].toUpperCase()] + (m[1] === '♭' ? -1 : m[1] ? 1 : 0) + 12) % 12, `${r}${q} in ${tonic}${kind}: ${m[0]}`).toBe((pcOf(r) - pcOf(tonic) + 12) % 12);
+      }
+    expect(seen).toBeGreaterThan(300);
+    expect(rootLine(read('Am'), read('E7'), C, 'intermediate')).toMatch(/^vi → III7 /);
+  });
   it('its notes are those of the two chords, in the direction it is played', () => {
     const o = moveBetween(read('Am'), read('F#m7'), 'out'), i = moveBetween(read('Am'), read('F#m7'), 'in');
     expect([o.name, o.held.map(String).sort().join(' '), i.name]).toEqual(['F♯m7', 'A E', 'F♯m7']); expect(o.moves.length).toBeGreaterThan(0);
