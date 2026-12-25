@@ -798,7 +798,7 @@ export function renderDock(el: HTMLElement, o: DockInput) {
     return b;
   };
   /** a settled row of choices, with its name before it */
-  const row = (label: string, title: string, ...bs: HTMLElement[]) => H('span', { class: 'ds-pick', title }, label, H('div', { class: 'seg small', role: 'group', 'aria-label': label }, ...bs));
+  const row = (label: string, title: string, ...bs: HTMLElement[]) => H('span', { class: 'ds-pick', title }, H('span', { class: 'dl' }, label), H('div', { class: 'seg small', role: 'group', 'aria-label': label }, ...bs));
   // a grip players are taught is named as one; any other shape only as a shape that fits (RR3.5: say less)
   const shapes = alts.length > 1 ? [row('Shape', triadsOn ? 'The triads on these strings in this box' : 'The shapes of the chord in this box: a standard grip first, where one fits',
     ...alts.map(([fr, on, go], i) => pressed(String(i + 1), on, `Shape ${i + 1} of ${alts.length} in this box: ${fr}${!triadsOn && isStandard(chartFrets(fr)) ? ', a standard grip' : ''}`, go)))] : [];
