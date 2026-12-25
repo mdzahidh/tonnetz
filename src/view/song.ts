@@ -6,7 +6,7 @@ import { chordOf } from './chordRead';
 import type { TypedChord } from './chordText';
 import { everyGrip, type Frets } from './grips';
 import { pcOf, plainName, pretty, spellUp } from './theory';
-import { fingersFor, LAST_FRET, partsOf, TUNING, voicings } from './voicings';
+import { fingersFor, LAST_FRET, partsOf, threeOn, TUNING, voicings } from './voicings';
 
 /** a passage played `n` times before what follows (F162); its slots share this very object */
 export interface Repeat { n: number }
@@ -45,6 +45,9 @@ export function usualGrip(c: TypedChord): Frets | null {
   return usual.get(c.name)!;
 }
 export const gripOf = (s: Slot): Frets | null => { const c = s.name ? chordOf(s.name) : null; return c && (s.grip && plays(s.grip, c) ? s.grip : usualGrip(c)); };
+
+/** a triad: three notes on three strings side by side, as the neck's Triads puts them in; marked so, and played a note at a time (F211) */
+export const isTriad = (s: Slot): boolean => { const g = gripOf(s); return !!g && threeOn(g) >= 0 && new Set(pitches(g).map(m => mod(m, 12))).size === 3 && chordOf(s.name!)?.notes.length === 3; };
 
 // ---------------------------------------------------------------- the address
 const plain = (n: string) => n.replace(/♯/g, '#').replace(/♭/g, 'b').replace(/°/g, 'dim');
@@ -181,7 +184,8 @@ export function moveSong(slots: Slot[], from: string, to: string): Slot[] {
   return slots.map(s => {
     if (!s.name) return s;
     const name = moveNames([s.name], from, to)[0], fretted = s.grip?.filter((f): f is number => f !== null) ?? [], low = Math.min(...fretted), high = Math.max(...fretted);
-    const by = !fretted.length || low === 0 ? null : [up, up - 12].filter(d => low + d >= 1 && high + d <= 15).sort((a, b) => Math.abs(a) - Math.abs(b))[0];
+    // (a triad stays one: three strings go anywhere on the neck, F211)
+    const tri = isTriad(s) && !!s.grip, by = tri ? [up, up - 12].filter(d => low + d >= 0 && high + d <= LAST_FRET).sort((a, b) => Math.abs(a) - Math.abs(b))[0] : !fretted.length || low === 0 ? null : [up, up - 12].filter(d => low + d >= 1 && high + d <= 15).sort((a, b) => Math.abs(a) - Math.abs(b))[0];
     return { name, beats: s.beats, ...(s.rep ? { rep: s.rep } : {}), ...(by !== null && by !== undefined ? { grip: s.grip!.map(f => (f === null ? null : f + by)) } : {}) };
   });
 }

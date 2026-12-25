@@ -6,7 +6,7 @@
 // tensions 9 11 13). With a chord shown, the key's home is marked by a red star at each of its dots. Beside the neck, the scale's
 // table and its modes. The chord's scale and its avoid notes are here too, on the chord.
 import { soundPicker } from './guitars';
-import { asLeadingTone7, saysLess } from './chordRead';
+import { saysLess } from './chordRead';
 import { withBass } from './chordBuild';
 import type { Frets } from './grips';
 import { alsoPlain } from './homeMap';
@@ -20,11 +20,11 @@ import { info } from './info';
 import { popup } from './popup';
 import { scaleTip, type ScaleSaid } from './scaleTip';
 import { boxIndex, copyOf, frameOf, neckFrame, pcAt, pickBox, shapeNo, turnBox, wire, X0 } from './neck';
-import { closeButton, H, S, warnIcon, starPath } from './svg';
+import { closeButton, H, S, starPath } from './svg';
 import { INTERVALS, intervalNote, pcOf, pretty, spellUp } from './theory';
-import { fingerMoves, leastMove, steps, voiceSaid } from './shapeMoves';
+import { carriesAll, fingerMoves, fingerTravel, leastMove, leastTravel, steps, voiceSaid, voicesOf } from './shapeMoves';
 import type { Key } from './transitions';
-import { alteredInBox, bluesInBox, boxes, boxShapes, chordShapeIn, closeTriads, fingersFor, fretString, inBox, LAST_FRET, scaleInBox, shapeOf, TUNING, type Box, type Voicing } from './voicings';
+import { alteredInBox, bluesInBox, boxes, boxShapes, chordShapeIn, closeTriads, fingersFor, fretString, inBox, LAST_FRET, scaleInBox, shapeOf, threeOn, TUNING, type Box, type Voicing } from './voicings';
 
 
 
@@ -52,7 +52,7 @@ export const showOnNeck = (v: View) => { view = v; };
 /** a Show me from the book that asks for the triads on a string set (or all) and all the boxes (F85): set, as the
  *  controls would set them; the level still decides what is drawn (no triads at Beginner) */
 export const neckAsks = (o: { triads?: string; boxes?: 'all' }) => {
-  if (o.triads) { st.triads = true; st.set = o.triads === 'all' ? -1 : SETS.indexOf(o.triads.replace('-', '–')); }
+  if (o.triads) { st.triads = true; triStrings.clear(); st.set = o.triads === 'all' ? -1 : SETS.indexOf(o.triads.replace('-', '–')); }
   if (o.boxes === 'all') st.all = true;
   view = 'chord'; save();
 };
@@ -62,8 +62,6 @@ let asked: { c: TypedChord; frets: Frets; fresh: boolean;
   /** full or triads, for as long as this chord is on show: the user's own choice stands and comes back with the next chord */
   triads?: boolean } | null = null;
 export const askShape = (c: TypedChord, frets: Frets | null) => { asked = frets && { c, frets, fresh: true, triads: threeOn(frets) >= 0 }; if (frets) { view = 'chord'; st.all = false; } };
-/** the string set of a grip on three strings side by side, as a triad is played; −1 for any other */
-const threeOn = (g: Frets) => { const on = g.flatMap((f, s) => (f === null ? [] : [s])); return on.length === 3 && on[2] - on[0] === 2 ? on[0] : -1; };
 /** a box and its copy 12 frets up hold the same shape an octave apart: is the copy's the one chosen (F153)? */
 let high = false;
 const sameNotes = (a: TypedChord, b: TypedChord) => pcOf(a.root) === pcOf(b.root) && pcOf(a.bass ?? a.root) === pcOf(b.bass ?? b.root) && a.notes.map(pcOf).join() === b.notes.map(pcOf).join();
@@ -202,6 +200,8 @@ let bluesPick = 0;
  *  one of the two (or of the user's own two, while another is looked at), so turning from one to the other shows two voicings side by side; a new chord starts from its first */
 const picks = new Map<string, Map<string, number>>();
 const pickOf = (c: TypedChord, what: string) => picks.get(c.name)?.get(what) ?? 0;
+/** the three strings each chord's triads are on, as it was last seen (F209): `st.set` is those of the chord on show */
+const triStrings = new Map<string, number>();
 const setPick = (c: TypedChord, what: string, n: number) => { if (!picks.has(c.name)) picks.set(c.name, new Map()); picks.get(c.name)!.set(what, n); };
 
 /** where each of the two chords was last seen: its box, and whether 12 frets up (F192). Turning back to a chord turns the neck back
@@ -225,8 +225,9 @@ let noteOpen = false, syncNote = () => {};
 popup({ el: () => document.querySelector('.nk-note'), open: () => noteOpen && !!document.querySelector('.nk-note'),
   close: () => { noteOpen = false; syncNote(); }, back: () => document.querySelector<HTMLElement>('.nk-more') });
 // the working behind the voices' total, a small table (F205), open until a click outside it
-let whyOpen = false, syncWhy = () => {};
-popup({ el: () => document.querySelector('.vl-why'), open: () => whyOpen && !!document.querySelector('.vl-why'), close: () => { whyOpen = false; syncWhy(); }, back: () => document.querySelector<HTMLElement>('.vl-see') });
+type Why = '' | 'voices' | 'hand';
+let whyOpen: Why = '', shutOf: Why = '', syncWhy = () => {};
+popup({ el: () => document.querySelector('.vl-why'), open: () => !!whyOpen && !!document.querySelector('.vl-why'), close: () => { shutOf = whyOpen; whyOpen = ''; syncWhy(); setTimeout(() => { shutOf = ''; }); }, back: () => document.querySelector<HTMLElement>(`.vl-see[data-of="${shutOf}"]`) });
 new ResizeObserver(() => requestAnimationFrame(() => syncNote())).observe(document.body);
 /** a picked note's radius, in the drawing's units: two on neighboring strings (30 apart) or frets keep a clear gap, outlines and all */
 export const DOT = 11.5;
@@ -247,12 +248,13 @@ const chartFrets = (c: string) => (c.includes('-') ? c.split('-') : [...c]).map(
 export interface StringMove { s: number; from: number | null; to: number | null }
 export const stringMoves = (a: Frets, b: Frets): StringMove[] => a.flatMap((f, s) => (f === null && b[s] === null ? [] : [{ s, from: f, to: b[s] }]));
 /** the shape the other of the two chords has on this neck, found by the same steps as the one drawn, which stop there */
-interface Shaped { grip: Frets | null; triad: number[] | null; name?: string; box: number; up: boolean }
-let probing = false, probed: Shaped = { grip: null, triad: null, box: 0, up: false };
+interface Shaped { grip: Frets | null; triad: number[] | null; name?: string; box: number; up: boolean; /** the strings its triads are on */ set: number }
+let probing = false, probed: Shaped = { grip: null, triad: null, box: 0, up: false, set: 3 };
 function shapeOfOther(o: DockInput, c: TypedChord): Shaped {
-  const was = asked, wasHigh = high, at = places.get(c.name); if (asked?.fresh) asked = null;
+  const was = asked, wasHigh = high, wasSet = st.set, at = places.get(c.name); if (asked?.fresh) asked = null;
   if (at) high = at.up;
-  probing = true; probed = { grip: null, triad: null, box: at?.box ?? boxIndex(), up: high }; try { renderDock(document.createElement('div'), { ...o, chord: c, strip: undefined }); } finally { probing = false; asked = was; high = wasHigh; }
+  st.set = triStrings.get(c.name) ?? st.set; if (st.set < 0) st.set = 3;
+  probing = true; probed = { grip: null, triad: null, box: at?.box ?? boxIndex(), up: high, set: st.set }; try { renderDock(document.createElement('div'), { ...o, chord: c, strip: undefined }); } finally { probing = false; asked = was; high = wasHigh; st.set = wasSet; }
   return probed;
 }
 
@@ -263,8 +265,8 @@ export function renderDock(el: HTMLElement, o: DockInput) {
   if (beginner && !o.blues) modePick = home.minor ? 5 : 0;
   if (!probing) {
     const now = [c?.name, ...(o.pair?.items.map(x => x.name) ?? []), ...(o.keep ?? [])], where = `${home.name}|${home.minor}`;
-    if (placedIn !== where) { placedIn = where; places.clear(); picks.clear(); }
-    if (c) for (const m of [picks, places]) for (const k of [...m.keys()]) if (!now.includes(k)) m.delete(k);
+    if (placedIn !== where) { placedIn = where; places.clear(); picks.clear(); triStrings.clear(); }
+    if (c) for (const m of [picks, places, triStrings]) for (const k of [...m.keys()]) if (!now.includes(k)) m.delete(k);
   }
   let fromSong: number[] | null = null;
   const triadsOn = (asked && c && sameNotes(asked.c, c) ? asked.triads ?? st.triads : st.triads) && !beginner, shapeOn = !triadsOn, allOn = st.all && !beginner;
@@ -364,7 +366,9 @@ export function renderDock(el: HTMLElement, o: DockInput) {
   if (!probing) {
     const on = v === 'chord' ? c!.name : '', at = places.get(on);
     if (on !== seen && at && !asked?.fresh && !allOn) { turnBox(at.box); high = at.up; }
-    // (the strings chosen for triads hold from chord to chord: one with no triad on them in this box is shown in the nearest that has one, F195)
+    const its = triStrings.get(on);
+    if (on !== seen && its !== undefined && !asked?.fresh) st.set = st.both && its < 0 ? 3 : its;
+    // (each chord has its own strings for triads, F209; one not seen yet starts on those on show, and where it has no triad on them in this box, in the nearest that has one, F195)
     const q = on && on !== seen && triadsOn && !st.both && !allOn && st.set >= 0 && !asked?.fresh && sc ? triadsIn(c!, sc) : [];
     if (q.length) {
       const ts = closeTriads(q[Math.min(pickOf(c!, 'triad'), q.length - 1)].pcs, LAST_FRET).filter(x => x.set === st.set), lies = (b: Box) => ts.some(x => inBox(x.frets, b) || (!!b.again && inBox(x.frets, b.again))), now = all[boxIndex()];
@@ -480,17 +484,19 @@ export function renderDock(el: HTMLElement, o: DockInput) {
   const myGrip: Frets | null = v !== 'chord' || allOn ? null : triadsOn ? triGrip : (up ? copyV : shownIn(at0))?.frets ?? null;
   if (probing) { probed = { ...probed, grip: myGrip, triad: triT?.pcs ?? null, name: triT?.name }; return; }
   if (v === 'chord' && !allOn) places.set(c!.name, { box: at0, up: high });
+  if (v === 'chord' && triadsOn) triStrings.set(c!.name, st.set);
   const pr2 = v === 'chord' && o.pair ? o.pair : null, other2 = pr2 && st.both && !allOn ? readChord(pr2.items[1 - pr2.on].name) : null, other = other2?.ok ? other2.chord : null;
   const both = (() => {
     if (!pr2 || !other) return null;
     const so = shapeOfOther(o, other); let me = myGrip, its = so.grip;
-    // (triads move on the same three strings: where one of the two has none there in this box, it is the one nearest the other)
+    // (each on its own three strings, F209: where one of the two has none there in its box, it is the one nearest the other)
     if (triadsOn) {
-      const on = (g: Frets | null) => (g && threeOn(g) === st.set ? g : null), fit3 = (pcs: number[] | null | undefined, far: (f: number, i: number) => number): Frets | null => { if (!pcs) return null;
-        const all3 = closeTriads(pcs, LAST_FRET).filter(t => t.set === st.set).map(t => ({ t, d: t.frets.reduce((a, f, i) => a + far(f, i), 0) })), t = all3.sort((p, q) => p.d - q.d)[0]?.t; return t ? Array.from({ length: 6 }, (_, s) => t.frets[s - t.set] ?? null) : null; };
-      const beside3 = (g: Frets) => (f: number, i: number) => Math.abs(f - g[st.set + i]!);
-      me = on(me); its = on(its); if (!me && !its) me = fit3(triT?.pcs, f => Math.abs(f - (bx.lo + bx.hi) / 2));
-      if (me && !its) its = fit3(so.triad, beside3(me)); else if (its && !me) me = fit3(triT?.pcs, beside3(its));
+      if (!triStrings.has(other.name)) triStrings.set(other.name, so.set);
+      const on = (g: Frets | null, set: number) => (g && threeOn(g) === set ? g : null), fit3 = (pcs: number[] | null | undefined, set: number, far: (f: number, s: number) => number): Frets | null => { if (!pcs) return null;
+        const all3 = closeTriads(pcs, LAST_FRET).filter(t => t.set === set).map(t => ({ t, d: t.frets.reduce((a, f, i) => a + far(f, set + i), 0) })), t = all3.sort((p, q) => p.d - q.d)[0]?.t; return t ? Array.from({ length: 6 }, (_, s) => t.frets[s - t.set] ?? null) : null; };
+      const beside3 = (g: Frets) => { const has = g.filter((f): f is number => f !== null), mid = has.reduce((a, f) => a + f, 0) / has.length; return (f: number, s: number) => Math.abs(f - (g[s] ?? mid)); };
+      me = on(me, st.set); its = on(its, so.set); if (!me && !its) me = fit3(triT?.pcs, st.set, f => Math.abs(f - (bx.lo + bx.hi) / 2));
+      if (me && !its) its = fit3(so.triad, so.set, beside3(me)); else if (its && !me) me = fit3(triT?.pcs, st.set, beside3(its));
     }
     if (!me || !its) return null;
     // (where only one of the two has its shape 12 frets up as well, both are shown in the lower place)
@@ -498,26 +504,40 @@ export function renderDock(el: HTMLElement, o: DockInput) {
     const mine = down(me, its), theirs = down(its, me), [a, b] = pr2.on ? [theirs, mine] : [mine, theirs], [ca, cb] = pr2.on ? [other, c!] : [c!, other];
     return { a, b, ca, cb, mine, theirs, other, theirTriad: so.name, theirTriadPcs: so.triad, theirBox: { box: so.box, up: so.up }, moves: stringMoves(a, b) };
   })();
-  // with both on show, the shape of the chord being tried (the one only looked at, else the second) whose voices move least from the other's as
-  // it stands, over the whole neck, and what shows it (F202, F204): offered, never chosen for the player
-  const leastShape = () => {
+  // with both on show, two shapes of the chord being tried (the one only looked at, else the second), over the whole neck and, for triads, on any
+  // three strings: the smoothest, whose voices move least from the other's as it stands, and the easiest, to which the fingers travel least
+  // (F202, F204, F208), and what shows each: offered, never chosen for the player
+  const nextShapes = () => {
     if (!both || !pr2) return null;
     const m = pr2.items[1].close || !pr2.items[0].close ? 1 : 0, into = m === 0, [cm, cf, fixed] = m ? [both.cb, both.ca, both.a] : [both.ca, both.cb, both.b], mine = m === pr2.on;
-    interface At { frets: Frets; box: number; up: boolean; k: number; key: string }
+    interface At { frets: Frets; box: number; up: boolean; k: number; key: string; set: number }
     const q = parts(cm), tri = mine ? triT && { pcs: triT.pcs, name: triT.name } : null, pcs3 = triadsOn ? tri?.pcs ?? both.theirTriadPcs : null, name3 = tri?.name ?? both.theirTriad;
     const lift = (fr: Frets, b: Box) => { const up = fr.map(f => (f === null ? null : f + 12)); return inBox(up, b) && fingersFor(up) ? up : null; };
     const at = all.flatMap((b, i): At[] => {
-      if (triadsOn) return (pcs3 ? closeTriads(pcs3, LAST_FRET) : []).filter(x => x.set === st.set && inBox(x.frets, b)).map((x, k) => ({ frets: Array.from({ length: 6 }, (_, s) => x.frets[s - x.set] ?? null), box: i, up: false, k, key: `${name3} ${st.set} ${b.lo}` }));
-      return boxShapes(q.pcs, q.bass, q.optional, b, q.voice, !beginner).flatMap((w, k) => { const up = b.again && !b.up ? lift(w.frets, b.again) : null; return [{ frets: w.frets, box: i, up: false, k, key: `${b.lo}` }, ...(up ? [{ frets: up, box: i, up: true, k, key: `${b.lo}` }] : [])]; });
+      if (triadsOn) return (pcs3 ? closeTriads(pcs3, LAST_FRET) : []).filter(x => inBox(x.frets, b)).map((x, _, l) => ({ frets: Array.from({ length: 6 }, (_, s) => x.frets[s - x.set] ?? null), box: i, up: false, k: l.filter(y => y.set === x.set).indexOf(x), key: `${name3} ${x.set} ${b.lo}`, set: x.set }));
+      return boxShapes(q.pcs, q.bass, q.optional, b, q.voice, !beginner).flatMap((w, k) => { const up = b.again && !b.up ? lift(w.frets, b.again) : null; return [{ frets: w.frets, box: i, up: false, k, key: `${b.lo}`, set: st.set }, ...(up ? [{ frets: up, box: i, up: true, k, key: `${b.lo}`, set: st.set }] : [])]; });
     });
     const at3 = (c: TypedChord, g: Frets): TypedChord => { if (!triadsOn) return c; const has = new Set(g.flatMap((f, s) => (f === null ? [] : [pcAt(s, f)]))), ix = c.notes.flatMap((n, i) => (has.has(pcOf(n)) ? [i] : [])); return { ...c, notes: ix.map(i => c.notes[i]), formula: ix.map(i => c.formula[i]) }; };
-    const now = m ? both.b : both.a, best = leastMove(fixed, at3(cf, fixed), at3(cm, now), into, at); if (!best) return null;
-    const { box, up, k, key: slot } = best.shape, b = all[box], many = at.filter(x => x.box === box && !x.up).length > 1;
-    const less = (g => g.filter(f => f !== null).length)(now) - best.shape.frets.filter(f => f !== null).length;
-    const go = H('button', { type: 'button', class: 'mode-chip least', 'data-total': best.total, title: `${fretString({ frets: best.shape.frets } as Voicing)}, the ${b.shape} (${shapeNo(b.shape)}) box${up ? ' 12 frets up' : ''}${many ? `, shape ${k + 1}` : ''}: ${best.total} half step${best.total === 1 ? '' : 's'}${less > 0 ? `, ${less} note${less > 1 ? 's' : ''} fewer` : ''}` }, `Show me the smoothest ${cm.name}`);
-    // (and it is the chord chosen from then on, F205)
-    go.addEventListener('click', () => { if (mine) places.set(cf.name, both.theirBox); places.set(cm.name, { box, up }); setPick(cm, slot, k); if (mine) { turnBox(box); high = up; redraw(); } else pr2.pick(m); });
-    return { total: best.total, go, into, fixed: cf, moving: cm };
+    const now = m ? both.b : both.a, smooth = leastMove(fixed, at3(cf, fixed), at3(cm, now), into, at), easy = leastTravel(fixed, into, at), travel = into ? fingerTravel(now, fixed) : fingerTravel(fixed, now), told = into ? voicesOf(now, fixed).total : voicesOf(fixed, now).total;
+    // (a triad may stand where it does only for being nearest the other: from here on it is the one picked there)
+    const stay = () => {
+      const s = threeOn(fixed), pcs = mine ? both.theirTriadPcs : triT?.pcs, name = mine ? both.theirTriad : triT?.name; if (s < 0 || !pcs) return;
+      const fr = fixed.slice(s, s + 3).map(f => f!), was = mine ? both.theirBox.box : at0, order = [was, ...all.keys()], low = order.find(i => inBox(fr, all[i])), i = low ?? order.find(k => all[k].again && inBox(fr, all[k].again!)); if (i === undefined) return;
+      const own3 = closeTriads(pcs, LAST_FRET).filter(x => x.set === s), here3 = own3.filter(x => inBox(x.frets, all[i])), row = here3.length ? here3 : own3.filter(x => all[i].again && inBox(x.frets, all[i].again!)), k = row.findIndex(x => x.frets.every((f, j) => f === fr[j] || (low === undefined && f === fr[j] - 12)));
+      places.set(cf.name, { box: i, up: low === undefined }); triStrings.set(cf.name, s); if (k >= 0) setPick(cf, `${name} ${s} ${all[i].lo}`, k);
+    };
+    const go = ({ shape }: { shape: At }, kind: string, total: number, says: string[]) => {
+      const { frets, box, up, k, key: slot, set } = shape, b = all[box], many = at.filter(x => x.box === box && !x.up && x.key === slot).length > 1, less = (g => g.filter(f => f !== null).length)(now) - frets.filter(f => f !== null).length;
+      const el = H('button', { type: 'button', class: 'mode-chip least', 'data-kind': kind, 'data-total': total, title: `${fretString({ frets } as Voicing)}, the ${b.shape} (${shapeNo(b.shape)}) box${up ? ' 12 frets up' : ''}${triadsOn ? `, strings ${SETS[set]}` : ''}${many ? `, shape ${k + 1}` : ''}: ${says.join('; ')}${less > 0 ? `; ${less} note${less > 1 ? 's' : ''} fewer` : ''}` }, `the ${kind} ${cm.name}`);
+      // (and it is the chord chosen from then on, F205; the other stays as it stands)
+      el.addEventListener('click', () => { if (triadsOn) stay(); else if (mine) places.set(cf.name, both.theirBox); places.set(cm.name, { box, up }); if (triadsOn) triStrings.set(cm.name, set); setPick(cm, slot, k); if (mine) { turnBox(box); high = up; if (triadsOn) st.set = set; save(); redraw(); } else pr2.pick(m); });
+      return el;
+    };
+    const better = !!smooth && smooth.total < told, lighter = !!easy && (travel === null || easy.total < travel), voices = (n: number) => `the voices move ${n} half step${n === 1 ? '' : 's'} in all`, hands = (n: number) => `finger travel ${n} in all`;
+    // (the easiest shape may be as smooth as any: then one button says both)
+    const one = better && lighter && (into ? voicesOf(easy!.shape.frets, fixed) : voicesOf(fixed, easy!.shape.frets)).total === smooth!.total && carriesAll(...(into ? [at3(cm, easy!.shape.frets), at3(cf, fixed)] : [at3(cf, fixed), at3(cm, easy!.shape.frets)]) as [TypedChord, TypedChord], into ? voicesOf(easy!.shape.frets, fixed) : voicesOf(fixed, easy!.shape.frets));
+    const offers = one ? [go(easy!, 'smoothest and easiest', easy!.total, [voices(smooth!.total), hands(easy!.total)])] : [...(better ? [go(smooth!, 'smoothest', smooth!.total, [voices(smooth!.total)])] : []), ...(lighter ? [go(easy!, 'easiest', easy!.total, [hands(easy!.total)])] : [])];
+    return { better, lighter, offers, smooth: !!smooth, travel: easy?.total ?? null, into, fixed: cf, moving: cm };
   };
   const { svg, x, y } = neckFrame(bx, all, keyName, home.minor && !majPent,
     `The ${keyName} neck: ${v === 'chord' ? c!.name : scaleName}, ${allOn ? 'all boxes' : `the ${bx.shape} box${copy ? ', and again 12 frets up' : ''}`}`,
@@ -841,16 +861,13 @@ export function renderDock(el: HTMLElement, o: DockInput) {
   // a grip players are taught is named as one; any other shape only as a shape that fits (RR3.5: say less)
   const shapes = alts.length > 1 ? [row('Shape', triadsOn ? 'The triads on these strings in this box' : 'The shapes of the chord in this box: a standard grip first, where one fits',
     ...alts.map(([fr, on, go], i) => pressed(String(i + 1), on, `Shape ${i + 1} of ${alts.length} in this box: ${fr}${!triadsOn && isStandard(chartFrets(fr)) ? ', a standard grip' : ''}`, go)))] : [];
-  let groups: HTMLElement[] = [], strings: HTMLElement[] = [];
+  let groups: HTMLElement[] = [];
   if (v === 'chord' && triadsOn) {
-    // the strings the triads are on, by the low string first, as players look for them
-    groups = shapes;
-    strings = [row('Strings', 'The three strings each triad is on, 6 the low E', ...[0, 1, 2, 3, -1].map(k => {
-      const none = !both && !!triT && (k < 0 ? !here.length : !hasSet[k]);
-      return pressed(k < 0 ? 'All' : SETS[k], both ? st.set === k : setNow === k,
-        none ? `No ${triT!.name} triad on ${k < 0 ? 'any string set' : `strings ${SETS[k]}`} in ${st.all ? 'any box' : 'this box'}`
-          : k < 0 ? 'Triads on every string set' : `Triads on strings ${SETS[k]} (6 is the low E)`, () => { st.set = k; if (k < 0) st.both = false; }, none);
-    }))];
+    // the strings this chord's triads are on, the low string first, as players look for them: a menu where Bass is for the full chord (F209)
+    const cur = both ? st.set : setNow ?? st.set, sel = H('select', { 'aria-label': 'Strings' }, ...[0, 1, 2, 3, -1].map(k => H('option', { value: String(k), ...(k === cur ? { selected: '' } : {}),
+      ...(k !== cur && (both ? k < 0 : !!triT && (k < 0 ? !here.length : !hasSet[k])) ? { disabled: '' } : {}) }, k < 0 ? 'All' : SETS[k]))) as HTMLSelectElement;
+    sel.addEventListener('change', set(() => { st.set = Number(sel.value); }));
+    groups = [H('label', { class: 'dbass', title: `The three strings ${c!.name}’s triads are on, 6 the low E${both ? '' : '. Dim: none on those in this box'}` }, H('span', { class: 'dl' }, 'Strings'), sel), ...shapes];
   } else if (v === 'chord') {
     groups = [...shapes];
     // which of its notes is the lowest (F130, F144): here, because it changes the shape, the box and the strings
@@ -874,13 +891,12 @@ export function renderDock(el: HTMLElement, o: DockInput) {
     return b;
   };
   const ownRef = () => { const b = H('button', { type: 'button', class: 'mode-chip inline own', title: `Show ${ownName} on the neck, beside ${homeLabel}` }, ownName!); b.addEventListener('click', compare); return b; };
-  const outside = !!sc?.outside && !bl && !(c && asLeadingTone7(c, o.key));   // (B°7 in A minor is the key's G♯°7)
+  // (whether it is outside the key, and why it is there, is the panel's to say: here it is about the guitar, F210)
   // (its shape as drawn beside its name, small: x32010, F205. Written by the style sheet, so the name alone is the button's text)
   const chip = (name: string, role: 'sel' | 'other' | 'one', on: boolean, go: () => void, end = '') => {
     const fr = both ? (end === ' to' ? both.b : both.a) : on ? (triadsOn ? triGrip : gripNow?.frets) : null, grip = fr ? fretString({ frets: fr } as Voicing) : '';
     const b = H('button', { type: 'button', class: `pc ${role}${end}`, 'aria-pressed': String(on),
-      title: outside && role !== 'other' && c?.name === name ? `${name}: outside ${keyName}` : `Show ${name} on the neck`, ...(grip ? { 'data-grip': grip, 'aria-label': `${name}, ${grip}` } : {}) }, name,
-      ...(outside && role !== 'other' && c?.name === name ? [warnIcon(14)] : []));
+      title: `Show ${name} on the neck`, ...(grip ? { 'data-grip': grip, 'aria-label': `${name}, ${grip}` } : {}) }, name);
     b.addEventListener('click', go);
     return b;
   };
@@ -914,24 +930,28 @@ export function renderDock(el: HTMLElement, o: DockInput) {
   // leaves out, said: C11 without its 3rd, Cm13 without its 5th and 11, decision 24)
   const sounded = gripNow ? new Set(gripNow.frets.flatMap((f, s) => (f === null ? [] : [pcAt(s, f)]))) : new Set<number>();
   const left = gripNow && c ? c.formula.filter((_, i) => !sounded.has(pcOf(c.notes[i]))) : [];
-  const lines: (string | Node)[][] = []; let work: HTMLElement | null = null;     // (the table behind the voices' total)
+  const lines: (string | Node)[][] = []; let work: Record<'voices' | 'hand', HTMLElement[]> | null = null;     // (the tables behind the two totals: what the voices do, how far the fingers go)
   if (v === 'chord') {
     if (gripNow && !both) lines.push([H('span', { class: 'ds-grip' }, `${isStandard(gripNow.frets) ? 'A standard grip' : 'A shape that fits'}${left.length ? `, without its ${left.map(ordinal).join(' and ')}` : ''}`)]);
     if (both) {
-      const v = voiceSaid(both.ca, both.a, both.cb, both.b, o.key), n = `${v.total} half step${v.total === 1 ? '' : 's'}`, ls = leastShape(), more = !!ls && ls.total < v.total, vl = beginner ? null : v.vl, code = (g: Frets) => H('span', { class: 'gr' }, `(${fretString({ frets: g } as Voicing)})`);
-      const see = H('button', { type: 'button', class: 'vl-see', 'aria-expanded': String(whyOpen) }, 'see why'); see.addEventListener('click', () => { whyOpen = !whyOpen; syncWhy(); });
+      const v = voiceSaid(both.ca, both.a, both.cb, both.b, o.key), n = `${v.total} half step${v.total === 1 ? '' : 's'}`, ls = nextShapes(), more = !!ls?.better, vl = beginner ? null : v.vl, code = (g: Frets) => H('span', { class: 'gr' }, `(${fretString({ frets: g } as Voicing)})`);
+      const see = (of: 'voices' | 'hand') => { const b = H('button', { type: 'button', class: 'vl-see', 'data-of': of, 'aria-expanded': 'false' }, 'see why'); let shut = false; b.addEventListener('pointerdown', () => { shut = shutOf === of; }); b.addEventListener('click', () => { whyOpen = whyOpen === of || shut ? '' : of; shut = false; syncWhy(); }); return b; };
       const row = (cells: string[], cls = '', tag: 'td' | 'th' = 'td') => H('tr', { class: cls }, ...cells.map(x => H(tag, {}, x)));
-      work = H('div', { class: 'vl-why', role: 'dialog', 'aria-label': `Why ${n}` }, H('table', {}, row([both.ca.name, both.cb.name, 'Half steps'], '', 'th'), ...[...v.rows].reverse().map(x => row([x.from || '–', x.to || '–', !x.from ? 'comes in' : !x.to ? 'drops out' : x.by ? steps(x.by) : 'stays'], x.by ? 'go' : '')), row(['Total', '', String(v.total)], 'sum')),
-        ...(vl === null ? [] : [H('p', {}, H('b', {}, `Least possible: ${vl}`), ` (VL). ${v.least}, octaves aside.`)]));
-      lines.push([H('b', {}, beginner ? 'The voices' : 'Voice leading'), ...(beginner ? [] : [info('vl')]), ' total ', H('b', { class: more ? 'vl-more' : '' }, n), vl === null ? '' : vl < v.total ? `, least possible is ${vl} (VL)` : ', the least possible (VL)', ' ', see]);
-      if (ls && more) lines.push([`${ls.into ? 'Into' : 'From'} this ${ls.fixed.name} `, code(ls.into ? both.b : both.a), ' ', ls.go]);
-      else if (ls && (v.vl !== null || triadsOn)) lines.push([`The smoothest ${ls.moving.name} ${ls.into ? 'into' : 'from'} this ${ls.fixed.name}`]);
+      const voices = [H('table', {}, row([both.ca.name, both.cb.name, 'Half steps'], '', 'th'), ...[...v.rows].reverse().map(x => row([x.from || '–', x.to || '–', !x.from ? 'comes in' : !x.to ? 'drops out' : x.by ? steps(x.by) : 'stays'], x.by ? 'go' : '')), row(['Total', '', String(v.total)], 'sum')),
+        ...(vl === null ? [] : [H('p', {}, H('b', {}, `Least possible: ${vl}`), ` (VL). ${v.least}, octaves aside.`)])];
+      const far = fingerTravel(both.a, both.b), so = (n: number, what: string) => (n ? [`${n} ${what}${n > 1 ? 's' : ''}`] : []);
+      work = { voices, hand: !hand ? [] : [H('table', { class: 'of-hand' }, row(['Finger', 'Goes', 'Travel'], '', 'th'), ...hand.map(m => { const f = m.from && m.to ? Math.abs(m.from.f - m.to.f) : 0, s = m.from && m.to ? Math.abs(m.from.s - m.to.s) : 0, d = m.how === 'lift' || m.how === 'land' ? 1 : f + s;
+        return row([String(m.k), m.how === 'lift' ? 'lifts' : m.how === 'land' ? 'comes down' : [...so(f, 'fret'), ...so(s, 'string')].join(', ') || 'stays', String(d)], d ? 'go' : ''); }), row(['Total', '', String(far)], 'sum')),
+        H('p', {}, 'A fret or a string is 1; so is a finger that lifts or comes down. The app’s own count.')] };
+      lines.push([H('b', {}, beginner ? 'The voices' : 'Voice leading'), ...(beginner ? [] : [info('vl')]), ' total ', H('b', { class: more ? 'vl-more' : '' }, n), vl === null ? '' : vl < v.total ? `, least possible is ${vl} (VL)` : ', the least possible (VL)', ' ', see('voices')]);
+      if (hand && ls?.travel) lines.push([H('b', {}, beginner ? 'The fingers' : 'Finger travel'), ' total ', H('b', { class: `ft${ls.lighter ? ' vl-more' : ''}` }, String(far)), ls.lighter ? `, least on this neck is ${ls.travel}` : ', the least on this neck', ' ', see('hand')]);
+      else if (hand) lines.push([H('b', {}, beginner ? 'The fingers' : 'Finger travel'), ' total ', H('b', { class: 'ft' }, String(far)), ' ', see('hand')]);
+      if (ls?.offers.length) lines.push([`${ls.into ? 'Into' : 'From'} this ${ls.fixed.name} `, code(ls.into ? both.b : both.a), ', show me ', ...ls.offers.flatMap((b, i) => (i ? [' or ', b] : [b]))]);
+      if (ls?.smooth && !ls.better && (v.vl === null ? triadsOn : v.vl < v.total)) lines.push([`The smoothest ${ls.moving.name} ${ls.into ? 'into' : 'from'} this ${ls.fixed.name}`]);
       lines.push(...[...v.pulls, ...v.more].map(l => [l]), ...(hand ? [] : [['No fingering to offer for one of these, so no arrows']])); }
     else if (st.both && other) lines.unshift([triadsOn ? 'No triads to move between here' : `No shape of ${myGrip ? other.name : c!.name} in this box: try another`]);
     if (!both && triNow && triT) lines.push([H('span', { class: 'ds-grip' }, `${triT.name} in ${invTag(triT.pcs, triNow.inv)[1].replace(/^the (.*) in the bass$/, 'close position, its $1 in the bass')}`)]);
     if (!both) lines.push([`Notes: ${c!.notes.map(n => alsoPlain(pretty(n), o.key)).join(' ')}`]);
-    if (outside) lines.push([H('span', { class: 'warn' }, warnIcon(), `Outside ${keyName}`)]);
-    else if (beginner) lines.push([`In ${keyName}`]);
     // (which scale players use over the three chords is said once, with the scales, under the list: F75)
     // (the numbers count from its root, as the legend says; an unnamed chord's 1 is said here)
     if (!beginner && !both) lines.push([H('span', { class: 'ds-how' }, ...(less ? [`Numbered from ${pretty(one)}`]
@@ -944,8 +964,8 @@ export function renderDock(el: HTMLElement, o: DockInput) {
   // (what the triads drawn need said comes with it; their choice, where there are two, stays with the controls)
   for (const e of caption) if (!(e as HTMLElement).classList.contains('alts')) lines.push([H('span', { class: 'cc-said' }, e.textContent ?? '')]);
   const said = H('div', { class: 'ds-what' }, ...lines.map((l, i) => H('span', { class: 'said' }, ...l, ...(!i && v === 'scale' && five ? [info(five.kb)] : []))));      // (what the neck is, the ? beside it says)
-  const moreB = H('button', { type: 'button', class: 'nk-more', hidden: '' }), note = H('div', { class: 'nk-note', role: 'note', 'aria-label': `About ${subjectName} on the neck` }, said, moreB, ...(work ? [work] : [])); if (!work && !probing) whyOpen = false;
-  syncWhy = () => { work?.classList.toggle('open', whyOpen); note.querySelector('.vl-see')?.setAttribute('aria-expanded', String(whyOpen)); }; syncWhy();
+  const moreB = H('button', { type: 'button', class: 'nk-more', hidden: '' }), note = H('div', { class: 'nk-note', role: 'note', 'aria-label': `About ${subjectName} on the neck` }, said, moreB, ...(work ? [H('div', { class: 'vl-why', role: 'dialog' })] : [])); if (!work && !probing) whyOpen = '';
+  syncWhy = () => { const card = note.querySelector('.vl-why'), k = whyOpen; card?.classList.toggle('open', !!k && !!work?.[k].length); if (k && work) { card?.setAttribute('aria-label', k === 'hand' ? 'Why: the fingers' : 'Why: the voices'); card?.replaceChildren(...work[k]); } note.querySelectorAll<HTMLElement>('.vl-see').forEach(b => b.setAttribute('aria-expanded', String(b.dataset.of === k))); }; syncWhy();
   syncNote = () => { note.classList.toggle('open', noteOpen); moreB.hidden = !noteOpen && said.scrollHeight <= said.clientHeight + 2; moreB.textContent = noteOpen ? 'less' : 'more'; moreB.setAttribute('aria-expanded', String(noteOpen)); };
   moreB.addEventListener('click', () => { noteOpen = !noteOpen; syncNote(); });
   requestAnimationFrame(() => syncNote());
@@ -992,7 +1012,7 @@ export function renderDock(el: HTMLElement, o: DockInput) {
       H('div', { class: `ds-tools c${on}` }, group(...bassEl, ...alt3, ...mine), ...(shapes.length ? [group(...shapes)] : [])), ...(its.length ? [H('div', { class: `ds-tools its c${1 - on}` }, group(...its))] : []));
   };
   const subject = H('div', { class: 'ds-subject' }, ...(v === 'scale' ? [line(scaleChip, ...besideChip), ...(!bl && !ownSc ? [line(howMany)] : [])]
-    : [H('div', { class: 'ds-both' }, line(...(beginner ? [] : [howFull]), fingers, ...way), ...(strings.length ? [line(...strings)] : [])), columns()]));
+    : [H('div', { class: 'ds-both' }, line(...(beginner ? [] : [howFull]), fingers, ...way)), columns()]));
   const legendEl = neckKey(), marks = H('div', { class: 'ds-marks' }, H('span', { class: 'ds-help' }), ...(legendEl ? [legendEl] : []));
   // the two rows over the frets say whose they are, quietly, a faint line between them; one ⓘ for both (F166, F180)
   const head = (cls: string, whose: string, what: string, ...more: Node[]) => H('div', { class: `boxhead ${cls}` }, H('span', {}, whose, H('span', { class: 'w' }, what)), ...more);

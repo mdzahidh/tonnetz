@@ -94,12 +94,18 @@ export function playChords(chords: Sounding[], step: (i: number | null) => void,
 
 // ---------------------------------------------------------------- in time (the Composer)
 /** `start`: the beat it stands at on the timeline, where a repeat plays it at another (the metronome counts the bars as written) */
-export interface Timed { notes: number[] | null; beats: number; start?: number }
+export interface Timed { notes: number[] | null; beats: number; start?: number; /** a note at a time, not together (a triad, F211) */ broken?: boolean }
+/** three notes one at a time, up and back (low, middle, high, middle) in eighth notes, begun afresh with each chord; quicker in a chord too short for all
+ *  three. Each rings until its string is struck again */
+export function broken(ms: number[], beats: number): { at: number; beats: number; m: number }[] {
+  const step = Math.min(0.5, beats / 3), n = Math.floor(beats / step + 1e-6), of = (k: number) => [0, 1, 2, 1][k % 4], ks = [...Array(n).keys()];
+  return ks.map(k => { const next = ks.find(j => j > k && of(j) === of(k)); return { at: k * step, beats: (next === undefined ? beats : next * step) - k * step, m: ms[of(k)] }; });
+}
 /** what sounds when, in beats from `from`: each slot's notes (the rest of one it starts inside), and the metronome's
  *  clicks, the first of each bar marked. Pure */
 export function schedule(slots: Timed[], from: number, meter: number): { notes: { at: number; beats: number; ms: number[] }[]; clicks: { at: number; first: boolean }[]; end: number } {
   let t = 0;
-  const notes = slots.flatMap(s => { const a = t; t += s.beats; const b = Math.max(a, from); return s.notes && t > b ? [{ at: b - from, beats: t - b, ms: s.notes }] : []; });
+  const notes = slots.flatMap(s => { const a = t; t += s.beats; const b = Math.max(a, from); if (s.notes?.length === 3 && s.broken) return broken(s.notes, s.beats).filter(x => a + x.at >= from - 1e-6).map(x => ({ at: a + x.at - from, beats: x.beats, ms: [x.m] })); return s.notes && t > b ? [{ at: b - from, beats: t - b, ms: s.notes }] : []; });
   const clicks: { at: number; first: boolean }[] = []; let u = 0;
   for (const s of slots) { for (let k = Math.max(0, Math.ceil(from - u)); k < s.beats; k++) clicks.push({ at: u + k - from, first: ((s.start ?? u) + k) % meter === 0 }); u += s.beats; }
   return { notes, clicks, end: Math.max(0, t - from) };

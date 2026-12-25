@@ -3,7 +3,7 @@
 import { describe, expect, it } from 'vitest';
 import { readChord, type TypedChord } from '../src/view/chordText';
 import type { Frets } from '../src/view/grips';
-import { fingerMoves, pulls, carriesAll, leastMove, steps, vlOf, voiceSaid, voicesOf } from '../src/view/shapeMoves';
+import { fingerMoves, fingerTravel, leastTravel, pulls, carriesAll, leastMove, steps, vlOf, voiceSaid, voicesOf } from '../src/view/shapeMoves';
 import { boxes, boxShapes, partsOf } from '../src/view/voicings';
 
 const X = null, chord = (n: string): TypedChord => { const r = readChord(n); if (!r.ok) throw new Error(n); return r.chord; };
@@ -50,5 +50,11 @@ describe('between two shapes (F201)', () => {
         const count = (g: Frets) => g.filter(f => f !== null).length; expect([vs.length + r.dropped.length, vs.length + r.added.length], w).toEqual([count(x), count(y)]); expect(r.added.length * r.dropped.length, w).toBe(0);
         if (carriesAll(ca, cb, r)) expect(r.total, w).toBeGreaterThanOrEqual(least); } }
     expect(n).toBeGreaterThan(500);
+  });
+  it('F208: finger travel counts each fret and string a finger goes, one for a finger that lifts or comes down; the same there and back; the easiest is the least of them', () => {
+    expect(fingerTravel(Copen, Copen)).toBe(0); expect(fingerTravel(Copen, [X, 0, 2, 2, 1, 0])).toBe(3);       // (C → Am: the ring finger alone, two strings and a fret)
+    expect(fingerTravel([8, 10, 10, 9, 8, 8], [3, 5, 5, 4, 3, 3])).toBe(20);     // (a barre slid five frets, four fingers)
+    const all = boxes(0, false).flatMap(b => { const q = partsOf(chord('Am')); return boxShapes(q.pcs, q.bass, q.optional, b, q.voice, true); }); let n = 0;
+    for (const v of all) { const t = fingerTravel(Copen, v.frets); expect(t).toBe(fingerTravel(v.frets, Copen)); if (t !== null) { n++; expect(leastTravel(Copen, false, all)!.total).toBeLessThanOrEqual(t); } } expect(n).toBeGreaterThan(5);
   });
 });

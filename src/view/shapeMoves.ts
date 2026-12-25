@@ -49,6 +49,17 @@ export function leastMove<T extends { frets: Frets }>(fixed: Frets, cf: TypedCho
   return best ? { shape: best.shape, total: best.total } : null;
 }
 
+/** how far the hand goes between two shapes, in a usual fingering: each finger that is in both, its frets and strings; one more for each that
+ *  lifts or comes down. The app's own count (F208); null where a shape has no fingering */
+export function fingerTravel(a: Frets, b: Frets): number | null {
+  const m = fingerMoves(a, b); return m && m.reduce((t, x) => t + (x.from && x.to && x.how !== 'lift' && x.how !== 'land' ? Math.abs(x.from.f - x.to.f) + Math.abs(x.from.s - x.to.s) : 1), 0);
+}
+/** the shape the fingers reach with the least travel from (or into) a given one; of equals, the one whose voices move less */
+export function leastTravel<T extends { frets: Frets }>(fixed: Frets, into: boolean, shapes: T[]): { shape: T; total: number } | null {
+  const best = shapes.flatMap(shape => { const [a, b] = into ? [shape.frets, fixed] : [fixed, shape.frets], total = fingerTravel(a, b); return total === null ? [] : [{ shape, total, by: voicesOf(a, b).total }]; }).sort((x, y) => x.total - y.total || x.by - y.by)[0];
+  return best ? { shape: best.shape, total: best.total } : null;
+}
+
 export interface Pull { from: string; to: string; /** 0: in place; n: the note it pulls to is n octaves higher (or lower); null: not in the shape */ off: number | null }
 /** the notes of the first chord that pull to one of the second's (a leading tone, a 7th, a suspended note), and whether these two shapes
  *  give each what it pulls to, in its own octave */

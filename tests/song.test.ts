@@ -3,9 +3,9 @@
 import { describe, expect, it } from 'vitest';
 import { chordOf } from '../src/view/chordRead';
 import { tonicName } from '../src/view/homeMap';
-import { heard, schedule } from '../src/view/play';
+import { broken, heard, schedule } from '../src/view/play';
 import { chordsOf, modeOf, progressionsOf } from '../src/view/progressions';
-import { clear, gripText, lengthOf, LONGEST, MOST, moveInto, moveNames, moveSong, moveTo, plays, put, putAt, readSong, remove, setLength, slotAt, usualGrip, writeSong, type Song } from '../src/view/song';
+import { clear, gripOf, gripText, isTriad, lengthOf, LONGEST, MOST, moveInto, moveNames, moveSong, moveTo, plays, put, putAt, readSong, remove, setLength, slotAt, usualGrip, writeSong, type Song } from '../src/view/song';
 import { pcOf } from '../src/view/theory';
 import { numeralFor, type Key } from '../src/view/transitions';
 import { boxes, boxShapes, fingersFor, partsOf } from '../src/view/voicings';
@@ -83,6 +83,17 @@ describe('played in time (DO-5, DO-14)', () => {
     expect(schedule(s, 0, 3).clicks.filter(c => c.first).map(c => c.at)).toEqual([0, 3, 6]);
   });
   it('from the middle of a chord, the rest of it sounds', () => { const p = schedule(s, 4.5, 4); expect(p.notes).toEqual([{ at: 0, beats: 2.5, ms: [55] }]); expect(p.clicks[0]).toEqual({ at: 0.5, first: false }); expect(p.end).toBe(2.5); });
+});
+
+describe('a triad in the Composer (F211)', () => {
+  const has = (t: string) => readSong(t, 4).map(isTriad);
+  it('is a chord of three notes on three strings side by side, and no other shape is', () => { expect(has('C/G.4.xx555x_G/B.2.xxx433_C.4.x32010_C_Am/C.1.xxx555_r_G7.4.323001')).toEqual([true, true, false, false, true, false, false]); });
+  it('is played one note at a time, low to high and back, all three even in one beat, inside its own time; other chords as before', () => {
+    expect(broken([55, 60, 64], 4).map(x => [x.at, x.m])).toEqual([[0, 55], [0.5, 60], [1, 64], [1.5, 60], [2, 55], [2.5, 60], [3, 64], [3.5, 60]]);
+    for (let b = 1; b <= 16; b++) { const q = broken([1, 2, 3], b); expect(new Set(q.map(x => x.m)).size).toBe(3); expect(new Set(q.map(x => x.at)).size).toBe(q.length); for (const x of q) { expect(x.beats).toBeGreaterThan(0); expect(x.at + x.beats).toBeLessThanOrEqual(b + 1e-6); } }
+    const s = [{ notes: [55, 60, 64], beats: 2, broken: true }, { notes: [40, 47, 52], beats: 1 }], p = schedule(s, 0, 4); expect(p.notes.map(n => n.ms.length)).toEqual([1, 1, 1, 1, 3]); expect(p.end).toBe(3); expect(schedule(s, 1, 4).notes.map(n => [n.at, ...n.ms])).toEqual([[0, 64], [0.5, 60], [1, 40, 47, 52]]);
+  });
+  it('stays a triad in another key, all twelve, open strings or not', () => { for (const [k, g] of [['C/E', 'xxx988'], ['C/G', 'xx555x'], ['G', 'xx543x'], ['C/E', 'xx201x'], ['C/E', 'xxx-12-13-12']]) for (const to of ['Db', 'D', 'Eb', 'E', 'F', 'Gb', 'G', 'Ab', 'A', 'Bb', 'B']) { const s = [{ name: k, beats: 4, grip: readSong(`${k.replace('/', '/')}.4.${g}`, 4)[0].grip }]; if (!s[0].grip || !isTriad(s[0])) continue; const m = moveSong(s, 'C', to); expect(isTriad(m[0]), `${k} ${g} in ${to}: ${m[0].name} ${gripText(gripOf(m[0])!)}`).toBe(true); } });
 });
 
 describe('what is heard now (DO-5)', () => {

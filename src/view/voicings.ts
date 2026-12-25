@@ -10,6 +10,8 @@ import { standardness, taught } from './grips';
 import type { TypedChord } from './chordText';
 import { pcOf } from './theory';
 
+/** the string set of a grip on three strings side by side, as a triad is played (0: the three low ones); −1 for any other */
+export const threeOn = (g: (number | null)[]) => { const on = g.flatMap((f, s) => (f === null ? [] : [s])); return on.length === 3 && on[2] - on[0] === 2 ? on[0] : -1; };
 export const TUNING = [40, 45, 50, 55, 59, 64];       // E2 A2 D3 G3 B3 E4 (MIDI), low string first
 export interface Voicing {
   frets: (number | null)[];       // per string, low E first; null is muted
