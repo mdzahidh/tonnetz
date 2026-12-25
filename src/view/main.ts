@@ -57,6 +57,8 @@ const settings = { layers: { ...BARE, color: 'mm' } as Layers, mode: 'key' as 'k
   composerOpen: false,
   /** the dock's height, as dragged (null: as tall as a neck the dock's full width needs) */
   dockH: null as number | null,
+  /** the Composer's rows, in px, as dragged; null: the usual (F194) */
+  compH: null as number | null,
   /** the right panel's width, as dragged (null: its usual width) */
   panelW: null as number | null,
   /** the move's card folded to its head (F101) */
@@ -83,6 +85,7 @@ try {
   if (typeof s.dockOpen === 'boolean') settings.dockOpen = s.dockOpen;
   settings.composerOpen = s.composerOpen === true;
   if (typeof s.dockH === 'number') settings.dockH = s.dockH;
+  if (typeof s.compH === 'number') settings.compH = s.compH;
   if (typeof s.panelW === 'number') settings.panelW = s.panelW;
   settings.moveFolded = s.moveFolded === true;
   if (s.layers?.colour) settings.layers.color = s.layers.colour;      // saved before the switch to US spelling
@@ -223,32 +226,44 @@ function openComposer(on: boolean) {
   if (on) composer.el.focus({ preventScroll: true }); else compName.b.focus({ preventScroll: true });
 }
 const dockBody = H('div', { class: 'dock-body' }, scaleBox);
-// its height: a grip on its top edge, dragged (or the arrow keys); a double click (or Enter) gives back the height
-// the neck needs
-const dockGrip = H('div', { class: 'dock-grip', role: 'separator', 'aria-orientation': 'horizontal', 'aria-label': 'The neck’s height', tabindex: '0',
-  title: 'Drag to change the height; double-click for the height the neck needs' });
+// each of the two has its own height (F194): a grip on its own top edge, dragged (or the arrow keys); a double click (or Enter)
+// gives back the usual height. The Composer's is there in rows, where there are more of them than are in sight
+const gripOf = (label: string, usual: string) => H('div', { class: 'dock-grip', role: 'separator', 'aria-orientation': 'horizontal', 'aria-label': label, tabindex: '0', title: `Drag to change the height; double-click for ${usual}` });
+const dockGrip = gripOf('The neck’s height', 'the height the neck needs'), compGrip = gripOf('The Composer’s height', 'the usual rows'); compGrip.classList.add('of-comp');
 // the neck's help: at the fretboard's top left, over the string names (put back each time the neck is drawn)
 const neckGuide = neckHelp();
-const dock = H('section', { class: 'dock', 'aria-label': 'The neck and the Composer' }, dockGrip, compSec, H('div', { class: 'dock-neck' }, dockBar, dockBody));
-{
-  const bodyH = () => dockBody.getBoundingClientRect().height;
-  const setH = (h: number | null) => { settings.dockH = h === null ? null : Math.round(h); fitPanels(); };
-  dockGrip.addEventListener('pointerdown', e => {
-    if (!settings.dockOpen) return;
-    e.preventDefault(); dockGrip.setPointerCapture(e.pointerId); dock.classList.add('sizing');
-    const y0 = e.clientY, h0 = bodyH();
-    const move = (m: PointerEvent) => setH(h0 + y0 - m.clientY);
-    const up = () => { dockGrip.removeEventListener('pointermove', move); dock.classList.remove('sizing'); save(); };
-    dockGrip.addEventListener('pointermove', move);
-    dockGrip.addEventListener('pointerup', up, { once: true }); dockGrip.addEventListener('pointercancel', up, { once: true });
+const dock = H('section', { class: 'dock', 'aria-label': 'The neck and the Composer' }, compSec, H('div', { class: 'dock-neck' }, dockGrip, dockBar, dockBody));
+function sizeBy(grip: HTMLElement, height: () => number, set: (h: number | null) => void) {
+  grip.addEventListener('pointerdown', e => {
+    e.preventDefault(); grip.setPointerCapture(e.pointerId); dock.classList.add('sizing');
+    const y0 = e.clientY, h0 = height();
+    const move = (m: PointerEvent) => set(h0 + y0 - m.clientY);
+    const up = () => { grip.removeEventListener('pointermove', move); dock.classList.remove('sizing'); save(); };
+    grip.addEventListener('pointermove', move);
+    grip.addEventListener('pointerup', up, { once: true }); grip.addEventListener('pointercancel', up, { once: true });
   });
-  dockGrip.addEventListener('dblclick', () => { setH(null); save(); });
-  dockGrip.addEventListener('keydown', e => {
+  grip.addEventListener('dblclick', () => { set(null); save(); });
+  grip.addEventListener('keydown', e => {
     const d = e.key === 'ArrowUp' ? 24 : e.key === 'ArrowDown' ? -24 : 0;
-    if (d) { e.preventDefault(); setH(bodyH() + d); save(); }
-    else if (e.key === 'Enter') { e.preventDefault(); setH(null); save(); }
+    if (d) { e.preventDefault(); set(height() + d); save(); }
+    else if (e.key === 'Enter') { e.preventDefault(); set(null); save(); }
   });
 }
+sizeBy(dockGrip, () => dockBody.getBoundingClientRect().height, h => { settings.dockH = h === null ? null : Math.round(h); fitPanels(); });
+sizeBy(compGrip, () => compRows, h => { settings.compH = h === null ? null : Math.max(60, Math.round(h)); composer.fit(); fitPanels(); });
+/** the Composer's rows in sight, in px, and what they are by default */
+let compRows = 0, compUsual = 0;
+/** how tall the Composer's rows stand: by default three at most, then they scroll, and fewer where the map would lose the key's
+ *  region (two at the least); as dragged, from one row to all of them, within what leaves the map a strip */
+function rowsHeight(lines: number, h: number) {
+  const map = svg.getBoundingClientRect().height, neck = settings.dockOpen ? SIDE_H + 18 : 42, room = wide.matches ? Math.max(2, Math.floor((map - neck - 52 - mapNeed()) / h)) : 3;
+  compUsual = Math.min(lines, ROWS_USUAL, room) * h;
+  const most = Math.max(compUsual, Math.min(lines * h, wide.matches ? map - 80 - 52 - (settings.dockOpen ? dockBody.offsetHeight + 24 : 42) : lines * h));
+  compRows = settings.compH === null ? compUsual : Math.max(h, Math.min(most, settings.compH));
+  compGrip.hidden = lines * h <= Math.min(h, compUsual) + 1;
+  return compRows;
+}
+const ROWS_USUAL = 3;
 
 // The right panel (wide screens): folded to a rail until it has something to show (a chord, a note, the blues'
 // form), then open; it never folds itself, only its button does. Its left edge drags for its width
@@ -425,11 +440,10 @@ const composer = makeComposer({
   // (moved to another key, home goes with it: the same kind of key, the same mode)
   move: tonic => { const r = pcOf(tonic); setHome(settings.mode === 'blues' ? [r, 'm'] : [home[2] ? mod(r - pcOf(keyOf().tonic) + place.key[0], 12) : r, place.key[1]], place.mode); },
   called: t => { const k = keyOf(); return settings.mode === 'blues' ? `Blues in ${t}` : homeCalled(pcOf(t), k.kind, k.mode); },
-  // (over the neck as it can at least stand, two rows whatever the height; with the neck folded there is room for more)
-  room: h => (wide.matches ? Math.max(2, Math.floor((svg.getBoundingClientRect().height - (settings.dockOpen ? SIDE_H + 18 : 42) - 52 - mapNeed()) / h)) : 3),
+  height: rowsHeight,
   changed: () => { const n = composer?.count() ?? 0; compName.num.textContent = n ? String(n) : ''; requestAnimationFrame(fitPanels); },
 });
-compSec.append(composer.el);
+compSec.append(compGrip, composer.el);
 /** a chord chosen on the timeline, chosen in the view it is seen in: in the blues, one of its three where it is one */
 function chooseChord(c: TypedChord) {
   if (settings.mode === 'key') { chordEv.pick?.(c); return; }
@@ -574,7 +588,9 @@ function fitPanels() {
     // names are (A − d)/N times the readable size and the neck's (d − fixed)/k times, equal at d = (fixed·N + k·A)/(N + k)
     const sc = neckScale(), N = mapNeed(), A = mapH - chromeH - TOP_H, fixed = sc?.fixed ?? 18;
     const over = beside ? 0 : fixed - 18, need = (beside ? paneW - sideW(paneW) : paneW) / asp + 18 + over;
-    const auto = Math.min(A - N, need, mapH / 2 - chromeH, sc ? (sc.fixed * N + sc.k * A) / (N + sc.k) : Infinity);
+    // (as if the Composer stood at its usual height: dragging it takes from the map, never from the neck, F194)
+    const inRows = composer.inRows(), more = inRows ? compRows - compUsual : 0, A1 = A + more;
+    const auto = Math.min(A1 - N, need, mapH / 2 - chromeH + more, sc ? (sc.fixed * N + sc.k * A1) / (N + sc.k) : Infinity);
     const side = dockBody.querySelector<HTMLElement>('.ds-side'), controls = beside ? Math.max(SIDE_H, (side ? [...side.children].filter(e => !e.classList.contains('nk-note')).reduce((b, e) => Math.max(b, (e as HTMLElement).offsetTop + (e as HTMLElement).offsetHeight), 0) - side.offsetTop : 0) + 41) : NECK_MIN / asp + 18 + over;
     root.setProperty('--dock-body-h', `${Math.round(Math.min(most, Math.max(controls, settings.dockH ?? auto)))}px`);
     root.setProperty('--dock-cover', `${dock.offsetHeight + 10}px`);

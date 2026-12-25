@@ -626,10 +626,10 @@ button.alt[aria-pressed="true"] { border-color: var(--accent); color: var(--acce
 /* the grip on the dock's top edge: drag it for the dock's height (wide screens, open) */
 .dock-grip { display: none; }
 @media (min-width: 1101px) {
-  .dock:not(.folded) .dock-grip { display: block; position: absolute; left: 0; right: 0; top: -7px; height: 14px; cursor: ns-resize; z-index: 4; touch-action: none; }
+  .dock:not(.folded) .dock-neck > .dock-grip, .dock-comp:has(.composer.inrows) > .dock-grip:not([hidden]) { display: block; position: absolute; left: 0; right: 0; top: -7px; height: 14px; cursor: ns-resize; z-index: 4; touch-action: none; }
   .dock-grip::after { content: ''; position: absolute; left: 50%; top: 3px; width: 48px; height: 8px; margin-left: -24px; border-radius: 4px;
     background: var(--mute); border: 2px solid var(--card); box-sizing: border-box; }
-  .dock-grip:hover::after, .dock.sizing .dock-grip::after { background: var(--ink); }
+  .dock-grip:hover::after, .dock-grip:active::after { background: var(--ink); }
   .dock-grip:focus-visible { outline: none; } .dock-grip:focus-visible::after { outline: 2px solid var(--accent); outline-offset: 1px; }
   .dock.sizing, .dock.sizing * { user-select: none; -webkit-user-select: none; cursor: ns-resize; }
 }

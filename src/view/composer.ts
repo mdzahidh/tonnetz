@@ -30,8 +30,8 @@ interface Host {
   move(tonic: string): void;
   /** what that home is called: E minor, E Dorian, Blues in E */
   called(tonic: string): string;
-  /** how many rows of this height there is room for, with the map still readable */
-  room(rowH: number): number;
+  /** in rows: how tall they stand together, for so many of this height; what is more scrolls (F194) */
+  height(lines: number, rowH: number): number;
   /** its height, or how many chords it holds, changed */
   changed(): void;
 }
@@ -72,6 +72,8 @@ export function makeComposer(host: Host) {
     try {
       if (worked && !mine) { mine = true; const old = localStorage.getItem(STORE), r = old && JSON.parse(old).row; if (r && r !== linked) localStorage.setItem(`${STORE}-before`, old); }
       if (mine) localStorage.setItem(STORE, JSON.stringify({ row, meter, bpm, rows }));
+      // (a linked song not worked on: the view chosen is the user's all the same, their own song untouched)
+      else localStorage.setItem(STORE, JSON.stringify({ ...JSON.parse(localStorage.getItem(STORE) || '{}'), rows }));
     } catch { /* no storage */ }
     const u = new URL(location.href), set = (k: string, v: string) => { if (on && v) u.searchParams.set(k, v); else u.searchParams.delete(k); };
     set('row', row); set('meter', meter === 4 ? '' : String(meter)); set('bpm', bpm === TEMPO ? '' : String(bpm));
@@ -163,7 +165,7 @@ export function makeComposer(host: Host) {
     const { slots, at } = song, by = TOP + TALL + 7, BASS = bassH(), ROW = rowH(), bars = perBeat.length, inside: (Node)[] = [];
     lanes.replaceChildren(H('span', { style: `top:${by + 12}px`, title: 'The lowest note of each shape, higher where it is higher in pitch' }, 'Bass'));
     const lines = barL[bars - 1] + 1, one = lines === 1, sum = one ? endX(bars - 1) : 0, place = (l: number) => `top:${l * ROW}px;height:${ROW}px;`;
-    el.classList.toggle('inrows', rows); track.style.width = one ? `${sum + 40}px` : '100%'; track.style.height = `${lines * ROW}px`; scroll.style.height = rows ? `${Math.min(lines, host.room(ROW)) * ROW}px` : '';
+    el.classList.toggle('inrows', rows); track.style.width = one ? `${sum + 40}px` : '100%'; track.style.height = `${lines * ROW}px`; scroll.style.height = rows ? `${host.height(lines, ROW)}px` : '';
     const starts = new Set(slots.flatMap((s, i) => (s.rep && slots[i - 1]?.rep !== s.rep ? [startOf(slots, i)] : [])));
     for (let i = 0; i <= bars; i++) {
       if (i === bars || i && barL[i] !== barL[i - 1]) inside.push(H('div', { class: 'cline' + (i === bars ? ' end' : ''), style: `${place(barL[i - 1])}left:${endX(i - 1)}px` }));
@@ -338,7 +340,7 @@ export function makeComposer(host: Host) {
   });
   // (in rows: laid out again when the window's width, or the room over the neck, changes)
   new ResizeObserver(() => { if (rows && !stop && scroll.clientWidth && scroll.clientWidth !== wide) requestAnimationFrame(draw); }).observe(scroll);
-  return { el, /** the window's height changed */ fit() { if (rows && host.read().open) scroll.style.height = `${Math.min(barL[barL.length - 1] + 1, host.room(rowH())) * rowH()}px`; }, linked: linked !== null && song.slots.length > 0, draw, paint, keep: () => keep(false), halt, /** played, or paused where it is: Space, from anywhere (F187) */ toggle, count: () => song.slots.filter(s => s.name).length,
+  return { el, inRows: () => rows && host.read().open, /** the window's height changed */ fit() { if (rows && host.read().open) scroll.style.height = `${host.height(barL[barL.length - 1] + 1, rowH())}px`; }, linked: linked !== null && song.slots.length > 0, draw, paint, keep: () => keep(false), halt, /** played, or paused where it is: Space, from anywhere (F187) */ toggle, count: () => song.slots.filter(s => s.name).length,
     /** chords put in from anywhere else in the app: where they begin on the very chord chosen here, it is not put in twice (F124) */
     take(cs: TypedChord[]) { const s = here(), on = s?.name ? chordOf(s.name) : null, all = on && cs.length > 1 && sameChord(cs[0], on) ? cs.slice(1) : cs; add(all.map(c => ({ name: c.name, beats: meter })), false, all !== cs); },
     /** the chord on the neck, in the shape drawn there */
