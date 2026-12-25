@@ -330,9 +330,10 @@ export function renderDock(el: HTMLElement, o: DockInput) {
     if (lineT !== T || lineKey !== keyMode && !lineHeld) lineFrom = keyMode;
     lineT = T; lineKey = keyMode; lineHeld = false;
     const chip = (i: number) => {
-      // (the key's own mode wears the home's red; the chord's scale the chord's color)
+      // (home has a solid frame in home's red; what is only looked at a broken one, as everywhere, F184: the scale of the chord on
+      // show in that chord's color, Locrian, which is no home, in ink: F193)
       const g = MODE_GROUPS.findIndex(([, is]) => is.includes(i));
-      const b = H('button', { type: 'button', class: `mode-chip ${['maj', 'min', 'dim'][g]}` + (i === keyMode ? ' key' : '') + (i === chordModeIx ? ' chord' : ''), 'aria-pressed': String(i === modePick) },
+      const b = H('button', { type: 'button', class: `mode-chip ${['maj', 'min', 'dim'][g]}` + (i === homeMode ? ' home' : i === modePick ? ' look' : '') + (i === chordModeIx ? ` chord${o.pair?.on === 1 ? ' to' : ''}` : ''), 'aria-pressed': String(i === modePick) },
         H('b', {}, names[i]), H('span', {}, ` ${MODES[i][0]}`));
       scaleTip(b, () => { const s = modeScale(T, i); return { ...s, more: `${i === keyMode ? `${keyName}, the key you picked` : s.more}${i === chordModeIx ? `. The scale of ${c!.name}, the chord you picked` : ''}` }; });
       b.addEventListener('click', () => turnTo(i));
@@ -820,7 +821,7 @@ export function renderDock(el: HTMLElement, o: DockInput) {
   const cap = (t: string) => t[0].toUpperCase() + t.slice(1);
   // the chord's scale, named: where it is one of the key's modes, a chip like theirs that turns the table to it
   const scaleRef = () => {
-    const b = H('button', { type: 'button', class: 'mode-chip inline' + (chordModeIx === keyMode ? ' key' : ''), 'aria-pressed': 'false',
+    const b = H('button', { type: 'button', class: 'mode-chip inline' + (chordModeIx === homeMode ? ' home' : ''), 'aria-pressed': 'false',
       title: chordModeIx === modePick ? 'Show it on the neck' : `Show ${names[chordModeIx]} ${MODES[chordModeIx][0]} on the neck, beside ${homeLabel}` }, H('b', {}, names[chordModeIx]), ` ${MODES[chordModeIx][0]}`);
     b.addEventListener('click', compare);
     return b;
