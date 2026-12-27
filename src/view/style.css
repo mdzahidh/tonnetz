@@ -1407,7 +1407,7 @@ svg.map .seam path, .seam-key path { fill: var(--accent); }
 .crep { position: absolute; z-index: 2; width: 0; pointer-events: none; color: var(--ink); } .crep::before { content: ''; position: absolute; top: 0; bottom: 6px; left: 0; width: 3.5px; background: currentColor; } .crep.z::before { left: -3.500px; }
 .crepg { position: absolute; top: 1px; left: 3px; display: inline-flex; align-items: center; gap: 3px; height: 17px; padding-right: 3px; background: var(--card); cursor: ew-resize; pointer-events: auto; touch-action: none; } .crep.z .crepg { left: auto; right: 3px; padding: 0 0 0 4px; }
 .crepg b { font-size: var(--fs-small); line-height: 16px; white-space: nowrap; }
-.ctimes { display: flex; align-items: center; gap: 8px; padding: 6px 9px; font-size: var(--fs-ui); } .ctimes b { min-width: 20px; text-align: center; } .cmenu .ctimes .cicon { display: grid; width: 30px; height: 28px; padding: 0; border: 1px solid var(--line-strong); }
+.ctimes { display: flex; align-items: center; gap: 8px; padding: 6px 9px; font-size: var(--fs-ui); } .ctimes b { min-width: 20px; text-align: center; } .cmenu .ctimes .cicon { display: grid; place-items: center; gap: 0; width: 30px; height: 28px; padding: 0; border: 1px solid var(--line-strong); }
 .cline.end { border-left-width: 4px; }
 .ctick { position: absolute; height: 8px; border-left: 1px solid var(--line-strong); }
 .cslot { position: absolute; display: flex; align-items: center; justify-content: center; gap: 4px; overflow: hidden; border: 1px solid var(--line-strong); border-radius: 6px; background: var(--fill, var(--card)); color: var(--fill-ink, inherit); cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; }
