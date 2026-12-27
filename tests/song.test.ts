@@ -6,6 +6,7 @@ import { tonicName } from '../src/view/homeMap';
 import { broken, heard, schedule } from '../src/view/play';
 import { chordsOf, modeOf, progressionsOf } from '../src/view/progressions';
 import { clear, gripOf, gripText, isTriad, lengthOf, LONGEST, MOST, moveInto, moveNames, moveSong, moveTo, plays, put, putAt, readSong, remove, setLength, slotAt, usualGrip, writeSong, type Song } from '../src/view/song';
+import { nameOf, patternOf, PATTERNS, STRUM, strokes, strummed } from '../src/view/strum';
 import { pcOf } from '../src/view/theory';
 import { numeralFor, type Key } from '../src/view/transitions';
 import { boxes, boxShapes, fingersFor, partsOf } from '../src/view/voicings';
@@ -96,6 +97,27 @@ describe('a triad in the Composer (F211)', () => {
   it('stays a triad in another key, all twelve, open strings or not', () => { for (const [k, g] of [['C/E', 'xxx988'], ['C/G', 'xx555x'], ['G', 'xx543x'], ['C/E', 'xx201x'], ['C/E', 'xxx-12-13-12']]) for (const to of ['Db', 'D', 'Eb', 'E', 'F', 'Gb', 'G', 'Ab', 'A', 'Bb', 'B']) { const s = [{ name: k, beats: 4, grip: readSong(`${k.replace('/', '/')}.4.${g}`, 4)[0].grip }]; if (!s[0].grip || !isTriad(s[0])) continue; const m = moveSong(s, 'C', to); expect(isTriad(m[0]), `${k} ${g} in ${to}: ${m[0].name} ${gripText(gripOf(m[0])!)}`).toBe(true); } });
 });
 
+describe('a song strummed (F212, DO-21)', () => {
+  const G = [43, 47, 50, 55, 59, 67], bar = (id: string, m = 4) => strokes(patternOf(id), m), say = (id: string, m = 4) => bar(id, m)!.map(s => (s.up ? 'U' : 'D') + (s.at + 1)).join(' ');
+  it('each pattern fills its bar, and the hand swings evenly: down on the beat, up between', () => {
+    for (const p of PATTERNS) for (const m of [3, 4] as const) { const b = p.bar[m]; if (!b) continue; expect(b.length % m, p.id).toBe(0); expect([2, 4]).toContain(b.length / m); expect(b[0]).toBe('D'); [...b].forEach((x, i) => { if (x !== '-') expect(x, `${p.id} ${m} ${i}`).toBe(i % 2 ? 'U' : 'D'); }); }
+    expect(say('usual')).toBe('D1 D2 U2.5 U3.5 D4 U4.5'); expect(say('usual', 3)).toBe('D1 D2 U2.5 D3 U3.5'); expect(say('sixteenths')).toBe('D1 U1.75 D2 U2.25 D2.5 U3.25 D3.5 U3.75 D4'); expect(bar('once')).toBeNull();
+    expect(patternOf('nothing such').id).toBe(STRUM); expect(nameOf(patternOf('usual'), 3)).toBe('Down, down-up, down-up');
+  });
+  it('a chord is struck where it begins, goes on with the bar, and stops with its time', () => {
+    const at = (start: number, beats: number, from = 0) => strummed(G, start, beats, bar('usual')!, 4, from).map(h => (h.up ? 'U' : 'D') + h.at).join(' ');
+    expect(at(0, 4)).toBe('D0 D1 U1.5 U2.5 D3 U3.5'); expect(at(2, 2)).toBe('D0 U0.5 D1 U1.5'); expect(at(1, 1)).toBe('D0 U0.5'); expect(at(3, 5)).toBe('D0 U0.5 D1 D2 U2.5 U3.5 D4 U4.5'); expect(at(0, 4, 2.2)).toBe('D2.2 U2.5 D3 U3.5');
+  });
+  it('an upstroke catches the treble; the bass rings on under it, and no string is silent before it is struck again', () => {
+    const hs = strummed(G, 0, 4, bar('usual')!, 4); expect(hs[2].ms).toEqual([50, 55, 59, 67]); expect(hs[1].rings.slice(0, 2)).toEqual([2, 2]); expect(hs[1].rings[5]).toBe(0.5);
+    for (const m of G) { let t = 0; for (const h of hs) { const k = h.ms.indexOf(m); if (k < 0) continue; expect(h.at).toBeCloseTo(t); t = h.at + h.rings[k]; } expect(t).toBe(4); }
+  });
+  it('in time: from the bar as written, the metronome unmoved; struck once, as before', () => {
+    const s = { notes: G, beats: 4, strum: bar('eighths') }, p = schedule([{ notes: null, beats: 4 }, s, { ...s, start: 4 }], 0, 4); expect(p.notes.map(n => n.at)).toEqual([...Array(16).keys()].map(i => 4 + i / 2)); expect(p.end).toBe(12); expect(p.clicks).toHaveLength(12);
+    expect(schedule([{ notes: G, beats: 4, strum: null }], 0, 4).notes).toEqual([{ at: 0, beats: 4, ms: G }]);
+    expect(schedule([{ notes: [55, 60, 64], beats: 4, strum: bar('eighths'), broken: true }], 0, 4).notes.every(n => n.ms.length === 1)).toBe(true); expect(schedule([s], 1, 4).notes[0].at).toBe(0);
+  });
+});
 describe('what is heard now (DO-5)', () => {
   it('is the clock less the browser’s and the device’s delay, by whichever report says more; a report that makes no sense is left out', () => {
     expect(heard({ currentTime: 10, baseLatency: 0.01, outputLatency: 0.2 }, 0)).toBeCloseTo(9.79);

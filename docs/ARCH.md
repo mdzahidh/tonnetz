@@ -66,6 +66,7 @@ Three rules hold the structure together:
 | `composer.ts` | The Composer, over the neck in the dock in both views, each folding by itself: tools, timeline, keys, drag. A chord’s shape is kept with it and drawn by the neck. It tells `main.ts` which chord is chosen and is told nothing back but what to add. The neck shows a chosen chord's own shape by `askShape` (`neckDock.ts`) |
 | `keyPanel.ts` | The key's view, shown while nothing is picked: chords by job, progressions, endings, chords from outside, Change key |
 | `progressions.ts` | The library: progressions and cadences in common use, by numerals, with mode, name, styles and level; a new one is a new row. `chordRead.ts` reads its links into the chord's lists, so a change inside a listed progression is a move at both its ends |
+| `strum.ts` | The strums a song is played with (F212): the standard patterns, a bar long, and what each stroke of a chord sounds; pure, drawn by the Composer and laid out in time by `schedule` |
 | `play.ts`, `progRow.ts` | Chords heard (Web Audio; `voicing` moves each voice as the voice line says), the Composer's timeline in time (`playSong`, laid out on the audio clock from the pure `schedule`, its notes a few seconds ahead), and a progression as the panels show it, with its play button |
 | `guitars.ts` | The instrument's sound (F132): the synth, or one of three recorded guitars in `src/assets/sound/` (made by `scripts/make_sounds.py` from FreePats sets, CC0), fetched from the app's own files when wanted (the Composer opened, one chosen, the first Play), never with the page; the nylon-string is the default; and its picker beside the neck |
 | `spaceKey.ts` | Space for the whole page: plays and pauses the Composer, except in a text box and on a control reached with the keyboard |
@@ -143,7 +144,7 @@ part of the app that makes sound.
 
 - **Level, view, layers, panel sizes**, and the book's mute, math and "Open everything", are kept in the browser's
   local storage. Nothing leaves the browser.
-- **The address** carries the key as `#<root 0–11><m for minor>`, with a mode of it as home after a dash (`#0-mixolydian`: G Mixolydian, the notes of C major), and accepts `?view=blues`, `?chord=G`, `?row=Dm7.2_G7.2.353433_x3_C_r.4_end` (`x3` to `end`: played three times) (the Composer's timeline, kept there as it changes while it is open: each chord, its beats where not a whole bar, its shape where one was chosen; `r` a rest) with `?meter=3` and `?bpm=120` where they are not 4 and 92,
+- **The address** carries the key as `#<root 0–11><m for minor>`, with a mode of it as home after a dash (`#0-mixolydian`: G Mixolydian, the notes of C major), and accepts `?view=blues`, `?chord=G`, `?row=Dm7.2_G7.2.353433_x3_C_r.4_end` (with `meter`, `bpm`, `strum=eighths` and `triads=strummed` where they are not the usual ones) (`x3` to `end`: played three times) (the Composer's timeline, kept there as it changes while it is open: each chord, its beats where not a whole bar, its shape where one was chosen; `r` a rest) with `?meter=3` and `?bpm=120` where they are not 4 and 92,
   `?note=C♯` and `?kb=<article>` (or `?kb=book:<chapter>`). It does not yet carry the level (requirement DO-7).
 
 ## 4. The knowledge base

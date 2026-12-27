@@ -1434,4 +1434,11 @@ svg.map .seam path, .seam-key path { fill: var(--accent); }
 /* one row on a laptop: the tools closer together (F154) */
 @container (max-width: 1060px) { .dock-comp .cbar { padding-left: 146px; padding-right: 8px; column-gap: 5px; } .cbar .cicon { width: 26px; } .cbar .cicon.play { width: 32px; } .cbar .cgap { flex: 0 1 0; margin-left: -5px; } .cbar .cg-view { margin-left: auto; } .cgrp > :is(.ctime, .cbeats) { padding: 0 6px; } }
 @container (max-width: 960px) { .dock-comp .cbar { column-gap: 3px; padding-left: 142px; padding-right: 5px; } .cbar .cicon { width: 23px; } .cbar .cicon.play { width: 28px; } .cbar .cgap { display: none; } .cbar .cg-view { margin-left: auto; } .cbar .ck { display: none; } .cgrp .ctempo { padding: 0 2px; } .cgrp > :is(.ctime, .cbeats) { padding: 0 5px; min-width: 0; } }
+/* the strum (F212): the button is a bar of it, the menu each pattern's; in a narrow dock the button is an icon */
+.cstrum { display: inline-flex; align-items: center; padding: 0 8px; border: 0; background: none; color: var(--ink); cursor: pointer; } .cstrum:hover, .cstrum[aria-expanded="true"] { background: var(--soft); }
+.cstrum > svg:last-child { display: none; } .cstrokes { flex: none; } .cstrokes .sb { opacity: .45; } .cstrokes .ss.on { color: var(--accent); stroke-width: 2.800; }
+.cg-count .cmenu { width: max-content; white-space: nowrap; } .cg-count .cmenu button { align-items: center; gap: 14px; } .cmenu button[aria-checked="true"] { background: var(--selected); color: var(--on-ink); }
+.ctriads { display: flex; align-items: center; gap: 4px; margin-top: 5px; padding: 6px 0 0 9px; border-top: 1px solid var(--line); font-size: var(--fs-ui); } .ctriads > span { flex: 1; } .cg-count .cmenu .ctriads button { width: auto; white-space: nowrap; }
+@container (max-width: 1200px) { .cstrum { padding: 0 5px; } .cstrum > .face { display: none; } .cstrum > svg:last-child { display: block; } }
+@container (max-width: 900px) { .cbar .cof { display: none; } }
 .genre { margin: 14px 0 0; }

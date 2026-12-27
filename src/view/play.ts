@@ -2,6 +2,7 @@
 // is heard is what is said: from chord to chord each voice moves as the app's voice line says (voiceMoves), over the
 // chord's bass. `voicing` is pure; the rest is Web Audio, one source a note.
 import { arriving, guitar, nearest } from './guitars';
+import { strummed, type Stroke } from './strum';
 import { pcOf } from './theory';
 import { voiceMoves } from './transitions';
 
@@ -94,7 +95,9 @@ export function playChords(chords: Sounding[], step: (i: number | null) => void,
 
 // ---------------------------------------------------------------- in time (the Composer)
 /** `start`: the beat it stands at on the timeline, where a repeat plays it at another (the metronome counts the bars as written) */
-export interface Timed { notes: number[] | null; beats: number; start?: number; /** a note at a time, not together (a triad, F211) */ broken?: boolean }
+export interface Timed { notes: number[] | null; beats: number; start?: number; /** a note at a time, not together (a triad, F211) */ broken?: boolean; /** the strokes of a bar it is strummed with; none: struck once (F212) */ strum?: Stroke[] | null }
+/** what sounds together: from the lowest note, or on an upstroke from the highest; `rings`: how long each, where they differ */
+export interface Sound { at: number; beats: number; ms: number[]; rings?: number[]; up?: boolean; loud?: number }
 /** three notes one at a time, up and back (low, middle, high, middle) in eighth notes, begun afresh with each chord; quicker in a chord too short for all
  *  three. Each rings until its string is struck again */
 export function broken(ms: number[], beats: number): { at: number; beats: number; m: number }[] {
@@ -103,9 +106,9 @@ export function broken(ms: number[], beats: number): { at: number; beats: number
 }
 /** what sounds when, in beats from `from`: each slot's notes (the rest of one it starts inside), and the metronome's
  *  clicks, the first of each bar marked. Pure */
-export function schedule(slots: Timed[], from: number, meter: number): { notes: { at: number; beats: number; ms: number[] }[]; clicks: { at: number; first: boolean }[]; end: number } {
+export function schedule(slots: Timed[], from: number, meter: number): { notes: Sound[]; clicks: { at: number; first: boolean }[]; end: number } {
   let t = 0;
-  const notes = slots.flatMap(s => { const a = t; t += s.beats; const b = Math.max(a, from); if (s.notes?.length === 3 && s.broken) return broken(s.notes, s.beats).filter(x => a + x.at >= from - 1e-6).map(x => ({ at: a + x.at - from, beats: x.beats, ms: [x.m] })); return s.notes && t > b ? [{ at: b - from, beats: t - b, ms: s.notes }] : []; });
+  const notes = slots.flatMap((s): Sound[] => { const a = t; t += s.beats; const b = Math.max(a, from); if (s.notes?.length === 3 && s.broken) return broken(s.notes, s.beats).filter(x => a + x.at >= from - 1e-6).map(x => ({ at: a + x.at - from, beats: x.beats, ms: [x.m] })); if (s.notes && s.strum && t > b) return strummed(s.notes, s.start ?? a, s.beats, s.strum, meter, b - a).map(h => ({ ...h, at: a + h.at - from })); return s.notes && t > b ? [{ at: b - from, beats: t - b, ms: s.notes }] : []; });
   const clicks: { at: number; first: boolean }[] = []; let u = 0;
   for (const s of slots) { for (let k = Math.max(0, Math.ceil(from - u)); k < s.beats; k++) clicks.push({ at: u + k - from, first: ((s.start ?? u) + k) % meter === 0 }); u += s.beats; }
   return { notes, clicks, end: Math.max(0, t - from) };
@@ -147,8 +150,8 @@ function runSong(a: { c: AudioContext; bus: GainNode }, slots: Timed[], o: Timed
       const x = c.createOscillator(), g = c.createGain(); if (w) x.setPeriodicWave(w); x.frequency.value = hz; shape(g.gain);
       x.connect(g); g.connect(bus); x.start(t); x.stop(to); live.add(x); x.onended = () => { live.delete(x); g.disconnect(); };
     };
-    for (let n = plan.notes[r.note]; n && t0 + n.at * beat < far; n = plan.notes[++r.note]) { const { ms, at, beats } = n; if (t0 + (at + beats) * beat > c.currentTime) ms.forEach((m, k) => { const t = t0 + at * beat + k * 0.012, dur = beats * beat; if (pluck(c, bus, live, m, t, dur, k ? 1 : 1.2)) return;
-      osc(440 * 2 ** ((m - 69) / 12), t, t + dur + 0.1, g => { g.setValueAtTime(0, t); g.linearRampToValueAtTime(k ? 0.6 : 0.95, t + 0.01); g.exponentialRampToValueAtTime(Math.max(0.02, 0.6 * 0.5 ** dur), t + dur * 0.94); g.linearRampToValueAtTime(0, t + dur + 0.04); }, wave!); }); }
+    for (let n = plan.notes[r.note]; n && t0 + n.at * beat < far; n = plan.notes[++r.note]) { const { ms, at, beats, rings, up, loud = 1 } = n; if (t0 + (at + beats) * beat > c.currentTime) ms.forEach((m, k) => { const t = t0 + at * beat + (up ? ms.length - 1 - k : k) * 0.012, dur = (rings?.[k] ?? beats) * beat, l = loud * (k || up ? 1 : 1.2); if (pluck(c, bus, live, m, t, dur, l)) return;
+      osc(440 * 2 ** ((m - 69) / 12), t, t + dur + 0.1, g => { g.setValueAtTime(0, t); g.linearRampToValueAtTime(loud * (k || up ? 0.6 : 0.95), t + 0.01); g.exponentialRampToValueAtTime(Math.max(0.02, loud * 0.6 * 0.5 ** dur), t + Math.max(0.02, dur * 0.94)); g.linearRampToValueAtTime(0, t + dur + 0.04); }, wave!); }); }
     for (let q = plan.clicks[r.tick]; q && t0 + q.at * beat < far; q = plan.clicks[++r.tick]) { const t = t0 + q.at * beat; if (!o.click() || t < c.currentTime - 0.05) continue; osc(q.first ? 1760 : 1175, t, t + 0.06, g => { g.setValueAtTime(q.first ? 0.8 : 0.5, t); g.exponentialRampToValueAtTime(0.001, t + 0.05); }); }
   };
   /** the time round being heard, and those laid after it */
