@@ -422,7 +422,7 @@ describe('two of a kind to compare (F182, F183, F184; NECK-12, NECK-13)', () => 
       askShape(chordOf('F')!, [1, 3, 3, 2, 1, 1]); d.draw(); d.draw(); expect(which()).toBe('Full'); d.draw({ chord: chordOf('G') }); expect(which()).toBe('Triads'); d.press('.ds-both button', 'Full'); askShape(chordOf('F')!, null); }
     expect(n).toBeGreaterThan(60); expect([...names]).toEqual(expect.arrayContaining(['C', 'C/E', 'C/G', 'Am/C'])); pickBox(0); showOnNeck('scale');
   });
-  it('F199: under the chord chosen what is its own; the add button under it alone, and with Transition under both, each for its own shape', async () => {
+  it('F199, F215: under the chord chosen what is its own, the add button with it, for the shape it has there; under the other nothing, with Transition too', async () => {
     let n = 0; const three = (g: (number | null)[]) => g.filter(f => f !== null).length;
     for (const [from, to] of [['F7', 'Bbmaj7'], ['Dm7', 'G7'], ['E7', 'Am']]) for (const on of [0, 1]) for (const how of ['Full', 'Triads']) for (let b = 0; b < 5; b++) {
       await new Promise(r => setTimeout(r, 5)); make({ home: { name: 'D', minor: false } }); pickBox(b); showOnNeck('chord'); const got: [string, (number | null)[]][] = [];
@@ -430,11 +430,11 @@ describe('two of a kind to compare (F182, F183, F184; NECK-12, NECK-13)', () => 
       d.press('.ds-both button', how); const puts = () => [...d.el.querySelectorAll<HTMLButtonElement>('.ds-tools .put')];
       expect(puts().length, w).toBe(1); expect(puts()[0].closest('.ds-tools')!.classList.contains(`c${on}`), w).toBe(true); expect(d.el.querySelector(`.ds-tools:not(.c${on})`), w).toBe(null);
       d.press('.ds-both button', 'Transition'); if (d.el.querySelector('.tr-dot, .sc-note.from')) {
-        expect(puts().length, w).toBe(2); for (const k of [0, 1]) { got.length = 0; const x = puts().find(e => e.closest('.ds-tools')!.classList.contains(`c${k}`))!; if (x.hasAttribute('aria-disabled')) continue; x.click(); n++;
-          if (how === 'Full') { expect(got[0][0], w).toBe(chordOf(k ? to : from)!.name); expect(d.words().replace(/-/g, ' '), w).toContain(got[0][1].some(f => f !== null && f > 9) ? got[0][1].map(f => f ?? 'x').join(' ') : got[0][1].map(f => f ?? 'x').join('')); } else expect(three(got[0][1]), w).toBe(3); }
+        expect(puts().length, w).toBe(1); expect(d.el.querySelector(`.ds-tools:not(.c${on})`), w).toBe(null); const x = puts()[0]; expect(x.closest('.ds-tools')!.classList.contains(`c${on}`), w).toBe(true); got.length = 0; if (!x.hasAttribute('aria-disabled')) { x.click(); n++;
+          if (how === 'Full') { expect(got[0][0], w).toBe(chordOf(on ? to : from)!.name); expect(d.words().replace(/-/g, ' '), w).toContain(got[0][1].some(f => f !== null && f > 9) ? got[0][1].map(f => f ?? 'x').join(' ') : got[0][1].map(f => f ?? 'x').join('')); } else expect(three(got[0][1]), w).toBe(3); }
         expect(d.el.querySelectorAll('.dbass').length, w).toBeLessThanOrEqual(1); }
       d.press('.ds-both button', 'Transition'); d.press('.ds-both button', 'Full'); }
-    expect(n).toBeGreaterThan(60); pickBox(0); showOnNeck('scale');
+    expect(n).toBeGreaterThan(30); pickBox(0); showOnNeck('scale');
   });
   it('F204, F208: the smoothest shape and the easiest, pressed, is shown, goes just as far as was said, and then none goes less; it is the tried chord’s, else the second’s', async () => {
     let n = 0; const kinds: Record<string, number> = {}; const tot = (el: HTMLElement) => Number(el.querySelector('.ds-what')!.textContent!.match(/total (\d+) half/)?.[1] ?? -1);

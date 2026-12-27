@@ -1103,7 +1103,7 @@ body[data-level="beginner"] .ds-neck .sc-lab:not(.dim) { transform: translateY(3
 .pc-grid > .ds-tools { grid-row: 2; grid-column: 1 / -1; flex-direction: row; justify-self: start; } .pc-grid > .ds-tools.c1 { justify-self: end; min-width: var(--c1); }
 /* (the one with a ✕ has the room for it: set for the two, so that nothing moves as one turns between them) */
 .pc-grid:has(.pc-cell.c1 .x-close) { --c1: max(141px, 50% - 15px); width: calc(100% + 12px); } .pc-grid:has(.pc-cell.c0 .x-close) { --c1: min(116px, 50% - 15px); width: calc(100% + 12px); }
-.pc-grid:not(.solo) .ds-line { flex-wrap: nowrap; gap: 5px; } .pc-grid:not(.solo) .dl { display: none; } .pc-grid:has([aria-label="Shape"] button:nth-child(4)) > .its.c1 { min-width: 0; }
+.pc-grid:not(.solo) .ds-line { flex-wrap: nowrap; gap: 5px; } .pc-grid:not(.solo) .dl { display: none; }
 /* what is said of it, under its controls, in the room left there; what does not fit opens from "more" */
 .nk-note { position: relative; height: 22px; }
 .nk-note .ds-what { position: absolute; inset: 0; margin: 0; line-height: 17px; overflow: hidden; color: var(--ink); max-height: max(17px, round(down, 100%, 17px)); }   /* (whole lines only) */

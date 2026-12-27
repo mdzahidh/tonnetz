@@ -1007,7 +1007,7 @@ export function renderDock(el: HTMLElement, o: DockInput) {
   const way = o.pair ? [H('div', { class: 'seg small' }, pressed('Transition', st.both, `Both chords on the neck, and which finger goes where from ${o.pair.items[0].name} to ${o.pair.items[1].name}`, () => { st.both = !st.both; if (st.both) { st.all = false; if (st.set < 0) st.set = 3; } }))] : [];
   const line = (...k: (HTMLElement | SVGElement)[]) => H('div', { class: 'ds-row' }, ...k);
   // the chords in columns (F199): under each what is its own. The one chosen has its bass (or which triad), what puts it in the Composer,
-  // and its shapes; with both on show the other has its button too
+  // and its shapes; the other has nothing under it, with Transition too: a press on its name turns to it (F215)
   const alt3 = caption.filter((e): e is HTMLElement => (e as HTMLElement).classList.contains('alts')), bassEl = groups.filter(e => e.classList.contains('dbass')), group = (...k: (HTMLElement | SVGElement)[]) => H('div', { class: 'ds-line' }, ...k);
   const columns = () => {
     // (a triad is drawn as itself; the triad inside a bigger chord is not that chord's shape)
@@ -1015,9 +1015,9 @@ export function renderDock(el: HTMLElement, o: DockInput) {
     draws(c!, both?.mine ?? (triadsOn ? triGrip : gripNow?.frets ?? null)); if (both) draws(both.other, both.theirs);
     const mine = putsOf(c!, both?.mine ?? (triadsOn ? triGrip : gripNow?.frets ?? null), triT?.name), cells = chips.slice(1).filter(e => !e.classList.contains('pc-rule'));
     if (!o.pair) return H('div', { class: 'pc-grid solo' }, group(...cells), H('div', { class: 'ds-tools' }, group(...bassEl, ...alt3, ...shapes, ...mine)));
-    const on = o.pair.on, arrow = cells.find(e => e.classList.contains('pc-arrow')), names = cells.filter(e => e !== arrow), its = both ? putsOf(both.other, both.theirs, both.theirTriad) : [];
+    const on = o.pair.on, arrow = cells.find(e => e.classList.contains('pc-arrow')), names = cells.filter(e => e !== arrow);
     return H('div', { class: 'pc-grid' }, ...names.map((e, i) => H('div', { class: `pc-cell c${i}` }, e, ...(!i && arrow ? [arrow] : []))),
-      H('div', { class: `ds-tools c${on}` }, group(...bassEl, ...alt3, ...mine), ...(shapes.length ? [group(...shapes)] : [])), ...(its.length ? [H('div', { class: `ds-tools its c${1 - on}` }, group(...its))] : []));
+      H('div', { class: `ds-tools c${on}` }, group(...bassEl, ...alt3, ...mine), ...(shapes.length ? [group(...shapes)] : [])));
   };
   const subject = H('div', { class: 'ds-subject' }, ...(v === 'scale' ? [line(scaleChip, ...besideChip), ...(!bl && !ownSc ? [line(howMany)] : [])]
     : [H('div', { class: 'ds-both' }, line(...(beginner ? [] : [howFull]), fingers, ...way)), columns()]));
