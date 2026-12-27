@@ -736,7 +736,7 @@ html.kb-float .kb-pin:not([hidden]) { display: grid; }
 .rc-tab[aria-selected="true"] { background: var(--accent); color: var(--on-ink); }
 .rc-tab.new::after { content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--home); }   /* a pick while the book is in front */
 .rightcol.book-front > .panel { visibility: hidden; }
-html.kb-tabbed .kb { box-shadow: none; z-index: 8; }
+html.kb-tabbed .kb { box-shadow: none; z-index: 10; } html.kb-tabbed:has(.stage.float) .kb { border-width: 1px 0 0; border-radius: 0 0 var(--radius) var(--radius); }
 html.kb-away .kb, html.kb-folded .kb { display: none; }
 /* beside the map the book closes from its icon there (and Esc): no ✕ of its own (F66); over the whole page it keeps it */
 html.kb-float .kb-head .x-close { display: none; }

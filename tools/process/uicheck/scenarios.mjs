@@ -1234,9 +1234,12 @@ const gen = await pg.$$eval('aside.panel .pane:not([hidden]) .genre', e => e.map
       await pg.click('[data-tab=pick]'); await pg.waitForTimeout(250);
       await pg.click('[data-tab=book]'); await pg.waitForTimeout(250);
       if (!(await pg.isVisible('aside.kb'))) bad.push('Book does not bring the book back');
-      // pinned, the book is part of the layout, not a floating window: Esc leaves it open (F66)
-      await pg.click('aside.kb .kb-page'); await pg.keyboard.press('Escape'); await pg.waitForTimeout(200);
-      if (!(await pg.isVisible('aside.kb'))) bad.push('Esc closed the pinned book: only a floating window closes on Esc');
+      // (F224) the panel floats with the book in it, as with its other tabs: Esc folds it, its Book tab brings the book back where it was
+      const m1 = await pg.evaluate(() => Math.round(document.querySelector('svg.map').getBoundingClientRect().width)); if (await pg.locator('.stage.float').count() !== 1) bad.push('with the book pinned the panel does not float');
+      await pg.click('aside.kb .kb-page'); await pg.keyboard.press('Escape'); await pg.waitForTimeout(300);
+      if (await pg.isVisible('aside.kb') || await pg.locator('.rightcol.folded').count() !== 1) bad.push('Esc does not fold the panel with the book in it');
+      if (await pg.evaluate(() => Math.round(document.querySelector('svg.map').getBoundingClientRect().width)) !== m1) bad.push('the map changes its width as the book folds away');
+      await pg.click('[data-tab=book]'); await pg.waitForTimeout(300); if (!(await pg.isVisible('aside.kb'))) bad.push('folded, the Book tab on the rail does not bring the book back');
       await pg.click('.mapwrap > .bk-btn'); await pg.waitForTimeout(300);
       if (await pg.isVisible('aside.kb') || await pg.isVisible('[data-tab=book]')) bad.push('pinned, the book icon does not close the book');
       await pg.click('.mapwrap > .bk-btn'); await pg.waitForTimeout(500);

@@ -351,9 +351,9 @@ function setPanel(open: boolean) {
 /** opened or folded by the user: it stays so, whatever is picked, and on the next visit too */
 function choosePanel(open: boolean) { settings.panel = open ? 'open' : 'shut'; save(); setPanel(open); }
 /** under this width the open panel floats over the map and the guitar (F220): nothing under it changes its size or its place. In a wider
- *  window there is room for both, and with the book pinned (part of the layout, F62) it stands beside them */
+ *  window there is room for both. The pinned book is one of its tabs and goes with it, one way (F224) */
 const FLOAT_BELOW = 1600;
-const floats = () => panelOpen && wide.matches && innerWidth < FLOAT_BELOW && !bookTab;
+const floats = () => panelOpen && wide.matches && innerWidth < FLOAT_BELOW;
 /** how much of the map's right the floating panel covers */
 const panelOver = () => (floats() ? Math.max(0, Math.round(svg.getBoundingClientRect().right - rightCol.getBoundingClientRect().left)) : 0);
 const sizePanel = () => {
@@ -1582,8 +1582,8 @@ function syncShowing() {
 // a click on the map's background (not on a chord or a badge) clears the selection
 svg.addEventListener('click', e => { if (!building && !(e.target as Element).closest('.tri, .badge, .note, .addb')) select(null); });
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && building && !infoOpen()) { arm(building); return; }
-  // (one step back at a time: the panel, then the pick. The pinned book is part of the layout and stays, F66)
-  if (e.key === 'Escape' && !infoOpen() && panelOpen && wide.matches && !(bookTab && bookFront)) { choosePanel(false); return; }
+  // (one step back at a time: the panel, whichever tab is in front, then the pick)
+  if (e.key === 'Escape' && !infoOpen() && panelOpen && wide.matches) { choosePanel(false); return; }
   if (e.key === 'Escape' && !infoOpen() && (selected || selNote || typed || shownAlone)) select(null); });
 setInfoContext(() => {
   const rows: Row[] = homeMap(home[0], home[1], 0, home[2]).neighbourhood;
@@ -1985,6 +1985,7 @@ setFloat(() => { if (!wide.matches) return null; const r = mapwrap.getBoundingCl
 setPanelBox(() => {
   if (!wide.matches || !panelOpen || rcTabs.hidden) return null;
   const r = rightCol.getBoundingClientRect(), t = rcTabs.getBoundingClientRect();
+  if (floats()) return new DOMRect(r.left + 1, t.bottom, r.width - 2, r.bottom - t.bottom - 1);      // (inside its frame)
   return new DOMRect(r.left, t.bottom + 6, r.width, r.bottom - t.bottom - 6);
 });
 // (its edge dragged, folded or opened: the page's own size does not change, so the panel is watched, F105)
