@@ -168,8 +168,6 @@ export interface Selection {
   place: [TriKind, number, number];
   /** each edge's move: a click shows it (as its row in the panel does), a double click goes there */
   edges: { edge: [Pt, Pt]; label: string; tip?: string; show?(): void; go(): void }[];
-  /** notes the selected chord adds to its triangle (a dominant 7th's ♭7), for the voices of a transition */
-  extra?: Pt[];
   /** the chord's name, as its panel writes it */
   name?: string;
 }
@@ -332,6 +330,8 @@ export function renderMap(svg: SVGSVGElement, m: MapModel, enc: Encoding, L: Lay
   }
   /** the word on the map, where there is little room: the panel has it whole */
   const short = (w: string) => w.replace(/^tritone substitute.*/, 'tritone sub').replace('dominant of', 'V of').replace('leading-tone chord of', 'vii° of');
+  /** one of the blues' own three chords, where the blues draws it with its name */
+  const bluesNames = (q: Pt[], name: string) => !!gBluesBase.querySelector(`[data-chord="${CSS.escape(`${vkey(q.slice(0, 3))} ${name}`)}"]`);
   /** the chord's name is written in its first triangle, on the map or past its edge */
   const named = (q: Pt[]) => !!(L.torus && L.tell && L.home && firstTri(q));
   const wears = (q: Pt[]) => { const t = L.torus && L.tell ? firstTri(q) : null, k = t && vkey(t); return k ? triEls.find(e => vkey(tri(...e.place)) === k) ?? null : null; };
@@ -717,7 +717,7 @@ export function renderMap(svg: SVGSVGElement, m: MapModel, enc: Encoding, L: Lay
   /** the same for a chord named on a plate */
   function markPlate(layer: SVGElement, name: string, end: 'sel' | 'move') { const b = [...layer.querySelectorAll<SVGRectElement>('.pname.plate rect')].pop()?.getBBox(); if (b?.width) addMark(name, b.x + b.width + FS * 0.2, b.y + b.height / 2, end); }
   const bodies = (on: boolean) => [gSel, gPick].forEach(l => l.querySelectorAll<SVGElement>('.body').forEach(g => { g.style.display = on ? '' : 'none'; }));
-  let selPlace: [TriKind, number, number] | null = null, selPoint: Pt | null = null, selExtra: Pt[] = [];
+  let selPlace: [TriKind, number, number] | null = null, selPoint: Pt | null = null;
   let chordAt: [number, number] | null = null;
   let moveQ: Pt[] | null = null;                     // where the move shown draws its other chord: Go goes there
   let pickQ: Pt[] | null = null;                     // a picked chord's notes, where it is drawn: a move's anchor      // the drawn chord's centroid, for focus()
@@ -746,7 +746,7 @@ export function renderMap(svg: SVGSVGElement, m: MapModel, enc: Encoding, L: Lay
   function select(sel: Selection | null) {
     gLink.replaceChildren(); gSel.replaceChildren(); gBadge.replaceChildren(); transition(null); chord(null); selPoint = null;
     svg.classList.toggle('selecting', !!sel);
-    selPlace = sel?.place ?? null; selExtra = sel?.extra ?? [];
+    selPlace = sel?.place ?? null;
     const all = sel ? [tri(...sel.place), ...twins(tri(...sel.place))] : [];
     litSel = all.flatMap(q => [vkey(q), ...q.map(id)]);
     relight(); wornSel = sel?.name ? { q: all[0], name: sel.name } : null; dress();
@@ -844,7 +844,7 @@ export function renderMap(svg: SVGSVGElement, m: MapModel, enc: Encoding, L: Lay
     if (wornMove) { wornMove = null; dress(); }
     if (!t || !(selPlace || pickQ)) return;
     // from the selected triangle, or from a picked chord (typed in) where it is drawn
-    const here = selPlace ? [...tri(...selPlace), ...selExtra] : pickQ!;
+    const here = selPlace ? tri(...selPlace) : pickQ!;
     // the other chord next to the one picked, as on the torus (F87, F88, D4): its nearest copy, faded or past the edge
     // (on the rings, which close the fifths up already, the outer ring first: the inner one is all repeats)
     const at = (q: Pt[], pc: number) => q.find(p => fret(p) === pc);
@@ -881,7 +881,7 @@ export function renderMap(svg: SVGSVGElement, m: MapModel, enc: Encoding, L: Lay
     const dim = t.shape.length >= 3 && t.shape[2][0] === 2 && t.shape[2][1] === -2;
     // its name, where the map's own label would not say it (a 7th or diminished chord)
     if ((t.shape.length > 3 || dim || t.free) && !named(other)) for (const q of others) {
-      if (gBluesBase.querySelector(`[data-chord="${CSS.escape(`${vkey(q.slice(0, 3))} ${t.name}`)}"]`)) continue;   // (the blues' own chord is named there)
+      if (bluesNames(q, t.name)) continue;
       // in its first triangle, clear of the map's own names there and of the picked chord's (G7 → Gmaj7, G13); with no
       // triangle, at its middle, under any note there
       const tr = firstTri(q), mine3 = firstTri(here), at0 = (tr ?? q).map(P), lx = at0.reduce((v, p) => v + p[0] / at0.length, 0);
@@ -990,7 +990,7 @@ export function renderMap(svg: SVGSVGElement, m: MapModel, enc: Encoding, L: Lay
       const ownTri = pick && q.length === 3 && !!tr && m.triangles.some(t => vkey(tri(...t.place)) === vkey(q) && t.names.some(n => n === c.name));
       const label = c.name + (L.torus && L.tell?.(c.name)?.num ? ` (${L.tell(c.name)!.num})` : '');
       if (!tr && plate(pick ? gPick : gMove, q, label, ink)) { markPlate(pick ? gPick : gMove, c.name, pick ? 'sel' : 'move'); continue; }
-      if (!ownTri && !named(q)) (pick ? gPick : gMove).append(S('text', { x: lx, y: ly + FS * 0.35, 'font-size': FS * (L.torus ? 1.2 : 0.95), 'font-weight': 700, fill: ink, 'text-anchor': 'middle', class: 'pname',
+      if (!ownTri && !named(q) && !bluesNames(q, c.name)) (pick ? gPick : gMove).append(S('text', { x: lx, y: ly + FS * 0.35, 'font-size': FS * (L.torus ? 1.2 : 0.95), 'font-weight': 700, fill: ink, 'text-anchor': 'middle', class: 'pname',
         stroke: 'var(--map-bg)', 'stroke-width': FS * 0.3, 'paint-order': 'stroke' }, label));
     }
     // its notes and any triangle among them come forward under the scale boundary

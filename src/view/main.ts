@@ -1024,8 +1024,8 @@ function drawBluesMap() {
 function paintBlues() {
   if (selNote) handle.selectNote(selNote);
   else if (selected) handle.select({ place: selected.place, edges: [] });
-  // the chord picked is the map's selection, its ♭7 too, so a move from the panel draws from it as in the Key view
-  else if (bluesChord !== null) { const p = bluesAt[bluesChord]; handle.select({ place: ['up', ...p], edges: [], extra: [sevAt(p)] }); }
+  // the chord picked is drawn as the Key view draws one, whole: its ♭7 ringed and joined too (F216)
+  else if (bluesChord !== null) { const [x, y] = bluesAt[bluesChord], c = readName(blues(bluesRoot()).chords[bluesChord].name)!; handle.select(null); handle.chord(typedShape(c), 'pick', c.shape.map(([da, db]): Pt => [x + da, y + db])); }
   if (shownPv) paintMove(shownPv);
 }
 let homeChord: number | null = null;

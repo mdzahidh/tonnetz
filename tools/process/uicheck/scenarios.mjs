@@ -1452,13 +1452,15 @@ const gen = await pg.$$eval('aside.panel .pane:not([hidden]) .genre', e => e.map
       const ac = await pg.evaluate(() => window.__ac); await pg.locator('figure[data-fig=move-diagram] .book-btn-play').first().click(); await pg.waitForTimeout(150);
       check(await pg.evaluate(() => window.__ac) >= Math.max(1, ac), 'a figure\'s play button starts no sound'); } },
 
-  { name: 'blues', does:'Open the Blues view and each of its 12 roots: the 12 bars are laid out, the neck is titled for that blues, and clicking a bar opens its chord.',
+  { name: 'blues', does:'Open the Blues view and each of its 12 roots: the 12 bars are laid out, the neck is titled for that blues, and clicking a bar opens its chord. Each of the three 7th chords, picked, is lit whole on the map, as in the Key view: four notes ringed, the ♭7 too, and joined by four lines, its name there once (F216).',
     async run(t) { const pg = await t.open('/?view=blues'); const roots = await pg.$$eval('button.root[data-r]', e => e.map(x => x.dataset.r));
       check(roots.length === 12, `${roots.length} roots offered`);
       for (const r of roots) { await pg.click(`button.root[data-r="${r}"]`); const name = (await pg.textContent(`button.root[data-r="${r}"]`)).trim();
         check(await pg.$$eval('button.bar', e => e.length) === 12, `${name}: not 12 bars`);
         check((await pg.getAttribute('svg.fd.neck', 'aria-label')).includes(`The ${name} blues neck`), `${name}: the neck is "${await pg.getAttribute('svg.fd.neck', 'aria-label')}"`);
-        const first = (await pg.textContent('button.bar')).trim(); check(first.startsWith(`${name}7`), `${name}: bar 1 reads "${first}"`); }
+        const first = (await pg.textContent('button.bar')).trim(); check(first.startsWith(`${name}7`), `${name}: bar 1 reads "${first}"`);
+        for (const b of [0, 4, 8]) { const bar = pg.locator('button.bar').nth(b); if (await bar.getAttribute('aria-pressed') !== 'true') await bar.click(); await pg.waitForTimeout(40);
+          const s = await pg.evaluate(() => { const n = q => document.querySelectorAll(`svg.map g.pick ${q}`).length; return `${n('.body circle')} rings, ${n('line')} lines, ${n('.pname')} more names`; }); check(s === '4 rings, 4 lines, 0 more names', `${name}, bar ${b + 1}: ${s}`); } }
       await pg.click('button.bar'); check((await panelText(pg)).length > 100, 'clicking a bar opens nothing'); } },
 
   { name: 'neck-boxes', does: 'With G open in C major, the neck offers the key\'s five boxes (all but the D box, 9–13, with a second button 12 frets up) and all of them together; clicking a box picks it. A box\'s barre shape shows the barre\'s line; with all boxes on, no barre lines are drawn. Along the board\'s top edge, a guitar\'s position markers: one dot at frets 3, 5, 7, 9, 15, 17, 19 and 21, two at the 12th. All 22 frets are equally wide.',
@@ -2291,7 +2293,7 @@ const gen = await pg.$$eval('aside.panel .pane:not([hidden]) .genre', e => e.map
       if (bcut) bad.push(`Blues view: ${bcut} of the chords and ♭7s cut off`);
       await bl.locator('button.bar').nth(4).click(); await bl.waitForTimeout(150);
       const w = await bl.evaluate(() => { const px = e => e ? parseFloat(getComputedStyle(e).strokeWidth) * (e.getScreenCTM()?.a ?? 1) : 0;
-        return { own: Math.max(...[...document.querySelectorAll('svg.map .bchord')].map(px)), sel: Math.max(0, ...[...document.querySelectorAll('svg.map g.sel *')].map(px)) }; });
+        return { own: Math.max(...[...document.querySelectorAll('svg.map .bchord')].map(px)), sel: Math.max(0, ...[...document.querySelectorAll('svg.map g.pick *')].map(px)) }; });
       if (!(w.sel > w.own * 1.8)) bad.push(`Blues view: the pick's outline (${w.sel.toFixed(1)}px) does not stand out from the chords' (${w.own.toFixed(1)}px)`);
       check(!bad.length, bad.join(' · ')); } },
   { name: 'map-halo', finding: 'F32', does: 'Open the Key view in C major: past the drawn notes the lattice goes on, lines and small dots only, fading out on every side (no names, nothing to Tab to). A click on it selects nothing and leaves the panel as it was; the opening view is what ⤢ shows, and the halo reaches past the drawn notes on both sides. Turn on the circle of fifths: on the rings the halo is gone; turn it off: it is back. The Blues view has it too.',
