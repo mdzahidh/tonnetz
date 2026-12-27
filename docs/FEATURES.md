@@ -115,6 +115,7 @@ these tables, so keep the format exactly.
 | neck-minor | The scale on the neck following the chord (harmonic minor over V7), the raised 7th ringed on neck and map, and a chord's own scale (`neckDock.ts`, `voicings.ts`, `mapView.ts`) | NECK-11 |
 | neck-compare | Two chords, each in its own voicing, full or as triads, or two scales, side by side on the neck; what is only looked at has a ✕ (`neckDock.ts`, `main.ts`) | NECK-12, NECK-13 |
 | neck-transition | Two chords' shapes on the neck at once, which finger goes where, and what the voices do (`neckDock.ts`, `shapeMoves.ts`) | NECK-14 |
+| neck-card | Each chord on the neck: a card with its bass, shapes and notes, by its arrow or a right click, and a button that plays the shape shown (`neckDock.ts`, `menu.ts`, `play.ts`) | NECK-15, NECK-16 |
 | chord-shapes | A chord's shapes in each box, the standard one first (`voicings.ts`, `chordShapes.ts`) | VOIC-1, VOIC-2 |
 | fingerings | Which finger goes where (`voicings.ts`) | VOIC-3 |
 | close-triads | A chord's triads on every string set (`voicings.ts`, `neckDock.ts`) | VOIC-4 |

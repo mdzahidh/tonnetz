@@ -4,6 +4,8 @@
 type Popup = {
   /** the button and its card, together: a click inside them is the card's own */
   el: () => Element | null;
+  /** its button, where that stands elsewhere: a click on it is the button's to act on */
+  button?: () => Element | null;
   open: () => boolean;
   close: () => void;
   /** where the focus goes when Esc closes it (its button) */
@@ -13,7 +15,7 @@ const all: Popup[] = [];
 export const popup = (p: Popup) => { all.push(p); };
 export const popupOpen = () => all.some(p => p.open());
 document.addEventListener('pointerdown', e => {
-  for (const p of all) if (p.open() && !p.el()?.contains(e.target as Node)) p.close();
+  for (const p of all) if (p.open() && !p.el()?.contains(e.target as Node) && !p.button?.()?.contains(e.target as Node)) p.close();
 }, true);
 document.addEventListener('keydown', e => {
   if (e.key !== 'Escape') return;

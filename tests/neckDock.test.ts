@@ -341,13 +341,13 @@ describe('F178: harmonic and melodic minor, and a chord’s own scale (NECK-11)'
   });
   it('a chord’s own scale, no mode of the key, is pressed to see it: counted from the chord’s root, with home starred; the home scale’s name brings it back', () => {
     for (const [T, tonic, minor, chord, name, degs, moved] of [['C', 'A', true, 'E7', 'E Phrygian dominant', '1 ♭2 3 4 5 ♭6 ♭7', 'G♯'], ['C', 'C', false, 'D♭7', 'D♭ Lydian dominant', '1 2 3 ♯4 5 6 ♭7', 'E♭ A♭ B♭'], ['E♭', 'C', true, 'G7', 'G Phrygian dominant', '1 ♭2 3 4 5 ♭6 ♭7', 'B']] as const) {
-      showOnNeck('chord'); const d = dock(T, tonic, minor, chord, 'intermediate'), b = d.el.querySelector<HTMLButtonElement>('.nk-note .own')!; expect(b.textContent).toBe(name); b.click();
+      showOnNeck('chord'); const d = dock(T, tonic, minor, chord, 'intermediate'), b = d.el.querySelector<HTMLButtonElement>('.chord-card .own')!; expect(b.textContent).toBe(name); b.click();
       expect([...d.ivs()].sort(), chord).toEqual(degs.split(' ').sort()); expect([...d.el.querySelectorAll('.pc.scale')].map(e => `${e.textContent} ${e.getAttribute('aria-pressed')}`)[1]).toBe(`${name} true`); expect(d.el.querySelectorAll('.home-star').length > 0, chord).toBe(chord !== 'D♭7');      // (D♭ Lydian dominant has a C♭ and no C)
       expect(new Set([...d.el.querySelectorAll('.sc-note > .sc-dot.moved')].map(e => e.parentElement!.querySelector('.sc-lab')!.textContent)), chord).toEqual(new Set(moved.split(' ')));
       d.el.querySelector<HTMLButtonElement>('.pc.scale')!.click(); expect([...d.el.querySelectorAll('.pc.scale')].map(e => e.getAttribute('aria-pressed'))).toEqual(['true', 'false']); expect(d.el.querySelectorAll('.home-star').length).toBe(0);
       d.el.querySelector<HTMLButtonElement>('.pc-temp .x-close')!.click(); expect(d.el.querySelectorAll('.pc-temp').length).toBe(0); expect(d.el.querySelectorAll('.pc.scale').length, 'the scale over the chord is back').toBe(2);
     }
-    showOnNeck('chord'); expect(dock('C', 'C', false, 'G7', 'intermediate').el.querySelector('.nk-note .own')).toBe(null); showOnNeck('scale');
+    showOnNeck('chord'); expect(dock('C', 'C', false, 'G7', 'intermediate').el.querySelector('.chord-card .own')).toBe(null); showOnNeck('scale');
   });
 });
 
@@ -362,9 +362,9 @@ describe('two of a kind to compare (F182, F183, F184; NECK-12, NECK-13)', () => 
   // (the strings of the chosen chord's triads: a menu, F209)
   const strSel = (el: HTMLElement) => el.querySelector<HTMLSelectElement>('select[aria-label="Strings"]')!, strNow = (el: HTMLElement) => strSel(el)?.querySelector('option[selected]')?.textContent, strOff = (el: HTMLElement, n: string) => [...strSel(el).options].find(x => x.textContent === n)!.disabled;
   const strSet = (el: HTMLElement, n: string) => { const q = strSel(el); q.value = [...q.options].find(x => x.textContent === n)!.value; q.dispatchEvent(new Event('change')); };
-  const make = (over: Partial<In> = {}) => { const el = document.createElement('div'), shapes = () => { const g = [...el.querySelectorAll('.ds-subject .pc[data-grip]')]; return g.length > 1 ? g.map(b => `${b.textContent} ${b.getAttribute('data-grip')}`).join(' → ') : ''; }, o: In = { T: 'C', home: { name: 'C', minor: false }, key: { tonic: 'C', kind: '' }, keyName: 'C major', chord: null, level: 'intermediate', ...over };
+  const make = (over: Partial<In> = {}) => { const el = document.createElement('div'), way = () => [...el.querySelectorAll('.ds-both button[aria-pressed="true"]')].some(b => b.textContent === 'Transition'), shapes = () => { const g = [...el.querySelectorAll('.ds-subject .pc[data-grip]')]; return way() && g.length > 1 ? g.map(b => `${b.textContent} ${b.getAttribute('data-grip')}`).join(' → ') : ''; }, o: In = { T: 'C', home: { name: 'C', minor: false }, key: { tonic: 'C', kind: '' }, keyName: 'C major', chord: null, level: 'intermediate', ...over };
     const draw = (more: Partial<In> = {}) => { Object.assign(o, more); renderDock(el, o); }; draw();
-    return { el, draw, press: (sel: string, t?: string) => { [...el.querySelectorAll<HTMLElement>(sel)].find(b => t === undefined || b.textContent === t)!.dispatchEvent(new MouseEvent('click', { bubbles: true })); }, words: () => { const g = [...el.querySelectorAll('.ds-subject .pc[data-grip]')], on = g.find(b => b.getAttribute('aria-pressed') === 'true'), said = el.querySelector('.ds-what')!.textContent!; return g.length > 1 ? `${shapes()} · ${said}` : on ? `${on.getAttribute('data-grip')}, ${said}` : said; }, shapes: () => shapes(), chips: () => [...el.querySelectorAll('.ds-subject .pc')].map(b => (b.closest('.pc-temp') ? '~' : '') + b.textContent + (b.getAttribute('aria-pressed') === 'true' ? '*' : '')).join(' ') }; };
+    return { el, draw, press: (sel: string, t?: string) => { [...el.querySelectorAll<HTMLElement>(sel)].find(b => t === undefined || b.textContent === t)!.dispatchEvent(new MouseEvent('click', { bubbles: true })); }, words: () => { const g = [...el.querySelectorAll('.ds-subject .pc[data-grip]')], on = g.find(b => b.getAttribute('aria-pressed') === 'true'), said = el.querySelector('.ds-what')!.textContent!; return way() && g.length > 1 ? `${shapes()} · ${said}` : on ? `${on.getAttribute('data-grip')}, ${said}` : said; }, shapes: () => shapes(), chips: () => [...el.querySelectorAll('.ds-subject .pc')].map(b => (b.closest('.pc-temp') ? '~' : '') + b.textContent + (b.getAttribute('aria-pressed') === 'true' ? '*' : '')).join(' ') }; };
   const pairOf = (on: number, close?: () => void): In['pair'] => ({ items: [{ name: 'F', role: 'sel' }, { name: 'C', role: 'other', ...(close ? { close } : {}) }], on, arrow: true, pick() {} });
   it('each of the two chords keeps the shape picked for it; a chord no longer on show starts again', () => {
     pickBox(0); showOnNeck('chord'); const d = make({ chord: chordOf('F'), pair: pairOf(0) }), grip = () => d.words().split(',')[0], shape = '.ds-pick [aria-label="Shape"] button';
@@ -398,7 +398,7 @@ describe('two of a kind to compare (F182, F183, F184; NECK-12, NECK-13)', () => 
       make({ home: { name: 'D', minor: false } }); await new Promise(r => setTimeout(r, 5));
       pickBox(b); showOnNeck('chord'); const pr = (on: number) => ({ items: [{ name: 'F7', role: 'sel' as const }, { name: 'B♭maj7', role: 'other' as const }], on, arrow: true, pick() {} }), d = make({ chord: chordOf('F7'), pair: pr(0) }), both = (n: string, on: number) => d.draw({ chord: chordOf(n), pair: pr(on) });
       expect(d.el.querySelectorAll('.ds-both > .ds-row').length).toBe(1); d.press('.ds-both button', 'Triads'); expect(d.el.querySelectorAll('.ds-both > .ds-row').length, 'no line of its own').toBe(1);
-      expect(strSel(d.el).closest('.ds-tools')!.classList.contains('c0')).toBe(true); expect(d.el.querySelectorAll('.dbass').length).toBe(1);
+      expect(!!strSel(d.el).closest('.chord-card')).toBe(true); expect(d.el.querySelectorAll('.dbass').length).toBe(1);
       if (!strOff(d.el, set)) { strSet(d.el, set); for (const [n, on] of [['B♭maj7', 1], ['F7', 0]] as const) { const was = boxIndex(); both(n, on); expect(strNow(d.el), `${n}, box ${b}`).toBe(set); if (boxIndex() !== was) turned++;
         const at = [...d.el.querySelectorAll('.sc-note:not(.away) title')].map(e => e.textContent!.match(/string (\d)/)![1]); expect(new Set(at).size, `${n} on ${set}`).toBe(3); }
         both('B♭maj7', 1); const to = ['3–1', '4–2', '5–3', '6–4'].find(x => x !== set && !strOff(d.el, x)); if (to) { strSet(d.el, to); apart++; both('F7', 0); expect(strNow(d.el), `F7 again, box ${b}, ${set}/${to}`).toBe(set); both('B♭maj7', 1); expect(strNow(d.el), `B♭maj7 again, box ${b}, ${set}/${to}`).toBe(to); }
@@ -418,12 +418,12 @@ describe('two of a kind to compare (F182, F183, F184; NECK-12, NECK-13)', () => 
   });
   it('a chord’s scale stands beside the home’s and never moves home; it stays as chords change, and goes by its ✕ or with the home', () => {
     let home = 0; showOnNeck('chord'); const d = make({ chord: chordOf('Dm'), setMode: () => { home++; } });
-    d.press('.nk-note .mode-chip'); expect(d.chips()).toBe('C Ionian ~D Dorian*'); const notes = () => new Set([...d.el.querySelectorAll('.sc-note .sc-lab')].map(e => e.textContent)).size;
+    d.press('.chord-card .mode-chip'); expect(d.chips()).toBe('C Ionian ~D Dorian*'); const notes = () => new Set([...d.el.querySelectorAll('.sc-note .sc-lab')].map(e => e.textContent)).size;
     d.press('.ds-row .seg button', 'Pentatonic'); expect(notes()).toBe(5); d.press('.pc.scale', 'C Ionian'); expect(notes(), 'the home scale keeps its own').toBe(7); d.press('.pc.scale', 'D Dorian'); expect(notes()).toBe(5); d.press('.ds-row .seg button', 'Full'); expect(d.words()).toContain('D minor, but with a major 6th'); expect(home).toBe(0);
     expect([...new Set([...d.el.querySelectorAll('.sc-note.one .sc-lab')].map(e => e.textContent))]).toEqual(['D']);
     d.press('.pc.scale', 'C Ionian'); expect(d.chips()).toBe('C Ionian* ~D Dorian'); d.draw({ chord: null }); expect(d.chips()).toBe('C Ionian* ~D Dorian');
     d.draw({ mode: 4 }); expect(d.chips()).toBe('G Mixolydian*');
-    d.draw({ mode: 0, chord: chordOf('C') }); showOnNeck('chord'); d.draw(); d.press('.nk-note .mode-chip'); expect(d.chips()).toBe('C Ionian*');       // (the home's own: nothing to set beside it)
+    d.draw({ mode: 0, chord: chordOf('C') }); showOnNeck('chord'); d.draw(); d.press('.chord-card .mode-chip'); expect(d.chips()).toBe('C Ionian*');       // (the home's own: nothing to set beside it)
   });
   it('a triad goes into the Composer as drawn, under the name of its lowest note, and comes back from the address and onto the neck the same', async () => {
     const { plays, readSong, writeSong } = await import('../src/view/song'), names = new Set<string>(); let n = 0;
@@ -445,19 +445,21 @@ describe('two of a kind to compare (F182, F183, F184; NECK-12, NECK-13)', () => 
       askShape(chordOf('F')!, [1, 3, 3, 2, 1, 1]); d.draw(); d.draw(); expect(which()).toBe('Full'); d.draw({ chord: chordOf('G') }); expect(which()).toBe('Triads'); d.press('.ds-both button', 'Full'); askShape(chordOf('F')!, null); }
     expect(n).toBeGreaterThan(60); expect([...names]).toEqual(expect.arrayContaining(['C', 'C/E', 'C/G', 'Am/C'])); pickBox(0); showOnNeck('scale');
   });
-  it('F199, F215: under the chord chosen what is its own, the add button with it, for the shape it has there; under the other nothing, with Transition too', async () => {
-    let n = 0; const three = (g: (number | null)[]) => g.filter(f => f !== null).length;
+  it('F199, F228, F230: under each of the two chords its own add and sound buttons, each for the shape that chord has there, whichever is chosen and with Transition too', async () => {
+    let n = 0; const three = (g: (number | null)[]) => g.filter(f => f !== null).length, text = (g: (number | null)[]) => g.map(f => f ?? 'x').join(g.some(f => f !== null && f > 9) ? '-' : '');
     for (const [from, to] of [['F7', 'Bbmaj7'], ['Dm7', 'G7'], ['E7', 'Am']]) for (const on of [0, 1]) for (const how of ['Full', 'Triads']) for (let b = 0; b < 5; b++) {
       await new Promise(r => setTimeout(r, 5)); make({ home: { name: 'D', minor: false } }); pickBox(b); showOnNeck('chord'); const got: [string, (number | null)[]][] = [];
       const d = make({ chord: chordOf(on ? to : from), bass() {}, take: (c, g) => got.push([c.name, g!]), pair: { items: [{ name: from, role: 'sel' }, { name: to, role: 'other' }], on, arrow: true, pick() {} } }), w = `${from} → ${to}, ${on}, ${how}, box ${b}`;
-      d.press('.ds-both button', how); const puts = () => [...d.el.querySelectorAll<HTMLButtonElement>('.ds-tools .put')];
-      expect(puts().length, w).toBe(1); expect(puts()[0].closest('.ds-tools')!.classList.contains(`c${on}`), w).toBe(true); expect(d.el.querySelector(`.ds-tools:not(.c${on})`), w).toBe(null);
-      d.press('.ds-both button', 'Transition'); if (d.el.querySelector('.tr-dot, .sc-note.from')) {
-        expect(puts().length, w).toBe(1); expect(d.el.querySelector(`.ds-tools:not(.c${on})`), w).toBe(null); const x = puts()[0]; expect(x.closest('.ds-tools')!.classList.contains(`c${on}`), w).toBe(true); got.length = 0; if (!x.hasAttribute('aria-disabled')) { x.click(); n++;
-          if (how === 'Full') { expect(got[0][0], w).toBe(chordOf(on ? to : from)!.name); expect(d.words().replace(/-/g, ' '), w).toContain(got[0][1].some(f => f !== null && f > 9) ? got[0][1].map(f => f ?? 'x').join(' ') : got[0][1].map(f => f ?? 'x').join('')); } else expect(three(got[0][1]), w).toBe(3); }
-        expect(d.el.querySelectorAll('.dbass').length, w).toBeLessThanOrEqual(1); }
+      const look = (ww: string) => { for (const k of [0, 1]) { const cell = d.el.querySelector(`.pc-cell.c${k}`)!, put = cell.querySelectorAll<HTMLButtonElement>('.put'), hear = cell.querySelectorAll('.pc-puts .playb'), grip = cell.querySelector('.pc')!.getAttribute('data-grip'); expect([put.length, hear.length], ww).toEqual([1, 1]);
+        if (!grip || put[0].hasAttribute('aria-disabled')) continue; got.length = 0; put[0].click(); n++; const g = got[0]; expect(text(g[1]), `${ww}, chord ${k}: what is added is what is said`).toBe(grip); expect(hear[0].getAttribute('data-hear')!.split(' ')[1], ww).toBe(grip);
+        if (how === 'Full') expect(g[0], ww).toBe(chordOf(k ? to : from)!.name); else expect(three(g[1]), ww).toBe(3); } };
+      d.press('.ds-both button', how); look(w); const mine = () => [...d.el.querySelectorAll('.pc-cell .pc')].map(e => e.getAttribute('data-grip')).join(); const alone = mine();
+      d.press('.ds-both button', 'Transition'); if (d.el.querySelector('.tr-dot, .sc-note.from')) { look(`${w}, Transition`); expect(mine().split(',')[on], w).toBe(alone.split(',')[on]); }
       d.press('.ds-both button', 'Transition'); d.press('.ds-both button', 'Full'); }
-    expect(n).toBeGreaterThan(30); pickBox(0); showOnNeck('scale');
+    expect(n).toBeGreaterThan(100); pickBox(0); showOnNeck('scale');
+  });
+  it('F230: with every box on show there is no one shape to hear or to add, and both buttons are dim', () => {
+    pickBox(0); showOnNeck('chord'); const d = make({ chord: chordOf('C'), take() {} }); expect(d.el.querySelector('.hear')!.getAttribute('title')).toBe('Hear C in this shape'); d.press('.boxlab.all'); expect(d.el.querySelector('.hear')).toBe(null); expect(d.el.querySelectorAll('.pc-puts [aria-disabled]').length).toBe(2); d.press('.boxlab:not(.all)'); showOnNeck('scale');
   });
   it('F204, F208: the smoothest shape and the easiest, pressed, is shown, goes just as far as was said, and then none goes less; it is the tried chord’s, else the second’s', async () => {
     let n = 0; const kinds: Record<string, number> = {}; const tot = (el: HTMLElement) => Number(el.querySelector('.ds-what')!.textContent!.match(/total (\d+) half/)?.[1] ?? -1);

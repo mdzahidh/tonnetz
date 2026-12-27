@@ -135,6 +135,8 @@ export function playSong(slots: Timed[], o: TimedPlay): (() => void) | null {
   stopPlaying();
   const a = audio(); return a && whenReady(() => runSong(a, slots, o), () => o.done(false));
 }
+/** one shape on the guitar as it is held, struck once and let ring: its notes from the lowest string up (F230); `done` when it is over */
+export const playShape = (ms: number[], done: () => void) => playSong([{ notes: ms, beats: 3 }], { bpm: 60, meter: 3, from: 0, click: () => false, again: () => false, tick: () => false, done });
 function runSong(a: { c: AudioContext; bus: GainNode }, slots: Timed[], o: TimedPlay): () => void {
   interface Round { t0: number; from: number; plan: ReturnType<typeof schedule>; live: Live; note: number; tick: number }
   const { c, bus } = a, beat = 60 / o.bpm;

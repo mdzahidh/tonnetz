@@ -9,7 +9,8 @@ import { saysLess } from './chordRead';
 import { withBass } from './chordBuild';
 import type { Frets } from './grips';
 import { alsoPlain } from './homeMap';
-import { addButton, drawn } from './progRow';
+import { playShape, stopPlaying } from './play';
+import { addButton, drawn, playIcon } from './progRow';
 import { mod } from '../core/cd';
 import { isStandard } from './grips';
 import { bluesChordScale, chordScale, triadsIn, triadsOver, type ChordScale } from './chordScale';
@@ -17,6 +18,7 @@ import { partsOf as parts } from './voicings';
 import { readChord, type TypedChord } from './chordText';
 import { info } from './info';
 import { popup } from './popup';
+import { onMenu } from './menu';
 import { scaleTip, type ScaleSaid } from './scaleTip';
 import { boxIndex, copyOf, frameOf, neckFrame, pcAt, pickBox, shapeNo, turnBox, wire, X0 } from './neck';
 import { closeButton, H, S, starPath } from './svg';
@@ -279,6 +281,35 @@ function shapeOfOther(o: DockInput, c: TypedChord): Shaped {
   st.set = triStrings.get(c.name) ?? st.set; if (st.set < 0) st.set = 3;
   probing = true; probed = { grip: null, triad: null, box: at?.box ?? boxIndex(), up: high, set: st.set }; try { renderDock(document.createElement('div'), { ...o, chord: c, strip: undefined }); } finally { probing = false; asked = was; high = wasHigh; st.set = wasSet; }
   return probed;
+}
+
+/** the card of a chord on the neck (F228): its bass or strings, its shape, and what is said of it, opened by the arrow on its name or a
+ *  right click there; whose is open, and whether it stays as the chord's bass renames it. It stands over the page, above its
+ *  name, so that it never lies on the frets */
+let cardOf = '', cardStays = false;
+const cardHost = H('div', { class: 'card-host' }), cardArrow = () => document.querySelector<HTMLElement>('.ds-subject .pc-open[aria-expanded="true"]');
+popup({ el: () => cardHost, button: cardArrow, open: () => !!cardOf && cardHost.isConnected, back: () => document.querySelector<HTMLElement>('.ds-subject .pc-open'), close: () => { cardOf = ''; cardHost.remove(); cardArrow()?.setAttribute('aria-expanded', 'false'); } });
+function placeCard() {
+  const at = cardArrow()?.closest('.pc-cell, .pc-solo')?.getBoundingClientRect(); if (!at) return;
+  // (over the controls, clear of the neck beside them)
+  const r = cardHost.getBoundingClientRect(), n = document.querySelector('.ds-neck > svg.fd')?.getBoundingClientRect().left ?? 0, room = n > r.width + 16 ? n : innerWidth;
+  cardHost.style.left = `${Math.round(Math.max(8, Math.min(at.left, room - r.width - 8)))}px`; cardHost.style.top = `${Math.round(Math.max(8, at.top - r.height - 6))}px`;
+}
+
+/** the shape on the neck, heard as it is held (F230): the chord whose shape sounds, and its button, which stays lit through a redraw */
+let ringing = '';
+const lit = (b: HTMLElement, name: string, on: boolean) => { b.replaceChildren(playIcon(on)); b.setAttribute('aria-pressed', String(on)); b.title = on ? 'Stop' : `Hear ${name} in this shape`; b.setAttribute('aria-label', b.title); };
+function hearButton(name: string, frets: Frets | null): HTMLElement {
+  if (!frets) { const tip = 'Several shapes are on show, or none: pick one to hear it', b = H('button', { type: 'button', class: 'playb off', title: tip, 'aria-label': tip, 'aria-disabled': 'true' }, playIcon(false)); return b; }
+  const g = `${name} ${fretString({ frets } as Voicing)}`, b = H('button', { type: 'button', class: 'playb hear', 'data-hear': g });
+  const all = () => document.querySelectorAll<HTMLElement>('.hear').forEach(x => lit(x, x.dataset.hear!.replace(/ \S+$/, ''), x.dataset.hear === ringing));
+  lit(b, name, g === ringing);
+  b.addEventListener('click', () => {
+    if (ringing === g) { stopPlaying(); return; }
+    if (!playShape(frets.flatMap((f, s) => (f === null ? [] : [TUNING[s] + f])), () => { if (ringing === g) { ringing = ''; all(); } })) return;
+    ringing = g; all();
+  });
+  return b;
 }
 
 export function renderDock(el: HTMLElement, o: DockInput) {
@@ -869,7 +900,7 @@ export function renderDock(el: HTMLElement, o: DockInput) {
       const host = wrap.getBoundingClientRect(), w = card.offsetWidth, h = card.offsetHeight, nk = svg.getBoundingClientRect();
       const lefts = [34, -(w + 6)];   // beside its button, never at the neck's far end (Zahid, F62: it must read as the button's)
       const avoid: [DOMRect, number][] = [
-        ...[...(wrap.closest('.dock-scale')?.querySelectorAll('.ds-tools > *, .ds-both > *') ?? [])].map(e => [e.getBoundingClientRect(), 3] as [DOMRect, number]),
+        ...[...(wrap.closest('.dock-scale')?.querySelectorAll('.pc-puts > *, .ds-both > *') ?? [])].map(e => [e.getBoundingClientRect(), 3] as [DOMRect, number]),
         ...[...svg.querySelectorAll('.fd-box')].map(e => [e.getBoundingClientRect(), 1] as [DOMRect, number]),
         ...[...svg.querySelectorAll('circle:not(.dim)')].map(e => [e.getBoundingClientRect(), 2] as [DOMRect, number])];
       const cost = (l: number) => avoid.reduce((sum, [r, k]) => {
@@ -912,7 +943,7 @@ export function renderDock(el: HTMLElement, o: DockInput) {
     // which of its notes is the lowest (F130, F144): here, because it changes the shape, the box and the strings
     if (o.bass && !less && c!.notes.length < 7) {
       const low = c!.bass ?? c!.root, sel = H('select', { 'aria-label': 'The note in the bass' }, ...c!.notes.map(n => H('option', { value: withBass(c!, n), ...(pcOf(n) === pcOf(low) ? { selected: '' } : {}) }, alsoPlain(pretty(n), o.key)))) as HTMLSelectElement;
-      sel.addEventListener('change', () => o.bass!(sel.value));
+      sel.addEventListener('change', () => { cardStays = true; o.bass!(sel.value); });
       groups.unshift(H('label', { class: 'dbass', title: 'The lowest note: the shapes shown are the ones that stand on it' }, H('span', { class: 'dl' }, 'Bass'), sel));
     }
   }
@@ -971,9 +1002,10 @@ export function renderDock(el: HTMLElement, o: DockInput) {
   // leaves out, said: C11 without its 3rd, Cm13 without its 5th and 11, decision 24)
   const sounded = gripNow ? new Set(gripNow.frets.flatMap((f, s) => (f === null ? [] : [pcAt(s, f)]))) : new Set<number>();
   const left = gripNow && c ? c.formula.filter((_, i) => !sounded.has(pcOf(c.notes[i]))) : [];
-  const lines: (string | Node)[][] = []; let work: Record<'voices' | 'hand', HTMLElement[]> | null = null;     // (the tables behind the two totals: what the voices do, how far the fingers go)
+  // (of the two together: outside, under the names; of the one chord: in its card, F228)
+  const lines: (string | Node)[][] = [], mineSaid: (string | Node)[][] = []; let work: Record<'voices' | 'hand', HTMLElement[]> | null = null;     // (the tables behind the two totals: what the voices do, how far the fingers go)
   if (v === 'chord') {
-    if (gripNow && !both) lines.push([H('span', { class: 'ds-grip' }, `${isStandard(gripNow.frets) ? 'A standard grip' : 'A shape that fits'}${left.length ? `, without its ${left.map(ordinal).join(' and ')}` : ''}`)]);
+    if (gripNow) mineSaid.push([H('span', { class: 'ds-grip' }, `${isStandard(gripNow.frets) ? 'A standard grip' : 'A shape that fits'}${left.length ? `, without its ${left.map(ordinal).join(' and ')}` : ''}`)]);
     if (both) {
       const v = voiceSaid(both.ca, both.a, both.cb, both.b, o.key), n = `${v.total} half step${v.total === 1 ? '' : 's'}`, ls = nextShapes(), more = !!ls?.better, vl = beginner ? null : v.vl, code = (g: Frets) => H('span', { class: 'gr' }, `(${fretString({ frets: g } as Voicing)})`);
       const see = (of: 'voices' | 'hand') => { const b = H('button', { type: 'button', class: 'vl-see', 'data-of': of, 'aria-expanded': 'false' }, 'see why'); let shut = false; b.addEventListener('pointerdown', () => { shut = shutOf === of; }); b.addEventListener('click', () => { whyOpen = whyOpen === of || shut ? '' : of; shut = false; syncWhy(); }); return b; };
@@ -991,11 +1023,11 @@ export function renderDock(el: HTMLElement, o: DockInput) {
       if (ls?.smooth && !ls.better && (v.vl === null ? triadsOn : v.vl < v.total)) lines.push([`The smoothest ${ls.moving.name} ${ls.into ? 'into' : 'from'} this ${ls.fixed.name}`]);
       lines.push(...[...v.pulls, ...v.more].map(l => [l]), ...(hand ? [] : [['No fingering to offer for one of these, so no arrows']])); }
     else if (st.both && other) lines.unshift([triadsOn ? 'No triads to move between here' : `No shape of ${myGrip ? other.name : c!.name} in this box: try another`]);
-    if (!both && triNow && triT) lines.push([H('span', { class: 'ds-grip' }, `${triT.name} in ${invTag(triT.pcs, triNow.inv)[1].replace(/^the (.*) in the bass$/, 'close position, its $1 in the bass')}`)]);
-    if (!both) lines.push([`Notes: ${c!.notes.map(n => alsoPlain(pretty(n), o.key)).join(' ')}`]);
+    if (triNow && triT) mineSaid.push([H('span', { class: 'ds-grip' }, `${triT.name} in ${invTag(triT.pcs, triNow.inv)[1].replace(/^the (.*) in the bass$/, 'close position, its $1 in the bass')}`)]);
+    mineSaid.push([`Notes: ${c!.notes.map(n => alsoPlain(pretty(n), o.key)).join(' ')}`]);
     // (which scale players use over the three chords is said once, with the scales, under the list: F75)
     // (the numbers count from its root, as the legend says; an unnamed chord's 1 is said here)
-    if (!beginner && !both) lines.push([H('span', { class: 'ds-how' }, ...(less ? [`Numbered from ${pretty(one)}`]
+    if (!beginner) mineSaid.push([H('span', { class: 'ds-how' }, ...(less ? [`Numbered from ${pretty(one)}`]
       : blDom ? [`Scale: ${sc!.name.replace(/ \(.*\)$/, '')}, ${sc!.how}`]
       : ['Scale: ', chordModeIx < 0 ? ownName ? ownRef() : sc!.name : scaleRef(), `, ${sc!.how}`]))]);
   } else {
@@ -1003,7 +1035,7 @@ export function renderDock(el: HTMLElement, o: DockInput) {
   }
   const subjectName = v === 'chord' ? (pr0 => pr0 ? pr0.items[pr0.on].name : c!.name)(o.pair) : scaleLabel;
   // (what the triads drawn need said comes with it; their choice, where there are two, stays with the controls)
-  for (const e of caption) if (!(e as HTMLElement).classList.contains('alts')) lines.push([H('span', { class: 'cc-said' }, e.textContent ?? '')]);
+  for (const e of caption) if (!(e as HTMLElement).classList.contains('alts')) (v === 'chord' ? mineSaid : lines).push([H('span', { class: 'cc-said' }, e.textContent ?? '')]);
   const said = H('div', { class: 'ds-what' }, ...lines.map((l, i) => H('span', { class: 'said' }, ...l, ...(!i && v === 'scale' && five ? [info(five.kb)] : []))));      // (what the neck is, the ? beside it says)
   const moreB = H('button', { type: 'button', class: 'nk-more', hidden: '' }), note = H('div', { class: 'nk-note', role: 'note', 'aria-label': `About ${subjectName} on the neck` }, said, moreB, ...(work ? [H('div', { class: 'vl-why', role: 'dialog' })] : [])); if (!work && !probing) whyOpen = '';
   syncWhy = () => { const card = note.querySelector('.vl-why'), k = whyOpen; card?.classList.toggle('open', !!k && !!work?.[k].length); if (k && work) { card?.setAttribute('aria-label', k === 'hand' ? 'Why: the fingers' : 'Why: the voices'); card?.replaceChildren(...work[k]); } note.querySelectorAll<HTMLElement>('.vl-see').forEach(b => b.setAttribute('aria-expanded', String(b.dataset.of === k))); }; syncWhy();
@@ -1013,6 +1045,13 @@ export function renderDock(el: HTMLElement, o: DockInput) {
   // a chord as it stands on the neck, into the Composer; and in place of the one chosen there, where that is this chord
   // (a triad goes in under its own name, over the note it has lowest: E/G♯. With several on show, on every set of strings or in every
   // box, none is the one: the button is dim and says so)
+  /** the arrow on a chord's name, which opens its card; the other of the two is turned to first */
+  const opener = (name: string, i: number, on: boolean) => {
+    const b = H('button', { type: 'button', class: `pc-open${on ? ' on' : ''}`, 'aria-haspopup': 'dialog', 'aria-expanded': String(on && cardOf === name), 'aria-label': `${name}: its bass, its shape and its notes`, title: `${name}: its bass, its shape and its notes (or right-click its name)` }, drawn('M3.5 6l4.5 4.5L12.500 6'));
+    const go = (open: boolean) => { cardOf = open ? name : ''; if (on || !o.pair) redraw(); else o.pair.pick(i); };
+    b.addEventListener('click', () => go(cardOf !== name));
+    return { b, open: () => go(true) };
+  };
   const putsOf = (ch: TypedChord, fr: Frets | null, triad: string | undefined): HTMLElement[] => {
     if (!o.take) return [];
     let put: TypedChord | null = ch;
@@ -1043,21 +1082,31 @@ export function renderDock(el: HTMLElement, o: DockInput) {
   // (with two chords: both at once. In one box and, for triads, on one set of strings: a shape goes to a shape)
   const way = o.pair ? [H('div', { class: 'seg small' }, pressed('Transition', st.both, `Both chords on the neck, and which finger goes where from ${o.pair.items[0].name} to ${o.pair.items[1].name}`, () => { st.both = !st.both; if (st.both) { st.all = false; if (st.set < 0) st.set = 3; } }))] : [];
   const line = (...k: (HTMLElement | SVGElement)[]) => H('div', { class: 'ds-row' }, ...k);
-  // the chords in columns (F199): under each what is its own. The one chosen has its bass (or which triad), what puts it in the Composer,
-  // and its shapes; the other has nothing under it, with Transition too: a press on its name turns to it (F215)
-  const alt3 = caption.filter((e): e is HTMLElement => (e as HTMLElement).classList.contains('alts')), bassEl = groups.filter(e => e.classList.contains('dbass')), group = (...k: (HTMLElement | SVGElement)[]) => H('div', { class: 'ds-line' }, ...k);
+  // the chords in columns (F199): each name with its arrow, for what is its own (F228), and under it what puts it in the Composer as it
+  // stands on the neck
+  const alt3 = caption.filter((e): e is HTMLElement => (e as HTMLElement).classList.contains('alts'));
   const columns = () => {
     // (a triad is drawn as itself; the triad inside a bigger chord is not that chord's shape)
     const draws = (ch: TypedChord, fr: Frets | null) => { if (fr && !allOn && (!triadsOn || ch.notes.length === 3)) onNeck.push({ c: ch, frets: fr }); };
-    draws(c!, both?.mine ?? (triadsOn ? triGrip : gripNow?.frets ?? null)); if (both) draws(both.other, both.theirs);
-    const mine = putsOf(c!, both?.mine ?? (triadsOn ? triGrip : gripNow?.frets ?? null), triT?.name), cells = chips.slice(1).filter(e => !e.classList.contains('pc-rule'));
-    if (!o.pair) return H('div', { class: 'pc-grid solo' }, group(...cells), H('div', { class: 'ds-tools' }, group(...bassEl, ...alt3, ...shapes, ...mine)));
-    const on = o.pair.on, arrow = cells.find(e => e.classList.contains('pc-arrow')), names = cells.filter(e => e !== arrow);
-    return H('div', { class: 'pc-grid' }, ...names.map((e, i) => H('div', { class: `pc-cell c${i}` }, e, ...(!i && arrow ? [arrow] : []))),
-      H('div', { class: `ds-tools c${on}` }, group(...bassEl, ...alt3, ...shapes, ...mine)));
+    const myFrets = both?.mine ?? (triadsOn ? triGrip : gripNow?.frets ?? null); draws(c!, myFrets);
+    const cells = chips.slice(1).filter(e => !e.classList.contains('pc-rule')), arrow = cells.find(e => e.classList.contains('pc-arrow')), names = cells.filter(e => e !== arrow), on = o.pair?.on ?? 0;
+    // (the other's shape, as it stands or would: what its own button adds)
+    const so = o.pair ? readChord(o.pair.items[1 - on].name) : null, their = so?.ok ? both ? { frets: both.theirs, triad: both.theirTriad } : allOn ? { frets: null, triad: undefined } : (q => ({ frets: q.grip, triad: q.name }))(shapeOfOther(o, so.chord)) : null;
+    if (so?.ok) draws(so.chord, their!.frets);
+    if (their?.frets) { const b = (names[1 - on].classList.contains('pc') ? names[1 - on] : names[1 - on].querySelector('.pc'))!, g = fretString({ frets: their.frets } as Voicing); b.setAttribute('data-grip', g); b.setAttribute('aria-label', `${so!.ok ? so!.chord.name : ''}, ${g}`); }
+    return H('div', { class: `pc-grid${o.pair ? '' : ' solo'}` }, ...names.map((e, i) => {
+      const mine = i === on, name = o.pair ? o.pair.items[i].name : c!.name, w = opener(name, i, mine), held = e.classList.contains('pc-temp') ? e : H('span', { class: `pc-own${e.classList.contains('to') ? ' to' : ' from'}${mine ? ' on' : ''}` }, e);
+      if (held === e) e.querySelector('.x-close')!.before(w.b); else held.append(w.b);
+      onMenu(held, w.open);
+      const heard = mine ? myFrets : their?.frets ?? null, puts = mine ? putsOf(c!, myFrets, triT?.name) : so?.ok ? putsOf(so.chord, their!.frets, their!.triad) : [];
+      return H('div', { class: `pc-cell c${i}${o.pair ? '' : ' pc-solo'}` }, H('div', { class: 'pc-top' }, held, ...(!i && arrow ? [arrow] : [])), H('div', { class: 'pc-puts' }, hearButton(name, allOn ? null : heard), ...puts)); }));
   };
+  const said1 = (l: (string | Node)[]) => H('span', { class: 'said' }, ...l);
+  if (!probing) { if (cardOf && c && cardOf !== c.name) cardOf = cardStays ? c.name : ''; cardStays = false; if (v !== 'chord') cardOf = ''; }
+  const card = v === 'chord' ? H('div', { class: 'chord-card', role: 'dialog', 'aria-label': `${c!.name} on the guitar`, ...(cardOf ? {} : { hidden: '' }) }, H('b', { class: 'cc-name' }, c!.name),
+    ...[...groups, ...alt3].map(e => H('div', { class: 'ds-line' }, e)), H('div', { class: 'cc-notes' }, ...mineSaid.map(said1))) : null;
   const subject = H('div', { class: 'ds-subject' }, ...(v === 'scale' ? [line(scaleChip, ...(overChip ? [overChip] : []), ...besideChip), ...(!bl && !ownSc ? [line(howMany)] : [])]
-    : [H('div', { class: 'ds-both' }, line(...(beginner ? [] : [howFull]), fingers, ...way)), columns()]));
+    : [H('div', { class: 'ds-both' }, line(...(beginner ? [] : [howFull]), fingers, ...way)), columns(), ...(card ? [card] : [])]));
   const legendEl = neckKey(), marks = H('div', { class: 'ds-marks' }, H('span', { class: 'ds-help' }), ...(legendEl ? [legendEl] : []));
   // the two rows over the frets say whose they are, quietly, a faint line between them; one ⓘ for both (F166, F180)
   const head = (cls: string, whose: string, what: string, ...more: Node[]) => H('div', { class: `boxhead ${cls}` }, H('span', {}, whose, H('span', { class: 'w' }, what)), ...more);
@@ -1065,4 +1114,5 @@ export function renderDock(el: HTMLElement, o: DockInput) {
   heads.forEach((h, i) => { h.style.top = `${[15, 30.5, 39][two ? i : 0] / vb.height * 100}%`; if (!h.classList.contains('boxrule')) h.style.right = `${100 - 34 / vb.width * 100}%`; });
   el.replaceChildren(...(o.strip ? [] : [strip]), H('div', { class: 'dock-scale' }, H('div', { class: 'ds-side' }, tabs, subject, note), H('div', { class: 'ds-neck' }, svg, ...heads, marks)));
   o.strip?.replaceChildren(strip);
+  if (el.isConnected) { if (card && cardOf) { card.remove(); cardHost.replaceChildren(card); document.body.append(cardHost); placeCard(); } else cardHost.remove(); }
 }
