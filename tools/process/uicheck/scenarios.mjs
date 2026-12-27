@@ -1907,7 +1907,7 @@ const gen = await pg.$$eval('aside.panel .pane:not([hidden]) .genre', e => e.map
       await note(am, 'G', 'Subtonic: a whole step under the tonic; no leading-tone pull.');
       check(!bad.length, some(bad, 6)); } },
 
-  { name: 'circle', finding: 'F23', does: 'Turn on the circle of fifths: on the way, one at a time, the row above the key\'s slides onto its right end, then the row below, with the faded row under it, onto its left, making one strip of the 24 major and minor chords, each once (in C: G♭ … B and B♭m … D♯m, C (I) among them), with their repeats under it; the strip rolls up, ending on the rings (48 triangles: the 24 chords outside, their repeats inside). The view eases out once at the start, to hold the whole map and the whole circle, and then holds still, with no jolt and no zoom at the end. Turn it off: the same way back, ending on the whole map, the view again easing out once and then holding.',
+  { name: 'circle', finding: 'F23, F247', does: 'Turn on the circle of fifths: it starts from the whole map on screen. The top band, all 24 chords a third time, slides along and down until each of its chords lies on the same chord of the key\'s band, and goes; the two bands left (48 triangles, each of the 24 chords once in the key\'s band, C (I) among them) bend until their ends meet, ending on the rings. The view eases out once at the start, to hold the whole map and the whole circle, and then holds still, with no jolt and no zoom at the end; the frames come evenly. Turn it off: the same way back, ending on the whole map, the view again easing out once and then holding.',
     async run(t) { const pg = await t.open('/'), btn = 'button.toggle[data-circle]', bad = [];
       const tris = () => pg.$$eval('.mapwrap svg g.tri', e => e.length);
       // the view, frame by frame: it eases out once at the start, then holds; no jolt when the way ends (F23)
@@ -1919,15 +1919,22 @@ const gen = await pg.$$eval('aside.panel .pane:not([hidden]) .genre', e => e.map
         for (let i = 1; i < f.length; i++) if (f[i][0] - t0 > from) { const [a, b] = [f[i - 1][1], f[i][1]], n = Math.max(1, (f[i][0] - f[i - 1][0]) / (1000 / 60)); worst = Math.max(worst, ...a.map((v, k) => Math.abs(b[k] - v) / a[2] / n)); }
         return worst; }, from);
       await film(); await pg.click(btn);
-      // the strip: the 24 chords in one row (their repeats under them), straight, then rolling up
+      // the two bands, and the top one over them on its way onto the same chords
       const strip = await pg.waitForFunction(() => document.querySelector('.mapwrap svg[data-way=strip]'), null, { timeout: 7000, polling: 30 }).then(() => true, () => false);
-      if (!strip) bad.push('no strip of 24 chords on the way to the circle');
+      if (!strip) bad.push('the bands are not on their way to the circle');
       else { const names = await pg.$$eval('.mapwrap svg g.tri:not(.rep) text', e => e.map(x => x.textContent.trim()).filter(x => x && x !== '★'));
         const roots = new Set(names.map(n => n.split(' ')[0]));
-        if (roots.size !== 24) bad.push(`the strip holds ${roots.size} different chords, not 24: ${[...roots].join(', ')}`);
-        if (!names.some(n => n.startsWith('C (I)'))) bad.push('the strip has no C (I)'); }
+        if (roots.size !== 24) bad.push(`the key's band holds ${roots.size} different chords, not 24: ${[...roots].join(', ')}`);
+        if (!names.some(n => n.startsWith('C (I)'))) bad.push('the band has no C (I)');
+        // (where the top band lands: each of its names on the same name)
+        const land = await pg.waitForFunction(() => { const s = document.querySelector('.mapwrap svg'), top = [...s.children].filter(e => e.tagName === 'g').at(-1), o = +getComputedStyle(top).opacity; if (!top.hasAttribute('transform') || o > 0.75 || o < 0.02) return null;
+          const mid = e => { const r = e.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; }, nm = e => e.textContent.trim().split(' ')[0], under = [...s.querySelectorAll('g.tri:not(.rep) text')].filter(e => nm(e) && nm(e) !== '★').map(e => [nm(e), mid(e)]);
+          const over = [...top.querySelectorAll('text')].map(e => [nm(e), mid(e)]).filter(([n]) => /^[A-G]/.test(n)); let on = 0; for (const [n, p] of over) if (under.some(([m, q]) => m === n && Math.hypot(p[0] - q[0], p[1] - q[1]) < 34)) on++; return on; }, null, { timeout: 5000, polling: 16 }).then(h => h.jsonValue(), () => 0);
+        if (land < 12) bad.push(`the top band lands on ${land} chords of the same name`); }
+      await pg.evaluate(() => { const f = window.__fr = []; let l = 0; const tick = n => { if (l) f.push(n - l); l = n; if (document.querySelector('.mapwrap svg.circling')) requestAnimationFrame(tick); }; requestAnimationFrame(tick); });
       if (!(await pg.waitForFunction(() => !document.querySelector('.mapwrap svg.circling'), null, { timeout: 6000 }).then(() => true, () => false))) bad.push('the rings never settle');
-      else if (await tris() !== 48) bad.push(`the rings hold ${await tris()} triangles, not 48`);
+      { const f = await pg.evaluate(() => window.__fr.slice(3)), slow = f.filter(x => x > 40).length; if (f.length < 40 || slow > f.length * 0.05) bad.push(`${slow} of ${f.length} frames of the way took over 40 ms`); }
+      if (await tris() !== 48) bad.push(`the rings hold ${await tris()} triangles, not 48`);
       await pg.waitForTimeout(500);
       { const j = await jolts(1000); if (j > 0.001) bad.push(`the view moves after the start of the way to the circle (a step of ${(j * 100).toFixed(1)}% of its width)`);
         const k = await jolts(0); if (k > 0.05) bad.push(`the view jumps on the way to the circle (a step of ${(k * 100).toFixed(1)}% of its width in one frame)`); }

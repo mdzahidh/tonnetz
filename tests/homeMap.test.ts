@@ -115,7 +115,7 @@ describe('SPELL-1: a double sharp the key spells is its first name (the fresh re
 
 import { mapBox, ringGeometry, ringModel, tonicK } from '../src/view/rings';
 describe('THEORY-1, SPELL-1: the circle of fifths in minor keys (the fresh read of RR2, RR2.25)', () => {
-  const ring = (r: number) => { const flat = homeMap(r, 'm', 1), g = ringGeometry(mapBox(flat), tonicK(flat), 1); return ringModel(flat, r, 'm', g); };
+  const ring = (r: number) => { const flat = homeMap(r, 'm', 1), g = ringGeometry(mapBox(flat), tonicK(flat)); return ringModel(flat, r, 'm', g); };
   it('RB2: in every minor key the leading tone on the circle is named as the 7th, the Picardy 3rd as the 3rd', () => {
     for (let r = 0; r < 12; r++) {
       const m = ring(r), lt = (r + 11) % 12, p3 = (r + 4) % 12;

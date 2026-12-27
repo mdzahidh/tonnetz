@@ -96,8 +96,6 @@ function nameLines(g: SVGElement, x: number, y: number, name: string, num: strin
   g.append(t);
   if (other) g.append(S('text', { x, y: y + size * 0.78, 'font-size': Math.min(size * 0.75, room2 / ([...other].length * 0.53)), 'font-weight': 500, ...ink2, class: 'sub' }, other));
 }
-/** the slide of the rows onto the key's row, one at a time, on the way to the circle of fifths (F23), in seconds */
-export const SLIDE_S = 3.2;
 export const Pflat = (p: Pt): Pt => { const [x, y] = xy(p); return [x, -y]; };   // screen: y down
 const idf = (p: Pt) => p[0] + ',' + p[1];
 
@@ -225,9 +223,9 @@ export interface MapHandle {
   /** what the guitar's scale marks, marked here too (F223): the pentatonic's notes in the key's own part, as the Blues view
    *  marks them, and the raised 7th of a minor key's V */
   scale(s: { five: number[]; major: boolean; raised: number | null }): void;
-  /** the flat map on its way to the circle of fifths (F23): 0 the map … 1 the rows above and below the key's slid
-   *  onto its ends, one strip of the 24 triads; done() when it gets there, step(p) on every frame */
-  circle(to: number, animate: boolean, done?: () => void, step?: (p: number) => void): void;
+  /** the two bands on their way to the rings (F23, F247), drawn once and moved to another moment of it: every shape goes where
+   *  the geometry has it now, and nothing is drawn afresh, so a frame costs little */
+  bend(g: RingGeo): void;
   /** where a zoom by the buttons centers (map units): the chord drawn from the toolbar or the panel, else the
    *  chord or note selected; null with nothing picked */
   focus(): [number, number] | null;
@@ -252,15 +250,10 @@ export function renderMap(svg: SVGSVGElement, m: MapModel, enc: Encoding, L: Lay
   const P = geo ? geo.P : Pmap, id = geo ? (p: Pt) => idf(geo.wrap(p)) : idf;
   const pts = (q: Pt[]) => q.map(p => P(p).join(',')).join(' ');
   const nr = (p: Pt) => NR * (geo ? geo.noteScale(geo.wrap(p)) : 1);
-  // (on the way to the rings, F23: the strip rolling up, then the inner ring growing; nothing takes a click till they are in place)
-  const rolling = !!geo && geo.bend !== undefined, growing = !!geo && !rolling && geo.grow < 1;
-  svg.classList.toggle('circling', rolling || growing);
+  // (on the way to the rings, F23: nothing takes a click till they are in place)
+  const rolling = !!geo && geo.bend !== undefined;
+  svg.classList.toggle('circling', rolling);
   if (rolling) svg.dataset.way = 'strip'; else delete svg.dataset.way;
-  // how far drawn: the inner ring growing fades in as it grows; the straight strip's inner row fills in, all but the
-  // repeats carried from the map's lowest row
-  const shown = (key: string, b: number) => growing && b < 0 ? geo!.grow : rolling && b < 0 && !geo!.carried?.has(key) ? geo!.fill ?? 1 : 1;
-  const inner = (b: number, key = '') => shown(key, b) < 1;
-  const shade = (b: number, key = '') => shown(key, b);
   const pat = patternDefs(svg, 0.17);
   const root = S('g'), layer = (cls: string) => { const g = S('g', { class: cls }); root.append(g); return g; };
   const gHalo = layer('halo'), gTris = layer('tris'), gEdges = layer('edges'), gKey = layer('key'), gTt = layer('tritone'), gBluesBase = layer('blues-base'),
@@ -482,7 +475,6 @@ export function renderMap(svg: SVGSVGElement, m: MapModel, enc: Encoding, L: Lay
       const o = S('polygon', { points: pts(q), fill: 'var(--map-bg)', 'fill-opacity': 0.6, 'pointer-events': 'none' });
       g.append(o); dimTri.set(vkey(q), o);
     }
-    if (inner(t.place[2], t.place.join())) g.style.opacity = String(shade(t.place[2], t.place.join()));
     if (t.faded) g.classList.add('rep');
     gTris.append(g); triEls.push({ g, place: t.place, faded: !!t.faded });
   }
@@ -492,7 +484,7 @@ export function renderMap(svg: SVGSVGElement, m: MapModel, enc: Encoding, L: Lay
   // 2. every lattice edge in the window: → (5th / 4th) and ↗ (major 3rd / minor 6th) solid,
   //    ↘ (minor 3rd / major 6th) dotted: round dots, as wide as a bold line is thick, so they read at any zoom
   //    (Beginner: all solid; intervals, and so the minor 3rd's dots, come at Intermediate)
-  const edgeEls: { g: SVGElement; b1: number; b2: number }[] = [];
+  const edgeEls: { g: SVGElement; p: Pt; q: Pt }[] = [];
   for (const n of m.notes) for (const [da, db, d3] of [[1, 0, 0], [0, 1, 0], [1, -1, 1]]) {
     const dot = d3 && !beginner;
     if (!has.has(id([n.a + da, n.b + db]))) continue;
@@ -503,11 +495,10 @@ export function renderMap(svg: SVGSVGElement, m: MapModel, enc: Encoding, L: Lay
     // sometimes repaint only in part after a zoom or pan, leaving an edge cut off.
     const ln = S('line', { x1, y1, x2, y2, stroke: '#2d3748', 'stroke-opacity': 0.8, 'stroke-linecap': 'round',
       ...(dot ? { 'stroke-width': FS * 0.18, 'stroke-dasharray': `0 ${FS * 0.45}` } : { class: 'hair', 'stroke-width': hair }) });
-    gEdges.append(ln); edgeEls.push({ g: ln, b1: n.b, b2: n.b + db });
+    gEdges.append(ln); edgeEls.push({ g: ln, p: [n.a, n.b], q: [n.a + da, n.b + db] });
     // the scale boundary: a line between two scale notes stays; any other steps back with the chords
     const ia = id([n.a, n.b]), ib = id([n.a + da, n.b + db]);
     if (L.scale && !(scaleNotes.has(ia) && scaleNotes.has(ib))) { ln.style.opacity = '0.3'; dimEdge.push([ln, ia, ib]); }
-    { const k = Math.min(shade(n.b, [n.a, n.b].join()), shade(n.b + db, [n.a + da, n.b + db].join())); if (k < 1) ln.style.opacity = String(k * (+(ln.style.opacity || 1))); }
   }
 
   // 2b. the halo (F32): the plane going on past the window, fading out. Flat map only (the rings close the plane up).
@@ -637,7 +628,6 @@ export function renderMap(svg: SVGSVGElement, m: MapModel, enc: Encoding, L: Lay
     if (L.scale && !scaleNotes.has(id([n.a, n.b]))) { g.style.opacity = '0.4'; dimNote.set(id([n.a, n.b]), g); }
     if (L.scale && n.tritoneEnd) g.append(S('circle', { cx: x, cy: y, r: NR * 1.14, fill: 'none', stroke: '#e53e3e', 'stroke-width': NR * 0.16 }));
     if (geo) { const k = geo.noteScale([n.a, n.b]); g.setAttribute('transform', `translate(${x} ${y}) scale(${k}) translate(${-x} ${-y})`); }
-    if (inner(n.b, [n.a, n.b].join())) g.style.opacity = String(shade(n.b, [n.a, n.b].join()) * (+(g.style.opacity || 1)));
     gNotes.append(g); noteEls.push({ g, a: n.a, b: n.b, used: n.used, tritoneEnd: !!n.tritoneEnd });
   }
 
@@ -1091,88 +1081,21 @@ export function renderMap(svg: SVGSVGElement, m: MapModel, enc: Encoding, L: Lay
     return [x0, y0, Math.max(...xs) + pad - x0, Math.max(...ys) + pad - y0];
   }
 
-  // ---- the way to the circle of fifths, on the flat map (F23). The key's row of triangles stays; the row above
-  // slides one major third down onto its right, and the row below one up onto its left: (a, b) → (a ± 4, b ∓ 1),
-  // four fifths, which in 12-TET is a major third, so every note lands on the same note and every chord on itself.
-  // Each lands on the faded repeats at the key row's ends, which fade as they are covered; the lowest row, all repeats,
-  // fades away, and so do the marks over the map. What is left is the strip of the 24 triads that the rings'
-  // renderer then rolls up (rings.ts, stripModel). Progress runs 0 (the map) … 1 (the strip).
-  const bMid = m.triangles.find(t => t.star)?.place[2] ?? 0;
-  const [ox, oy] = Pflat([0, 0]), [px, py] = Pflat([4, -1]), dUp: Pt = [px - ox, py - oy];
-  const faders = [gHalo, gKey, gTt, gDim, gBluesBase, gSel, gMoveBase, gMove, gBadge, gTag, gBlues, gLink, gBack, gBackNotes];   // (the lattice's lines go with their rows)
-  let prog = 0, raf = 0, copies: { g: SVGElement; sign: number }[] | null = null;
-  const ease = (t: number) => { t = Math.max(0, Math.min(1, t)); return t * t * (3 - 2 * t); };
-  const base = new Map<SVGElement, number>();
-  const shift = (g: SVGElement, sign: number, u: number) => {
-    if (sign && u > 0) g.setAttribute('transform', `translate(${dUp[0] * u * sign} ${dUp[1] * u * sign})`); else g.removeAttribute('transform');
-  };
-  const fade = (g: SVGElement, gone: number) => {          // gone: 0 as drawn … 1 away
-    if (!base.has(g)) base.set(g, +(g.style.opacity || 1));
-    const b = base.get(g)!; g.style.opacity = gone > 0 ? String(b * (1 - gone)) : b === 1 ? '' : String(b);
-  };
-  // one thing at a time (Zahid, F23): first what is not part of the strip clears away (the lines, the marks, the
-  // lowest row), the faded repeats staying as the guides; then the row above slides, its guides going as it lands;
-  // then the row below. The phases of p: clear 0 … 0.2, the row above 0.2 … 0.6, the row below 0.6 … 1
-  const ph = (p: number, a: number, b: number) => (p > 0 ? ease((p - a) / (b - a)) : 0);
-  const starX = (() => { const t = m.triangles.find(u => u.star); return t ? centroidPt(tri(...t.place).map(P) as Pt[])[0] : 0; })();
-  function place(p: number) {
-    const clear = ph(p, 0, 0.2), up = ph(p, 0.2, 0.6), down = ph(p, 0.6, 1);
-    const landedUp = ph(p, 0.48, 0.6), landedDown = ph(p, 0.88, 1);      // the guides go as the row covers them
-    svg.classList.toggle('circling', p > 0);
-    if (p > 0 && !copies) {
-      // the moving rows' inner edges are notes the key's row keeps: those rows take copies of them along
-      copies = [];
-      for (const e of noteEls) {
-        const sign = e.b === bMid + 1 ? 1 : e.b === bMid ? -1 : 0;
-        if (sign) { const c = e.g.cloneNode(true) as SVGElement; gNotes.prepend(c); copies.push({ g: c, sign }); }
-      }
-      // and the lines along those edges
-      for (const e of edgeEls) if (e.b1 === e.b2) {
-        const sign = e.b1 === bMid + 1 ? 1 : e.b1 === bMid ? -1 : 0;
-        if (sign) { const c = e.g.cloneNode(true) as SVGElement; gEdges.append(c); copies.push({ g: c, sign }); }
-      }
-    }
-    if (p <= 0 && copies) { copies.forEach(c => c.g.remove()); copies = null; }
-    for (const l of faders) l.style.opacity = p > 0 ? String(1 - clear) : '';
-    for (const t of triEls) {
-      const band = t.place[2] - bMid, right = centroidPt(tri(...t.place).map(P) as Pt[])[0] > starX;
-      // the row below the key's goes with the lowest row, the inner ring's repeats, under it, at its half height (Zahid, F23)
-      shift(t.g, band === 1 ? 1 : band <= -1 ? -1 : 0, band === 1 ? up : down);
-      // a guide on the key's row goes when its row lands, and a moving row's own repeat (it lands on a chord the key's
-      // row has) goes as it lands; the lowest row's repeats stay: they are the inner ring's
-      const gone = band < -2 || band > 1 ? clear : !t.faded || band === -2 ? 0 : band === 1 ? landedUp : band === -1 ? landedDown : right ? landedUp : landedDown;
-      fade(t.g, gone);
-    }
-    for (const e of noteEls) {
-      const row = e.b - bMid;                        // rows 0 and 1 are the key row's edges; 2, −1 and −2 go with their rows
-      shift(e.g, row === 2 ? 1 : row <= -1 ? -1 : 0, row === 2 ? up : down);
-      fade(e.g, row < -2 || row > 2 ? clear : 0);
-    }
-    for (const e of edgeEls) {
-      const lo = Math.min(e.b1, e.b2) - bMid, hi = Math.max(e.b1, e.b2) - bMid;
-      shift(e.g, hi === 2 ? 1 : lo <= -1 ? -1 : 0, hi === 2 ? up : down);
-      fade(e.g, lo < -2 || hi > 2 ? clear : 0);
-    }
-    copies?.forEach(c => shift(c.g, c.sign, c.sign > 0 ? up : down));
-    if (p <= 0) base.clear();
-  }
-  function circle(to: number, animate: boolean, done?: () => void, step?: (p: number) => void) {
-    cancelAnimationFrame(raf);
-    if (!animate) { prog = to; place(prog); step?.(prog); done?.(); return; }
-    const t0 = performance.now(), p0 = prog;
-    const tick = (now: number) => {
-      const dt = (now - t0) / 1000 / SLIDE_S;
-      prog = to > p0 ? Math.min(to, p0 + dt) : Math.max(to, p0 - dt * 1.5);   // back faster than forth
-      place(prog); step?.(prog);
-      if (prog !== to) raf = requestAnimationFrame(tick); else done?.();
-    };
-    raf = requestAnimationFrame(tick);
-  }
-
   // on the way to the rings (F23): the key's outline, the tritone and the diminished chord's name wait till the strip
   // has nearly closed, and come in as it closes
-  if (rolling) for (const l of [gKey, gTt, gDim]) l.style.opacity = String(Math.max(0, (geo!.bend! - 0.7) / 0.3));   // in as the ring closes
-  if (growing) for (const l of [gKey, gTt, gDim]) l.style.opacity = String(geo!.grow);
+  if (rolling) for (const l of [gKey, gTt, gDim]) l.style.opacity = '0';
+  let inside: SVGElement[] | null = null, room: number[] = [];      // each triangle's name and star, moved and sized as one; how much larger the flat map has room for it
+  function bend(to: RingGeo) {
+    if (!geo) return;
+    inside ??= triEls.map(t => { const w = S('g'), ks = [...t.g.children].filter(e => e.tagName !== 'polygon' && e.tagName !== 'title'); if (ks.length) ks[0].before(w); else t.g.append(w); w.append(...ks);
+      const n = w.querySelector('text'); room.push(n ? Math.max(1, Math.min(1.45, 1 / (0.62 * [...n.textContent!].length) / +n.getAttribute('font-size')! * geo.triScale(tri(...t.place)))) : 1); return w; });
+    triEls.forEach((t, i) => { const q = tri(...t.place), at = q.map(to.P), was = q.map(P), mid = (c: number[][], k: 0 | 1) => (c[0][k] + c[1][k] + c[2][k]) / 3, points = at.map(p => p.join(',')).join(' ');
+      for (const e of t.g.children) if (e.tagName === 'polygon') e.setAttribute('points', points);
+      // (the flat map writes its names larger, F103: they come down to the rings' size on the way)
+      inside![i].setAttribute('transform', `translate(${mid(at, 0)} ${mid(at, 1)}) scale(${to.triScale(q) * (1 + (room[i] - 1) * (1 - (to.bend ?? 1))) / geo.triScale(q)}) translate(${-mid(was, 0)} ${-mid(was, 1)})`); });
+    for (const e of edgeEls) { const [x1, y1] = to.P(e.p), [x2, y2] = to.P(e.q); e.g.setAttribute('x1', String(x1)); e.g.setAttribute('y1', String(y1)); e.g.setAttribute('x2', String(x2)); e.g.setAttribute('y2', String(y2)); }
+    for (const n of noteEls) { const p: Pt = [n.a, n.b], [x, y] = P(p), [u, v] = to.P(p); n.g.setAttribute('transform', `translate(${u} ${v}) scale(${to.noteScale(p)}) translate(${-x} ${-y})`); }
+  }
 
   const focus = (): [number, number] | null => chordAt ?? (selPlace ? centroid(tri(...selPlace)) : selPoint ? P(selPoint) as [number, number] : null);
   // a link asked for by a click that redrew the map: drawn once whoever redrew it has selected the original
@@ -1190,5 +1113,5 @@ export function renderMap(svg: SVGSVGElement, m: MapModel, enc: Encoding, L: Lay
   // (a slide to a new key, F34: the halo spans the old key's window too, so the view never crosses empty page)
   const halo = (cover: Pt[] | null) => { if (!geo) drawHalo(cover ?? []); };
   const layers = () => ({ root, defs: svg.querySelector('defs')!, halo: gHalo, content: [...root.children].filter(g => g !== gHalo) as SVGGElement[] });
-  return { box, keyBox, select: tagged(select), transition: tagged(transition), selectNote: tagged(selectNote), chord: tagged(chord), retag, blues, scale, circle, focus, halo, layers, moveAt: () => moveQ, moveBoxes: () => [gSel, gPick, gMove].flatMap(l => [...l.querySelectorAll<SVGGraphicsElement>('circle, path, text')].filter(e => e.getClientRects().length).map(e => e.getBBox())) };
+  return { box, keyBox, select: tagged(select), transition: tagged(transition), selectNote: tagged(selectNote), chord: tagged(chord), retag, blues, scale, bend, focus, halo, layers, moveAt: () => moveQ, moveBoxes: () => [gSel, gPick, gMove].flatMap(l => [...l.querySelectorAll<SVGGraphicsElement>('circle, path, text')].filter(e => e.getClientRects().length).map(e => e.getBBox())) };
 }

@@ -60,6 +60,7 @@ export type Limit = { most: () => number; keep?: () => [number, number, number, 
 export function panZoom(svg: SVGSVGElement, inset: () => { left: number; right?: number; top?: number; bottom: number } = () => ({ left: 0, bottom: 0 })): PanZoom {
   let vb = [0, 0, 1, 1], home = [0, 0, 1, 1], last: [number, number, number, number] = [0, 0, 1, 1];
   let wholeW = 1, touched = false, cap: Limit | null = null;     // touched: the user zoomed or panned since the last fit
+  let calm = false;      // after such a move the view stays where it came to rest: a line's worth of free space more or less does not refit it
   let held = false, from: number[] | null = null;   // a camera move of the app's own: refits wait; where it set out
   // --upx: map units per screen pixel, so CSS can draw lines a fixed number of screen pixels wide
   // and each hairline (line.hair) 1.3 screen px wide, set as its attribute: WebKit does not repaint a line whose
@@ -218,12 +219,12 @@ export function panZoom(svg: SVGSVGElement, inset: () => { left: number; right?:
     return v;
   };
   return {
-    refit() { if (touched || raf || held) return; vb = fitted(last, cap); home = [...vb]; set(); },
+    refit() { if (touched || raf || held) return; const to = fitted(last, cap); if (calm && Math.abs(to[2] / vb[2] - 1) < 0.05) return; calm = false; vb = to; home = [...vb]; set(); },
     hold(on) { held = on; from = null; },
     moved: () => touched,
     middle() { const [x, y] = middle(); return toUser(x, y).slice(0, 2) as [number, number]; },
     busy: () => held,
-    reset(box, focus, limit) { last = focus ?? box; cap = limit ?? null; wholeW = fitted(box)[2]; this.zoom(0); },
+    reset(box, focus, limit) { calm = false; last = focus ?? box; cap = limit ?? null; wholeW = fitted(box)[2]; this.zoom(0); },
     shift(dx, dy) {
       stop(); slideTo = null; vb = [vb[0] + dx, vb[1] + dy, vb[2], vb[3]]; home = [home[0] + dx, home[1] + dy, home[2], home[3]];
       last = [last[0] + dx, last[1] + dy, last[2], last[3]]; set();
@@ -266,10 +267,10 @@ export function panZoom(svg: SVGSVGElement, inset: () => { left: number; right?:
     tween(box, t, focus) {
       stop(); from ??= [...vb];
       const to = fitted(focus ?? box);
-      if (t >= 1) { last = focus ?? box; cap = null; touched = false; wholeW = fitted(box)[2]; vb = to; home = [...vb]; set(); from = null; return; }
+      if (t >= 1) { last = focus ?? box; cap = null; touched = false; calm = true; wholeW = fitted(box)[2]; vb = to; home = [...vb]; set(); from = null; return; }
       vb = from.map((v, k) => k < 2 ? v + (to[k] - v) * t : v * Math.pow(to[k] / v, t)); set();
     },
-    fit(box, focus, limit) { last = focus ?? box; cap = limit ?? null; touched = false; stop(); wholeW = fitted(box)[2]; vb = fitted(last, cap); home = [...vb]; set(); },
+    fit(box, focus, limit) { calm = false; last = focus ?? box; cap = limit ?? null; touched = false; stop(); wholeW = fitted(box)[2]; vb = fitted(last, cap); home = [...vb]; set(); },
     zoom(f, focus) {
       touched = f !== 0;
       if (f === 0) {                                  // fit again, clear of what lies over the map now, eased

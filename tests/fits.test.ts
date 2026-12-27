@@ -9,7 +9,7 @@ const c = (n: string) => chordOf(n)!, C: Key = { tonic: 'C', kind: '' }, names =
 const LV: Level[] = ['beginner', 'intermediate', 'advanced'];
 const KEYS: Key[] = [...['C', 'E♭', 'F♯', 'B'].map(t => ({ tonic: t, kind: '' as const })), ...['A', 'C', 'G♯'].map(t => ({ tonic: t, kind: 'm' as const })), { tonic: 'D', kind: 'm', mode: 'dorian' }, { tonic: 'G', kind: '', mode: 'mixolydian' }, { tonic: 'E', kind: 'm', mode: 'phrygian' }];
 
-describe('what else fits here (F246, COMP-8)', () => {
+describe('what else fits here', () => {
   it('offers what players put there', () => {
     expect(names(C, 'intermediate', 'C', 'Am', 'F')).toEqual(expect.arrayContaining(['C7', 'Em', 'G', 'Dm']));
     expect(names(C, 'intermediate', 'F', 'G7', 'C')).toEqual(expect.arrayContaining(['Fm', 'B♭7']));

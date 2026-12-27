@@ -5,7 +5,7 @@ import type { MapLayers } from './mapView';
 export const FADE_MS = 420;
 // a map going out is a picture only: nothing in it takes a click, and it answers to none of the map's names
 // (a chord, a note), so whatever looks for the map's parts finds the new map's alone
-function inert(root: SVGGElement) {
+export function inert(root: SVGGElement) {
   root.setAttribute('pointer-events', 'none'); root.setAttribute('aria-hidden', 'true');
   const h = root.querySelector<SVGGElement>('g.halo'); if (h) h.style.display = 'none';   // (one plane: the new map's)
   for (const el of root.querySelectorAll('[class], [data-n], [tabindex], [role]')) {

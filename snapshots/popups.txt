@@ -11,7 +11,7 @@ vl: Voice-leading distance (VL) counts the fewest half steps the notes can move 
 distances: Distances from home are given in a chord's or a note's details, measured two ways: VL, the voice-leading distance, counts the half steps the notes move, and TD₁₂, tonal distance on the frets and this app's own measure, says how simply the notes are related.
 td: Tonal distance on the frets, TD₁₂, is this app's own measure of how far apart two chords are on the guitar: the notes they share stay put, each other note is linked to one in the new chord by the simplest interval the frets allow, and the prices add up, a note being one fret however the map draws it.
 scale: The scale boundary outlines the key’s chords on the map, all in one place; the red band marks the scale’s diminished chord.
-circle: The map rolled into the circle of fifths: the key’s row of chords stays, the rows above and below slide onto its ends, and the one strip of all 24 major and minor chords, with their repeats under it, closes into the rings.
+circle: The map bent into the circle of fifths: the key’s row of chords holds all 24 major and minor chords, twelve fifths from end to end, and its two ends are the same place, so it bends round until they meet, with the row under it inside.
 color: The color code paints each chord by its job in the key (home, away from home, tension) or by whether it is major or minor.
 moves: The P, R and L moves flip a triad's triangle over one of its edges: two notes stay, one moves.
 v7: A dominant 7th (V7) is a major triad with a minor 7th; built a 5th above a chord, it leads to that chord.
@@ -53,7 +53,7 @@ vl: Voice-leading distance (VL) counts the fewest half steps the notes can move 
 distances: Distances from home are given in a chord's or a note's details, measured two ways: VL, the voice-leading distance, counts the half steps the notes move, and TD₁₂, tonal distance on the frets and this app's own measure, says how simply the notes are related.
 td: Tonal distance on the frets, TD₁₂, is this app's own measure of how far apart two chords are on the guitar: the notes they share stay put, each other note is linked to one in the new chord by the simplest interval the frets allow, and the prices add up, a note being one fret however the map draws it.
 scale: The scale boundary outlines the key's chords on the map, all in one place, and marks its one tritone.
-circle: The map rolled into the circle of fifths: the key’s row of chords stays, the rows above and below slide onto its ends, and the one strip of all 24 major and minor chords, with their repeats under it, closes into the rings.
+circle: The map bent into the circle of fifths: the key’s row of chords holds all 24 major and minor chords, twelve fifths from end to end, and its two ends are the same place, so it bends round until they meet, with the row under it inside.
 color: The color code paints each chord by its function, its quality (major or minor), or its distance from home (TD₁₂ or VL).
 moves: The P, R and L moves flip a triad's triangle over one of its edges: two notes stay, one moves.
 v7: A dominant 7th (V7) is a major triad with a minor 7th; built a 5th above a chord, it leads to that chord.
@@ -95,7 +95,7 @@ vl: Voice-leading distance (VL) counts the fewest half steps the notes can move 
 distances: Distances from home are given in a chord's or a note's details, measured two ways: VL, the voice-leading distance, counts the half steps the notes move, and TD₁₂, tonal distance on the frets and this app's own measure, says how simply the notes are related.
 td: Tonal distance on the frets, TD₁₂, is this app's own measure of how far apart two chords are on the guitar: the notes they share stay put, each other note is linked to one in the new chord by the simplest interval the frets allow, and the prices add up, a note being one fret however the map draws it.
 scale: The scale boundary outlines the key's chords on the map, all in one place, and marks its one tritone.
-circle: The map rolled into the circle of fifths: the key’s row of chords stays, the rows above and below slide onto its ends, and the one strip of all 24 major and minor chords, with their repeats under it, closes into the rings.
+circle: The map bent into the circle of fifths: the key’s row of chords holds all 24 major and minor chords, twelve fifths from end to end, and its two ends are the same place, so it bends round until they meet, with the row under it inside.
 color: The color code paints each chord by its function, its quality (major or minor), or its distance from home (TD₁₂ or VL).
 moves: The P, R and L moves flip a triad's triangle over one of its edges: two notes stay, one moves.
 v7: A dominant 7th (V7) is a major triad with a minor 7th; built a 5th above a chord, it leads to that chord.
