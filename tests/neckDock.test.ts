@@ -2,7 +2,8 @@
 // The neck under the map (src/view/neckDock.ts), rendered in-process: what it draws in a box, and what it names.
 import { fingerMoves } from '../src/view/shapeMoves';
 import { describe, expect, it, vi } from 'vitest';
-import { askShape, stringMoves, bluesScale, DOT, modeBeside, modeScale, pentatonicOf, renderDock, showOnNeck } from '../src/view/neckDock';
+import { askShape, stringMoves, bluesScale, DOT, modeBeside, modeScale, pentatonicOf, renderDock, scaleOver, showOnNeck, type NeckMarks } from '../src/view/neckDock';
+import { chordScale } from '../src/view/chordScale';
 import { boxIndex, fx, pickBox, wire } from '../src/view/neck';
 import { chordOf } from '../src/view/chordRead';
 import { readChord } from '../src/view/chordText';
@@ -289,32 +290,54 @@ describe('F171: the pentatonic in a mode (NECK-10)', () => {
       for (let s = 1; s <= 6; s++) expect(on.filter(n => n[0] === s).length, `${tonic}, box ${b}, string ${s}`).toBe(2);
       expect([...ivs].sort()).toEqual((minor ? ['1', '♭3', '4', '5', '♭7'] : ['1', '2', '3', '5', '6']).sort());
       expect(el.querySelector('.nk-note')!.textContent).toContain(minor ? 'without its 2' : 'without its 4');
-      press(minor ? 'Natural' : 'Full'); expect(new Set([...el.querySelectorAll('.sc-note .sc-iv')].map(e => e.textContent)).size).toBe(7);
+      press('Full'); expect(new Set([...el.querySelectorAll('.sc-note .sc-iv')].map(e => e.textContent)).size).toBe(7);
     }
     pickBox(0);
   });
 });
 
+const MODE_NOTES = ['C', 'D', 'E', 'F', 'G', 'A', 'B'];
 describe('F178: harmonic and melodic minor, and a chord’s own scale (NECK-11)', () => {
   const dock = (T: string, tonic: string, minor: boolean, chord: string | null, level: 'beginner' | 'intermediate' | 'advanced') => { const el = document.createElement('div');
     const draw = () => renderDock(el, { T, home: { name: tonic, minor }, key: { tonic, kind: minor ? 'm' : '' }, keyName: `${tonic} ${minor ? 'minor' : 'major'}`, chord: chord ? chordOf(chord) : null, level });
     draw(); const seg = () => [...el.querySelectorAll<HTMLButtonElement>('.ds-row .seg button')];
     return { el, seg: () => seg().map(b => b.textContent), press: (t: string) => { seg().find(b => b.textContent === t)!.click(); }, ivs: () => new Set([...el.querySelectorAll('.sc-note .sc-iv')].map(e => e.textContent)), names: () => new Set([...el.querySelectorAll('.sc-note .sc-lab')].map(e => e.textContent)),
       at: () => [...el.querySelectorAll('.sc-note:not(.again) > title')].map(x => x.textContent!.match(/string (\d), fret (\d+)/)!.slice(1).map(Number)) }; };
-  it('a minor home has Natural, Harmonic and, at Advanced, Melodic; a major one Full; Beginner is offered neither', () => {
-    showOnNeck('scale');
-    expect(dock('C', 'A', true, null, 'intermediate').seg()).toEqual(['Natural', 'Harmonic', 'Pentatonic']); expect(dock('C', 'A', true, null, 'advanced').seg()).toEqual(['Natural', 'Harmonic', 'Melodic', 'Pentatonic']);
-    expect(dock('C', 'C', false, null, 'advanced').seg()).toEqual(['Full', 'Pentatonic']); for (const m of [true, false]) expect(dock('C', m ? 'A' : 'C', m, null, 'beginner').seg()).not.toContain('Harmonic');
+  it('F223: there is no form of minor to set: every key has Full and Pentatonic, at every level', () => {
+    showOnNeck('scale'); for (const lv of ['beginner', 'intermediate', 'advanced'] as const) for (const m of [true, false]) expect(dock('C', m ? 'A' : 'C', m, null, lv).seg()).toEqual(['Full', 'Pentatonic']);
   });
-  it('in all twelve minor keys and every box: the right degrees, seven letters, as many notes as the natural, a fret from the box at most', () => {
-    const want = { Natural: '1 2 ♭3 4 5 ♭6 ♭7', Harmonic: '1 2 ♭3 4 5 ♭6 7', Melodic: '1 2 ♭3 4 5 6 7' };
-    for (const T of ROOTS) { const tonic = modeScale(T, 5).notes[0][0]; for (let b = 0; b < 5; b++) { pickBox(b); let count = 0;
-      for (const [f, degs] of Object.entries(want)) { const d = dock(T, tonic, true, null, 'advanced'); d.press(f); const w = `${tonic} ${f}, box ${b}`;
-        expect([...d.ivs()].sort(), w).toEqual(degs.split(' ').sort()); expect(new Set([...d.names()].map(n => n![0])).size, w).toBe(7);
-        const at = d.at(); if (f === 'Natural') count = at.length; else expect(Math.abs(at.length - count), w).toBeLessThanOrEqual(1); expect(new Set(at.map(String)).size, w).toBe(at.length);
-        const bx = boxes(pcOf(tonic), true)[b]; for (const [, fr] of at) { expect(fr, w).toBeGreaterThanOrEqual(Math.max(0, bx.lo - 1)); expect(fr, w).toBeLessThanOrEqual(bx.hi + 1); }
-        expect(d.el.querySelectorAll('.home-star').length, w).toBe(0); expect(d.el.querySelectorAll('.sc-note > .moved').length > 0, w).toBe(f !== 'Natural'); } } }
-    pickBox(0); const d = dock('C', 'A', true, null, 'advanced'); d.press('Harmonic'); expect(d.el.querySelector('.nk-note')!.textContent).toContain('A natural minor with its 7th raised: G♯, not G'); expect(d.el.querySelector('.pc.scale')!.textContent).toBe('A harmonic minor'); d.press('Natural');
+  it('F223: the scale follows the chord in all twelve minor keys and every box: over V7 the harmonic minor, over IV Dorian, over a chord of the key its own scale; seven letters, each note moved in place', () => {
+    for (const T of ROOTS) { const ns = modeScale(T, 5).notes.map(n => n[0]), tonic = ns[0], want: [string, string, string, string][] = [
+      [`${ns[4]}7`, `${tonic} harmonic minor`, '1 2 ♭3 4 5 ♭6 7', '7'], [ns[3], `${tonic} Dorian`, '1 2 ♭3 4 5 6 ♭7', '6'], [`${tonic}m`, '', '1 2 ♭3 4 5 ♭6 ♭7', ''], [`${ns[6]}7`, '', '1 2 ♭3 4 5 ♭6 ♭7', '']];
+      for (let b = 0; b < 5; b++) { pickBox(b); let count = 0;
+        for (const [chord, name, degs, moved] of [...want].reverse()) { showOnNeck('scale'); const d = dock(T, tonic, true, chord, 'advanced'), w = `${chord} in ${tonic} minor, box ${b}`;
+          expect([...d.ivs()].sort(), w).toEqual(degs.split(' ').sort()); expect(new Set([...d.names()].map(n => n![0])).size, w).toBe(7);
+          expect([...d.el.querySelectorAll('.pc.scale')].map(e => e.textContent + (e.getAttribute('aria-pressed') === 'true' ? '*' : '')), w).toEqual(name ? [`${tonic} Aeolian`, `${name}*`] : [`${tonic} Aeolian*`]);
+          expect([...new Set([...d.el.querySelectorAll('.sc-note:has(> .moved) .sc-iv')].map(e => e.textContent))].join(), w).toBe(moved);
+          const at = d.at(); if (!name) count = at.length; else expect(Math.abs(at.length - count), w).toBeLessThanOrEqual(1); expect(new Set(at.map(String)).size, w).toBe(at.length);
+          const bx = boxes(pcOf(tonic), true)[b]; for (const [, fr] of at) { expect(fr, w).toBeGreaterThanOrEqual(Math.max(0, bx.lo - 1)); expect(fr, w).toBeLessThanOrEqual(bx.hi + 1); } } } }
+    pickBox(0);
+  });
+  it('F223: the home’s scale is pressed to see it over the same chord, and the next chord is followed again; the words say what takes whose place', () => {
+    showOnNeck('scale'); const d = dock('C', 'A', true, 'E7', 'intermediate'), chips = (x = d) => [...x.el.querySelectorAll('.pc.scale')].map(e => e.textContent + (e.getAttribute('aria-pressed') === 'true' ? '*' : '')).join(' | ');
+    expect(d.el.querySelector('.ds-what')!.textContent).toContain('Over E7: G♯ in place of G'); expect(d.el.querySelector('.ds-what')!.textContent).toContain('From E it is E Phrygian dominant'); expect(d.el.querySelector('.pc-temp')).toBe(null);
+    d.el.querySelector<HTMLButtonElement>('.pc.scale')!.click(); expect(chips()).toBe('A Aeolian* | A harmonic minor'); expect(d.names().has('G♯')).toBe(false);
+    d.el.querySelectorAll<HTMLButtonElement>('.pc.scale')[1].click(); expect(chips()).toBe('A Aeolian | A harmonic minor*'); d.el.querySelector<HTMLButtonElement>('.pc.scale')!.click();
+    expect(chips(dock('C', 'A', true, 'D', 'intermediate'))).toBe('A Aeolian | A Dorian*'); expect(chips(dock('C', 'A', true, 'E7', 'intermediate'))).toBe('A Aeolian | A harmonic minor*');
+  });
+  it('F223: every chord type on every root, in C major and A minor: what is lit holds the chord, or the key’s scale stays; home is the 1 while it is in it', () => {
+    const over = (minor: boolean, n: string) => { const T = 'C', key = { tonic: minor ? 'A' : 'C', kind: minor ? 'm' as const : '' as const }, c = chordOf(n)!; return { c, f: scaleOver(MODE_NOTES, minor ? 5 : 0, c, chordScale(c, key)), T }; };
+    for (const minor of [true, false]) for (const r of ['C', 'D♭', 'D', 'E♭', 'E', 'F', 'F♯', 'G', 'A♭', 'A', 'B♭', 'B']) for (const q of ['', 'm', '7', 'maj7', 'm7', 'm7♭5', '°7', '+', '7♭9', '7♯9', 'sus4', 'm(maj7)', '6', 'm6', '9', '13']) {
+      const { c, f } = over(minor, r + q), pcs = c.notes.map(pcOf), key = MODE_NOTES.map(pcOf), w = `${r}${q} in ${minor ? 'A minor' : 'C major'}`; if (pcs.every(p => key.includes(p))) { expect(f, w).toBe(null); continue; }
+      if (!f) continue; const lit = f.notes.map(pcOf); for (const p of pcs) expect(lit, w).toContain(p); expect(new Set(f.notes.map(n => n[0])).size, w).toBe(7); expect(f.out.length, w).toBe(f.gone.length); expect(f.root, w).toBe(lit.includes(minor ? 9 : 0) ? minor ? 'A' : 'C' : f.root); expect(lit, w).toContain(pcOf(f.root)); }
+    expect(over(false, 'E7').f!.name).toBe('C Ionian with G♯'); expect(over(false, 'D7').f!.name).toBe('C Lydian'); expect(over(false, 'Fm').f!.name).toBe('C Aeolian'); expect(over(false, 'D♭7').f!.name).toBe('D♭ Lydian dominant'); expect(over(false, 'G7♭9').f!.out).toEqual(['A♭']); expect(over(true, 'E7♯9').f, 'its G and G♯ are in no seven-note scale by letter').toBe(null);
+  });
+  it('F223: what the map is told to mark: the raised 7th at rest in a minor key, ringed on the neck too; the pentatonic on show, with the chord’s other notes ringed', () => {
+    const el = document.createElement('div'); let m: NeckMarks | null = null; const draw = (minor: boolean, chord: string | null, level: 'beginner' | 'intermediate' = 'intermediate') => renderDock(el, { T: 'C', home: { name: minor ? 'A' : 'C', minor }, key: { tonic: minor ? 'A' : 'C', kind: minor ? 'm' : '' }, keyName: minor ? 'A minor' : 'C major', chord: chord ? chordOf(chord) : null, level, marks: x => { m = x; } });
+    const ringed = () => [...new Set([...el.querySelectorAll('.sc-extra text')].map(e => e.textContent))].sort().join(' '), five = (on: boolean) => [...el.querySelectorAll<HTMLButtonElement>('.ds-row .seg button')].find(b => b.textContent === (on ? 'Pentatonic' : 'Full'))!.click();
+    showOnNeck('scale'); draw(true, null); expect([m!.raised, ringed()]).toEqual([8, 'G♯']); draw(true, 'Am'); showOnNeck('scale'); draw(true, 'Am'); expect([m!.raised, ringed()]).toEqual([null, '']); draw(false, null); expect(m!.raised).toBe(null); draw(true, null, 'beginner'); expect([m!.raised, ringed()]).toEqual([null, '']);
+    draw(true, null); five(true); expect([...m!.five].sort((a, b) => a - b)).toEqual([0, 2, 4, 7, 9]); expect(m!.major).toBe(false); draw(true, 'E7'); expect(ringed()).toBe('B G♯'); expect(el.querySelectorAll('.pc.scale').length).toBe(1);
+    draw(false, null); expect(m!.major).toBe(true); showOnNeck('chord'); draw(false, 'G'); expect(m!.five).toEqual([]); showOnNeck('scale'); draw(false, null); five(false); expect(m!.five).toEqual([]);
   });
   it('a chord’s own scale, no mode of the key, is pressed to see it: counted from the chord’s root, with home starred; the home scale’s name brings it back', () => {
     for (const [T, tonic, minor, chord, name, degs, moved] of [['C', 'A', true, 'E7', 'E Phrygian dominant', '1 ♭2 3 4 5 ♭6 ♭7', 'G♯'], ['C', 'C', false, 'D♭7', 'D♭ Lydian dominant', '1 2 3 ♯4 5 6 ♭7', 'E♭ A♭ B♭'], ['E♭', 'C', true, 'G7', 'G Phrygian dominant', '1 ♭2 3 4 5 ♭6 ♭7', 'B']] as const) {
@@ -322,7 +345,7 @@ describe('F178: harmonic and melodic minor, and a chord’s own scale (NECK-11)'
       expect([...d.ivs()].sort(), chord).toEqual(degs.split(' ').sort()); expect([...d.el.querySelectorAll('.pc.scale')].map(e => `${e.textContent} ${e.getAttribute('aria-pressed')}`)[1]).toBe(`${name} true`); expect(d.el.querySelectorAll('.home-star').length > 0, chord).toBe(chord !== 'D♭7');      // (D♭ Lydian dominant has a C♭ and no C)
       expect(new Set([...d.el.querySelectorAll('.sc-note > .sc-dot.moved')].map(e => e.parentElement!.querySelector('.sc-lab')!.textContent)), chord).toEqual(new Set(moved.split(' ')));
       d.el.querySelector<HTMLButtonElement>('.pc.scale')!.click(); expect([...d.el.querySelectorAll('.pc.scale')].map(e => e.getAttribute('aria-pressed'))).toEqual(['true', 'false']); expect(d.el.querySelectorAll('.home-star').length).toBe(0);
-      d.el.querySelector<HTMLButtonElement>('.pc-temp .x-close')!.click(); expect(d.el.querySelectorAll('.pc.scale').length).toBe(1);
+      d.el.querySelector<HTMLButtonElement>('.pc-temp .x-close')!.click(); expect(d.el.querySelectorAll('.pc-temp').length).toBe(0); expect(d.el.querySelectorAll('.pc.scale').length, 'the scale over the chord is back').toBe(2);
     }
     showOnNeck('chord'); expect(dock('C', 'C', false, 'G7', 'intermediate').el.querySelector('.nk-note .own')).toBe(null); showOnNeck('scale');
   });

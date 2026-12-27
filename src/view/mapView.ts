@@ -219,6 +219,9 @@ export interface MapHandle {
   moveBoxes(): DOMRect[];
   /** draw the blues over the map; returns the region to fit: its chords, their ♭7s and both pentatonics' notes */
   blues(b: BluesOverlay | null): [number, number, number, number] | null;
+  /** what the guitar's scale marks, marked here too (F223): the pentatonic's notes in the key's own part, as the Blues view
+   *  marks them, and the raised 7th of a minor key's V */
+  scale(s: { five: number[]; major: boolean; raised: number | null }): void;
   /** the flat map on its way to the circle of fifths (F23): 0 the map … 1 the rows above and below the key's slid
    *  onto its ends, one strip of the 24 triads; done() when it gets there, step(p) on every frame */
   circle(to: number, animate: boolean, done?: () => void, step?: (p: number) => void): void;
@@ -1007,6 +1010,20 @@ export function renderMap(svg: SVGSVGElement, m: MapModel, enc: Encoding, L: Lay
 
   // ---- the blues view
   const PENT = '#2563eb', MAJ = '#db2777';
+  /** a pentatonic's look, one in both views: blue the minor, pink the major */
+  const runBand = (run: Pt[], major: boolean) => S('polyline', { points: run.map(p => P(p).join(',')).join(' '), fill: 'none',
+    stroke: major ? MAJ : PENT, 'stroke-opacity': major ? 0.16 : 0.2, 'stroke-width': FS * 1.7, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' });
+  function scale(s: { five: number[]; major: boolean; raised: number | null }) {
+    gBluesBase.replaceChildren(); gBlues.replaceChildren();
+    const region = new Map(m.keyPlaces.flatMap(p => tri(...p)).map(p => [id(p), p] as [string, Pt])), five = [...region.values()].filter(p => s.five.includes(fret(p)));
+    const mark = (p: Pt, cls: string, r: number, look: Record<string, string | number>) => { const [x, y] = P(p); gBlues.append(S('circle', { class: cls, cx: x, cy: y, r: nr(p) * r, fill: 'none', ...look })); };
+    // (bands along its runs of fifths on the flat map; on the circle its rings alone)
+    if (!geo) for (const b of new Set(five.map(p => p[1]))) { const row = five.filter(p => p[1] === b).sort((u, w) => u[0] - w[0]);
+      let run: Pt[] = []; for (const p of [...row, null]) { if (p && (!run.length || p[0] === run[run.length - 1][0] + 1)) { run.push(p); continue; } if (run.length > 1) gBluesBase.append(runBand(run, s.major)); run = p ? [p] : []; } }
+    for (const p of five) mark(p, 'five', s.major ? 1.36 : 1.2, { stroke: s.major ? MAJ : PENT, 'stroke-width': nr(p) * 0.11 });
+    if (s.raised !== null) for (const t of m.triangles.filter(t => ownV.includes(t.place.join()))) for (const p of tri(...t.place)) if (fret(p) === s.raised) mark(p, 'raised', 1.04, { stroke: 'var(--accent)', 'stroke-width': nr(p) * 0.13 });
+    asked = new Set(five.map(id)); relight();
+  }
   function blues(b: BluesOverlay | null): [number, number, number, number] | null {
     gBluesBase.replaceChildren(); gBlues.replaceChildren();
     asked = new Set([...(b?.pentatonic ?? []), ...(b?.major ?? [])].flat().map(id));
@@ -1043,16 +1060,14 @@ export function renderMap(svg: SVGSVGElement, m: MapModel, enc: Encoding, L: Lay
           stroke: 'var(--map-bg)', 'stroke-width': FS * 0.18, 'paint-order': 'stroke' }, '♭7'));
     }
     // the pentatonic: a broad blue band along each run of fifths, over the chords' fills
-    if (b.pentatonic) for (const run of b.pentatonic) gBluesBase.append(S('polyline', { points: run.map(p => P(p).join(',')).join(' '), fill: 'none',
-      stroke: PENT, 'stroke-opacity': 0.2, 'stroke-width': FS * 1.7, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }));
+    if (b.pentatonic) for (const run of b.pentatonic) gBluesBase.append(runBand(run, false));
     // the pentatonic's notes: a blue ring on each, over the note circle
     if (b.pentatonic) for (const p of new Set(b.pentatonic.flat().map(id))) {
       const [x, y] = P(p.split(',').map(Number) as Pt);
       gBlues.append(S('circle', { cx: x, cy: y, r: NR * 1.2, fill: 'none', stroke: PENT, 'stroke-width': NR * 0.11 }));
     }
     // the major pentatonic: the same, in pink, its ring just outside the blue one (A and E are in both)
-    if (b.major) for (const run of b.major) gBluesBase.append(S('polyline', { points: run.map(p => P(p).join(',')).join(' '), fill: 'none',
-      stroke: MAJ, 'stroke-opacity': 0.16, 'stroke-width': FS * 1.7, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }));
+    if (b.major) for (const run of b.major) gBluesBase.append(runBand(run, true));
     if (b.major) for (const p of new Set(b.major.flat().map(id))) {
       const [x, y] = P(p.split(',').map(Number) as Pt);
       gBlues.append(S('circle', { cx: x, cy: y, r: NR * 1.36, fill: 'none', stroke: MAJ, 'stroke-width': NR * 0.11 }));
@@ -1169,5 +1184,5 @@ export function renderMap(svg: SVGSVGElement, m: MapModel, enc: Encoding, L: Lay
   // (a slide to a new key, F34: the halo spans the old key's window too, so the view never crosses empty page)
   const halo = (cover: Pt[] | null) => { if (!geo) drawHalo(cover ?? []); };
   const layers = () => ({ root, defs: svg.querySelector('defs')!, halo: gHalo, content: [...root.children].filter(g => g !== gHalo) as SVGGElement[] });
-  return { box, keyBox, select: tagged(select), transition: tagged(transition), selectNote: tagged(selectNote), chord: tagged(chord), retag, blues, circle, focus, halo, layers, moveAt: () => moveQ, moveBoxes: () => [gSel, gPick, gMove].flatMap(l => [...l.querySelectorAll<SVGGraphicsElement>('circle, path, text')].filter(e => e.getClientRects().length).map(e => e.getBBox())) };
+  return { box, keyBox, select: tagged(select), transition: tagged(transition), selectNote: tagged(selectNote), chord: tagged(chord), retag, blues, scale, circle, focus, halo, layers, moveAt: () => moveQ, moveBoxes: () => [gSel, gPick, gMove].flatMap(l => [...l.querySelectorAll<SVGGraphicsElement>('circle, path, text')].filter(e => e.getClientRects().length).map(e => e.getBBox())) };
 }

@@ -561,11 +561,13 @@ button.alt[aria-pressed="true"] { border-color: var(--accent); color: var(--acce
 .fd .sc-dot { fill: var(--card); stroke: var(--ink); stroke-width: 1.5; }
 .fd .sc-dot.one { fill: var(--home); stroke: var(--home); }
 .fd .sc-dot.tri { stroke: var(--accent); stroke-width: 2.2; }   /* a triad's note over the shape */
+.sc-dot.extra { fill: var(--card); stroke: var(--accent); stroke-width: 2; }
 .fd .sc-dot.moved { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 2.4; } .key-moved { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 2.4; }   /* a note the key's own scale has not (F178) */
 .fd .sc-dot.dim { fill: var(--line); stroke: var(--line-strong); stroke-width: 1; }
 .fd .sc-lab { font-size: 12px; font-weight: 700; fill: var(--ink); pointer-events: none; }
 .fd .sc-lab.one { fill: var(--card); }
 .fd .sc-lab.dim { font-size: 9px; font-weight: 600; fill: var(--faint); }
+.fd .sc-lab.extra { font-size: 9px; font-weight: 700; fill: var(--ink); }
 .fd .sc-iv { font-size: 8px; font-weight: 700; fill: var(--accent); pointer-events: none; }   /* under the name, in the dot */
 .fd .sc-iv.one { fill: var(--card); }
 .fd .fd-finger { fill: var(--ink); stroke: var(--card); stroke-width: 1.5; }

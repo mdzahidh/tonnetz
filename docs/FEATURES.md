@@ -111,8 +111,8 @@ these tables, so keep the format exactly.
 
 | Feature | What you can use | Requirements |
 |---|---|---|
-| neck-pentatonic | The scale on the neck full, or the pentatonic in it (`neckDock.ts`) | NECK-10 |
-| neck-minor | Natural, harmonic and melodic minor on the neck, and a chord's own scale (`neckDock.ts`, `voicings.ts`) | NECK-11 |
+| neck-pentatonic | The scale on the neck full, or the pentatonic in it, marked on the map too (`neckDock.ts`, `mapView.ts`) | NECK-10 |
+| neck-minor | The scale on the neck following the chord (harmonic minor over V7), the raised 7th ringed on neck and map, and a chord's own scale (`neckDock.ts`, `voicings.ts`, `mapView.ts`) | NECK-11 |
 | neck-compare | Two chords, each in its own voicing, full or as triads, or two scales, side by side on the neck; what is only looked at has a ✕ (`neckDock.ts`, `main.ts`) | NECK-12, NECK-13 |
 | neck-transition | Two chords' shapes on the neck at once, which finger goes where, and what the voices do (`neckDock.ts`, `shapeMoves.ts`) | NECK-14 |
 | chord-shapes | A chord's shapes in each box, the standard one first (`voicings.ts`, `chordShapes.ts`) | VOIC-1, VOIC-2 |

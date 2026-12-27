@@ -33,7 +33,7 @@ import { onBox } from './neck';
 import { NOTATION_TIP, readChord, type TypedChord } from './chordText';
 import { renderKeyBasics } from './keyBasics';
 import { scaleTip } from './scaleTip';
-import { askShape, neckAsks, bluesScale, modeScale, placeNeckLegend, renderDock, shapeDrawn, showOnNeck } from './neckDock';
+import { askShape, neckAsks, bluesScale, modeScale, placeNeckLegend, renderDock, shapeDrawn, showOnNeck, type NeckMarks } from './neckDock';
 import type { Key, Quality } from './transitions';
 import { renderBlues, renderBluesNote, renderBluesTriad, renderBluesBasics, type BluesPreview } from './bluesPanel';
 import { bluesNumeral, bluesTriadNames } from './bluesContext';
@@ -402,11 +402,13 @@ function dockChrome() {
   compSec.hidden = !comp; compName.set(comp);
   const host = comp ? compSec : dockBar; if (compName.b.parentElement !== host) { if (comp) host.prepend(compName.b); else host.append(compName.b); }
 }
+/** what the scale on the neck marks: the map marks the same (F223) */
+let neckMarks: NeckMarks = { five: [], major: false, raised: null };
 // the neck under the map: the key's scale (or a mode) or the chord on display, in the picked box or all five
 const drawScale = () => renderDock(scaleBox, {
   // (the neck's boxes and its chord scales are the key's: the same seven notes, whichever of them is home)
   T: tonicName(mapRoot(...home), ''), home: { name: tonicName(...place.key), minor: place.key[1] === 'm' }, key: { tonic: tonicName(...place.key), kind: place.key[1] },
-  keyName: homeCalled(...place.key), mode: home[2] ? MODE[home[2]].at : place.key[1] ? 5 : 0, setMode: chooseMode, chord: cardChord, level: settings.level, pair: pairInput(), keep: [sourceChord()?.name, toChord()?.name].filter((n): n is string => !!n), ...(shownAlone ? { close: () => showListed(null) } : {}), ...toComposer, bass: overNeckBass, strip: scaleStrip,
+  keyName: homeCalled(...place.key), mode: home[2] ? MODE[home[2]].at : place.key[1] ? 5 : 0, setMode: chooseMode, marks: k => { if (JSON.stringify(k) === JSON.stringify(neckMarks)) return; neckMarks = k; if (handle && settings.mode === 'key') { handle.scale(k); showLegend(model.tritone.ends); } }, chord: cardChord, level: settings.level, pair: pairInput(), keep: [sourceChord()?.name, toChord()?.name].filter((n): n is string => !!n), ...(shownAlone ? { close: () => showListed(null) } : {}), ...toComposer, bass: overNeckBass, strip: scaleStrip,
 });
 // in the blues: the same neck, the blues' scales beside it, and the chord on display or the one picked out (I7, IV7
 // or V7); the lead over it is in the right panel
@@ -848,13 +850,13 @@ function drawKeyMap() {
   if (onTorus()) {
     ringGeo = null; model = torusModel(flat, home[0], home[1], seatTorus(flat), home[2]);
     handle = renderMap(svg, model, enc(), { ...layersNow(), torus: true }, t => pickTri(t), p => selectNote(p));
-    drawSeams();
+    drawSeams(); handle.scale(neckMarks);
     return model;
   }
   if (!ringMode) { ringGeo = null; model = flat; }
   else if (ringT < 2) { ringGeo = stripGeometry(box, tk, smooth(ringT - 1), smooth(ringT), carried); model = strip; }
   else { const g = ringGeometry(box, tk, 1); model = ringModel(flat, home[0], home[1], g, home[2]); ringGeo = turnedRings(g, ringTurn); }
-  handle = renderMap(svg, model, enc(), layersNow(), t => pickTri(t), p => selectNote(p), ringGeo ?? undefined);
+  handle = renderMap(svg, model, enc(), layersNow(), t => pickTri(t), p => selectNote(p), ringGeo ?? undefined); handle.scale(neckMarks);
   return model;
 }
 /** the view on the way (F23): one frame that holds the whole flat map, the strip and the circle. Switching the circle
@@ -1926,6 +1928,9 @@ function showLegend(ends: [string, string]) {
     minorKey && f === 'dominant' ? item(sw(f), ...(lvl === 'beginner' ? [H('b', {}, f), `: ${DOM.beginner[0]}`] : [DOM[lvl][0]]))
       : item(sw(f), H('b', {}, f), `: ${FN_WORD[f]}`)),
     ...(minorKey ? [item(sw('softer'), DOM[lvl][1])] : []));
+  const ringed = (stroke: string) => swatch(S('circle', { cx: 14, cy: 8, r: 6, fill: 'none', stroke, 'stroke-width': 2 }));
+  if (neckMarks.five.length) items.push(item(ringed(neckMarks.major ? '#db2777' : '#2563eb'), `the ${neckMarks.major ? 'major' : 'minor'} pentatonic on the guitar`));
+  if (neckMarks.raised !== null) items.push(item(ringed('var(--accent)'), `${spellUp(home[1] ? tonicName(...home) : '', 6, 11)}, the raised 7th, which the V brings`));
   items.push(...majorMinorKeys(L.color === 'mm'));
   legend.replaceChildren(legendTitle(), H('div', { class: 'keys' }, ...items));
   if (L.color === 'td' || L.color === 'vl') legend.append(colorKey());
