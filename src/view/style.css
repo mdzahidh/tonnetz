@@ -639,7 +639,7 @@ button.alt[aria-pressed="true"] { border-color: var(--accent); color: var(--acce
 /* the neck and, beside it, what it shows and its controls (F156): one narrow column, the same lines whatever is shown. The
    neck is as large as the dock's height lets it be (main.ts sets --neck-w). Where the two do not fit side by side, the
    controls stand in rows over the neck */
-.dock-scale { display: grid; --side: min(398px, 27.2cqw + 118px); grid-template-columns: calc(var(--side) - 72px) minmax(0, 1fr); column-gap: 72px; align-items: start; }
+.dock-scale { display: grid; --side: min(358px, 27.2cqw + 118px); grid-template-columns: calc(var(--side) - 72px) minmax(0, 1fr); column-gap: 72px; align-items: start; }
 .ds-side { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
 .ds-neck { min-width: 0; position: relative; justify-self: center; width: max(480px, min(var(--neck-w, 100cqw), 100cqw - var(--side))); }
 .ds-line { display: flex; flex-wrap: wrap; align-items: center; gap: 5px 8px; } .ds-line > * { flex: none; }
@@ -1087,8 +1087,8 @@ body[data-level="beginner"] .ds-neck .sc-lab:not(.dim) { transform: translateY(3
 .pc-temp .x-close { width: 28px; height: auto; border-radius: 0; border-left: 1.5px solid currentColor; color: inherit; } .pc-temp .x-close svg { width: 13px; height: 13px; }
 /* the two chords in columns, under each what is its own (F199), in one line, so that the dock is as high with a chord as with none and
    neither the map nor the Composer moves as one is picked. The line under them is the chosen one's, at the left whichever it is, so that no control moves as one turns to the other (F221) */
-.pc-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0; align-content: start; width: 100%; min-height: 61px; margin: -1px 0 -2px; } .ds-subject:has(.pc-grid) { align-self: stretch; }
-.pc-grid.solo { grid-template-columns: minmax(0, 1fr); } .pc-cell { display: flex; flex-direction: column; gap: 4px; min-width: 0; } .pc-top { display: flex; align-items: center; gap: 4px; min-width: 0; } .pc-top > :first-child { flex: 0 1 auto; min-width: 0; }
+.pc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0; align-content: start; width: 100%; min-height: 61px; margin: -1px 0 -2px; } .ds-subject:has(.pc-grid) { align-self: stretch; }
+.pc-grid.solo { grid-template-columns: minmax(0, 1fr); } .pc-cell { display: flex; flex-direction: column; gap: 4px; } .pc-top { display: flex; align-items: center; gap: 4px; } .pc-top > :first-child { flex: none; }
 .pc-puts { display: flex; gap: 5px; min-height: 28px; } .pc-grid :is(.takeb, .playb).off { opacity: .4; cursor: default; } .pc-puts .playb { width: 28px; height: 28px; }
 /* a shape put on the neck by hand (F229): a click lands on every fret; the note it would play shows faintly under the pointer */
 .gr-at { cursor: pointer; } .gr-ghost { fill: var(--ink); opacity: 0; pointer-events: none; } .gr-at:hover .gr-ghost { opacity: .28; } .gr-note { cursor: pointer; } .gr-note:hover .sc-dot { stroke-width: 3; } .fd .gr-x { pointer-events: none; stroke-width: 2.4; }
@@ -1102,7 +1102,7 @@ body[data-level="beginner"] .ds-neck .sc-lab:not(.dim) { transform: translateY(3
 /* a chord's name and the arrow that opens its card, one control in two parts (F228) */
 .pc-own { display: inline-flex; align-items: stretch; height: 30px; max-width: 100%; box-sizing: border-box; border: 2px solid currentColor; border-radius: 9px; overflow: hidden; } .pc-own.from { color: var(--mv-from); } .pc-own.to { color: var(--mv-to); }
 .ds-subject .pc-grid .pc-own .pc { height: auto; min-width: 0; border: 0; border-radius: 0; padding: 0 5px 0 7px; }
-.pc-open { flex: none; display: grid; place-items: center; width: 24px; padding: 0; border: 0; border-left: 1.5px solid color-mix(in srgb, currentColor 40%, transparent); background: none; color: inherit; cursor: pointer; } .pc-open svg { width: 14px; height: 14px; }
+.pc-open { flex: none; display: grid; place-items: center; width: 21px; padding: 0; border: 0; border-left: 1.5px solid color-mix(in srgb, currentColor 40%, transparent); background: none; color: inherit; cursor: pointer; } .pc-open svg { width: 14px; height: 14px; }
 .pc-open:hover { background: var(--soft); } .pc-open:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; } .pc-open[aria-expanded="true"] svg { transform: rotate(180deg); }
 :is(.pc-own, .pc-temp).from .pc-open.on { background: var(--mv-from); color: var(--on-ink); } :is(.pc-own, .pc-temp).to .pc-open.on { background: var(--mv-to); color: var(--on-ink); }
 .card-host { position: fixed; z-index: 40; } .chord-card[hidden] { display: none; }
@@ -1120,7 +1120,7 @@ body[data-level="beginner"] .ds-neck .sc-lab:not(.dim) { transform: translateY(3
 .nk-note .vl-more { color: var(--warn); } .nk-note .said b + .info { margin-inline: 3px; } .nk-note .ds-how { color: inherit; } :is(.nk-note, .cc-notes) .mode-chip { padding-block: 0; line-height: 15px; margin-block: -2px; vertical-align: baseline; } .nk-note .info { margin: -4px 0 -4px 5px; vertical-align: -4px; }
 .nk-more { position: absolute; right: 0; bottom: 0; z-index: 21; padding: 0 0 0 10px; border: 0; background: var(--card); font: inherit; font-size: var(--fs-small); font-weight: 600; line-height: 18px; color: var(--accent); cursor: pointer; }
 .nk-more[hidden] { display: none; }
-.nk-note.open .ds-what { max-height: none; inset: auto -10px -8px; z-index: 20; padding: 10px 12px 26px; overflow: visible; background: var(--card); border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 8px 24px rgba(16, 24, 40, .12); }
+.nk-note.open .ds-what { max-height: none; inset: auto -66px -8px -10px; z-index: 20; padding: 10px 12px 26px; overflow: visible; background: var(--card); border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 8px 24px rgba(16, 24, 40, .12); }
 
 /* the key's home note on the neck: the map's mark, a red star; and its legend's swatches */
 .home-star { fill: var(--home); stroke: var(--card); stroke-width: 1; paint-order: stroke; stroke-linejoin: round; }

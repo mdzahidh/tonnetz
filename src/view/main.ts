@@ -558,7 +558,7 @@ app.append(
 // top, so its end is always reachable while the map stays in view; stacked, the page scrolls as usual
 const wide = matchMedia('(min-width: 1101px)');
 const NECK_MIN = 480;   // the narrowest the neck is drawn (px): its names still read (F33)
-const sideW = (pane: number) => Math.min(398, pane * 0.272 + 118);   // the neck's controls beside it, and the names of its rows (style.css .dock-scale, --side)
+const sideW = (pane: number) => Math.min(358, pane * 0.272 + 118);   // the neck's controls beside it, and the names of its rows (style.css .dock-scale, --side)
 const SIDE_H = 200;   // the height those controls need, with the dock's title over them and three lines of words under (two chords' tabs take a line of the words')
 /** the map's height (px) that holds the key's region at the readable size, as ⤢ fits it (MAP-8),: measured on the flat map of the Key view, and kept while the circle or the Blues are on, so
  *  the dock does not change its height with them. (Until it is measured: 330, the region in every key) */
