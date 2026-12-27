@@ -67,6 +67,8 @@ async function walk(pg, keys) {
 }
 
 /** the close buttons on screen: shared or not, their width and their icon's */
+/** the right panel folded for good, so that the floating panel leaves the neck's right free */
+const foldPanel = async pg => { if (await pg.$('.rightcol.folded')) await pg.click('.rc-fold'); await pg.click('.rc-fold'); await pg.waitForSelector('.rightcol.folded'); await pg.waitForTimeout(150); };
 const closes = pg => pg.evaluate(() => [...document.querySelectorAll('button[aria-label^="Close"]:not(.bk-btn)')].filter(e => e.getClientRects().length)
   .map(e => ({ label: e.getAttribute('aria-label'), shared: e.classList.contains('x-close'), w: Math.round(e.getBoundingClientRect().width), icon: Math.round(e.querySelector('svg')?.getBoundingClientRect().width ?? 0) })));
 
@@ -486,7 +488,7 @@ const gen = await pg.$$eval('aside.panel .pane:not([hidden]) .genre', e => e.map
       check(!bad.length, bad.join('; ')); } },
   { name: 'added-as-drawn', finding: 'F138', does: 'C in another shape on the neck, added from the Chord box: the Composer has that shape. With All boxes on, the neck’s own add button is dim and says why.',
     async run(t) { const bad = [], say = (ok, m) => { if (!ok) bad.push(m); }, vp = { viewport: { width: 1440, height: 900 } };
-      const c = await t.open('/?chord=C#0', vp); await c.click('button[data-level=intermediate]'); await c.waitForTimeout(400); const first = await c.locator('.pc[data-grip]').first().getAttribute('data-grip'); await c.locator('.boxlab').nth(1).click(); await c.waitForTimeout(300);
+      const c = await t.open('/?chord=C#0', vp); await c.click('button[data-level=intermediate]'); await foldPanel(c); await c.waitForTimeout(400); const first = await c.locator('.pc[data-grip]').first().getAttribute('data-grip'); await c.locator('.boxlab').nth(1).click(); await c.waitForTimeout(300);
       const drawn = await c.locator('.pc[data-grip]').first().getAttribute('data-grip'); await c.locator('.chordbox .cgroup .takeb').first().click(); await c.waitForTimeout(300); const slot = new URL(c.url()).searchParams.get('row') ?? await c.evaluate(() => JSON.parse(localStorage.getItem('tonnetz-row')).row); say(drawn !== first, `the other box shows the same shape, ${drawn}`); say(!!drawn && slot.includes(drawn), `drawn ${drawn}, added ${slot}`);
       await c.locator('.boxlab.all').click(); await c.waitForTimeout(300); say(await c.locator('.ds-tools .put.off').count() === 1, 'with all boxes on the add button is not dim');
       check(!bad.length, bad.join('; ')); } },
@@ -1049,13 +1051,13 @@ const gen = await pg.$$eval('aside.panel .pane:not([hidden]) .genre', e => e.map
         if (!mv || mv !== card) bad.push(`the move's card is ${mv || 'not shown'}, the other cards ${card}`); }
       check(!bad.length, bad.join(' · ')); } },
 
-  { name: 'move-card', finding: 'F101', does: 'Pick Em in C and show a move: its card opens at the map\'s top right, under the zoom buttons, no more than 350 px wide and 196 high. Fold it with its chevron: only the move\'s name is left, the chevron has not moved. Drag it by its head: it goes along. Show another move: its card is folded too, in the same place. Reload: still folded. Open it again: the diagram is back, whole inside the map.',
+  { name: 'move-card', finding: 'F101', does: 'Pick Em in C and show a move: its card opens at the top right of the map\'s free part, left of the floating panel and under the zoom buttons, no more than 350 px wide and 196 high. Fold it with its chevron: only the move\'s name is left, the chevron has not moved. Drag it by its head: it goes along. Show another move: its card is folded too, in the same place. Reload: still folded. Open it again: the diagram is back, whole inside the map.',
     async run(t) { const bad = [], pg = await t.open('/?chord=Em#0', { viewport: { width: 1440, height: 900 } }); await pg.waitForTimeout(400);
       const show = async i => { await pg.locator('aside.panel [data-move]:visible').nth(i).click(); await pg.waitForTimeout(500); };
       const at = () => pg.evaluate(() => { const R = q => { const r = document.querySelector(q)?.getBoundingClientRect(); return r && { x: r.left, y: r.top, b: r.bottom, r: r.right, h: r.height }; };
-        return { card: R('.line-card'), fold: R('.lc-fold'), map: R('.mapwrap'), dia: !!document.querySelector('.line-card svg.line-diagram')?.getClientRects().length, name: document.querySelector('.line-card .lc-head b')?.textContent }; });
+        return { card: R('.line-card'), fold: R('.lc-fold'), map: R('.mapwrap'), panel: R('.rightcol'), dia: !!document.querySelector('.line-card svg.line-diagram')?.getClientRects().length, name: document.querySelector('.line-card .lc-head b')?.textContent }; });
       await show(0); const a = await at(); if (!a.dia) bad.push('the card opens without its diagram');
-      if (Math.abs(a.map.r - a.card.r - 10) > 2 || Math.abs(a.card.y - a.map.y - 56) > 3) bad.push(`the card opens ${Math.round(a.map.r - a.card.r)}px from the map's right, ${Math.round(a.card.y - a.map.y)} from its top`);
+      if (Math.abs(a.panel.x - a.card.r - 10) > 2 || Math.abs(a.card.y - a.map.y - 56) > 3) bad.push(`the card opens ${Math.round(a.panel.x - a.card.r)}px from the panel, ${Math.round(a.card.y - a.map.y)} from its top`);
       if (a.card.r - a.card.x > 350 || a.card.h > 196) bad.push(`the card is ${Math.round(a.card.r - a.card.x)} by ${Math.round(a.card.h)}`);
       await pg.click('.lc-fold'); await pg.waitForTimeout(100); const b = await at();
       if (b.dia || b.card.h > 50) bad.push(`folded, the card is ${Math.round(b.card.h)}px high`);
@@ -1490,7 +1492,7 @@ const gen = await pg.$$eval('aside.panel .pane:not([hidden]) .genre', e => e.map
       await pg.click('button.bar'); check((await panelText(pg)).length > 100, 'clicking a bar opens nothing'); } },
 
   { name: 'neck-boxes', does: 'With G open in C major, the neck offers the key\'s five boxes (all but the D box, 9–13, with a second button 12 frets up) and all of them together; clicking a box picks it. A box\'s barre shape shows the barre\'s line; with all boxes on, no barre lines are drawn. Along the board\'s top edge, a guitar\'s position markers: one dot at frets 3, 5, 7, 9, 15, 17, 19 and 21, two at the 12th. All 22 frets are equally wide.',
-    async run(t) { const pg = await t.open('/?chord=G');
+    async run(t) { const pg = await t.open('/?chord=G'); await foldPanel(pg);
       check(await pg.$$eval('.dock-body g.boxlab:not(.all):not(.again)', e => e.length) === 5, 'the neck does not offer five boxes');
       check(await pg.$$eval('.dock-body g.boxlab.again', e => e.length) === 4, 'not four boxes again 12 frets up'); check(await pg.$$eval('.dock-body .fd-fret', e => { const x = e.map(l => +l.getAttribute('x1')); return x.length === 22 && x.every((v, i) => i < 2 || Math.abs(v - x[i - 1] - x[i - 1] + x[i - 2]) < 0.01); }), 'not 22 frets, all equally wide'); check(await pg.$('.dock-body g.boxlab.all'), 'no "all boxes"');
       const other = pg.locator('.dock-body g.boxlab:not(.all):not(.on)').first(), label = await other.textContent(); await other.click(); await pg.waitForTimeout(100);
@@ -1624,7 +1626,7 @@ const gen = await pg.$$eval('aside.panel .pane:not([hidden]) .genre', e => e.map
       check(!bad.length, some(bad, 6)); } },
 
   { name: 'dim-stretch', finding: 'RR2A4, decision 29', does: 'In C major at Intermediate type B° and show its triads on strings 6–4 across all boxes: the root-position shape at 7–5–3 is drawn like every other inversion, and the line under the neck says "Root position on strings 6–4: a five-fret stretch near the nut, easier higher up."',
-    async run(t) { const pg = await t.open('/#0'); await pg.click('button[data-level=intermediate]'); await type(pg, 'B°'); await pg.waitForTimeout(150);
+    async run(t) { const pg = await t.open('/#0'); await pg.click('button[data-level=intermediate]'); await foldPanel(pg); await type(pg, 'B°'); await pg.waitForTimeout(150);
       await pg.locator('.dock-body button', { hasText: /^Triads$/ }).first().click(); await pg.waitForTimeout(120);
       await pg.selectOption('.dock-body select[aria-label="Strings"]', { label: '6–4' }); await pg.waitForTimeout(120);
       await pg.click('.dock-body g.boxlab.all'); await pg.waitForTimeout(150);
@@ -1637,7 +1639,7 @@ const gen = await pg.$$eval('aside.panel .pane:not([hidden]) .genre', e => e.map
     async run(t) { const got = await neckShape(t, '0', 'Cmaj7', 2); check(got === 'xxx557', `Cmaj7 in C's box at frets 4–8: ${got}`); } },
 
   { name: 'neck-box-names', finding: 'G6, G12', does: 'In C major type G and walk its five boxes: each box\'s label names the CAGED shape drawn in it, read from the strings its roots lie on (E 6 4 1, D 4 2, C 5 2, A 5 3, G 6 3 1). Pick a box\'s second shape: the label follows it. Then type F: on its first draw, and with All boxes on, every label names the shape drawn in that box, not a shape picked before. Em7 drawn as xx2433 is the Dm shape, not E (a minor chord\'s form by the players\' name: decision 28).',
-    async run(t) { const bad = [], pg = await t.open('/#0');
+    async run(t) { const bad = [], pg = await t.open('/#0'); await foldPanel(pg);
       const ROOTS = { E: { 0: 0, 2: 2, 5: 0 }, D: { 2: 0, 4: 3 }, C: { 1: 0, 4: -2 }, A: { 1: 0, 3: 2 }, G: { 0: 0, 3: -3, 5: 0 } }, TUN = [40, 45, 50, 55, 59, 64];
       const nameOf = (fr, root) => { const rs = fr.flatMap((f, s) => (f !== null && (TUN[s] + f) % 12 === root ? [[s, f]] : []));
         const fits = Object.keys(ROOTS).filter(n => rs.length && rs.every(([s]) => s in ROOTS[n]) && new Set(rs.map(([s, f]) => ((f - ROOTS[n][s]) % 12 + 12) % 12)).size === 1);

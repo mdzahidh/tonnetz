@@ -393,7 +393,7 @@ new MutationObserver(() => {
   // (the key's own view opens nothing: at the start the map has the room, and its tab or its name over the map opens it)
   if (settings.mode === 'key' && !typed && !selected && !selNote) { openedFor = ''; return; }
   const k = [settings.mode, home.join(), typed?.name, selected ? triadOf(selected).names.join() + triadOf(selected).kind : '', selNote?.join(), bluesChord, bluesBarIdx].join('|');
-  if (k !== openedFor) { openedFor = k; if (!panelOpen && settings.panel !== 'shut') setPanel(true); if (bookTab && bookFront && (selected || selNote || typed)) tabPick.classList.add('new'); }
+  if (k !== openedFor) { openedFor = k; if (!panelOpen && settings.panel !== 'shut') { setPanel(true); if (viewFresh) { clearRight = panelOver(); pz.refit(); } } if (bookTab && bookFront && (selected || selNote || typed)) tabPick.classList.add('new'); }
 }).observe(panel, { childList: true, subtree: true });
 
 function dockChrome() {
@@ -657,7 +657,7 @@ const pz = panZoom(svg, () => wide.matches
 /** a book floating over the map's left: how much of the map it covers, once the view was centered beside it (F128) */
 let clearBook = false;
 /** and the floating panel over its right, the same: opening it moves nothing, centering and a move shown keep clear of it */
-let clearRight = 0;
+let clearRight = 0, viewFresh = false;
 const bookOver = () => {
   if (!document.documentElement.classList.contains('kb-float')) return 0;
   const b = document.querySelector('.kb')?.getBoundingClientRect(), r = svg.getBoundingClientRect();
@@ -957,7 +957,11 @@ function fitOnce(focus: [number, number, number, number] = handle.keyBox) {
         handle.halo(slideCover); fadeOver(svg, lastLayers);
         pz.slide(dx, dy, () => { slideCover = null; setTimeout(() => { if (!slideCover) handle.halo(null); }); });   // (the plane's own halo again just after the last frame, not in it)
       } else pz.shift(dx, dy);
-    } else pz.fit(...resetView());
+    } else {
+      // (opened as ⤢ would show it, clear of the floating panel; what opens the panel now, in this same turn, counts too)
+      clearRight = panelOver(); pz.fit(...resetView());
+      viewFresh = true; requestAnimationFrame(() => { viewFresh = false; });
+    }
   } else if (slideCover) handle.halo(slideCover);       // redrawn on the way (a pick)
   lastHome = key; lastKind = kind; lastFocus = focus; lastWindow = model.notes.map(n => [n.a, n.b] as Pt);
   lastLayers = kind.endsWith('torus') ? handle.layers() : null;
