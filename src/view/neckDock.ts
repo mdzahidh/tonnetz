@@ -5,7 +5,6 @@
 // own root (D Dorian counts from D: 1 2 ♭3 4 5 6 ♭7) or the chord's root (G7: 1 3 5 ♭7, the other notes as
 // tensions 9 11 13). With a chord shown, the key's home is marked by a red star at each of its dots. Beside the neck, the scale's
 // table and its modes. The chord's scale and its avoid notes are here too, on the chord.
-import { soundPicker } from './guitars';
 import { saysLess } from './chordRead';
 import { withBass } from './chordBuild';
 import type { Frets } from './grips';
@@ -993,7 +992,7 @@ export function renderDock(el: HTMLElement, o: DockInput) {
   const tabs = H('div', { class: 'ds-tabs', role: 'tablist', 'aria-label': 'What the neck shows' },
     tab('Scale', v === 'scale', bl ? 'The scale on the neck' : 'The scale of the key or the mode', () => { view = 'scale'; }),
     tab('Chord', v === 'chord', c ? `${c.name}: its shapes${beginner ? '' : ' and its triads'}` : 'Pick a chord to see its shapes', () => { view = 'chord'; }, !c));
-  const fingersOff = v !== 'chord' || allOn || !both && triadsOn && !triNow, settings = H('div', { class: 'ds-set' }, soundPicker()), fingers = H('div', { class: 'seg small' }, pressed('Fingers', both ? !!hand : st.fingers, fingersOff ? 'The fingers to play with: they show on one shape in one box' : both ? 'Transition shows which finger goes where, so the fingers are always on with it' : 'The fingers to play the shape with: 1 index, 2 middle, 3 ring, 4 little', () => { st.fingers = !st.fingers; }, fingersOff || !!both));
+  const fingersOff = v !== 'chord' || allOn || !both && triadsOn && !triNow, fingers = H('div', { class: 'seg small' }, pressed('Fingers', both ? !!hand : st.fingers, fingersOff ? 'The fingers to play with: they show on one shape in one box' : both ? 'Transition shows which finger goes where, so the fingers are always on with it' : 'The fingers to play the shape with: 1 index, 2 middle, 3 ring, 4 little', () => { st.fingers = !st.fingers; }, fingersOff || !!both));
   // (all seven notes, or the pentatonic in them: the blues has its own three scales to pick from, over the map)
   const pent = pentatonicOf(mp), how = (l: string, f: string) => pressed(l, !five && form === f, `${modeRoot} ${f} minor: ${[5, 6, 0, 1, 2, 3, 4].map(i => minorNames(f)[i]).join(' ')}`, () => { st.five = false; st.form = f; });
   const howMany = H('div', { class: 'seg small', role: 'group', 'aria-label': minors ? 'Which minor scale' : 'How much of the scale' }, ...(minors ? [how('Natural', 'natural'), how('Harmonic', 'harmonic'), ...(advanced ? [how('Melodic', 'melodic')] : [])] : [pressed('Full', !five, 'All seven notes of the scale', () => { if (cmp) cmp.five = false; else st.five = false; })]),
@@ -1026,6 +1025,6 @@ export function renderDock(el: HTMLElement, o: DockInput) {
   const head = (cls: string, whose: string, what: string, ...more: Node[]) => H('div', { class: `boxhead ${cls}` }, H('span', {}, whose, H('span', { class: 'w' }, what)), ...more);
   const vb = svg.viewBox.baseVal, two = v === 'chord' && !!svg.querySelector('.boxlab .sh'), heads = [head('of-key', 'Key’s', ' CAGED boxes', info('boxes')), ...(two ? [H('div', { class: 'boxrule' }), head('of-chord', 'Chord’s', ' CAGED shapes')] : [])];
   heads.forEach((h, i) => { h.style.top = `${[15, 30.5, 39][two ? i : 0] / vb.height * 100}%`; if (!h.classList.contains('boxrule')) h.style.right = `${100 - 34 / vb.width * 100}%`; });
-  el.replaceChildren(...(o.strip ? [] : [strip]), H('div', { class: 'dock-scale' }, H('div', { class: 'ds-side' }, settings, tabs, subject, note), H('div', { class: 'ds-neck' }, svg, ...heads, marks)));
+  el.replaceChildren(...(o.strip ? [] : [strip]), H('div', { class: 'dock-scale' }, H('div', { class: 'ds-side' }, tabs, subject, note), H('div', { class: 'ds-neck' }, svg, ...heads, marks)));
   o.strip?.replaceChildren(strip);
 }

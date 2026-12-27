@@ -13,6 +13,7 @@ import { MODE, MODE_NAMES, isMode, modeStep, type ModeName } from './modes';
 import { beginnerChordName, jobIn, keyPcs, keySpelling, outsideWord, triadQ } from './chordRead';
 import { PALETTE } from '../core/palette';
 import { info, infoOpen, setInfoContext } from './info';
+import { soundPicker } from './guitars';
 import { mapHelp, neckHelp, setGuideLevel } from './guide';
 import { bookIcon, closeBook, closedBookIcon, openBookIcon, open as openKB, openFloating, preloadBook, setBook, setFloat, setPanelBox, setWidget, term } from './kbLink';
 import { chordFill, FN_FILL, FN_WORD, inkOver, MAJOR_FILL, MINOR_FILL, Pflat, SCALE_INK, renderMap, type Layers, type MapHandle, type MapLayers, type TransitionView } from './mapView';
@@ -62,6 +63,8 @@ const settings = { layers: { ...BARE, color: 'mm' } as Layers, mode: 'key' as 'k
   compH: null as number | null,
   /** the right panel's width, as dragged (null: its usual width) */
   panelW: null as number | null,
+  /** the right panel as the user left it (F220): 'auto' until they have opened or folded it themselves */
+  panel: 'auto' as 'auto' | 'open' | 'shut',
   /** the move's card folded to its head (F101) */
   moveFolded: false,
   /** the blues' key, A unless changed: the most played blues key on guitar */
@@ -93,6 +96,7 @@ try {
   if (typeof s.dockH === 'number') settings.dockH = s.dockH;
   if (typeof s.compH === 'number') settings.compH = s.compH;
   if (typeof s.panelW === 'number') settings.panelW = s.panelW;
+  if (s.panel === 'open' || s.panel === 'shut') settings.panel = s.panel;
   settings.moveFolded = s.moveFolded === true;
   if (s.layers?.colour) settings.layers.color = s.layers.colour;      // saved before the switch to US spelling
   if (settings.layers.color === 'off') settings.layers.color = 'mm';   // "none" became major / minor
@@ -222,11 +226,12 @@ const chevronH = (open: boolean) => {
   s.append(S('path', { d: open ? 'M6 3 L11 8 L6 13' : 'M10 3 L5 8 L10 13', fill: 'none', stroke: 'currentColor', 'stroke-width': 2, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }));
   return s;
 };
-const foldName = (name: string, id: string, go: () => void) => { const chev = H('span', { class: 'fb-chev' }), num = H('span', { class: 'dcount' }), b = H('button', { type: 'button', class: 'dock-name', 'data-dock': id }, name, ...(id === 'composer' ? [num] : []), chev);
+const foldName = (name: string, id: string, go: () => void) => { const chev = H('span', { class: 'fb-chev' }), num = H('span', { class: 'dcount' }), b = H('button', { type: 'button', class: 'dock-name', 'data-dock': id }, chev, name, ...(id === 'composer' ? [num] : []));
   b.addEventListener('click', go); return { b, num, set: (open: boolean) => { chev.replaceChildren(chevronV(!open)); b.setAttribute('aria-expanded', String(open)); b.title = `${open ? 'Fold' : 'Open'} ${name === 'Composer' ? 'the Composer' : 'the neck'}`; } }; };
 const neckName = foldName('On guitar', 'neck', () => { settings.dockOpen = !settings.dockOpen; save(); draw(); composer.draw(); });
 const compName = foldName('Composer', 'composer', () => openComposer(!settings.composerOpen));
-const dockBar = H('div', { class: 'dock-bar' }, neckName.b);
+// (what is played on stands with the guitar's name, F222: it is for the Composer and the panel's progressions as well)
+const dockBar = H('div', { class: 'dock-bar' }, neckName.b, soundPicker());
 const compSec = H('div', { class: 'dock-comp', hidden: '' });
 function openComposer(on: boolean) {
   if (!on) composer.halt();
@@ -274,7 +279,8 @@ function rowsHeight(lines: number, h: number) {
 const ROWS_USUAL = 3;
 
 // The right panel (wide screens): folded to a rail until it has something to show (a chord, a note, the blues'
-// form), then open; it never folds itself, only its button does. Its left edge drags for its width
+// form), then open; it never folds itself, only its button or Esc does, and then it stays folded until the user opens it (F220).
+// Its left edge drags for its width
 /** the map's column at its narrowest, as the panel is dragged wider: the neck in it stays as large as on a laptop */
 const MAP_MIN = 700;
 const rcFold = H('button', { type: 'button', class: 'rc-fold' });
@@ -285,7 +291,7 @@ const rcEdge = H('div', { class: 'rc-edge', role: 'separator', 'aria-orientation
 // the rail, and one pressed opens the panel on it
 type Tab = 'pick' | 'home' | 'book';
 const tabBtn = (t: Tab, ...label: (string | Node)[]) => { const b = H('button', { type: 'button', class: 'rc-tab', role: 'tab', 'data-tab': t, 'aria-selected': 'false' }, ...label);
-  b.addEventListener('click', e => { e.stopPropagation(); setFront(t); if (!panelOpen) setPanel(true); }); return b; };
+  b.addEventListener('click', e => { e.stopPropagation(); setFront(t); if (!panelOpen) choosePanel(true); }); return b; };
 const tabPick = tabBtn('pick', 'Chord/Note'), tabHome = tabBtn('home', 'Key'), tabBook = tabBtn('book', bookIcon(16), 'Book');
 tabBook.hidden = true;
 const rcTabs = H('div', { class: 'rc-tabs', role: 'tablist', 'aria-label': 'The panel' }, tabPick, tabHome, tabBook);
@@ -339,9 +345,11 @@ function setPanel(open: boolean) {
   rightCol.classList.toggle('folded', !open);
   rcFold.replaceChildren(chevronH(open));
   rcFold.setAttribute('aria-expanded', String(open));
-  rcFold.title = open ? 'Fold the panel' : 'Open the panel';
+  rcFold.title = open ? 'Fold the panel (Esc): it stays folded until you open it' : 'Open the panel';
   sizePanel();
 }
+/** opened or folded by the user: it stays so, whatever is picked, and on the next visit too */
+function choosePanel(open: boolean) { settings.panel = open ? 'open' : 'shut'; save(); setPanel(open); }
 const sizePanel = () => {
   // never so wide that the map's column (and the neck under it) falls under MAP_MIN (F62): the panel stops there
   const most = Math.max(300, Math.min(innerWidth * 0.6, stage.clientWidth - 14 - MAP_MIN));
@@ -351,8 +359,8 @@ const sizePanel = () => {
   else stage.style.setProperty('--rw', '44px');
   requestAnimationFrame(fitPanels);
 };
-rcFold.addEventListener('click', e => { e.stopPropagation(); setPanel(!panelOpen); });
-rightCol.addEventListener('click', () => { if (!panelOpen && wide.matches) setPanel(true); });
+rcFold.addEventListener('click', e => { e.stopPropagation(); choosePanel(!panelOpen); });
+rightCol.addEventListener('click', () => { if (!panelOpen && wide.matches) choosePanel(true); });
 {
   const setW = (w: number | null) => { settings.panelW = w === null ? null : Math.round(w); sizePanel(); };
   rcEdge.addEventListener('pointerdown', e => {
@@ -370,14 +378,13 @@ rightCol.addEventListener('click', () => { if (!panelOpen && wide.matches) setPa
     else if (e.key === 'Enter') { e.preventDefault(); setW(null); save(); }
   });
 }
-// it opens when something new comes to show: a chord or a note it has not opened for yet (so a fold holds until the
-// next one), or the blues' form
+// for someone who has never folded it, it opens when something comes to show: a chord, a note or the blues' form
 let openedFor = '';
 new MutationObserver(() => {
   // (the key's own view opens nothing: at the start the map has the room, and its tab or its name over the map opens it)
   if (settings.mode === 'key' && !typed && !selected && !selNote) { openedFor = ''; return; }
   const k = [settings.mode, home.join(), typed?.name, selected ? triadOf(selected).names.join() + triadOf(selected).kind : '', selNote?.join(), bluesChord, bluesBarIdx].join('|');
-  if (k !== openedFor) { openedFor = k; if (!panelOpen) setPanel(true); if (bookTab && bookFront && (selected || selNote || typed)) tabPick.classList.add('new'); }
+  if (k !== openedFor) { openedFor = k; if (!panelOpen && settings.panel !== 'shut') setPanel(true); if (bookTab && bookFront && (selected || selNote || typed)) tabPick.classList.add('new'); }
 }).observe(panel, { childList: true, subtree: true });
 
 function dockChrome() {
@@ -537,7 +544,7 @@ app.append(
 const wide = matchMedia('(min-width: 1101px)');
 const NECK_MIN = 480;   // the narrowest the neck is drawn (px): its names still read (F33)
 const sideW = (pane: number) => Math.min(398, pane * 0.272 + 118);   // the neck's controls beside it, and the names of its rows (style.css .dock-scale, --side)
-const SIDE_H = 230;   // the height those controls need, with the dock's title over them and three lines of words under (two chords' tabs take a line of the words')
+const SIDE_H = 200;   // the height those controls need, with the dock's title over them and three lines of words under (two chords' tabs take a line of the words')
 /** the map's height (px) that holds the key's region at the readable size, as ⤢ fits it (MAP-8),: measured on the flat map of the Key view, and kept while the circle or the Blues are on, so
  *  the dock does not change its height with them. (Until it is measured: 330, the region in every key) */
 let needPx = 330;
@@ -766,7 +773,7 @@ function draw() {
   guideCard.setMode(isBlues); neckGuide.setMode(isBlues);
   // (the key's name opens the key's own view, PANEL-6)
   const named = isBlues ? null : H('button', { type: 'button', class: 'keyname', title: `See ${homeCalled(...home)}: its chords, progressions and ways to other keys` }, homeCalled(...home), H('i', { class: 'turn', 'aria-hidden': 'true' }));
-  named?.addEventListener('click', () => { setFront('home'); setPanel(true); });
+  named?.addEventListener('click', () => { setFront('home'); choosePanel(true); });
   mapTitle.replaceChildren(named ?? `Blues in ${bluesRoot()}`, ...(!isBlues && home[2] ? [H('span', { class: 'of' }, `the notes of ${homeCalled(...place.key)}`)] : []));
   if (isBlues) { drawBlues(); drawBluesNeck(); dockChrome(); composer.paint(); return; }
   drawScale();
@@ -1563,7 +1570,10 @@ function syncShowing() {
 }
 // a click on the map's background (not on a chord or a badge) clears the selection
 svg.addEventListener('click', e => { if (!building && !(e.target as Element).closest('.tri, .badge, .note, .addb')) select(null); });
-document.addEventListener('keydown', e => { if (e.key === 'Escape' && building && !infoOpen()) { arm(building); return; } if (e.key === 'Escape' && !infoOpen() && (selected || selNote || typed || shownAlone)) select(null); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && building && !infoOpen()) { arm(building); return; }
+  // (one step back at a time: the panel, then the pick. The pinned book is part of the layout and stays, F66)
+  if (e.key === 'Escape' && !infoOpen() && panelOpen && wide.matches && !(bookTab && bookFront)) { choosePanel(false); return; }
+  if (e.key === 'Escape' && !infoOpen() && (selected || selNote || typed || shownAlone)) select(null); });
 setInfoContext(() => {
   const rows: Row[] = homeMap(home[0], home[1], 0, home[2]).neighbourhood;
   return { home: [home[0], home[1]], homeName: homeName(), keyName: keyName(), rows, sel: selected ? shownTriad(selected, ...home) : null, selRow: selected?.row ?? null, level: settings.level, ...(home[2] ? { mode: true } : {}) };
@@ -1979,7 +1989,7 @@ if (composer.linked) settings.composerOpen = true;
 if (settings.composerOpen) playedLater();
 // Space plays and pauses the Composer from anywhere (F187); folded, it opens, so that what sounds is in sight
 onSpace(() => { if (!composer.count()) return false; if (!settings.composerOpen) openComposer(true); composer.toggle(); return true; });
-setFront('home'); setPanel(false); syncLayers(); syncMode(); if (settings.mode === 'blues' && home[1] === '') setHome([settings.bluesRoot, 'm']); else setHome(place.key, place.mode);
+setFront('home'); setPanel(settings.panel === 'open'); syncLayers(); syncMode(); if (settings.mode === 'blues' && home[1] === '') setHome([settings.bluesRoot, 'm']); else setHome(place.key, place.mode);
 // once the dock has its height (the first layout done), fit the map again, clear of it
 requestAnimationFrame(() => requestAnimationFrame(() => pz.zoom(0)));
 // the book loads in the background once the first view is up: it never holds up the map (F47)

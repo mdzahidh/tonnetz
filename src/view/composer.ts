@@ -99,7 +99,7 @@ export function makeComposer(host: Host) {
   const here = (): Slot | undefined => song.slots[song.at];
   const called = (n: string) => { const { key, lv } = host.read(); return lv === 'beginner' ? beginnerChordName(n, key) : n; };
   // where each beat stands: a bar is as wide as its shortest chord needs, so every name can be read
-  const BEAT = 24, EDGE = 10;   // room at the left for the marker on the first beat
+  const BEAT = 22, EDGE = 10;   // room at the left for the marker on the first beat
   let perBeat: number[] = [], barX: number[] = [EDGE], barL: number[] = [0];
   /** in rows: as many whole bars in each as fit, 16, 8, 4 or 2, so a phrase starts a row; the barlines under one another */
   let wide = 0;
@@ -110,7 +110,7 @@ export function makeComposer(host: Host) {
     perBeat = Array(bars).fill(BEAT);
     song.slots.forEach((s, i) => { if (!s.name) return;
       const a = startOf(song.slots, i), k = Math.floor(a / meter), seg = Math.min(s.beats, (k + 1) * meter - a);
-      perBeat[k] = Math.max(perBeat[k], Math.ceil(Math.max(called(s.name).length * 9.5 + 18, isTriad(s) ? 46 : 0) / seg)); });
+      perBeat[k] = Math.max(perBeat[k], Math.ceil((called(s.name).length * 7.8 + 14 + (isTriad(s) ? 32 : 0)) / seg)); });
     wide = scroll.clientWidth;
     const room = wide - EDGE - 12, total = (l: number[]) => l.reduce((a, w) => a + w * meter, 0), columns = (k: number) => perBeat.slice(0, k).map((_, c) => Math.max(...perBeat.filter((_, i) => i % k === c)));
     need = total(perBeat); over = tooLong(); rows = paged && over;
@@ -201,11 +201,11 @@ export function makeComposer(host: Host) {
   /** beats as time at the tempo, as a player's transport shows it (F155): 0:05 */
   const clock = (beats: number) => { const s = Math.floor(beats * 60 / bpm + 1e-6); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; };
   const at = () => paused ?? (song.slots.length ? startOf(song.slots, song.at) : 0);
-  const TOP = 20, TALL = 32, bassH = () => (rows ? 30 : 40), rowH = () => TOP + TALL + 13 + bassH();
+  const TOP = 19, TALL = 22, bassH = () => (rows ? 28 : 32), rowH = () => TOP + TALL + 4 + bassH();      // (as low as its names can be read in: the map and the neck need the height, F220)
   function draw() {
     if (!host.read().open) { host.changed(); return; }
     measure(); drawBar();
-    const { slots, at } = song, by = TOP + TALL + 7, BASS = bassH(), ROW = rowH(), bars = perBeat.length, inside: (Node)[] = [];
+    const { slots, at } = song, by = TOP + TALL + 4, BASS = bassH(), ROW = rowH(), bars = perBeat.length, inside: (Node)[] = [];
     const lines = barL[bars - 1] + 1, one = lines === 1, sum = one ? endX(bars - 1) : 0, place = (l: number) => `top:${l * ROW}px;height:${ROW}px;`;
     el.classList.toggle('inrows', rows); track.style.width = one && over ? `${sum + 40}px` : '100%'; track.style.height = `${lines * ROW}px`; scroll.style.height = rows ? `${host.height(lines, ROW)}px` : '';
     const starts = new Set(slots.flatMap((s, i) => (s.rep && slots[i - 1]?.rep !== s.rep ? [startOf(slots, i)] : [])));
@@ -215,15 +215,15 @@ export function makeComposer(host: Host) {
       if (i < bars) for (let k = 1; k < meter; k++) inside.push(H('i', { class: 'ctick', style: `top:${barL[i] * ROW + 10}px;left:${X(i * meter + k)}px` }));
     }
     const low = slots.map(s => { const g = gripOf(s); return g ? pitches(g)[0] : null; }), known = low.filter((x): x is number => x !== null), lo = Math.min(...known), hi = Math.max(...known);
-    const y = (m: number, l: number) => l * ROW + by + 4 + (hi === lo ? 10 : (hi - m) / (hi - lo) * (BASS - 22));
+    const y = (m: number, l: number) => l * ROW + by + 2 + (hi === lo ? 4 : (hi - m) / (hi - lo) * (BASS - 22));
     const joins = S('svg', { class: 'cjoins', width: one ? sum : wide, height: lines * ROW, 'aria-hidden': 'true' }); let last: [number, number, number] | null = null;
     slots.forEach((s, i) => {
       const a = startOf(slots, i), z = a + s.beats, c = s.name ? chordOf(s.name) : null, g = gripOf(s), name = s.name ? called(s.name) : '', tri = isTriad(s);
       for (let b = a; b < z;) {      // (a chord held over a barline: a box in each bar)
         const e = Math.min(z, (Math.floor(b / meter) + 1) * meter), w = X(e - 1e-9) - X(b) - 5, first = b === a;
-        const box = H('div', { class: `cslot${i === at ? ' sel' : ''}${first ? '' : ' held'}${e < z ? ' on-over' : ''}${s.name ? '' : ' rest'}${tri && w < 54 || w < 14 + 10 * (first ? name || 'rest' : 'held').length ? ' tight' : ''}`, 'data-i': i, ...(first ? { role: 'option', 'aria-selected': String(i === at), 'aria-label': `${s.name ? name : 'A rest'}${tri ? ', a triad' : ''}, ${s.beats} beat${s.beats > 1 ? 's' : ''}` } : { 'aria-hidden': 'true' }), style: `left:${X(b) + 3}px;top:${lineOf(b) * ROW + TOP}px;width:${w}px;height:${TALL}px`,
+        const box = H('div', { class: `cslot${i === at ? ' sel' : ''}${first ? '' : ' held'}${e < z ? ' on-over' : ''}${s.name ? '' : ' rest'}${w < 18 + 7.8 * (first ? name || 'rest' : 'held').length + (tri ? 34 : 0) ? ' tight' : ''}`, 'data-i': i, ...(first ? { role: 'option', 'aria-selected': String(i === at), 'aria-label': `${s.name ? name : 'A rest'}${tri ? ', a triad' : ''}, ${s.beats} beat${s.beats > 1 ? 's' : ''}` } : { 'aria-hidden': 'true' }), style: `left:${X(b) + 3}px;top:${lineOf(b) * ROW + TOP}px;width:${w}px;height:${TALL}px`,
           title: `${s.name ? name : 'A rest'}, ${s.beats} beat${s.beats > 1 ? 's' : ''}${g ? `, ${tri ? `a triad, ${flat ? 'strummed' : 'played one note at a time'}, ` : 'played '}${gripText(g)}. Press it to see it on the neck; drag it to another place` : ''}` },
-          ...(!first ? s.name ? [H('em', {}, 'held')] : [] : s.name ? [H('b', {}, name), ...(tri ? [H('em', { class: 'ctri' }, 'triad')] : [])] : [H('em', {}, 'rest')]));
+          ...(!first ? s.name ? [H('em', {}, 'held')] : [] : s.name ? [H('b', {}, name), ...(tri ? [H('em', { class: 'ctri' }, 'triad')] : [])] : [w < 34 ? icon('rest') : H('em', {}, 'rest')]));
         box.addEventListener('pointerdown', ev => grab(ev, i));
         const edge = (start: boolean) => { const h = H('span', { class: `clen${start ? ' a' : ''}`, title: start ? 'Drag to start it earlier or later' : 'Drag to end it earlier or later' }); h.addEventListener('pointerdown', ev => stretch(ev, i, start)); box.append(h); };
         if (first && s.name) edge(true); if (e === z) edge(false);

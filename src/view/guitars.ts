@@ -57,7 +57,7 @@ export const playedLater = () => addEventListener('load', () => setTimeout(soonP
 /** the choice of sound, beside the neck: a ring turns while one is on its way */
 export function soundPicker(): HTMLElement {
   const pick = H('select', { 'aria-label': 'Instrument sound' }, ...SOUNDS.map(([k, name]) => H('option', { value: k, ...(k === chosen ? { selected: '' } : {}) }, name))) as HTMLSelectElement;
-  const state = H('span', { class: 'snd-state', role: 'status' }), el = H('label', { class: 'dsound', title: 'What the Composer and the progressions are played on' }, 'Sound', pick, state);
+  const state = H('span', { class: 'snd-state', role: 'status' }), el = H('label', { class: 'dsound', title: 'What the Composer and the progressions are played on' }, pick, state);
   const show = () => { const busy = coming.has(chosen); state.replaceChildren(...(busy ? [H('span', { class: 'spin' }), 'Loading'] : failed.has(chosen) ? ['Not loaded: the synth plays'] : [])); };
   const wait = () => { const p = coming.get(chosen); show(); if (p) void p.then(() => { if (el.isConnected) show(); }); };
   pick.addEventListener('change', () => { chosen = pick.value as Sound; failed.delete(chosen); try { localStorage.setItem(STORE, chosen); } catch { /* no storage */ } void load(chosen); wait(); });
