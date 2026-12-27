@@ -1097,7 +1097,7 @@ body[data-level="beginner"] .ds-neck .sc-lab:not(.dim) { transform: translateY(3
 /* a row that counts: its two buttons at the right, in line from row to row */
 .ctx-steps { display: flex; align-items: center; gap: 6px; padding: 3px 9px; } .ctx-steps > span { flex: 1; } .ctx-steps > b { min-width: 54px; text-align: center; } .ctx-steps > b:empty { min-width: 0; }
 .ctx-menu .ctx-step, .ctx-menu .ctx-aside { display: grid; place-items: center; place-content: center; flex: none; width: 32px; height: 28px; padding: 0; border: 1px solid var(--line-strong); } .ctx-menu .ctx-step:disabled { color: var(--faint); border-color: var(--line); background: none; cursor: default; }
-.ctx-two { display: flex; align-items: center; gap: 4px; padding-right: 5px; }
+.ctx-two { display: flex; align-items: center; gap: 4px; padding-right: 5px; } .ctx-two + .ctx-two { border-top: 1px solid var(--line); } .ctx-two b, .ctx-two button > span { font-weight: 600; } .ctx-two small { font-weight: 400; } .ctx-menu button > svg { flex: none; align-self: center; }
 /* the arrow on the chord chosen in the Composer (F240): a tab standing on its box, in its color */
 .cmore { position: absolute; z-index: 5; display: grid; place-items: center; width: 24px; height: 16px; margin: -16px 0 0 -12px; padding: 0; border: 0; border-radius: 6px 6px 0 0; background: var(--mv-from); color: var(--card); cursor: pointer; } .cmore::after { content: ''; position: absolute; inset: -4px -4px 0; } .cmore:hover { filter: brightness(1.12); } .composer.dragging .cmore { display: none; }
 /* a shape put on the neck by hand (F229): a click lands on every fret; the note it would play shows faintly under the pointer */

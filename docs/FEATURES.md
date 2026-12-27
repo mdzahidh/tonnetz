@@ -95,6 +95,7 @@ these tables, so keep the format exactly.
 | composer-passage | Several chords in a row chosen and worked on as one (`song.ts`, `composer.ts`) | DO-24 |
 | hear-change | The change from one chord to another, heard (`hear.ts`) | DO-26 |
 | chord-stays-key | The chord chosen heard from another home; any chord made home (`main.ts`) | DO-27 |
+| what-fits | What else fits between two chords of the timeline, each with its reasons, heard in place (`fits.ts`, `composer.ts`) | COMP-8 |
 | composer-chord-menu | The chord chosen in the Composer: a menu on it with its length, moving, splitting, repeating (`ctxMenu.ts`, `composer.ts`, `song.ts`) | DO-25 |
 | right-click | A menu where the pointer is, on the map's chords and notes and the Composer's chords (`ctxMenu.ts`, `menu.ts`, `main.ts`, `composer.ts`) | DO-23 |
 | dock-stack | The Composer over the neck, each folding by itself (`main.ts`) | DO-16 |

@@ -4,12 +4,13 @@ import type { At } from './menu';
 import { popup } from './popup';
 import { H, S } from './svg';
 
-export interface Item { name: string; go: () => void; /** the keys that do the same */ keys?: string; /** a line under it: why */ note?: string;
+export interface Item { name: string; go: () => void; /** the keys that do the same */ keys?: string; /** a line under it: why */ note?: string; /** it opens another menu in this one's place */ more?: boolean;
   /** a second thing done with it, at its right: the menu stays (to hear one after another) */ aside?: { label: string; icon: () => Node; go: () => void } }
 /** a row with a button at either side of what it counts, pressed as often as one likes: the menu stays */
 export interface Steps { name: string; icons: [string, string]; labels: [string, string]; keys?: string; read: () => { text: string; less: boolean; more: boolean }; step: (by: -1 | 1) => void }
 const DRAW: Record<string, string> = { minus: 'M3.500 8h9', plus: 'M3.500 8h9M8 3.500v9', left: 'M13 8H3.500M7.500 4l-4 4 4 4', right: 'M3 8h9.500M8.500 4l4 4-4 4' };
 const icon = (k: string) => { const g = S('svg', { viewBox: '0 0 16 16', width: 16, height: 16, 'aria-hidden': 'true' }); g.append(S('path', { d: DRAW[k], fill: 'none', stroke: 'currentColor', 'stroke-width': 2, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' })); return g; };
+const chevron = () => { const g = S('svg', { viewBox: '0 0 10 16', width: 10, height: 16, 'aria-hidden': 'true' }); g.append(S('path', { d: 'M2 3l5 5-5 5', fill: 'none', stroke: 'currentColor', 'stroke-width': 2, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' })); return g; };
 const el = H('div', { class: 'ctx-menu', role: 'menu', tabindex: '-1' });
 let from: Element | null = null, by = '', closed = '';
 const shut = () => el.remove();
@@ -31,7 +32,7 @@ function stepsRow(s: Steps): HTMLElement {
   fresh(); const row = H('div', { class: 'ctx-steps', role: 'group', 'aria-label': s.name }, H('span', {}, s.name), less, b, more); row.addEventListener('ctx-fresh', fresh); return row;
 }
 const itemRow = (it: Item) => {
-  const b = H('button', { type: 'button', role: 'menuitem' }, H('span', {}, it.name, ...(it.note ? [H('small', {}, it.note)] : [])), ...(it.keys ? [H('kbd', {}, it.keys)] : [])); b.addEventListener('click', () => { shut(); it.go(); });
+  const b = H('button', { type: 'button', role: 'menuitem' }, H('span', {}, it.name, ...(it.note ? [H('small', {}, it.note)] : [])), ...(it.more ? [chevron()] : []), ...(it.keys ? [H('kbd', {}, it.keys)] : [])); b.addEventListener('click', () => { shut(); it.go(); });
   if (!it.aside) return b;
   const a = H('button', { type: 'button', class: 'ctx-aside', role: 'menuitem', title: it.aside.label, 'aria-label': it.aside.label }, it.aside.icon()); a.addEventListener('click', it.aside.go); return H('div', { class: 'ctx-two' }, b, a);
 };

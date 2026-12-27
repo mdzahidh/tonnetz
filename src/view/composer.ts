@@ -6,13 +6,14 @@
 import { mod } from '../core/cd';
 import { beginnerChordName, chordOf, type Level } from './chordRead';
 import type { TypedChord } from './chordText';
+import { fitSaid, type Fit } from './fits';
 import type { Frets } from './grips';
 import { tonicName } from './homeMap';
 import { openMenu, type Item, type Steps } from './ctxMenu';
 import { onMenu, type At } from './menu';
 import { playShape, playSong } from './play';
 import { popup } from './popup';
-import { addIcon, sameChord } from './progRow';
+import { addIcon, playIcon, sameChord } from './progRow';
 import { BPM, change, clear, clearSpan, gripOf, gripText, isTriad, lengthOf, LONGEST, moveInto, moveSong, moveSpan, heardAt, passAt, passes, passesOf, pitches, playedLength, plays, put, putAt, putPassage, readSong, remove, removeRest, removeSpan, repeatAt, repeatBar, repeatPassage, repeatSpan, repeatTimes, setLength, setStart, slotAt, split, startOf, TIMES, writeSong, type Repeat, type Slot, type Song } from './song';
 import { nameOf, patternOf, PATTERNS, STRUM, strokes } from './strum';
 import { H, S } from './svg';
@@ -32,6 +33,8 @@ interface Host {
   fill(c: TypedChord): [string, string] | null;
   /** the one shape this chord is drawn in on the neck now, if it is: what is added is what is seen (USER-3) */
   drawn(c: TypedChord): Frets | null;
+  /** the chords that connect a chord's neighbors, as the app names the moves in this view (F246) */
+  fits(here: TypedChord, before: TypedChord | null, after: TypedChord | null, then: TypedChord | null): Fit[];
   move(tonic: string): void;
   /** what that home is called: E minor, E Dorian, Blues in E */
   called(tonic: string): string;
@@ -363,13 +366,26 @@ export function makeComposer(host: Host) {
       openMenu(`${all.length} chosen`, [...(said ? [does('Play them', () => { loop = false; play(); }), does('Play them round and round', () => { loop = true; play(); })] : []), null, move, ...(lone ? [does('Repeat them', repeats)] : []),
         null, does('Copy', copy, `${CMD}C`), ...(held ? [does(`Paste ${copied} after them`, paste, `${CMD}V`)] : []), null, ...(said ? [does('Clear: leave rests', wipe, '⌫')] : []), does('Delete', cut, '⇧⌫')], e, button); return; }
     if (i !== song.at || far !== null) choose(i);
-    const put = (...xs: Slot[]) => edit(q => putPassage(q, xs, startOf(q.slots, i)), true, endOf), other = c && offer && offer.c.name !== c.name ? offer.c : null, two = s.beats > 1;
+    const put = (...xs: Slot[]) => edit(q => putPassage(q, xs, startOf(q.slots, i)), true, endOf), other = c && offer && offer.c.name !== c.name ? offer.c : null, two = s.beats > 1, fits = c ? host.fits(c, ...around(i)) : [];
     const length: Steps = { name: 'Length', icons: ['minus', 'plus'], labels: ['Shorter by a beat', 'Longer by a beat, taken from what follows'], read: () => { const n = here()?.beats ?? 0; return { text: `${n} beat${n === 1 ? '' : 's'}`, less: n > 1, more: n < LONGEST }; }, step: by => edit(x => setLength(x, here()!.beats + by)) };
     openMenu(c ? called(c.name) : 'Rest', c ? [...(own ? [does('Hear it', () => { playShape(pitches(own), () => {}); })] : []), ...(to ? [does(`Use the guitar’s shape: ${gripText(to)}`, () => edit(q => change(q, { name: c.name, grip: to })))] : []),
       ...(other ? [does(`Put ${called(other.name)} in its place`, () => { const { name, grip } = slotOf(other); edit(q => change(q, { name, grip })); })] : []),
+      ...(fits.length ? [{ name: 'What else fits here', more: true, go: () => fitMenu(i, fits, e) }] : []),
       null, length, move, ...(two ? [does('Split in two', () => edit(q => split(q, meter), false))] : []), ...(s.rep ? repeatRows() : [does('Repeat this bar', repeats)]),
       null, does('Copy', copy, `${CMD}C`), ...(held ? [does(`Paste ${copied} before it`, () => put(...held))] : []), null, does('Clear: leave a rest', wipe, '⌫'), does('Delete', cut, '⇧⌫')]
       : [...(offer ? [does(`Put ${called(offer.c.name)} here`, () => put(slotOf(offer.c)))] : []), ...(held?.some(x => x.name) ? [does(`Paste ${copied} here`, () => put(...held))] : []), null, length, move, null, does('Delete the rest', cut, '⌫')], e, button);
+  }
+  /** what else fits here (F246): the chord on either side, rests passed over, and what connects them; a press puts one in, its play
+   *  button plays it between the two first */
+  function around(i: number): [TypedChord | null, TypedChord | null, TypedChord | null] {
+    const near = (k: number, by: 1 | -1): number => { let j = k + by; while (song.slots[j] && !song.slots[j].name) j += by; return j; }, c = (k: number) => (song.slots[k]?.name ? chordOf(song.slots[k].name!) : null), n = near(i, 1);
+    return [c(near(i, -1)), c(n), c(near(n, 1))];
+  }
+  function fitMenu(i: number, fits: Fit[], e: At) {
+    const [before, after] = around(i), nm = (c: TypedChord | null) => c && called(c.name), sounds = (c: TypedChord) => { const g = gripOf({ name: c.name, beats: meter }); return g && pitches(g); };
+    const hear = (c: TypedChord) => { const row = [before, c, after].filter((x): x is TypedChord => !!x); playSong(row.map(x => ({ notes: sounds(x), beats: 2 })), { bpm, meter: 4, from: 0, click: () => false, again: () => false, tick: () => false, done: () => {} }); };
+    openMenu(before && after ? `Between ${nm(before)} and ${nm(after)}` : before ? `After ${nm(before)}` : `Before ${nm(after)}`, fits.map(f => ({ ...does(called(f.chord.name), () => { const { name, grip } = slotOf(f.chord); edit(q => change({ ...q, at: i }, { name, grip })); }), note: fitSaid(f, nm(before), nm(after)),
+      aside: { label: `Hear ${[nm(before), called(f.chord.name), nm(after)].filter(Boolean).join(' → ')}`, icon: () => playIcon(false), go: () => hear(f.chord) } })), e);
   }
   onMenu(track, e => { const t = e.target as Element, i = Number(t.closest<HTMLElement>('.cslot')?.dataset.i); if (t.closest('.cmore')) { menuHere(); return; } if (!song.slots[i]) return false; slotMenu(i, e); });
   /** the arrow on the chord chosen: a tab on the middle of its box, so it covers no name however short the chord is, no bar's number and no repeat's sign */

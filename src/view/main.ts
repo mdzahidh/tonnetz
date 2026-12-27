@@ -7,6 +7,7 @@ import { whatsNew } from './releases';
 import { popup } from './popup';
 import { openMenu, type Item } from './ctxMenu';
 import type { At } from './menu';
+import { fitsIn, fitsInBlues } from './fits';
 import { hearChange, hearsBy } from './hear';
 import { playShape } from './play';
 import { pitches, usualGrip } from './song';
@@ -463,6 +464,9 @@ const composer = makeComposer({
   called: t => { const k = keyOf(); return settings.mode === 'blues' ? `Blues in ${t}` : homeCalled(pcOf(t), k.kind, k.mode); },
   height: rowsHeight,
   drawn: c => shapeDrawn(c),
+  // (in the Blues: its own moves and substitutes round its three chords; round any other, the blues' key as its panel reads it)
+  fits: (c, before, after, then) => { const lv = settings.level; if (settings.mode === 'key') return fitsIn(keyOf(), lv, c, before, after);
+    return fitsInBlues(bluesRoot(), lv, c, before, after, then); },
   changed: () => { const n = composer?.count() ?? 0; compName.num.textContent = n ? String(n) : ''; requestAnimationFrame(fitPanels); },
 });
 compSec.append(compGrip, composer.el);
