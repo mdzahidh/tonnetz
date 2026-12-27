@@ -38,7 +38,7 @@ import { onBox } from './neck';
 import { NOTATION_TIP, readChord, type TypedChord } from './chordText';
 import { renderKeyBasics } from './keyBasics';
 import { scaleTip } from './scaleTip';
-import { askShape, neckAsks, bluesScale, modeScale, placeNeckLegend, renderDock, shapeDrawn, showOnNeck, type NeckMarks } from './neckDock';
+import { askShape, neckAsks, bluesScale, modeScale, placeNeckLegend, renderDock, shapeDrawn, type NeckMarks } from './neckDock';
 import type { Key, Quality } from './transitions';
 import { renderBlues, renderBluesNote, renderBluesTriad, renderBluesBasics, type BluesPreview } from './bluesPanel';
 import { bluesNumeral, bluesTriadNames } from './bluesContext';
@@ -418,11 +418,9 @@ const drawScale = () => renderDock(scaleBox, {
 });
 // in the blues: the same neck, the blues' scales beside it, and the chord on display or the one picked out (I7, IV7
 // or V7); the lead over it is in the right panel
-let neckBluesChord: number | null = null;
 const drawBluesNeck = () => {
   // the chord: the one on display (a move or a row picked, a chord clicked), else the one of the three picked out
   const root = bluesRoot(), b = blues(root), r = bluesChord === null ? null : readChord(b.chords[bluesChord].name);
-  if (bluesChord !== neckBluesChord) { neckBluesChord = bluesChord; if (bluesChord !== null) showOnNeck('chord'); }
   renderDock(scaleBox, {
     T: spellUp(root, 2, 3), home: { name: root, minor: true }, key: { tonic: root, kind: 'm' },
     keyName: `${root} blues`, chord: cardChord ?? (r?.ok ? r.chord : null),
@@ -1027,7 +1025,7 @@ function drawBluesMap() {
   handle = renderMap(svg, m, enc(), { ...BARE, menu: mapMenu, torus: true, level: settings.level, oneName: ns => ns[0], numeralAs: bluesNumeral }, t => {
     const i = b.chords.findIndex(x => pcOf(x.root) === t.row.root && t.row.kind === '');
     if (i < 0) { select(selected && samePlace(selected.place, t.place) ? null : t); return; }
-    bluesChord = i !== bluesChord ? i : null; if (bluesChord !== null) showOnNeck('chord'); bluesBarIdx = null; selected = null; selNote = null; draw();
+    bluesChord = i !== bluesChord ? i : null; bluesBarIdx = null; selected = null; selNote = null; draw();
   }, p => selectNote(selNote && selNote.join() === p.join() ? null : p));
   drawSeams();
   const roots = [-1, 0, 1].map(at);                              // IV ← I → V along the fifths
@@ -1123,7 +1121,7 @@ function syncBluesBar() {
   for (const b of [majorBtn, leadBtn]) (b.closest('.tg') as HTMLElement).hidden = settings.level === 'beginner';
   chordSeg.replaceChildren(...blues(bluesRoot()).chords.map((x, i) => {
     const btn = H('button', { type: 'button', 'aria-pressed': String(i === (bluesChord ?? 0)) }, H('b', {}, x.name), ` ${x.numeral}`);
-    btn.addEventListener('click', () => { bluesChord = i; showOnNeck('chord'); bluesBarIdx = null; selected = null; selNote = null; draw(); });
+    btn.addEventListener('click', () => { bluesChord = i; bluesBarIdx = null; selected = null; selNote = null; draw(); });
     return btn;
   }));
 }
@@ -1195,7 +1193,7 @@ let pinAt: Pt[] | null = null;
 const clearTyped = () => { if (!fromTyping) { pinAt = null; wrote = false; chordIn.value = ''; chordIn.classList.remove('bad'); chordErr.replaceChildren(); } };
 // (in the blues a new pick also clears a move's two chords from under the neck; B11)
 // (a chord picked, even the one already picked, is what the user wants to see: the neck turns to it, F77)
-function select(t: MapTriangle | null) { pickedNow = !!t; if (t) showOnNeck('chord'); clearTyped(); selected = t; selNote = null; typed = null; if (settings.mode === 'blues') { bluesChord = bluesBarIdx = null; neckPair = null; draw(); } else { showSelection(); remember(); } }
+function select(t: MapTriangle | null) { pickedNow = !!t; clearTyped(); selected = t; selNote = null; typed = null; if (settings.mode === 'blues') { bluesChord = bluesBarIdx = null; neckPair = null; draw(); } else { showSelection(); remember(); } }
 /** a note's names as the map draws it where it was clicked (C♯ in a blues in A, G in E major), not the lattice's own
  *  spelling (D♭, F𝄪): the panel is titled by the name the user clicked */
 // (Beginner: the one name the map draws, the key's or the fret's plain one: R7E6; the Blues view keeps its own)
@@ -1355,7 +1353,6 @@ function showListed(c: TypedChord | null, dir?: 'in' | 'out') {
   const here = (pane === 'pick' && part === 'to' && pairTo(sourceChord())) || sourceChord();
   if (dir && here) { showMove(moveBetween(here, c, dir)); return; }
   showMove(null); setLookBase(here);
-  showOnNeck('chord');
   // (beside a pick it is drawn as a move's other chord is, with no arrow)
   if (here) { shownPv = { name: c.name, root: c.root, ...lookOf(c), dir: 'out', held: [], moves: [], look: true }; paintMove(shownPv); neckPair = { sel: here, other: c, srcFirst: true, on: 'other', own: false, arrow: false }; }
   else { shownAlone = c; paintSelection(); }
@@ -1377,7 +1374,7 @@ function keepPair() {
 function showMove(p: BluesPreview | null) {
   const alone = shownAlone; shownAlone = null; if (!p && alone) paintSelection();
   setLookBase(p?.here ? readName(p.here.name) : null);
-  shownPv = p; if (p) showOnNeck('chord');
+  shownPv = p;
   if (settings.mode === 'key') syncTo();
   // a move into the selection is drawn from it; a ii–V into the chord before it (the blues), as its shape alone
   paintMove(p);
@@ -1578,7 +1575,6 @@ const baseChord = (): TypedChord | string | null => typed ?? (selected ? triadOf
 let cardChord: TypedChord | null = null;
 function showCard(c: TypedChord | string | null) {
   const chord = typeof c === 'string' ? readName(c) : c;
-  if (chord && chord.name !== cardChord?.name) showOnNeck('chord');     // a new chord: the neck shows it
   cardChord = chord;
   syncShowing();
   if (settings.mode === 'key') drawScale(); else if (chord) drawBluesNeck();
@@ -1729,7 +1725,7 @@ function readTyped() {
       const t = nearest(c.root, f === '1 3 5' ? '' : 'm', a, b, true);
       if (t) { fromTyping = true; select(t); fromTyping = false; return; }
     }
-    showOnNeck('chord'); typed = c; selected = null; selNote = null; showSelection(); remember();
+    typed = c; selected = null; selNote = null; showSelection(); remember();
   }
   else if (!chordIn.value.trim() && (typed || selected)) select(null);
 }
@@ -2062,7 +2058,7 @@ startCounting();
 { // a link can open a chord: ?chord=Am selects it on the map (Key view)
   const q = new URLSearchParams(location.search), any = q.get('chord') ?? '', c = any.match(/^([A-G][♯♭#b]?)(m?)$/);
   const three = settings.mode === 'blues' ? blues(bluesRoot()).chords.findIndex(x => readName(any)?.name === readName(x.name)!.name) : -1;
-  if (three >= 0) { bluesChord = three; showOnNeck('chord'); draw(); }
+  if (three >= 0) { bluesChord = three; draw(); }
   if (c) goChord(c[1].replace('#', '♯').replace(/(?<=.)b$/, '♭'), c[2] as '' | 'm');
   // ?note=C selects the drawn copy of that note nearest the home chord (Key view)
   const nq = new URLSearchParams(location.search).get('note')?.match(/^([A-G][♯♭#b]?)$/);

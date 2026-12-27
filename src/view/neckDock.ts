@@ -47,8 +47,10 @@ try {
   for (const k of Object.keys(st) as (keyof State)[]) if (typeof kept[k] === typeof st[k]) (st as unknown as Record<string, unknown>)[k] = kept[k];
 } catch { /* none kept */ }
 const save = () => { try { localStorage.setItem(STORE, JSON.stringify({ ...st, set: undefined, triadSet: st.set })); } catch { /* no storage */ } };
-let view: View = 'scale';
-/** what the neck shows: the scale, or the chord on display (a new chord shows itself) */
+/** what the user wants on the neck (F237): the chord on display, and the scale while there is none; or, once they turn to the scale, the
+ *  scale, whatever is picked or played, until they turn back */
+let view: View = 'chord';
+/** the same, set from outside */
 export const showOnNeck = (v: View) => { view = v; };
 /** a Show me from the book that asks for the triads on a string set (or all) and all the boxes (F85): set, as the
  *  controls would set them; the level still decides what is drawn (no triads at Beginner) */
@@ -62,7 +64,7 @@ export const neckAsks = (o: { triads?: string; boxes?: 'all' }) => {
 let asked: { c: TypedChord; frets: Frets; fresh: boolean;
   /** full or triads, for as long as this chord is on show: the user's own choice stands and comes back with the next chord */
   triads?: boolean } | null = null;
-export const askShape = (c: TypedChord, frets: Frets | null) => { asked = frets && { c, frets, fresh: true, triads: threeOn(frets) >= 0 }; if (frets) { view = 'chord'; st.all = false; } };
+export const askShape = (c: TypedChord, frets: Frets | null) => { asked = frets && { c, frets, fresh: true, triads: threeOn(frets) >= 0 }; if (frets) st.all = false; };
 /** each chord drawn on the neck in one shape, and that shape; none while several are drawn, or the scale is on show */
 const onNeck: { c: TypedChord; frets: Frets }[] = [];
 export const shapeDrawn = (c: TypedChord): Frets | null => onNeck.find(x => sameNotes(x.c, c))?.frets ?? null;
@@ -318,7 +320,7 @@ export function renderDock(el: HTMLElement, o: DockInput) {
   // two tabs, the scale and the chord, one at a time (F181). With no chord picked, the chord's is where one is built (F234)
   const tabsOn = (v: View) => {
     const tab = (name: string, on: boolean, tip: string, go: () => void, off = false) => { const b = H('button', { type: 'button', role: 'tab', 'aria-selected': String(on), title: tip, ...(off ? { 'aria-disabled': 'true', class: 'off' } : {}) }, name);
-      b.addEventListener('click', () => { if (!off && !on) go(); }); return b; };
+      b.addEventListener('click', () => { if (!off && (!on || name === 'Scale')) go(); }); return b; };      // (Scale pressed while it is on show for want of a chord: chosen)
     const show = (to: View) => () => { view = to; save(); renderDock(el, o); }, making = !!hand1?.gripStands(o.grip ? where : '');
     return H('div', { class: 'ds-tabs', role: 'tablist', 'aria-label': 'What the neck shows' },
       tab('Scale', v === 'scale', o.blues ? 'The scale on the neck' : 'The scale of the key or the mode', show('scale')),
