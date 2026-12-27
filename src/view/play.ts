@@ -172,6 +172,8 @@ function runSong(a: { c: AudioContext; bus: GainNode }, slots: Timed[], o: Timed
   const frame = () => {
     if (over) return;
     ahead();
+    // (until sound comes out, Chrome reports no delay at all: the first chord would be lit before it is heard)
+    if (lag === null && c.outputLatency === 0 && c.currentTime < rounds[0].t0 + 0.2) { raf = requestAnimationFrame(frame); return; }
     // (the delay read smoothly: a device reports it in steps, and the marker would shake)
     const d = c.currentTime - heard(c); lag = lag === null || Math.abs(d - lag) > 0.08 ? d : lag + (d - lag) * 0.1;
     const now = c.currentTime - lag + 1 / 60;      // (drawn now, seen a frame later)
