@@ -15,7 +15,7 @@ import { PALETTE } from '../core/palette';
 import { info, infoOpen, setInfoContext } from './info';
 import { soundPicker } from './guitars';
 import { mapHelp, neckHelp, setGuideLevel } from './guide';
-import { bookIcon, closeBook, closedBookIcon, openBookIcon, open as openKB, openFloating, preloadBook, setBook, setFloat, setPanelBox, setWidget, term } from './kbLink';
+import { bookIcon, closedBookIcon, open as openKB, preloadBook, setBook, setPanelBox, setWidget, term } from './kbLink';
 import { chordFill, FN_FILL, FN_WORD, inkOver, MAJOR_FILL, MINOR_FILL, Pflat, SCALE_INK, renderMap, type Layers, type MapHandle, type MapLayers, type TransitionView } from './mapView';
 import { SHOWN, type Preview } from './panel';
 import { fromBass, lookOf, moveBetween, readNotes, toggleNote } from './chordBuild';
@@ -286,14 +286,13 @@ const MAP_MIN = 700;
 const rcFold = H('button', { type: 'button', class: 'rc-fold' });
 const rcEdge = H('div', { class: 'rc-edge', role: 'separator', 'aria-orientation': 'vertical', 'aria-label': 'The panel’s width', tabindex: '0',
   title: 'Drag to change the width; double-click for the usual width' });
-// its tabs (F118): Chord/Note (what is picked), Key (or Blues: home's own view), and the book while it is pinned (F62).
+// its tabs (F118): Chord/Note (what is picked), Key (or Blues: home's own view), and the book (F225).
 // A pick brings Chord/Note forward, except over the book being read: there its tab gets a dot. Folded, they stand down
 // the rail, and one pressed opens the panel on it
 type Tab = 'pick' | 'home' | 'book';
-const tabBtn = (t: Tab, ...label: (string | Node)[]) => { const b = H('button', { type: 'button', class: 'rc-tab', role: 'tab', 'data-tab': t, 'aria-selected': 'false' }, ...label);
+const tabBtn = (t: Tab, ...label: (string | Node)[]) => { const b = H('button', { type: 'button', class: t === 'book' ? 'rc-tab kb-open' : 'rc-tab', role: 'tab', 'data-tab': t, 'aria-selected': 'false' }, ...label);
   b.addEventListener('click', e => { e.stopPropagation(); setFront(t); if (!panelOpen) choosePanel(true); }); return b; };
-const tabPick = tabBtn('pick', 'Chord/Note'), tabHome = tabBtn('home', 'Key'), tabBook = tabBtn('book', bookIcon(16), 'Book');
-tabBook.hidden = true;
+const tabPick = tabBtn('pick', 'Chord/Note'), tabHome = tabBtn('home', 'Key'), tabBook = tabBtn('book', bookIcon(18), 'Book');
 const rcTabs = H('div', { class: 'rc-tabs', role: 'tablist', 'aria-label': 'The panel' }, tabPick, tabHome, tabBook);
 const rightCol = H('div', { class: 'rightcol folded' }, rcEdge, rcFold, rcTabs, panel);
 let bookTab = false, bookFront = false, pane: 'pick' | 'home' = 'home';
@@ -322,6 +321,7 @@ function followPick(pick: string, now: string) {
   setPane(to);
 }
 function setFront(t: Tab) {
+  if (t === 'book' && !bookTab) { openKB(); return; }   // (not opened yet: it comes forward once it has, where the reader left it)
   const book = t === 'book';
   bookFront = book;
   if (t !== 'book') setPane(t);
@@ -332,10 +332,10 @@ function setFront(t: Tab) {
   sizePanel();
   requestAnimationFrame(() => requestAnimationFrame(() => dispatchEvent(new Event('kb-relayout'))));
 }
-// an article opened while the book is pinned: its tab to the front, the panel unfolded (F84)
+// an article opened: its tab to the front, the panel unfolded (F84)
 addEventListener('kb-front', () => { if (!bookTab) return; if (!panelOpen) setPanel(true); if (!bookFront) setFront('book'); });
 addEventListener('kb-tab', e => {
-  bookTab = (e as CustomEvent<boolean>).detail; tabBook.hidden = !bookTab;
+  bookTab = (e as CustomEvent<boolean>).detail;
   if (bookTab && !panelOpen) setPanel(true);
   setFront(bookTab ? 'book' : pane);
 });
@@ -351,7 +351,7 @@ function setPanel(open: boolean) {
 /** opened or folded by the user: it stays so, whatever is picked, and on the next visit too */
 function choosePanel(open: boolean) { settings.panel = open ? 'open' : 'shut'; save(); setPanel(open); }
 /** under this width the open panel floats over the map and the guitar (F220): nothing under it changes its size or its place. In a wider
- *  window there is room for both. The pinned book is one of its tabs and goes with it, one way (F224) */
+ *  window there is room for both. The book is one of its tabs and goes with it (F224, F225) */
 const FLOAT_BELOW = 1600;
 const floats = () => panelOpen && wide.matches && innerWidth < FLOAT_BELOW;
 /** how much of the map's right the floating panel covers */
@@ -426,19 +426,10 @@ onBox(() => { if (settings.mode === 'blues') drawBluesNeck(); else showCard(card
 const homePick = H('span', { class: 'k' }, 'Key');
 /** beside the key's button: the scale and the modes of its notes (F156) */
 const scaleStrip = H('div', { class: 'strip-host' });
-// the book (F62): its icon at the map's top left, the one way in (the header's button is gone), opens it floating over
-// the map's left side on a wide screen, as the drawer on a narrow one
-// the book's icon (F62): a closed book while the book is closed, an open one (filled) while it is open; a click opens
-// or closes it, in step with the book's own ✕, pinned or not
-const bookBtn = H('button', { type: 'button', class: 'lg-btn bk-btn kb-open', 'aria-pressed': 'false' });
-let bookShown = false;
-const syncBookBtn = () => {
-  bookBtn.replaceChildren(bookShown ? openBookIcon(30) : closedBookIcon(30)); bookBtn.setAttribute('aria-pressed', String(bookShown));
-  bookBtn.setAttribute('aria-label', bookShown ? 'Close the book' : 'Open the book'); bookBtn.title = bookShown ? 'Close the book' : 'Open the book';
-};
-syncBookBtn();
-addEventListener('kb-open', e => { const was = bookShown; bookShown = (e as CustomEvent<boolean>).detail; syncBookBtn(); if (bookShown && !was) count('open-book'); });
-bookBtn.addEventListener('click', () => { if (bookShown) closeBook(); else openFloating(); });
+// the book is a tab of the right panel (F225); on a narrow screen, with no side panel, this icon opens it as a drawer
+const bookBtn = H('button', { type: 'button', class: 'lg-btn bk-btn', 'aria-label': 'Open the book', title: 'Open the book' }, closedBookIcon(30));
+bookBtn.addEventListener('click', () => openKB());
+{ let shown = false; addEventListener('kb-open', e => { const was = shown; shown = (e as CustomEvent<boolean>).detail; if (shown && !was) count('open-book'); }); }
 // the map's top row (wide screens): the book, help and legend, the home the map counts from, back and forward, zoom.
 // The map is fitted under it where there is height for that; on a short window it lies over the map's faded edge
 const mapTitle = H('h2', { class: 'map-title' }), mapTop = H('div', { class: 'maptop' }, mapTitle);
@@ -652,17 +643,10 @@ requestAnimationFrame(fitPanels);
 // ---------------------------------------------------------------- the map
 // a fit keeps the map clear of what lies over it (wide screens): the dock at its bottom
 const pz = panZoom(svg, () => wide.matches
-  ? { left: clearBook ? bookOver() : 0, top: topRoom(), right: clearRight, bottom: dock.offsetHeight + 10 }   // (the legend floats over the map and takes none of its room, F62)
+  ? { left: 0, top: topRoom(), right: clearRight, bottom: dock.offsetHeight + 10 }   // (the legend floats over the map and takes none of its room, F62)
   : { left: 0, bottom: 0 });
-/** a book floating over the map's left: how much of the map it covers, once the view was centered beside it (F128) */
-let clearBook = false;
-/** and the floating panel over its right, the same: opening it moves nothing, centering and a move shown keep clear of it */
+/** how much of the map's right the floating panel covered when the view was centered beside it (F128, F220): opening it moves nothing, centering and a move shown keep clear of it */
 let clearRight = 0, viewFresh = false;
-const bookOver = () => {
-  if (!document.documentElement.classList.contains('kb-float')) return 0;
-  const b = document.querySelector('.kb')?.getBoundingClientRect(), r = svg.getBoundingClientRect();
-  return b?.width && b.left < r.left + 80 && b.right < r.right ? Math.max(0, b.right - r.left) : 0;
-};
 const topRoom = () => TOP_H;
 let lastHome = '', lastKind = '', lastFocus: [number, number, number, number] | null = null;
 // the help and the legend stand in the map's top row (style.css); the legend's card ends above the neck, and scrolls
@@ -694,7 +678,7 @@ function focusBox(): Box | null {
 /** the view centered in the map's free space on what is picked or shown, else on the key; or the whole torus, cut so
  *  that the same stands in its middle (F128) */
 function centerView(whole: boolean) {
-  clearBook = true; clearRight = panelOver();
+  clearRight = panelOver();
   if (!onTorus()) { pz.reset(...resetView()); return; }
   const f = focusBox();
   const w = f ? { center: Math.round((f[0] + f[2] / 2) / xy([1, 0])[0] * 2) / 2, bottom: Math.round(rowAt(-(f[1] + f[3] / 2)) - 1.5) } : homeNear(keyMap().flat, torusAt!);
@@ -1406,15 +1390,14 @@ function showOther() {
   const card = !cardAt.x && !cardAt.y ? lineSlot.firstElementChild?.getBoundingClientRect() : undefined;
   const was = clearRight; clearRight = panelOver(); pz.show([x, y, Math.max(...xs) + pad - x, Math.max(...ys) + pad - y], card && { over: card, boxes: handle.moveBoxes() }); clearRight = was;
 }
-// the transition card starts at the map's top right, under its buttons (F150), clear of a book open over the map there; dragged by its head, it keeps its place
+// the transition card starts at the map's top right, under its buttons (F150), clear of the floating panel; dragged by its head, it keeps its place
 // for the next one, always inside the map
 let cardAt = { x: 0, y: 0 };
 function moveCard(dx: number, dy: number) {
   const card = lineSlot.firstElementChild as HTMLElement | null;
   if (!card) return;
   const wrap = lineSlot.parentElement!.getBoundingClientRect();
-  const book = document.documentElement.classList.contains('kb-float') ? document.querySelector('.kb')?.getBoundingClientRect() : undefined;
-  lineSlot.style.right = book?.width && book.right > wrap.right - 60 && book.left > wrap.left + 60 && book.top < wrap.top + 200 ? `${Math.round(wrap.right - book.left + 10)}px` : panelOver() ? `${panelOver() + 10}px` : '';
+  lineSlot.style.right = panelOver() ? `${panelOver() + 10}px` : '';
   const r = card.getBoundingClientRect();
   const home = { left: r.left - cardAt.x, top: r.top - cardAt.y };   // where it sits undragged
   const clamp = (v: number, lo: number, hi: number) => Math.min(Math.max(v, lo), Math.max(lo, hi));
@@ -1562,8 +1545,8 @@ function tellChord(name: string) {
   return { notes: c.notes, num: b && word ? '' : j?.num ?? '', word: b && word ? 'outside' : word };
 }
 /** what lies over the map: the strip of its buttons, the neck, a move's card, a book open there (a tag keeps clear of it, F141) */
-const overMap = () => { const r = svg.getBoundingClientRect(), book = document.documentElement.classList.contains('kb-float') ? document.querySelector('.kb') : null;
-  return [new DOMRect(r.left, r.top, r.width, topRoom()), ...[dock, lineSlot.firstElementChild, book, floats() ? rightCol : null].flatMap(e => e ? [e.getBoundingClientRect()] : [])]; };
+const overMap = () => { const r = svg.getBoundingClientRect();
+  return [new DOMRect(r.left, r.top, r.width, topRoom()), ...[dock, lineSlot.firstElementChild, floats() ? rightCol : null].flatMap(e => e ? [e.getBoundingClientRect()] : [])]; };
 new ResizeObserver(() => requestAnimationFrame(() => { if (settings.mode === 'key') handle?.retag(); })).observe(dock);
 const typedShape = (c: TypedChord) => ({ name: c.name, root: pcOf(c.root), shape: c.shape, notes: c.notes });
 const readName = (n: string) => { const r = readChord(n); return r.ok ? r.chord : null; };
@@ -1623,7 +1606,7 @@ for (let i = 0; i < 12; i++) {
   const key = (root: number, k: '' | 'm') => {
     const b = H('button', { type: 'button', 'data-r': root, 'data-k': k }, tonicName(root, k) + k);
     // (the key already home: the map comes back to its own part, whatever is picked and shown kept, MAP-19)
-    b.addEventListener('click', () => { if (!home[2] && home[0] === root && home[1] === k && settings.mode === 'key') { if (!pz.busy()) { seatedAt = null; clearBook = false; clearRight = 0; pz.reset(...resetView()); } } else setHome([root, k]); });
+    b.addEventListener('click', () => { if (!home[2] && home[0] === root && home[1] === k && settings.mode === 'key') { if (!pz.busy()) { seatedAt = null; clearRight = 0; pz.reset(...resetView()); } } else setHome([root, k]); });
     scaleTip(b, () => ({ ...modeScale(tonicName(r, ''), k ? 5 : 0, settings.level), name: `${tonicName(root, k)} ${k ? 'minor' : 'major'}`, more: '' }));
     return b;
   };
@@ -1969,6 +1952,8 @@ function colorKey() {
 function showIn(view: 'map' | 'neck' | 'blues', key: string, chord: string, opts: { circle?: 'on'; triads?: string; boxes?: 'all' } = {}) {
   const k = key.match(/^([A-G][♯♭]?)(m?)$/);
   if (!k) return;
+  // (floating, the book would lie over what it shows: it goes back behind its tab, and the panel is as for any pick)
+  if (floats() && bookFront) { setFront(chord ? 'pick' : 'home'); if (settings.panel !== 'open') setPanel(false); }
   if (view === 'blues') {
     if (settings.mode === 'key') settings.keyAt = placeId(place);
     settings.mode = 'blues'; settings.bluesRoot = pcOf(k[1]); selected = null; selNote = null; typed = null; wrote = false; building = null; syncBuild(); bluesChord = bluesBarIdx = null; save(); syncMode();
@@ -1985,7 +1970,6 @@ function showIn(view: 'map' | 'neck' | 'blues', key: string, chord: string, opts
   if (c) goChord(c[1], c[2] as '' | 'm'); else { chordIn.value = chord; readTyped(); }
 }
 setBook({ level: () => settings.level, show: showIn });
-setFloat(() => { if (!wide.matches) return null; const r = mapwrap.getBoundingClientRect(); return r.width > 400 && r.height > 300 ? r : null; });
 setPanelBox(() => {
   if (!wide.matches || !panelOpen || rcTabs.hidden) return null;
   const r = rightCol.getBoundingClientRect(), t = rcTabs.getBoundingClientRect();

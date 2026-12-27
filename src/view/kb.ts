@@ -145,36 +145,21 @@ syncMute(isMuted()); onMute(syncMute);
 muteBtn.addEventListener('click', () => setMuted(!isMuted()));
 const list = H('nav', { class: 'kb-list', 'aria-label': 'The book' });
 const page = H('article', { class: 'kb-page' });
-// floating (F62): on a wide screen the book opens as a reading window over the map's left side, not modal; its
-// contents and its page are two tabs there
+// on a wide screen the book is a tab of the right panel (F225), its contents and its page two tabs in it
 const tabRead = H('button', { type: 'button', class: 'kb-tab', 'aria-pressed': 'true' }, 'Reading');
 const tabList = H('button', { type: 'button', class: 'kb-tab', 'aria-pressed': 'false' }, 'Contents');
 const tabs = H('div', { class: 'kb-tabs' }, tabList, tabRead);
-// pinned (F62): the book keeps a column at the screen's left and the app makes room beside it; remembered
-const PIN = 'tonnetz-book-pinned';
-let pinned = (() => { try { return localStorage.getItem(PIN) === '1'; } catch { return false; } })();
-const pinBtn = H('button', { type: 'button', class: 'kb-icon kb-pin' });
-// (the mark says what a click does: a pin to pin the floating book, the pin struck through to unpin it)
-const syncPin = () => { pinBtn.replaceChildren(svgIcon(pinned ? 'M6 2h4M8 2v4l3 3H5l3-3M8 9v5M2 14L14 2' : 'M6 2h4M8 2v4l3 3H5l3-3M8 9v5', 18));
-  pinBtn.setAttribute('aria-pressed', String(pinned)); pinBtn.setAttribute('aria-label', pinned ? 'Unpin the book' : 'Pin the book as a tab of the side panel');
-  pinBtn.title = pinned ? 'Unpin: the book floats again, and closes on a Show me' : 'Pin: keep the book open, as a tab of the side panel'; };
-syncPin();
-pinBtn.addEventListener('click', () => { pinned = !pinned; try { localStorage.setItem(PIN, pinned ? '1' : '0'); } catch { /* no storage */ } syncPin(); placeFloat(); });
 const drawer = H('aside', { class: 'kb', role: 'dialog', 'aria-modal': 'true', 'aria-label': 'Knowledge base', hidden: '' },
-  H('div', { class: 'kb-head' }, backBtn, H('span', { class: 'kb-brand' }, bookIcon(20), 'Knowledge base'), search, muteBtn, pinBtn, closeBtn),
+  H('div', { class: 'kb-head' }, backBtn, H('span', { class: 'kb-brand' }, bookIcon(20), 'Knowledge base'), search, muteBtn, closeBtn),
   tabs, H('div', { class: 'kb-main' }, list, page));
-/** a slim scrollbar at a pane's left (F62): a pill on a thin track, so the book's right edge is free to drag; the
- *  pane's own bar is hidden. The pill drags, a click on the track pages, the wheel and the keys scroll as ever */
+/** a slim scrollbar at a pane's right, as the panel's own is (F62): a pill on a thin track; the pane's own bar is hidden. The pill drags, a click on the track pages, the wheel and the keys scroll as ever */
 function slimBar(el: HTMLElement) {
   const thumb = H('div', { class: 'kb-thumb' }), bar = H('div', { class: 'kb-bar', 'aria-hidden': 'true' }, thumb);
   el.classList.add('kb-slim'); el.after(bar);
   const sync = () => {
     const shown = !!el.offsetParent && el.scrollHeight > el.clientHeight + 1;
     bar.hidden = !shown; if (!shown) return;
-    // at the pane's left, clear of the edge that drags; a tab of the panel (no edge of its own), at its right as the
-    // panel's own bar is (F62)
-    const tabbed = document.documentElement.classList.contains('kb-tabbed');
-    bar.style.top = `${el.offsetTop + 6}px`; bar.style.left = `${el.offsetLeft + (tabbed ? el.offsetWidth - 14 : 4)}px`; bar.style.height = `${el.clientHeight - 12}px`;
+    bar.style.top = `${el.offsetTop + 6}px`; bar.style.left = `${el.offsetLeft + el.offsetWidth - 14}px`; bar.style.height = `${el.clientHeight - 12}px`;
     const track = el.clientHeight - 12, h = Math.max(32, track * el.clientHeight / el.scrollHeight);
     thumb.style.height = `${h}px`; thumb.style.transform = `translateY(${(track - h) * el.scrollTop / (el.scrollHeight - el.clientHeight)}px)`;
   };
@@ -201,71 +186,26 @@ const showTab = (contents: boolean) => { drawer.classList.toggle('kb-show-list',
   if (contents) list.querySelector('.kb-sec[aria-current="true"], .kb-ch[aria-current="true"]')?.scrollIntoView?.({ block: 'center' }); };
 tabRead.addEventListener('click', () => showTab(false));
 tabList.addEventListener('click', () => showTab(true));
-/** where the floating book sits: the app gives the map's box (null: the full drawer, on a narrow screen) */
-let floatBox: () => DOMRect | null = () => null;
-export const setFloat = (f: () => DOMRect | null) => { floatBox = f; };
-/** floating is asked for by every way into the book (F78): the full drawer only where the screen is too narrow */
-let wantFloat = false;
-export function openFloating(id?: string) { if (drawer.hidden) wantFloat = true; open(id); }
-/** the book's width, floating: the reading measure and its margins at first (F62), then as dragged (remembered);
- *  never narrower than the measure needs. (Pinned, it is a tab of the right panel, as wide as the panel) */
-export const PIN_W = 544;   // (31em of 16px text, 22px either side, the border)
-const BOOK_MIN = 460, BW = 'tonnetz-book-width';
-let bookW = (() => { try { const v = Number(localStorage.getItem(BW)); return v >= BOOK_MIN ? v : PIN_W; } catch { return PIN_W; } })();
-const pinnedNow = () => document.documentElement.classList.contains('kb-tabbed');
-const ICON_ROOM = 60;   // the map's book icon (40px at 10px from the map's edge) and a gap
-/** pinned, the book is a tab of the right panel, in its box, on every screen (F62: one way, the column at the
- *  screen's left that big screens had is gone) */
+/** On a wide screen the book is a tab of the right panel, in its box (F225: its one place, whatever opens it); on a
+ *  narrow one, where there is no side panel, the drawer over the page */
+const wide = matchMedia('(min-width: 1101px)');
+const root = document.documentElement.classList;
 let panelBox: () => DOMRect | null = () => null, inTab = false;
 export const setPanelBox = (f: () => DOMRect | null) => { panelBox = f; };
-function placeFloat() {
-  const r = drawer.hidden || !(wantFloat || pinned) ? null : floatBox(), on = !!r, tab = on && pinned;
-  pinBtn.hidden = false;
-  document.documentElement.classList.toggle('kb-float', on);
-  document.documentElement.classList.toggle('kb-tabbed', tab);
-  if (tab !== inTab) { inTab = tab; dispatchEvent(new CustomEvent('kb-tab', { detail: tab })); }   // the app shows its tabs, or takes them away
+function placeBook() {
+  const tab = !drawer.hidden && wide.matches;
+  root.toggle('kb-tabbed', tab); root.toggle('kb-on', !drawer.hidden && !tab); scrim.hidden = drawer.hidden || tab;
+  drawer.setAttribute('aria-modal', String(!tab));
+  if (tab !== inTab) { inTab = tab; dispatchEvent(new CustomEvent('kb-tab', { detail: tab })); }   // the app turns to its tab
   const p = tab ? panelBox() : null;
-  document.documentElement.classList.toggle('kb-folded', tab && !p);   // (the panel folded: its tab with it, F105)
-  if (tab && !p) return;
-  if (p) {
-    drawer.setAttribute('aria-modal', 'false');
-    Object.assign(drawer.style, { left: `${Math.round(p.left)}px`, top: `${Math.round(p.top)}px`, width: `${Math.round(p.width)}px`, height: `${Math.round(p.height)}px` });
-    return;
-  }
-  drawer.setAttribute('aria-modal', String(!on));
-  if (!r) { drawer.style.left = drawer.style.top = drawer.style.height = drawer.style.width = ''; return; }
-  // (right of the map's book icon, which stays in view to close it: F62)
-  drawer.style.left = `${Math.round(r.left + ICON_ROOM)}px`; drawer.style.top = `${Math.round(r.top + 8)}px`;
-  drawer.style.height = `${Math.round(Math.min(r.height, innerHeight - r.top) - 16)}px`;
-  drawer.style.width = `${Math.round(Math.max(Math.min(BOOK_MIN, r.width - ICON_ROOM - 8), Math.min(bookW, r.width - ICON_ROOM - 8)))}px`;
+  root.toggle('kb-folded', tab && !p);   // (the panel folded: its tab with it, F105)
+  // behind another tab it is silent, and keeps its size, so that it comes back at the same line
+  if (tab && (!p || root.contains('kb-away'))) { stopAll(); keepPlace(); return; }
+  Object.assign(drawer.style, p ? { left: `${Math.round(p.left)}px`, top: `${Math.round(p.top)}px`, width: `${Math.round(p.width)}px`, height: `${Math.round(p.height)}px` }
+    : tab ? {} : { left: '', top: '', width: '', height: '' });
 }
-addEventListener('resize', placeFloat);
-addEventListener('kb-relayout', () => { if (!drawer.hidden) placeFloat(); });   // (the app moved the panel's box)
-// the app's layout moves under it (unpinned, the app takes the window back; the panel folds or opens): the floating
-// book follows the map's box again, so it is never left where the map was
-new ResizeObserver(() => { if (!drawer.hidden) requestAnimationFrame(placeFloat); }).observe(document.body);
-// its right edge drags for its width, as the panel's left edge does; a double-click, or Enter, gives the usual width
-const bookEdge = H('div', { class: 'kb-edge', role: 'separator', 'aria-orientation': 'vertical', 'aria-label': 'The book’s width', tabindex: '0',
-  title: 'Drag to change the width; double-click for the usual width' });
-drawer.append(bookEdge);
-{
-  const setW = (w: number) => { bookW = Math.round(Math.max(BOOK_MIN, Math.min(w, innerWidth - 120))); placeFloat(); bookW = Math.max(BOOK_MIN, Math.round(drawer.getBoundingClientRect().width)); };
-  const keep = () => { try { localStorage.setItem(BW, String(bookW)); } catch { /* no storage */ } };
-  bookEdge.addEventListener('pointerdown', e => {
-    e.preventDefault(); bookEdge.setPointerCapture(e.pointerId); document.documentElement.classList.add('sizing-w');
-    const x0 = e.clientX, w0 = drawer.getBoundingClientRect().width;
-    const move = (m: PointerEvent) => setW(w0 + m.clientX - x0);
-    const up = () => { bookEdge.removeEventListener('pointermove', move); document.documentElement.classList.remove('sizing-w'); keep(); };
-    bookEdge.addEventListener('pointermove', move);
-    bookEdge.addEventListener('pointerup', up, { once: true }); bookEdge.addEventListener('pointercancel', up, { once: true });
-  });
-  bookEdge.addEventListener('dblclick', () => { setW(PIN_W); keep(); });
-  bookEdge.addEventListener('keydown', e => {
-    const d = e.key === 'ArrowRight' ? 24 : e.key === 'ArrowLeft' ? -24 : 0;
-    if (d) { e.preventDefault(); setW(drawer.getBoundingClientRect().width + d); keep(); }
-    else if (e.key === 'Enter') { e.preventDefault(); setW(PIN_W); keep(); }
-  });
-}
+addEventListener('resize', placeBook);
+addEventListener('kb-relayout', () => { if (!drawer.hidden) placeBook(); });   // (the app moved the panel's box)
 const scrim = H('div', { class: 'kb-scrim', hidden: '' });
 document.body.append(scrim, drawer);
 
@@ -274,7 +214,7 @@ let history: string[] = [], current = START, opener: Element | null = null;
 export const kbOpen = () => !drawer.hidden;
 // the level switched (F65): the open page is drawn again at once for the new level, at the section being read
 addEventListener('level-change', () => { if (drawer.hidden) return; const at = current; open(at, false, true); });
-// the app's book icon follows the book (F62): open or closed, by whatever opened or closed it
+// (the app counts the openings)
 new MutationObserver(() => dispatchEvent(new CustomEvent('kb-open', { detail: !drawer.hidden }))).observe(drawer, { attributes: true, attributeFilter: ['hidden'] });
 /** the address on the page now (for the checks) */
 export const kbAt = () => current;
@@ -296,12 +236,12 @@ let left: { at: string; scroll: number; level: Level } | null = null;
 const PLACE = 'tonnetz-book-place';
 const savedPlace = () => { try { return localStorage.getItem(PLACE); } catch { return null; } };
 
+const keepPlace = () => { try { localStorage.setItem(PLACE, current); } catch { /* no storage */ } };
+addEventListener('pagehide', () => { if (!drawer.hidden) keepPlace(); });
+
 /** open the book at an address or an article (none: where the reader left it, or its start page with the contents) */
 export function open(id?: string, push = true, redraw = false) {
   const fresh = drawer.hidden;
-  // every way in opens the book as its icon does: floating beside the map where the screen is wide, the drawer where
-  // it is narrow (F78; one way, G9)
-  if (fresh) wantFloat = true;
   let back = false;   // the book reopens where it was left, at the same scroll if the level is the same
   if (fresh) {
     opener = document.activeElement; current = left?.at ?? savedPlace() ?? START;
@@ -319,13 +259,10 @@ export function open(id?: string, push = true, redraw = false) {
   if (history.length > 50) history.splice(0, history.length - 50);
   const samePage = !redraw && !fresh && pageOf(current) === pageOf(next) && next !== START;
   current = next;
-  drawer.hidden = false; placeFloat();
-  // pinned, the book is a tab of the right panel: an article opened from anywhere brings that tab to the front (F84);
+  drawer.hidden = false; placeBook();
+  // the book is a tab of the right panel: an article opened from anywhere brings that tab to the front (F84);
   // a redraw (the level changed) leaves the panel as it is
   if (inTab && !redraw) dispatchEvent(new Event('kb-front'));
-  const floating = document.documentElement.classList.contains('kb-float');
-  scrim.hidden = floating;
-  document.documentElement.classList.toggle('kb-on', !floating);
   showTab(false);
   closeCard();
   if (!samePage) {
@@ -343,25 +280,22 @@ export function open(id?: string, push = true, redraw = false) {
   } else if (sec) reveal(sec, !back && !redraw); else { if (samePage) page.scrollTop = 0; (page.querySelector('h2') as HTMLElement | null)?.focus({ preventScroll: true }); }
 }
 export function close() {
-  if (!drawer.hidden) { left = { at: current, scroll: page.scrollTop, level: bookHooks.level() }; try { localStorage.setItem(PLACE, current); } catch { /* no storage */ } }
+  if (!drawer.hidden) { left = { at: current, scroll: page.scrollTop, level: bookHooks.level() }; keepPlace(); }
   leave(); leave = () => {}; stopAll(); closeCard();
-  drawer.hidden = true; scrim.hidden = true; wantFloat = false;
-  document.documentElement.classList.remove('kb-on', 'kb-float', 'kb-tabbed', 'kb-folded');
-  if (inTab) { inTab = false; dispatchEvent(new CustomEvent('kb-tab', { detail: false })); }
+  drawer.hidden = true; placeBook();
   (opener as HTMLElement | null)?.focus?.();
 }
 backBtn.addEventListener('click', () => { const id = history.pop(); if (id !== undefined) open(id, false); });
 closeBtn.addEventListener('click', close);
 scrim.addEventListener('click', close);
-// (Esc closes an open card first, a popup's or a term's, then the book while it floats; pinned, the book is part of the
-// layout, not a floating window, and stays: its icon or the pin closes it, F66)
+// (Esc closes an open card first, a popup's or a term's, then the drawer; as a tab, the book folds with the panel)
 document.addEventListener('keydown', e => {
   if (e.key !== 'Escape' || !kbOpen() || popupOpen() || document.documentElement.classList.contains('kb-away')) return;
   if (closeCard()) { e.stopImmediatePropagation(); return; }
-  if (pinnedNow()) return;
+  if (inTab) return;
   e.stopImmediatePropagation(); close();
 }, true);
-search.addEventListener('input', () => { if (document.documentElement.classList.contains('kb-float')) showTab(true); drawList(); });   // (floating: the hits are in the Contents tab)
+search.addEventListener('input', () => { if (inTab) showTab(true); drawList(); });   // (in the panel: the hits are in the Contents tab)
 search.addEventListener('keydown', e => {   // Enter opens the first match
   if (e.key !== 'Enter') return;
   (list.querySelector('button') as HTMLButtonElement | null)?.click();
@@ -556,7 +490,7 @@ function drawTerms() {
 }
 function drawChapter(c: Chapter) {
   leave = renderChapter(page, c, { markdown: t => markdown(t, id => open(id)), level: bookHooks.level(), go: id => open(BOOK + id),
-    show: (view, key, chord, opts) => { if (!pinnedNow()) close(); bookHooks.show(view, key, chord, opts); } });
+    show: (view, key, chord, opts) => { if (!inTab) close(); bookHooks.show(view, key, chord, opts); } });
 }
 /** an entry whose story a chapter tells ends with one line that leads to it */
 function story(a: Article): Node[] {

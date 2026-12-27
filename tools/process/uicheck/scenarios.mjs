@@ -66,10 +66,10 @@ async function walk(pg, keys) {
   return out;
 }
 
-/** the close buttons on screen: shared or not, their width and their icon's */
 /** the right panel folded for good, so that the floating panel leaves the neck's right free */
 const foldPanel = async pg => { if (await pg.$('.rightcol.folded')) await pg.click('.rc-fold'); await pg.click('.rc-fold'); await pg.waitForSelector('.rightcol.folded'); await pg.waitForTimeout(150); };
-const closes = pg => pg.evaluate(() => [...document.querySelectorAll('button[aria-label^="Close"]:not(.bk-btn)')].filter(e => e.getClientRects().length)
+/** the close buttons on screen: shared or not, their width and their icon's */
+const closes = pg => pg.evaluate(() => [...document.querySelectorAll('button[aria-label^="Close"]')].filter(e => e.getClientRects().length)
   .map(e => ({ label: e.getAttribute('aria-label'), shared: e.classList.contains('x-close'), w: Math.round(e.getBoundingClientRect().width), icon: Math.round(e.querySelector('svg')?.getBoundingClientRect().width ?? 0) })));
 
 /** the panel's lists opened whole ("N more") */
@@ -123,17 +123,17 @@ export const SCENARIOS = [
       const txt = () => pg.textContent('aside.panel .pane:not([hidden])'), tabs = () => pg.$$eval('.rc-tab:not([hidden])', e => e.map(x => x.textContent + (x.getAttribute('aria-selected') === 'true' ? '*' : '')).join('|'));
       say(await pg.isVisible('.rightcol.folded [data-tab=home]') && await pg.isVisible('.rightcol.folded [data-tab=pick]'), 'the folded panel shows no tabs');
       await pg.click('[data-tab=home]'); await pg.waitForTimeout(300); say(!await pg.$('.rightcol.folded') && /^C major/.test(await txt()), 'Key does not open the panel on the key');
-      await pg.locator('.mapwrap svg g.tri').filter({ hasText: 'Dm' }).first().click({ force: true }); await pg.waitForTimeout(300); say(/^Dm/.test(await txt()) && await tabs() === 'Chord/Note*|Key', `Dm picked: ${await tabs()}, ${(await txt()).slice(0, 12)}`);
+      await pg.locator('.mapwrap svg g.tri').filter({ hasText: 'Dm' }).first().click({ force: true }); await pg.waitForTimeout(300); say(/^Dm/.test(await txt()) && await tabs() === 'Chord/Note*|Key|Book', `Dm picked: ${await tabs()}, ${(await txt()).slice(0, 12)}`);
       await pg.click('[data-move="out|G"]'); await pg.waitForTimeout(600); await pg.click('[data-tab=home]'); await pg.waitForTimeout(200); say(/^C major/.test(await txt()) && await pg.isVisible('.line-card'), 'Key drops the move');
       await pg.click('[data-tab=pick]'); await pg.waitForTimeout(200); say(/^Dm/.test(await txt()) && await pg.getAttribute('[data-move="out|G"]', 'aria-pressed') === 'true', 'Chord/Note is not as it was left');
       await pg.keyboard.press('Escape'); await pg.waitForTimeout(200); await pg.keyboard.press('Escape'); await pg.waitForTimeout(200); await pg.click('.rc-fold'); await pg.waitForTimeout(200); say(/^C major/.test(await txt()), 'with nothing picked the key is not back');
       await pg.click('[data-tab=pick]'); say(/Click on a chord or a note/.test(await txt()), 'Chord/Note, empty, does not say what to click');
       await pg.click('button[data-m="blues"]'); await pg.waitForTimeout(400); await pg.click('[data-tab=home]'); say(/Blues\*/.test(await tabs()) && /^Blues in A/.test(await txt()), `Blues: ${await tabs()}`);
       check(!bad.length, bad.join('; ')); } },
-  { name: 'center-view', finding: 'F127, F128', does: 'With Dm picked in C, drag the map away and press Center the view: Dm stands in the middle of the map\'s free space. Press The whole map: every chord once more, the torus whole with even room at its sides, Dm in its middle; the same with nothing picked, the key in the middle, and in the Blues. A book open over the map, and the floating panel, are kept clear of. The history\'s arrows are not the panel\'s chevron.',
+  { name: 'center-view', finding: 'F127, F128', does: 'With Dm picked in C, drag the map away and press Center the view: Dm stands in the middle of the map\'s free space. Press The whole map: every chord once more, the torus whole with even room at its sides, Dm in its middle; the same with nothing picked, the key in the middle, and in the Blues. The floating panel, on the chord and on the book, is kept clear of. The history\'s arrows are not the panel\'s chevron.',
     async run(t) { const bad = [], say = (ok, m) => { if (!ok) bad.push(m); };
-      const look = (pg, sel) => pg.evaluate(sel => { const m = document.querySelector('svg.map').getBoundingClientRect(), top = document.querySelector('.maptop').getBoundingClientRect(), d = document.querySelector('.dock').getBoundingClientRect(), k = document.documentElement.classList.contains('kb-float') ? document.querySelector('aside.kb').getBoundingClientRect() : null;
-        const pn = document.querySelector('.stage.float > .rightcol:not(.folded)')?.getBoundingClientRect(), f = { l: k?.width ? k.right : m.left, r: pn ? Math.min(m.right, pn.left) : m.right, t: top.bottom, b: d.top }, ns = [...document.querySelectorAll('svg.map g.note circle')].map(c => c.getBoundingClientRect()), un = q => ({ l: Math.min(...q.map(r => r.left)), r: Math.max(...q.map(r => r.right)), t: Math.min(...q.map(r => r.top)), b: Math.max(...q.map(r => r.bottom)) });
+      const look = (pg, sel) => pg.evaluate(sel => { const m = document.querySelector('svg.map').getBoundingClientRect(), top = document.querySelector('.maptop').getBoundingClientRect(), d = document.querySelector('.dock').getBoundingClientRect();
+        const pn = document.querySelector('.stage.float > .rightcol:not(.folded)')?.getBoundingClientRect(), f = { l: m.left, r: pn ? Math.min(m.right, pn.left) : m.right, t: top.bottom, b: d.top }, ns = [...document.querySelectorAll('svg.map g.note circle')].map(c => c.getBoundingClientRect()), un = q => ({ l: Math.min(...q.map(r => r.left)), r: Math.max(...q.map(r => r.right)), t: Math.min(...q.map(r => r.top)), b: Math.max(...q.map(r => r.bottom)) });
         const s = sel ? un([...document.querySelectorAll('svg.map g.sel line')].map(e => e.getBoundingClientRect())) : null; return { f, all: un(ns), s, mid: [(f.l + f.r) / 2, (f.t + f.b) / 2] }; }, sel);
       const press = async (pg, z) => { await pg.click(`.zoom [data-z="${z}"]`); await pg.waitForTimeout(700); };
       const whole = (o, what) => { const { f, all: a } = o; say(a.l >= f.l && a.r <= f.r && a.t >= f.t && a.b <= f.b, `${what}: the whole map is cut (${[a.l, a.t, a.r, a.b].map(Math.round)} in ${[f.l, f.t, f.r, f.b].map(Math.round)})`); say(Math.abs((a.l - f.l) - (f.r - a.r)) < 6 && Math.abs((a.t - f.t) - (f.b - a.b)) < 6, `${what}: its margins are uneven`); };
@@ -141,7 +141,7 @@ export const SCENARIOS = [
       const near = (o, dx, dy, what) => say(Math.abs((o.s.l + o.s.r) / 2 - o.mid[0]) < dx && Math.abs((o.s.t + o.s.b) / 2 - o.mid[1]) < dy, `${what}: Dm is ${Math.round((o.s.l + o.s.r) / 2 - o.mid[0])}, ${Math.round((o.s.t + o.s.b) / 2 - o.mid[1])} px off the middle`);
       await press(pg, '0'); near(await look(pg, true), 30, 30, 'centered');
       await press(pg, 'all'); const a = await look(pg, true); whole(a, 'Dm'); near(a, 60, 40, 'the whole map');
-      await pg.click('.mapwrap > .bk-btn'); await pg.waitForTimeout(500); await press(pg, '0'); near(await look(pg, true), 30, 30, 'beside the book');
+      await pg.click('[data-tab=book]'); await pg.waitForTimeout(500); await press(pg, '0'); near(await look(pg, true), 30, 30, 'beside the book');
       const q = await t.open('/#4'); await q.waitForTimeout(500); await press(q, 'all'); whole(await look(q), 'E major'); await q.click('button[data-m="blues"]'); await q.waitForTimeout(500); await press(q, 'all'); whole(await look(q), 'the Blues');
       say(await pg.$eval('.mapnav button path', e => e.getAttribute('d')) !== await pg.$eval('.rc-fold path', e => e.getAttribute('d')) && await pg.isVisible('.mapnav .clock svg'), 'Back looks like the panel\'s fold');
       check(!bad.length, bad.join('; ')); } },
@@ -625,9 +625,9 @@ const gen = await pg.$$eval('aside.panel .pane:not([hidden]) .genre', e => e.map
       for (const c of ['A♭7', 'E♭m7', 'G7']) { await pg.fill('#chord-in', c); await pg.keyboard.press('Enter'); await pg.waitForTimeout(350); const h = await hits(); if (!h.n) bad.push(`${c} has no name on the map`); bad.push(...h.out.map(x => `${c}: ${x}`)); }
       for (const to of ['Gmaj7', 'G13', 'C7']) { const b = pg.locator(`[data-move="out|${to}"]`).first(); if (!(await b.count())) continue; await b.click(); await pg.waitForTimeout(700); bad.push(...(await hits()).out.map(x => `G7 → ${to}: ${x}`)); }
       check(!bad.length, bad.join('; ')); } },
-  { name: 'book-follows-panel', finding: 'F105', does: 'Pin the book, then drag the right panel wider by its edge, narrower again, fold it and open it: the pinned book is exactly the panel\'s width and place at each step, also while the edge is still held, and folds away with it.',
-    async run(t) { const bad = [], pg = await t.open('/', { viewport: { width: 1700, height: 950 }, init: () => localStorage.setItem('tonnetz-book-pinned', '1') });
-      await pg.click('.mapwrap > .bk-btn'); await pg.waitForSelector('html.kb-tabbed', { timeout: 6000 }); await pg.waitForTimeout(500);
+  { name: 'book-follows-panel', finding: 'F105', does: 'Open the book, then drag the right panel wider by its edge, narrower again, fold it and open it: the book is exactly the panel\'s width and place at each step, also while the edge is still held, and folds away with it.',
+    async run(t) { const bad = [], pg = await t.open('/', { viewport: { width: 1700, height: 950 } });
+      await pg.click('[data-tab=book]'); await pg.waitForSelector('html.kb-tabbed', { timeout: 6000 }); await pg.waitForTimeout(500);
       const at = () => pg.evaluate(() => { const k = document.querySelector('aside.kb').getBoundingClientRect(), c = document.querySelector('.rightcol').getBoundingClientRect(); return { k: [k.left, k.width], c: [c.left, c.width] }; });
       const fits = async (what, wide) => { const o = await at(); if (Math.abs(o.k[0] - o.c[0]) > 2 || Math.abs(o.k[1] - o.c[1]) > 3) bad.push(`${what}: the book is ${Math.round(o.k[1])}px at ${Math.round(o.k[0])}, the panel ${Math.round(o.c[1])}px at ${Math.round(o.c[0])}`); return o.c[1]; };
       const w0 = await fits('opened'), e = await pg.locator('.rc-edge').boundingBox(), x = e.x + 6, y = e.y + e.height * 0.3;
@@ -794,7 +794,7 @@ const gen = await pg.$$eval('aside.panel .pane:not([hidden]) .genre', e => e.map
         check(!!(await pg.$('.info-pop .info-more')) === !!kb, `${label}: ${kb ? 'no way into the knowledge base' : '"More" with no article behind it'}`);
         await pg.keyboard.press('Escape'); check(await pg.evaluate(() => document.querySelector('.info-pop').hidden), `${label}: Esc does not close it`); }
       await pg.locator('button.info:visible').first().click(); await pg.click('.info-pop .info-more'); await pg.waitForTimeout(150);
-      check(!(await pg.evaluate(() => document.querySelector('aside.kb').hidden)) && (await pg.textContent('.kb-page h2')).trim(), '"More" did not open an article'); } },
+      check(!(await pg.evaluate(() => !document.querySelector('aside.kb').getClientRects().length)) && (await pg.textContent('.kb-page h2')).trim(), '"More" did not open an article'); } },
 
   { name: 'kb-articles', finding: 'U7', does: 'Open the knowledge base: it opens on the book’s own opening, with its contents and places to begin, and one of them opens its chapter (Back returns to the start). The help cards’ links read as the titles of the articles they open. Open the lookup’s A–Z: every term is listed, and each opens its card (its title and its one-line summary) with the way to where the book tells it; search finds "tritone"; Esc closes the drawer. A draft article is not opened by its address.',
     async run(t) { const pg = await t.open('/'); await pg.click('button.kb-open');
@@ -824,7 +824,7 @@ const gen = await pg.$$eval('aside.panel .pane:not([hidden]) .genre', e => e.map
       const found = await pg.$$eval('.kb-list .kb-hit', e => e.filter(x => x.getClientRects().length).length);
       check(found >= 1, `searching "tritone" lists ${found}`);
       await pg.keyboard.press('Escape'); await pg.keyboard.press('Escape'); await pg.waitForTimeout(100);
-      check(await pg.evaluate(() => document.querySelector('aside.kb').hidden), 'Esc does not close the drawer');
+      check(await pg.evaluate(() => !document.querySelector('aside.kb').getClientRects().length), 'Esc does not close the drawer');
       // a draft is not opened by its address (decision 13): the drawer shows the book's opening instead
       const d = await t.open('/?kb=kingdoms'); await d.waitForTimeout(150);
       check(!/kingdoms/i.test(await d.textContent('.kb-page h2').catch(() => '')), 'the draft "kingdoms" opens by its address'); } },
@@ -840,7 +840,7 @@ const gen = await pg.$$eval('aside.panel .pane:not([hidden]) .genre', e => e.map
       // an ⓘ in the chord panel: "More" lands where the book tells it
       const b = pg.locator('aside.panel button.info[data-kb]:visible').first(); await b.scrollIntoViewIfNeeded(); await b.click();
       const title = (await pg.textContent('.info-pop h3')).trim(); await pg.click('.info-pop .info-more'); await pg.waitForTimeout(200);
-      check(!(await pg.evaluate(() => document.querySelector('aside.kb').hidden)), '"More" did not open the book');
+      check(!(await pg.evaluate(() => !document.querySelector('aside.kb').getClientRects().length)), '"More" did not open the book');
       if (await pg.$('.kb-page.book-page')) { const s = await lit(); check(s && await inView(s), `"More" on ${title}: no section lit in the explorer, or its section is not in view`); }
       else check(await h2() === title, `"More" on ${title} opens "${await h2()}", neither a section nor its entry`);
       await pg.keyboard.press('Escape'); await pg.waitForTimeout(80);
@@ -950,7 +950,7 @@ const gen = await pg.$$eval('aside.panel .pane:not([hidden]) .genre', e => e.map
       await pg.click(`${math} > summary`); check(!(await pg.$eval(math, d => d.open)), 'a math section does not fold');
       // Show me on the map
       await pg.click('button.book-show[data-view=map]'); await pg.waitForTimeout(250);
-      check(await pg.evaluate(() => document.querySelector('aside.kb').hidden), '"Show me on the map" leaves the book open');
+      check(await pg.evaluate(() => !document.querySelector('aside.kb').getClientRects().length), '"Show me on the map" leaves the book open');
       check(await pg.evaluate(() => location.hash) === '#9', `the map is in ${await pg.evaluate(() => location.hash)}, not A major`);
       check(await title(pg) === 'A', `the chord picked is "${await title(pg)}", not A`); } },
 
@@ -971,18 +971,8 @@ const gen = await pg.$$eval('aside.panel .pane:not([hidden]) .genre', e => e.map
       check(under(m.b, m.a), `the neck's legend button is not right under the neck's help mark: ${JSON.stringify({ b: m.b, a: m.a })}`);
       check(await pg.$eval('.ds-both', g => [...g.querySelectorAll('button')].some(b => b.textContent.trim() === 'Fingers')), 'Fingers is not with what holds for both chords (F182)');
       check(m.mb.l > m.mh.r && m.mb.l < m.mh.r + 20 && Math.abs(m.mb.t + 34 - m.mh.bo) < 3, `the map's legend button is not right beside the map's help mark: ${JSON.stringify({ b: m.mb, h: m.mh })}`);
-      await pg.click('.mapwrap > .bk-btn'); await pg.waitForSelector('aside.kb:not([hidden]) .kb-edge');
-      const e = await pg.$eval('.kb-edge', el => { const r = el.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2, w: el.parentElement.getBoundingClientRect().width }; });
-      await pg.mouse.move(e.x, e.y); await pg.mouse.down(); await pg.mouse.move(e.x + 60, e.y, { steps: 4 }); await pg.mouse.move(e.x + 120, e.y, { steps: 4 }); await pg.mouse.up();
-      const w1 = await pg.$eval('aside.kb', el => el.getBoundingClientRect().width);
-      check(Math.abs(w1 - (e.w + 120)) < 6, `dragging the book's edge 120px right made it ${Math.round(w1)}px wide, from ${Math.round(e.w)}`);
-      await pg.reload(); await pg.waitForSelector('svg.map'); await pg.click('.mapwrap > .bk-btn'); await pg.waitForSelector('aside.kb:not([hidden])');
-      const w2 = await pg.$eval('aside.kb', el => el.getBoundingClientRect().width);
-      check(Math.abs(w2 - w1) < 3, `the book's width was not kept: ${Math.round(w2)} after a reload, ${Math.round(w1)} before`);
-      // its scrollbar is a slim one at its left, clear of the edge that drags
-      await pg.waitForTimeout(300);
-      const bar = await pg.evaluate(() => { const b = document.querySelector('.kb-page + .kb-bar:not([hidden])')?.getBoundingClientRect(), k = document.querySelector('aside.kb').getBoundingClientRect(); return b ? b.left - k.left : -1; });
-      check(bar >= 0 && bar < 30, `the book's scrollbar is not at its left (${bar})`);
+      check(!(await pg.isVisible('.mapwrap > .bk-btn')), 'beside its tab the book has an icon on the map too (F225)');
+      await pg.click('[data-tab=book]'); await pg.waitForSelector('html.kb-tabbed'); await pg.waitForTimeout(300);
       // in Contents, a chapter's chevron unfolds its sections there; a section opens in Reading
       await pg.click('.kb-tab:has-text("Contents")'); await pg.waitForTimeout(120);
       await pg.evaluate(() => { const l = document.querySelector('.kb-list'), r = l.querySelector('.kb-ch[data-chapter="ch03"]'); l.scrollTop += r.getBoundingClientRect().top - l.getBoundingClientRect().top - 40; });
@@ -993,19 +983,11 @@ const gen = await pg.$$eval('aside.panel .pane:not([hidden]) .genre', e => e.map
       const sec = pg.locator('.kb-list .kb-ch[data-chapter="ch03"] + .kb-secs .kb-sec').first(); check(await sec.count(), 'the unfolded chapter shows no sections');
       await sec.click(); await pg.waitForTimeout(250);
       check(await pg.isVisible('.kb-page') && (await pg.textContent('.kb-page h2'))?.trim().length, 'a section clicked in Contents does not open in Reading');
-      // the map's book icon shows the book's state and toggles it, in step with the book's own close button
-      const st = () => pg.evaluate(() => [document.querySelector('.mapwrap > .bk-btn').getAttribute('aria-pressed'), !document.querySelector('aside.kb').hidden].join());
-      if ((await st()) !== 'true,true') check(false, `the book open, its icon says ${await st()}`);
-      await pg.click('.mapwrap > .bk-btn'); await pg.waitForTimeout(200);
-      check((await st()) === 'false,false', `the book icon clicked while the book is open does not close it (${await st()})`);
-      check(await pg.$('.mapwrap > .bk-btn svg.bk-closed'), 'the book closed, its icon is not the drawn closed book');
-      await pg.click('.mapwrap > .bk-btn'); await pg.waitForTimeout(300);
-      check((await st()) === 'true,true', `the book icon does not open the book again (${await st()})`);
-      check(!(await pg.isVisible('aside.kb .x-close')), 'the book beside the map has a ✕ of its own: its icon closes it (F66)');
+      check(!(await pg.isVisible('aside.kb .x-close')), 'the book in the panel has a ✕ of its own: it folds with the panel (F66)');
       await pg.keyboard.press('Escape'); await pg.waitForTimeout(200);
-      check((await st()) === 'false,false', `closed by Esc, the book's icon still shows it open (${await st()})`); } },
+      check(!(await pg.isVisible('aside.kb')) && await pg.isVisible('.rightcol.folded [data-tab=book] svg'), 'Esc does not fold the book away with the panel, its tab left on the rail'); } },
 
-  { name: 'popups', finding: 'F66, F78, F83', does: 'A move\'s card on the map is in the same color as every other card. The map\'s help mark (?), the neck\'s, the map\'s legend and the neck\'s legend each open a card from their button, closed at first: the button closes it again, and so do a click elsewhere and Esc. With the book open beside the map and a legend open, Esc closes the legend first and then the book. A help card\'s topic and an ⓘ\'s "More in the book" open the book floating beside the map, as its icon does (F78). A help card closes once its link has opened the book, so one Esc then closes the book.',
+  { name: 'popups', finding: 'F66, F78, F83', does: 'A move\'s card on the map is in the same color as every other card. The map\'s help mark (?), the neck\'s, the map\'s legend and the neck\'s legend each open a card from their button, closed at first: the button closes it again, and so do a click elsewhere and Esc. With the book open and a legend open, Esc closes the legend first and then folds the panel with the book. A help card\'s topic and an ⓘ\'s "More in the book" open the book in the panel\'s Book tab, as the tab does (F78, F225). A help card closes once its link has opened the book, so one Esc then folds the book away.',
     async run(t) { const pg = await t.open('/?chord=G#0', { viewport: { width: 1440, height: 900 } }); await pg.waitForTimeout(500); const bad = [];
       const kinds = [['the map\'s help', '.mapwrap > .guide .gd-head', '.mapwrap > .guide .gd-body'], ['the neck\'s help', '.ds-marks .guide .gd-head', '.ds-marks .guide .gd-body'],
         ['the map\'s legend', '.mapside .lg-btn', '.mapside .legend'], ['the neck\'s legend', '.nk-legend .lg-btn', '.nk-legend .nk-card']];
@@ -1019,25 +1001,25 @@ const gen = await pg.$$eval('aside.panel .pane:not([hidden]) .genre', e => e.map
         await tap(name, btn); await pg.waitForTimeout(120); await pg.mouse.click(720, 12); await pg.waitForTimeout(120); if (await shown(card)) bad.push(`${name}: a click elsewhere does not close it`);
         await tap(name, btn); await pg.waitForTimeout(120); await pg.keyboard.press('Escape'); await pg.waitForTimeout(120); if (await shown(card)) bad.push(`${name}: Esc does not close it`);
       }
-      // (the legend open, the book opened from the keyboard: its icon focused, Enter)
-      await tap('the neck\'s legend', '.nk-legend .lg-btn'); await pg.waitForTimeout(120); await pg.focus('.mapwrap > .bk-btn'); await pg.keyboard.press('Enter'); await pg.waitForTimeout(300);
+      // (the legend open, the book opened from the keyboard: its tab focused, Enter)
+      await tap('the neck\'s legend', '.nk-legend .lg-btn'); await pg.waitForTimeout(120); await pg.focus('[data-tab=book]'); await pg.keyboard.press('Enter'); await pg.waitForTimeout(300);
       await pg.keyboard.press('Escape'); await pg.waitForTimeout(150);
       if (await shown('.nk-legend .nk-card')) bad.push('with the book open, Esc does not close the legend');
-      if (await pg.evaluate(() => document.querySelector('aside.kb').hidden)) bad.push('Esc closed the book with a legend open: the legend goes first');
+      if (await pg.evaluate(() => !document.querySelector('aside.kb').getClientRects().length)) bad.push('Esc closed the book with a legend open: the legend goes first');
       await pg.keyboard.press('Escape'); await pg.waitForTimeout(150);
-      if (!(await pg.evaluate(() => document.querySelector('aside.kb').hidden))) bad.push('the second Esc does not close the book');
+      if (!(await pg.evaluate(() => !document.querySelector('aside.kb').getClientRects().length))) bad.push('the second Esc does not close the book');
       // the book opened from a help card's link: the card closes, so one Esc closes the book (it took two, the card
       // lying hidden under the book)
       await pg.click('.mapwrap > .guide .gd-head'); await pg.waitForTimeout(150); await pg.locator('.mapwrap .gd-links button').first().click(); await pg.waitForTimeout(400);
       if (await shown('.mapwrap > .guide .gd-body')) bad.push('a help card stays open once its link has opened the book');
-      // (opened from a help card's topic, the book floats beside the map, as from its icon: never the old drawer from the right edge, F78)
-      const how = () => pg.evaluate(() => { const c = document.documentElement.classList; return document.querySelector('aside.kb').hidden ? 'closed' : c.contains('kb-float') && !c.contains('kb-on') ? 'floating' : 'the drawer'; });
-      { const h = await how(); if (h !== 'floating') bad.push(`a help card's topic opens the book as ${h}, not floating as its icon does`); }
+      // (opened from a help card's topic, the book is in its tab: never the old drawer from the right edge, F78)
+      const how = () => pg.evaluate(() => { const c = document.documentElement.classList; return !document.querySelector('aside.kb').getClientRects().length ? 'closed' : c.contains('kb-tabbed') && !c.contains('kb-on') ? 'its tab' : 'the drawer'; });
+      { const h = await how(); if (h !== 'its tab') bad.push(`a help card's topic opens the book as ${h}, not in its tab`); }
       await pg.keyboard.press('Escape'); await pg.waitForTimeout(200);
-      if (!(await pg.evaluate(() => document.querySelector('aside.kb').hidden))) bad.push('opened from a help card\'s link, the book does not close on one Esc');
+      if (!(await pg.evaluate(() => !document.querySelector('aside.kb').getClientRects().length))) bad.push('opened from a help card\'s link, the book does not close on one Esc');
       // and from an ⓘ's "More in the book" alike
       await pg.locator('button.info:visible').first().click({ timeout: 3000 }).catch(() => bad.push('no ⓘ to click')); await pg.waitForTimeout(150); await pg.click('.info-pop .info-more', { timeout: 3000 }).catch(() => bad.push('no ⓘ with More in the book')); await pg.waitForTimeout(400);
-      { const h = await how(); if (h !== 'floating') bad.push(`an ⓘ's More opens the book as ${h}, not floating as its icon does`); }
+      { const h = await how(); if (h !== 'its tab') bad.push(`an ⓘ's More opens the book as ${h}, not in its tab`); }
       await pg.keyboard.press('Escape'); await pg.waitForTimeout(200);
       // the map's legend button stays put as its card opens and closes, by its button or Esc (it jumped 214px left
       // when the card closed: placed by its left edge, for the card's width)
@@ -1181,19 +1163,15 @@ const gen = await pg.$$eval('aside.panel .pane:not([hidden]) .genre', e => e.map
         await bl.mouse.move(700, 330); await bl.mouse.down(); await bl.mouse.move(700 - (i % 2 ? 0 : 420), 330 + (i % 2 ? 190 : 0), { steps: 12 }); await bl.mouse.up(); await bl.waitForTimeout(60); }
       check(!bad.length, bad.join('; ')); } },
 
-  { name: 'no-page-scroll', finding: 'F62', does: 'On a wide screen the app fills the window and no more: at 1366 × 650, 1440 × 790, 1440 × 900 and 1920 × 1080, in the Key view with a chord picked and in the Blues view, and at 1920 × 1080 with the book pinned (a tab of the side panel there too, as on a laptop: one way on every screen), the page itself never scrolls, down or sideways; unpinned, the book floats at the map\'s top left again.',
+  { name: 'no-page-scroll', finding: 'F62', does: 'On a wide screen the app fills the window and no more: at 1366 × 650, 1440 × 790, 1440 × 900 and 1920 × 1080, in the Key view with a chord picked and in the Blues view, and at 1920 × 1080 with the book open in the side panel, the page itself never scrolls, down or sideways.',
     async run(t) { const bad = [];
       const over = pg => pg.evaluate(() => [document.documentElement.scrollHeight - innerHeight, document.documentElement.scrollWidth - innerWidth]);
       for (const [w, h] of [[1366, 650], [1440, 790], [1440, 900], [1920, 1080]]) for (const a of ['/?chord=Fm#0', '/?view=blues']) {
         const pg = await t.open(a, { viewport: { width: w, height: h } }); await pg.waitForTimeout(700);
         const [dy, dx] = await over(pg); if (dy > 0 || dx > 0) bad.push(`${w}×${h} ${a}: the page scrolls ${dy}px down, ${dx}px across`); await pg.context().close(); }
-      const pg = await t.open('/?chord=Fm#0', { viewport: { width: 1920, height: 1080 }, init: () => localStorage.setItem('tonnetz-book-pinned', '1') });
-      await pg.click('.mapwrap > .bk-btn'); await pg.waitForSelector('html.kb-tabbed', { timeout: 5000 }).catch(() => bad.push('pinned on a big screen, the book is not a tab of the panel (one way on every screen)')); await pg.waitForTimeout(700);
-      const [dy, dx] = await over(pg); if (dy > 0 || dx > 0) bad.push(`1920×1080 with the book pinned: the page scrolls ${dy}px down, ${dx}px across`);
-      // unpinned, the book floats at the map's top left again, not where the map was while it was pinned
-      await pg.click('.kb-pin'); await pg.waitForSelector('html:not(.kb-tabbed)'); await pg.waitForTimeout(400);
-      const gap = await pg.evaluate(() => document.querySelector('aside.kb').getBoundingClientRect().left - document.querySelector('.mapwrap').getBoundingClientRect().left);
-      if (Math.abs(gap - 60) > 2) bad.push(`unpinned, the book sits ${Math.round(gap)}px from the map's left edge, not 60 (right of its icon)`);
+      const pg = await t.open('/?chord=Fm#0', { viewport: { width: 1920, height: 1080 } });
+      await pg.click('[data-tab=book]'); await pg.waitForSelector('html.kb-tabbed', { timeout: 5000 }).catch(() => bad.push('on a big screen the book is not a tab of the panel')); await pg.waitForTimeout(700);
+      const [dy, dx] = await over(pg); if (dy > 0 || dx > 0) bad.push(`1920×1080 with the book open: the page scrolls ${dy}px down, ${dx}px across`);
       check(!bad.length, some(bad, 6)); } },
 
   { name: 'panel-crunch', finding: 'F62, F156', does: 'On a 1700 × 790 window the right panel, beside the map there, dragged as wide as it goes stops where the map\'s column is 700px: the neck\'s picked notes\' names stay readable, its controls stand in rows over it, all in the dock\'s width, and the page does not scroll. At the panel\'s usual width the controls are beside the neck.',
@@ -1206,21 +1184,22 @@ const gen = await pg.$$eval('aside.panel .pane:not([hidden]) .genre', e => e.map
       if (!(m.lab >= 8.5)) bad.push(`the neck's picked notes' names are ${m.lab}px, under the readable size`); if (m.dy > 0) bad.push(`the page scrolls ${m.dy}px`);
       check(!bad.length, some(bad, 6)); } },
 
-  { name: 'book-tab', finding: 'F62, F84', does: 'With the book pinned and Chord/Note in front, a help card\'s topic brings the Book tab to the front, on that topic (F84). On a 1440 × 790 laptop, the book pinned goes into the right panel as a tab: the panel shows the tabs Chord/Note, Key and Book, widens to the book\'s width (the map keeping 700px), and holds the book with its search and Contents · Reading. A chord picked on the map leaves the book in front and puts a dot on Chord/Note; Chord/Note shows the chord\'s panel, Book the book again where it was; its scrollbar is at its right and it has no drag edge of its own (the panel\'s edge sizes it); unpinned, the book floats over the map, the tabs go, and its scrollbar and drag edge are as before.',
+  { name: 'book-tab', finding: 'F62, F84, F225', does: 'The book has one place, a tab of the right panel, always there beside Chord/Note and Key, on the folded rail too, with its picture; the map has no icon for it. On a 1440 × 790 laptop, Book pressed on the rail opens the panel at the book\'s width with the book in it, its search and Contents · Reading, its scrollbar at its right. A chord picked on the map leaves the book in front and puts a dot on Chord/Note; Chord/Note shows the chord\'s panel, Book the book again where it was. With Chord/Note in front, a help card\'s topic brings the Book tab to the front, on that topic (F84). Esc folds the panel, and Book on the rail brings the book back. Under 1100 px, with no side panel, an icon on the map opens it as a drawer.',
     async run(t) { const bad = [];
-      const pg = await t.open('/', { viewport: { width: 1440, height: 790 }, init: () => localStorage.setItem('tonnetz-book-pinned', '1') });
-      await pg.click('.mapwrap > .bk-btn'); await pg.waitForSelector('html.kb-tabbed', { timeout: 5000 }).catch(() => bad.push('pinned on a laptop, the book is not a tab of the panel'));
+      const pg = await t.open('/', { viewport: { width: 1440, height: 790 } });
+      if (!(await pg.isVisible('.rightcol.folded [data-tab=book] svg')) || await pg.isVisible('.mapwrap > .bk-btn')) bad.push('the folded rail has no Book tab with its picture, or the map still has the book\'s icon');
+      await pg.click('[data-tab=book]'); await pg.waitForSelector('html.kb-tabbed', { timeout: 5000 }).catch(() => bad.push('on a laptop, the book is not a tab of the panel'));
       await pg.waitForTimeout(500);
       const g = await pg.evaluate(() => { const k = document.querySelector('aside.kb').getBoundingClientRect(), c = document.querySelector('.rightcol').getBoundingClientRect(), tb = document.querySelector('.rc-tabs');
-        return { inside: k.left >= c.left - 1 && k.right <= c.right + 1 && k.top >= c.top - 1, tabs: [...tb.querySelectorAll('.rc-tab:not([hidden])')].map(x => x.textContent).join(), w: c.width, map: document.querySelector('.diagram').getBoundingClientRect().width, search: !!document.querySelector('aside.kb .kb-search') }; });
+        return { inside: k.left >= c.left - 1 && k.right <= c.right + 1 && k.top >= c.top - 1, tabs: [...tb.querySelectorAll('.rc-tab')].map(x => x.textContent).join(), w: c.width, map: document.querySelector('.diagram').getBoundingClientRect().width, search: !!document.querySelector('aside.kb .kb-search') }; });
       if (g.tabs !== 'Chord/Note,Key,Book') bad.push(`the panel's tabs are ${g.tabs}`);
       if (!g.inside) bad.push('the book is not in the panel\'s box');
       if (g.w < 540) bad.push(`with the book in front the panel is ${Math.round(g.w)}px wide, under the book's 544`);
       if (g.map < 695) bad.push(`the map keeps ${Math.round(g.map)}px, under 700`);
-      const side = () => pg.evaluate(() => { const k = document.querySelector('aside.kb').getBoundingClientRect(), b = document.querySelector('.kb-page + .kb-bar:not([hidden])')?.getBoundingClientRect(), e = document.querySelector('.kb-edge');
-        return { bar: b ? (b.left - k.left < k.width / 2 ? 'left' : 'right') : 'none', edge: !!e && getComputedStyle(e).display !== 'none' }; });
+      const side = () => pg.evaluate(() => { const k = document.querySelector('aside.kb').getBoundingClientRect(), b = document.querySelector('.kb-page + .kb-bar:not([hidden])')?.getBoundingClientRect();
+        return { bar: b ? (b.left - k.left < k.width / 2 ? 'left' : 'right') : 'none'}; });
       const s1 = await side();
-      if (s1.bar !== 'right' || s1.edge) bad.push(`as a tab, the book's scrollbar is at its ${s1.bar} and its drag edge ${s1.edge ? 'shows' : 'is gone'}: the bar belongs at the right, the edge gone`);
+      if (s1.bar !== 'right') bad.push(`the book's scrollbar is at its ${s1.bar}, not its right`);
       await pg.locator('.mapwrap svg g.tri').filter({ hasText: 'Dm' }).first().click({ force: true }); await pg.waitForTimeout(300);
       if (!(await pg.isVisible('aside.kb'))) bad.push('a chord picked on the map took the book away');
       if (!(await pg.$('.rc-tab.new'))) bad.push('a chord picked while reading puts no dot on Chord/Note');
@@ -1231,32 +1210,23 @@ const gen = await pg.$$eval('aside.panel .pane:not([hidden]) .genre', e => e.map
       await pg.click('.mapwrap > .guide .gd-head'); await pg.waitForTimeout(150);
       { const at = () => pg.evaluate(() => (document.querySelector('.kb-page h2')?.textContent ?? '') + '|' + (document.querySelector('.kb-list [aria-current="true"]')?.textContent ?? ''));
         const before = await at(), lk = pg.locator('.mapwrap .gd-links button').first(), want = ((await lk.textContent()) ?? '').trim(); await lk.click(); await pg.waitForTimeout(300);
-        if (!(await pg.isVisible('aside.kb')) || await pg.getAttribute('[data-tab=book]', 'aria-selected') !== 'true') bad.push('pinned, with Chord/Note in front, a help card\'s topic does not bring the Book tab to the front');
+        if (!(await pg.isVisible('aside.kb')) || await pg.getAttribute('[data-tab=book]', 'aria-selected') !== 'true') bad.push('with Chord/Note in front, a help card\'s topic does not bring the Book tab to the front');
         else if (await at() === before) bad.push(`the book did not turn to "${want}"`); }
       await pg.click('[data-tab=pick]'); await pg.waitForTimeout(250);
       await pg.click('[data-tab=book]'); await pg.waitForTimeout(250);
       if (!(await pg.isVisible('aside.kb'))) bad.push('Book does not bring the book back');
       // (F224) the panel floats with the book in it, as with its other tabs: Esc folds it, its Book tab brings the book back where it was
-      const m1 = await pg.evaluate(() => Math.round(document.querySelector('svg.map').getBoundingClientRect().width)); if (await pg.locator('.stage.float').count() !== 1) bad.push('with the book pinned the panel does not float');
+      const m1 = await pg.evaluate(() => Math.round(document.querySelector('svg.map').getBoundingClientRect().width)); if (await pg.locator('.stage.float').count() !== 1) bad.push('with the book in it the panel does not float');
       await pg.click('aside.kb .kb-page'); await pg.keyboard.press('Escape'); await pg.waitForTimeout(300);
       if (await pg.isVisible('aside.kb') || await pg.locator('.rightcol.folded').count() !== 1) bad.push('Esc does not fold the panel with the book in it');
       if (await pg.evaluate(() => Math.round(document.querySelector('svg.map').getBoundingClientRect().width)) !== m1) bad.push('the map changes its width as the book folds away');
       await pg.click('[data-tab=book]'); await pg.waitForTimeout(300); if (!(await pg.isVisible('aside.kb'))) bad.push('folded, the Book tab on the rail does not bring the book back');
-      await pg.click('.mapwrap > .bk-btn'); await pg.waitForTimeout(300);
-      if (await pg.isVisible('aside.kb') || await pg.isVisible('[data-tab=book]')) bad.push('pinned, the book icon does not close the book');
-      await pg.click('.mapwrap > .bk-btn'); await pg.waitForTimeout(500);
-      if (!(await pg.isVisible('[data-tab=book]'))) bad.push('opened again, the pinned book is not back in its tab');
-      await pg.click('.kb-pin'); await pg.waitForTimeout(400);
-      if (await pg.isVisible('[data-tab=book]')) bad.push('unpinned, the Book tab stays');
-      const left = await pg.evaluate(() => document.querySelector('aside.kb').getBoundingClientRect().left - document.querySelector('.mapwrap').getBoundingClientRect().left);
-      if (Math.abs(left - 60) > 3) bad.push(`unpinned, the book is ${Math.round(left)}px from the map's left, not floating right of its icon`);
-      await pg.waitForTimeout(200); const s2 = await side();
-      if (s2.bar !== 'left' || !s2.edge) bad.push(`unpinned, the book's scrollbar is at its ${s2.bar} and its drag edge ${s2.edge ? 'shows' : 'is gone'}: they do not come back`);
+      const small = await t.open('/', { viewport: { width: 1000, height: 800 } }); await small.click('.ss-go'); await small.waitForTimeout(300); if (await small.isVisible('.mapwrap > .bk-btn')) { await small.click('.mapwrap > .bk-btn'); await small.waitForTimeout(600); if (!(await small.isVisible('html.kb-on aside.kb'))) bad.push('on a narrow screen the icon does not open the drawer'); await small.click('aside.kb .x-close'); await small.waitForTimeout(200); if (await small.isVisible('aside.kb')) bad.push('its ✕ does not close the drawer'); } else bad.push('on a narrow screen there is no way into the book');
       check(!bad.length, some(bad, 8)); } },
 
-  { name: 'book-resume', does: 'Open the knowledge base, open Chapter 5 and read part way down. Press a "Show me on the map": the book closes on the app. Open the knowledge base again: it is at the same chapter, at the same place on the page. Reload the app and open it again: it is still at that chapter. Close it and open a term from the app instead: Back returns to the place left (F61).',
+  { name: 'book-resume', does: 'Open the knowledge base, open Chapter 5 and read part way down. Press a "Show me on the map": the book gives way to the app, on the chord. Turn back to it: it is at the same chapter, at the same place on the page. Reload the app and open it again: it is still at that chapter. Close it and open a term from the app instead: Back returns to the place left (F61).',
     async run(t) { const pg = await t.open('/', { init: COUNT });
-      const at = () => pg.evaluate(() => ({ h: document.querySelector('.kb-page h2')?.textContent.trim(), y: document.querySelector('.kb-page').scrollTop, open: !document.querySelector('aside.kb').hidden }));
+      const at = () => pg.evaluate(() => ({ h: document.querySelector('.kb-page h2')?.textContent.trim(), y: document.querySelector('.kb-page').scrollTop, open: document.querySelector('aside.kb').getClientRects().length > 0 }));
       await pg.click('button.kb-open'); await toc(pg); await pg.click('button[data-chapter="ch05"]'); await pg.waitForTimeout(200);
       const show = pg.locator('.kb-page button.book-show').first();
       await show.scrollIntoViewIfNeeded(); await pg.waitForTimeout(250);
@@ -1321,7 +1291,7 @@ const gen = await pg.$$eval('aside.panel .pane:not([hidden]) .genre', e => e.map
       // Show me on the neck
       const neck = await pg.$('button.book-show[data-view=neck]');
       if (neck) { const chord = await neck.getAttribute('data-chord'); await neck.click(); await pg.waitForTimeout(250);
-        check(await pg.evaluate(() => document.querySelector('aside.kb').hidden), '"Show me on the neck" leaves the book open');
+        check(await pg.evaluate(() => !document.querySelector('aside.kb').getClientRects().length), '"Show me on the neck" leaves the book open');
         check(await pg.$eval('.dock-body', e => !e.hidden && e.getBoundingClientRect().height > 60), '"Show me on the neck" leaves the neck folded');
         check(await title(pg) === chord, `the chord picked is "${await title(pg)}", not ${chord}`); } } },
 

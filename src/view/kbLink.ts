@@ -14,7 +14,7 @@ let book: Book | null = null, loading: Promise<Book> | null = null;
 const widgets: [string, (el: HTMLElement) => void][] = [];
 let facts: ((id: string) => string) | null = null;
 let hooks: { level: () => Level; show: ChapterHooks['show'] } | null = null;
-let float: (() => DOMRect | null) | null = null, panelBox: (() => DOMRect | null) | null = null;
+let panelBox: (() => DOMRect | null) | null = null;
 
 /** load the book once (the background preload and a first click share one load) */
 export function loadBook(): Promise<Book> {
@@ -22,7 +22,6 @@ export function loadBook(): Promise<Book> {
     for (const [n, d] of widgets) m.setWidget(n, d);
     if (facts) m.setFacts(facts);
     if (hooks) m.setBook(hooks);
-    if (float) m.setFloat(float);
     if (panelBox) m.setPanelBox(panelBox);
     book = m;
     return m;
@@ -39,9 +38,7 @@ export function preloadBook() {
 export const setWidget = (name: string, draw: (el: HTMLElement) => void) => { widgets.push([name, draw]); book?.setWidget(name, draw); };
 export const setFacts = (f: (id: string) => string) => { facts = f; book?.setFacts(f); };
 export const setBook = (h: { level: () => Level; show: ChapterHooks['show'] }) => { hooks = h; book?.setBook(h); };
-/** where the book floats on a wide screen: the map's box (F62), or null for the full drawer */
-export const setFloat = (f: () => DOMRect | null) => { float = f; book?.setFloat(f); };
-/** where a pinned book goes where there is no room for its column (a laptop, F62): the right panel's box, under its tabs */
+/** the book's place on a wide screen: the right panel's box, under its tabs (null: folded) */
 export const setPanelBox = (f: () => DOMRect | null) => { panelBox = f; book?.setPanelBox(f); };
 
 // the spinner while the book arrives (one spinning ring with a short label: the app's busy sign)
@@ -53,14 +50,6 @@ function busy(on: boolean) {
   } else if (!on && wait) { wait.remove(); wait = null; }
 }
 /** open the book at an address or an article; before the book has arrived, a spinner shows until it has */
-/** open the book floating beside the app (F62: the map's book icon) */
-export function openFloating(id?: string) {
-  if (book) { book.openFloating(id); return; }
-  busy(true);
-  loadBook().then(m => { busy(false); m.openFloating(id); }, () => { busy(false); loading = null; });
-}
-/** close the book (the map's book icon, a second click) */
-export const closeBook = () => { book?.close(); };
 export function open(id?: string) {
   if (book) { book.open(id); return; }
   busy(true);
@@ -76,10 +65,8 @@ export const svgIcon = (d: string, size = 18) => {
   s.append(S('path', { d, fill: 'none', stroke: 'currentColor', 'stroke-width': 1.8, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }));
   return s;
 };
-/** the map's book button's two pictures (F70, in the style Zahid chose: solid silhouettes, their details cut out):
- *  a closed book standing on a slant, its rounded spine with its bands, the edges of its pages and a label on its
- *  cover; and an open book, its pages fanned. In the text color, the cut-outs in the button's own background
- *  (--bk-cut), so they invert with it */
+/** the narrow screen's book button (F70, in the style Zahid chose: a solid silhouette, its details cut out in the
+ *  button's own background, --bk-cut): a closed book on a slant, its spine with its bands, its page edges, its label */
 const art = (inner: string, size: number, cls: string) => {
   const s = S('svg', { viewBox: '0 0 32 32', width: size, height: size, 'aria-hidden': 'true', class: 'bk-art ' + cls });
   s.innerHTML = inner;
@@ -93,12 +80,6 @@ export const closedBookIcon = (size = 30) => art(`<g transform="rotate(-30 16 16
   <path d="M6.6 8.4h3.2M6.6 10h3.2M6.6 22.4h3.2M6.6 24h3.2" class="c" stroke-width=".9"/>
   <path d="M9.9 4v24" class="c" stroke-width=".8"/>
   <rect x="13.4" y="8" width="7.4" height="5" rx=".6" class="k"/></g>`, size, 'bk-closed');
-export const openBookIcon = (size = 30) => art(`
-  <path d="M16 27.5c-3-1.6-7.6-2.2-13.4-1.8V9.2c5.6-.4 10.2.4 13.4 2.6 3.2-2.2 7.8-3 13.4-2.6v16.5c-5.8-.4-10.4.2-13.4 1.8z" class="f"/>
-  <path d="M4.4 24.2V8c4.6-.6 8.6.4 11.6 3M27.6 24.2V8c-4.6-.6-8.6.4-11.6 3" fill="none" class="c" stroke-width=".9"/>
-  <path d="M15.4 25.4C13 23.6 9.4 22.6 6.2 22.8V6c3.8-.2 7 1 9.2 3.2zM16.6 25.4c2.4-1.8 6-2.8 9.2-2.6V6c-3.8-.2-7 1-9.2 3.2z" class="f c" stroke-width=".9" stroke-linejoin="round"/>
-  <path d="M16 9.4v16.4" class="c" stroke-width=".9"/>
-  <path d="M14.4 27.4h3.2" class="s" stroke-width="1.6" stroke-linecap="round"/>`, size, 'bk-open');
 /** an open book, its two pages with lines of text on them, in the text color */
 export const bookIcon = (size = 18) => {
   const s = svgIcon('M8 4.2C6.6 3 4.4 2.6 1.8 2.8v9.6c2.6-.2 4.8.2 6.2 1.4 1.4-1.2 3.6-1.6 6.2-1.4V2.8C11.6 2.6 9.4 3 8 4.2zM8 4.2v9.6', size);

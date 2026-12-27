@@ -141,7 +141,7 @@ these tables, so keep the format exactly.
 
 | Feature | What you can use | Requirements |
 |---|---|---|
-| kb-drawer | The knowledge base is the book (decision 39), opened by the book icon at the map's top left (F62): floating over the map's left side on a wide screen, with Reading and Contents tabs, pinnable as a tab of the right panel on every wide screen, its text at the panel's size, its width dragged at its right edge and remembered; a drawer over the app on a narrow screen and from an ⓘ; opening where the reader left it (F61; first time, on the book's own start page), with the book's explorer on the left (chapters, the open chapter's sections, the lookup) and a search of the book's text, sections and terms (`kb.ts`, `sections.ts`) | KB-1, KB-5, KB-13, KB-16, KB-17, KB-18, KB-19, LAYOUT-18 |
+| kb-drawer | The knowledge base is the book (decision 39), a tab of the right panel, always there (F225), with Reading and Contents tabs, its text at the panel's size; a drawer over the app, from an icon on the map, only in a window with no side panel; opening where the reader left it (F61; first time, on the book's own start page), with the book's explorer on the left (chapters, the open chapter's sections, the lookup) and a search of the book's text, sections and terms (`kb.ts`, `sections.ts`) | KB-1, KB-5, KB-13, KB-16, KB-17, KB-18, KB-19, LAYOUT-18 |
 | kb-links | Every link in the app (ⓘ "More", help cards, panel terms, `[[kb:]]`) lands on the section of the book that tells it, or the term's entry in the lookup (`kb.ts` `resolve`, `sections.ts`) | KB-12 |
 | kb-articles | The articles themselves (`src/kb/*.md`) | KB-2, KB-3 |
 | learner-path | The articles each level is led to (`guide.ts`) | KB-4 |
@@ -162,7 +162,7 @@ these tables, so keep the format exactly.
 | your-pair | The user's two chords in the panel: the first, the way between them by level, the second; Keep on a look's card (`wayPanel.ts`) | PANEL-10, DO-9 |
 | chord-view | The chord's view in two halves: in the key (next, before, stand-ins, cadences, keys), and on its own (`chordPanel.ts`) | PANEL-5, PANEL-9 |
 | key-view | The key's view, in its own tab | PANEL-6 |
-| panel-tabs | The right panel's tabs: Chord/Note, Key or Blues, and the pinned book; one scale of headings in all of them | PANEL-7, PANEL-8 |
+| panel-tabs | The right panel's tabs: Chord/Note, Key or Blues, and the book; one scale of headings in all of them | PANEL-7, PANEL-8 |
 
 ### NOTE — The note look-up
 

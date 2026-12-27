@@ -610,7 +610,7 @@ button.alt[aria-pressed="true"] { border-color: var(--accent); color: var(--acce
   .stage.three > .diagram { grid-column: 1; grid-row: 1; }
   .stage.three > .rightcol { grid-column: 2; grid-row: 1; }
   .stage.three > .dock { grid-column: 1; grid-row: 1; }   /* in the map's cell, over its lower part */
-  .mapwrap > .mapside { position: absolute; left: 100px; top: 6px; width: 250px; display: flex; flex-direction: column; align-items: flex-start; gap: 6px; z-index: 1; }   /* never under the neck: the card scrolls instead (RR6.5) */
+  .mapwrap > .mapside { position: absolute; left: 52px; top: 6px; width: 250px; display: flex; flex-direction: column; align-items: flex-start; gap: 6px; z-index: 1; }   /* never under the neck: the card scrolls instead (RR6.5) */
   .mapwrap > .mapside.folded { width: auto; }
   .mapside > .legend { box-sizing: border-box; width: 100%; padding: 10px 12px; gap: 10px; border-radius: 10px; background: var(--card);
     flex: 0 1 auto; min-height: 0; overflow-y: auto;
@@ -706,29 +706,22 @@ html.kb-on { overflow: hidden; }
 .kb-icon:hover { background: var(--soft); }
 .kb-icon[hidden] { display: none; }
 .kb-main { position: relative; flex: 1; min-height: 0; display: grid; grid-template-columns: 290px minmax(0, 1fr); }
-/* floating (F62): a reading window over the map's left side, its contents a tab */
+/* on a wide screen (F225): a tab of the right panel, laid in its box under its tabs, its contents a tab of its own */
 .kb-tabs { display: none; }
-.mapwrap > .bk-btn { position: absolute; left: 10px; top: 10px; z-index: 2; }   /* the book's icon, at every width (F62) */
-/* prominent, and showing the book's state: a closed book, or an open one filled in the accent while the book is open */
+/* the book's icon, where there is no side panel to hold its tab (F225) */
+.mapwrap > .bk-btn { position: absolute; left: 10px; top: 10px; z-index: 2; }
 .mapwrap > .bk-btn { width: 40px; height: 40px; color: var(--accent); border: 1.5px solid var(--accent); }
 .mapwrap > .bk-btn:hover { background: var(--soft); }
-.mapwrap > .bk-btn[aria-pressed="true"] { color: var(--on-ink); background: var(--accent); border-color: var(--accent); }
 .mapwrap > .bk-btn { --bk-cut: var(--card); }
 .mapwrap > .bk-btn:hover { --bk-cut: var(--soft); }
-.mapwrap > .bk-btn[aria-pressed="true"] { --bk-cut: var(--accent); }
 .bk-art .f { fill: currentColor; }
 .bk-art .c { stroke: var(--bk-cut, var(--card)); }
 .bk-art .k { fill: var(--bk-cut, var(--card)); }
-.bk-art .s { stroke: currentColor; }
 
-html.kb-float .kb { right: auto; bottom: auto; border: 1px solid var(--line-strong); border-radius: var(--radius); overflow: hidden; box-shadow: 0 14px 40px rgba(17, 24, 39, .28); z-index: 30; }
-html.kb-float .kb-brand { display: none; }
-.kb-pin { display: none; }
-html.kb-float .kb-pin:not([hidden]) { display: grid; }
-.kb-pin[aria-pressed="true"] { background: var(--accent); color: var(--on-ink); border-radius: 8px; }
-/* pinned: a column at the screen's left, full height; the app is laid out beside it */
-/* the book pinned on a laptop (F62): a tab of the right panel, laid in the panel's box under its tabs */
-.rc-tab[hidden], .pane[hidden] { display: none; }
+html.kb-tabbed .kb { right: auto; bottom: auto; border: 1px solid var(--line-strong); border-radius: var(--radius); overflow: hidden; box-shadow: none; z-index: 10; }
+html.kb-tabbed .kb-brand { display: none; }
+.pane[hidden] { display: none; }
+@media (max-width: 1100px) { .rc-tab[data-tab=book] { display: none; } }
 .rc-tabs { display: flex; gap: 4px; padding: 6px 48px 0 6px; flex: none; }
 .rc-tab { display: inline-flex; align-items: center; gap: 6px; padding: 5px 14px; font: inherit; font-size: var(--fs-ui); font-weight: 600; color: var(--mute);
   background: transparent; border: 1px solid transparent; border-radius: 8px; cursor: pointer; }
@@ -736,25 +729,17 @@ html.kb-float .kb-pin:not([hidden]) { display: grid; }
 .rc-tab[aria-selected="true"] { background: var(--accent); color: var(--on-ink); }
 .rc-tab.new::after { content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--home); }   /* a pick while the book is in front */
 .rightcol.book-front > .panel { visibility: hidden; }
-html.kb-tabbed .kb { box-shadow: none; z-index: 10; } html.kb-tabbed:has(.stage.float) .kb { border-width: 1px 0 0; border-radius: 0 0 var(--radius) var(--radius); }
+html.kb-tabbed:has(.stage.float) .kb { border-width: 1px 0 0; border-radius: 0 0 var(--radius) var(--radius); }
 html.kb-away .kb, html.kb-folded .kb { display: none; }
-/* beside the map the book closes from its icon there (and Esc): no ✕ of its own (F66); over the whole page it keeps it */
-html.kb-float .kb-head .x-close { display: none; }
-/* the book's right edge drags for its width (F62), as the panel's left edge does */
-.kb-edge { display: none; }
-html.kb-float .kb-edge { display: block; position: absolute; right: 0; top: 50px; bottom: 0; width: 12px; cursor: ew-resize; z-index: 3; touch-action: none; }
-.kb-edge::after { content: ''; position: absolute; right: 2px; top: 50%; width: 6px; height: 48px; margin-top: -24px; border-radius: 4px; background: var(--line-strong); }
-.kb-edge:hover::after, .sizing-w .kb-edge::after { background: var(--ink); }
-.kb-edge:focus-visible { outline: none; } .kb-edge:focus-visible::after { outline: 2px solid var(--accent); outline-offset: 1px; }
-html.kb-tabbed .kb-edge { display: none; }   /* a tab of the panel (F62): its width is the panel's, which the panel's own edge drags */
-html.kb-float .kb-tabs { display: flex; gap: 4px; padding: 6px 14px; border-bottom: 1px solid var(--line); background: var(--soft); }
+html.kb-tabbed .kb-head .x-close { display: none; }
+html.kb-tabbed .kb-tabs { display: flex; gap: 4px; padding: 6px 14px; border-bottom: 1px solid var(--line); background: var(--soft); }
 .kb-tab { font: inherit; font-size: var(--fs-ui); padding: 4px 14px; border: 1px solid transparent; border-radius: 8px; background: none; color: var(--ink); cursor: pointer; }
 .kb-tab[aria-pressed="true"] { background: var(--accent); color: var(--on-ink); }
 .kb-tab:hover:not([aria-pressed="true"]) { border-color: var(--line-strong); }
-html.kb-float .kb-main { grid-template-columns: minmax(0, 1fr); }
-html.kb-float .kb .kb-list { display: none; border-right: 0; }
-html.kb-float .kb.kb-show-list .kb-list { display: block; }
-html.kb-float .kb.kb-show-list .kb-page { display: none; }
+html.kb-tabbed .kb-main { grid-template-columns: minmax(0, 1fr); }
+html.kb-tabbed .kb .kb-list { display: none; border-right: 0; }
+html.kb-tabbed .kb.kb-show-list .kb-list { display: block; }
+html.kb-tabbed .kb.kb-show-list .kb-page { display: none; }
 .kb-list { overflow-y: auto; padding: 8px 8px 24px; border-right: 1px solid var(--line); background: var(--soft); }
 .kb-group h4 { margin: 14px 8px 4px; font-size: var(--fs-small); text-transform: uppercase; letter-spacing: .05em; color: var(--mute); }
 .kb-item { display: block; width: 100%; text-align: left; border: 0; background: none; padding: 5px 8px; border-radius: 6px; font-size: var(--fs-ui); cursor: pointer; color: var(--ink); }
@@ -811,12 +796,11 @@ body *::-webkit-scrollbar-thumb { background: var(--faint); border: 1px solid tr
 body *::-webkit-scrollbar-thumb:hover, body *::-webkit-scrollbar-thumb:active { background-color: var(--mute); }
 body *::-webkit-scrollbar-corner { background: transparent; }
 @supports not selector(::-webkit-scrollbar) { body * { scrollbar-width: thin; scrollbar-color: var(--faint) transparent; } }
-/* the book's panes scroll with a slim bar at their left (kb.ts slimBar), their own bars hidden (F62) */
+/* the book's panes scroll with a slim bar at their right (kb.ts slimBar), their own bars hidden (F62) */
 .kb-slim { scrollbar-width: none; } .kb-slim::-webkit-scrollbar { display: none; }
 .kb-bar { position: absolute; width: 10px; z-index: 2; cursor: pointer; }
 .kb-bar[hidden] { display: none; }
-.kb-list.kb-slim { padding-left: 18px; }   /* (room for its bar at its left) */
-html.kb-tabbed .kb-list.kb-slim { padding-left: 8px; padding-right: 18px; }   /* (a tab of the panel: its bar at its right, F62) */
+.kb-list.kb-slim { padding-right: 18px; }   /* (room for its bar) */
 .kb-bar::before { content: ''; position: absolute; left: 4.5px; top: 0; bottom: 0; width: 1px; background: var(--line-strong); }
 .kb-thumb { position: absolute; left: 1px; width: 8px; border-radius: 4px; background: var(--faint); cursor: grab; touch-action: none; }
 .kb-bar:hover .kb-thumb, .kb-bar.on .kb-thumb { background: var(--mute); }
@@ -1315,12 +1299,12 @@ svg.map .seam path, .seam-key path { fill: var(--accent); }
 
 /* the map's top row: one place for what acts on the map, clear of its notes (C1.2, C1.3) */
 .maptop { position: absolute; left: 0; right: 0; top: 0; height: 46px; pointer-events: none; }
-.map-title { position: absolute; left: 148px; top: 0; margin: 0; line-height: 46px; font-size: var(--fs-body); font-weight: 700; white-space: nowrap; color: var(--ink); }
+.map-title { position: absolute; left: 100px; top: 0; margin: 0; line-height: 46px; font-size: var(--fs-body); font-weight: 700; white-space: nowrap; color: var(--ink); }
 @media (max-width: 1100px) { .map-title { left: 96px; top: 13px; line-height: 34px; padding: 0 8px; border-radius: 8px; background: var(--card); } }
 @media (min-width: 1101px) {
-  .mapwrap > .guide { top: 6px; }
+  .mapwrap > .guide { left: 10px; top: 6px; }
   .maptop { background: var(--card); border-bottom: 1px solid var(--line); }
-  .mapwrap > .bk-btn { top: 3px; }
+  .mapwrap > .bk-btn { display: none; }
   .zoom { flex-direction: row; top: 7px; }
   .mapnav { top: 7px; right: 166px; }
 }
