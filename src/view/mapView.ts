@@ -260,11 +260,11 @@ export function renderMap(svg: SVGSVGElement, m: MapModel, enc: Encoding, L: Lay
   const gHalo = layer('halo'), gTris = layer('tris'), gEdges = layer('edges'), gKey = layer('key'), gTt = layer('tritone'), gBluesBase = layer('blues-base'),
     gSel = layer('sel'), gPick = layer('pick'), gMoveBase = layer('trans-base'), gNotes = layer('notes'), gDim = layer('dim'), gMove = layer('trans'), gBadge = layer('badges'), gTag = layer('tags'), gBlues = layer('blues'),
     gLink = layer('links');
-  // while a move shows, all but its two chords steps back one notch (F115): the map's ground laid thinly over it, once
+  // while a chord is picked, or a move shows, all but its chords steps back one notch (F115, F217): the map's ground laid thinly over it, once
   // under what the pick and the move draw (chords, lines, the scale boundary), once over the notes. What the scale
-  // boundary has already set back goes back twice. Holes are left where the two chords lie: relight()
+  // boundary has already set back goes back twice. Holes are left where the lit chords lie: relight()
   const gBack = S('g', { class: 'back', 'pointer-events': 'none' }), gBackNotes = S('g', { class: 'back', 'pointer-events': 'none' });
-  gSel.before(gBack); gDim.after(gBackNotes);
+  gSel.before(gBack); gNotes.after(gBackNotes);      // (vii°'s label, over the notes, goes back by itself)
   gLink.setAttribute('pointer-events', 'none'); gTag.setAttribute('pointer-events', 'none');
   gMoveBase.setAttribute('pointer-events', 'none'); gMove.setAttribute('pointer-events', 'none'); gPick.setAttribute('pointer-events', 'none');
   gBluesBase.setAttribute('pointer-events', 'none'); gBlues.setAttribute('pointer-events', 'none');
@@ -298,18 +298,23 @@ export function renderMap(svg: SVGSVGElement, m: MapModel, enc: Encoding, L: Lay
   }
   /** the blues' ♭7 rings and tags lie over the notes: they go back with their note */
   const marksBack = (back: (n: string) => boolean) => gBlues.querySelectorAll<SVGElement>('[data-at]').forEach(e => { e.style.opacity = back(e.dataset.at!) ? '0.5' : ''; });
+  /** the notes of the scales the blues has switched on: asked for, so a chord picked does not set them back */
+  let asked = new Set<string>();
+  const dimBack = (on: boolean) => { const e = gDim.querySelector<SVGElement>('.dimlab'); if (e) e.style.opacity = on ? '0.5' : ''; };
   function stepBack(sel: Set<string>, mv: Set<string>) {
     gBack.replaceChildren(); gBackNotes.replaceChildren();
     svg.classList.toggle('moving', !!litMove.length);
-    marksBack(() => false);
-    if (!litMove.length) return;
+    marksBack(() => false); dimBack(false);
+    if (!litMove.length && !selPlace && !pickQ) return;      // (a note picked sets nothing back: it is the way to the chords round it)
     const of = (q: Pt[]) => [sel, mv].some(s => q.every(p => s.has(id(p))));
     const holes = triEls.map(t => tri(...t.place)).filter(of).map(q => `M${q.map(p => P(p).join(' ')).join('L')}Z`).join('');
     const far = 1e3, look = { fill: 'var(--map-bg)', 'fill-opacity': 0.5 };
     gBack.append(S('path', { d: `M${-far} ${-far}H${far}V${far}H${-far}Z${holes}`, 'fill-rule': 'evenodd', ...look }));
-    for (const n of noteEls) { const p: Pt = [n.a, n.b]; if (sel.has(id(p)) || mv.has(id(p))) continue;
+    const fore = (p: string) => sel.has(p) || mv.has(p) || !mv.size && asked.has(p);
+    dimBack(!of(m.tritone.chain));
+    for (const n of noteEls) { const p: Pt = [n.a, n.b]; if (fore(id(p))) continue;
       const [x, y] = P(p); gBackNotes.append(S('circle', { cx: x, cy: y, r: nr(p) * (L.scale && n.tritoneEnd ? 1.24 : 1.04), ...look })); }
-    marksBack(p => !sel.has(p) && !mv.has(p));
+    marksBack(p => !fore(p));
   }
 
   // ---- what is lit wears its own names (F91, F100, MAP-20): the triangle of a chord picked, or of a move's other chord,
@@ -1004,6 +1009,7 @@ export function renderMap(svg: SVGSVGElement, m: MapModel, enc: Encoding, L: Lay
   const PENT = '#2563eb', MAJ = '#db2777';
   function blues(b: BluesOverlay | null): [number, number, number, number] | null {
     gBluesBase.replaceChildren(); gBlues.replaceChildren();
+    asked = new Set([...(b?.pentatonic ?? []), ...(b?.major ?? [])].flat().map(id));
     if (!b) return null;
     // everything but the blues steps back: the lattice, the other chords, and the notes the blues does not use
     const focus = new Set([...b.chords.flatMap(c => { const [a, bb] = c.root; return [c.root, [a, bb + 1], [a + 1, bb], [a + 2, bb - 1]] as Pt[]; }),
