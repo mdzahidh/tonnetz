@@ -897,6 +897,7 @@ function growTo(to: number, done: () => void) {
  *  again where they are now */
 function followSeam() {
   if (!onTorus() || !torusAt || pz.sliding()) return;     // (a slide to a new key ends where the torus is already drawn)
+  if (!pz.middle().every(Number.isFinite)) return;        // (the map has no size just now: it has no middle to follow, F227)
   const vb = svg.getAttribute('viewBox')?.split(' ').map(Number); if (!vb) return;
   const c = (vb[0] + vb[2] / 2) / xy([1, 0])[0], r = rowAt(-pz.middle()[1]) - 1.5, was = torusAt;   // (the row that would put the torus in the middle of the view)
   const side = Math.abs(c - was.center) >= 0.75, up = Math.abs(r - was.bottom) >= 0.8;

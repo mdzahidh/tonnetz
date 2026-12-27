@@ -391,7 +391,7 @@ When room runs short, what gives way first is fixed: LAYOUT-17.
 
 | ID | Requirement | Goals | Pri | Status | Verified by |
 |---|---|---|---|---|---|
-| PLAT-1 | The app works the same in Safari's engine and Chrome's: every ui-check scenario passes in both. | G9 | M | ✅ | `ui-check: first-load`, `ui-check: sweep-no-errors` |
+| PLAT-1 | The app works the same in Safari's engine and Chrome's: every ui-check scenario passes in both, and nothing errors, also while the map has no size for a moment on a busy computer (F227). | G9 | M | ✅ | `ui-check: first-load`, `ui-check: sweep-no-errors`, `ui-check: map-no-size` |
 | PLAT-2 | Safari itself, and a real phone, are checked before a release. | G9 | S | ⬜ | manual: Safari on macOS and iOS |
 | PLAT-3 | The app's text uses American spelling. | G9 | C | 🟡 | `audit: spelling` |
 | PLAT-5 | The app is a pure browser app: one static page with no server behind it, which works offline once loaded and sends nothing anywhere but the anonymous visit count of PLAT-6 (ARCH §7, D1); the feedback form of PLAT-7 is a link the user follows. | G10, G9 | M | ✅ | `audit: offline`, `ui-check: first-load` |
