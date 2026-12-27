@@ -61,6 +61,9 @@ export function makeComposer(host: Host) {
   let strum = STRUM, flat = false, shuffle = false;
   /** in rows, as on a page, or in one long row */
   let rows = false;
+  /** what the user chose, kept; and whether the song is too long for one row: only then do rows show anything else, and only then is
+   *  there a button for them (F219). `rows` is the two together */
+  let paged = false, over = false, need = 0;
   let past: Song[] = [], next: Song[] = [], clip: Slot | null = null, menu: 'add' | 'more' | 'repeat' | 'strum' | null = null;
   /** where it was paused, in beats, and the slot it was started from; `stop` while it plays */
   /** `played`: how far the playing had come, repeats counted, to go on from in the same time round */
@@ -72,15 +75,15 @@ export function makeComposer(host: Host) {
   const time = (m: unknown, b: unknown) => { meter = Number(m) === 3 ? 3 : 4; const t = Math.round(Number(b)); if (t) bpm = Math.max(BPM[0], Math.min(BPM[1], t)); };
   const hand = (s: unknown, t: unknown, f: unknown) => { shuffle = f === true || f === 'shuffle'; strum = patternOf(s).id; flat = t === true || t === 'strummed'; };
   const take = (text: string) => { song = { slots: readSong(text, meter), at: 0 }; if (!song.slots.length) song.at = -1; };
-  try { const s = JSON.parse(localStorage.getItem(STORE) || '{}'); rows = s.rows === true; if (linked === null) { time(s.meter, s.bpm); hand(s.strum, s.flat, s.shuffle); take(String(s.row ?? '')); } } catch { /* no storage */ }
+  try { const s = JSON.parse(localStorage.getItem(STORE) || '{}'); paged = s.rows === true; if (linked === null) { time(s.meter, s.bpm); hand(s.strum, s.flat, s.shuffle); take(String(s.row ?? '')); } } catch { /* no storage */ }
   if (linked !== null) { time(q.get('meter'), q.get('bpm')); hand(q.get('strum'), q.get('triads'), q.get('feel')); take(linked); }
   function keep(worked = true) {
     const row = writeSong(song.slots, meter), on = host.read().open && song.slots.length > 0;
     try {
       if (worked && !mine) { mine = true; const old = localStorage.getItem(STORE), r = old && JSON.parse(old).row; if (r && r !== linked) localStorage.setItem(`${STORE}-before`, old); }
-      if (mine) localStorage.setItem(STORE, JSON.stringify({ row, meter, bpm, strum, flat, shuffle, rows }));
+      if (mine) localStorage.setItem(STORE, JSON.stringify({ row, meter, bpm, strum, flat, shuffle, rows: paged }));
       // (a linked song not worked on: the view chosen is the user's all the same, their own song untouched)
-      else localStorage.setItem(STORE, JSON.stringify({ ...JSON.parse(localStorage.getItem(STORE) || '{}'), rows }));
+      else localStorage.setItem(STORE, JSON.stringify({ ...JSON.parse(localStorage.getItem(STORE) || '{}'), rows: paged }));
     } catch { /* no storage */ }
     const u = new URL(location.href), set = (k: string, v: string) => { if (on && v) u.searchParams.set(k, v); else u.searchParams.delete(k); };
     set('row', row); set('meter', meter === 4 ? '' : String(meter)); set('bpm', bpm === TEMPO ? '' : String(bpm)); set('strum', strum === STRUM ? '' : strum); set('triads', flat ? 'strummed' : ''); set('feel', shuffle ? 'shuffle' : '');
@@ -89,7 +92,7 @@ export function makeComposer(host: Host) {
 
   // ---- drawn
   const bar = H('div', { class: 'cbar', role: 'toolbar', 'aria-label': 'Composer' }), track = H('div', { class: 'ctrack', role: 'listbox', 'aria-label': 'The progression' }), scroll = H('div', { class: 'cscroll' }, track);
-  const lanes = H('div', { class: 'clanes' }), el = H('section', { class: 'composer', 'aria-label': 'Composer', tabindex: '0' }, bar, H('div', { class: 'cwrap' }, lanes, scroll));
+  const el = H('section', { class: 'composer', 'aria-label': 'Composer', tabindex: '0' }, bar, H('div', { class: 'cwrap' }, scroll));
   /** what is chosen, said to a screen reader; kept in place while the rest is drawn afresh */
   const live = H('p', { class: 'sr-only', 'aria-live': 'polite' }); el.append(live);
   popup({ el: () => bar.querySelector('.cmenu-host.open'), open: () => !!menu && el.isConnected, close: () => { menu = null; drawBar(); }, back: () => el });
@@ -100,6 +103,8 @@ export function makeComposer(host: Host) {
   let perBeat: number[] = [], barX: number[] = [EDGE], barL: number[] = [0];
   /** in rows: as many whole bars in each as fit, 16, 8, 4 or 2, so a phrase starts a row; the barlines under one another */
   let wide = 0;
+  /** (by the width without the scroll bar that rows have, so that a song on the edge does not go to and fro) */
+  const tooLong = () => need > scroll.offsetWidth - EDGE - 12;
   function measure() {
     const bars = Math.max(1, Math.ceil(lengthOf(song.slots) / meter));
     perBeat = Array(bars).fill(BEAT);
@@ -108,7 +113,8 @@ export function makeComposer(host: Host) {
       perBeat[k] = Math.max(perBeat[k], Math.ceil(Math.max(called(s.name).length * 9.5 + 18, isTriad(s) ? 46 : 0) / seg)); });
     wide = scroll.clientWidth;
     const room = wide - EDGE - 12, total = (l: number[]) => l.reduce((a, w) => a + w * meter, 0), columns = (k: number) => perBeat.slice(0, k).map((_, c) => Math.max(...perBeat.filter((_, i) => i % k === c)));
-    const all = !rows || total(perBeat) <= room ? bars : [16, 8, 4, 2].find(k => k < bars && total(columns(k)) <= room) ?? 1;
+    need = total(perBeat); over = tooLong(); rows = paged && over;
+    const all = !rows ? bars : [16, 8, 4, 2].find(k => k < bars && total(columns(k)) <= room) ?? 1;
     if (all < bars) { const cs = columns(all), by = room / total(cs); perBeat = perBeat.map((_, i) => cs[i % all] * by); }
     barX = []; barL = []; perBeat.forEach((_, i) => { barL.push(Math.floor(i / all)); barX.push(i % all ? barX[i - 1] + perBeat[i - 1] * meter : EDGE); });
   }
@@ -186,7 +192,7 @@ export function makeComposer(host: Host) {
         const to = (n: number) => { edit(x => repeatTimes(x, r, n), false); menu = n > 1 ? 'repeat' : null; drawBar(); };
         return [H('div', { class: 'ctimes' }, H('span', {}, 'Played'), btn('minus', 'One time fewer', () => to(r.n - 1), { off: r.n < 3 }), H('b', {}, String(r.n)), btn('plus', 'One time more', () => to(r.n + 1), { off: r.n >= TIMES }), H('span', {}, 'times')), H('p', {}, 'Drag its two signs to make it longer or shorter.'), line(() => { to(1); el.focus({ preventScroll: true }); }, 'Take the repeat away')]; })),
       group('History', 'cg-past', btn('undo', `Undo (${CMD}Z)`, () => step(past, next), { off: !past.length }), btn('redo', `Redo (${MAC ? '⇧⌘Z' : 'Ctrl+Shift+Z'})`, () => step(next, past), { off: !next.length })),
-      H('span', { class: 'cgap' }), group('View and more', 'cg-view', btn('rows', rows ? 'In one long row' : 'In rows, as on a page', () => { rows = !rows; keep(false); draw(); reveal(); }, { on: rows }), menuOf('more', btn('more', 'More: another key, a link, start again', () => { menu = menu === 'more' ? null : 'more'; drawBar(); }), () => [...(lone ? [] : [move, link]), ...(before() ? [line(() => { const b = before()!; menu = null; time(b.meter, b.bpm); hand(b.strum, b.flat, b.shuffle); edit(() => ({ slots: readSong(b.row, meter), at: 0 })); try { localStorage.removeItem(`${STORE}-before`); } catch { /* no storage */ } drawBar(); }, 'Your own, from before the link')] : []), line(() => { menu = null; edit(() => ({ slots: [], at: -1 })); }, 'Take everything out')])));
+      H('span', { class: 'cgap' }), group('View and more', 'cg-view', ...(over ? [btn('rows', rows ? 'In one long row' : 'In rows, as on a page', () => { paged = !rows; keep(false); draw(); reveal(); }, { on: rows })] : []), menuOf('more', btn('more', 'More: another key, a link, start again', () => { menu = menu === 'more' ? null : 'more'; drawBar(); }), () => [...(lone ? [] : [move, link]), ...(before() ? [line(() => { const b = before()!; menu = null; time(b.meter, b.bpm); hand(b.strum, b.flat, b.shuffle); edit(() => ({ slots: readSong(b.row, meter), at: 0 })); try { localStorage.removeItem(`${STORE}-before`); } catch { /* no storage */ } drawBar(); }, 'Your own, from before the link')] : []), line(() => { menu = null; edit(() => ({ slots: [], at: -1 })); }, 'Take everything out')])));
   }
   const before = (): { row: string; meter?: number; bpm?: number; strum?: string; flat?: boolean; shuffle?: boolean } | null => { try { const b = JSON.parse(localStorage.getItem(`${STORE}-before`) ?? 'null'); return b?.row ? b : null; } catch { return null; } };
   /** the home a progression was in before it was moved to another, for undo */
@@ -198,11 +204,10 @@ export function makeComposer(host: Host) {
   const TOP = 20, TALL = 32, bassH = () => (rows ? 30 : 40), rowH = () => TOP + TALL + 13 + bassH();
   function draw() {
     if (!host.read().open) { host.changed(); return; }
-    drawBar(); measure();
+    measure(); drawBar();
     const { slots, at } = song, by = TOP + TALL + 7, BASS = bassH(), ROW = rowH(), bars = perBeat.length, inside: (Node)[] = [];
-    lanes.replaceChildren(H('span', { style: `top:${by + 12}px`, title: 'The lowest note of each shape, higher where it is higher in pitch' }, 'Bass'));
     const lines = barL[bars - 1] + 1, one = lines === 1, sum = one ? endX(bars - 1) : 0, place = (l: number) => `top:${l * ROW}px;height:${ROW}px;`;
-    el.classList.toggle('inrows', rows); track.style.width = one ? `${sum + 40}px` : '100%'; track.style.height = `${lines * ROW}px`; scroll.style.height = rows ? `${host.height(lines, ROW)}px` : '';
+    el.classList.toggle('inrows', rows); track.style.width = one && over ? `${sum + 40}px` : '100%'; track.style.height = `${lines * ROW}px`; scroll.style.height = rows ? `${host.height(lines, ROW)}px` : '';
     const starts = new Set(slots.flatMap((s, i) => (s.rep && slots[i - 1]?.rep !== s.rep ? [startOf(slots, i)] : [])));
     for (let i = 0; i <= bars; i++) {
       if (i === bars || i && barL[i] !== barL[i - 1]) inside.push(H('div', { class: 'cline' + (i === bars ? ' end' : ''), style: `${place(barL[i - 1])}left:${endX(i - 1)}px` }));
@@ -376,8 +381,8 @@ export function makeComposer(host: Host) {
     else return;
     e.preventDefault(); e.stopPropagation();
   });
-  // (in rows: laid out again when the window's width, or the room over the neck, changes)
-  new ResizeObserver(() => { if (rows && !stop && scroll.clientWidth && scroll.clientWidth !== wide) requestAnimationFrame(draw); }).observe(scroll);
+  // (in rows, or where one row no longer holds it: laid out again when the window's width, or the room over the neck, changes)
+  new ResizeObserver(() => { const w = scroll.clientWidth; if (!stop && w && w !== wide && (rows || over !== tooLong())) requestAnimationFrame(draw); }).observe(scroll);
   return { el, inRows: () => rows && host.read().open, /** the window's height changed */ fit() { if (rows && host.read().open) scroll.style.height = `${host.height(barL[barL.length - 1] + 1, rowH())}px`; }, linked: linked !== null && song.slots.length > 0, draw, paint, keep: () => keep(false), halt, /** played, or paused where it is: Space, from anywhere (F187) */ toggle, count: () => song.slots.filter(s => s.name).length,
     /** chords put in from anywhere else in the app: where they begin on the very chord chosen here, it is not put in twice (F124) */
     take(cs: TypedChord[]) { const s = here(), on = s?.name ? chordOf(s.name) : null, all = on && cs.length > 1 && sameChord(cs[0], on) ? cs.slice(1) : cs; add(cs.length === 1 ? [slotOf(cs[0])] : all.map(c => ({ name: c.name, beats: meter })), false, all !== cs); },

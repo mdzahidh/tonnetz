@@ -1387,12 +1387,10 @@ svg.map .seam path, .seam-key path { fill: var(--accent); }
 .cmenu button:hover, .cmove:hover { background: var(--soft); }
 .cmenu b { min-width: 52px; } .cmenu p { margin: 6px 9px; font-size: var(--fs-ui); }
 .cwrap { display: flex; border-top: 1px solid var(--line); }
-.clanes { position: relative; width: 48px; flex: none; border-right: 1px solid var(--line); font-size: var(--fs-small); color: var(--ink-2); }
-.clanes span { position: absolute; left: 10px; }
 .cscroll { flex: 1; min-width: 0; overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain; }
 .ctrack { position: relative; min-width: 100%; cursor: pointer; touch-action: pan-x; user-select: none; -webkit-user-select: none; }
 .cline { position: absolute; border-left: 1.5px solid var(--line-strong); padding-left: 12px; font-size: var(--fs-caption); line-height: 16px; color: var(--mute); }
-.composer.inrows .clanes { display: none; } .composer.inrows .cscroll { overflow: hidden scroll; overscroll-behavior: contain; } .composer.inrows .ctrack { touch-action: pan-y; }
+.composer.inrows .cscroll { overflow: hidden scroll; overscroll-behavior: contain; } .composer.inrows .ctrack { touch-action: pan-y; }
 .cline.rep { padding-left: 21px; }
 /* a repeat's two signs, ‖: and :‖: the thick line down the row, the thin one and the dots in the strip of bar numbers */
 .crep { position: absolute; z-index: 2; width: 0; pointer-events: none; color: var(--ink); } .crep::before { content: ''; position: absolute; top: 0; bottom: 6px; left: 0; width: 3.5px; background: currentColor; } .crep.z::before { left: -3.500px; }
