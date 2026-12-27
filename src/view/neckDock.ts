@@ -1017,7 +1017,7 @@ export function renderDock(el: HTMLElement, o: DockInput) {
     if (!o.pair) return H('div', { class: 'pc-grid solo' }, group(...cells), H('div', { class: 'ds-tools' }, group(...bassEl, ...alt3, ...shapes, ...mine)));
     const on = o.pair.on, arrow = cells.find(e => e.classList.contains('pc-arrow')), names = cells.filter(e => e !== arrow);
     return H('div', { class: 'pc-grid' }, ...names.map((e, i) => H('div', { class: `pc-cell c${i}` }, e, ...(!i && arrow ? [arrow] : []))),
-      H('div', { class: `ds-tools c${on}` }, group(...bassEl, ...alt3, ...mine), ...(shapes.length ? [group(...shapes)] : [])));
+      H('div', { class: `ds-tools c${on}` }, group(...bassEl, ...alt3, ...shapes, ...mine)));
   };
   const subject = H('div', { class: 'ds-subject' }, ...(v === 'scale' ? [line(scaleChip, ...besideChip), ...(!bl && !ownSc ? [line(howMany)] : [])]
     : [H('div', { class: 'ds-both' }, line(...(beginner ? [] : [howFull]), fingers, ...way)), columns()]));

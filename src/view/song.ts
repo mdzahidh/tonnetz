@@ -114,6 +114,17 @@ const restFor = (s: Slot, beats: number): Slot => ({ name: null, beats, ...(s.re
 export const clear = ({ slots, at }: Song): Song => keep(slots.map((s, i) => (i === at ? restFor(s, s.beats) : s)), at);
 /** taken out with its time: what follows closes the gap */
 export const remove = ({ slots, at }: Song): Song => keep(slots.filter((_, i) => i !== at), at);
+/** a rest taken out, the barlines kept (F214): what it left of a bar goes to the chord beside it in that bar (the one before
+ *  is held on to the barline, the one after starts at it), and whole bars of rest close up. At the end it just goes */
+export function removeRest({ slots, at }: Song, meter: number): Song {
+  const here = slots[at]; if (!here || here.name) return { slots, at };
+  if (at === slots.length - 1) return remove({ slots, at });
+  const a = startOf(slots, at), z = a + here.beats, first = Math.ceil(a / meter) * meter, last = Math.floor(z / meter) * meter;
+  const head = first > last ? 0 : first - a, tail = first > last ? here.beats : z - last;      // (inside one bar: the one after starts earlier)
+  const out = slots.slice(), left: Slot[] = [], fill = (i: number, n: number) => { if (!n) return; if (out[i] && out[i].beats + n <= LONGEST) out[i] = { ...out[i], beats: out[i].beats + n }; else left.push(restFor(here, n)); };
+  fill(at - 1, head); fill(at + 1, tail); out.splice(at, 1, ...left);
+  return keep(out, tail || !at ? at + left.length : head ? at - 1 : at);
+}
 /** the slot chosen, given another chord or shape, for the same time */
 export const change = ({ slots, at }: Song, to: Partial<Slot>): Song => keep(slots.map((s, i) => (i === at ? { ...s, ...to } : s)), at);
 /** longer takes its beats from what follows, shorter leaves a rest, so every later chord keeps its beat; at the end the

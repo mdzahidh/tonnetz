@@ -11,7 +11,7 @@ import { tonicName } from './homeMap';
 import { playSong } from './play';
 import { popup } from './popup';
 import { addIcon, sameChord } from './progRow';
-import { BPM, change, clear, gripOf, gripText, isTriad, lengthOf, LONGEST, moveInto, moveSong, moveTo, heardAt, passAt, passes, pitches, playedLength, plays, put, putAt, readSong, remove, repeatAt, repeatBar, repeatSpan, repeatTimes, setLength, setStart, slotAt, startOf, TIMES, writeSong, type Repeat, type Slot, type Song } from './song';
+import { BPM, change, clear, gripOf, gripText, isTriad, lengthOf, LONGEST, moveInto, moveSong, moveTo, heardAt, passAt, passes, pitches, playedLength, plays, put, putAt, readSong, remove, removeRest, repeatAt, repeatBar, repeatSpan, repeatTimes, setLength, setStart, slotAt, startOf, TIMES, writeSong, type Repeat, type Slot, type Song } from './song';
 import { nameOf, patternOf, PATTERNS, STRUM, strokes } from './strum';
 import { H, S } from './svg';
 import { pcOf, pretty } from './theory';
@@ -181,7 +181,7 @@ export function makeComposer(host: Host) {
       group('The chord chosen', 'cg-chord' + (lone ? '' : ' on'), btn('left', 'Move it earlier, before the one at its left (⇧←)', () => edit(x => moveTo(x, x.at - 1)), { off: lone || song.at < 1 }), btn('right', 'Move it later, after the one at its right (⇧→)', () => edit(x => moveTo(x, x.at + 2)), { off: lone || song.at >= song.slots.length - 1 }),
         btn('minus', 'Shorter by a beat', () => edit(x => setLength(x, s!.beats - 1)), { off: lone || s.beats < 2 }), H('span', { class: 'cbeats' }, H('b', {}, s ? String(s.beats) : '–'), s?.beats === 1 ? 'beat' : 'beats'),
         btn('plus', 'Longer by a beat, taken from what follows', () => edit(x => setLength(x, s!.beats + 1)), { off: lone || s.beats >= LONGEST }),
-        btn('clear', 'Clear: leave a rest, so what follows keeps its beat (⌫)', () => wipe(), { off: !s?.name }), btn('del', 'Delete: take it out and close the gap (⇧⌫)', () => cut(), { off: lone })),
+        btn('clear', 'Clear: leave a rest, so what follows keeps its beat (⌫)', () => wipe(), { off: !s?.name }), btn('del', s && !s.name ? 'Delete the rest: the chord beside it fills its beats, and the barlines stay (⌫)' : 'Delete: take it out and close the gap (⇧⌫)', () => cut(), { off: lone })),
       group('Repeat', 'cg-rep', menuOf('repeat', btn('repeat', s?.rep ? 'Repeat: how many times' : 'Repeat this bar', () => { if (menu === 'repeat') menu = null; else { if (!here()?.rep) edit(x => repeatBar(x, meter), false); menu = here()?.rep ? 'repeat' : null; } drawBar(); }, { on: !!s?.rep, off: lone }), () => { const r = here()?.rep; if (!r) return [];
         const to = (n: number) => { edit(x => repeatTimes(x, r, n), false); menu = n > 1 ? 'repeat' : null; drawBar(); };
         return [H('div', { class: 'ctimes' }, H('span', {}, 'Played'), btn('minus', 'One time fewer', () => to(r.n - 1), { off: r.n < 3 }), H('b', {}, String(r.n)), btn('plus', 'One time more', () => to(r.n + 1), { off: r.n >= TIMES }), H('span', {}, 'times')), H('p', {}, 'Drag its two signs to make it longer or shorter.'), line(() => { to(1); el.focus({ preventScroll: true }); }, 'Take the repeat away')]; })),
@@ -276,7 +276,7 @@ export function makeComposer(host: Host) {
   // in at the marker, which then stands after what was added, so the next one follows it (F159)
   const add = (slots: Slot[], say: boolean, after = false) => { const b = at(); edit(s => (after ? put(s, slots) : putAt(s, slots, b)), say, endOf); };
   // a rest is left with the marker on it, to be filled; a gap closed, with the marker where it closed
-  const wipe = () => edit(clear, true, s => startOf(s.slots, s.at)), cut = () => { const b = song.slots.length ? startOf(song.slots, song.at) : 0; edit(remove, true, () => b); };
+  const wipe = () => edit(clear, true, s => startOf(s.slots, s.at)), cut = () => { const b = song.slots.length ? startOf(song.slots, song.at) : 0; if (here()?.name) edit(remove, true, () => b); else edit(x => removeRest(x, meter)); };
   function choose(i: number) { halt(); paused = null; song = { ...song, at: Math.max(0, Math.min(song.slots.length - 1, i)) }; draw(); reveal(); tellOut(); tell(); }
   /** the marker after the last chord, where the next one goes (F187) */
   function toEnd() { choose(song.slots.length - 1); from = paused = lengthOf(song.slots); drawBar(); head(paused); }
@@ -372,7 +372,7 @@ export function makeComposer(host: Host) {
     else if (cmd || e.metaKey || e.ctrlKey) return;
     else if (e.shiftKey && k === 'arrowleft') { if (song.at > 0) edit(x => moveTo(x, x.at - 1)); } else if (e.shiftKey && k === 'arrowright') { if (s && song.at < song.slots.length - 1) edit(x => moveTo(x, x.at + 2)); }
     else if (k === 'arrowleft') choose(song.at - 1); else if (k === 'arrowright') choose(song.at + 1); else if (k === 'home') choose(0); else if (k === 'end') toEnd();
-    else if ((k === 'backspace' || k === 'delete') && s) { if (e.shiftKey || !s.name && song.at === song.slots.length - 1) cut(); else if (s.name) wipe(); }      // (⌫ never moves what follows: a rest goes by it only at the end, F214)
+    else if ((k === 'backspace' || k === 'delete') && s) { if (e.shiftKey || !s.name) cut(); else wipe(); }
     else return;
     e.preventDefault(); e.stopPropagation();
   });

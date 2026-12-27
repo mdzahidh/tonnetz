@@ -5,7 +5,7 @@ import { chordOf } from '../src/view/chordRead';
 import { tonicName } from '../src/view/homeMap';
 import { broken, heard, schedule } from '../src/view/play';
 import { chordsOf, modeOf, progressionsOf } from '../src/view/progressions';
-import { clear, gripOf, gripText, isTriad, lengthOf, LONGEST, MOST, moveInto, moveNames, moveSong, moveTo, plays, put, putAt, readSong, remove, setLength, setStart, slotAt, usualGrip, writeSong, type Song } from '../src/view/song';
+import { clear, gripOf, gripText, isTriad, lengthOf, LONGEST, MOST, moveInto, moveNames, moveSong, moveTo, plays, put, putAt, readSong, remove, removeRest, setLength, setStart, slotAt, usualGrip, writeSong, type Song } from '../src/view/song';
 import { nameOf, patternOf, PATTERNS, STRUM, strokes, strummed } from '../src/view/strum';
 import { pcOf } from '../src/view/theory';
 import { numeralFor, type Key } from '../src/view/transitions';
@@ -46,6 +46,14 @@ describe('the timeline (DO-6, DO-14)', () => {
     for (let n = 1; n <= 12; n++) expect(total(setStart(song('C_G_Am', 1), n)), String(n)).toBe(12);
     // the round trip that broke a song: the first chord a beat longer, then back, then the second brought to its barline again
     const s = setLength(setLength(song('C_G_Am_F'), 5), 4); expect(out(s)).toBe('C_r.1_G.3_Am_F'); expect(out(setStart({ ...s, at: 2 }, 4))).toBe('C_G_Am_F');
+  });
+  it('a rest deleted takes no barline along (F214): the chords beside it fill their own bars, whole bars of rest close up', () => {
+    const del = (a: string, i: number, m = 4) => out(removeRest(song(a, i), m));
+    expect(del('C_r.1_G.3_Am', 1)).toBe('C_G_Am'); expect(del('C.3_r.1_G_Am', 1)).toBe('C_G_Am'); expect(del('C.3_r.2_G.3_Am', 1)).toBe('C_G_Am'); expect(del('C.1_r.2_G.1_Am', 1)).toBe('C.1_G.3_Am');
+    expect(del('C_r_G', 1)).toBe('C_G'); expect(del('C.2_r.8_G.2_Am', 1)).toBe('C_G_Am'); expect(del('r.1_C.3_G', 0)).toBe('C_G'); expect(del('C_r.2', 1)).toBe('C'); expect(del('C_G', 0)).toBe('C_G');
+    expect(removeRest(song('C_r.1_G.3_Am', 1), 4).at).toBe(1); expect(removeRest(song('C.3_r.1_G', 1), 4).at).toBe(0);
+    // whatever stood on a barline still does
+    for (const m of [3, 4]) for (let a = 1; a <= 9; a++) for (let r = 1; r <= 9; r++) for (let b = 1; b <= 9; b++) { const s = song(`C.${a}_r.${r}_G.${b}_Am`, 1), to = removeRest(s, m), before = a + r + b, after = lengthOf(to.slots) - 4; expect((before - after) % m, `${a} ${r} ${b} in ${m}`).toBe(0); expect(to.slots.every(x => x.name), `${a} ${r} ${b}`).toBe(true); }
   });
   it('a chord dragged goes between two others, or into a rest and leaves one behind; no beat is lost', () => {
     expect(moveTo(song('C_G_Am', 2), 0)).toMatchObject({ at: 0 }); expect(out(moveTo(song('C_G_Am', 2), 0))).toBe('Am_C_G'); expect(out(moveTo(song('C_G_Am', 0), 3))).toBe('G_Am_C'); expect(out(moveTo(song('C_G_Am', 1), 2))).toBe('C_G_Am');

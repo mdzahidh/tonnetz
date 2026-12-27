@@ -1081,7 +1081,6 @@ body[data-level="beginner"] .ds-neck .sc-lab:not(.dim) { transform: translateY(3
 .ds-subject .pc svg { flex: none; }
 .pc-arrow { position: relative; flex: 1; min-width: 12px; height: 12px; } .pc-arrow::before { content: ''; position: absolute; inset: 5.1px 2px auto 0; height: 1.8px; border-radius: 1px; background: currentColor; } .pc-arrow svg { position: absolute; right: 0; top: 0; }
 .ds-both { display: flex; flex-direction: column; gap: 5px; } .ds-both .ds-row { flex-wrap: nowrap; }
- @container (max-width: 1010px) { .pc-grid:not(.solo) .dbass .dl { display: none; } }   /* (narrow: the note over its chord says it without the word) */
 .alts.ds-pick { margin: 0; gap: 5px; }
 /* both chords on the neck (F188), in the map's colors for a move */
 .fd .tr .sc-dot, .tr-key { fill: var(--card); stroke-width: 2.6; } .fd .tr.from .sc-dot, .tr-key.from { stroke: var(--mv-from); } .fd .tr.to .sc-dot, .tr-key.to { stroke: var(--mv-to); }
@@ -1103,7 +1102,7 @@ body[data-level="beginner"] .ds-neck .sc-lab:not(.dim) { transform: translateY(3
 .pc-grid > .ds-tools { grid-row: 2; grid-column: 1 / -1; flex-direction: row; justify-self: start; } .pc-grid > .ds-tools.c1 { justify-self: end; min-width: var(--c1); }
 /* (the one with a ✕ has the room for it: set for the two, so that nothing moves as one turns between them) */
 .pc-grid:has(.pc-cell.c1 .x-close) { --c1: max(141px, 50% - 15px); width: calc(100% + 12px); } .pc-grid:has(.pc-cell.c0 .x-close) { --c1: min(116px, 50% - 15px); width: calc(100% + 12px); }
-.pc-grid:not(.solo) .ds-line { flex-wrap: nowrap; gap: 5px; } .pc-grid:not(.solo) .dl { display: none; }
+.pc-grid:not(.solo) .ds-line { flex-wrap: nowrap; gap: 5px; }
 /* what is said of it, under its controls, in the room left there; what does not fit opens from "more" */
 .nk-note { position: relative; height: 22px; }
 .nk-note .ds-what { position: absolute; inset: 0; margin: 0; line-height: 17px; overflow: hidden; color: var(--ink); max-height: max(17px, round(down, 100%, 17px)); }   /* (whole lines only) */
