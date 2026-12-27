@@ -40,6 +40,7 @@ import { pcOf } from '../src/view/theory';
 import { resolveOf, tritoneSides } from '../src/book/figures/sharedTritone';
 import { pullOf } from '../src/book/figures/tritonePull';
 import { place } from '../src/book/figures/torus3d';
+import { facing, NOTES, onSheet, TRIS } from '../src/book/figures/sheet3d';
 import { ringsOf } from '../src/book/figures/rings';
 import { rulers, TEN } from '../src/book/figures/twoRulers';
 import { boxesOf, fretText } from '../src/book/figures/boxesFig';
@@ -285,6 +286,14 @@ describe('the figures in a page answer their controls', () => {
     const { BookState } = await import('../src/book/figures/state'); const { partThree } = await import('../src/book/figures/partThree');
     const st = new BookState(), el = partThree(id, st, p, level) as HTMLElement; document.body.append(el); return { el, st };
   };
+  it('the map rolled up: one step at a time, said in words; a family of lines brought out', async () => {
+    const { el } = await mount('torus-3d', { way: '5ths' }, 'intermediate'), slide = el.querySelector('input[type=range]') as HTMLInputElement, said = () => el.querySelector('.book-readout')!.textContent!;
+    const to = (v: number) => { slide.value = String(v); slide.dispatchEvent(new Event('input')); return said(); };
+    expect(said()).toMatch(/^Flat, as the app draws it\. The 5ths run along the rows/); expect(to(250)).toMatch(/^The top row comes round/); expect(to(500)).toMatch(/^A tube: three major 3rds up is an octave/); expect(to(750)).toMatch(/^The tube’s ends come round/);
+    expect(to(1000)).toBe('A torus: no edge anywhere. The 5ths run round the ring the long way: twelve steps and home. That is the circle of 5ths.');
+    (el.querySelector('.book-seg button[data-v=maj3]') as HTMLButtonElement).click(); expect(said()).toMatch(/three steps and home\.$/);
+    expect(el.querySelector('.book-btn-play')!.textContent).toBe('Unroll it');
+  });
   it('flip: an edge flips the chord and draws the move; start again returns', async () => {
     const { el } = await mount('flip', { key: 'C', chord: 'C' });
     (el.querySelector('g.book-edge[data-move=R]') as SVGGElement).dispatchEvent(new Event('click'));
@@ -347,4 +356,16 @@ describe('the tritone chapter and the rolled-up map (C6)', () => {
     for (let b = 0; b < 3; b++) { expect(near(place(0, b, 1), place(12, b, 1))).toBe(true); expect(near(place(0, b, 0.5), place(12, b, 0.5))).toBe(false); }
     const all = [...Array(36).keys()].map(i => place(i % 12, Math.floor(i / 12), 1)); all.forEach((p, i) => all.forEach((q, j) => { if (i !== j) expect(Math.hypot(...p.map((x, k) => x - q[k]))).toBeGreaterThan(0.2); }));
   });
+});
+
+describe('the map in 3D', () => {
+  it('it is the app’s own map: flat, every line at its true length; each of the 24 chords and 12 notes in its three places', () => {
+    const far = (p: number[], q: number[]) => Math.hypot(...p.map((x, i) => x - q[i]));
+    expect(far(place(0, 0, 0), place(1, 0, 0))).toBeCloseTo(Math.log2(3), 9); expect(far(place(0, 0, 0), place(0, 1, 0))).toBeCloseTo(Math.log2(5), 9); expect(far(place(1, 0, 0), place(0, 1, 0))).toBeCloseTo(Math.log2(5), 9);
+    const n = new Map<string, number>(); for (const t of TRIS) n.set(t.name, (n.get(t.name) ?? 0) + 1);
+    expect(TRIS.length).toBe(72); expect(n.size).toBe(24); expect([...n.values()].every(k => k === 3)).toBe(true); expect(TRIS.filter(t => t.own && /^(C|F|G|Am|Dm|Em)$/.test(t.name)).length).toBe(6);
+    // (a note on an edge is drawn at both ends, as on the map: rolled up, each stands in three places)
+    for (let pc = 0; pc < 12; pc++) expect(new Set(NOTES.filter(x => x.pc === pc).map(x => place(x.a, x.b, 1).map(v => (Math.round(v * 1e6) / 1e6 + 0).toFixed(4)).join())).size).toBe(3);
+  });
+  it('rolled up, home faces the reader', () => { const [x, y, z] = facing(onSheet(0, 0, 1), 1, 1); expect(z).toBeGreaterThan(0.9); expect(Math.abs(x)).toBeLessThan(0.4); expect(Math.abs(y)).toBeLessThan(0.1); });
 });

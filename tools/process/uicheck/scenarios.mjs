@@ -1459,7 +1459,7 @@ const gen = await pg.$$eval('aside.panel .pane:not([hidden]) .genre', e => e.map
       const { mkdirSync } = await import('node:fs'), dir = new URL('../../../.ui-check/shots/book-figures-3/', import.meta.url).pathname; mkdirSync(dir, { recursive: true });
       const MAIN = { flip: f => f.locator('g.book-edge[data-move=R]').click(), 'move-diagram': f => f.locator('.book-btn-play').first().click(),
         'neck-triads': f => f.locator('.book-btn[aria-label^="Next"]').click(), 'neck-sixths': f => f.locator('.book-btn[aria-label^="Next"]').click(), 'dominant-of': f => f.locator('.book-seg button[data-v="Em"]').click(),
-        'tritone-pull': f => f.locator('.book-seg button[data-v="Cm"]').click(), 'torus-3d': f => f.locator('input[type=range]').evaluate(e => { e.value = '100'; e.dispatchEvent(new Event('input', { bubbles: true })); }), 'shared-tritone': f => f.locator('.book-btn:has-text("G7")').first().click(), rings: f => f.locator('.book-seg button[data-v="1"]').click(),
+        'tritone-pull': f => f.locator('.book-seg button[data-v="Cm"]').click(), 'torus-3d': f => f.locator('input[type=range]').evaluate(e => { e.value = '1000'; e.dispatchEvent(new Event('input', { bubbles: true })); }), 'shared-tritone': f => f.locator('.book-btn:has-text("G7")').first().click(), rings: f => f.locator('.book-seg button[data-v="1"]').click(),
         'two-rulers': f => f.locator('.book-seg button[data-v="E♭"]').click(), 'five-boxes': f => f.locator('g.book-box.press text').nth(1).click(),
         'neck-box': f => f.locator('.book-seg button[data-v="A"]').click(), 'box-grips': f => f.locator('.book-grip').nth(1).click(),
         'chord-scale': f => f.locator('.book-seg button[data-v="G7"]').click(), 'added-note': f => f.locator('.book-seg button[data-v="D"]').click(),
@@ -1946,6 +1946,32 @@ const gen = await pg.$$eval('aside.panel .pane:not([hidden]) .genre', e => e.map
       { const j = await jolts(0); if (j > 0.05) bad.push(`the view jumps on the way back (a step of ${(j * 100).toFixed(1)}% of its width in one frame)`);
         const k = await jolts(1000); if (k > 0.001) bad.push(`the view moves after the start of the way back (a step of ${(k * 100).toFixed(1)}% of its width): it should ease out once and stay`); }
       check(!bad.length, bad.join(' · ')); } },
+
+  { name: 'torus-3d', finding: 'F248', does: 'Open the ⓘ beside Circle of 5ths: its button offers the whole map rolled up into a torus, in 3D. Click it: the book opens on that figure, drawn in 3D: the app\'s map, flat. Press Roll it up: it becomes a tube, then a torus, the frames coming evenly, and the words beside it say each step; the button then offers to unroll it. Drag it: it turns, and stops by itself. Click a note: that note is named and lit. Turn the wheel over it: the page scrolls. The map behind keeps its place.',
+    async run(t) { const pg = await t.open('/'), bad = []; const errs = []; pg.on('pageerror', e => errs.push(e.message.split('\n')[0]));
+      const view0 = await pg.getAttribute('.mapwrap svg', 'viewBox');
+      await pg.click('button.info[data-kb=circle]'); const tease = pg.locator('.info-pop .info-more'); if (!/torus, in 3D/.test(await tease.textContent())) bad.push('the ⓘ does not offer the torus'); await tease.click();
+      const fig = pg.locator('.book-fig-torus').first(); await fig.waitFor({ timeout: 8000 }); await pg.waitForTimeout(600);
+      const box = await fig.locator('canvas, svg').first().boundingBox(), size = pg.viewportSize(); if (!box || box.y < 0 || box.y + box.height > size.height) bad.push(`the figure is not on screen where the book opens (${JSON.stringify(box)})`);
+      if (!(await fig.locator('canvas').count())) bad.push('drawn without WebGL'); const said = () => fig.locator('.book-readout').textContent(), pic = async () => (await fig.locator('canvas').screenshot()).toString('base64');
+      if (!/^Flat/.test(await said())) bad.push(`it opens as "${await said()}"`); const flat = await pic();
+      await pg.evaluate(() => { const f = window.__fr = []; let l = 0; const tick = n => { if (l) f.push(n - l); l = n; if (f.length < 900 && !window.__stop) requestAnimationFrame(tick); }; requestAnimationFrame(tick);
+        const s = window.__said = [], r = document.querySelector('.book-fig-torus .book-readout'); new MutationObserver(() => s.push(r.textContent.split(/[.:]/)[0])).observe(r, { childList: true, characterData: true, subtree: true }); });
+      await fig.locator('.book-btn-play').click(); if (!(await pg.waitForFunction(() => /^A torus/.test(document.querySelector('.book-fig-torus .book-readout').textContent), null, { timeout: 12000 }).then(() => true, () => false))) bad.push('it never becomes a torus');
+      const { f, s } = await pg.evaluate(() => { window.__stop = true; return { f: window.__fr.slice(5), s: window.__said }; }), slow = f.filter(x => x > 40).length; // (a test browser with no graphics processor draws 3D in software: its frames say nothing about a reader's)
+      const soft = await fig.locator('canvas').evaluate(c => { const g = c.getContext('webgl2'), x = g.getExtension('WEBGL_debug_renderer_info'); return /swiftshader|llvmpipe|software/i.test(x ? g.getParameter(x.UNMASKED_RENDERER_WEBGL) : ''); });
+      if (slow > f.length * (soft ? 0.5 : 0.05)) bad.push(`${slow} of ${f.length} frames took over 40 ms`);
+      if (s.join('|') !== 'The top row comes round to the bottom one|A tube|The tube’s ends come round to each other|A torus') bad.push(`the steps said: ${s.join(' | ')}`);
+      await pg.waitForTimeout(200); if ((await fig.locator('.book-btn-play').textContent()).trim() !== 'Unroll it') bad.push('the button does not offer to unroll it');
+      const ring = await pic(); if (ring === flat) bad.push('the picture did not change');
+      const cx = box.x + box.width / 2, cy = box.y + box.height / 2; await pg.mouse.move(cx, cy); await pg.mouse.down(); await pg.mouse.move(cx + 60, cy + 10, { steps: 6 }); await pg.mouse.up(); await pg.waitForTimeout(2500);
+      const turned = await pic(); if (turned === ring) bad.push('a drag does not turn it'); await pg.waitForTimeout(300); if (await pic() !== turned) bad.push('it does not come to rest');
+      await fig.locator('.book-seg button[data-v=all]').click(); const was = await said(); let lit = was;
+      for (let i = 0; i < 60 && lit === was; i++) { await pg.mouse.click(cx - 110 + (i % 12) * 20, cy + box.height * (0.12 + 0.07 * Math.floor(i / 12))); lit = await said(); } if (lit === was) bad.push('no click lights a note');
+      const top = () => pg.evaluate(() => { let e = document.querySelector('.book-fig-torus'); while (e && !(e.scrollHeight > e.clientHeight + 4 && /auto|scroll/.test(getComputedStyle(e).overflowY))) e = e.parentElement; return e ? e.scrollTop : -1; });
+      const y0 = await top(); await pg.mouse.move(cx, cy); await pg.mouse.wheel(0, 120); await pg.waitForTimeout(300); if (await top() === y0) bad.push('the wheel over it does not scroll the page');
+      if (await pg.getAttribute('.mapwrap svg', 'viewBox') !== view0) bad.push('the app\'s map moved'); if (errs.length) bad.push(errs[0]);
+      check(!bad.length, some(bad, 6)); } },
 
   { name: 'phone', finding: 'U3', does: 'On a phone (390 × 844): the page does not scroll sideways, and after picking a chord its panel is on screen.',
     async run(t) { const pg = await t.open('/?chord=G', { viewport: PHONE, mobile: true }); await pg.waitForTimeout(300);

@@ -10,6 +10,7 @@ import { H, S, closeButton } from './svg';
 import { popupOpen } from './popup';
 import { bookIcon, svgIcon } from './kbLink';
 import { intervalWidget } from '../book/figures/intervalTable';
+import { torusWidget } from '../book/figures/torus3d';
 
 import { ARTICLES, GROUPS, type Article } from './kbData';
 import { ALL_CHAPTERS, chapter, chapterNo, entry, headingId, marksOf, readLink, type Chapter, type Link, type Mark } from '../book/book';
@@ -71,6 +72,8 @@ const widgets = new Map<string, (el: HTMLElement) => void>();
 export const setWidget = (name: string, draw: (el: HTMLElement) => void) => { widgets.set(name, draw); };
 // (the table of intervals is the book's own widget: it comes with the book, not with the main screen)
 widgets.set('intervalTable', intervalWidget);
+// (and so is the map in 3D, rolling up into the torus, F248)
+widgets.set('torus', torusWidget);
 
 export function markdown(text: string, go: (id: string) => void = open): Node[] {
   const out: Node[] = [];

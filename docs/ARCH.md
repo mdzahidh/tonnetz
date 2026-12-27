@@ -132,7 +132,7 @@ Three rules hold the structure together:
 | `ids35.ts`, `listen35.ts` | Parts III to V and the breakouts: the ids of their figures and sounds (book.ts spreads them into its lists, so the parts' builders add lines apart), and what their play buttons sound: grips read string by string (standard tuning, A4 = 440), a note that stops early (`until`) while held notes ring unstruck, a late glide then held (`bend`), each step labeled for its strip; pure, spread into `listen.ts`'s programs |
 | `figures/partThree.ts`, `partFive.ts`, `figures35.css`, `figures5.css` | Chapters 14 to 22's figures by id (render.ts asks after `partOne`); Part V's, the blues, in `partFive.ts` |
 | `figures/chords35.ts`, `neckKit.ts`, `gripGrid.ts`, `moveDiagram.ts` | What they share: a chord's name read into its spelled notes, the move as the app pairs it (`voiceMoves`), a numeral in a key (V7/x for a secondary dominant); a stretch of the neck drawn on its own (never moving the app's picked box), its dots, star and box bands; a small chord grid; the line diagram made playable (`movePanel`) |
-| `figures/flip.ts`, `neckTriads.ts`, `dominantOf.ts`, `sharedTritone.ts`, `tritonePull.ts` (the app's own drawing), `torus3d.ts` (the map rolled up), `rings.ts`, `twoRulers.ts`, `boxesFig.ts`, `gripsFig.ts`, `chordScaleFig.ts`, `addedNote.ts`, `twelveBars.ts`, `bluesBox.ts`, `bluesFit.ts`, `guideTones.ts` | One figure each (two in `boxesFig.ts`, `gripsFig.ts`), as docs/BOOK_FIGURES-III-V.md specifies it, each from the app's own code: `theory.ts` moves and dominants, `transitions.ts` pairing and numerals, `cd.ts` `vl`/`td12`, `voicings.ts` boxes, shapes and close triads, `chordScale.ts`, the blues in `theory.ts`; the platform's two new presets live in `tuning.ts` (`base`, `planks`, `forms`) |
+| `figures/flip.ts`, `neckTriads.ts`, `dominantOf.ts`, `sharedTritone.ts`, `tritonePull.ts` (the app's own drawing), `torus3d.ts` and `sheet3d.ts` (the map rolled up in 3D: `torusModel` on a surface, drawn with WebGL 2 by hand, in plain SVG where there is none; also the lookup's block `{{torus}}`), `rings.ts`, `twoRulers.ts`, `boxesFig.ts`, `gripsFig.ts`, `chordScaleFig.ts`, `addedNote.ts`, `twelveBars.ts`, `bluesBox.ts`, `bluesFit.ts`, `guideTones.ts` | One figure each (two in `boxesFig.ts`, `gripsFig.ts`), as docs/BOOK_FIGURES-III-V.md specifies it, each from the app's own code: `theory.ts` moves and dominants, `transitions.ts` pairing and numerals, `cd.ts` `vl`/`td12`, `voicings.ts` boxes, shapes and close triads, `chordScale.ts`, the blues in `theory.ts`; the platform's two new presets live in `tuning.ts` (`base`, `planks`, `forms`) |
 
 The drawer (`kb.ts`) is the book (decision 39). Its addresses, in its history and in `?kb=`: `book:<chapter>` and
 `book:<chapter>#<section>`, `book:symbols[#id]`, `book:terms[#id]` (the A–Z of terms, each article as its card),
@@ -386,3 +386,23 @@ neck, the chord's view, the key's view and the title read it; no view holds a mo
 **What would reopen it:** scales that are no mode of the major scale as home (harmonic minor's modes).
 
 **Held by:** requirements THEORY-16, MAP-19.
+
+### D7. The map on the main screen stays SVG; WebGL is for what needs a third dimension (2026-12-27, feedback F249)
+
+**Asked:** whether the main map should be drawn with WebGL too, for smoother movement, now that every current browser has it.
+
+**Decided:** no. WebGL 2 can be relied on, but the main map would lose more than it gains:
+- **Text.** The map is mostly names. SVG draws them as sharp as the page's own at every zoom; a WebGL map has to carry its
+  own letters as pictures, softer when zoomed.
+- **Reach.** Each chord and note is a real element: a click, the keyboard, a screen reader, the browser's own search and
+  the tests all find it. In WebGL each of these is built again by hand.
+- **Size of the job.** 72 triangles and 52 notes are little for either. What made movement stutter was drawing the map
+  again at each frame, not SVG: moving what is already drawn (`handle.bend`, the view box) keeps even frames, on a
+  processor four times slower too (`ui-check: circle`, `key-slide`).
+
+The 3D torus is the other case: it bends in space, is turned by hand, and is looked at more than read. It is WebGL, in the
+book, written by hand (no library), fetched with the book.
+
+**What would reopen it:** a map of thousands of shapes, or a movement of it that cannot keep even frames.
+
+**Held by:** requirements MAP-5, MAP-11, KB-22.

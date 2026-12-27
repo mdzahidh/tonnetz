@@ -836,6 +836,8 @@ body *::-webkit-scrollbar-corner { background: transparent; }
 .kb-start-item span, .kb-chapter span { color: var(--mute); font-size: var(--fs-ui); }
 .info-more { display: inline-flex; align-items: center; gap: 6px; margin-top: 8px; border: 0; background: none; padding: 4px 0; color: var(--accent); font-weight: 600; cursor: pointer; }
 .info-more:hover { text-decoration: underline; }
+.info-more.tease { gap: 12px; text-align: left; font-size: inherit; line-height: 1.35; }
+.info-more.tease svg { flex: none; }
 @media (max-width: 720px) {
   .kb-brand { display: none; }
   .kb-main { grid-template-columns: 1fr; grid-template-rows: auto minmax(0, 1fr); }

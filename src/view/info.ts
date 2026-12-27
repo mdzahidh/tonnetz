@@ -65,7 +65,9 @@ function show(key: string | InlineInfo, b: HTMLElement) {
   const kb = typeof key === 'string' ? key : null, a = kb ? article(kb)! : key as InlineInfo, fact = kb ? factOf(kb) : '';
   const x = closeButton('Close');
   x.addEventListener('click', close);
-  const more = H('button', { type: 'button', class: 'info-more' }, 'More in the book', arrow());
+  // (the circle's page of the book shows the whole map rolling up, in 3D: its button says so, F248)
+  const more = kb === 'circle' ? H('button', { type: 'button', class: 'info-more tease' }, ring(), H('span', {}, 'In the book: roll the whole map up into a torus, in 3D'), arrow())
+    : H('button', { type: 'button', class: 'info-more' }, 'More in the book', arrow());
   more.addEventListener('click', () => { close(); if (kb) openKB(kb); });
   pop.replaceChildren(
     H('div', { class: 'info-head' }, H('h3', {}, a.title), x),
@@ -81,6 +83,13 @@ function show(key: string | InlineInfo, b: HTMLElement) {
   left = Math.max(scrollX + 8, Math.min(left, scrollX + innerWidth - w - 8));
   if (r.bottom + 8 + h > innerHeight && r.top - 8 - h > 0) top = r.top - 8 - h + scrollY;
   pop.style.left = `${left}px`; pop.style.top = `${top}px`;
+}
+/** a torus, drawn small: its outline, its hole, two of the lines round it */
+function ring() {
+  const s = S('svg', { viewBox: '0 0 44 28', width: 44, height: 28, 'aria-hidden': 'true', class: 'info-ring' });
+  for (const [d, w] of [['M2 14a20 12 0 1 0 40 0a20 12 0 1 0 -40 0', 1.8], ['M12 12.5q10 7 20 0M14.2 13.6q7.8-5.4 15.6 0', 1.8], ['M7 16.5q15 11 30 0', 1.2], ['M22 16.2q3 5 0 9.8M12.5 14q-3 3.5-3.6 8.4M31.5 14q3 3.5 3.6 8.4', 1.2]] as const)
+    s.append(S('path', { d, fill: 'none', stroke: 'currentColor', 'stroke-width': w, 'stroke-linecap': 'round' }));
+  return s;
 }
 function arrow() {
   const s = S('svg', { viewBox: '0 0 16 16', width: 16, height: 16, 'aria-hidden': 'true' });
