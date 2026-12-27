@@ -905,6 +905,12 @@ table.harm.over .rub { color: #c2410c; }
   .rightcol.folded .rc-tabs { flex-direction: column; align-items: center; gap: 8px; padding: 50px 0 0; }
   .rightcol.folded .rc-tab, .rightcol.folded .rc-tab[aria-selected="true"] { writing-mode: vertical-rl; padding: 12px 6px; background: none; color: var(--ink); letter-spacing: .04em; }
   .rightcol.folded .rc-tab:hover { background: var(--card); border-color: var(--line-strong); }
+  /* floating (F220): over the map and the guitar, under the map's row of buttons, its fold button where the rail has it */
+  .stage.three.float { grid-template-columns: minmax(0, 1fr) 44px; }
+  .stage.float > .rightcol { justify-self: end; width: var(--rw, clamp(330px, 26vw, 480px)); margin-top: 54px; z-index: 9; box-sizing: border-box; border: 1px solid var(--line-strong); border-radius: var(--radius); background: var(--card); box-shadow: -8px 10px 30px rgba(17, 24, 39, .2); gap: 0; }
+  .stage.float > .rightcol .rc-tabs { padding-right: 6px; } .stage.float > .rightcol > .panel { border-width: 1px 0 0; border-radius: 0 0 var(--radius) var(--radius); }
+  .stage.float > .rightcol:not(.folded) .rc-fold { right: 6px; top: -43px; }
+  .stage.float .dock-comp { padding-right: var(--panel-over, 0px); }
 }
 
 /* the neck's controls: a control that does not apply now is dimmed, not removed, so the row never shifts; the
@@ -1109,8 +1115,8 @@ body[data-level="beginner"] .ds-neck .sc-lab:not(.dim) { transform: translateY(3
 /* each a line of its own with a dot, to be read at a glance (F204) */
 .nk-note .said { display: block; position: relative; padding-left: 12px; } .nk-note .said::before { content: ''; position: absolute; left: 1px; top: 6.5px; width: 4px; height: 4px; border-radius: 50%; background: var(--ink-2); }
 .nk-note .gr { font-size: var(--fs-small); color: var(--ink-2); } .vl-see { padding: 0 2px; border: 0; background: none; font: inherit; font-weight: 600; color: var(--accent); cursor: pointer; }
-.vl-why { display: none; position: absolute; left: -10px; bottom: -8px; z-index: 22; padding: 10px 14px; background: var(--card); border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 8px 24px rgba(16, 24, 40, .12); } .vl-why.open { display: flex; gap: 18px; } .vl-why p { margin: 2px 0 0; width: 118px; white-space: normal; line-height: 1.4; }
-.vl-why table { border-collapse: collapse; } .vl-why :is(th, td) { padding: 2px 18px 2px 0; text-align: left; line-height: 17px; color: var(--ink-2); } .vl-why :is(th, td):last-child { padding-right: 0; text-align: right; } .vl-why th { color: var(--ink); } .vl-why th:nth-child(1) { color: var(--mv-from); } .vl-why th:nth-child(2) { color: var(--mv-to); } .vl-why table.of-hand th:nth-child(n) { color: var(--ink); } .vl-why .of-hand :is(th, td) { white-space: nowrap; }
+.vl-why { display: none; position: absolute; left: -10px; bottom: -8px; z-index: 22; padding: 7px 14px; background: var(--card); border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 8px 24px rgba(16, 24, 40, .12); } .vl-why.open { display: flex; gap: 18px; } .vl-why p { margin: 2px 0 0; width: 118px; white-space: normal; line-height: 1.4; }
+.vl-why table { border-collapse: collapse; } .vl-why :is(th, td) { padding: 1px 18px 1px 0; text-align: left; line-height: 16px; color: var(--ink-2); } .vl-why :is(th, td):last-child { padding-right: 0; text-align: right; } .vl-why th { color: var(--ink); } .vl-why th:nth-child(1) { color: var(--mv-from); } .vl-why th:nth-child(2) { color: var(--mv-to); } .vl-why table.of-hand th:nth-child(n) { color: var(--ink); } .vl-why .of-hand :is(th, td) { white-space: nowrap; }
 .vl-why .go td, .vl-why .sum td { color: var(--ink); font-weight: 600; } .vl-why .sum td { border-top: 1px solid var(--line-strong); }
 .nk-note .vl-more { color: var(--warn); } .nk-note .said b + .info { margin-inline: 3px; } .nk-note .ds-how { color: inherit; } .nk-note .mode-chip { padding-block: 0; line-height: 15px; margin-block: -2px; vertical-align: baseline; } .nk-note .info { margin: -4px 0 -4px 5px; vertical-align: -4px; }
 .nk-more { position: absolute; right: 0; bottom: 0; z-index: 21; padding: 0 0 0 10px; border: 0; background: var(--card); font: inherit; font-size: var(--fs-small); font-weight: 600; line-height: 18px; color: var(--accent); cursor: pointer; }

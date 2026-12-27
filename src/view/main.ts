@@ -350,13 +350,22 @@ function setPanel(open: boolean) {
 }
 /** opened or folded by the user: it stays so, whatever is picked, and on the next visit too */
 function choosePanel(open: boolean) { settings.panel = open ? 'open' : 'shut'; save(); setPanel(open); }
+/** under this width the open panel floats over the map and the guitar (F220): nothing under it changes its size or its place. In a wider
+ *  window there is room for both, and with the book pinned (part of the layout, F62) it stands beside them */
+const FLOAT_BELOW = 1600;
+const floats = () => panelOpen && wide.matches && innerWidth < FLOAT_BELOW && !bookTab;
+/** how much of the map's right the floating panel covers */
+const panelOver = () => (floats() ? Math.max(0, Math.round(svg.getBoundingClientRect().right - rightCol.getBoundingClientRect().left)) : 0);
 const sizePanel = () => {
+  const float = floats(); stage.classList.toggle('float', float);
   // never so wide that the map's column (and the neck under it) falls under MAP_MIN (F62): the panel stops there
-  const most = Math.max(300, Math.min(innerWidth * 0.6, stage.clientWidth - 14 - MAP_MIN));
+  const most = Math.max(300, Math.min(innerWidth * 0.6, float ? Infinity : stage.clientWidth - 14 - MAP_MIN));
   const want = bookTab && bookFront ? Math.max(BOOK_W, settings.panelW ?? 0) : settings.panelW;   // (the book in front: its width)
   const w = want === null ? '' : `${Math.round(Math.max(300, Math.min(want, most)))}px`;
   if (panelOpen) { if (w) stage.style.setProperty('--rw', w); else stage.style.removeProperty('--rw'); }
   else stage.style.setProperty('--rw', '44px');
+  // (the Composer alone makes room for it: all its tools and the chord that sounds stay in sight)
+  stage.style.setProperty('--panel-over', float ? `${panelOver()}px` : '0px'); moveCard(0, 0);
   requestAnimationFrame(fitPanels);
 };
 rcFold.addEventListener('click', e => { e.stopPropagation(); choosePanel(!panelOpen); });
@@ -643,10 +652,12 @@ requestAnimationFrame(fitPanels);
 // ---------------------------------------------------------------- the map
 // a fit keeps the map clear of what lies over it (wide screens): the dock at its bottom
 const pz = panZoom(svg, () => wide.matches
-  ? { left: clearBook ? bookOver() : 0, top: topRoom(), bottom: dock.offsetHeight + 10 }   // (the legend floats over the map and takes none of its room, F62)
+  ? { left: clearBook ? bookOver() : 0, top: topRoom(), right: clearRight, bottom: dock.offsetHeight + 10 }   // (the legend floats over the map and takes none of its room, F62)
   : { left: 0, bottom: 0 });
 /** a book floating over the map's left: how much of the map it covers, once the view was centered beside it (F128) */
 let clearBook = false;
+/** and the floating panel over its right, the same: opening it moves nothing, centering and a move shown keep clear of it */
+let clearRight = 0;
 const bookOver = () => {
   if (!document.documentElement.classList.contains('kb-float')) return 0;
   const b = document.querySelector('.kb')?.getBoundingClientRect(), r = svg.getBoundingClientRect();
@@ -683,7 +694,7 @@ function focusBox(): Box | null {
 /** the view centered in the map's free space on what is picked or shown, else on the key; or the whole torus, cut so
  *  that the same stands in its middle (F128) */
 function centerView(whole: boolean) {
-  clearBook = true;
+  clearBook = true; clearRight = panelOver();
   if (!onTorus()) { pz.reset(...resetView()); return; }
   const f = focusBox();
   const w = f ? { center: Math.round((f[0] + f[2] / 2) / xy([1, 0])[0] * 2) / 2, bottom: Math.round(rowAt(-(f[1] + f[3] / 2)) - 1.5) } : homeNear(keyMap().flat, torusAt!);
@@ -1389,7 +1400,7 @@ function showOther() {
   if (!q || !onTorus()) return;
   const ps = q.map(Pflat), pad = 0.45, xs = ps.map(v => v[0]), ys = ps.map(v => v[1]), x = Math.min(...xs) - pad, y = Math.min(...ys) - pad;
   const card = !cardAt.x && !cardAt.y ? lineSlot.firstElementChild?.getBoundingClientRect() : undefined;
-  pz.show([x, y, Math.max(...xs) + pad - x, Math.max(...ys) + pad - y], card && { over: card, boxes: handle.moveBoxes() });
+  const was = clearRight; clearRight = panelOver(); pz.show([x, y, Math.max(...xs) + pad - x, Math.max(...ys) + pad - y], card && { over: card, boxes: handle.moveBoxes() }); clearRight = was;
 }
 // the transition card starts at the map's top right, under its buttons (F150), clear of a book open over the map there; dragged by its head, it keeps its place
 // for the next one, always inside the map
@@ -1399,7 +1410,7 @@ function moveCard(dx: number, dy: number) {
   if (!card) return;
   const wrap = lineSlot.parentElement!.getBoundingClientRect();
   const book = document.documentElement.classList.contains('kb-float') ? document.querySelector('.kb')?.getBoundingClientRect() : undefined;
-  lineSlot.style.right = book?.width && book.right > wrap.right - 60 && book.left > wrap.left + 60 && book.top < wrap.top + 200 ? `${Math.round(wrap.right - book.left + 10)}px` : '';
+  lineSlot.style.right = book?.width && book.right > wrap.right - 60 && book.left > wrap.left + 60 && book.top < wrap.top + 200 ? `${Math.round(wrap.right - book.left + 10)}px` : panelOver() ? `${panelOver() + 10}px` : '';
   const r = card.getBoundingClientRect();
   const home = { left: r.left - cardAt.x, top: r.top - cardAt.y };   // where it sits undragged
   const clamp = (v: number, lo: number, hi: number) => Math.min(Math.max(v, lo), Math.max(lo, hi));
@@ -1548,7 +1559,7 @@ function tellChord(name: string) {
 }
 /** what lies over the map: the strip of its buttons, the neck, a move's card, a book open there (a tag keeps clear of it, F141) */
 const overMap = () => { const r = svg.getBoundingClientRect(), book = document.documentElement.classList.contains('kb-float') ? document.querySelector('.kb') : null;
-  return [new DOMRect(r.left, r.top, r.width, topRoom()), ...[dock, lineSlot.firstElementChild, book].flatMap(e => e ? [e.getBoundingClientRect()] : [])]; };
+  return [new DOMRect(r.left, r.top, r.width, topRoom()), ...[dock, lineSlot.firstElementChild, book, floats() ? rightCol : null].flatMap(e => e ? [e.getBoundingClientRect()] : [])]; };
 new ResizeObserver(() => requestAnimationFrame(() => { if (settings.mode === 'key') handle?.retag(); })).observe(dock);
 const typedShape = (c: TypedChord) => ({ name: c.name, root: pcOf(c.root), shape: c.shape, notes: c.notes });
 const readName = (n: string) => { const r = readChord(n); return r.ok ? r.chord : null; };
@@ -1608,7 +1619,7 @@ for (let i = 0; i < 12; i++) {
   const key = (root: number, k: '' | 'm') => {
     const b = H('button', { type: 'button', 'data-r': root, 'data-k': k }, tonicName(root, k) + k);
     // (the key already home: the map comes back to its own part, whatever is picked and shown kept, MAP-19)
-    b.addEventListener('click', () => { if (!home[2] && home[0] === root && home[1] === k && settings.mode === 'key') { if (!pz.busy()) { seatedAt = null; clearBook = false; pz.reset(...resetView()); } } else setHome([root, k]); });
+    b.addEventListener('click', () => { if (!home[2] && home[0] === root && home[1] === k && settings.mode === 'key') { if (!pz.busy()) { seatedAt = null; clearBook = false; clearRight = 0; pz.reset(...resetView()); } } else setHome([root, k]); });
     scaleTip(b, () => ({ ...modeScale(tonicName(r, ''), k ? 5 : 0, settings.level), name: `${tonicName(root, k)} ${k ? 'minor' : 'major'}`, more: '' }));
     return b;
   };
@@ -1983,7 +1994,7 @@ new ResizeObserver(() => { if (bookTab) requestAnimationFrame(() => dispatchEven
 
 // ---------------------------------------------------------------- go
 window.addEventListener('hashchange', () => { const h = parseHash(); if (h && placeId(h) !== placeId(place)) setHome(h.key, h.mode); });
-window.addEventListener('resize', () => { draw(); composer.fit(); });
+window.addEventListener('resize', () => { sizePanel(); draw(); composer.fit(); });
 // (a link that holds a progression opens on it)
 if (composer.linked) settings.composerOpen = true;
 if (settings.composerOpen) playedLater();
