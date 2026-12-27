@@ -13,7 +13,7 @@ import { onMenu } from './menu';
 import { playShape, playSong } from './play';
 import { popup } from './popup';
 import { addIcon, sameChord } from './progRow';
-import { BPM, change, clear, gripOf, gripText, isTriad, lengthOf, LONGEST, moveInto, moveSong, moveTo, heardAt, passAt, passes, pitches, playedLength, plays, put, putAt, readSong, remove, removeRest, repeatAt, repeatBar, repeatSpan, repeatTimes, setLength, setStart, slotAt, startOf, TIMES, writeSong, type Repeat, type Slot, type Song } from './song';
+import { BPM, change, clear, clearSpan, gripOf, gripText, isTriad, lengthOf, LONGEST, moveInto, moveSong, moveSpan, heardAt, passAt, passes, pitches, playedLength, plays, put, putAt, putPassage, readSong, remove, removeRest, removeSpan, repeatAt, repeatBar, repeatPassage, repeatSpan, repeatTimes, setLength, setStart, slotAt, startOf, TIMES, writeSong, type Repeat, type Slot, type Song } from './song';
 import { nameOf, patternOf, PATTERNS, STRUM, strokes } from './strum';
 import { H, S } from './svg';
 import { pcOf, pretty } from './theory';
@@ -66,7 +66,7 @@ export function makeComposer(host: Host) {
   /** what the user chose, kept; and whether the song is too long for one row: only then do rows show anything else, and only then is
    *  there a button for them (F219). `rows` is the two together */
   let paged = false, over = false, need = 0;
-  let past: Song[] = [], next: Song[] = [], clip: Slot | null = null, menu: 'add' | 'more' | 'repeat' | 'strum' | null = null;
+  let past: Song[] = [], next: Song[] = [], clip: Slot[] | null = null, menu: 'add' | 'more' | 'repeat' | 'strum' | null = null;
   /** where it was paused, in beats, and the slot it was started from; `stop` while it plays */
   /** `played`: how far the playing had come, repeats counted, to go on from in the same time round */
   let played = 0, paused: number | null = null, from = 0, stop: (() => void) | null = null;
@@ -93,12 +93,17 @@ export function makeComposer(host: Host) {
   }
 
   // ---- drawn
-  const bar = H('div', { class: 'cbar', role: 'toolbar', 'aria-label': 'Composer' }), track = H('div', { class: 'ctrack', role: 'listbox', 'aria-label': 'The progression' }), scroll = H('div', { class: 'cscroll' }, track);
+  const bar = H('div', { class: 'cbar', role: 'toolbar', 'aria-label': 'Composer' }), track = H('div', { class: 'ctrack', role: 'listbox', 'aria-multiselectable': 'true', 'aria-label': 'The progression' }), scroll = H('div', { class: 'cscroll' }, track);
   const el = H('section', { class: 'composer', 'aria-label': 'Composer', tabindex: '0' }, bar, H('div', { class: 'cwrap' }, scroll));
   /** what is chosen, said to a screen reader; kept in place while the rest is drawn afresh */
   const live = H('p', { class: 'sr-only', 'aria-live': 'polite' }); el.append(live);
   popup({ el: () => bar.querySelector('.cmenu-host.open'), open: () => !!menu && el.isConnected, close: () => { menu = null; drawBar(); }, back: () => el });
   const here = (): Slot | undefined => song.slots[song.at];
+  /** the other end of a passage chosen by ⇧ and a click (F236), from the chord chosen; null: that chord alone. The one chosen stays
+   *  the one chosen in every view; what is done here is done to the passage */
+  let far: number | null = null;
+  const span = (): [number, number] => (far === null ? [song.at, song.at] : [Math.min(song.at, far), Math.max(song.at, far)]);
+  const passage = () => { const [a, z] = span(); return song.slots.slice(a, z + 1); };
   const called = (n: string) => { const { key, lv } = host.read(); return lv === 'beginner' ? beginnerChordName(n, key) : n; };
   // where each beat stands: a bar is as wide as its shortest chord needs, so every name can be read
   const BEAT = 22, EDGE = 10;   // room at the left for the marker on the first beat
@@ -162,7 +167,7 @@ export function makeComposer(host: Host) {
   const slotOf = (c: TypedChord): Slot => { const g = host.drawn(c); return { name: c.name, beats: meter, ...(g && plays(g, c) ? { grip: g } : {}) }; };
   function drawBar() {
     lit = -1;
-    const s = here(), lone = !s, { key } = host.read();
+    const s = here(), lone = !s, { key } = host.read(), many = far !== null, [first, end] = span(), held = passage(), them = many ? 'them' : 'it', beats = held.reduce((n, x) => n + x.beats, 0);
     const tempo = H('input', { type: 'text', inputmode: 'numeric', class: 'cbpm', 'aria-label': 'Beats a minute', title: 'Tempo: type a number', value: String(bpm) });
     tempo.addEventListener('focus', () => tempo.select());
     tempo.addEventListener('change', () => { const v = Math.round(Number(tempo.value)); if (v) bpm = Math.max(BPM[0], Math.min(BPM[1], v)); tempo.value = String(bpm); keep(); if (stop) { pause(); play(); } else drawBar(); });
@@ -186,11 +191,11 @@ export function makeComposer(host: Host) {
       group('Add at the marker', 'cg-add', menuOf('add', btn('add', 'Add a chord', () => { menu = menu === 'add' ? null : 'add'; drawBar(); }), () => { const os = host.offers();
         return os.length ? os.map(o => line(() => { menu = null; add([slotOf(o.c)], true); }, H('b', {}, called(o.c.name)), H('span', {}, o.what))) : [H('p', {}, 'Pick a chord on the map, or type one in the Chord box.')]; }),
         btn('rest', 'Insert a rest', () => add([{ name: null, beats: meter }], true))),
-      group('The chord chosen', 'cg-chord' + (lone ? '' : ' on'), btn('left', 'Move it earlier, before the one at its left (⇧←)', () => edit(x => moveTo(x, x.at - 1)), { off: lone || song.at < 1 }), btn('right', 'Move it later, after the one at its right (⇧→)', () => edit(x => moveTo(x, x.at + 2)), { off: lone || song.at >= song.slots.length - 1 }),
-        btn('minus', 'Shorter by a beat', () => edit(x => setLength(x, s!.beats - 1)), { off: lone || s.beats < 2 }), H('span', { class: 'cbeats' }, H('b', {}, s ? String(s.beats) : '–'), s?.beats === 1 ? 'beat' : 'beats'),
-        btn('plus', 'Longer by a beat, taken from what follows', () => edit(x => setLength(x, s!.beats + 1)), { off: lone || s.beats >= LONGEST }),
-        btn('clear', 'Clear: leave a rest, so what follows keeps its beat (⌫)', () => wipe(), { off: !s?.name }), btn('del', s && !s.name ? 'Delete the rest: the chord beside it fills its beats, and the barlines stay (⌫)' : 'Delete: take it out and close the gap (⇧⌫)', () => cut(), { off: lone })),
-      group('Repeat', 'cg-rep', menuOf('repeat', btn('repeat', s?.rep ? 'Repeat: how many times' : 'Repeat this bar', () => { if (menu === 'repeat') { menu = null; drawBar(); } else repeats(); }, { on: !!s?.rep, off: lone }), () => { const r = here()?.rep; if (!r) return [];
+      group(many ? 'The passage chosen' : 'The chord chosen', 'cg-chord' + (lone ? '' : ' on'), btn('left', `Move ${them} earlier, before the one at ${many ? 'their' : 'its'} left (⇧←)`, () => shift(-1), { off: lone || first < 1 }), btn('right', `Move ${them} later, after the one at ${many ? 'their' : 'its'} right (⇧→)`, () => shift(1), { off: lone || end >= song.slots.length - 1 }),
+        btn('minus', 'Shorter by a beat', () => edit(x => setLength(x, s!.beats - 1)), { off: lone || many || s.beats < 2 }), H('span', { class: 'cbeats' }, H('b', {}, s ? String(beats) : '–'), s && beats === 1 ? 'beat' : 'beats'),
+        btn('plus', 'Longer by a beat, taken from what follows', () => edit(x => setLength(x, s!.beats + 1)), { off: lone || many || s.beats >= LONGEST }),
+        btn('clear', `Clear: leave ${many ? 'rests' : 'a rest'}, so what follows keeps its beat (⌫)`, () => wipe(), { off: !held.some(x => x.name) }), btn('del', many ? 'Delete: take them out and close the gap (⇧⌫)' : s && !s.name ? 'Delete the rest: the chord beside it fills its beats, and the barlines stay (⌫)' : 'Delete: take it out and close the gap (⇧⌫)', () => cut(), { off: lone })),
+      group('Repeat', 'cg-rep', menuOf('repeat', btn('repeat', s?.rep ? 'Repeat: how many times' : many ? 'Repeat them' : 'Repeat this bar', () => { if (menu === 'repeat') { menu = null; drawBar(); } else repeats(); }, { on: !!s?.rep, off: lone || !s.rep && held.some(x => x.rep) }), () => { const r = here()?.rep; if (!r) return [];
         const to = (n: number) => { edit(x => repeatTimes(x, r, n), false); menu = n > 1 ? 'repeat' : null; drawBar(); };
         return [H('div', { class: 'ctimes' }, H('span', {}, 'Played'), btn('minus', 'One time fewer', () => to(r.n - 1), { off: r.n < 3 }), H('b', {}, String(r.n)), btn('plus', 'One time more', () => to(r.n + 1), { off: r.n >= TIMES }), H('span', {}, 'times')), H('p', {}, 'Drag its two signs to make it longer or shorter.'), line(() => { to(1); el.focus({ preventScroll: true }); }, 'Take the repeat away')]; })),
       group('History', 'cg-past', btn('undo', `Undo (${CMD}Z)`, () => step(past, next), { off: !past.length }), btn('redo', `Redo (${MAC ? '⇧⌘Z' : 'Ctrl+Shift+Z'})`, () => step(next, past), { off: !next.length })),
@@ -199,7 +204,7 @@ export function makeComposer(host: Host) {
   const before = (): { row: string; meter?: number; bpm?: number; strum?: string; flat?: boolean; shuffle?: boolean } | null => { try { const b = JSON.parse(localStorage.getItem(`${STORE}-before`) ?? 'null'); return b?.row ? b : null; } catch { return null; } };
   /** the home a progression was in before it was moved to another, for undo */
   const homes = new WeakMap<Song, string>();
-  const tellOut = () => { const s = here(); live.textContent = !s ? 'Empty' : `${s.name ? called(s.name) : 'A rest'}${isTriad(s) ? ', a triad' : ''}, ${s.beats} beat${s.beats > 1 ? 's' : ''}, bar ${Math.floor(startOf(song.slots, song.at) / meter) + 1}`; };
+  const tellOut = () => { const s = here(); live.textContent = far !== null ? `${passage().length} chosen, ${passage().map(x => (x.name ? called(x.name) : 'a rest')).join(', ')}` : !s ? 'Empty' : `${s.name ? called(s.name) : 'A rest'}${isTriad(s) ? ', a triad' : ''}, ${s.beats} beat${s.beats > 1 ? 's' : ''}, bar ${Math.floor(startOf(song.slots, song.at) / meter) + 1}`; };
   /** beats as time at the tempo, as a player's transport shows it (F155): 0:05 */
   const clock = (beats: number) => { const s = Math.floor(beats * 60 / bpm + 1e-6); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; };
   const at = () => paused ?? (song.slots.length ? startOf(song.slots, song.at) : 0);
@@ -207,7 +212,7 @@ export function makeComposer(host: Host) {
   function draw() {
     if (!host.read().open) { host.changed(); return; }
     measure(); drawBar();
-    const { slots, at } = song, by = TOP + TALL + 4, BASS = bassH(), ROW = rowH(), bars = perBeat.length, inside: (Node)[] = [];
+    const { slots, at } = song, [first0, end0] = span(), by = TOP + TALL + 4, BASS = bassH(), ROW = rowH(), bars = perBeat.length, inside: (Node)[] = [];
     const lines = barL[bars - 1] + 1, one = lines === 1, sum = one ? endX(bars - 1) : 0, place = (l: number) => `top:${l * ROW}px;height:${ROW}px;`;
     el.classList.toggle('inrows', rows); track.style.width = one && over ? `${sum + 40}px` : '100%'; track.style.height = `${lines * ROW}px`; scroll.style.height = rows ? `${host.height(lines, ROW)}px` : '';
     const starts = new Set(slots.flatMap((s, i) => (s.rep && slots[i - 1]?.rep !== s.rep ? [startOf(slots, i)] : [])));
@@ -223,8 +228,8 @@ export function makeComposer(host: Host) {
       const a = startOf(slots, i), z = a + s.beats, c = s.name ? chordOf(s.name) : null, g = gripOf(s), name = s.name ? called(s.name) : '', tri = isTriad(s);
       for (let b = a; b < z;) {      // (a chord held over a barline: a box in each bar)
         const e = Math.min(z, (Math.floor(b / meter) + 1) * meter), w = X(e - 1e-9) - X(b) - 5, first = b === a;
-        const box = H('div', { class: `cslot${i === at ? ' sel' : ''}${first ? '' : ' held'}${e < z ? ' on-over' : ''}${s.name ? '' : ' rest'}${w < 18 + 7.8 * (first ? name || 'rest' : 'held').length + (tri ? 34 : 0) ? ' tight' : ''}`, 'data-i': i, ...(first ? { role: 'option', 'aria-selected': String(i === at), 'aria-label': `${s.name ? name : 'A rest'}${tri ? ', a triad' : ''}, ${s.beats} beat${s.beats > 1 ? 's' : ''}` } : { 'aria-hidden': 'true' }), style: `left:${X(b) + 3}px;top:${lineOf(b) * ROW + TOP}px;width:${w}px;height:${TALL}px`,
-          title: `${s.name ? name : 'A rest'}, ${s.beats} beat${s.beats > 1 ? 's' : ''}${g ? `, ${tri ? `a triad, ${flat ? 'strummed' : 'played one note at a time'}, ` : 'played '}${gripText(g)}. Press it to see it on the neck; drag it to another place` : ''}` },
+        const box = H('div', { class: `cslot${i === at ? ' sel' : ''}${far !== null && i >= first0 && i <= end0 ? ' among' : ''}${first ? '' : ' held'}${e < z ? ' on-over' : ''}${s.name ? '' : ' rest'}${w < 18 + 7.8 * (first ? name || 'rest' : 'held').length + (tri ? 34 : 0) ? ' tight' : ''}`, 'data-i': i, ...(first ? { role: 'option', 'aria-selected': String(i >= first0 && i <= end0), 'aria-label': `${s.name ? name : 'A rest'}${tri ? ', a triad' : ''}, ${s.beats} beat${s.beats > 1 ? 's' : ''}` } : { 'aria-hidden': 'true' }), style: `left:${X(b) + 3}px;top:${lineOf(b) * ROW + TOP}px;width:${w}px;height:${TALL}px`,
+          title: `${s.name ? name : 'A rest'}, ${s.beats} beat${s.beats > 1 ? 's' : ''}${g ? `, ${tri ? `a triad, ${flat ? 'strummed' : 'played one note at a time'}, ` : 'played '}${gripText(g)}. Press it to see it on the neck; drag it to another place; ⇧ and a click on another chooses all between` : ''}` },
           ...(!first ? s.name ? [H('em', {}, 'held')] : [] : s.name ? [H('b', {}, name), ...(tri ? [H('em', { class: 'ctri' }, 'triad')] : [])] : [w < 34 ? icon('rest') : H('em', {}, 'rest')]));
         box.addEventListener('pointerdown', ev => grab(ev, i));
         const edge = (start: boolean) => { const h = H('span', { class: `clen${start ? ' a' : ''}`, title: start ? 'Drag to start it earlier or later' : 'Drag to end it earlier or later' }); h.addEventListener('pointerdown', ev => stretch(ev, i, start)); box.append(h); };
@@ -261,7 +266,7 @@ export function makeComposer(host: Host) {
   }
   /** the slot at hand marked and in sight, without drawing the rest again */
   function mark(i: number, on = false) {
-    track.querySelectorAll<HTMLElement>('.cslot').forEach(b => { const me = Number(b.dataset.i) === i; b.classList.toggle('sel', me); if (b.hasAttribute('aria-selected')) b.setAttribute('aria-selected', String(me)); b.classList.toggle('sounding', me && on); });
+    track.querySelectorAll<HTMLElement>('.cslot').forEach(b => { const me = Number(b.dataset.i) === i; b.classList.toggle('sel', me); if (far === null) b.classList.remove('among'); if (b.hasAttribute('aria-selected')) b.setAttribute('aria-selected', String(me)); b.classList.toggle('sounding', me && on); });
   }
   const down = (l: number) => { const h = rowH(), t = l * h; if (t < scroll.scrollTop || t + h > scroll.scrollTop + scroll.clientHeight + 1) scroll.scrollTop = t + h > scroll.scrollTop + scroll.clientHeight && t > scroll.scrollTop ? t + h - scroll.clientHeight : t; };
   const reveal = () => { const s = here(); if (!s) return; if (barL[barL.length - 1]) { down(lineOf(startOf(song.slots, song.at))); return; } const a = X(startOf(song.slots, song.at)), z = a + Math.min(scroll.clientWidth - 40, X(startOf(song.slots, song.at) + s.beats - 1e-9) - a);
@@ -272,19 +277,28 @@ export function makeComposer(host: Host) {
   const tell = () => { const s = here(), c = s?.name ? chordOf(s.name) : null; if (c) host.show(c, gripOf(s!)); };
   const endOf = (s: Song) => (s.slots.length ? startOf(s.slots, s.at) + s.slots[s.at].beats : 0);
   /** `mark`: where the marker goes; else it stays at the end of the slot chosen if it stood there, or goes to its start */
-  function edit(f: (s: Song) => Song, say = true, mark?: (to: Song) => number) {
+  /** `other`: the other end of a passage that stays chosen */
+  function edit(f: (s: Song) => Song, say = true, mark?: (to: Song) => number, other: number | null = null) {
     halt(); const to = f(song), end = paused !== null && paused === endOf(song); menu = null;
     if (to.slots === song.slots || JSON.stringify(to) === JSON.stringify(song)) { drawBar(); return; }
-    past.push(song); if (past.length > 100) past.shift(); next = []; song = to; paused = !to.slots.length ? null : mark ? mark(to) : end ? endOf(to) : null; keep(); draw(); reveal(); tellOut(); if (say) tell();
+    past.push(song); if (past.length > 100) past.shift(); next = []; song = to; far = other; paused = !to.slots.length ? null : mark ? mark(to) : end ? endOf(to) : null; keep(); draw(); reveal(); tellOut(); if (say) tell();
   }
   function step(a: Song[], b: Song[]) { const to = a.pop(); if (!to) return; halt();
     const home = homes.get(to), now = host.read().key.tonic; if (home) homes.set(song, now);      // (moved to another key: undone, the key goes back too)
-    b.push(song); song = to; paused = null; keep(); if (home && home !== now) host.move(home); draw(); reveal(); tellOut(); tell(); }
+    b.push(song); song = to; far = paused = null; keep(); if (home && home !== now) host.move(home); draw(); reveal(); tellOut(); tell(); }
   // in at the marker, which then stands after what was added, so the next one follows it (F159)
   const add = (slots: Slot[], say: boolean, after = false) => { const b = at(); edit(s => (after ? put(s, slots) : putAt(s, slots, b)), say, endOf); };
   // a rest is left with the marker on it, to be filled; a gap closed, with the marker where it closed
-  const wipe = () => edit(clear, true, s => startOf(s.slots, s.at)), cut = () => { const b = song.slots.length ? startOf(song.slots, song.at) : 0; if (here()?.name) edit(remove, true, () => b); else edit(x => removeRest(x, meter)); };
-  function choose(i: number) { halt(); paused = null; song = { ...song, at: Math.max(0, Math.min(song.slots.length - 1, i)) }; draw(); reveal(); tellOut(); tell(); }
+  // (a passage as one chord: cleared, taken out, moved in one piece and still chosen then)
+  const wipe = () => { const [a, z] = span(); edit(far === null ? clear : x => clearSpan(x, a, z), true, s => startOf(s.slots, s.at)); };
+  const carry = (gap: number) => { const [a, z] = span(), n = moveSpan(song, a, z, gap); edit(() => n, true, undefined, far === null ? null : far + n.at - song.at); }, shift = (by: -1 | 1) => { const [a, z] = span(); if (by < 0 ? a > 0 : z < song.slots.length - 1) carry(by < 0 ? a - 1 : z + 2); };
+  /** copied, put in at the marker; with a passage chosen, after it: never into its middle */
+  const paste = () => { if (!clip) return; const [, z] = span(), what = clip, b = far === null ? at() : startOf(song.slots, z) + song.slots[z].beats; edit(s => putPassage(s, what, b), true, endOf); };
+  const copy = () => { clip = passage(); };
+  /** ⇧ and a click: from the chord chosen to this one */
+  function reach(i: number) { if (song.at < 0) { choose(i); return; } halt(); far = i === song.at ? null : i; menu = null; const x = scroll.scrollLeft, y = scroll.scrollTop; draw(); scroll.scrollLeft = x; scroll.scrollTop = y; tellOut(); }
+  const cut = () => { if (far !== null) { const [a, z] = span(), b = startOf(song.slots, a); edit(x => removeSpan(x, a, z), true, () => b); return; } const b = song.slots.length ? startOf(song.slots, song.at) : 0; if (here()?.name) edit(remove, true, () => b); else edit(x => removeRest(x, meter)); };
+  function choose(i: number) { halt(); far = paused = null; song = { ...song, at: Math.max(0, Math.min(song.slots.length - 1, i)) }; draw(); reveal(); tellOut(); tell(); }
   /** the marker after the last chord, where the next one goes (F187) */
   function toEnd() { choose(song.slots.length - 1); from = paused = lengthOf(song.slots); drawBar(); head(paused); }
   // a chord dragged: between two others, or onto a rest; its edges: where it starts and ends (F214). A press without a drag chooses it
@@ -303,48 +317,53 @@ export function makeComposer(host: Host) {
     addEventListener('pointermove', mv); addEventListener('pointerup', end); addEventListener('pointercancel', end);
   }
   function stretch(e: PointerEvent, i: number, start: boolean) {
-    if (e.button) return;
-    halt(); const was: Song = { ...song, at: i }, a = startOf(song.slots, i), z = a + song.slots[i].beats; let to = was;
+    if (e.button || e.shiftKey) return;
+    halt(); far = null; const was: Song = { ...song, at: i }, a = startOf(song.slots, i), z = a + song.slots[i].beats; let to = was;
     drag(e, (x, far, y) => { if (!far) return; const n = start ? setStart(was, z - beatAt(x, y)) : setLength(was, beatAt(x, y) - a); if (n.slots[n.at].beats === to.slots[to.at].beats) return; to = n; song = n; draw(); },
       ok => { song = was; if (ok) edit(() => to); else choose(i); });
   }
   /** a repeat's sign dragged: to the nearest edge between two chords, a barline before any other */
   function bracket(e: PointerEvent, rep: Repeat, end: boolean) {
     if (e.button) return;
-    halt(); const was = song, [a, z] = repeatAt(was.slots, rep), edges = [...was.slots.keys(), was.slots.length].map(i => startOf(was.slots, i)); let to = was;
+    halt(); far = null; const was = song, [a, z] = repeatAt(was.slots, rep), edges = [...was.slots.keys(), was.slots.length].map(i => startOf(was.slots, i)); let to = was;
     drag(e, (x, far, y) => { if (!far) return; const b = beatAt(x, y), off = (i: number) => Math.abs(edges[i] - b) + (edges[i] % meter && i < edges.length - 1 ? 0.75 : 0), k = edges.reduce((m, _, i) => (off(i) < off(m) ? i : m), 0);
       const n = repeatSpan(was, rep, end ? a : Math.min(k, z), end ? Math.max(k - 1, a) : z); if (writeSong(n.slots, meter) === writeSong(song.slots, meter)) return; to = n; song = n; draw(); },
       ok => { song = was; if (ok) edit(() => to, false); else { choose(a); menu = 'repeat'; drawBar(); } });
   }
   function grab(e: PointerEvent, i: number) {
     if (e.button || MAC && e.ctrlKey) return;      // (⌃ and a click is the Mac's right click)
+    if (e.shiftKey) { e.preventDefault(); e.stopPropagation(); el.focus({ preventScroll: true }); reach(i); return; }
+    const [first, end] = far !== null && i >= span()[0] && i <= span()[1] ? span() : [i, i], group = end > first;      // (one of a passage dragged: all of it)
     halt(); let gap: number | null = null, rest: number | null = null, held: HTMLElement | null = null;
     // what is held, lifted off the timeline, goes with the pointer; its place stays as an outline (F154)
     const box = e.currentTarget as HTMLElement, hold = e.clientX - box.getBoundingClientRect().left, holdY = e.clientY - box.getBoundingClientRect().top;
     const wipe = () => track.querySelectorAll('.cdrop, .into').forEach(m => { if (m.classList.contains('cdrop')) m.remove(); else m.classList.remove('into'); });
     drag(e, (x, far, y) => {
       if (!far) return;
-      if (!held) { held = box.cloneNode(true) as HTMLElement; held.classList.add('cheld'); held.removeAttribute('data-i'); track.append(held); el.classList.add('dragging'); }
+      if (!held) { held = box.cloneNode(true) as HTMLElement; held.classList.add('cheld'); held.removeAttribute('data-i'); if (group) held.replaceChildren(H('b', {}, `${end - first + 1} chosen`)), held.style.minWidth = '76px'; track.append(held); el.classList.add('dragging'); }
       held.style.left = `${x - hold}px`; if (rows) held.style.top = `${y - holdY}px`;
-      wipe(); gap = rest = null; track.querySelectorAll<HTMLElement>(`.cslot[data-i="${i}"]`).forEach(b => b.classList.add('moving'));
+      wipe(); gap = rest = null; track.querySelectorAll<HTMLElement>('.cslot').forEach(b => { if (b !== held && b.dataset.i && +b.dataset.i >= first && +b.dataset.i <= end) b.classList.add('moving'); });
       const { slots } = song, b = beatAt(x, y), k = b >= lengthOf(slots) ? slots.length : slotAt(slots, b), s = slots[k];
-      if (s && k !== i && !s.name && slots[i].name) { rest = k; track.querySelectorAll(`.cslot[data-i="${k}"]`).forEach(m => m.classList.add('into')); return; }
+      if (!group && s && k !== i && !s.name && slots[i].name) { rest = k; track.querySelectorAll(`.cslot[data-i="${k}"]`).forEach(m => m.classList.add('into')); return; }
       const g = s && b - startOf(slots, k) > s.beats / 2 ? k + 1 : k;
-      if (g === i || g === i + 1) return;
+      if (g >= first && g <= end + 1) return;
       gap = g; track.append(H('div', { class: 'cdrop', style: `top:${lineOf(Math.min(startOf(slots, g), lengthOf(slots) - 1e-9)) * rowH() + TOP - 6}px;left:${X(Math.min(startOf(slots, g), lengthOf(slots) - 1e-9)) - 1}px;height:${TALL + 8}px` }));
-    }, ok => { wipe(); held?.remove(); el.classList.remove('dragging'); if (!ok) { choose(i); return; } track.querySelectorAll('.moving').forEach(b => b.classList.remove('moving')); const s = { ...song, at: i }; if (rest !== null) edit(() => moveInto(s, rest!)); else if (gap !== null) edit(() => moveTo(s, gap!)); else choose(i); });
+    }, ok => { wipe(); held?.remove(); el.classList.remove('dragging'); if (!ok) { choose(i); return; } track.querySelectorAll('.moving').forEach(b => b.classList.remove('moving')); const s = { ...song, at: i }; if (rest !== null) edit(() => moveInto(s, rest!)); else if (gap !== null) { if (group) carry(gap); else edit(() => moveSpan(s, i, i, gap!)); } else if (group) draw(); else choose(i); });
   }
-  const repeats = () => { if (!here()?.rep) edit(x => repeatBar(x, meter), false); menu = here()?.rep ? 'repeat' : null; drawBar(); };
+  const repeats = () => { const [a, z] = span(); if (!here()?.rep) edit(x => (far === null ? repeatBar(x, meter) : repeatPassage(x, a, z)), false); menu = here()?.rep ? 'repeat' : null; drawBar(); };
   // a right click on a chord or a rest chooses it, and offers what the toolbar and the keys do with it (F233)
   onMenu(track, e => {
     const box = (e.target as Element).closest<HTMLElement>('.cslot'), i = Number(box?.dataset.i), s = box ? song.slots[i] : undefined; if (!s) return false;
-    const c = s.name ? chordOf(s.name) : null, own = gripOf(s), neck = c && host.drawn(c), to = neck && own && neck.join() !== own.join() && plays(neck, c!) ? neck : null, held = clip;   // (the neck's shape, before the choice turns the neck to this one)
-    halt(); if (i !== song.at) choose(i);
-    const put = (x: Slot) => edit(q => putAt(q, [x], startOf(q.slots, i)), true, endOf), offer = host.offers()[0];
-    const does = (name: string, go: () => void, keys?: string): Item => ({ name, keys, go: () => { go(); el.focus({ preventScroll: true }); } });
+    const c = s.name ? chordOf(s.name) : null, own = gripOf(s), neck = c && host.drawn(c), to = neck && own && neck.join() !== own.join() && plays(neck, c!) ? neck : null, held = clip, copied = !held ? '' : held.length > 1 ? `the ${held.length} copied` : held[0].name ? called(held[0].name) : 'the rest';   // (the neck's shape, before the choice turns the neck to this one)
+    halt(); const does = (name: string, go: () => void, keys?: string): Item => ({ name, keys, go: () => { go(); el.focus({ preventScroll: true }); } });
+    if (far !== null && i >= span()[0] && i <= span()[1]) { const all = passage(), said = all.some(x => x.name);
+      openMenu(`${all.length} chosen`, [...(said ? [does('Hear them', () => { playSong(all.map(x => { const g = gripOf(x); return { notes: g && pitches(g), beats: x.beats, ...how(x) }; }), { bpm, meter, from: 0, click: () => false, again: () => false, tick: () => false, done: () => {} }); })] : []),
+        ...(all.some(x => x.rep) ? [] : [does('Repeat them', repeats)]), does('Copy', copy, `${CMD}C`), ...(held ? [does(`Paste ${copied} after them`, paste, `${CMD}V`)] : []), ...(said ? [does('Clear: leave rests', wipe, '⌫')] : []), does('Delete', cut, '⇧⌫')], e); return; }
+    if (i !== song.at || far !== null) choose(i);
+    const put = (...xs: Slot[]) => edit(q => putPassage(q, xs, startOf(q.slots, i)), true, endOf), offer = host.offers()[0];
     const items = c ? [...(own ? [does('Hear it', () => { playShape(pitches(own), () => {}); })] : []), ...(to ? [does(`Use the guitar’s shape: ${gripText(to)}`, () => edit(q => change(q, { name: c.name, grip: to })))] : []),
-      does(s.rep ? 'Repeat: how many times' : 'Repeat this bar', repeats), does('Copy', () => { clip = s; }, `${CMD}C`), ...(held ? [does(`Paste ${held.name ? called(held.name) : 'the rest'} before it`, () => put(held))] : []), does('Clear: leave a rest', wipe, '⌫'), does('Delete', cut, '⇧⌫')]
-      : [...(offer ? [does(`Put ${called(offer.c.name)} here`, () => put(slotOf(offer.c)))] : []), ...(held?.name ? [does(`Paste ${called(held.name)} here`, () => put(held))] : []), does('Delete the rest', cut, '⌫')];
+      does(s.rep ? 'Repeat: how many times' : 'Repeat this bar', repeats), does('Copy', copy, `${CMD}C`), ...(held ? [does(`Paste ${copied} before it`, () => put(...held))] : []), does('Clear: leave a rest', wipe, '⌫'), does('Delete', cut, '⇧⌫')]
+      : [...(offer ? [does(`Put ${called(offer.c.name)} here`, () => put(slotOf(offer.c)))] : []), ...(held?.some(x => x.name) ? [does(`Paste ${copied} here`, () => put(...held))] : []), does('Delete the rest', cut, '⌫')];
     openMenu(c ? called(c.name) : 'Rest', items, e);
   });
   // a press anywhere but on a chord: the marker goes to the nearest beat, and follows a drag; under the pointer, a faint one
@@ -364,6 +383,7 @@ export function makeComposer(host: Host) {
   // ---- played
   function play() {
     if (!song.slots.length) return;
+    if (far !== null) { far = null; draw(); }
     const end = paused !== null && paused >= lengthOf(song.slots), b0 = end ? 0 : at(); const on = resume && !end; if (!on) from = b0; resume = false;   // (at the very end: from the top)
     let was = -1, round = 0; const slots = song.slots, order = passes(slots), p0 = on ? played : heardAt(slots, b0), sounds = slots.map(s => { const g = gripOf(s); return g && pitches(g); }), hows = slots.map(how), bars = strokes(patternOf(strum), meter, shuffle);
     stop = playSong(order.map(p => ({ notes: sounds[p.i], beats: slots[p.i].beats, start: p.start, ...hows[p.i] })), { bpm, meter, from: p0, click: () => click, again: () => loop,
@@ -388,11 +408,12 @@ export function makeComposer(host: Host) {
     if (onButton || e.altKey) return;
     if (cmd && k === 'z') { if (e.shiftKey) step(next, past); else step(past, next); }
     else if (cmd && k === 'y') step(next, past);
-    else if (cmd && k === 'c' && s) clip = s; else if (cmd && k === 'x' && s) { clip = s; cut(); } else if (cmd && k === 'v' && clip) add([clip], true);
+    else if (cmd && k === 'c' && s) copy(); else if (cmd && k === 'x' && s) { copy(); cut(); } else if (cmd && k === 'v' && clip) paste();
     else if (cmd || e.metaKey || e.ctrlKey) return;
-    else if (e.shiftKey && k === 'arrowleft') { if (song.at > 0) edit(x => moveTo(x, x.at - 1)); } else if (e.shiftKey && k === 'arrowright') { if (s && song.at < song.slots.length - 1) edit(x => moveTo(x, x.at + 2)); }
+    else if (e.shiftKey && k === 'arrowleft') shift(-1); else if (e.shiftKey && k === 'arrowright') shift(1);
+    else if (k === 'escape' && far !== null) choose(song.at);
     else if (k === 'arrowleft') choose(song.at - 1); else if (k === 'arrowright') choose(song.at + 1); else if (k === 'home') choose(0); else if (k === 'end') toEnd();
-    else if ((k === 'backspace' || k === 'delete') && s) { if (e.shiftKey || !s.name) cut(); else wipe(); }
+    else if ((k === 'backspace' || k === 'delete') && s) { if (e.shiftKey || !passage().some(x => x.name)) cut(); else wipe(); }
     else return;
     e.preventDefault(); e.stopPropagation();
   });

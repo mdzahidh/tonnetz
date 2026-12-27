@@ -26,7 +26,8 @@ export interface GripHost {
 interface Step { g: Frets; f: Fingers }
 interface Edit { was: TypedChord | null; at: 'sel' | 'other'; where: string; now: Step; back: Step[];
   /** the shape as it is being typed (F232), while that is what was done last; `fresh`: just opened */
-  text?: string; typed?: boolean; fresh?: boolean }
+  text?: string; typed?: boolean; fresh?: boolean;
+  /** the place clicked last and whether a note was there, and a second click on it: the shape is done (F235) */ tap?: { on: boolean }; done?: boolean }
 let ed: Edit | null = null;
 const EMPTY: Frets = [null, null, null, null, null, null];
 const fingersOf = (g: Frets): Fingers => [...(heldBy(g) ?? EMPTY)];
@@ -57,6 +58,11 @@ export function drawGrip(el: HTMLElement, o: GripHost & { tabs: HTMLElement; lev
   const again = () => drawGrip(el, o);
   const step = (n: Step) => { e.back.push(e.now); e.now = n; e.text = undefined; e.typed = false; again(); };
   const put = (s: number, x: number | null) => { const n = [...g]; n[s] = x; step({ g: n, f: fingersOf(n) }); };
+  /** a click on a place on the neck: a note put there, or taken off. A double click leaves it there and is Done, where the shape can be */
+  const press = (ev: MouseEvent, s: number, fr: number, on: boolean) => {
+    ev.stopPropagation(); if (ev.detail > 2) return;
+    if (ev.detail === 2 && e.tap) { if (e.tap.on) e.now = e.back.pop() ?? e.now; e.tap = undefined; e.done = true; again(); return; }
+    e.tap = { on }; put(s, on ? null : fr); };
   const half = e.text === undefined ? null : typedGrip(e.text), off = half && 'said' in half ? half : null;      // (typed, and not yet a shape)
   const undo = () => { if (off) { e.text = undefined; e.typed = false; again(); return; } const b = e.back.pop(); if (b) { e.now = b; e.text = undefined; e.typed = false; again(); } };
   const cancel = () => { end(); o.look(null); o.redraw(); };
@@ -77,7 +83,7 @@ export function drawGrip(el: HTMLElement, o: GripHost & { tabs: HTMLElement; lev
     for (let fr = 0; fr <= LAST_FRET; fr++) {
       const on = g[s] === fr, x1 = fr ? wire(fr - 1) : x(0) - 14, x2 = fr ? wire(fr) : wire(0) - 1, what = on ? (fr ? 'take the finger off' : 'mute the string') : fr ? `${noteAt(s, fr).name}` : 'let the string ring open';
       const t = S('g', { class: `gr-at${on ? ' on' : ''}`, 'data-at': `${s}-${fr}` }); t.append(S('title', {}, `String ${6 - s}, ${fr ? `fret ${fr}` : 'open'}: ${what}`), S('rect', { x: x1, y: y(s) - 15, width: x2 - x1, height: 30, fill: 'transparent' }), ...(on ? [] : [S('circle', { cx: x(fr), cy: y(s), r: DOT, class: 'gr-ghost' })]));
-      t.addEventListener('click', ev => { ev.stopPropagation(); put(s, on ? null : fr); }); svg.append(t);
+      t.addEventListener('click', ev => press(ev, s, fr, on)); svg.append(t);
     }
     if (g[s] === null) { const cx = x(0), cy = y(s); svg.append(S('path', { d: `M${cx - 4.500} ${cy - 4.500}l9 9M${cx + 4.500} ${cy - 4.500}l-9 9`, class: 'fd-x gr-x' })); }
   }
@@ -92,7 +98,7 @@ export function drawGrip(el: HTMLElement, o: GripHost & { tabs: HTMLElement; lev
     const n = noteAt(s, fr), one = !!c && !c.unnamed && pcOf(c.root) === pcAt(s, fr) ? ' one' : '', d = S('g', { class: `sc-note gr-note${one}`, 'data-at': `${s}-${fr}` });
     d.append(S('title', {}, `${n.name}${n.iv ? `: ${n.iv}` : ''} (string ${6 - s}, ${fr ? `fret ${fr}` : 'open'}). Click to ${fr ? 'take it off' : 'mute it'}${fr && !beginner ? '; right-click for its finger' : ''}`), S('circle', { cx: x(fr), cy: y(s), r: DOT, class: `sc-dot${one}` }),
       S('text', { x: x(fr), y: y(s) + (n.iv ? 0.200 : 4), class: `sc-lab${one}`, 'text-anchor': 'middle' }, n.name), ...(n.iv ? [S('text', { x: x(fr), y: y(s) + 8.800, class: `sc-iv${one}`, 'text-anchor': 'middle' }, n.iv)] : []));
-    d.addEventListener('click', ev => { ev.stopPropagation(); put(s, null); });
+    d.addEventListener('click', ev => press(ev, s, fr, true));
     if (fr && !beginner) onMenu(d, at => openMenu(s, at));
     svg.append(d);
     if (!fr) return;
@@ -124,9 +130,10 @@ export function drawGrip(el: HTMLElement, o: GripHost & { tabs: HTMLElement; lev
   const side = H('div', { class: 'ds-side gr-side' }, o.tabs, ...(e.was ? [H('div', { class: 'gr-head' }, H('span', { class: 'k' }, `${e.was.name}, changed by hand`))] : []),
     H('div', { class: 'gr-row' }, H('b', { class: `gr-name${c?.unnamed ? ' long' : ''}`, 'aria-live': 'polite' }, name), H('label', { class: 'gr-shape' }, H('span', { class: 'k' }, 'Shape'), text)),
     H('div', { class: 'gr-row' }, hearButton(name, some && !off ? g : null, off ? off.said : 'Put a finger on the neck to hear it'), btn('ricon gr-undo', [drawn('M6 3 3 6l3 3M3 6h7a3.500 3.500 0 0 1 0 7H7')], 'Undo', undo, !e.back.length && !off),
-      btn('gr-btn go', ['Done'], can ? `Use this shape${c!.unnamed ? '' : `: ${c!.name}`} (Enter)` : why, finish, !can), btn('gr-btn', ['Cancel'], 'Leave it as it was (Esc)', cancel)),
+      btn('gr-btn go', ['Done'], can ? `Use this shape${c!.unnamed ? '' : `: ${c!.name}`} (Enter, or double-click its last note)` : why, finish, !can), btn('gr-btn', ['Cancel'], 'Leave it as it was (Esc)', cancel)),
     H('div', { class: 'cc-notes' }, ...lines));
   el.replaceChildren(H('div', { class: 'dock-scale' }, side, H('div', { class: 'ds-neck' }, svg)));
+  if (e.done) { e.done = false; if (can) { finish(); return; } }
   // (ready to type in; not by touch, where the keyboard would cover the neck)
   if (e.fresh) { e.fresh = false; if (matchMedia('(pointer: fine)').matches) { text.focus({ preventScroll: true }); text.select(); } }
 }

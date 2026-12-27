@@ -1418,6 +1418,7 @@ svg.map .seam path, .seam-key path { fill: var(--accent); }
 .cslot.on-over { border-right-style: dashed; border-radius: 6px 0 0 6px; } .cslot.held { border-left-style: dashed; border-radius: 0 6px 6px 0; } .cslot.held.on-over { border-radius: 0; }
 .cslot:hover { border-color: var(--ink-2); }
 .cslot.sel { border-color: var(--mv-from); box-shadow: inset 0 0 0 1.5px var(--mv-from), inset 0 0 0 3px var(--card); }
+.cslot.among { border-color: var(--mv-from); outline: 3px solid color-mix(in srgb, var(--mv-from) 35%, transparent); outline-offset: 0; }
 .cslot.sounding { border-color: var(--accent); box-shadow: inset 0 0 0 2.5px var(--accent), inset 0 0 0 4px var(--card); }
 .cslot.moving { border-style: dashed; box-shadow: none; background: transparent; } .cslot.moving > * { opacity: .25; }
 .cslot.cheld { z-index: 6; margin-top: -5px; pointer-events: none; border: 2px solid var(--mv-from); background: var(--fill, var(--card)); box-shadow: 0 10px 22px rgba(16, 24, 40, .32); }

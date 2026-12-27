@@ -5,7 +5,7 @@ import { chordOf } from '../src/view/chordRead';
 import { tonicName } from '../src/view/homeMap';
 import { broken, heard, schedule } from '../src/view/play';
 import { chordsOf, modeOf, progressionsOf } from '../src/view/progressions';
-import { clear, gripOf, gripText, isTriad, lengthOf, LONGEST, MOST, moveInto, moveNames, moveSong, moveTo, plays, put, putAt, readSong, remove, removeRest, setLength, setStart, slotAt, usualGrip, writeSong, type Song } from '../src/view/song';
+import { clear, clearSpan, gripOf, gripText, isTriad, lengthOf, LONGEST, MOST, moveInto, moveNames, moveSong, moveSpan, moveTo, plays, put, putAt, putPassage, readSong, remove, removeRest, removeSpan, repeatPassage, setLength, setStart, slotAt, usualGrip, writeSong, type Song } from '../src/view/song';
 import { nameOf, patternOf, PATTERNS, STRUM, strokes, strummed } from '../src/view/strum';
 import { pcOf } from '../src/view/theory';
 import { numeralFor, type Key } from '../src/view/transitions';
@@ -69,6 +69,26 @@ describe('the timeline (DO-6, DO-14)', () => {
   it('a shape moves with its chord where the hand can keep it, else the chord takes its usual one', () => {
     expect(writeSong(moveSong(readSong('F.4.133211_C.4.x32010_r', 4), 'C', 'D'), 4)).toBe('G.4.355433_D_r');
     for (const b of KEYS) for (const s of moveSong(readSong('F.4.133211_Dm7.4.x57565_G7.4.353433', 4), 'C', b.tonic)) expect(s.grip && plays(s.grip, chordOf(s.name!)!), s.name!).toBe(true);
+  });
+});
+describe('a passage chosen (F236, DO-24)', () => {
+  it('moves in one piece, the chord chosen in it still chosen, and a passage of one as a chord does', () => {
+    const s = song('C_G.2_Am_F.3_Dm', 2);
+    expect(out(moveSpan(s, 1, 2, 0))).toBe('G.2_Am_C_F.3_Dm'); expect(moveSpan(s, 1, 2, 0).at).toBe(1); expect(out(moveSpan(s, 1, 2, 5))).toBe('C_F.3_Dm_G.2_Am'); expect(moveSpan(s, 1, 2, 5).at).toBe(4);
+    for (const g of [1, 2, 3]) expect(out(moveSpan(s, 1, 2, g))).toBe(out(s));
+    for (let i = 0; i < 5; i++) for (let g = 0; g <= 5; g++) expect(out(moveSpan({ ...s, at: i }, i, i, g))).toBe(out(moveTo({ ...s, at: i }, g)));
+    for (let a = 0; a < 5; a++) for (let z = a; z < 5; z++) for (let g = 0; g <= 5; g++) { const m = moveSpan({ ...s, at: a }, a, z, g); expect(total(m)).toBe(total(s)); expect(m.slots[m.at].name).toBe(s.slots[a].name); }
+  });
+  it('is cleared to rests, or taken out with its time', () => {
+    const s = song('C_G.2_Am_F', 2); expect(out(clearSpan(s, 1, 2))).toBe('C_r.2_r_F'); expect(out(removeSpan(s, 1, 2))).toBe('C_F'); expect(removeSpan(s, 0, 3)).toEqual({ slots: [], at: -1 });
+  });
+  it('is repeated just as it is, and never round another repeat; a repeat wholly in it goes with it', () => {
+    const r = repeatPassage(song('C_G_Am_F', 1), 1, 2); expect(out(r)).toMatch(/^C_x2_G_Am/); expect(out(repeatPassage(r, 0, 3))).toBe(out(r));
+    const m = moveSpan(r, 1, 2, 0); expect(m.slots.map(x => x.name).join(' ')).toBe('G Am C F'); expect(m.slots.map(x => !!x.rep)).toEqual([true, true, false, false]); expect(moveSpan(r, 2, 3, 0).slots.map(x => !!x.rep)).toEqual([false, false, false, true]);
+  });
+  it('pasted, keeps each chord’s time: a rest gives way to it, and what is left of the rest stays', () => {
+    const add = [{ name: 'Dm', beats: 1 }, { name: 'G', beats: 2 }];
+    expect(out(putPassage(song('C_r_F', 1), add, 4))).toBe('C_Dm.1_G.2_r.1_F'); expect(out(putPassage(song('C_F'), add, 4))).toBe('C_Dm.1_G.2_F'); expect(out(putPassage(song('C_r.2_F'), [add[0]], 4))).toBe('C_Dm.2_F');
   });
 });
 describe('put in at the marker (DO-14, F159)', () => {

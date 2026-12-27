@@ -1820,20 +1820,30 @@ const MAC = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent);
 const syncBuild = () => {
   svg.classList.toggle('building', !!building);
   for (const [b, of, i] of [[buildBtn, 'from', chordIn], [toBuild, 'to', toIn]] as const) { const on = building === of; b.setAttribute('aria-pressed', String(on)); i.classList.toggle('target', on);
-    b.title = on ? 'Building: click notes on the map to add them or take them out, or a chord to put it in. Click here when done'
+    b.title = on ? 'Building: click notes on the map to add them or take them out, or a chord to put it in. Double-click the last one, or click here, when done'
       : of === 'to' ? 'Build the chord to go to: click its notes, or a chord, on the map' : `Build the chord: click its notes on the map (or ${MAC ? '⌘' : 'Ctrl'} + click them at any time)`; } };
 const arm = (of: 'from' | 'to') => { building = building === of ? null : of; syncBuild(); syncTo(); };
 buildBtn.addEventListener('click', () => arm('from')); toBuild.addEventListener('click', () => arm('to')); syncBuild();
 /** a chord clicked on the map: chosen, or put in "to" while that box is being built */
 function pickTri(t: MapTriangle) { if (building === 'to' && settings.mode === 'key') setTo(triadName(triadOf(t))); else select(t); }
+/** what the last click while building found, for a double click: what was clicked twice is in, and the building is done (F235) */
+let tap: { back: (() => void) | null } | null = null;
 svg.addEventListener('click', e => {
+  if (building && settings.mode === 'key' && e.detail > 1) {
+    if (e.detail === 2 && (tap || (e.target as Element).closest('g.tri'))) { e.stopPropagation(); e.preventDefault(); tap?.back?.(); tap = null; arm(building); } else if (e.detail > 2) { e.stopPropagation(); e.preventDefault(); }
+    if (e.defaultPrevented) return;
+  }
+  tap = null;
   const n = (e.target as Element).closest<SVGElement>('g.note'), held = MAC ? e.metaKey : e.ctrlKey; if (!n || settings.mode !== 'key' || e.defaultPrevented || !(building || held)) return;
   e.stopPropagation(); e.preventDefault();
   const p = n.dataset.n!.split(',').map(Number) as Pt, { name, alt } = noteNames(p);
   if (building === 'to') {
     const c = toChord(), now = toggleNote(c ? fromBass(c) : toNote ? [toNote] : [], name, alt);
+    const text = c?.name ?? '', one = toNote; if (building) tap = { back: now.length < (c ? c.notes.length : one ? 1 : 0) ? () => setTo(text, one) : null };
     setTo(now.length > 1 ? readNotes(now)?.name ?? '' : '', now.length === 1 ? now[0] : null); return;
   }
+  const { was, now } = toggled(p), name0 = sourceChord()?.name, one = selNote;
+  if (building) tap = { back: now.length < was.length ? () => (name0 ? goNamed(name0, whereNow()) : selectNote(one)) : null };
   toggleIn(p);
 }, true);
 /** a note of the map put into the chord on display, or taken out of it */

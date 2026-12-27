@@ -152,12 +152,29 @@ export function setStart({ slots, at }: Song, to: number): Song {
   return keep([...before, { ...here, beats }, ...slots.slice(at + 1)], before.length);
 }
 /** moved between two others: `gap` counts the places between slots, 0 before the first */
-export function moveTo({ slots, at }: Song, gap: number): Song {
-  if (gap === at || gap === at + 1 || !slots[at]) return { slots, at };
-  const rest = slots.filter((_, i) => i !== at), to = gap > at ? gap - 1 : gap;
-  // (a repeat of one chord goes along with it, but not into another)
-  const me = slots[at], alone = me.rep && !rest.some(s => s.rep === me.rep) && !(rest[to - 1]?.rep && rest[to - 1].rep === rest[to]?.rep);
-  return keep([...rest.slice(0, to), ...(alone ? [me] : joined([me], rest[to - 1], rest[to])), ...rest.slice(to)], to);
+export const moveTo = (song: Song, gap: number): Song => moveSpan(song, song.at, song.at, gap);
+/** a passage, from slot `a` to slot `z`, moved between two others in one piece; the slot chosen in it stays chosen */
+export function moveSpan({ slots, at }: Song, a: number, z: number, gap: number): Song {
+  if (gap >= a && gap <= z + 1 || !slots[a] || !slots[z]) return { slots, at };
+  const held = slots.slice(a, z + 1), rest = [...slots.slice(0, a), ...slots.slice(z + 1)], to = gap > z ? gap - held.length : gap;
+  // (a repeat that is wholly in it goes along with it, but not into another)
+  const inside = !!rest[to - 1]?.rep && rest[to - 1].rep === rest[to]?.rep, whole = (s: Slot) => !!s.rep && !inside && !rest.some(r => r.rep === s.rep);
+  return keep([...rest.slice(0, to), ...held.flatMap(s => (whole(s) ? [s] : joined([s], rest[to - 1], rest[to]))), ...rest.slice(to)], to + at - a);
+}
+/** a passage taken out, its time kept as rests; or with its time, what follows closing the gap */
+export const clearSpan = ({ slots }: Song, a: number, z: number): Song => keep(slots.map((s, i) => (i >= a && i <= z ? restFor(s, s.beats) : s)), a);
+export const removeSpan = ({ slots }: Song, a: number, z: number): Song => keep(slots.filter((_, i) => i < a || i > z), a);
+/** a passage repeated just as it is, twice; not where a repeat is in it already, since repeats do not stand in one another */
+export function repeatPassage({ slots, at }: Song, a: number, z: number): Song {
+  if (slots.slice(a, z + 1).some(s => s.rep)) return { slots, at };
+  const rep = { n: 2 }; return { slots: slots.map((s, i) => (i >= a && i <= z ? { ...s, rep } : s)), at };
+}
+/** a passage put in at the marker, each chord for its own time: a rest there gives way to it, what is left of the rest staying a rest */
+export function putPassage(song: Song, add: Slot[], beat: number): Song {
+  const { slots } = song, i = slots.length ? slotAt(slots, beat) : -1, here = slots[i];
+  if (add.length < 2 || !here || here.name || beat >= lengthOf(slots)) return putAt(song, add, beat);
+  const left = here.beats - lengthOf(add);
+  return keep([...slots.slice(0, i), ...joined(add, here, here), ...(left > 0 ? [restFor(here, left)] : []), ...slots.slice(i + 1)], i + add.length - 1);
 }
 /** moved onto a rest: it fills the rest's time and leaves one behind */
 export function moveInto({ slots, at }: Song, rest: number): Song {
