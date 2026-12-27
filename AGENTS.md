@@ -122,7 +122,8 @@ remove a temporary `tests/zz-*` file by name with `bash bin/tidy <file>`; never 
      walk is needed; if so, `bash bin/ui-check --changed`. A scenario you added or changed: `--only <name>`.
    - a change to what the app says fails the text snapshot (`snapshots/`): read the diff, and accept only
      what the task meant (`npx vitest run -u tests/panels.test.ts tests/textsnap.test.ts`);
-   - the full walk in both browsers is for after a series of tasks (CLAUDE.md, *Running the checks*);
+   - never the complete walk for one task: it runs once at the end of a batch, nightly and before a deploy
+     (CLAUDE.md, *Running the checks*);
    - for anything on screen, **look at it**: `bash bin/shot '/?chord=G7#9m' --level beginner` saves four
      pictures (WebKit and Chromium, light and dark) under `.ui-check/shots/`. The address takes `#<root
      0–11><m for minor>` for the key, `?chord=`, `?note=`, `?view=blues`, `?kb=`; `--phone` and
