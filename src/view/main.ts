@@ -441,7 +441,7 @@ const composer = makeComposer({
     add(own, 'on display'); add(look, 'the quick look'); add(toChord(), 'in the “to” box'); return all;
   },
   show: (c, grip) => { askShape(c, grip); chooseChord(c); },
-  sound: (c, grip) => { if (c) askShape(c, grip ?? null); if (settings.mode === 'key') { soundChord(c); return; } if (c) { handle.select(null); handle.chord(typedShape(c), 'pick', null); showCard(c); } else { handle.chord(null); paintBlues(); showCard(null); } },
+  sound: (c, grip) => { if (c) askShape(c, grip ?? null); if (settings.mode === 'key') soundChord(c); else bluesSound(c); },
   // (a chord wears the color its triangle has on the map; in the blues, its three chords do)
   fill: c => { const f = settings.mode !== 'blues' ? model && chordFill(c, model, layersNow(), enc(), keyPcs(keyOf()))
     : triadQ(c) === '' && blues(bluesRoot()).chords.some(x => pcOf(x.root) === pcOf(c.root)) ? MAJOR_FILL : null; return f ? [f, inkOver(f)] : null; },
@@ -462,6 +462,8 @@ function chooseChord(c: TypedChord) {
 }
 /** what was added is said where the user is: the Composer's tab counts it, and lights for a moment */
 function flashComposer() { const b = compName.b; b.classList.remove('added'); void b.offsetWidth; b.classList.add('added'); }
+/** a chord as it sounds in the Blues view: drawn on the map and the neck; null: what was picked comes back */
+function bluesSound(c: TypedChord | null) { if (c) { handle.select(null); handle.chord(typedShape(c), 'pick', null); showCard(c); } else { handle.chord(null); paintBlues(); showCard(null); } }
 function takeChords(cs: TypedChord[]) { composer.take(cs); flashComposer(); }
 const toComposer = {
   take: (c: TypedChord, grip: (number | null)[] | null) => { composer.addShape(c, grip); flashComposer(); },
@@ -1045,6 +1047,7 @@ function drawBlues() {
   // still reaches the whole map
   fitOnce(bluesFit ?? undefined);
   showBluesLegend();
+  requestAnimationFrame(syncAddress);
 }
 /** home's own view, in its tab: the key's (or the mode's), or the blues' */
 function drawHomePane() {
@@ -1052,7 +1055,7 @@ function drawHomePane() {
   const b = blues(bluesRoot());
   renderBlues(homePane, { root: bluesRoot(), relMajor: spellUp(bluesRoot(), 2, 3), chord: bluesChord, bar: bluesBarIdx, lead: bluesLead(), level: settings.level }, {
     bar: i => { const c = b.chords.indexOf(b.form[i]); [bluesBarIdx, bluesChord] = bluesBarIdx === i ? [null, null] : [i, c]; selected = null; selNote = null; draw(); },
-    preview: showMove,
+    preview: showMove, take: takeChords, form: xs => { composer.takeBars(xs); flashComposer(); }, sound: bluesSound,
   });
 }
 /** a chord or a note clicked in the blues: what it is in the blues, and only that */
@@ -1812,7 +1815,8 @@ let opened = false;
 function syncAddress() {
   if (!opened) return;
   const u = new URL(location.href), src = settings.mode === 'key' ? sourceChord() : null, set = (k: string, v: string) => { if (v) u.searchParams.set(k, v.replace(/♯/g, '#').replace(/♭/g, 'b')); else u.searchParams.delete(k); };
-  set('view', settings.mode === 'blues' ? 'blues' : ''); set('chord', src?.name ?? ''); set('to', src ? toChord()?.name ?? '' : ''); set('note', !src && selNote && settings.mode === 'key' ? noteNames(selNote).name : '');
+  const own = settings.mode === 'blues' ? bluesChord !== null ? blues(bluesRoot()).chords[bluesChord].name : selected ? triadName(triadOf(selected)) : '' : src?.name ?? '';
+  set('view', settings.mode === 'blues' ? 'blues' : ''); set('chord', own); set('to', src ? toChord()?.name ?? '' : ''); set('note', !own && selNote ? noteNames(selNote).name : '');
   if (u.href !== location.href) try { history.replaceState(history.state, '', u); } catch { /* the browser limits how often */ }
 }
 // Beginner: typing offers the key's own chords and their 7ths (any chord is still read)
@@ -1988,12 +1992,14 @@ startCounting();
 }
 { // a link can open a chord: ?chord=Am selects it on the map (Key view)
   const q = new URLSearchParams(location.search), any = q.get('chord') ?? '', c = any.match(/^([A-G][♯♭#b]?)(m?)$/);
-  if (c && settings.mode === 'key') goChord(c[1].replace('#', '♯').replace(/(?<=.)b$/, '♭'), c[2] as '' | 'm');
+  const three = settings.mode === 'blues' ? blues(bluesRoot()).chords.findIndex(x => readName(any)?.name === readName(x.name)!.name) : -1;
+  if (three >= 0) { bluesChord = three; showOnNeck('chord'); draw(); }
+  if (c) goChord(c[1].replace('#', '♯').replace(/(?<=.)b$/, '♭'), c[2] as '' | 'm');
   // ?note=C selects the drawn copy of that note nearest the home chord (Key view)
   const nq = new URLSearchParams(location.search).get('note')?.match(/^([A-G][♯♭#b]?)$/);
   if (!c && any && settings.mode === 'key') goNamed(any);
   if (any && q.get('to')) setTo(q.get('to')!);
-  const mm = settings.mode === 'key' ? model : undefined;   // drawn by setHome above
+  const mm = model as MapModel | undefined;   // drawn by setHome above
   if (nq && mm) {
     const pc = pcOf(nq[1].replace('#', '♯').replace(/(?<=.)b$/, '♭')), star = mm.triangles.find(t => t.star)?.place;
     const [, a0, b0] = star ?? ['up', 0, 0];

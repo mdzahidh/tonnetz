@@ -2,7 +2,7 @@
 // is heard is what is said: from chord to chord each voice moves as the app's voice line says (voiceMoves), over the
 // chord's bass. `voicing` is pure; the rest is Web Audio, one source a note.
 import { arriving, guitar, nearest } from './guitars';
-import { strummed, type Stroke } from './strum';
+import { strummed, swung, type Stroke } from './strum';
 import { pcOf } from './theory';
 import { voiceMoves } from './transitions';
 
@@ -67,8 +67,8 @@ function whenReady(begin: () => (() => void) | null, stopped: () => void): () =>
   void w.then(() => { if (!off) { stopNow = null; stop = begin(); } });
   return () => { if (stop) stop(); else { off = true; stopNow = null; } };
 }
-/** play the chords, `sec` seconds each; `step(i)` as each begins, `step(null)` once at the end or when stopped. Call it inside the click handler: Safari starts sound only there */
-export function playChords(chords: Sounding[], step: (i: number | null) => void, sec = 1.15): boolean {
+/** play the chords, `sec` seconds each, or each its own; `step(i)` as each begins, `step(null)` once at the end or when stopped. Call it inside the click handler: Safari starts sound only there */
+export function playChords(chords: Sounding[], step: (i: number | null) => void, sec: number | number[] = 1.15): boolean {
   stopPlaying();
   const a = audio(); if (!a) return false;
   const { c, bus } = a, live: Live = new Set(), timers: number[] = [], vs = voicing(chords);
@@ -78,7 +78,7 @@ export function playChords(chords: Sounding[], step: (i: number | null) => void,
   const chord = (i: number) => {
     if (over) return;
     step(i);
-    const t0 = c.currentTime + 0.02, dur = sec * (i === vs.length - 1 ? 1.8 : 1);
+    const t0 = c.currentTime + 0.02, dur = (typeof sec === 'number' ? sec : sec[i] ?? 1.15) * (i === vs.length - 1 ? 1.8 : 1);
     vs[i].forEach((m, k) => {
       const t = t0 + k * 0.014;      // a light strum, the bass first
       if (pluck(c, bus, live, m, t, dur, k ? 1 : 1.2)) return;
@@ -95,20 +95,20 @@ export function playChords(chords: Sounding[], step: (i: number | null) => void,
 
 // ---------------------------------------------------------------- in time (the Composer)
 /** `start`: the beat it stands at on the timeline, where a repeat plays it at another (the metronome counts the bars as written) */
-export interface Timed { notes: number[] | null; beats: number; start?: number; /** a note at a time, not together (a triad, F211) */ broken?: boolean; /** the strokes of a bar it is strummed with; none: struck once (F212) */ strum?: Stroke[] | null }
+export interface Timed { notes: number[] | null; beats: number; start?: number; /** a note at a time, not together (a triad, F211) */ broken?: boolean; /** the strokes of a bar it is strummed with; none: struck once (F212) */ strum?: Stroke[] | null; /** its eighths long and short (F213) */ shuffle?: boolean }
 /** what sounds together: from the lowest note, or on an upstroke from the highest; `rings`: how long each, where they differ */
 export interface Sound { at: number; beats: number; ms: number[]; rings?: number[]; up?: boolean; loud?: number }
 /** three notes one at a time, up and back (low, middle, high, middle) in eighth notes, begun afresh with each chord; quicker in a chord too short for all
  *  three. Each rings until its string is struck again */
-export function broken(ms: number[], beats: number): { at: number; beats: number; m: number }[] {
-  const step = Math.min(0.5, beats / 3), n = Math.floor(beats / step + 1e-6), of = (k: number) => [0, 1, 2, 1][k % 4], ks = [...Array(n).keys()];
-  return ks.map(k => { const next = ks.find(j => j > k && of(j) === of(k)); return { at: k * step, beats: (next === undefined ? beats : next * step) - k * step, m: ms[of(k)] }; });
+export function broken(ms: number[], beats: number, shuffle = false): { at: number; beats: number; m: number }[] {
+  const step = Math.min(0.5, beats / 3), n = Math.floor(beats / step + 1e-6), of = (k: number) => [0, 1, 2, 1][k % 4], ks = [...Array(n).keys()], time = (k: number) => swung(k, step, shuffle && step === 0.5);
+  return ks.map(k => { const next = ks.find(j => j > k && of(j) === of(k)); return { at: time(k), beats: (next === undefined ? beats : time(next)) - time(k), m: ms[of(k)] }; });
 }
 /** what sounds when, in beats from `from`: each slot's notes (the rest of one it starts inside), and the metronome's
  *  clicks, the first of each bar marked. Pure */
 export function schedule(slots: Timed[], from: number, meter: number): { notes: Sound[]; clicks: { at: number; first: boolean }[]; end: number } {
   let t = 0;
-  const notes = slots.flatMap((s): Sound[] => { const a = t; t += s.beats; const b = Math.max(a, from); if (s.notes?.length === 3 && s.broken) return broken(s.notes, s.beats).filter(x => a + x.at >= from - 1e-6).map(x => ({ at: a + x.at - from, beats: x.beats, ms: [x.m] })); if (s.notes && s.strum && t > b) return strummed(s.notes, s.start ?? a, s.beats, s.strum, meter, b - a).map(h => ({ ...h, at: a + h.at - from })); return s.notes && t > b ? [{ at: b - from, beats: t - b, ms: s.notes }] : []; });
+  const notes = slots.flatMap((s): Sound[] => { const a = t; t += s.beats; const b = Math.max(a, from); if (s.notes?.length === 3 && s.broken) return broken(s.notes, s.beats, s.shuffle).filter(x => a + x.at >= from - 1e-6).map(x => ({ at: a + x.at - from, beats: x.beats, ms: [x.m] })); if (s.notes && s.strum && t > b) return strummed(s.notes, s.start ?? a, s.beats, s.strum, meter, b - a).map(h => ({ ...h, at: a + h.at - from })); return s.notes && t > b ? [{ at: b - from, beats: t - b, ms: s.notes }] : []; });
   const clicks: { at: number; first: boolean }[] = []; let u = 0;
   for (const s of slots) { for (let k = Math.max(0, Math.ceil(from - u)); k < s.beats; k++) clicks.push({ at: u + k - from, first: ((s.start ?? u) + k) % meter === 0 }); u += s.beats; }
   return { notes, clicks, end: Math.max(0, t - from) };

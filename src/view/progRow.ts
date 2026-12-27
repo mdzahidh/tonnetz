@@ -23,7 +23,7 @@ export interface PlayEvents {
 export const playIcon = (on: boolean) => { const g = S('svg', { viewBox: '0 0 16 16', width: 14, height: 14, 'aria-hidden': 'true' });
   g.append(on ? S('rect', { x: 3.5, y: 3.5, width: 9, height: 9, rx: 1.5, fill: 'currentColor' }) : S('path', { d: 'M4.5 2.8v10.4L13 8z', fill: 'currentColor' })); return g; };
 /** a play button for chords, and the lit chip of each as it sounds */
-export function playButton(label: string, chords: () => TypedChord[], chips: () => HTMLElement[], ev: PlayEvents) {
+export function playButton(label: string, chords: () => TypedChord[], chips: () => HTMLElement[], ev: PlayEvents, secs?: number[]) {
   const b = H('button', { type: 'button', class: 'playb' }, playIcon(false));
   const sync = (on: boolean) => { b.replaceChildren(playIcon(on)); b.setAttribute('aria-pressed', String(on)); b.title = on ? 'Stop' : `Play ${label}`; b.setAttribute('aria-label', b.title); if (!on) b.title += '. Heard voice by voice, not in the shapes on the neck'; };
   sync(false);
@@ -32,7 +32,7 @@ export function playButton(label: string, chords: () => TypedChord[], chips: () 
     if (b.getAttribute('aria-pressed') === 'true') { stopPlaying(); return; }
     const cs = chords();
     if (!cs.length) return;
-    const ok = playChords(cs, i => { chips().forEach((x, k) => x.classList.toggle('sounding', k === i)); if (i === null) sync(false); ev.sound?.(i === null ? null : cs[i]); });
+    const ok = playChords(cs, i => { chips().forEach((x, k) => x.classList.toggle('sounding', k === i)); if (i === null) sync(false); ev.sound?.(i === null ? null : cs[i]); }, secs);
     sync(ok);
   });
   return b;

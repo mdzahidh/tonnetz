@@ -124,6 +124,7 @@ these tables, so keep the format exactly.
 | Feature | What you can use | Requirements |
 |---|---|---|
 | twelve-bar | The Blues view: 12 bars, three dominant 7ths, any root (`bluesPanel.ts`) | BLUES-1, BLUES-5 |
+| blues-forms | The 12-bar form and its variants, heard and put in the Composer; the moves with an add button (`bluesForms.ts`) | BLUES-6 |
 | blues-notes | A note or chord clicked in the Blues view, counted from the root (`bluesContext.ts`) | BLUES-2 |
 | blues-licks | Bends, curls and slides over each chord (`theory.ts`) | BLUES-3 |
 | guide-tones | The guide tones' moves between the three chords (`bluesMoves.ts`) | BLUES-4 |

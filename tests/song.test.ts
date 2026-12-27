@@ -112,6 +112,11 @@ describe('a song strummed (F212, DO-21)', () => {
     const hs = strummed(G, 0, 4, bar('usual')!, 4); expect(hs[2].ms).toEqual([50, 55, 59, 67]); expect(hs[1].rings.slice(0, 2)).toEqual([2, 2]); expect(hs[1].rings[5]).toBe(0.5);
     for (const m of G) { let t = 0; for (const h of hs) { const k = h.ms.indexOf(m); if (k < 0) continue; expect(h.at).toBeCloseTo(t); t = h.at + h.rings[k]; } expect(t).toBe(4); }
   });
+  it('shuffled, what falls between the beats comes late, long and short 2 to 1, and what falls on them stays (F213)', () => {
+    const at = (id: string, m = 4) => strokes(patternOf(id), m, true)!.map(s => Math.round(s.at * 300) / 300); expect(at('eighths')).toEqual([0, 0.67, 1, 1.67, 2, 2.67, 3, 3.67].map(x => Math.round(x * 3) / 3).map(x => Math.round(x * 300) / 300)); expect(at('downs')).toEqual([0, 1, 2, 3]); expect(strokes(patternOf('once'), 4, true)).toBeNull();
+    for (const p of PATTERNS) for (const m of [3, 4]) { const a = strokes(p, m), b = strokes(p, m, true); a?.forEach((s, i) => { expect(b![i].up).toBe(s.up); if (s.up) expect(b![i].at).toBeGreaterThan(s.at); else expect(b![i].at).toBeCloseTo(s.at); }); }
+    const tri = broken([55, 60, 64], 2, true); expect(tri.map(x => x.at)).toEqual([0, expect.closeTo(2 / 3), 1, expect.closeTo(5 / 3)]); expect(broken([55, 60, 64], 2).map(x => x.at)).toEqual([0, 0.5, 1, 1.5]);
+  });
   it('in time: from the bar as written, the metronome unmoved; struck once, as before', () => {
     const s = { notes: G, beats: 4, strum: bar('eighths') }, p = schedule([{ notes: null, beats: 4 }, s, { ...s, start: 4 }], 0, 4); expect(p.notes.map(n => n.at)).toEqual([...Array(16).keys()].map(i => 4 + i / 2)); expect(p.end).toBe(12); expect(p.clicks).toHaveLength(12);
     expect(schedule([{ notes: G, beats: 4, strum: null }], 0, 4).notes).toEqual([{ at: 0, beats: 4, ms: G }]);

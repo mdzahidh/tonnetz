@@ -1448,4 +1448,9 @@ svg.map .seam path, .seam-key path { fill: var(--accent); }
 .ver-head { display: flex; align-items: center; justify-content: space-between; } .ver-head h2 { margin: 0; font-family: var(--font-display); font-size: var(--fs-heading); }
 .ver-card h3 { margin: 6px 0 4px; font-size: var(--fs-ui); color: var(--ink-2); } .ver-card ul { margin: 0; padding-left: 18px; } .ver-card li { margin: 5px 0; }
 .ver-card .linklike { margin-top: 8px; padding: 4px 0; border: 0; background: none; color: var(--accent); font: inherit; font-weight: 600; text-decoration: underline; cursor: pointer; }
+/* the 12-bar forms (F213): heard, and put in the Composer; each other form with its chart, four bars to a line */
+.psec > h3 .ftools { display: inline-flex; gap: 8px; margin-left: auto; } .psec > h3:has(.ftools) { display: flex; align-items: center; }
+.bform { display: flex; align-items: flex-start; gap: 10px; padding: 9px 0; } .bform + .bform { border-top: 1px solid var(--line); } .bform .ptxt { flex: 1; min-width: 0; } .bform p { margin: 0; font-size: var(--fs-ui); } .bform .about { margin: 3px 0 6px; font-size: var(--fs-small); line-height: 1.4; color: var(--ink-2); }
+.fchart { display: grid; grid-template-columns: repeat(4, 1fr); border-left: 1px solid var(--line-strong); font-size: var(--fs-small); } .fchart span { padding: 3px 2px 3px 6px; border-right: 1px solid var(--line-strong); white-space: pre-wrap; } .fchart .sounding, .bars .sounding { background: var(--selected); color: var(--on-ink); } .bars .sounding small { color: inherit; }
+.mline > .move { flex: 1; min-width: 0; }
 .genre { margin: 14px 0 0; }

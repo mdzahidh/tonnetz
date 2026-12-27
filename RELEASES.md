@@ -4,7 +4,7 @@ What is new in each version of Tonnetz, newest first. The app shows the newest e
 
 ## 0.2 · 2026-12-26
 
-- **Compose.** Put chords in a row in the Composer, in beats and bars, and hear them strummed on a guitar. Repeat a passage, move it all to another key, or share it as a link.
+- **Compose.** Put chords in a row in the Composer, in beats and bars, and hear them strummed on a guitar, straight or as a shuffle. Repeat a passage, move it to another key, or share it as a link. Start from a 12-bar blues with one press.
 - **Any two chords.** Pick a chord, then where it goes: the map and the neck show what each note and each finger does.
 - **Build a chord** by clicking its notes on the map, and choose its bass.
 - **The map goes round.** It has no edge any more: drag it any way, and the same notes and chords come round again.

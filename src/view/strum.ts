@@ -19,10 +19,13 @@ export const STRUM = 'usual';
 const NAMES: Record<string, string> = { 'usual4': 'Down, down-up, up-down-up', 'usual3': 'Down, down-up, down-up' };
 export const patternOf = (id: unknown): Pattern => PATTERNS.find(p => p.id === id) ?? PATTERNS.find(p => p.id === STRUM)!;
 export const nameOf = (p: Pattern, meter: number) => NAMES[p.id + meter] ?? p.name;
+/** where the k-th equal part of a beat falls, `unit` beats each: straight, or shuffled, each pair long and short, 2 to 1 (a
+ *  triplet's first two notes tied: how it is written; players lean more or less with the tempo) */
+export const swung = (k: number, unit: number, shuffle: boolean) => (shuffle && k % 2 ? (k + 1 / 3) * unit : k * unit);
 /** the strokes of a bar, in beats from its start */
-export function strokes(p: Pattern, meter: number): Stroke[] | null {
+export function strokes(p: Pattern, meter: number, shuffle = false): Stroke[] | null {
   const b = p.bar[meter === 3 ? 3 : 4]; if (!b) return null;
-  return [...b].flatMap((x, i) => (x === '-' ? [] : [{ at: i * meter / b.length, up: x === 'U' }]));
+  return [...b].flatMap((x, i) => (x === '-' ? [] : [{ at: swung(i, meter / b.length, shuffle), up: x === 'U' }]));
 }
 /** a stroke of a chord as it sounds: its notes from the lowest, how long each rings (until its string is struck again), and
  *  how hard it is struck: the first of the bar the most, an upstroke the least */

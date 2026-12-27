@@ -2,6 +2,10 @@
 // read as those roots plus their 7ths (decision 5: one explanation, said as one). Home is the blues' minor key,
 // whose map is its relative major's.
 import { MAJOR_FILL } from './mapView';
+import { FORMS, formChords, type BluesForm } from './bluesForms';
+import { atLeast, chordOf } from './chordRead';
+import type { TypedChord } from './chordText';
+import { addButton, playButton, type PlayEvents } from './progRow';
 import { info } from './info';
 import { term } from './kbLink';
 import { INTERVALS, blues, fitOver, intervalNote, markOver, pcOf, pretty, practiceMoves, type BluesChord, type PracticeMove, type Reason } from './theory';
@@ -20,7 +24,7 @@ export interface BluesState { root: string; relMajor: string; chord: number | nu
 /** a move picked in the panel, for the map, its card and the neck: as the Key view's, the picked chord at one end;
  *  `away`: a ii–V, whose move is not into the picked chord itself (only its shape goes on the map) */
 export type BluesPreview = Preview & { away?: boolean };
-export interface BluesEvents { bar(i: number): void; preview(p: BluesPreview | null): void }
+export interface BluesEvents extends PlayEvents { /** a 12-bar form put in the Composer */ form?(xs: { c: TypedChord; part: number }[]): void; bar(i: number): void; preview(p: BluesPreview | null): void }
 
 const sec = (title: string, key: Parameters<typeof info>[0], ...body: Node[]) =>
   H('section', { class: 'psec' }, H('h3', {}, title, info(key)), ...body);
@@ -42,11 +46,18 @@ export function renderBlues(box: HTMLElement, st: BluesState, ev: BluesEvents) {
     btn.addEventListener('click', () => ev.bar(i));
     return btn;
   });
-  box.append(sec('The 12-bar form', 'twelveBar', H('div', { class: 'bars' }, ...bars)));
+  // (heard and put in the Composer whole, F213; the other forms with nothing picked, so that a chord's moves stay near the form)
+  const tools = (f: BluesForm, lit: () => HTMLElement[]) => { const xs = formChords(f, st.root), what = `the ${f.name.replace(/^[A-Z]/, x => x.toLowerCase())} in ${st.root}`;
+    return [playButton(what, () => xs.map(x => x.c), lit, ev, xs.map(x => 1.15 * x.part)), ...(ev.form ? [addButton(what, () => ev.form!(xs))] : [])]; };
+  const main = sec('The 12-bar form', 'twelveBar', H('div', { class: 'bars' }, ...bars)); main.querySelector('h3')!.append(H('span', { class: 'ftools' }, ...tools(FORMS[0], () => bars)));
+  box.append(main);
 
   // the chord picked, as the Key view's panel: its tones, then the moves out of it and into it in the blues
   if (st.chord === null) {
     box.append(H('p', { class: 'hint' }, 'Click a chord or a note on the map, or a bar of the form, to find out what it does in the blues.'));
+    box.append(H('section', { class: 'psec forms' }, H('h3', {}, 'Other forms'), ...FORMS.slice(1).filter(f => atLeast(st.level ?? 'intermediate', f.level)).map(f => {
+      const xs = formChords(f, st.root), cells = f.bars.map((_, i) => H('span', {}, xs.filter(x => x.bar === i).map(x => x.c.name).join('  '))), [play, plus] = tools(f, () => xs.map(x => cells[x.bar]));
+      return H('div', { class: 'bform', 'data-form': f.id }, play, H('div', { class: 'ptxt' }, H('p', {}, H('b', {}, f.name)), H('p', { class: 'about' }, f.about), H('div', { class: 'fchart' }, ...cells)), ...(plus ? [plus] : [])); })));
     return;
   }
   const c = b.chords[st.chord], { moves, subs } = bluesMoves(st.root);
@@ -66,6 +77,8 @@ export function renderBlues(box: HTMLElement, st: BluesState, ev: BluesEvents) {
     return btn;
   };
   const lv = st.level ?? 'intermediate', beginner = lv === 'beginner', adv = lv === 'advanced';
+  /** the move's chords, in the order they are played, for the Composer (COMP-5) */
+  const added = (names: string[], row: HTMLElement) => { const cs = names.map(n => chordOf(n)); return ev.take && cs.every(c => c) ? H('div', { class: 'mline' }, row, addButton(names.join(' → '), () => ev.take!(cs as TypedChord[]))) : row; };
   const rows = (list: BluesMove[]) => {
     const btns = list.slice(0, beginner ? 3 : undefined).map(m => {
       const btn = H('button', { type: 'button', class: 'move', 'aria-pressed': 'false' },
@@ -75,8 +88,8 @@ export function renderBlues(box: HTMLElement, st: BluesState, ev: BluesEvents) {
           ...(beginner ? [] : [H('small', { class: 'vl' }, `${m.voices.map(v => `${v.from} → ${v.to} (${v.frets > 0 ? '+' : '−'}${Math.abs(v.frets)})`).join(', ')}${m.held.length ? ` · keeps ${m.held.join('–')}` : ''}`)]),
           H('small', { class: 'mbars' }, m.bars.length ? `Bar${m.bars.length > 1 ? 's' : ''} ${m.bars.map(([f, t]) => `${f} → ${t}`).join(', ')}` : '')));
       const out = m.from.numeral === c.numeral, other = out ? m.to : m.from;
-      return pick(btn, { name: other.name, root: other.root, quality: '7', dir: out ? 'out' : 'in', held: m.held,
-        moves: m.voices.map(v => ({ from: v.from, to: v.to, frets: v.frets })), here }, m);
+      return added([m.from.name, m.to.name], pick(btn, { name: other.name, root: other.root, quality: '7', dir: out ? 'out' : 'in', held: m.held,
+        moves: m.voices.map(v => ({ from: v.from, to: v.to, frets: v.frets })), here }, m));
     });
     return H('div', { class: 'moves' }, ...btns);
   };
@@ -87,7 +100,7 @@ export function renderBlues(box: HTMLElement, st: BluesState, ev: BluesEvents) {
       H('span', { class: 'ihead' }, H('b', {}, `${x.chord} → ${x.to.name}`), H('span', { class: 'rn' }, `(${x.numeral} → ${x.to.numeral})`), H('span', { class: 'term' }, x.term)),
       H('span', { class: 'about' }, x.why)));
     const vm = voiceMoves(chordNotes(x.src.root, x.src.quality), x.next.tones);
-    return pick(btn, { ...x.src, dir: 'in', ...vm, here: { name: x.next.name, root: x.next.root, quality: '7' }, away: x.next.numeral !== c.numeral }, null);
+    return added([x.src.name, x.next.name, ...(x.to.name === x.next.name ? [] : [x.to.name])], pick(btn, { ...x.src, dir: 'in', ...vm, here: { name: x.next.name, root: x.next.root, quality: '7' }, away: x.next.numeral !== c.numeral }, null));
   };
   const into = subs.filter(x => x.to.numeral === c.numeral);
   box.append(H('div', { class: 'pgroup' },
