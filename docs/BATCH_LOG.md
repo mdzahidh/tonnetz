@@ -5,6 +5,27 @@ decisions taken on your behalf and why, tasks shelved and the question each wait
 musical grounds with the reason, and the test results. Review it when you are back; a decision you would have
 made differently becomes a feedback item.
 
+## 2026-12-26 · v0.2 finished, but for its songs (Claude Opus 5.6)
+
+**Tasks done.** F212 strumming (41c38fe); F140 the release log and what is new (32d19ed); F138 the whole app read against
+*the musician decides*, seven faults fixed, one of them High (ed97650, `audits/musician-decides.md`); the README and its
+pictures. Nothing pushed or deployed: the next public release comes after v0.3.
+
+**Decisions taken.**
+- The strum belongs to the whole song, and songs made before it open with the default one too (down, down-up, up-down-up).
+- Triads: a note at a time, or strummed, is one choice for the song, in the Strum menu, and not a switch on each triad.
+- The version stands under the app's name; the card of what is new does not open over a link that shows a chord or a song.
+- An address without a view is the Key view's; the Blues view writes itself into the address.
+- The tag v0.2 is not set: it waits for the songs and Zahid's look.
+
+**Waits on Zahid.** The songs (F142): the list is in the log. Whether a chord picked on the map stays when the key changes
+(recommended: yes). How the strums, the three guitars and the triads sound.
+
+**Tests.** bin/test: 1119 passed (one timed out beside the browser walk, and passed alone in 17 s); golden and story whole.
+ui-check, both browsers: everything passes but the two known ones (U3, U5). In the full walk key-view and key-turn failed in
+WebKit under load and passed alone, twice flaky; guitar-sound and composer-sync counted one strike a chord, and now ask for it.
+Not tried: by ear.
+
 ## 2026-12-24 (night) · On guitar, the Composer in time, and a review by Fable 5.2 (Claude Opus 5.6)
 
 **Tasks done.** F156 to F169 but F162 (68110ef, 3128a94); F170 sound and sight together (256cbde); F171 full or pentatonic

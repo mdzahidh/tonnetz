@@ -2,7 +2,7 @@
 
 **A map of harmony for guitar.** Every major and minor chord is a triangle on one map. A key is a small region of
 it, and moving from chord to chord is moving across it. Pick a chord and Tonnetz tells you what it does in your key,
-where it wants to go, and where it sits under your hands on the neck.
+where it wants to go, and where it sits under your hands on the neck. Put chords in a row, and hear them strummed.
 
 **[Open Tonnetz →](https://mdzahidh.github.io/tonnetz/)** It runs in the browser on a laptop or desktop screen, in
 Safari or Chrome. Nothing to install, no account.
@@ -17,24 +17,29 @@ Chords that share notes sit side by side, and the smoothest moves between chords
 
 Tonnetz turns that lattice into an instrument for guitarists and their teachers:
 
-- **The Key view.** Pick a home key and its chords light up as one region of the map. Click or type any chord
-  (`G7`, `G7/B`, `F#m7b5`, or just its notes) to see its numeral and job in the key, where it commonly
-  goes next, and what leads into it, with every claim drawn on the map.
-- **Moves.** Pick where a chord goes and the move is drawn on the map, voice by voice; the neck shows its two
-  chords, one tap apart. A chord's details give two numbers from home: VL, the half steps
-  the voices move, and TD₁₂, the app's own measure of how simply the notes are related.
-- **The neck.** The key's scale in its five CAGED boxes, the chord's grips and triads on every string set, with
-  degrees counted the way guitarists count them (1 ♭3 4 5 ♭7). Tabs over it say what it is drawing: the scale, or
-  the chord.
+- **The map.** Click or type any chord (`G7`, `G7/B`, `F#m7b5`), or build one by clicking its notes, to see its
+  numeral and job in the key, where it commonly goes next, and what leads into it, with every claim drawn on the map.
+  The map goes round: drag it any way, and the same notes and chords come round again.
+- **From one chord to another.** Pick two chords and the move is drawn voice by voice on the map; on the neck, which
+  finger goes where. From any shape, one press shows the smoothest next shape (the voices move least) or the easiest
+  (the fingers travel least): they are not always the same, and which to play is up to you.
+- **The Composer.** A progression in beats and bars, over its bass line, each chord in the shape you chose. Pick a strum,
+  a tempo and one of three recorded guitars; repeat a passage, move it all to another key, share it as a link.
+- **The key and its modes.** What a key holds, a few progressions common in rock, folk, jazz and classical music, and
+  ways to change to another key. A mode can be home too, D Dorian say, and everything then counts from D.
+- **The neck.** The key's scale in its five CAGED boxes, the chord's shapes, and triads on every set of strings, with
+  degrees counted the way guitarists count them (1 ♭3 4 5 ♭7).
 - **The Blues view.** The 12-bar blues in any root: its three dominant 7ths, the pentatonic and blues scales in
   their boxes, and which notes fit over which chord.
 - **Three levels.** Beginner, Intermediate and Advanced. A higher level adds depth; it never contradicts a lower one.
 - **The book.** A short book on why harmony works, built on the harmonic series, with figures you can play with and
   sounds you can hear. It opens beside the map, so you can read a chapter and try it on the neck at the same time.
 
+![The Composer over the neck: a progression in bars with its bass line and a repeated passage, one chord chosen and drawn in its shape](docs/images/composer.png)
+
 ![The Blues view in A: the three dominant 7ths on the map, the 12-bar form, and the minor pentatonic on the neck](docs/images/blues-view.png)
 
-![The book open at Chapter 3, "Many strings, one note", beside the map and the neck](docs/images/book-view.png)
+![The book open at Chapter 17, The tritone, over the map and the neck](docs/images/book-view.png)
 
 ## Correct first
 
@@ -44,6 +49,8 @@ playing practice, and where a point is a convention or the app's own measure, it
 spells no chord, and it shows you the notes and their intervals, and claims nothing more.
 
 Found something wrong, or have an idea? Use **Send feedback** in the app.
+
+What is new in each version: [RELEASES.md](RELEASES.md).
 
 ## How it is built
 
