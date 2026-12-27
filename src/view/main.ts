@@ -46,7 +46,7 @@ import { INTERVALS, TD_IS, plainName, spellUp, blues, fitOver, intervalNote, mar
 import { panZoom, slideMs, type Limit } from './panzoom';
 import { fadeOver, inert } from './fadeOver';
 import { around, aroundNote, aroundRun, homeNear, keyWindow, rowAt, seam, seamRows, torusModel, turnOf, type Window as TorusWindow } from './torus';
-import { bentGeometry, mapBox, ringBox, ringGeometry, ringModel, ringTurnDeg, tonicK, turnedRings, wayBox, type RingGeo } from './rings';
+import { bentGeometry, flatBox, mapBox, ringBox, ringGeometry, ringModel, ringTurnDeg, tonicK, turnedRings, wayBox, type RingGeo } from './rings';
 import { H, S, HOME, closeButton, homeStar } from './svg';
 import './style.css';
 import { smallScreenNotice } from './smallScreen';
@@ -812,11 +812,11 @@ function draw() {
 // The flat map, or the same map bent round into the circle: one model and renderer on another geometry (src/view/rings.ts), so
 // a chord, a note, a badge, a move from the panel all work there as on the map. Getting there (F23, F251) shows that the whole
 // torus on the map is the circle: the view eases out until all of it is on screen, what lies past it fades away, and it bends,
-// all of it as it stands, till its left and right ends, which are one, meet at the bottom. The view follows it, so that it fills the screen at both ends,
-// and is at rest when it closes.
+// all of it as it stands, till its left and right ends, which are one, meet at the bottom. The view holds still all the while, with
+// room for every shape on the way, and when it is over eases in once, on what has come of it.
 // wayT: 0 flat … 1 closed, the circle in place
 let ringMode = settings.circle, wayT = 1, ringGeo: RingGeo | null = null, growRaf = 0;
-const BEND_S = 2.4, CAM_MS = 700, LOOK_MS = 1050;       // seconds the bending takes; the view's easing out to the whole torus, and how long that stands
+const BEND_S = 2.4, CAM_MS = 1000, LOOK_MS = 1350, SETTLE_MS = 900;       // seconds the bending takes; the view's easing out, how long the flat torus stands, the last easing in
 const smooth = (t: number) => { t = Math.max(0, Math.min(1, t)); return t * t * (3 - 2 * t); };
 /** the Key view's map (a minor home is drawn on its relative major's map; one row more below), and the window it opens in */
 // (built once per key)
@@ -895,17 +895,24 @@ function bendTo() {
     line.setAttribute('points', ps.map(p => p.join()).join(' ')); head.setAttribute('transform', `translate(${(x1 + x2) / 2} ${(y1 + y2) / 2}) rotate(${Math.atan2(y2 - y1, x2 - x1) * 180 / Math.PI})`);
   }
 }
-/** the view on the way (F23, F251): first it eases to the whole of what is there, the flat torus or the circle; then it follows the
- *  shape as it bends, and comes to rest with it, on what ⤢ shows there: nothing moves once the way ends. Refits wait meanwhile
- *  (the line under the map comes and goes as the circle is switched) */
-const wayView = () => wayBox(keyMap().win, keyMap().tk, smooth(wayT));
+/** the view on the way (F23, F251, F252): it eases out to one frame with room for every shape between the flat torus and the
+ *  circle, holds still while it bends, and at the end eases in once on the circle, or the flat torus, with some room round it.
+ *  Refits wait meanwhile (the line under the map comes and goes as the circle is switched) */
 let camRaf = 0;
-function cameraTo(ms: number) {
+function cameraTo(box: [number, number, number, number], ms: number, done?: () => void) {
   cancelAnimationFrame(camRaf);
-  const box = wayView(), t0 = performance.now();
-  const step = (now: number) => { const t = Math.min(1, (now - t0) / ms); pz.tween(box, smooth(t)); if (t < 1) camRaf = requestAnimationFrame(step); };
+  let last = 0, t = 0;            // (by the frames: a slow one holds it up a moment, and never makes it jump)
+  const where = () => settings.mode + ringMode + mapRoot(...mapHome()), at = where(), off = () => { for (const e of ['wheel', 'pointerdown']) svg.removeEventListener(e, end); };
+  // (the last easing gives way at once to the user's own hand, a new key or the other view)
+  const end = () => { cancelAnimationFrame(camRaf); off(); done?.(); };
+  if (done) for (const e of ['wheel', 'pointerdown']) svg.addEventListener(e, end, { capture: true });
+  const step = (now: number) => {
+    if (done && (where() !== at || circleTurned)) { off(); if (!circleTurned) done(); return; }
+    t = Math.min(1, t + (last ? Math.min(50, now - last) : 0) / ms); last = now; pz.tween(box, smooth(t)); if (t < 1) camRaf = requestAnimationFrame(step); else if (done) end(); };
   camRaf = requestAnimationFrame(step);
 }
+/** the circle's button pressed while the last easing ran: a new way is setting out */
+let circleTurned = false;
 /** the torus bending: 1 into the circle, 0 back to the flat map; drawn once, then moved. `wait`: how long it stands first */
 function growTo(to: 0 | 1, wait: number, done: () => void) {
   cancelAnimationFrame(growRaf);
@@ -913,7 +920,7 @@ function growTo(to: 0 | 1, wait: number, done: () => void) {
   let last = performance.now(); const from = last + wait;
   const step = (now: number) => {
     const dt = now < from ? 0 : Math.min(0.05, (now - last) / 1000) / BEND_S; last = now;
-    if (dt) { wayT = to ? Math.min(1, wayT + dt) : Math.max(0, wayT - dt * 1.4); bendTo(); pz.tween(wayView(), 1); }
+    if (dt) { wayT = to ? Math.min(1, wayT + dt) : Math.max(0, wayT - dt * 1.4); bendTo(); }
     if (wayT !== to) growRaf = requestAnimationFrame(step); else done();
   };
   growRaf = requestAnimationFrame(step);
@@ -1710,25 +1717,27 @@ circleBtn.addEventListener('click', () => {
   cancelAnimationFrame(growRaf); cancelAnimationFrame(startRaf);
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) { ringMode = settings.circle; wayT = 1; draw(); pz.fit(...resetView()); bringBack(); return; }
   // (the button answers at once; the map is drawn for the way in the next frame)
-  pz.hold(true); startRaf = requestAnimationFrame(() => { startRaf = requestAnimationFrame(startWay); });
+  pz.hold(true); circleTurned = true; startRaf = requestAnimationFrame(() => { startRaf = requestAnimationFrame(startWay); });
 });
 let startRaf = 0;
 function startWay() {
+  circleTurned = false;
   if (!settings.circle && onTorus()) { pz.hold(false); bringBack(); return; }      // (on and off again before it set out)
   let wait = 0;
   if (settings.circle && onTorus()) {
     // from the torus, wherever it was dragged to: the same one round the key, at its first place on the plane; all past it fades away
     const was = handle.layers(), [x, y] = turnXY();
-    ringMode = true; wayT = 0; torusAt = seat = null; pz.shift(-x, -y); drawKeyMap(); fadeOver(svg, was, [-x, -y], true); wait = LOOK_MS; cameraTo(CAM_MS);
-  } else if (wayT === 1) { wait = CAM_MS / 2; cameraTo(wait); }     // from the circle, wherever it was zoomed to
+    ringMode = true; wayT = 0; torusAt = seat = null; pz.shift(-x, -y); drawKeyMap(); fadeOver(svg, was, [-x, -y], true); wait = LOOK_MS;
+  } else if (wayT === 1) wait = CAM_MS;      // from the circle, wherever it was zoomed to
+  const { win, tk } = keyMap(); cameraTo(wayBox(win, tk), CAM_MS);
+  const settle = (box: [number, number, number, number]) => cameraTo(box, SETTLE_MS, () => { pz.hold(false); bringBack(); });
 
   if (settings.circle) growTo(1, wait, () => {
-    const ends = wayEnds?.g; draw(); pz.hold(false);
+    const ends = wayEnds?.g; draw(); settle(ringBox(ringGeo!));
     // (the scale boundary and the diminished chord's name, away on the way, come in; the line where the ends met goes)
     for (const l of handle.layers().content) if (/^(key|tritone|dim)$/.test(l.getAttribute('class') ?? '')) l.animate([{ opacity: 0 }, { opacity: 1 }], 350);
-    if (ends) { const root = handle.layers().root; root.insertBefore(ends, root.querySelector('.notes')); ends.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 900, easing: 'ease-in' }).onfinish = () => ends.remove(); }
-    bringBack(); });
-  else growTo(0, wait, () => { const was = handle.layers(); ringMode = false; wayT = 1; draw(); fadeOver(svg, was); pz.hold(false); bringBack(); });
+    if (ends) { const root = handle.layers().root; root.insertBefore(ends, root.querySelector('.notes')); ends.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 900, easing: 'ease-in' }).onfinish = () => ends.remove(); } });
+  else growTo(0, wait, () => { const was = handle.layers(); ringMode = false; wayT = 1; draw(); fadeOver(svg, was); settle(flatBox(win)); });
 }
 layerBar.append(H('span', { class: 'tg' }, circleBtn, info('circle')));
 // a chord typed in: read as you type and shown at once; the map and panel keep the last chord read while the

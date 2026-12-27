@@ -59,8 +59,8 @@ export function bentGeometry(w: Window, tk: number, bend: number): RingGeo {
   const turn = ((xm - across([tk - 4 * (w.bottom + 1), w.bottom + 1]) * L3) / R) * v ** 3, rho = R / v;
   const shape = (p: Pt): Pt => { const s = across(p) * L3 - xm, h = up(p[1]); if (v < 1e-6) return [s, -h];
     const t = s / rho, x = (rho + h) * Math.sin(t), y = rho - (rho + h) * Math.cos(t), c = Math.cos(turn), n = Math.sin(turn); return [x * c - y * n, x * n + y * c]; };
-  // (the middle of what is drawn goes straight from the flat map's to the circle's)
-  const b = bounds(points(w).map(shape)), dx = xm + (ccx - xm) * v - (b.x + b.w / 2), dy = ccy - (b.y + b.h / 2);
+  // (its top rises steadily to the circle's top while the two ends swing down and round: nothing bobs on the way)
+  const dx = xm + (ccx - xm) * v + R * Math.sin(turn), dy = ccy - R * Math.cos(turn) * v;
   const P = (p: Pt): Pt => { const [x, y] = shape(p); return [x + dx, y + dy]; };
   return {
     box: [ccx - 6.5 * L3 - 1, ccy - RO - 1, 13 * L3 + 2, 2 * RO + 2], ccx, ccy, Ro: RO, bend: v, P,
@@ -74,19 +74,14 @@ export function bentGeometry(w: Window, tk: number, bend: number): RingGeo {
 export function ringGeometry(w: Window, tk: number): RingGeo { const { bend: _, ...g } = bentGeometry(w, tk, 1); return g; }
 /** the whole circle, its outer notes whole, centered on the rings' center: what ⤢ shows on the circle of fifths */
 export function ringBox(g: RingGeo): [number, number, number, number] {
-  const r = g.Ro + NR * 1.2;
+  const r = g.Ro + NR * 2.2;      // (some room round it)
   return [g.ccx - r, g.ccy - r, 2 * r, 2 * r];
 }
-/** the view on the way: what holds the torus as it is bent so far, so that it fills the screen flat and as the circle. Its
- *  size runs smoothly (each moment's the mean of those around it); it is the same way in every key */
-let sizes: Pt[] | null = null;
-export function wayBox(w: Window, tk: number, bend: number): [number, number, number, number] {
-  const N = 60, at = (v: number) => { const b = bounds(points(w).map(bentGeometry(w, tk, v).P)); return [b.w, b.h] as Pt; };
-  if (!sizes) { const raw = Array.from({ length: N + 1 }, (_, i) => at(i / N)); sizes = raw.map((_, i) => { const r = Math.min(8, i, N - i), near = raw.slice(i - r, i + r + 1); return [0, 1].map(k => near.reduce((s, x) => s + x[k], 0) / near.length) as Pt; }); }
-  const v = Math.max(0, Math.min(1, bend)) * N, i = Math.min(N - 1, Math.floor(v)), [bw, bh] = [0, 1].map(k => sizes![i][k] + (sizes![i + 1][k] - sizes![i][k]) * (v - i) + NR * 2.4);
-  const f = bounds(points(w).map(flatXY)), xm = f.x + f.w / 2, cx = xm + (w.center * L3 - xm) * bend, cy = -(w.bottom + 1.5) * H;
-  return [cx - bw / 2, cy - bh / 2, bw, bh];
-}
+const roomy = (b: { x: number; y: number; w: number; h: number }): [number, number, number, number] => { const pad = NR * 2.2; return [b.x - pad, b.y - pad, b.w + 2 * pad, b.h + 2 * pad]; };
+/** the view on the way: one still frame with room for the flat torus, the circle and every shape between */
+export const wayBox = (w: Window, tk: number) => roomy(bounds(Array.from({ length: 41 }, (_, i) => bentGeometry(w, tk, i / 40)).flatMap(g => points(w).map(g.P))));
+/** the whole flat torus, where the way back ends */
+export const flatBox = (w: Window) => roomy(bounds(points(w).map(flatXY)));
 /** the rings turned by `deg` degrees (clockwise on screen) about their center: a new key turns the circle to its
  *  tonic at 12 o'clock (F34). Only the drawing turns; names stay upright, and what a point is (wrap) is unchanged */
 export function turnedRings(g: RingGeo, deg: number): RingGeo {
