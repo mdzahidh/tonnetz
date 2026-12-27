@@ -57,10 +57,19 @@ export function camera(v: View, rest: { yaw: number; pitch: number }, aspect: nu
 }
 /** a point of space on the picture (−1 … 1 each way), and how near it is */
 export const project = (c: Camera, p: V3, aspect: number): V3 => { const [x, y, z] = c.turn(p), w = c.dist - z; return [(FOCAL * x) / aspect / w, (FOCAL * y) / w, z]; };
-/** the notes the reader can see: on the near side, not hidden by a nearer part (told by the way they face) */
+/** where each note stands on the picture; front: its printed side faces the reader */
 export function seen(v: View, c: Camera, aspect: number) {
   return NOTES.map(n => { const s = onSheet(n.a, n.b, v.roll), p = surface(s, v.roll, v.join), q = project(c, p, aspect), f = facing(s, v.roll, v.join);
     const [nx, ny, nz] = c.turn([f[0] + c.mid[0], f[1] + c.mid[1], f[2] + c.mid[2]]), e = c.turn(p); return { n, x: q[0], y: q[1], z: q[2], front: nx * -e[0] + ny * -e[1] + nz * (c.dist - e[2]) > 0 }; });
+}
+
+/** whether a nearer part of the sheet lies over the point (x, y) of the picture, z near */
+export function covered(v: View, c: Camera, aspect: number, [x, y, z]: V3) {
+  const N = 4, at = (a: number, b: number) => project(c, surface(onSheet(a, b, v.roll), v.roll, v.join), aspect);
+  const over = (p: V3, q: V3, r: V3) => { const d = (q[0] - p[0]) * (r[1] - p[1]) - (r[0] - p[0]) * (q[1] - p[1]); if (Math.abs(d) < 1e-9) return false;
+    const s = ((x - p[0]) * (r[1] - p[1]) - (r[0] - p[0]) * (y - p[1])) / d, t = ((q[0] - p[0]) * (y - p[1]) - (x - p[0]) * (q[1] - p[1])) / d; return s >= 0 && t >= 0 && s + t <= 1 && p[2] + s * (q[2] - p[2]) + t * (r[2] - p[2]) > z + 0.25; };
+  return TRIS.some(({ kind, a, b }) => { const P = (i: number, j: number) => (kind === 'up' ? at(a + i / N, b + j / N) : at(a + 1 - i / N, b + 1 - j / N));
+    for (let i = 0; i < N; i++) for (let j = 0; j < N - i; j++) if (over(P(i, j), P(i + 1, j), P(i, j + 1)) || (i + j < N - 1 && over(P(i + 1, j), P(i + 1, j + 1), P(i, j + 1)))) return true; return false; });
 }
 
 export interface Painter { el: HTMLElement | SVGElement; draw(v: View, rest: { yaw: number; pitch: number }): void; stale(): void; free(): void }
@@ -94,15 +103,17 @@ void main() {
   on.z *= mix(smoothstep(.25, .45, abs(fract(ab.y * 9.) - .5) * 2. ), 1., way.z);
   on *= mix(vec3(1.), mix(vec3(.3), vec3(1.), way), picked);
   bool back = !gl_FrontFacing;
-  vec3 c = back ? mix(paper, ink, .16) : mix(paper, kind.x > .5 ? major : minor_, kind.y > .5 ? 1. : .42);
+  vec3 c = mix(paper, kind.x > .5 ? major : minor_, kind.y > .5 ? 1. : .42); if (back) c = mix(c, ink, .1);   // (the back a shade darker, to be told from the front)
   float line = max(on.x, max(on.y, on.z)), out_ = max(on.x * way.x, max(on.y * way.y, on.z * way.z)) * picked;
-  c = mix(c, mix(paper, ink, .8), line * (back ? .35 : .9)); c = mix(c, accent, out_ * (back ? .5 : 1.));
+  c = mix(c, mix(paper, ink, .8), line * .9); c = mix(c, accent, out_);
   vec3 n = normalize(back ? -nrm : nrm); float lit = .7 + .36 * max(dot(n, normalize(vec3(-.35, .62, .7))), 0.);
   color = vec4(c * mix(1., min(lit, 1.03), smoothstep(0., .5, roll)), 1.); }`;
 const NAME_V = `${COMMON}
 in vec2 q; in vec4 at; in vec3 tag; out vec2 uv; flat out vec2 what; out float face; uniform float half_, cells;
-void main() { vec3 n; vec3 p = surface(onSheet(at.xy) + q * half_, n); vec3 e = turned(p + n * .012 - mid), m = turned(n);
-  face = dot(normalize(m), normalize(vec3(0., 0., dist) - e)); uv = (at.zw + vec2(q.x * .5 + .5, .5 - q.y * .5)) / cells; what = tag.xy; gl_Position = lens(e); gl_Position.z -= .004 * gl_Position.w; }`;
+float toward(vec3 p, vec3 n) { return dot(normalize(turned(n)), normalize(vec3(0., 0., dist) - turned(p - mid))); }
+void main() { vec3 n; vec3 p = surface(onSheet(at.xy), n); float side = toward(p, n) < 0. ? -1. : 1.;   // (each name is on both faces, F250: seen from behind it is turned about, so that it reads)
+  p = surface(onSheet(at.xy) + q * half_, n); vec3 e = turned(p + n * .012 * side - mid);
+  face = side * toward(p, n); uv = (at.zw + vec2(q.x * side * .5 + .5, .5 - q.y * .5)) / cells; what = tag.xy; gl_Position = lens(e); gl_Position.z -= .004 * gl_Position.w; }`;
 const NAME_F = `${COMMON}
 in vec2 uv; flat in vec2 what; in float face; out vec4 color; uniform sampler2D names; uniform vec3 paper, ink, accent, onAccent; uniform float lit;
 void main() { if (face < 0.) discard; vec4 t = texture(names, uv);

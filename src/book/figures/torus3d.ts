@@ -8,7 +8,7 @@ import { S, H } from '../../view/svg';
 import { plainName } from '../../view/theory';
 import type { Level } from '../book';
 import { bar, button, choice, frame, icon, ICON, readout, still, svgBox } from './kit';
-import { camera, glPainter, NOTES, onSheet, project, seen, surface, TRIS, type Painter, type V3, type View, type Way } from './sheet3d';
+import { camera, covered, glPainter, NOTES, onSheet, project, seen, surface, TRIS, type Painter, type V3, type View, type Way } from './sheet3d';
 import type { BookState } from './state';
 
 const PAUSE = 'M5.5 3.2v9.6M10.5 3.2v9.6', LABEL = 'The map of the app, twelve 5ths across and three major 3rds up, rolling up into a tube and then a ring. Arrow keys turn it.';
@@ -64,7 +64,7 @@ export function torus3d(_st: BookState | null, p: Record<string, string>, _level
   const end = (e: PointerEvent, take: boolean) => { const f = from; from = null; el.classList.remove('turning'); if (!f) return; if (still() || e.timeStamp - f.at > 80) vy = vp = 0; if (take && !f.moved) pick(e); kick(); };
   el.addEventListener('pointerup', e => end(e as PointerEvent, true)); el.addEventListener('pointercancel', e => end(e as PointerEvent, false));
   const pick = (e: PointerEvent) => { const r = el.getBoundingClientRect(), aspect = r.width / r.height, { v, at } = now(), c = camera(v, at, aspect);
-    const near = seen(v, c, aspect).filter(q => q.front).map(q => ({ q, d: Math.hypot(((q.x + 1) / 2) * r.width - (e.clientX - r.left), ((1 - q.y) / 2) * r.height - (e.clientY - r.top)) })).filter(q => q.d < Math.max(14, r.width * 0.03)).sort((a, b) => (Math.abs(a.q.z - b.q.z) > 1.2 ? b.q.z - a.q.z : a.d - b.d))[0];
+    const near = seen(v, c, aspect).map(q => ({ q, d: Math.hypot(((q.x + 1) / 2) * r.width - (e.clientX - r.left), ((1 - q.y) / 2) * r.height - (e.clientY - r.top)) })).filter(q => q.d < Math.max(14, r.width * 0.03)).sort((a, b) => a.d - b.d).find(({ q }) => !covered(v, c, aspect, [q.x, q.y, q.z]));
     if (near) { lit = near.q.n.pc; way = 'all'; lines.set('all'); } };
   el.addEventListener('keydown', ev => { const e = ev as KeyboardEvent, d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key]; if (!d) return; e.preventDefault(); e.stopPropagation(); yaw += d[0] * 0.15; pitch += d[1] * 0.15; settle(); kick(); });
   if (typeof IntersectionObserver === 'function') new IntersectionObserver(es => { onScreen = es.at(-1)!.isIntersecting; if (onScreen) { paint.stale(); kick(); } else setTimeout(() => { if (!el.isConnected) paint.free(); }, 1000); }).observe(el);
