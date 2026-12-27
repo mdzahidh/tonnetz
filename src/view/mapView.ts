@@ -349,9 +349,11 @@ export function renderMap(svg: SVGSVGElement, m: MapModel, enc: Encoding, L: Lay
   function dress() {
     dressed();
     if (!L.add) return;
-    const at = (w: Worn | null) => (w ? wears(w.q) : null), sel = at(wornSel), other = at(wornMove);
+    // (the Blues wears no names of its own, L.tell: its three chords are written over the map's triangles, the others on them)
+    const at = (w: Worn | null) => { const t = w && !L.tell && L.torus ? firstTri(w.q) : null, k = t && vkey(t); return k ? triEls.find(e => vkey(tri(...e.place)) === k) ?? null : w ? wears(w.q) : null; }, sel = at(wornSel), other = at(wornMove);
     for (const [w, e, end] of [[wornSel, sel, 'sel'], [wornMove, other === sel ? null : other, 'move']] as const) {
-      const t = w && e && [...e.g.querySelectorAll<SVGTextElement>('text')].find(x => x.style.display !== 'none' && !/^[★\s]*$/.test(x.textContent ?? '')), b = t && t.getBBox();
+      const over = w && e && !L.tell ? gBluesBase.querySelector(`[data-chord^="${CSS.escape(vkey(tri(...e.place)))} "]`) : null, texts = (over ? [...gBluesBase.querySelectorAll<SVGTextElement>(`[data-name="${CSS.escape(over.getAttribute('data-chord')!)}"]`)] : w && e ? [...e.g.querySelectorAll<SVGTextElement>('text')] : []);
+      const t = texts.find(x => x.style.display !== 'none' && !/^[★\s]*$/.test(x.textContent ?? '')), b = t && t.getBBox();
       if (w && b?.width) addMark(w.name, b.x + b.width + FS * 0.2, b.y + b.height * 0.52, end);
     }
   }
@@ -1053,7 +1055,7 @@ export function renderMap(svg: SVGSVGElement, m: MapModel, enc: Encoding, L: Lay
       if (has.has(id(sev))) gBluesBase.append(S('line', { x1: cp[2][0], y1: cp[2][1], x2: P(sev)[0], y2: P(sev)[1], stroke: 'var(--mute)',
         'stroke-width': beginner ? w * 1.5 : w * 2.4, 'stroke-linecap': 'round', 'stroke-dasharray': beginner ? 'none' : `0 ${FS * 0.75}` }));
       if (has.has(id(sev))) sevens.push(sev);
-      gBluesBase.append(S('text', { x: cx, y: cy + FS * 0.2, 'font-size': FS * 1.1, 'font-weight': 700, fill: 'var(--map-ink)', 'text-anchor': 'middle' }, c.name),
+      gBluesBase.append(S('text', { 'data-name': `${vkey(q)} ${c.name}`, x: cx, y: cy + FS * 0.2, 'font-size': FS * 1.1, 'font-weight': 700, fill: 'var(--map-ink)', 'text-anchor': 'middle' }, c.name),
         S('text', { x: cx, y: cy + FS * 1.05, 'font-size': FS * 0.7, 'font-weight': 600, fill: 'var(--mute)', 'text-anchor': 'middle' }, c.numeral));
     }
     // the ♭7s: a ring as fine as the chord outlines, and a tag

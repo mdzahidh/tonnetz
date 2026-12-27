@@ -27,7 +27,7 @@ import { makeComposer, type Offer } from './composer';
 import { playedLater, soonPlayed } from './guitars';
 import { onSpace } from './spaceKey';
 import type { GripHost } from './gripEdit';
-import { addButton, buildIcon, drawn } from './progRow';
+import { buildIcon, drawn } from './progRow';
 import { renderKeyPanel, type KeyEvents } from './keyPanel';
 import { LEVELS, renderChordPanel, type ChordCtx, type ChordEvents, type Level } from './chordPanel';
 import { lineCard } from './lineDiagram';
@@ -1023,7 +1023,7 @@ function drawBluesMap() {
   const at = (step: number): Pt => [R[0] + step, R[1]], on = (p: Pt) => aroundNote(w, p), runs = (rs: Pt[][]) => rs.flatMap(r => aroundRun(w, r));
   // a click on one of the three chords picks it out (its panel: the form, its moves); any other chord or a note
   // gets the Key view's panel, read in the blues' minor key, with what it is in the blues on top
-  handle = renderMap(svg, m, enc(), { ...BARE, menu: mapMenu, torus: true, level: settings.level, oneName: ns => ns[0], numeralAs: bluesNumeral }, t => {
+  handle = renderMap(svg, m, enc(), { ...BARE, menu: mapMenu, add: n => { const c = readName(n); if (c) takeChords([c]); }, torus: true, level: settings.level, oneName: ns => ns[0], numeralAs: bluesNumeral }, t => {
     const i = b.chords.findIndex(x => pcOf(x.root) === t.row.root && t.row.kind === '');
     if (i < 0) { select(selected && samePlace(selected.place, t.place) ? null : t); return; }
     bluesChord = i !== bluesChord ? i : null; bluesBarIdx = null; selected = null; selNote = null; draw();
@@ -1051,7 +1051,7 @@ function drawBluesMap() {
 /** what is picked in the Blues, and the move shown, on the map alone */
 function paintBlues() {
   if (selNote) handle.selectNote(selNote);
-  else if (selected) handle.select({ place: selected.place, edges: [] });
+  else if (selected) handle.select({ place: selected.place, name: triadName(triadOf(selected)), edges: [] });
   // the chord picked is drawn as the Key view draws one, whole: its ♭7 ringed and joined too (F216)
   else if (bluesChord !== null) { const [x, y] = bluesAt[bluesChord], c = readName(blues(bluesRoot()).chords[bluesChord].name)!; handle.select(null); handle.chord(typedShape(c), 'pick', c.shape.map(([da, db]): Pt => [x + da, y + db])); }
   if (shownPv) paintMove(shownPv);
@@ -1740,11 +1740,10 @@ const toBuild = H('button', { type: 'button', class: 'ricon build to', 'aria-pre
 const toIn = H('input', { type: 'text', class: 'cinput to', id: 'chord-to', placeholder: 'G7 …', title: 'A chord to go to: see how the notes move from the chord on display to this one',
   autocomplete: 'off', autocapitalize: 'off', spellcheck: 'false', 'aria-label': 'To this chord' });
 const swapBtn = H('button', { type: 'button', class: 'ricon swap', title: 'Turn it round: from the second chord to the first', 'aria-label': 'Swap the two chords' }, drawn('M3 5.5h9.5M9.8 2.8l2.8 2.7-2.8 2.7M13 10.5H3.5M6.2 7.8 3.4 10.5l2.8 2.7'));
-const addFrom = addButton('this chord', () => { const c = sourceChord(); if (c) takeChords([c]); }), addTo = addButton('the chord to go to', () => { const c = toChord(); if (c) takeChords([c]); });
 // (its ✕, in the box while it holds a chord: the one way the chord to go to is taken away, F184; a look at another chord stays)
 const toClear = closeButton('Take away the chord to go to', 'Take it away'); toClear.classList.add('cclear');
 toClear.addEventListener('click', () => { if (shownPv && !isOwn(shownPv)) { toIn.value = ''; toNote = null; syncTo(); } else setTo(''); toIn.focus(); });
-const toBox = H('span', { class: 'tobox' }, H('label', { class: 'k', for: 'chord-to' }, 'To'), H('span', { class: 'cgroup to' }, toIn, toClear, toBuild, addTo));
+const toBox = H('span', { class: 'tobox' }, H('label', { class: 'k', for: 'chord-to' }, 'To'), H('span', { class: 'cgroup to' }, toIn, toClear, toBuild));
 const sourceChord = (): TypedChord | null => { const b = baseChord(); return typeof b === 'string' ? readName(b) : b; };
 /** the one note a chord being built in "to" has so far: no chord yet, so the box says "C …" (C alone would be C major) */
 let toNote: string | null = null;
@@ -1763,7 +1762,7 @@ function syncTo() {
   if (!src && building === 'to') { building = null; syncBuild(); }
   const c = toChord(), r = readChord(toIn.value);
   toClear.hidden = !src || !toIn.value;
-  toIn.disabled = !src; toBuild.disabled = !src; toBox.classList.toggle('off', !src); swapBtn.disabled = addTo.disabled = !src || !c; addFrom.disabled = !src;
+  toIn.disabled = !src; toBuild.disabled = !src; toBox.classList.toggle('off', !src); swapBtn.disabled = !src || !c;
   toIn.classList.toggle('bad', !!src && !toNote && !r.ok && !!r.error); toIn.classList.toggle('on', !!src && !!c); chordIn.classList.toggle('on', !!src);
   // (a quick look stands in for the move to it: it waits, in grey)
   toIn.classList.toggle('waits', !!c && (!!shownAlone || !!shownPv && !isOwn(shownPv)));
@@ -1894,7 +1893,7 @@ function syncChordList() {
     .map(v => H('option', { value: v })));
 }
 syncChordList();
-const chordBoxEl = H('span', { class: 'chordbox' }, chordList, info('chordText'), H('label', { class: 'k', for: 'chord-in' }, 'Chord'), H('span', { class: 'cgroup' }, chordIn, buildBtn, addFrom), swapBtn, toBox, chordErr);
+const chordBoxEl = H('span', { class: 'chordbox' }, chordList, info('chordText'), H('label', { class: 'k', for: 'chord-in' }, 'Chord'), H('span', { class: 'cgroup' }, chordIn, buildBtn), swapBtn, toBox, chordErr);
 layerBar.append(H('span', { class: 'chordgroup' }, H('span', { class: 'vsep', 'aria-hidden': 'true' }), chordBoxEl));   // wraps with its divider
 // (the distances' menu beside the segment, which clips what overflows it)
 const colorGroup = H('span', { class: 'color' }, H('span', { class: 'k' }, 'Color'), info('color'), colorSeg, distMenu);

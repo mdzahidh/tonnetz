@@ -5,7 +5,7 @@ import { chordOf } from '../src/view/chordRead';
 import { tonicName } from '../src/view/homeMap';
 import { broken, heard, schedule } from '../src/view/play';
 import { chordsOf, modeOf, progressionsOf } from '../src/view/progressions';
-import { clear, clearSpan, gripOf, gripText, isTriad, lengthOf, LONGEST, MOST, moveInto, moveNames, moveSong, moveSpan, moveTo, plays, put, putAt, putPassage, readSong, remove, removeRest, removeSpan, repeatPassage, setLength, setStart, slotAt, usualGrip, writeSong, type Song } from '../src/view/song';
+import { clear, clearSpan, gripOf, gripText, isTriad, lengthOf, LONGEST, MOST, moveInto, moveNames, moveSong, moveSpan, moveTo, passesOf, plays, put, putAt, putPassage, readSong, remove, removeRest, removeSpan, repeatPassage, setLength, setStart, slotAt, split, usualGrip, writeSong, type Song } from '../src/view/song';
 import { nameOf, patternOf, PATTERNS, STRUM, strokes, strummed } from '../src/view/strum';
 import { pcOf } from '../src/view/theory';
 import { numeralFor, type Key } from '../src/view/transitions';
@@ -69,6 +69,21 @@ describe('the timeline (DO-6, DO-14)', () => {
   it('a shape moves with its chord where the hand can keep it, else the chord takes its usual one', () => {
     expect(writeSong(moveSong(readSong('F.4.133211_C.4.x32010_r', 4), 'C', 'D'), 4)).toBe('G.4.355433_D_r');
     for (const b of KEYS) for (const s of moveSong(readSong('F.4.133211_Dm7.4.x57565_G7.4.353433', 4), 'C', b.tonic)) expect(s.grip && plays(s.grip, chordOf(s.name!)!), s.name!).toBe(true);
+  });
+});
+describe('a chord made two, and a passage played alone (F243, F244)', () => {
+  const of = (row: string, at = 0) => ({ slots: readSong(row, 4), at });
+  it('splits at the barline nearest the middle, else in halves, the longer first', () => {
+    const cut = (row: string, at: number, meter = 4) => writeSong(split(of(row, at), meter).slots, 4);
+    expect(cut('C_G7', 1)).toBe('C_G7.2_G7.2'); expect(cut('C_G7.3', 1, 3)).toBe('C_G7.2_G7.1'); expect(cut('C.3_G7.5', 1)).toBe('C.3_G7.1_G7'); expect(cut('C.8', 0)).toBe('C_C'); expect(cut('C.1', 0)).toBe('C.1');
+  });
+  it('keeps the shape and the repeat on both halves', () => {
+    const s = split(of('x3_G7.4.320001_end_C'), 4).slots; expect(s[0].grip).toEqual(s[1].grip); expect(s[0].rep).toBe(s[1].rep); expect(s[0].rep?.n).toBe(3);
+  });
+  it('plays a passage from its first chord: a repeat wholly in it played out, a part of one once', () => {
+    const { slots } = of('C_x2_Am_F_end_G7'), names = (a: number, z: number) => passesOf(slots, a, z).map(p => slots[p.i].name).join(' ');
+    expect(names(1, 3)).toBe('Am F Am F G7'); expect(names(2, 3)).toBe('F G7');
+    expect(passesOf(slots, 2, 3).map(p => [p.at, p.start])).toEqual([[0, 8], [4, 12]]);
   });
 });
 describe('a passage chosen (F236, DO-24)', () => {

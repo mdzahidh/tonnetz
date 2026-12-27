@@ -1,7 +1,7 @@
 // The second way in (F228, F233): a right click, or a long press where there is no right button, does what a control in sight
 // does too. Never the only way to anything: nothing on the screen says it is there.
 const HOLD = 500;
-export type At = { clientX: number; clientY: number; target: EventTarget | null };
+export type At = { clientX: number; clientY: number; target: EventTarget | null; /** where it ends if it must open upwards: over the thing it is about */ above?: number };
 /** `go` returns false where there is nothing to offer: the browser's own menu then comes */
 export function onMenu(el: Element, go: (e: At) => void | false) {
   let done = -Infinity;

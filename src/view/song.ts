@@ -84,6 +84,11 @@ export function passes(slots: Slot[]): Pass[] {
   }
   return out;
 }
+/** the same for a passage alone, from slot `a` to slot `z` (F243), its first beat at 0: a repeat wholly in it is played out, a part of one once */
+export function passesOf(slots: Slot[], a: number, z: number): Pass[] {
+  const part = slots.slice(a, z + 1).map(s => { if (!s.rep) return s; const [x, y] = repeatAt(slots, s.rep); if (x >= a && y <= z) return s; const { rep: _, ...bare } = s; return bare; }), b0 = startOf(slots, a);
+  return passes(part).map(p => ({ ...p, i: p.i + a, start: p.start + b0 }));
+}
 /** the pass sounding at a beat of the playing; past the end, the last */
 export function passAt(ps: Pass[], beat: number): Pass { let a = 0, z = ps.length - 1; while (a < z) { const m = (a + z + 1) >> 1; if (ps[m].at <= beat) a = m; else z = m - 1; } return ps[a]; }
 /** how long it is played, in beats, repeats counted; and the beat a place on the timeline is first heard at */
@@ -138,6 +143,13 @@ export function setLength({ slots, at }: Song, to: number): Song {
   while (more > 0 && after.length) { const take = Math.min(more, after[0].beats); more -= take; if (take === after[0].beats) after.shift(); else after[0] = { ...after[0], beats: after[0].beats - take }; }
   if (more < 0 && after.length) { if (after[0].name || after[0].rep !== here.rep || after[0].beats - more > LONGEST) after.unshift(restFor(here, -more)); else after[0] = { ...after[0], beats: after[0].beats - more }; }
   return keep([...slots.slice(0, at), { ...here, beats }, ...after], at);
+}
+/** one chord made two, in the same time and the same shape, the first one chosen (F244): at the barline nearest its middle where
+ *  it crosses one, else in halves, the first the longer */
+export function split({ slots, at }: Song, meter: number): Song {
+  const s = slots[at]; if (!s || s.beats < 2 || slots.length >= MOST) return { slots, at };
+  const a = startOf(slots, at), bars = [...Array(s.beats - 1).keys()].map(k => k + 1).filter(k => (a + k) % meter === 0), n = bars.sort((x, y) => Math.abs(x - s.beats / 2) - Math.abs(y - s.beats / 2))[0] ?? Math.ceil(s.beats / 2);
+  return keep([...slots.slice(0, at), { ...s, beats: n }, { ...s, beats: s.beats - n }, ...slots.slice(at + 1)], at);
 }
 /** the same from its other side (F214): its end stays where it is, and its start moves. Earlier takes its beats from what
  *  comes before, later leaves a rest there; before the first beat there is nothing to take */
