@@ -96,7 +96,7 @@ describe('RR3C3: the row of 5ths is spelled as the app’s circle spells it', ()
 
 describe('RR3C4 to RR3C6: what the text no longer says', () => {
   it('the circle’s outline and red band are said to need Scale boundary', () => {
-    expect(BRA).toContain('Turn on **Scale boundary** as well'); expect(BRA).toContain('With Scale boundary on, the key\'s diminished chord is the straight red band');
+    expect(BRA).toContain('Turn on **Scale boundary** as well'); expect(BRA).toContain('With Scale boundary on, the key\'s diminished chord is the red band');
     expect(BRA).not.toContain('straight red line on the right');
   });
   it('home is not defined as a fused chord; the blues’ home 7th is one explanation and practice', () => {

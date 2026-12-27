@@ -1,24 +1,18 @@
-// The circle of fifths as three rings: the map's rows −1, 0, +1 around the key wrapped
-// once around a center, drawn by the same renderer as the flat map, so everything on it works the same.
+// The circle of fifths (F23, F251): the whole torus the map draws, bent round. The map's two ends, twelve fifths apart, are
+// one; so the sheet, all of it as it stands, bends about a center below it till they meet at the bottom. Nothing is cut,
+// moved or added: four rows of notes become four rings, the three bands of chords between them, drawn by the same renderer
+// as the flat map, so everything on it works the same.
 //
-// A lattice point (a, b) lies on spoke a + b/2 (where it lies across the flat map: x / log₂3), so a triangle
-// keeps its neighbors. Row 0 (the fifths) is the middle ring, row +1 (major thirds) the outer, row −1 (minor
-// thirds) the inner, at R_out = 1.6 R and 1/R_out + 1/R_in = 2·cos 15° / R: three points on rays 15° apart are
-// then collinear, so every ↘↘ chain (a diminished triad, its ends a tritone) is a straight line, as on the map.
-// Twelve fifths close each ring (12-TET): a point and the one 12 fifths along are one note, one place.
-//
-// Getting there from the whole torus the map draws (F23, F247): each of its three bands, twelve fifths long, holds all 24 major
-// and minor triads, and its left end is its right end. So nothing is cut or added: the top band, the same chords a third
-// time, slides four fifths along and one row down (the same notes) onto the key's band and goes; the key's band and the one
-// under it (stripModel) bend as they stand (stripGeometry: across the map becomes the angle, up it the radius) until their two
-// ends meet at the bottom.
-import { fret, mod, names, pcTD, spell, tri, xy, type Pt, type TriKind } from '../core/cd';
-import type { MapModel, MapNote, MapTriangle } from '../core/map';
-import { S, HOME, homeStar } from './svg';
-import { keyDegree } from './homeMap';
+// A point (a, b) lies across the map at a + b/2 fifths: that becomes its angle, 30° a fifth, the major tonic at 12 o'clock.
+// Its row becomes its ring (RINGS). The middle of the key's band keeps its length, twelve fifths being the way round there;
+// the rows above it spread and those under it close up, as on any strip bent round.
+import { mod, spell, xy, type Pt } from '../core/cd';
+import type { MapModel } from '../core/map';
+import { S, homeStar } from './svg';
 import type { ModeName } from './modes';
+import { across, torusModel, type Window } from './torus';
 
-const NR = 0.4, FS = 0.2;
+const NR = 0.4, FS = 0.2, [L3] = xy([1, 0]), H = xy([0, 1])[1];
 const flatXY = (p: Pt): Pt => { const [x, y] = xy(p); return [x, -y]; };
 
 /** the flat map's bounds (lattice units, y down), as its renderer frames them */
@@ -32,42 +26,66 @@ export const tonicK = (m: MapModel) => m.tritone.chain[0][0] - 1 + 4 * (m.triton
 
 export interface RingGeo {
   box: [number, number, number, number];
-  ccx: number; ccy: number; R: number; Ro: number; Ri: number;
-  /** the major tonic's k, at 12 o'clock */
-  tk: number;
-  /** the two bands bending into the rings (F23): 0 straight, as on the flat map … 1 closed; absent on the rings */
+  ccx: number; ccy: number; Ro: number;
+  /** on the way round (F23): 0 flat, as the map … 1 closed; absent on the circle itself */
   bend?: number;
   P(p: Pt): Pt;
   /** a point's own copy in the drawn window: twelve fifths along is the same note */
   wrap(p: Pt): Pt;
-  /** sizes on the rings relative to the flat map's: a note's, a triangle's */
+  /** sizes relative to the flat map's: a note's, a triangle's */
   noteScale(p: Pt): number;
   triScale(q: Pt[]): number;
 }
-const start = (tk: number, b: number) => tk - 5 - 4 * b;   // each row's twelve: k = a + 4b from a fifth … six fifths round
+/** the four rings, the bottom row's first, and the size of the notes on each; the outer ring is 1 */
+const RINGS = [0.36, 0.55, 0.76, 1], NOTE = [0.58, 0.78, 0.92, 1];
+/** the value at row r (0 the bottom one) of a list by rows, going on past its ends */
+const byRow = (v: number[], r: number) => { const i = Math.max(0, Math.min(v.length - 2, Math.floor(r))); return v[i] + (v[i + 1] - v[i]) * (r - i); };
+const R = (12 * L3) / (2 * Math.PI), RO = R / byRow(RINGS, 1.5);
+const area = (c: Pt[]) => ((c[1][0] - c[0][0]) * (c[2][1] - c[0][1]) - (c[2][0] - c[0][0]) * (c[1][1] - c[0][1])) / 2;
 
-/** the rings' center and radii in the flat map's box: the circle of fifths R, the outer ring Ro, the inner Ri */
-function radii(box: [number, number, number, number]) {
-  const [bx, by, bw, bh] = box, ccx = bx + bw / 2, ccy = by + bh / 2;
-  const Ro = Math.min(bh, bw) / 2 - NR * 1.7, R = Ro / 1.6, Ri = 1 / (2 * Math.cos(Math.PI / 12) / R - 1 / Ro);
-  return { ccx, ccy, R, Ro, Ri };
+/** a triangle's names have as much room as it is wide, and the rows, being low, lend them some of their height */
+const roomIn = (c: Pt[], [u, v]: [Pt, Pt]) => { const w = Math.hypot(v[0] - u[0], v[1] - u[1]); return Math.min(w / L3, (1.7 * 2 * Math.abs(area(c))) / w / H); };
+const bounds = (ps: Pt[]) => { const xs = ps.map(p => p[0]), ys = ps.map(p => p[1]), x0 = Math.min(...xs), y0 = Math.min(...ys); return { x: x0, y: y0, w: Math.max(...xs) - x0, h: Math.max(...ys) - y0 }; };
+const firstOf = (w: Window, b: number) => Math.ceil(w.center - 6 - b / 2 - 1e-9);
+const points = (w: Window): Pt[] => [0, 1, 2, 3].flatMap(r => Array.from({ length: 13 }, (_, k) => [firstOf(w, w.bottom + r) + k, w.bottom + r] as Pt));
+
+/** the torus drawn in window `w` (the one a key opens in), bent by `bend`: 0 the flat map, 1 the circle. tk: tonicK */
+export function bentGeometry(w: Window, tk: number, bend: number): RingGeo {
+  const v = Math.max(0, Math.min(1, bend)), ccx = w.center * L3, ccy = -(w.bottom + 1.5) * H;
+  const flat = bounds(points(w).map(flatXY)), xm = flat.x + flat.w / 2;                    // it bends about its middle
+  // how far above the middle of the key's band a row lies
+  const up = (b: number) => { const r = b - w.bottom, flat = (r - 1.5) * H; return flat + (Math.max(0.04, byRow(RINGS, r)) * RO - R - flat) * v; };
+  // (and turns a little as it closes, the tonic to 12 o'clock)
+  const turn = ((xm - across([tk - 4 * (w.bottom + 1), w.bottom + 1]) * L3) / R) * v ** 3, rho = R / v;
+  const shape = (p: Pt): Pt => { const s = across(p) * L3 - xm, h = up(p[1]); if (v < 1e-6) return [s, -h];
+    const t = s / rho, x = (rho + h) * Math.sin(t), y = rho - (rho + h) * Math.cos(t), c = Math.cos(turn), n = Math.sin(turn); return [x * c - y * n, x * n + y * c]; };
+  // (the middle of what is drawn goes straight from the flat map's to the circle's)
+  const b = bounds(points(w).map(shape)), dx = xm + (ccx - xm) * v - (b.x + b.w / 2), dy = ccy - (b.y + b.h / 2);
+  const P = (p: Pt): Pt => { const [x, y] = shape(p); return [x + dx, y + dy]; };
+  return {
+    box: [ccx - 6.5 * L3 - 1, ccy - RO - 1, 13 * L3 + 2, 2 * RO + 2], ccx, ccy, Ro: RO, bend: v, P,
+    // (while it is open its two ends are two places)
+    wrap: v < 1 ? p => p : ([a, b]) => { const f = firstOf(w, b); return [f + mod(a - f, 12), b]; },
+    noteScale: ([, b]) => 1 + (Math.max(0.5, Math.min(1, byRow(NOTE, b - w.bottom))) - 1) * v,
+    triScale: q => { const side = q[0][1] === q[2][1] ? [q[0], q[2]] : q[0][1] === q[1][1] ? [q[0], q[1]] : [q[1], q[2]]; return Math.max(0.45, Math.min(1, roomIn(q.map(P), side.map(P) as [Pt, Pt]))); },
+  };
 }
+/** the circle: bent all the way */
+export function ringGeometry(w: Window, tk: number): RingGeo { const { bend: _, ...g } = bentGeometry(w, tk, 1); return g; }
 /** the whole circle, its outer notes whole, centered on the rings' center: what ⤢ shows on the circle of fifths */
 export function ringBox(g: RingGeo): [number, number, number, number] {
-  const r = g.Ro + NR * 1.7;
+  const r = g.Ro + NR * 1.2;
   return [g.ccx - r, g.ccy - r, 2 * r, 2 * r];
 }
-export function ringGeometry(box: [number, number, number, number], tk: number): RingGeo {
-  const { ccx, ccy, R, Ro, Ri } = radii(box);
-  const radius = (b: number) => b > 0 ? R + (Ro - R) * b : b < 0 ? R + (R - Ri) * b : R;
-  const P = ([a, b]: Pt): Pt => { const t = (a - tk + b / 2) * Math.PI / 6, r = radius(b); return [ccx + r * Math.sin(t), ccy - r * Math.cos(t)]; };
-  const flatArea = Math.abs(area([[0, 0], [0, 1], [1, 0]].map(p => flatXY(p as Pt))));
-  return {
-    box, ccx, ccy, R, Ro, Ri, tk, P,
-    wrap: ([a, b]) => b >= -1 && b <= 1 ? [start(tk, b) + mod(a - start(tk, b), 12), b] : [a, b],
-    noteScale: ([, b]) => b === 0 ? 0.95 : b > 0 ? 0.8 : 0.6,
-    triScale: q => Math.max(0.45, Math.min(1.15, Math.sqrt(Math.abs(area(q.map(P))) / flatArea))),
-  };
+/** the view on the way: what holds the torus as it is bent so far, so that it fills the screen flat and as the circle. Its
+ *  size runs smoothly (each moment's the mean of those around it); it is the same way in every key */
+let sizes: Pt[] | null = null;
+export function wayBox(w: Window, tk: number, bend: number): [number, number, number, number] {
+  const N = 60, at = (v: number) => { const b = bounds(points(w).map(bentGeometry(w, tk, v).P)); return [b.w, b.h] as Pt; };
+  if (!sizes) { const raw = Array.from({ length: N + 1 }, (_, i) => at(i / N)); sizes = raw.map((_, i) => { const r = Math.min(8, i, N - i), near = raw.slice(i - r, i + r + 1); return [0, 1].map(k => near.reduce((s, x) => s + x[k], 0) / near.length) as Pt; }); }
+  const v = Math.max(0, Math.min(1, bend)) * N, i = Math.min(N - 1, Math.floor(v)), [bw, bh] = [0, 1].map(k => sizes![i][k] + (sizes![i + 1][k] - sizes![i][k]) * (v - i) + NR * 2.4);
+  const f = bounds(points(w).map(flatXY)), xm = f.x + f.w / 2, cx = xm + (w.center * L3 - xm) * bend, cy = -(w.bottom + 1.5) * H;
+  return [cx - bw / 2, cy - bh / 2, bw, bh];
 }
 /** the rings turned by `deg` degrees (clockwise on screen) about their center: a new key turns the circle to its
  *  tonic at 12 o'clock (F34). Only the drawing turns; names stay upright, and what a point is (wrap) is unchanged */
@@ -79,81 +97,12 @@ export function turnedRings(g: RingGeo, deg: number): RingGeo {
 /** the shortest turn, in degrees, that takes the circle of tonic tk0 to the circle of tonic tk (12 o'clock: the
  *  tonic); a fifth is 30° */
 export const ringTurnDeg = (tk0: number, tk: number) => { const k = ((tk - tk0) % 12 + 12) % 12; return (k > 6 ? k - 12 : k) * 30; };
-/** the key's band and the one under it (stripModel) bending into the rings: bend 0 is as the flat map draws them,
- *  bend 1 is ringGeometry's rings. Along the strip (x, which on the flat map is the place on the line of fifths)
- *  becomes the angle, across it (up from the line of fifths) the radius: the line of fifths is bent round a center
- *  that comes in from far below to the rings' center, the tonic on its way to 12 o'clock. */
-export function stripGeometry(box: [number, number, number, number], tk: number, bend: number): RingGeo {
-  const { ccx, ccy, R, Ro, Ri } = radii(box), v = Math.max(0, Math.min(1, bend));
-  const [xT] = flatXY([tk, 0]), H = -flatXY([0, 1])[1], L3 = flatXY([1, 0])[0];
-  // the strip's scale, on the way: along it to the ring's spacing, across it outward to the outer ring, inward to the inner
-  const along = 1 + ((Math.PI / 6) * R / L3 - 1) * v, out = 1 + ((Ro - R) / H - 1) * v, inw = 1 + ((R - Ri) / H - 1) * v;
-  // (the middle of what is drawn goes straight from the flat bands' to the rings', so no end swings out of the view on the way)
-  const mid = (u: number) => { const al = 1 + ((Math.PI / 6) * R / L3 - 1) * u, o = H + (Ro - R - H) * u, i = H + (R - Ri - H) * u; if (u < 1e-6) return (i - o) / 2;
-    const rho = R / u, end = Math.min(Math.PI, 6 * L3 * al / rho), low = Math.max(rho - (rho - i) * Math.cos(end), rho - (rho + o) * Math.cos(end), i); return (low - o) / 2; };
-  const ax = xT + (ccx - xT) * v, ay = mid(0) + (ccy - R + mid(1) - mid(0)) * v - mid(v);                                       // where the tonic is (row 0: y 0)
-  const P = (p: Pt): Pt => {
-    const [x, y] = flatXY(p), s = (x - xT) * along, h = -y * (y < 0 ? out : inw);
-    if (v < 1e-6) return [ax + s, ay - h];
-    const rho = R / v, phi = s / rho;
-    return [ax + (rho + h) * Math.sin(phi), ay + rho - (rho + h) * Math.cos(phi)];
-  };
-  const flatArea = Math.abs(area([[0, 0], [0, 1], [1, 0]].map(p => flatXY(p as Pt))));
-  return {
-    box, ccx, ccy, R, Ro, Ri, tk, bend: v, P,
-    wrap: p => p,                                       // a straight strip has two ends: twelve fifths apart are two places
-    noteScale: ([, b]) => 1 + ((b === 0 ? 0.95 : b > 0 ? 0.8 : 0.6) - 1) * v,
-    triScale: q => Math.max(0.45, Math.min(1.15, Math.sqrt(Math.abs(area(q.map(P))) / flatArea))),
-  };
-}
-const area = (c: Pt[]) => ((c[1][0] - c[0][0]) * (c[2][1] - c[0][1]) - (c[2][0] - c[0][0]) * (c[1][1] - c[0][1])) / 2;
 
-/** the rings as a map model: 36 notes, and every triad twice, outside the circle of fifths (the chord itself)
- *  and inside (a repeat, drawn back as on the map: the parallel minor's side). The numbers come from the map. */
-export function ringModel(m: MapModel, r0: number, k0: '' | 'm', g: RingGeo, mode?: ModeName): MapModel {
-  const tk = g.tk;
-  return bandModel(m, r0, k0, g.wrap, [0, -1].flatMap(b => [['up', b, start(tk, b)], ['dn', b, start(tk, b + 1)]] as [TriKind, number, number][]),
-    [1, 0, -1].map(b => [b, start(tk, b), 12]), mode);
-}
-
-/** the key's band and the one under it, the places the whole torus draws in the window a key opens in (torus.ts): its left end
- *  half a fifth and more either side of six fifths from the tonic, and the same places again twelve fifths along at its right */
-export function stripModel(m: MapModel, r0: number, k0: '' | 'm', tk: number, mode?: ModeName): MapModel {
-  return bandModel(m, r0, k0, p => p, [['up', 0, tk - 5], ['dn', 0, tk - 6], ['up', -1, tk - 5], ['dn', -1, tk - 5]],
-    [[1, tk - 6, 13], [0, tk - 5, 13], [-1, tk - 5, 13]], mode);
-}
-/** rows of triangles (kind, row, first a: twelve each; below row 0, a faded repeat inside the circle of fifths) and of
- *  notes (row, first a, how many), with the flat map's numbers, names and numerals */
-function bandModel(m: MapModel, r0: number, k0: '' | 'm', wrap: (p: Pt) => Pt, tris: [TriKind, number, number][], rows: [number, number, number][], mode?: ModeName): MapModel {
-  const id = (p: Pt) => p.join();
-  const root = m.notes.find(n => n.root)!, ah = root.a, bh = root.b;
-  const byChord = new Map(m.neighbourhood.filter(r => r.place[0] !== 'dim').map(r => [`${r.root}|${r.kind}`, r]));
-  const keyPlaces = new Set(m.keyPlaces.map(p => p.join()));
-  // the numerals as the flat map writes them (a minor key's major dominant is V there, not the core's v: RB3)
-  const flatNum = new Map(m.triangles.filter(t => !t.faded && t.numeral).map(t => [`${fret(tri(...t.place)[0])}|${t.place[0]}`, t.numeral]));
-  const triangles: MapTriangle[] = [];
-  for (const [kind, b, a0] of tris) for (let i = 0; i < 12; i++) {
-    // each chord once per band, its root in its row's window
-    const a = a0 + i, q = tri(kind, a, b), r = byChord.get(`${fret(q[0])}|${kind === 'up' ? '' : 'm'}`);
-    if (!r) continue;
-    const inside = b < 0;
-    triangles.push({ chord: r.chord, names: names(q[0]).map(n => n + r.kind), numeral: flatNum.get(`${fret(q[0])}|${kind}`) ?? r.key, order: r.order, place: [kind, a, b],
-      home: r.home, star: r.home && !inside && keyPlaces.has([kind, a, b].join()), faded: inside,
-      label: r.home ? 'home' : `${r.vl} | ${r.td12.toFixed(1)}`, row: r });
-  }
-  const chain = m.tritone.chain;
-  const used = new Set([...triangles.filter(t => !t.faded).flatMap(t => tri(...t.place).map(p => id(wrap(p)))), ...chain.map(id)]);
-  const notes: MapNote[] = [];
-  for (const [b, a0, count] of rows) for (let i = 0; i < count; i++) {
-    const a = a0 + i, p: Pt = [a, b], f = fret([a - ah, b - bh]);
-    // named from the copy the key spells, twelve fifths along at the same place on the ring: G♯ (7), A minor's leading
-    // tone, not the window's A♭ (♭1) (RB2); else the window's own
-    const named = (q: Pt) => names(q).map(s => `${s} (${keyDegree(s, fret(q), r0, k0, mode)})`);
-    const nm = [p, [a - 12, b] as Pt, [a + 12, b] as Pt].map(named).find(ns => /\(\d\u0302?\)$/.test(ns[0])) ?? named(p);
-    notes.push({ a, b, xy: xy(p), names: nm, vl: Math.min(f, 12 - f), td12: pcTD(f),
-      used: used.has(id(p)), root: a === ah && b === bh, tritoneEnd: id(p) === id(chain[0]) || id(p) === id(chain[2]) });
-  }
-  return { ...m, rows: [-1, 1], triangles, notes };
+/** the circle as a map model: the whole torus, each row's thirteenth note left out, which is its first */
+export function ringModel(flat: MapModel, r0: number, k0: '' | 'm', w: Window, mode?: ModeName): MapModel {
+  const m = torusModel(flat, r0, k0, w, mode), last = new Map<number, number>();
+  for (const n of m.notes) last.set(n.b, Math.max(last.get(n.b) ?? -Infinity, n.a));
+  return { ...m, notes: m.notes.filter(n => n.a !== last.get(n.b)) };
 }
 
 /** the plain circle of fifths: its ring, the key's seven notes as one arc (F … B in C), each note named once

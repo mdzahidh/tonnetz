@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { NAMES, fret, tri } from '../src/core/cd';
-import { stripGeometry } from '../src/view/rings';
+import { bentGeometry } from '../src/view/rings';
 import { buildMap } from '../src/core/map';
 import { homeMap } from '../src/view/homeMap';
 
@@ -113,13 +113,15 @@ describe('SPELL-1: a double sharp the key spells is its first name (the fresh re
   });
 });
 
-import { mapBox, ringGeometry, ringModel, tonicK } from '../src/view/rings';
+import { ringGeometry, ringModel, tonicK } from '../src/view/rings';
+import { keyWindow, seam, torusModel } from '../src/view/torus';
 describe('THEORY-1, SPELL-1: the circle of fifths in minor keys (the fresh read of RR2, RR2.25)', () => {
-  const ring = (r: number) => { const flat = homeMap(r, 'm', 1), g = ringGeometry(mapBox(flat), tonicK(flat)); return ringModel(flat, r, 'm', g); };
+  const ring = (r: number) => { const flat = homeMap(r, 'm', 1), w = keyWindow(flat); return ringModel(flat, r, 'm', w); };
   it('RB2: in every minor key the leading tone on the circle is named as the 7th, the Picardy 3rd as the 3rd', () => {
     for (let r = 0; r < 12; r++) {
       const m = ring(r), lt = (r + 11) % 12, p3 = (r + 4) % 12;
-      const at = (pc: number) => m.notes.filter(n => fret([n.a, n.b]) === pc).map(n => n.names[0]);
+      // (as the map writes them)
+      const at = (pc: number) => m.notes.filter(n => fret([n.a, n.b]) === pc).flatMap(n => noteLines(n.names, pc, n.used, 'intermediate', [r, 'm']).lines);
       expect(at(lt).some(n => / \(7\)$/.test(n)), `key ${r}m: ${at(lt)}`).toBe(true);
       expect(at(lt).some(n => / \(♭1\)$/.test(n)), `key ${r}m: ${at(lt)}`).toBe(false);
       expect(at(p3).some(n => / \(♭4\)$/.test(n)), `key ${r}m: ${at(p3)}`).toBe(false);
@@ -295,12 +297,18 @@ describe('F25: the lowest row continues the map from bottom to top', () => {
     }
     expect(lines).toBeGreaterThan(1);
   });
-  it('the strip starts exactly where the slide leaves the lowest row', async () => {
+  it('F251: the way to the circle starts on the whole torus and ends with its two ends one', async () => {
     const { Pflat } = await import('../src/view/mapView');
-    const m = homeMap(9, '', 1), b0 = Math.min(...m.notes.map(n => n.b)), g = stripGeometry(mapBox(m), tonicK(m), 0);
-    const d = (a: number, b: number) => { const p = Pflat([a, b]), q = g.P([a - 4, b + 1]); return [q[0] - p[0], q[1] - p[1]]; };
-    const ref = d(5, b0);
-    for (const [a, b] of [[3, b0], [7, b0], [4, b0 + 1], [6, b0 + 1]]) d(a, b).forEach((v, i) => expect(v).toBeCloseTo(ref[i], 9));
+    for (let r = 0; r < 12; r++) for (const k of ['', 'm'] as const) {
+      const m = homeMap(r, k, 1), w = keyWindow(m), tk = tonicK(m), t = torusModel(m, r, k, w), flat = bentGeometry(w, tk, 0), ring = ringGeometry(w, tk), closed = bentGeometry(w, tk, 1), near = (p: number[], q: number[]) => { expect(p[0]).toBeCloseTo(q[0], 9); expect(p[1]).toBeCloseTo(q[1], 9); };
+      for (const n of t.notes) near(flat.P([n.a, n.b]), Pflat([n.a, n.b]));                        // nothing moves before it bends
+      const [left, right] = seam(t); left.forEach((p, i) => near(closed.P(p), closed.P(right[i])));  // the ends meet, row by row
+      const c = ringModel(m, r, k, w); expect(c.triangles.length).toBe(72); expect(c.notes.length).toBe(48); expect(new Set(c.triangles.map(x => `${x.row.root}${x.row.kind}`)).size).toBe(24);
+      expect(new Set(c.notes.map(n => ring.P([n.a, n.b]).map(v => v.toFixed(6)).join())).size).toBe(48);   // (each note its own place)
+      const major = homeMap(k ? (r + 3) % 12 : r, '', 1).notes.find(n => n.root)!, [x, y] = ring.P([major.a, major.b]); expect(x).toBeCloseTo(ring.ccx, 9); expect(y).toBeLessThan(ring.ccy);
+      // on the way no two rows cross and no end passes the other
+      for (const v of [0.2, 0.5, 0.8, 1]) { const g = bentGeometry(w, tk, v); for (const x of c.triangles) { const [p, q, s] = tri(...x.place).map(g.P), turn = (q[0] - p[0]) * (s[1] - p[1]) - (s[0] - p[0]) * (q[1] - p[1]); expect(turn * (x.place[0] === 'up' ? 1 : -1)).toBeGreaterThan(0); } }
+    }
   });
 });
 

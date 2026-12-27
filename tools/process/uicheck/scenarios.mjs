@@ -1150,9 +1150,9 @@ const gen = await pg.$$eval('aside.panel .pane:not([hidden]) .genre', e => e.map
       const ds = where => pg.evaluate(() => { const n = window.__notes('D'); (n.find(g => !g.classList.contains('rep')) ?? n[0]).querySelector('circle[pointer-events=all]').dispatchEvent(new MouseEvent('click', { bubbles: true })); return n.length; })
         .then(async n => { await pg.waitForTimeout(250); const k = await pg.$$eval('svg.map g.sel circle', e => e.length); if (n < 2 || k !== 1) bad.push(`${where}: the note D picked rings ${k} of the map's ${n}, not the one picked`); });
       await ds('C');
-      await pg.click('button.toggle[data-circle]'); await pg.waitForFunction(() => document.querySelectorAll('svg.map g.tri').length === 48 && !document.querySelector('.map.circling'), null, { timeout: 15000 }); await pg.waitForTimeout(500);
+      await pg.click('button.toggle[data-circle]'); await pg.waitForFunction(() => document.querySelectorAll('svg.map g.tri').length === 72 && /^Circle/.test(document.querySelector('svg.map').getAttribute('aria-label')) && !document.querySelector('.map.circling'), null, { timeout: 15000 }); await pg.waitForTimeout(500);
       await clickTri('F'); await pg.waitForTimeout(200);
-      const c = await lines(); if (c.length !== 6) bad.push(`on the circle, F picked: ${c.length} outline edges, not 6 (both places)`);
+      const c = await lines(); if (c.length !== 3) bad.push(`on the circle, F picked: ${c.length} outline edges, not 3 (the one picked)`);
       const bl = await t.open('/?view=blues', { viewport: { width: 1600, height: 1000 } }); await bl.waitForTimeout(500); await bl.evaluate(inPage);
       const b = await bl.evaluate(() => { const n = window.__notes('D'); n.find(g => !g.classList.contains('rep')).querySelector('circle[pointer-events=all]')?.dispatchEvent(new MouseEvent('click', { bubbles: true })); return n.length; });
       await bl.waitForTimeout(300); const k = await bl.$$eval('svg.map g.sel circle', e => e.length); if (b < 2 || k !== 1) bad.push(`Blues in A: the note D picked rings ${k} of the map's ${b}, not the one picked`);
@@ -1198,8 +1198,8 @@ const gen = await pg.$$eval('aside.panel .pane:not([hidden]) .genre', e => e.map
       const am = await look(); if (am.sel !== 1 || am.title !== at?.[2] || await pg.$$eval('svg.map .map-link', e => e.length)) bad.push(`a copy of ${at?.[2]} clicked: panel "${am.title}", ${am.sel} outlined`);
       await pg.click('header button[data-r="4"][data-k=""]'); await pg.waitForTimeout(1200); const e = await look(); if (e.tris !== 72 || Math.abs(e.off) > 1.6) bad.push(`E major: ${e.tris} triangles, ${e.off.toFixed(1)} fifths off the view`);
       if (!(await pg.evaluate(() => /E \(I\)/.test(document.querySelector('svg.map').textContent)))) bad.push('E major: no E (I) on the torus');
-      await pg.click('button[data-circle]'); await pg.waitForFunction(() => document.querySelectorAll('svg.map g.tri').length === 48 && !document.querySelector('.map.circling'), null, { timeout: 15000 }).catch(() => bad.push('the circle of fifths does not open from the torus')); await pg.waitForTimeout(400);
-      await pg.click('button[data-circle]'); await pg.waitForFunction(() => document.querySelectorAll('svg.map g.tri').length === 72 && !document.querySelector('.map.circling'), null, { timeout: 15000 }).catch(() => bad.push('the circle does not go back to the map')); await pg.waitForTimeout(900);
+      await pg.click('button[data-circle]'); await pg.waitForFunction(() => document.querySelectorAll('svg.map g.tri').length === 72 && /^Circle/.test(document.querySelector('svg.map').getAttribute('aria-label')) && !document.querySelector('.map.circling'), null, { timeout: 15000 }).catch(() => bad.push('the circle of fifths does not open from the torus')); await pg.waitForTimeout(400);
+      await pg.click('button[data-circle]'); await pg.waitForFunction(() => document.querySelectorAll('svg.map g.tri').length === 72 && /^Neigh/.test(document.querySelector('svg.map').getAttribute('aria-label')) && !document.querySelector('.map.circling'), null, { timeout: 15000 }).catch(() => bad.push('the circle does not go back to the map')); await pg.waitForTimeout(900);
       const tt = await t.open('/?chord=C#0', { viewport: { width: 1600, height: 1000 } }); await tt.click('button[data-level="advanced"]'); await tt.waitForTimeout(500); await openLists(tt); await tt.click('[data-move="in|D♭7"]'); await tt.waitForTimeout(300);
       const s = await tt.evaluate(() => { const rings = [...document.querySelectorAll('svg.map g.trans circle')].map(c => [+c.getAttribute('cx'), +c.getAttribute('cy')]).sort((a, b) => a[1] - b[1]), line = document.querySelector('svg.map .tt-line');
         const sel = [...document.querySelectorAll('svg.map g.sel line')].flatMap(l => [[+l.getAttribute('x1'), +l.getAttribute('y1')], [+l.getAttribute('x2'), +l.getAttribute('y2')]]);
@@ -1907,47 +1907,32 @@ const gen = await pg.$$eval('aside.panel .pane:not([hidden]) .genre', e => e.map
       await note(am, 'G', 'Subtonic: a whole step under the tonic; no leading-tone pull.');
       check(!bad.length, some(bad, 6)); } },
 
-  { name: 'circle', finding: 'F23, F247', does: 'Turn on the circle of fifths: it starts from the whole map on screen. The top band, all 24 chords a third time, slides along and down until each of its chords lies on the same chord of the key\'s band, and goes; the two bands left (48 triangles, each of the 24 chords once in the key\'s band, C (I) among them) bend until their ends meet, ending on the rings. The view eases out once at the start, to hold the whole map and the whole circle, and then holds still, with no jolt and no zoom at the end; the frames come evenly. Turn it off: the same way back, ending on the whole map, the view again easing out once and then holding.',
+  { name: 'circle', finding: 'F23, F247, F251', does: 'Turn on the circle of fifths. The view eases out until the whole map, the torus laid flat, is on screen, all 72 chords of it, and what lies past it goes; it stands a moment; then all of it bends as one piece, no row moving on another and no chord coming or going, till its left and right ends meet and it is the circle, all 72 chords on it, C (I) at the top. The view follows it without a jolt, the shape whole on screen all the way, and nothing moves once it has closed; the frames come evenly. Turn it off: the same way back, ending on the whole map. Press the button again half way: it turns back from where it is.',
     async run(t) { const pg = await t.open('/'), btn = 'button.toggle[data-circle]', bad = [];
-      const tris = () => pg.$$eval('.mapwrap svg g.tri', e => e.length);
-      // the view, frame by frame: it eases out once at the start, then holds; no jolt when the way ends (F23)
-      const film = () => pg.evaluate(() => { const f = window.__vb = []; const s = document.querySelector('.mapwrap svg');
-        const tick = () => { f.push([performance.now(), (s.getAttribute('viewBox') ?? '').split(' ').map(Number)]); if (f.length < 2000) requestAnimationFrame(tick); }; requestAnimationFrame(tick); });
-      const jolts = (from) => pg.evaluate(from => { const f = window.__vb, t0 = f[0][0]; let worst = 0;
-        // (per frame of 1/60 s: a frame the browser dropped under load doubles a step without being a jump; a jump is
-        // as large however evenly the frames come. Caught as flaky in the full walk, 2026-12-17)
-        for (let i = 1; i < f.length; i++) if (f[i][0] - t0 > from) { const [a, b] = [f[i - 1][1], f[i][1]], n = Math.max(1, (f[i][0] - f[i - 1][0]) / (1000 / 60)); worst = Math.max(worst, ...a.map((v, k) => Math.abs(b[k] - v) / a[2] / n)); }
-        return worst; }, from);
-      await film(); await pg.click(btn);
-      // the two bands, and the top one over them on its way onto the same chords
-      const strip = await pg.waitForFunction(() => document.querySelector('.mapwrap svg[data-way=strip]'), null, { timeout: 7000, polling: 30 }).then(() => true, () => false);
-      if (!strip) bad.push('the bands are not on their way to the circle');
-      else { const names = await pg.$$eval('.mapwrap svg g.tri:not(.rep) text', e => e.map(x => x.textContent.trim()).filter(x => x && x !== '★'));
-        const roots = new Set(names.map(n => n.split(' ')[0]));
-        if (roots.size !== 24) bad.push(`the key's band holds ${roots.size} different chords, not 24: ${[...roots].join(', ')}`);
-        if (!names.some(n => n.startsWith('C (I)'))) bad.push('the band has no C (I)');
-        // (where the top band lands: each of its names on the same name)
-        const land = await pg.waitForFunction(() => { const s = document.querySelector('.mapwrap svg'), top = [...s.children].filter(e => e.tagName === 'g').at(-1), o = +getComputedStyle(top).opacity; if (!top.hasAttribute('transform') || o > 0.75 || o < 0.02) return null;
-          const mid = e => { const r = e.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; }, nm = e => e.textContent.trim().split(' ')[0], under = [...s.querySelectorAll('g.tri:not(.rep) text')].filter(e => nm(e) && nm(e) !== '★').map(e => [nm(e), mid(e)]);
-          const over = [...top.querySelectorAll('text')].map(e => [nm(e), mid(e)]).filter(([n]) => /^[A-G]/.test(n)); let on = 0; for (const [n, p] of over) if (under.some(([m, q]) => m === n && Math.hypot(p[0] - q[0], p[1] - q[1]) < 34)) on++; return on; }, null, { timeout: 5000, polling: 16 }).then(h => h.jsonValue(), () => 0);
-        if (land < 12) bad.push(`the top band lands on ${land} chords of the same name`); }
-      await pg.evaluate(() => { const f = window.__fr = []; let l = 0; const tick = n => { if (l) f.push(n - l); l = n; if (document.querySelector('.mapwrap svg.circling')) requestAnimationFrame(tick); }; requestAnimationFrame(tick); });
-      if (!(await pg.waitForFunction(() => !document.querySelector('.mapwrap svg.circling'), null, { timeout: 6000 }).then(() => true, () => false))) bad.push('the rings never settle');
-      { const f = await pg.evaluate(() => window.__fr.slice(3)), slow = f.filter(x => x > 40).length; if (f.length < 40 || slow > f.length * 0.05) bad.push(`${slow} of ${f.length} frames of the way took over 40 ms`); }
-      if (await tris() !== 48) bad.push(`the rings hold ${await tris()} triangles, not 48`);
-      await pg.waitForTimeout(500);
-      { const j = await jolts(1000); if (j > 0.001) bad.push(`the view moves after the start of the way to the circle (a step of ${(j * 100).toFixed(1)}% of its width)`);
-        const k = await jolts(0); if (k > 0.05) bad.push(`the view jumps on the way to the circle (a step of ${(k * 100).toFixed(1)}% of its width in one frame)`); }
-      await film(); await pg.click(btn);
-      const back = await pg.waitForFunction(() => !document.querySelector('.mapwrap svg.circling') && /^Neighborhood map/.test(document.querySelector('.mapwrap svg')?.getAttribute('aria-label') ?? ''), null, { timeout: 9000 }).then(() => true, () => false);
-      if (!back) bad.push('the flat map is not back after turning it off');
-      else if (await tris() !== 72) bad.push('the flat map is not whole after turning it off');
-      await pg.waitForTimeout(500);
-      { const j = await jolts(0); if (j > 0.05) bad.push(`the view jumps on the way back (a step of ${(j * 100).toFixed(1)}% of its width in one frame)`);
-        const k = await jolts(1000); if (k > 0.001) bad.push(`the view moves after the start of the way back (a step of ${(k * 100).toFixed(1)}% of its width): it should ease out once and stay`); }
-      check(!bad.length, bad.join(' · ')); } },
+      await pg.evaluate(() => { const s = document.querySelector('.mapwrap svg'); window.__film = () => { const f = window.__f = [];
+        const tick = n => { if (window.__f !== f || f.length > 1500) return; const r = s.getBoundingClientRect(), dock = document.querySelector('.dock')?.getBoundingClientRect(), foot = dock?.height ? Math.min(r.bottom, dock.top) : r.bottom, g = s.querySelector(':scope > g'), b = g.querySelector('.tris').getBoundingClientRect();
+          f.push({ at: n, vb: (s.getAttribute('viewBox') ?? '').split(' ').map(Number), way: s.dataset.way === 'bend', tris: g.querySelectorAll('g.tri').length, halo: g.querySelectorAll('.halo path').length, wide: b.width / b.height, out: Math.max(r.left - b.left, b.right - r.right, r.top - b.top, b.bottom - foot) }); requestAnimationFrame(tick); }; requestAnimationFrame(tick); }; });
+      const settled = label => pg.waitForFunction(l => !document.querySelector('.mapwrap svg.circling') && (document.querySelector('.mapwrap svg').getAttribute('aria-label') ?? '').startsWith(l), label, { timeout: 9000 }).then(() => true, () => false);
+      const read = async what => { const f = await pg.evaluate(() => { const f = window.__f; window.__f = null; return f; }), way = f.filter(x => x.way), end = f.indexOf(way.at(-1));
+        if (way.length < 40) bad.push(`${what}: ${way.length} frames of the way`); if (way.some(x => x.tris !== 72)) bad.push(`${what}: ${[...new Set(way.map(x => x.tris))]} chords on the way, not 72`); if (way.some(x => x.halo)) bad.push(`${what}: the plane past the map is still drawn`);
+        const slow = way.slice(3).filter((x, i, a) => i && x.at - a[i - 1].at > 40).length; if (slow > way.length * 0.05) bad.push(`${what}: ${slow} of ${way.length} frames took over 40 ms`);
+        // (per frame of 1/60 s: a frame the browser dropped under load doubles a step without being a jump)
+        const step = (a, b) => Math.max(...a.vb.map((v, k) => Math.abs(b.vb[k] - v))) / a.vb[2] / Math.max(1, (b.at - a.at) / (1000 / 60)); let worst = 0, after = 0; for (let i = 1; i < f.length; i++) { const d = step(f[i - 1], f[i]); worst = Math.max(worst, d); if (i > end + 2) after = Math.max(after, d); }
+        if (worst > 0.05) bad.push(`${what}: the view jumps by ${(worst * 100).toFixed(1)}% of its width in one frame`); if (after > 0.001) bad.push(`${what}: the view moves by ${(after * 100).toFixed(1)}% after the way has ended`); return way; };
+      await pg.evaluate(() => window.__film()); await pg.click(btn); if (!(await settled('Circle'))) bad.push('the circle never closes'); await pg.waitForTimeout(600);
+      { const way = await read('on'), still = way.filter(x => x.wide > 2.5 && x.out < 4); if (still.length < 10) bad.push('the whole flat torus is never on screen before it bends');
+        const from = way.indexOf(still[0]), out = Math.max(...way.slice(from).map(x => x.out)); if (out > 12) bad.push(`the shape runs ${Math.round(out)}px off the screen on the way`);
+        const w = way.slice(from).map(x => x.wide); if (w.some((x, i) => i && x > w[i - 1] * 1.05)) bad.push('it does not close steadily'); if (Math.abs(w.at(-1) - 1) > 0.06) bad.push(`it ends ${w.at(-1).toFixed(2)} times as wide as tall`); }
+      { const c = await pg.evaluate(() => { const R = e => e.getBoundingClientRect(), all = R(document.querySelector('.mapwrap svg .tris')), t = [...document.querySelectorAll('.mapwrap svg g.tri')], h = t.filter(g => g.textContent.replace('★', '').trim().startsWith('C (I)')).map(g => R(g.querySelector('polygon')));
+          return { n: t.length, names: new Set(t.map(g => g.querySelector('text').textContent.split(' ')[0])).size, h: h.length, up: h[0] && h[0].bottom < all.top + all.height / 2, off: h[0] && Math.abs(h[0].left + h[0].width / 2 - all.left - all.width / 2) / all.width, seam: document.querySelectorAll('.mapwrap svg .seam').length }; });
+        if (c.n !== 72 || c.h !== 1 || !c.up || c.off > 0.1) bad.push(`the circle: ${JSON.stringify(c)}`); }
+      await pg.evaluate(() => window.__film()); await pg.click(btn); if (!(await settled('Neighborhood'))) bad.push('the flat map is not back'); await pg.waitForTimeout(600); await read('off');
+      if (await pg.$$eval('.mapwrap svg g.tri', e => e.length) !== 72) bad.push('the flat map is not whole after turning it off');
+      // turned back half way: from where it is
+      await pg.click(btn); await pg.waitForTimeout(2300); const at = () => pg.$eval('.mapwrap svg .tris', e => { const b = e.getBoundingClientRect(); return b.width / b.height; }); await pg.click(btn); const a = await at(); await pg.waitForTimeout(120); const b = await at(); if (Math.abs(Math.log(a / b)) > 0.5) bad.push(`turned back half way, it jumps (${a.toFixed(2)} to ${b.toFixed(2)})`); if (!(await settled('Neighborhood'))) bad.push('turned back half way, the flat map does not return');
+      check(!bad.length, some(bad, 8)); } },
 
-  { name: 'torus-3d', finding: 'F248', does: 'Open the ⓘ beside Circle of 5ths: its button offers the whole map rolled up into a torus, in 3D. Click it: the book opens on that figure, drawn in 3D: the app\'s map, flat. Press Roll it up: it becomes a tube, then a torus, the frames coming evenly, and the words beside it say each step; the button then offers to unroll it. Drag it: it turns, and stops by itself. Click a note: that note is named and lit. Turn the wheel over it: the page scrolls. The map behind keeps its place.',
+  { name: 'torus-3d', finding: 'F248, F250', does: 'Open the ⓘ beside Circle of 5ths: its button offers the whole map rolled up into a torus, in 3D. Click it: the book opens on that figure, drawn in 3D: the app\'s map, flat. Press Roll it up: it becomes a tube, then a torus, the frames coming evenly, and the words beside it say each step; the button then offers to unroll it. Drag it: it turns, and stops by itself. Click a note: that note is named and lit. Unrolled and turned right round with the arrow keys, its back carries the same names as its front. Turn the wheel over it: the page scrolls. The map behind keeps its place.',
     async run(t) { const pg = await t.open('/'), bad = []; const errs = []; pg.on('pageerror', e => errs.push(e.message.split('\n')[0]));
       const view0 = await pg.getAttribute('.mapwrap svg', 'viewBox');
       await pg.click('button.info[data-kb=circle]'); const tease = pg.locator('.info-pop .info-more'); if (!/torus, in 3D/.test(await tease.textContent())) bad.push('the ⓘ does not offer the torus'); await tease.click();
@@ -1968,6 +1953,10 @@ const gen = await pg.$$eval('aside.panel .pane:not([hidden]) .genre', e => e.map
       const turned = await pic(); if (turned === ring) bad.push('a drag does not turn it'); await pg.waitForTimeout(300); if (await pic() !== turned) bad.push('it does not come to rest');
       await fig.locator('.book-seg button[data-v=all]').click(); const was = await said(); let lit = was;
       for (let i = 0; i < 60 && lit === was; i++) { await pg.mouse.click(cx - 110 + (i % 12) * 20, cy + box.height * (0.12 + 0.07 * Math.floor(i / 12))); lit = await said(); } if (lit === was) bad.push('no click lights a note');
+      // the back of the sheet (F250): flat, then turned half way round: as much written on it as on the front
+      { const p2 = await t.open('/?kb=circle#0'); const f2 = p2.locator('.book-fig-torus canvas').first(); await f2.waitFor({ timeout: 8000 }); await p2.waitForTimeout(600); const front = (await f2.screenshot()).toString('base64');
+        const count = async src => p2.evaluate(async src => { const im = new Image(); im.src = 'data:image/png;base64,' + src; await im.decode(); const c = document.createElement('canvas'); c.width = im.width; c.height = im.height; const x = c.getContext('2d'); x.drawImage(im, 0, 0); const d = x.getImageData(0, 0, c.width, c.height).data; let n = 0; for (let i = 0; i < d.length; i += 4) if (d[i] + d[i + 1] + d[i + 2] < 270) n++; return n; }, src);
+        await p2.focus('.book-fig-torus canvas'); for (let i = 0; i < 21; i++) await p2.keyboard.press('ArrowRight'); await p2.waitForTimeout(300); const a = await count(front), b = await count((await f2.screenshot({ path: `.ui-check/shots/torus-back-${t.target}.png` })).toString('base64')); if (b < a * 0.75) bad.push(`the back of the sheet is not named as the front is (${b} dark pixels, ${a} on the front)`); }
       const top = () => pg.evaluate(() => { let e = document.querySelector('.book-fig-torus'); while (e && !(e.scrollHeight > e.clientHeight + 4 && /auto|scroll/.test(getComputedStyle(e).overflowY))) e = e.parentElement; return e ? e.scrollTop : -1; });
       const y0 = await top(); await pg.mouse.move(cx, cy); await pg.mouse.wheel(0, 120); await pg.waitForTimeout(300); if (await top() === y0) bad.push('the wheel over it does not scroll the page');
       if (await pg.getAttribute('.mapwrap svg', 'viewBox') !== view0) bad.push('the app\'s map moved'); if (errs.length) bad.push(errs[0]);
@@ -2140,14 +2129,14 @@ const gen = await pg.$$eval('aside.panel .pane:not([hidden]) .genre', e => e.map
         // each name the pointer can reach at its middle (not under the legend or the neck), measured afresh before
         // each click (a pick may pan the map), and clicked as a user would
         const where = i => pg.$$eval('.mapwrap svg g.tri', (gs, i) => { const g = gs[i], tx = g?.querySelector('text[font-weight="700"]');
-          if (!tx || g.querySelector('polygon[fill-opacity="0.8"]')) return null;
+          if (!tx || g.classList.contains('rep')) return null;
           const b = tx.getBoundingClientRect(), x = b.x + b.width / 2, y = b.y + b.height / 2;
-          return b.width && document.elementFromPoint(x, y)?.closest('.mapwrap svg') ? { name: tx.textContent, x, y } : null; }, i);
+          return b.width && document.elementFromPoint(x, y)?.closest('.mapwrap svg') ? { name: [tx, ...g.querySelectorAll('text.sub')].map(e => e.textContent).join(' / '), x, y } : null; }, i);
         const count = await pg.$$eval('.mapwrap svg g.tri', gs => gs.length);
         for (let i = 0; i < count; i++) {
           const n = await where(i); if (!n) continue;
           await pg.mouse.click(n.x, n.y); await pg.waitForTimeout(30); seen++;
-          const want = n.name.replace(/ \(.*\)$/, '').split(' / '), got = await title(pg);
+          const want = n.name.replace(/ \(.*?\)/, '').split(' / '), got = await title(pg);
           if (!want.includes(got)) bad.push(`key ${r}${k}: a click on "${n.name}" opens ${got || 'nothing'}`);
           await pg.keyboard.press('Escape'); } }
       check(seen > 24 * 10, `only ${seen} names in view`);
@@ -2522,7 +2511,7 @@ const gen = await pg.$$eval('aside.panel .pane:not([hidden]) .genre', e => e.map
       if (Math.max(...v1.map((x, i) => Math.abs(x - v0[i]))) / v0[2] > 0.002) bad.push('⤢ moves the opening view');
       // the rings: no halo; back on the flat map, it returns
       await pg.emulateMedia({ reducedMotion: 'reduce' }); await pg.click('button.toggle[data-circle]');
-      await pg.waitForFunction(() => !document.querySelector('.mapwrap svg.circling') && document.querySelectorAll('.mapwrap svg g.tri').length === 48, null, { timeout: 9000 }).catch(() => {});
+      await pg.waitForFunction(() => !document.querySelector('.mapwrap svg.circling') && document.querySelectorAll('.mapwrap svg g.tri').length === 72 && /^Circle/.test(document.querySelector('svg.map').getAttribute('aria-label')), null, { timeout: 9000 }).catch(() => {});
       const onRings = await pg.evaluate(() => document.querySelectorAll('svg.map g.halo path').length);
       if (onRings) bad.push(`the rings carry ${onRings} halo paths`);
       await pg.click('button.toggle[data-circle]');
@@ -2750,7 +2739,7 @@ const gen = await pg.$$eval('aside.panel .pane:not([hidden]) .genre', e => e.map
       const bl = await t.open('/?view=blues', { viewport: { width: 1440, height: 900 } }); await bl.locator('button.bar').first().click(); await bl.waitForTimeout(200);
       { const at = async () => { const x = await back(bl); return x.notes - x.n; }, a = await at(); if (a !== 4) bad.push(`Blues: ${a} notes stay forward with A7, not 4`); const pent = bl.locator('button.toggle', { hasText: 'Minor pentatonic' }); await pent.click(); await bl.waitForTimeout(300); const p = await at(); if (p !== 7) bad.push(`Blues: with the minor pentatonic on ${p} notes stay forward, not 7`); await pent.click(); await bl.waitForTimeout(200); }
       await bl.locator('aside.panel button.move').first().click(); await bl.waitForTimeout(700); if (!(await back(bl)).p) bad.push('Blues: a move does not set the map back');
-      const ci = await t.open('/?chord=Dm#0', { viewport: { width: 1440, height: 900 } }); await ci.click('button.toggle[data-circle]'); await ci.waitForFunction(() => document.querySelectorAll('svg.map g.tri').length === 48 && !document.querySelector('.map.circling'), null, { timeout: 15000 }); await ci.waitForTimeout(300); await type(ci, 'Dm'); await ci.waitForTimeout(300);
+      const ci = await t.open('/?chord=Dm#0', { viewport: { width: 1440, height: 900 } }); await ci.click('button.toggle[data-circle]'); await ci.waitForFunction(() => document.querySelectorAll('svg.map g.tri').length === 72 && /^Circle/.test(document.querySelector('svg.map').getAttribute('aria-label')) && !document.querySelector('.map.circling'), null, { timeout: 15000 }); await ci.waitForTimeout(300); await type(ci, 'Dm'); await ci.waitForTimeout(300);
       await ci.locator('aside.panel [data-move]:visible').first().click(); await ci.waitForTimeout(500); if (!(await back(ci)).p) bad.push('circle of fifths: a move does not set it back');
       check(!bad.length, some(bad, 8)); } },
   { name: 'distances', finding: 'F79, F80, F103', does: 'In C major at Intermediate, no switch puts distances on the map and no number of theirs is on it. Pick Em: its details read "From C: VL 1 · TD₁₂ 4.04"; pick the note E: "From C: VL 4 · TD₁₂ 2.37"; at Beginner neither. Color offers function, major/minor and Distances; Distances colors by TD₁₂, and its menu (a chevron) switches to VL, which the legend then names; Esc closes the menu, and the choice is kept after a reload. At Beginner there is no Distances. The map\'s legend always shows ▲ major and ▼ minor: in their red and blue with major/minor, outlined with function; the Blues legend too.',

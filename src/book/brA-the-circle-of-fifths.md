@@ -39,9 +39,9 @@ On the frets, one step up the slant lands on the same note as four steps to the 
 The result is the **circle of fifths**, the diagram players already know. It is not a different picture from the map. It is the map, rolled up along its 5ths.
 
 ::show map key=C circle=on
-  > Opens the map in the key of C and rolls it into the circle; the key's chords gather at the top. "Circle of 5ths" in the toolbar unrolls it again.
+  > Opens the map in the key of C and bends it into the circle; the key's chords gather at the top. "Circle of 5ths" in the toolbar unrolls it again.
 
-In the app the circle keeps the map's triangles, on three rings: the key's six chords at the top, outside the ring of 5ths, and chords of the parallel minor inside it. Turn on **Scale boundary** as well, and an outline rings the six. With Scale boundary on, the key's diminished chord is the straight red band at the upper right, from B through D to F.
+In the app the whole map bends round, all of it at once, until its left and right ends meet. Its four rows are four rings, and the triangles stay between them: the key's six chords at the top of the middle band, just outside the key's ring of 5ths, and chords of the parallel minor just inside it. Turn on **Scale boundary** as well, and an outline rings the six. With Scale boundary on, the key's diminished chord is the red band at the upper right, from B through D in to F.
 
 ## Reading the circle
 
@@ -115,8 +115,8 @@ Each key is seven in a row with its home second from the left. The two keys shar
 
 ## Try it
 
-- **Map** Roll the map into the circle and back. Watch where the key's row goes, and where the row above it lands.
-- **Map** On the circle, find the two notes straight across from each other inside the key on screen. Which chord of the key holds both? (vii°.)
+- **Map** Bend the map into the circle and back. Follow the key's row round, and watch its two ends: which note do they share?
+- **Map** On the circle, find the two notes of the key on screen that are six steps of 5ths apart, half way round. Which chord of the key holds both? (vii°.)
 - **Neck** Walk the circle with one finger: A string fret 3 (C), low E string fret 3 (G), A string fret 5 (D), low E string fret 5 (A), and on up, two frets higher each pair. Each step is a 5th by name: on the neck it goes up a 5th or down a 4th. After twelve steps you are on the A string at fret 15: C again.
 - **Ear** Play "Hear twelve 5ths on the frets come home", then Chapter 7's "Hear twelve pure 5ths arrive, beside home". Which walk closes?
 - **Map** Read the relative minor off the circle: from a major key's home, how many steps clockwise is the note its relative minor rests on? (Three: C, G, D, A.) *(Intermediate)*

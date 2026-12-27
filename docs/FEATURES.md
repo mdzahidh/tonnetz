@@ -191,7 +191,7 @@ these tables, so keep the format exactly.
 | mode-home | A mode as home: the star, the numbers, the numerals, the progressions and the title all count from it (`modes.ts`) | THEORY-16, MAP-19 |
 | map-title | The map's top row: the home it counts from, named, and what acts on the map | MAP-19, MAP-20, MAP-22, MAP-30 |
 | outside-labels | Numbers and numerals on what is lit outside the key (not yet built) | MAP-20 |
-| circle-of-fifths | The whole map folded into the circle of fifths: the top band lands on the key's, and the two bands left bend into the rings (`rings.ts`) | MAP-2, MAP-5 |
+| circle-of-fifths | The whole map bent into the circle of fifths, all of it as one piece, till its two ends meet (`rings.ts`) | MAP-2, MAP-5 |
 | map-halo | The lattice going on past the map's window, fading out: the window is a view on an endless plane (`mapView.ts`, F32) | MAP-10 |
 | key-slide | A new key slides the window across the plane to its home, the old map fading out as the new one comes in; on the circle of fifths, the circle turns (`panzoom.ts` slide, `fadeOver.ts`, `main.ts` fitOnce, `rings.ts` turnedRings, F34, F39) | MAP-11 |
 | zoom-pan | Zoom, pan and Back; the zoom kept when the key changes; one button centers the view on the pick or the key, another shows the whole map round it (`panzoom.ts`) | MAP-3, MAP-6, MAP-8, MAP-9, MAP-12, MAP-13, MAP-23, LAYOUT-19, LAYOUT-20 |

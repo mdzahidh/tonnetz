@@ -28,11 +28,11 @@ describe('a new key slides the window (F34)', () => {
     expect(Math.abs(ringTurnDeg(0, 6))).toBe(180);
   });
   it('turned, the new circle starts where the old one stood', () => {
-    const box: [number, number, number, number] = [-10, -6, 20, 12];
-    const old = ringGeometry(box, 0), next = turnedRings(ringGeometry(box, 2), ringTurnDeg(0, 2));
+    // (each on its own key's part of the plane, C's and D's: measured from its center)
+    const old = ringGeometry(keyWindow(homeMap(0, '', 1)), 0), next = turnedRings(ringGeometry(keyWindow(homeMap(2, '', 1)), 2), ringTurnDeg(0, 2));
     for (const p of [[0, 0], [3, 1], [-2, -1], [5, 0]] as [number, number][]) {
       const [x0, y0] = old.P(p), [x1, y1] = next.P(p);
-      expect(x1).toBeCloseTo(x0, 9); expect(y1).toBeCloseTo(y0, 9);
+      expect(x1 - next.ccx).toBeCloseTo(x0 - old.ccx, 9); expect(y1 - next.ccy).toBeCloseTo(y0 - old.ccy, 9);
     }
     expect(turnedRings(old, 0)).toBe(old);
   });

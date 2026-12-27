@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { fret, tri, vl, type Pt } from '../src/core/cd';
 import { homeMap } from '../src/view/homeMap';
-import { mapBox, ringGeometry, ringModel, tonicK } from '../src/view/rings';
+import { ringGeometry, ringModel, tonicK } from '../src/view/rings';
+import { keyWindow } from '../src/view/torus';
 import { copiesOf, nearestCopy, travel } from '../src/view/copies';
 
 const id = (p: Pt) => p.join();
@@ -35,11 +36,11 @@ describe('F87: every copy on the map is found', () => {
         .toEqual(m.triangles.filter(u => u !== t && u.row.root === t.row.root && u.place[0] === t.place[0]).map(u => ids(tri(...u.place))).sort());
     }
   });
-  it('on the circle of fifths every triad has its one copy, inside the ring or outside it, and every note its two', () => {
+  it('on the circle of fifths, the whole torus bent round, every triad has its two copies, one a band, and every note one on each other ring', () => {
     for (const [r, k] of KEYS) {
-      const m0 = homeMap(r, k), g = ringGeometry(mapBox(m0), tonicK(m0)), m = ringModel(m0, r, k, g), rid = (p: Pt) => id(g.wrap(p));
-      for (const t of m.triangles) expect(copiesOf(tri(...t.place), m.notes, rid).length, t.chord).toBe(1);
-      for (const n of m.notes) expect(copiesOf([[n.a, n.b]], m.notes, rid).length).toBe(2);
+      const m0 = homeMap(r, k), w = keyWindow(m0), g = ringGeometry(w, tonicK(m0)), m = ringModel(m0, r, k, w), rid = (p: Pt) => id(g.wrap(p));
+      for (const t of m.triangles) expect(copiesOf(tri(...t.place), m.notes, rid).length, t.chord).toBe(2);
+      for (const n of m.notes) expect(copiesOf([[n.a, n.b]], m.notes, rid).length).toBe(3);
     }
   });
 });
