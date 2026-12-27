@@ -409,6 +409,19 @@ const gen = await pg.$$eval('aside.panel .pane:not([hidden]) .genre', e => e.map
       await pg.mouse.move(S.x + S.width - 8, y, { steps: 8 }); await pg.waitForTimeout(2500); say(await pg.$eval('.cscroll', e => e.scrollLeft) > 300, 'held at the end, the timeline stands still'); await pg.mouse.up(); await pg.waitForTimeout(200);
       say(await sel() > 6 && /^C Em F/.test(await row()), `let go: at ${await sel()}, ${await row()}`); say(!await pg.locator('.cheld, .cdrop, .moving').count(), 'something of the drag is left');
       check(!bad.length, bad.join('; ')); } },
+  { name: 'composer-edges', finding: 'F214', does: 'Four bars of C, G, Am and F. Make C a beat longer and then a beat shorter: a rest of one beat stands before G. ⌫ on that rest moves nothing. Drag G by its left edge back to the barline: the four bars are as they were. Drag it further left: C gives up the beat; to the right: a rest; Am and F never move. One undo takes a drag back. In rows it goes the same.',
+    async run(t) { const bad = [], say = (ok, m) => { if (!ok) bad.push(m); }, pg = await t.open('/?row=C_G_Am_F#0', { viewport: { width: 1440, height: 900 } }); await pg.waitForTimeout(600);
+      const row = () => pg.$$eval('.cslot[role=option]', e => e.map(x => `${x.querySelector('b')?.textContent ?? 'r'}${x.getAttribute('aria-label').match(/(\d+) beat/)[1]}`).join(' ')), tool = n => pg.click(`.cbar [aria-label^="${n}"]`);
+      const pull = async (name, beats) => { const s = pg.locator('.cslot[role=option]', { hasText: name }).first(), h = await s.locator('.clen.a').boundingBox(), am = await pg.locator('.cslot[role=option]', { hasText: 'Am' }).boundingBox(), f = await pg.locator('.cslot[role=option]', { hasText: /^F$/ }).boundingBox(), one = rowed ? am.width / 4 : (f.x - am.x) / 4;
+        const x = h.x + 3, y = h.y + h.height / 2; await pg.mouse.move(x, y); await pg.mouse.down(); await pg.mouse.move(x + beats * one / 2, y, { steps: 4 }); await pg.mouse.move(x + beats * one, y, { steps: 4 }); await pg.mouse.up(); await pg.waitForTimeout(200); };
+      let rowed = false; const round = async w => {
+        await pg.locator('.cslot').first().click(); await tool('Longer'); say(await row() === 'C5 G3 Am4 F4', `${w}longer: ${await row()}`); await tool('Shorter'); say(await row() === 'C4 r1 G3 Am4 F4', `${w}shorter: ${await row()}`);
+        await pg.locator('.cslot.rest').click(); await pg.keyboard.press('Backspace'); await pg.waitForTimeout(150); say(await row() === 'C4 r1 G3 Am4 F4', `${w}⌫ on the rest: ${await row()}`);
+        await pull('G', -1); say(await row() === 'C4 G4 Am4 F4', `${w}back to the barline: ${await row()}`); say(await pg.$eval('.cslot.sel b', e => e.textContent) === 'G', `${w}G is not the one chosen`); };
+      await round(''); await pull('G', 2); say(await row() === 'C4 r2 G2 Am4 F4', `later: ${await row()}`); await tool('Undo'); say(await row() === 'C4 G4 Am4 F4', `undone: ${await row()}`);
+      await pull('G', -1); say(await row() === 'C3 G5 Am4 F4', `earlier: ${await row()}`); await tool('Undo');
+      await tool('In rows'); rowed = true; await pg.waitForTimeout(300); await round('in rows, ');
+      check(!bad.length, bad.join('; ')); } },
   { name: 'composer-triad', finding: 'F211', does: 'In C at Intermediate, type C, show its triads and press its add button on the neck: the Composer has it marked "triad", the word whole inside its box, even at one beat; a full G7 added after it has no mark; played, the triad sounds and the marker moves on.',
     async run(t) { const pg = await t.open('/#0', { viewport: { width: 1440, height: 900 } }), bad = []; await pg.click('button[data-level=intermediate]'); await type(pg, 'C');
       await pg.locator('.ds-both button', { hasText: 'Triads' }).click(); await pg.locator('.ds-tools .put').first().click(); await pg.waitForTimeout(300);

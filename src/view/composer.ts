@@ -11,7 +11,7 @@ import { tonicName } from './homeMap';
 import { playSong } from './play';
 import { popup } from './popup';
 import { addIcon, sameChord } from './progRow';
-import { BPM, change, clear, gripOf, gripText, isTriad, lengthOf, LONGEST, moveInto, moveSong, moveTo, heardAt, passAt, passes, pitches, playedLength, plays, put, putAt, readSong, remove, repeatAt, repeatBar, repeatSpan, repeatTimes, setLength, slotAt, startOf, TIMES, writeSong, type Repeat, type Slot, type Song } from './song';
+import { BPM, change, clear, gripOf, gripText, isTriad, lengthOf, LONGEST, moveInto, moveSong, moveTo, heardAt, passAt, passes, pitches, playedLength, plays, put, putAt, readSong, remove, repeatAt, repeatBar, repeatSpan, repeatTimes, setLength, setStart, slotAt, startOf, TIMES, writeSong, type Repeat, type Slot, type Song } from './song';
 import { nameOf, patternOf, PATTERNS, STRUM, strokes } from './strum';
 import { H, S } from './svg';
 import { pcOf, pretty } from './theory';
@@ -216,11 +216,12 @@ export function makeComposer(host: Host) {
       const a = startOf(slots, i), z = a + s.beats, c = s.name ? chordOf(s.name) : null, g = gripOf(s), name = s.name ? called(s.name) : '', tri = isTriad(s);
       for (let b = a; b < z;) {      // (a chord held over a barline: a box in each bar)
         const e = Math.min(z, (Math.floor(b / meter) + 1) * meter), w = X(e - 1e-9) - X(b) - 5, first = b === a;
-        const box = H('div', { class: `cslot${i === at ? ' sel' : ''}${first ? '' : ' held'}${e < z ? ' on-over' : ''}${s.name ? '' : ' rest'}`, 'data-i': i, ...(first ? { role: 'option', 'aria-selected': String(i === at), 'aria-label': `${s.name ? name : 'A rest'}${tri ? ', a triad' : ''}, ${s.beats} beat${s.beats > 1 ? 's' : ''}` } : { 'aria-hidden': 'true' }), style: `left:${X(b) + 3}px;top:${lineOf(b) * ROW + TOP}px;width:${w}px;height:${TALL}px`,
+        const box = H('div', { class: `cslot${i === at ? ' sel' : ''}${first ? '' : ' held'}${e < z ? ' on-over' : ''}${s.name ? '' : ' rest'}${tri && w < 54 || w < 14 + 10 * (first ? name || 'rest' : 'held').length ? ' tight' : ''}`, 'data-i': i, ...(first ? { role: 'option', 'aria-selected': String(i === at), 'aria-label': `${s.name ? name : 'A rest'}${tri ? ', a triad' : ''}, ${s.beats} beat${s.beats > 1 ? 's' : ''}` } : { 'aria-hidden': 'true' }), style: `left:${X(b) + 3}px;top:${lineOf(b) * ROW + TOP}px;width:${w}px;height:${TALL}px`,
           title: `${s.name ? name : 'A rest'}, ${s.beats} beat${s.beats > 1 ? 's' : ''}${g ? `, ${tri ? `a triad, ${flat ? 'strummed' : 'played one note at a time'}, ` : 'played '}${gripText(g)}. Press it to see it on the neck; drag it to another place` : ''}` },
           ...(!first ? s.name ? [H('em', {}, 'held')] : [] : s.name ? [H('b', {}, name), ...(tri ? [H('em', { class: 'ctri' }, 'triad')] : [])] : [H('em', {}, 'rest')]));
         box.addEventListener('pointerdown', ev => grab(ev, i));
-        if (e === z) { const h = H('span', { class: 'clen', title: 'Drag to change its length' }); h.addEventListener('pointerdown', ev => stretch(ev, i)); box.append(h); }
+        const edge = (start: boolean) => { const h = H('span', { class: `clen${start ? ' a' : ''}`, title: start ? 'Drag to start it earlier or later' : 'Drag to end it earlier or later' }); h.addEventListener('pointerdown', ev => stretch(ev, i, start)); box.append(h); };
+        if (first && s.name) edge(true); if (e === z) edge(false);
         inside.push(box); b = e;
       }
       if (low[i] === null || !c) { last = null; return; }
@@ -279,7 +280,7 @@ export function makeComposer(host: Host) {
   function choose(i: number) { halt(); paused = null; song = { ...song, at: Math.max(0, Math.min(song.slots.length - 1, i)) }; draw(); reveal(); tellOut(); tell(); }
   /** the marker after the last chord, where the next one goes (F187) */
   function toEnd() { choose(song.slots.length - 1); from = paused = lengthOf(song.slots); drawBar(); head(paused); }
-  // a chord dragged: between two others, or onto a rest; its right edge: its length. A press without a drag chooses it
+  // a chord dragged: between two others, or onto a rest; its edges: where it starts and ends (F214). A press without a drag chooses it
   function drag(e: PointerEvent, moved: (x: number, far: boolean, y: number) => void, done: (far: boolean) => void) {
     if (e.button) return;
     e.preventDefault(); e.stopPropagation(); el.focus({ preventScroll: true });
@@ -294,10 +295,10 @@ export function makeComposer(host: Host) {
     const end = (v: Event) => { cancelAnimationFrame(turn); removeEventListener('pointermove', mv); removeEventListener('pointerup', end); removeEventListener('pointercancel', end); done(far && v.type === 'pointerup'); };
     addEventListener('pointermove', mv); addEventListener('pointerup', end); addEventListener('pointercancel', end);
   }
-  function stretch(e: PointerEvent, i: number) {
+  function stretch(e: PointerEvent, i: number, start: boolean) {
     if (e.button) return;
-    halt(); const was: Song = { ...song, at: i }, a = startOf(song.slots, i); let to = was;
-    drag(e, (x, far, y) => { if (!far) return; const n = setLength(was, beatAt(x, y) - a); if (n.slots[i]?.beats === to.slots[i]?.beats) return; to = n; song = n; draw(); },
+    halt(); const was: Song = { ...song, at: i }, a = startOf(song.slots, i), z = a + song.slots[i].beats; let to = was;
+    drag(e, (x, far, y) => { if (!far) return; const n = start ? setStart(was, z - beatAt(x, y)) : setLength(was, beatAt(x, y) - a); if (n.slots[n.at].beats === to.slots[to.at].beats) return; to = n; song = n; draw(); },
       ok => { song = was; if (ok) edit(() => to); else choose(i); });
   }
   /** a repeat's sign dragged: to the nearest edge between two chords, a barline before any other */
@@ -371,7 +372,7 @@ export function makeComposer(host: Host) {
     else if (cmd || e.metaKey || e.ctrlKey) return;
     else if (e.shiftKey && k === 'arrowleft') { if (song.at > 0) edit(x => moveTo(x, x.at - 1)); } else if (e.shiftKey && k === 'arrowright') { if (s && song.at < song.slots.length - 1) edit(x => moveTo(x, x.at + 2)); }
     else if (k === 'arrowleft') choose(song.at - 1); else if (k === 'arrowright') choose(song.at + 1); else if (k === 'home') choose(0); else if (k === 'end') toEnd();
-    else if ((k === 'backspace' || k === 'delete') && s) { if (e.shiftKey || !s.name) cut(); else wipe(); }
+    else if ((k === 'backspace' || k === 'delete') && s) { if (e.shiftKey || !s.name && song.at === song.slots.length - 1) cut(); else if (s.name) wipe(); }      // (⌫ never moves what follows: a rest goes by it only at the end, F214)
     else return;
     e.preventDefault(); e.stopPropagation();
   });

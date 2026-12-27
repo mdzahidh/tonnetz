@@ -5,7 +5,7 @@ import { chordOf } from '../src/view/chordRead';
 import { tonicName } from '../src/view/homeMap';
 import { broken, heard, schedule } from '../src/view/play';
 import { chordsOf, modeOf, progressionsOf } from '../src/view/progressions';
-import { clear, gripOf, gripText, isTriad, lengthOf, LONGEST, MOST, moveInto, moveNames, moveSong, moveTo, plays, put, putAt, readSong, remove, setLength, slotAt, usualGrip, writeSong, type Song } from '../src/view/song';
+import { clear, gripOf, gripText, isTriad, lengthOf, LONGEST, MOST, moveInto, moveNames, moveSong, moveTo, plays, put, putAt, readSong, remove, setLength, setStart, slotAt, usualGrip, writeSong, type Song } from '../src/view/song';
 import { nameOf, patternOf, PATTERNS, STRUM, strokes, strummed } from '../src/view/strum';
 import { pcOf } from '../src/view/theory';
 import { numeralFor, type Key } from '../src/view/transitions';
@@ -38,6 +38,14 @@ describe('the timeline (DO-6, DO-14)', () => {
     expect(out(setLength(song('C_G_Am'), 6))).toBe('C.6_G.2_Am'); expect(out(setLength(song('C_G_Am'), 8))).toBe('C.8_Am'); expect(out(setLength(song('C_G_Am'), 3))).toBe('C.3_r.1_G_Am'); expect(out(setLength(song('C_r.2_Am'), 3))).toBe('C.3_r.3_Am');
     for (let n = 1; n <= 12; n++) expect(total(setLength(song('C_G_Am'), n)), String(n)).toBe(12);
     expect(total(setLength(song('C_G', 1), 7))).toBe(11); expect(setLength(song('C'), 99).slots[0].beats).toBe(LONGEST); expect(setLength(song('C'), 0).slots[0].beats).toBe(1);
+  });
+  it('its start moves too (F214): earlier takes from what comes before, later leaves a rest there, and its end and every later chord keep their beat', () => {
+    expect(out(setStart(song('C_r.1_G.3_Am', 2), 4))).toBe('C_G_Am'); expect(setStart(song('C_r.1_G.3_Am', 2), 4).at).toBe(1);
+    expect(out(setStart(song('C_G_Am', 1), 5))).toBe('C.3_G.5_Am'); expect(out(setStart(song('C_G_Am', 1), 8))).toBe('G.8_Am'); expect(out(setStart(song('C_G_Am', 1), 3))).toBe('C_r.1_G.3_Am');
+    expect(out(setStart(song('C_r.2_G_Am', 2), 3))).toBe('C_r.3_G.3_Am'); expect(out(setStart(song('C_G'), 9))).toBe('C_G'); expect(out(setStart(song('C_G'), 2))).toBe('r.2_C.2_G'); expect(out(setStart(song('x2_C_G_end_F', 1), 3))).toBe('x2_C_r.1_G.3_end_F');
+    for (let n = 1; n <= 12; n++) expect(total(setStart(song('C_G_Am', 1), n)), String(n)).toBe(12);
+    // the round trip that broke a song: the first chord a beat longer, then back, then the second brought to its barline again
+    const s = setLength(setLength(song('C_G_Am_F'), 5), 4); expect(out(s)).toBe('C_r.1_G.3_Am_F'); expect(out(setStart({ ...s, at: 2 }, 4))).toBe('C_G_Am_F');
   });
   it('a chord dragged goes between two others, or into a rest and leaves one behind; no beat is lost', () => {
     expect(moveTo(song('C_G_Am', 2), 0)).toMatchObject({ at: 0 }); expect(out(moveTo(song('C_G_Am', 2), 0))).toBe('Am_C_G'); expect(out(moveTo(song('C_G_Am', 0), 3))).toBe('G_Am_C'); expect(out(moveTo(song('C_G_Am', 1), 2))).toBe('C_G_Am');

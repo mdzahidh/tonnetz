@@ -1418,6 +1418,9 @@ svg.map .seam path, .seam-key path { fill: var(--accent); }
  .cslot.into { outline: 3px solid var(--mv-from); outline-offset: -3px; }
 .clen { position: absolute; right: 0; top: 0; bottom: 0; width: 10px; cursor: ew-resize; }
 .clen::after { content: ''; position: absolute; right: 5px; top: calc(50% - 9px); height: 18px; border-right: 2.5px solid var(--fill-ink, var(--ink-2)); border-radius: 2px; opacity: 0; }
+.clen.a { right: auto; left: 0; } .clen.a::after { right: auto; left: 5px; }
+/* (no room beside the name: small, in the upper corners, clear of the letters) */
+.cslot.tight .clen::after { top: 2px; height: 7px; right: 2px; } .cslot.tight .clen.a::after { right: auto; left: 2px; }
 .cslot:hover .clen::after, .cslot.sel .clen::after { opacity: 1; }
 .cdrop { position: absolute; width: 6px; margin-left: -1px; border-radius: 3px; background: var(--mv-from); box-shadow: 0 0 0 2px var(--card); z-index: 7; pointer-events: none; }
 .cbassn { position: absolute; height: 16px; border-radius: 4px; background: var(--bass-soft); color: var(--ink); font-size: var(--fs-caption); font-weight: 700; line-height: 16px; padding: 0 6px; overflow: hidden; }

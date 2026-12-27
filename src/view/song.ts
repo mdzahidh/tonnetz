@@ -127,6 +127,18 @@ export function setLength({ slots, at }: Song, to: number): Song {
   if (more < 0 && after.length) { if (after[0].name || after[0].rep !== here.rep || after[0].beats - more > LONGEST) after.unshift(restFor(here, -more)); else after[0] = { ...after[0], beats: after[0].beats - more }; }
   return keep([...slots.slice(0, at), { ...here, beats }, ...after], at);
 }
+/** the same from its other side (F214): its end stays where it is, and its start moves. Earlier takes its beats from what
+ *  comes before, later leaves a rest there; before the first beat there is nothing to take */
+export function setStart({ slots, at }: Song, to: number): Song {
+  const here = slots[at]; if (!here) return { slots, at };
+  const beats = Math.max(1, Math.min(LONGEST, startOf(slots, at) + here.beats, Math.round(to)));
+  if (beats === here.beats) return { slots, at };
+  const before = slots.slice(0, at), last = () => before[before.length - 1];
+  let more = beats - here.beats;
+  while (more > 0) { const take = Math.min(more, last().beats); more -= take; if (take === last().beats) before.pop(); else before[before.length - 1] = { ...last(), beats: last().beats - take }; }
+  if (more < 0) { const p = last(); if (!p || p.name || p.rep !== here.rep || p.beats - more > LONGEST) before.push(restFor(here, -more)); else before[before.length - 1] = { ...p, beats: p.beats - more }; }
+  return keep([...before, { ...here, beats }, ...slots.slice(at + 1)], before.length);
+}
 /** moved between two others: `gap` counts the places between slots, 0 before the first */
 export function moveTo({ slots, at }: Song, gap: number): Song {
   if (gap === at || gap === at + 1 || !slots[at]) return { slots, at };
