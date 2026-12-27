@@ -219,7 +219,7 @@ setWidget('bluesBasics', el => renderBluesBasics(el, { root: bluesRoot(), chord:
 
 // ---------------------------------------------------------------- the dock
 // under the map, one on the other, each folding by itself: the Composer (the user's own progression in time) and the neck
-// (the scale or the chord on display, in the key's boxes). Folded, the Composer is a button in the neck's title row
+// (the scale or the chord on display, in the key's boxes). Each folds where it stands, to its title row (F239)
 const scaleBox = H('section', { class: 'dock-pane' });
 const chevronV = (up: boolean) => {
   const s = S('svg', { viewBox: '0 0 16 16', width: 16, height: 16, 'aria-hidden': 'true' });
@@ -238,7 +238,7 @@ const neckName = foldName('On guitar', 'neck', () => { settings.dockOpen = !sett
 const compName = foldName('Composer', 'composer', () => openComposer(!settings.composerOpen));
 // (what is played on stands with the guitar's name, F222: it is for the Composer and the panel's progressions as well)
 const dockBar = H('div', { class: 'dock-bar' }, neckName.b, soundPicker());
-const compSec = H('div', { class: 'dock-comp', hidden: '' });
+const compSec = H('div', { class: 'dock-comp shut' }, compName.b);
 function openComposer(on: boolean) {
   if (!on) composer.halt();
   settings.composerOpen = on; save(); if (on) soonPlayed(); dockChrome(); composer.keep(); composer.draw();
@@ -405,8 +405,7 @@ new MutationObserver(() => {
 function dockChrome() {
   const on = settings.dockOpen, comp = settings.composerOpen;
   dock.classList.toggle('folded', !on); dockBody.hidden = !on; neckName.set(on);
-  compSec.hidden = !comp; compName.set(comp);
-  const host = comp ? compSec : dockBar; if (compName.b.parentElement !== host) { if (comp) host.prepend(compName.b); else host.append(compName.b); }
+  compSec.classList.toggle('shut', !comp); compName.set(comp);
 }
 /** what the scale on the neck marks: the map marks the same (F223) */
 let neckMarks: NeckMarks = { five: [], major: false, raised: null };
@@ -564,7 +563,7 @@ app.append(
 const wide = matchMedia('(min-width: 1101px)');
 const NECK_MIN = 480;   // the narrowest the neck is drawn (px): its names still read (F33)
 const sideW = (pane: number) => Math.min(358, pane * 0.272 + 118);   // the neck's controls beside it, and the names of its rows (style.css .dock-scale, --side)
-const SIDE_H = 200;   // the height those controls need, with the dock's title over them and three lines of words under (two chords' tabs take a line of the words')
+const SIDE_H = 184;   // the height those controls need, with the dock's title over them (a chord's words are in its card, F228)
 /** the map's height (px) that holds the key's region at the readable size, as ⤢ fits it (MAP-8),: measured on the flat map of the Key view, and kept while the circle or the Blues are on, so
  *  the dock does not change its height with them. (Until it is measured: 330, the region in every key) */
 let needPx = 330;
@@ -628,8 +627,10 @@ function fitPanels() {
     const over = beside ? 0 : fixed - 18, need = (beside ? paneW - sideW(paneW) : paneW) / asp + 18 + over;
     // (as if the Composer stood at its usual height: dragging it takes from the map, never from the neck, F194)
     const inRows = composer.inRows(), more = inRows ? compRows - compUsual : 0, A1 = A + more;
-    const auto = Math.min(A1 - N, need, mapH / 2 - chromeH + more, sc ? (sc.fixed * N + sc.k * A1) / (N + sc.k) : Infinity);
-    const side = dockBody.querySelector<HTMLElement>('.ds-side'), controls = beside ? Math.max(SIDE_H, (side ? [...side.children].filter(e => !e.classList.contains('nk-note')).reduce((b, e) => Math.max(b, (e as HTMLElement).offsetTop + (e as HTMLElement).offsetHeight), 0) - side.offsetTop : 0) + 41) : NECK_MIN / asp + 18 + over;
+    // (the Composer's title row, folded, is the dock's own: it comes off the neck's share, and the map's names stay as large, F239)
+    const row = settings.composerOpen ? 0 : compSec.offsetHeight;
+    const auto = Math.min(A1 - N, need, mapH / 2 - chromeH + more, sc ? (sc.fixed * N + sc.k * (A1 + row)) / (N + sc.k) - row : Infinity);
+    const side = dockBody.querySelector<HTMLElement>('.ds-side'), controls = beside ? Math.max(SIDE_H, (side ? [...side.children].filter(e => !e.classList.contains('nk-note')).reduce((b, e) => Math.max(b, (e as HTMLElement).offsetTop + (e as HTMLElement).offsetHeight), 0) - side.offsetTop : 0) + 28) : NECK_MIN / asp + 18 + over;
     root.setProperty('--dock-body-h', `${Math.round(Math.min(most, Math.max(controls, settings.dockH ?? auto)))}px`);
     root.setProperty('--dock-cover', `${dock.offsetHeight + 10}px`);
     // the neck as wide as lets it fill the dock's height (its drawing keeps its proportions; its column's width caps it)

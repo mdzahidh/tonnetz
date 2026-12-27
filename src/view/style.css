@@ -1353,7 +1353,8 @@ svg.map .seam path, .seam-key path { fill: var(--accent); }
 /* the dock's two parts, one on the other, each named by the button that folds it (F123, F145) */
 .dock-bar { display: flex; align-items: center; gap: 4px; padding: 5px 8px; }
 .dock-neck, .dock-comp { position: relative; }
-.dock-comp:not([hidden]) + .dock-neck { border-top: 1px solid var(--line-strong); }
+.dock-comp + .dock-neck { border-top: 1px solid var(--line-strong); }
+.dock-comp.shut { height: 32px; } .dock-comp.shut > :not(.dock-name) { display: none !important; } .dock-comp.shut > .dock-name { top: 2px; }
 .dock-comp > .dock-name { position: absolute; left: 8px; top: 7px; z-index: 3; }
 .dock-name { display: inline-flex; align-items: center; gap: 5px; font: inherit; font-size: var(--fs-ui); font-weight: 700; line-height: 20px; padding: 4px 6px; border: 0; border-radius: 8px; background: none; color: var(--ink); cursor: pointer; white-space: nowrap; }
 .dock-name:hover { background: var(--soft); }
@@ -1367,7 +1368,7 @@ svg.map .seam path, .seam-key path { fill: var(--accent); }
 :is(.dbass, .dsound) select { height: 28px; border: 1px solid var(--card-border); border-radius: var(--radius-sm); background: var(--card); padding: 0 4px; font-size: var(--fs-small); font-weight: 600; color: var(--ink); }
 .addb rect { fill: var(--add-soft); } .addb:hover rect { fill: var(--add); } .addb:hover { color: var(--on-ink) !important; } .addb:focus-visible { outline: none; } .addb:focus-visible rect { stroke: var(--accent); }
 /* the Composer (DO-6, DO-14): its tools in one row, then the timeline, scrolled sideways */
-.dock-pane[hidden], .dock-comp[hidden] { display: none; }
+.dock-pane[hidden] { display: none; }
 .composer { outline: none; position: relative; } .composer:focus-visible { box-shadow: inset 0 0 0 2px var(--accent); border-radius: 10px; }
 .cbar { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 9px; padding: 6px 10px; }
 .cicon { width: 29px; height: 29px; display: grid; place-items: center; padding: 0; flex: none; border: 1px solid var(--line); border-radius: 8px; background: var(--card); color: var(--ink); cursor: pointer; }
