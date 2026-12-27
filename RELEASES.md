@@ -1,0 +1,20 @@
+# Release log
+
+What is new in each version of Tonnetz, newest first. The app shows the newest entry once to someone coming back.
+
+## 0.2 · 2026-12-26
+
+- **Compose.** Put chords in a row in the Composer, in beats and bars, and hear them strummed on a guitar. Repeat a passage, move it all to another key, or share it as a link.
+- **Any two chords.** Pick a chord, then where it goes: the map and the neck show what each note and each finger does.
+- **Build a chord** by clicking its notes on the map, and choose its bass.
+- **The map goes round.** It has no edge any more: drag it any way, and the same notes and chords come round again.
+- **The Key tab.** What a key holds, a few common progressions to play, and ways to change to another key.
+- **For Intermediate and Advanced:** a mode can be home, and triads on every set of strings.
+
+## 0.1 · 2026-12-19
+
+- **The map of harmony** in every major and minor key, with each chord's job, where it goes and what leads to it.
+- **The neck:** the key's scale in its five CAGED boxes, and shapes for every chord.
+- **The Blues view:** the 12-bar blues in any root.
+- **The book:** why harmony works, from the harmonics of a string, with figures to play with.
+- **Three levels:** Beginner, Intermediate and Advanced.

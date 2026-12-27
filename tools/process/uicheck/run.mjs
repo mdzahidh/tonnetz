@@ -87,10 +87,12 @@ for (const target of targets) {
     const pages = [], errors = [], rules = [], t0 = Date.now();
     const t = { cfg, full, target, rule: r => rules.push(r), sweep: () => swept ??= sweep(t),
       // cpu: slow the processor down that many times (Chromium only; the caller checks t.target). init: a function run in the page before the app starts.
-      async open(path, { viewport = DESKTOP, mobile = false, cpu = 1, init = null } = {}) {
+      async open(path, { viewport = DESKTOP, mobile = false, cpu = 1, init = null, news = false } = {}) {
         const ctx = await browser.newContext({ viewport, ...(mobile ? { hasTouch: true, ...(target === 'webkit' || target === 'chromium' ? { isMobile: true } : {}) } : {}) }), pg = await ctx.newPage();
         pg.on('console', m => { if (m.type() === 'error') errors.push(m.text()); }); pg.on('pageerror', e => errors.push(String(e)));
         pg.on('request', r => { if (!r.url().startsWith(base) && !r.url().startsWith('data:') && !r.url().startsWith('blob:')) { offsite++; errors.push('loads ' + r.url()); } });
+        // (settings put in the browser are not someone back from an older version, unless the scenario says so: news)
+        if (init && !news) await pg.addInitScript(() => localStorage.setItem('tonnetz-seen', '99'));
         if (init) await pg.addInitScript(init);
         if (target === 'chromium') { pg.cdp = await ctx.newCDPSession(pg); if (cpu > 1) await pg.cdp.send('Emulation.setCPUThrottlingRate', { rate: cpu }); }
         pg.setDefaultTimeout(8000); await pg.goto(base + path); await pg.waitForSelector('.mapwrap svg g.tri'); pages.push(ctx); return pg; } };

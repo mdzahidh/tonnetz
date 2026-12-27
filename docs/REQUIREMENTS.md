@@ -57,6 +57,7 @@ Aliases (files in `tests/`):
 | feedback | tests/feedback.test.ts | sound | tests/soundOnClick.test.ts |
 | progressions | tests/progressions.test.ts | modes | tests/modes.test.ts |
 | key-panel | tests/keyPanel.test.ts | song | tests/song.test.ts |
+| releases | tests/releases.test.ts | | |
 | panel-claims | tests/bookPanelClaims.test.ts | review-d | tests/bookReviewD.test.ts |
 
 **Rules:**
@@ -159,6 +160,7 @@ Aliases (files in `tests/`):
 | DO-19 | Space plays the Composer and pauses it, wherever the user is in the app, in both views; folded, it opens, so that what sounds is in sight; empty, nothing happens. Space keeps its own work in a text box and on a control reached with the keyboard. The marker goes to the start and to the end by a button and by a key, and what is added at the end follows the last chord (F187). | G11, G9 | S | ✅ | `space: Space plays from anywhere (F187, DO-19)`, `ui-check: space-plays` |
 | DO-20 | A triad put into the Composer from the neck (three notes on three strings side by side) is marked "triad" under its name and played one note at a time, low to high and back in eighth notes, all three heard even in one beat; other chords are strummed. It stays a triad in another key and in a link (F211). | G3, G5, G11 | S | ✅ | `song: a triad in the Composer (F211)`, `ui-check: composer-triad` |
 | DO-21 | A song is strummed: one standard pattern a bar long for the whole song, chosen from a short menu beside the meter, each drawn by the signs of print (⊓ down, V up) and heard when it is chosen: once a chord, down on every beat, steady eighths, down down-up up-down-up (the one it opens with), syncopated sixteenths; each in 4/4 and 3/4. The hand swings evenly, down on the beat and up between; a chord is struck where it begins; an upstroke catches the treble strings and the bass rings on. The stroke heard lights up on the button. Triads are played a note at a time, or strummed, as chosen there. A link and the browser keep it (F212). | G11, G3, G2 | S | ✅ | `song: a song strummed (F212, DO-21)`, `ui-check: composer-strum` |
+| DO-22 | Each version has an entry in the release log (`RELEASES.md`), three to six lines in a musician's words. Someone who used an earlier version in this browser is shown the newest once, in a small card closed by its ✕, Esc or a click outside; never on a first visit, nor over what a link shows. The version beside the app's name opens it again, earlier versions a click away (F140). | G12, G5 | S | ✅ | `releases: the release log (F140, DO-22)`, `ui-check: whats-new` |
 
 ## G3: True to the guitar
 

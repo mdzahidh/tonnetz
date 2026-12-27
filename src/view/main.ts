@@ -3,6 +3,7 @@
 // book draws on top of the lattice is a layer you show or hide, and the legend lists only what is shown.
 import { count, startCounting } from './analytics';
 import { feedbackUrl } from './feedback';
+import { whatsNew } from './releases';
 import { popup } from './popup';
 import { distances, NAMES, fret, mod, name, names, tri, xy, type Pt, type Row } from '../core/cd';
 import { DEFAULT_ENCODING, cmapAt, levelText, levelsShown, type Encoding } from '../core/colour';
@@ -71,6 +72,8 @@ const settings = { layers: { ...BARE, color: 'mm' } as Layers, mode: 'key' as 'k
   colorB: 'fn' as 'fn' | 'mm',
   /** the distance the Distances color code paints by (F79): TD₁₂ unless VL was picked from its menu */
   distColor: 'td' as 'td' | 'vl' };
+/** the app has been used in this browser (asked before anything is kept) */
+const usedBefore = (() => { try { return localStorage.getItem(STORE) !== null; } catch { return false; } })();
 try {
   const s = JSON.parse(localStorage.getItem(STORE) || '{}');
   Object.assign(settings.layers, s.layers || {});
@@ -517,7 +520,7 @@ for (const ev of ['pointerdown', 'focus', 'click'] as const) fbLink.addEventList
 
 app.append(
   // one bar: the title, the two views, then the home key; the knowledge base at its right
-  H('header', {}, H('div', { class: 'brand' }, H('div', { class: 'name' }, H('h1', {}, 'Tonnetz'), H('p', { class: 'tagline' }, 'a map of harmony for guitar')), modeSeg, H('div', { class: 'pick' }, homePick, rootBtns, keyGrid), scaleStrip),
+  H('header', {}, H('div', { class: 'brand' }, H('div', { class: 'name' }, H('h1', {}, 'Tonnetz'), whatsNew(usedBefore, location.search.length > 1), H('p', { class: 'tagline' }, 'a map of harmony for guitar')), modeSeg, H('div', { class: 'pick' }, homePick, rootBtns, keyGrid), scaleStrip),
     H('div', { class: 'hd-tools' }, levelSeg, levelHint, fbLink)),
   toolbar, stage);
 
