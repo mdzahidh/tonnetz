@@ -7,7 +7,7 @@ see: intervals, harmonics, tuning, vl, td, color
 
 Tonnetz is German for 'tone network', the name of this kind of map. Leonhard Euler drew the first one in 1739.
 
-Click a chord or a note to read about it. A right click (on a touch screen, a long press) opens a menu of what can be done with it: hear it, go to it from the chord on display, add it to the Composer, or add a note to the chord.
+Click a chord or a note to read about it. A right click (on a touch screen, a long press) opens a menu of what can be done with it: hear it, or hear the change to it from the chord on display, go to it, add it to the Composer, make it home, or add a note to the chord.
 
 ## The grid
 

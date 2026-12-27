@@ -5,6 +5,7 @@ import { MAJOR_FILL } from './mapView';
 import { FORMS, formChords, type BluesForm } from './bluesForms';
 import { atLeast, chordOf } from './chordRead';
 import type { TypedChord } from './chordText';
+import { changeLine } from './hear';
 import { addButton, playButton, type PlayEvents } from './progRow';
 import { info } from './info';
 import { term } from './kbLink';
@@ -78,7 +79,7 @@ export function renderBlues(box: HTMLElement, st: BluesState, ev: BluesEvents) {
   };
   const lv = st.level ?? 'intermediate', beginner = lv === 'beginner', adv = lv === 'advanced';
   /** the move's chords, in the order they are played, for the Composer (COMP-5) */
-  const added = (names: string[], row: HTMLElement) => { const cs = names.map(n => chordOf(n)); return ev.take && cs.every(c => c) ? H('div', { class: 'mline' }, row, addButton(names.join(' → '), () => ev.take!(cs as TypedChord[]))) : row; };
+  const added = (names: string[], row: HTMLElement) => { const cs = names.map(n => chordOf(n)); return ev.take && cs.every(c => c) ? cs.length === 2 ? changeLine(row, cs as [TypedChord, TypedChord], ev.take) : H('div', { class: 'mline' }, row, addButton(names.join(' → '), () => ev.take!(cs as TypedChord[]))) : row; };
   const rows = (list: BluesMove[]) => {
     const btns = list.slice(0, beginner ? 3 : undefined).map(m => {
       const btn = H('button', { type: 'button', class: 'move', 'aria-pressed': 'false' },

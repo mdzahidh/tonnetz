@@ -7,6 +7,7 @@ import { whatsNew } from './releases';
 import { popup } from './popup';
 import { openMenu, type Item } from './ctxMenu';
 import type { At } from './menu';
+import { hearChange, hearsBy } from './hear';
 import { playShape } from './play';
 import { pitches, usualGrip } from './song';
 import { distances, NAMES, fret, mod, name, names, tri, xy, type Pt, type Row } from '../core/cd';
@@ -1156,12 +1157,22 @@ function showBluesLegend() {
 function setHome(h: KeyHome, mode?: ModeName) {
   queueMicrotask(syncChordList);
   const stays = mapRoot(...h) === mapRoot(...home);
-  if (!stays) { selected = null; selNote = null; }   // to the relative key or a mode the map, and the selection, stay
+  // (the chord chosen, or the note, stays chosen, heard from the new home: F245. To the relative key or a mode the map stays too, and
+  // the very triangle; to any other, the chord's place nearest the new home)
+  const was = stays || replaying ? null : chosen(), note = stays || replaying || was || !selNote ? null : fret(selNote), way = settings.mode === 'key' ? toIn.value : '';
+  if (!stays) { selected = null; selNote = null; if (was) bluesChord = bluesBarIdx = null; }
   const moveAt = () => stays && settings.mode === 'key' ? panel.querySelector<HTMLElement>('[data-move][aria-pressed="true"]')?.dataset.move : undefined, shown = moveAt();
   place = { key: h, ...(mode ? { mode } : {}) }; home = homeAt(place);
   if (settings.mode === 'blues' && h[0] !== settings.bluesRoot) { settings.bluesRoot = h[0]; save(); }
   try { history.replaceState(null, '', `#${placeId(place)}`); } catch { /* the browser limits how often */ }
-  syncPicker(); draw(); composer.draw();
+  syncPicker(); draw();
+  if (was && settings.mode === 'blues' && (was.notes.length > 3 || blues(bluesRoot()).chords.some(x => x.name === was.name))) chooseChord(was);
+  else if (!stays && !typed && (was || note !== null)) {
+    const [, x, y] = model.triangles.find(t => t.home)?.place ?? ['up', 0, 0], t = was && nearest(was.root, was.formula[1] === '♭3' ? 'm' : '', x, y);
+    if (t) { select(t); if (way) setTo(way); }
+    else if (note !== null) { const n = model.notes.filter(q => fret([q.a, q.b]) === note).sort((u, w) => Math.hypot(u.a - x, u.b - y) - Math.hypot(w.a - x, w.b - y))[0]; if (n) selectNote([n.a, n.b]); }
+  }
+  composer.draw();
   // (the move shown stays too, named from the new home, where it is one of the chord's moves there: D6)
   const row = shown && !moveAt() ? [...panel.querySelectorAll<HTMLElement>('[data-move]')].find(e => e.dataset.move === shown) : null;
   if (row) { row.hidden = false; row.click(); }
@@ -1852,7 +1863,17 @@ function toggleIn(p: Pt) {
 }
 // ---- the right click on the map (F233): what the panel, the boxes and the neck do too, where the pointer is
 /** a chord heard once, in its usual shape on the guitar */
+hearsBy(shapeDrawn);
+/** the chord chosen, in either view */
+const chosen = (): TypedChord | null => settings.mode === 'key' ? sourceChord() : bluesChord !== null ? readName(blues(bluesRoot()).chords[bluesChord].name) : selected ? readName(triadName(triadOf(selected))) : null;
 const hearOnce = (c: TypedChord) => { const g = usualGrip(c); if (g) playShape(pitches(g), () => {}); };
+/** the home a chord can be made (F245): a major or minor triad its own key, in the Blues any chord the blues on its root; none: it is that already */
+function homeOf(c: TypedChord): { name: string; key: KeyHome } | null {
+  const r = pcOf(c.root), f = c.formula.join(' ');
+  if (settings.mode === 'blues') return r === home[0] ? null : { name: `Blues in ${NAMES[r]}`, key: [r, 'm'] };
+  const kind = f === '1 3 5' ? '' : f === '1 ♭3 5' ? 'm' : null; if (kind === null || !home[2] && r === home[0] && kind === home[1]) return null;
+  return { name: homeCalled(r, kind), key: [r, kind] };
+}
 function mapMenu(at: At, what: MapTriangle | Pt | 'dim', pick: () => void) {
   const key = settings.mode === 'key', src = key ? sourceChord() : null, called = (n: string) => settings.level === 'beginner' ? beginnerChordName(n, keyOf()) : n;
   if (Array.isArray(what)) {
@@ -1863,10 +1884,12 @@ function mapMenu(at: At, what: MapTriangle | Pt | 'dim', pick: () => void) {
     openMenu(n, items, at); return;
   }
   const c = readName(what === 'dim' ? `${model.tritone.ends[0]}°` : key ? triadName(triadOf(what)) : what.names[0]); if (!c) return;
-  const now = src?.name ?? (key ? '' : bluesChord !== null ? blues(bluesRoot()).chords[bluesChord].name : selected?.names[0] ?? ''), items: Item[] = [{ name: 'Hear it', go: () => hearOnce(c) }];
-  if (now !== c.name && building !== 'to') items.push({ name: 'Choose it', go: pick });
+  const was = chosen(), items: Item[] = [{ name: 'Hear it', go: () => hearOnce(c) }];
+  if (was && was.name !== c.name) items.push({ name: `Hear ${called(was.name)} → ${called(c.name)}`, go: () => { hearChange(was, c); } });
+  if (was?.name !== c.name && building !== 'to') items.push({ name: 'Choose it', go: pick });
   if (src && src.name !== c.name && toChord()?.name !== c.name) items.push({ name: `Go from ${called(src.name)} to ${called(c.name)}`, go: () => setTo(c.name) });
   items.push({ name: 'Add it to the Composer', go: () => takeChords([c]) });
+  const to = homeOf(c); if (to) items.push({ name: `Make it home: ${to.name}`, go: () => setHome(to.key) });
   openMenu(called(c.name), items, at);
 }
 

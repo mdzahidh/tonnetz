@@ -12,7 +12,7 @@ import { alsoPlain } from './homeMap';
 import { info } from './info';
 import { lineDiagram, type LineMove } from './lineDiagram';
 import type { Preview } from './panel';
-import { addButton } from './progRow';
+import { changeLine } from './hear';
 import { plainMove } from './plainWords';
 import { H } from './svg';
 import { pcOf, pretty } from './theory';
@@ -105,7 +105,7 @@ export function renderWay(box: HTMLElement, a: TypedChord, b: TypedChord, ctx: C
   for (const [typed, c] of [[a, from], [b, to]] as const) if (c !== typed) box.append(H('p', { class: 'plain written' }, `In ${ctx.keyName}, ${typed.name} is written ${c.name} (${c.notes.join(' ')}).`));
   // ---- what it does in the key, and what each of the two is there
   const title = w.head ? H('h2', { class: 'phalf way-head' }, [w.nums, w.head].filter(Boolean).join(' · ')) : null;
-  if (title) box.append(events.take ? H('div', { class: 'mline' }, title, addButton(`${from.name} → ${to.name}`, () => events.take!([a, b]))) : title);
+  if (title) box.append(events.take ? changeLine(title, [a, b], events.take) : title);
   if (w.why) box.append(H('p', { class: 'plain' }, w.why));
   if (mid && !less) {
     const place = (c: TypedChord, cls: string) => { const j = jobIn(c, bare(ctx), lv); if (!j) return null; const word = j.inside || j.isHome ? '' : outsideWord(c, j, ctx.key);

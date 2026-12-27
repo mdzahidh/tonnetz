@@ -1070,7 +1070,7 @@ body[data-level="beginner"] .ds-neck .sc-lab:not(.dim) { transform: translateY(3
 .ds-subject .pc[aria-pressed="true"]:is(.from, .one) { background: var(--mv-from); border-color: var(--mv-from); color: var(--on-ink); }
 .ds-subject .pc[aria-pressed="true"].to { background: var(--mv-to); border-color: var(--mv-to); color: var(--on-ink); }
 .ds-subject .pc svg { flex: none; }
-.pc-arrow { position: relative; flex: 1; min-width: 12px; margin-right: 4px; height: 12px; } .pc-arrow::before { content: ''; position: absolute; inset: 5.1px 2px auto 0; height: 1.8px; border-radius: 1px; background: currentColor; } .pc-arrow svg { position: absolute; right: 0; top: 0; }
+.pc-arrow { position: relative; flex: 1; min-width: 12px; margin-right: 4px; height: 12px; } .pc-arrow.heard { min-width: 44px; } .pc-arrow .playb { position: absolute; left: calc(50% - 15px); top: -7px; width: 26px; height: 26px; background: var(--card); } .pc-arrow::before { content: ''; position: absolute; inset: 5.1px 2px auto 0; height: 1.8px; border-radius: 1px; background: currentColor; } .pc-arrow > svg { position: absolute; right: 0; top: 0; }
 .ds-both { display: flex; flex-direction: column; gap: 5px; } .ds-both .ds-row { flex-wrap: nowrap; }
 .alts.ds-pick { margin: 0; gap: 5px; }
 /* both chords on the neck (F188), in the map's colors for a move */

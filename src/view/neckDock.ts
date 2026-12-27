@@ -10,7 +10,7 @@ import { withBass } from './chordBuild';
 import type { Frets } from './grips';
 import { alsoPlain } from './homeMap';
 import type { GripHost } from './gripEdit';
-import { hearButton } from './hear';
+import { changeButton, hearButton } from './hear';
 import { fingerName, heldBy } from './myFingers';
 import { addButton, buildIcon, drawn } from './progRow';
 import { mod } from '../core/cd';
@@ -1098,6 +1098,8 @@ export function renderDock(el: HTMLElement, o: DockInput) {
     if (so?.ok) draws(so.chord, their!.frets);
     if (their?.frets) { const b = (names[1 - on].classList.contains('pc') ? names[1 - on] : names[1 - on].querySelector('.pc'))!, g = fretString({ frets: their.frets } as Voicing); b.setAttribute('data-grip', g); b.setAttribute('aria-label', `${so!.ok ? so!.chord.name : ''}, ${g}`); }
     const roleOf = (i: number) => o.pair?.items[i].role ?? 'sel', handed = (i: number, ch: TypedChord | null, fr: Frets | null) => byHand(ch, fr, roleOf(i), fr ? `Change ${ch?.name ?? 'this'}’s shape by hand${i === on ? ' (or right-click a note of it)' : ''}` : 'Several shapes are on show, or none: pick one to change it by hand', !fr);
+    // (heard on the arrow itself, in the two shapes: F242)
+    if (arrow && so?.ok && !allOn) { const mineFirst = on === 0, cs: [TypedChord, TypedChord] = mineFirst ? [c!, so.chord] : [so.chord, c!], fs: [Frets | null, Frets | null] = mineFirst ? [myFrets, their!.frets] : [their!.frets, myFrets]; arrow.removeAttribute('aria-hidden'); arrow.classList.add('heard'); arrow.append(changeButton(...cs, fs)); }
     if (o.grip && myFrets && !allOn) onMenu(svg, e => { if ((e.target as Element).closest('.sc-note')) open1(c!, myFrets, roleOf(on)); });
     return H('div', { class: `pc-grid${o.pair ? '' : ' solo'}` }, ...names.map((e, i) => {
       const mine = i === on, name = o.pair ? o.pair.items[i].name : c!.name, w = opener(name, i, mine), held = e.classList.contains('pc-temp') ? e : H('span', { class: `pc-own${e.classList.contains('to') ? ' to' : ' from'}${mine ? ' on' : ''}` }, e);

@@ -93,6 +93,8 @@ these tables, so keep the format exactly.
 | guitar-sound | The Composer and the progressions on a recorded guitar: nylon, clean electric, jazz electric (`guitars.ts`, `play.ts`) | DO-8, DO-5 |
 | composer-song | A whole song: passages repeated a set number of times, and rows as on a page (`song.ts`, `composer.ts`) | DO-18 |
 | composer-passage | Several chords in a row chosen and worked on as one (`song.ts`, `composer.ts`) | DO-24 |
+| hear-change | The change from one chord to another, heard (`hear.ts`) | DO-26 |
+| chord-stays-key | The chord chosen heard from another home; any chord made home (`main.ts`) | DO-27 |
 | composer-chord-menu | The chord chosen in the Composer: a menu on it with its length, moving, splitting, repeating (`ctxMenu.ts`, `composer.ts`, `song.ts`) | DO-25 |
 | right-click | A menu where the pointer is, on the map's chords and notes and the Composer's chords (`ctxMenu.ts`, `menu.ts`, `main.ts`, `composer.ts`) | DO-23 |
 | dock-stack | The Composer over the neck, each folding by itself (`main.ts`) | DO-16 |
