@@ -1606,7 +1606,7 @@ for (let i = 0; i < 12; i++) {
   const key = (root: number, k: '' | 'm') => {
     const b = H('button', { type: 'button', 'data-r': root, 'data-k': k }, tonicName(root, k) + k);
     // (the key already home: the map comes back to its own part, whatever is picked and shown kept, MAP-19)
-    b.addEventListener('click', () => { if (!home[2] && home[0] === root && home[1] === k && settings.mode === 'key') { if (!pz.busy()) { seatedAt = null; clearRight = 0; pz.reset(...resetView()); } } else setHome([root, k]); });
+    b.addEventListener('click', () => { if (!home[2] && home[0] === root && home[1] === k && settings.mode === 'key') { if (!pz.busy()) { seatedAt = null; clearRight = panelOver(); pz.reset(...resetView()); } } else setHome([root, k]); });
     scaleTip(b, () => ({ ...modeScale(tonicName(r, ''), k ? 5 : 0, settings.level), name: `${tonicName(root, k)} ${k ? 'minor' : 'major'}`, more: '' }));
     return b;
   };

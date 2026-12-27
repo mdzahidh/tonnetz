@@ -1719,7 +1719,7 @@ const gen = await pg.$$eval('aside.panel .pane:not([hidden]) .genre', e => e.map
       if (!between.length) bad.push('no picture of the blue areas'); else if (between.some(x => /\d\/\d/.test(x))) bad.push(`a ratio in the blue areas: ${between.filter(x => /\d\/\d/.test(x)).join(', ')}`);
       if (!between.includes('blue 7th') || between.includes('7th harmonic') || between.includes('between frets') || !between.includes('blue areas')) bad.push(`the picture's labels: ${between.filter(x => /blue|harmonic|frets/.test(x)).join(', ')}`);
       if (/Each root with its harmonics/.test(all) || !/Each root with its 3rd, 5th and ♭7: a dominant 7th/.test(all) || !/nearest harmonic/.test(all)) bad.push('the chord table states the chord as harmonics');
-      await pg.keyboard.press('Escape'); await pg.click('button[data-level=advanced]').catch(() => {}); await pg.click('button.root[data-r="9"]').catch(() => {});
+      await pg.click('[data-tab=home]'); await pg.click('button[data-level=advanced]').catch(() => {}); await pg.click('button.root[data-r="9"]').catch(() => {});
       await pg.locator('button.bar').first().click(); await pg.waitForTimeout(150);
       const pt = await panelText(pg);
       if (/are harmonics of/.test(pt) || !/pentatonic notes fit A7/.test(pt)) bad.push('Advanced: the lead line calls fretted notes harmonics');
