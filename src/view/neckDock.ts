@@ -314,8 +314,17 @@ export function renderDock(el: HTMLElement, o: DockInput) {
   }
   // (a shape being put on by hand, F229: until it is done, given up, or something else is chosen)
   const where = [T, home.name, home.minor, c?.name, ...(o.pair?.items.map(x => x.name) ?? [])].join('|');
-  if (!probing && hand1?.gripStands(o.grip ? where : '')) { cardOf = ''; cardHost.remove(); hand1.drawGrip(el, { ...o.grip!, level: o.level ?? 'intermediate', back: MAJ.map((f, i) => pretty(spellUp(T, i, f))), home: pcOf(home.name), redraw: () => renderDock(el, o) }); return; }
-  const open1 = (ch: TypedChord | null, fr: Frets | null, at: 'sel' | 'other') => { const go = (m: typeof import('./gripEdit')) => { hand1 = m; m.openGrip(ch, fr, at, where); renderDock(el, o); }; if (hand1) go(hand1); else void import('./gripEdit').then(go); };
+  const open1 = (ch: TypedChord | null, fr: Frets | null, at: 'sel' | 'other') => { const go = (m: typeof import('./gripEdit')) => { hand1 = m; m.openGrip(ch, fr, at, where); view = 'chord'; renderDock(el, o); }; if (hand1) go(hand1); else void import('./gripEdit').then(go); };
+  // two tabs, the scale and the chord, one at a time (F181). With no chord picked, the chord's is where one is built (F234)
+  const tabsOn = (v: View) => {
+    const tab = (name: string, on: boolean, tip: string, go: () => void, off = false) => { const b = H('button', { type: 'button', role: 'tab', 'aria-selected': String(on), title: tip, ...(off ? { 'aria-disabled': 'true', class: 'off' } : {}) }, name);
+      b.addEventListener('click', () => { if (!off && !on) go(); }); return b; };
+    const show = (to: View) => () => { view = to; save(); renderDock(el, o); }, making = !!hand1?.gripStands(o.grip ? where : '');
+    return H('div', { class: 'ds-tabs', role: 'tablist', 'aria-label': 'What the neck shows' },
+      tab('Scale', v === 'scale', o.blues ? 'The scale on the neck' : 'The scale of the key or the mode', show('scale')),
+      tab('Chord', v === 'chord', c ? `${c.name}: its shapes${beginner ? '' : ' and its triads'}` : o.grip ? 'Build a chord on the strings, or type its shape' : 'Pick a chord to see its shapes', c || making ? show('chord') : () => open1(null, null, 'sel'), !c && !o.grip));
+  };
+  if (!probing && hand1?.gripStands(o.grip ? where : '')) { if (view === 'chord') { cardOf = ''; cardHost.remove(); hand1.drawGrip(el, { ...o.grip!, tabs: tabsOn('chord'), level: o.level ?? 'intermediate', back: MAJ.map((f, i) => pretty(spellUp(T, i, f))), home: pcOf(home.name), redraw: () => renderDock(el, o) }); return; } hand1.setAside(o.grip!); }
   const byHand = (ch: TypedChord | null, fr: Frets | null, at: 'sel' | 'other', tip: string, off = false) => { const b = H('button', { type: 'button', class: `ricon build${off ? ' off' : ''}`, title: tip, 'aria-label': tip, ...(off ? { 'aria-disabled': 'true' } : {}) }, buildIcon());
     b.addEventListener('click', () => { if (!off) open1(ch, fr, at); }); return b; };
   let fromSong: number[] | null = null;
@@ -1060,11 +1069,7 @@ export function renderDock(el: HTMLElement, o: DockInput) {
   };
   // beside the neck, from the top (F181): the sound, which is for all that is played; two tabs, the scale and the chord, one at a
   // time; and under a line what is that tab's own, and what is said of it. The help and the legend are against the neck's top left, as at the map's
-  const tab = (name: string, on: boolean, tip: string, go: () => void, off = false) => { const b = H('button', { type: 'button', role: 'tab', 'aria-selected': String(on), title: tip, ...(off ? { 'aria-disabled': 'true', class: 'off' } : {}) }, name);
-    b.addEventListener('click', () => { if (!off && !on) { go(); save(); redraw(); } }); return b; };
-  const tabs = H('div', { class: 'ds-tabs', role: 'tablist', 'aria-label': 'What the neck shows' },
-    tab('Scale', v === 'scale', bl ? 'The scale on the neck' : 'The scale of the key or the mode', () => { view = 'scale'; }),
-    tab('Chord', v === 'chord', c ? `${c.name}: its shapes${beginner ? '' : ' and its triads'}` : 'Pick a chord to see its shapes', () => { view = 'chord'; }, !c));
+  const tabs = tabsOn(v);
   const fingersOff = v !== 'chord' || allOn || !both && triadsOn && !triNow, fingers = H('div', { class: 'seg small' }, pressed('Fingers', both ? !!hand : st.fingers, fingersOff ? 'The fingers to play with: they show on one shape in one box' : both ? 'Transition shows which finger goes where, so the fingers are always on with it' : 'The fingers to play the shape with: 1 index, 2 middle, 3 ring, 4 little', () => { st.fingers = !st.fingers; }, fingersOff || !!both));
   // (all seven notes, or the pentatonic in them: the blues has its own three scales to pick from, over the map)
   const pent = pentatonicOf(mp);
@@ -1110,7 +1115,7 @@ export function renderDock(el: HTMLElement, o: DockInput) {
   const head = (cls: string, whose: string, what: string, ...more: Node[]) => H('div', { class: `boxhead ${cls}` }, H('span', {}, whose, H('span', { class: 'w' }, what)), ...more);
   const vb = svg.viewBox.baseVal, two = v === 'chord' && !!svg.querySelector('.boxlab .sh'), heads = [head('of-key', 'Key’s', ' CAGED boxes', info('boxes')), ...(two ? [H('div', { class: 'boxrule' }), head('of-chord', 'Chord’s', ' CAGED shapes')] : [])];
   heads.forEach((h, i) => { h.style.top = `${[15, 30.5, 39][two ? i : 0] / vb.height * 100}%`; if (!h.classList.contains('boxrule')) h.style.right = `${100 - 34 / vb.width * 100}%`; });
-  el.replaceChildren(...(o.strip ? [] : [strip]), H('div', { class: 'dock-scale' }, H('div', { class: 'ds-side' }, o.grip && !c ? H('div', { class: 'ds-top' }, tabs, byHand(null, null, 'sel', 'Build a chord on the strings, or type its shape')) : tabs, subject, note), H('div', { class: 'ds-neck' }, svg, ...heads, marks)));
+  el.replaceChildren(...(o.strip ? [] : [strip]), H('div', { class: 'dock-scale' }, H('div', { class: 'ds-side' }, tabs, subject, note), H('div', { class: 'ds-neck' }, svg, ...heads, marks)));
   o.strip?.replaceChildren(strip);
   if (el.isConnected) { if (card && cardOf) { card.remove(); cardHost.replaceChildren(card); document.body.append(cardHost); placeCard(); } else cardHost.remove(); }
 }

@@ -30,7 +30,6 @@ interface Edit { was: TypedChord | null; at: 'sel' | 'other'; where: string; now
 let ed: Edit | null = null;
 const EMPTY: Frets = [null, null, null, null, null, null];
 const fingersOf = (g: Frets): Fingers => [...(heldBy(g) ?? EMPTY)];
-export const gripOpen = () => !!ed;
 /** `where`: what was on show, so that something else chosen in the meantime ends it */
 export function openGrip(was: TypedChord | null, g: Frets | null, at: 'sel' | 'other', where: string) { const f = g ?? EMPTY; ed = { was, at, where, now: { g: [...f], f: fingersOf(f) }, back: [], fresh: true }; }
 /** still about what is on show; else it is over */
@@ -50,7 +49,10 @@ document.addEventListener('keydown', e => {
 }, true);
 
 const DOT = 12.5, DIM = 7;
-export function drawGrip(el: HTMLElement, o: GripHost & { level: string; back: string[]; home: number; redraw(): void }) {
+/** the scale is looked at in the meantime (F234): the shape waits as it is, off the map, for the Chord tab to be opened again */
+export function setAside(o: GripHost) { if (!ed || !keys) return; keys = null; ed.fresh = true; shutMenu(); o.look(null); }
+/** `tabs`: the neck's own, over it: this is its Chord tab */
+export function drawGrip(el: HTMLElement, o: GripHost & { tabs: HTMLElement; level: string; back: string[]; home: number; redraw(): void }) {
   const e = ed!, { g, f } = e.now, beginner = o.level === 'beginner', read: GripName = nameGrip(g, o.spell, e.was), c = read.chord;
   const again = () => drawGrip(el, o);
   const step = (n: Step) => { e.back.push(e.now); e.now = n; e.text = undefined; e.typed = false; again(); };
@@ -119,7 +121,7 @@ export function drawGrip(el: HTMLElement, o: GripHost & { level: string; back: s
   text.addEventListener('keydown', ev => { if (ev.key === 'Enter' && can) finish(); });
   const finish = () => { const to = c!.name, at = e.at; end(); o.look(null); o.done(to, g, at); };
   const name = off ? '…' : c ? c.unnamed ? notes.map(pretty).join(' ') : c.name : some ? `${noteAt(g.findIndex(v => v !== null), g.find(v => v !== null)!).name} …` : '…';
-  const side = H('div', { class: 'ds-side gr-side' }, H('div', { class: 'gr-head' }, H('span', { class: 'k' }, e.was ? `${e.was.name}, changed by hand` : 'Build a chord')),
+  const side = H('div', { class: 'ds-side gr-side' }, o.tabs, ...(e.was ? [H('div', { class: 'gr-head' }, H('span', { class: 'k' }, `${e.was.name}, changed by hand`))] : []),
     H('div', { class: 'gr-row' }, H('b', { class: `gr-name${c?.unnamed ? ' long' : ''}`, 'aria-live': 'polite' }, name), H('label', { class: 'gr-shape' }, H('span', { class: 'k' }, 'Shape'), text)),
     H('div', { class: 'gr-row' }, hearButton(name, some && !off ? g : null, off ? off.said : 'Put a finger on the neck to hear it'), btn('ricon gr-undo', [drawn('M6 3 3 6l3 3M3 6h7a3.500 3.500 0 0 1 0 7H7')], 'Undo', undo, !e.back.length && !off),
       btn('gr-btn go', ['Done'], can ? `Use this shape${c!.unnamed ? '' : `: ${c!.name}`} (Enter)` : why, finish, !can), btn('gr-btn', ['Cancel'], 'Leave it as it was (Esc)', cancel)),
