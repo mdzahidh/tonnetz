@@ -6,6 +6,7 @@ import { chordOf } from './chordRead';
 import type { TypedChord } from './chordText';
 import { everyGrip, type Frets } from './grips';
 import { pcOf, plainName, pretty, spellUp } from './theory';
+import { inReach } from './myFingers';
 import { fingersFor, LAST_FRET, partsOf, threeOn, TUNING, voicings } from './voicings';
 
 /** a passage played `n` times before what follows (F162); its slots share this very object */
@@ -24,10 +25,10 @@ export const readGrip = (s: string): Frets | null => {
   return xs.length === 6 && xs.every(x => x === 'x' || /^\d{1,2}$/.test(x) && Number(x) <= LAST_FRET) ? xs.map(x => (x === 'x' ? null : Number(x))) : null;
 };
 export const pitches = (g: Frets) => g.flatMap((f, s) => (f === null ? [] : [TUNING[s] + f]));
-/** does the shape play the chord: only its notes, three strings or more, its lowest note in the bass */
+/** does the shape play the chord: only its notes, three strings or more (a power chord: two), its lowest note in the bass */
 export function plays(g: Frets, c: TypedChord): boolean {
   const ps = pitches(g), pcs = c.notes.map(pcOf);
-  return ps.length > 2 && ps.every(p => pcs.includes(mod(p, 12))) && mod(ps[0], 12) === pcOf(c.bass ?? c.root);
+  return ps.length > (new Set(pcs).size > 2 ? 2 : 1) && ps.every(p => pcs.includes(mod(p, 12))) && mod(ps[0], 12) === pcOf(c.bass ?? c.root);
 }
 const usual = new Map<string, Frets | null>();
 let taughtOnes: Frets[] | null = null;
@@ -53,7 +54,7 @@ export const isTriad = (s: Slot): boolean => { const g = gripOf(s); return !!g &
 const plain = (n: string) => n.replace(/♯/g, '#').replace(/♭/g, 'b').replace(/°/g, 'dim');
 /** in an address: each slot its name in plain letters ("r" a rest), its beats where they are not a whole bar, its shape
  *  where one was chosen: "Dm7.2_G7.2_Cmaj7_r.2.". A row of names alone, as links before the Composer had it, reads as a
- *  bar each. A passage repeated stands between "x3" (played three times) and "end". Read back, a shape no hand can hold is not taken: the chord gets its usual one */
+ *  bar each. A passage repeated stands between "x3" (played three times) and "end". Read back, a shape that does not play its chord, or that no hand reaches across, is not taken: the chord gets its usual one */
 export const writeSong = (slots: Slot[], meter: number) => slots.map((s, i) => (s.rep && slots[i - 1]?.rep !== s.rep ? `x${s.rep.n}_` : '') + [s.name ? plain(s.name) : 'r', ...(s.beats !== meter || s.grip ? [s.beats] : []), ...(s.name && s.grip ? [gripText(s.grip)] : [])].join('.') + (s.rep && slots[i + 1]?.rep !== s.rep ? '_end' : '')).join('_');
 export const readSong = (text: string, meter: number): Slot[] => { let rep: Repeat | undefined; const on = () => (rep ? { rep } : {}); return text.split('_').flatMap((x): Slot[] => {
   const times = /^x(\d+)$/.exec(x); if (times) { const n = Number(times[1]); rep = n >= 2 && n <= TIMES ? { n } : undefined; return []; }
@@ -62,7 +63,7 @@ export const readSong = (text: string, meter: number): Slot[] => { let rep: Repe
   if (!(beats >= 1 && beats <= LONGEST)) return [];
   if (n === 'r') return [{ name: null, beats, ...on() }];
   const c = chordOf(n.replace('dim', '°')), grip = c && g ? readGrip(g) : null;
-  return c ? [{ name: c.name, beats, ...(grip && plays(grip, c) && fingersFor(grip) ? { grip } : {}), ...on() }] : [];
+  return c ? [{ name: c.name, beats, ...(grip && plays(grip, c) && inReach(grip) ? { grip } : {}), ...on() }] : [];
 }).slice(0, MOST); };
 
 // ---------------------------------------------------------------- where things are

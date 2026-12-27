@@ -9,8 +9,11 @@ import { saysLess } from './chordRead';
 import { withBass } from './chordBuild';
 import type { Frets } from './grips';
 import { alsoPlain } from './homeMap';
-import { playShape, stopPlaying } from './play';
-import { addButton, drawn, playIcon } from './progRow';
+import { drawGrip, gripStands, openGrip, type GripHost } from './gripEdit';
+import { ordinal } from './gripRead';
+import { hearButton } from './hear';
+import { fingerName, heldBy } from './myFingers';
+import { addButton, buildIcon, drawn } from './progRow';
 import { mod } from '../core/cd';
 import { isStandard } from './grips';
 import { bluesChordScale, chordScale, triadsIn, triadsOver, type ChordScale } from './chordScale';
@@ -164,7 +167,6 @@ export function invTag(pcs: number[], inv: number): [string, string] {
   return [tag, `the ${tag} in the bass`];
 }
 /** a chord tone's label as a word: 1 the root, 5 the 5th, ♭7 the ♭7th, 11 the 11th */
-const ordinal = (l: string) => l === '1' ? 'root' : l.replace(/\d+$/, n => n + (/1\d$/.test(n) ? 'th' : n.endsWith('1') ? 'st' : n.endsWith('2') ? 'nd' : n.endsWith('3') ? 'rd' : 'th'));
 
 // ---------------------------------------------------------------- small controls
 function seg<T extends string>(label: string, opts: readonly (readonly [T, string, string?])[], now: T, pick: (v: T) => void) {
@@ -211,6 +213,8 @@ export interface DockInput {
   /** the chord chosen on the Composer's timeline, by name, where this shape could take its place; and that done */
   canTake?(c: TypedChord, frets: Frets): string | null;
   reshape?(c: TypedChord, frets: Frets): void;
+  /** a shape put on the neck by hand (F229); none: it cannot be here */
+  grip?: GripHost;
 }
 
 // the Blues view's scales, as frets above its root: what the header offers in place of the modes
@@ -296,22 +300,6 @@ function placeCard() {
   cardHost.style.left = `${Math.round(Math.max(8, Math.min(at.left, room - r.width - 8)))}px`; cardHost.style.top = `${Math.round(Math.max(8, at.top - r.height - 6))}px`;
 }
 
-/** the shape on the neck, heard as it is held (F230): the chord whose shape sounds, and its button, which stays lit through a redraw */
-let ringing = '';
-const lit = (b: HTMLElement, name: string, on: boolean) => { b.replaceChildren(playIcon(on)); b.setAttribute('aria-pressed', String(on)); b.title = on ? 'Stop' : `Hear ${name} in this shape`; b.setAttribute('aria-label', b.title); };
-function hearButton(name: string, frets: Frets | null): HTMLElement {
-  if (!frets) { const tip = 'Several shapes are on show, or none: pick one to hear it', b = H('button', { type: 'button', class: 'playb off', title: tip, 'aria-label': tip, 'aria-disabled': 'true' }, playIcon(false)); return b; }
-  const g = `${name} ${fretString({ frets } as Voicing)}`, b = H('button', { type: 'button', class: 'playb hear', 'data-hear': g });
-  const all = () => document.querySelectorAll<HTMLElement>('.hear').forEach(x => lit(x, x.dataset.hear!.replace(/ \S+$/, ''), x.dataset.hear === ringing));
-  lit(b, name, g === ringing);
-  b.addEventListener('click', () => {
-    if (ringing === g) { stopPlaying(); return; }
-    if (!playShape(frets.flatMap((f, s) => (f === null ? [] : [TUNING[s] + f])), () => { if (ringing === g) { ringing = ''; all(); } })) return;
-    ringing = g; all();
-  });
-  return b;
-}
-
 export function renderDock(el: HTMLElement, o: DockInput) {
   const { T, home, key, keyName, chord: c } = o;
   const beginner = o.level === 'beginner', advanced = o.level === 'advanced';
@@ -322,6 +310,11 @@ export function renderDock(el: HTMLElement, o: DockInput) {
     if (placedIn !== where) { placedIn = where; places.clear(); picks.clear(); triStrings.clear(); }
     if (c) for (const m of [picks, places, triStrings]) for (const k of [...m.keys()]) if (!now.includes(k)) m.delete(k);
   }
+  // (a shape being put on by hand, F229: until it is done, given up, or something else is chosen)
+  const where = [T, home.name, home.minor, c?.name, ...(o.pair?.items.map(x => x.name) ?? [])].join('|');
+  if (!probing && gripStands(o.grip ? where : '')) { cardOf = ''; cardHost.remove(); drawGrip(el, { ...o.grip!, level: o.level ?? 'intermediate', back: MAJ.map((f, i) => pretty(spellUp(T, i, f))), home: pcOf(home.name), redraw: () => renderDock(el, o) }); return; }
+  const byHand = (ch: TypedChord | null, fr: Frets | null, at: 'sel' | 'other', tip: string, off = false) => { const b = H('button', { type: 'button', class: `ricon build${off ? ' off' : ''}`, title: tip, 'aria-label': tip, ...(off ? { 'aria-disabled': 'true' } : {}) }, buildIcon());
+    b.addEventListener('click', () => { if (off) return; openGrip(ch, fr, at, where); renderDock(el, o); }); return b; };
   let fromSong: number[] | null = null;
   const triadsOn = (asked && c && sameNotes(asked.c, c) ? asked.triads ?? st.triads : st.triads) && !beginner, shapeOn = !triadsOn, allOn = st.all && !beginner;
   const redraw = () => renderDock(el, o);
@@ -661,7 +654,7 @@ export function renderDock(el: HTMLElement, o: DockInput) {
     for (const w of shown) {
       w.frets.forEach((f, s) => { if (f !== null) { bold.set(`${s},${f}`, mod(TUNING[s] + f, 12)); if (w === upV || upAll.includes(w)) again.add(`${s},${f}`); if (up !== undefined && lowV && (w === upV) !== up) away.add(`${s},${f}`); } });
       // the hand on it: a barre where the index lies across strings (F 133211, and xx3211's two top strings)
-      const g = fingersFor(w.frets) ?? [], on1 = g.flatMap((k, s) => (k === 1 ? [s] : []));
+      const g = heldBy(w.frets) ?? [], on1 = g.flatMap((k, s) => (k === 1 ? [s] : []));
       // (one box only: in all boxes the five shapes overlap, the fingers are not shown, and a barre's line reads as a
       // stray link between far notes)
       if (on1.length > 1 && !allOn) {
@@ -695,7 +688,7 @@ export function renderDock(el: HTMLElement, o: DockInput) {
         linked.push(tr); if (advanced) tagged.push(tr);       // its inversion tagged once every dot is placed (below)
         drawn.push(tr);
       }
-      if (triGrip && st.fingers) (fingersFor(triGrip) ?? []).forEach((k, s) => { if (k !== null) fingerAt.set(`${s},${triGrip[s]}`, k); });
+      if (triGrip && st.fingers) (heldBy(triGrip) ?? []).forEach((k, s) => { if (k !== null) fingerAt.set(`${s},${triGrip[s]}`, k); });
       if (triRow.length > 1) triRow.forEach((tr, i) => alts.push([fretString({ frets: Array.from({ length: 6 }, (_, s) => tr.frets[s - tr.set] ?? null) } as Voicing), tr === triBase, () => { setPick(c!, triKey, i); }]));
       // (a root-position diminished triad on a low set is drawn, and said to be a stretch: decision 29)
       if (drawn.some(tr => tr.stretch)) caption.push(H('p', { class: 'cc-note' }, `Root position on strings ${[...new Set(drawn.filter(tr => tr.stretch).map(tr => SETS[tr.set]))].join(' and ')}: ${STRETCH}.`));
@@ -717,7 +710,7 @@ export function renderDock(el: HTMLElement, o: DockInput) {
   if (both) { for (const m of [bold, fingerAt]) m.clear(); for (const m of [tri, again, away]) m.clear(); under.length = tagged.length = linked.length = muted.length = 0; mutedFar = null;
     for (const m of both.moves) for (const f of [m.from, m.to]) if (f !== null) bold.set(`${m.s},${f}`, pcAt(m.s, f));
     // (a finger laid across several strings, in each of the two)
-    if (hand) for (const [fr, cls] of [[both.a, 'from'], [both.b, 'to']] as const) { const on1 = fingersFor(fr)!.flatMap((k, s) => (k === 1 ? [s] : []));
+    if (hand) for (const [fr, cls] of [[both.a, 'from'], [both.b, 'to']] as const) { const on1 = heldBy(fr)!.flatMap((k, s) => (k === 1 ? [s] : []));
       if (on1.length > 1) under.push(S('line', { x1: x(fr[on1[0]]!), y1: y(on1[0]), x2: x(fr[on1[0]]!), y2: y(on1[on1.length - 1]), class: `fd-barre ${cls}` })); } }
   // ---- the dots: the backdrop (the key's notes, small and dim), then the notes shown
   const label = nameOf;
@@ -772,7 +765,7 @@ export function renderDock(el: HTMLElement, o: DockInput) {
     }
     const spots = [...bold.keys()].map(k => { const [s, f] = k.split(',').map(Number); return [x(f), y(s)]; }), badges: number[][] = [], drawn1: number[][] = [];     // (drawn1: points along the arrows drawn so far)
     const clear = (px: number, py: number, r: number, but: number[][] = []) => Math.min(...spots.filter(q => !but.some(e => e[0] === q[0] && e[1] === q[1])).map(q => Math.hypot(q[0] - px, q[1] - py) - DOT - r), ...badges.map(q => Math.hypot(q[0] - px, q[1] - py) - 7 - r));
-    const badge = (k: number, [cx, cy]: number[]) => { badges.push([cx, cy]); return [S('circle', { cx, cy, r: 6.6, class: 'fd-finger' }), S('text', { x: cx, y: cy + 3.4, class: 'fd-finger-n', 'text-anchor': 'middle' }, String(k))]; };
+    const badge = (k: number, [cx, cy]: number[]) => { badges.push([cx, cy]); return [S('circle', { cx, cy, r: 6.6, class: 'fd-finger' }), S('text', { x: cx, y: cy + 3.4, class: 'fd-finger-n', 'text-anchor': 'middle' }, fingerName(k))]; };
     const where = (q: { s: number; f: number }) => `string ${6 - q.s}, ${q.f ? `fret ${q.f}` : 'open'}`;
     const ways = (hand ?? []).filter(m => m.how === 'slide' || m.how === 'jump');
     for (const m of ways) {
@@ -808,7 +801,7 @@ export function renderDock(el: HTMLElement, o: DockInput) {
       // shape (one note a string, the next string's 30px off); a barre's once, on its lowest string
       const bx_ = x(f) + DOT + 5.5, by = y(s);
       g.append(S('circle', { cx: bx_, cy: by, r: 7, class: 'fd-finger' }),
-        S('text', { x: bx_, y: by + 3.5, class: 'fd-finger-n', 'text-anchor': 'middle' }, String(k)));
+        S('text', { x: bx_, y: by + 3.5, class: 'fd-finger-n', 'text-anchor': 'middle' }, fingerName(k)));
       g.querySelector('title')!.textContent += `; finger ${k}`;
     }
     if (pc === homePc) homeStar(x(f), y(s), DOT);
@@ -1094,12 +1087,14 @@ export function renderDock(el: HTMLElement, o: DockInput) {
     const so = o.pair ? readChord(o.pair.items[1 - on].name) : null, their = so?.ok ? both ? { frets: both.theirs, triad: both.theirTriad } : allOn ? { frets: null, triad: undefined } : (q => ({ frets: q.grip, triad: q.name }))(shapeOfOther(o, so.chord)) : null;
     if (so?.ok) draws(so.chord, their!.frets);
     if (their?.frets) { const b = (names[1 - on].classList.contains('pc') ? names[1 - on] : names[1 - on].querySelector('.pc'))!, g = fretString({ frets: their.frets } as Voicing); b.setAttribute('data-grip', g); b.setAttribute('aria-label', `${so!.ok ? so!.chord.name : ''}, ${g}`); }
+    const roleOf = (i: number) => o.pair?.items[i].role ?? 'sel', handed = (i: number, ch: TypedChord | null, fr: Frets | null) => byHand(ch, fr, roleOf(i), fr ? `Change ${ch?.name ?? 'this'}’s shape by hand${i === on ? ' (or right-click a note of it)' : ''}` : 'Several shapes are on show, or none: pick one to change it by hand', !fr);
+    if (o.grip && myFrets && !allOn) onMenu(svg, e => { if ((e.target as Element).closest('.sc-note')) { openGrip(c!, myFrets, roleOf(on), where); renderDock(el, o); } });
     return H('div', { class: `pc-grid${o.pair ? '' : ' solo'}` }, ...names.map((e, i) => {
       const mine = i === on, name = o.pair ? o.pair.items[i].name : c!.name, w = opener(name, i, mine), held = e.classList.contains('pc-temp') ? e : H('span', { class: `pc-own${e.classList.contains('to') ? ' to' : ' from'}${mine ? ' on' : ''}` }, e);
       if (held === e) e.querySelector('.x-close')!.before(w.b); else held.append(w.b);
       onMenu(held, w.open);
       const heard = mine ? myFrets : their?.frets ?? null, puts = mine ? putsOf(c!, myFrets, triT?.name) : so?.ok ? putsOf(so.chord, their!.frets, their!.triad) : [];
-      return H('div', { class: `pc-cell c${i}${o.pair ? '' : ' pc-solo'}` }, H('div', { class: 'pc-top' }, held, ...(!i && arrow ? [arrow] : [])), H('div', { class: 'pc-puts' }, hearButton(name, allOn ? null : heard), ...puts)); }));
+      return H('div', { class: `pc-cell c${i}${o.pair ? '' : ' pc-solo'}` }, H('div', { class: 'pc-top' }, held, ...(!i && arrow ? [arrow] : [])), H('div', { class: 'pc-puts' }, hearButton(name, allOn ? null : heard), ...puts, ...(o.grip ? [handed(i, mine ? c! : so?.ok ? so.chord : null, allOn ? null : heard)] : []))); }));
   };
   const said1 = (l: (string | Node)[]) => H('span', { class: 'said' }, ...l);
   if (!probing) { if (cardOf && c && cardOf !== c.name) cardOf = cardStays ? c.name : ''; cardStays = false; if (v !== 'chord') cardOf = ''; }
@@ -1112,7 +1107,7 @@ export function renderDock(el: HTMLElement, o: DockInput) {
   const head = (cls: string, whose: string, what: string, ...more: Node[]) => H('div', { class: `boxhead ${cls}` }, H('span', {}, whose, H('span', { class: 'w' }, what)), ...more);
   const vb = svg.viewBox.baseVal, two = v === 'chord' && !!svg.querySelector('.boxlab .sh'), heads = [head('of-key', 'Key’s', ' CAGED boxes', info('boxes')), ...(two ? [H('div', { class: 'boxrule' }), head('of-chord', 'Chord’s', ' CAGED shapes')] : [])];
   heads.forEach((h, i) => { h.style.top = `${[15, 30.5, 39][two ? i : 0] / vb.height * 100}%`; if (!h.classList.contains('boxrule')) h.style.right = `${100 - 34 / vb.width * 100}%`; });
-  el.replaceChildren(...(o.strip ? [] : [strip]), H('div', { class: 'dock-scale' }, H('div', { class: 'ds-side' }, tabs, subject, note), H('div', { class: 'ds-neck' }, svg, ...heads, marks)));
+  el.replaceChildren(...(o.strip ? [] : [strip]), H('div', { class: 'dock-scale' }, H('div', { class: 'ds-side' }, o.grip && !c ? H('div', { class: 'ds-top' }, tabs, byHand(null, null, 'sel', 'Build a chord on the strings')) : tabs, subject, note), H('div', { class: 'ds-neck' }, svg, ...heads, marks)));
   o.strip?.replaceChildren(strip);
   if (el.isConnected) { if (card && cardOf) { card.remove(); cardHost.replaceChildren(card); document.body.append(cardHost); placeCard(); } else cardHost.remove(); }
 }

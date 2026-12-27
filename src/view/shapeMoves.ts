@@ -4,18 +4,19 @@ import type { Frets } from './grips';
 import { pcOf, pretty } from './theory';
 import type { Key } from './transitions';
 import type { TypedChord } from './chordText';
-import { fingersFor, TUNING } from './voicings';
+import { heldBy } from './myFingers';
+import { TUNING } from './voicings';
 import { voiceReason, wayNotes } from './wayPanel';
 
 export interface Place { s: number; f: number }
 /** stay: on the same string and fret · slide: along one string, a guide finger · jump: to another string · lift, land: in one shape only */
 export interface FingerMove { k: number; how: 'stay' | 'slide' | 'jump' | 'lift' | 'land'; from: Place | null; to: Place | null }
-/** a usual fingering of each shape, and each finger's way between them; null where one has none. A finger laid across several strings (a
+/** a usual fingering of each shape, or the user's own (F229), and each finger's way between them; null where one has none. A finger laid across several strings (a
  *  barre) is taken where it has a string in common with itself, else at the nearest two */
 export function fingerMoves(a: Frets, b: Frets): FingerMove[] | null {
-  const ga = fingersFor(a), gb = fingersFor(b); if (!ga || !gb) return null;
+  const ga = heldBy(a), gb = heldBy(b); if (!ga || !gb) return null;
   const at = (fr: Frets, g: (number | null)[], k: number): Place[] => g.flatMap((x, s) => (x === k ? [{ s, f: fr[s]! }] : []));
-  return [1, 2, 3, 4].flatMap((k): FingerMove[] => {
+  return [1, 2, 3, 4, 5].flatMap((k): FingerMove[] => {
     const p = at(a, ga, k), q = at(b, gb, k);
     if (!p.length && !q.length) return [];
     if (!p.length || !q.length) return [{ k, how: p.length ? 'lift' : 'land', from: p[0] ?? null, to: q[0] ?? null }];

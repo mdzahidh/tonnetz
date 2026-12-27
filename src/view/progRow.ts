@@ -81,3 +81,5 @@ export function chordsRow(r: { id: string; title: string; styles?: string[]; abo
     H('div', { class: 'ptxt' }, H('p', { class: 'phd' }, H('b', {}, title), ...(r.styles?.length ? [H('span', { class: 'styles' }, r.styles.join(', '))] : [])),
       H('div', { class: 'pchips' }, ...chips), ...(r.about ? [H('p', { class: 'about' }, r.about)] : [])), ...(ev.take ? [addButton(title, () => ev.take!(cs))] : []));
 }
+/** building a chord, on the map or on the neck: three notes joined */
+export const buildIcon = () => { const g = drawn('M4.300 10.800 7 5.600M9 5.600l2.700 5.200M5.300 12.500h5.400', 17); g.append(...([[8, 3.700, 0], [3.300, 12.500, 1], [12.700, 12.500, 1]] as const).map(([cx, cy, f]) => S('circle', { cx, cy, r: 2.100, fill: f ? 'currentColor' : 'none', stroke: 'currentColor', 'stroke-width': 1.600 }))); return g; };

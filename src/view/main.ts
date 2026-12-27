@@ -22,7 +22,8 @@ import { fromBass, lookOf, moveBetween, readNotes, toggleNote } from './chordBui
 import { makeComposer, type Offer } from './composer';
 import { playedLater, soonPlayed } from './guitars';
 import { onSpace } from './spaceKey';
-import { addButton, drawn } from './progRow';
+import type { GripHost } from './gripEdit';
+import { addButton, buildIcon, drawn } from './progRow';
 import { renderKeyPanel, type KeyEvents } from './keyPanel';
 import { LEVELS, renderChordPanel, type ChordCtx, type ChordEvents, type Level } from './chordPanel';
 import { lineCard } from './lineDiagram';
@@ -408,7 +409,7 @@ let neckMarks: NeckMarks = { five: [], major: false, raised: null };
 const drawScale = () => renderDock(scaleBox, {
   // (the neck's boxes and its chord scales are the key's: the same seven notes, whichever of them is home)
   T: tonicName(mapRoot(...home), ''), home: { name: tonicName(...place.key), minor: place.key[1] === 'm' }, key: { tonic: tonicName(...place.key), kind: place.key[1] },
-  keyName: homeCalled(...place.key), mode: home[2] ? MODE[home[2]].at : place.key[1] ? 5 : 0, setMode: chooseMode, marks: k => { if (JSON.stringify(k) === JSON.stringify(neckMarks)) return; neckMarks = k; if (handle && settings.mode === 'key') { handle.scale(k); showLegend(model.tritone.ends); } }, chord: cardChord, level: settings.level, pair: pairInput(), keep: [sourceChord()?.name, toChord()?.name].filter((n): n is string => !!n), ...(shownAlone ? { close: () => showListed(null) } : {}), ...toComposer, bass: overNeckBass, strip: scaleStrip,
+  keyName: homeCalled(...place.key), mode: home[2] ? MODE[home[2]].at : place.key[1] ? 5 : 0, setMode: chooseMode, marks: k => { if (JSON.stringify(k) === JSON.stringify(neckMarks)) return; neckMarks = k; if (handle && settings.mode === 'key') { handle.scale(k); showLegend(model.tritone.ends); } }, grip: byHand, chord: cardChord, level: settings.level, pair: pairInput(), keep: [sourceChord()?.name, toChord()?.name].filter((n): n is string => !!n), ...(shownAlone ? { close: () => showListed(null) } : {}), ...toComposer, bass: overNeckBass, strip: scaleStrip,
 });
 // in the blues: the same neck, the blues' scales beside it, and the chord on display or the one picked out (I7, IV7
 // or V7); the lead over it is in the right panel
@@ -474,6 +475,18 @@ function flashComposer() { const b = compName.b; b.classList.remove('added'); vo
 /** a chord as it sounds in the Blues view: drawn on the map and the neck; null: what was picked comes back */
 function bluesSound(c: TypedChord | null) { if (c) { handle.select(null); handle.chord(typedShape(c), 'pick', null); showCard(c); } else { handle.chord(null); paintBlues(); showCard(null); } }
 function takeChords(cs: TypedChord[]) { composer.take(cs); flashComposer(); }
+/** a shape put on the neck by hand (F229): read with the map's own names for its notes, looked at on the map as it changes, and once
+ *  done, chosen in the box it was opened for */
+const byHand: GripHost = {
+  spell: pc => { const r = model.notes.find(n => n.root) ?? model.notes[0], q = model.notes.filter(n => fret([n.a, n.b]) === pc).sort((u, w) => Math.hypot(u.a - r.a, u.b - r.b) - Math.hypot(w.a - r.a, w.b - r.b))[0], { name, alt } = noteNames([q.a, q.b]); return { name, alt }; },
+  look: c => { if (c) { handle.select(null); handle.chord(typedShape(c), 'pick', null); } else { paintSelection(); if (shownPv) paintMove(shownPv); } },
+  done: (name, frets, at) => {
+    const r = readChord(name); if (!r.ok) return;
+    askShape(r.chord, frets);
+    if ((at === 'other' ? neckPair?.other : sourceChord())?.name !== name) { if (at === 'other') setTo(name); else goNamed(name, whereNow()); }
+    if (neckPair) { neckPair.on = at; showCard(neckPair[at]); } else showCard(cardChord);
+  },
+};
 const toComposer = {
   take: (c: TypedChord, grip: (number | null)[] | null) => { composer.addShape(c, grip); flashComposer(); },
   canTake: (c: TypedChord, grip: (number | null)[]) => composer.canTake(c, grip),
@@ -1718,9 +1731,8 @@ chordIn.addEventListener('keydown', e => { if (e.key === 'Enter') readTyped(); }
 // ---- the two boxes (F143): the first holds the chord on display, whichever way it was chosen: typed, clicked or built;
 // the second, "to", a chord to go to, once there is one to start from. While it holds one, each chord chosen shows its way there
 // (build: three of the map's notes joined into a chord, F147)
-const boxIcon = () => { const g = drawn('M4.300 10.800 7 5.600M9 5.600l2.700 5.200M5.300 12.500h5.400', 17); g.append(...([[8, 3.700, 0], [3.300, 12.500, 1], [12.700, 12.500, 1]] as const).map(([cx, cy, f]) => S('circle', { cx, cy, r: 2.100, fill: f ? 'currentColor' : 'none', stroke: 'currentColor', 'stroke-width': 1.600 }))); return g; };
-const buildBtn = H('button', { type: 'button', class: 'ricon build', 'aria-pressed': 'false', 'aria-label': 'Build the chord on the map' }, boxIcon());
-const toBuild = H('button', { type: 'button', class: 'ricon build to', 'aria-pressed': 'false', 'aria-label': 'Build the chord to go to on the map' }, boxIcon());
+const buildBtn = H('button', { type: 'button', class: 'ricon build', 'aria-pressed': 'false', 'aria-label': 'Build the chord on the map' }, buildIcon());
+const toBuild = H('button', { type: 'button', class: 'ricon build to', 'aria-pressed': 'false', 'aria-label': 'Build the chord to go to on the map' }, buildIcon());
 const toIn = H('input', { type: 'text', class: 'cinput to', id: 'chord-to', placeholder: 'G7 …', title: 'A chord to go to: see how the notes move from the chord on display to this one',
   autocomplete: 'off', autocapitalize: 'off', spellcheck: 'false', 'aria-label': 'To this chord' });
 const swapBtn = H('button', { type: 'button', class: 'ricon swap', title: 'Turn it round: from the second chord to the first', 'aria-label': 'Swap the two chords' }, drawn('M3 5.5h9.5M9.8 2.8l2.8 2.7-2.8 2.7M13 10.5H3.5M6.2 7.8 3.4 10.5l2.8 2.7'));

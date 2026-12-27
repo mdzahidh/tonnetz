@@ -37,6 +37,12 @@ The two tabs beside the neck, **Scale** and **Chord**, choose what it shows, one
 
 The legend button at the neck's top left lists the marks on show.
 
+## A shape of your own
+
+The button with three joined notes, under a chord on the neck, changes its shape by hand (a right click on one of its notes does too); with no chord picked, the same button beside the tabs starts from empty strings. Click a fret to put a finger there, a note to take it off, and a string's mark at the nut to let it ring or mute it. The chord is named as you go, as on the map: the lowest note is the bass, so C E G with an A on top is Am/C as well as C6. A 5th left out does not change a chord's name (x32310 is C7: C E B♭). Notes that make no chord are shown as notes. **Done** takes the shape; **Cancel** leaves everything as it was.
+
+The numbers are a usual fingering. Players differ: right-click a note, or click its number, to set your own (T is the thumb, on the low E string). It is kept with that shape.
+
 ## From one chord to the next
 
 With a move shown, **Transition** draws both chords at once, in the map's colors: the first in orange, the second in blue, a note that stays on its string in both rings. An arrow with a finger's number shows where that finger goes, in a usual fingering (players differ). The arrows are black, as the finger numbers are: the map's blue arrows show notes, these show the hand. One that runs along its own string is a guide finger: it can slide there without leaving the string. A number with no arrow is a finger that stays, lifts or comes down.
