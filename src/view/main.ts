@@ -32,7 +32,7 @@ import { onBox } from './neck';
 import { NOTATION_TIP, readChord, type TypedChord } from './chordText';
 import { renderKeyBasics } from './keyBasics';
 import { scaleTip } from './scaleTip';
-import { askShape, neckAsks, bluesScale, modeScale, placeNeckLegend, renderDock, showOnNeck } from './neckDock';
+import { askShape, neckAsks, bluesScale, modeScale, placeNeckLegend, renderDock, shapeDrawn, showOnNeck } from './neckDock';
 import type { Key, Quality } from './transitions';
 import { renderBlues, renderBluesNote, renderBluesTriad, renderBluesBasics, type BluesPreview } from './bluesPanel';
 import { bluesNumeral, bluesTriadNames } from './bluesContext';
@@ -66,6 +66,8 @@ const settings = { layers: { ...BARE, color: 'mm' } as Layers, mode: 'key' as 'k
   moveFolded: false,
   /** the blues' key, A unless changed: the most played blues key on guitar */
   bluesRoot: 9,
+  /** the Key view's home, kept while the Blues view has its own */
+  keyAt: '',
   /** the learner's level: how much the chord panel says (the rest of the app follows later; ROADMAP.md) */
   level: 'intermediate' as Level,
   /** Beginner's own color choice (function, or major / minor): the other levels keep theirs in layers.color */
@@ -87,6 +89,7 @@ try {
   else if (settings.layers.color === 'vl') settings.distColor = 'vl';
   if (typeof s.dockOpen === 'boolean') settings.dockOpen = s.dockOpen;
   settings.composerOpen = s.composerOpen === true;
+  if (typeof s.keyAt === 'string') settings.keyAt = s.keyAt;
   if (typeof s.dockH === 'number') settings.dockH = s.dockH;
   if (typeof s.compH === 'number') settings.compH = s.compH;
   if (typeof s.panelW === 'number') settings.panelW = s.panelW;
@@ -98,6 +101,8 @@ try {
 { // a link can open a view: ?view=key|blues
   const v = new URLSearchParams(location.search).get('view');
   if (v === 'key' || v === 'blues') settings.mode = v;
+  // (an address with a home and no view is the Key view's, whatever view was last open here)
+  else if (/^#\d+m?(-|$)/.test(location.hash)) settings.mode = 'key';
 }
 const save = () => { try { localStorage.setItem(STORE, JSON.stringify(settings)); } catch { /* no storage */ } };
 /** the book's color code (Parula, TD on [0, 12] or VL), keyed by the color layer */
@@ -444,6 +449,7 @@ const composer = makeComposer({
   move: tonic => { const r = pcOf(tonic); setHome(settings.mode === 'blues' ? [r, 'm'] : [home[2] ? mod(r - pcOf(keyOf().tonic) + place.key[0], 12) : r, place.key[1]], place.mode); },
   called: t => { const k = keyOf(); return settings.mode === 'blues' ? `Blues in ${t}` : homeCalled(pcOf(t), k.kind, k.mode); },
   height: rowsHeight,
+  drawn: c => shapeDrawn(c),
   changed: () => { const n = composer?.count() ?? 0; compName.num.textContent = n ? String(n) : ''; requestAnimationFrame(fitPanels); },
 });
 compSec.append(compGrip, composer.el);
@@ -520,7 +526,7 @@ for (const ev of ['pointerdown', 'focus', 'click'] as const) fbLink.addEventList
 
 app.append(
   // one bar: the title, the two views, then the home key; the knowledge base at its right
-  H('header', {}, H('div', { class: 'brand' }, H('div', { class: 'name' }, H('h1', {}, 'Tonnetz'), whatsNew(usedBefore, location.search.length > 1), H('p', { class: 'tagline' }, 'a map of harmony for guitar')), modeSeg, H('div', { class: 'pick' }, homePick, rootBtns, keyGrid), scaleStrip),
+  H('header', {}, H('div', { class: 'brand' }, H('div', { class: 'name' }, H('h1', {}, 'Tonnetz'), whatsNew(usedBefore, /[?&](chord|note|row|kb)=/.test(location.search)), H('p', { class: 'tagline' }, 'a map of harmony for guitar')), modeSeg, H('div', { class: 'pick' }, homePick, rootBtns, keyGrid), scaleStrip),
     H('div', { class: 'hd-tools' }, levelSeg, levelHint, fbLink)),
   toolbar, stage);
 
@@ -1564,9 +1570,12 @@ setInfoContext(() => {
 ([['key', 'Key'], ['blues', 'Blues']] as const).forEach(([v, l]) => {
   const btn = H('button', { type: 'button', role: 'tab', 'data-m': v }, l);
   btn.addEventListener('click', () => {
-    if (settings.mode !== v) count(`view-${v}`); settings.mode = v; selected = null; selNote = null; typed = null; wrote = false; building = null; syncBuild(); bluesChord = bluesBarIdx = null; save(); syncMode();
+    if (settings.mode === v) return;
+    if (v === 'blues') settings.keyAt = placeId(place); count(`view-${v}`); settings.mode = v; selected = null; selNote = null; typed = null; wrote = false; building = null; syncBuild(); bluesChord = bluesBarIdx = null; save(); syncMode();
     // the blues opens in its own key: A, or the last one picked in this view
-    if (v === 'blues') setHome([settings.bluesRoot, 'm']); else draw();
+    const back = v === 'key' ? placeOf(settings.keyAt) : null;      // (and the key its own, mode and all)
+    if (v === 'blues') setHome([settings.bluesRoot, 'm']); else if (back) setHome(back.key, back.mode); else draw();
+    syncAddress();
   });
   modeSeg.append(btn);
 });
@@ -1640,10 +1649,18 @@ toggles.forEach(([k, label]) => {
 });
 // the circle of fifths: the map's rows slide into one strip, which rolls up into the rings (and back): F23
 const circleBtn = H('button', { type: 'button', class: 'toggle', 'data-circle': '' }, H('i', { 'aria-hidden': 'true' }), 'Circle of 5ths');
+/** the chord chosen and the one to go to, while the map turns into the circle and back: they are the user's, and come back on it */
+let onHold: { from: string; to: string; blues: number | null } | null = null;
+function bringBack() {
+  const h = onHold; onHold = null; if (!h || sourceChord() || selNote) return;
+  replaying = true;
+  try { if (settings.mode === 'blues') { if (h.blues !== null) { bluesChord = h.blues; draw(); } } else if (h.from) { goNamed(h.from); if (h.to) setTo(h.to); } } finally { replaying = false; }
+}
 circleBtn.addEventListener('click', () => {
-  settings.circle = !settings.circle; save(); syncLayers(); select(null);
+  if (sourceChord() || bluesChord !== null) onHold = { from: settings.mode === 'key' ? sourceChord()?.name ?? '' : '', to: toChord()?.name ?? '', blues: bluesChord };
+  settings.circle = !settings.circle; save(); syncLayers(); { const was = replaying; replaying = true; select(null); replaying = was; }
   cancelAnimationFrame(growRaf);
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { ringMode = settings.circle; ringT = 2; draw(); pz.fit(...resetView()); return; }
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { ringMode = settings.circle; ringT = 2; draw(); pz.fit(...resetView()); bringBack(); return; }
   pz.hold(true);
   if (onTorus()) {
     // from the torus: the key's own part stays, at its first place on the plane, and the copies fade
@@ -1651,7 +1668,7 @@ circleBtn.addEventListener('click', () => {
     onWay = true; torusAt = seat = null; pz.shift(-x, -y); drawKeyMap(); fadeOver(svg, was, [-x, -y]);
   }
   onWay = true; cameraOut();
-  const again = () => { const was = handle.layers(); onWay = false; draw(); if (!ringMode) fadeOver(svg, was); pz.hold(false); };
+  const again = () => { const was = handle.layers(); onWay = false; draw(); if (!ringMode) fadeOver(svg, was); pz.hold(false); bringBack(); };
   if (settings.circle) {
     if (ringMode) growTo(2, again);                       // turned back while the rings were unrolling
     else handle.circle(1, true, () => { ringMode = true; ringT = 0; growTo(2, again); });
@@ -1795,7 +1812,7 @@ let opened = false;
 function syncAddress() {
   if (!opened) return;
   const u = new URL(location.href), src = settings.mode === 'key' ? sourceChord() : null, set = (k: string, v: string) => { if (v) u.searchParams.set(k, v.replace(/♯/g, '#').replace(/♭/g, 'b')); else u.searchParams.delete(k); };
-  set('chord', src?.name ?? ''); set('to', src ? toChord()?.name ?? '' : ''); set('note', !src && selNote && settings.mode === 'key' ? noteNames(selNote).name : '');
+  set('view', settings.mode === 'blues' ? 'blues' : ''); set('chord', src?.name ?? ''); set('to', src ? toChord()?.name ?? '' : ''); set('note', !src && selNote && settings.mode === 'key' ? noteNames(selNote).name : '');
   if (u.href !== location.href) try { history.replaceState(history.state, '', u); } catch { /* the browser limits how often */ }
 }
 // Beginner: typing offers the key's own chords and their 7ths (any chord is still read)
@@ -1924,6 +1941,7 @@ function showIn(view: 'map' | 'neck' | 'blues', key: string, chord: string, opts
   const k = key.match(/^([A-G][♯♭]?)(m?)$/);
   if (!k) return;
   if (view === 'blues') {
+    if (settings.mode === 'key') settings.keyAt = placeId(place);
     settings.mode = 'blues'; settings.bluesRoot = pcOf(k[1]); selected = null; selNote = null; typed = null; wrote = false; building = null; syncBuild(); bluesChord = bluesBarIdx = null; save(); syncMode();
     setHome([settings.bluesRoot, 'm']); return;
   }

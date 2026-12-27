@@ -14,11 +14,12 @@ the app coherent. Nothing is deployed until all of them are built (Zahid, 2026-1
 |---|---|---|---|
 | D1 | **Find your way** | The panel in tabs (Chord/Note, Key, Book), Change key near the top, clear headings, lists in a musician's order, clearer map buttons, two ways to center the view | built 2026-12-23 |
 | D2 | **Any chord, any move** | Build a chord by clicking its notes, choose its bass, see the move between any two chords, add anything from the chord's view to the progression | built 2026-12-23 |
-| D3 | **The Composer** | Over the neck, in the Key and Blues views: bars, meter, tempo, full editing and playback, a guitar's sound, the bass line; a mock-up first | the Composer built 2026-12-23; the guitar's sound to choose by ear |
+| D3 | **The Composer** | Over the neck, in the Key and Blues views: bars, meter, tempo, full editing and playback, a guitar's sound, the bass line; a mock-up first | built 2026-12-23; three guitars to choose from; strumming (F212) 2026-12-26 |
 | D4 | **Shapes along the neck** | The shapes there are for the next chord, to filter and choose from; discussed first | |
 | D5 | **Out to other software** | MIDI and MusicXML | |
 
-The published version is tagged v0.1; this work is on the branch `next`.
+D1 to D3 are v0.2, finished on the branch `next`; D4 and D5 are v0.3. The next public release comes after v0.3 (Zahid,
+2026-12-26); the published version is tagged v0.1.
 
 | | Milestone | What you can do then | How you judge it | Requirements |
 |---|---|---|---|---|
@@ -53,7 +54,7 @@ The published version is tagged v0.1; this work is on the branch `next`.
 **Each milestone ends** with the full checks in both browsers, a musician's read of what changed at every level (Fable, not
 the author), and a build for Zahid to try.
 
-**Not in this plan:** a song generator, strumming or tab editing, automatic reharmonizing, notation, phones.
+**Not in this plan:** a song generator, editing a strum or a tab, automatic reharmonizing, notation, phones.
 
 ## The reviewer release
 

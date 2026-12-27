@@ -433,6 +433,6 @@ production build, in both browsers, and the slow runs on a processor four times 
 
 | ID | Requirement | Goals | Pri | Status | Verified by |
 |---|---|---|---|---|---|
-| USER-1 | Nothing enters, leaves or changes in the user's progression, and the home key and the chosen chord do not change, unless the user did it. | G12, G11 | M | 🟡 | manual: the G12 audit |
-| USER-2 | What is offered (a next chord, a route, a shape, a bass) comes with its reason and its alternatives; no text calls one the best or the right choice, and an ordered list says, or plainly shows, what it is ordered by. | G12, G1 | M | 🟡 | manual: the G12 audit |
-| USER-3 | A default is visible and can be changed, and what is on screen is what is played, added and kept. | G12, G9 | M | 🟡 | manual: the G12 audit |
+| USER-1 | Nothing enters, leaves or changes in the user's progression, and the home key and the chosen chord do not change, unless the user did it. The Key view's home waits while the Blues view is on show; the chords chosen come back on the circle of fifths and off it. | G12, G11 | M | ✅ | `ui-check: nothing-by-itself` · `ui-check: own-comes-back` · manual: the G12 audit (audits/musician-decides.md) |
+| USER-2 | What is offered (a next chord, a route, a shape, a bass) comes with its reason and its alternatives; no text calls one the best or the right choice, and an ordered list says, or plainly shows, what it is ordered by. | G12, G1 | M | 🟡 | manual: the G12 audit (audits/musician-decides.md) |
+| USER-3 | A default is visible and can be changed, and what is on screen is what is played, added and kept: a chord drawn in one shape on the neck is added in that shape from anywhere. | G12, G9 | M | ✅ | `ui-check: added-as-drawn` · manual: the G12 audit (audits/musician-decides.md) |

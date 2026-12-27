@@ -11,7 +11,7 @@ import { tonicName } from './homeMap';
 import { playSong } from './play';
 import { popup } from './popup';
 import { addIcon, sameChord } from './progRow';
-import { BPM, change, clear, gripOf, gripText, isTriad, lengthOf, LONGEST, moveInto, moveSong, moveTo, heardAt, passAt, passes, pitches, playedLength, put, putAt, readSong, remove, repeatAt, repeatBar, repeatSpan, repeatTimes, setLength, slotAt, startOf, TIMES, writeSong, type Repeat, type Slot, type Song } from './song';
+import { BPM, change, clear, gripOf, gripText, isTriad, lengthOf, LONGEST, moveInto, moveSong, moveTo, heardAt, passAt, passes, pitches, playedLength, plays, put, putAt, readSong, remove, repeatAt, repeatBar, repeatSpan, repeatTimes, setLength, slotAt, startOf, TIMES, writeSong, type Repeat, type Slot, type Song } from './song';
 import { nameOf, patternOf, PATTERNS, STRUM, strokes } from './strum';
 import { H, S } from './svg';
 import { pcOf, pretty } from './theory';
@@ -28,6 +28,8 @@ interface Host {
   sound(c: TypedChord | null, grip?: Frets | null): void;
   /** the color the chord has on the map in the color code picked, and the ink a name takes over it; null: none (F164) */
   fill(c: TypedChord): [string, string] | null;
+  /** the one shape this chord is drawn in on the neck now, if it is: what is added is what is seen (USER-3) */
+  drawn(c: TypedChord): Frets | null;
   move(tonic: string): void;
   /** what that home is called: E minor, E Dorian, Blues in E */
   called(tonic: string): string;
@@ -67,7 +69,7 @@ export function makeComposer(host: Host) {
   const q = new URLSearchParams(location.search), asked = q.get('row'), linked = asked && readSong(asked, 4).length ? asked : null;
   /** a progression that came by a link takes the place of the user's own in the browser only when it is worked on; theirs is kept to go back to */
   let mine = linked === null;
-  const time = (m: unknown, b: unknown) => { if (Number(m) === 3) meter = 3; const t = Math.round(Number(b)); if (t) bpm = Math.max(BPM[0], Math.min(BPM[1], t)); };
+  const time = (m: unknown, b: unknown) => { meter = Number(m) === 3 ? 3 : 4; const t = Math.round(Number(b)); if (t) bpm = Math.max(BPM[0], Math.min(BPM[1], t)); };
   const hand = (s: unknown, t: unknown) => { strum = patternOf(s).id; flat = t === true || t === 'strummed'; };
   const take = (text: string) => { song = { slots: readSong(text, meter), at: 0 }; if (!song.slots.length) song.at = -1; };
   try { const s = JSON.parse(localStorage.getItem(STORE) || '{}'); rows = s.rows === true; if (linked === null) { time(s.meter, s.bpm); hand(s.strum, s.flat); take(String(s.row ?? '')); } } catch { /* no storage */ }
@@ -147,6 +149,8 @@ export function makeComposer(host: Host) {
   /** the stroke heard now, lit on the button; -1: none */
   let lit = -1;
   function light(k: number) { if (k === lit) return; lit = k; bar.querySelectorAll<SVGElement>('.face .ss').forEach(x => x.classList.toggle('on', Number(x.dataset.k) === k)); }
+  /** a chord put in: in the shape it is drawn in on the neck, where one is; else in its usual one */
+  const slotOf = (c: TypedChord): Slot => { const g = host.drawn(c); return { name: c.name, beats: meter, ...(g && plays(g, c) ? { grip: g } : {}) }; };
   function drawBar() {
     lit = -1;
     const s = here(), lone = !s, { key } = host.read();
@@ -170,7 +174,7 @@ export function makeComposer(host: Host) {
         H('span', { class: 'ctime', title: 'Time at the marker, and of the whole, repeats counted' }, H('b', {}, clock(stop ? played : heardAt(song.slots, at()))), H('span', { class: 'cof' }, ` / ${clock(playedLength(song.slots))}`))),
       group('Tempo and meter', 'cg-count', H('label', { class: 'ctempo' }, tempo, H('span', { class: 'ck' }, 'bpm')), m, menuOf('strum', face, strums), btn('click', 'Metronome', () => { click = !click; drawBar(); if (stop) { pause(); play(); } }, { on: click })),
       group('Add at the marker', 'cg-add', menuOf('add', btn('add', 'Add a chord', () => { menu = menu === 'add' ? null : 'add'; drawBar(); }), () => { const os = host.offers();
-        return os.length ? os.map(o => line(() => { menu = null; add([{ name: o.c.name, beats: meter }], true); }, H('b', {}, called(o.c.name)), H('span', {}, o.what))) : [H('p', {}, 'Pick a chord on the map, or type one in the Chord box.')]; }),
+        return os.length ? os.map(o => line(() => { menu = null; add([slotOf(o.c)], true); }, H('b', {}, called(o.c.name)), H('span', {}, o.what))) : [H('p', {}, 'Pick a chord on the map, or type one in the Chord box.')]; }),
         btn('rest', 'Insert a rest', () => add([{ name: null, beats: meter }], true))),
       group('The chord chosen', 'cg-chord' + (lone ? '' : ' on'), btn('left', 'Move it earlier, before the one at its left (⇧←)', () => edit(x => moveTo(x, x.at - 1)), { off: lone || song.at < 1 }), btn('right', 'Move it later, after the one at its right (⇧→)', () => edit(x => moveTo(x, x.at + 2)), { off: lone || song.at >= song.slots.length - 1 }),
         btn('minus', 'Shorter by a beat', () => edit(x => setLength(x, s!.beats - 1)), { off: lone || s.beats < 2 }), H('span', { class: 'cbeats' }, H('b', {}, s ? String(s.beats) : '–'), s?.beats === 1 ? 'beat' : 'beats'),
@@ -211,7 +215,7 @@ export function makeComposer(host: Host) {
       for (let b = a; b < z;) {      // (a chord held over a barline: a box in each bar)
         const e = Math.min(z, (Math.floor(b / meter) + 1) * meter), w = X(e - 1e-9) - X(b) - 5, first = b === a;
         const box = H('div', { class: `cslot${i === at ? ' sel' : ''}${first ? '' : ' held'}${e < z ? ' on-over' : ''}${s.name ? '' : ' rest'}`, 'data-i': i, ...(first ? { role: 'option', 'aria-selected': String(i === at), 'aria-label': `${s.name ? name : 'A rest'}${tri ? ', a triad' : ''}, ${s.beats} beat${s.beats > 1 ? 's' : ''}` } : { 'aria-hidden': 'true' }), style: `left:${X(b) + 3}px;top:${lineOf(b) * ROW + TOP}px;width:${w}px;height:${TALL}px`,
-          title: `${s.name ? name : 'A rest'}, ${s.beats} beat${s.beats > 1 ? 's' : ''}${g ? `, ${tri ? 'a triad, played one note at a time, ' : 'played '}${gripText(g)}. Press it to see it on the neck; drag it to another place` : ''}` },
+          title: `${s.name ? name : 'A rest'}, ${s.beats} beat${s.beats > 1 ? 's' : ''}${g ? `, ${tri ? `a triad, ${flat ? 'strummed' : 'played one note at a time'}, ` : 'played '}${gripText(g)}. Press it to see it on the neck; drag it to another place` : ''}` },
           ...(!first ? s.name ? [H('em', {}, 'held')] : [] : s.name ? [H('b', {}, name), ...(tri ? [H('em', { class: 'ctri' }, 'triad')] : [])] : [H('em', {}, 'rest')]));
         box.addEventListener('pointerdown', ev => grab(ev, i));
         if (e === z) { const h = H('span', { class: 'clen', title: 'Drag to change its length' }); h.addEventListener('pointerdown', ev => stretch(ev, i)); box.append(h); }
@@ -373,7 +377,7 @@ export function makeComposer(host: Host) {
   new ResizeObserver(() => { if (rows && !stop && scroll.clientWidth && scroll.clientWidth !== wide) requestAnimationFrame(draw); }).observe(scroll);
   return { el, inRows: () => rows && host.read().open, /** the window's height changed */ fit() { if (rows && host.read().open) scroll.style.height = `${host.height(barL[barL.length - 1] + 1, rowH())}px`; }, linked: linked !== null && song.slots.length > 0, draw, paint, keep: () => keep(false), halt, /** played, or paused where it is: Space, from anywhere (F187) */ toggle, count: () => song.slots.filter(s => s.name).length,
     /** chords put in from anywhere else in the app: where they begin on the very chord chosen here, it is not put in twice (F124) */
-    take(cs: TypedChord[]) { const s = here(), on = s?.name ? chordOf(s.name) : null, all = on && cs.length > 1 && sameChord(cs[0], on) ? cs.slice(1) : cs; add(all.map(c => ({ name: c.name, beats: meter })), false, all !== cs); },
+    take(cs: TypedChord[]) { const s = here(), on = s?.name ? chordOf(s.name) : null, all = on && cs.length > 1 && sameChord(cs[0], on) ? cs.slice(1) : cs; add(cs.length === 1 ? [slotOf(cs[0])] : all.map(c => ({ name: c.name, beats: meter })), false, all !== cs); },
     /** the chord on the neck, in the shape drawn there */
     addShape(c: TypedChord, grip: Frets | null) { add([{ name: c.name, beats: meter, ...(grip ? { grip } : {}) }], false); },
     /** the timeline's chord, when the neck shows that chord (over whatever bass) in another shape: what the neck's shape can replace */

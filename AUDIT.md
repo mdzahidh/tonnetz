@@ -56,7 +56,7 @@ Rules that go with them:
   built still fit the goals and requirements, or does it show a goal or requirement we lack?
 - **At each milestone, and at least monthly while work goes on:** the review audit of §1 over everything
   changed since the last one, then the goal audit. The result goes in `audits/` and in §4.
-- **The G12 audit (asked for by Zahid, 2026-12-23; not run yet):** the whole app once against *the musician decides*
+- **The G12 audit (asked for by Zahid, 2026-12-23; first run 2026-12-26, `audits/musician-decides.md`):** the whole app once against *the musician decides*
   (GOALS, *Principles that follow from G12*): every default, order and suggestion, and anything that changes without
   the user. Its findings go in the register under USER-1 to USER-3; after that, part of every review audit.
 

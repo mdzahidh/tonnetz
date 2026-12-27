@@ -297,7 +297,7 @@ work against a goal, goals not yet backed, and feedback that points at a goal or
 | Gap | Goal | Requirement |
 |---|---|---|
 | Sound: a chord, a move or a progression cannot be heard. "Understand, compose, experiment" without hearing is half the instrument, and a teacher needs it most. | G2, G5 | DO-5 |
-| The whole app has not been read against G12 yet: defaults, orders, suggestions, anything that changes by itself. | G12 | USER-1 to USER-3 |
+| Choosing another key takes away a chord picked on the map, though not a typed one; "common chords" lists do not say their order (`audits/musician-decides.md`). | G12 | USER-1, USER-2 |
 | A link that carries the whole state, for a teacher to share or project. | G2 | DO-7 |
 | A compact Advanced view for the professional. | G5 | LVL-4 |
 | Tablet layout; a usable phone layout. | G6 | LAYOUT-2, LAYOUT-3 |

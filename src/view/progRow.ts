@@ -25,7 +25,7 @@ export const playIcon = (on: boolean) => { const g = S('svg', { viewBox: '0 0 16
 /** a play button for chords, and the lit chip of each as it sounds */
 export function playButton(label: string, chords: () => TypedChord[], chips: () => HTMLElement[], ev: PlayEvents) {
   const b = H('button', { type: 'button', class: 'playb' }, playIcon(false));
-  const sync = (on: boolean) => { b.replaceChildren(playIcon(on)); b.setAttribute('aria-pressed', String(on)); b.title = on ? 'Stop' : `Play ${label}`; b.setAttribute('aria-label', b.title); };
+  const sync = (on: boolean) => { b.replaceChildren(playIcon(on)); b.setAttribute('aria-pressed', String(on)); b.title = on ? 'Stop' : `Play ${label}`; b.setAttribute('aria-label', b.title); if (!on) b.title += '. Heard voice by voice, not in the shapes on the neck'; };
   sync(false);
   b.addEventListener('click', e => {
     e.stopPropagation();

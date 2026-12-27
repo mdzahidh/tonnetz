@@ -62,6 +62,9 @@ let asked: { c: TypedChord; frets: Frets; fresh: boolean;
   /** full or triads, for as long as this chord is on show: the user's own choice stands and comes back with the next chord */
   triads?: boolean } | null = null;
 export const askShape = (c: TypedChord, frets: Frets | null) => { asked = frets && { c, frets, fresh: true, triads: threeOn(frets) >= 0 }; if (frets) { view = 'chord'; st.all = false; } };
+/** each chord drawn on the neck in one shape, and that shape; none while several are drawn, or the scale is on show */
+const onNeck: { c: TypedChord; frets: Frets }[] = [];
+export const shapeDrawn = (c: TypedChord): Frets | null => onNeck.find(x => sameNotes(x.c, c))?.frets ?? null;
 /** a box and its copy 12 frets up hold the same shape an octave apart: is the copy's the one chosen (F153)? */
 let high = false;
 const sameNotes = (a: TypedChord, b: TypedChord) => pcOf(a.root) === pcOf(b.root) && pcOf(a.bass ?? a.root) === pcOf(b.bass ?? b.root) && a.notes.map(pcOf).join() === b.notes.map(pcOf).join();
@@ -481,6 +484,7 @@ export function renderDock(el: HTMLElement, o: DockInput) {
       .filter(Boolean).join(', and ').replace(/^n/, 'N') + ` the ${b.shape} box (frets ${b.lo}–${b.hi})`;
   }) : undefined;
   // ---- both chords at once (F188): the first of the two and the second, each in the shape it has here
+  onNeck.length = 0;
   const myGrip: Frets | null = v !== 'chord' || allOn ? null : triadsOn ? triGrip : (up ? copyV : shownIn(at0))?.frets ?? null;
   if (probing) { probed = { ...probed, grip: myGrip, triad: triT?.pcs ?? null, name: triT?.name }; return; }
   if (v === 'chord' && !allOn) places.set(c!.name, { box: at0, up: high });
@@ -977,6 +981,7 @@ export function renderDock(el: HTMLElement, o: DockInput) {
     let put: TypedChord | null = ch;
     if (triadsOn) { const s = fr ? threeOn(fr) : -1, low = fr && triad ? readChord(triad) : null, r = low?.ok && s >= 0 ? readChord(withBass(low.chord, low.chord.notes.find(n => pcOf(n) === pcAt(s, fr![s]!))!)) : null; put = r?.ok ? r.chord : null; }
     if (!put) { const tip = 'Several triads are on show: pick one set of strings and one box to add one', b = addButton('', () => {}, 'put off'); b.title = tip; b.setAttribute('aria-label', tip); b.setAttribute('aria-disabled', 'true'); return [b]; }
+    if (!triadsOn && allOn) { const tip = 'Several shapes are on show: pick one box to add one', b = addButton('', () => {}, 'put off'); b.title = tip; b.setAttribute('aria-label', tip); b.setAttribute('aria-disabled', 'true'); return [b]; }
     const c = put, old = fr && o.canTake?.(c, fr), out = [addButton(`${c.name}${fr ? ', in this shape,' : ''}`, () => { o.take!(c, fr); redraw(); }, 'put')];
     if (old) { const tip = `Use this shape for the ${old} chosen in the Composer`, b = H('button', { type: 'button', class: 'takeb swapin', title: tip, 'aria-label': tip }, drawn('M3 5.5h9.5M9.8 2.8l2.8 2.7-2.8 2.7M13 10.5H3.5M6.2 7.8 3.4 10.500l2.8 2.7')); b.addEventListener('click', () => { o.reshape!(c, fr!); redraw(); }); out.push(b); }
     return out;
@@ -1005,6 +1010,9 @@ export function renderDock(el: HTMLElement, o: DockInput) {
   // and its shapes; with both on show the other has its button too
   const alt3 = caption.filter((e): e is HTMLElement => (e as HTMLElement).classList.contains('alts')), bassEl = groups.filter(e => e.classList.contains('dbass')), group = (...k: (HTMLElement | SVGElement)[]) => H('div', { class: 'ds-line' }, ...k);
   const columns = () => {
+    // (a triad is drawn as itself; the triad inside a bigger chord is not that chord's shape)
+    const draws = (ch: TypedChord, fr: Frets | null) => { if (fr && !allOn && (!triadsOn || ch.notes.length === 3)) onNeck.push({ c: ch, frets: fr }); };
+    draws(c!, both?.mine ?? (triadsOn ? triGrip : gripNow?.frets ?? null)); if (both) draws(both.other, both.theirs);
     const mine = putsOf(c!, both?.mine ?? (triadsOn ? triGrip : gripNow?.frets ?? null), triT?.name), cells = chips.slice(1).filter(e => !e.classList.contains('pc-rule'));
     if (!o.pair) return H('div', { class: 'pc-grid solo' }, group(...cells), H('div', { class: 'ds-tools' }, group(...bassEl, ...alt3, ...shapes, ...mine)));
     const on = o.pair.on, arrow = cells.find(e => e.classList.contains('pc-arrow')), names = cells.filter(e => e !== arrow), its = both ? putsOf(both.other, both.theirs, both.theirTriad) : [];

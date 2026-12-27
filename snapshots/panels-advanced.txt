@@ -1026,7 +1026,7 @@ Parallel minor : i, borrowed from the parallel minor: home turns dark without th
 Close by : On the app’s own measure of tonal distance, TD₁₂ 4.04 from C, as low as some of the key’s own chords.
 From C: VL 1 · TD₁₂ 4.04
 Where it goes
-Where it can go next, the strongest first.
+Where it can go next.
   F | i → IV | Down a 5th | The root falls a 5th (up a 4th): the strongest root motion, one step around the circle of 5ths. | keeps C · E♭ → F (+2), G → A (+2)
   G | i → V | Up a 5th | The root rises a 5th: the circle of 5ths run backward, a softer, lighter move. | keeps G · C → B (−1), E♭ → D (−1)
   Gm | i → v | Up a 5th | The root rises a 5th: the circle of 5ths run backward, a softer, lighter move. | keeps G · C → B♭ (−2), E♭ → D (−1)
@@ -1092,7 +1092,7 @@ Outside C major · iv · borrowed
 Minor iv : From the parallel minor (modal mixture): iv → I is the minor plagal cadence, its ♭6 sinking to 5.
 From C: VL 2 · TD₁₂ 5.54
 Where it goes
-Where it can go next, the strongest first.
+Where it can go next.
   C | iv → I | Minor plagal cadence | home | The iv borrowed from the parallel minor: its ♭6 sinks a half step to the 5th. | keeps C · F → E (−1), A♭ → G (−1)
   Cm | iv → i | Plagal cadence, minor | In a minor key, iv falls back to i: the minor “Amen”. | keeps C · F → E♭ (−2), A♭ → G (−1)
   B♭ | iv → ♭VII | Down a 5th | The root falls a 5th (up a 4th): the strongest root motion, one step around the circle of 5ths. | keeps F · A♭ → B♭ (+2), C → D (+2)
@@ -1163,7 +1163,7 @@ Borrowed ♭VI : From the parallel minor: ♭VI–♭VII–I is the Aeolian cade
 Close by : On the app’s own measure of tonal distance, TD₁₂ 4.74 from C, as low as some of the key’s own chords.
 From C: VL 2 · TD₁₂ 4.74
 Where it goes
-Where it can go next, the strongest first.
+Where it can go next.
   G | ♭VI → V | Borrowed ♭VI to the dominant | Every voice falls a half step: A♭ to G, C to B (the leading tone), E♭ to D. A predominant borrowed from the parallel minor. | A♭ → G (−1), C → B (−1), E♭ → D (−1)
   B♭ | ♭VI → ♭VII | Aeolian cadence (♭VI–♭VII–I) | Both chords are borrowed from the parallel minor; ♭VII then steps up to I. The cadence of rock and film scores. | A♭ → B♭ (+2), C → D (+2), E♭ → F (+2)
   C | ♭VI → I | Borrowed ♭VI home (chromatic mediant) | home | Two major chords a major 3rd apart share one note, C, the tonic. A♭ falls to G and E♭ rises to E: the minor key’s colors turn back into the major’s. | keeps C · A♭ → G (−1), E♭ → E (+1)
@@ -1242,7 +1242,7 @@ Outside C major · ♭VII · borrowed
 Borrowed ♭VII : From the parallel minor or Mixolydian: ♭VII → I is the Mixolydian cadence, ♭7 rising a whole step to 1 (with a 7th, ♭VII7 → I, jazz’s backdoor).
 From C: VL 6 · TD₁₂ 7.23
 Where it goes
-Where it can go next, the strongest first.
+Where it can go next.
   G | ♭VII → V | Down a 3rd | From ♭VII to V: the leading tone comes back where ♭VII had the ♭7. | keeps D · B♭ → B (+1), F → G (+2)
   C | ♭VII → I | Mixolydian cadence | home | From a whole step below, as in rock (♭VII–I, or I–♭VII–IV–I): a gentler close with no leading tone. With a 7th, ♭VII7–I (often iv–♭VII7–I), it is jazz’s backdoor cadence. | B♭ → C (+2), D → E (+2), F → G (+2)
   F | ♭VII → IV | Up a 5th | The root rises a 5th: the circle of 5ths run backward, a softer, lighter move. | keeps F · B♭ → A (−1), D → C (−2)
@@ -1325,7 +1325,7 @@ Outside C major · ♭III · borrowed
 Borrowed ♭III : From the parallel minor (modal mixture); common in rock, as in I–♭III–IV.
 From C: VL 3 · TD₁₂ 7.21
 Where it goes
-Where it can go next, the strongest first.
+Where it can go next.
   F | ♭III → IV | Up a whole step | The root rises a whole step: no note is shared, every voice moves. | E♭ → F (+2), G → A (+2), B♭ → C (+2)
   A♭ | ♭III → ♭VI | Down a 5th | The root falls a 5th (up a 4th): the strongest root motion, one step around the circle of 5ths. | keeps E♭ · G → A♭ (+1), B♭ → C (+2)
   B♭ | ♭III → ♭VII | Up a 5th | The root rises a 5th: the circle of 5ths run backward, a softer, lighter move. | keeps B♭ · E♭ → D (−1), G → F (−2)
@@ -1401,7 +1401,7 @@ Outside C major · ♭II · Neapolitan
 Neapolitan : ♭II: a predominant a half step above home, usually in first inversion, on its way to V.
 From C: VL 3 · TD₁₂ 8.00
 Where it goes
-Where it can go next, the strongest first.
+Where it can go next.
   G | ♭II → V | Neapolitan to dominant | A predominant a half step above home, usually in first inversion: its ♭2 (D♭) falls to the leading tone (B) and its ♭6 to 5 (G). Dark and dramatic, mostly in minor keys. | D♭ → B (−2), F → D (−3), A♭ → G (−1)
   G7 | ♭II → V7 | Neapolitan to dominant | A predominant a half step above home, on its way to V7. Mostly in minor keys. | keeps F · D♭ → D (+1), A♭ → G (−1)
   A♭ | ♭II → ♭VI | Up a 5th | The root rises a 5th: the circle of 5ths run backward, a softer, lighter move. | keeps A♭ · D♭ → C (−1), F → E♭ (−2)
@@ -1474,7 +1474,7 @@ Outside C major · II · dominant of G
 V of V : A secondary dominant: its 3rd, F♯, is a leading tone to G, so for a moment G is treated as home (D → G, V/V → V).
 From C: VL 6 · TD₁₂ 7.23
 Where it goes
-Where it can go next, the strongest first.
+Where it can go next.
   G | II → V | Down a 5th | The root falls a 5th (up a 4th): the strongest root motion, one step around the circle of 5ths. | keeps D · F♯ → G (+1), A → B (+2)
   Em | II → iii | Up a whole step | The root rises a whole step: no note is shared, every voice moves. | D → E (+2), F♯ → G (+1), A → B (+2)
   Gm | II → v | Down a 5th | The root falls a 5th (up a 4th): the strongest root motion, one step around the circle of 5ths. | keeps D · F♯ → G (+1), A → B♭ (+1)
@@ -1548,7 +1548,7 @@ V of vi : A secondary dominant: its 3rd, G♯, is a leading tone to A, so for a 
 Close by : On the app’s own measure of tonal distance, TD₁₂ 4.74 from C, as low as some of the key’s own chords.
 From C: VL 2 · TD₁₂ 4.74
 Where it goes
-Where it can go next, the strongest first.
+Where it can go next.
   Am | III → vi | Down a 5th | The root falls a 5th (up a 4th): the strongest root motion, one step around the circle of 5ths. | keeps E · G♯ → A (+1), B → C (+1)
   F | III → IV | Up a half step | The root rises a half step. | E → F (+1), G♯ → A (+1), B → C (+1)
   G7 | III → V7 | in Imaj7–♭III7–♭VImaj7–VII7–IIImaj7–V7 | jazz | Major-3rds cycle. Three homes a major 3rd apart, each reached by its own dominant 7th: the cycle associated with John Coltrane. | keeps B · E → F (+1), G♯ → G (−1)
@@ -1617,7 +1617,7 @@ Outside C major · VI · dominant of Dm
 V of ii : A secondary dominant: its 3rd, C♯, is a leading tone to D, so for a moment Dm is treated as home (A → Dm, V/ii → ii).
 From C: VL 3 · TD₁₂ 7.21
 Where it goes
-Where it can go next, the strongest first.
+Where it can go next.
   Dm | VI → ii | Down a 5th | The root falls a 5th (up a 4th): the strongest root motion, one step around the circle of 5ths. | keeps A · C♯ → D (+1), E → F (+1)
   B♭ | VI → ♭VII | Up a half step | The root rises a half step. | A → B♭ (+1), C♯ → D (+1), E → F (+1)
 What leads here
@@ -1684,7 +1684,7 @@ Outside C major · dominant of Em
 V of iii : A secondary dominant: its 3rd, D♯, is a leading tone to E, so for a moment Em is treated as home (B → Em, V/iii → iii).
 From C: VL 3 · TD₁₂ 8.00
 Where it goes
-Where it can go next, the strongest first.
+Where it can go next.
   Em | Down a 5th | The root falls a 5th (up a 4th): the strongest root motion, one step around the circle of 5ths. | keeps B · D♯ → E (+1), F♯ → G (+1)
   C | Up a half step | home | The root rises a half step. | B → C (+1), D♯ → E (+1), F♯ → G (+1)
 What leads here
@@ -1751,7 +1751,7 @@ Outside C major · v · borrowed
 Mixolydian v : The dominant without its leading tone, from the parallel minor or Mixolydian: a soft, modal pull home.
 From C: VL 4 · TD₁₂ 6.34
 Where it goes
-Where it can go next, the strongest first.
+Where it can go next.
   C | v → I | Down a 5th | home | The root falls a 5th (up a 4th): the strongest root motion, one step around the circle of 5ths. | keeps G · B♭ → C (+2), D → E (+2)
   Dm | v → ii | Up a 5th | The root rises a 5th: the circle of 5ths run backward, a softer, lighter move. | keeps D · G → F (−2), B♭ → A (−1)
   Cm | v → i | Down a 5th | The root falls a 5th (up a 4th): the strongest root motion, one step around the circle of 5ths. | keeps G · B♭ → C (+2), D → E♭ (+1)
@@ -1813,7 +1813,7 @@ Its tritone (3 and ♭7) wants to resolve: it leads to the chord a fifth below. 
 Outside C major · II7 · dominant of G
 V of V : A secondary dominant: its 3rd, F♯, is a leading tone to G, so for a moment G is treated as home (D → G, V/V → V).
 Where it goes
-Where it can go next, the strongest first.
+Where it can go next.
   G | II7 → V | Secondary dominant | Its 3rd rises a half step to G: for a moment G is treated as home. | keeps D · F♯ → G (+1), A → G (−2), C → B (−1)
   Em | II7 → iii | Deceptive resolution | It points at the chord a 5th below, but the bass steps up to Em instead. | D → E (+2), F♯ → G (+1), A → G (−2), C → B (−1)
   Gm | II7 → v | Secondary dominant | Its 3rd rises a half step to G, its 7th falls to Gm’s 3rd: for a moment Gm is treated as home. | keeps D · F♯ → G (+1), A → B♭ (+1), C → B♭ (−2)
@@ -1869,7 +1869,7 @@ Its tritone (3 and ♭7) wants to resolve: it leads to the chord a fifth below. 
 Outside C major · III7 · dominant of Am
 V of vi : A secondary dominant: its 3rd, G♯, is a leading tone to A, so for a moment Am is treated as home (E → Am, V/vi → vi).
 Where it goes
-Where it can go next, the strongest first.
+Where it can go next.
   Am | III7 → vi | Secondary dominant | Its 3rd rises a half step to A: for a moment Am is treated as home. | keeps E · G♯ → A (+1), B → C (+1), D → C (−2)
   F | III7 → IV | Deceptive resolution | It points at the chord a 5th below, but the bass steps up to F instead. | E → F (+1), G♯ → A (+1), B → C (+1), D → C (−2)
   A7 | III7 → VI7 | Secondary dominant | keeps E · G♯ → G (−1), B → A (−2), D → C♯ (−1)
@@ -1922,7 +1922,7 @@ Its tritone (3 and ♭7) wants to resolve: it leads to the chord a fifth below. 
 Outside C major · VI7 · dominant of Dm
 V of ii : A secondary dominant: its 3rd, C♯, is a leading tone to D, so for a moment Dm is treated as home (A → Dm, V/ii → ii).
 Where it goes
-Where it can go next, the strongest first.
+Where it can go next.
   Dm | VI7 → ii | Secondary dominant | Its 3rd rises a half step to D: for a moment Dm is treated as home. | keeps A · C♯ → D (+1), E → F (+1), G → F (−2)
   B♭ | VI7 → ♭VII | Deceptive resolution | It points at the chord a 5th below, but the bass steps up to B♭ instead. | A → B♭ (+1), C♯ → D (+1), E → F (+1), G → F (−2)
   D7 | VI7 → II7 | Secondary dominant | keeps A · C♯ → C (−1), E → D (−2), G → F♯ (−1)
@@ -1976,7 +1976,7 @@ Its tritone (3 and ♭7) wants to resolve: it leads to the chord a fifth below. 
 Outside C major · I7 · dominant of F
 V of IV : A secondary dominant: its 3rd, E, is a leading tone to F, so for a moment F is treated as home (C → F, V/IV → IV).
 Where it goes
-Where it can go next, the strongest first.
+Where it can go next.
   F | I7 → IV | Secondary dominant | Its 3rd rises a half step to F: for a moment F is treated as home. | keeps C · E → F (+1), G → F (−2), B♭ → A (−1)
   F7 | I7 → IV7 | to the IV7 (blues) | I7–IV7: the first change of a 12-bar blues. | keeps C · E → E♭ (−1), G → F (−2), B♭ → A (−1)
   G7 | I7 → V7 | to the V7 (blues) | I7–V7: into the last line of a 12-bar blues, and its turnaround. | keeps G · C → D (+2), E → F (+1), B♭ → B (+1)
@@ -2041,7 +2041,7 @@ D♭ 1 · F 3 · A♭ 5 · C♭ (B) ♭7
 Its tritone (3 and ♭7) wants to resolve: it leads to the chord a fifth below. The blues’ I, IV and V.
 Outside C major · ♭II7 · tritone substitute, to C
 Where it goes
-Where it can go next, the strongest first.
+Where it can go next.
   C | ♭II7 → I | Tritone substitute | home | The dominant’s tritone over a bass a half step above the tonic: the jazz alternative to V7. | D♭ → C (−1), F → E (−1), A♭ → G (−1), C♭ (B) → C (+1)
   G♭ | Dominant 7th | Its 3rd rises a half step to G♭, its 7th falls to G♭’s 3rd: for a moment G♭ is treated as home. | keeps D♭ · F → G♭ (+1), A♭ → G♭ (−2), C♭ (B) → B♭ (−1)
   C7 | ♭II7 → I7 | Tritone substitute | The dominant’s tritone over a bass a half step above the tonic: the jazz alternative to V7. | D♭ → C (−1), F → E (−1), A♭ → G (−1), C♭ (B) → B♭ (−1)
@@ -2094,7 +2094,7 @@ A♭ 1 · C 3 · E♭ 5 · G♭ ♭7
 Its tritone (3 and ♭7) wants to resolve: it leads to the chord a fifth below. The blues’ I, IV and V.
 Outside C major · ♭VI7 · tritone substitute, to G
 Where it goes
-Where it can go next, the strongest first.
+Where it can go next.
   G | Ger+6 → V | German augmented 6th (= subV7/V) | Heard as A♭7, but spelled A♭ C E♭ F♯: the augmented 6th A♭–F♯ spreads outward by half steps onto the octave G, the dominant. Classical harmony’s strongest approach to V; jazz hears the same chord as the tritone substitute of V7/V. | A♭ → G (−1), C → B (−1), E♭ → D (−1), G♭ → G (+1)
   D♭ | ♭VI7 → ♭II | Secondary dominant | Its 3rd rises a half step to D♭, its 7th falls to D♭’s 3rd: for a moment D♭ is treated as home. | keeps A♭ · C → D♭ (+1), E♭ → D♭ (−2), G♭ → F (−1)
   Gm7 | ♭VI7 → v7 | Tritone substitute | The same tritone as the dominant 7th, with the bass a half step above the target. | A♭ → G (−1), C → B♭ (−2), E♭ → D (−1), G♭ → F (−1)
@@ -2147,7 +2147,7 @@ F♯ 1 · A ♭3 · C ♭5 · E♭ 𝄫7
 Three minor 3rds splitting the octave in four, two tritones: a passing and leading-tone chord.
 Outside C major · ♯iv°7 · leading-tone chord of G
 Where it goes
-Where it can go next, the strongest first.
+Where it can go next.
   G | vii°7/V → V | Leading-tone diminished 7th | As F♯°7 (F♯ A C E♭): its F♯, the leading tone, rises a half step to G, and the other notes step onto G. | F♯ → G (+1), A → G (−2), C → B (−1), E♭ → D (−1)
   Em | vii°7/iii → iii | Leading-tone diminished 7th | As D♯°7 (D♯ F♯ A C): its D♯, the leading tone, rises a half step to E, and the other notes step onto Em. | F♯ → G (+1), A → G (−2), C → B (−1), E♭ → E (+1)
   C | ♯iv°7 → I | in I–I7–IV7–♯iv°7–I–V7 | home | blues, gospel | Gospel and blues turn. ♯iv°7 lifts IV’s root a half step. Players often put home’s 5 in the bass next, so that it walks 4 ♯4 5. | keeps C · F♯ → G (+1), A → G (−2), E♭ → E (+1)
@@ -2456,7 +2456,7 @@ G 1 · B 3 · D♯ ♯5
 Two major 3rds: the ♯5 pushes up, a step toward the next chord.
 Outside C major · V+
 Where it goes
-Where it can go next, the strongest first.
+Where it can go next.
   C | V+ → I | Augmented dominant | home | The ♯5 pushes up a half step to the new 3rd; the root falls a 5th as a dominant’s does. | keeps G · B → C (+1), D♯ → E (+1)
   Cm | V+ → i | Augmented dominant, minor | Into a minor home the ♯5 is held as the new ♭3. | B → C (+1)
 G+ on its own, in any key
@@ -3516,7 +3516,7 @@ Parallel minor : i, borrowed from the parallel minor: home turns dark without th
 Close by : On the app’s own measure of tonal distance, TD₁₂ 4.04 from E♭, as low as some of the key’s own chords.
 From E♭: VL 1 · TD₁₂ 4.04
 Where it goes
-Where it can go next, the strongest first.
+Where it can go next.
   A♭ | i → IV | Down a 5th | The root falls a 5th (up a 4th): the strongest root motion, one step around the circle of 5ths. | keeps E♭ · G♭ → A♭ (+2), B♭ → C (+2)
   B♭ | i → V | Up a 5th | The root rises a 5th: the circle of 5ths run backward, a softer, lighter move. | keeps B♭ · E♭ → D (−1), G♭ → F (−1)
   B♭m | i → v | Up a 5th | The root rises a 5th: the circle of 5ths run backward, a softer, lighter move. | keeps B♭ · E♭ → D♭ (−2), G♭ → F (−1)
@@ -3582,7 +3582,7 @@ Outside E♭ major · iv · borrowed
 Minor iv : From the parallel minor (modal mixture): iv → I is the minor plagal cadence, its ♭6 sinking to 5.
 From E♭: VL 2 · TD₁₂ 5.54
 Where it goes
-Where it can go next, the strongest first.
+Where it can go next.
   E♭ | iv → I | Minor plagal cadence | home | The iv borrowed from the parallel minor: its ♭6 sinks a half step to the 5th. | keeps E♭ · A♭ → G (−1), C♭ (B) → B♭ (−1)
   E♭m | iv → i | Plagal cadence, minor | In a minor key, iv falls back to i: the minor “Amen”. | keeps E♭ · A♭ → G♭ (−2), C♭ (B) → B♭ (−1)
   D♭ | iv → ♭VII | Down a 5th | The root falls a 5th (up a 4th): the strongest root motion, one step around the circle of 5ths. | keeps A♭ · C♭ (B) → D♭ (+2), E♭ → F (+2)
@@ -3652,7 +3652,7 @@ In E♭ major it is written C♭ (C♭ E♭ G♭).
 Outside E♭ major · ♭VI · borrowed
 Borrowed ♭VI : From the parallel minor: ♭VI–♭VII–I is the Aeolian cadence of film and rock.
 Where it goes
-Where it can go next, the strongest first.
+Where it can go next.
   B♭ | ♭VI → V | Borrowed ♭VI to the dominant | Every voice falls a half step: C♭ to B♭, E♭ to D (the leading tone), G♭ to F. A predominant borrowed from the parallel minor. | C♭ (B) → B♭ (−1), E♭ → D (−1), G♭ → F (−1)
   D♭ | ♭VI → ♭VII | Aeolian cadence (♭VI–♭VII–I) | Both chords are borrowed from the parallel minor; ♭VII then steps up to I. The cadence of rock and film scores. | C♭ (B) → D♭ (+2), E♭ → F (+2), G♭ → A♭ (+2)
   E♭ | ♭VI → I | Borrowed ♭VI home (chromatic mediant) | home | Two major chords a major 3rd apart share one note, E♭, the tonic. C♭ falls to B♭ and G♭ rises to G: the minor key’s colors turn back into the major’s. | keeps E♭ · C♭ (B) → B♭ (−1), G♭ → G (+1)
@@ -3725,7 +3725,7 @@ Outside E♭ major · ♭VII · borrowed
 Borrowed ♭VII : From the parallel minor or Mixolydian: ♭VII → I is the Mixolydian cadence, ♭7 rising a whole step to 1 (with a 7th, ♭VII7 → I, jazz’s backdoor).
 From E♭: VL 6 · TD₁₂ 7.23
 Where it goes
-Where it can go next, the strongest first.
+Where it can go next.
   B♭ | ♭VII → V | Down a 3rd | From ♭VII to V: the leading tone comes back where ♭VII had the ♭7. | keeps F · D♭ → D (+1), A♭ → B♭ (+2)
   E♭ | ♭VII → I | Mixolydian cadence | home | From a whole step below, as in rock (♭VII–I, or I–♭VII–IV–I): a gentler close with no leading tone. With a 7th, ♭VII7–I (often iv–♭VII7–I), it is jazz’s backdoor cadence. | D♭ → E♭ (+2), F → G (+2), A♭ → B♭ (+2)
   A♭ | ♭VII → IV | Up a 5th | The root rises a 5th: the circle of 5ths run backward, a softer, lighter move. | keeps A♭ · D♭ → C (−1), F → E♭ (−2)
@@ -3808,7 +3808,7 @@ Outside E♭ major · ♭III · borrowed
 Borrowed ♭III : From the parallel minor (modal mixture); common in rock, as in I–♭III–IV.
 From E♭: VL 3 · TD₁₂ 7.21
 Where it goes
-Where it can go next, the strongest first.
+Where it can go next.
   A♭ | ♭III → IV | Up a whole step | The root rises a whole step: no note is shared, every voice moves. | G♭ → A♭ (+2), B♭ → C (+2), D♭ → E♭ (+2)
   D♭ | ♭III → ♭VII | Up a 5th | The root rises a 5th: the circle of 5ths run backward, a softer, lighter move. | keeps D♭ · G♭ → F (−1), B♭ → A♭ (−2)
   A♭m | ♭III → iv | Up a whole step | The root rises a whole step: no note is shared, every voice moves. | G♭ → A♭ (+2), B♭ → C♭ (B) (+1), D♭ → E♭ (+2)
@@ -3883,7 +3883,7 @@ In E♭ major it is written F♭ (F♭ A♭ C♭).
 Outside E♭ major · ♭II · Neapolitan
 Neapolitan : ♭II: a predominant a half step above home, usually in first inversion, on its way to V.
 Where it goes
-Where it can go next, the strongest first.
+Where it can go next.
   B♭ | ♭II → V | Neapolitan to dominant | A predominant a half step above home, usually in first inversion: its ♭2 (F♭) falls to the leading tone (D) and its ♭6 to 5 (B♭). Dark and dramatic, mostly in minor keys. | F♭ (E) → D (−2), A♭ → F (−3), C♭ (B) → B♭ (−1)
   B♭7 | ♭II → V7 | Neapolitan to dominant | A predominant a half step above home, on its way to V7. Mostly in minor keys. | keeps A♭ · F♭ (E) → F (+1), C♭ (B) → B♭ (−1)
   G♭ | ♭II → ♭III | Up a whole step | The root rises a whole step: no note is shared, every voice moves. | F♭ (E) → G♭ (+2), A♭ → B♭ (+2), C♭ (B) → D♭ (+2)
@@ -3951,7 +3951,7 @@ Outside E♭ major · II · dominant of B♭
 V of V : A secondary dominant: its 3rd, A, is a leading tone to B♭, so for a moment B♭ is treated as home (F → B♭, V/V → V).
 From E♭: VL 6 · TD₁₂ 7.23
 Where it goes
-Where it can go next, the strongest first.
+Where it can go next.
   B♭ | II → V | Down a 5th | The root falls a 5th (up a 4th): the strongest root motion, one step around the circle of 5ths. | keeps F · A → B♭ (+1), C → D (+2)
   Gm | II → iii | Up a whole step | The root rises a whole step: no note is shared, every voice moves. | F → G (+2), A → B♭ (+1), C → D (+2)
   B♭m | II → v | Down a 5th | The root falls a 5th (up a 4th): the strongest root motion, one step around the circle of 5ths. | keeps F · A → B♭ (+1), C → D♭ (+1)
@@ -4025,7 +4025,7 @@ V of vi : A secondary dominant: its 3rd, B, is a leading tone to C, so for a mom
 Close by : On the app’s own measure of tonal distance, TD₁₂ 4.74 from E♭, as low as some of the key’s own chords.
 From E♭: VL 2 · TD₁₂ 4.74
 Where it goes
-Where it can go next, the strongest first.
+Where it can go next.
   Cm | III → vi | Down a 5th | The root falls a 5th (up a 4th): the strongest root motion, one step around the circle of 5ths. | keeps G · B → C (+1), D → E♭ (+1)
   A♭ | III → IV | Up a half step | The root rises a half step. | G → A♭ (+1), B → C (+1), D → E♭ (+1)
   B♭7 | III → V7 | in Imaj7–♭III7–♭VImaj7–VII7–IIImaj7–V7 | jazz | Major-3rds cycle. Three homes a major 3rd apart, each reached by its own dominant 7th: the cycle associated with John Coltrane. | keeps D · G → A♭ (+1), B → B♭ (−1)
@@ -4094,7 +4094,7 @@ Outside E♭ major · VI · dominant of Fm
 V of ii : A secondary dominant: its 3rd, E, is a leading tone to F, so for a moment Fm is treated as home (C → Fm, V/ii → ii).
 From E♭: VL 3 · TD₁₂ 7.21
 Where it goes
-Where it can go next, the strongest first.
+Where it can go next.
   Fm | VI → ii | Down a 5th | The root falls a 5th (up a 4th): the strongest root motion, one step around the circle of 5ths. | keeps C · E → F (+1), G → A♭ (+1)
   D♭ | VI → ♭VII | Up a half step | The root rises a half step. | C → D♭ (+1), E → F (+1), G → A♭ (+1)
 What leads here
@@ -4161,7 +4161,7 @@ Outside E♭ major · dominant of Gm
 V of iii : A secondary dominant: its 3rd, F♯, is a leading tone to G, so for a moment Gm is treated as home (D → Gm, V/iii → iii).
 From E♭: VL 3 · TD₁₂ 8.00
 Where it goes
-Where it can go next, the strongest first.
+Where it can go next.
   Gm | Down a 5th | The root falls a 5th (up a 4th): the strongest root motion, one step around the circle of 5ths. | keeps D · F♯ → G (+1), A → B♭ (+1)
   E♭ | Up a half step | home | The root rises a half step. | D → E♭ (+1), F♯ → G (+1), A → B♭ (+1)
 What leads here
@@ -4228,7 +4228,7 @@ Outside E♭ major · v · borrowed
 Mixolydian v : The dominant without its leading tone, from the parallel minor or Mixolydian: a soft, modal pull home.
 From E♭: VL 4 · TD₁₂ 6.34
 Where it goes
-Where it can go next, the strongest first.
+Where it can go next.
   E♭ | v → I | Down a 5th | home | The root falls a 5th (up a 4th): the strongest root motion, one step around the circle of 5ths. | keeps B♭ · D♭ → E♭ (+2), F → G (+2)
   Fm | v → ii | Up a 5th | The root rises a 5th: the circle of 5ths run backward, a softer, lighter move. | keeps F · B♭ → A♭ (−2), D♭ → C (−1)
   E♭m | v → i | Down a 5th | The root falls a 5th (up a 4th): the strongest root motion, one step around the circle of 5ths. | keeps B♭ · D♭ → E♭ (+2), F → G♭ (+1)
@@ -4290,7 +4290,7 @@ Its tritone (3 and ♭7) wants to resolve: it leads to the chord a fifth below. 
 Outside E♭ major · II7 · dominant of B♭
 V of V : A secondary dominant: its 3rd, A, is a leading tone to B♭, so for a moment B♭ is treated as home (F → B♭, V/V → V).
 Where it goes
-Where it can go next, the strongest first.
+Where it can go next.
   B♭ | II7 → V | Secondary dominant | Its 3rd rises a half step to B♭: for a moment B♭ is treated as home. | keeps F · A → B♭ (+1), C → B♭ (−2), E♭ → D (−1)
   Gm | II7 → iii | Deceptive resolution | It points at the chord a 5th below, but the bass steps up to Gm instead. | F → G (+2), A → B♭ (+1), C → B♭ (−2), E♭ → D (−1)
   B♭m | II7 → v | Secondary dominant | Its 3rd rises a half step to B♭, its 7th falls to B♭m’s 3rd: for a moment B♭m is treated as home. | keeps F · A → B♭ (+1), C → D♭ (+1), E♭ → D♭ (−2)
@@ -4346,7 +4346,7 @@ Its tritone (3 and ♭7) wants to resolve: it leads to the chord a fifth below. 
 Outside E♭ major · III7 · dominant of Cm
 V of vi : A secondary dominant: its 3rd, B, is a leading tone to C, so for a moment Cm is treated as home (G → Cm, V/vi → vi).
 Where it goes
-Where it can go next, the strongest first.
+Where it can go next.
   Cm | III7 → vi | Secondary dominant | Its 3rd rises a half step to C: for a moment Cm is treated as home. | keeps G · B → C (+1), D → E♭ (+1), F → E♭ (−2)
   A♭ | III7 → IV | Deceptive resolution | It points at the chord a 5th below, but the bass steps up to A♭ instead. | G → A♭ (+1), B → C (+1), D → E♭ (+1), F → E♭ (−2)
   C7 | III7 → VI7 | Secondary dominant | keeps G · B → B♭ (−1), D → C (−2), F → E (−1)
@@ -4399,7 +4399,7 @@ Its tritone (3 and ♭7) wants to resolve: it leads to the chord a fifth below. 
 Outside E♭ major · VI7 · dominant of Fm
 V of ii : A secondary dominant: its 3rd, E, is a leading tone to F, so for a moment Fm is treated as home (C → Fm, V/ii → ii).
 Where it goes
-Where it can go next, the strongest first.
+Where it can go next.
   Fm | VI7 → ii | Secondary dominant | Its 3rd rises a half step to F: for a moment Fm is treated as home. | keeps C · E → F (+1), G → A♭ (+1), B♭ → A♭ (−2)
   D♭ | VI7 → ♭VII | Deceptive resolution | It points at the chord a 5th below, but the bass steps up to D♭ instead. | C → D♭ (+1), E → F (+1), G → A♭ (+1), B♭ → A♭ (−2)
   F7 | VI7 → II7 | Secondary dominant | keeps C · E → E♭ (−1), G → F (−2), B♭ → A (−1)
@@ -4453,7 +4453,7 @@ Its tritone (3 and ♭7) wants to resolve: it leads to the chord a fifth below. 
 Outside E♭ major · I7 · dominant of A♭
 V of IV : A secondary dominant: its 3rd, G, is a leading tone to A♭, so for a moment A♭ is treated as home (E♭ → A♭, V/IV → IV).
 Where it goes
-Where it can go next, the strongest first.
+Where it can go next.
   A♭ | I7 → IV | Secondary dominant | Its 3rd rises a half step to A♭: for a moment A♭ is treated as home. | keeps E♭ · G → A♭ (+1), B♭ → A♭ (−2), D♭ → C (−1)
   A♭7 | I7 → IV7 | to the IV7 (blues) | I7–IV7: the first change of a 12-bar blues. | keeps E♭ · G → G♭ (−1), B♭ → A♭ (−2), D♭ → C (−1)
   B♭7 | I7 → V7 | to the V7 (blues) | I7–V7: into the last line of a 12-bar blues, and its turnaround. | keeps B♭ · E♭ → F (+2), G → A♭ (+1), D♭ → D (+1)
@@ -4518,7 +4518,7 @@ E 1 · G♯ 3 · B 5 · D ♭7
 Its tritone (3 and ♭7) wants to resolve: it leads to the chord a fifth below. The blues’ I, IV and V.
 Outside E♭ major · ♭II7 · tritone substitute, to E♭
 Where it goes
-Where it can go next, the strongest first.
+Where it can go next.
   E♭ | ♭II7 → I | Tritone substitute | home | The dominant’s tritone over a bass a half step above the tonic: the jazz alternative to V7. | E → E♭ (−1), G♯ → G (−1), B → B♭ (−1), D → E♭ (+1)
   A | Dominant 7th | Its 3rd rises a half step to A, its 7th falls to A’s 3rd: for a moment A is treated as home. | keeps E · G♯ → A (+1), B → A (−2), D → C♯ (−1)
   E♭7 | ♭II7 → I7 | Tritone substitute | The dominant’s tritone over a bass a half step above the tonic: the jazz alternative to V7. | E → E♭ (−1), G♯ → G (−1), B → B♭ (−1), D → D♭ (−1)
@@ -4571,7 +4571,7 @@ B 1 · D♯ 3 · F♯ 5 · A ♭7
 Its tritone (3 and ♭7) wants to resolve: it leads to the chord a fifth below. The blues’ I, IV and V.
 Outside E♭ major · ♭VI7 · tritone substitute, to B♭
 Where it goes
-Where it can go next, the strongest first.
+Where it can go next.
   B♭ | Ger+6 → V | German augmented 6th (= subV7/V) | Heard as B7, but spelled C♭ E♭ G♭ A: the augmented 6th C♭–A spreads outward by half steps onto the octave B♭, the dominant. Classical harmony’s strongest approach to V; jazz hears the same chord as the tritone substitute of V7/V. | B → B♭ (−1), D♯ → D (−1), F♯ → F (−1), A → B♭ (+1)
   E | Secondary dominant | Its 3rd rises a half step to E, its 7th falls to E’s 3rd: for a moment E is treated as home. | keeps B · D♯ → E (+1), F♯ → E (−2), A → G♯ (−1)
   B♭m7 | ♭VI7 → v7 | Tritone substitute | The same tritone as the dominant 7th, with the bass a half step above the target. | B → B♭ (−1), D♯ → D♭ (−2), F♯ → F (−1), A → A♭ (−1)
@@ -4624,7 +4624,7 @@ A 1 · C ♭3 · E♭ ♭5 · G♭ 𝄫7
 Three minor 3rds splitting the octave in four, two tritones: a passing and leading-tone chord.
 Outside E♭ major · ♯iv°7 · leading-tone chord of B♭
 Where it goes
-Where it can go next, the strongest first.
+Where it can go next.
   B♭ | vii°7/V → V | Leading-tone diminished 7th | As A°7 (A C E♭ G♭): its A, the leading tone, rises a half step to B♭, and the other notes step onto B♭. | A → B♭ (+1), C → B♭ (−2), E♭ → D (−1), G♭ → F (−1)
   Gm | vii°7/iii → iii | Leading-tone diminished 7th | As F♯°7 (F♯ A C E♭): its F♯, the leading tone, rises a half step to G, and the other notes step onto Gm. | A → B♭ (+1), C → B♭ (−2), E♭ → D (−1), G♭ → G (+1)
   E♭ | ♯iv°7 → I | in I–I7–IV7–♯iv°7–I–V7 | home | blues, gospel | Gospel and blues turn. ♯iv°7 lifts IV’s root a half step. Players often put home’s 5 in the bass next, so that it walks 4 ♯4 5. | keeps E♭ · A → B♭ (+1), C → B♭ (−2), G♭ → G (+1)
@@ -4933,7 +4933,7 @@ B♭ 1 · D 3 · F♯ ♯5
 Two major 3rds: the ♯5 pushes up, a step toward the next chord.
 Outside E♭ major · V+
 Where it goes
-Where it can go next, the strongest first.
+Where it can go next.
   E♭ | V+ → I | Augmented dominant | home | The ♯5 pushes up a half step to the new 3rd; the root falls a 5th as a dominant’s does. | keeps B♭ · D → E♭ (+1), F♯ → G (+1)
   E♭m | V+ → i | Augmented dominant, minor | Into a minor home the ♯5 is held as the new ♭3. | D → E♭ (+1)
 B♭+ on its own, in any key
@@ -6078,7 +6078,7 @@ V of iv : A secondary dominant: its 3rd, A♯, is a leading tone to B, so for a 
 Close by : On the app’s own measure of tonal distance, TD₁₂ 4.04 from F♯m, as low as some of the key’s own chords.
 From F♯m: VL 1 · TD₁₂ 4.04
 Where it goes
-Where it can go next, the strongest first.
+Where it can go next.
   C♯ | I → V | Up a 5th | The root rises a 5th: the circle of 5ths run backward, a softer, lighter move. | keeps C♯ · F♯ → E♯ (−1), A♯ → G♯ (−2)
   Bm | I → iv | Down a 5th | The root falls a 5th (up a 4th): the strongest root motion, one step around the circle of 5ths. | keeps F♯ · A♯ → B (+1), C♯ → D (+1)
   B | I → IV | Down a 5th | The root falls a 5th (up a 4th): the strongest root motion, one step around the circle of 5ths. | keeps F♯ · A♯ → B (+1), C♯ → D♯ (+2)
@@ -6156,7 +6156,7 @@ Dorian IV : The raised 6th of melodic minor and Dorian turns iv major: the brigh
 V of ♭VII : A secondary dominant: its 3rd, D♯, is a leading tone to E, so for a moment E is treated as home (B → E, V/♭VII → ♭VII).
 From F♯m: VL 4 · TD₁₂ 6.34
 Where it goes
-Where it can go next, the strongest first.
+Where it can go next.
   F♯m | IV → i | Dorian IV back to i | home | The i–IV vamp of Dorian rock and soul, run back home: F♯ is held, and the raised 6th, D♯, falls back to 5. | keeps F♯ · B → A (−2), D♯ → C♯ (−2)
   E | IV → ♭VII | Down a 5th | The root falls a 5th (up a 4th): the strongest root motion, one step around the circle of 5ths. | keeps B · D♯ → E (+1), F♯ → G♯ (+2)
   F♯ | IV → I | Plagal cadence | The “Amen” close: the root rises a 5th to home, and the key’s 4th falls to its 3rd. | keeps F♯ · B → A♯ (−1), D♯ → C♯ (−2)
@@ -6230,7 +6230,7 @@ Outside F♯ minor · ♭II · Neapolitan
 Neapolitan : ♭II: a predominant a half step above home, usually in first inversion, on its way to V.
 From F♯m: VL 4 · TD₁₂ 8.44
 Where it goes
-Where it can go next, the strongest first.
+Where it can go next.
   C♯ | ♭II → V | Neapolitan to dominant | A predominant a half step above home, usually in first inversion: its ♭2 (G) falls to the leading tone (E♯) and its ♭6 to 5 (C♯). Dark and dramatic, mostly in minor keys. | G → E♯ (−2), B → G♯ (−3), D → C♯ (−1)
   C♯7 | ♭II → V7 | Neapolitan to dominant | A predominant a half step above home, on its way to V7. Dark and dramatic. | keeps B · G → G♯ (+1), D → C♯ (−1)
   D | ♭II → ♭VI | Up a 5th | The root rises a 5th: the circle of 5ths run backward, a softer, lighter move. | keeps D · G → F♯ (−1), B → A (−2)
@@ -6303,7 +6303,7 @@ Outside F♯ minor · II · dominant of C♯
 V of V : A secondary dominant: its 3rd, B♯, is a leading tone to C♯, so for a moment C♯ is treated as home (G♯ → C♯, V/V → V).
 From F♯m: VL 5 · TD₁₂ 6.51
 Where it goes
-Where it can go next, the strongest first.
+Where it can go next.
   C♯ | II → V | Down a 5th | The root falls a 5th (up a 4th): the strongest root motion, one step around the circle of 5ths. | keeps G♯ · B♯ (C) → C♯ (+1), D♯ → E♯ (+2)
   C♯m | II → v | Down a 5th | The root falls a 5th (up a 4th): the strongest root motion, one step around the circle of 5ths. | keeps G♯ · B♯ (C) → C♯ (+1), D♯ → E (+1)
   A | II → ♭III | Up a half step | The root rises a half step. | G♯ → A (+1), B♯ (C) → C♯ (+1), D♯ → E (+1)
@@ -6371,7 +6371,7 @@ Its tritone (3 and ♭7) wants to resolve: it leads to the chord a fifth below. 
 Outside F♯ minor · II7 · dominant of C♯
 V of V : A secondary dominant: its 3rd, B♯, is a leading tone to C♯, so for a moment C♯ is treated as home (G♯ → C♯, V/V → V).
 Where it goes
-Where it can go next, the strongest first.
+Where it can go next.
   C♯m | II7 → v | Secondary dominant | Its 3rd rises a half step to C♯: for a moment C♯m is treated as home. | keeps G♯ · B♯ (C) → C♯ (+1), D♯ → E (+1), F♯ → E (−2)
   C♯ | II7 → V | Secondary dominant | Its 3rd rises a half step to C♯: for a moment C♯ is treated as home. | keeps G♯ · B♯ (C) → C♯ (+1), D♯ → C♯ (−2), F♯ → E♯ (−1)
   A | II7 → ♭III | Deceptive resolution | It points at the chord a 5th below, but the bass steps up to A instead. | G♯ → A (+1), B♯ (C) → C♯ (+1), D♯ → E (+1), F♯ → E (−2)
@@ -6423,7 +6423,7 @@ D 1 · F♯ 3 · A 5 · C ♭7
 Its tritone (3 and ♭7) wants to resolve: it leads to the chord a fifth below. The blues’ I, IV and V.
 Outside F♯ minor · ♭VI7 · tritone substitute, to C♯
 Where it goes
-Where it can go next, the strongest first.
+Where it can go next.
   C♯ | Ger+6 → V | German augmented 6th (= subV7/V) | Heard as D7, but spelled D F♯ A B♯: the augmented 6th D–B♯ spreads outward by half steps onto the octave C♯, the dominant. Classical harmony’s strongest approach to V; jazz hears the same chord as the tritone substitute of V7/V. | D → C♯ (−1), F♯ → E♯ (−1), A → G♯ (−1), C → C♯ (+1)
   C♯m | ♭VI7 → v | Tritone substitute | The same tritone as the dominant 7th, with the bass a half step above the target. | the tritone substitute: its root slides down a half step to 5 | D → C♯ (−1), F♯ → E (−2), A → G♯ (−1), C → C♯ (+1)
   G | ♭VI7 → ♭II | Secondary dominant | Its 3rd rises a half step to G, its 7th falls to G’s 3rd: for a moment G is treated as home. | keeps D · F♯ → G (+1), A → G (−2), C → B (−1)
@@ -6478,7 +6478,7 @@ G 1 · B 3 · D 5 · F ♭7
 Its tritone (3 and ♭7) wants to resolve: it leads to the chord a fifth below. The blues’ I, IV and V.
 Outside F♯ minor · ♭II7 · tritone substitute, to F♯m
 Where it goes
-Where it can go next, the strongest first.
+Where it can go next.
   F♯m | ♭II7 → i | Tritone substitute | home | The dominant’s tritone over a bass a half step above the tonic. | the tritone substitute: ♭2 slides down to 1 | G → F♯ (−1), B → A (−2), D → C♯ (−1), F → F♯ (+1)
   C | Dominant 7th | Its 3rd rises a half step to C, its 7th falls to C’s 3rd: for a moment C is treated as home. | keeps G · B → C (+1), D → C (−2), F → E (−1)
   F♯7 | ♭II7 → I7 | Tritone substitute | The dominant’s tritone over a bass a half step above the tonic; like V7 it resolves into either mode. | G → F♯ (−1), B → A♯ (−1), D → C♯ (−1), F → E (−1)
@@ -6654,7 +6654,7 @@ The darker twin: home in a minor key, and ii, iii, vi in a major one.
 Outside F♯ minor
 From F♯m: VL 6 · TD₁₂ 7.23
 Where it goes
-Where it can go next, the strongest first.
+Where it can go next.
   A | Down a 5th | The root falls a 5th (up a 4th): the strongest root motion, one step around the circle of 5ths. | keeps E · G → A (+2), B → C♯ (+2)
   Bm | Up a 5th | The root rises a 5th: the circle of 5ths run backward, a softer, lighter move. | keeps B · E → D (−2), G → F♯ (−1)
   B | Up a 5th | The root rises a 5th: the circle of 5ths run backward, a softer, lighter move. | keeps B · E → D♯ (−1), G → F♯ (−1)
@@ -7818,7 +7818,7 @@ V of iv : A secondary dominant: its 3rd, C♯, is a leading tone to D, so for a 
 Close by : On the app’s own measure of tonal distance, TD₁₂ 4.04 from Am, as low as some of the key’s own chords.
 From Am: VL 1 · TD₁₂ 4.04
 Where it goes
-Where it can go next, the strongest first.
+Where it can go next.
   E | I → V | Up a 5th | The root rises a 5th: the circle of 5ths run backward, a softer, lighter move. | keeps E · A → G♯ (−1), C♯ → B (−2)
   Dm | I → iv | Down a 5th | The root falls a 5th (up a 4th): the strongest root motion, one step around the circle of 5ths. | keeps A · C♯ → D (+1), E → F (+1)
   D | I → IV | Down a 5th | The root falls a 5th (up a 4th): the strongest root motion, one step around the circle of 5ths. | keeps A · C♯ → D (+1), E → F♯ (+2)
@@ -7896,7 +7896,7 @@ Dorian IV : The raised 6th of melodic minor and Dorian turns iv major: the brigh
 V of ♭VII : A secondary dominant: its 3rd, F♯, is a leading tone to G, so for a moment G is treated as home (D → G, V/♭VII → ♭VII).
 From Am: VL 4 · TD₁₂ 6.34
 Where it goes
-Where it can go next, the strongest first.
+Where it can go next.
   Am | IV → i | Dorian IV back to i | home | The i–IV vamp of Dorian rock and soul, run back home: A is held, and the raised 6th, F♯, falls back to 5. | keeps A · D → C (−2), F♯ → E (−2)
   G | IV → ♭VII | Down a 5th | The root falls a 5th (up a 4th): the strongest root motion, one step around the circle of 5ths. | keeps D · F♯ → G (+1), A → B (+2)
   A | IV → I | Plagal cadence | The “Amen” close: the root rises a 5th to home, and the key’s 4th falls to its 3rd. | keeps A · D → C♯ (−1), F♯ → E (−2)
@@ -7970,7 +7970,7 @@ Outside A minor · ♭II · Neapolitan
 Neapolitan : ♭II: a predominant a half step above home, usually in first inversion, on its way to V.
 From Am: VL 4 · TD₁₂ 8.44
 Where it goes
-Where it can go next, the strongest first.
+Where it can go next.
   E | ♭II → V | Neapolitan to dominant | A predominant a half step above home, usually in first inversion: its ♭2 (B♭) falls to the leading tone (G♯) and its ♭6 to 5 (E). Dark and dramatic, mostly in minor keys. | B♭ → G♯ (−2), D → B (−3), F → E (−1)
   E7 | ♭II → V7 | Neapolitan to dominant | A predominant a half step above home, on its way to V7. Dark and dramatic. | keeps D · B♭ → B (+1), F → E (−1)
   F | ♭II → ♭VI | Up a 5th | The root rises a 5th: the circle of 5ths run backward, a softer, lighter move. | keeps F · B♭ → A (−1), D → C (−2)
@@ -8043,7 +8043,7 @@ Outside A minor · II · dominant of E
 V of V : A secondary dominant: its 3rd, D♯, is a leading tone to E, so for a moment E is treated as home (B → E, V/V → V).
 From Am: VL 5 · TD₁₂ 6.51
 Where it goes
-Where it can go next, the strongest first.
+Where it can go next.
   E | II → V | Down a 5th | The root falls a 5th (up a 4th): the strongest root motion, one step around the circle of 5ths. | keeps B · D♯ → E (+1), F♯ → G♯ (+2)
   Em | II → v | Down a 5th | The root falls a 5th (up a 4th): the strongest root motion, one step around the circle of 5ths. | keeps B · D♯ → E (+1), F♯ → G (+1)
   C | II → ♭III | Up a half step | The root rises a half step. | B → C (+1), D♯ → E (+1), F♯ → G (+1)
@@ -8111,7 +8111,7 @@ Its tritone (3 and ♭7) wants to resolve: it leads to the chord a fifth below. 
 Outside A minor · II7 · dominant of E
 V of V : A secondary dominant: its 3rd, D♯, is a leading tone to E, so for a moment E is treated as home (B → E, V/V → V).
 Where it goes
-Where it can go next, the strongest first.
+Where it can go next.
   Em | II7 → v | Secondary dominant | Its 3rd rises a half step to E: for a moment Em is treated as home. | keeps B · D♯ → E (+1), F♯ → G (+1), A → G (−2)
   E | II7 → V | Secondary dominant | Its 3rd rises a half step to E: for a moment E is treated as home. | keeps B · D♯ → E (+1), F♯ → E (−2), A → G♯ (−1)
   C | II7 → ♭III | Deceptive resolution | It points at the chord a 5th below, but the bass steps up to C instead. | B → C (+1), D♯ → E (+1), F♯ → G (+1), A → G (−2)
@@ -8163,7 +8163,7 @@ F 1 · A 3 · C 5 · E♭ ♭7
 Its tritone (3 and ♭7) wants to resolve: it leads to the chord a fifth below. The blues’ I, IV and V.
 Outside A minor · ♭VI7 · tritone substitute, to E
 Where it goes
-Where it can go next, the strongest first.
+Where it can go next.
   E | Ger+6 → V | German augmented 6th (= subV7/V) | Heard as F7, but spelled F A C D♯: the augmented 6th F–D♯ spreads outward by half steps onto the octave E, the dominant. Classical harmony’s strongest approach to V; jazz hears the same chord as the tritone substitute of V7/V. | F → E (−1), A → G♯ (−1), C → B (−1), E♭ → E (+1)
   Em | ♭VI7 → v | Tritone substitute | The same tritone as the dominant 7th, with the bass a half step above the target. | the tritone substitute: its root slides down a half step to 5 | F → E (−1), A → G (−2), C → B (−1), E♭ → E (+1)
   B♭ | ♭VI7 → ♭II | Secondary dominant | Its 3rd rises a half step to B♭, its 7th falls to B♭’s 3rd: for a moment B♭ is treated as home. | keeps F · A → B♭ (+1), C → B♭ (−2), E♭ → D (−1)
@@ -8218,7 +8218,7 @@ B♭ 1 · D 3 · F 5 · A♭ ♭7
 Its tritone (3 and ♭7) wants to resolve: it leads to the chord a fifth below. The blues’ I, IV and V.
 Outside A minor · ♭II7 · tritone substitute, to Am
 Where it goes
-Where it can go next, the strongest first.
+Where it can go next.
   Am | ♭II7 → i | Tritone substitute | home | The dominant’s tritone over a bass a half step above the tonic. | the tritone substitute: ♭2 slides down to 1 | B♭ → A (−1), D → C (−2), F → E (−1), A♭ → A (+1)
   E♭ | Dominant 7th | Its 3rd rises a half step to E♭, its 7th falls to E♭’s 3rd: for a moment E♭ is treated as home. | keeps B♭ · D → E♭ (+1), F → E♭ (−2), A♭ → G (−1)
   A7 | ♭II7 → I7 | Tritone substitute | The dominant’s tritone over a bass a half step above the tonic; like V7 it resolves into either mode. | B♭ → A (−1), D → C♯ (−1), F → E (−1), A♭ → G (−1)
@@ -8394,7 +8394,7 @@ The darker twin: home in a minor key, and ii, iii, vi in a major one.
 Outside A minor
 From Am: VL 6 · TD₁₂ 7.23
 Where it goes
-Where it can go next, the strongest first.
+Where it can go next.
   C | Down a 5th | The root falls a 5th (up a 4th): the strongest root motion, one step around the circle of 5ths. | keeps G · B♭ → C (+2), D → E (+2)
   Dm | Up a 5th | The root rises a 5th: the circle of 5ths run backward, a softer, lighter move. | keeps D · G → F (−2), B♭ → A (−1)
   D | Up a 5th | The root rises a 5th: the circle of 5ths run backward, a softer, lighter move. | keeps D · G → F♯ (−1), B♭ → A (−1)
