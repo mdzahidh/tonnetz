@@ -77,8 +77,18 @@ const playwright = await import('playwright');
 const cfg = readJson(FILES.config), openIds = new Set(loadMap().findings.filter(f => f.open).map(f => f.id));
 const results = readJson(OUT.ui, { targets: {} }); let failed = 0;
 
+/** does the audio clock move, for a silent tone on a page of its own? */
+const clockRuns = async b => { const pg = await b.newPage(); try { await pg.goto(base); await pg.mouse.click(2, 2);
+  return await pg.evaluate(async () => { const c = new AudioContext(), o = c.createOscillator(), g = c.createGain(), wait = ms => new Promise(r => setTimeout(r, ms)); g.gain.value = 0; o.connect(g); g.connect(c.destination); o.start(); await Promise.race([c.resume(), wait(600)]); await wait(150); const a = c.currentTime; await wait(500); const ran = c.currentTime - a > 0.2; void c.close(); return ran; }); } catch { return true; } finally { await pg.close(); } };
+
 for (const target of targets) {
-  const browser = await playwright[target].launch(), started = Date.now();
+  let browser = await playwright[target].launch(); const started = Date.now();
+  // the sound output asleep or unplugged: the browser's audio clock stands still, and nothing can be seen to play. Chromium can
+  // keep the time without a device; WebKit cannot, and its checks of playing then fail for that reason alone
+  if (!await clockRuns(browser)) {
+    if (target === 'chromium') { await browser.close(); browser = await playwright[target].launch({ args: ['--disable-audio-output'] }); }
+    console.log(`  this computer's sound output stands still: ${target === 'chromium' && await clockRuns(browser) ? 'playing is checked without it' : 'WHAT PLAYS CANNOT BE CHECKED; such failures say nothing about the app'}`);
+  }
   const tr = results.targets[target] = { ...(results.targets[target] || {}), when: now(), commit: commit(), version: browser.version(), full, build: !has('--dev'), scenarios: only ? results.targets[target]?.scenarios || {} : {}, rules: only ? results.targets[target]?.rules || [] : [] };
   let swept = null, offsite = 0;
   console.log(`\n${target} ${browser.version()}`);

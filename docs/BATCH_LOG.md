@@ -5,6 +5,38 @@ decisions taken on your behalf and why, tasks shelved and the question each wait
 musical grounds with the reason, and the test results. Review it when you are back; a decision you would have
 made differently becomes a feedback item.
 
+## 2026-12-27 · The menus, hearing a change, what fits, and the torus (Claude Opus 5.6)
+
+**Tasks done.** F240, F241, F243, F244 (f1adacc): the chord's own menu in the Composer, a passage played and looped, a chord
+split in two, fewer add buttons. F242, F245 (d58a817): a change is heard; the chord chosen stays when the key changes, and any
+major or minor chord can be made home. F246 (f618d1f): what else fits here. F247 (3758e28): the circle of fifths grows out of
+the whole map. F248 (1fc38ee): the map rolls up into a torus in 3D, in the book, offered by the circle's ⓘ. F249: decided, no.
+Where they apply, all of these work in the Blues too. Nothing pushed or deployed.
+
+**Decisions taken** (the starred ones with Fable 5.2).
+- * The main map stays SVG, not WebGL (`docs/ARCH.md` D7): sharp names, every chord and note a real element; what made it
+  stutter was redrawing, not SVG.
+- * The 3D map is the app's own, with every note in its three places, as on the map. The rows slide one and a half 5ths as they roll, because
+  that is where the top row's notes stand on the bottom one.
+- The 3D figure replaces the small line drawing of the same thing in "The map is a window", and also stands in the circle's chapter.
+- * What fits gives only moves the app already names on both sides, and never says which is best (G12).
+- A change of key keeps the panel's page: "Make G major home" leaves you in the Key tab.
+
+**Found by the batch's walk, and fixed.** With two long shapes the ✕ of a move lay under the "?" by the neck (from F242); the Key
+tab was left on "Make … home" (from F245); the circle's button answered in 207 ms on a slow computer, over its 200; the first load
+was 253 KB, over its 250, now 248.
+
+**Not tested.** This computer's sound output stood still during the final runs, so in Safari's engine nothing that plays could be checked at the
+end (four scenarios); in Chromium it was checked without a sound device. Nothing was tried by ear.
+
+**Still open from F213, for v0.3.** The Chord and "To" boxes, building a chord, Back and Forward in the Blues view.
+
+**To look at later.** At Advanced some moves are called only "Down a 5th" where Intermediate gives the name of their job, and "Descending
+fifth" and "Down a 5th" are both used; the Blues at Beginner says "the IV" where the Key view says "the 4 chord".
+
+**Tests.** bin/test: 1157 passed, golden and story whole. Complete walk in Chromium: 15 failed at first; seven for the silent sound output, five
+because they looked for controls moved on purpose, three real (above; the audit found the first load); each passes alone now. WebKit: the smoke set and every scenario changed pass. Audit: 0 High.
+
 ## 2026-12-26 · v0.2 finished, but for its songs (Claude Opus 5.6)
 
 **Tasks done.** F212 strumming (41c38fe); F140 the release log and what is new (32d19ed); F138 the whole app read against

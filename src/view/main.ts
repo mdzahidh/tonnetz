@@ -7,7 +7,6 @@ import { whatsNew } from './releases';
 import { popup } from './popup';
 import { openMenu, type Item } from './ctxMenu';
 import type { At } from './menu';
-import { fitsIn, fitsInBlues } from './fits';
 import { hearChange, hearsBy } from './hear';
 import { playShape } from './play';
 import { pitches, usualGrip } from './song';
@@ -38,7 +37,6 @@ import { renderNotePanel } from './notePanel';
 import { purePitch } from './notes';
 import { onBox } from './neck';
 import { NOTATION_TIP, readChord, type TypedChord } from './chordText';
-import { renderKeyBasics } from './keyBasics';
 import { scaleTip } from './scaleTip';
 import { askShape, neckAsks, bluesScale, modeScale, placeNeckLegend, renderDock, shapeDrawn, type NeckMarks } from './neckDock';
 import type { Key, Quality } from './transitions';
@@ -215,7 +213,7 @@ syncLegend();
 const pickPane = H('div', { class: 'pane pane-pick' }), homePane = H('div', { class: 'pane pane-home', hidden: '' });
 const panel = H('aside', { class: 'panel', 'aria-live': 'polite' }, pickPane, homePane);
 // the Key and Blues basics: articles in the knowledge base, drawn live for the home on screen
-setWidget('keyBasics', el => renderKeyBasics(el, tonicName(mapRoot(...home), ''), { name: tonicName(...home), minor: home[1] === 'm' }));
+setWidget('keyBasics', el => { const of = [el, tonicName(mapRoot(...home), ''), { name: tonicName(...home), minor: home[1] === 'm' }] as const; void import('./keyBasics').then(m => m.renderKeyBasics(...of)); });
 setWidget('bluesBasics', el => renderBluesBasics(el, { root: bluesRoot(), chord: bluesChord }));
 // the intervals at a glance: the book's own table (Chapter 5, F37), the same component in the lookup
 
@@ -446,6 +444,8 @@ const mapwrap = H('div', { class: 'mapwrap' }, svg, mapTop, bookBtn, mapSide, gu
 // one row where it fits: the Chord box drives the panel as much as the map, and the map keeps the height (F33)
 const toolbar = H('div', { class: 'toolbar' }, layerBar, bluesBar);
 /** the Composer (DO-6, DO-14): the user's own progression in time, the dock's other tab, in both views */
+// (what else fits a chord's place, F246: asked for from a menu, so it comes once the page has been drawn, F6's budget)
+let fitting: typeof import('./fits') | null = null; { const get = () => void import('./fits').then(m => { fitting = m; }); if (document.readyState === 'complete') get(); else addEventListener('load', get, { once: true }); }
 const composer = makeComposer({
   read: () => ({ key: settings.mode === 'blues' ? { tonic: bluesRoot(), kind: 'm' } : keyOf(), lv: settings.level, open: settings.composerOpen }),
   offers: () => {
@@ -465,8 +465,8 @@ const composer = makeComposer({
   height: rowsHeight,
   drawn: c => shapeDrawn(c),
   // (in the Blues: its own moves and substitutes round its three chords; round any other, the blues' key as its panel reads it)
-  fits: (c, before, after, then) => { const lv = settings.level; if (settings.mode === 'key') return fitsIn(keyOf(), lv, c, before, after);
-    return fitsInBlues(bluesRoot(), lv, c, before, after, then); },
+  fits: (c, before, after, then) => { const lv = settings.level; if (!fitting) return []; if (settings.mode === 'key') return fitting.fitsIn(keyOf(), lv, c, before, after);
+    return fitting.fitsInBlues(bluesRoot(), lv, c, before, after, then); },
   changed: () => { const n = composer?.count() ?? 0; compName.num.textContent = n ? String(n) : ''; requestAnimationFrame(fitPanels); },
 });
 compSec.append(compGrip, composer.el);
@@ -1182,7 +1182,7 @@ function showBluesLegend() {
 
 function setHome(h: KeyHome, mode?: ModeName) {
   queueMicrotask(syncChordList);
-  const stays = mapRoot(...h) === mapRoot(...home);
+  const stays = mapRoot(...h) === mapRoot(...home), reading = pane;
   // (the chord chosen, or the note, stays chosen, heard from the new home: F245. To the relative key or a mode the map stays too, and
   // the very triangle; to any other, the chord's place nearest the new home)
   const was = stays || replaying ? null : chosen(), note = stays || replaying || was || !selNote ? null : fret(selNote), way = settings.mode === 'key' ? toIn.value : '';
@@ -1202,6 +1202,7 @@ function setHome(h: KeyHome, mode?: ModeName) {
   // (the move shown stays too, named from the new home, where it is one of the chord's moves there: D6)
   const row = shown && !moveAt() ? [...panel.querySelectorAll<HTMLElement>('[data-move]')].find(e => e.dataset.move === shown) : null;
   if (row) { row.hidden = false; row.click(); }
+  if (was || note !== null) setPane(reading);      // (nothing new was picked: the page being read stays in front)
 }
 
 // ---------------------------------------------------------------- the selected chord
@@ -1727,9 +1728,13 @@ function bringBack() {
 circleBtn.addEventListener('click', () => {
   if (sourceChord() || bluesChord !== null) onHold = { from: settings.mode === 'key' ? sourceChord()?.name ?? '' : '', to: toChord()?.name ?? '', blues: bluesChord };
   settings.circle = !settings.circle; save(); syncLayers(); { const was = replaying; replaying = true; select(null); replaying = was; }
-  cancelAnimationFrame(growRaf);
+  cancelAnimationFrame(growRaf); cancelAnimationFrame(startRaf);
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) { ringMode = settings.circle; ringT = 2; draw(); pz.fit(...resetView()); bringBack(); return; }
-  pz.hold(true);
+  // (the button answers at once; the map is drawn for the way in the next frame)
+  pz.hold(true); startRaf = requestAnimationFrame(() => { startRaf = requestAnimationFrame(startWay); });
+});
+let startRaf = 0;
+function startWay() {
   if (onTorus()) {
     // from the torus, wherever it was dragged to: the same one round the key, at its first place on the plane
     const was = handle.layers(), [x, y] = turnXY();
@@ -1743,7 +1748,7 @@ circleBtn.addEventListener('click', () => {
     else foldTo(1, () => { ringMode = true; ringT = 1; growTo(2, again); });
   } else if (ringMode) growTo(1, () => { ringMode = false; foldT = 1; drawKeyMap(); foldTo(0, again); });
   else foldTo(0, again);
-});
+}
 layerBar.append(H('span', { class: 'tg' }, circleBtn, info('circle')));
 // a chord typed in: read as you type and shown at once; the map and panel keep the last chord read while the
 // text cannot be read, and the message below says why. A click on the map selects something else instead.

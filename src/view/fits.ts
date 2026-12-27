@@ -81,6 +81,3 @@ export function fitsInBlues(root: string, lv: Level, here: TypedChord, before: T
   const others = lv === 'beginner' ? [] : subs.filter(s => is(s.next.name, after) && (s.to === s.next && s.numeral !== 'ii7' || is(s.numeral === 'ii7' ? moves[1].to.name : s.to.name, then)) && (s.numeral !== '♯iv°7' || is(moves[1].from.name, before))).map((s): Fit => ({ chord: named(s.src.name), from: null, into: cap(s.term) }));
   return [...own, ...others].filter(f => ![here, before, after].some(x => x && same(x, f.chord)));
 }
-/** its reasons, in one line: from the chord before, into the chord after; once where one progression in use holds both */
-export const fitSaid = (f: Fit, before: string | null, after: string | null) => f.from && f.from === f.into ? f.from
-  : [...(f.from && before ? [`From ${before}: ${f.from}`] : []), ...(f.into && after ? [`To ${after}: ${f.into}`] : [])].join(' · ');

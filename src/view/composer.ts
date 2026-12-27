@@ -6,7 +6,8 @@
 import { mod } from '../core/cd';
 import { beginnerChordName, chordOf, type Level } from './chordRead';
 import type { TypedChord } from './chordText';
-import { fitSaid, type Fit } from './fits';
+import type { Fit } from './fits';
+import { fitSaid } from './plainWords';
 import type { Frets } from './grips';
 import { tonicName } from './homeMap';
 import { openMenu, type Item, type Steps } from './ctxMenu';

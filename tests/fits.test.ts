@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { chordOf, keyChords, type Level } from '../src/view/chordRead';
-import { fitSaid, fitsIn, fitsInBlues } from '../src/view/fits';
+import { fitsIn, fitsInBlues } from '../src/view/fits';
+import { fitSaid } from '../src/view/plainWords';
 import type { Key } from '../src/view/transitions';
 import { chordsOf } from '../src/view/progressions';
 import { pcOf } from '../src/view/theory';
@@ -38,5 +39,5 @@ describe('what else fits here', () => {
     expect(at('A', 'D7', 'D7', 'A7')).toEqual(['B♭7', 'D♯°7']); expect(at('A', 'A7', 'A7', 'A7', 'D7')).toContain('Em7'); expect(at('A', 'A7', 'A7', 'A7', 'A7')).not.toContain('Em7'); expect(at('A', 'A7', 'A7', 'E7', 'A7')).toEqual(['F7', 'Bm7']); expect(at('A', 'A7', 'A7', 'E7', 'D7')).toEqual(['F7']);
     expect(at('A', 'E7', 'E7', 'A7')).not.toContain('D♯°7'); expect(at('A', 'D7', 'D7', 'A7', null, 'beginner')).toEqual([]);
   });
-  it('says its reasons in one line, once where one progression holds both', () => { expect(fitSaid({ chord: c('C7'), from: 'X', into: 'Y' }, 'C', 'F')).toBe('From C: X · To F: Y'); expect(fitSaid({ chord: c('Em'), from: 'in i–ii', into: 'in i–ii' }, 'Dm', 'G')).toBe('in i–ii'); });
+  it('says its reasons in one line, once where one progression holds both', () => { expect(fitSaid({ from: 'X', into: 'Y' }, 'C', 'F')).toBe('From C: X · To F: Y'); expect(fitSaid({ from: 'in i–ii', into: 'in i–ii' }, 'Dm', 'G')).toBe('in i–ii'); });
 });

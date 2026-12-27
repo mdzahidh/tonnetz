@@ -1,6 +1,7 @@
 // The chord panel's Beginner wording (no DOM): a chord type, a chord's job, a move's name and an outside chord's
 // heading, each in words a first-year student has, and each still true (requirement LVL-3, finding K35). A term the
 // level has not got (audit.json, beginner_jargon) appears in none of them; tests/plainWords.test.ts holds that.
+import type { Fit } from './fits';
 import { beginnerChordName, has, type Job } from './chordRead';
 import type { TypedChord } from './chordText';
 import { pcOf, spellUp } from './theory';
@@ -190,3 +191,6 @@ export function plainDegree(num: string, root: string, key: Key): string {
   if (deg < 6) return `the ${n} chord`;
   return n !== '7' ? `the chord on the ${n}` : key.kind ? 'the chord on the raised 7th' : 'the chord on the 7th degree';
 }
+/** its reasons, in one line: from the chord before, into the chord after; once where one progression in use holds both */
+export const fitSaid = (f: Pick<Fit, 'from' | 'into'>, before: string | null, after: string | null) => f.from && f.from === f.into ? f.from
+  : [...(f.from && before ? [`From ${before}: ${f.from}`] : []), ...(f.into && after ? [`To ${after}: ${f.into}`] : [])].join(' · ');

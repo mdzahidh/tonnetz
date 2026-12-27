@@ -1072,7 +1072,7 @@ body[data-level="beginner"] .ds-neck .sc-lab:not(.dim) { transform: translateY(3
 .ds-subject .pc[aria-pressed="true"]:is(.from, .one) { background: var(--mv-from); border-color: var(--mv-from); color: var(--on-ink); }
 .ds-subject .pc[aria-pressed="true"].to { background: var(--mv-to); border-color: var(--mv-to); color: var(--on-ink); }
 .ds-subject .pc svg { flex: none; }
-.pc-arrow { position: relative; flex: 1; min-width: 12px; margin-right: 4px; height: 12px; } .pc-arrow.heard { min-width: 44px; } .pc-arrow .playb { position: absolute; left: calc(50% - 15px); top: -7px; width: 26px; height: 26px; background: var(--card); } .pc-arrow::before { content: ''; position: absolute; inset: 5.1px 2px auto 0; height: 1.8px; border-radius: 1px; background: currentColor; } .pc-arrow > svg { position: absolute; right: 0; top: 0; }
+.pc-arrow { position: relative; flex: 1; min-width: 12px; margin-right: 4px; height: 12px; } .pc-arrow.heard { min-width: 32px; } .pc-arrow .playb { position: absolute; left: calc(50% - 15px); top: -7px; width: 26px; height: 26px; background: var(--card); } .pc-arrow::before { content: ''; position: absolute; inset: 5.1px 2px auto 0; height: 1.8px; border-radius: 1px; background: currentColor; } .pc-arrow > svg { position: absolute; right: 0; top: 0; }
 .ds-both { display: flex; flex-direction: column; gap: 5px; } .ds-both .ds-row { flex-wrap: nowrap; }
 .alts.ds-pick { margin: 0; gap: 5px; }
 /* both chords on the neck (F188), in the map's colors for a move */
@@ -1090,6 +1090,9 @@ body[data-level="beginner"] .ds-neck .sc-lab:not(.dim) { transform: translateY(3
 /* the two chords in columns, under each what is its own (F199), in one line, so that the dock is as high with a chord as with none and
    neither the map nor the Composer moves as one is picked. The line under them is the chosen one's, at the left whichever it is, so that no control moves as one turns to the other (F221) */
 .pc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0; align-content: start; width: 100%; min-height: 61px; margin: -1px 0 -2px; } .ds-subject:has(.pc-grid) { align-self: stretch; }
+/* (two shapes high on the neck have long codes: the arrow gives way first, then the codes end in …, and no button is pushed out of the column) */
+.pc-grid:not(.solo) { display: flex; } .pc-grid:not(.solo) > .pc-cell { flex: 0 1 auto; min-width: 44%; } .pc-grid:not(.solo) > .pc-cell:first-child { min-width: 50%; } .pc-grid:not(.solo) > .pc-cell + .pc-cell { flex: 1 1 auto; }
+.pc-grid:not(.solo) .pc-top { min-width: 0; } .pc-grid:not(.solo) .pc-top > :first-child { flex: 0 1 auto; min-width: 0; } .ds-subject .pc-grid .pc[data-grip] { min-width: 0; } .ds-subject .pc-grid .pc[data-grip]::after { max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
 .pc-grid.solo { grid-template-columns: minmax(0, 1fr); } .pc-cell { display: flex; flex-direction: column; gap: 4px; } .pc-top { display: flex; align-items: center; gap: 4px; } .pc-top > :first-child { flex: none; }
 .pc-puts { display: flex; gap: 5px; min-height: 28px; } .pc-grid :is(.takeb, .playb).off { opacity: .4; cursor: default; } .pc-puts .playb { width: 28px; height: 28px; }
 /* the menu of a right click (F233): the Composer's menus' look, headed by what it is about */
