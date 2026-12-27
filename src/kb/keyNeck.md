@@ -39,7 +39,7 @@ The legend button at the neck's top left lists the marks on show.
 
 ## A shape of your own
 
-The button with three joined notes, under a chord on the neck, changes its shape by hand (a right click on one of its notes does too); with no chord picked, the same button beside the tabs starts from empty strings. Click a fret to put a finger there, a note to take it off, and a string's mark at the nut to let it ring or mute it. The chord is named as you go, as on the map: the lowest note is the bass, so C E G with an A on top is Am/C as well as C6. A 5th left out does not change a chord's name (x32310 is C7: C E B♭). Notes that make no chord are shown as notes. **Done** takes the shape; **Cancel** leaves everything as it was.
+The button with three joined notes, under a chord on the neck, changes its shape by hand (a right click on one of its notes does too); with no chord picked, the same button beside the tabs starts from empty strings. Type the shape as charts write it, six strings with the low E first and x for one not played (133211, x32010; with dashes or spaces from fret 10 up, 10-12-12-11-10-10), and press Enter; or click a fret to put a finger there, a note to take it off, and a string's mark at the nut to let it ring or mute it. The chord is named as you go, as on the map: the lowest note is the bass, so C E G with an A on top is Am/C as well as C6. A 5th left out does not change a chord's name (x32310 is C7: C E B♭). Notes that make no chord are shown as notes. **Done** takes the shape; **Cancel** leaves everything as it was.
 
 The numbers are a usual fingering. Players differ: right-click a note, or click its number, to set your own (T is the thumb, on the low E string). It is kept with that shape.
 

@@ -1110,7 +1110,7 @@ export function renderDock(el: HTMLElement, o: DockInput) {
   const head = (cls: string, whose: string, what: string, ...more: Node[]) => H('div', { class: `boxhead ${cls}` }, H('span', {}, whose, H('span', { class: 'w' }, what)), ...more);
   const vb = svg.viewBox.baseVal, two = v === 'chord' && !!svg.querySelector('.boxlab .sh'), heads = [head('of-key', 'Key’s', ' CAGED boxes', info('boxes')), ...(two ? [H('div', { class: 'boxrule' }), head('of-chord', 'Chord’s', ' CAGED shapes')] : [])];
   heads.forEach((h, i) => { h.style.top = `${[15, 30.5, 39][two ? i : 0] / vb.height * 100}%`; if (!h.classList.contains('boxrule')) h.style.right = `${100 - 34 / vb.width * 100}%`; });
-  el.replaceChildren(...(o.strip ? [] : [strip]), H('div', { class: 'dock-scale' }, H('div', { class: 'ds-side' }, o.grip && !c ? H('div', { class: 'ds-top' }, tabs, byHand(null, null, 'sel', 'Build a chord on the strings')) : tabs, subject, note), H('div', { class: 'ds-neck' }, svg, ...heads, marks)));
+  el.replaceChildren(...(o.strip ? [] : [strip]), H('div', { class: 'dock-scale' }, H('div', { class: 'ds-side' }, o.grip && !c ? H('div', { class: 'ds-top' }, tabs, byHand(null, null, 'sel', 'Build a chord on the strings, or type its shape')) : tabs, subject, note), H('div', { class: 'ds-neck' }, svg, ...heads, marks)));
   o.strip?.replaceChildren(strip);
   if (el.isConnected) { if (card && cardOf) { card.remove(); cardHost.replaceChildren(card); document.body.append(cardHost); placeCard(); } else cardHost.remove(); }
 }

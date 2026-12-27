@@ -2,12 +2,12 @@
 // A grip put on the neck by hand, read as a chord (F229; NECK-17).
 import { describe, expect, it } from 'vitest';
 import { chordOf } from '../src/view/chordRead';
-import { gripPlays, nameGrip, type Spell } from '../src/view/gripRead';
+import { gripPlays, nameGrip, typedGrip, type Spell } from '../src/view/gripRead';
 import { everyGrip } from '../src/view/grips';
 import { CHORD_TYPES } from '../src/view/notes';
 import { heldBy, holds, inReach, keepFingers, putFinger, THUMB } from '../src/view/myFingers';
 import { fingerMoves } from '../src/view/shapeMoves';
-import { readGrip, readSong, writeSong } from '../src/view/song';
+import { gripText, readGrip, readSong, writeSong } from '../src/view/song';
 import { pcOf } from '../src/view/theory';
 import { boxes, boxShapes, partsOf } from '../src/view/voicings';
 
@@ -15,6 +15,17 @@ const SHARP = ['C', 'C♯', 'D', 'D♯', 'E', 'F', 'F♯', 'G', 'G♯', 'A', 'A�
 const spell: Spell = pc => (SHARP[pc] === FLAT[pc] ? { name: SHARP[pc] } : [6, 1, 8].includes(pc) ? { name: SHARP[pc], alt: FLAT[pc] } : { name: FLAT[pc], alt: SHARP[pc] });
 const read = (g: string, now?: string) => nameGrip(readGrip(g)!, spell, now ? chordOf(now) : null);
 
+describe('F232: a shape as it is typed (NECK-17)', () => {
+  const got = (t: string) => { const r = typedGrip(t); return 'grip' in r ? gripText(r.grip) : `${r.said}|${r.offers.map(gripText).join(' ')}`; };
+  it('six strings from the low E, with a dash, a space, a dot or a comma where a fret has two digits', () => {
+    for (const [t, want] of [['133211', '133211'], ['X32010', 'x32010'], ['10-11-12-13-14-12', '10-11-12-13-14-12'], ['10 12 12 11 10 10', '10-12-12-11-10-10'], ['x–10–12–12–12–10', 'x-10-12-12-12-10'], ['xx-10-11-10-13', 'x-x-10-11-10-13'], ['x,3,2,0,1,0', 'x32010']]) expect(got(t), t).toBe(want);
+  });
+  it('fewer than six is never guessed at: both ways it can be meant are offered, two different chords', () => {
+    expect(got('13211')).toBe('5 of 6 strings: write x for one not played|x13211 13211x'); expect(got('0232')).toMatch(/\|xx0232 0232xx$/); expect(got('133')).toMatch(/^3 of 6 strings.*\|$/);
+    expect(read('13211x').chord?.name).toBe('Fm(maj7)'); expect(read('x13211').chord?.name).not.toBe('Fm(maj7)');
+  });
+  it('what cannot be a shape says why', () => { expect(got('x8101098')).toMatch(/dash/); expect(got('x-81')).toMatch(/ends at fret 22/); expect(got('C7')).toMatch(/Only fret numbers/); expect(got('1-2-3-4-5-6-7')).toMatch(/7 strings/); });
+});
 describe('F229: the chord a grip plays (NECK-17)', () => {
   it('the grips players know, by the names they know', () => {
     for (const [g, want] of [['x32010', 'C'], ['x02210', 'Am'], ['200232', 'D/F♯'], ['x32310', 'C7'], ['3x34xx', 'G7'], ['x3233x', 'C9'], ['x02030', 'A7sus4'], ['x7678x', 'E7♯9'], ['x355xx', 'C5'], ['xx55xx', 'C5/G'],

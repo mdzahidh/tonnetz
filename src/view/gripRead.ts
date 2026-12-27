@@ -7,7 +7,7 @@ import { readChord, type TypedChord } from './chordText';
 import type { Frets } from './grips';
 import { CHORD_TYPES } from './notes';
 import { pcOf, pretty } from './theory';
-import { partsOf, TUNING } from './voicings';
+import { LAST_FRET, partsOf, TUNING } from './voicings';
 
 /** a note's names where the map draws it: the key's, and its other one */
 export type Spell = (pc: number) => { name: string; alt?: string };
@@ -18,6 +18,20 @@ export interface GripName {
   others: string[];
   /** what the chord has and the grip leaves out, as intervals */
   without: string[];
+}
+/** A shape as a player writes it (F232): six strings, the low E first, a number for a fret and x for a string not played;
+ *  with a dash, a space, a dot or a comma between them where a fret has two digits. Short of six it is never guessed at: 13211 is x13211
+ *  or 13211x, two different chords, so both are offered */
+export function typedGrip(text: string): { grip: Frets } | { said: string; offers: Frets[] } {
+  const t = text.trim().toLowerCase().replace(/×/g, 'x').replace(/[–—−]/g, '-'), cut = /[\s\-.,]+/, apart = cut.test(t), no = (said: string, offers: Frets[] = []) => ({ said, offers });
+  if (/[^0-9x\s\-.,]/.test(t)) return no('Only fret numbers, and x for a string not played');
+  const xs = apart ? t.split(cut).filter(Boolean).flatMap(p => p.match(/x|\d+/g) ?? []) : [...t], n = xs.length;
+  if (!n) return no('Six strings, the low E first: x32010');
+  if (n > 6) return no(apart ? `${n} strings written: a guitar has 6` : 'Put a dash between frets from 10 up: x-8-10-10-9-8');
+  if (xs.some(x => x.length > 2)) return no('Put a dash between two frets: 10-12');
+  if (xs.some(x => Number(x) > LAST_FRET)) return no(`This neck ends at fret ${LAST_FRET}`);
+  const g = xs.map(x => (x === 'x' ? null : Number(x))), rest: Frets = Array(6 - n).fill(null);
+  return n === 6 ? { grip: g } : no(`${n} of 6 strings: write x for one not played`, n > 3 ? [[...rest, ...g], [...g, ...rest]] : []);
 }
 const midi = (g: Frets) => g.flatMap((f, s) => (f === null ? [] : [TUNING[s] + f])).sort((a, b) => a - b);
 /** does the grip play this chord: only its notes, its own bass at the bottom, and none left out but what players leave out */

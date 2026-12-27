@@ -2,7 +2,7 @@
 // string; a click on a note takes it off; a string is open or muted by its mark at the nut. What it makes is read as
 // the map's own Build reads its notes (gripRead.ts), and named as it changes. The map looks along; nothing is chosen until Done.
 import type { TypedChord } from './chordText';
-import { nameGrip, type GripName, type Spell } from './gripRead';
+import { nameGrip, typedGrip, type GripName, type Spell } from './gripRead';
 import type { Frets } from './grips';
 import { hearButton } from './hear';
 import { onMenu } from './menu';
@@ -10,7 +10,7 @@ import { fingerName, heldBy, holds, inReach, keepFingers, ownFingers, putFinger,
 import { neckFrame, pcAt, wire } from './neck';
 import { popup } from './popup';
 import { drawn } from './progRow';
-import { gripText, readGrip } from './song';
+import { gripText } from './song';
 import { H, S } from './svg';
 import { ordinal, pcOf, pretty } from './theory';
 import { boxes, LAST_FRET } from './voicings';
@@ -24,13 +24,15 @@ export interface GripHost {
   done(name: string, frets: Frets, at: 'sel' | 'other'): void;
 }
 interface Step { g: Frets; f: Fingers }
-interface Edit { was: TypedChord | null; at: 'sel' | 'other'; where: string; now: Step; back: Step[] }
+interface Edit { was: TypedChord | null; at: 'sel' | 'other'; where: string; now: Step; back: Step[];
+  /** the shape as it is being typed (F232), while that is what was done last; `fresh`: just opened */
+  text?: string; typed?: boolean; fresh?: boolean }
 let ed: Edit | null = null;
 const EMPTY: Frets = [null, null, null, null, null, null];
 const fingersOf = (g: Frets): Fingers => [...(heldBy(g) ?? EMPTY)];
 export const gripOpen = () => !!ed;
 /** `where`: what was on show, so that something else chosen in the meantime ends it */
-export function openGrip(was: TypedChord | null, g: Frets | null, at: 'sel' | 'other', where: string) { const f = g ?? EMPTY; ed = { was, at, where, now: { g: [...f], f: fingersOf(f) }, back: [] }; }
+export function openGrip(was: TypedChord | null, g: Frets | null, at: 'sel' | 'other', where: string) { const f = g ?? EMPTY; ed = { was, at, where, now: { g: [...f], f: fingersOf(f) }, back: [], fresh: true }; }
 /** still about what is on show; else it is over */
 export const gripStands = (where: string) => { if (ed && ed.where !== where) end(); return !!ed; };
 function end() { ed = null; shutMenu(); }
@@ -42,7 +44,7 @@ popup({ el: () => menu, open: () => menu.isConnected, close: shutMenu });
 // (Esc gives up the change, a card open over it first; ⌘Z, Ctrl+Z off the Mac, takes one step back)
 let keys: { cancel(): void; undo(): void } | null = null;
 document.addEventListener('keydown', e => {
-  if (!ed || !keys || (e.target as Element).closest?.('input, textarea, select')) return;
+  if (!ed || !keys || (e.target as Element).closest?.('input:not(.gr-text), textarea, select')) return;
   if (e.key === 'Escape') { e.stopImmediatePropagation(); keys.cancel(); }
   else if ((e.metaKey || e.ctrlKey) && !e.shiftKey && e.key.toLowerCase() === 'z') { e.preventDefault(); e.stopImmediatePropagation(); keys.undo(); }
 }, true);
@@ -51,9 +53,10 @@ const DOT = 12.5, DIM = 7;
 export function drawGrip(el: HTMLElement, o: GripHost & { level: string; back: string[]; home: number; redraw(): void }) {
   const e = ed!, { g, f } = e.now, beginner = o.level === 'beginner', read: GripName = nameGrip(g, o.spell, e.was), c = read.chord;
   const again = () => drawGrip(el, o);
-  const step = (n: Step) => { e.back.push(e.now); e.now = n; again(); };
+  const step = (n: Step) => { e.back.push(e.now); e.now = n; e.text = undefined; e.typed = false; again(); };
   const put = (s: number, x: number | null) => { const n = [...g]; n[s] = x; step({ g: n, f: fingersOf(n) }); };
-  const undo = () => { const b = e.back.pop(); if (b) { e.now = b; again(); } };
+  const half = e.text === undefined ? null : typedGrip(e.text), off = half && 'said' in half ? half : null;      // (typed, and not yet a shape)
+  const undo = () => { if (off) { e.text = undefined; e.typed = false; again(); return; } const b = e.back.pop(); if (b) { e.now = b; e.text = undefined; e.typed = false; again(); } };
   const cancel = () => { end(); o.look(null); o.redraw(); };
   keys = { cancel, undo };
   o.look(c);
@@ -99,21 +102,29 @@ export function drawGrip(el: HTMLElement, o: GripHost & { level: string; back: s
 
   // ---- beside it: what it is so far, and the way out
   const btn = (cls: string, label: (string | Node)[], tip: string, go: () => void, off = false) => { const b = H('button', { type: 'button', class: cls, title: tip, 'aria-label': tip, ...(off ? { disabled: '' } : {}) }, ...label); b.addEventListener('click', go); return b; };
-  const fretted = g.filter(v => v), reach = inReach(g), can = !!c && reach, some = g.some(v => v !== null);
-  const why = !c ? 'Two different notes at least' : !reach ? `No hand reaches from fret ${Math.min(...fretted as number[])} to fret ${Math.max(...fretted as number[])}` : '';
+  const fretted = g.filter(v => v), reach = inReach(g), can = !!c && reach && !off, some = g.some(v => v !== null);
+  const why = off ? off.said : !c ? 'Two different notes at least' : !reach ? `No hand reaches from fret ${Math.min(...fretted as number[])} to fret ${Math.max(...fretted as number[])}` : '';
   const say = (...k: (Node | string)[]) => H('span', { class: 'said' }, ...k), notes = c ? c.notes.filter((_, i) => !read.without.includes(c.formula[i])) : [];
-  const lines = !some ? [say('Click a fret to put a finger there. Click a string’s × to let it ring open.')] : [
+  const offer = (n: Frets) => { const m = nameGrip(n, o.spell).chord, b = H('button', { type: 'button', class: 'gr-btn offer', title: `Take it as ${gripText(n)}` }, H('span', {}, gripText(n)), ...(!m ? [] : m.unnamed ? [H('span', {}, m.name)] : [H('b', {}, m.name)])); b.addEventListener('click', () => step({ g: n, f: fingersOf(n) })); return b; };
+  const lines = off ? [say(off.said), ...(off.offers.length ? [H('span', { class: 'gr-row' }, ...off.offers.map(offer))] : [])] : !some ? [say('Type its shape, the low E string first, or click the frets. Click a string’s × to let it ring open.')] : [
     ...(c ? [say(`Notes: ${notes.map(pretty).join(' ')}`)] : []), ...(c?.unnamed ? [say('No chord the app can name')] : []),
     ...(read.without.length && !beginner ? [say(`Without its ${read.without.map(ordinal).join(' and ')}`)] : []),
     ...(read.others.length && !beginner ? [say(`Also ${read.others.join(', ')}`)] : []),
     ...(!f.some((k, s) => g[s] && !k) || !reach ? [] : [say(beginner ? 'No usual fingering' : 'No usual fingering: click a ? to set your own')]), ...(!reach ? [say(why)] : [])];
-  const text = H('input', { type: 'text', class: 'gr-text', 'aria-label': 'The shape as charts write it, low E first', title: 'The shape as charts write it, low E first: x32010, or x-10-12-12-12-10', value: gripText(g), spellcheck: 'false', autocomplete: 'off', autocapitalize: 'off' });
-  text.addEventListener('change', () => { const n = readGrip(text.value.trim().toLowerCase()); if (n) step({ g: n, f: fingersOf(n) }); else text.value = gripText(g); });
-  const name = c ? c.unnamed ? notes.map(pretty).join(' ') : c.name : some ? `${noteAt(g.findIndex(v => v !== null), g.find(v => v !== null)!).name} …` : '…';
+  const text = H('input', { type: 'text', class: 'gr-text', 'aria-label': 'The shape as charts write it, low E first', title: 'The shape as charts write it, low E first: x32010, or x-10-12-12-12-10. Enter takes it', placeholder: 'x32010', value: e.text ?? (some ? gripText(g) : ''), spellcheck: 'false', autocomplete: 'off', autocapitalize: 'off' });
+  // (drawn as it is typed, and one step for Undo however many keys it took)
+  text.addEventListener('input', () => { const r = typedGrip(text.value), at = text.selectionStart ?? text.value.length;
+    if ('grip' in r && gripText(r.grip) !== gripText(g)) { if (!e.typed) e.back.push(e.now); e.typed = true; e.now = { g: r.grip, f: fingersOf(r.grip) }; }
+    e.text = text.value; again(); const t = el.querySelector<HTMLInputElement>('.gr-text')!; t.focus({ preventScroll: true }); t.setSelectionRange(at, at); });
+  text.addEventListener('keydown', ev => { if (ev.key === 'Enter' && can) finish(); });
+  const finish = () => { const to = c!.name, at = e.at; end(); o.look(null); o.done(to, g, at); };
+  const name = off ? '…' : c ? c.unnamed ? notes.map(pretty).join(' ') : c.name : some ? `${noteAt(g.findIndex(v => v !== null), g.find(v => v !== null)!).name} …` : '…';
   const side = H('div', { class: 'ds-side gr-side' }, H('div', { class: 'gr-head' }, H('span', { class: 'k' }, e.was ? `${e.was.name}, changed by hand` : 'Build a chord')),
-    H('div', { class: 'gr-row' }, H('b', { class: `gr-name${c?.unnamed ? ' long' : ''}`, 'aria-live': 'polite' }, name), text),
-    H('div', { class: 'gr-row' }, hearButton(name, some ? g : null, 'Put a finger on the neck to hear it'), btn('ricon gr-undo', [drawn('M6 3 3 6l3 3M3 6h7a3.500 3.500 0 0 1 0 7H7')], 'Undo', undo, !e.back.length),
-      btn('gr-btn go', ['Done'], can ? `Use this shape${c!.unnamed ? '' : `: ${c!.name}`}` : why, () => { const to = c!.name, at = e.at; end(); o.look(null); o.done(to, g, at); }, !can), btn('gr-btn', ['Cancel'], 'Leave it as it was (Esc)', cancel)),
+    H('div', { class: 'gr-row' }, H('b', { class: `gr-name${c?.unnamed ? ' long' : ''}`, 'aria-live': 'polite' }, name), H('label', { class: 'gr-shape' }, H('span', { class: 'k' }, 'Shape'), text)),
+    H('div', { class: 'gr-row' }, hearButton(name, some && !off ? g : null, off ? off.said : 'Put a finger on the neck to hear it'), btn('ricon gr-undo', [drawn('M6 3 3 6l3 3M3 6h7a3.500 3.500 0 0 1 0 7H7')], 'Undo', undo, !e.back.length && !off),
+      btn('gr-btn go', ['Done'], can ? `Use this shape${c!.unnamed ? '' : `: ${c!.name}`} (Enter)` : why, finish, !can), btn('gr-btn', ['Cancel'], 'Leave it as it was (Esc)', cancel)),
     H('div', { class: 'cc-notes' }, ...lines));
   el.replaceChildren(H('div', { class: 'dock-scale' }, side, H('div', { class: 'ds-neck' }, svg)));
+  // (ready to type in; not by touch, where the keyboard would cover the neck)
+  if (e.fresh) { e.fresh = false; if (matchMedia('(pointer: fine)').matches) { text.focus({ preventScroll: true }); text.select(); } }
 }
