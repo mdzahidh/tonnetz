@@ -8,7 +8,9 @@ import { beginnerChordName, chordOf, type Level } from './chordRead';
 import type { TypedChord } from './chordText';
 import type { Frets } from './grips';
 import { tonicName } from './homeMap';
-import { playSong } from './play';
+import { openMenu, type Item } from './ctxMenu';
+import { onMenu } from './menu';
+import { playShape, playSong } from './play';
 import { popup } from './popup';
 import { addIcon, sameChord } from './progRow';
 import { BPM, change, clear, gripOf, gripText, isTriad, lengthOf, LONGEST, moveInto, moveSong, moveTo, heardAt, passAt, passes, pitches, playedLength, plays, put, putAt, readSong, remove, removeRest, repeatAt, repeatBar, repeatSpan, repeatTimes, setLength, setStart, slotAt, startOf, TIMES, writeSong, type Repeat, type Slot, type Song } from './song';
@@ -188,7 +190,7 @@ export function makeComposer(host: Host) {
         btn('minus', 'Shorter by a beat', () => edit(x => setLength(x, s!.beats - 1)), { off: lone || s.beats < 2 }), H('span', { class: 'cbeats' }, H('b', {}, s ? String(s.beats) : '–'), s?.beats === 1 ? 'beat' : 'beats'),
         btn('plus', 'Longer by a beat, taken from what follows', () => edit(x => setLength(x, s!.beats + 1)), { off: lone || s.beats >= LONGEST }),
         btn('clear', 'Clear: leave a rest, so what follows keeps its beat (⌫)', () => wipe(), { off: !s?.name }), btn('del', s && !s.name ? 'Delete the rest: the chord beside it fills its beats, and the barlines stay (⌫)' : 'Delete: take it out and close the gap (⇧⌫)', () => cut(), { off: lone })),
-      group('Repeat', 'cg-rep', menuOf('repeat', btn('repeat', s?.rep ? 'Repeat: how many times' : 'Repeat this bar', () => { if (menu === 'repeat') menu = null; else { if (!here()?.rep) edit(x => repeatBar(x, meter), false); menu = here()?.rep ? 'repeat' : null; } drawBar(); }, { on: !!s?.rep, off: lone }), () => { const r = here()?.rep; if (!r) return [];
+      group('Repeat', 'cg-rep', menuOf('repeat', btn('repeat', s?.rep ? 'Repeat: how many times' : 'Repeat this bar', () => { if (menu === 'repeat') { menu = null; drawBar(); } else repeats(); }, { on: !!s?.rep, off: lone }), () => { const r = here()?.rep; if (!r) return [];
         const to = (n: number) => { edit(x => repeatTimes(x, r, n), false); menu = n > 1 ? 'repeat' : null; drawBar(); };
         return [H('div', { class: 'ctimes' }, H('span', {}, 'Played'), btn('minus', 'One time fewer', () => to(r.n - 1), { off: r.n < 3 }), H('b', {}, String(r.n)), btn('plus', 'One time more', () => to(r.n + 1), { off: r.n >= TIMES }), H('span', {}, 'times')), H('p', {}, 'Drag its two signs to make it longer or shorter.'), line(() => { to(1); el.focus({ preventScroll: true }); }, 'Take the repeat away')]; })),
       group('History', 'cg-past', btn('undo', `Undo (${CMD}Z)`, () => step(past, next), { off: !past.length }), btn('redo', `Redo (${MAC ? '⇧⌘Z' : 'Ctrl+Shift+Z'})`, () => step(next, past), { off: !next.length })),
@@ -287,7 +289,7 @@ export function makeComposer(host: Host) {
   function toEnd() { choose(song.slots.length - 1); from = paused = lengthOf(song.slots); drawBar(); head(paused); }
   // a chord dragged: between two others, or onto a rest; its edges: where it starts and ends (F214). A press without a drag chooses it
   function drag(e: PointerEvent, moved: (x: number, far: boolean, y: number) => void, done: (far: boolean) => void) {
-    if (e.button) return;
+    if (e.button || MAC && e.ctrlKey) return;
     e.preventDefault(); e.stopPropagation(); el.focus({ preventScroll: true });
     const x0 = e.clientX, y0 = e.clientY; let far = false, at = x0, atY = y0, turn = 0;
     const tell = () => { const r = track.getBoundingClientRect(); moved(at - r.left, far, atY - r.top); };
@@ -315,7 +317,7 @@ export function makeComposer(host: Host) {
       ok => { song = was; if (ok) edit(() => to, false); else { choose(a); menu = 'repeat'; drawBar(); } });
   }
   function grab(e: PointerEvent, i: number) {
-    if (e.button) return;
+    if (e.button || MAC && e.ctrlKey) return;      // (⌃ and a click is the Mac's right click)
     halt(); let gap: number | null = null, rest: number | null = null, held: HTMLElement | null = null;
     // what is held, lifted off the timeline, goes with the pointer; its place stays as an outline (F154)
     const box = e.currentTarget as HTMLElement, hold = e.clientX - box.getBoundingClientRect().left, holdY = e.clientY - box.getBoundingClientRect().top;
@@ -332,6 +334,19 @@ export function makeComposer(host: Host) {
       gap = g; track.append(H('div', { class: 'cdrop', style: `top:${lineOf(Math.min(startOf(slots, g), lengthOf(slots) - 1e-9)) * rowH() + TOP - 6}px;left:${X(Math.min(startOf(slots, g), lengthOf(slots) - 1e-9)) - 1}px;height:${TALL + 8}px` }));
     }, ok => { wipe(); held?.remove(); el.classList.remove('dragging'); if (!ok) { choose(i); return; } track.querySelectorAll('.moving').forEach(b => b.classList.remove('moving')); const s = { ...song, at: i }; if (rest !== null) edit(() => moveInto(s, rest!)); else if (gap !== null) edit(() => moveTo(s, gap!)); else choose(i); });
   }
+  const repeats = () => { if (!here()?.rep) edit(x => repeatBar(x, meter), false); menu = here()?.rep ? 'repeat' : null; drawBar(); };
+  // a right click on a chord or a rest chooses it, and offers what the toolbar and the keys do with it (F233)
+  onMenu(track, e => {
+    const box = (e.target as Element).closest<HTMLElement>('.cslot'), i = Number(box?.dataset.i), s = box ? song.slots[i] : undefined; if (!s) return false;
+    const c = s.name ? chordOf(s.name) : null, own = gripOf(s), neck = c && host.drawn(c), to = neck && own && neck.join() !== own.join() && plays(neck, c!) ? neck : null, held = clip;   // (the neck's shape, before the choice turns the neck to this one)
+    halt(); if (i !== song.at) choose(i);
+    const put = (x: Slot) => edit(q => putAt(q, [x], startOf(q.slots, i)), true, endOf), offer = host.offers()[0];
+    const does = (name: string, go: () => void, keys?: string): Item => ({ name, keys, go: () => { go(); el.focus({ preventScroll: true }); } });
+    const items = c ? [...(own ? [does('Hear it', () => { playShape(pitches(own), () => {}); })] : []), ...(to ? [does(`Use the guitar’s shape: ${gripText(to)}`, () => edit(q => change(q, { name: c.name, grip: to })))] : []),
+      does(s.rep ? 'Repeat: how many times' : 'Repeat this bar', repeats), does('Copy', () => { clip = s; }, `${CMD}C`), ...(held ? [does(`Paste ${held.name ? called(held.name) : 'the rest'} before it`, () => put(held))] : []), does('Clear: leave a rest', wipe, '⌫'), does('Delete', cut, '⇧⌫')]
+      : [...(offer ? [does(`Put ${called(offer.c.name)} here`, () => put(slotOf(offer.c)))] : []), ...(held?.name ? [does(`Paste ${called(held.name)} here`, () => put(held))] : []), does('Delete the rest', cut, '⌫')];
+    openMenu(c ? called(c.name) : 'Rest', items, e);
+  });
   // a press anywhere but on a chord: the marker goes to the nearest beat, and follows a drag; under the pointer, a faint one
   // shows where it would land (F152)
   const nearest = (e: PointerEvent) => { const r = track.getBoundingClientRect(); return Math.min(Math.round(beatAt(e.clientX - r.left, e.clientY - r.top)), lengthOf(song.slots)); };

@@ -1,12 +1,17 @@
 // ⓘ: a term's quick look-up. A popup with its one-line summary and a fact drawn from what is on screen (the home key
 // or the chord selected; infoFacts.ts), and a link to its full article in the knowledge base (kb.ts, src/kb/<term>.md).
 import { article, open as openKB, setFacts } from './kbLink';
-import { INFO, type InfoContext } from './infoFacts';
+import type { InfoContext } from './infoFacts';
 import { H, S, closeButton } from './svg';
 export type { InfoContext } from './infoFacts';
 
 // ---------------------------------------------------------------- the ⓘ button and its popup
 let ctx: () => InfoContext;
+/** the terms' facts, long and read one at a time: fetched once the page has been drawn (or at the first ⓘ, if that is sooner), so
+ *  that the first load stays in its budget */
+let INFO: typeof import('./infoFacts').INFO = {}, facts: Promise<void> | null = null, ready = false;
+export const loadFacts = () => (facts ??= import('./infoFacts').then(m => { INFO = m.INFO; ready = true; }));
+if (document.readyState === 'complete') void loadFacts(); else addEventListener('load', () => void loadFacts(), { once: true });
 export const setInfoContext = (f: () => InfoContext) => { ctx = f; };
 
 const pop = H('div', { class: 'info-pop', role: 'dialog', hidden: '' });
@@ -31,7 +36,7 @@ function icon() {
 export interface InlineInfo { title: string; summary: string }
 
 /** an ⓘ button for a term: its summary on hover, the popup on click */
-export function info(key: keyof typeof INFO | InlineInfo) {
+export function info(key: string | InlineInfo) {
   const a = typeof key === 'string' ? article(key) : key;
   if (!a) throw new Error(`no knowledge-base article for ${key}`);
   const b = H('button', { type: 'button', class: 'info', 'aria-label': `About: ${a.title}`, 'aria-expanded': 'false', title: a.summary,
@@ -56,6 +61,7 @@ const factOf = (key: string) => { try { const p = plainOf(key); return p?.fact ?
 setFacts(factOf);
 
 function show(key: string | InlineInfo, b: HTMLElement) {
+  if (!ready && typeof key === 'string') { void loadFacts().then(() => { if (b.isConnected) show(key, b); }); return; }
   const kb = typeof key === 'string' ? key : null, a = kb ? article(kb)! : key as InlineInfo, fact = kb ? factOf(kb) : '';
   const x = closeButton('Close');
   x.addEventListener('click', close);

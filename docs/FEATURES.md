@@ -92,6 +92,7 @@ these tables, so keep the format exactly.
 | composer | The user's own progression in time: a timeline of chords, shapes and bass line to build, hear, loop, move to another key and keep (`song.ts`, `composer.ts`, `play.ts`, `strum.ts`) | DO-6, DO-14, DO-20, DO-21, COMP-4, COMP-7 |
 | guitar-sound | The Composer and the progressions on a recorded guitar: nylon, clean electric, jazz electric (`guitars.ts`, `play.ts`) | DO-8, DO-5 |
 | composer-song | A whole song: passages repeated a set number of times, and rows as on a page (`song.ts`, `composer.ts`) | DO-18 |
+| right-click | A menu where the pointer is, on the map's chords and notes and the Composer's chords (`ctxMenu.ts`, `menu.ts`, `main.ts`, `composer.ts`) | DO-23 |
 | dock-stack | The Composer over the neck, each folding by itself (`main.ts`) | DO-16 |
 | space-plays | Space plays and pauses the Composer from anywhere (`spaceKey.ts`, `main.ts`) | DO-19 |
 | add-anywhere | A + on the map's picked chord and on the neck's shape; the chord chosen on the timeline chosen everywhere | DO-15 |

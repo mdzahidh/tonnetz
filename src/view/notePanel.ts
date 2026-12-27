@@ -1,6 +1,7 @@
 // The panel for a clicked note: the chords built on it in any key (common to advanced, each with its shape on
 // the lattice), then what it is in the home key. A row's click draws its chord on the map from the note.
 import { mod, pcTD, xy, type Pt } from '../core/cd';
+import { hearButton } from './hear';
 import { info } from './info';
 import { CHORD_TYPES, chordOn, noteInKey, type ChordType } from './notes';
 import { H, S, warnIcon } from './svg';
@@ -70,7 +71,7 @@ export function renderNotePanel(box: HTMLElement, note: string, alt: string | un
   const also = alt && !beginner ? pretty(alt) : rn !== n ? rn : undefined;
   const raised = key.kind === 'm' && !key.mode && mod(pc - pcOf(key.tonic), 12) === 11 && /7/.test(mapDegree);   // spelled as a 7th, not A♭
   box.append(
-    H('div', { class: 'phead' }, H('h2', {}, n, H('span', { class: 'sub' }, also ? `note · also ${also}` : 'note'))),
+    H('div', { class: 'phead' }, H('h2', {}, n, H('span', { class: 'sub' }, also ? `note · also ${also}` : 'note')), hearButton(n, [null, null, null, mod(pc - 7, 12), null, null])),
     H('p', { class: 'pkey' }, ...(raised ? [beginner ? `The raised 7th of ${keyName}` : `The raised 7th of ${keyName} · degree ${mapDegree}`]
       : k.onScale ? [beginner ? `Note ${mapDegree} of ${keyName}` : `Degree ${mapDegree} of ${keyName}`]
       : [H('span', { class: 'warn' }, warnIcon(), `Outside ${keyName}`), ...(beginner ? [] : [H('span', { class: 'but' }, `· degree ${mapDegree}`)])])));

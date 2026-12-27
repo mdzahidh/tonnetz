@@ -5,6 +5,10 @@ import { count, startCounting } from './analytics';
 import { feedbackUrl } from './feedback';
 import { whatsNew } from './releases';
 import { popup } from './popup';
+import { openMenu, type Item } from './ctxMenu';
+import type { At } from './menu';
+import { playShape } from './play';
+import { pitches, usualGrip } from './song';
 import { distances, NAMES, fret, mod, name, names, tri, xy, type Pt, type Row } from '../core/cd';
 import { DEFAULT_ENCODING, cmapAt, levelText, levelsShown, type Encoding } from '../core/colour';
 import { type MapModel, type MapTriangle } from '../core/map';
@@ -123,6 +127,7 @@ function layersNow(): Layers {
     home: [...home] as Home,
     // the key's diminished chord has no triangle: its label opens it, as typing its name does
     add: n => { const c = readName(n); if (c) takeChords([c]); },
+    menu: mapMenu,
     pickDim: () => { chordIn.value = `${model.tritone.ends[0]}°`; pinAt = null; readTyped(); } };
 }
 
@@ -477,6 +482,8 @@ function bluesSound(c: TypedChord | null) { if (c) { handle.select(null); handle
 function takeChords(cs: TypedChord[]) { composer.take(cs); flashComposer(); }
 /** a shape put on the neck by hand (F229): read with the map's own names for its notes, looked at on the map as it changes, and once
  *  done, chosen in the box it was opened for */
+/** where a note of the map is heard, as in its panel: on the open G string and up */
+const NOTE_LOW = 55;
 const byHand: GripHost = {
   spell: pc => { const r = model.notes.find(n => n.root) ?? model.notes[0], q = model.notes.filter(n => fret([n.a, n.b]) === pc).sort((u, w) => Math.hypot(u.a - r.a, u.b - r.b) - Math.hypot(w.a - r.a, w.b - r.b))[0], { name, alt } = noteNames([q.a, q.b]); return { name, alt }; },
   look: c => { if (c) { handle.select(null); handle.chord(typedShape(c), 'pick', null); } else { paintSelection(); if (shownPv) paintMove(shownPv); } },
@@ -1017,7 +1024,7 @@ function drawBluesMap() {
   const at = (step: number): Pt => [R[0] + step, R[1]], on = (p: Pt) => aroundNote(w, p), runs = (rs: Pt[][]) => rs.flatMap(r => aroundRun(w, r));
   // a click on one of the three chords picks it out (its panel: the form, its moves); any other chord or a note
   // gets the Key view's panel, read in the blues' minor key, with what it is in the blues on top
-  handle = renderMap(svg, m, enc(), { ...BARE, torus: true, level: settings.level, oneName: ns => ns[0], numeralAs: bluesNumeral }, t => {
+  handle = renderMap(svg, m, enc(), { ...BARE, menu: mapMenu, torus: true, level: settings.level, oneName: ns => ns[0], numeralAs: bluesNumeral }, t => {
     const i = b.chords.findIndex(x => pcOf(x.root) === t.row.root && t.row.kind === '');
     if (i < 0) { select(selected && samePlace(selected.place, t.place) ? null : t); return; }
     bluesChord = i !== bluesChord ? i : null; if (bluesChord !== null) showOnNeck('chord'); bluesBarIdx = null; selected = null; selNote = null; draw();
@@ -1827,11 +1834,35 @@ svg.addEventListener('click', e => {
     const c = toChord(), now = toggleNote(c ? fromBass(c) : toNote ? [toNote] : [], name, alt);
     setTo(now.length > 1 ? readNotes(now)?.name ?? '' : '', now.length === 1 ? now[0] : null); return;
   }
-  const src = sourceChord(), was = src ? fromBass(src) : selNote ? [noteNames(selNote).name] : [], now = toggleNote(was, name, alt);
+  toggleIn(p);
+}, true);
+/** a note of the map put into the chord on display, or taken out of it */
+function toggled(p: Pt) { const { name, alt } = noteNames(p), src = sourceChord(), was = src ? fromBass(src) : selNote ? [noteNames(selNote).name] : []; return { was, now: toggleNote(was, name, alt) }; }
+function toggleIn(p: Pt) {
+  const { was, now } = toggled(p);
   if (!now.length) { select(null); return; }
   if (now.length === 1) { const q = model.notes.filter(x => fret([x.a, x.b]) === pcOf(now[0])).sort((u, w) => Math.hypot(u.a - p[0], u.b - p[1]) - Math.hypot(w.a - p[0], w.b - p[1]))[0]; if (q) selectNote([q.a, q.b]); return; }
   const c = readNotes(now); if (c) goNamed(c.name, now.length > was.length ? p : whereNow());
-}, true);
+}
+// ---- the right click on the map (F233): what the panel, the boxes and the neck do too, where the pointer is
+/** a chord heard once, in its usual shape on the guitar */
+const hearOnce = (c: TypedChord) => { const g = usualGrip(c); if (g) playShape(pitches(g), () => {}); };
+function mapMenu(at: At, what: MapTriangle | Pt | 'dim', pick: () => void) {
+  const key = settings.mode === 'key', src = key ? sourceChord() : null, called = (n: string) => settings.level === 'beginner' ? beginnerChordName(n, keyOf()) : n;
+  if (Array.isArray(what)) {
+    const { name } = noteNames(what), n = pretty(name), items: Item[] = [{ name: 'Hear it', go: () => { playShape([NOTE_LOW + mod(pcOf(name) - NOTE_LOW, 12)], () => {}); } }];
+    if (!selNote || fret(selNote) !== fret(what)) items.push({ name: 'Show the note', go: pick });
+    if (src) { const { was, now } = toggled(what), c = now.length > 1 ? readNotes(now) : null, to = c && !c.unnamed ? `: ${called(c.name)}` : ''; items.push({ name: now.length < was.length ? `Take it out of ${called(src.name)}${to}` : `Add it to ${called(src.name)}${to}`, go: () => toggleIn(what) }); }
+    if (key) items.push({ name: 'Build a chord from it', go: () => { selectNote(what); if (building !== 'from') arm('from'); } });
+    openMenu(n, items, at); return;
+  }
+  const c = readName(what === 'dim' ? `${model.tritone.ends[0]}°` : key ? triadName(triadOf(what)) : what.names[0]); if (!c) return;
+  const now = src?.name ?? (key ? '' : bluesChord !== null ? blues(bluesRoot()).chords[bluesChord].name : selected?.names[0] ?? ''), items: Item[] = [{ name: 'Hear it', go: () => hearOnce(c) }];
+  if (now !== c.name && building !== 'to') items.push({ name: 'Choose it', go: pick });
+  if (src && src.name !== c.name && toChord()?.name !== c.name) items.push({ name: `Go from ${called(src.name)} to ${called(c.name)}`, go: () => setTo(c.name) });
+  items.push({ name: 'Add it to the Composer', go: () => takeChords([c]) });
+  openMenu(called(c.name), items, at);
+}
 
 /** what is picked, and the chord it goes to, in the address: a copied link opens the same (DO-7) */
 let opened = false;

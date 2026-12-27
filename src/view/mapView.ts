@@ -1,6 +1,7 @@
 // Draws the neighborhood map (SPEC §6) from the core's MapModel. Same layers, sizes and inks as
 // neighbourMap() in reference/book_widgets.js. A click on a chord is reported; select() then draws the
 // chord's outline and the P/R/L badge on each edge; a move picked in the panel is drawn over it.
+import { onMenu, type At } from './menu';
 import { placeTag, type Block } from './tagPlace';
 import { distances, fret, spell, tri, xy, type Pt, type TriKind } from '../core/cd';
 import { colourOf, inkOf, level, relLum, type Encoding } from '../core/colour';
@@ -42,6 +43,8 @@ export interface Layers {
   pickDim?: () => void;
   /** the picked chord put in the Composer (DO-14): a small + beside its name */
   add?: (name: string) => void;
+  /** a right click or a long press on a chord, a note or the diminished chord's label (F233); `pick`: what a click there does */
+  menu?: (at: At, what: MapTriangle | Pt | 'dim', pick: () => void) => void;
   /** the whole torus (torus.ts, F89), as the map is but on the way to the circle of fifths: copies are named at every level and picked where they are, and each carries the
    *  whole interaction, its badges and its arrows too */
   torus?: boolean;
@@ -440,12 +443,13 @@ export function renderMap(svg: SVGSVGElement, m: MapModel, enc: Encoding, L: Lay
     const cx = (c[0][0] + c[1][0] + c[2][0]) / 3, cy = (c[0][1] + c[1][1] + c[2][1]) / 3;
     const g = S('g', { class: 'tri' });
     pointAt(g, `${r.root}|${t.place[0]}`);
-    g.addEventListener('click', () => {
+    const pick = () => {
       // a repeat (faded, there for continuity) picks the chord where the map has it, and an arrow shows the way
       const o = t.faded && !L.torus ? original(t) : null;
       if (!o) { onPick(t); return; }
       linkTo([tri(...t.place), tri(...o.place), 'tri'], () => onPick(o));
-    });
+    };
+    g.addEventListener('click', pick); if (L.menu) onMenu(g, at => L.menu!(at, t, pick));
     const v = t.home ? 0 : r.vl, d = t.home ? 0 : r.td12, on = L.color === 'td' || L.color === 'vl', fill = triFill(t, L, enc), lv = on ? level(v, d, enc) : 0;
     g.append(S('polygon', { points: pts(q), fill: fill === BARE_FILL ? 'var(--map-bare)' : fill, class: fill === BARE_FILL ? 'fill bare' : 'fill' }));   // (the bare gray is the theme's: F15)
     if (lv) g.append(S('polygon', { points: pts(q), fill: pat(lv, fill), 'pointer-events': 'none' }));
@@ -560,7 +564,7 @@ export function renderMap(svg: SVGSVGElement, m: MapModel, enc: Encoding, L: Lay
     S('rect', { x: lx - FS * 0.3, y: ly - FS * 1.15, width: dimW + FS * 0.6, height: FS * (dimLines.length * 0.95 + 0.5), fill: 'transparent' }));
   dimLines.forEach(([txt, f, w, col], i) => dimG.append(S('text', { x: lx, y: ly + FS * (i * 0.95 - 0.2), 'font-size': f, 'font-weight': w, fill: col }, txt)));
   if (L.pickDim) { const go = (e: Event) => { e.stopPropagation(); L.pickDim!(); };
-    dimG.addEventListener('click', go);
+    dimG.addEventListener('click', go); if (L.menu) onMenu(dimG, at => L.menu!(at, 'dim', L.pickDim!));
     dimG.addEventListener('keydown', e => { if ((e as KeyboardEvent).key === 'Enter' || (e as KeyboardEvent).key === ' ') { e.preventDefault(); go(e); } }); }
   gDim.append(dimG);   // above the notes: a faded repeat's circle beside the band would take the click
   }
@@ -580,13 +584,13 @@ export function renderMap(svg: SVGSVGElement, m: MapModel, enc: Encoding, L: Lay
       // (as the note panel words it: the ratio folded into the octave, then its cents; one tooltip with the lattice line
       // below, where there is one: RB5)
       if (advanced && home && !geo) tips.push(pureHover([n.a - home.a, n.b - home.b], drawn(home.names[0].replace(/ \(.*\)$/, '')), drawn(n.names[0].replace(/ \(.*\)$/, ''))));   // (not on the rings: they close only in 12-TET, RB4)
-      hit.addEventListener('click', e => {
-        e.stopPropagation();
+      const pick = () => {
         // a repeat picks the note where the map uses it, and an arrow shows the way
         const o = n.used || L.torus ? null : originalNote(n.a, n.b);
         if (!o) { onPickNote([n.a, n.b]); return; }
         linkTo([[[n.a, n.b]], [o], 'note'], () => onPickNote(o));
-      });
+      };
+      hit.addEventListener('click', e => { e.stopPropagation(); pick(); }); if (L.menu) onMenu(hit, at => L.menu!(at, [n.a, n.b], pick));
       g.append(hit);
     }
     const paint = (L.color === 'td' || L.color === 'vl') && enc.note_colour && on;

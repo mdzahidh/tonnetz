@@ -1,12 +1,19 @@
-// The second way in (F228): a right click, or a long press where there is no right button, does what a control in sight
+// The second way in (F228, F233): a right click, or a long press where there is no right button, does what a control in sight
 // does too. Never the only way to anything: nothing on the screen says it is there.
 const HOLD = 500;
-export function onMenu(el: Element, go: (e: { clientX: number; clientY: number; target: EventTarget | null }) => void) {
-  let done = 0;
-  const run = (e: PointerEvent | MouseEvent) => { done = performance.now(); go(e); };
+export type At = { clientX: number; clientY: number; target: EventTarget | null };
+/** `go` returns false where there is nothing to offer: the browser's own menu then comes */
+export function onMenu(el: Element, go: (e: At) => void | false) {
+  let done = -Infinity;
   // (Android sends its own contextmenu after a long press, Safari on an iPad none: one of the two is enough)
-  el.addEventListener('contextmenu', e => { e.preventDefault(); e.stopPropagation(); if (performance.now() - done > 700) run(e as MouseEvent); });
+  el.addEventListener('contextmenu', e => { if (performance.now() - done < 700 || go(e as MouseEvent) !== false) { e.preventDefault(); e.stopPropagation(); } });
   el.addEventListener('pointerdown', ev => { const e = ev as PointerEvent; if (e.pointerType !== 'touch') return;
-    const t = window.setTimeout(() => run(e), HOLD), off = (m: Event) => { if (m.type === 'pointermove' && Math.hypot((m as PointerEvent).clientX - e.clientX, (m as PointerEvent).clientY - e.clientY) < 8) return; clearTimeout(t); for (const k of ['pointerup', 'pointercancel', 'pointermove']) removeEventListener(k, off, true); };
-    for (const k of ['pointerup', 'pointercancel', 'pointermove']) addEventListener(k, off, true); });
+    const kinds = ['pointerup', 'pointercancel', 'pointermove', 'pointerdown'];
+    const t = window.setTimeout(() => { off(); if (go(e) === false) return; done = performance.now();
+      // (the finger lifted is not a click on what is under it)
+      const eat = (c: Event) => { c.preventDefault(); c.stopPropagation(); }, free = () => window.setTimeout(() => removeEventListener('click', eat, true), 60);
+      addEventListener('click', eat, true); addEventListener('pointerup', free, { once: true, capture: true }); addEventListener('pointercancel', free, { once: true, capture: true }); }, HOLD);
+    const off = () => { clearTimeout(t); for (const k of kinds) removeEventListener(k, moved, true); };
+    const moved = (m: Event) => { if (m.type !== 'pointermove' || Math.hypot((m as PointerEvent).clientX - e.clientX, (m as PointerEvent).clientY - e.clientY) >= 8) off(); };
+    for (const k of kinds) addEventListener(k, moved, true); });
 }
