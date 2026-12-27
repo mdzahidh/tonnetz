@@ -9,8 +9,7 @@ import { saysLess } from './chordRead';
 import { withBass } from './chordBuild';
 import type { Frets } from './grips';
 import { alsoPlain } from './homeMap';
-import { drawGrip, gripStands, openGrip, type GripHost } from './gripEdit';
-import { ordinal } from './gripRead';
+import type { GripHost } from './gripEdit';
 import { hearButton } from './hear';
 import { fingerName, heldBy } from './myFingers';
 import { addButton, buildIcon, drawn } from './progRow';
@@ -25,7 +24,7 @@ import { onMenu } from './menu';
 import { scaleTip, type ScaleSaid } from './scaleTip';
 import { boxIndex, copyOf, frameOf, neckFrame, pcAt, pickBox, shapeNo, turnBox, wire, X0 } from './neck';
 import { closeButton, H, S, starPath } from './svg';
-import { INTERVALS, intervalNote, pcOf, pretty, spellUp } from './theory';
+import { INTERVALS, intervalNote, ordinal, pcOf, pretty, spellUp } from './theory';
 import { carriesAll, fingerMoves, fingerTravel, leastMove, leastTravel, steps, voiceSaid, voicesOf } from './shapeMoves';
 import type { Key } from './transitions';
 import { alteredInBox, bluesInBox, boxes, boxShapes, chordShapeIn, closeTriads, fingersFor, fretString, inBox, LAST_FRET, scaleInBox, shapeOf, threeOn, TUNING, type Box, type Voicing } from './voicings';
@@ -300,6 +299,9 @@ function placeCard() {
   cardHost.style.left = `${Math.round(Math.max(8, Math.min(at.left, room - r.width - 8)))}px`; cardHost.style.top = `${Math.round(Math.max(8, at.top - r.height - 6))}px`;
 }
 
+/** the editor of a shape by hand (F229), fetched when it is first opened: the page starts without it */
+let hand1: typeof import('./gripEdit') | null = null;
+
 export function renderDock(el: HTMLElement, o: DockInput) {
   const { T, home, key, keyName, chord: c } = o;
   const beginner = o.level === 'beginner', advanced = o.level === 'advanced';
@@ -312,9 +314,10 @@ export function renderDock(el: HTMLElement, o: DockInput) {
   }
   // (a shape being put on by hand, F229: until it is done, given up, or something else is chosen)
   const where = [T, home.name, home.minor, c?.name, ...(o.pair?.items.map(x => x.name) ?? [])].join('|');
-  if (!probing && gripStands(o.grip ? where : '')) { cardOf = ''; cardHost.remove(); drawGrip(el, { ...o.grip!, level: o.level ?? 'intermediate', back: MAJ.map((f, i) => pretty(spellUp(T, i, f))), home: pcOf(home.name), redraw: () => renderDock(el, o) }); return; }
+  if (!probing && hand1?.gripStands(o.grip ? where : '')) { cardOf = ''; cardHost.remove(); hand1.drawGrip(el, { ...o.grip!, level: o.level ?? 'intermediate', back: MAJ.map((f, i) => pretty(spellUp(T, i, f))), home: pcOf(home.name), redraw: () => renderDock(el, o) }); return; }
+  const open1 = (ch: TypedChord | null, fr: Frets | null, at: 'sel' | 'other') => { const go = (m: typeof import('./gripEdit')) => { hand1 = m; m.openGrip(ch, fr, at, where); renderDock(el, o); }; if (hand1) go(hand1); else void import('./gripEdit').then(go); };
   const byHand = (ch: TypedChord | null, fr: Frets | null, at: 'sel' | 'other', tip: string, off = false) => { const b = H('button', { type: 'button', class: `ricon build${off ? ' off' : ''}`, title: tip, 'aria-label': tip, ...(off ? { 'aria-disabled': 'true' } : {}) }, buildIcon());
-    b.addEventListener('click', () => { if (off) return; openGrip(ch, fr, at, where); renderDock(el, o); }); return b; };
+    b.addEventListener('click', () => { if (!off) open1(ch, fr, at); }); return b; };
   let fromSong: number[] | null = null;
   const triadsOn = (asked && c && sameNotes(asked.c, c) ? asked.triads ?? st.triads : st.triads) && !beginner, shapeOn = !triadsOn, allOn = st.all && !beginner;
   const redraw = () => renderDock(el, o);
@@ -1088,7 +1091,7 @@ export function renderDock(el: HTMLElement, o: DockInput) {
     if (so?.ok) draws(so.chord, their!.frets);
     if (their?.frets) { const b = (names[1 - on].classList.contains('pc') ? names[1 - on] : names[1 - on].querySelector('.pc'))!, g = fretString({ frets: their.frets } as Voicing); b.setAttribute('data-grip', g); b.setAttribute('aria-label', `${so!.ok ? so!.chord.name : ''}, ${g}`); }
     const roleOf = (i: number) => o.pair?.items[i].role ?? 'sel', handed = (i: number, ch: TypedChord | null, fr: Frets | null) => byHand(ch, fr, roleOf(i), fr ? `Change ${ch?.name ?? 'this'}’s shape by hand${i === on ? ' (or right-click a note of it)' : ''}` : 'Several shapes are on show, or none: pick one to change it by hand', !fr);
-    if (o.grip && myFrets && !allOn) onMenu(svg, e => { if ((e.target as Element).closest('.sc-note')) { openGrip(c!, myFrets, roleOf(on), where); renderDock(el, o); } });
+    if (o.grip && myFrets && !allOn) onMenu(svg, e => { if ((e.target as Element).closest('.sc-note')) open1(c!, myFrets, roleOf(on)); });
     return H('div', { class: `pc-grid${o.pair ? '' : ' solo'}` }, ...names.map((e, i) => {
       const mine = i === on, name = o.pair ? o.pair.items[i].name : c!.name, w = opener(name, i, mine), held = e.classList.contains('pc-temp') ? e : H('span', { class: `pc-own${e.classList.contains('to') ? ' to' : ' from'}${mine ? ' on' : ''}` }, e);
       if (held === e) e.querySelector('.x-close')!.before(w.b); else held.append(w.b);

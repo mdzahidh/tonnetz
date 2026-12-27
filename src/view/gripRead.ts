@@ -58,5 +58,3 @@ export function nameGrip(g: Frets, spell: Spell, now?: TypedChord | null): GripN
   const has = new Set(pcs);
   return { chord, others: others.slice(0, 2), without: chord ? chord.formula.filter((_, i) => !has.has(pcOf(chord.notes[i]))) : [] };
 }
-/** an interval as a word: 5 is "5th" */
-export const ordinal = (l: string) => l === '1' ? 'root' : l.replace(/\d+$/, n => n + (/1\d$/.test(n) ? 'th' : n.endsWith('1') ? 'st' : n.endsWith('2') ? 'nd' : n.endsWith('3') ? 'rd' : 'th'));

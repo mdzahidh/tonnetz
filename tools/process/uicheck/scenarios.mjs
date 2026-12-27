@@ -583,14 +583,14 @@ const gen = await pg.$$eval('aside.panel .pane:not([hidden]) .genre', e => e.map
       const look = () => pg.evaluate(() => { const css = (q, k) => [...new Set([...document.querySelectorAll(q)].map(e => getComputedStyle(e)[k]))].join(' + ');
         const probe = v => { const e = document.createElement('i'); e.style.color = v; document.body.append(e); const c = getComputedStyle(e).color; e.remove(); return c; };
         return { from: probe('var(--mv-from)'), to: probe('var(--mv-to)'), ink: probe('var(--map-ink)'), picked: css('svg.map g.sel line', 'stroke'), other: css('svg.map g.trans-base line', 'stroke'), arrows: css('svg.map g.trans path', 'stroke'), rings: css('svg.map g.trans circle', 'stroke'),
-          left: [css('.line-card .mv-from', 'color'), css('.line-diagram .cn.src', 'fill'), css('.line-diagram .n.src', 'fill'), css('.ds-subject .pc.from', 'borderTopColor')], lands: [css('.line-card .mv-to', 'color'), css('.line-diagram .cn.dst', 'fill'), css('.line-diagram .n.dst', 'stroke'), css('.line-diagram .mv', 'stroke'), css('.ds-subject .pc.to', 'borderTopColor')] }; });
+          left: [css('.line-card .mv-from', 'color'), css('.line-diagram .cn.src', 'fill'), css('.line-diagram .n.src', 'fill'), css('.pc-grid :is(.pc-own, .pc-temp).from', 'borderTopColor')], lands: [css('.line-card .mv-to', 'color'), css('.line-diagram .cn.dst', 'fill'), css('.line-diagram .n.dst', 'stroke'), css('.line-diagram .mv', 'stroke'), css('.pc-grid :is(.pc-own, .pc-temp).to', 'borderTopColor')] }; });
       for (const [key, out] of [['out|G', true], ['in|A7', false]]) { const b = pg.locator(`[data-move="${key}"]`).first(); if (!(await b.count())) { bad.push(`no move ${key}`); continue; }
         if (!(await b.isVisible())) await openLists(pg); await b.click(); await pg.waitForTimeout(700); const c = await look();
         if (c.from === c.to || c.from === c.ink || c.to === c.ink) bad.push('the two ends and the grid are not three colors');
         if (c.picked !== (out ? c.from : c.to)) bad.push(`${key}: the chord picked is ${c.picked}`); if (c.other !== (out ? c.to : c.from)) bad.push(`${key}: the other chord is ${c.other}`);
         if (c.arrows !== c.to) bad.push(`${key}: the arrows are ${c.arrows}`); if (c.rings.split(' + ').sort().join() !== [c.from, c.to].sort().join()) bad.push(`${key}: the rings are ${c.rings}`);
         if (c.left.some(x => x !== c.from)) bad.push(`${key}: the chord left is ${c.left.join(', ')}`); if (c.lands.some(x => x !== c.to)) bad.push(`${key}: the chord it lands on is ${c.lands.join(', ')}`); }
-      await pg.click('.line-card .x-close'); await pg.waitForTimeout(200); const e = await look(); const rest = () => pg.evaluate(() => { const c = (q, k) => [...new Set([...document.querySelectorAll(q)].filter(x => x.getClientRects().length).map(x => getComputedStyle(x)[k]))].join(' + '); return { rings: c('svg.map .body circle', 'stroke'), n: [...document.querySelectorAll('svg.map .body circle')].filter(x => x.getClientRects().length).length, line: c('svg.map g.pick line', 'stroke'), chip: c('.ds-subject .pc.one', 'borderTopColor') }; });
+      await pg.click('.line-card .x-close'); await pg.waitForTimeout(200); const e = await look(); const rest = () => pg.evaluate(() => { const c = (q, k) => [...new Set([...document.querySelectorAll(q)].filter(x => x.getClientRects().length).map(x => getComputedStyle(x)[k]))].join(' + '); return { rings: c('svg.map .body circle', 'stroke'), n: [...document.querySelectorAll('svg.map .body circle')].filter(x => x.getClientRects().length).length, line: c('svg.map g.pick line', 'stroke'), chip: c('.pc-grid .pc-own', 'borderTopColor') }; });
       if (e.picked !== e.from) bad.push(`with no move shown the chord picked is ${e.picked}`); let r = await rest(); if (r.rings !== e.from || r.n !== 3) bad.push(`Dm at rest: ${r.n} rings, ${r.rings}`);
       await pg.fill('#chord-in', 'F#dim7'); await pg.keyboard.press('Enter'); await pg.waitForTimeout(400); r = await rest(); if (r.rings !== e.from || r.n !== 4 || r.line !== e.from || r.chip !== e.from) bad.push(`F♯dim7: ${r.n} rings ${r.rings}, line ${r.line}, over the neck ${r.chip}`);
       // a name with no triangle to sit in covers no name of the map's
@@ -1602,7 +1602,7 @@ const gen = await pg.$$eval('aside.panel .pane:not([hidden]) .genre', e => e.map
   { name: 'dim-stretch', finding: 'RR2A4, decision 29', does: 'In C major at Intermediate type B° and show its triads on strings 6–4 across all boxes: the root-position shape at 7–5–3 is drawn like every other inversion, and the line under the neck says "Root position on strings 6–4: a five-fret stretch near the nut, easier higher up."',
     async run(t) { const pg = await t.open('/#0'); await pg.click('button[data-level=intermediate]'); await foldPanel(pg); await type(pg, 'B°'); await pg.waitForTimeout(150);
       await pg.locator('.dock-body button', { hasText: /^Triads$/ }).first().click(); await pg.waitForTimeout(120);
-      await pg.selectOption('.dock-body select[aria-label="Strings"]', { label: '6–4' }); await pg.waitForTimeout(120);
+      await cardOn(pg); await pg.selectOption('.chord-card select[aria-label="Strings"]', { label: '6–4' }); await pg.waitForTimeout(120);
       await pg.click('.dock-body g.boxlab.all'); await pg.waitForTimeout(150);
       const titles = await pg.$$eval('.dock-body polyline.fd-link > title', e => e.map(x => x.textContent));
       const cap = ((await pg.textContent('.dock-body')) ?? '').replace(/\s+/g, ' ');
@@ -1630,7 +1630,7 @@ const gen = await pg.$$eval('aside.panel .pane:not([hidden]) .genre', e => e.map
       let second = -1;
       for (let i = 0; i < await boxesN(); i++) { await pick(i); await agree(`G, box ${i + 1}`, 7); if (second < 0 && await pg.$('button[title^="Shape 2 of"]')) second = i; }
       if (second < 0) bad.push('no box of G offers a second shape');
-      else { await pick(second); await pg.click('button[title^="Shape 2 of"]'); await pg.waitForTimeout(120); await agree(`G, box ${second + 1}, its second shape`, 7);
+      else { await pick(second); await cardOn(pg); await pg.click('button[title^="Shape 2 of"]'); await pg.waitForTimeout(120); await agree(`G, box ${second + 1}, its second shape`, 7);
         await type(pg, 'F'); await pg.waitForTimeout(150); await agree('F, its first draw after G’s second shape', 5); }
       const alone = [];
       for (let i = 0; i < await boxesN(); i++) { await pick(i); alone.push(await label()); }

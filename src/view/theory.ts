@@ -326,3 +326,5 @@ export function practiceMoves(root: string, c: BluesChord): PracticeMove[] {
       reason, why: why.replace(/\{c\}/g, c.name) };
   });
 }
+/** an interval as a word: 5 is "5th" */
+export const ordinal = (l: string) => l === '1' ? 'root' : l.replace(/\d+$/, n => n + (/1\d$/.test(n) ? 'th' : n.endsWith('1') ? 'st' : n.endsWith('2') ? 'nd' : n.endsWith('3') ? 'rd' : 'th'));

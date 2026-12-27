@@ -2,7 +2,7 @@
 // string; a click on a note takes it off; a string is open or muted by its mark at the nut. What it makes is read as
 // the map's own Build reads its notes (gripRead.ts), and named as it changes. The map looks along; nothing is chosen until Done.
 import type { TypedChord } from './chordText';
-import { nameGrip, ordinal, type GripName, type Spell } from './gripRead';
+import { nameGrip, type GripName, type Spell } from './gripRead';
 import type { Frets } from './grips';
 import { hearButton } from './hear';
 import { onMenu } from './menu';
@@ -12,7 +12,7 @@ import { popup } from './popup';
 import { drawn } from './progRow';
 import { gripText, readGrip } from './song';
 import { H, S } from './svg';
-import { pcOf, pretty } from './theory';
+import { ordinal, pcOf, pretty } from './theory';
 import { boxes, LAST_FRET } from './voicings';
 
 export interface GripHost {
