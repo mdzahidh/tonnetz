@@ -110,7 +110,7 @@ export function schedule(slots: Timed[], from: number, meter: number): { notes: 
   let t = 0;
   const notes = slots.flatMap((s): Sound[] => { const a = t; t += s.beats; const b = Math.max(a, from); if (s.notes?.length === 3 && s.broken) return broken(s.notes, s.beats, s.shuffle).filter(x => a + x.at >= from - 1e-6).map(x => ({ at: a + x.at - from, beats: x.beats, ms: [x.m] })); if (s.notes && s.strum && t > b) return strummed(s.notes, s.start ?? a, s.beats, s.strum, meter, b - a).map(h => ({ ...h, at: a + h.at - from })); return s.notes && t > b ? [{ at: b - from, beats: t - b, ms: s.notes }] : []; });
   const clicks: { at: number; first: boolean }[] = []; let u = 0;
-  for (const s of slots) { for (let k = Math.max(0, Math.ceil(from - u)); k < s.beats; k++) clicks.push({ at: u + k - from, first: ((s.start ?? u) + k) % meter === 0 }); u += s.beats; }
+  for (const s of slots) { const w = s.start ?? u, off = Math.ceil(w - 1e-6) - w; for (let k = off; k < s.beats - 1e-6; k++) if (u + k >= from - 1e-6) clicks.push({ at: u + k - from, first: Math.round(w + k) % meter === 0 }); u += s.beats; }
   return { notes, clicks, end: Math.max(0, t - from) };
 }
 export interface TimedPlay { bpm: number; meter: number; from: number; click(): boolean; again(): boolean;

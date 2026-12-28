@@ -5,7 +5,7 @@ import { chordOf } from '../src/view/chordRead';
 import { tonicName } from '../src/view/homeMap';
 import { broken, heard, schedule } from '../src/view/play';
 import { chordsOf, modeOf, progressionsOf } from '../src/view/progressions';
-import { clear, clearSpan, gripOf, gripText, isTriad, lengthOf, LONGEST, MOST, moveInto, moveNames, moveSong, moveSpan, moveTo, passesOf, plays, put, putAt, putPassage, readSong, remove, removeRest, removeSpan, repeatPassage, setLength, setStart, slotAt, split, usualGrip, writeSong, type Song } from '../src/view/song';
+import { beatsSaid, canPush, clear, clearSpan, gripOf, gripText, isTriad, lengthOf, LONGEST, MOST, moveInto, moveNames, moveSong, moveSpan, moveTo, passes, passesOf, plays, push, put, putAt, putPassage, readSong, remove, removeRest, removeSpan, repeatPassage, setLength, setStart, slotAt, split, startOf, swungSlots, usualGrip, writeSong, type Song } from '../src/view/song';
 import { nameOf, patternOf, PATTERNS, STRUM, strokes, strummed } from '../src/view/strum';
 import { pcOf } from '../src/view/theory';
 import { numeralFor, type Key } from '../src/view/transitions';
@@ -37,7 +37,7 @@ describe('the timeline (DO-6, DO-14)', () => {
   it('a longer chord takes its beats from what follows and a shorter one leaves a rest: every later chord keeps its beat', () => {
     expect(out(setLength(song('C_G_Am'), 6))).toBe('C.6_G.2_Am'); expect(out(setLength(song('C_G_Am'), 8))).toBe('C.8_Am'); expect(out(setLength(song('C_G_Am'), 3))).toBe('C.3_r.1_G_Am'); expect(out(setLength(song('C_r.2_Am'), 3))).toBe('C.3_r.3_Am');
     for (let n = 1; n <= 12; n++) expect(total(setLength(song('C_G_Am'), n)), String(n)).toBe(12);
-    expect(total(setLength(song('C_G', 1), 7))).toBe(11); expect(setLength(song('C'), 99).slots[0].beats).toBe(LONGEST); expect(setLength(song('C'), 0).slots[0].beats).toBe(1);
+    expect(total(setLength(song('C_G', 1), 7))).toBe(11); expect(setLength(song('C'), 99).slots[0].beats).toBe(LONGEST); expect(setLength(song('C'), 0).slots[0].beats).toBe(0.5);
   });
   it('its start moves too (F214): earlier takes from what comes before, later leaves a rest there, and its end and every later chord keep their beat', () => {
     expect(out(setStart(song('C_r.1_G.3_Am', 2), 4))).toBe('C_G_Am'); expect(setStart(song('C_r.1_G.3_Am', 2), 4).at).toBe(1);
@@ -75,7 +75,7 @@ describe('a chord made two, and a passage played alone (F243, F244)', () => {
   const of = (row: string, at = 0) => ({ slots: readSong(row, 4), at });
   it('splits at the barline nearest the middle, else in halves, the longer first', () => {
     const cut = (row: string, at: number, meter = 4) => writeSong(split(of(row, at), meter).slots, 4);
-    expect(cut('C_G7', 1)).toBe('C_G7.2_G7.2'); expect(cut('C_G7.3', 1, 3)).toBe('C_G7.2_G7.1'); expect(cut('C.3_G7.5', 1)).toBe('C.3_G7.1_G7'); expect(cut('C.8', 0)).toBe('C_C'); expect(cut('C.1', 0)).toBe('C.1');
+    expect(cut('C_G7', 1)).toBe('C_G7.2_G7.2'); expect(cut('C_G7.3', 1, 3)).toBe('C_G7.2_G7.1'); expect(cut('C.3_G7.5', 1)).toBe('C.3_G7.1_G7'); expect(cut('C.8', 0)).toBe('C_C'); expect(cut('C.1', 0)).toBe('C.0h_C.0h');
   });
   it('keeps the shape and the repeat on both halves', () => {
     const s = split(of('x3_G7.4.320001_end_C'), 4).slots; expect(s[0].grip).toEqual(s[1].grip); expect(s[0].rep).toBe(s[1].rep); expect(s[0].rep?.n).toBe(3);
@@ -193,4 +193,36 @@ describe('what a link may carry (DO-6)', () => {
       for (const b of boxes(0, false)) for (const v of boxShapes(p.pcs, p.bass, p.optional, b, p.voice, true).filter(x => plays(x.frets, c))) { const s = [{ name: c.name, beats: 4, grip: v.frets }]; expect(readSong(writeSong(s, 4), 4), `${n} ${v.frets}`).toEqual(s); } }
   });
   it('a half-diminished chord keeps the name it was written with', () => { for (const n of ['Dm7♭5', 'Dø7', 'F♯m7♭5']) { const c = chordOf(n)!; expect(readSong(writeSong([{ name: c.name, beats: 4 }], 4), 4)[0].name).toBe(c.name); } });
+});
+
+describe('a chord that comes in off the beat (F269, DO-30)', () => {
+  const at = (s: Song) => s.slots.map((_, i) => startOf(s.slots, i));
+  it('half a beat is kept in an address, and a link without one reads as it did', () => {
+    for (const t of ['C.3h_G.4h', 'C.0h_G.3h_Am', 'x2_C.1h_G.2h_end_r.0h_F']) expect(out(song(t)), t).toBe(t);
+    expect(song('C.3h').slots[0].beats).toBe(3.5);
+    for (const t of ['C.0', 'C.16h', 'C.h', 'C.-1h']) expect(song(t).slots, t).toEqual([]);
+  });
+  it('pushed, it comes in half a beat early, the one before gives way, and what follows stays; back on the beat, all as it was', () => {
+    const s = song('C_G_Am', 1), p = push(s);
+    expect(out(p)).toBe('C.3h_G.4h_Am'); expect(at(p)).toEqual([0, 3.5, 8]); expect(canPush(p)).toBe('back'); expect(push(p)).toEqual(s);
+    expect(out(push(song('C_r_Am', 2)))).toBe('C_r.3h_Am.4h');
+  });
+  it('not the first chord, not a rest, not past the longest, and not when only half a beat stands before', () => {
+    for (const [t, i] of [['C_G', 0], ['C_r_G', 1], ['C_G.16', 1], ['C.0h_G.0h', 1], ['x2_C_end_G', 1]] as const) { const s = song(t, i); expect(canPush(s), t).toBe(null); expect(push(s)).toBe(s); }
+  });
+  it('lengths and starts go by halves, and every later chord keeps its beat', () => {
+    expect(out(setLength(song('C_G_Am'), 3.5))).toBe('C.3h_r.0h_G_Am'); expect(out(setLength(song('C_G_Am'), 4.5))).toBe('C.4h_G.3h_Am');
+    expect(out(setStart(song('C_G_Am', 1), 4.5))).toBe('C.3h_G.4h_Am'); expect(out(setLength(song('C'), 0.1))).toBe('C.0h');
+  });
+  it('split: at the barline, else on a beat, a single beat in its two halves', () => {
+    expect(out(split(song('C.3h_G.4h', 1), 4))).toBe('C.3h_G.0h_G'); expect(out(split(song('C.3h_G.2h', 1), 4))).toBe('C.3h_G.0h_G.2'); expect(out(split(song('C.1'), 4))).toBe('C.0h_C.0h'); expect(out(split(song('C.0h'), 4))).toBe('C.0h');
+  });
+  it('the metronome stays on the beat, and the push is struck where it stands: halfway straight, a third before the beat in a shuffle', () => {
+    const s = push(song('C_G', 1)).slots, plan = (x: typeof s, shuffle: boolean) => schedule(passes(x).map(p => ({ notes: [48, 52, 55, 60], beats: x[p.i].beats, start: p.start, strum: strokes(patternOf('eighths'), 4, shuffle)! })), 0, 4);
+    for (const [x, sh, when] of [[s, false, 3.5], [swungSlots(s), true, 3 + 2 / 3]] as const) { const p = plan(x, sh);
+      expect(p.clicks.map(c => +c.at.toFixed(6))).toEqual([0, 1, 2, 3, 4, 5, 6, 7]); expect(p.clicks.filter(c => c.first).map(c => +c.at.toFixed(6))).toEqual([0, 4]);
+      const hits = [...new Set(p.notes.map(n => +n.at.toFixed(3)))]; expect(hits.some(h => Math.abs(h - when) < 0.03), `${hits}`).toBe(true); expect(p.end).toBeCloseTo(8); }
+  });
+  it('a triad played one note at a time keeps inside an odd length', () => { for (const b of [0.5, 1.5, 3.5, 4.5]) for (const sh of [false, true]) { const n = broken([60, 64, 67], b, sh); expect(n.length, `${b}`).toBeGreaterThan(0); for (const x of n) { expect(x.at).toBeLessThan(b); expect(x.at + x.beats).toBeLessThanOrEqual(b + 1e-6); } } });
+  it('said as a player says it', () => expect([0.5, 1, 1.5, 4].map(beatsSaid)).toEqual(['½ beat', '1 beat', '1½ beats', '4 beats']));
 });

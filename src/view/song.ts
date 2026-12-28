@@ -14,6 +14,11 @@ export interface Repeat { n: number }
 /** a chord (its name, and the shape chosen for it, if one was) or a rest, its length, and the repeat it stands in */
 export interface Slot { name: string | null; beats: number; grip?: Frets; rep?: Repeat }
 export interface Song { slots: Slot[]; at: number }
+/** the shortest a chord is, and what lengths are counted in: half a beat, so that a chord can come in on the "and" (F269) */
+export const HALF = 0.5;
+const halves = (n: number) => Math.round(n / HALF) * HALF;
+/** a length as it is said: 4 beats, 1 beat, ½ beat, 3½ beats */
+export const beatsSaid = (n: number) => `${Math.floor(n) || ''}${n % 1 ? '½' : ''} beat${n > 1 ? 's' : ''}`;
 /** as many slots as a timeline holds (five minutes at 180 a minute is 225 bars), the longest one, the most times a passage
  *  is played, and the tempos a player counts at */
 export const MOST = 480, LONGEST = 16, TIMES = 32, BPM: [number, number] = [30, 300];
@@ -51,16 +56,17 @@ export const gripOf = (s: Slot): Frets | null => { const c = s.name ? chordOf(s.
 export const isTriad = (s: Slot): boolean => { const g = gripOf(s); return !!g && threeOn(g) >= 0 && new Set(pitches(g).map(m => mod(m, 12))).size === 3 && chordOf(s.name!)?.notes.length === 3; };
 
 // ---------------------------------------------------------------- the address
+const lengthText = (n: number) => `${Math.floor(n)}${n % 1 ? 'h' : ''}`;
 const plain = (n: string) => n.replace(/♯/g, '#').replace(/♭/g, 'b').replace(/°/g, 'dim');
 /** in an address: each slot its name in plain letters ("r" a rest), its beats where they are not a whole bar, its shape
  *  where one was chosen: "Dm7.2_G7.2_Cmaj7_r.2.". A row of names alone, as links before the Composer had it, reads as a
- *  bar each. A passage repeated stands between "x3" (played three times) and "end". Read back, a shape that does not play its chord, or that no hand reaches across, is not taken: the chord gets its usual one */
-export const writeSong = (slots: Slot[], meter: number) => slots.map((s, i) => (s.rep && slots[i - 1]?.rep !== s.rep ? `x${s.rep.n}_` : '') + [s.name ? plain(s.name) : 'r', ...(s.beats !== meter || s.grip ? [s.beats] : []), ...(s.name && s.grip ? [gripText(s.grip)] : [])].join('.') + (s.rep && slots[i + 1]?.rep !== s.rep ? '_end' : '')).join('_');
+ *  bar each. "3h" is three beats and a half. A passage repeated stands between "x3" (played three times) and "end". Read back, a shape that does not play its chord, or that no hand reaches across, is not taken: the chord gets its usual one */
+export const writeSong = (slots: Slot[], meter: number) => slots.map((s, i) => (s.rep && slots[i - 1]?.rep !== s.rep ? `x${s.rep.n}_` : '') + [s.name ? plain(s.name) : 'r', ...(s.beats !== meter || s.grip ? [lengthText(s.beats)] : []), ...(s.name && s.grip ? [gripText(s.grip)] : [])].join('.') + (s.rep && slots[i + 1]?.rep !== s.rep ? '_end' : '')).join('_');
 export const readSong = (text: string, meter: number): Slot[] => { let rep: Repeat | undefined; const on = () => (rep ? { rep } : {}); return text.split('_').flatMap((x): Slot[] => {
   const times = /^x(\d+)$/.exec(x); if (times) { const n = Number(times[1]); rep = n >= 2 && n <= TIMES ? { n } : undefined; return []; }
   if (x === 'end') { rep = undefined; return []; }
-  const [n, b, g] = x.split('.'), beats = b === undefined ? meter : Math.round(Number(b));
-  if (!(beats >= 1 && beats <= LONGEST)) return [];
+  const [n, b, g] = x.split('.'), beats = b === undefined ? meter : Math.round(Number(b.replace(/h$/, ''))) + (/^\d+h$/.test(b) ? HALF : 0);
+  if (!(beats >= HALF && beats <= LONGEST)) return [];
   if (n === 'r') return [{ name: null, beats, ...on() }];
   const c = chordOf(n.replace('dim', '°')), grip = c && g ? readGrip(g) : null;
   return c ? [{ name: c.name, beats, ...(grip && plays(grip, c) && inReach(grip) ? { grip } : {}), ...on() }] : [];
@@ -136,7 +142,7 @@ export const change = ({ slots, at }: Song, to: Partial<Slot>): Song => keep(slo
 /** longer takes its beats from what follows, shorter leaves a rest, so every later chord keeps its beat; at the end the
  *  timeline itself grows or shrinks */
 export function setLength({ slots, at }: Song, to: number): Song {
-  const here = slots[at], beats = Math.max(1, Math.min(LONGEST, Math.round(to)));
+  const here = slots[at], beats = Math.max(HALF, Math.min(LONGEST, halves(to)));
   if (!here || beats === here.beats) return { slots, at };
   const after = slots.slice(at + 1);
   let more = beats - here.beats;
@@ -145,17 +151,18 @@ export function setLength({ slots, at }: Song, to: number): Song {
   return keep([...slots.slice(0, at), { ...here, beats }, ...after], at);
 }
 /** one chord made two, in the same time and the same shape, the first one chosen (F244): at the barline nearest its middle where
- *  it crosses one, else in halves, the first the longer */
+ *  it crosses one, else on the beat nearest it, the first the longer; one beat in two halves */
 export function split({ slots, at }: Song, meter: number): Song {
-  const s = slots[at]; if (!s || s.beats < 2 || slots.length >= MOST) return { slots, at };
-  const a = startOf(slots, at), bars = [...Array(s.beats - 1).keys()].map(k => k + 1).filter(k => (a + k) % meter === 0), n = bars.sort((x, y) => Math.abs(x - s.beats / 2) - Math.abs(y - s.beats / 2))[0] ?? Math.ceil(s.beats / 2);
+  const s = slots[at]; if (!s || s.beats < 1 || slots.length >= MOST) return { slots, at };
+  const a = startOf(slots, at), on = [...Array(Math.ceil(a + s.beats) + 1).keys()].map(b => b - a).filter(k => k >= HALF && k <= s.beats - HALF), near = (ks: number[]) => ks.sort((x, y) => Math.abs(x - s.beats / 2) - Math.abs(y - s.beats / 2) || y - x)[0];
+  const n = near(on.filter(k => (a + k) % meter === 0)) ?? near(on) ?? s.beats / 2;
   return keep([...slots.slice(0, at), { ...s, beats: n }, { ...s, beats: s.beats - n }, ...slots.slice(at + 1)], at);
 }
 /** the same from its other side (F214): its end stays where it is, and its start moves. Earlier takes its beats from what
  *  comes before, later leaves a rest there; before the first beat there is nothing to take */
 export function setStart({ slots, at }: Song, to: number): Song {
   const here = slots[at]; if (!here) return { slots, at };
-  const beats = Math.max(1, Math.min(LONGEST, startOf(slots, at) + here.beats, Math.round(to)));
+  const beats = Math.max(HALF, Math.min(LONGEST, startOf(slots, at) + here.beats, halves(to)));
   if (beats === here.beats) return { slots, at };
   const before = slots.slice(0, at), last = () => before[before.length - 1];
   let more = beats - here.beats;
@@ -163,6 +170,15 @@ export function setStart({ slots, at }: Song, to: number): Song {
   if (more < 0) { const p = last(); if (!p || p.name || p.rep !== here.rep || p.beats - more > LONGEST) before.push(restFor(here, -more)); else before[before.length - 1] = { ...p, beats: p.beats - more }; }
   return keep([...before, { ...here, beats }, ...slots.slice(at + 1)], before.length);
 }
+/** pushed: it comes in half a beat before its beat, on the "and" of the one before, whose chord gives way (F269); and back on the beat,
+ *  the chord before held on to it. Not where there is nothing before it, or only half a beat */
+export const canPush = ({ slots, at }: Song): 'early' | 'back' | null => { const p = slots[at - 1], s = slots[at]; if (!p || !s?.name || p.rep !== s.rep) return null; return startOf(slots, at) % 1 ? (s.beats > HALF ? 'back' : null) : p.beats > HALF && s.beats < LONGEST ? 'early' : null; };
+export function push(song: Song): Song {
+  const how = canPush(song), { slots, at } = song; if (!how) return song; const by = how === 'early' ? HALF : -HALF;
+  return keep(slots.map((s, i) => (i === at - 1 ? { ...s, beats: s.beats - by } : i === at ? { ...s, beats: s.beats + by } : s)), at);
+}
+/** the timeline as a shuffle plays it: what starts on the "and" starts where the strum's upstroke falls, a third of a beat before the next */
+export function swungSlots(slots: Slot[]): Slot[] { const at = (b: number) => (b % 1 ? b + 1 / 6 : b); let b = 0; return slots.map(s => { const a = b; b += s.beats; return { ...s, beats: at(b) - at(a) }; }); }
 /** moved between two others: `gap` counts the places between slots, 0 before the first */
 export const moveTo = (song: Song, gap: number): Song => moveSpan(song, song.at, song.at, gap);
 /** a passage, from slot `a` to slot `z`, moved between two others in one piece; the slot chosen in it stays chosen */
