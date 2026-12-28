@@ -16,6 +16,7 @@ const POWER = 'Played in power chords, which have no 3rd: the key says which are
 export const SONGS: Song[] = [
   s('major', HARD, 'I ♭VII IV I', 'Sweet Child o’ Mine', 'Slash', 'Guns N’ Roses', 'Verse, played in D, sounding in D♭'),
   s('major', HARD, 'I IV V', 'You Shook Me All Night Long', 'Angus and Malcolm Young', 'AC/DC', 'Verse, in G major'),
+  s('major', HARD, 'I IV V', 'I Love Rock ’n’ Roll', 'Joan Jett', 'The Blackhearts', 'Chorus, in E major'),
   s('major', HARD, 'I ♭VI ♭VII I', 'Crazy Little Thing Called Love', 'Brian May', 'Queen', 'Chorus, in D major'),
   s('major', METAL, 'I V IV I', 'Crazy Train', 'Randy Rhoads', 'Ozzy Osbourne', 'Verse, in A major', 'The riff before it is in F♯ minor, its relative minor.'),
   s('major', NINETIES, 'I IV', 'Black', 'Mike McCready and Stone Gossard', 'Pearl Jam', 'Verse, in E major'),
@@ -34,6 +35,8 @@ export const SONGS: Song[] = [
   s('major', CLASSICAL, 'I V vi iii IV I IV V', 'Canon in D', 'Johann Pachelbel', '', 'Throughout, in D major'),
   s('minor', HARD, 'i ♭VII ♭VI', 'Stairway to Heaven', 'Jimmy Page', 'Led Zeppelin', 'Solo, in A minor'),
   s('minor', HARD, 'i ♭VII ♭VI V', 'Sultans of Swing', 'Mark Knopfler', 'Dire Straits', 'Verse, in D minor'),
+  s('minor', HARD, 'i ♭VI ♭VII i', 'Ain’t Talkin’ ’bout Love', 'Eddie Van Halen', 'Van Halen', 'Main riff, played in A minor, sounding in A♭ minor', '♭VI only passes: the song is mostly i and ♭VII.'),
+  s('minor', HARD, 'i ♭VI i ♭VII ♭VI', 'Crazy on You', 'Nancy Wilson', 'Heart', 'Chorus, in A minor'),
   s('minor', METAL, 'i ♭VII ♭VI', 'Nothing Else Matters', 'Kirk Hammett and James Hetfield', 'Metallica', 'Verse, in E minor'),
   s('minor', METAL, 'i ♭VII ♭III i', 'Paranoid', 'Tony Iommi', 'Black Sabbath', 'Verse, in E minor', POWER),
   s('minor', METAL, 'i ♭VI ♭VII i', 'Hallowed Be Thy Name', 'Dave Murray and Adrian Smith', 'Iron Maiden', 'Much of the song, in E minor'),

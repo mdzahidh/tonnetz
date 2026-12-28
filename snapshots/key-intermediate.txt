@@ -27,9 +27,10 @@ Make G major home
 Progressions
 The main chords of songs players know, all in C major.
 Classic and hard rock
-Slash, Angus and Malcolm Young, Brian May
+Slash, Angus and Malcolm Young, Joan Jett, Brian May
   Sweet Child o’ Mine Slash, Guns N’ Roses C I B♭ ♭VII F IV C I Verse, played in D, sounding in D♭. Two falls of a 4th, ♭VII to IV to I: the plagal move twice, with no leading tone.
   You Shook Me All Night Long Angus and Malcolm Young, AC/DC C I F IV G V Verse, in G major. The key’s three major chords, round and round: up to the tension chord, and home.
+  I Love Rock ’n’ Roll Joan Jett, The Blackhearts C I F IV G V Chorus, in E major. The key’s three major chords, round and round: up to the tension chord, and home.
   Crazy Little Thing Called Love Brian May, Queen C I A♭ ♭VI B♭ ♭VII C I Chorus, in D major. Two major chords borrowed from the parallel minor climb by whole steps to home.
 Heavy metal
 Randy Rhoads
@@ -112,9 +113,11 @@ Make C major home
 Progressions
 The main chords of songs players know, all in A minor.
 Classic and hard rock
-Jimmy Page, Mark Knopfler
+Jimmy Page, Mark Knopfler, Eddie Van Halen, Nancy Wilson
   Stairway to Heaven Jimmy Page, Led Zeppelin Am i G ♭VII F ♭VI Solo, in A minor. Down by whole steps, and from ♭VI back to home with two notes held.
   Sultans of Swing Mark Knopfler, Dire Straits Am i G ♭VII F ♭VI E V Verse, in D minor. The bass steps down from home to V.
+  Ain’t Talkin’ ’bout Love Eddie Van Halen, Van Halen Am i F ♭VI G ♭VII Am i Main riff, played in A minor, sounding in A♭ minor. The bass climbs by whole steps to home: the Aeolian cadence. ♭VI only passes: the song is mostly i and ♭VII.
+  Crazy on You Nancy Wilson, Heart Am i F ♭VI Am i G ♭VII F ♭VI Chorus, in A minor. Home and ♭VI share two notes; the second time ♭VII comes between them, and the bass steps down.
 Heavy metal
 Kirk Hammett and James Hetfield, Tony Iommi, Dave Murray and Adrian Smith, Dimebag Darrell, Marty Friedman
   Nothing Else Matters Kirk Hammett and James Hetfield, Metallica Am i G ♭VII F ♭VI Verse, in E minor. Down by whole steps, and from ♭VI back to home with two notes held.
@@ -185,9 +188,10 @@ Make G minor home
 Progressions
 The main chords of songs players know, all in E♭ major.
 Classic and hard rock
-Slash, Angus and Malcolm Young, Brian May
+Slash, Angus and Malcolm Young, Joan Jett, Brian May
   Sweet Child o’ Mine Slash, Guns N’ Roses E♭ I D♭ ♭VII A♭ IV E♭ I Verse, played in D, sounding in D♭. Two falls of a 4th, ♭VII to IV to I: the plagal move twice, with no leading tone.
   You Shook Me All Night Long Angus and Malcolm Young, AC/DC E♭ I A♭ IV B♭ V Verse, in G major. The key’s three major chords, round and round: up to the tension chord, and home.
+  I Love Rock ’n’ Roll Joan Jett, The Blackhearts E♭ I A♭ IV B♭ V Chorus, in E major. The key’s three major chords, round and round: up to the tension chord, and home.
   Crazy Little Thing Called Love Brian May, Queen E♭ I C♭ ♭VI D♭ ♭VII E♭ I Chorus, in D major. Two major chords borrowed from the parallel minor climb by whole steps to home.
 Heavy metal
 Randy Rhoads

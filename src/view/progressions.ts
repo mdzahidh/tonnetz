@@ -118,6 +118,7 @@ export const PROGRESSIONS: Progression[] = [
   p('minor', A, 'iv ♭II V i', undefined, ['classical', 'film'], '♭II, the Neapolitan, is a predominant a half step above home.'),
   p('minor', A, 'viø7 II7 V7 i', undefined, ['jazz', 'classical'], 'viø7 and II7 are a minor ii–V into V.'),
   p('minor', B, 'i ♭VII ♭VI', undefined, ['rock', 'pop'], 'Down by whole steps, and from ♭VI back to home with two notes held.', true),
+  p('minor', B, 'i ♭VI i ♭VII ♭VI', undefined, ['rock'], 'Home and ♭VI share two notes; the second time ♭VII comes between them, and the bass steps down.', true),
   p('minor', B, 'i ♭VII ♭III i', undefined, ['rock'], '♭III, the relative major, stands between ♭VII and home, and holds two of home’s notes.'),
   p('minor', B, 'i iv ♭III ♭VI', undefined, ['rock'], 'One move, up a 4th, made twice: from home, then from ♭III.', true),
   p('minor', B, 'i ♭VII ♭VI iv i', undefined, ['rock'], 'Down by whole steps, then home from iv: natural minor throughout.'),

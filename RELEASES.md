@@ -8,7 +8,7 @@ What is new in each version of Tonnetz, newest first. The app shows the newest e
 - **Any two chords.** Pick a chord, then where it goes: the map and the neck show what each note and each finger does.
 - **Build a chord** by clicking its notes on the map, and choose its bass.
 - **The map goes round.** It has no edge any more: drag it any way, and the same notes and chords come round again.
-- **The Key tab.** What a key holds, the chords of 33 songs by guitarists you know, from Chuck Berry to Metallica, in any key, and ways to change to another key.
+- **The Key tab.** What a key holds, the chords of 36 songs by guitarists you know, from Chuck Berry to Metallica, in any key, and ways to change to another key.
 - **For Intermediate and Advanced:** a mode can be home, and triads on every set of strings.
 
 ## 0.1 · 2026-12-19

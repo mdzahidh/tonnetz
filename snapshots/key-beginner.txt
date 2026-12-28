@@ -24,8 +24,9 @@ Make G major home
 Progressions
 The main chords of songs players know, all in C major.
 Classic and hard rock
-Angus and Malcolm Young
+Angus and Malcolm Young, Joan Jett
   You Shook Me All Night Long Angus and Malcolm Young, AC/DC C F G Verse, in G major.
+  I Love Rock ’n’ Roll Joan Jett, The Blackhearts C F G Chorus, in E major.
 Heavy metal
 Randy Rhoads
   Crazy Train Randy Rhoads, Ozzy Osbourne C G F C Verse, in A major.
@@ -80,9 +81,11 @@ Make C major home
 Progressions
 The main chords of songs players know, all in A minor.
 Classic and hard rock
-Jimmy Page, Mark Knopfler
+Jimmy Page, Mark Knopfler, Eddie Van Halen, Nancy Wilson
   Stairway to Heaven Jimmy Page, Led Zeppelin Am G F Solo, in A minor.
   Sultans of Swing Mark Knopfler, Dire Straits Am G F E Verse, in D minor.
+  Ain’t Talkin’ ’bout Love Eddie Van Halen, Van Halen Am F G Am Main riff, played in A minor, sounding in A♭ minor.
+  Crazy on You Nancy Wilson, Heart Am F Am G F Chorus, in A minor.
 Heavy metal
 Kirk Hammett and James Hetfield, Tony Iommi, Dave Murray and Adrian Smith, Dimebag Darrell
   Nothing Else Matters Kirk Hammett and James Hetfield, Metallica Am G F Verse, in E minor.
@@ -133,8 +136,9 @@ Make G minor home
 Progressions
 The main chords of songs players know, all in E♭ major.
 Classic and hard rock
-Angus and Malcolm Young
+Angus and Malcolm Young, Joan Jett
   You Shook Me All Night Long Angus and Malcolm Young, AC/DC E♭ A♭ B♭ Verse, in G major.
+  I Love Rock ’n’ Roll Joan Jett, The Blackhearts E♭ A♭ B♭ Chorus, in E major.
 Heavy metal
 Randy Rhoads
   Crazy Train Randy Rhoads, Ozzy Osbourne E♭ B♭ A♭ E♭ Verse, in A major.

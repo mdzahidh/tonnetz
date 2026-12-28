@@ -130,12 +130,12 @@ describe('the Key tab’s songs (F142)', () => {
   it('each song’s progression is a row of the library, each song is there once, with who plays it, the part and its key', () => {
     const titled = SONGS.filter(x => x.title); expect(new Set(titled.map(x => x.title)).size).toBe(titled.length);
     for (const x of SONGS) expect(PROGRESSIONS.filter(p => p.mode === x.mode && p.nums === x.nums).length, `${x.title}: ${x.nums}`).toBe(1);
-    for (const x of titled) { expect(x.by, x.title).toBeTruthy(); expect(x.where, x.title).toMatch(/^[A-Z][^.]*, (often |played )?in [A-G][♭♯]?( major| minor| Dorian)?(, sounding in [A-G][♭♯]?)?$/); }
+    for (const x of titled) { expect(x.by, x.title).toBeTruthy(); expect(x.where, x.title).toMatch(/^[A-Z][^.]*, (often |played )?in [A-G][♭♯]?( major| minor| Dorian)?(, sounding in [A-G][♭♯]?( minor)?)?$/); }
   });
   it('in the song’s own key its chords are the ones its sources give', () => {
     const own: Record<string, string> = { 'Sweet Child o’ Mine': 'D C G D', 'You Shook Me All Night Long': 'G C D', 'Crazy Little Thing Called Love': 'D B♭ C D', 'Crazy Train': 'A E D A', Black: 'E A', Creep: 'G B C Cm', 'Hey Joe': 'C G D A E',
       'With or Without You': 'D A Bm G', 'Every Breath You Take': 'A F♯m D E', 'Purple Rain': 'B♭ Gm F E♭', 'Key to the Highway': 'A E D A E A E', 'Breezin’': 'Dmaj7 Bm7 Em7 A7', 'Always with Me, Always with You': 'B E F♯', 'The Spirit Carries On': 'D G D Bm E A',
-      'Stairway to Heaven': 'Am G F', 'Sultans of Swing': 'Dm C B♭ A', 'Nothing Else Matters': 'Em D C', Paranoid: 'Em D G Em', 'Hallowed Be Thy Name': 'Em C D Em', 'Cemetery Gates': 'F♯m A E D', 'A Tout le Monde': 'F♯m A B G A', 'Smells Like Teen Spirit': 'Fm B♭m A♭ D♭', 'Comfortably Numb': 'Bm A G Em Bm', 'White Room': 'Dm C G B♭ C',
+      'Stairway to Heaven': 'Am G F', 'I Love Rock ’n’ Roll': 'E A B', 'Ain’t Talkin’ ’bout Love': 'Am F G Am', 'Crazy on You': 'Am F Am G F', 'Sultans of Swing': 'Dm C B♭ A', 'Nothing Else Matters': 'Em D C', Paranoid: 'Em D G Em', 'Hallowed Be Thy Name': 'Em C D Em', 'Cemetery Gates': 'F♯m A E D', 'A Tout le Monde': 'F♯m A B G A', 'Smells Like Teen Spirit': 'Fm B♭m A♭ D♭', 'Comfortably Numb': 'Bm A G Em Bm', 'White Room': 'Dm C G B♭ C',
       'Oye Como Va': 'Am7 D7', 'The Thrill Is Gone': 'Bm7 Em7 Bm7 Gmaj7 F♯7 Bm7', 'Still Got the Blues': 'Dm7 G7 Cmaj7 Fmaj7 Bø7 E7 Am', 'Slow Dancing in a Burning Room': 'C♯m A E', 'Minor Swing': 'Am Dm E7 Am', 'Blue Bossa': 'Dø7 G7 Cm' };
     for (const [t, chords] of Object.entries(own)) { const x = SONGS.find(y => y.title === t)!, at = /(?:^|\W)in ([A-G][♭♯]?)/.exec(x.where!)![1]; expect(chordsOf(progressionOf(x), at).map(c => c.name).join(' '), t).toBe(chords); }
   });
