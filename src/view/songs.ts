@@ -3,8 +3,10 @@
 // of the record. Each song's progression is a row of the library (progressions.ts), shown in the home key. Pure: no DOM.
 import { calledKey, type KeyId } from './changeKey';
 import type { Level } from './chordRead';
-import { PROGRESSIONS, upTo, type Mode, type Progression } from './progressions';
+import { pcOf } from './theory';
+import { chordsOf, modeOf, PROGRESSIONS, upTo, type Mode, type Progression } from './progressions';
 
+type Heard = { root: string; notes: string[] };
 export interface Song { mode: 'major' | 'minor'; genre: string; nums: string;
   /** none: the progression stands by its own name */
   title?: string; by?: string; band?: string;
@@ -60,6 +62,15 @@ export const SONGS: Song[] = [
 /** its original key, and what to call it */
 export const keyOfSong = (x: Song): KeyId & { called: string } => { const k: KeyId = { tonic: x.tonic!, kind: x.mode === 'minor' ? 'm' : '' }; return { ...k, called: x.called ?? calledKey(k) }; };
 export const progressionOf = (x: Song): Progression => PROGRESSIONS.find(p => p.mode === x.mode && p.nums === x.nums)!;
+/** songs that make the very move from one chord to the other, side by side in them, in the home key (F265): the same roots and the same
+ *  notes, no 7th more or less. Not where the players leave out or change what the move is about: power chords, a chord played as a sus */
+export function songsWith(a: Heard, b: Heard, key: Parameters<typeof modeOf>[0] & { tonic: string }, lv: Level): Song[] {
+  const same = (x: Heard, y: Heard) => pcOf(x.root) === pcOf(y.root) && x.notes.length === y.notes.length && x.notes.every(n => y.notes.some(m => pcOf(m) === pcOf(n)));
+  return SONGS.filter(s => s.title && s.mode === modeOf(key) && s.note !== POWER && !/\bsus/.test(s.note ?? '') && upTo(lv)(progressionOf(s))
+    && chordsOf(s, key.tonic).some((c, i, cs) => !!cs[i + 1] && same(c, a) && same(cs[i + 1], b)));
+}
+/** "As in Hey Joe (Jimi Hendrix) and Creep (Jonny Greenwood)": two at most, in the list's order; '' for none */
+export const songsSaid = (xs: Song[]) => (xs.length ? `As in ${xs.slice(0, 2).map(s => `${s.title} (${/^A jazz standard/.test(s.by!) ? 'a jazz standard' : s.by})`).join(' and ')}.` : '');
 /** a home's songs by genre, at a level: a song comes with the level its progression comes with */
 export function songSet(mode: Mode, lv: Level): { genre: string; songs: Song[] }[] {
   // (ii–V–I in triads is Beginner's; from Intermediate it is in 7ths, as jazz plays it)

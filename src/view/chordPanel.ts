@@ -11,6 +11,7 @@ import { type TypedChord } from './chordText';
 import { info } from './info';
 import { cadencesOf, modeOf } from './progressions';
 import { changeLine } from './hear';
+import { songsSaid, songsWith } from './songs';
 import { holds, progRow, type PlayEvents } from './progRow';
 import { glyph } from './notePanel';
 import { previews, resolveSection, tritoneDiagram, type PanelEvents, type Preview } from './panel';
@@ -32,7 +33,7 @@ const voiceText = (held: string[], mv: VoiceMove[], key: { tonic: string; kind: 
   [...(held.length && !noKeeps ? [`keeps ${held.map(n => alsoPlain(n, key)).join('–')}`] : []), ...(mv.length ? [mv.map(v => `${alsoPlain(v.from, key)} → ${alsoPlain(v.to, key)} (${v.frets > 0 ? '+' : '−'}${Math.abs(v.frets)})`).join(', ')] : [])].join(' · ');
 
 /** the panel's chord, at the near end of every row, and the key's tonic */
-interface Here { name: string; root: string; notes: string[]; tonic: string; kind: string }
+interface Here { name: string; root: string; notes: string[]; tonic: string; kind: '' | 'm'; mode?: Key['mode']; /** told of in this key, where a song that makes the move is named; not among what is true in any key */ songs?: true }
 export function moveRow(m: MoveData, lv: Level, ev: PanelEvents & PlayEvents, here: Here) {
   const beginner = lv === 'beginner', of = (t: string) => ofNumeral(t, lv === 'advanced');
   // (Beginner names each chord as players write it, so a chord and its other mood can differ in name on one fret, A♭
@@ -40,6 +41,7 @@ export function moveRow(m: MoveData, lv: Level, ev: PanelEvents & PlayEvents, he
   const styles = [...new Set((m.used ?? []).flatMap(u => u.styles))], byUse = /^in /.test(m.term);
   const out = m.dir === 'out', plain = (t: string, home?: boolean) => byUse ? `Used in ${styles.slice(0, 2).join(' and ')}` : plainMove(t, !!home, { dir: m.dir, from: out ? here.name : m.other.name,
     to: out ? m.other.name : here.name, fromNotes: out ? here.notes : m.other.notes, toNotes: out ? m.other.notes : here.notes, tonic: here.tonic });
+  const said = !here.songs ? '' : songsSaid(out ? songsWith(here, m.other, here, lv) : songsWith(m.other, here, here, lv));      // (a song that makes it: F265)
   const b = H('button', { type: 'button', class: 'mrow' },
     // (P, R, L at every level: the row carries the letter of the map's badge, and its words explain it: decision 20;
     // a half-step row's arrow is Intermediate's)
@@ -52,7 +54,7 @@ export function moveRow(m: MoveData, lv: Level, ev: PanelEvents & PlayEvents, he
         ...(m.also ? [H('span', { class: 'mbadge also', title: 'Also one of the chord’s own smoothest moves: one note moves' }, m.also)] : [])),
       ...(!beginner && m.why ? [H('span', { class: 'about' }, m.why)] : []),
       // shown when the row is picked: the notes' line, the voices, any diagram
-      H('span', { class: 'more' }, ...(!beginner && m.story ? [H('q', { class: 'story' }, m.story)] : []),
+      H('span', { class: 'more' }, ...(said ? [H('span', { class: 'insong' }, said)] : []), ...(!beginner && m.story ? [H('q', { class: 'story' }, m.story)] : []),
         ...(m.noLine ? [] : [H('small', { class: 'vl' }, voiceText(m.held, m.moves, here, m.noKeeps))]), ...(beginner || !m.tritone ? [] : [tritoneDiagram(m.tritone)]))));
   b.title = ev.go ? 'Click to show this move on the map and the neck; double-click to go there' : 'Click to show this move on the map and the neck';
   // one of the six move shapes by its quality; any other chord by its own tones on the lattice
@@ -102,7 +104,7 @@ export function renderChordPanel(box: HTMLElement, typed: TypedChord, ctx: Chord
   const beginner = lv === 'beginner', adv = atLeast(lv, 'advanced'), mid = atLeast(lv, 'intermediate');
   const less = saysLess(c), rd = readIn(c, ctx, lv);
   const cap = CAP[lv];
-  const near = { name: c.name, root: c.root, notes: c.notes, tonic: ctx.key.tonic, kind: ctx.key.kind };   // (each row's near end)
+  const near = { name: c.name, root: c.root, notes: c.notes, tonic: ctx.key.tonic, kind: ctx.key.kind, mode: ctx.key.mode };   // (each row's near end)
 
   // ---- 1. what it is (notes the app cannot name: the notes and their intervals, at every level, and nothing more)
   // (a slash chord read as the chord it makes, C/A: headed as written, its name and type beside it, R7C3)
@@ -162,12 +164,12 @@ export function renderChordPanel(box: HTMLElement, typed: TypedChord, ctx: Chord
     H('p', { class: 'about' }, beginner ? `Common chords to play after ${c.name}.` : j.inside || j.isHome ? 'Common chords to play next.'
       // (a chord from outside sets up no expectation of its own in the key: its rows are where it can go, RA24)
       : 'Where it can go next.'),
-    list(rd.goes.map(g => moveRow(g, lv, ev, near)), cap)));
+    list(rd.goes.map(g => moveRow(g, lv, ev, { ...near, songs: true })), cap)));
 
   // ---- 4. what leads here
   if (rd.leads.length) box.append(section('What leads here', 'into',
     H('p', { class: 'about' }, beginner ? `Chords that lead nicely into ${c.name}.` : `Chords that come before it in ${ctx.keyName}: the ${ctx.key.mode ? 'mode' : 'key'}’s own first, then those from outside.`),
-    list(rd.leads.map(l => moveRow(l, lv, ev, near)), cap)));
+    list(rd.leads.map(l => moveRow(l, lv, ev, { ...near, songs: true })), cap)));
 
   // ---- 5. stands in for
   if (rd.subs.length) box.append(section('Stands in for', 'function',

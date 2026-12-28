@@ -134,6 +134,7 @@ these tables, so keep the format exactly.
 |---|---|---|
 | twelve-bar | The Blues view: 12 bars, three dominant 7ths, any root (`bluesPanel.ts`) | BLUES-1, BLUES-5 |
 | blues-forms | The 12-bar form and its variants, heard and put in the Composer; the moves with an add button (`bluesForms.ts`) | BLUES-6 |
+| blues-boxes | The Chord and To boxes, building a chord, Back and Forward in the Blues, told in its own terms (`bluesChords.ts`, `main.ts`) | BLUES-7 |
 | blues-notes | A note or chord clicked in the Blues view, counted from the root (`bluesContext.ts`) | BLUES-2 |
 | blues-licks | Bends, curls and slides over each chord (`theory.ts`) | BLUES-3 |
 | guide-tones | The guide tones' moves between the three chords (`bluesMoves.ts`) | BLUES-4 |

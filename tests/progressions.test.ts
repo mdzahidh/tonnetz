@@ -9,7 +9,7 @@ import { LEVELS, chordOf, family, keyChords, keySpelling, libraryLinks, readIn, 
 import { tonicName } from '../src/view/homeMap';
 import { voicing } from '../src/view/play';
 import { CADENCES, PROGRESSIONS, chordAt, chordsOf, links, modeOf, progressionsOf, titleOf, upTo } from '../src/view/progressions';
-import { progressionOf, SONGS, songSet } from '../src/view/songs';
+import { progressionOf, SONGS, songSet, songsSaid, songsWith } from '../src/view/songs';
 import { renderKeyPanel } from '../src/view/keyPanel';
 import { pcOf } from '../src/view/theory';
 import { inKey, voiceMoves, type Key } from '../src/view/transitions';
@@ -196,4 +196,15 @@ describe('what is heard is what is said (COMP-2)', () => {
           expect(shifted, `${titleOf(x)}: ${cs[i - 1].name} → ${cs[i].name}: ${a} → ${b}`).toBe(true); }
       }); }
   });
+});
+
+it('a move names a song that makes it, exactly and in this key (F265)', () => {
+  const c = (n: string) => chordOf(n)!, said = (a: string, b: string, key: Parameters<typeof songsWith>[2], lv: 'beginner' | 'intermediate' | 'advanced' = 'advanced') => songsSaid(songsWith(c(a), c(b), key, lv));
+  expect(said('C', 'G', { tonic: 'E', kind: '' })).toBe('As in Hey Joe (Jimi Hendrix).');
+  expect(said('F', 'Fm', { tonic: 'C', kind: '' })).toBe('As in Creep (Jonny Greenwood).');
+  // (the same chords from another home, with a 7th more, or turned round, are not that move)
+  expect(said('C', 'G', { tonic: 'C', kind: '' })).not.toContain('Hey Joe'); expect(said('C7', 'G', { tonic: 'E', kind: '' })).toBe(''); expect(said('Fm', 'F', { tonic: 'C', kind: '' })).toBe('');
+  // (none in a mode; none played in power chords, or with the chord changed)
+  expect(said('G', 'F', { tonic: 'G', kind: '', mode: 'mixolydian' as never })).toBe('');
+  for (const s of SONGS) for (const t of ['C', 'E♭', 'F♯']) { if (!s.title) continue; const cs = chordsOf(s, t); for (let i = 0; i + 1 < cs.length; i++) for (const x of songsWith(cs[i], cs[i + 1], { tonic: t, kind: s.mode === 'minor' ? 'm' : '' }, 'advanced')) { expect(x.mode).toBe(s.mode); expect(x.note ?? '').not.toMatch(/power chords|\bsus/); } }
 });

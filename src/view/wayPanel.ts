@@ -14,6 +14,7 @@ import { lineDiagram, type LineMove } from './lineDiagram';
 import type { Preview } from './panel';
 import { changeLine } from './hear';
 import { plainMove } from './plainWords';
+import { songsSaid, songsWith } from './songs';
 import { H } from './svg';
 import { pcOf, pretty } from './theory';
 import { inKey, ofNumeral, voiceMoves, type Key } from './transitions';
@@ -98,6 +99,18 @@ export function standIns(w: Way, ctx: ChordCtx, lv: Level): MoveData[] {
   return subs.filter(s => !seen.has(pid(s.other)) && !!seen.add(pid(s.other))).map(s => ({ ...s, dir: 'in' as const, home: false, also: undefined, ...voiceMoves(s.other.notes, w.to.notes) }));
 }
 
+/** what each note does, drawn and said, and how far it is */
+export function notesSection(from: TypedChord, to: TypedChord, m: LineMove, key: Key, lv: Level, n: (x: string) => string) {
+  const mid = atLeast(lv, 'intermediate'), other = (x: string) => to.notes.find(y => pcOf(y) === pcOf(x)) ?? x, frets = (k: number) => `${Math.abs(k)} fret${Math.abs(k) > 1 ? 's' : ''}`, li = (...k: (Node | string)[]) => H('li', {}, ...k), B = (t: string) => H('b', {}, t);
+  const stay = m.held.map(x => { const o = other(x), twoNames = pretty(o) !== pretty(x) ? `, written ${pretty(o)} in ${to.name}` : ''; return li(B(n(x)), ` stays${twoNames}`, ...(mid ? [`: ${ivIn(from, x)} of ${from.name}, ${ivIn(to, x)} of ${to.name}`] : [])); });
+  const move = [...m.moves].map(v => { const why = mid ? voiceReason(from, to, v, key) : '';
+    return mid ? li(B(`${n(v.from)} → ${n(v.to)}`), ` (${v.frets > 0 ? '+' : '−'}${Math.abs(v.frets)}): ${ivIn(from, v.from)} of ${from.name} to ${ivIn(to, v.to)} of ${to.name}`, ...(why ? [H('span', { class: 'way-why' }, `${why[0].toUpperCase()}${why.slice(1)}.`)] : []))
+      : li(B(n(v.from)), ` goes ${v.frets > 0 ? 'up' : 'down'} ${frets(v.frets)} to `, B(n(v.to))); });
+  const rest = [...(m.added ?? []).map(x => li(B(n(x)), mid ? ` is added: ${ivIn(to, x)} of ${to.name}` : ' is new')), ...(m.dropped ?? []).map(x => li(B(n(x)), ' goes'))];
+  return section('What the notes do', 'vl', H('div', { class: 'way-dia' }, lineDiagram(m, true)), H('ul', { class: 'way-notes' }, ...stay, ...move, ...rest),
+    ...(mid ? [(() => { const d = distances(pcsOf(from), pcsOf(to)); return H('p', { class: 'pdist' }, H('b', {}, `VL ${d.vl}`), info('vl'), ' · ', H('b', {}, `TD₁₂ ${d.td12.toFixed(2)}`), info('td')); })()] : []));
+}
+
 export function renderWay(box: HTMLElement, a: TypedChord, b: TypedChord, ctx: ChordCtx, lv: Level, events: ChordEvents) {
   const w = readWay(a, b, ctx, lv), { from, to } = w, mid = atLeast(lv, 'intermediate'), adv = atLeast(lv, 'advanced'), plainKey = ctx.key, n = (x: string) => alsoPlain(pretty(x), plainKey);
   const less = saysLess(from) || saysLess(to), m = wayNotes(from, to), S1 = (c: TypedChord, cls: string) => H('b', { class: cls }, c.name);
@@ -107,6 +120,7 @@ export function renderWay(box: HTMLElement, a: TypedChord, b: TypedChord, ctx: C
   const title = w.head ? H('h2', { class: 'phalf way-head' }, [w.nums, w.head].filter(Boolean).join(' · ')) : null;
   if (title) box.append(events.take ? changeLine(title, [a, b], events.take) : title);
   if (w.why) box.append(H('p', { class: 'plain' }, w.why));
+  { const said = songsSaid(songsWith(from, to, ctx.key, lv)); if (said) box.append(H('p', { class: 'plain insong' }, said)); }
   if (mid && !less) {
     const place = (c: TypedChord, cls: string) => { const j = jobIn(c, bare(ctx), lv); if (!j) return null; const word = j.inside || j.isHome ? '' : outsideWord(c, j, ctx.key);
       const said = j.isHome ? ['home', ...(j.inside ? [] : [`with ${c.notes.filter(x => !inKey(ctx.key, [x])).map(pretty).join(' and ')} from outside ${ctx.keyName}`])] : j.inside ? [j.num ? `${j.num} in ${ctx.keyName}` : `in ${ctx.keyName}`, ...(j.fn ? [j.fn] : [])] : [`outside ${ctx.keyName}`, ...(j.num ? [j.num] : []), ...(word && word !== 'outside' ? [word] : [])];
@@ -114,15 +128,7 @@ export function renderWay(box: HTMLElement, a: TypedChord, b: TypedChord, ctx: C
     const rows = [place(from, 'mv-from'), place(to, 'mv-to')].filter((x): x is HTMLParagraphElement => !!x);
     if (rows.length) box.append(H('div', { class: 'way-rows' }, ...rows));
   }
-  // ---- the notes
-  const other = (x: string) => to.notes.find(y => pcOf(y) === pcOf(x)) ?? x, frets = (k: number) => `${Math.abs(k)} fret${Math.abs(k) > 1 ? 's' : ''}`, li = (...k: (Node | string)[]) => H('li', {}, ...k), B = (t: string) => H('b', {}, t);
-  const stay = m.held.map(x => { const o = other(x), twoNames = pretty(o) !== pretty(x) ? `, written ${pretty(o)} in ${to.name}` : ''; return li(B(n(x)), ` stays${twoNames}`, ...(mid ? [`: ${ivIn(from, x)} of ${from.name}, ${ivIn(to, x)} of ${to.name}`] : [])); });
-  const move = [...m.moves].map(v => { const why = mid ? voiceReason(from, to, v, ctx.key) : '';
-    return mid ? li(B(`${n(v.from)} → ${n(v.to)}`), ` (${v.frets > 0 ? '+' : '−'}${Math.abs(v.frets)}): ${ivIn(from, v.from)} of ${from.name} to ${ivIn(to, v.to)} of ${to.name}`, ...(why ? [H('span', { class: 'way-why' }, `${why[0].toUpperCase()}${why.slice(1)}.`)] : []))
-      : li(B(n(v.from)), ` goes ${v.frets > 0 ? 'up' : 'down'} ${frets(v.frets)} to `, B(n(v.to))); });
-  const rest = [...(m.added ?? []).map(x => li(B(n(x)), mid ? ` is added: ${ivIn(to, x)} of ${to.name}` : ' is new')), ...(m.dropped ?? []).map(x => li(B(n(x)), ' goes'))];
-  box.append(section('What the notes do', 'vl', H('div', { class: 'way-dia' }, lineDiagram(m, true)), H('ul', { class: 'way-notes' }, ...stay, ...move, ...rest),
-    ...(mid ? [(() => { const d = distances(pcsOf(from), pcsOf(to)); return H('p', { class: 'pdist' }, H('b', {}, `VL ${d.vl}`), info('vl'), ' · ', H('b', {}, `TD₁₂ ${d.td12.toFixed(2)}`), info('td')); })()] : [])));
+  box.append(notesSection(from, to, m, ctx.key, lv, n));
   // ---- the scale over each (the chord-scale convention), and what changes between the two
   if (mid && !less && !from.foreignBass && !to.foreignBass) {
     const s = chordScale(from, ctx.key), t = chordScale(to, ctx.key), line = (c: TypedChord, x: typeof s, cls: string) => H('p', { class: 'way-row' }, S1(c, cls), ': ', H('b', {}, x.name), ...(x.how ? [`, ${x.how}`] : []));
@@ -139,6 +145,6 @@ export function renderWay(box: HTMLElement, a: TypedChord, b: TypedChord, ctx: C
   if (subs.length) {
     const here = { name: to.name, root: to.root, quality: '' as const };
     const ev: ChordEvents = { ...events, preview: p => events.preview(p && { ...p, here }), ...(events.go ? { go: (p: Preview) => events.go!({ ...p, here }) } : {}) };
-    box.append(section(`In place of ${from.name}`, 'sub', H('p', { class: 'about' }, `Other chords on the way to ${to.name}.`), H('div', { class: 'mrows' }, ...subs.map(s => moveRow(s, lv, ev, { name: to.name, root: to.root, notes: to.notes, tonic: ctx.key.tonic, kind: ctx.key.kind })))));
+    box.append(section(`In place of ${from.name}`, 'sub', H('p', { class: 'about' }, `Other chords on the way to ${to.name}.`), H('div', { class: 'mrows' }, ...subs.map(s => moveRow(s, lv, ev, { name: to.name, root: to.root, notes: to.notes, tonic: ctx.key.tonic, kind: ctx.key.kind, mode: ctx.key.mode })))));
   }
 }

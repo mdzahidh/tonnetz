@@ -989,6 +989,7 @@ table.harm.over .rub { color: #c2410c; }
 .mrow .more { display: none; }
 .mrow[aria-pressed="true"] .more { display: block; margin-top: 4px; }
 .mrow .more small.vl { display: block; margin-top: 4px; color: var(--mute); font-variant-numeric: tabular-nums; }
+.mrow .more .insong { display: block; margin-top: 4px; }
 .mrow .more .ttd { display: block; margin-top: 6px; }
 .mrows.rare .mrow { background: var(--soft); border-style: dashed; }
 .mrows [hidden], .prows [hidden] { display: none !important; }
