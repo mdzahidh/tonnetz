@@ -7,7 +7,7 @@ where it wants to go, and where it sits under your hands on the neck. Put chords
 **[Open Tonnetz →](https://mdzahidh.github.io/tonnetz/)** It runs in the browser on a laptop or desktop screen, in
 Safari or Chrome. Nothing to install, no account.
 
-![The Key view in G major: D7 picked, its move to G drawn voice by voice on the map, the chord's panel, and the move's two chords over the neck](docs/images/key-view.png)
+![The Key view in G major: D7 and the G it goes to, the move drawn voice by voice on the map and told in the panel, D7 in its open shape on the neck](docs/images/key-view.png)
 
 ## What it is
 
@@ -24,20 +24,21 @@ Tonnetz turns that lattice into an instrument for guitarists and their teachers:
   finger goes where. From any shape, one press shows the smoothest next shape (the voices move least) or the easiest
   (the fingers travel least): they are not always the same, and which to play is up to you.
 - **The Composer.** A progression in beats and bars, over its bass line, each chord in the shape you chose. Pick a strum,
-  a tempo and one of three recorded guitars; repeat a passage, move it all to another key, share it as a link.
+  a tempo and one of three recorded guitars; let a chord come in half a beat early; repeat a passage, move it all to another key, share it as a link. Or save it
+  as a file: tab for Guitar Pro, MusicXML for notation programs, MIDI for the rest.
 - **The key and its modes.** What a key holds, a few progressions common in rock, folk, jazz and classical music, and
   ways to change to another key. A mode can be home too, D Dorian say, and everything then counts from D.
 - **The neck.** The key's scale in its five CAGED boxes, the chord's shapes, and triads on every set of strings, with
   degrees counted the way guitarists count them (1 ♭3 4 5 ♭7).
-- **The Blues view.** The 12-bar blues in any root: its three dominant 7ths, the pentatonic and blues scales in
+- **The Blues view.** The 12-bar blues in any root: its three dominant 7ths, any chord you pick beside them, the pentatonic and blues scales in
   their boxes, and which notes fit over which chord.
 - **Three levels.** Beginner, Intermediate and Advanced. A higher level adds depth; it never contradicts a lower one.
 - **The book.** A short book on why harmony works, built on the harmonic series, with figures you can play with and
   sounds you can hear. It opens beside the map, so you can read a chapter and try it on the neck at the same time.
 
-![The Composer over the neck: a progression in bars with its bass line and a repeated passage, one chord chosen and drawn in its shape](docs/images/composer.png)
+![The Composer over the neck: a progression in bars with its bass line and a repeated passage; F, chosen, comes in half a beat early](docs/images/composer.png)
 
-![The Blues view in A: the three dominant 7ths on the map, the 12-bar form, and the minor pentatonic on the neck](docs/images/blues-view.png)
+![The Blues view in A: A7 going to D7, I7 to IV7, on the map, in the panel and on the neck](docs/images/blues-view.png)
 
 ![The book open at Chapter 17, The tritone, over the map and the neck](docs/images/book-view.png)
 
