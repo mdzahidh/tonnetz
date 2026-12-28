@@ -42,7 +42,7 @@ import { NOTATION_TIP, readChord, type TypedChord } from './chordText';
 import { scaleTip } from './scaleTip';
 import { askShape, neckAsks, bluesScale, modeScale, placeNeckLegend, renderDock, shapeDrawn, type NeckMarks } from './neckDock';
 import type { Key, Quality } from './transitions';
-import { renderBlues, renderBluesNote, renderBluesTriad, renderBluesBasics, type BluesPreview } from './bluesPanel';
+import type { BluesPreview } from './bluesPanel';
 import { bluesNumeral, bluesTriadNames, chordInBlues } from './bluesContext';
 import { INTERVALS, TD_IS, plainName, spellUp, blues, fitOver, intervalNote, markOver, moves, moveTip, pcOf, pretty, qualityName, triadAt, triadName, spelledAs, type Move, type Triad } from './theory';
 import { panZoom, slideMs, type Limit } from './panzoom';
@@ -217,7 +217,7 @@ const pickPane = H('div', { class: 'pane pane-pick' }), homePane = H('div', { cl
 const panel = H('aside', { class: 'panel', 'aria-live': 'polite' }, pickPane, homePane);
 // the Key and Blues basics: articles in the knowledge base, drawn live for the home on screen
 setWidget('keyBasics', el => { const of = [el, tonicName(mapRoot(...home), ''), { name: tonicName(...home), minor: home[1] === 'm' }] as const; void import('./keyBasics').then(m => m.renderKeyBasics(...of)); });
-setWidget('bluesBasics', el => renderBluesBasics(el, { root: bluesRoot(), chord: bluesChord }));
+setWidget('bluesBasics', el => { const of = { root: bluesRoot(), chord: bluesChord }; void import('./bluesPanel').then(m => m.renderBluesBasics(el, of)); });
 // the intervals at a glance: the book's own table (Chapter 5, F37), the same component in the lookup
 
 // ---------------------------------------------------------------- the dock
@@ -1067,6 +1067,8 @@ function drawBluesMap() {
   });
 }
 /** what is picked in the Blues, and the move shown, on the map alone */
+/** the Blues view's panel: with the page where it opens in that view, else a moment after it; drawn when it has come */
+let bluesTexts: typeof import('./bluesPanel') | null = null; { const get = () => void import('./bluesPanel').then(m => { bluesTexts = m; if (settings.mode === 'blues') draw(); }); if (settings.mode === 'blues' || document.readyState === 'complete') get(); else addEventListener('load', get, { once: true }); }
 function paintBlues() {
   if (typed) { handle.select(null); handle.chord(typedShape(typed), 'pick', pinAt); }
   else if (selNote) handle.selectNote(selNote);
@@ -1085,9 +1087,9 @@ function drawBlues() {
   const src = sourceChord(), to = pairTo(src), root = bluesRoot();
   if (src && (to || bluesChord === null)) renderPick(src, { one: c => {
     const own = selected && c === src ? triadOf(selected) : null, bn = selected && own ? bluesTriadNames(root, selected.row.root, own.kind) : null;
-    if (own && bn && chordInBlues(root, bn[0], own.kind, bn).role) renderBluesTriad(pickPane, root, bn[0] + own.kind, qualityName(own), bn[0], own.kind, bn, () => select(null)); else renderBluesChord(pickPane, root, c, settings.level);
+    if (own && bn && chordInBlues(root, bn[0], own.kind, bn).role) bluesTexts?.renderBluesTriad(pickPane, root, bn[0] + own.kind, qualityName(own), bn[0], own.kind, bn, () => select(null)); else renderBluesChord(pickPane, root, c, settings.level);
   }, way: (a, b) => renderBluesWay(pickPane, root, a, b, settings.level, takeChords) });
-  else { pairOn = false; if (selNote) { const { name: nm, alt } = noteNames(selNote); renderBluesNote(pickPane, root, nm, alt, () => selectNote(null), settings.level); } }
+  else { pairOn = false; if (selNote) { const { name: nm, alt } = noteNames(selNote); bluesTexts?.renderBluesNote(pickPane, root, nm, alt, () => selectNote(null), settings.level); } }
   paintBlues();
   showCard(baseChord());
   const pick = typed ? 'typed ' + typed.name : selected ? selected.place.join() : selNote ? 'n' + selNote.join() : to ? 'way ' + src!.name : '';
@@ -1106,7 +1108,7 @@ function drawBlues() {
 function drawHomePane() {
   if (settings.mode !== 'blues') { renderKeyPanel(homePane, keyOf(), keyName(), settings.level, keyEv); return; }
   const b = blues(bluesRoot());
-  renderBlues(homePane, { root: bluesRoot(), relMajor: spellUp(bluesRoot(), 2, 3), chord: bluesChord, bar: bluesBarIdx, lead: bluesLead(), level: settings.level }, {
+  bluesTexts?.renderBlues(homePane, { root: bluesRoot(), relMajor: spellUp(bluesRoot(), 2, 3), chord: bluesChord, bar: bluesBarIdx, lead: bluesLead(), level: settings.level }, {
     bar: i => { const c = b.chords.indexOf(b.form[i]); clearTyped(); [bluesBarIdx, bluesChord] = bluesBarIdx === i ? [null, null] : [i, c]; selected = null; selNote = null; typed = null; draw(); },
     preview: p => { if (p) showMove(p); else endLook(); }, take: takeChords, form: xs => { composer.takeBars(xs); flashComposer(); }, sound: bluesSound,
   });

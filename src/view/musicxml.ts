@@ -41,6 +41,6 @@ export function musicXmlOf(song: Song4): string {
       + b.beats.map(x => (x.chord === undefined ? '' : harmony(slots[x.chord])) + beat(x)).join('')
       + (b.times > 2 ? `<direction placement="above"><direction-type><words>Play ${b.times} times</words></direction-type></direction>` : '')
       + (b.times > 1 ? `<barline location="right"><bar-style>light-heavy</bar-style><repeat direction="backward" times="${b.times}"/></barline>` : i === bars.length - 1 ? '<barline location="right"><bar-style>light-heavy</bar-style></barline>' : '') + '</measure>'; };
-  return `<?xml version="1.0" encoding="UTF-8"?>\n<!DOCTYPE score-partwise PUBLIC "-//Recordare//DTD MusicXML 4.0 Partwise//EN" "http://www.musicxml.org/dtds/partwise.dtd">\n<score-partwise version="4.0"><work><work-title>${xml(title)}</work-title></work><identification><encoding><software>Tonnetz</software></encoding></identification>`
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<score-partwise version="4.0"><work><work-title>${xml(title)}</work-title></work><identification><encoding><software>Tonnetz</software></encoding></identification>`
     + `<part-list><score-part id="P1"><part-name>Guitar</part-name><score-instrument id="P1-I1"><instrument-name>Guitar</instrument-name></score-instrument><midi-instrument id="P1-I1"><midi-channel>1</midi-channel><midi-program>${(PROGRAM[sound] ?? 24) + 1}</midi-program></midi-instrument></score-part></part-list>\n<part id="P1">\n${bars.map(measure).join('\n')}\n</part></score-partwise>\n`;
 }

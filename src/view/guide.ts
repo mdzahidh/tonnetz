@@ -4,12 +4,15 @@
 import { ARTICLES, bookIcon, open as openKB, term } from './kbLink';
 import { popup } from './popup';
 import { H, S } from './svg';
-import { MAP_TIPS, NECK_TIPS, RANK, tipFits, tipText, type Lv, type Tip } from './tips';
+import type { Lv, Tip } from './tips';
 
 const EVERY = 45_000;
 
 /** what a help card holds: its name, its articles (in order, for one view each), its tips */
-interface Spec { name: string; label: string; store: string; links: [string, Tip['view'], Lv?][]; tips: Tip[] }
+interface Spec { name: string; label: string; store: string; links: [string, Tip['view'], Lv?][]; tips: 'MAP_TIPS' | 'NECK_TIPS' }
+const RANK: Record<Lv, number> = { beginner: 0, intermediate: 1, advanced: 2 };
+/** the tips' words, a moment after the page: no first view shows them */
+const words = new Promise<typeof import('./tips')>(ok => { const get = () => void import('./tips').then(ok); if (document.readyState === 'complete') get(); else addEventListener('load', get, { once: true }); });
 // ---- the learner's level: Beginner sees the first articles and only how-to tips, without the distances
 let level: Lv = 'intermediate';
 const guides: (() => void)[] = [];
@@ -23,7 +26,7 @@ const MAP: Spec = {
     ['vl', 'key', 'intermediate'], ['td', 'key', 'intermediate'],
     ['bluesBasics', 'blues'], ['bends', 'blues'],
     ['bluesMoves', 'blues', 'intermediate']],
-  tips: MAP_TIPS,
+  tips: 'MAP_TIPS',
 };
 const NECK: Spec = {
   name: 'On guitar', label: 'Help with the neck', store: 'harmonica-tip-neck',
@@ -32,7 +35,7 @@ const NECK: Spec = {
     ['modes', 'key', 'intermediate'],
     ['pentatonic', 'blues'], ['bluesScale', 'blues', 'intermediate'], ['majorPentatonic', 'blues', 'intermediate'],
     ['blue3', 'blues']],
-  tips: NECK_TIPS,
+  tips: 'NECK_TIPS',
 };
 /** every article the help cards link to (the book's tests check each lands in the book, decision 39) */
 export const GUIDE_LINKS = [...MAP.links, ...NECK.links].map(([id]) => id);
@@ -57,7 +60,7 @@ export interface Guide { el: HTMLElement; setMode(blues: boolean): void }
 /** a help mark that opens a card (closed at first; a click outside or Esc closes it). inBar: a smaller mark set in
  *  a panel (the neck), its card opening up where there is no room below */
 function help(spec: Spec, inBar = false): Guide {
-  const TIPS = spec.tips, TIP_STORE = spec.store;
+  let TIPS: Tip[] = [], said: typeof import('./tips'); const TIP_STORE = spec.store;
   let blues = false, open = false;
   // the head: a help mark (a ? in a ring, in the text's color); open, the card drops over the legend
   const head = H('button', { type: 'button', class: 'gd-head', 'aria-expanded': String(open), 'aria-label': spec.label, title: `${spec.label}: articles, and a tip` }, helpIcon());
@@ -82,11 +85,11 @@ function help(spec: Spec, inBar = false): Guide {
 
   // the tips for this view: the two kinds in turn (how to use the app, then a fact), each kind in its order,
   // starting from a random one that is not last visit's first
-  const pool = () => TIPS.map((t, i) => [t, i] as const).filter(([t]) => t.view === (blues ? 'blues' : 'key') && tipFits(t, level));
+  const pool = () => TIPS.map((t, i) => [t, i] as const).filter(([t]) => t.view === (blues ? 'blues' : 'key') && said.tipFits(t, level));
   let at = -1;
   const show = (i: number) => {
     at = i; const t = TIPS[i];
-    text.textContent = tipText(t, level);
+    text.textContent = said.tipText(t, level);
     label.textContent = t.kind === 'app' ? 'Tip' : 'Did you know?';
     label.classList.toggle('lore', t.kind === 'lore');
     more.title = `Read more in the book`; more.hidden = !t.kb || !ARTICLES.has(t.kb);
@@ -94,7 +97,7 @@ function help(spec: Spec, inBar = false): Guide {
   };
   const lastOf: Record<Tip['kind'], number> = { app: -1, lore: -1 };
   const step = () => {
-    const p = pool(), cur = TIPS[at]?.kind ?? 'lore', other = cur === 'app' ? 'lore' : 'app';
+    const p = pool(); if (!p.length) return; const cur = TIPS[at]?.kind ?? 'lore', other = cur === 'app' ? 'lore' : 'app';
     const kind = p.some(([t]) => t.kind === other) ? other : p.some(([t]) => t.kind === cur) ? cur : p[0][0].kind, list = p.filter(([t]) => t.kind === kind);
     const k = list.findIndex(([, i]) => i === lastOf[kind]);
     const i = list[(k + 1) % list.length][1];
@@ -102,12 +105,12 @@ function help(spec: Spec, inBar = false): Guide {
   };
   more.addEventListener('click', () => { const kb = TIPS[at].kb; if (kb) openKB(kb); });
   next.addEventListener('click', step);
-  {
+  void words.then(m => { said = m; TIPS = m[spec.tips];
     const p = pool(), last = Number(localStorage.getItem(TIP_STORE));
     const choices = p.filter(([, i]) => i !== last);
     const i = choices[Math.floor(Math.random() * choices.length)][1];
-    lastOf[TIPS[i].kind] = i; show(i);
-  }
+    lastOf[TIPS[i].kind] = i; show(i); if (open) sync();
+  });
   // another every so often, but never under the reader's pointer or focus, nor while the tab is hidden
   let busy = false;
   el.addEventListener('pointerenter', () => { busy = true; });

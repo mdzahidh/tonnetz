@@ -5,6 +5,37 @@ decisions taken on your behalf and why, tasks shelved and the question each wait
 musical grounds with the reason, and the test results. Review it when you are back; a decision you would have
 made differently becomes a feedback item.
 
+## 2026-12-28 · v0.2 finished (Claude Opus 5.6)
+
+**Tasks done** (F269). F267 (b0359aa): a click on what is chosen lets it go. F268 (37a74a2): what is chosen bends with the map into the
+circle of fifths. F213 and F265 (7a9ada7): the Blues view has the Chord and "To" boxes, building, Back and Forward; a move names
+a song that makes it. Half beats (3af74b2): a chord can come in half a beat early. F122 (3578e18): a song saved as a file for
+Guitar Pro 7 and 8, as MusicXML, or as MIDI. Release notes, roadmap, README with four new pictures (28a007c, 7fdbeb8). Nothing pushed or deployed.
+
+**Decisions taken.**
+- A chord comes in early by one row in its menu, Push, or by its edge with ⌥ (Alt) held; an edge dragged plainly still goes by whole beats, so
+  nobody makes half beats by accident. Its name stays at the barline.
+- In a shuffle a push is struck a third of a beat before the next, where the strum's upstroke falls. With the sixteenths strum the
+  shuffle is one of sixteenths: eighths stay even, and so does a push. This changed how triads sound with that one strum.
+- MusicXML is standard notation, each note marked with its string and fret; tab is the Guitar Pro file's. The two together in one
+  file would play every note twice in some programs.
+- MIDI plays repeats out and holds the shuffle as it sounds; the other two write the repeat signs and the word, as print does.
+- A repeat that starts inside a bar cuts that bar in two in the file, each part with its own count.
+- To stay within the first-load budget (it had grown to 258 KB, of 250), the Blues panel and the tips' texts now come a moment after the page: 249 KB.
+
+**Not tested.** The Guitar Pro file has not been opened in Guitar Pro: the format is not published, ours follows an open-source reader
+(alphaTab), which reads every note of it back. Nor were the files opened in MuseScore, Sibelius or Dorico; the MusicXML passes the
+format's official schema. Nothing was tried by ear.
+
+**To look at later.** Opened from a link with a chord far outside the key (D7 in D♭ major), the neck can show a box that has no shape
+of it; its other boxes do.
+
+**Waits on you.** The word to publish and to set the tag v0.2; opening one Guitar Pro file; a listen to a pushed chord, straight and shuffled.
+
+**Tests.** bin/test: 1197 passed, golden and story whole. Complete walk, both browsers: five scenarios failed at first, none the app's fault (three
+expected what this batch changed on purpose; the 3D torus and one more were slowed by the others beside them, and the torus is now timed
+alone); all pass now. Audit: 0 High, and the first load brought back under its budget.
+
 ## 2026-12-27 · The menus, hearing a change, what fits, and the torus (Claude Opus 5.6)
 
 **Tasks done.** F240, F241, F243, F244 (f1adacc): the chord's own menu in the Composer, a passage played and looped, a chord
