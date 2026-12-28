@@ -80,6 +80,16 @@ export function covered(v: View, c: Camera, aspect: number, [x, y, z]: V3) {
     for (let i = 0; i < N; i++) for (let j = 0; j < N - i; j++) if (over(P(i, j), P(i + 1, j), P(i, j + 1)) || (i + j < N - 1 && over(P(i + 1, j), P(i + 1, j + 1), P(i, j + 1)))) return true; return false; });
 }
 
+/** what is written on the sheet, each at its place: the chords' names, then the notes' */
+export const WRITTEN: [number, number][] = [...TRIS.map((t): [number, number] => { const c = t.kind === 'up' ? 1 / 3 : 2 / 3; return [t.a + c, t.b + c]; }), ...NOTES.map((n): [number, number] => [n.a, n.b])];
+/** the order they are drawn in, the farthest first, so that a nearer one lies over a farther (F258) */
+export function backToFront(v: View, c: Camera): number[] {
+  const near = WRITTEN.map(([a, b]) => c.turn(surface(onSheet(a, b, v.roll), v.roll, v.join))[2]);
+  return near.map((_, i) => i).sort((i, j) => near[i] - near[j]);
+}
+/** how far off the sheet a name stands: clear of the small flat pieces the sheet is drawn in, and no more, or it would show through what is in front of it (F258) */
+export const LIFT = 0.02;
+
 export interface Painter { el: HTMLElement | SVGElement; draw(v: View, rest: { yaw: number; pitch: number }): void; stale(): void; free(): void }
 
 // ---------------------------------------------------------------- WebGL
@@ -122,8 +132,8 @@ in vec2 q; in vec4 at; in vec3 tag; out vec2 uv; flat out vec2 what; out float f
 float toward(vec3 p, vec3 n) { return dot(normalize(turned(n)), normalize(vec3(0., 0., dist) - turned(p - mid))); }
 void main() { vec3 n; vec3 p = surface(onSheet(at.xy), n); float side = toward(p, n) < 0. ? -1. : 1.;   // (each name is on both faces, F250: seen from behind it is turned about, so that it reads)
   float stand = turned(surface(onSheet(at.xy) + vec2(0., .05), n)).y < turned(surface(onSheet(at.xy) - vec2(0., .05), n)).y ? -1. : 1.;   // (and stands the right way up wherever the sheet has carried it, F256)
-  p = surface(onSheet(at.xy) + q * half_, n); vec3 e = turned(p + n * .012 * side - mid);
-  face = side * toward(p, n); uv = (at.zw + vec2(q.x * side * stand * .5 + .5, .5 - q.y * stand * .5)) / cells; what = tag.xy; gl_Position = lens(e); gl_Position.z -= .004 * gl_Position.w; }`;
+  p = surface(onSheet(at.xy) + q * half_, n); vec3 e = turned(p + n * ${LIFT.toFixed(3)} * side - mid);
+  face = side * toward(p, n); uv = (at.zw + vec2(q.x * side * stand * .5 + .5, .5 - q.y * stand * .5)) / cells; what = tag.xy; gl_Position = lens(e); }`;
 const NAME_F = `${COMMON}
 in vec2 uv; flat in vec2 what; in float face; out vec4 color; uniform sampler2D names; uniform vec3 paper, ink, accent, onAccent; uniform float lit;
 void main() { if (face < 0.) discard; vec4 t = texture(names, uv);
@@ -152,7 +162,7 @@ export function glPainter(label: string): Painter | null {
     const program = (vs: string, fs: string) => { const p = g.createProgram()!; for (const [t, s] of [[g.VERTEX_SHADER, vs], [g.FRAGMENT_SHADER, fs]] as const) { const h = g.createShader(t)!; g.shaderSource(h, s); g.compileShader(h); g.attachShader(p, h); }
       g.linkProgram(p); if (!g.getProgramParameter(p, g.LINK_STATUS) && !g.isContextLost()) throw new Error(`torus: ${g.getProgramInfoLog(p)} ${(g.getAttachedShaders(p) ?? []).map(h => g.getShaderInfoLog(h)).join(' ')}`);
       const at = new Map<string, WebGLUniformLocation | null>(); return { p, u: (n: string) => { if (!at.has(n)) at.set(n, g.getUniformLocation(p, n)); return at.get(n)!; } }; };
-    const buffer = (p: WebGLProgram, name: string, size: number, data: number[], each = 0) => { const i = g.getAttribLocation(p, name); g.bindBuffer(g.ARRAY_BUFFER, g.createBuffer()); g.bufferData(g.ARRAY_BUFFER, new Float32Array(data), g.STATIC_DRAW); g.enableVertexAttribArray(i); g.vertexAttribPointer(i, size, g.FLOAT, false, 0, 0); g.vertexAttribDivisor(i, each); };
+    const buffer = (p: WebGLProgram, name: string, size: number, data: number[], each = 0) => { const i = g.getAttribLocation(p, name), b = g.createBuffer(); g.bindBuffer(g.ARRAY_BUFFER, b); g.bufferData(g.ARRAY_BUFFER, new Float32Array(data), each ? g.DYNAMIC_DRAW : g.STATIC_DRAW); g.enableVertexAttribArray(i); g.vertexAttribPointer(i, size, g.FLOAT, false, 0, 0); g.vertexAttribDivisor(i, each); return b; };
     // each triangle of the map in 100 small ones, so that it bends
     const sheet = program(SHEET_V, SHEET_F), N = 10, tris: number[] = [], rims: number[] = [];
     for (const t of TRIS) { const up = t.kind === 'up', P = (i: number, j: number) => tris.push(up ? t.a + i / N : t.a + 1 - i / N, up ? t.b + j / N : t.b + 1 - j / N, up ? 1 : 0, t.own ? 1 : 0), rim = rimOf(t);
@@ -162,13 +172,12 @@ export function glPainter(label: string): Painter | null {
     // each name on its own small piece of the sheet: it bends with it, and never leans
     const name = program(NAME_V, NAME_F), { pic, cells, at } = nameSheet(), M = 8, quad: number[] = [], spots: number[] = [], tags: number[] = [];
     for (let i = 0; i < M; i++) for (let j = 0; j < M; j++) for (const [u, v] of [[0, 0], [1, 0], [0, 1], [1, 0], [1, 1], [0, 1]]) quad.push((2 * (i + u)) / M - 1, (2 * (j + v)) / M - 1);
-    for (const t of TRIS) { const c = t.kind === 'up' ? 1 / 3 : 2 / 3; spots.push(t.a + c, t.b + c, ...at.get(`t${t.name}`)!); tags.push(-1, t.own ? 1 : 0.55, 0); }
-    for (const n of NOTES) { spots.push(n.a, n.b, ...at.get(`n${n.name}`)!); tags.push(n.pc, 1, 0); }
-    const nameVao = g.createVertexArray(); g.bindVertexArray(nameVao); buffer(name.p, 'q', 2, quad); buffer(name.p, 'at', 4, spots, 1); buffer(name.p, 'tag', 3, tags, 1); g.bindVertexArray(null);
+    WRITTEN.forEach(([a, b], i) => { const t = TRIS[i], n = NOTES[i - TRIS.length]; spots.push(a, b, ...at.get(t ? `t${t.name}` : `n${n.name}`)!); tags.push(...(t ? [-1, t.own ? 1 : 0.55, 0] : [n.pc, 1, 0])); });
+    const nameVao = g.createVertexArray(); g.bindVertexArray(nameVao); buffer(name.p, 'q', 2, quad); const lists = [{ b: buffer(name.p, 'at', 4, spots, 1), k: 4, from: spots }, { b: buffer(name.p, 'tag', 3, tags, 1), k: 3, from: tags }]; g.bindVertexArray(null);
     g.bindTexture(g.TEXTURE_2D, g.createTexture()); g.texImage2D(g.TEXTURE_2D, 0, g.RGBA, g.RGBA, g.UNSIGNED_BYTE, pic); g.generateMipmap(g.TEXTURE_2D);
     g.texParameteri(g.TEXTURE_2D, g.TEXTURE_MIN_FILTER, g.LINEAR_MIPMAP_LINEAR); g.texParameteri(g.TEXTURE_2D, g.TEXTURE_WRAP_S, g.CLAMP_TO_EDGE); g.texParameteri(g.TEXTURE_2D, g.TEXTURE_WRAP_T, g.CLAMP_TO_EDGE);
     const ext = g.getExtension('EXT_texture_filter_anisotropic'); if (ext) g.texParameterf(g.TEXTURE_2D, ext.TEXTURE_MAX_ANISOTROPY_EXT, 8);
-    return { sheet, sheetVao, corners: tris.length / 4, name, nameVao, quad: quad.length / 2, names: spots.length / 4, cells };
+    return { sheet, sheetVao, corners: tris.length / 4, name, nameVao, quad: quad.length / 2, names: WRITTEN.length, lists, cells };
   };
   // the page's own colors, whatever its theme
   const read = () => { const c = document.createElement('canvas').getContext('2d', { willReadFrequently: true })!, s = getComputedStyle(el), out: Record<string, V3> = {};
@@ -183,6 +192,7 @@ export function glPainter(label: string): Painter | null {
     for (const p of [kit.sheet, kit.name]) { g.useProgram(p.p); g.uniform1f(p.u('roll'), v.roll); g.uniform1f(p.u('join_'), v.join); g.uniform1f(p.u('tip'), tip(v.join)); g.uniform1f(p.u('aspect'), aspect); g.uniform1f(p.u('dist'), c.dist); g.uniform3fv(p.u('mid'), c.mid); g.uniform2f(p.u('turn'), v.yaw, v.pitch); g.uniform4f(p.u('grid'), L3, H, MID, W.center);
       for (const [k, x] of Object.entries(colors)) if (p.u(k)) g.uniform3fv(p.u(k), x); }
     g.useProgram(kit.sheet.p); g.uniform3fv(kit.sheet.u('way'), way); g.uniform1f(kit.sheet.u('picked'), v.way === 'all' ? 0 : 1); g.disable(g.BLEND); g.depthMask(true); g.bindVertexArray(kit.sheetVao); g.drawArrays(g.TRIANGLES, 0, kit.corners);
+    const order = backToFront(v, c); for (const { b, k, from } of kit.lists) { g.bindBuffer(g.ARRAY_BUFFER, b); g.bufferSubData(g.ARRAY_BUFFER, 0, new Float32Array(order.flatMap(i => from.slice(i * k, i * k + k)))); }
     g.useProgram(kit.name.p); g.uniform1f(kit.name.u('half_'), 0.5); g.uniform1f(kit.name.u('cells'), kit.cells); g.uniform1f(kit.name.u('lit'), v.lit); g.enable(g.BLEND); g.blendFunc(g.ONE, g.ONE_MINUS_SRC_ALPHA); g.depthMask(false); g.bindVertexArray(kit.nameVao); g.drawArraysInstanced(g.TRIANGLES, 0, kit.quad, kit.names); g.depthMask(true); g.bindVertexArray(null);
   };
   el.addEventListener('webglcontextlost', e => { e.preventDefault(); kit = null; });

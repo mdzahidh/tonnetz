@@ -40,7 +40,7 @@ import { pcOf } from '../src/view/theory';
 import { resolveOf, tritoneSides } from '../src/book/figures/sharedTritone';
 import { pullOf } from '../src/book/figures/tritonePull';
 import { place, stage } from '../src/book/figures/torus3d';
-import { facing, NOTES, onSheet, TRIS } from '../src/book/figures/sheet3d';
+import { type View, WRITTEN, RT, LIFT, camera, backToFront, facing, NOTES, onSheet, TRIS } from '../src/book/figures/sheet3d';
 import { ringsOf } from '../src/book/figures/rings';
 import { rulers, TEN } from '../src/book/figures/twoRulers';
 import { boxesOf, fretText } from '../src/book/figures/boxesFig';
@@ -378,6 +378,13 @@ describe('the map in 3D', () => {
     expect(Math.hypot(...row(rows[0], 0.5)[6].map((x, i) => (i === 0 ? 0 : x - row(rows.at(-1)!, 0.5)[6][i])))).toBeLessThan(1e-6);
     // the ring: the ends of each row are its nearest part
     for (const t of [0.9, 1]) for (const b of rows) { const r = row(b, t), near = Math.max(...z(r)); expect(near - Math.max(r[0][2], r.at(-1)![2])).toBeLessThan(0.35 * (near - Math.min(...z(all(t))))); }
+  });
+  it('what is nearer lies over what is farther, however it is rolled and turned (F258)', () => {
+    for (const t of [0.15, 0.3, 0.38, 0.45, 0.7, 1]) for (const [yaw, pitch] of [[0, 0], [0.3, 0.45], [-0.6, -0.8], [2.6, 0.2]]) {
+      const v: View = { ...stage(t), yaw, pitch, lit: 0, way: 'all' }, c = camera(v, { yaw: 0, pitch: 0 }, 2), order = backToFront(v, c), z = order.map(i => c.turn(place(...WRITTEN[i], t))[2]);
+      expect([...order].sort((i, j) => i - j)).toEqual(WRITTEN.map((_, i) => i)); for (let i = 1; i < z.length; i++) expect(z[i]).toBeGreaterThanOrEqual(z[i - 1]); }
+    // a name stands clear of the flat pieces the sheet is drawn in (ten to a triangle's side), and far less than the tube is thick
+    expect(LIFT).toBeGreaterThan(RT * (1 - Math.cos((2 * Math.PI) / 3 / 10 / 2))); expect(LIFT).toBeLessThan(RT / 40);
   });
   it('the ring shows the circle of 5ths from above: home’s row on top, home at the far side, the 5ths clockwise', () => {
     const [, y] = facing(onSheet(0, 0, 1), 1, 1); expect(-y).toBeGreaterThan(0.99);     // (the sheet's back is the ring's outside)
