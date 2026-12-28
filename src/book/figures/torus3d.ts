@@ -8,20 +8,28 @@ import { S, H } from '../../view/svg';
 import { plainName } from '../../view/theory';
 import type { Level } from '../book';
 import { bar, button, choice, frame, icon, ICON, readout, still, svgBox } from './kit';
-import { camera, covered, glPainter, NOTES, onSheet, project, rimOf, seen, surface, TRIS, type Painter, type V3, type View, type Way } from './sheet3d';
+import { camera, covered, glPainter, holding, NOTES, onSheet, project, rimOf, seen, surface, TRIS, type Painter, type Shot, type V3, type View, type Way } from './sheet3d';
 import type { BookState } from './state';
 
 const PAUSE = 'M5.5 3.2v9.6M10.5 3.2v9.6', LABEL = 'The map of the app, twelve 5ths across and three major 3rds up, rolling up into a tube and then a ring. Arrow keys turn it.';
 const smooth = (x: number) => { const t = Math.min(1, Math.max(0, x)); return t * t * (3 - 2 * t); }, mix = (a: number, b: number, t: number) => a + (b - a) * t;
-/** the way from the flat map to the torus, 0 … 1, one thing at a time (F259): it rolls into a tube, the view rises above it, then its ends join */
-const ROLLED = 0.42, RISEN = 0.56;
-export const stage = (t: number) => ({ roll: smooth(t / ROLLED), join: smooth((t - RISEN) / (1 - RISEN)) });
+/** the way from the flat map to the torus, 0 … 1, one thing at a time (F259, F260): it rolls into a tube, the view rises above it, its ends join, the view goes in to the ring */
+const ROLLED = 0.38, RISEN = 0.5, JOINED = 0.87, rise = (t: number) => smooth((t - ROLLED + 0.05) / (RISEN - ROLLED + 0.05));
+export const stage = (t: number) => ({ roll: smooth(t / ROLLED), join: smooth((t - RISEN) / (JOINED - RISEN)) });
 /** the point (a, b) of the map in space, t of the way */
 export const place = (a: number, b: number, t: number): V3 => { const { roll, join } = stage(t); return surface(onSheet(a, b, roll), roll, join); };
 /** where it is seen from, unless the reader has turned it: straight on when flat, a little from one side as it rolls, to look into
  *  it as its edges meet in front; then from above, where the view holds its angle while the ring closes (F259) */
-export const rest = (t: number) => { const rise = smooth((t - ROLLED + 0.06) / (RISEN - ROLLED + 0.06)); return { yaw: -0.24 * stage(t).roll * (1 - rise), pitch: 0.95 * rise }; };
-const SECS = 3.2;                                     // seconds a half of the way takes
+export const rest = (t: number) => ({ yaw: -0.24 * stage(t).roll * (1 - rise(t)), pitch: 0.95 * rise(t) });
+/** how it is framed: at one distance, with room for every shape on the way, till the ring is closed; then once, smoothly, in to the ring (F260) */
+let framed: { aspect: number; roll: Shot; ring: Shot; end: Shot } | null = null;
+export function shot(t: number, aspect: number): Shot {
+  if (framed?.aspect !== aspect) { const looks = (from: number, to: number) => Array.from({ length: 13 }, (_, i) => { const at = from + ((to - from) * i) / 12; return { ...stage(at), ...rest(at) }; });
+    framed = { aspect, roll: holding(looks(0, RISEN), rest(0), aspect), ring: holding(looks(RISEN, JOINED), rest(1), aspect), end: holding(looks(1, 1), rest(1), aspect) }; }
+  const { roll, ring, end } = framed, far = Math.max(roll.dist, ring.dist), up = rise(t), into = smooth((t - JOINED) / (1 - JOINED));
+  return { mid: roll.mid.map((x, k) => mix(mix(x, ring.mid[k], up), end.mid[k], into)) as V3, dist: far * (end.dist / far) ** into };
+}
+const SECS = 3.6;                                     // seconds a half of the way takes
 
 const WAYS: [Way, string][] = [['all', 'All lines'], ['5ths', '5ths'], ['maj3', 'Major 3rds'], ['min3', 'Minor 3rds']];
 const SAID: Record<Exclude<Way, 'all'>, (closed: boolean) => string> = {
@@ -33,13 +41,13 @@ const SAID: Record<Exclude<Way, 'all'>, (closed: boolean) => string> = {
 export function torus3d(_st: BookState | null, p: Record<string, string>, _level: Level): HTMLElement {
   let t = 0, goal: number | null = null, yaw = 0, pitch = 0, vy = 0, vp = 0, lit = 0, way: Way = WAYS.some(([w]) => w === p.way) ? (p.way as Way) : 'all', raf = 0, then = 0, onScreen = typeof IntersectionObserver !== 'function';
   const paint: Painter = glPainter(LABEL) ?? plainPainter(), el = paint.el, out = readout();
-  const now = (): { v: View; at: { yaw: number; pitch: number } } => { const at = rest(t); return { v: { ...stage(t), yaw: at.yaw + yaw, pitch: Math.max(-1.5, Math.min(1.5, at.pitch + pitch)), lit, way }, at }; };
+  const now = (): View => { const at = rest(t); return { ...stage(t), yaw: at.yaw + yaw, pitch: Math.max(-1.5, Math.min(1.5, at.pitch + pitch)), lit, way }; };
   const say = () => {
-    const home = plainName(NOTES.find(n => n.pc === lit)!.name), closed = t > 0.985;
+    const home = plainName(NOTES.find(n => n.pc === lit)!.name), closed = t > JOINED - 0.01;
     const s = `${t < 0.015 ? 'Flat, as the app draws it.' : t < ROLLED - 0.01 ? 'The top and bottom rows come round to meet: they are the same notes.' : t < RISEN + 0.02 ? 'A tube: three major 3rds up is an octave, the same note.' : !closed ? 'The tube’s ends come round to meet: they are the same notes, twelve 5ths apart.' : 'A torus: no edge anywhere.'} ${way === 'all' ? `${home} is lit in its three places.` : SAID[way](closed)}`;
     if (out.textContent !== s) out.textContent = s;
   };
-  const draw = () => { const { v, at } = now(); paint.draw(v, at); say(); if (slide.value !== String(Math.round(t * 1000))) slide.value = String(Math.round(t * 1000)); };
+  const draw = () => { const at = t; paint.draw(now(), aspect => shot(at, aspect)); say(); if (slide.value !== String(Math.round(t * 1000))) slide.value = String(Math.round(t * 1000)); };
   // it moves by the clock and draws only while something moves and it is on screen
   const step = (at: number) => {
     raf = 0; const dt = Math.min(0.05, (at - then) / 1000); then = at;
@@ -65,7 +73,7 @@ export function torus3d(_st: BookState | null, p: Record<string, string>, _level
     const s = Math.max(0.008, (e.timeStamp - from.at) / 1000), y0 = yaw, p0 = pitch; from.at = e.timeStamp; yaw = from.yaw + dx * 0.009; pitch = from.pitch + dy * 0.009; settle(); vy = mix(vy, (yaw - y0) / s, 0.5); vp = mix(vp, (pitch - p0) / s, 0.5); el.classList.add('turning'); kick(); });
   const end = (e: PointerEvent, take: boolean) => { const f = from; from = null; el.classList.remove('turning'); if (!f) return; if (still() || e.timeStamp - f.at > 80) vy = vp = 0; if (take && !f.moved) pick(e); kick(); };
   el.addEventListener('pointerup', e => end(e as PointerEvent, true)); el.addEventListener('pointercancel', e => end(e as PointerEvent, false));
-  const pick = (e: PointerEvent) => { const r = el.getBoundingClientRect(), aspect = r.width / r.height, { v, at } = now(), c = camera(v, at, aspect);
+  const pick = (e: PointerEvent) => { const r = el.getBoundingClientRect(), aspect = r.width / r.height, v = now(), c = camera(v, shot(t, aspect));
     const near = seen(v, c, aspect).map(q => ({ q, d: Math.hypot(((q.x + 1) / 2) * r.width - (e.clientX - r.left), ((1 - q.y) / 2) * r.height - (e.clientY - r.top)) })).filter(q => q.d < Math.max(14, r.width * 0.03)).sort((a, b) => a.d - b.d).find(({ q }) => !covered(v, c, aspect, [q.x, q.y, q.z]));
     if (near) { lit = near.q.n.pc; way = 'all'; lines.set('all'); } };
   el.addEventListener('keydown', ev => { const e = ev as KeyboardEvent, d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key]; if (!d) return; e.preventDefault(); e.stopPropagation(); yaw += d[0] * 0.15; pitch += d[1] * 0.15; settle(); kick(); });
@@ -81,8 +89,8 @@ function plainPainter(): Painter {
   const W = 620, HT = 310, svg = svgBox(W, HT, LABEL); svg.setAttribute('tabindex', '0');
   const EDGES = [...new Map(TRIS.flatMap(tri => { const { kind, a, b } = tri, rim = rimOf(tri), up = kind === 'up', c: [number, number][] = up ? [[a, b], [a + 1, b], [a, b + 1]] : [[a + 1, b], [a, b + 1], [a + 1, b + 1]];
     return ([[0, 1], [0, 2], [1, 2]] as const).map(([i, j]) => { const [u, v] = [c[i], c[j]]; return [[u, v].join('|'), { u, v, way: (u[1] === v[1] ? '5ths' : u[0] === v[0] ? 'maj3' : 'min3') as Way, rim: !!rim[u[1] === v[1] ? 0 : u[0] === v[0] ? 1 : 2] }] as const; }); })).values()];
-  return { el: svg, stale() {}, free() {}, draw(v, at) {
-    const aspect = W / HT, c = camera(v, at, aspect), P = (a: number, b: number) => { const q = project(c, surface(onSheet(a, b, v.roll), v.roll, v.join), aspect); return { x: (W * (q[0] + 1)) / 2, y: (HT * (1 - q[1])) / 2, z: q[2] }; };
+  return { el: svg, stale() {}, free() {}, draw(v, shot) {
+    const aspect = W / HT, c = camera(v, shot(aspect)), P = (a: number, b: number) => { const q = project(c, surface(onSheet(a, b, v.roll), v.roll, v.join), aspect); return { x: (W * (q[0] + 1)) / 2, y: (HT * (1 - q[1])) / 2, z: q[2] }; };
     const far = Math.max(...NOTES.map(n => Math.abs(P(n.a, n.b).z)), 0.01), fade = (z: number) => (far < 0.1 ? 1 : 0.58 + 0.42 * (z / far)).toFixed(2), items: { z: number; el: SVGElement }[] = [], taken: [number, number][] = [];
     for (const { u, v: w, way, rim } of EDGES) { const ps = Array.from({ length: 5 }, (_, i) => P(mix(u[0], w[0], i / 4), mix(u[1], w[1], i / 4))), z = ps[2].z;
       items.push({ z: z - 0.02, el: S('path', { d: ps.map((q, i) => `${i ? 'L' : 'M'}${q.x.toFixed(1)} ${q.y.toFixed(1)}`).join(''), class: `book-torus-e ${way}${v.way === way ? ' on' : ''}${rim ? ' rim' : ''}`, opacity: fade(z) }) }); }

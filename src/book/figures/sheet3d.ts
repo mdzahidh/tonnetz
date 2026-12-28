@@ -55,14 +55,17 @@ export interface Camera { mid: V3; dist: number; turn(p: V3): V3 }
 const FOCAL = 3.4;                                  // (a long lens: the flat map is flat, the ring is round)
 const turned = (yaw: number, pitch: number) => { const cy = Math.cos(yaw), sy = Math.sin(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch);
   return ([x, y, z]: V3): V3 => { const u = x * cy + z * sy, w = -x * sy + z * cy; return [u, y * cp - w * sp, y * sp + w * cp]; }; };
-/** the camera: far enough to hold the whole sheet as it stands at `rest`, whichever way it has been turned since */
-export function camera(v: View, rest: { yaw: number; pitch: number }, aspect: number): Camera {
-  const ps = NOTES.map(n => surface(onSheet(n.a, n.b, v.roll), v.roll, v.join)), lo = [0, 1, 2].map(k => Math.min(...ps.map(p => p[k]))), hi = [0, 1, 2].map(k => Math.max(...ps.map(p => p[k])));
-  const mid = lo.map((l, k) => (l + hi[k]) / 2) as V3, at = turned(rest.yaw, rest.pitch), pad = 0.55;
-  const dist = Math.max(...ps.map(p => { const [x, y, z] = at([p[0] - mid[0], p[1] - mid[1], p[2] - mid[2]]); return z + FOCAL * Math.max((Math.abs(x) + pad) / aspect, Math.abs(y) + pad); }));
-  const turn = turned(v.yaw, v.pitch);
-  return { mid, dist, turn: p => turn([p[0] - mid[0], p[1] - mid[1], p[2] - mid[2]]) };
+/** where the camera stands: the point it looks at, and how far off it is */
+export interface Shot { mid: V3; dist: number }
+/** the shot that holds every one of these looks whole, with room round them; its middle is theirs, seen from the angle `from` */
+export function holding(looks: Omit<View, 'lit' | 'way'>[], from: { yaw: number; pitch: number }, aspect: number, pad = 0.55): Shot {
+  const all = looks.map(v => NOTES.map(n => surface(onSheet(n.a, n.b, v.roll), v.roll, v.join))), at = turned(from.yaw, from.pitch), ps = all.flat().map(at);
+  const [x, y, z] = [0, 1, 2].map(k => (Math.min(...ps.map(p => p[k])) + Math.max(...ps.map(p => p[k]))) / 2), w = z * Math.cos(from.pitch) - y * Math.sin(from.pitch);
+  const cy = Math.cos(from.yaw), sy = Math.sin(from.yaw), mid: V3 = [x * cy - w * sy, y * Math.cos(from.pitch) + z * Math.sin(from.pitch), x * sy + w * cy];   // (turned back into the sheet's own space)
+  const dist = Math.max(...looks.flatMap((v, i) => { const see = turned(v.yaw, v.pitch); return all[i].map(p => { const [a, b, c] = see([p[0] - mid[0], p[1] - mid[1], p[2] - mid[2]]); return c + FOCAL * Math.max((Math.abs(a) + pad) / aspect, Math.abs(b) + pad); }); }));
+  return { mid, dist };
 }
+export function camera(v: View, { mid, dist }: Shot): Camera { const turn = turned(v.yaw, v.pitch); return { mid, dist, turn: p => turn([p[0] - mid[0], p[1] - mid[1], p[2] - mid[2]]) }; }
 /** a point of space on the picture (−1 … 1 each way), and how near it is */
 export const project = (c: Camera, p: V3, aspect: number): V3 => { const [x, y, z] = c.turn(p), w = c.dist - z; return [(FOCAL * x) / aspect / w, (FOCAL * y) / w, z]; };
 /** where each note stands on the picture; front: the face to be read faces the reader, the printed one while flat, the outside once rolled */
@@ -90,7 +93,7 @@ export function backToFront(v: View, c: Camera): number[] {
 /** how far off the sheet a name stands: clear of the small flat pieces the sheet is drawn in, and no more, or it would show through what is in front of it (F258) */
 export const LIFT = 0.02;
 
-export interface Painter { el: HTMLElement | SVGElement; draw(v: View, rest: { yaw: number; pitch: number }): void; stale(): void; free(): void }
+export interface Painter { el: HTMLElement | SVGElement; draw(v: View, shot: (aspect: number) => Shot): void; stale(): void; free(): void }
 
 // ---------------------------------------------------------------- WebGL
 const COMMON = `#version 300 es
@@ -182,12 +185,12 @@ export function glPainter(label: string): Painter | null {
   // the page's own colors, whatever its theme
   const read = () => { const c = document.createElement('canvas').getContext('2d', { willReadFrequently: true })!, s = getComputedStyle(el), out: Record<string, V3> = {};
     for (const [k, v] of Object.entries(INK)) { c.clearRect(0, 0, 1, 1); c.fillStyle = s.getPropertyValue(v).trim() || '#888'; c.fillRect(0, 0, 1, 1); const d = c.getImageData(0, 0, 1, 1).data; out[k] = [d[0] / 255, d[1] / 255, d[2] / 255]; } return out; };
-  const draw: Painter['draw'] = (v, rest) => {
-    last = [v, rest]; if (g.isContextLost()) return;
+  const draw: Painter['draw'] = (v, shot) => {
+    last = [v, shot]; if (g.isContextLost()) return;
     const w = Math.round(el.clientWidth * Math.min(2, devicePixelRatio || 1)), h = Math.round(el.clientHeight * Math.min(2, devicePixelRatio || 1)); if (!w || !h) return;
     if (el.width !== w || el.height !== h) { el.width = w; el.height = h; }
     kit ??= build(); colors ??= read();
-    const aspect = w / h, c = camera(v, rest, aspect), way = [v.way === '5ths' ? 1 : 0, v.way === 'maj3' ? 1 : 0, v.way === 'min3' ? 1 : 0];
+    const aspect = w / h, c = camera(v, shot(aspect)), way = [v.way === '5ths' ? 1 : 0, v.way === 'maj3' ? 1 : 0, v.way === 'min3' ? 1 : 0];
     g.viewport(0, 0, w, h); g.clearColor(0, 0, 0, 0); g.clear(g.COLOR_BUFFER_BIT | g.DEPTH_BUFFER_BIT); g.enable(g.DEPTH_TEST); g.depthFunc(g.LEQUAL);
     for (const p of [kit.sheet, kit.name]) { g.useProgram(p.p); g.uniform1f(p.u('roll'), v.roll); g.uniform1f(p.u('join_'), v.join); g.uniform1f(p.u('tip'), tip(v.join)); g.uniform1f(p.u('aspect'), aspect); g.uniform1f(p.u('dist'), c.dist); g.uniform3fv(p.u('mid'), c.mid); g.uniform2f(p.u('turn'), v.yaw, v.pitch); g.uniform4f(p.u('grid'), L3, H, MID, W.center);
       for (const [k, x] of Object.entries(colors)) if (p.u(k)) g.uniform3fv(p.u(k), x); }

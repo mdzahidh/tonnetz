@@ -39,8 +39,8 @@ import { inKey } from '../src/view/transitions';
 import { pcOf } from '../src/view/theory';
 import { resolveOf, tritoneSides } from '../src/book/figures/sharedTritone';
 import { pullOf } from '../src/book/figures/tritonePull';
-import { rest, place, stage } from '../src/book/figures/torus3d';
-import { type View, WRITTEN, RT, LIFT, camera, backToFront, facing, NOTES, onSheet, TRIS } from '../src/book/figures/sheet3d';
+import { rest, shot, place, stage } from '../src/book/figures/torus3d';
+import { type View, WRITTEN, RT, LIFT, camera, backToFront, project, facing, NOTES, onSheet, TRIS } from '../src/book/figures/sheet3d';
 import { ringsOf } from '../src/book/figures/rings';
 import { rulers, TEN } from '../src/book/figures/twoRulers';
 import { boxesOf, fretText } from '../src/book/figures/boxesFig';
@@ -377,16 +377,23 @@ describe('the map in 3D', () => {
     for (const t of [0.42, 0.5]) for (const b of [rows[0], rows.at(-1)!]) expect(Math.min(...z(row(b, t)))).toBeGreaterThan(Math.max(...z(row(rows[1], t))));
     expect(Math.hypot(...row(rows[0], 0.5)[6].map((x, i) => (i === 0 ? 0 : x - row(rows.at(-1)!, 0.5)[6][i])))).toBeLessThan(1e-6);
     // the ring: the ends of each row are its nearest part
-    for (const t of [0.9, 1]) for (const b of rows) { const r = row(b, t), near = Math.max(...z(r)); expect(near - Math.max(r[0][2], r.at(-1)![2])).toBeLessThan(0.35 * (near - Math.min(...z(all(t))))); }
+    for (const t of [0.8, 1]) for (const b of rows) { const r = row(b, t), near = Math.max(...z(r)); expect(near - Math.max(r[0][2], r.at(-1)![2])).toBeLessThan(0.35 * (near - Math.min(...z(all(t))))); }
   });
   it('its edges meet, then the view rises above the tube, then the ring closes: the view holds its angle meanwhile (F259)', () => {
-    expect(rest(0).pitch).toBe(0); expect(Math.abs(rest(0).yaw)).toBe(0); for (const t of [0.56, 0.6, 0.8, 1]) { expect(rest(t).pitch).toBeCloseTo(0.95, 9); expect(rest(t).yaw).toBeCloseTo(0, 9); }
-    expect(rest(0.36).pitch).toBe(0); expect(stage(0.36).roll).toBeGreaterThan(0.9); expect(stage(0.42).roll).toBe(1); expect(stage(0.56).join).toBe(0);
-    for (let t = 0; t < 0.56; t += 0.02) { expect(rest(t + 0.02).pitch).toBeGreaterThanOrEqual(rest(t).pitch); expect(rest(t + 0.02).pitch - rest(t).pitch).toBeLessThan(0.16); }
+    expect(rest(0).pitch).toBe(0); expect(Math.abs(rest(0).yaw)).toBe(0); for (const t of [0.5, 0.6, 0.8, 1]) { expect(rest(t).pitch).toBeCloseTo(0.95, 9); expect(rest(t).yaw).toBeCloseTo(0, 9); }
+    expect(rest(0.33).pitch).toBeCloseTo(0, 9); expect(stage(0.33).roll).toBeGreaterThan(0.9); expect(stage(0.38).roll).toBe(1); expect(stage(0.5).join).toBe(0);
+    for (let t = 0; t < 0.5; t += 0.02) { expect(rest(t + 0.02).pitch).toBeGreaterThanOrEqual(rest(t).pitch); expect(rest(t + 0.02).pitch - rest(t).pitch).toBeLessThan(0.18); }
+  });
+  it('the view keeps one distance till the ring is closed, then goes in once; every shape on the way is whole in it (F260)', () => {
+    for (const aspect of [1.4, 2]) { const ts = [...Array(101).keys()].map(i => i / 100), ds = ts.map(t => shot(t, aspect).dist);
+      ts.forEach((t, i) => { if (t <= 0.87) expect(ds[i]).toBeCloseTo(ds[0], 9); else expect(ds[i]).toBeLessThan(ds[i - 1]); });
+      for (const t of ts) { const v: View = { ...stage(t), ...rest(t), lit: 0, way: 'all' }, c = camera(v, shot(t, aspect)); for (const n of NOTES) { const [x, y] = project(c, place(n.a, n.b, t), aspect); expect(Math.max(Math.abs(x), Math.abs(y))).toBeLessThan(1); } }
+      // (where it looks moves only while it rises and while it goes in)
+      for (const [a, b] of [[0, 0.33], [0.5, 0.87]]) shot(a, aspect).mid.forEach((x, k) => expect(shot(b, aspect).mid[k]).toBeCloseTo(x, 9)); }
   });
   it('what is nearer lies over what is farther, however it is rolled and turned (F258)', () => {
     for (const t of [0.15, 0.3, 0.38, 0.45, 0.7, 1]) for (const [yaw, pitch] of [[0, 0], [0.3, 0.45], [-0.6, -0.8], [2.6, 0.2]]) {
-      const v: View = { ...stage(t), yaw, pitch, lit: 0, way: 'all' }, c = camera(v, { yaw: 0, pitch: 0 }, 2), order = backToFront(v, c), z = order.map(i => c.turn(place(...WRITTEN[i], t))[2]);
+      const v: View = { ...stage(t), yaw, pitch, lit: 0, way: 'all' }, c = camera(v, shot(t, 2)), order = backToFront(v, c), z = order.map(i => c.turn(place(...WRITTEN[i], t))[2]);
       expect([...order].sort((i, j) => i - j)).toEqual(WRITTEN.map((_, i) => i)); for (let i = 1; i < z.length; i++) expect(z[i]).toBeGreaterThanOrEqual(z[i - 1]); }
     // a name stands clear of the flat pieces the sheet is drawn in (ten to a triangle's side), and far less than the tube is thick
     expect(LIFT).toBeGreaterThan(RT * (1 - Math.cos((2 * Math.PI) / 3 / 10 / 2))); expect(LIFT).toBeLessThan(RT / 40);
