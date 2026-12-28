@@ -27,6 +27,7 @@ import { fromBass, lookOf, moveBetween, readNotes, toggleNote } from './chordBui
 import { makeComposer, type Offer } from './composer';
 import { playedLater, soonPlayed } from './guitars';
 import { onSpace } from './spaceKey';
+import { noSystemMenu } from './systemMenu';
 import type { GripHost } from './gripEdit';
 import { buildIcon, drawn } from './progRow';
 import { renderKeyPanel, type KeyEvents } from './keyPanel';
@@ -2102,6 +2103,7 @@ window.addEventListener('resize', () => { sizePanel(); draw(); composer.fit(); }
 if (composer.linked) settings.composerOpen = true;
 if (settings.composerOpen) playedLater();
 // Space plays and pauses the Composer from anywhere (F187); folded, it opens, so that what sounds is in sight
+noSystemMenu();
 onSpace(() => { if (!composer.count()) return false; if (!settings.composerOpen) openComposer(true); composer.toggle(); return true; });
 setFront('home'); setPanel(settings.panel === 'open'); syncLayers(); syncMode(); if (settings.mode === 'blues' && home[1] === '') setHome([settings.bluesRoot, 'm']); else setHome(place.key, place.mode);
 // once the dock has its height (the first layout done), fit the map again, clear of it
