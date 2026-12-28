@@ -218,7 +218,8 @@ export function makeComposer(host: Host) {
     const lines = barL[bars - 1] + 1, one = lines === 1, sum = one ? endX(bars - 1) : 0, place = (l: number) => `top:${l * ROW}px;height:${ROW}px;`;
     el.classList.toggle('inrows', rows); track.style.width = one && over ? `${sum + 40}px` : '100%'; track.style.height = `${lines * ROW}px`; scroll.style.height = rows ? `${host.height(lines, ROW)}px` : '';
     const starts = new Set(slots.flatMap((s, i) => (s.rep && slots[i - 1]?.rep !== s.rep ? [startOf(slots, i)] : [])));
-    for (let i = 0; i <= bars; i++) {
+    // (nothing in it: no bar to count and no end to mark, only the words, F264)
+    if (slots.length) for (let i = 0; i <= bars; i++) {
       if (i === bars || i && barL[i] !== barL[i - 1]) inside.push(H('div', { class: 'cline' + (i === bars ? ' end' : ''), style: `${place(barL[i - 1])}left:${endX(i - 1)}px` }));
       if (i < bars) inside.push(H('div', { class: 'cline' + (starts.has(i * meter) ? ' rep' : ''), style: `${place(barL[i])}left:${barX[i]}px` }, String(i + 1)));
       if (i < bars) for (let k = 1; k < meter; k++) inside.push(H('i', { class: 'ctick', style: `top:${barL[i] * ROW + 10}px;left:${X(i * meter + k)}px` }));
