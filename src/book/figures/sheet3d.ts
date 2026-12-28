@@ -4,8 +4,8 @@
 //
 // The sheet: x along the 5ths, y up the rows, at the map's true lengths. Rolling (0 … 1) curls it about the line of
 // 5ths through its middle till its top row is its bottom row, three major 3rds up; the rows slide on the way by the
-// half 5th each leans (three rows up is the same note one and a half 5ths along). As it curls it tips over, its top
-// toward the reader, so that the two rows meet in front of them (F256). Joining (0 … 1) bends the tube toward the
+// half 5th each leans (three rows up is the same note one and a half 5ths along). It curls toward the reader, so that
+// the two rows meet in front of them (F256, F257): what is then outside is the sheet's back, which carries the same names. Joining (0 … 1) bends the tube toward the
 // reader, its middle line keeping its length, till its ends, twelve 5ths apart, meet in front too. Seen from above, the
 // 5ths then run clockwise with home at the far side, as on the app's circle of fifths.
 import { fret, xy, type TriKind } from '../../core/cd';
@@ -17,8 +17,8 @@ export const L3 = xy([1, 0])[0], H = xy([0, 1])[1], TAU = 2 * Math.PI;
 /** the tube's radius, and the ring's (to the tube's middle line) */
 export const RT = (3 * H) / TAU, RR = (12 * L3) / TAU;
 
-/** the map drawn: the whole torus as the key of C opens it */
-const flat = homeMap(0, '', 1), W = keyWindow(flat), MODEL = torusModel(flat, 0, '', W), MID = W.bottom + 1.5;
+/** the map drawn: the whole torus of the key of C, home's row of 5ths the third from the bottom (rolled up, it runs along the top) */
+const flat = homeMap(0, '', 1), W = { center: 0, bottom: keyWindow(flat).bottom - 1 }, MODEL = torusModel(flat, 0, '', W), MID = W.bottom + 1.5;
 const bare = (names: string[]) => ordered(names)[0].replace(/\s*\(.*$/, '').replace(/♯♯/g, '𝄪').replace(/♭♭/g, '𝄫');
 export interface Tri { kind: TriKind; a: number; b: number; name: string; own: boolean }
 export interface Note { a: number; b: number; pc: number; name: string; home: boolean }
@@ -34,19 +34,19 @@ export const rimOf = ({ kind, a, b }: Tri): [number, number, number] => {
 export const onSheet = (a: number, b: number, roll: number): [number, number] =>
   [L3 * (a + (roll * MID + (1 - roll) * b) / 2 - W.center), (b - MID) * H];
 const sinc = (t: number) => (Math.abs(t) < 1e-3 ? 1 - (t * t) / 6 : Math.sin(t) / t);
-/** how far it has tipped over: half a turn, done before it is a tube, so that its open side faces the reader as it closes; then, as the
- *  ends come round, a little more, till home's row of 5ths runs along the top of the ring: all twelve are in sight, home at the far side */
-const TOP = Math.PI / 2 - (MID * TAU) / 3;
-export const tip = (roll: number, join: number) => { const k = Math.min(1, roll / 0.6); return Math.PI * k * k * (3 - 2 * k) + TOP * join; };
+/** how far the tube turns about its own middle line as its ends come round: a twelfth, till home's row of 5ths runs along the very top of the
+ *  ring: all twelve are in sight, home at the far side */
+const TOP = Math.PI / 2 + (MID * TAU) / 3;
+export const tip = (join: number) => TOP * join;
 /** where a point of the sheet stands in space: y up, z toward the reader */
 export function surface([x, y]: [number, number], roll: number, join: number): V3 {
-  const p = (y * roll) / RT, u = y * sinc(p), d = RT * roll - y * sinc(p / 2) * Math.sin(p / 2), o = tip(roll, join), c = Math.cos(o), s = Math.sin(o);
+  const p = (y * roll) / RT, u = y * sinc(p), d = y * sinc(p / 2) * Math.sin(p / 2) - RT * roll, o = tip(join), c = Math.cos(o), s = Math.sin(o);
   const t = (x * join) / RR, r = u * s + d * c;                                   // (r: how far in front of the tube's middle line)
   return [x * sinc(t) - r * Math.sin(t), u * c - d * s, x * sinc(t / 2) * Math.sin(t / 2) + r * Math.cos(t)];
 }
 /** which way the sheet's printed side faces there */
 export const facing = ([x, y]: [number, number], roll: number, join: number): V3 => {
-  const p = (y * roll) / RT - tip(roll, join), t = (x * join) / RR; return [-Math.sin(t) * Math.cos(p), Math.sin(p), Math.cos(t) * Math.cos(p)]; };
+  const p = (y * roll) / RT + tip(join), t = (x * join) / RR; return [-Math.sin(t) * Math.cos(p), -Math.sin(p), Math.cos(t) * Math.cos(p)]; };
 
 /** what is seen: how far it is rolled and joined, how it is turned, the note lit, the family of lines brought out */
 export interface View { roll: number; join: number; yaw: number; pitch: number; lit: number; way: Way }
@@ -65,10 +65,10 @@ export function camera(v: View, rest: { yaw: number; pitch: number }, aspect: nu
 }
 /** a point of space on the picture (−1 … 1 each way), and how near it is */
 export const project = (c: Camera, p: V3, aspect: number): V3 => { const [x, y, z] = c.turn(p), w = c.dist - z; return [(FOCAL * x) / aspect / w, (FOCAL * y) / w, z]; };
-/** where each note stands on the picture; front: its printed side faces the reader */
+/** where each note stands on the picture; front: the face to be read faces the reader, the printed one while flat, the outside once rolled */
 export function seen(v: View, c: Camera, aspect: number) {
   return NOTES.map(n => { const s = onSheet(n.a, n.b, v.roll), p = surface(s, v.roll, v.join), q = project(c, p, aspect), f = facing(s, v.roll, v.join);
-    const [nx, ny, nz] = c.turn([f[0] + c.mid[0], f[1] + c.mid[1], f[2] + c.mid[2]]), e = c.turn(p); return { n, x: q[0], y: q[1], z: q[2], front: nx * -e[0] + ny * -e[1] + nz * (c.dist - e[2]) > 0 }; });
+    const [nx, ny, nz] = c.turn([f[0] + c.mid[0], f[1] + c.mid[1], f[2] + c.mid[2]]), e = c.turn(p); return { n, x: q[0], y: q[1], z: q[2], front: (nx * -e[0] + ny * -e[1] + nz * (c.dist - e[2]) > 0) === v.roll < 0.5 }; });
 }
 
 /** whether a nearer part of the sheet lies over the point (x, y) of the picture, z near */
@@ -90,8 +90,8 @@ const float RT = ${RT.toFixed(6)}, RR = ${RR.toFixed(6)};
 float sinc(float t) { return abs(t) < 1e-3 ? 1. - t * t / 6. : sin(t) / t; }
 vec2 onSheet(vec2 ab) { return vec2(grid.x * (ab.x + mix(ab.y, grid.z, roll) * .5 - grid.w), (ab.y - grid.z) * grid.y); }
 vec3 surface(vec2 s, out vec3 n) {
-  float p = s.y * roll / RT, u = s.y * sinc(p), d = RT * roll - s.y * sinc(p * .5) * sin(p * .5), t = s.x * join_ / RR, r = u * sin(tip) + d * cos(tip), f = p - tip;
-  n = vec3(-sin(t) * cos(f), sin(f), cos(t) * cos(f));
+  float p = s.y * roll / RT, u = s.y * sinc(p), d = s.y * sinc(p * .5) * sin(p * .5) - RT * roll, t = s.x * join_ / RR, r = u * sin(tip) + d * cos(tip), f = p + tip;
+  n = vec3(-sin(t) * cos(f), -sin(f), cos(t) * cos(f));
   return vec3(s.x * sinc(t) - r * sin(t), u * cos(tip) - d * sin(tip), s.x * sinc(t * .5) * sin(t * .5) + r * cos(t)); }
 vec3 turned(vec3 p) { float cy = cos(turn.x), sy = sin(turn.x), cp = cos(turn.y), sp = sin(turn.y), w = -p.x * sy + p.z * cy;
   return vec3(p.x * cy + p.z * sy, p.y * cp - w * sp, p.y * sp + w * cp); }
@@ -111,7 +111,7 @@ void main() {
   on.z *= mix(smoothstep(.25, .45, abs(fract(ab.y * 9.) - .5) * 2. ), 1., way.z);
   on *= mix(vec3(1.), mix(vec3(.3), vec3(1.), way), picked);
   bool back = !gl_FrontFacing;
-  vec3 c = mix(paper, kind.x > .5 ? major : minor_, kind.y > .5 ? 1. : .42); if (back) c = mix(c, ink, .1);   // (the back a shade darker, to be told from the front)
+  vec3 c = mix(paper, kind.x > .5 ? major : minor_, kind.y > .5 ? 1. : .42); c = mix(c, ink, .1 * (back ? 1. - roll : roll));   // (the far face a shade darker, to be told from the near one: the back while flat, the inside of the tube)
   float line = max(on.x, max(on.y, on.z)), out_ = max(on.x * way.x, max(on.y * way.y, on.z * way.z)) * picked;
   c = mix(c, mix(paper, ink, .8), line * .9); c = mix(c, accent, out_);
   vec3 rimmed = (1. - smoothstep(max(vec3(.085) - aa, 0.), vec3(.085) + aa, d)) * edge; c = mix(c, accent, max(rimmed.x, max(rimmed.y, rimmed.z)) * .75);   // (the edges that meet, as the flat map frames them)
@@ -180,7 +180,7 @@ export function glPainter(label: string): Painter | null {
     kit ??= build(); colors ??= read();
     const aspect = w / h, c = camera(v, rest, aspect), way = [v.way === '5ths' ? 1 : 0, v.way === 'maj3' ? 1 : 0, v.way === 'min3' ? 1 : 0];
     g.viewport(0, 0, w, h); g.clearColor(0, 0, 0, 0); g.clear(g.COLOR_BUFFER_BIT | g.DEPTH_BUFFER_BIT); g.enable(g.DEPTH_TEST); g.depthFunc(g.LEQUAL);
-    for (const p of [kit.sheet, kit.name]) { g.useProgram(p.p); g.uniform1f(p.u('roll'), v.roll); g.uniform1f(p.u('join_'), v.join); g.uniform1f(p.u('tip'), tip(v.roll, v.join)); g.uniform1f(p.u('aspect'), aspect); g.uniform1f(p.u('dist'), c.dist); g.uniform3fv(p.u('mid'), c.mid); g.uniform2f(p.u('turn'), v.yaw, v.pitch); g.uniform4f(p.u('grid'), L3, H, MID, W.center);
+    for (const p of [kit.sheet, kit.name]) { g.useProgram(p.p); g.uniform1f(p.u('roll'), v.roll); g.uniform1f(p.u('join_'), v.join); g.uniform1f(p.u('tip'), tip(v.join)); g.uniform1f(p.u('aspect'), aspect); g.uniform1f(p.u('dist'), c.dist); g.uniform3fv(p.u('mid'), c.mid); g.uniform2f(p.u('turn'), v.yaw, v.pitch); g.uniform4f(p.u('grid'), L3, H, MID, W.center);
       for (const [k, x] of Object.entries(colors)) if (p.u(k)) g.uniform3fv(p.u(k), x); }
     g.useProgram(kit.sheet.p); g.uniform3fv(kit.sheet.u('way'), way); g.uniform1f(kit.sheet.u('picked'), v.way === 'all' ? 0 : 1); g.disable(g.BLEND); g.depthMask(true); g.bindVertexArray(kit.sheetVao); g.drawArrays(g.TRIANGLES, 0, kit.corners);
     g.useProgram(kit.name.p); g.uniform1f(kit.name.u('half_'), 0.5); g.uniform1f(kit.name.u('cells'), kit.cells); g.uniform1f(kit.name.u('lit'), v.lit); g.enable(g.BLEND); g.blendFunc(g.ONE, g.ONE_MINUS_SRC_ALPHA); g.depthMask(false); g.bindVertexArray(kit.nameVao); g.drawArraysInstanced(g.TRIANGLES, 0, kit.quad, kit.names); g.depthMask(true); g.bindVertexArray(null);

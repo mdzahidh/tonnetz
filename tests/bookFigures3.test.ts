@@ -39,7 +39,7 @@ import { inKey } from '../src/view/transitions';
 import { pcOf } from '../src/view/theory';
 import { resolveOf, tritoneSides } from '../src/book/figures/sharedTritone';
 import { pullOf } from '../src/book/figures/tritonePull';
-import { place } from '../src/book/figures/torus3d';
+import { place, stage } from '../src/book/figures/torus3d';
 import { facing, NOTES, onSheet, TRIS } from '../src/book/figures/sheet3d';
 import { ringsOf } from '../src/book/figures/rings';
 import { rulers, TEN } from '../src/book/figures/twoRulers';
@@ -367,6 +367,9 @@ describe('the map in 3D', () => {
     // (a note on an edge is drawn at both ends, as on the map: rolled up, each stands in three places)
     for (let pc = 0; pc < 12; pc++) expect(new Set(NOTES.filter(x => x.pc === pc).map(x => place(x.a, x.b, 1).map(v => (Math.round(v * 1e6) / 1e6 + 0).toFixed(4)).join())).size).toBe(3);
   });
+  it('rolling, it never turns over: the middle of the sheet faces the reader till it is a tube (F257)', () => {
+    const b = [...new Set(NOTES.map(n => n.b))].reduce((x, y) => x + y) / 4; for (const t of [0, 0.1, 0.2, 0.3, 0.4, 0.5]) expect(facing(onSheet(0, b, stage(t).roll), stage(t).roll, 0)[2]).toBeCloseTo(1, 9);
+  });
   it('rolling, its two edges meet in front of the reader, then its two ends do (F256)', () => {
     const rows = [...new Set(NOTES.map(n => n.b))].sort((a, b) => a - b), all = (t: number) => NOTES.map(n => place(n.a, n.b, t)), z = (ps: number[][]) => ps.map(p => p[2]);
     const row = (b: number, t: number) => NOTES.filter(n => n.b === b).map(n => place(n.a, n.b, t));
@@ -377,7 +380,7 @@ describe('the map in 3D', () => {
     for (const t of [0.9, 1]) for (const b of rows) { const r = row(b, t), near = Math.max(...z(r)); expect(near - Math.max(r[0][2], r.at(-1)![2])).toBeLessThan(0.35 * (near - Math.min(...z(all(t))))); }
   });
   it('the ring shows the circle of 5ths from above: home’s row on top, home at the far side, the 5ths clockwise', () => {
-    const [, y] = facing(onSheet(0, 0, 1), 1, 1); expect(y).toBeGreaterThan(0.99);
+    const [, y] = facing(onSheet(0, 0, 1), 1, 1); expect(-y).toBeGreaterThan(0.99);     // (the sheet's back is the ring's outside)
     const row = NOTES.filter(n => n.b === 0).map(n => place(n.a, n.b, 1)), home = place(0, 0, 1); expect(home[2] - Math.min(...row.map(p => p[2]))).toBeLessThan(0.5);
     expect(place(1, 0, 1)[0]).toBeGreaterThan(home[0]);     // (seen from above, right at the far side is clockwise)
   });
