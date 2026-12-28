@@ -3664,6 +3664,8 @@ Chords that come before it in E♭ major: the key’s own first, then those from
   E♭ | I → ♭VI | Borrowed ♭VI | Home to the parallel minor’s ♭VI: the bass falls a major 3rd, one note stays (the tonic). | keeps E♭ · G → G♭ (−1), B♭ → C♭ (B) (+1)
   B♭7 | V7 → ♭VI | Deceptive cadence to ♭VI | The leading tone rises as in V7 → I, but the bass steps up a half step to ♭VI. | B♭ → C♭ (B) (+1), D → E♭ (+1), F → G♭ (+1), A♭ → G♭ (−2)
   A♭m | iv → ♭VI | Down a 3rd | iv and ♭VI share two notes, both from the parallel minor. | keeps C♭ (B)–E♭ · A♭ → G♭ (−2)
+  F♭ | ♭II → ♭VI | Up a 5th | The root rises a 5th: the circle of 5ths run backward, a softer, lighter move. | keeps C♭ (B) · F♭ (E) → E♭ (−1), A♭ → G♭ (−2)
+  G♭ | ♭III → ♭VI | Down a 5th | The root falls a 5th (up a 4th): the strongest root motion, one step around the circle of 5ths. | keeps G♭ · B♭ → C♭ (B) (+1), D♭ → E♭ (+2)
   C7 | subV7/♭VI → ♭VI | Tritone substitute | The same tritone as the dominant 7th, with the bass a half step above the target. | C → C♭ (B) (−1), E → E♭ (−1), G → G♭ (−1), B♭ → C♭ (B) (+1)
 Cadences
 Ways to end a phrase with C♭.
@@ -3810,6 +3812,7 @@ From E♭: VL 3 · TD₁₂ 7.21
 Where it goes
 Where it can go next.
   A♭ | ♭III → IV | Up a whole step | The root rises a whole step: no note is shared, every voice moves. | G♭ → A♭ (+2), B♭ → C (+2), D♭ → E♭ (+2)
+  C♭ | ♭III → ♭VI | Down a 5th | The root falls a 5th (up a 4th): the strongest root motion, one step around the circle of 5ths. | keeps G♭ · B♭ → C♭ (B) (+1), D♭ → E♭ (+2)
   D♭ | ♭III → ♭VII | Up a 5th | The root rises a 5th: the circle of 5ths run backward, a softer, lighter move. | keeps D♭ · G♭ → F (−1), B♭ → A♭ (−2)
   A♭m | ♭III → iv | Up a whole step | The root rises a whole step: no note is shared, every voice moves. | G♭ → A♭ (+2), B♭ → C♭ (B) (+1), D♭ → E♭ (+2)
 What leads here
@@ -3886,6 +3889,7 @@ Where it goes
 Where it can go next.
   B♭ | ♭II → V | Neapolitan to dominant | A predominant a half step above home, usually in first inversion: its ♭2 (F♭) falls to the leading tone (D) and its ♭6 to 5 (B♭). Dark and dramatic, mostly in minor keys. | F♭ (E) → D (−2), A♭ → F (−3), C♭ (B) → B♭ (−1)
   B♭7 | ♭II → V7 | Neapolitan to dominant | A predominant a half step above home, on its way to V7. Mostly in minor keys. | keeps A♭ · F♭ (E) → F (+1), C♭ (B) → B♭ (−1)
+  C♭ | ♭II → ♭VI | Up a 5th | The root rises a 5th: the circle of 5ths run backward, a softer, lighter move. | keeps C♭ (B) · F♭ (E) → E♭ (−1), A♭ → G♭ (−2)
   G♭ | ♭II → ♭III | Up a whole step | The root rises a whole step: no note is shared, every voice moves. | F♭ (E) → G♭ (+2), A♭ → B♭ (+2), C♭ (B) → D♭ (+2)
 What leads here
 Chords that come before it in E♭ major: the key’s own first, then those from outside.

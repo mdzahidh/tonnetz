@@ -482,7 +482,9 @@ function readRaw(c: TypedChord, ctx: ChordCtx, lv: Level): RawReading {
       ...voiceMoves(c.notes, yc.notes), home: to === 'I', rank: i }); });
   }
   // (the tritone sub's own resolution, down a half step to a chord outside the key, is for Advanced)
-  for (const r of foreign ? [] : resolutions(c, root => inKey(key, [root, spellUp(root, 2, 4), spellUp(root, 4, 7)]))) {
+  for (const r0 of foreign ? [] : resolutions(c, root => inKey(key, [root, spellUp(root, 2, 4), spellUp(root, 4, 7)]))) {
+    // (a chord of the key is the key's by its sound: C♯m, as the map names it in E♭, goes to A♭, not to a G♯ outside: F254)
+    const own = inKey(key, r0.chord.notes) ? null : keySpelling(r0.chord, key, 'beginner') ?? (key.mode ? null : keySpelling(r0.chord, { tonic: key.tonic, kind: key.kind ? '' : 'm' }, 'beginner')), r = own && !DOUBLE.test(own.notes.join()) ? { ...r0, chord: own } : r0;
     // (G7 read as ♭II7 of F♯ is not where G7 goes in C: only a substitute that lands in the key, D♭7 → C)
     if (r.term === 'Tritone substitute' && (!adv || !inKey(key, r.chord.notes))) continue;
     // (a ii°–V that points at a minor chord the key does not hold is not where it goes: C° → F in C would be the ii–V of
@@ -692,8 +694,8 @@ function readRaw(c: TypedChord, ctx: ChordCtx, lv: Level): RawReading {
  *  that puts a double flat or sharp, or an F♭, C♭, E♯ or B♯ the key does not have, on its root, the root takes the
  *  name players write (A7, not B𝄫7). Its notes are spelled from the new root, and its numeral read again from it
  *  (the reader numbers A in D♭ as ♭VI, as it numbers B𝄫). */
-/** The one name Beginner reads for a chord, wherever it is shown: on the map, in the panel's head and in a row
- *  (findings RSA4, RSA17). A root that is a note of the key takes the key's spelling (E♭ in E♭ major, A♯ in D♯ minor).
+/** The one name a chord has on the map, large, and in the head of its panel, at every level (F254); at Beginner in a row
+ *  too (findings RSA4, RSA17). A root that is a note of the key takes the key's spelling (E♭ in E♭ major, A♯ in D♯ minor).
  *  Any other root takes the name players write: of the fret's two names, the one whose chord has fewer notes spelled
  *  with a double sharp or flat or as E♯, B♯, F♭, C♭ (C♯m, not D♭m with its F♭; B♭m, not A♯m with its E♯; G, not A𝄫);
  *  where both are clean (F♯ and G♭), the key's side: sharps in a sharp key, else flats. The rule reads the pitch and

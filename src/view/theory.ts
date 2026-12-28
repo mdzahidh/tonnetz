@@ -45,6 +45,8 @@ export function triadAt(k: TriKind, a: number, b: number): Triad {
   const nm = [root, third, fifth].map(x => pretty(spell(...x))) as [string, string, string];
   return { kind: k === 'up' ? '' : 'm', place: [k, a, b], root, third, fifth, names: nm };
 }
+/** the same three notes under the root's other name (B𝄫 D♭ F♭ as A C♯ E): the triad twelve fifths along, where the lattice spells it so */
+export const spelledAs = (t: Triad, root: string): Triad => [0, 12, -12].map(d => triadAt(t.place[0], t.place[1] + d, t.place[2])).find(x => x.names[0] === pretty(root)) ?? t;
 export const triadName = (t: Triad) => t.names[0] + t.kind;
 export const qualityName = (t: Triad) => `${t.names[0]} ${t.kind ? 'minor' : 'major'}`;
 

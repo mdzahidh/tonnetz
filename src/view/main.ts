@@ -42,7 +42,7 @@ import { askShape, neckAsks, bluesScale, modeScale, placeNeckLegend, renderDock,
 import type { Key, Quality } from './transitions';
 import { renderBlues, renderBluesNote, renderBluesTriad, renderBluesBasics, type BluesPreview } from './bluesPanel';
 import { bluesNumeral, bluesTriadNames } from './bluesContext';
-import { INTERVALS, TD_IS, plainName, spellUp, blues, fitOver, intervalNote, markOver, moves, moveTip, pcOf, pretty, qualityName, triadAt, triadName, type Move, type Triad } from './theory';
+import { INTERVALS, TD_IS, plainName, spellUp, blues, fitOver, intervalNote, markOver, moves, moveTip, pcOf, pretty, qualityName, triadAt, triadName, spelledAs, type Move, type Triad } from './theory';
 import { panZoom, slideMs, type Limit } from './panzoom';
 import { fadeOver, inert } from './fadeOver';
 import { around, aroundNote, aroundRun, homeNear, keyWindow, rowAt, seam, seamRows, torusModel, turnOf, type Window as TorusWindow } from './torus';
@@ -287,8 +287,6 @@ const ROWS_USUAL = 3;
 // The right panel (wide screens): folded to a rail until it has something to show (a chord, a note, the blues'
 // form), then open; it never folds itself, only its button or Esc does, and then it stays folded until the user opens it (F220).
 // Its left edge drags for its width
-/** the map's column at its narrowest, as the panel is dragged wider: the neck in it stays as large as on a laptop */
-const MAP_MIN = 700;
 const rcFold = H('button', { type: 'button', class: 'rc-fold' });
 const rcEdge = H('div', { class: 'rc-edge', role: 'separator', 'aria-orientation': 'vertical', 'aria-label': 'The panel’s width', tabindex: '0',
   title: 'Drag to change the width; double-click for the usual width' });
@@ -356,16 +354,14 @@ function setPanel(open: boolean) {
 }
 /** opened or folded by the user: it stays so, whatever is picked, and on the next visit too */
 function choosePanel(open: boolean) { settings.panel = open ? 'open' : 'shut'; save(); setPanel(open); }
-/** under this width the open panel floats over the map and the guitar (F220): nothing under it changes its size or its place. In a wider
- *  window there is room for both. The book is one of its tabs and goes with it (F224, F225) */
-const FLOAT_BELOW = 1600;
-const floats = () => panelOpen && wide.matches && innerWidth < FLOAT_BELOW;
+/** the open panel floats over the map and the guitar, however wide the window (F220, F253): nothing under it changes its size or its place.
+ *  The book is one of its tabs and goes with it (F224, F225) */
+const floats = () => panelOpen && wide.matches;
 /** how much of the map's right the floating panel covers */
 const panelOver = () => (floats() ? Math.max(0, Math.round(svg.getBoundingClientRect().right - rightCol.getBoundingClientRect().left)) : 0);
 const sizePanel = () => {
   const float = floats(); stage.classList.toggle('float', float);
-  // never so wide that the map's column (and the neck under it) falls under MAP_MIN (F62): the panel stops there
-  const most = Math.max(300, Math.min(innerWidth * 0.6, float ? Infinity : stage.clientWidth - 14 - MAP_MIN));
+  const most = Math.max(300, innerWidth * 0.6);
   const want = bookTab && bookFront ? Math.max(BOOK_W, settings.panelW ?? 0) : settings.panelW;   // (the book in front: its width)
   const w = want === null ? '' : `${Math.round(Math.max(300, Math.min(want, most)))}px`;
   if (panelOpen) { if (w) stage.style.setProperty('--rw', w); else stage.style.removeProperty('--rw'); }
@@ -1209,6 +1205,12 @@ const homeName = () => homeTonic() + home[1];
 const ownPlace = (t: MapTriangle) => keyMap().flat.triangles.find(u => !u.faded && u.row === t.row)?.place ?? t.place;
 const torusOff = (t: MapTriangle): Pt => { const o = ownPlace(t); return [t.place[1] - o[1], t.place[2] - o[2]]; };
 const triadOf = (t: MapTriangle): Triad => triadAt(...ownPlace(t));
+/** the one name of a triangle's chord in the Key view: the one the map draws large, A and not B𝄫 (F254); a root the user typed
+ *  is kept as typed (SPELL-1) */
+const triName = (t: MapTriangle): string => {
+  const own = triadName(triadOf(t));
+  return settings.mode !== 'key' || wrote && readName(chordIn.value)?.name === own ? own : beginnerChordName(own, keyOf());
+};
 // in the blues a chord or a note replaces the one of the three picked out, and the whole view redraws
 // a pick on the map (or in the panel) puts its name in the chord box (fillBox, F143). Typing a plain triad picks its
 // triangle, as a click would, and leaves the box as typed
@@ -1240,7 +1242,7 @@ const stopName = (s: Stop) => s.kind === 'tri' ? s.name : s.kind === 'typed' ? s
 function current(): Stop {
   const h = placeId(place);
   if (typed) return { home: h, kind: 'typed', text: typed.name, at: pinAt };
-  if (selected) { const tr = triadOf(selected); return { home: h, kind: 'tri', place: selected.place.join(), name: triadName(tr) }; }
+  if (selected) return { home: h, kind: 'tri', place: selected.place.join(), name: triName(selected) };
   if (selNote) return { home: h, kind: 'note', p: selNote, name: noteNames(selNote).name };
   return { home: h, kind: 'none' };
 }
@@ -1291,7 +1293,9 @@ function follow(mv: Move) {
 /** the drawn copy of a chord nearest a lattice place (a chord can appear more than once), unfaded first */
 function nearest(name: string, kind: '' | 'm', a: number, b: number, spelled = false) {
   // spelled: only a copy whose root is written as the name is (a C♭ typed is not the map's B)
-  const ok = (t: (typeof model.triangles)[number]) => t.row.root === pcOf(name) && t.row.kind === kind && (!spelled || triadOf(t).names[0] === pretty(name));
+  // (or as the map draws it large: A, over the lattice's B𝄫)
+  const ok = (t: (typeof model.triangles)[number]) => { if (t.row.root !== pcOf(name) || t.row.kind !== kind) return false;
+    const own = triadOf(t).names[0]; return !spelled || own === pretty(name) || beginnerChordName(own + kind, keyOf()) === pretty(name) + kind; };
   const same = model.triangles.filter(t => ok(t) && !t.faded);
   const all = same.length ? same : model.triangles.filter(ok);
   return all.sort((u, w) => Math.hypot(u.place[1] - a, u.place[2] - b) - Math.hypot(w.place[1] - a, w.place[2] - b))[0] ?? null;
@@ -1319,7 +1323,9 @@ function goTo(p: Preview) {
 }
 /** a badge on the map shows its move as its row in the panel does: the row, found by its move, is pressed */
 function showRow(key: string) {
-  const b = panel.querySelector<HTMLElement>(`[data-move="${CSS.escape(key)}"]`);
+  // (a row may write the chord by its other name, C♭ for the map's B: found then by its sound)
+  const same = (k: string) => { const [dir, n] = k.split('|'), c = readName(n ?? ''); return c ? `${dir}|${pcOf(c.root)}|${c.name.slice(c.root.length)}` : k; };
+  const b = panel.querySelector<HTMLElement>(`[data-move="${CSS.escape(key)}"]`) ?? [...panel.querySelectorAll<HTMLElement>('[data-move]')].find(e => same(e.dataset.move!) === same(key));
   if (!b) return false;
   b.hidden = false;     // (behind "N more": shown where it stands)
   b.click(); b.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
@@ -1512,10 +1518,10 @@ function paintSelection() {
     handle.selectNote(selNote);
     if (noteChord) handle.chord({ ...noteChord, notes: readName(noteChord.name)?.notes });
   } else if (selected) {
-    const tr = triadOf(selected), off = torusOff(selected);
+    const tr = triadOf(selected), off = torusOff(selected), said = spelledAs(tr, readName(triName(selected))!.root), as = (x: Triad) => spelledAs(x, readName(beginnerChordName(triadName(x), keyOf()))!.root);
     handle.select({
-      place: selected.place, name: triadName(tr),
-      edges: moves(tr).map(m => ({ edge: m.edge.map(([a, b]) => [a + off[0], b + off[1]]) as [Pt, Pt], label: m.key, tip: moveTip(tr, m), show: () => { if (pairOn && part !== 'from' || !showRow(`out|${triadName(m.target)}`)) { const x = readName(triadName(m.target)), src = sourceChord(); if (pairOn && x && src) { unpress(); showMove(moveBetween(src, x, 'out')); } else follow(m); } }, go: () => follow(m) })),
+      place: selected.place, name: triName(selected),
+      edges: moves(tr).map(m => ({ edge: m.edge.map(([a, b]) => [a + off[0], b + off[1]]) as [Pt, Pt], label: m.key, tip: moveTip(said, { ...m, target: as(m.target) }), show: () => { if (pairOn && part !== 'from' || !showRow(`out|${triadName(as(m.target))}`)) { const x = readName(triadName(as(m.target))), src = sourceChord(); if (pairOn && x && src) { unpress(); showMove(moveBetween(src, x, 'out')); } else follow(m); } }, go: () => follow(m) })),
     });
   } else { handle.select(null); handle.chord(shownAlone && typedShape(shownAlone), 'pick', null); }
   if (shownPv) paintMove(shownPv);
@@ -1534,7 +1540,7 @@ function renderPick(c: TypedChord, ctx: ChordCtx) {
   else if (part === 'way') renderWay(pickPane, c, to, ctx, settings.level, chordEv);
   else {
     const f = to.formula.join(' '), t = f === '1 3 5' || f === '1 ♭3 5' ? to.bass ? null : nearest(to.root, f === '1 3 5' ? '' : 'm', ...(selected ? [selected.place[1], selected.place[2]] : [0, 0]) as Pt, true) : null;
-    renderChordPanel(pickPane, to, t ? chordCtx(triadOf(t), t.row) : chordCtx(null, null), settings.level, chordEv);
+    renderChordPanel(pickPane, to, t ? chordCtx(spelledAs(triadOf(t), to.root), t.row) : chordCtx(null, null), settings.level, chordEv);
   }
   if (!to) return;
   const tab = (p: Part, title: string, ...kids: (Node | string)[]) => { const b = H('button', { type: 'button', role: 'tab', 'aria-selected': String(part === p), 'data-part': p, title }, ...kids);
@@ -1564,17 +1570,15 @@ function showSelection() {
     showCard(null); syncTo();
     return;
   }
-  // (Beginner: the chord opens under the one name the map drew for it, G and not A𝄫: finding RSA4)
-  // (a name the user typed is kept as typed, at every level: SPELL-1)
-  const picked = tr ? (settings.level === 'beginner' && !wrote ? beginnerChordName(triadName(tr), keyOf()) : triadName(tr)) : '';
+  const picked = t ? triName(t) : '';
   const rc = tr && readName(picked);
   if (!t || !tr || !rc) {
     follow();
     handle.select(null); showCard(null); syncTo(); return;
   }
-  renderPick(rc, chordCtx(tr, t.row)); follow();
+  renderPick(rc, chordCtx(spelledAs(tr, rc.root), t.row)); follow();
   paintSelection();
-  showCard(settings.level === 'beginner' && !wrote ? picked : tr.names[0] + tr.kind); followTo();
+  showCard(picked); followTo();
 }
 
 // ---------------------------------------------------------------- one chord on display
@@ -1596,7 +1600,7 @@ new ResizeObserver(() => requestAnimationFrame(() => { if (settings.mode === 'ke
 const typedShape = (c: TypedChord) => ({ name: c.name, root: pcOf(c.root), shape: c.shape, notes: c.notes });
 const readName = (n: string) => { const r = readChord(n); return r.ok ? r.chord : null; };
 /** the chord the selection itself shows, when no row is picked */
-const baseChord = (): TypedChord | string | null => typed ?? (selected ? triadOf(selected).names[0] + triadOf(selected).kind : null);
+const baseChord = (): TypedChord | string | null => typed ?? (selected ? triName(selected) : null);
 let cardChord: TypedChord | null = null;
 function showCard(c: TypedChord | string | null) {
   const chord = typeof c === 'string' ? readName(c) : c;
@@ -1784,8 +1788,7 @@ const toChord = () => toNote ? null : readName(toIn.value);
 /** the first box says what is chosen, unless its text is the user's own */
 function fillBox() {
   if (wrote) return;
-  const tr = selected && triadOf(selected);
-  chordIn.value = typed ? typed.name : tr ? settings.level === 'beginner' ? beginnerChordName(triadName(tr), keyOf()) : triadName(tr) : selNote && building === 'from' ? `${noteNames(selNote).name} …` : '';
+  chordIn.value = typed ? typed.name : selected ? triName(selected) : selNote && building === 'from' ? `${noteNames(selNote).name} …` : '';
 }
 function syncTo() {
   fillBox();
@@ -1854,7 +1857,7 @@ const syncBuild = () => {
 const arm = (of: 'from' | 'to') => { building = building === of ? null : of; syncBuild(); syncTo(); };
 buildBtn.addEventListener('click', () => arm('from')); toBuild.addEventListener('click', () => arm('to')); syncBuild();
 /** a chord clicked on the map: chosen, or put in "to" while that box is being built */
-function pickTri(t: MapTriangle) { if (building === 'to' && settings.mode === 'key') setTo(triadName(triadOf(t))); else select(t); }
+function pickTri(t: MapTriangle) { if (building === 'to' && settings.mode === 'key') setTo(triName(t)); else select(t); }
 /** what the last click while building found, for a double click: what was clicked twice is in, and the building is done (F235) */
 let tap: { back: (() => void) | null } | null = null;
 svg.addEventListener('click', e => {
@@ -1905,7 +1908,7 @@ function mapMenu(at: At, what: MapTriangle | Pt | 'dim', pick: () => void) {
     if (key) items.push({ name: 'Build a chord from it', go: () => { selectNote(what); if (building !== 'from') arm('from'); } });
     openMenu(n, items, at); return;
   }
-  const c = readName(what === 'dim' ? `${model.tritone.ends[0]}°` : key ? triadName(triadOf(what)) : what.names[0]); if (!c) return;
+  const c = readName(what === 'dim' ? `${model.tritone.ends[0]}°` : key ? triName(what) : what.names[0]); if (!c) return;
   const was = chosen(), items: Item[] = [{ name: 'Hear it', go: () => hearOnce(c) }];
   if (was && was.name !== c.name) items.push({ name: `Hear ${called(was.name)} → ${called(c.name)}`, go: () => { hearChange(was, c); } });
   if (was?.name !== c.name && building !== 'to') items.push({ name: 'Choose it', go: pick });
