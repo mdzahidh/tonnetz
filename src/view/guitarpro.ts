@@ -1,0 +1,62 @@
+// A song of the Composer as a Guitar Pro 7 and 8 file (F122): a zip that holds the score as XML (score.gpif) and the program's own small
+// settings files. The format is Guitar Pro's and is not published; this is written after what alphaTab (open source, MPL-2.0)
+// reads and writes, and is read back by it in the tests. Pure: gives the bytes.
+import { chordOf } from './chordRead';
+import { PROGRAM } from './midi';
+import { alterOf, ascii, scoreOf, signature, swung, xml, type Beat, type Bar, type Song4 } from './score';
+import { gripOf, type Slot } from './song';
+
+// ---------------------------------------------------------------- a zip, its files stored as they are
+const CRC = Array.from({ length: 256 }, (_, n) => { for (let k = 0; k < 8; k++) n = n & 1 ? 0xedb88320 ^ n >>> 1 : n >>> 1; return n >>> 0; });
+const crc = (b: Uint8Array) => { let c = 0xffffffff; for (const x of b) c = CRC[(c ^ x) & 255] ^ c >>> 8; return (c ^ 0xffffffff) >>> 0; };
+const le = (n: number, bytes: number) => Array.from({ length: bytes }, (_, i) => Math.floor(n / 2 ** (8 * i)) & 255);
+export function zip(files: [name: string, body: Uint8Array][]): Uint8Array {
+  const parts: ArrayLike<number>[] = [], index: number[] = []; let at = 0;
+  for (const [name, body] of files) {
+    const n = [...name].map(c => c.charCodeAt(0)), head = [...le(20, 2), 0, 0, 0, 0, ...le(0, 2), ...le(0x21, 2), ...le(crc(body), 4), ...le(body.length, 4), ...le(body.length, 4), ...le(n.length, 2), 0, 0];      // (dated 1980-01-01: a file says nothing of when)
+    const local = [0x50, 0x4b, 3, 4, ...head, ...n]; parts.push(local, body); index.push(0x50, 0x4b, 1, 2, ...le(20, 2), ...head, 0, 0, 0, 0, 0, 0, ...le(name.endsWith('/') ? 16 : 0, 4), ...le(at, 4), ...n); at += local.length + body.length;
+  }
+  parts.push(index, [0x50, 0x4b, 5, 6, 0, 0, 0, 0, ...le(files.length, 2), ...le(files.length, 2), ...le(index.length, 4), ...le(at, 4), 0, 0]);
+  const out = new Uint8Array(parts.reduce((n, p) => n + p.length, 0)); let i = 0; for (const p of parts) { out.set(p, i); i += p.length; } return out;
+}
+
+// ---------------------------------------------------------------- the settings files, at the program's defaults
+const words = (s: string) => new TextEncoder().encode(s), int = (n: number) => [n >>> 24 & 255, n >> 16 & 255, n >> 8 & 255, n & 255];
+/** [name, kind (0 yes or no, 1 a number), value]: chord names and diagrams shown */
+const STYLE: [string, 0 | 1, number][] = [['StandardNotation/hideDynamics', 0, 1], ['System/bracketExtendMode', 1, 1], ['Global/useSystemSignSeparator', 0, 0], ['Global/DisplayTuning', 0, 1], ['Global/DrawChords', 0, 1], ['System/drawChordInScore', 0, 0], ['System/trackNameModeSingle', 1, 0], ['System/trackNameModeMulti', 1, 0],
+  ['System/shortTrackNameOnFirstSystem', 0, 1], ['System/shortTrackNameOnOtherSystems', 0, 1], ['System/horizontalTrackNameOnFirstSystem', 0, 0], ['System/horizontalTrackNameOnOtherSystems', 0, 0], ['System/ExtendedBarLines', 0, 0], ['System/barIndexDrawType', 1, 1], ['Global/TuningDisplayMode', 1, 2]];
+const style = () => Uint8Array.from([...int(STYLE.length), ...STYLE.flatMap(([n, k, v]) => [n.length, ...words(n), k, ...(k ? int(v) : [v])])]);
+const PARTS = Uint8Array.from([0, 0, 0, 2, 0, 0, 0, 0, 1, 3, 0, 0, 0, 0, 1, 3, 0, 0, 0, 1]), LAYOUT = Uint8Array.from([0, 0, 0, 4, 0, 0, 0xff, 0xff]);
+
+// ---------------------------------------------------------------- the score
+const INSTRUMENT: Record<number, [icon: number, name: string, type: string]> = { 24: [23, 'Nylon Guitar', 'nylonGuitar'], 26: [1, 'Electric Guitar', 'electricGuitar'], 27: [4, 'Electric Guitar', 'electricGuitar'] };
+const VALUE: Record<Beat['value'], string> = { 1: 'Whole', 2: 'Half', 4: 'Quarter', 8: 'Eighth', 16: '16th' };
+const cd = (s: string) => `<![CDATA[${s.replace(/]]>/g, '')}]]>`, tag = (t: string, body: string | number) => `<${t}>${body}</${t}>`, named = (n: string) => ascii(n);
+const SIGN: Record<number, string> = { [-2]: 'DoubleFlat', [-1]: 'Flat', 0: 'Natural', 1: 'Sharp', 2: 'DoubleSharp' }, MARK: Record<number, string> = { [-2]: 'bb', [-1]: 'b', 0: '', 1: '#', 2: 'x' };
+const DEGREE: Record<string, [string, string]> = { '♭3': ['Third', 'Minor'], '3': ['Third', 'Major'], '♭5': ['Fifth', 'Diminished'], '5': ['Fifth', 'Perfect'], '♯5': ['Fifth', 'Augmented'], '6': ['Sixth', 'Major'], '𝄫7': ['Seventh', 'Diminished'], '♭7': ['Seventh', 'Minor'], '7': ['Seventh', 'Major'], '♭9': ['Ninth', 'Minor'], '9': ['Ninth', 'Major'], '♯9': ['Ninth', 'Augmented'], '11': ['Eleventh', 'Perfect'], '♯11': ['Eleventh', 'Augmented'], '♭13': ['Thirteenth', 'Minor'], '13': ['Thirteenth', 'Major'] };
+/** a chord's name and its shape. Its frets are counted from the diagram's first, but where an open string sounds, from the nut */
+function diagram(s: Slot, id: string): string {
+  const c = chordOf(s.name!)!, g = gripOf(s)!, on = g.flatMap(f => (f === null ? [] : [f])), top = Math.max(...on), base = top <= 5 || on.includes(0) ? 0 : Math.min(...on) - 1, bass = c.bass ?? c.root, note = (t: string, n: string) => `<${t} step="${n[0]}" accidental="${SIGN[alterOf(n)] ?? 'Natural'}"/>`;
+  return `<Item id="${id}" name="${xml(named(c.name))}"><Diagram stringCount="6" fretCount="${Math.max(5, top - base)}" baseFret="${base}" barStates="1 1 1 1 1 1">${g.map((f, i) => (f === null ? '' : `<Fret string="${i}" fret="${f - base}"/>`)).join('')}<Fingering/><Property name="ShowName" type="bool" value="true"/><Property name="ShowDiagram" type="bool" value="true"/><Property name="ShowFingering" type="bool" value="false"/>`
+    + `<Chord>${note('KeyNote', c.root)}${note('BassNote', bass)}${c.formula.flatMap(d => (DEGREE[d] ? [`<Degree interval="${DEGREE[d][0]}" alteration="${DEGREE[d][1]}" omitted="false"/>`] : [])).join('')}</Chord></Diagram></Item>`;
+}
+export function gpifOf(song: Song4): string {
+  const { slots, feel, bpm, title, key, sound } = song, bars = scoreOf(song), feels = swung(feel), f = signature(key), program = PROGRAM[sound] ?? 24, [icon, kind, type] = INSTRUMENT[program];
+  const shapes = new Map<string, string>(), items: string[] = [], shapeOf = (s: Slot) => { const k = `${s.name} ${gripOf(s)}`; let id = shapes.get(k); if (!id) { id = `c${shapes.size}`; shapes.set(k, id); items.push(diagram(s, id)); } return id; };
+  const beats: string[] = [], notes: string[] = [], voices: string[] = [], rhythms = new Map<string, number>();
+  const rhythm = (b: Beat) => { const k = (b.dot ? '<AugmentationDot count="1"/>' : '') + (b.trip ? '<PrimaryTuplet num="3" den="2"/>' : '') + tag('NoteValue', VALUE[b.value]); if (!rhythms.has(k)) rhythms.set(k, rhythms.size); return rhythms.get(k)!; };
+  const pitch = (n: Beat['notes'][number], up: number) => `<Pitch>${tag('Step', n.step)}${tag('Accidental', MARK[n.alter] ?? '')}${tag('Octave', n.octave + 1 + up)}</Pitch>`, prop = (n: string, v: string) => `<Property name="${n}">${v}</Property>`;
+  const beat = (b: Beat) => { const ids = b.notes.map(n => { notes.push(`<Note id="${notes.length}"><Properties>${prop('ConcertPitch', pitch(n, 0))}${prop('TransposedPitch', pitch(n, 1))}${prop('String', tag('String', n.s))}${prop('Fret', tag('Fret', n.f))}${prop('Midi', tag('Number', n.m))}</Properties>${b.ring ? '<LetRing/>' : ''}${b.from && !b.on ? '' : `<Tie origin="${b.on}" destination="${!b.from}"/>`}<InstrumentArticulation>0</InstrumentArticulation></Note>`); return notes.length - 1; });
+    beats.push(`<Beat id="${beats.length}"><Dynamic>MF</Dynamic>${b.chord === undefined ? '' : tag('Chord', cd(shapeOf(slots[b.chord])))}<Rhythm ref="${rhythm(b)}"/><ConcertPitchStemOrientation>Undefined</ConcertPitchStemOrientation>${ids.length ? tag('Notes', ids.join(' ')) : ''}<Properties>${b.stroke ? prop('Brush', tag('Direction', b.stroke === 'down' ? 'Down' : 'Up')) : ''}</Properties><XProperties/></Beat>`); return beats.length - 1; };
+  bars.forEach((b, i) => { voices.push(`<Voice id="${i}">${tag('Beats', b.beats.map(beat).join(' '))}</Voice>`); });
+  const master = (b: Bar, i: number) => `<MasterBar><Key>${tag('AccidentalCount', f)}${tag('Mode', key.kind && !key.mode ? 'Minor' : 'Major')}${tag('Sharps', f < 0 ? 'Flats' : 'Sharps')}</Key>${tag('Time', b.time.join('/'))}${tag('Bars', i)}${b.open || b.times > 1 ? `<Repeat start="${b.open}" end="${b.times > 1}"${b.times > 1 ? ` count="${b.times}"` : ''}/>` : ''}${feels ? tag('TripletFeel', feels === 'eighths' ? 'Triplet8th' : 'Triplet16th') : ''}</MasterBar>`;
+  const auto = (t: string, v: string) => `<Automations><Automation>${tag('Type', t)}<Linear>false</Linear><Bar>0</Bar><Position>0</Position><Visible>true</Visible>${tag('Value', v)}</Automation></Automations>`, blank = ['SubTitle', 'Artist', 'Album', 'Words', 'Music', 'WordsAndMusic', 'Copyright', 'Tabber', 'Instructions', 'Notices', 'FirstPageHeader', 'FirstPageFooter', 'PageHeader', 'PageFooter'].map(t => tag(t, cd(''))).join('');
+  const track = `<Track id="0">${tag('Name', cd('Guitar'))}${tag('ShortName', cd('Guitar'))}<Color>200 0 0</Color><SystemsDefautLayout>4</SystemsDefautLayout><SystemsLayout></SystemsLayout><AutoBrush/><PalmMute>0</PalmMute><PlayingStyle>StringedPick</PlayingStyle><UseOneChannelPerString/>${tag('IconId', icon)}`
+    + `<InstrumentSet>${tag('Name', kind)}${tag('Type', type)}<LineCount>5</LineCount><Elements><Element><Name>Pitched</Name><Type>pitched</Type><SoundbankName></SoundbankName><Articulations><Articulation><Name></Name><StaffLine>0</StaffLine><Noteheads>noteheadBlack noteheadHalf noteheadWhole</Noteheads><TechniquePlacement>outside</TechniquePlacement><TechniqueSymbol></TechniqueSymbol><InputMidiNumbers></InputMidiNumbers><OutputRSESound></OutputRSESound><OutputMidiNumber>0</OutputMidiNumber></Articulation></Articulations></Element></Elements></InstrumentSet>`
+    + '<Transpose><Chromatic>0</Chromatic><Octave>-1</Octave></Transpose><RSE><ChannelStrip version="E56"><Parameters>0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 1 0.5 0.5 0.9375 0.5 0.5 0.5</Parameters></ChannelStrip></RSE><ForcedSound>-1</ForcedSound><MidiConnection><Port>1</Port><PrimaryChannel>0</PrimaryChannel><SecondaryChannel>1</SecondaryChannel><ForeOneChannelPerString>false</ForeOneChannelPerString></MidiConnection><PlaybackState>Default</PlaybackState><AudioEngineState>MIDI</AudioEngineState><Lyrics dispatched="true"/>'
+    + `<Staves><Staff><Properties><Property name="CapoFret"><Fret>0</Fret></Property><Property name="FretCount"><Fret>24</Fret></Property><Property name="Tuning"><Pitches>40 45 50 55 59 64</Pitches>${tag('Label', cd('Guitar Standard Tuning'))}<LabelVisible>true</LabelVisible><Instrument>Guitar</Instrument></Property><Property name="PartialCapoFret"><Fret>0</Fret></Property><Property name="PartialCapoStringFlags"><Bitset>000000</Bitset></Property><Property name="DiagramCollection">${tag('Items', items.join(''))}</Property><Property name="DiagramWorkingSet">${tag('Items', items.join(''))}</Property></Properties></Staff></Staves>`
+    + `<Sounds><Sound>${tag('Name', cd(kind))}${tag('Label', cd(kind))}${tag('Path', cd(`Midi/${program}`))}${tag('Role', cd('Factory'))}<MIDI><LSB>0</LSB><MSB>0</MSB>${tag('Program', program)}</MIDI></Sound></Sounds>${auto('Sound', cd(`Midi/${program};${kind};Factory`))}</Track>`;
+  return `<?xml version="1.0" encoding="utf-8"?><GPIF><GPVersion>8.1.3</GPVersion><GPRevision required="12024" recommended="13000">13007</GPRevision><Encoding><EncodingDescription>GP8</EncodingDescription></Encoding><Score>${tag('Title', cd(title))}${blank}<ScoreSystemsDefaultLayout>4</ScoreSystemsDefaultLayout><ScoreSystemsLayout></ScoreSystemsLayout><ScoreZoomPolicy>Value</ScoreZoomPolicy><ScoreZoom>1</ScoreZoom><MultiVoice>0</MultiVoice></Score><MasterTrack><Tracks>0</Tracks>${auto('Tempo', `${bpm} 2`)}</MasterTrack><AudioTracks/><Tracks>${track}</Tracks>`
+    + `<MasterBars>${bars.map(master).join('')}</MasterBars><Bars>${bars.map((_, i) => `<Bar id="${i}"><Voices>${i} -1 -1 -1</Voices><Clef>G2</Clef></Bar>`).join('')}</Bars><Voices>${voices.join('')}</Voices><Beats>${beats.join('')}</Beats><Notes>${notes.join('')}</Notes><Rhythms>${[...rhythms].map(([k, i]) => `<Rhythm id="${i}">${k}</Rhythm>`).join('')}</Rhythms></GPIF>`;
+}
+export const guitarProOf = (song: Song4): Uint8Array => zip([['VERSION', words('7.0')], ['Content/', new Uint8Array(0)], ['Content/BinaryStylesheet', style()], ['Content/PartConfiguration', PARTS], ['Content/LayoutConfiguration', LAYOUT], ['Content/score.gpif', words(gpifOf(song))]]);

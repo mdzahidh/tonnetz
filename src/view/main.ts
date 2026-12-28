@@ -446,7 +446,7 @@ const toolbar = H('div', { class: 'toolbar' }, layerBar, bluesBar);
 // (what else fits a chord's place, F246: asked for from a menu, so it comes once the page has been drawn, F6's budget)
 let fitting: typeof import('./fits') | null = null; { const get = () => void import('./fits').then(m => { fitting = m; }); if (document.readyState === 'complete') get(); else addEventListener('load', get, { once: true }); }
 const composer = makeComposer({
-  read: () => ({ key: settings.mode === 'blues' ? { tonic: bluesRoot(), kind: 'm' } : keyOf(), lv: settings.level, open: settings.composerOpen }),
+  read: () => ({ key: settings.mode === 'blues' ? { tonic: bluesRoot(), kind: 'm' } : keyOf(), lv: settings.level, open: settings.composerOpen, blues: settings.mode === 'blues' }),
   offers: () => {
     const all: Offer[] = [], add = (c: TypedChord | null, what: string) => { if (c && !all.some(o => o.c.name === c.name)) all.push({ c, what }); };
     const own = sourceChord(), look = shownAlone ?? (shownPv && !isOwn(shownPv) ? readName(shownPv.name) : null);

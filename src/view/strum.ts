@@ -18,6 +18,8 @@ export const PATTERNS: Pattern[] = [
 export const STRUM = 'usual';
 const NAMES: Record<string, string> = { 'usual4': 'Down, down-up, up-down-up', 'usual3': 'Down, down-up, down-up' };
 export const patternOf = (id: unknown): Pattern => PATTERNS.find(p => p.id === id) ?? PATTERNS.find(p => p.id === STRUM)!;
+/** what a shuffle makes long and short: the sixteenths of a pattern that has them (its eighths stay even), else the eighths */
+export const swings = (p: Pattern, meter: number): 'eighths' | 'sixteenths' => ((p.bar[meter === 3 ? 3 : 4]?.length ?? 0) > 2 * meter ? 'sixteenths' : 'eighths');
 export const nameOf = (p: Pattern, meter: number) => NAMES[p.id + meter] ?? p.name;
 /** where the k-th equal part of a beat falls, `unit` beats each: straight, or shuffled, each pair long and short, 2 to 1 (a
  *  triplet's first two notes tied: how it is written; players lean more or less with the tempo) */

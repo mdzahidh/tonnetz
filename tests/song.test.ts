@@ -8,6 +8,7 @@ import { chordsOf, modeOf, progressionsOf } from '../src/view/progressions';
 import { beatsSaid, canPush, clear, clearSpan, gripOf, gripText, isTriad, lengthOf, LONGEST, MOST, moveInto, moveNames, moveSong, moveSpan, moveTo, passes, passesOf, plays, push, put, putAt, putPassage, readSong, remove, removeRest, removeSpan, repeatPassage, setLength, setStart, slotAt, split, startOf, swungSlots, usualGrip, writeSong, type Song } from '../src/view/song';
 import { nameOf, patternOf, PATTERNS, STRUM, strokes, strummed } from '../src/view/strum';
 import { pcOf } from '../src/view/theory';
+import { timed } from '../src/view/timed';
 import { numeralFor, type Key } from '../src/view/transitions';
 import { boxes, boxShapes, fingersFor, partsOf } from '../src/view/voicings';
 
@@ -224,5 +225,10 @@ describe('a chord that comes in off the beat (F269, DO-30)', () => {
       const hits = [...new Set(p.notes.map(n => +n.at.toFixed(3)))]; expect(hits.some(h => Math.abs(h - when) < 0.03), `${hits}`).toBe(true); expect(p.end).toBeCloseTo(8); }
   });
   it('a triad played one note at a time keeps inside an odd length', () => { for (const b of [0.5, 1.5, 3.5, 4.5]) for (const sh of [false, true]) { const n = broken([60, 64, 67], b, sh); expect(n.length, `${b}`).toBeGreaterThan(0); for (const x of n) { expect(x.at).toBeLessThan(b); expect(x.at + x.beats).toBeLessThanOrEqual(b + 1e-6); } } });
+  it('in a shuffle a triad pushed is on the beat with its second note; with sixteenths the eighths stay even, the push halfway', () => {
+    expect(broken([1, 2, 3], 4 + 1 / 3, true, true, 4.5).slice(0, 5).map(x => +(x.at + 2 / 3).toFixed(3))).toEqual([0.667, 1, 1.667, 2, 2.667]);
+    expect(broken([1, 2, 3], 1 + 1 / 3, true, true, 1.5).map(x => +x.at.toFixed(3))).toEqual([0, 0.333, 1]);
+    const s = push(song('C_G', 1)).slots, on = (strum: string) => +timed(s, passes(s), { meter: 4, strum, flat: false, shuffle: true })[0].beats.toFixed(3); expect(on('sixteenths')).toBe(3.5); expect(on('usual')).toBe(3.667); expect(on('once')).toBe(3.667);
+  });
   it('said as a player says it', () => expect([0.5, 1, 1.5, 4].map(beatsSaid)).toEqual(['½ beat', '1 beat', '1½ beats', '4 beats']));
 });

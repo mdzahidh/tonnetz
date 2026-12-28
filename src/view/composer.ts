@@ -16,14 +16,17 @@ import { playShape, playSong } from './play';
 import { popup } from './popup';
 import { addIcon, playIcon, sameChord } from './progRow';
 import { beatsSaid, BPM, canPush, change, clear, clearSpan, gripOf, gripText, HALF, isTriad, lengthOf, LONGEST, moveInto, moveSong, moveSpan, heardAt, passAt, passes, passesOf, pitches, playedLength, plays, push, put, putAt, putPassage, readSong, remove, removeRest, removeSpan, repeatAt, repeatBar, repeatPassage, repeatSpan, repeatTimes, setLength, setStart, slotAt, split, startOf, swungSlots, TIMES, writeSong, type Repeat, type Slot, type Song } from './song';
-import { nameOf, patternOf, PATTERNS, STRUM, strokes } from './strum';
+import { nameOf, patternOf, PATTERNS, STRUM, strokes, swings } from './strum';
+import type { FileKind } from './files';
+import { soundNow } from './guitars';
 import { H, S } from './svg';
 import { pcOf, pretty } from './theory';
+import { soundOf, timed } from './timed';
 import type { Key } from './transitions';
 
 export interface Offer { c: TypedChord; what: string }
 interface Host {
-  read(): { key: Key; lv: Level; open: boolean };
+  read(): { key: Key; lv: Level; open: boolean; /** the home is a blues, over its three dominant 7ths */ blues: boolean };
   /** what the add button offers: the chord on display, the quick look, the chord in "to" */
   offers(): Offer[];
   /** a chord chosen on the timeline: chosen in every view, in its shape */
@@ -169,12 +172,18 @@ export function makeComposer(host: Host) {
     drawBar(); const s = [here(), ...song.slots].find(x => x?.name && (!triads || isTriad(x))), g = s && gripOf(s);
     if (g) playSong([{ notes: pitches(g), beats: meter, ...how(s), ...(triads ? {} : { broken: false }) }], { bpm, meter, from: 0, click: () => false, again: () => false, tick: () => false, done: () => {} });
   }
-  const how = (s: Slot) => ({ broken: isTriad(s) && !flat, strum: strokes(patternOf(strum), meter, shuffle), shuffle });
+  const how = (s: Slot) => soundOf(s, { meter, strum, flat, shuffle });
   function strums(): Node[] {
     const pick = (on: boolean, triads: boolean, go: () => void, ...kids: Node[]) => { const b = H('button', { type: 'button', role: 'menuitemradio', 'aria-checked': String(on) }, ...kids); b.addEventListener('click', e => { const i = [...b.parentElement!.querySelectorAll('button')].indexOf(b as HTMLButtonElement); setStrum(go, triads); if (!e.detail) bar.querySelectorAll<HTMLElement>('.cmenu button')[i]?.focus(); }); return b; };
     return [...PATTERNS.map(p => pick(p.id === strum, false, () => { strum = p.id; }, strokesOf(p.id, ''), H('span', {}, nameOf(p, meter)))),
       H('div', { class: 'ctriads', role: 'group', 'aria-label': 'Feel' }, H('span', {}, 'Feel'), ...([[false, 'Straight', 'Down and up evenly apart'], [true, 'Shuffle', 'Each beat long and short, about 2 to 1, as most blues are played. It moves the strokes between the beats: a strum with none sounds the same']] as const).map(([on, name, tip]) => { const b = pick(shuffle === on, false, () => { shuffle = on; }, H('span', {}, name)); b.title = tip; return b; })),
       ...(song.slots.some(isTriad) ? [H('div', { class: 'ctriads', role: 'group', 'aria-label': 'Triads' }, H('span', {}, 'Triads'), pick(!flat, true, () => { flat = false; }, H('span', {}, 'A note at a time')), pick(flat, true, () => { flat = true; }, H('span', {}, 'Strummed')))] : [])];
+  }
+  /** the whole song as a file for other software (F122); what makes it comes when the menu opens */
+  function saves(): Node[] {
+    const making = import('./files'), as = (kind: FileKind, name: string, what: string) => line(() => { menu = null; drawBar(); const { key, blues } = host.read();
+      void making.then(m => m.save(kind, { slots: song.slots, feel: { meter, strum, flat, shuffle }, bpm, title: `Progression, ${host.called(key.tonic)}`, key: blues ? { tonic: key.tonic, kind: '' } : key, sound: soundNow() })); }, H('b', {}, name), H('span', {}, what));
+    return [H('div', { class: 'csaves', role: 'group', 'aria-label': 'Save as a file' }, H('span', {}, 'Save as a file'), as('gp', 'Guitar Pro', 'Tab, for Guitar Pro 7 and 8'), as('musicxml', 'MusicXML', 'Notation, for MuseScore, Sibelius, Dorico'), as('mid', 'MIDI', 'The notes in time, for any music program'))];
   }
   /** the stroke heard now, lit on the button; -1: none */
   let lit = -1;
@@ -208,7 +217,7 @@ export function makeComposer(host: Host) {
         return os.length ? os.map(o => line(() => { menu = null; add([slotOf(o.c)], true); }, H('b', {}, called(o.c.name)), H('span', {}, o.what))) : [H('p', {}, 'Pick a chord on the map, or type one in the Chord box.')]; }),
         btn('rest', 'Insert a rest', () => add([{ name: null, beats: meter }], true))),
       group('History', 'cg-past', btn('undo', `Undo (${CMD}Z)`, () => step(past, next), { off: !past.length }), btn('redo', `Redo (${MAC ? '⇧⌘Z' : 'Ctrl+Shift+Z'})`, () => step(next, past), { off: !next.length })),
-      H('span', { class: 'cgap' }), group('View and more', 'cg-view', ...(over ? [btn('rows', rows ? 'In one long row' : 'In rows, as on a page', () => { paged = !rows; keep(false); draw(); reveal(); }, { on: rows })] : []), menuOf('more', btn('more', 'More: another key, a link, start again', () => { menu = menu === 'more' ? null : 'more'; drawBar(); }), () => [...(lone ? [] : [move, link]), ...(before() ? [line(() => { const b = before()!; menu = null; time(b.meter, b.bpm); hand(b.strum, b.flat, b.shuffle); edit(() => ({ slots: readSong(b.row, meter), at: 0 })); try { localStorage.removeItem(`${STORE}-before`); } catch { /* no storage */ } drawBar(); }, 'Your own, from before the link')] : []), line(() => { menu = null; edit(() => ({ slots: [], at: -1 })); }, 'Take everything out')])));
+      H('span', { class: 'cgap' }), group('View and more', 'cg-view', ...(over ? [btn('rows', rows ? 'In one long row' : 'In rows, as on a page', () => { paged = !rows; keep(false); draw(); reveal(); }, { on: rows })] : []), menuOf('more', btn('more', 'More: another key, a link, a file, start again', () => { menu = menu === 'more' ? null : 'more'; drawBar(); }), () => [...(lone ? [] : [move, link, ...saves()]), ...(before() ? [line(() => { const b = before()!; menu = null; time(b.meter, b.bpm); hand(b.strum, b.flat, b.shuffle); edit(() => ({ slots: readSong(b.row, meter), at: 0 })); try { localStorage.removeItem(`${STORE}-before`); } catch { /* no storage */ } drawBar(); }, 'Your own, from before the link')] : []), line(() => { menu = null; edit(() => ({ slots: [], at: -1 })); }, 'Take everything out')])));
   }
   const before = (): { row: string; meter?: number; bpm?: number; strum?: string; flat?: boolean; shuffle?: boolean } | null => { try { const b = JSON.parse(localStorage.getItem(`${STORE}-before`) ?? 'null'); return b?.row ? b : null; } catch { return null; } };
   /** the home a progression was in before it was moved to another, for undo */
@@ -441,8 +450,8 @@ export function makeComposer(host: Host) {
     if (!song.slots.length) return;
     if (far !== null) { const [a, z] = span(); lap = { a, z, at: song.at, far, before: heardAt(song.slots, startOf(song.slots, a)) }; far = null; }
     const end = !lap && paused !== null && paused >= lengthOf(song.slots), b0 = end ? 0 : lap ? startOf(song.slots, lap.a) : at(); const on = resume && !end; if (!on) from = b0; resume = false;   // (at the very end: from the top)
-    let was = -1, round = 0; const slots = shuffle ? swungSlots(song.slots) : song.slots, order = lap ? passesOf(slots, lap.a, lap.z) : passes(slots), before = lap?.before ?? 0, p0 = on ? played : lap ? 0 : heardAt(slots, shuffle && b0 % 1 ? b0 + 1 / 6 : b0), sounds = slots.map(s => { const g = gripOf(s); return g && pitches(g); }), hows = slots.map(how), bars = strokes(patternOf(strum), meter, shuffle);
-    stop = playSong(order.map(p => ({ notes: sounds[p.i], beats: slots[p.i].beats, start: p.start, ...hows[p.i] })), { bpm, meter, from: p0, click: () => click, again: () => loop,
+    let was = -1, round = 0; const late = shuffle && swings(patternOf(strum), meter) === 'eighths', slots = late ? swungSlots(song.slots) : song.slots, order = lap ? passesOf(slots, lap.a, lap.z) : passes(slots), before = lap?.before ?? 0, p0 = on ? played : lap ? 0 : heardAt(slots, late && b0 % 1 ? b0 + 1 / 6 : b0), plan = timed(song.slots, order, { meter, strum, flat, shuffle }), hows = song.slots.map(how), bars = strokes(patternOf(strum), meter, shuffle);
+    stop = playSong(plan, { bpm, meter, from: p0, click: () => click, again: () => loop,
       tick: (t, soon) => { const p = passAt(order, t), b = p.start + t - p.at, q = passAt(order, soon), i = q.i, x = X(b) - scroll.scrollLeft; played = t; paused = b; light(!bars || !slots[p.i].name || hows[p.i].broken ? -1 : bars.reduce((k, s, j) => (s.at <= b % meter + 1e-6 ? j : k), -1)); head(b, t + before); if (barL[barL.length - 1]) down(lineOf(b)); else if (x > scroll.clientWidth - 90 || x < 0) scroll.scrollLeft = Math.max(0, X(b) - 60);
         if (i === was && q.round === round) return false; if (i !== was || q.round !== round) turns(i, q.round); round = q.round; if (i === was) return false; was = i; song = { ...song, at: i }; mark(i, true); const s = song.slots[i], c = s.name ? chordOf(s.name) : null; if (c) host.sound(c, gripOf(s)); return true; },
       done: ended => { stop = null; if (ended) back(); else { unlap(); paused = null; draw(); } } });

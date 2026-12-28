@@ -45,6 +45,8 @@ function load(s: Sound): Promise<void> {
   tell(); return coming.get(s)!;
 }
 /** the guitar to play on; null: the synth (chosen, or in place of one that could not be loaded) */
+/** the sound chosen */
+export const soundNow = () => chosen;
 export const guitar = () => got.get(chosen) ?? null;
 /** what to wait for before the first note; null when there is nothing to wait for */
 export const arriving = (): Promise<void> | null => (chosen === 'synth' || got.has(chosen) || failed.has(chosen) ? null : load(chosen));

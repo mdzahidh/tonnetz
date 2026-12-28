@@ -1462,6 +1462,7 @@ svg.map .seam path, .seam-key path { fill: var(--accent); }
 .cstrum { display: inline-flex; align-items: center; padding: 0 8px; border: 0; background: none; color: var(--ink); cursor: pointer; } .cstrum:hover, .cstrum[aria-expanded="true"] { background: var(--soft); }
 .cstrum > svg:last-child { display: none; } .cstrokes { flex: none; } .cstrokes .sb { opacity: .45; } .cstrokes .ss.on { color: var(--accent); stroke-width: 2.800; }
 .cg-count .cmenu { width: max-content; white-space: nowrap; } .cg-count .cmenu button { align-items: center; gap: 14px; } .cmenu button[aria-checked="true"] { background: var(--selected); color: var(--on-ink); }
+.csaves { margin: 5px 0; padding: 5px 0; border: solid var(--line); border-width: 1px 0; } .csaves > span { display: block; padding: 4px 9px; font-size: var(--fs-small); color: var(--ink-2); } .csaves button { white-space: nowrap; } .csaves b { min-width: 78px; }
 .ctriads { display: flex; align-items: center; gap: 4px; margin-top: 5px; padding: 6px 0 0 9px; border-top: 1px solid var(--line); font-size: var(--fs-ui); } .ctriads > span { flex: 1; } .cg-count .cmenu .ctriads button { width: auto; white-space: nowrap; }
 @container (max-width: 1200px) { .cstrum { padding: 0 5px; } .cstrum > .face { display: none; } .cstrum > svg:last-child { display: block; } }
 @container (max-width: 1020px) { .cbar .cof { display: none; } }

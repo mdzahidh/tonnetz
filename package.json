@@ -18,6 +18,7 @@
     "goal-health": "bash bin/goal-health"
   },
   "devDependencies": {
+    "@coderline/alphatab": "^1.9.0",
     "@types/node": "^26.6.6",
     "esbuild": "^0.28.2",
     "happy-dom": "^21.0.4",
