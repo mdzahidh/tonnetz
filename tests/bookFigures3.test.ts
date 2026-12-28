@@ -289,7 +289,7 @@ describe('the figures in a page answer their controls', () => {
   it('the map rolled up: one step at a time, said in words; a family of lines brought out', async () => {
     const { el } = await mount('torus-3d', { way: '5ths' }, 'intermediate'), slide = el.querySelector('input[type=range]') as HTMLInputElement, said = () => el.querySelector('.book-readout')!.textContent!;
     const to = (v: number) => { slide.value = String(v); slide.dispatchEvent(new Event('input')); return said(); };
-    expect(said()).toMatch(/^Flat, as the app draws it\. The 5ths run along the rows/); expect(to(250)).toMatch(/^The top row comes round/); expect(to(500)).toMatch(/^A tube: three major 3rds up is an octave/); expect(to(750)).toMatch(/^The tube’s ends come round/);
+    expect(said()).toMatch(/^Flat, as the app draws it\. The 5ths run along the rows/); expect(to(250)).toMatch(/^The top and bottom rows come round to meet/); expect(to(500)).toMatch(/^A tube: three major 3rds up is an octave/); expect(to(750)).toMatch(/^The tube’s ends come round/);
     expect(to(1000)).toBe('A torus: no edge anywhere. The 5ths run round the ring the long way: twelve steps and home. That is the circle of 5ths.');
     (el.querySelector('.book-seg button[data-v=maj3]') as HTMLButtonElement).click(); expect(said()).toMatch(/three steps and home\.$/);
     expect(el.querySelector('.book-btn-play')!.textContent).toBe('Unroll it');
@@ -367,5 +367,18 @@ describe('the map in 3D', () => {
     // (a note on an edge is drawn at both ends, as on the map: rolled up, each stands in three places)
     for (let pc = 0; pc < 12; pc++) expect(new Set(NOTES.filter(x => x.pc === pc).map(x => place(x.a, x.b, 1).map(v => (Math.round(v * 1e6) / 1e6 + 0).toFixed(4)).join())).size).toBe(3);
   });
-  it('rolled up, home faces the reader', () => { const [x, y, z] = facing(onSheet(0, 0, 1), 1, 1); expect(z).toBeGreaterThan(0.9); expect(Math.abs(x)).toBeLessThan(0.4); expect(Math.abs(y)).toBeLessThan(0.1); });
+  it('rolling, its two edges meet in front of the reader, then its two ends do (F256)', () => {
+    const rows = [...new Set(NOTES.map(n => n.b))].sort((a, b) => a - b), all = (t: number) => NOTES.map(n => place(n.a, n.b, t)), z = (ps: number[][]) => ps.map(p => p[2]);
+    const row = (b: number, t: number) => NOTES.filter(n => n.b === b).map(n => place(n.a, n.b, t));
+    // the tube: the top row and the bottom row lie together, nearest the reader; just before, both already are
+    for (const t of [0.42, 0.5]) for (const b of [rows[0], rows.at(-1)!]) expect(Math.min(...z(row(b, t)))).toBeGreaterThan(Math.max(...z(row(rows[1], t))));
+    expect(Math.hypot(...row(rows[0], 0.5)[6].map((x, i) => (i === 0 ? 0 : x - row(rows.at(-1)!, 0.5)[6][i])))).toBeLessThan(1e-6);
+    // the ring: the ends of each row are its nearest part
+    for (const t of [0.9, 1]) for (const b of rows) { const r = row(b, t), near = Math.max(...z(r)); expect(near - Math.max(r[0][2], r.at(-1)![2])).toBeLessThan(0.35 * (near - Math.min(...z(all(t))))); }
+  });
+  it('the ring shows the circle of 5ths from above: home’s row on top, home at the far side, the 5ths clockwise', () => {
+    const [, y] = facing(onSheet(0, 0, 1), 1, 1); expect(y).toBeGreaterThan(0.99);
+    const row = NOTES.filter(n => n.b === 0).map(n => place(n.a, n.b, 1)), home = place(0, 0, 1); expect(home[2] - Math.min(...row.map(p => p[2]))).toBeLessThan(0.5);
+    expect(place(1, 0, 1)[0]).toBeGreaterThan(home[0]);     // (seen from above, right at the far side is clockwise)
+  });
 });

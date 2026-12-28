@@ -1,6 +1,6 @@
 // torus-3d (The map is a window, ch08; the circle of fifths, brA and the lookup; F90, F248): the app's map, twelve 5ths
-// across and three major thirds up, rolled into a torus, in 3D. First its top row comes round to its bottom row (three
-// major 3rds are an octave) and it is a tube; then the tube's ends meet (twelve 5ths are octaves). Play, or the slider,
+// across and three major thirds up, rolled into a torus, in 3D. First its top and bottom rows come round and meet in front
+// (three major 3rds are an octave) and it is a tube; then the tube's ends do (twelve 5ths are octaves; F256). Play, or the slider,
 // moves it; a drag turns it; a note clicked lights its three copies; each family of lines can be brought out. It is a
 // drawing of what joins what: the distances are the flat map's (SPEC §3) and no ring in space keeps them.
 // WebGL draws it (sheet3d.ts); a browser without it gets the same shape in plain lines (`plainPainter`).
@@ -8,7 +8,7 @@ import { S, H } from '../../view/svg';
 import { plainName } from '../../view/theory';
 import type { Level } from '../book';
 import { bar, button, choice, frame, icon, ICON, readout, still, svgBox } from './kit';
-import { camera, covered, glPainter, NOTES, onSheet, project, seen, surface, TRIS, type Painter, type V3, type View, type Way } from './sheet3d';
+import { camera, covered, glPainter, NOTES, onSheet, project, rimOf, seen, surface, TRIS, type Painter, type V3, type View, type Way } from './sheet3d';
 import type { BookState } from './state';
 
 const PAUSE = 'M5.5 3.2v9.6M10.5 3.2v9.6', LABEL = 'The map of the app, twelve 5ths across and three major 3rds up, rolling up into a tube and then a ring. Arrow keys turn it.';
@@ -17,8 +17,9 @@ const smooth = (x: number) => { const t = Math.min(1, Math.max(0, x)); return t 
 export const stage = (t: number) => ({ roll: smooth(t * 2), join: smooth(t * 2 - 1) });
 /** the point (a, b) of the map in space, t of the way */
 export const place = (a: number, b: number, t: number): V3 => { const { roll, join } = stage(t); return surface(onSheet(a, b, roll), roll, join); };
-/** where it is seen from, unless the reader has turned it: straight on when flat, a little from above as it closes */
-const rest = (t: number) => { const { roll, join } = stage(t); return { yaw: mix(0, -0.42, roll) * (1 - 0.8 * join), pitch: mix(0, 0.42, roll) + 0.22 * join }; };
+/** where it is seen from, unless the reader has turned it: straight on when flat, a little from one side as it rolls, to look into the
+ *  tube, and from above as the ring closes: what meets, meets in front */
+const rest = (t: number) => { const { roll, join } = stage(t); return { yaw: -0.24 * roll * (1 - join), pitch: 0.95 * join }; };
 const SECS = 2.8;                                     // seconds a half of the way takes
 
 const WAYS: [Way, string][] = [['all', 'All lines'], ['5ths', '5ths'], ['maj3', 'Major 3rds'], ['min3', 'Minor 3rds']];
@@ -34,7 +35,7 @@ export function torus3d(_st: BookState | null, p: Record<string, string>, _level
   const now = (): { v: View; at: { yaw: number; pitch: number } } => { const at = rest(t); return { v: { ...stage(t), yaw: at.yaw + yaw, pitch: Math.max(-1.5, Math.min(1.5, at.pitch + pitch)), lit, way }, at }; };
   const say = () => {
     const home = plainName(NOTES.find(n => n.pc === lit)!.name), closed = t > 0.985;
-    const s = `${t < 0.015 ? 'Flat, as the app draws it.' : t < 0.485 ? 'The top row comes round to the bottom one: they are the same notes.' : t < 0.515 ? 'A tube: three major 3rds up is an octave, the same note.' : !closed ? 'The tube’s ends come round to each other: they are the same notes, twelve 5ths apart.' : 'A torus: no edge anywhere.'} ${way === 'all' ? `${home} is lit in its three places.` : SAID[way](closed)}`;
+    const s = `${t < 0.015 ? 'Flat, as the app draws it.' : t < 0.485 ? 'The top and bottom rows come round to meet: they are the same notes.' : t < 0.515 ? 'A tube: three major 3rds up is an octave, the same note.' : !closed ? 'The tube’s ends come round to meet: they are the same notes, twelve 5ths apart.' : 'A torus: no edge anywhere.'} ${way === 'all' ? `${home} is lit in its three places.` : SAID[way](closed)}`;
     if (out.textContent !== s) out.textContent = s;
   };
   const draw = () => { const { v, at } = now(); paint.draw(v, at); say(); if (slide.value !== String(Math.round(t * 1000))) slide.value = String(Math.round(t * 1000)); };
@@ -77,13 +78,13 @@ export function torus3d(_st: BookState | null, p: Record<string, string>, _level
 /** the same shape in plain SVG, for a browser with no WebGL 2: its lines and notes, the far ones faint */
 function plainPainter(): Painter {
   const W = 620, HT = 310, svg = svgBox(W, HT, LABEL); svg.setAttribute('tabindex', '0');
-  const EDGES = [...new Map(TRIS.flatMap(({ kind, a, b }) => { const up = kind === 'up', c: [number, number][] = up ? [[a, b], [a + 1, b], [a, b + 1]] : [[a + 1, b], [a, b + 1], [a + 1, b + 1]];
-    return ([[0, 1], [0, 2], [1, 2]] as const).map(([i, j]) => { const [u, v] = [c[i], c[j]]; return [[u, v].join('|'), { u, v, way: (u[1] === v[1] ? '5ths' : u[0] === v[0] ? 'maj3' : 'min3') as Way }] as const; }); })).values()];
+  const EDGES = [...new Map(TRIS.flatMap(tri => { const { kind, a, b } = tri, rim = rimOf(tri), up = kind === 'up', c: [number, number][] = up ? [[a, b], [a + 1, b], [a, b + 1]] : [[a + 1, b], [a, b + 1], [a + 1, b + 1]];
+    return ([[0, 1], [0, 2], [1, 2]] as const).map(([i, j]) => { const [u, v] = [c[i], c[j]]; return [[u, v].join('|'), { u, v, way: (u[1] === v[1] ? '5ths' : u[0] === v[0] ? 'maj3' : 'min3') as Way, rim: !!rim[u[1] === v[1] ? 0 : u[0] === v[0] ? 1 : 2] }] as const; }); })).values()];
   return { el: svg, stale() {}, free() {}, draw(v, at) {
     const aspect = W / HT, c = camera(v, at, aspect), P = (a: number, b: number) => { const q = project(c, surface(onSheet(a, b, v.roll), v.roll, v.join), aspect); return { x: (W * (q[0] + 1)) / 2, y: (HT * (1 - q[1])) / 2, z: q[2] }; };
     const far = Math.max(...NOTES.map(n => Math.abs(P(n.a, n.b).z)), 0.01), fade = (z: number) => (far < 0.1 ? 1 : 0.58 + 0.42 * (z / far)).toFixed(2), items: { z: number; el: SVGElement }[] = [], taken: [number, number][] = [];
-    for (const { u, v: w, way } of EDGES) { const ps = Array.from({ length: 5 }, (_, i) => P(mix(u[0], w[0], i / 4), mix(u[1], w[1], i / 4))), z = ps[2].z;
-      items.push({ z: z - 0.02, el: S('path', { d: ps.map((q, i) => `${i ? 'L' : 'M'}${q.x.toFixed(1)} ${q.y.toFixed(1)}`).join(''), class: `book-torus-e ${way}${v.way === way ? ' on' : ''}`, opacity: fade(z) }) }); }
+    for (const { u, v: w, way, rim } of EDGES) { const ps = Array.from({ length: 5 }, (_, i) => P(mix(u[0], w[0], i / 4), mix(u[1], w[1], i / 4))), z = ps[2].z;
+      items.push({ z: z - 0.02, el: S('path', { d: ps.map((q, i) => `${i ? 'L' : 'M'}${q.x.toFixed(1)} ${q.y.toFixed(1)}`).join(''), class: `book-torus-e ${way}${v.way === way ? ' on' : ''}${rim ? ' rim' : ''}`, opacity: fade(z) }) }); }
     for (const q of seen(v, c, aspect).sort((a, b) => b.z - a.z)) { const x = (W * (q.x + 1)) / 2, y = (HT * (1 - q.y)) / 2, clear = q.front && !taken.some(([i, j]) => Math.hypot(i - x, j - y) < 24); if (clear) taken.push([x, y]);
       const g = S('g', { class: `book-torus-n${q.n.pc === v.lit ? ' lit' : ''}`, opacity: fade(q.z), 'data-n': plainName(q.n.name), transform: `translate(${x.toFixed(1)} ${y.toFixed(1)})` });
       g.append(S('circle', { r: clear ? 12 : 3 }), ...(clear ? [S('text', { y: 4 }, q.n.name)] : [])); items.push({ z: q.z, el: g }); }

@@ -3,9 +3,11 @@
 // again in the vertex shader; `glPainter` draws it with WebGL 2, by hand: no library.
 //
 // The sheet: x along the 5ths, y up the rows, at the map's true lengths. Rolling (0 … 1) curls it about the line of
-// 5ths through its middle, away from the reader, till its top row is its bottom row, three major 3rds up; the rows
-// slide on the way by the half 5th each leans (three rows up is the same note one and a half 5ths along). Joining
-// (0 … 1) bends the tube, its middle line keeping its length, till its ends, twelve 5ths apart, meet.
+// 5ths through its middle till its top row is its bottom row, three major 3rds up; the rows slide on the way by the
+// half 5th each leans (three rows up is the same note one and a half 5ths along). As it curls it tips over, its top
+// toward the reader, so that the two rows meet in front of them (F256). Joining (0 … 1) bends the tube toward the
+// reader, its middle line keeping its length, till its ends, twelve 5ths apart, meet in front too. Seen from above, the
+// 5ths then run clockwise with home at the far side, as on the app's circle of fifths.
 import { fret, xy, type TriKind } from '../../core/cd';
 import { homeMap, ordered } from '../../view/homeMap';
 import { keyWindow, torusModel } from '../../view/torus';
@@ -23,22 +25,28 @@ export interface Note { a: number; b: number; pc: number; name: string; home: bo
 export const TRIS: Tri[] = MODEL.triangles.map(t => ({ kind: t.place[0], a: t.place[1], b: t.place[2], name: bare(t.names), own: !t.faded }));
 export const NOTES: Note[] = MODEL.notes.map(n => ({ a: n.a, b: n.b, pc: fret([n.a, n.b]), name: bare(n.names), home: n.root }));
 
-/** how far the sheet has slid up round the tube once rolled (in rows): the key's row of 5ths runs along its front, the
- *  key's chords just above, facing the reader */
-const UP = 0.5;
+/** which sides of a triangle are the sheet's own edge: its 5th, its major 3rd, its minor 3rd (the side no other triangle shares) */
+const HELD = new Set(TRIS.map(t => `${t.kind}|${t.a}|${t.b}`));
+export const rimOf = ({ kind, a, b }: Tri): [number, number, number] => {
+  const out = (k: TriKind, i: number, j: number) => (HELD.has(`${k}|${i}|${j}`) ? 0 : 1);
+  return kind === 'up' ? [out('dn', a, b - 1), out('dn', a - 1, b), out('dn', a, b)] : [out('up', a, b + 1), out('up', a + 1, b), out('up', a, b)]; };
 /** where the point (a, b) of the map lies on the sheet */
 export const onSheet = (a: number, b: number, roll: number): [number, number] =>
-  [L3 * (a + (roll * MID + (1 - roll) * b) / 2 - W.center), (b - MID + roll * UP) * H];
+  [L3 * (a + (roll * MID + (1 - roll) * b) / 2 - W.center), (b - MID) * H];
 const sinc = (t: number) => (Math.abs(t) < 1e-3 ? 1 - (t * t) / 6 : Math.sin(t) / t);
+/** how far it has tipped over: half a turn, done before it is a tube, so that its open side faces the reader as it closes; then, as the
+ *  ends come round, a little more, till home's row of 5ths runs along the top of the ring: all twelve are in sight, home at the far side */
+const TOP = Math.PI / 2 - (MID * TAU) / 3;
+export const tip = (roll: number, join: number) => { const k = Math.min(1, roll / 0.6); return Math.PI * k * k * (3 - 2 * k) + TOP * join; };
 /** where a point of the sheet stands in space: y up, z toward the reader */
 export function surface([x, y]: [number, number], roll: number, join: number): V3 {
-  const p = (y * roll) / RT, up = y * sinc(p), d = -y * sinc(p / 2) * Math.sin(p / 2);
-  const t = (x * join) / RR, r = d + RT;                                          // (r: how far out from the tube's middle line)
-  return [x * sinc(t) + r * Math.sin(t), up, d - x * sinc(t / 2) * Math.sin(t / 2) + r * (Math.cos(t) - 1)];
+  const p = (y * roll) / RT, u = y * sinc(p), d = RT * roll - y * sinc(p / 2) * Math.sin(p / 2), o = tip(roll, join), c = Math.cos(o), s = Math.sin(o);
+  const t = (x * join) / RR, r = u * s + d * c;                                   // (r: how far in front of the tube's middle line)
+  return [x * sinc(t) - r * Math.sin(t), u * c - d * s, x * sinc(t / 2) * Math.sin(t / 2) + r * Math.cos(t)];
 }
 /** which way the sheet's printed side faces there */
 export const facing = ([x, y]: [number, number], roll: number, join: number): V3 => {
-  const p = (y * roll) / RT, t = (x * join) / RR; return [Math.sin(t) * Math.cos(p), Math.sin(p), Math.cos(t) * Math.cos(p)]; };
+  const p = (y * roll) / RT - tip(roll, join), t = (x * join) / RR; return [-Math.sin(t) * Math.cos(p), Math.sin(p), Math.cos(t) * Math.cos(p)]; };
 
 /** what is seen: how far it is rolled and joined, how it is turned, the note lit, the family of lines brought out */
 export interface View { roll: number; join: number; yaw: number; pitch: number; lit: number; way: Way }
@@ -77,23 +85,23 @@ export interface Painter { el: HTMLElement | SVGElement; draw(v: View, rest: { y
 // ---------------------------------------------------------------- WebGL
 const COMMON = `#version 300 es
 precision highp float;
-uniform float roll, join_, aspect, dist; uniform vec3 mid; uniform vec2 turn; uniform vec4 grid;   // grid: L3, H, the middle row, the middle across
+uniform float roll, join_, tip, aspect, dist; uniform vec3 mid; uniform vec2 turn; uniform vec4 grid;   // grid: L3, H, the middle row, the middle across
 const float RT = ${RT.toFixed(6)}, RR = ${RR.toFixed(6)};
 float sinc(float t) { return abs(t) < 1e-3 ? 1. - t * t / 6. : sin(t) / t; }
-vec2 onSheet(vec2 ab) { return vec2(grid.x * (ab.x + mix(ab.y, grid.z, roll) * .5 - grid.w), (ab.y - grid.z + roll * ${UP.toFixed(2)}) * grid.y); }
+vec2 onSheet(vec2 ab) { return vec2(grid.x * (ab.x + mix(ab.y, grid.z, roll) * .5 - grid.w), (ab.y - grid.z) * grid.y); }
 vec3 surface(vec2 s, out vec3 n) {
-  float p = s.y * roll / RT, d = -s.y * sinc(p * .5) * sin(p * .5), t = s.x * join_ / RR, r = d + RT;
-  n = vec3(sin(t) * cos(p), sin(p), cos(t) * cos(p));
-  return vec3(s.x * sinc(t) + r * sin(t), s.y * sinc(p), d - s.x * sinc(t * .5) * sin(t * .5) + r * (cos(t) - 1.)); }
+  float p = s.y * roll / RT, u = s.y * sinc(p), d = RT * roll - s.y * sinc(p * .5) * sin(p * .5), t = s.x * join_ / RR, r = u * sin(tip) + d * cos(tip), f = p - tip;
+  n = vec3(-sin(t) * cos(f), sin(f), cos(t) * cos(f));
+  return vec3(s.x * sinc(t) - r * sin(t), u * cos(tip) - d * sin(tip), s.x * sinc(t * .5) * sin(t * .5) + r * cos(t)); }
 vec3 turned(vec3 p) { float cy = cos(turn.x), sy = sin(turn.x), cp = cos(turn.y), sp = sin(turn.y), w = -p.x * sy + p.z * cy;
   return vec3(p.x * cy + p.z * sy, p.y * cp - w * sp, p.y * sp + w * cp); }
 vec4 lens(vec3 p) { float w = dist - p.z; return vec4(${FOCAL.toFixed(2)} * p.x / aspect, ${FOCAL.toFixed(2)} * p.y, (w * 101. - 200.) / 99., w); }   // (from 1 to 100 units away)
 `;
 const SHEET_V = `${COMMON}
-in vec4 at; out vec2 ab; flat out vec2 kind; out vec3 nrm, pos;
-void main() { vec3 n; vec3 p = turned(surface(onSheet(at.xy), n) - mid); ab = at.xy; kind = at.zw; nrm = turned(n); pos = p; gl_Position = lens(p); }`;
+in vec4 at; in vec3 rim; out vec2 ab; flat out vec2 kind; flat out vec3 edge; out vec3 nrm, pos;
+void main() { vec3 n; vec3 p = turned(surface(onSheet(at.xy), n) - mid); ab = at.xy; kind = at.zw; edge = rim; nrm = turned(n); pos = p; gl_Position = lens(p); }`;
 const SHEET_F = `${COMMON}
-in vec2 ab; flat in vec2 kind; in vec3 nrm, pos; out vec4 color;
+in vec2 ab; flat in vec2 kind; flat in vec3 edge; in vec3 nrm, pos; out vec4 color;
 uniform vec3 paper, ink, major, minor_, accent; uniform vec3 way; uniform float picked;   // way: the 5ths, the major 3rds, the minor 3rds, each 1 when it is the one brought out
 void main() {
   float lean = (1. - roll) * .5;
@@ -106,14 +114,16 @@ void main() {
   vec3 c = mix(paper, kind.x > .5 ? major : minor_, kind.y > .5 ? 1. : .42); if (back) c = mix(c, ink, .1);   // (the back a shade darker, to be told from the front)
   float line = max(on.x, max(on.y, on.z)), out_ = max(on.x * way.x, max(on.y * way.y, on.z * way.z)) * picked;
   c = mix(c, mix(paper, ink, .8), line * .9); c = mix(c, accent, out_);
+  vec3 rimmed = (1. - smoothstep(max(vec3(.085) - aa, 0.), vec3(.085) + aa, d)) * edge; c = mix(c, accent, max(rimmed.x, max(rimmed.y, rimmed.z)) * .75);   // (the edges that meet, as the flat map frames them)
   vec3 n = normalize(back ? -nrm : nrm); float lit = .7 + .36 * max(dot(n, normalize(vec3(-.35, .62, .7))), 0.);
   color = vec4(c * mix(1., min(lit, 1.03), smoothstep(0., .5, roll)), 1.); }`;
 const NAME_V = `${COMMON}
 in vec2 q; in vec4 at; in vec3 tag; out vec2 uv; flat out vec2 what; out float face; uniform float half_, cells;
 float toward(vec3 p, vec3 n) { return dot(normalize(turned(n)), normalize(vec3(0., 0., dist) - turned(p - mid))); }
 void main() { vec3 n; vec3 p = surface(onSheet(at.xy), n); float side = toward(p, n) < 0. ? -1. : 1.;   // (each name is on both faces, F250: seen from behind it is turned about, so that it reads)
+  float stand = turned(surface(onSheet(at.xy) + vec2(0., .05), n)).y < turned(surface(onSheet(at.xy) - vec2(0., .05), n)).y ? -1. : 1.;   // (and stands the right way up wherever the sheet has carried it, F256)
   p = surface(onSheet(at.xy) + q * half_, n); vec3 e = turned(p + n * .012 * side - mid);
-  face = side * toward(p, n); uv = (at.zw + vec2(q.x * side * .5 + .5, .5 - q.y * .5)) / cells; what = tag.xy; gl_Position = lens(e); gl_Position.z -= .004 * gl_Position.w; }`;
+  face = side * toward(p, n); uv = (at.zw + vec2(q.x * side * stand * .5 + .5, .5 - q.y * stand * .5)) / cells; what = tag.xy; gl_Position = lens(e); gl_Position.z -= .004 * gl_Position.w; }`;
 const NAME_F = `${COMMON}
 in vec2 uv; flat in vec2 what; in float face; out vec4 color; uniform sampler2D names; uniform vec3 paper, ink, accent, onAccent; uniform float lit;
 void main() { if (face < 0.) discard; vec4 t = texture(names, uv);
@@ -144,10 +154,11 @@ export function glPainter(label: string): Painter | null {
       const at = new Map<string, WebGLUniformLocation | null>(); return { p, u: (n: string) => { if (!at.has(n)) at.set(n, g.getUniformLocation(p, n)); return at.get(n)!; } }; };
     const buffer = (p: WebGLProgram, name: string, size: number, data: number[], each = 0) => { const i = g.getAttribLocation(p, name); g.bindBuffer(g.ARRAY_BUFFER, g.createBuffer()); g.bufferData(g.ARRAY_BUFFER, new Float32Array(data), g.STATIC_DRAW); g.enableVertexAttribArray(i); g.vertexAttribPointer(i, size, g.FLOAT, false, 0, 0); g.vertexAttribDivisor(i, each); };
     // each triangle of the map in 100 small ones, so that it bends
-    const sheet = program(SHEET_V, SHEET_F), N = 10, tris: number[] = [];
-    for (const t of TRIS) { const up = t.kind === 'up', P = (i: number, j: number) => tris.push(up ? t.a + i / N : t.a + 1 - i / N, up ? t.b + j / N : t.b + 1 - j / N, up ? 1 : 0, t.own ? 1 : 0);
-      for (let i = 0; i < N; i++) for (let j = 0; j < N - i; j++) { P(i, j); P(i + 1, j); P(i, j + 1); if (i + j < N - 1) { P(i + 1, j); P(i + 1, j + 1); P(i, j + 1); } } }
-    const sheetVao = g.createVertexArray(); g.bindVertexArray(sheetVao); buffer(sheet.p, 'at', 4, tris);
+    const sheet = program(SHEET_V, SHEET_F), N = 10, tris: number[] = [], rims: number[] = [];
+    for (const t of TRIS) { const up = t.kind === 'up', P = (i: number, j: number) => tris.push(up ? t.a + i / N : t.a + 1 - i / N, up ? t.b + j / N : t.b + 1 - j / N, up ? 1 : 0, t.own ? 1 : 0), rim = rimOf(t);
+      for (let i = 0; i < N; i++) for (let j = 0; j < N - i; j++) { P(i, j); P(i + 1, j); P(i, j + 1); if (i + j < N - 1) { P(i + 1, j); P(i + 1, j + 1); P(i, j + 1); } }
+      for (let k = 0; k < 3 * N * N; k++) rims.push(...rim); }
+    const sheetVao = g.createVertexArray(); g.bindVertexArray(sheetVao); buffer(sheet.p, 'at', 4, tris); buffer(sheet.p, 'rim', 3, rims);
     // each name on its own small piece of the sheet: it bends with it, and never leans
     const name = program(NAME_V, NAME_F), { pic, cells, at } = nameSheet(), M = 8, quad: number[] = [], spots: number[] = [], tags: number[] = [];
     for (let i = 0; i < M; i++) for (let j = 0; j < M; j++) for (const [u, v] of [[0, 0], [1, 0], [0, 1], [1, 0], [1, 1], [0, 1]]) quad.push((2 * (i + u)) / M - 1, (2 * (j + v)) / M - 1);
@@ -169,7 +180,7 @@ export function glPainter(label: string): Painter | null {
     kit ??= build(); colors ??= read();
     const aspect = w / h, c = camera(v, rest, aspect), way = [v.way === '5ths' ? 1 : 0, v.way === 'maj3' ? 1 : 0, v.way === 'min3' ? 1 : 0];
     g.viewport(0, 0, w, h); g.clearColor(0, 0, 0, 0); g.clear(g.COLOR_BUFFER_BIT | g.DEPTH_BUFFER_BIT); g.enable(g.DEPTH_TEST); g.depthFunc(g.LEQUAL);
-    for (const p of [kit.sheet, kit.name]) { g.useProgram(p.p); g.uniform1f(p.u('roll'), v.roll); g.uniform1f(p.u('join_'), v.join); g.uniform1f(p.u('aspect'), aspect); g.uniform1f(p.u('dist'), c.dist); g.uniform3fv(p.u('mid'), c.mid); g.uniform2f(p.u('turn'), v.yaw, v.pitch); g.uniform4f(p.u('grid'), L3, H, MID, W.center);
+    for (const p of [kit.sheet, kit.name]) { g.useProgram(p.p); g.uniform1f(p.u('roll'), v.roll); g.uniform1f(p.u('join_'), v.join); g.uniform1f(p.u('tip'), tip(v.roll, v.join)); g.uniform1f(p.u('aspect'), aspect); g.uniform1f(p.u('dist'), c.dist); g.uniform3fv(p.u('mid'), c.mid); g.uniform2f(p.u('turn'), v.yaw, v.pitch); g.uniform4f(p.u('grid'), L3, H, MID, W.center);
       for (const [k, x] of Object.entries(colors)) if (p.u(k)) g.uniform3fv(p.u(k), x); }
     g.useProgram(kit.sheet.p); g.uniform3fv(kit.sheet.u('way'), way); g.uniform1f(kit.sheet.u('picked'), v.way === 'all' ? 0 : 1); g.disable(g.BLEND); g.depthMask(true); g.bindVertexArray(kit.sheetVao); g.drawArrays(g.TRIANGLES, 0, kit.corners);
     g.useProgram(kit.name.p); g.uniform1f(kit.name.u('half_'), 0.5); g.uniform1f(kit.name.u('cells'), kit.cells); g.uniform1f(kit.name.u('lit'), v.lit); g.enable(g.BLEND); g.blendFunc(g.ONE, g.ONE_MINUS_SRC_ALPHA); g.depthMask(false); g.bindVertexArray(kit.nameVao); g.drawArraysInstanced(g.TRIANGLES, 0, kit.quad, kit.names); g.depthMask(true); g.bindVertexArray(null);

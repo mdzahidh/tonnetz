@@ -457,6 +457,7 @@ const composer = makeComposer({
     : triadQ(c) === '' && blues(bluesRoot()).chords.some(x => pcOf(x.root) === pcOf(c.root)) ? MAJOR_FILL : null; return f ? [f, inkOver(f)] : null; },
   // (moved to another key, home goes with it: the same kind of key, the same mode)
   move: tonic => { const r = pcOf(tonic); setHome(settings.mode === 'blues' ? [r, 'm'] : [home[2] ? mod(r - pcOf(keyOf().tonic) + place.key[0], 12) : r, place.key[1]], place.mode); },
+  about: () => tellOf(() => {}),
   called: t => { const k = keyOf(); return settings.mode === 'blues' ? `Blues in ${t}` : homeCalled(pcOf(t), k.kind, k.mode); },
   height: rowsHeight,
   drawn: c => shapeDrawn(c),
@@ -1899,6 +1900,16 @@ function homeOf(c: TypedChord): { name: string; key: KeyHome } | null {
   const kind = f === '1 3 5' ? '' : f === '1 ♭3 5' ? 'm' : null; if (kind === null || !home[2] && r === home[0] && kind === home[1]) return null;
   return { name: homeCalled(r, kind), key: [r, kind] };
 }
+/** a menu's name pressed (F255): what it names is chosen, and the right panel opens on it, over the book too. The chord in "To" is told of
+ *  where it stands, the chord on display left as it is */
+function tellOf(choose: () => void, isTo = false) {
+  if (building === 'to') { building = null; syncBuild(); }
+  part = isTo ? 'to' : 'from'; pairOn = true;
+  if (isTo) showSelection(); else { choose(); if (settings.mode === 'key') showSelection(); }
+  // (the three chords of the blues are told of in its own tab)
+  const blue = settings.mode === 'blues' && bluesChord !== null; setFront(blue ? 'home' : 'pick'); choosePanel(true);
+  if (blue) homePane.querySelector('.pgroup')?.scrollIntoView({ block: 'nearest' }); if (!wide.matches) rightCol.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+}
 function mapMenu(at: At, what: MapTriangle | Pt | 'dim', pick: () => void) {
   const key = settings.mode === 'key', src = key ? sourceChord() : null, called = (n: string) => settings.level === 'beginner' ? beginnerChordName(n, keyOf()) : n;
   if (Array.isArray(what)) {
@@ -1906,16 +1917,17 @@ function mapMenu(at: At, what: MapTriangle | Pt | 'dim', pick: () => void) {
     if (!selNote || fret(selNote) !== fret(what)) items.push({ name: 'Show the note', go: pick });
     if (src) { const { was, now } = toggled(what), c = now.length > 1 ? readNotes(now) : null, to = c && !c.unnamed ? `: ${called(c.name)}` : ''; items.push({ name: now.length < was.length ? `Take it out of ${called(src.name)}${to}` : `Add it to ${called(src.name)}${to}`, go: () => toggleIn(what) }); }
     if (key) items.push({ name: 'Build a chord from it', go: () => { selectNote(what); if (building !== 'from') arm('from'); } });
-    openMenu(n, items, at); return;
+    openMenu(n, items, at, '', () => tellOf(selNote && fret(selNote) === fret(what) ? () => {} : pick)); return;
   }
   const c = readName(what === 'dim' ? `${model.tritone.ends[0]}°` : key ? triName(what) : what.names[0]); if (!c) return;
-  const was = chosen(), items: Item[] = [{ name: 'Hear it', go: () => hearOnce(c) }];
-  if (was && was.name !== c.name) items.push({ name: `Hear ${called(was.name)} → ${called(c.name)}`, go: () => { hearChange(was, c); } });
-  if (was?.name !== c.name && building !== 'to') items.push({ name: 'Choose it', go: pick });
+  // (in the Blues the A of the map is the A7 chosen: chosen again, it would be let go)
+  const was = chosen(), same = !key && bluesChord !== null ? !!was && pcOf(was.root) === pcOf(c.root) && triadQ(c) === '' : was?.name === c.name, items: Item[] = [{ name: 'Hear it', go: () => hearOnce(c) }];
+  if (was && !same) items.push({ name: `Hear ${called(was.name)} → ${called(c.name)}`, go: () => { hearChange(was, c); } });
+  if (!same && building !== 'to') items.push({ name: 'Choose it', go: pick });
   if (src && src.name !== c.name && toChord()?.name !== c.name) items.push({ name: `Go from ${called(src.name)} to ${called(c.name)}`, go: () => setTo(c.name) });
   items.push({ name: 'Add it to the Composer', go: () => takeChords([c]) });
   const to = homeOf(c); if (to) items.push({ name: `Make it home: ${to.name}`, go: () => setHome(to.key) });
-  openMenu(called(c.name), items, at);
+  openMenu(called(c.name), items, at, '', () => tellOf(same ? () => {} : pick, !!src && !same && toChord()?.name === c.name));
 }
 
 /** what is picked, and the chord it goes to, in the address: a copied link opens the same (DO-7) */

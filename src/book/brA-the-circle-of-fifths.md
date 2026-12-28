@@ -34,7 +34,7 @@ The map has rows above and below the key's row. They need no rings of their own.
 On the frets, one step up the slant lands on the same note as four steps to the right: that is the first fold of [[ch08]]. The E above C is the E four 5ths along: C, G, D, A, E. So every row is the same ring, turned a third of the way round.
 
 ::figure torus-3d way=5ths
-  > The whole map of [[ch08]] with its 5ths brought out. Press "Roll it up": the rows close into a tube, the tube's ends meet, and each row of 5ths has become a ring of the same twelve notes. Drag to turn it.
+  > The whole map of [[ch08]] with its 5ths brought out. Press "Roll it up": the top and bottom rows meet in front of you and it is a tube, then the tube's ends meet, and each row of 5ths has become a ring of the same twelve notes. The one on top is the circle of 5ths, clockwise from C at the far side. Drag to turn it.
 
 The result is the **circle of fifths**, the diagram players already know. It is not a different picture from the map. It is the map, rolled up along its 5ths.
 

@@ -37,6 +37,8 @@ interface Host {
   /** the chords that connect a chord's neighbors, as the app names the moves in this view (F246) */
   fits(here: TypedChord, before: TypedChord | null, after: TypedChord | null, then: TypedChord | null): Fit[];
   move(tonic: string): void;
+  /** the right panel opened on the chord chosen (F255) */
+  about(): void;
   /** what that home is called: E minor, E Dorian, Blues in E */
   called(tonic: string): string;
   /** in rows: how tall they stand together, for so many of this height; what is more scrolls (F194) */
@@ -374,7 +376,7 @@ export function makeComposer(host: Host) {
       ...(fits.length ? [{ name: 'What else fits here', more: true, go: () => fitMenu(i, fits, e) }] : []),
       null, length, move, ...(two ? [does('Split in two', () => edit(q => split(q, meter), false))] : []), ...(s.rep ? repeatRows() : [does('Repeat this bar', repeats)]),
       null, does('Copy', copy, `${CMD}C`), ...(held ? [does(`Paste ${copied} before it`, () => put(...held))] : []), null, does('Clear: leave a rest', wipe, '⌫'), does('Delete', cut, '⇧⌫')]
-      : [...(offer ? [does(`Put ${called(offer.c.name)} here`, () => put(slotOf(offer.c)))] : []), ...(held?.some(x => x.name) ? [does(`Paste ${copied} here`, () => put(...held))] : []), null, length, move, null, does('Delete the rest', cut, '⌫')], e, button);
+      : [...(offer ? [does(`Put ${called(offer.c.name)} here`, () => put(slotOf(offer.c)))] : []), ...(held?.some(x => x.name) ? [does(`Paste ${copied} here`, () => put(...held))] : []), null, length, move, null, does('Delete the rest', cut, '⌫')], e, button, c ? () => host.about() : undefined);
   }
   /** what else fits here (F246): the chord on either side, rests passed over, and what connects them; a press puts one in, its play
    *  button plays it between the two first */
