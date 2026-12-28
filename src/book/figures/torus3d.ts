@@ -13,14 +13,15 @@ import type { BookState } from './state';
 
 const PAUSE = 'M5.5 3.2v9.6M10.5 3.2v9.6', LABEL = 'The map of the app, twelve 5ths across and three major 3rds up, rolling up into a tube and then a ring. Arrow keys turn it.';
 const smooth = (x: number) => { const t = Math.min(1, Math.max(0, x)); return t * t * (3 - 2 * t); }, mix = (a: number, b: number, t: number) => a + (b - a) * t;
-/** the way from the flat map to the torus, 0 … 1: rolled by the half of it, joined by the end */
-export const stage = (t: number) => ({ roll: smooth(t * 2), join: smooth(t * 2 - 1) });
+/** the way from the flat map to the torus, 0 … 1, one thing at a time (F259): it rolls into a tube, the view rises above it, then its ends join */
+const ROLLED = 0.42, RISEN = 0.56;
+export const stage = (t: number) => ({ roll: smooth(t / ROLLED), join: smooth((t - RISEN) / (1 - RISEN)) });
 /** the point (a, b) of the map in space, t of the way */
 export const place = (a: number, b: number, t: number): V3 => { const { roll, join } = stage(t); return surface(onSheet(a, b, roll), roll, join); };
-/** where it is seen from, unless the reader has turned it: straight on when flat, a little from one side as it rolls, to look into the
- *  tube, and from above as the ring closes: what meets, meets in front */
-const rest = (t: number) => { const { roll, join } = stage(t); return { yaw: -0.24 * roll * (1 - join), pitch: 0.95 * join }; };
-const SECS = 2.8;                                     // seconds a half of the way takes
+/** where it is seen from, unless the reader has turned it: straight on when flat, a little from one side as it rolls, to look into
+ *  it as its edges meet in front; then from above, where the view holds its angle while the ring closes (F259) */
+export const rest = (t: number) => { const rise = smooth((t - ROLLED + 0.06) / (RISEN - ROLLED + 0.06)); return { yaw: -0.24 * stage(t).roll * (1 - rise), pitch: 0.95 * rise }; };
+const SECS = 3.2;                                     // seconds a half of the way takes
 
 const WAYS: [Way, string][] = [['all', 'All lines'], ['5ths', '5ths'], ['maj3', 'Major 3rds'], ['min3', 'Minor 3rds']];
 const SAID: Record<Exclude<Way, 'all'>, (closed: boolean) => string> = {
@@ -35,7 +36,7 @@ export function torus3d(_st: BookState | null, p: Record<string, string>, _level
   const now = (): { v: View; at: { yaw: number; pitch: number } } => { const at = rest(t); return { v: { ...stage(t), yaw: at.yaw + yaw, pitch: Math.max(-1.5, Math.min(1.5, at.pitch + pitch)), lit, way }, at }; };
   const say = () => {
     const home = plainName(NOTES.find(n => n.pc === lit)!.name), closed = t > 0.985;
-    const s = `${t < 0.015 ? 'Flat, as the app draws it.' : t < 0.485 ? 'The top and bottom rows come round to meet: they are the same notes.' : t < 0.515 ? 'A tube: three major 3rds up is an octave, the same note.' : !closed ? 'The tube’s ends come round to meet: they are the same notes, twelve 5ths apart.' : 'A torus: no edge anywhere.'} ${way === 'all' ? `${home} is lit in its three places.` : SAID[way](closed)}`;
+    const s = `${t < 0.015 ? 'Flat, as the app draws it.' : t < ROLLED - 0.01 ? 'The top and bottom rows come round to meet: they are the same notes.' : t < RISEN + 0.02 ? 'A tube: three major 3rds up is an octave, the same note.' : !closed ? 'The tube’s ends come round to meet: they are the same notes, twelve 5ths apart.' : 'A torus: no edge anywhere.'} ${way === 'all' ? `${home} is lit in its three places.` : SAID[way](closed)}`;
     if (out.textContent !== s) out.textContent = s;
   };
   const draw = () => { const { v, at } = now(); paint.draw(v, at); say(); if (slide.value !== String(Math.round(t * 1000))) slide.value = String(Math.round(t * 1000)); };
@@ -50,7 +51,7 @@ export function torus3d(_st: BookState | null, p: Record<string, string>, _level
   const settle = () => { const r = rest(t).pitch; pitch = Math.max(-1.5 - r, Math.min(1.5 - r, pitch)); };
   const play = button('Roll it up', ICON.play, () => {
     if (goal !== null) goal = null;
-    else if (still()) t = t >= 1 ? 0 : t < 0.5 ? 0.5 : 1;        // (less motion asked for: from one shape to the next, at once)
+    else if (still()) t = t >= 1 ? 0 : t < RISEN ? RISEN : 1;        // (less motion asked for: from one shape to the next, at once)
     else goal = t >= 1 ? 0 : 1;
     label(); kick(); }, { cls: 'book-btn-play' });
   const label = () => { const on = goal !== null, word = on ? 'Pause' : t >= 1 ? 'Unroll it' : t > 0 ? 'Go on' : 'Roll it up'; play.querySelector('span')!.textContent = word; play.querySelector('svg')!.replaceWith(icon(on ? PAUSE : ICON.play)); };

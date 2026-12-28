@@ -39,7 +39,7 @@ import { inKey } from '../src/view/transitions';
 import { pcOf } from '../src/view/theory';
 import { resolveOf, tritoneSides } from '../src/book/figures/sharedTritone';
 import { pullOf } from '../src/book/figures/tritonePull';
-import { place, stage } from '../src/book/figures/torus3d';
+import { rest, place, stage } from '../src/book/figures/torus3d';
 import { type View, WRITTEN, RT, LIFT, camera, backToFront, facing, NOTES, onSheet, TRIS } from '../src/book/figures/sheet3d';
 import { ringsOf } from '../src/book/figures/rings';
 import { rulers, TEN } from '../src/book/figures/twoRulers';
@@ -378,6 +378,11 @@ describe('the map in 3D', () => {
     expect(Math.hypot(...row(rows[0], 0.5)[6].map((x, i) => (i === 0 ? 0 : x - row(rows.at(-1)!, 0.5)[6][i])))).toBeLessThan(1e-6);
     // the ring: the ends of each row are its nearest part
     for (const t of [0.9, 1]) for (const b of rows) { const r = row(b, t), near = Math.max(...z(r)); expect(near - Math.max(r[0][2], r.at(-1)![2])).toBeLessThan(0.35 * (near - Math.min(...z(all(t))))); }
+  });
+  it('its edges meet, then the view rises above the tube, then the ring closes: the view holds its angle meanwhile (F259)', () => {
+    expect(rest(0).pitch).toBe(0); expect(Math.abs(rest(0).yaw)).toBe(0); for (const t of [0.56, 0.6, 0.8, 1]) { expect(rest(t).pitch).toBeCloseTo(0.95, 9); expect(rest(t).yaw).toBeCloseTo(0, 9); }
+    expect(rest(0.36).pitch).toBe(0); expect(stage(0.36).roll).toBeGreaterThan(0.9); expect(stage(0.42).roll).toBe(1); expect(stage(0.56).join).toBe(0);
+    for (let t = 0; t < 0.56; t += 0.02) { expect(rest(t + 0.02).pitch).toBeGreaterThanOrEqual(rest(t).pitch); expect(rest(t + 0.02).pitch - rest(t).pitch).toBeLessThan(0.16); }
   });
   it('what is nearer lies over what is farther, however it is rolled and turned (F258)', () => {
     for (const t of [0.15, 0.3, 0.38, 0.45, 0.7, 1]) for (const [yaw, pitch] of [[0, 0], [0.3, 0.45], [-0.6, -0.8], [2.6, 0.2]]) {
