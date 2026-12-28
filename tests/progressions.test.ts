@@ -8,7 +8,9 @@ import { nearbyJob, renderChordPanel } from '../src/view/chordPanel';
 import { LEVELS, chordOf, family, keyChords, keySpelling, libraryLinks, readIn, type Level } from '../src/view/chordRead';
 import { tonicName } from '../src/view/homeMap';
 import { voicing } from '../src/view/play';
-import { CADENCES, PROGRESSIONS, chordAt, chordsOf, links, modeOf, progressionsOf, titleOf, upTo, shortSet, SHORT } from '../src/view/progressions';
+import { CADENCES, PROGRESSIONS, chordAt, chordsOf, links, modeOf, progressionsOf, titleOf, upTo } from '../src/view/progressions';
+import { progressionOf, SONGS, songSet } from '../src/view/songs';
+import { renderKeyPanel } from '../src/view/keyPanel';
 import { pcOf } from '../src/view/theory';
 import { inKey, voiceMoves, type Key } from '../src/view/transitions';
 
@@ -124,16 +126,30 @@ describe('the lists in a musician’s order (F120)', () => {
   });
 });
 
-describe('the Key tab’s short set (F142)', () => {
-  it('each of its progressions is in the library, once, and none is listed twice', () => {
-    for (const mode of ['major', 'minor'] as const) { const all = SHORT[mode]!.flatMap(([, l]) => l); expect(new Set(all).size).toBe(all.length);
-      for (const n of all) expect(PROGRESSIONS.filter(x => x.mode === mode && x.nums === n).length, `${mode}: ${n}`).toBe(1); }
+describe('the Key tab’s songs (F142)', () => {
+  it('each song’s progression is a row of the library, each song is there once, with who plays it, the part and its key', () => {
+    const titled = SONGS.filter(x => x.title); expect(new Set(titled.map(x => x.title)).size).toBe(titled.length);
+    for (const x of SONGS) expect(PROGRESSIONS.filter(p => p.mode === x.mode && p.nums === x.nums).length, `${x.title}: ${x.nums}`).toBe(1);
+    for (const x of titled) { expect(x.by, x.title).toBeTruthy(); expect(x.where, x.title).toMatch(/^[A-Z][^.]*, (often |played )?in [A-G][♭♯]?( major| minor| Dorian)?(, sounding in [A-G][♭♯]?)?$/); }
   });
-  it('a dozen at most, across genres, more with each level and never fewer', () => {
-    for (const mode of ['major', 'minor'] as const) { const n = LEVELS.map(lv => shortSet(mode, lv).reduce((a, g) => a + g.list.length, 0));
-      expect(n[0]).toBeGreaterThanOrEqual(4); expect(n[1]).toBeGreaterThan(n[0]); expect(n[2]).toBeGreaterThanOrEqual(n[1]); expect(n[2]).toBeLessThanOrEqual(12); expect(shortSet(mode, 'intermediate').length).toBeGreaterThanOrEqual(5); }
+  it('in the song’s own key its chords are the ones its sources give', () => {
+    const own: Record<string, string> = { 'Sweet Child o’ Mine': 'D C G D', 'You Shook Me All Night Long': 'G C D', 'Crazy Little Thing Called Love': 'D B♭ C D', 'Crazy Train': 'A E D A', Black: 'E A', Creep: 'G B C Cm', 'Hey Joe': 'C G D A E',
+      'With or Without You': 'D A Bm G', 'Every Breath You Take': 'A F♯m D E', 'Purple Rain': 'B♭ Gm F E♭', 'Key to the Highway': 'A E D A E A E', 'Breezin’': 'Dmaj7 Bm7 Em7 A7', 'Always with Me, Always with You': 'B E F♯', 'The Spirit Carries On': 'D G D Bm E A',
+      'Stairway to Heaven': 'Am G F', 'Sultans of Swing': 'Dm C B♭ A', 'Nothing Else Matters': 'Em D C', Paranoid: 'Em D G Em', 'Hallowed Be Thy Name': 'Em C D Em', 'Cemetery Gates': 'F♯m A E D', 'A Tout le Monde': 'F♯m A B G A', 'Smells Like Teen Spirit': 'Fm B♭m A♭ D♭', 'Comfortably Numb': 'Bm A G Em Bm', 'White Room': 'Dm C G B♭ C',
+      'Oye Como Va': 'Am7 D7', 'The Thrill Is Gone': 'Bm7 Em7 Bm7 Gmaj7 F♯7 Bm7', 'Still Got the Blues': 'Dm7 G7 Cmaj7 Fmaj7 Bø7 E7 Am', 'Slow Dancing in a Burning Room': 'C♯m A E', 'Minor Swing': 'Am Dm E7 Am', 'Blue Bossa': 'Dø7 G7 Cm' };
+    for (const [t, chords] of Object.entries(own)) { const x = SONGS.find(y => y.title === t)!, at = /(?:^|\W)in ([A-G][♭♯]?)/.exec(x.where!)![1]; expect(chordsOf(progressionOf(x), at).map(c => c.name).join(' '), t).toBe(chords); }
   });
-  it('a mode shows its own few', () => { for (const m of ['dorian', 'phrygian', 'lydian', 'mixolydian'] as const) expect(shortSet(m, 'intermediate')[0].list.length).toBeGreaterThan(1); });
+  it('by genre at every level, more with each level and never fewer, a genre a few songs at most', () => {
+    for (const mode of ['major', 'minor'] as const) { const n = LEVELS.map(lv => songSet(mode, lv).reduce((a, g) => a + g.songs.length, 0));
+      expect(n[0]).toBeGreaterThanOrEqual(7); expect(n[1]).toBeGreaterThan(n[0]); expect(n[2]).toBeGreaterThanOrEqual(n[1]);
+      for (const g of songSet(mode, 'advanced')) expect(g.songs.length, g.genre).toBeLessThanOrEqual(5); }
+  });
+  it('in the panel one genre is open, and stays the one the user opened; a mode shows its own few progressions', () => {
+    const draw = (key: Key) => { const b = document.createElement('div'); renderKeyPanel(b, key, 'x', 'intermediate', { home() {} } as unknown as Parameters<typeof renderKeyPanel>[4]); return b; }, open = (b: HTMLElement) => [...b.querySelectorAll<HTMLDetailsElement>('details.genre')].filter(d => d.open).map(d => d.querySelector('b')!.textContent);
+    const b = draw({ tonic: 'C', kind: '' }); expect(open(b)).toEqual(['Classic and hard rock']);
+    const jazz = [...b.querySelectorAll<HTMLDetailsElement>('details.genre')].find(d => /^Jazz/.test(d.textContent!))!; jazz.open = true; jazz.dispatchEvent(new Event('toggle')); expect(open(b)).toEqual(['Jazz']); expect(open(draw({ tonic: 'A', kind: 'm' }))).toEqual(['Jazz']);
+    for (const m of ['dorian', 'phrygian', 'lydian', 'mixolydian'] as const) { const d = draw({ tonic: 'D', kind: m === 'dorian' || m === 'phrygian' ? 'm' : '', mode: m } as Key); expect(d.querySelectorAll('details.genre').length).toBe(0); expect(d.querySelectorAll('.prow').length).toBeGreaterThan(1); }
+  });
 });
 
 describe('the chord’s view in two halves (PANEL-5)', () => {

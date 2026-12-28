@@ -8,8 +8,9 @@ import { atLeast, beginnerChordName, chordOf, keyChords, type Level } from './ch
 import type { TypedChord } from './chordText';
 import { tonicName } from './homeMap';
 import { MODE, scaleOf } from './modes';
-import { cadencesOf, chordAt, modeOf, shortSet } from './progressions';
-import { chordsRow, progRow, showChip, type PlayEvents } from './progRow';
+import { cadencesOf, chordAt, modeOf, progressionsOf } from './progressions';
+import { progressionOf, songSet, type Song } from './songs';
+import { chordsRow, progRow, songRow, showChip, type PlayEvents } from './progRow';
 import { H } from './svg';
 import { functionOf, pcOf, pretty, spellUp } from './theory';
 import { countMinor, inKey, numeralOf, type Key } from './transitions';
@@ -69,6 +70,8 @@ const same = (a: KeyId, b: KeyId) => pcOf(a.tonic) === pcOf(b.tonic) && a.kind =
 const asNamed = (k: KeyId): KeyId => ({ tonic: tonicName(pcOf(k.tonic), k.kind), kind: k.kind });
 /** the key the user is looking at going to: kept while the app is open, so that home can move there and the way back shows */
 let going: KeyId | null = null;
+/** the genre open in Progressions, kept while the app is open; undefined: the first; null: closed by the user */
+let genre: string | null | undefined;
 
 export function renderKeyPanel(box: HTMLElement, key: Key, keyName: string, lv: Level, ev: KeyEvents, to?: KeyId | null) {
   const beginner = lv === 'beginner', mode = modeOf(key), steps = scaleOf(key);
@@ -87,9 +90,14 @@ export function renderKeyPanel(box: HTMLElement, key: Key, keyName: string, lv: 
   if (!key.mode) box.append(section('Change key', 'changeKey', changeKey()));
 
   // ---- what is played in it
-  // (one short set for the key, by genre: F142)
-  const cads = cadencesOf(mode, lv), sets = shortSet(mode, lv).flatMap(g => [...(g.genre ? [H('p', { class: 'khd genre' }, H('b', {}, g.genre))] : []), H('div', { class: 'prows' }, ...g.list.map(p => progRow(g.genre ? { ...p, styles: [] } : p, key, lv, ev)))]);
-  box.append(section('Progressions', 'progressions', H('p', { class: 'about' }, 'Chords in a row, in common use.'), ...sets),
+  // (songs a player knows, by genre, one genre open at a time; a mode has its few progressions: F142)
+  const cads = cadencesOf(mode, lv), sets = songSet(mode, lv), one = sets.some(g => g.genre === genre) ? genre : genre === null ? null : sets[0]?.genre;
+  const row = (x: Song) => (x.title ? songRow(x, progressionOf(x), key, lv, ev) : progRow({ ...progressionOf(x), styles: [] }, key, lv, ev));
+  const fold = (g: (typeof sets)[number]) => { const d = H('details', { class: 'genre', name: 'genre', ...(g.genre === one ? { open: '' } : {}) },
+      H('summary', {}, H('b', {}, g.genre), H('small', {}, [...new Set(g.songs.flatMap(x => (x.by && !/^A /.test(x.by) ? [x.by] : [])))].join(', '))), H('div', { class: 'prows' }, ...g.songs.map(row))) as HTMLDetailsElement;
+    d.addEventListener('toggle', () => { if (d.open) { genre = g.genre; d.parentElement?.querySelectorAll<HTMLDetailsElement>('details.genre').forEach(o => { if (o !== d) o.open = false; }); } else if (genre === g.genre) genre = null; }); return d; };
+  box.append(section('Progressions', 'progressions', H('p', { class: 'about' }, sets.length ? `The main chords of songs players know, all in ${keyName}.` : 'Chords in a row, in common use.'),
+      ...(sets.length ? sets.map(fold) : [H('div', { class: 'prows' }, ...progressionsOf(mode, lv).map(p => progRow(p, key, lv, ev)))])),
     section('Ways to end a phrase', 'cadence', list(cads.map(c => progRow(c, key, lv, ev)), beginner ? 3 : 4, 'prows')));
   const outside = chordsFromOutside(key, lv);
   if (outside.length) box.append(section('Chords from outside', 'toAny', ...rows(outside)));

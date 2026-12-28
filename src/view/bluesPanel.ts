@@ -50,7 +50,7 @@ export function renderBlues(box: HTMLElement, st: BluesState, ev: BluesEvents) {
   // (heard and put in the Composer whole, F213; the other forms with nothing picked, so that a chord's moves stay near the form)
   const tools = (f: BluesForm, lit: () => HTMLElement[]) => { const xs = formChords(f, st.root), what = `the ${f.name.replace(/^[A-Z]/, x => x.toLowerCase())} in ${st.root}`;
     return [playButton(what, () => xs.map(x => x.c), lit, ev, xs.map(x => 1.15 * x.part)), ...(ev.form ? [addButton(what, () => ev.form!(xs))] : [])]; };
-  const main = sec('The 12-bar form', 'twelveBar', H('div', { class: 'bars' }, ...bars)); main.querySelector('h3')!.append(H('span', { class: 'ftools' }, ...tools(FORMS[0], () => bars)));
+  const main = sec('The 12-bar form', 'twelveBar', H('div', { class: 'bars' }, ...bars), ...(FORMS[0].songs ? [H('p', { class: 'about' }, FORMS[0].songs)] : [])); main.querySelector('h3')!.append(H('span', { class: 'ftools' }, ...tools(FORMS[0], () => bars)));
   box.append(main);
 
   // the chord picked, as the Key view's panel: its tones, then the moves out of it and into it in the blues
@@ -58,7 +58,7 @@ export function renderBlues(box: HTMLElement, st: BluesState, ev: BluesEvents) {
     box.append(H('p', { class: 'hint' }, 'Click a chord or a note on the map, or a bar of the form, to find out what it does in the blues.'));
     box.append(H('section', { class: 'psec forms' }, H('h3', {}, 'Other forms'), ...FORMS.slice(1).filter(f => atLeast(st.level ?? 'intermediate', f.level)).map(f => {
       const xs = formChords(f, st.root), cells = f.bars.map((_, i) => H('span', {}, xs.filter(x => x.bar === i).map(x => x.c.name).join('  '))), [play, plus] = tools(f, () => xs.map(x => cells[x.bar]));
-      return H('div', { class: 'bform', 'data-form': f.id }, play, H('div', { class: 'ptxt' }, H('p', {}, H('b', {}, f.name)), H('p', { class: 'about' }, f.about), H('div', { class: 'fchart' }, ...cells)), ...(plus ? [plus] : [])); })));
+      return H('div', { class: 'bform', 'data-form': f.id }, play, H('div', { class: 'ptxt' }, H('p', {}, H('b', {}, f.name)), H('p', { class: 'about' }, f.about), H('div', { class: 'fchart' }, ...cells), ...(f.songs ? [H('p', { class: 'about' }, f.songs)] : [])), ...(plus ? [plus] : [])); })));
     return;
   }
   const c = b.chords[st.chord], { moves, subs } = bluesMoves(st.root);

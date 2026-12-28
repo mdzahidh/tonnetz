@@ -22,15 +22,29 @@ Back to C major
   G turns into G7 G G7 C G7 is the tension chord of C.
 Make G major home
 Progressions
-Chords in a row, in common use.
-Pop and rock
-  Four-chord loop C G Am F
-Folk and rock ’n’ roll
-  Three-chord loop C F G
-Soul and doo-wop
-  50s progression C Am F G
+The main chords of songs players know, all in C major.
+Classic and hard rock
+Angus and Malcolm Young
+  You Shook Me All Night Long Angus and Malcolm Young, AC/DC C F G Verse, in G major.
+Heavy metal
+Randy Rhoads
+  Crazy Train Randy Rhoads, Ozzy Osbourne C G F C Verse, in A major.
+Grunge and the 90s
+Mike McCready and Stone Gossard
+  Black Mike McCready and Stone Gossard, Pearl Jam C F Verse, in E major.
+Pop
+The Edge, Andy Summers, Prince
+  With or Without You The Edge, U2 C G Am F Throughout, in D major.
+  Every Breath You Take Andy Summers, The Police C Am F G Verse, played in A, sounding in A♭.
+  Purple Rain Prince C Am G F Verse, in B♭ major.
+Blues and rock ’n’ roll
+Eric Clapton
+  Key to the Highway Eric Clapton, Derek and the Dominos C G F C G C G Throughout, in A.
 Jazz
   Dm – G – C Dm G C
+Instrumental and progressive
+Joe Satriani
+  Always with Me, Always with You Joe Satriani C F G Opening, in B major.
 Ways to end a phrase
   The full stop G7 C
   The “amen” ending F C
@@ -64,14 +78,29 @@ Back to A minor
   Straight to E7 C E7 Am E7 is the tension chord of Am.
 Make C major home
 Progressions
-Chords in a row, in common use.
-Pop and rock
-  Am – F – C – G Am F C G
-  Am – G – F – G Am G F G
-Folk
-  Am – Dm – E7 – Am Am Dm E7 Am
-Flamenco and soul
-  Andalusian cadence Am G F E
+The main chords of songs players know, all in A minor.
+Classic and hard rock
+Jimmy Page, Mark Knopfler
+  Stairway to Heaven Jimmy Page, Led Zeppelin Am G F Solo, in A minor.
+  Sultans of Swing Mark Knopfler, Dire Straits Am G F E Verse, in D minor.
+Heavy metal
+Kirk Hammett and James Hetfield, Tony Iommi, Dave Murray and Adrian Smith, Dimebag Darrell
+  Nothing Else Matters Kirk Hammett and James Hetfield, Metallica Am G F Verse, in E minor.
+  Paranoid Tony Iommi, Black Sabbath Am G C Am Verse, in E minor.
+  Hallowed Be Thy Name Dave Murray and Adrian Smith, Iron Maiden Am F G Am Much of the song, in E minor.
+  Cemetery Gates Dimebag Darrell, Pantera Am C G F Opening and verse, in F♯ minor.
+Grunge and the 90s
+Kurt Cobain
+  Smells Like Teen Spirit Kurt Cobain, Nirvana Am Dm C F Verse and chorus, in F minor.
+Psychedelic rock
+David Gilmour
+  Comfortably Numb David Gilmour, Pink Floyd Am G F Dm Am Verse and last solo, in B minor.
+Blues and rock ’n’ roll
+John Mayer
+  Slow Dancing in a Burning Room John Mayer Am F C Opening, in C♯ minor.
+Jazz
+Django Reinhardt
+  Minor Swing Django Reinhardt Am Dm E7 Am Main part, in A minor.
 Ways to end a phrase
   The full stop E7 Am
   The “amen” ending Dm Am
@@ -102,15 +131,29 @@ Back to E♭ major
   Straight to B♭7 Gm B♭7 E♭ B♭7 is the tension chord of E♭.
 Make G minor home
 Progressions
-Chords in a row, in common use.
-Pop and rock
-  Four-chord loop E♭ B♭ Cm A♭
-Folk and rock ’n’ roll
-  Three-chord loop E♭ A♭ B♭
-Soul and doo-wop
-  50s progression E♭ Cm A♭ B♭
+The main chords of songs players know, all in E♭ major.
+Classic and hard rock
+Angus and Malcolm Young
+  You Shook Me All Night Long Angus and Malcolm Young, AC/DC E♭ A♭ B♭ Verse, in G major.
+Heavy metal
+Randy Rhoads
+  Crazy Train Randy Rhoads, Ozzy Osbourne E♭ B♭ A♭ E♭ Verse, in A major.
+Grunge and the 90s
+Mike McCready and Stone Gossard
+  Black Mike McCready and Stone Gossard, Pearl Jam E♭ A♭ Verse, in E major.
+Pop
+The Edge, Andy Summers, Prince
+  With or Without You The Edge, U2 E♭ B♭ Cm A♭ Throughout, in D major.
+  Every Breath You Take Andy Summers, The Police E♭ Cm A♭ B♭ Verse, played in A, sounding in A♭.
+  Purple Rain Prince E♭ Cm B♭ A♭ Verse, in B♭ major.
+Blues and rock ’n’ roll
+Eric Clapton
+  Key to the Highway Eric Clapton, Derek and the Dominos E♭ B♭ A♭ E♭ B♭ E♭ B♭ Throughout, in A.
 Jazz
   Fm – B♭ – E♭ Fm B♭ E♭
+Instrumental and progressive
+Joe Satriani
+  Always with Me, Always with You Joe Satriani E♭ A♭ B♭ Opening, in B major.
 Ways to end a phrase
   The full stop B♭7 E♭
   The “amen” ending A♭ E♭

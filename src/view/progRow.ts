@@ -1,6 +1,7 @@
 // A progression or a cadence as the panels show it: its name or numerals, its styles, its chords in the key, and a play
 // button (COMP-2). The chord at hand is marked; while it plays, the chord sounding is lit here and drawn on the map and
 // the neck. One look wherever it stands: the chord's view, the key's view.
+import type { Song } from './songs';
 import { beginnerChordName, type Level } from './chordRead';
 import type { TypedChord } from './chordText';
 import { playChords, stopPlaying } from './play';
@@ -64,6 +65,11 @@ export function progRow(x: Shown, key: Key, lv: Level, ev: PlayEvents, here?: { 
   // (Beginner reads no numerals, not in a name either: decision 25)
   const name = beginner && /[IiVv]–/.test(x.name ?? '') ? undefined : x.name, title = (beginner && x.plain) || (name ?? (beginner ? names.join(' – ') : titleOf(x)));
   return chordsRow({ id: titleOf(x), title, styles: x.styles ?? [], about: beginner ? '' : x.about, chords: cs, names, under: beginner ? [] : ns, loop: x.loop }, ev, here);
+}
+/** a song's progression (F142): its title, who is known for it, the part and its own key, and what makes it work */
+export function songRow(s: Song, x: Shown, key: Key, lv: Level, ev: PlayEvents) {
+  const beginner = lv === 'beginner', cs = chordsOf(x, key.tonic), who = s.by + (s.band && s.band !== s.by ? `, ${s.band}` : '');
+  return chordsRow({ id: titleOf(x), title: s.title!, styles: [who], about: `${s.where}.${beginner ? '' : [x.about, s.note].filter(Boolean).map(t => ` ${t}`).join('')}`, chords: cs, names: cs.map(c => beginner ? beginnerChordName(c.name, key) : c.name), under: beginner ? [] : numerals(x), loop: x.loop }, ev);
 }
 /** chords in a row, to hear and to pick: a progression, a cadence, the way to another key */
 export function chordsRow(r: { id: string; title: string; styles?: string[]; about: string; chords: TypedChord[]; names: string[]; under: string[]; loop?: boolean }, ev: PlayEvents, here?: { root: string; notes: string[] }) {

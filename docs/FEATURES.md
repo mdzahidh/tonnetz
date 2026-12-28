@@ -269,7 +269,7 @@ these tables, so keep the format exactly.
 | play-progression | A click plays a progression, on the map and the neck too (`play.ts`, `progRow.ts`) | COMP-2 |
 | change-key | The way from one key to another and back | COMP-3 |
 | compose-next | What can come next after a chord of the timeline, stock progressions, another key | COMP-4 |
-| short-set | A few progressions by genre in the Key tab (`progressions.ts`) | COMP-6 |
+| short-set | Songs players know, by genre and guitarist, in the Key tab, and beside the 12-bar forms (`songs.ts`, `keyPanel.ts`, `bluesForms.ts`) | COMP-6 |
 | add-to-row | A + beside every move, progression and cadence | COMP-5 |
 
 ### USER — Show and filter, never decide

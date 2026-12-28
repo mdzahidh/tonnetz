@@ -345,6 +345,7 @@ Common chords to play next.
   G | vi → V | To the dominant | vi–V: the bass steps down to the dominant, and no note is shared. | A → G (−2), C → B (−1), E → D (−2)
   Em | vi → iii | Up a 5th | vi–iii: the root rises a 5th, as in Pachelbel’s I–V–vi–iii–IV. | Pachelbel's step: down a fourth | keeps E · A → G (−2), C → B (−1)
   D7 | vi → II7 | in vi–II7–IV–I | pop, rock | II7 goes to IV, not to V: its raised 4th falls a half step to 4. | keeps A–C · E → D (−2)
+  D | vi → II | in I–IV–I–vi–II–V | rock, pop | II is the dominant of V: its 3rd, the raised 4th, rises a half step to 5. | keeps A · C → D (+2), E → F♯ (+2)
 What leads here
 Chords that come before it in C major: the key’s own first, then those from outside.
   C | I → vi | Relative minor | The same key turned to its darker side. | keeps C–E · G → A (+2)
@@ -649,7 +650,8 @@ Chords that come before it in C major: the key’s own first, then those from ou
   + C7 | I7 → V7 | to the V7 (blues)
   + D♭ | ♭II → V7 | Neapolitan to dominant
   + F♯°7 | ♯iv°7 → V7 | in IV–♯iv°7–V7–I | gospel, jazz
-4 more
+  + D | II → V7 | in I–IV–I–vi–II–V | rock, pop
+5 more
 Stands in for
 Chords that can do the same job: swap one in for variety.
   B° | vii° | Also dominant, 3 notes shared | keeps B–D–F · G → F (−2)
@@ -699,7 +701,9 @@ Common chords to play next.
   Dm7 | vi7 → ii7 | in Imaj7–vi7–ii7–V7 | jazz, pop | Turnaround. Four chords that turn back to the top: vi, ii and V fall by 5ths. | keeps A–C · E → D (−2), G → F (−2)
   F | vi7 → IV | in I–V–vi–IV | pop, rock, soul | Four-chord loop. Four chords that go round: IV leads back to I with home’s own note held. | keeps A–C · E → F (+1), G → F (−2)
   G | vi7 → V | in I–IV–vi–V | pop, rock | The four-chord loop in another order: V leads back to I each time round. | keeps G · A → G (−2), C → B (−1), E → D (−2)
-  D7 | vi7 → II7 | in vi–II7–IV–I | pop, rock | II7 goes to IV, not to V: its raised 4th falls a half step to 4. | keeps A–C · E → D (−2), G → F♯ (−1)
+  + D7 | vi7 → II7 | in vi–II7–IV–I | pop, rock
+  + D | vi7 → II | in I–IV–I–vi–II–V | rock, pop
+2 more
 What leads here
 Chords that come before it in C major: the key’s own first, then those from outside.
   Cmaj7 | Imaj7 → vi7 | Relative minor | To its relative minor, a quiet change of mood. Note by note: three notes stay; the 7th steps down to the new root. | keeps C–E–G · B → A (−2)
@@ -869,6 +873,7 @@ Where it can go next.
   G | ♭VI → V | Borrowed ♭VI to the dominant | Every voice falls a half step: A♭ to G, C to B (the leading tone), E♭ to D. A predominant borrowed from the parallel minor. | A♭ → G (−1), C → B (−1), E♭ → D (−1)
   B♭ | ♭VI → ♭VII | Aeolian cadence (♭VI–♭VII–I) | Both chords are borrowed from the parallel minor; ♭VII then steps up to I. The cadence of rock and film scores. | A♭ → B♭ (+2), C → D (+2), E♭ → F (+2)
   C | ♭VI → I | Borrowed ♭VI home (chromatic mediant) | home | Two major chords a major 3rd apart share one note, C, the tonic. A♭ falls to G and E♭ rises to E: the minor key’s colors turn back into the major’s. | keeps C · A♭ → G (−1), E♭ → E (+1)
+  E♭ | ♭VI → ♭III | in ♭VI–♭III–♭VII–IV–I | rock | Every root falls a 4th: four plagal moves in a row, the last one home. | keeps E♭ · A♭ → G (−1), C → B♭ (−2)
 What leads here
 Chords that come before it in C major: the key’s own first, then those from outside.
   E♭7 | V7 of ♭VI → ♭VI | Secondary dominant | Its 3rd rises a half step to A♭: for a moment A♭ is treated as home. | keeps E♭ · G → A♭ (+1), B♭ → A♭ (−2), D♭ → C (−1) | tritone: 6 half steps | +1 | −1 | G | D♭ | A♭ | C
@@ -926,7 +931,9 @@ Chords that come before it in C major: the key’s own first, then those from ou
   C | I → ♭VII | in I–♭VII–IV–I | rock | Mixolydian loop. Two falls of a 4th, ♭VII to IV to I: the plagal move twice, with no leading tone. | C → B♭ (−2), E → D (−2), G → F (−2)
   G | V → ♭VII | in I–V–♭VII–IV | rock, pop | The Mixolydian loop with V in front. | keeps D · G → F (−2), B → B♭ (−1)
   A♭ | ♭VI → ♭VII | Aeolian cadence (♭VI–♭VII–I) | Both chords are borrowed from the parallel minor; ♭VII then steps up to I. The cadence of rock and film scores. | A♭ → B♭ (+2), C → D (+2), E♭ → F (+2)
-  Fm | iv → ♭VII | Descending fifth | iv–♭VII: the start of jazz’s backdoor progression iv–♭VII7–I. | keeps F · A♭ → B♭ (+2), C → D (+2)
+  + Fm | iv → ♭VII | Descending fifth
+  + E♭ | ♭III → ♭VII | in ♭VI–♭III–♭VII–IV–I | rock
+2 more
 Cadences
 Ways to end a phrase with B♭.
   Mixolydian cadence: B♭ C
@@ -969,11 +976,13 @@ From C: VL 3 · TD₁₂ 7.21
 Where it goes
 Where it can go next.
   F | ♭III → IV | Up a whole step | The root rises a whole step: no note is shared, every voice moves. | E♭ → F (+2), G → A (+2), B♭ → C (+2)
+  B♭ | ♭III → ♭VII | in ♭VI–♭III–♭VII–IV–I | rock | Every root falls a 4th: four plagal moves in a row, the last one home. | keeps B♭ · E♭ → D (−1), G → F (−2)
 What leads here
 Chords that come before it in C major: the key’s own first, then those from outside.
   B♭7 | V7 of ♭III → ♭III | Secondary dominant | Its 3rd rises a half step to E♭: for a moment E♭ is treated as home. | keeps B♭ · D → E♭ (+1), F → E♭ (−2), A♭ → G (−1) | tritone: 6 half steps | +1 | −1 | D | A♭ | E♭ | G
   C | I → ♭III | Borrowed ♭III | Home to the parallel minor’s ♭III: rock’s bright jump, as in I–♭III–IV. | keeps G · C → B♭ (−2), E → E♭ (−1)
   B♭ | ♭VII → ♭III | Descending fifth | ♭VII–♭III: the circle of fifths in the parallel minor. | keeps B♭ · D → E♭ (+1), F → G (+2)
+  A♭ | ♭VI → ♭III | in ♭VI–♭III–♭VII–IV–I | rock | Every root falls a 4th: four plagal moves in a row, the last one home. | keeps E♭ · A♭ → G (−1), C → B♭ (−2)
 Keys with this chord
 E♭ major (I) · B♭ major (IV) · A♭ major (V)
 C minor (♭III) · G minor (♭VI) · F minor (♭VII) · A♭ minor (V)
@@ -1060,6 +1069,7 @@ Chords that come before it in C major: the key’s own first, then those from ou
   A7 | V7 of II → II | Secondary dominant | Its 3rd rises a half step to D: for a moment D is treated as home. | keeps A · C♯ → D (+1), E → D (−2), G → F♯ (−1) | tritone: 6 half steps | +1 | −1 | C♯ | G | D | F♯
   C | I → II | in I–II–IV–I | pop, rock | II brings the raised 4th, which falls back to 4 in IV. | C → D (+2), E → F♯ (+2), G → A (+2)
   F | IV → II | in I–III–IV–II | soul | Every chord is major: III and II come from outside the key, and each brings a note a half step above the key’s own. | keeps A · F → F♯ (+1), C → D (+2)
+  Am | vi → II | in I–IV–I–vi–II–V | rock, pop | II is the dominant of V: its 3rd, the raised 4th, rises a half step to 5. | keeps A · C → D (+2), E → F♯ (+2)
 Keys with this chord
 D major (I) · A major (IV) · G major (V)
 B minor (♭III) · F♯ minor (♭VI) · E minor (♭VII) · G minor (V)
@@ -2165,6 +2175,7 @@ Common chords to play next.
   B♭ | vi → V | To the dominant | vi–V: the bass steps down to the dominant, and no note is shared. | C → B♭ (−2), E♭ → D (−1), G → F (−2)
   Gm | vi → iii | Up a 5th | vi–iii: the root rises a 5th, as in Pachelbel’s I–V–vi–iii–IV. | Pachelbel's step: down a fourth | keeps G · C → B♭ (−2), E♭ → D (−1)
   F7 | vi → II7 | in vi–II7–IV–I | pop, rock | II7 goes to IV, not to V: its raised 4th falls a half step to 4. | keeps C–E♭ · G → F (−2)
+  F | vi → II | in I–IV–I–vi–II–V | rock, pop | II is the dominant of V: its 3rd, the raised 4th, rises a half step to 5. | keeps C · E♭ → F (+2), G → A (+2)
 What leads here
 Chords that come before it in E♭ major: the key’s own first, then those from outside.
   E♭ | I → vi | Relative minor | The same key turned to its darker side. | keeps E♭–G · B♭ → C (+2)
@@ -2469,7 +2480,8 @@ Chords that come before it in E♭ major: the key’s own first, then those from
   + E♭7 | I7 → V7 | to the V7 (blues)
   + F♭ | ♭II → V7 | Neapolitan to dominant
   + A°7 | ♯iv°7 → V7 | in IV–♯iv°7–V7–I | gospel, jazz
-4 more
+  + F | II → V7 | in I–IV–I–vi–II–V | rock, pop
+5 more
 Stands in for
 Chords that can do the same job: swap one in for variety.
   D° | vii° | Also dominant, 3 notes shared | keeps D–F–A♭ · B♭ → A♭ (−2)
@@ -2519,7 +2531,9 @@ Common chords to play next.
   Fm7 | vi7 → ii7 | in Imaj7–vi7–ii7–V7 | jazz, pop | Turnaround. Four chords that turn back to the top: vi, ii and V fall by 5ths. | keeps C–E♭ · G → F (−2), B♭ → A♭ (−2)
   A♭ | vi7 → IV | in I–V–vi–IV | pop, rock, soul | Four-chord loop. Four chords that go round: IV leads back to I with home’s own note held. | keeps C–E♭ · G → A♭ (+1), B♭ → A♭ (−2)
   B♭ | vi7 → V | in I–IV–vi–V | pop, rock | The four-chord loop in another order: V leads back to I each time round. | keeps B♭ · C → B♭ (−2), E♭ → D (−1), G → F (−2)
-  F7 | vi7 → II7 | in vi–II7–IV–I | pop, rock | II7 goes to IV, not to V: its raised 4th falls a half step to 4. | keeps C–E♭ · G → F (−2), B♭ → A (−1)
+  + F7 | vi7 → II7 | in vi–II7–IV–I | pop, rock
+  + F | vi7 → II | in I–IV–I–vi–II–V | rock, pop
+2 more
 What leads here
 Chords that come before it in E♭ major: the key’s own first, then those from outside.
   E♭maj7 | Imaj7 → vi7 | Relative minor | To its relative minor, a quiet change of mood. Note by note: three notes stay; the 7th steps down to the new root. | keeps E♭–G–B♭ · D → C (−2)
@@ -2688,6 +2702,7 @@ Where it can go next.
   B♭ | ♭VI → V | Borrowed ♭VI to the dominant | Every voice falls a half step: C♭ to B♭, E♭ to D (the leading tone), G♭ to F. A predominant borrowed from the parallel minor. | C♭ (B) → B♭ (−1), E♭ → D (−1), G♭ → F (−1)
   D♭ | ♭VI → ♭VII | Aeolian cadence (♭VI–♭VII–I) | Both chords are borrowed from the parallel minor; ♭VII then steps up to I. The cadence of rock and film scores. | C♭ (B) → D♭ (+2), E♭ → F (+2), G♭ → A♭ (+2)
   E♭ | ♭VI → I | Borrowed ♭VI home (chromatic mediant) | home | Two major chords a major 3rd apart share one note, E♭, the tonic. C♭ falls to B♭ and G♭ rises to G: the minor key’s colors turn back into the major’s. | keeps E♭ · C♭ (B) → B♭ (−1), G♭ → G (+1)
+  G♭ | ♭VI → ♭III | in ♭VI–♭III–♭VII–IV–I | rock | Every root falls a 4th: four plagal moves in a row, the last one home. | keeps G♭ · C♭ (B) → B♭ (−1), E♭ → D♭ (−2)
 What leads here
 Chords that come before it in E♭ major: the key’s own first, then those from outside.
   G♭7 | V7 of ♭VI → ♭VI | Secondary dominant | Its 3rd rises a half step to C♭: for a moment C♭ is treated as home. | keeps G♭ · B♭ → C♭ (B) (+1), D♭ → C♭ (B) (−2), F♭ (E) → E♭ (−1) | tritone: 6 half steps | +1 | −1 | B♭ | F♭ | C♭ | E♭
@@ -2741,7 +2756,9 @@ Chords that come before it in E♭ major: the key’s own first, then those from
   E♭ | I → ♭VII | in I–♭VII–IV–I | rock | Mixolydian loop. Two falls of a 4th, ♭VII to IV to I: the plagal move twice, with no leading tone. | E♭ → D♭ (−2), G → F (−2), B♭ → A♭ (−2)
   B♭ | V → ♭VII | in I–V–♭VII–IV | rock, pop | The Mixolydian loop with V in front. | keeps F · B♭ → A♭ (−2), D → D♭ (−1)
   C♭ | ♭VI → ♭VII | Aeolian cadence (♭VI–♭VII–I) | Both chords are borrowed from the parallel minor; ♭VII then steps up to I. The cadence of rock and film scores. | C♭ (B) → D♭ (+2), E♭ → F (+2), G♭ → A♭ (+2)
-  A♭m | iv → ♭VII | Descending fifth | iv–♭VII: the start of jazz’s backdoor progression iv–♭VII7–I. | keeps A♭ · C♭ (B) → D♭ (+2), E♭ → F (+2)
+  + A♭m | iv → ♭VII | Descending fifth
+  + G♭ | ♭III → ♭VII | in ♭VI–♭III–♭VII–IV–I | rock
+2 more
 Cadences
 Ways to end a phrase with D♭.
   Mixolydian cadence: D♭ E♭
@@ -2784,11 +2801,13 @@ From E♭: VL 3 · TD₁₂ 7.21
 Where it goes
 Where it can go next.
   A♭ | ♭III → IV | Up a whole step | The root rises a whole step: no note is shared, every voice moves. | G♭ → A♭ (+2), B♭ → C (+2), D♭ → E♭ (+2)
+  D♭ | ♭III → ♭VII | in ♭VI–♭III–♭VII–IV–I | rock | Every root falls a 4th: four plagal moves in a row, the last one home. | keeps D♭ · G♭ → F (−1), B♭ → A♭ (−2)
 What leads here
 Chords that come before it in E♭ major: the key’s own first, then those from outside.
   D♭7 | V7 of ♭III → ♭III | Secondary dominant | Its 3rd rises a half step to G♭: for a moment G♭ is treated as home. | keeps D♭ · F → G♭ (+1), A♭ → G♭ (−2), C♭ (B) → B♭ (−1) | tritone: 6 half steps | +1 | −1 | F | C♭ | G♭ | B♭
   E♭ | I → ♭III | Borrowed ♭III | Home to the parallel minor’s ♭III: rock’s bright jump, as in I–♭III–IV. | keeps B♭ · E♭ → D♭ (−2), G → G♭ (−1)
   D♭ | ♭VII → ♭III | Descending fifth | ♭VII–♭III: the circle of fifths in the parallel minor. | keeps D♭ · F → G♭ (+1), A♭ → B♭ (+2)
+  C♭ | ♭VI → ♭III | in ♭VI–♭III–♭VII–IV–I | rock | Every root falls a 4th: four plagal moves in a row, the last one home. | keeps G♭ · C♭ (B) → B♭ (−1), E♭ → D♭ (−2)
 Keys with this chord
 G♭ major (I) · D♭ major (IV) · C♭ major (V)
 E♭ minor (♭III) · B♭ minor (♭VI) · A♭ minor (♭VII) · B minor (V, written F♯)
@@ -2871,6 +2890,7 @@ Chords that come before it in E♭ major: the key’s own first, then those from
   C7 | V7 of II → II | Secondary dominant | Its 3rd rises a half step to F: for a moment F is treated as home. | keeps C · E → F (+1), G → F (−2), B♭ → A (−1) | tritone: 6 half steps | +1 | −1 | E | B♭ | F | A
   E♭ | I → II | in I–II–IV–I | pop, rock | II brings the raised 4th, which falls back to 4 in IV. | E♭ → F (+2), G → A (+2), B♭ → C (+2)
   A♭ | IV → II | in I–III–IV–II | soul | Every chord is major: III and II come from outside the key, and each brings a note a half step above the key’s own. | keeps C · A♭ → A (+1), E♭ → F (+2)
+  Cm | vi → II | in I–IV–I–vi–II–V | rock, pop | II is the dominant of V: its 3rd, the raised 4th, rises a half step to 5. | keeps C · E♭ → F (+2), G → A (+2)
 Keys with this chord
 F major (I) · C major (IV) · B♭ major (V)
 D minor (♭III) · A minor (♭VI) · G minor (♭VII) · B♭ minor (V)
@@ -3663,10 +3683,11 @@ Chords that come before it in F♯ minor: the key’s own first, then those from
   E♯°7 | vii°7 → i | Leading-tone diminished 7th | As E♯°7 (E♯ G♯ B D): its E♯, the leading tone, rises a half step to F♯, and the other notes step onto F♯m. | E♯ → F♯ (+1), G♯ → A (+1), B → A (−2), D → C♯ (−1)
   + C♯m | v → i | Natural-minor v
   + D | ♭VI → i | in i–♭III–♭VII–♭VI | pop, rock, folk
+  + A | ♭III → i | in i–♭VII–♭III–i | rock, blues, pop
   + B | IV → i | Dorian IV back to i
   + F♯m6 | i6 → i | in i–i(maj7)–i7–i6 | jazz, pop, film
   + B7 | IV7 → i | in i7–IV7 | jazz, soul
-5 more
+6 more
 Stands in for
 Chords that can do the same job: swap one in for variety.
   A | ♭III | Also tonic, 2 notes shared | keeps A–C♯ · F♯ → E (−2)
@@ -3744,8 +3765,10 @@ Common chords to play next.
   Bm | ♭III → iv | Up a whole step | The root rises a whole step: no note is shared, every voice moves. | A → B (+2), C♯ → D (+1), E → F♯ (+2)
   E | ♭III → ♭VII | Up a 5th | The root rises a 5th: the circle of 5ths run backward, a softer, lighter move. | keeps E · A → G♯ (−1), C♯ → B (−2)
   C♯7 | ♭III → V7 | Up a 3rd | Back from the relative major: V7’s raised 7th turns the music to its minor home again. | keeps C♯ · A → G♯ (−1), E → E♯ (+1)
-  D7 | ♭III → ♭VI7 | Descending fifth | ♭III–♭VI in the circle of fifths. | keeps A · C♯ → D (+1), E → D (−2)
-  B | ♭III → IV | in i–♭III–IV–♭VI | folk, rock | IV has the raised 6th, which ♭VI takes back. | A → B (+2), C♯ → D♯ (+2), E → F♯ (+2)
+  F♯m | ♭III → i | in i–♭VII–♭III–i | home | rock, blues, pop | R | ♭III, the relative major, stands between ♭VII and home, and holds two of home’s notes. | keeps A–C♯ · E → F♯ (+2)
+  + D7 | ♭III → ♭VI7 | Descending fifth
+  + B | ♭III → IV | in i–♭III–IV–♭VI | folk, rock
+2 more
 What leads here
 Chords that come before it in F♯ minor: the key’s own first, then those from outside.
   E7 | V7 of ♭III → ♭III | Secondary dominant | Its 3rd rises a half step to A: for a moment A is treated as home. | keeps E · G♯ → A (+1), B → A (−2), D → C♯ (−1) | tritone: 6 half steps | +1 | −1 | G♯ | D | A | C♯
@@ -3753,10 +3776,11 @@ Chords that come before it in F♯ minor: the key’s own first, then those from
   F♯m | i → ♭III | Relative major | The same seven notes, re-rooted on the brighter chord. | brightening: same seven notes, re-rooted | keeps A–C♯ · F♯ → E (−2)
   D | ♭VI → ♭III | Plagal motion | ♭VI–♭III is IV–I of the relative major. | keeps A · D → C♯ (−1), F♯ → E (−2)
   G♯°7 | Leading-tone diminished 7th | As G♯°7 (G♯ B D F): its G♯, the leading tone, rises a half step to A, and the other notes step onto A. | G♯ → A (+1), B → A (−2), D → C♯ (−1), F → E (−1)
+  + Bm | iv → ♭III | in i–iv–♭III–♭VI | rock
   + G♯° | ii° → ♭III | Leading-tone triad
   + G♯7 | II7 → ♭III | Deceptive resolution
   + G | ♭II → ♭III | Up a whole step
-3 more
+4 more
 Stands in for
 Chords that can do the same job: swap one in for variety.
   F♯m | i | Also tonic, 2 notes shared | keeps A–C♯ · E → F♯ (+2)
@@ -3801,9 +3825,10 @@ Common chords to play next.
   C♯m | iv → v | Up a whole step | iv–v: predominant to the natural-minor dominant. | a whole step up between minor chords: motion without a pull | B → C♯ (+2), D → E (+2), F♯ → G♯ (+2)
   C♯7 | iv → V7 | Predominant to dominant | iv–V: a standard approach to the minor key’s dominant, V, which takes the raised 7th. | keeps B · D → C♯ (−1), F♯ → E♯ (−1)
   E | iv → ♭VII | Descending fifth | iv–♭VII–♭III: the circle of fifths toward the relative major. | keeps B · D → E (+2), F♯ → G♯ (+2)
+  + A | iv → ♭III | in i–iv–♭III–♭VI | rock
   + G♯° | iv → ii° | Within the predominant
   + F♯ | iv → I | Minor plagal cadence
-2 more
+3 more
 What leads here
 Chords that come before it in F♯ minor: the key’s own first, then those from outside.
   F♯m | i → iv | Tonic to subdominant | Home to the subdominant. | keeps F♯ · A → B (+2), C♯ → D (+1)
@@ -4099,7 +4124,7 @@ Common chords to play next.
   C♯m | i7 → v | Up a 5th | The root rises a 5th: the circle of 5ths run backward, a softer, lighter move. | keeps C♯–E · F♯ → E (−2), A → G♯ (−1)
   Bm7 | i7 → iv7 | in i7–iv7–♭VII7–♭IIImaj7–♭VImaj7–iiø7–V7–i7 | jazz, soul, blues | Circle of 5ths in minor. iv7–♭VII7–♭IIImaj7 is a ii–V–I of the relative major, iiø7–V7–i7 the minor key’s own. | keeps F♯–A · C♯ → B (−2), E → D (−2)
   C♯7 | i7 → V7 | in i7–iv7–i7–V7–iv7–i7 | blues | Minor blues with V7–iv7. The 12-bar form in minor: V7 steps back down to iv7 on the way home. | keeps C♯ · F♯ → G♯ (+2), A → B (+2), E → E♯ (+1)
-  + D | i7 → ♭VI | in i–♭VI–♭III–♭VII | pop, rock, film
+  + Dmaj7 | i7 → ♭VImaj7 | in i7–iv7–i7–♭VImaj7–V7–i7 | blues
   + E | i7 → ♭VII | in i–♭VII–♭VI–V | flamenco, rock, pop
   + A | i7 → ♭III | in i–♭III–♭VII–♭VI | pop, rock, folk
   + G♯° | i7 → ii° | in i–ii°–V–i | classical
@@ -4202,6 +4227,8 @@ Chords that come before it in F♯ minor: the key’s own first, then those from
   E | ♭VII → ♭IIImaj7 | Descending fifth | ♭VII is the dominant of the relative major. | keeps E–G♯ · B → A (−2)
   F♯m | i → ♭IIImaj7 | Relative major | The same seven notes, re-rooted on the brighter chord. | brightening: same seven notes, re-rooted | keeps A–C♯ · F♯ → E (−2)
   D | ♭VI → ♭IIImaj7 | Plagal motion | ♭VI–♭III is IV–I of the relative major. | keeps A · D → C♯ (−1), F♯ → E (−2)
+  Bm | iv → ♭IIImaj7 | in i–iv–♭III–♭VI | rock | One move, up a 4th, made twice: from home, then from ♭III. | B → A (−2), D → C♯ (−1), F♯ → E (−2)
+  G | ♭II → ♭IIImaj7 | in i–♭III–IV–♭II–♭III | rock | IV has the raised 6th and ♭II the lowered 2nd, both from outside natural minor. | G → G♯ (+1), B → A (−2), D → C♯ (−1)
 Stands in for
 Chords that can do the same job: swap one in for variety.
   F♯m | i | Also tonic, 2 notes shared | keeps A–C♯ · E → F♯ (+2), G♯ → A (+1)
@@ -4233,7 +4260,9 @@ Common chords to play next.
   F♯m | iv7 → i | Plagal cadence, minor | home | In a minor key, iv falls back to i: the minor “Amen”. | keeps F♯–A · B → A (−2), D → C♯ (−1)
   F♯m7 | iv7 → i7 | in i7–iv7–i7–♭VI7–V7–i7 | blues, jazz | Minor blues, in brief. ♭VI7 falls a half step to V7: every voice slides down one fret. | keeps F♯–A · B → C♯ (+2), D → E (+2)
   C♯m | iv7 → v | in i–iv–v–i | folk, pop, rock | All natural minor: v has no leading tone, so the way home is soft. | B → C♯ (+2), D → C♯ (−1), F♯ → E (−2), A → G♯ (−1)
-  F♯ | iv7 → I | Minor plagal cadence | The minor iv: its ♭3 (the key’s ♭6) sinks a half step to the 5th of home. A wistful “Amen”. | keeps F♯ · B → A♯ (−1), D → C♯ (−1), A → A♯ (+1)
+  + A | iv7 → ♭III | in i–iv–♭III–♭VI | rock
+  + F♯ | iv7 → I | Minor plagal cadence
+2 more
 What leads here
 Chords that come before it in F♯ minor: the key’s own first, then those from outside.
   F♯m | i → iv7 | Tonic to subdominant | Home to the subdominant. | keeps F♯–A · C♯ → D (+1)
@@ -4289,11 +4318,12 @@ Chords that come before it in F♯ minor: the key’s own first, then those from
   G♯ø7 | iiø7 → V7 | Minor ii–V | The ii–V of a minor key (iiø7 → V7 → i). The root falls a 5th; the ♭5, the key’s ♭6, falls a half step to the dominant’s root, and the 7th falls to its 3rd, the leading tone. | keeps G♯–B · D → C♯ (−1), F♯ → E♯ (−1)
   A | ♭III → V7 | Up a 3rd | Back from the relative major: V7’s raised 7th turns the music to its minor home again. | keeps C♯ · A → G♯ (−1), E → E♯ (+1)
   + F♯m7 | i7 → V7 | in i7–iv7–i7–V7–iv7–i7 | blues
+  + Dmaj7 | ♭VImaj7 → V7 | in i7–iv7–i7–♭VImaj7–V7–i7 | blues
   + G♯° | ii° → V7 | Predominant to dominant
   + G♯7 | V7 of V → V7 | Secondary dominant
   + G | ♭II → V7 | Neapolitan to dominant
   + D7 | ♭VI7 → V7 | in i7–iv7–i7–♭VI7–V7–i7 | blues, jazz
-5 more
+6 more
 Stands in for
 Chords that can do the same job: swap one in for variety.
   C♯m | v | Also dominant, 2 notes shared | keeps C♯–G♯ · E♯ → E (−1), B → C♯ (+2)
@@ -4339,22 +4369,23 @@ Soft and open: I and IV in jazz, ballads and bossa nova.
 ♭VImaj7 in F♯ minor · subdominant
 Where it goes
 Common chords to play next.
-  E | ♭VImaj7 → ♭VII | Up a whole step to ♭VII | ♭VI–♭VII, on the way back to i without a leading tone. | D → E (+2), F♯ → E (−2), A → G♯ (−1), C♯ → B (−2)
   C♯ | ♭VImaj7 → V | Down a half step | ♭VI–V: the bass falls a half step onto the dominant, the last step of the Andalusian cadence i–♭VII–♭VI–V. | keeps C♯ · D → C♯ (−1), F♯ → E♯ (−1), A → G♯ (−1)
+  E | ♭VImaj7 → ♭VII | Up a whole step to ♭VII | ♭VI–♭VII, on the way back to i without a leading tone. | D → E (+2), F♯ → E (−2), A → G♯ (−1), C♯ → B (−2)
   Bm | ♭VImaj7 → iv | Down a 3rd | ♭VI and iv share two notes: both lean away from home. | two notes stay, ♭3 rises to 4 | keeps D–F♯ · A → B (+2), C♯ → D (+1)
   Bm7 | ♭VImaj7 → iv7 | Relative minor | To its relative minor, a quiet change of mood. Note by note: three notes stay; the 7th steps down to the new root. | keeps D–F♯–A · C♯ → B (−2)
   A | ♭VImaj7 → ♭III | Plagal motion | ♭VI–♭III is IV–I of the relative major. | keeps A–C♯ · D → C♯ (−1), F♯ → E (−2)
   + G♯ø7 | ♭VImaj7 → iiø7 | in i7–iv7–♭VII7–♭IIImaj7–♭VImaj7–iiø7–V7–i7 | jazz, soul
+  + C♯7 | ♭VImaj7 → V7 | in i7–iv7–i7–♭VImaj7–V7–i7 | blues
   + F♯m | ♭VImaj7 → i | in i–♭III–♭VII–♭VI | home | pop, rock, folk
   + G♯° | ♭VImaj7 → ii° | Descending fifth
-3 more
+4 more
 What leads here
 Chords that come before it in F♯ minor: the key’s own first, then those from outside.
   Amaj7 | ♭IIImaj7 → ♭VImaj7 | Down a 5th | The root falls a 5th (up a 4th): the strongest root motion, one step around the circle of 5ths. | keeps A–C♯ · E → D (−2), G♯ → F♯ (−2)
   E | ♭VII → ♭VImaj7 | Down a whole step | ♭VII–♭VI: the bass keeps falling, the middle of the Andalusian cadence i–♭VII–♭VI–V. | the Andalusian step: down a whole step | E → D (−2), G♯ → A (+1), B → A (−2)
   A | ♭III → ♭VImaj7 | Descending fifth | ♭III–♭VI in the circle of fifths. | keeps A–C♯ · E → D (−2)
   C♯7 | V7 → ♭VImaj7 | Deceptive cadence | The leading tone rises to the tonic note as before, but the bass steps up a half step to ♭6: ♭VI in place of i. | the deceptive cadence: the raised 7 still rises to 1, but 5 rises to ♭6 | keeps C♯ · E♯ → F♯ (+1), G♯ → A (+1), B → D (+3)
-  F♯m | i → ♭VImaj7 | in i–♭VI–♭III–♭VII | pop, rock, film | The four-chord loop’s chords, with the minor chord as home. | keeps F♯–A–C♯
+  F♯m7 | i7 → ♭VImaj7 | in i7–iv7–i7–♭VImaj7–V7–i7 | blues | Minor blues with ♭VImaj7. ♭VImaj7 is one of the key’s own chords, and its root falls a half step to V7’s. | keeps F♯–A–C♯ · E → D (−2)
   + C♯m | v → ♭VImaj7 | in i–v–♭VI–♭VII | pop, rock
   + A7 | V7 of ♭VI → ♭VImaj7 | Secondary dominant
   + B | IV → ♭VImaj7 | in i–♭III–IV–♭VI | folk, rock
@@ -4533,7 +4564,9 @@ Where it can go next.
   F♯ | IV → I | Plagal cadence | The “Amen” close: the root rises a 5th to home, and the key’s 4th falls to its 3rd. | keeps F♯ · B → A♯ (−1), D♯ → C♯ (−2)
   C♯m | IV → v | Up a whole step | The root rises a whole step: no note is shared, every voice moves. | B → C♯ (+2), D♯ → E (+1), F♯ → G♯ (+2)
   C♯ | IV → V | Up a whole step | The root rises a whole step: no note is shared, every voice moves. | B → C♯ (+2), D♯ → E♯ (+2), F♯ → G♯ (+2)
-  D | IV → ♭VI | in i–♭III–IV–♭VI | folk, rock | IV has the raised 6th, which ♭VI takes back. | keeps F♯ · B → A (−2), D♯ → D (−1)
+  + D | IV → ♭VI | in i–♭III–IV–♭VI | folk, rock
+  + G | IV → ♭II | in i–♭III–IV–♭II–♭III | rock
+2 more
 What leads here
 Chords that come before it in F♯ minor: the key’s own first, then those from outside.
   F♯7 | V7 of IV → IV | Secondary dominant | Its 3rd rises a half step to B: for a moment B is treated as home. | keeps F♯ · A♯ → B (+1), C♯ → B (−2), E → D♯ (−1) | tritone: 6 half steps | +1 | −1 | A♯ | E | B | D♯
@@ -4583,6 +4616,7 @@ Where it can go next.
 What leads here
 Chords that come before it in F♯ minor: the key’s own first, then those from outside.
   D7 | V7 of ♭II → ♭II | Secondary dominant | Its 3rd rises a half step to G: for a moment G is treated as home. | keeps D · F♯ → G (+1), A → G (−2), C → B (−1) | tritone: 6 half steps | +1 | −1 | F♯ | C | G | B
+  B | IV → ♭II | in i–♭III–IV–♭II–♭III | rock | IV has the raised 6th and ♭II the lowered 2nd, both from outside natural minor. | keeps B · D♯ → D (−1), F♯ → G (+1)
 Keys with this chord
 G major (I) · D major (IV) · C major (V)
 E minor (♭III) · B minor (♭VI) · A minor (♭VII) · C minor (V)
@@ -4858,9 +4892,10 @@ Chords that come before it in F♯ minor: the key’s own first, then those from
   C♯m | v → i(maj7) | in i–iv–v–i | folk, pop, rock | All natural minor: v has no leading tone, so the way home is soft. | keeps C♯ · E → E♯ (+1), G♯ → A (+1)
   E | ♭VII → i(maj7) | in i–♭VI–♭III–♭VII | pop, rock, film | The four-chord loop’s chords, with the minor chord as home. | E → E♯ (+1), G♯ → A (+1), B → A (−2)
   + D | ♭VI → i(maj7) | in i–♭III–♭VII–♭VI | pop, rock, folk
+  + A | ♭III → i(maj7) | in i–♭VII–♭III–i | rock, blues, pop
   + B | IV → i(maj7) | in i–♭III–♭VII–IV | rock, pop, soul
   + B7 | IV7 → i(maj7) | in i7–IV7 | jazz, soul
-3 more
+4 more
 Stands in for
 Chords that can do the same job: swap one in for variety.
   A | ♭III | Also tonic, 2 notes shared | keeps A–C♯ · F♯ → E (−2), E♯ → E (−1)
@@ -4953,10 +4988,11 @@ Chords that come before it in A minor: the key’s own first, then those from ou
   G♯°7 | vii°7 → i | Leading-tone diminished 7th | As G♯°7 (G♯ B D F): its G♯, the leading tone, rises a half step to A, and the other notes step onto Am. | G♯ → A (+1), B → C (+1), D → C (−2), F → E (−1)
   + Em | v → i | Natural-minor v
   + F | ♭VI → i | in i–♭III–♭VII–♭VI | pop, rock, folk
+  + C | ♭III → i | in i–♭VII–♭III–i | rock, blues, pop
   + D | IV → i | Dorian IV back to i
   + Am6 | i6 → i | in i–i(maj7)–i7–i6 | jazz, pop, film
   + D7 | IV7 → i | in i7–IV7 | jazz, soul
-5 more
+6 more
 Stands in for
 Chords that can do the same job: swap one in for variety.
   C | ♭III | Also tonic, 2 notes shared | keeps C–E · A → G (−2)
@@ -5034,8 +5070,10 @@ Common chords to play next.
   Dm | ♭III → iv | Up a whole step | The root rises a whole step: no note is shared, every voice moves. | C → D (+2), E → F (+1), G → A (+2)
   G | ♭III → ♭VII | Up a 5th | The root rises a 5th: the circle of 5ths run backward, a softer, lighter move. | keeps G · C → B (−1), E → D (−2)
   E7 | ♭III → V7 | Up a 3rd | Back from the relative major: V7’s raised 7th turns the music to its minor home again. | keeps E · C → B (−1), G → G♯ (+1)
-  F7 | ♭III → ♭VI7 | Descending fifth | ♭III–♭VI in the circle of fifths. | keeps C · E → F (+1), G → F (−2)
-  D | ♭III → IV | in i–♭III–IV–♭VI | folk, rock | IV has the raised 6th, which ♭VI takes back. | C → D (+2), E → F♯ (+2), G → A (+2)
+  Am | ♭III → i | in i–♭VII–♭III–i | home | rock, blues, pop | R | ♭III, the relative major, stands between ♭VII and home, and holds two of home’s notes. | keeps C–E · G → A (+2)
+  + F7 | ♭III → ♭VI7 | Descending fifth
+  + D | ♭III → IV | in i–♭III–IV–♭VI | folk, rock
+2 more
 What leads here
 Chords that come before it in A minor: the key’s own first, then those from outside.
   G7 | V7 of ♭III → ♭III | Secondary dominant | Its 3rd rises a half step to C: for a moment C is treated as home. | keeps G · B → C (+1), D → C (−2), F → E (−1) | tritone: 6 half steps | +1 | −1 | B | F | C | E
@@ -5043,10 +5081,11 @@ Chords that come before it in A minor: the key’s own first, then those from ou
   Am | i → ♭III | Relative major | The same seven notes, re-rooted on the brighter chord. | brightening: same seven notes, re-rooted | keeps C–E · A → G (−2)
   F | ♭VI → ♭III | Plagal motion | ♭VI–♭III is IV–I of the relative major. | keeps C · F → E (−1), A → G (−2)
   B°7 | Leading-tone diminished 7th | As B°7 (B D F A♭): its B, the leading tone, rises a half step to C, and the other notes step onto C. | B → C (+1), D → C (−2), F → E (−1), A♭ → G (−1)
+  + Dm | iv → ♭III | in i–iv–♭III–♭VI | rock
   + B° | ii° → ♭III | Leading-tone triad
   + B7 | II7 → ♭III | Deceptive resolution
   + B♭ | ♭II → ♭III | Up a whole step
-3 more
+4 more
 Stands in for
 Chords that can do the same job: swap one in for variety.
   Am | i | Also tonic, 2 notes shared | keeps C–E · G → A (+2)
@@ -5091,9 +5130,10 @@ Common chords to play next.
   Em | iv → v | Up a whole step | iv–v: predominant to the natural-minor dominant. | a whole step up between minor chords: motion without a pull | D → E (+2), F → G (+2), A → B (+2)
   E7 | iv → V7 | Predominant to dominant | iv–V: a standard approach to the minor key’s dominant, V, which takes the raised 7th. | keeps D · F → E (−1), A → G♯ (−1)
   G | iv → ♭VII | Descending fifth | iv–♭VII–♭III: the circle of fifths toward the relative major. | keeps D · F → G (+2), A → B (+2)
+  + C | iv → ♭III | in i–iv–♭III–♭VI | rock
   + B° | iv → ii° | Within the predominant
   + A | iv → I | Minor plagal cadence
-2 more
+3 more
 What leads here
 Chords that come before it in A minor: the key’s own first, then those from outside.
   Am | i → iv | Tonic to subdominant | Home to the subdominant. | keeps A · C → D (+2), E → F (+1)
@@ -5389,7 +5429,7 @@ Common chords to play next.
   Em | i7 → v | Up a 5th | The root rises a 5th: the circle of 5ths run backward, a softer, lighter move. | keeps E–G · A → G (−2), C → B (−1)
   Dm7 | i7 → iv7 | in i7–iv7–♭VII7–♭IIImaj7–♭VImaj7–iiø7–V7–i7 | jazz, soul, blues | Circle of 5ths in minor. iv7–♭VII7–♭IIImaj7 is a ii–V–I of the relative major, iiø7–V7–i7 the minor key’s own. | keeps A–C · E → D (−2), G → F (−2)
   E7 | i7 → V7 | in i7–iv7–i7–V7–iv7–i7 | blues | Minor blues with V7–iv7. The 12-bar form in minor: V7 steps back down to iv7 on the way home. | keeps E · A → B (+2), C → D (+2), G → G♯ (+1)
-  + F | i7 → ♭VI | in i–♭VI–♭III–♭VII | pop, rock, film
+  + Fmaj7 | i7 → ♭VImaj7 | in i7–iv7–i7–♭VImaj7–V7–i7 | blues
   + G | i7 → ♭VII | in i–♭VII–♭VI–V | flamenco, rock, pop
   + C | i7 → ♭III | in i–♭III–♭VII–♭VI | pop, rock, folk
   + B° | i7 → ii° | in i–ii°–V–i | classical
@@ -5492,6 +5532,8 @@ Chords that come before it in A minor: the key’s own first, then those from ou
   G | ♭VII → ♭IIImaj7 | Descending fifth | ♭VII is the dominant of the relative major. | keeps G–B · D → C (−2)
   Am | i → ♭IIImaj7 | Relative major | The same seven notes, re-rooted on the brighter chord. | brightening: same seven notes, re-rooted | keeps C–E · A → G (−2)
   F | ♭VI → ♭IIImaj7 | Plagal motion | ♭VI–♭III is IV–I of the relative major. | keeps C · F → E (−1), A → G (−2)
+  Dm | iv → ♭IIImaj7 | in i–iv–♭III–♭VI | rock | One move, up a 4th, made twice: from home, then from ♭III. | D → C (−2), F → E (−1), A → G (−2)
+  B♭ | ♭II → ♭IIImaj7 | in i–♭III–IV–♭II–♭III | rock | IV has the raised 6th and ♭II the lowered 2nd, both from outside natural minor. | B♭ → B (+1), D → C (−2), F → E (−1)
 Stands in for
 Chords that can do the same job: swap one in for variety.
   Am | i | Also tonic, 2 notes shared | keeps C–E · G → A (+2), B → C (+1)
@@ -5523,7 +5565,9 @@ Common chords to play next.
   Am | iv7 → i | Plagal cadence, minor | home | In a minor key, iv falls back to i: the minor “Amen”. | keeps A–C · D → C (−2), F → E (−1)
   Am7 | iv7 → i7 | in i7–iv7–i7–♭VI7–V7–i7 | blues, jazz | Minor blues, in brief. ♭VI7 falls a half step to V7: every voice slides down one fret. | keeps A–C · D → E (+2), F → G (+2)
   Em | iv7 → v | in i–iv–v–i | folk, pop, rock | All natural minor: v has no leading tone, so the way home is soft. | D → E (+2), F → E (−1), A → G (−2), C → B (−1)
-  A | iv7 → I | Minor plagal cadence | The minor iv: its ♭3 (the key’s ♭6) sinks a half step to the 5th of home. A wistful “Amen”. | keeps A · D → C♯ (−1), F → E (−1), C → C♯ (+1)
+  + C | iv7 → ♭III | in i–iv–♭III–♭VI | rock
+  + A | iv7 → I | Minor plagal cadence
+2 more
 What leads here
 Chords that come before it in A minor: the key’s own first, then those from outside.
   Am | i → iv7 | Tonic to subdominant | Home to the subdominant. | keeps A–C · E → F (+1)
@@ -5579,11 +5623,12 @@ Chords that come before it in A minor: the key’s own first, then those from ou
   Bø7 | iiø7 → V7 | Minor ii–V | The ii–V of a minor key (iiø7 → V7 → i). The root falls a 5th; the ♭5, the key’s ♭6, falls a half step to the dominant’s root, and the 7th falls to its 3rd, the leading tone. | keeps B–D · F → E (−1), A → G♯ (−1)
   C | ♭III → V7 | Up a 3rd | Back from the relative major: V7’s raised 7th turns the music to its minor home again. | keeps E · C → B (−1), G → G♯ (+1)
   + Am7 | i7 → V7 | in i7–iv7–i7–V7–iv7–i7 | blues
+  + Fmaj7 | ♭VImaj7 → V7 | in i7–iv7–i7–♭VImaj7–V7–i7 | blues
   + B° | ii° → V7 | Predominant to dominant
   + B7 | V7 of V → V7 | Secondary dominant
   + B♭ | ♭II → V7 | Neapolitan to dominant
   + F7 | ♭VI7 → V7 | in i7–iv7–i7–♭VI7–V7–i7 | blues, jazz
-5 more
+6 more
 Stands in for
 Chords that can do the same job: swap one in for variety.
   Em | v | Also dominant, 2 notes shared | keeps E–B · G♯ → G (−1), D → E (+2)
@@ -5629,22 +5674,23 @@ Soft and open: I and IV in jazz, ballads and bossa nova.
 ♭VImaj7 in A minor · subdominant
 Where it goes
 Common chords to play next.
-  G | ♭VImaj7 → ♭VII | Up a whole step to ♭VII | ♭VI–♭VII, on the way back to i without a leading tone. | F → G (+2), A → G (−2), C → B (−1), E → D (−2)
   E | ♭VImaj7 → V | Down a half step | ♭VI–V: the bass falls a half step onto the dominant, the last step of the Andalusian cadence i–♭VII–♭VI–V. | keeps E · F → E (−1), A → G♯ (−1), C → B (−1)
+  G | ♭VImaj7 → ♭VII | Up a whole step to ♭VII | ♭VI–♭VII, on the way back to i without a leading tone. | F → G (+2), A → G (−2), C → B (−1), E → D (−2)
   Dm | ♭VImaj7 → iv | Down a 3rd | ♭VI and iv share two notes: both lean away from home. | two notes stay, ♭3 rises to 4 | keeps F–A · C → D (+2), E → F (+1)
   Dm7 | ♭VImaj7 → iv7 | Relative minor | To its relative minor, a quiet change of mood. Note by note: three notes stay; the 7th steps down to the new root. | keeps F–A–C · E → D (−2)
   C | ♭VImaj7 → ♭III | Plagal motion | ♭VI–♭III is IV–I of the relative major. | keeps C–E · F → E (−1), A → G (−2)
   + Bø7 | ♭VImaj7 → iiø7 | in i7–iv7–♭VII7–♭IIImaj7–♭VImaj7–iiø7–V7–i7 | jazz, soul
+  + E7 | ♭VImaj7 → V7 | in i7–iv7–i7–♭VImaj7–V7–i7 | blues
   + Am | ♭VImaj7 → i | in i–♭III–♭VII–♭VI | home | pop, rock, folk
   + B° | ♭VImaj7 → ii° | Descending fifth
-3 more
+4 more
 What leads here
 Chords that come before it in A minor: the key’s own first, then those from outside.
   Cmaj7 | ♭IIImaj7 → ♭VImaj7 | Down a 5th | The root falls a 5th (up a 4th): the strongest root motion, one step around the circle of 5ths. | keeps C–E · G → F (−2), B → A (−2)
   G | ♭VII → ♭VImaj7 | Down a whole step | ♭VII–♭VI: the bass keeps falling, the middle of the Andalusian cadence i–♭VII–♭VI–V. | the Andalusian step: down a whole step | G → F (−2), B → C (+1), D → C (−2)
   C | ♭III → ♭VImaj7 | Descending fifth | ♭III–♭VI in the circle of fifths. | keeps C–E · G → F (−2)
   E7 | V7 → ♭VImaj7 | Deceptive cadence | The leading tone rises to the tonic note as before, but the bass steps up a half step to ♭6: ♭VI in place of i. | the deceptive cadence: the raised 7 still rises to 1, but 5 rises to ♭6 | keeps E · G♯ → A (+1), B → C (+1), D → F (+3)
-  Am | i → ♭VImaj7 | in i–♭VI–♭III–♭VII | pop, rock, film | The four-chord loop’s chords, with the minor chord as home. | keeps A–C–E
+  Am7 | i7 → ♭VImaj7 | in i7–iv7–i7–♭VImaj7–V7–i7 | blues | Minor blues with ♭VImaj7. ♭VImaj7 is one of the key’s own chords, and its root falls a half step to V7’s. | keeps A–C–E · G → F (−2)
   + Em | v → ♭VImaj7 | in i–v–♭VI–♭VII | pop, rock
   + C7 | V7 of ♭VI → ♭VImaj7 | Secondary dominant
   + D | IV → ♭VImaj7 | in i–♭III–IV–♭VI | folk, rock
@@ -5823,7 +5869,9 @@ Where it can go next.
   A | IV → I | Plagal cadence | The “Amen” close: the root rises a 5th to home, and the key’s 4th falls to its 3rd. | keeps A · D → C♯ (−1), F♯ → E (−2)
   Em | IV → v | Up a whole step | The root rises a whole step: no note is shared, every voice moves. | D → E (+2), F♯ → G (+1), A → B (+2)
   E | IV → V | Up a whole step | The root rises a whole step: no note is shared, every voice moves. | D → E (+2), F♯ → G♯ (+2), A → B (+2)
-  F | IV → ♭VI | in i–♭III–IV–♭VI | folk, rock | IV has the raised 6th, which ♭VI takes back. | keeps A · D → C (−2), F♯ → F (−1)
+  + F | IV → ♭VI | in i–♭III–IV–♭VI | folk, rock
+  + B♭ | IV → ♭II | in i–♭III–IV–♭II–♭III | rock
+2 more
 What leads here
 Chords that come before it in A minor: the key’s own first, then those from outside.
   A7 | V7 of IV → IV | Secondary dominant | Its 3rd rises a half step to D: for a moment D is treated as home. | keeps A · C♯ → D (+1), E → D (−2), G → F♯ (−1) | tritone: 6 half steps | +1 | −1 | C♯ | G | D | F♯
@@ -5873,6 +5921,7 @@ Where it can go next.
 What leads here
 Chords that come before it in A minor: the key’s own first, then those from outside.
   F7 | V7 of ♭II → ♭II | Secondary dominant | Its 3rd rises a half step to B♭: for a moment B♭ is treated as home. | keeps F · A → B♭ (+1), C → B♭ (−2), E♭ → D (−1) | tritone: 6 half steps | +1 | −1 | A | E♭ | B♭ | D
+  D | IV → ♭II | in i–♭III–IV–♭II–♭III | rock | IV has the raised 6th and ♭II the lowered 2nd, both from outside natural minor. | keeps D · F♯ → F (−1), A → B♭ (+1)
 Keys with this chord
 B♭ major (I) · F major (IV) · E♭ major (V)
 G minor (♭III) · D minor (♭VI) · C minor (♭VII) · E♭ minor (V)
@@ -6148,9 +6197,10 @@ Chords that come before it in A minor: the key’s own first, then those from ou
   Em | v → i(maj7) | in i–iv–v–i | folk, pop, rock | All natural minor: v has no leading tone, so the way home is soft. | keeps E · G → G♯ (+1), B → C (+1)
   G | ♭VII → i(maj7) | in i–♭VI–♭III–♭VII | pop, rock, film | The four-chord loop’s chords, with the minor chord as home. | G → G♯ (+1), B → C (+1), D → C (−2)
   + F | ♭VI → i(maj7) | in i–♭III–♭VII–♭VI | pop, rock, folk
+  + C | ♭III → i(maj7) | in i–♭VII–♭III–i | rock, blues, pop
   + D | IV → i(maj7) | in i–♭III–♭VII–IV | rock, pop, soul
   + D7 | IV7 → i(maj7) | in i7–IV7 | jazz, soul
-3 more
+4 more
 Stands in for
 Chords that can do the same job: swap one in for variety.
   C | ♭III | Also tonic, 2 notes shared | keeps C–E · A → G (−2), G♯ → G (−1)

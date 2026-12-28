@@ -350,9 +350,10 @@ Chords that lead nicely into G7.
   Dm | The run-up to the tension chord | keeps D–F · A → G (−2)
   F | The run-up to the tension chord | keeps F · A → G (−2), C → B (−1)
   C | Straight to the tension chord | keeps G · C → B (−1), E → F (+1)
+  + Am | Used in pop and rock
   + D7 | Its own pull chord
   + C7 | To the tension chord, blues style
-2 more
+3 more
 Cadences
 Ways to end a phrase with G7.
   The full stop: G7 C
@@ -380,6 +381,7 @@ Common chords to play after Am7.
   Dm | Falls a 5th: a strong, natural move | keeps A · C → D (+2), E → F (+1), G → F (−2)
   Em | Rises a 5th: a soft, light move | keeps E–G · A → G (−2), C → B (−1)
   F | Used in pop and rock | keeps A–C · E → F (+1), G → F (−2)
+  G | Used in pop and rock | keeps G · A → G (−2), C → B (−1), E → D (−2)
 What leads here
 Chords that lead nicely into Am7.
   C | Its relative: most notes shared, other mood | keeps C–E–G
@@ -1326,9 +1328,10 @@ Chords that lead nicely into B♭7.
   Fm | The run-up to the tension chord | keeps F–A♭ · C → B♭ (−2)
   A♭ | The run-up to the tension chord | keeps A♭ · C → B♭ (−2), E♭ → D (−1)
   E♭ | Straight to the tension chord | keeps B♭ · E♭ → D (−1), G → A♭ (+1)
+  + Cm | Used in pop and rock
   + F7 | Its own pull chord
   + E♭7 | To the tension chord, blues style
-2 more
+3 more
 Cadences
 Ways to end a phrase with B♭7.
   The full stop: B♭7 E♭
@@ -1356,6 +1359,7 @@ Common chords to play after Cm7.
   Fm | Falls a 5th: a strong, natural move | keeps C · E♭ → F (+2), G → A♭ (+1), B♭ → A♭ (−2)
   Gm | Rises a 5th: a soft, light move | keeps G–B♭ · C → B♭ (−2), E♭ → D (−1)
   A♭ | Used in pop and rock | keeps C–E♭ · G → A♭ (+1), B♭ → A♭ (−2)
+  B♭ | Used in pop and rock | keeps B♭ · C → B♭ (−2), E♭ → D (−1), G → F (−2)
 What leads here
 Chords that lead nicely into Cm7.
   E♭ | Its relative: most notes shared, other mood | keeps E♭–G–B♭
@@ -1979,7 +1983,8 @@ Chords that lead nicely into F♯m.
   + F°7 | Every note moves a step: it leads into home
   + C♯m | Back home, gently
   + D | Used in pop and rock
-4 more
+  + A | Used in rock and blues
+5 more
 Cadences
 Ways to end a phrase with F♯m.
   The full stop: C♯7 F♯m
@@ -2022,6 +2027,7 @@ Common chords to play after A.
   D | Falls a 5th: a strong, natural move | keeps A · C♯ → D (+1), E → F♯ (+2)
   Bm | Up a whole step | A → B (+2), C♯ → D (+1), E → F♯ (+2)
   E | Rises a 5th: a soft, light move | keeps E · A → G♯ (−1), C♯ → B (−2)
+  F♯m | Used in rock and blues | home | R | keeps A–C♯ · E → F♯ (+2)
 What leads here
 Chords that lead nicely into A.
   E7 | Its own pull chord | keeps E · G♯ → A (+1), B → A (−2), D → C♯ (−1)
@@ -2029,9 +2035,10 @@ Chords that lead nicely into A.
   F♯m | Its relative: most notes shared, other mood | keeps A–C♯ · F♯ → E (−2)
   + D | The “amen” move: a soft landing
   + F°7 | Every note moves a step: it leads into the next chord
+  + Bm | Used in rock
   + G♯° | Steps up into the next chord
   + G | Up a whole step
-4 more
+5 more
 A on its own, in any key
 Smoothest moves
 One note moves; the others stay.
@@ -2052,8 +2059,9 @@ Common chords to play after Bm.
   C♯m | Up a whole step | B → C♯ (+2), D → E (+2), F♯ → G♯ (+2)
   + C♯7 | The run-up to the tension chord
   + E | Falls a 5th: a strong, natural move
+  + A | Used in rock
   + G♯° | Same job, one more chord before the tension chord
-3 more
+4 more
 What leads here
 Chords that lead nicely into Bm.
   F♯m | Leaving home | keeps F♯ · A → B (+2), C♯ → D (+1)
@@ -2264,7 +2272,9 @@ Chords that lead nicely into Amaj7.
   E7 | Its own pull chord | keeps E–G♯ · B → A (−2), D → C♯ (−1)
   E | Falls a 5th: a strong, natural move | keeps E–G♯ · B → A (−2)
   F♯m | Other mood: two notes shared | keeps A–C♯ · F♯ → E (−2)
-  D | The “amen” move: a soft landing | keeps A · D → C♯ (−1), F♯ → E (−2)
+  + D | The “amen” move: a soft landing
+  + Bm | Used in rock
+2 more
 Amaj7 on its own, in any key
 Smoothest moves
 One note moves; the others stay.
@@ -2282,7 +2292,9 @@ Common chords to play after Bm7.
   E7 | Falls a 5th: a strong, natural move | keeps B–D · F♯ → E (−2), A → G♯ (−1)
   C♯7 | The run-up to the tension chord | keeps B · D → C♯ (−1), F♯ → E♯ (−1), A → G♯ (−1)
   F♯m | The “amen” ending: a soft way home | home | keeps F♯–A · B → A (−2), D → C♯ (−1)
-  C♯m | Used in folk and pop | B → C♯ (+2), D → C♯ (−1), F♯ → E (−2), A → G♯ (−1)
+  + C♯m | Used in folk and pop
+  + A | Used in rock
+2 more
 What leads here
 Chords that lead nicely into Bm7.
   F♯m | Leaving home | keeps F♯–A · C♯ → D (+1)
@@ -2345,8 +2357,8 @@ In F♯ minor: the ♭6 chord
 Moves away from home.
 Where it goes
 Common chords to play after Dmaj7.
-  E | Up a whole step, rock style | D → E (+2), F♯ → E (−2), A → G♯ (−1), C♯ → B (−2)
   C♯ | Down a half step | keeps C♯ · D → C♯ (−1), F♯ → E♯ (−1), A → G♯ (−1)
+  E | Up a whole step, rock style | D → E (+2), F♯ → E (−2), A → G♯ (−1), C♯ → B (−2)
   Bm | A close neighbor: two notes shared | keeps D–F♯ · A → B (+2), C♯ → D (+1)
   + Bm7 | Its relative: most notes shared, other mood
   + A | The “amen” move: a soft landing
@@ -2635,7 +2647,8 @@ Chords that lead nicely into F♯mMaj7.
   C♯m | Used in folk and pop | keeps C♯ · E → E♯ (+1), G♯ → A (+1)
   + E | Used in pop and rock
   + D | Used in pop and rock
-2 more
+  + A | Used in rock and blues
+3 more
 Cadences
 Ways to end a phrase with F♯mMaj7.
   The full stop: C♯7 F♯m
@@ -2693,7 +2706,8 @@ Chords that lead nicely into Am.
   + G♯°7 | Every note moves a step: it leads into home
   + Em | Back home, gently
   + F | Used in pop and rock
-4 more
+  + C | Used in rock and blues
+5 more
 Cadences
 Ways to end a phrase with Am.
   The full stop: E7 Am
@@ -2736,6 +2750,7 @@ Common chords to play after C.
   F | Falls a 5th: a strong, natural move | keeps C · E → F (+1), G → A (+2)
   Dm | Up a whole step | C → D (+2), E → F (+1), G → A (+2)
   G | Rises a 5th: a soft, light move | keeps G · C → B (−1), E → D (−2)
+  Am | Used in rock and blues | home | R | keeps C–E · G → A (+2)
 What leads here
 Chords that lead nicely into C.
   G7 | Its own pull chord | keeps G · B → C (+1), D → C (−2), F → E (−1)
@@ -2743,9 +2758,10 @@ Chords that lead nicely into C.
   Am | Its relative: most notes shared, other mood | keeps C–E · A → G (−2)
   + F | The “amen” move: a soft landing
   + G♯°7 | Every note moves a step: it leads into the next chord
+  + Dm | Used in rock
   + B° | Steps up into the next chord
   + B♭ | Up a whole step
-4 more
+5 more
 C on its own, in any key
 Smoothest moves
 One note moves; the others stay.
@@ -2766,8 +2782,9 @@ Common chords to play after Dm.
   Em | Up a whole step | D → E (+2), F → G (+2), A → B (+2)
   + E7 | The run-up to the tension chord
   + G | Falls a 5th: a strong, natural move
+  + C | Used in rock
   + B° | Same job, one more chord before the tension chord
-3 more
+4 more
 What leads here
 Chords that lead nicely into Dm.
   Am | Leaving home | keeps A · C → D (+2), E → F (+1)
@@ -2978,7 +2995,9 @@ Chords that lead nicely into Cmaj7.
   G7 | Its own pull chord | keeps G–B · D → C (−2), F → E (−1)
   G | Falls a 5th: a strong, natural move | keeps G–B · D → C (−2)
   Am | Other mood: two notes shared | keeps C–E · A → G (−2)
-  F | The “amen” move: a soft landing | keeps C · F → E (−1), A → G (−2)
+  + F | The “amen” move: a soft landing
+  + Dm | Used in rock
+2 more
 Cmaj7 on its own, in any key
 Smoothest moves
 One note moves; the others stay.
@@ -2996,7 +3015,9 @@ Common chords to play after Dm7.
   G7 | Falls a 5th: a strong, natural move | keeps D–F · A → G (−2), C → B (−1)
   E7 | The run-up to the tension chord | keeps D · F → E (−1), A → G♯ (−1), C → B (−1)
   Am | The “amen” ending: a soft way home | home | keeps A–C · D → C (−2), F → E (−1)
-  Em | Used in folk and pop | D → E (+2), F → E (−1), A → G (−2), C → B (−1)
+  + Em | Used in folk and pop
+  + C | Used in rock
+2 more
 What leads here
 Chords that lead nicely into Dm7.
   Am | Leaving home | keeps A–C · E → F (+1)
@@ -3059,8 +3080,8 @@ In A minor: the ♭6 chord
 Moves away from home.
 Where it goes
 Common chords to play after Fmaj7.
-  G | Up a whole step, rock style | F → G (+2), A → G (−2), C → B (−1), E → D (−2)
   E | Down a half step | keeps E · F → E (−1), A → G♯ (−1), C → B (−1)
+  G | Up a whole step, rock style | F → G (+2), A → G (−2), C → B (−1), E → D (−2)
   Dm | A close neighbor: two notes shared | keeps F–A · C → D (+2), E → F (+1)
   + Dm7 | Its relative: most notes shared, other mood
   + C | The “amen” move: a soft landing
@@ -3349,7 +3370,8 @@ Chords that lead nicely into AmMaj7.
   Em | Used in folk and pop | keeps E · G → G♯ (+1), B → C (+1)
   + G | Used in pop and rock
   + F | Used in pop and rock
-2 more
+  + C | Used in rock and blues
+3 more
 Cadences
 Ways to end a phrase with AmMaj7.
   The full stop: E7 Am

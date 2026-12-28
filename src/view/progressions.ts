@@ -2,7 +2,7 @@
 // scale from home (I ♭III iv ♭VII7), with its mode, name, styles and level. Every view that shows a progression reads it,
 // in any key; the moves inside one are read off it, link by link (chordRead.ts). To add one, add a row. Pure: no DOM.
 //
-// What it claims: that the progression is in common use, in the styles named. No order of popularity, no count, no song.
+// What it claims: that the progression is in common use, in the styles named. No order of popularity, no count; the songs known by some of them are in songs.ts.
 import { mod } from '../core/cd';
 import type { Level } from './chordRead';
 import type { ModeName } from './modes';
@@ -82,6 +82,10 @@ export const PROGRESSIONS: Progression[] = [
   p('major', A, 'iiø7 V7 I', undefined, ['jazz', 'classical'], 'A minor key’s ii–V that lands on a major home.'),
   p('major', A, 'I ♭II V I', undefined, ['classical', 'film'], '♭II, the Neapolitan, is a predominant a half step above home, at home in minor keys and used in major ones too.'),
   p('major', A, 'Imaj7 ♭III7 ♭VImaj7 VII7 IIImaj7 V7', 'Major-3rds cycle', ['jazz'], 'Three homes a major 3rd apart, each reached by its own dominant 7th: the cycle associated with John Coltrane.', true),
+  p('major', B, 'I vi V IV', undefined, ['pop', 'rock'], 'The 50s progression with its last two chords the other way round: IV leads back to I.', true),
+  p('major', B, 'I V IV I V I V', '8-bar blues, in brief', ['blues'], 'V comes in bar 2 already, and IV fills bars 3 and 4.', true),
+  p('major', M, '♭VI ♭III ♭VII IV I', undefined, ['rock'], 'Every root falls a 4th: four plagal moves in a row, the last one home.', true),
+  p('major', M, 'I IV I vi II V', undefined, ['rock', 'pop'], 'II is the dominant of V: its 3rd, the raised 4th, rises a half step to 5.', true),
   // ---- minor
   p('minor', B, 'i iv V7 i', undefined, ['folk', 'classical', 'pop'], 'The minor key’s three chords. V takes the raised 7th, the leading tone.'),
   p('minor', B, 'i ♭VII ♭VI V', 'Andalusian cadence', ['flamenco', 'rock', 'pop'], 'The bass steps down from home to V.', true),
@@ -113,6 +117,14 @@ export const PROGRESSIONS: Progression[] = [
   p('minor', M, 'i vii°7 i', undefined, ['classical'], 'vii°7 is the leading-tone chord: every voice steps into home.'),
   p('minor', A, 'iv ♭II V i', undefined, ['classical', 'film'], '♭II, the Neapolitan, is a predominant a half step above home.'),
   p('minor', A, 'viø7 II7 V7 i', undefined, ['jazz', 'classical'], 'viø7 and II7 are a minor ii–V into V.'),
+  p('minor', B, 'i ♭VII ♭VI', undefined, ['rock', 'pop'], 'Down by whole steps, and from ♭VI back to home with two notes held.', true),
+  p('minor', B, 'i ♭VII ♭III i', undefined, ['rock'], '♭III, the relative major, stands between ♭VII and home, and holds two of home’s notes.'),
+  p('minor', B, 'i iv ♭III ♭VI', undefined, ['rock'], 'One move, up a 4th, made twice: from home, then from ♭III.', true),
+  p('minor', B, 'i ♭VII ♭VI iv i', undefined, ['rock'], 'Down by whole steps, then home from iv: natural minor throughout.'),
+  p('minor', B, 'i ♭VI ♭III', undefined, ['blues', 'pop', 'rock'], 'With ♭III heard as home, the same three chords are vi–IV–I: which one is home is the player’s to hear.', true),
+  p('minor', M, 'i ♭VII IV ♭VI ♭VII', undefined, ['rock'], 'IV has the raised 6th, which ♭VI takes back; ♭VI and ♭VII then climb to home.', true),
+  p('minor', M, 'i ♭III IV ♭II ♭III', undefined, ['rock'], 'IV has the raised 6th and ♭II the lowered 2nd, both from outside natural minor.', true),
+  p('minor', M, 'i7 iv7 i7 ♭VImaj7 V7 i7', 'Minor blues with ♭VImaj7', ['blues'], '♭VImaj7 is one of the key’s own chords, and its root falls a half step to V7’s.'),
   // ---- the modes as homes: each by the chords that hold its own note
   p('dorian', M, 'i IV', 'Dorian vamp', ['rock', 'soul', 'folk'], 'IV holds the 6, the note that makes the mode Dorian.', true),
   p('dorian', M, 'i7 IV7', undefined, ['jazz', 'soul'], 'The Dorian vamp in 7ths: the two chords of a ii–V that never goes on to its I.', true),
@@ -185,21 +197,6 @@ export const chordsOf = (x: { nums: string }, tonic: string) => numerals(x).map(
 const LV: Level[] = [B, M, A];
 export const upTo = (lv: Level) => (x: { level: Level }) => LV.indexOf(x.level) <= LV.indexOf(lv);
 export const modeOf = (key: { kind: string; mode?: Mode }): Mode => key.mode ?? (key.kind ? 'minor' : 'major');
-/** the short set the Key tab shows (F142): a few in common use in each genre, each a different idea; a judgment of practice.
- *  The rest of the library stays behind the moves of a chord and what can come next */
-export const SHORT: Partial<Record<Mode, [genre: string, nums: string[]][]>> = {
-  major: [['Pop and rock', ['I V vi IV', 'I ♭VII IV I', 'I III IV iv']], ['Folk and rock ’n’ roll', ['I IV V']], ['Blues', ['I7 IV7 I7 V7 IV7 I7']],
-    ['Soul and doo-wop', ['I vi IV V', 'I III IV II']], ['Jazz', ['ii V I', 'ii7 V7 Imaj7', 'Imaj7 vi7 ii7 V7']], ['Classical', ['I V vi iii IV I IV V']]],
-  minor: [['Pop and rock', ['i ♭VI ♭III ♭VII', 'i ♭VII ♭VI ♭VII']], ['Folk', ['i iv V7 i', 'i ♭III IV ♭VI']], ['Blues', ['i7 iv7 i7 ♭VI7 V7 i7']],
-    ['Flamenco and soul', ['i ♭VII ♭VI V']], ['Latin', ['i7 IV7']], ['Jazz', ['iiø7 V7 i', 'iv7 ♭VII7 ♭IIImaj7 ♭VImaj7 iiø7 V7 i']]],
-};
-/** a home's short set by genre, at a level; a mode's, which has few, whole */
-export function shortSet(mode: Mode, lv: Level): { genre: string; list: Progression[] }[] {
-  const all = progressionsOf(mode, lv), s = SHORT[mode];
-  if (!s) return [{ genre: '', list: all }];
-  // (ii–V–I in triads is Beginner's; from Intermediate it is in 7ths, as jazz plays it)
-  return s.map(([genre, nums]) => ({ genre, list: nums.flatMap(n => all.filter(x => x.nums === n)).filter((x, _, l) => !(x.nums === 'ii V I' && l.length > 1)) })).filter(g => g.list.length);
-}
 export const progressionsOf = (mode: Mode, lv: Level) => PROGRESSIONS.filter(x => x.mode === mode).filter(upTo(lv));
 export const cadencesOf = (mode: Mode, lv: Level) => CADENCES.filter(x => x.mode === mode).filter(upTo(lv));
 /** the changes inside a progression, first chord to second, by their numerals; round to the top where it is a loop */
