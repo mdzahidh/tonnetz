@@ -92,11 +92,15 @@ export function renderKeyPanel(box: HTMLElement, key: Key, keyName: string, lv: 
   // ---- what is played in it
   // (songs a player knows, by genre, one genre open at a time; a mode has its few progressions: F142)
   const cads = cadencesOf(mode, lv), sets = songSet(mode, lv), one = sets.some(g => g.genre === genre) ? genre : genre === null ? null : sets[0]?.genre;
-  const row = (x: Song) => (x.title ? songRow(x, progressionOf(x), key, lv, ev) : progRow({ ...progressionOf(x), styles: [] }, key, lv, ev));
+  const row = (x: Song) => (x.title ? songRow(x, progressionOf(x), key, lv, ev, k => stay(x, () => ev.home(k))) : progRow({ ...progressionOf(x), styles: [] }, key, lv, ev));
+  // (the song pressed stays where it was on the screen while the panel is written again round it, F265)
+  const stay = (x: Song, go: () => void) => { const at = () => [...box.querySelectorAll<HTMLElement>('details.genre[open] .prow')].find(r => r.querySelector('.phd b')?.textContent === x.title), was = at()?.getBoundingClientRect().top ?? 0;
+    const back = () => { const r = at(); let e = r?.parentElement ?? null; while (e && !(e.scrollHeight > e.clientHeight + 4 && /auto|scroll/.test(getComputedStyle(e).overflowY))) e = e.parentElement; if (r && e) e.scrollTop += r.getBoundingClientRect().top - was; };
+    go(); back(); requestAnimationFrame(back); };
   const fold = (g: (typeof sets)[number]) => { const d = H('details', { class: 'genre', name: 'genre', ...(g.genre === one ? { open: '' } : {}) },
       H('summary', {}, H('b', {}, g.genre), H('small', {}, [...new Set(g.songs.flatMap(x => (x.by && !/^A /.test(x.by) ? [x.by] : [])))].join(', '))), H('div', { class: 'prows' }, ...g.songs.map(row))) as HTMLDetailsElement;
     d.addEventListener('toggle', () => { if (d.open) { genre = g.genre; d.parentElement?.querySelectorAll<HTMLDetailsElement>('details.genre').forEach(o => { if (o !== d) o.open = false; }); } else if (genre === g.genre) genre = null; }); return d; };
-  box.append(section('Progressions', 'progressions', H('p', { class: 'about' }, sets.length ? `The main chords of songs players know, all in ${keyName}.` : 'Chords in a row, in common use.'),
+  box.append(section('Progressions', 'progressions', H('p', { class: 'about' }, sets.length ? `Songs players know, moved to ${keyName}.` : 'Chords in a row, in common use.'),
       ...(sets.length ? sets.map(fold) : [H('div', { class: 'prows' }, ...progressionsOf(mode, lv).map(p => progRow(p, key, lv, ev)))])),
     section('Ways to end a phrase', 'cadence', list(cads.map(c => progRow(c, key, lv, ev)), beginner ? 3 : 4, 'prows')));
   const outside = chordsFromOutside(key, lv);

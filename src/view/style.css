@@ -1482,5 +1482,7 @@ details.genre { border-top: 1px solid var(--line); } details.genre:last-of-type 
 .genre > summary::before { content: ''; position: absolute; left: 4px; top: 14px; width: 8px; height: 8px; box-sizing: border-box; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(-45deg); transition: transform .15s; }
 .genre[open] > summary::before { transform: translateY(-2px) rotate(45deg); }
 .genre > summary b { display: block; font-size: var(--fs-ui); } .genre > summary small { display: block; margin-top: 1px; font-size: var(--fs-small); line-height: 1.35; color: var(--ink-2); } .genre[open] > summary small { display: none; }
-.genre .styles { display: block; margin: 1px 0 0; }
+.genre .phd .styles { flex-basis: 100%; } .genre > .prows { padding-bottom: 12px; }
+.genre .ptxt p.skey { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; margin: 8px 0 2px; font-size: var(--fs-small); color: var(--ink-2); } .skey small { font-size: inherit; } .skey > span { font-weight: 600; color: var(--accent); }
+.okey { font: inherit; color: var(--ink); background: var(--card); border: 1px solid var(--line-strong); border-radius: 8px; padding: 4px 10px; cursor: pointer; } @media (hover: hover) { .okey:hover { border-color: var(--accent); color: var(--accent); } }
 @media (hover: hover) { .genre > summary:hover b { color: var(--accent); } }

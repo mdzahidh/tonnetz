@@ -1,7 +1,8 @@
 // A progression or a cadence as the panels show it: its name or numerals, its styles, its chords in the key, and a play
 // button (COMP-2). The chord at hand is marked; while it plays, the chord sounding is lit here and drawn on the map and
 // the neck. One look wherever it stands: the chord's view, the key's view.
-import type { Song } from './songs';
+import { calledKey, type KeyId } from './changeKey';
+import { keyOfSong, type Song } from './songs';
 import { beginnerChordName, type Level } from './chordRead';
 import type { TypedChord } from './chordText';
 import { playChords, stopPlaying } from './play';
@@ -66,10 +67,15 @@ export function progRow(x: Shown, key: Key, lv: Level, ev: PlayEvents, here?: { 
   const name = beginner && /[IiVv]–/.test(x.name ?? '') ? undefined : x.name, title = (beginner && x.plain) || (name ?? (beginner ? names.join(' – ') : titleOf(x)));
   return chordsRow({ id: titleOf(x), title, styles: x.styles ?? [], about: beginner ? '' : x.about, chords: cs, names, under: beginner ? [] : ns, loop: x.loop }, ev, here);
 }
-/** a song's progression (F142): its title, who is known for it, the part and its own key, and what makes it work */
-export function songRow(s: Song, x: Shown, key: Key, lv: Level, ev: PlayEvents) {
+/** a song's progression (F142): its title, who is known for it, the part, what makes it work, and its original key: a button
+ *  that makes that key home, to play along (F265) */
+export function songRow(s: Song, x: Shown, key: Key, lv: Level, ev: PlayEvents, home: (k: KeyId) => void) {
   const beginner = lv === 'beginner', cs = chordsOf(x, key.tonic), who = s.by + (s.band && s.band !== s.by ? `, ${s.band}` : '');
-  return chordsRow({ id: titleOf(x), title: s.title!, styles: [who], about: `${s.where}.${beginner ? '' : [x.about, s.note].filter(Boolean).map(t => ` ${t}`).join('')}`, chords: cs, names: cs.map(c => beginner ? beginnerChordName(c.name, key) : c.name), under: beginner ? [] : numerals(x), loop: x.loop }, ev);
+  const row = chordsRow({ id: titleOf(x), title: s.title!, styles: [who], about: `${s.part}.${beginner ? '' : [x.about, s.note].filter(Boolean).map(t => ` ${t}`).join('')}`, chords: cs, names: cs.map(c => beginner ? beginnerChordName(c.name, key) : c.name), under: beginner ? [] : numerals(x), loop: x.loop }, ev);
+  const own = keyOfSong(s), here = pcOf(own.tonic) === pcOf(key.tonic), low = s.low ? [H('small', {}, 'On the record it sounds a half step lower.')] : [];
+  const b = H('button', { type: 'button', class: 'okey', title: `Make ${calledKey(own)} home: the song in ${s.often ? 'its usual' : 'its original'} key` }, `${s.often ? 'Usual' : 'Original'} key: `, H('b', {}, own.called)); b.addEventListener('click', () => home(own));
+  row.querySelector('.ptxt')!.append(H('p', { class: 'skey' }, here ? H('span', {}, `In its ${s.often ? 'usual' : 'original'} key`) : b, ...low));
+  return row;
 }
 /** chords in a row, to hear and to pick: a progression, a cadence, the way to another key */
 export function chordsRow(r: { id: string; title: string; styles?: string[]; about: string; chords: TypedChord[]; names: string[]; under: string[]; loop?: boolean }, ev: PlayEvents, here?: { root: string; notes: string[] }) {
