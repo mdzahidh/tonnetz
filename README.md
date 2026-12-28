@@ -2,45 +2,86 @@
 
 **A map of harmony for guitar.** Every major and minor chord is a triangle on one map. A key is a small region of
 it, and moving from chord to chord is moving across it. Pick a chord and Tonnetz tells you what it does in your key,
-where it wants to go, and where it sits under your hands on the neck. Put chords in a row, and hear them strummed.
+where it wants to go, and where it sits under your hands on the neck. Put chords in a row, hear them strummed, and
+take the song with you.
 
 **[Open Tonnetz →](https://mdzahidh.github.io/tonnetz/)** It runs in the browser on a laptop or desktop screen, in
 Safari or Chrome. Nothing to install, no account.
 
-![The Key view in G major: D7 and the G it goes to, the move drawn voice by voice on the map and told in the panel, D7 in its open shape on the neck](docs/images/key-view.png)
+![The Key view in C major: a song in the Composer with G7 chosen, its move to C drawn note by note on the map, told in the panel, and finger by finger on the neck](docs/images/key-view.png)
 
-## What it is
+## New in 0.2
+
+Version 0.1 showed you the harmony. With 0.2 you make music with it.
+
+- **A Composer** under the map: chords in beats and bars, strummed on a recorded guitar.
+- **Your song goes with you**, as a link or as a file for Guitar Pro, notation programs (MusicXML) or MIDI.
+- **Any chord to any chord**, drawn note by note on the map and finger by finger on the neck.
+- **A map with no edge**: drag it any way, or roll it up into a torus.
+- **36 songs guitarists know**, in any key.
+- **The Blues view does all of this too.**
+
+Everything that changed is in the [release log](RELEASES.md).
+
+## What you can do with it
 
 The *Tonnetz* ("tone network") is a lattice of notes first drawn by Leonhard Euler in 1739. Perfect fifths run to
 the right, major thirds up the slant, minor thirds down it, so every major and minor triad is a small triangle.
 Chords that share notes sit side by side, and the smoothest moves between chords are the shortest steps on the map.
+Tonnetz turns that lattice into an instrument for guitarists and their teachers.
 
-Tonnetz turns that lattice into an instrument for guitarists and their teachers:
+### Write a song
 
-- **The map.** Click or type any chord (`G7`, `G7/B`, `F#m7b5`), or build one by clicking its notes, to see its
-  numeral and job in the key, where it commonly goes next, and what leads into it, with every claim drawn on the map.
-  The map goes round: drag it any way, and the same notes and chords come round again.
-- **From one chord to another.** Pick two chords and the move is drawn voice by voice on the map; on the neck, which
-  finger goes where. From any shape, one press shows the smoothest next shape (the voices move least) or the easiest
-  (the fingers travel least): they are not always the same, and which to play is up to you.
-- **The Composer.** A progression in beats and bars, over its bass line, each chord in the shape you chose. Pick a strum,
-  a tempo and one of three recorded guitars; let a chord come in half a beat early; repeat a passage, move it all to another key, share it as a link. Or save it
-  as a file: tab for Guitar Pro, MusicXML for notation programs, MIDI for the rest.
-- **The key and its modes.** What a key holds, a few progressions common in rock, folk, jazz and classical music, and
-  ways to change to another key. A mode can be home too, D Dorian say, and everything then counts from D.
-- **The neck.** The key's scale in its five CAGED boxes, the chord's shapes, and triads on every set of strings, with
-  degrees counted the way guitarists count them (1 ♭3 4 5 ♭7).
-- **The Blues view.** The 12-bar blues in any root: its three dominant 7ths, any chord you pick beside them, the pentatonic and blues scales in
-  their boxes, and which notes fit over which chord.
-- **Three levels.** Beginner, Intermediate and Advanced. A higher level adds depth; it never contradicts a lower one.
-- **The book.** A short book on why harmony works, built on the harmonic series, with figures you can play with and
-  sounds you can hear. It opens beside the map, so you can read a chapter and try it on the neck at the same time.
+Add chords from the map, the neck or the panel, each in the shape you chose, over its bass line. Pick a strum, a
+tempo and one of three recorded guitars, straight or as a shuffle. Let a chord come in half a beat early, repeat a
+passage, move it all to another key. Then share it as a link, or save it: tab for Guitar Pro, MusicXML for notation
+programs, MIDI for the rest.
 
-![The Composer over the neck: a progression in bars with its bass line and a repeated passage; F, chosen, comes in half a beat early](docs/images/composer.png)
+![The Composer: eight bars with a repeated passage, G7 coming in half a beat early, and the menu that saves the song for Guitar Pro, as MusicXML or as MIDI](docs/images/composer.png)
 
-![The Blues view in A: A7 going to D7, I7 to IV7, on the map, in the panel and on the neck](docs/images/blues-view.png)
+### See where a chord goes
 
-![The book open at Chapter 17, The tritone, over the map and the neck](docs/images/book-view.png)
+Click or type any chord (`G7`, `G7/B`, `F#m7b5`), or build one from its notes, on the map or on the neck. You see its
+numeral and job in the key, where it commonly goes next, and what leads into it. Pick a second chord and the move is
+drawn: which notes stay, which move and how far, and which finger goes where. From any shape, one press shows the
+smoothest next shape (the voices move least) or the easiest (the fingers travel least). They are not always the
+same, and which to play is up to you.
+
+### Follow the map all the way round
+
+Go far enough in any direction and the same notes and chords come round again. The map is really the surface of a
+torus, and in the book you can roll it up and turn it in your hands.
+
+![The map rolling up: its top and bottom rows meet and it is a tube, then the tube's ends meet and it is a torus](docs/images/torus.gif)
+
+### Start from songs you know
+
+The Key tab shows what a key holds, ways to change to another key, and the chords of 36 songs, from Chuck Berry and
+B.B. King to Metallica: hear them, see why they work, and put them in the Composer. A mode can be home too, D Dorian say,
+and everything then counts from D.
+
+![Songs in A minor: Stairway to Heaven, Sultans of Swing, Ain't Talkin' 'bout Love and Crazy on You, with their chords and numerals; the first is in the Composer](docs/images/songs.png)
+
+### Play the blues
+
+The 12-bar blues in any root: its three dominant 7ths, any chord you pick beside them, the pentatonic and blues
+scales in their boxes, and which notes fit over which chord. It has the same Composer.
+
+![The Blues view in A: a 12-bar blues in the Composer, and A7 going to D7, I7 to IV7, on the map, in the panel and on the neck](docs/images/blues-view.png)
+
+### Know the neck
+
+The key's scale in its five CAGED boxes, the chord's shapes, and triads on every set of strings, with degrees
+counted the way guitarists count them (1 ♭3 4 5 ♭7).
+
+### Read why it works
+
+A short book on why harmony works, built on the harmonic series, with figures you can play with and sounds you can
+hear. It opens beside the map, so you can read a chapter and try it on the neck at the same time.
+
+![The book open at The tritone: a figure of the two notes G7 and D♭7 share, beside the map and the neck](docs/images/book-view.png)
+
+**At your level.** Beginner, Intermediate and Advanced. A higher level adds depth; it never contradicts a lower one.
 
 ## Correct first
 
@@ -50,8 +91,6 @@ playing practice, and where a point is a convention or the app's own measure, it
 spells no chord, and it shows you the notes and their intervals, and claims nothing more.
 
 Found something wrong, or have an idea? Use **Send feedback** in the app.
-
-What is new in each version: [RELEASES.md](RELEASES.md).
 
 ## How it is built
 

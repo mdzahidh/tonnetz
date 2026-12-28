@@ -2,13 +2,13 @@
 
 What is new in each version of Tonnetz, newest first. The app shows the newest entry once to someone coming back.
 
-## 0.2 · 2026-12-27
+## 0.2 · 2026-12-28
 
 - **Compose.** Put chords in a row in the Composer, in beats and bars, and hear them strummed on a guitar, straight or as a shuffle; a chord can come in half a beat early. Repeat a passage, move it to another key, or start from a 12-bar blues.
 - **Take it with you.** Share a song as a link, or save it as a file for Guitar Pro, for notation programs (MusicXML), or as MIDI.
 - **Any two chords.** Pick or build a chord, then where it goes: the map and the neck show what each note and each finger does. In the Blues too.
-- **The map goes round.** It has no edge any more: drag it any way, and the same notes and chords come round again.
-- **The Key tab.** What a key holds, the chords of 36 songs by guitarists you know, from Chuck Berry to Metallica, in any key, and ways to change to another key.
+- **The map goes round.** It has no edge any more: drag it any way, and the same notes and chords come round again. In the book you can roll it up into a torus, in 3D.
+- **The Key tab.** What a key holds, the chords of 36 songs guitarists know, from Chuck Berry to Metallica, in any key, and ways to change to another key.
 - **For Intermediate and Advanced:** a mode can be home, and triads on every set of strings.
 
 ## 0.1 · 2026-12-19

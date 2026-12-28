@@ -10,7 +10,7 @@ made differently becomes a feedback item.
 **Tasks done** (F269). F267 (b0359aa): a click on what is chosen lets it go. F268 (37a74a2): what is chosen bends with the map into the
 circle of fifths. F213 and F265 (7a9ada7): the Blues view has the Chord and "To" boxes, building, Back and Forward; a move names
 a song that makes it. Half beats (3af74b2): a chord can come in half a beat early. F122 (3578e18): a song saved as a file for
-Guitar Pro 7 and 8, as MusicXML, or as MIDI. Release notes, roadmap, README with four new pictures (28a007c, 7fdbeb8). Nothing pushed or deployed.
+Guitar Pro 7 and 8, as MusicXML, or as MIDI. Release notes, roadmap, README with new pictures (28a007c, 7fdbeb8; taken again 2026-12-28 for the release). Nothing pushed or deployed.
 
 **Decisions taken.**
 - A chord comes in early by one row in its menu, Push, or by its edge with ⌥ (Alt) held; an edge dragged plainly still goes by whole beats, so

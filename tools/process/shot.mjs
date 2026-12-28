@@ -2,6 +2,7 @@
 // Look at the app: bin/shot [address] [--name n] [--level beginner|intermediate|advanced] [--phone] [--size WxH] [--click selector[,selector…]] [--wait ms]
 //   [--right selector] (a right click, after the clicks) [--keys text] (typed last, where the cursor is)
 //   [--type text] (types a chord or notes in the Chord box, as a user does: "C Db D", "G7/C#")
+//   --readme [name,name…]: the README's pictures instead, taken anew (readme-pictures.mjs)
 // Serves the working tree, opens the address (default "/", e.g. "/?chord=G7#9m" or "/?view=blues") in WebKit and in
 // Chromium, light and dark, and saves four pictures under .ui-check/shots/. Every change to the screen is looked
 // at this way before it is called done (CLAUDE.md, AGENTS.md).
@@ -20,6 +21,7 @@ const base = `http://127.0.0.1:${port}`, server = spawn('npx', ['vite', '--port'
 process.on('exit', () => { try { process.kill(-server.pid); } catch { /* already gone */ } }); process.on('SIGINT', () => process.exit(130));
 for (let i = 0; ; i++) { try { if ((await fetch(base)).ok) break; } catch { /* not up yet */ } if (i > 100) { console.error('the server did not start'); process.exit(2); } await new Promise(r => setTimeout(r, 150)); }
 
+if (argv.includes('--readme')) { const { readmePictures } = await import('./readme-pictures.mjs'); await readmePictures(await import('playwright'), base, (opt('readme') || '').split(',').filter(Boolean)); process.exit(0); }
 const playwright = await import('playwright'), dir = join(ROOT, '.ui-check', 'shots'); mkdirSync(dir, { recursive: true });
 for (const target of TARGETS) {
   const browser = await playwright[target].launch();
