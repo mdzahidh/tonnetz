@@ -73,9 +73,10 @@ export function makeComposer(host: Host) {
    *  there a button for them (F219). `rows` is the two together */
   let paged = false, over = false, need = 0;
   let past: Song[] = [], next: Song[] = [], clip: Slot[] | null = null, menu: 'add' | 'more' | 'strum' | null = null;
-  /** where it was paused, in beats, and the slot it was started from; `stop` while it plays */
+  /** where it was paused, in beats, and the beat it was started from; `stop` while it plays. `kept`: the marker was put down by hand, and the
+   *  chord chosen meanwhile, which stays chosen (F266); `told`: a pause has chosen another since */
   /** `played`: how far the playing had come, repeats counted, to go on from in the same time round */
-  let played = 0, paused: number | null = null, from = 0, stop: (() => void) | null = null;
+  let played = 0, paused: number | null = null, from = 0, kept: number | null = null, told = false, stop: (() => void) | null = null;
   // ---- kept
   const q = new URLSearchParams(location.search), asked = q.get('row'), linked = asked && readSong(asked, 4).length ? asked : null;
   /** a progression that came by a link takes the place of the user's own in the browser only when it is worked on; theirs is kept to go back to */
@@ -284,13 +285,13 @@ export function makeComposer(host: Host) {
   /** `mark`: where the marker goes; else it stays at the end of the slot chosen if it stood there, or goes to its start */
   /** `other`: the other end of a passage that stays chosen */
   function edit(f: (s: Song) => Song, say = true, mark?: (to: Song) => number, other: number | null = null) {
-    halt(); const to = f(song), end = paused !== null && paused === endOf(song); menu = null;
+    halt(); kept = null; const to = f(song), end = paused !== null && paused === endOf(song); menu = null;
     if (to.slots === song.slots || JSON.stringify(to) === JSON.stringify(song)) { drawBar(); return; }
     past.push(song); if (past.length > 100) past.shift(); next = []; song = to; far = other; paused = !to.slots.length ? null : mark ? mark(to) : end ? endOf(to) : null; keep(); draw(); reveal(); tellOut(); if (say) tell();
   }
   function step(a: Song[], b: Song[]) { const to = a.pop(); if (!to) return; halt();
     const home = homes.get(to), now = host.read().key.tonic; if (home) homes.set(song, now);      // (moved to another key: undone, the key goes back too)
-    b.push(song); song = to; far = paused = null; keep(); if (home && home !== now) host.move(home); draw(); reveal(); tellOut(); tell(); }
+    b.push(song); song = to; far = paused = kept = null; keep(); if (home && home !== now) host.move(home); draw(); reveal(); tellOut(); tell(); }
   // in at the marker, which then stands after what was added, so the next one follows it (F159)
   const add = (slots: Slot[], say: boolean, after = false) => { const b = at(); edit(s => (after ? put(s, slots) : putAt(s, slots, b)), say, endOf); };
   // a rest is left with the marker on it, to be filled; a gap closed, with the marker where it closed
@@ -303,7 +304,10 @@ export function makeComposer(host: Host) {
   /** ⇧ and a click: from the chord chosen to this one */
   function reach(i: number) { if (song.at < 0) { choose(i); return; } halt(); far = i === song.at ? null : i; menu = null; const x = scroll.scrollLeft, y = scroll.scrollTop; draw(); scroll.scrollLeft = x; scroll.scrollTop = y; tellOut(); }
   const cut = () => { if (far !== null) { const [a, z] = span(), b = startOf(song.slots, a); edit(x => removeSpan(x, a, z), true, () => b); return; } const b = song.slots.length ? startOf(song.slots, song.at) : 0; if (here()?.name) edit(remove, true, () => b); else edit(x => removeRest(x, meter)); };
-  function choose(i: number) { halt(); far = paused = null; song = { ...song, at: Math.max(0, Math.min(song.slots.length - 1, i)) }; draw(); reveal(); tellOut(); tell(); }
+  function choose(i: number) { halt(); far = paused = kept = null; song = { ...song, at: Math.max(0, Math.min(song.slots.length - 1, i)) }; draw(); reveal(); tellOut(); tell(); }
+  /** the marker put on a beat: where to play from and where the next chord goes. It chooses nothing: the chord chosen, the map and the
+   *  panel stay (F266) */
+  function place(b: number) { if (far !== null) { far = null; draw(); tellOut(); } kept = song.at; told = false; paused = from = b; drawBar(); head(b); }
   /** the marker after the last chord, where the next one goes (F187) */
   function toEnd() { choose(song.slots.length - 1); from = paused = lengthOf(song.slots); drawBar(); head(paused); }
   // a chord dragged: between two others, or onto a rest; its edges: where it starts and ends (F214). A press without a drag chooses it
@@ -411,7 +415,7 @@ export function makeComposer(host: Host) {
     if (!free(e) || e.button) return;
     halt(); ghost(null); let b = nearest(e); head(b);
     drag(e, (x, _, y) => { b = Math.min(Math.round(beatAt(x, y)), lengthOf(song.slots)); head(b); },
-      () => { choose(slotAt(song.slots, b)); paused = b; from = b; drawBar(); head(b); });
+      () => place(b));
   });
 
   // ---- played
@@ -433,8 +437,12 @@ export function makeComposer(host: Host) {
   let resume = false;
   function halt() { resume = false; unlap(); if (!stop) return; stop(); stop = null; host.sound(null); }
   function pause() { const b = paused; halt(); paused = b; resume = true; draw(); }
-  function toggle() { if (stop) { pause(); tell(); } else play(); }
-  function back() { const was = stop; halt(); paused = null; if (song.slots.length && far === null) song = { ...song, at: slotAt(song.slots, from) }; if (!was) host.sound(null); draw(); reveal(); tell(); }
+  function toggle() { if (stop) { pause(); told = true; tell(); } else play(); }
+  function back() { const was = stop; halt(); paused = null; if (song.slots.length && far === null) song = { ...song, at: kept ?? slotAt(song.slots, from) }; if (!was) host.sound(null);
+    if (kept === null) { draw(); reveal(); tell(); return; }
+    // (started from the marker: back to it, and nothing chosen but what was, F266)
+    paused = from; draw(); const x = X(from); if (barL[barL.length - 1]) down(lineOf(from)); else if (x < scroll.scrollLeft || x > scroll.scrollLeft + scroll.clientWidth) scroll.scrollLeft = Math.max(0, x - 60);
+    if (told) tell(); told = false; }
 
   el.addEventListener('keydown', e => {
     if ((e.target as Element).matches('input, select') || menu) return;
