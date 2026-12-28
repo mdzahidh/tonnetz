@@ -7,6 +7,7 @@ import { distances, fret, spell, tri, xy, type Pt, type TriKind } from '../core/
 import { colourOf, inkOf, level, relLum, type Encoding } from '../core/colour';
 import type { MapModel, MapNote, MapTriangle } from '../core/map';
 import { dimLabel } from './homeMap';
+import { bender, placeOf } from './bendWith';
 import { mapBox, type RingGeo } from './rings';
 import { copiesOf, nearestCopy, onTritone, travel } from './copies';
 import { ADD_HEAD, ADD_LINES, S, HOME, homeStar } from './svg';
@@ -212,6 +213,8 @@ export interface MapHandle {
   /** at: a picked chord's place on the lattice (where a move showed it), in place of the one the map would choose */
   /** notes: as the chord spells them, for a note past the map's edge (F88) */
   chord(c: { name: string; root: number; shape: Pt[]; notes?: string[]; dir?: 'in' | 'out' } | null, look?: 'pick' | 'move', at?: Pt[] | null): void;
+  /** where a chord written in the box is drawn */
+  pickAt(): Pt[] | null;
   /** the chord picked is drawn over this triangle (E7 over that E) */
   holds(t: MapTriangle): boolean;
   /** where the move shown last drew its other chord (lattice points, in the shape's order), null with none */
@@ -249,6 +252,8 @@ export function renderMap(svg: SVGSVGElement, m: MapModel, enc: Encoding, L: Lay
   // lines up the map, the minor thirds (↖) and the major thirds (↗), each running straight to the same note on the
   // top row, so the map is seen to continue from bottom to top (F25)
   const Pmap = Pflat;
+  // (the ground's holes are where the lit chords are now: on the way, on the bent map)
+  let bent: RingGeo | null = null;
   const P = geo ? geo.P : Pmap, id = geo ? (p: Pt) => idf(geo.wrap(p)) : idf;
   const pts = (q: Pt[]) => q.map(p => P(p).join(',')).join(' ');
   const nr = (p: Pt) => NR * (geo ? geo.noteScale(geo.wrap(p)) : 1);
@@ -302,15 +307,16 @@ export function renderMap(svg: SVGSVGElement, m: MapModel, enc: Encoding, L: Lay
   /** the notes of the scales the blues has switched on: asked for, so a chord picked does not set them back */
   let asked = new Set<string>();
   const dimBack = (on: boolean) => { const e = gDim.querySelector<SVGElement>('.dimlab'); if (e) e.style.opacity = on ? '0.5' : ''; };
+  let holes = () => {};
   function stepBack(sel: Set<string>, mv: Set<string>) {
-    gBack.replaceChildren(); gBackNotes.replaceChildren();
+    gBack.replaceChildren(); gBackNotes.replaceChildren(); holes = () => {};
     svg.classList.toggle('moving', !!litMove.length);
     marksBack(() => false); dimBack(false);
     if (!litMove.length && !selPlace && !pickQ) return;      // (a note picked sets nothing back: it is the way to the chords round it)
     const of = (q: Pt[]) => [sel, mv].some(s => q.every(p => s.has(id(p))));
-    const holes = triEls.map(t => tri(...t.place)).filter(of).map(q => `M${q.map(p => P(p).join(' ')).join('L')}Z`).join('');
-    const far = 1e3, look = { fill: 'var(--map-bg)', 'fill-opacity': 0.5 };
-    gBack.append(S('path', { d: `M${-far} ${-far}H${far}V${far}H${-far}Z${holes}`, 'fill-rule': 'evenodd', ...look }));
+    const lit = triEls.map(t => tri(...t.place)).filter(of), far = 1e3, look = { fill: 'var(--map-bg)', 'fill-opacity': 0.5 }, ground = S('path', { 'fill-rule': 'evenodd', ...look });
+    holes = () => ground.setAttribute('d', `M${-far} ${-far}H${far}V${far}H${-far}Z${lit.map(q => `M${q.map(p => (bent ?? { P }).P(p).join(' ')).join('L')}Z`).join('')}`);
+    holes(); gBack.append(ground);
     const fore = (p: string) => sel.has(p) || mv.has(p) || !mv.size && asked.has(p);
     dimBack(!of(m.tritone.chain));
     for (const n of noteEls) { const p: Pt = [n.a, n.b]; if (fore(id(p))) continue;
@@ -392,7 +398,7 @@ export function renderMap(svg: SVGSVGElement, m: MapModel, enc: Encoding, L: Lay
   };
   /** a tag that something now covers, or gone small, is placed again; else it stays where it is */
   function retag() {
-    if (!tagSize) return;
+    if (!tagSize || bent?.bend) return;      // (on the way it goes with its chord, and is placed anew at the end)
     const o = over(), hid = tagBoxes.some(t => o.some(b => Math.min(t.x + t.w, b.x + b.w) - Math.max(t.x, b.x) > 0.02 && Math.min(t.y + t.h, b.y + b.h) - Math.max(t.y, b.y) > 0.02));
     if (hid || Math.abs(sizeNow() / tagSize - 1) >= 0.04) tags();
   }
@@ -422,7 +428,7 @@ export function renderMap(svg: SVGSVGElement, m: MapModel, enc: Encoding, L: Lay
   tagWatch.get(svg)?.disconnect();
   if (L.torus && typeof MutationObserver !== 'undefined') { let wait = 0;
     const o = new MutationObserver(() => { if (!tagSize) return; clearTimeout(wait); wait = window.setTimeout(retag, 120); }); o.observe(svg, { attributeFilter: ['viewBox'] }); tagWatch.set(svg, o); }
-  const tagged = <A extends unknown[]>(f: (...a: A) => void) => (...a: A) => { f(...a); tags(); };
+  const tagged = <A extends unknown[]>(f: (...a: A) => void) => (...a: A) => { f(...a); tags(); follow(); }, along = <A extends unknown[], R>(f: (...a: A) => R) => (...a: A): R => { const r = f(...a); follow(); return r; };
 
   const beginner = L.level === 'beginner', advanced = L.level === 'advanced';
   // a minor 3rd on the lattice: the ↘ step (+1, −1) either way
@@ -1080,8 +1086,25 @@ export function renderMap(svg: SVGSVGElement, m: MapModel, enc: Encoding, L: Lay
     return [x0, y0, Math.max(...xs) + pad - x0, Math.max(...ys) + pad - y0];
   }
 
-  // on the way to the circle (F23): the key's outline, the tritone and the diminished chord's name wait till it has closed
-  if (rolling) for (const l of [gKey, gTt, gDim]) l.style.opacity = '0';
+  // on the way to the circle (F23, F268): what lies on the map goes along, whatever is drawn meanwhile too. The + beside a chord's
+  // name stays by the name, which goes with its triangle; the diminished chord's name with the end of its band
+  const carry = bender((g, to) => {
+    const c = g.getAttribute('class') ?? '';
+    if (/\bdimlab\b/.test(c)) return { at: P(ch[2]), to: to.P(ch[2]), k: 1 };
+    // (P, L, R in the middle of their edge, which is drawn straight)
+    if (/\bbadge\b/.test(c) && selPlace) { const q = tri(...selPlace), e = g.querySelector('circle')!, x = Number(e.getAttribute('cx')), y = Number(e.getAttribute('cy')), mid = (u: Pt, w: Pt): Pt => [(u[0] + w[0]) / 2, (u[1] + w[1]) / 2];
+      for (const [u, w] of [[q[0], q[1]], [q[1], q[2]], [q[2], q[0]]]) { const m = mid(P(u), P(w)); if (Math.hypot(m[0] - x, m[1] - y) < 0.01) return { at: m, to: mid(to.P(u), to.P(w)), k: 1 }; } }
+    if (!/\baddb\b/.test(c)) return null;
+    const w = /\bmove\b/.test(c) ? wornMove : wornSel, q = w && firstTri(w.q); if (q) return { at: centroidPt(q.map(P)), to: centroidPt(q.map(to.P)), k: to.triScale(q) };
+    const plate = (/\bmove\b/.test(c) ? gMove : gPick).querySelector('.plate rect'); if (!plate) return null;
+    const [x, y, pw, h] = ['x', 'y', 'width', 'height'].map(k => Number(plate.getAttribute(k))), at: Pt = [x + pw / 2, y + h / 2]; return { at, to: to.P(placeOf(...at)), k: 1 };
+  });
+  function follow() {
+    if (!bent) return;
+    // (a name put on a chord on the way goes in with the chord's own)
+    triEls.forEach((t, i) => { for (const e of [...t.g.children]) if (inside && e !== inside[i] && e.tagName !== 'polygon' && e.tagName !== 'title') inside[i].append(e); });
+    holes(); carry([gKey, gTt, gDim, gBluesBase, gSel, gPick, gMoveBase, gBackNotes, gMove, gBadge, gTag, gBlues], bent);
+  }
   let inside: SVGElement[] | null = null;      // each triangle's name and star, moved and sized as one
   function bend(to: RingGeo) {
     if (!geo) return;
@@ -1091,6 +1114,7 @@ export function renderMap(svg: SVGSVGElement, m: MapModel, enc: Encoding, L: Lay
       inside![i].setAttribute('transform', `translate(${mid(at, 0)} ${mid(at, 1)}) scale(${to.triScale(q) / geo.triScale(q)}) translate(${-mid(was, 0)} ${-mid(was, 1)})`); });
     for (const e of edgeEls) { const [x1, y1] = to.P(e.p), [x2, y2] = to.P(e.q); e.g.setAttribute('x1', String(x1)); e.g.setAttribute('y1', String(y1)); e.g.setAttribute('x2', String(x2)); e.g.setAttribute('y2', String(y2)); }
     for (const n of noteEls) { const p: Pt = [n.a, n.b], [x, y] = P(p), [u, v] = to.P(p); n.g.setAttribute('transform', `translate(${u} ${v}) scale(${to.noteScale(p)}) translate(${-x} ${-y})`); }
+    bent = to; follow();
   }
 
   const focus = (): [number, number] | null => chordAt ?? (selPlace ? centroid(tri(...selPlace)) : selPoint ? P(selPoint) as [number, number] : null);
@@ -1109,5 +1133,5 @@ export function renderMap(svg: SVGSVGElement, m: MapModel, enc: Encoding, L: Lay
   // (a slide to a new key, F34: the halo spans the old key's window too, so the view never crosses empty page)
   const halo = (cover: Pt[] | null) => { if (!geo) drawHalo(cover ?? []); };
   const layers = () => ({ root, defs: svg.querySelector('defs')!, halo: gHalo, content: [...root.children].filter(g => g !== gHalo) as SVGGElement[] });
-  return { box, keyBox, select: tagged(select), transition: tagged(transition), selectNote: tagged(selectNote), chord: tagged(chord), retag, blues, scale, bend, focus, halo, layers, holds: t => !!pickQ && tri(...t.place).every(p => pickQ!.some(q => id(q) === id(p))), moveAt: () => moveQ, moveBoxes: () => [gSel, gPick, gMove].flatMap(l => [...l.querySelectorAll<SVGGraphicsElement>('circle, path, text')].filter(e => e.getClientRects().length).map(e => e.getBBox())) };
+  return { box, keyBox, select: tagged(select), transition: tagged(transition), selectNote: tagged(selectNote), chord: tagged(chord), retag, blues, scale: along(scale), bend, focus, halo, layers, pickAt: () => pickQ, holds: t => !!pickQ && tri(...t.place).every(p => pickQ!.some(q => id(q) === id(p))), moveAt: () => moveQ, moveBoxes: () => [gSel, gPick, gMove].flatMap(l => [...l.querySelectorAll<SVGGraphicsElement>('circle, path, text')].filter(e => e.getClientRects().length).map(e => e.getBBox())) };
 }

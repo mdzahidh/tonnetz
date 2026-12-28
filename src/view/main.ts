@@ -914,10 +914,12 @@ function cameraTo(box: [number, number, number, number], ms: number, done?: () =
 }
 /** the circle's button pressed while the last easing ran: a new way is setting out */
 let circleTurned = false;
+/** what is chosen, on the map just drawn */
+function showPicked() { if (selected) selected = model.triangles.find(t => t.place.join() === selected!.place.join()) ?? null; paintSelection(); }
 /** the torus bending: 1 into the circle, 0 back to the flat map; drawn once, then moved. `wait`: how long it stands first */
 function growTo(to: 0 | 1, wait: number, done: () => void) {
   cancelAnimationFrame(growRaf);
-  if (to === 0 && wayT === 1) { wayT = 0.9999; drawKeyMap(); }
+  if (to === 0 && wayT === 1) { wayT = 0.9999; drawKeyMap(); showPicked(); }
   let last = performance.now(); const from = last + wait;
   const step = (now: number) => {
     const dt = now < from ? 0 : Math.min(0.05, (now - last) / 1000) / BEND_S; last = now;
@@ -1174,7 +1176,7 @@ function setHome(h: KeyHome, mode?: ModeName) {
   // (the chord chosen, or the note, stays chosen, heard from the new home: F245. To the relative key or a mode the map stays too, and
   // the very triangle; to any other, the chord's place nearest the new home)
   const was = stays || replaying ? null : chosen(), note = stays || replaying || was || !selNote ? null : fret(selNote), way = settings.mode === 'key' ? toIn.value : '';
-  if (!stays) { selected = null; selNote = null; if (was) bluesChord = bluesBarIdx = null; }
+  if (!stays) { selected = null; selNote = null; pinAt = null; if (was) bluesChord = bluesBarIdx = null; }
   const moveAt = () => stays && settings.mode === 'key' ? panel.querySelector<HTMLElement>('[data-move][aria-pressed="true"]')?.dataset.move : undefined, shown = moveAt();
   place = { key: h, ...(mode ? { mode } : {}) }; home = homeAt(place);
   if (settings.mode === 'blues' && h[0] !== settings.bluesRoot) { settings.bluesRoot = h[0]; save(); }
@@ -1714,40 +1716,44 @@ toggles.forEach(([k, label]) => {
 });
 // the circle of fifths: the whole map bends into it (and back): F23, F251
 const circleBtn = H('button', { type: 'button', class: 'toggle', 'data-circle': '' }, H('i', { 'aria-hidden': 'true' }), 'Circle of 5ths');
-/** the chord chosen and the one to go to, while the map turns into the circle and back: they are the user's, and come back on it */
-let onHold: { from: string; to: string; blues: number | null } | null = null;
-function bringBack() {
-  const h = onHold; onHold = null; if (!h || sourceChord() || selNote) return;
-  replaying = true;
-  try { if (settings.mode === 'blues') { if (h.blues !== null) { bluesChord = h.blues; draw(); } } else if (h.from) { goNamed(h.from); if (h.to) setTo(h.to); } } finally { replaying = false; }
+// (what is chosen, and any move shown, stays so all the way, and goes along with the map: F268)
+/** what is chosen, at its place in the torus as the key opens it, which is the one that bends */
+function seatPicked() {
+  if (typed) pinAt = handle.pickAt() ?? pinAt;      // (on the same copy of it all the way)
+  const { win } = keyMap(); if (selNote) selNote = aroundNote(win, selNote); if (selected) selected = { ...selected, place: around(win, selected.place) };
+  if (pinAt) { const p = pinAt[0], q = aroundNote(win, p); pinAt = pinAt.map(([a, b]) => [a + q[0] - p[0], b + q[1] - p[1]] as Pt); }
+}
+/** the map drawn, with what is chosen on it; the panel and the neck stay as they are */
+function drawPicked() {
+  if (typed) pinAt = handle.pickAt() ?? pinAt;
+  const m = drawKeyMap(); svg.setAttribute('aria-label', `${ringMode ? 'Circle of fifths' : 'Neighborhood map'} of ${homeCalled(...home)}`);
+  if (selected) selected = m.triangles.find(t => samePlace(t.place, selected!.place)) ?? null; paintSelection(); fitOnce(); showLegend(m.tritone.ends);
 }
 circleBtn.addEventListener('click', () => {
-  if (sourceChord() || bluesChord !== null) onHold = { from: settings.mode === 'key' ? sourceChord()?.name ?? '' : '', to: toChord()?.name ?? '', blues: bluesChord };
-  settings.circle = !settings.circle; save(); syncLayers(); { const was = replaying; replaying = true; select(null); replaying = was; }
+  settings.circle = !settings.circle; save(); syncLayers();
   cancelAnimationFrame(growRaf); cancelAnimationFrame(startRaf);
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { ringMode = settings.circle; wayT = 1; draw(); pz.fit(...resetView()); bringBack(); return; }
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { if (settings.circle) seatPicked(); ringMode = settings.circle; wayT = 1; drawPicked(); pz.fit(...resetView()); return; }
   // (the button answers at once; the map is drawn for the way in the next frame)
   pz.hold(true); circleTurned = true; startRaf = requestAnimationFrame(() => { startRaf = requestAnimationFrame(startWay); });
 });
 let startRaf = 0;
 function startWay() {
   circleTurned = false;
-  if (!settings.circle && onTorus()) { pz.hold(false); bringBack(); return; }      // (on and off again before it set out)
+  if (!settings.circle && onTorus()) { pz.hold(false); return; }      // (on and off again before it set out)
   let wait = 0;
   if (settings.circle && onTorus()) {
     // from the torus, wherever it was dragged to: the same one round the key, at its first place on the plane; all past it fades away
     const was = handle.layers(), [x, y] = turnXY();
-    ringMode = true; wayT = 0; torusAt = seat = null; pz.shift(-x, -y); drawKeyMap(); fadeOver(svg, was, [-x, -y], true); wait = LOOK_MS;
+    ringMode = true; wayT = 0; torusAt = seat = null; pz.shift(-x, -y); seatPicked(); drawKeyMap(); showPicked(); fadeOver(svg, was, [-x, -y], true); wait = LOOK_MS;
   } else if (wayT === 1) wait = CAM_MS;      // from the circle, wherever it was zoomed to
   const { win, tk } = keyMap(); cameraTo(wayBox(win, tk), CAM_MS);
-  const settle = (box: [number, number, number, number]) => cameraTo(box, SETTLE_MS, () => { pz.hold(false); bringBack(); });
+  const settle = (box: [number, number, number, number]) => cameraTo(box, SETTLE_MS, () => { pz.hold(false); });
 
   if (settings.circle) growTo(1, wait, () => {
-    const ends = wayEnds?.g; draw(); settle(ringBox(ringGeo!));
-    // (the scale boundary and the diminished chord's name, away on the way, come in; the line where the ends met goes)
-    for (const l of handle.layers().content) if (/^(key|tritone|dim)$/.test(l.getAttribute('class') ?? '')) l.animate([{ opacity: 0 }, { opacity: 1 }], 350);
+    const ends = wayEnds?.g; drawPicked(); settle(ringBox(ringGeo!));
+    // (the line where the ends met goes)
     if (ends) { const root = handle.layers().root; root.insertBefore(ends, root.querySelector('.notes')); ends.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 900, easing: 'ease-in' }).onfinish = () => ends.remove(); } });
-  else growTo(0, wait, () => { const was = handle.layers(); ringMode = false; wayT = 1; draw(); fadeOver(svg, was); settle(flatBox(win)); });
+  else growTo(0, wait, () => { const was = handle.layers(); ringMode = false; wayT = 1; drawPicked(); fadeOver(svg, was); settle(flatBox(win)); });
 }
 layerBar.append(H('span', { class: 'tg' }, circleBtn, info('circle')));
 // a chord typed in: read as you type and shown at once; the map and panel keep the last chord read while the
