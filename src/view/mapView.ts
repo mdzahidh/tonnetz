@@ -40,7 +40,7 @@ export interface Layers {
   /** the numeral as this view counts it (the Blues view: ♭III ♭VI ♭VII, against the major scale, as its notes do: R7F7) */
   numeralAs?: (n: string) => string;
   /** the key's diminished chord, clicked on its label (it has no triangle: finding M6) */
-  pickDim?: () => void;
+  pickDim?: (click?: MouseEvent) => void;
   /** the picked chord put in the Composer (DO-14): a small + beside its name */
   add?: (name: string) => void;
   /** a right click or a long press on a chord, a note or the diminished chord's label (F233); `pick`: what a click there does */
@@ -212,6 +212,8 @@ export interface MapHandle {
   /** at: a picked chord's place on the lattice (where a move showed it), in place of the one the map would choose */
   /** notes: as the chord spells them, for a note past the map's edge (F88) */
   chord(c: { name: string; root: number; shape: Pt[]; notes?: string[]; dir?: 'in' | 'out' } | null, look?: 'pick' | 'move', at?: Pt[] | null): void;
+  /** the chord picked is drawn over this triangle (E7 over that E) */
+  holds(t: MapTriangle): boolean;
   /** where the move shown last drew its other chord (lattice points, in the shape's order), null with none */
   moveAt(): Pt[] | null;
   /** something over the map came, went or changed size: a tag under it is placed again (F141) */
@@ -238,8 +240,8 @@ export interface MapHandle {
 }
 export interface MapLayers { root: SVGGElement; defs: SVGDefsElement; halo: SVGGElement; content: SVGGElement[] }
 
-export function renderMap(svg: SVGSVGElement, m: MapModel, enc: Encoding, L: Layers, onPick: (t: MapTriangle) => void,
-  onPickNote?: (p: Pt) => void, geo?: RingGeo): MapHandle {
+export function renderMap(svg: SVGSVGElement, m: MapModel, enc: Encoding, L: Layers, onPick: (t: MapTriangle, click?: MouseEvent) => void,
+  onPickNote?: (p: Pt, click?: MouseEvent) => void, geo?: RingGeo): MapHandle {
   svg.replaceChildren();
   // the geometry: the flat lattice, or the circle's four rings (src/view/rings.ts), where a point's id is its copy in the
   // drawn window (twelve fifths along is the same place), and notes and names scale with the room they have
@@ -438,13 +440,14 @@ export function renderMap(svg: SVGSVGElement, m: MapModel, enc: Encoding, L: Lay
     const cx = (c[0][0] + c[1][0] + c[2][0]) / 3, cy = (c[0][1] + c[1][1] + c[2][1]) / 3;
     const g = S('g', { class: 'tri' });
     pointAt(g, `${r.root}|${t.place[0]}`);
-    const pick = () => {
+    // (by a click: said so, since a click on the chord chosen lets it go, F267; a menu's row only ever chooses)
+    const pick = (click?: MouseEvent) => {
       // a repeat (faded, there for continuity) picks the chord where the map has it, and an arrow shows the way
       const o = t.faded && !L.torus ? original(t) : null;
-      if (!o) { onPick(t); return; }
+      if (!o) { onPick(t, click); return; }
       linkTo([tri(...t.place), tri(...o.place), 'tri'], () => onPick(o));
     };
-    g.addEventListener('click', pick); if (L.menu) onMenu(g, at => L.menu!(at, t, pick));
+    g.addEventListener('click', pick); if (L.menu) onMenu(g, at => L.menu!(at, t, () => pick()));
     const v = t.home ? 0 : r.vl, d = t.home ? 0 : r.td12, on = L.color === 'td' || L.color === 'vl', fill = triFill(t, L, enc), lv = on ? level(v, d, enc) : 0;
     g.append(S('polygon', { points: pts(q), fill: fill === BARE_FILL ? 'var(--map-bare)' : fill, class: fill === BARE_FILL ? 'fill bare' : 'fill' }));   // (the bare gray is the theme's: F15)
     if (lv) g.append(S('polygon', { points: pts(q), fill: pat(lv, fill), 'pointer-events': 'none' }));
@@ -557,8 +560,8 @@ export function renderMap(svg: SVGSVGElement, m: MapModel, enc: Encoding, L: Lay
   if (L.pickDim) dimG.append(S('title', {}, 'Click to read this chord'),
     S('rect', { x: lx - FS * 0.3, y: ly - FS * 1.15, width: dimW + FS * 0.6, height: FS * (dimLines.length * 0.95 + 0.5), fill: 'transparent' }));
   dimLines.forEach(([txt, f, w, col], i) => dimG.append(S('text', { x: lx, y: ly + FS * (i * 0.95 - 0.2), 'font-size': f, 'font-weight': w, fill: col }, txt)));
-  if (L.pickDim) { const go = (e: Event) => { e.stopPropagation(); L.pickDim!(); };
-    dimG.addEventListener('click', go); if (L.menu) onMenu(dimG, at => L.menu!(at, 'dim', L.pickDim!));
+  if (L.pickDim) { const go = (e: Event) => { e.stopPropagation(); L.pickDim!(e instanceof MouseEvent ? e : undefined); };
+    dimG.addEventListener('click', go); if (L.menu) onMenu(dimG, at => L.menu!(at, 'dim', () => L.pickDim!()));
     dimG.addEventListener('keydown', e => { if ((e as KeyboardEvent).key === 'Enter' || (e as KeyboardEvent).key === ' ') { e.preventDefault(); go(e); } }); }
   gDim.append(dimG);   // above the notes: a faded repeat's circle beside the band would take the click
   }
@@ -579,13 +582,13 @@ export function renderMap(svg: SVGSVGElement, m: MapModel, enc: Encoding, L: Lay
       // (as the note panel words it: the ratio folded into the octave, then its cents; one tooltip with the lattice line
       // below, where there is one: RB5)
       if (advanced && home && !geo) tips.push(pureHover([n.a - home.a, n.b - home.b], drawn(home.names[0].replace(/ \(.*\)$/, '')), drawn(n.names[0].replace(/ \(.*\)$/, ''))));   // (not on the rings: they close only in 12-TET, RB4)
-      const pick = () => {
+      const pick = (click?: MouseEvent) => {
         // a repeat picks the note where the map uses it, and an arrow shows the way
         const o = n.used || L.torus ? null : originalNote(n.a, n.b);
-        if (!o) { onPickNote([n.a, n.b]); return; }
+        if (!o) { onPickNote([n.a, n.b], click); return; }
         linkTo([[[n.a, n.b]], [o], 'note'], () => onPickNote(o));
       };
-      hit.addEventListener('click', e => { e.stopPropagation(); pick(); }); if (L.menu) onMenu(hit, at => L.menu!(at, [n.a, n.b], pick));
+      hit.addEventListener('click', e => { e.stopPropagation(); pick(e); }); if (L.menu) onMenu(hit, at => L.menu!(at, [n.a, n.b], () => pick()));
       g.append(hit);
     }
     const paint = (L.color === 'td' || L.color === 'vl') && enc.note_colour && on;
@@ -1106,5 +1109,5 @@ export function renderMap(svg: SVGSVGElement, m: MapModel, enc: Encoding, L: Lay
   // (a slide to a new key, F34: the halo spans the old key's window too, so the view never crosses empty page)
   const halo = (cover: Pt[] | null) => { if (!geo) drawHalo(cover ?? []); };
   const layers = () => ({ root, defs: svg.querySelector('defs')!, halo: gHalo, content: [...root.children].filter(g => g !== gHalo) as SVGGElement[] });
-  return { box, keyBox, select: tagged(select), transition: tagged(transition), selectNote: tagged(selectNote), chord: tagged(chord), retag, blues, scale, bend, focus, halo, layers, moveAt: () => moveQ, moveBoxes: () => [gSel, gPick, gMove].flatMap(l => [...l.querySelectorAll<SVGGraphicsElement>('circle, path, text')].filter(e => e.getClientRects().length).map(e => e.getBBox())) };
+  return { box, keyBox, select: tagged(select), transition: tagged(transition), selectNote: tagged(selectNote), chord: tagged(chord), retag, blues, scale, bend, focus, halo, layers, holds: t => !!pickQ && tri(...t.place).every(p => pickQ!.some(q => id(q) === id(p))), moveAt: () => moveQ, moveBoxes: () => [gSel, gPick, gMove].flatMap(l => [...l.querySelectorAll<SVGGraphicsElement>('circle, path, text')].filter(e => e.getClientRects().length).map(e => e.getBBox())) };
 }

@@ -129,7 +129,8 @@ function layersNow(): Layers {
     // the key's diminished chord has no triangle: its label opens it, as typing its name does
     add: n => { const c = readName(n); if (c) takeChords([c]); },
     menu: mapMenu,
-    pickDim: () => { chordIn.value = `${model.tritone.ends[0]}°`; pinAt = null; readTyped(); } };
+    pickDim: click => { const name = `${model.tritone.ends[0]}°`; if (click && !building && typed?.name === readName(name)?.name) { if (click.detail < 2) select(null); return; }
+      chordIn.value = name; pinAt = null; readTyped(); } };
 }
 
 // One home for the whole screen (ARCH D6): the key picked, and its own major or minor, or one of its modes, as home. The
@@ -452,6 +453,8 @@ const composer = makeComposer({
     add(own, 'on display'); add(look, 'the quick look'); add(toChord(), 'in the “to” box'); return all;
   },
   show: (c, grip) => { askShape(c, grip); chooseChord(c); },
+  shows: c => sameChord(settings.mode === 'key' ? sourceChord() : cardChord ?? chosen(), c),
+  letGo: () => select(null),
   sound: (c, grip) => { if (c) askShape(c, grip ?? null); if (settings.mode === 'key') soundChord(c); else bluesSound(c); },
   // (a chord wears the color its triangle has on the map; in the blues, its three chords do)
   fill: c => { const f = settings.mode !== 'blues' ? model && chordFill(c, model, layersNow(), enc(), keyPcs(keyOf()))
@@ -868,11 +871,11 @@ function drawKeyMap() {
   const { flat, tk, win } = keyMap(); wayEnds = null;
   if (onTorus()) {
     ringGeo = null; model = torusModel(flat, home[0], home[1], seatTorus(flat), home[2]);
-    handle = renderMap(svg, model, enc(), { ...layersNow(), torus: true }, t => pickTri(t), p => selectNote(p));
+    handle = renderMap(svg, model, enc(), { ...layersNow(), torus: true }, pickTri, pickNote);
     drawSeams(); handle.scale(neckMarks);
     return model;
   }
-  const show = (g: RingGeo) => { ringGeo = g; handle = renderMap(svg, model, enc(), { ...layersNow(), torus: true }, t => pickTri(t), p => selectNote(p), g); handle.scale(neckMarks); };
+  const show = (g: RingGeo) => { ringGeo = g; handle = renderMap(svg, model, enc(), { ...layersNow(), torus: true }, pickTri, pickNote, g); handle.scale(neckMarks); };
   if (wayT === 1) { model = ringModel(flat, home[0], home[1], win, home[2]); show(turnedRings(ringGeometry(win, tk), ringTurn)); return model; }
   // (drawn flat, then moved to where it is on the way: the shapes keep the flat map's sizes)
   model = torusModel(flat, home[0], home[1], win, home[2]); show(bentGeometry(win, tk, 0)); drawEnds(); bendTo();
@@ -1034,11 +1037,12 @@ function drawBluesMap() {
   const at = (step: number): Pt => [R[0] + step, R[1]], on = (p: Pt) => aroundNote(w, p), runs = (rs: Pt[][]) => rs.flatMap(r => aroundRun(w, r));
   // a click on one of the three chords picks it out (its panel: the form, its moves); any other chord or a note
   // gets the Key view's panel, read in the blues' minor key, with what it is in the blues on top
-  handle = renderMap(svg, m, enc(), { ...BARE, menu: mapMenu, add: n => { const c = readName(n); if (c) takeChords([c]); }, torus: true, level: settings.level, oneName: ns => ns[0], numeralAs: bluesNumeral }, t => {
+  handle = renderMap(svg, m, enc(), { ...BARE, menu: mapMenu, add: n => { const c = readName(n); if (c) takeChords([c]); }, torus: true, level: settings.level, oneName: ns => ns[0], numeralAs: bluesNumeral }, (t, click) => {
     const i = b.chords.findIndex(x => pcOf(x.root) === t.row.root && t.row.kind === '');
-    if (i < 0) { select(selected && samePlace(selected.place, t.place) ? null : t); return; }
-    bluesChord = i !== bluesChord ? i : null; bluesBarIdx = null; selected = null; selNote = null; draw();
-  }, p => selectNote(selNote && selNote.join() === p.join() ? null : p));
+    if (i < 0) { pickTri(t, click); return; }
+    if (i === bluesChord && click && click.detail > 1) return;
+    bluesChord = i !== bluesChord || !click ? i : null; bluesBarIdx = null; selected = null; selNote = null; draw();
+  }, pickNote);
   drawSeams();
   const roots = [-1, 0, 1].map(at);                              // IV ← I → V along the fifths
   // the lead's notes on the map: the fundamentals (D A E) and the ♭7s they reach (C G D), as in the pentatonic layer
@@ -1221,7 +1225,7 @@ let fromTyping = false, wrote = false;
 let pinAt: Pt[] | null = null;
 const clearTyped = () => { if (!fromTyping) { pinAt = null; wrote = false; chordIn.value = ''; chordIn.classList.remove('bad'); chordErr.replaceChildren(); } };
 // (in the blues a new pick also clears a move's two chords from under the neck; B11)
-// (a chord picked, even the one already picked, is what the user wants to see: the neck turns to it, F77)
+// (a chord picked, from the panel or the box even the one already picked, is what the user wants to see: the neck turns to it, F77)
 function select(t: MapTriangle | null) { pickedNow = !!t; clearTyped(); selected = t; selNote = null; typed = null; if (settings.mode === 'blues') { bluesChord = bluesBarIdx = null; neckPair = null; draw(); } else { showSelection(); remember(); } }
 /** a note's names as the map draws it where it was clicked (C♯ in a blues in A, G in E major), not the lattice's own
  *  spelling (D♭, F𝄪): the panel is titled by the name the user clicked */
@@ -1858,8 +1862,24 @@ const syncBuild = () => {
       : of === 'to' ? 'Build the chord to go to: click its notes, or a chord, on the map' : `Build the chord: click its notes on the map (or ${MAC ? '⌘' : 'Ctrl'} + click them at any time)`; } };
 const arm = (of: 'from' | 'to') => { building = building === of ? null : of; syncBuild(); syncTo(); };
 buildBtn.addEventListener('click', () => arm('from')); toBuild.addEventListener('click', () => arm('to')); syncBuild();
-/** a chord clicked on the map: chosen, or put in "to" while that box is being built */
-function pickTri(t: MapTriangle) { if (building === 'to' && settings.mode === 'key') setTo(triName(t)); else select(t); }
+/** a chord clicked on the map: chosen, or let go where it is the one chosen (F267); put in "to" while that box is being built.
+ *  A second click of a double click takes nothing back, and while a chord is built a click only puts one in */
+function pickTri(t: MapTriangle, click?: MouseEvent) {
+  if (building === 'to' && settings.mode === 'key') { setTo(triName(t)); return; }
+  if (click && !building && holdsTri(t)) { if (click.detail < 2) select(null); return; }
+  select(t);
+}
+/** the chord chosen is this one, or is built on it: E7, written or from the Composer, on the triangle of E (as A7 is on A's in the Blues) */
+function holdsTri(t: MapTriangle): boolean {
+  if (selected) return samePlace(selected.place, t.place);
+  const c = typed ?? (settings.mode === 'blues' && bluesChord === null ? cardChord : null);
+  return !!c && pcOf(c.root) === t.row.root && triadQ(c) === t.row.kind && handle.holds(t);
+}
+/** the same for a note */
+function pickNote(p: Pt, click?: MouseEvent) {
+  if (click && !building && selNote?.join() === p.join()) { if (click.detail < 2) selectNote(null); return; }
+  selectNote(p);
+}
 /** what the last click while building found, for a double click: what was clicked twice is in, and the building is done (F235) */
 let tap: { back: (() => void) | null } | null = null;
 svg.addEventListener('click', e => {
