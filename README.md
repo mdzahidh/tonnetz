@@ -8,8 +8,7 @@ take the song with you.
 **[Open Tonnetz →](https://mdzahidh.github.io/tonnetz/)** It runs in the browser on a laptop or desktop screen, in
 Safari or Chrome. Nothing to install, no account.
 
-> **It runs entirely in your browser.** There is no Tonnetz server, no account and no cookies. Your songs and settings
-> are kept in your own browser, and nobody collects them. [What is counted, exactly](#your-privacy)
+**It runs in your browser, on your own computer.** No server behind it, no account, no cookies. [Your privacy](#your-privacy)
 
 ![The Key view in C major: a song in the Composer with G7 chosen, its move to C drawn note by note on the map, told in the panel, and finger by finger on the neck](docs/images/key-view.png)
 
@@ -97,16 +96,11 @@ Found something wrong, or have an idea? Use **Send feedback** in the app.
 
 ## Your privacy
 
-- **Your music stays yours.** The chords, the sound and the files you save are all made in your browser. There is no
-  database behind the app.
-- **What is counted.** The published site uses [Umami](https://umami.is), a counter without cookies. It counts page
-  views, and how often the book is opened, the Key or Blues view is chosen, and a level is picked. With each count
-  come the usual general facts, such as the type of browser and the country. The chords, keys and songs are never
-  sent with it.
-- **A link holds its song.** The page's address carries the key and the chords, so that you can share it. Whoever you
-  give the link to can see them, and opening or reloading it sends that address to GitHub, which hosts the page.
-- **Send feedback** opens a Google form with what you were looking at and your browser filled in. You can read and
-  change it, and it is submitted only when you press Submit.
+**Tonnetz runs only in your browser, on your own computer.** There is no server behind it. The chords, the sound and
+your files are made and read right there, and your songs are kept there. We never see them.
+
+- **Counted, without cookies:** visits, and how often the book, a view or a level is opened. Never your music.
+- **Shared only by you:** a link you copy holds its song, and feedback goes when you press Submit.
 
 ## How it is built
 
