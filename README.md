@@ -17,7 +17,8 @@ Safari or Chrome. Nothing to install, no account.
 Version 0.1 showed you the harmony. With 0.2 you make music with it.
 
 - **A Composer** under the map: chords in beats and bars, strummed on a recorded guitar.
-- **Your song goes with you**, as a link or as a file for Guitar Pro, notation programs (MusicXML) or MIDI.
+- **Open a song you have**, from Guitar Pro or a notation program (MusicXML): its chords, on the map and the neck.
+- **Your song goes with you**, as a link or as a file for Guitar Pro, notation programs or MIDI.
 - **Any chord to any chord**, drawn note by note on the map and finger by finger on the neck.
 - **A map with no edge**: drag it any way, or roll it up into a torus.
 - **36 songs guitarists know**, in any key.
@@ -40,6 +41,12 @@ passage, move it all to another key. Then share it as a link, or save it: tab fo
 programs, MIDI for the rest.
 
 ![The Composer: eight bars with a repeated passage, G7 coming in half a beat early, and the menu that saves the song for Guitar Pro, as MusicXML or as MIDI](docs/images/composer.png)
+
+### Open a song you have
+
+Drop a Guitar Pro file (versions 3 to 8) or a MusicXML file on the page. Its chords come into the Composer with their
+lengths and repeats, in the shapes the tab uses. The melody, the solos and the strumming stay behind, and one line tells you anything that
+differs from the file. The file is read in your browser and sent nowhere.
 
 ### See where a chord goes
 

@@ -462,6 +462,9 @@ const composer = makeComposer({
   // (moved to another key, home goes with it: the same kind of key, the same mode)
   move: tonic => { const r = pcOf(tonic); setHome(settings.mode === 'blues' ? [r, 'm'] : [home[2] ? mod(r - pcOf(keyOf().tonic) + place.key[0], 12) : r, place.key[1]], place.mode); },
   about: () => tellOf(() => {}),
+  home: k => setHome([pcOf(k.tonic), k.kind]),
+  isHome: k => settings.mode === 'blues' || !keyOf().mode && keyOf().kind === k.kind && pcOf(keyOf().tonic) === pcOf(k.tonic),
+  unfold: () => { if (!settings.composerOpen) openComposer(true); },
   called: t => { const k = keyOf(); return settings.mode === 'blues' ? `Blues in ${t}` : homeCalled(pcOf(t), k.kind, k.mode); },
   height: rowsHeight,
   drawn: c => shapeDrawn(c),

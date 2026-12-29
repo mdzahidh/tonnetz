@@ -1,0 +1,80 @@
+// @vitest-environment happy-dom
+// Songs from other programs (COMP-10, F272): our own files read back, files written by alphaTab's writer from its text notation, and
+// MusicXML as other programs write it.
+import { exporter, importer, Settings } from '@coderline/alphatab';
+import { describe, expect, it } from 'vitest';
+import { CHORD_TYPES } from '../src/view/notes';
+import { chordOf } from '../src/view/chordRead';
+import { guitarProOf, zip } from '../src/view/guitarpro';
+import { musicXmlOf } from '../src/view/musicxml';
+import { openFile, Unread } from '../src/view/openFile';
+import type { Song4 } from '../src/view/score';
+import { readStruck } from '../src/view/sheet';
+import { gripOf, gripText, readSong, writeSong } from '../src/view/song';
+import { PATTERNS } from '../src/view/strum';
+import { pcOf } from '../src/view/theory';
+
+const bytes = (s: string | Uint8Array) => (typeof s === 'string' ? new TextEncoder().encode(s) : s);
+const file = (name: string, s: string | Uint8Array) => { const b = bytes(s); return { name, arrayBuffer: async () => b.slice().buffer as ArrayBuffer }; };
+const song = (row: string, o: Partial<Song4['feel']> & { key?: Song4['key']; bpm?: number } = {}): Song4 => { const { key = { tonic: 'C', kind: '' }, bpm = 92, ...f } = o, feel = { meter: 4, strum: 'usual', flat: false, shuffle: false, ...f }; return { slots: readSong(row, feel.meter), feel, bpm, sound: 'nylon', key, title: 'A song' }; };
+const best = async (name: string, s: string | Uint8Array) => { const o = await openFile(file(name, s)); return { ...o, t: o.parts[0].take() }; };
+/** the row as names, lengths and repeats, without shapes */
+const row = (t: { slots: Song4['slots']; meter: number }) => writeSong(t.slots.map(({ grip: _, ...s }) => s), t.meter);
+const tex = (s: string) => new exporter.Gp7Exporter().export(importer.ScoreLoader.loadAlphaTex(s, new Settings()), new Settings());
+
+describe('a file from another program (F272, COMP-10)', () => {
+  it('our own files come back the same: chords, shapes, lengths, repeats, tempo, meter and shuffle, in every strum', async () => {
+    for (const r of ['C_Am_F_G7', 'C.4.x32010_G.4.355433_Am.2.577555_F.2.133211', 'C.3h_F.4h_G.2_Am.2', 'Dm7_r_G13_C6', 'x3_C_G_end_x2_Am.2_F.2_end_C', 'C/E_G/B_Am7/G_D/F#', 'G5_C5_D5', 'E7#9_A7b9_Dm7b5_Bdim7_Caug_Fsus4_Fsus2_Gadd9'])
+      for (const p of PATTERNS) for (const shuffle of [false, true]) { const s = song(r, { strum: p.id, shuffle, key: { tonic: 'G', kind: '' } }), want = writeSong(s.slots, 4), shapes = (x: Song4['slots']) => x.map(y => gripOf(y)?.join()).join(' ');
+        for (const [n, f] of [['a.gp', guitarProOf(s)], ['a.musicxml', musicXmlOf(s)]] as const) { const { t, key } = await best(n, f); expect(row(t), `${n} ${p.id}`).toBe(row({ slots: readSong(want, 4), meter: 4 })); expect(shapes(t.slots), `${n} ${p.id} ${r}`).toBe(shapes(s.slots)); expect([t.bpm, t.meter, t.shuffle, key, t.told]).toEqual([92, 4, shuffle, { tonic: 'G', kind: '' }, []]); } }
+    const three = await best('a.gp', guitarProOf(song('C_F_G7_C', { meter: 3 }))); expect([three.t.meter, row(three.t)]).toEqual([3, 'C_F_G7_C']);
+  });
+  it('every chord the app names comes back by its symbol alone from MusicXML', async () => {
+    for (const t of CHORD_TYPES) for (const root of ['C', 'F♯', 'B♭']) { const n = chordOf(root + t.sym)!, x = musicXmlOf(song(writeSong([{ name: n.name, beats: 4 }], 4))).replace(/<note>.*<\/note>/s, '<note><rest/><duration>48</duration></note>'), got = chordOf((await best('a.xml', x)).t.slots[0].name!)!;
+      expect(got.notes.map(pcOf).sort(), n.name).toEqual(n.notes.map(pcOf).sort()); expect(got.root).toBe(n.root); }
+  });
+  it('a part without symbols is read from its strums, never from single notes', async () => {
+    // a riff bar, an open G and C, an upstroke of the top strings, a cluster that spells nothing, dead strings
+    const o = await best('a.gp', tex('\\title "T" \\tempo 100 . \\track "Lead" 3.1.4 5.1 7.1 8.1 | r.1 | r.1 | r.1 | r.1 \\track "Rhythm" 3.6.4 5.6 3.5 5.5 | (3.6 2.5 0.4 0.3 0.2 3.1).2 (0.3 0.2 3.1).2 | (3.5 2.4 0.3 1.2 0.1).2 (0.5 2.4 2.3 1.2 0.1).2 | (3.5 5.4).1 | (0.6 1.5 1.4).2 (x.6 x.5 x.4).2'));
+    expect(o.parts.map(p => p.name)).toEqual(['Rhythm']); expect(row(o.t)).toBe('r_G_C.2_Am.2_C5'); expect(o.t.slots.map(s => (s.grip ? gripText(s.grip) : ''))).toEqual(['', '320003', 'x32010', 'x02210', 'x35xxx']); expect(o.t.bpm).toBe(100); expect(o.key).toBe(null);
+    expect(o.t.told.join('; ')).toMatch(/^1 bar with no chord named or strummed: a rest; notes struck together that spell no chord, once: a rest/);
+    await expect(openFile(file('riff.gp', tex('3.6.4 5.6 3.5 5.5 | 3.1.1')))).rejects.toThrow(/No chords in riff\.gp/);
+  });
+  it('a silence inside a bar is the chord’s own; a bar of nothing in a strummed part is a rest, and the chord comes back after it', async () => {
+    const { t } = await best('a.gp', tex('(3.5{ch "C"} 2.4 0.3 1.2 0.1).4 r (3.5 2.4 0.3 1.2 0.1) r | r.1 | (3.5 2.4 0.3 1.2 0.1).1').slice()); expect(row(t)).toBe('C_r_C');
+  });
+  it('the notes of a strum: a power chord, an inversion; two notes a third apart name nothing', () => {
+    const spell = (pc: number) => ({ name: ['C', 'C♯', 'D', 'E♭', 'E', 'F', 'F♯', 'G', 'A♭', 'A', 'B♭', 'B'][pc] }), n = (...ms: number[]) => readStruck(ms, spell)?.name ?? null;
+    expect([n(40, 47), n(40, 47, 52), n(52, 55, 60), n(48, 52), n(48, 49, 50), n(40, 47, 50, 56, 59, 64), n(45)]).toEqual(['E5', 'E5', 'C/E', null, null, 'E7', null]);
+  });
+  it('endings are written out, a plain repeat stays one', async () => {
+    const { t } = await best('a.gp', tex('\\ro (3.5 2.4 0.3 1.2 0.1).1 | \\ae 1 (0.5 2.4 2.3 1.2 0.1).1 | \\ae 2 \\rc 2 (3.6 2.5 0.4 0.3 0.2 3.1).1 | \\ro (0.4 2.3 3.2 2.1).1 | \\rc 3 (0.6 2.5 2.4 1.3 0.2 0.1).1'));
+    expect(row(t).replace(/_end$/, '')).toMatch(/^C_Am_C_G_x3_D_E$/);
+  });
+  it('a capo and a lower tuning: chords by their shapes, and how much they sound away', async () => {
+    const capo = await best('a.gp', tex('\\capo 2 . (3.5 2.4 0.3 1.2 0.1).1 | (3.6 2.5 0.4 0.3 0.2 3.1).1')); expect(row(capo.t)).toBe('C_G'); expect(gripText(capo.t.slots[0].grip!)).toBe('x32010'); expect(capo.t.told).toEqual(['capo at fret 2: the chords are named by their shapes, and the file sounds 2 half steps higher']);
+    const low = await best('a.gp', tex('\\tuning Eb4 Bb3 Gb3 Db3 Ab2 Eb2 . (0.6 2.5 2.4 1.3 0.2 0.1).1')); expect(row(low.t)).toBe('E'); expect(low.t.told[0]).toMatch(/1 half step lower/);
+    const drop = await best('a.gp', tex('\\tuning E4 B3 G3 D3 A2 D2 . (0.6 0.5 0.4).2 (2.6 3.5 2.4 0.3 1.2 0.1).2')); expect(row(drop.t)).toBe('D5.2_C/E.2'); expect(drop.t.told).toEqual([]);
+  });
+  it('6/8 is a shuffle in 4/4, the same beats; 5/4 keeps every length and says so', async () => {
+    const six = await best('a.gp', tex('\\tempo 90 . \\ts 6 8 (3.5 2.4 0.3 1.2 0.1).2{d} | (0.5 2.4 2.3 1.2 0.1).2{d}')); expect([row(six.t), six.t.meter, six.t.bpm, six.t.shuffle]).toEqual(['C.2_Am.2', 4, 60, true]); expect(six.t.told[0]).toMatch(/^6\/8 is written here as 4\/4 with a shuffle/);
+    const five = await best('a.gp', tex('\\ts 5 4 (3.5 2.4 0.3 1.2 0.1).2{d} (0.5 2.4 2.3 1.2 0.1).2 | (3.5 2.4 0.3 1.2 0.1).2{d} (0.5 2.4 2.3 1.2 0.1).2')); expect(five.t.slots.reduce((n, s) => n + s.beats, 0)).toBe(10); expect(five.t.told[0]).toMatch(/^it is in 5\/4/);
+  });
+  const xml = (measures: string, attr = '') => `<?xml version="1.0"?><!DOCTYPE score-partwise PUBLIC "-//Recordare//DTD MusicXML 3.1 Partwise//EN" "http://www.musicxml.org/dtds/partwise.dtd"><score-partwise version="3.1"><movement-title>Tune</movement-title><part-list><score-part id="P1"><part-name>Voice</part-name></score-part></part-list><part id="P1">${measures.replace('<measure number="1">', `<measure number="1"><attributes><divisions>2</divisions><key><fifths>-3</fifths><mode>minor</mode></key><time><beats>4</beats><beat-type>4</beat-type></time>${attr}</attributes>`)}</part></score-partwise>`;
+  const note = (d: number, p = 'G', o = 4) => `<note><pitch><step>${p}</step><octave>${o}</octave></pitch><duration>${d}</duration></note>`, sym = (r: string, kind: string, more = '', a = 0) => `<harmony><root><root-step>${r}</root-step>${a ? `<root-alter>${a}</root-alter>` : ''}</root><kind text="?">${kind}</kind>${more}</harmony>`;
+  const TUNE = xml(`<measure number="1">${sym('C', 'minor-seventh')}${note(4)}${sym('F', 'dominant', '<bass><bass-step>A</bass-step></bass>')}${note(4)}</measure><measure number="2">${sym('B', 'major-seventh', '', -1)}${note(8)}</measure><measure number="3">${note(8)}</measure><measure number="4">${sym('G', 'dominant', '<degree><degree-value>9</degree-value><degree-alter>-1</degree-alter><degree-type>add</degree-type></degree>')}${note(7)}${sym('C', 'minor')}${note(1)}</measure><measure number="5">${note(8)}</measure>`);
+  it('a lead sheet: its symbols, each held till the next, altered and slash chords whole, the melody left out', async () => {
+    const { t, key, name } = await best('tune.musicxml', TUNE); expect(row(t)).toBe('Cm7.2_F7/A.2_Bbmaj7_Bbmaj7_G7b9.3h_Cm.4h'); expect(key).toEqual({ tonic: 'C', kind: 'm' }); expect(name).toBe('Tune'); expect(t.told).toEqual([]);
+  });
+  it('packed (.mxl), and in the two-byte letters older programs write', async () => {
+    const z = zip([['META-INF/container.xml', bytes('<container><rootfiles><rootfile full-path="s.xml"/></rootfiles></container>')], ['s.xml', bytes(TUNE)]]); expect(row((await best('t.mxl', z)).t)).toMatch(/^Cm7\.2_F7\/A/);
+    const wide = new Uint8Array(TUNE.length * 2 + 2); wide.set([0xff, 0xfe]); [...TUNE].forEach((c, i) => { wide[2 + 2 * i] = c.charCodeAt(0); }); expect(row((await best('t.xml', wide)).t)).toMatch(/^Cm7\.2_F7\/A/);
+  });
+  it('a symbol it cannot read is said, never guessed; "N.C." is a rest', async () => {
+    const { t } = await best('t.xml', xml(`<measure number="1">${sym('C', 'major')}${note(8)}</measure><measure number="2"><harmony><root><root-step>G</root-step></root><kind text="7alt">other</kind></harmony>${note(8)}</measure><measure number="3"><harmony><kind text="N.C.">none</kind></harmony>${note(8)}</measure><measure number="4">${sym('F', 'major')}${note(8)}</measure>`));
+    expect(row(t)).toBe('C_r_r_F'); expect(t.slots.filter(s => s.name).map(s => s.name)).toEqual(['C', 'F']); expect(t.told).toEqual(['not read: G7alt']);
+  });
+  it('what is no song says so', async () => {
+    for (const [n, b] of [['a.pdf', 'x'], ['a.mid', 'x'], ['a.gp5', 'nonsense'], ['a.gp', 'nonsense'], ['a.musicxml', '<html/>'], ['a.xml', 'not xml'], ['a.mxl', 'PK']] as const) await expect(openFile(file(n, b)), n).rejects.toBeInstanceOf(Unread);
+  });
+});

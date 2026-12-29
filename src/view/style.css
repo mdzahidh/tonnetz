@@ -1411,6 +1411,13 @@ svg.map .seam path, .seam-key path { fill: var(--accent); }
 .cmenu button, .cmove { display: flex; gap: 10px; align-items: baseline; width: 100%; padding: 7px 9px; border: 0; border-radius: 7px; background: none; color: var(--ink); font: inherit; font-size: var(--fs-ui); text-align: left; cursor: pointer; }
 .cmenu button:hover, .cmove:hover { background: var(--soft); }
 .cmenu b { min-width: 52px; } .cmenu p { margin: 6px 9px; font-size: var(--fs-ui); }
+/* what came in from a file, or why nothing did (F272) */
+.cfile { display: flex; align-items: flex-start; gap: 10px; padding: 7px 10px 8px 16px; border-top: 1px solid var(--line); background: var(--soft); font-size: var(--fs-ui); }
+.cfile[hidden] { display: none; }
+.cfile > div { flex: 1; min-width: 0; line-height: 1.5; } .cfile p { margin: 3px 0 0; color: var(--ink-2); font-size: var(--fs-small); max-width: 110ch; }
+.cfile .spin { display: inline-block; vertical-align: -4px; margin-right: 4px; }
+.cfile select, .cfile div button { font: inherit; padding: 2px 8px; margin: 0 4px; border: 1px solid var(--line-strong); border-radius: 7px; background: var(--card); color: var(--ink); cursor: pointer; max-width: 320px; }
+.cempty button { font: inherit; padding: 0; border: 0; background: none; color: var(--accent); text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
 .cwrap { display: flex; border-top: 1px solid var(--line); }
 .cscroll { flex: 1; min-width: 0; overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain; }
 .ctrack { position: relative; min-width: 100%; cursor: pointer; touch-action: pan-x; user-select: none; -webkit-user-select: none; }

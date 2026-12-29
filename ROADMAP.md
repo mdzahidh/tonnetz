@@ -16,7 +16,7 @@ the app coherent. Nothing is deployed until all of them are built (Zahid, 2026-1
 | D2 | **Any chord, any move** | Build a chord by clicking its notes, choose its bass, see the move between any two chords, add anything from the chord's view to the progression | built 2026-12-23 |
 | D3 | **The Composer** | Over the neck, in the Key and Blues views: bars, meter, tempo, full editing and playback, a guitar's sound, the bass line; a mock-up first | built 2026-12-23; three guitars to choose from; strumming (F212) 2026-12-26 |
 | D4 | **Shapes along the neck** | The shapes there are for the next chord, to filter and choose from; discussed first | |
-| D5 | **Out to other software** | Save a song as a Guitar Pro, MusicXML or MIDI file | built 2026-12-27 |
+| D5 | **In from and out to other software** | Open a Guitar Pro or MusicXML file for its chords; save a song as a Guitar Pro, MusicXML or MIDI file | built 2026-12-28 |
 
 D1 to D3 and D5 are v0.2, with the Blues view's own way to pick, build and compare chords, and chords that come in half a
 beat early: finished on the branch `next`. v0.2 is the next public release, on Zahid's word (2026-12-27); the published

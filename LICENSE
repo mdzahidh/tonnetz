@@ -1,4 +1,4 @@
-Tonnetz is licensed in two parts.
+Tonnetz is licensed in two parts; a third lists software by others that it includes.
 
 1. The software: MIT License
 -----------------------------
@@ -39,3 +39,10 @@ republished or adapted without permission:
 - the reference material in reference/.
 
 You may read them here, link to them, and quote short passages with credit.
+
+3. Software by others
+---------------------
+
+Guitar Pro files are read by alphaTab (https://github.com/CoderLine/alphaTab),
+Copyright (c) Daniel Kuschny and contributors, unchanged, under the Mozilla
+Public License 2.0 (https://mozilla.org/MPL/2.0/).
