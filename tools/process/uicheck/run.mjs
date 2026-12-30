@@ -107,7 +107,7 @@ for (const target of targets) {
         if (target === 'chromium') { pg.cdp = await ctx.newCDPSession(pg); if (cpu > 1) await pg.cdp.send('Emulation.setCPUThrottlingRate', { rate: cpu }); }
         pg.setDefaultTimeout(8000); await pg.goto(base + path); await pg.waitForSelector('.mapwrap svg g.tri'); pages.push(ctx); return pg; } };
     let ok = true, detail = '';
-    try { const saw = await s.run(t); if (typeof saw === 'string') detail = saw; if (errors.length) throw new Error(`the browser logged: ${errors.slice(0, 3).join(' | ')}`); }
+    try { const saw = await s.run(t); if (typeof saw === 'string') detail = saw; else if (saw !== undefined) throw new Error('a scenario returns what it measured, as text, or nothing; it fails by check()'); if (errors.length) throw new Error(`the browser logged: ${errors.slice(0, 3).join(' | ')}`); }
     catch (e) { ok = false; const l = String(e.message || e).split('\n'), why = [l.find(x => /waiting for/.test(x)), l.find(x => /intercepts/.test(x))].filter(Boolean).map(x => x.trim().slice(0, 220)); detail = [l[0].slice(0, 600), ...(/Timeout/.test(l[0]) ? why : [])].join(' '); }
     for (const c of pages) if (!(swept && s.name.startsWith('sweep'))) await c.close().catch(() => {});
     const known = !ok && !!s.finding && openIds.has(s.finding);

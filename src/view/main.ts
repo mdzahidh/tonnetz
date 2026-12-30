@@ -52,6 +52,9 @@ import { bentGeometry, flatBox, mapBox, ringBox, ringGeometry, ringModel, ringTu
 import { H, S, HOME, closeButton, homeStar } from './svg';
 import './style.css';
 import { smallScreenNotice } from './smallScreen';
+import { styled } from './styled';
+
+await styled();   // (nothing is measured before the page has its styles)
 
 
 type KeyHome = [number, '' | 'm'];

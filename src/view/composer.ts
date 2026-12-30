@@ -285,7 +285,7 @@ export function makeComposer(host: Host) {
       const a = startOf(slots, i), z = a + s.beats, c = s.name ? chordOf(s.name) : null, g = gripOf(s), name = s.name ? called(s.name) : '', tri = isTriad(s);
       for (let b = a; b < z;) {      // (a chord held over a barline: a box in each bar)
         const e = Math.min(z, (Math.floor(b / meter) + 1) * meter), w = X(e - 1e-9) - X(b) - 5, first = b === a, named = b === namedAt(a, s.beats);
-        const box = H('div', { class: `cslot${i === at ? ' sel' : ''}${(far !== null || lap) && i >= first0 && i <= end0 ? ' among' : ''}${first ? '' : ' held'}${e < z ? ' on-over' : ''}${s.name ? '' : ' rest'}${named ? '' : first ? ' push' : ''}${w < 18 + 7.8 * (named ? name || 'rest' : 'held').length + (tri ? 34 : 0) ? ' tight' : ''}`, 'data-i': i, ...(first ? { role: 'option', 'aria-selected': String(i >= first0 && i <= end0), 'aria-label': `${s.name ? name : 'A rest'}${tri ? ', a triad' : ''}, ${s.beats} beat${s.beats > 1 ? 's' : ''}` } : { 'aria-hidden': 'true' }), style: `left:${X(b) + 3}px;top:${lineOf(b) * ROW + TOP}px;width:${w}px;height:${TALL}px`,
+        const box = H('div', { class: `cslot${i === at ? ' sel' : ''}${(far !== null || lap) && i >= first0 && i <= end0 ? ' among' : ''}${first ? '' : ' held'}${e < z ? ' on-over' : ''}${s.name ? '' : ' rest'}${named ? '' : first ? ' push' : ''}${w < 18 + 7.8 * (named ? name || 'rest' : 'held').length + (tri ? 34 : 0) ? ' tight' : ''}`, 'data-i': i, ...(first ? { role: 'option', 'aria-selected': String(i >= first0 && i <= end0), 'aria-label': `${s.name ? name : 'A rest'}${tri ? ', a triad' : ''}, ${beatsSaid(s.beats)}` } : { 'aria-hidden': 'true' }), style: `left:${X(b) + 3}px;top:${lineOf(b) * ROW + TOP}px;width:${w}px;height:${TALL}px`,
           title: `${s.name ? name : 'A rest'}, ${beatsSaid(s.beats)}${g ? `, ${tri ? `a triad, ${flat ? 'strummed' : 'played one note at a time'}, ` : 'played '}${gripText(g)}. Press it to see it on the neck; drag it to another place; ⇧ and a click on another chooses all between` : ''}` },
           ...(!named ? s.name && !first && w >= 44 ? [H('em', {}, 'held')] : [] : s.name ? [H('b', {}, name), ...(tri ? [H('em', { class: 'ctri' }, 'triad')] : [])] : [w < 34 ? icon('rest') : H('em', {}, 'rest')]));
         box.addEventListener('pointerdown', ev => grab(ev, i));
@@ -395,7 +395,9 @@ export function makeComposer(host: Host) {
   function stretch(e: PointerEvent, i: number, start: boolean) {
     if (e.button || e.shiftKey) return;
     const own = isOwn(i); halt(); far = null; const was: Song = { ...song, at: i }, a = startOf(song.slots, i), z = a + song.slots[i].beats; let to = was;
-    drag(e, (x, far, y) => { if (!far) return; const b = beatAt(x, y), fine = halfway, to0 = fine ? Math.round(b * 2) / 2 : Math.round(b), n0 = start ? z - to0 : to0 - a, n1 = Math.max(n0, fine ? HALF : (start ? z : a) % 1 ? HALF : 1), n = start ? setStart(was, n1) : setLength(was, n1); if (n.slots[n.at].beats === to.slots[to.at].beats) return; to = n; song = n; draw(); },
+    // (the edge goes as far as the hand does, wherever in it it was taken hold of: at half a beat, 11 px, the difference is felt)
+    const hold = e.clientX - track.getBoundingClientRect().left - (start ? X(a) : X(z - 1e-9));
+    drag(e, (x, far, y) => { if (!far) return; const b = beatAt(x - hold, y), fine = halfway, to0 = fine ? Math.round(b * 2) / 2 : Math.round(b), n0 = start ? z - to0 : to0 - a, n1 = Math.max(n0, fine ? HALF : (start ? z : a) % 1 ? HALF : 1), n = start ? setStart(was, n1) : setLength(was, n1); if (n.slots[n.at].beats === to.slots[to.at].beats) return; to = n; song = n; draw(); },
       ok => { song = was; if (ok) edit(() => to); else press(i, own); });
   }
   /** a repeat's sign dragged: to the nearest edge between two chords, a barline before any other */
