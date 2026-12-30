@@ -94,16 +94,12 @@ export const SCENARIOS = [
       check((await pg.textContent('header .tagline')).trim() === 'a map of harmony for guitar', 'no subtitle beside the name');
       check(!/\bHarmonica\b/.test(await pg.textContent('body')), 'the old name "Harmonica" is on screen'); } },
 
-  { name: 'first-step', finding: 'U2', does: 'On a first visit the map opens with nothing written over it; the hint "New to theory? Try Beginner." covers no control, and goes once a level is picked. The details panel, opened, says to click a chord or a note.',
+  { name: 'first-step', finding: 'U2', does: 'On a first visit the map opens with nothing written over it; the header has no banner, only the level switch and, spelled out under it, Contribute and Send feedback. The details panel, opened, says to click a chord or a note.',
     async run(t) { const pg = await t.open('/'), bad = [];
-      const covers = () => pg.evaluate(() => { const el = document.querySelector('.level-hint'); if (!el || el.hidden || !el.offsetWidth) return null;
-        const r = el.getBoundingClientRect(), hit = b => b.width && b.height && b.left < r.right - 1 && b.right > r.left + 1 && b.top < r.bottom - 1 && b.bottom > r.top + 1;
-        return [...document.querySelectorAll('button, input, select, a[href], [role=button], [role=separator]')].filter(c => !el.contains(c) && c.offsetWidth && hit(c.getBoundingClientRect())).map(c => c.getAttribute('aria-label') || c.textContent.trim().slice(0, 20)); });
       if (/Click one\./.test(await pg.textContent('.mapwrap'))) bad.push('a hint is written over the map');
-      const h = await covers(); if (!h) bad.push('no level hint on a first visit'); else if (h.length) bad.push(`the level hint covers ${h.join(', ')}`);
+      const says = (await pg.locator('.hd-tools').innerText()).split(/\n+/).map(x => x.trim()).filter(Boolean).join('|'); if (says !== 'Beginner|Intermediate|Advanced|Contribute|Send feedback') bad.push(`the header says ${says}`);
       await pg.click('.rightcol .rc-fold'); await pg.waitForTimeout(200);
       if (!/Click on a chord or a note/.test(await pg.textContent('aside.panel'))) bad.push('the panel does not say what to click');
-      await pg.click('button[data-level=beginner]'); await pg.waitForTimeout(150); if (await covers()) bad.push('the level hint stays after a level is picked');
       check(!bad.length, bad.join(' · ')); } },
   { name: 'map-title', finding: 'F100', does: 'The map names its home at one place, in its top row: C major, A minor, D♭ major, Blues in A, the same on the circle of fifths, on a laptop too, with nothing over the name. On a 1440 × 900 screen no note of the key\'s part and no button is under another. With Dm picked and its move to G shown, drag the map away and press the C button, already the key: the view comes back to C\'s own part, Dm still picked and the move still shown.',
     async run(t) { const bad = [], Q = (r, k) => `header button[data-r="${r}"][data-k="${k}"]`;
@@ -2976,10 +2972,17 @@ export const SCENARIOS = [
       await w.setViewportSize({ width: 1300, height: 800 }); await w.waitForTimeout(200);
       if (await st(w)) bad.push('widened to 1300px, the window keeps the notice');
       check(!bad.length, some(bad, 6)); } },
+  { name: 'contribute', finding: 'F273', does: 'At seven widths from 1110 to 1920, in the Key view and in the Blues: Contribute, with GitHub\'s mark, stands beside "Send feedback", each in words on one line, level with the other and over nothing else, and the key\'s modes are whole beside them. It opens the project on GitHub, at how to contribute, in a new tab.',
+    async run(t) { const bad = []; for (const url of ['/#0', '/?view=blues#0']) { const pg = await t.open(url); for (const w of [1110, 1280, 1366, 1440, 1560, 1700, 1920]) { await pg.setViewportSize({ width: w, height: 800 }); await pg.waitForTimeout(300);
+      const r = await pg.evaluate(() => { const [g, f] = ['.gh-link', '.fb-link:not(.gh-link)'].map(q => document.querySelector('header ' + q)), a = g.getBoundingClientRect(), b = f.getBoundingClientRect(), hit = e => { const r = e.getBoundingClientRect(); return [r.left + 3, r.right - 3].every(x => e.contains(document.elementFromPoint(x, r.top + r.height / 2))); };
+        const over = [...document.querySelectorAll('header button, header a, header select')].filter(e => e !== g && e !== f && e.getClientRects().length).filter(e => { const r = e.getBoundingClientRect(); return [a, b].some(q => r.left < q.right - 1 && r.right > q.left + 1 && r.top < q.bottom - 1 && r.bottom > q.top + 1); }).map(e => e.textContent);
+        return { words: g.innerText.trim() + '|' + f.innerText.trim(), level: Math.abs(a.top - b.top) < 1 && Math.abs(a.height - b.height) < 1, beside: a.right <= b.left && b.left - a.right < 16, oneLine: a.height < 34, inside: b.right <= innerWidth && document.documentElement.scrollWidth <= innerWidth, hit: hit(g) && hit(f), icon: g.querySelector('svg').getBoundingClientRect().width >= 14, over: over.join(), modes: [...document.querySelectorAll('.strip-host .mode-chip')].filter(e => { const r = e.getBoundingClientRect(); return e.scrollWidth > e.clientWidth + 1 || ![r.left + 2, r.right - 2].every(x => e.contains(document.elementFromPoint(x, r.top + 8))); }).map(e => e.textContent).join(), href: g.href, tab: g.target === '_blank' && /noopener/.test(g.rel) }; });
+      if (r.words !== 'Contribute|Send feedback' || !r.level || !r.beside || !r.oneLine || !r.inside || !r.hit || !r.icon || r.over || r.modes || !r.tab || r.href !== 'https://github.com/mdzahidh/tonnetz#contributing') bad.push(`${url} at ${w}: ${JSON.stringify(r)}`); } }
+      check(!bad.length, bad.join('; ')); } },
   { name: 'feedback', finding: 'F76', does: 'In G major at Beginner, type Em, then go to "Send feedback" at the header\'s right: it is in plain view and stands out (the one filled button there, its words and bubble in the fill\'s light ink, at the text\'s size), and it opens the feedback form in a new tab, already filled in with "Key view · G major · Beginner · Em" and this page\'s address, and with the app\'s version and the browser. Switch to the Blues view: the form then says "Blues view". Nothing is sent until the user submits the form.',
     async run(t) { const pg = await t.open('/#7'); await slid(pg);
       await pg.click('button[data-level=beginner]'); await type(pg, 'Em'); await pg.waitForTimeout(100);
-      const a = pg.locator('header a.fb-link'); check(await a.isVisible(), 'no Feedback link in the header');
+      const a = pg.locator('header a.fb-link:not(.gh-link)'); check(await a.isVisible(), 'no Feedback link in the header');
       const look = await a.evaluate(e => { const r = e.getBoundingClientRect(), i = e.querySelector('svg').getBoundingClientRect();
         return { inView: r.right <= innerWidth && r.bottom <= innerHeight && r.width > 0, icon: i.width, target: r.height, ink: getComputedStyle(e).backgroundColor !== 'rgba(0, 0, 0, 0)' && getComputedStyle(e).color !== getComputedStyle(e).backgroundColor && e.textContent.trim() === 'Send feedback',
           tab: e.target === '_blank' && /noopener/.test(e.rel), cursor: getComputedStyle(e).cursor }; });

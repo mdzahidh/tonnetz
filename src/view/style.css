@@ -677,6 +677,7 @@ button.alt[aria-pressed="true"] { border-color: var(--accent); color: var(--acce
 /* feedback (F76): the one filled button in the header's corner, so a first visitor sees it (Zahid, 2026-12-18) */
 .fb-link { display: inline-flex; align-items: center; gap: 7px; padding: 5px 14px; border-radius: var(--radius-sm); background: var(--accent); color: var(--on-ink); font-size: var(--fs-ui); font-weight: 700; text-decoration: none; white-space: nowrap; cursor: pointer; box-shadow: 0 1px 3px rgba(40, 60, 50, .25); }
 .fb-link:hover { background: var(--accent-strong); }
+.gh-link { background: var(--card); color: var(--ink); box-shadow: inset 0 0 0 1px var(--line-strong); } .gh-link:hover { background: var(--soft); }
 .fb-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .kb-open:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 /* a term linked to its article: text with a dotted underline, the knowledge base on a click */
@@ -1050,10 +1051,6 @@ body[data-level="beginner"] .ds-neck .sc-lab:not(.dim) { transform: translateY(3
 /* Advanced: a triad's inversion, tagged beside it on the neck (R, 1st, 2nd) */
 .fd.neck .inv-tag { font-size: 12px; font-weight: 700; fill: var(--accent); stroke: var(--card); stroke-width: 3px; paint-order: stroke; cursor: default; }
 /* the first visit's hint, at the end of the header's row: it covers nothing (U2) */
-.level-hint { display: flex; align-items: center; gap: 8px; white-space: nowrap;
-  font-size: var(--fs-small); color: var(--ink); background: #fff8e6; border: 1px solid #f0d58c; border-radius: var(--radius-sm); padding: 5px 6px 5px 10px; box-shadow: 0 2px 8px rgba(0,0,0,.08); }
-.level-hint[hidden] { display: none; }
-.level-hint .x-close { margin: -4px -6px -4px 0; }   /* the full target, within the hint's own height */
 
 /* the neck's subject (F77), first in the row over it: the chord in its symbol, or a move's two chords, source
    first, each in its end's color, as on the map (F107), or the scale; the
@@ -1232,7 +1229,7 @@ header { padding: 0 0 6px; }
 .pick { margin-left: 10px; }
 .keygrid button { padding: 3px 4px; min-width: 39px; font-size: var(--fs-ui); }
 .pick { min-height: calc(2lh + 15px); }   /* as tall in the Blues (one row of roots) as the Key view's two rows (RR6.5) */
-.hd-tools { flex-wrap: wrap; }   /* narrow: the hint goes under the level switch rather than off the screen */
+.hd-tools { flex-wrap: wrap; }   /* narrow: the links go under the level switch rather than off the screen */
 .toolbar { border: 1px solid var(--card-border); border-radius: var(--radius); background: var(--card); margin-bottom: 8px; }
 .toolbar .layers { padding: 6px 10px; gap: 6px; min-height: 48px; }   /* as tall in the Blues as in the Key view: the map does not move */
 .toolbar .toggle { padding: 3px 10px 3px 8px; }
@@ -1270,14 +1267,12 @@ svg.map.building :is(g.note, g.tri) { cursor: copy; }
   /* the key's scale and modes take the header's middle; what is only said (the tagline) gives way first */
   .strip-host { margin-left: 6px; }
   .brand .tagline, .kb-open, .tabs button { white-space: nowrap; }
-  /* the level switch over the knowledge base (and the first visit's hint beside it): two rows, the key picker's height */
+  /* the level switch over the knowledge base and the two links under it: two rows, the key picker's height */
   .hd-tools { display: grid; grid-template-columns: auto auto; justify-content: end; justify-items: start; gap: 4px 6px; }
   .hd-tools > .seg.level { grid-column: 1 / -1; justify-self: end; }
   .hd-tools > .seg.level button { padding: 3px 10px; }
   .hd-tools > .kb-open { padding: 3px 10px; gap: 6px; border-radius: var(--radius-sm); font-size: var(--fs-ui); }
-  .hd-tools > .level-hint { padding: 2px 2px 2px 8px; gap: 4px; font-size: var(--fs-small); box-shadow: none; }
-  .hd-tools > .level-hint .x-close { margin: -2px 0; }
-  .hd-tools > .fb-link { grid-column: 2; justify-self: end; padding: 4px 14px; }
+  .hd-tools > .fb-link { justify-self: end; padding: 4px 14px; }
   /* the dock: its title and fold at its top left, beside the neck's controls, over the key's column */
   .dock.side:not(.folded) .dock-bar { position: absolute; z-index: 3; left: 8px; top: 7px; padding: 0; gap: 4px; }
   .dock.side:not(.folded) .dock-bar { border-bottom: 0; background: var(--card); }
@@ -1350,7 +1345,7 @@ svg.map .seam path, .seam-key path { fill: var(--accent); }
 .map-title .of { margin-left: 8px; font-weight: 400; color: var(--mute); }
 @media (min-width: 1101px) and (max-width: 1759px) { .brand .tagline { display: none; } .brand { gap: 8px; } .pick { margin-left: 4px; gap: 6px; } .keygrid button { min-width: 34px; padding: 3px 2px; } .keygrid { grid-template-columns: repeat(12, minmax(30px, 1fr)); }
   .hd-tools > .seg.level button { padding: 3px 7px; } header { gap: 8px; }
-  .hd-tools > .level-hint { padding: 2px 2px 2px 6px; } .hd-tools:has(> .level-hint:not([hidden])) > .fb-link { padding: 4px 9px; } .hd-tools:has(> .level-hint:not([hidden])) .fb-send { display: none; } }
+  .hd-tools { column-gap: 4px; } .hd-tools > .fb-link { padding: 4px 6px; gap: 5px; font-size: var(--fs-small); } }
 /* (room for the line in the header's one row: its cells closer; then the two views stand one on the other, as the level and the feedback do) */
 @media (min-width: 1280px) and (max-width: 1559px) { .mode-line .mode-chip { padding: 0 4px; } .hd-tools > .seg.level button { padding: 3px 5px; } }
 @media (min-width: 1280px) and (max-width: 1399px) { .scale-strip { gap: 4px; } .strip-host { margin-left: 2px; } header .pick { margin-left: 0; } header .brand { gap: 6px; } .ss-key { column-gap: 5px; } .mode-line .mode-chip { padding: 0 3px; } .pick > .k { display: none; } .keygrid { grid-template-columns: repeat(12, minmax(31px, 1fr)); } .keygrid button { min-width: 31px; padding-inline: 1px; } header .tabs { flex-direction: column; gap: 3px; } header .tabs button { padding-block: 2px; } }

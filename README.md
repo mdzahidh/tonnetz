@@ -144,6 +144,17 @@ The browser walk-through needs Playwright's browsers once: `npx playwright insta
 | `docs/` | Goals, features, requirements and architecture. |
 | `SPEC.md` | The map's specification. |
 
+## Contributing
+
+Every kind of help is welcome, from musicians and teachers as much as from programmers.
+
+- **A mistake, a bug or an idea:** open an [issue](https://github.com/mdzahidh/tonnetz/issues), or press **Send feedback** in the app, which needs no
+  account. For a point of theory, say what the app shows and what it should show, and why.
+- **A change to the code:** open an issue first, so that we agree on it before you build it. Then fork the project, make the change
+  with a test for it, run `bin/test`, and open a pull request.
+
+What the app says about music is held to standard theory and to how the guitar is played, and is checked before it goes in.
+
 ## License
 
 The code is released under the MIT License. The book, the knowledge base and the reference material are

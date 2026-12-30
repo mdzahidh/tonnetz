@@ -127,6 +127,10 @@
     "docs.google.com": {
       "file": "src/view/feedback.ts",
       "why": "the feedback form, a link the user follows; the app itself sends nothing (Zahid, 2026-12-18, F76)"
+    },
+    "github.com": {
+      "file": "src/view/feedback.ts",
+      "why": "the project on GitHub, a link the user follows (Zahid, 2026-12-30, F273)"
     }
   }
 }

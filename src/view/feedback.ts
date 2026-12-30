@@ -3,6 +3,8 @@
 // the form in a new tab with two answers filled in, what the user was looking at and the app and browser, so a
 // report can be reproduced however it is worded. Nothing reaches him until the user presses Submit on the form.
 export const FORM = 'https://docs.google.com/forms/d/e/1FAIpQLSe5KtWQ89QnOTDbAv1wGE8jO-THGUebceN5R9oAIuNNv1wtiA/viewform';
+/** where the code is, at the README's section on contributing (F273): a link the user follows */
+export const REPO = 'https://github.com/mdzahidh/tonnetz#contributing';
 /** the form's two answers the app fills in (from its pre-filled link) */
 export const FIELD = { page: 'entry.1607342945', app: 'entry.800136605' } as const;
 

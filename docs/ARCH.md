@@ -272,7 +272,7 @@ and UK need a consent banner, and its script is many times larger.
 **Feedback (2026-12-18, F76):** the Feedback link (`src/view/feedback.ts`) opens Zahid's Google Form in a new tab,
 filled in by its address with what the user is looking at and the app's version (`__BUILD__`, the package version and
 commit, set in `vite.config.ts`) and browser. It is a link the user follows, not network use by the app: nothing
-reaches the form until the user submits it. The audit's `offline` check allows `docs.google.com` in that file alone.
+reaches the form until the user submits it. The audit's `offline` check allows `docs.google.com` in that file alone, and `github.com`, for the Contribute link beside it (F273).
 
 ### D4. A note is its fret, so the map is a torus (2026-12-22, Zahid, feedback F87)
 

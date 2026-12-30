@@ -2,7 +2,7 @@
 // (src/core, locked); everything here is the shell around them. The map starts bare: each mark the
 // book draws on top of the lattice is a layer you show or hide, and the legend lists only what is shown.
 import { count, startCounting } from './analytics';
-import { feedbackUrl } from './feedback';
+import { feedbackUrl, REPO } from './feedback';
 import { whatsNew } from './releases';
 import { popup } from './popup';
 import { openMenu, type Item } from './ctxMenu';
@@ -533,17 +533,6 @@ for (const lv of LEVELS) {
   b.addEventListener('click', () => { if (settings.level !== lv) count(`level-${lv}`); settings.level = lv; save(); syncLevel(); syncChordList(); syncLayers(); draw(); composer.draw(); dispatchEvent(new Event('level-change')); });
   levelSeg.append(b);
 }
-// a first visit: one line at the end of the switch's row, until a level is picked or the line is closed
-const HINT = 'harmonica-level-hint';
-const levelHint = H('div', { class: 'level-hint', role: 'note' }, H('span', {}, 'New? Try ', H('b', {}, 'Beginner'), '.'));
-{
-  const x = closeButton('Close the hint');
-  x.addEventListener('click', () => dropHint());
-  levelHint.append(x);
-  try { if (localStorage.getItem(HINT)) levelHint.hidden = true; } catch { /* no storage */ }
-}
-function dropHint() { levelHint.hidden = true; try { localStorage.setItem(HINT, '1'); } catch { /* no storage */ } }
-levelSeg.addEventListener('click', dropHint);
 function syncLevel() {
   levelSeg.querySelectorAll<HTMLButtonElement>('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.level === settings.level)));
   setGuideLevel(settings.level);
@@ -556,6 +545,10 @@ const fbIcon = S('svg', { viewBox: '0 0 16 16', width: 16, height: 16, 'aria-hid
 fbIcon.append(S('path', { d: 'M2.5 3.5h11v7.5h-6.5l-3.5 2.5v-2.5h-1z', fill: 'none', stroke: 'currentColor', 'stroke-width': 1.6, 'stroke-linejoin': 'round' }));
 const fbLink = H('a', { class: 'fb-link', target: '_blank', rel: 'noopener', href: '#',
   title: 'Report a mistake, a bug or an idea (opens a short form; no account needed)' }, fbIcon, H('span', { class: 'fb-send' }, 'Send feedback'));
+// and beside it the way to the code (F273), with GitHub's mark: outlined, so that the way open to everyone stands out
+const ghIcon = S('svg', { viewBox: '0 0 16 16', width: 16, height: 16, 'aria-hidden': 'true' });
+ghIcon.append(S('path', { fill: 'currentColor', d: 'M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z' }));
+const ghLink = H('a', { class: 'fb-link gh-link', target: '_blank', rel: 'noopener', href: REPO, title: 'Help build Tonnetz: its code is on GitHub (opens in a new tab)' }, ghIcon, 'Contribute');
 const where = () => settings.mode === 'blues'
   ? { view: 'blues' as const, level: settings.level, place: `blues in ${bluesRoot()}`, picked: bluesChord === null ? '' : blues(bluesRoot()).chords[bluesChord].name, address: location.href }
   : { view: 'key' as const, level: settings.level, place: keyName(), picked: (s => s.kind === 'none' ? '' : stopName(s))(current()), address: location.href };
@@ -565,7 +558,7 @@ for (const ev of ['pointerdown', 'focus', 'click'] as const) fbLink.addEventList
 app.append(
   // one bar: the title, the two views, then the home key; the knowledge base at its right
   H('header', {}, H('div', { class: 'brand' }, H('div', { class: 'name' }, H('h1', {}, 'Tonnetz'), whatsNew(usedBefore, /[?&](chord|note|row|kb)=/.test(location.search)), H('p', { class: 'tagline' }, 'a map of harmony for guitar')), modeSeg, H('div', { class: 'pick' }, homePick, rootBtns, keyGrid), scaleStrip),
-    H('div', { class: 'hd-tools' }, levelSeg, levelHint, fbLink)),
+    H('div', { class: 'hd-tools' }, levelSeg, ghLink, fbLink)),
   toolbar, stage);
 
 // side by side (wide screens), each panel scrolls by itself and is never taller than the window below its
