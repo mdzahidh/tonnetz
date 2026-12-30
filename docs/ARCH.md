@@ -54,7 +54,7 @@ Three rules hold the structure together:
 | `theory.ts` | Spelling by letter and interval; the one-step moves; the dominant 7th and its tritone substitute; keys that hold a triad; a chord's function |
 | `transitions.ts` | Moves out of and into a chord, named and ranked in the home key; numerals (by letter; a root that is the player's name for a borrowed degree, A in D♭ for B𝄫, is numbered as that degree, ♭VI); the lines from the bundled key-story data, shown only when free of the notes' metaphors and said in the app's words (`METAPHOR`, `standardLine`; decision 3, ERRATA E19); the roles of the key's chords ("Key role") are not shown |
 | `resolutions.ts` | Where a chord goes: cadences and resolutions, the commonest first; how the notes of two chords move, note by note |
-| `smallScreen.ts` | The small-screen notice (F86): over the app on a screen or window clearly too small for this version, with what it needs and "Continue anyway" for the visit |
+| `smallScreen.ts` | The small-screen notice (F86): over the app on a screen or window clearly too small for this version, with what it needs (a tablet turned, a bigger window or a bigger screen) and "Continue anyway" for the visit |
 | `halfSteps.ts` | Moves that change one note by a half step |
 | `chordText.ts` | A typed chord symbol or note list, read and placed on the lattice; notes that spell no named chord are marked `unnamed`, a slash bass that is not a chord tone `foreignBass` |
 | `chordBuild.ts` | Pure: a chord built note by note, its bass and inversion, the same notes under another name, and the move between any two chords |
