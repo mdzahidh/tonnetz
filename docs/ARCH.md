@@ -76,7 +76,6 @@ Three rules hold the structure together:
 | `gripEdit.ts`, `gripRead.ts`, `myFingers.ts`, `hear.ts` | A shape put on the neck by hand (F229): the editor, fetched when it is first opened, which draws in the neck's place until it is done (`GripHost`: how `main.ts` spells its notes, looks along and takes it); the pure reader of a grip as a chord (`nameGrip`, over the map's `toggleNote` and `readNotes`); the fingers of a shape, the player's own (kept in the browser) before the usual ones (`heldBy`); and the button that plays a shape, or a change from one chord to another (F242; also the panel rows' right click) |
 | `guitars.ts` | The instrument's sound (F132): the synth, or one of three recorded guitars in `src/assets/sound/` (made by `scripts/make_sounds.py` from FreePats sets, CC0), fetched from the app's own files when wanted (the Composer opened, one chosen, the first Play), never with the page; the nylon-string is the default; and its picker beside the neck |
 | `systemMenu.ts` | Keeps the browser's own right-click menu away, except in a text box, on selected text and on a link out of the app (F261) |
-| `styled.ts` | The start waits for the page's styles: Safari runs the code before a style sheet that comes late, and what is measured then is wrong |
 | `spaceKey.ts` | Space for the whole page: plays and pauses the Composer, except in a text box and on a control reached with the keyboard |
 | `notes.ts` | A note on its own: the chords built on it, what it is in the key (a note of the key: its scale-degree name and tendency, `DEGREE`, standard terms, decision 3); a note off the scale is described by its own reading first (♯1 or ♭2), as its heading numbers it; its pure pitch (`purePitch`, Advanced only) is read from the lattice point clicked, never from the pitch class |
 | `chordScale.ts` | A chord's scale, tensions, avoid notes and upper triads; in a minor key a chord whose only note off natural minor is the raised 7th (V, V7, vii°7) takes harmonic minor's scale and is the key's own |
@@ -268,6 +267,10 @@ network use": `src/view/analytics.ts` loads it only when the page is served from
 runs, tests and the ui-check send nothing; the audit's `offline` check allows that host in that file alone
 (`audit.json` `allowed_hosts`). Google Analytics was considered and set aside: it sets cookies, which in the EU
 and UK need a consent banner, and its script is many times larger.
+
+**Styles before the start (2026-12-30, LAYOUT-22):** Safari runs a module without waiting for a style sheet that comes late. The
+build (`vite.config.ts`) puts the sheets first in the page and a plain script after them, which every browser holds until
+they are in, and with it the app. Not an `await` in the app: that cuts it into twenty files, 8 KB more on first load.
 
 **Feedback (2026-12-18, F76):** the Feedback link (`src/view/feedback.ts`) opens Zahid's Google Form in a new tab,
 filled in by its address with what the user is looking at and the app's version (`__BUILD__`, the package version and

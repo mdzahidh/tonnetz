@@ -7,5 +7,12 @@ const sha = (() => { try { return execSync('git rev-parse --short HEAD', { stdio
 const build = [JSON.parse(readFileSync('package.json', 'utf8')).version, sha].filter(Boolean).join('+');
 // served from https://<user>.github.io/tonnetz/
 // (the tests leave out .claude/: other sessions' working copies live there)
-export default defineConfig({ base: './', define: { __BUILD__: JSON.stringify(build) }, test: { testTimeout: 240000,   // (the sweeps over 24 keys, side by side, outlast the usual 5 s on a busy machine)
+// The app starts only when its styles are in (LAYOUT-22). Safari runs a module without waiting for a style sheet that comes late, and what
+// the start then measures is of an unstyled page. A plain script does wait for the sheets above it, in every browser, and a module
+// for the whole page to be read: so the sheets go first, then a script that does nothing. (A sheet that fails lets it go on.)
+// Not an `await` in the app: the build then cuts it into twenty files, 8 KB more to load.
+const stylesFirst = { name: 'styles-first', transformIndexHtml: { order: 'post' as const, handler: (html: string) => {
+  const sheets = html.match(/ *<link rel="stylesheet"[^>]*>\n/g) ?? [];
+  return sheets.length ? sheets.reduce((h, l) => h.replace(l, ''), html).replace(/ *<script type="module"/, m => sheets.join('') + '  <script>0</script>\n' + m) : html; } } };
+export default defineConfig({ base: './', plugins: [stylesFirst], define: { __BUILD__: JSON.stringify(build) }, test: { testTimeout: 240000,   // (the sweeps over 24 keys, side by side, outlast the usual 5 s on a busy machine)
   exclude: [...configDefaults.exclude, '.claude/**'] } });
