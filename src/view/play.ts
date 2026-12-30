@@ -1,6 +1,7 @@
 // Chords in a row, heard (COMP-2, DO-5): synthesized in the browser or on a recorded guitar (guitars.ts, F132), started only by a click (DO-8). What
 // is heard is what is said: from chord to chord each voice moves as the app's voice line says (voiceMoves), over the
 // chord's bass. `voicing` is pure; the rest is Web Audio, one source a note.
+import { audioOut } from './audioOut';
 import { arriving, guitar, nearest } from './guitars';
 import { strummed, swung, type Stroke } from './strum';
 import { pcOf } from './theory';
@@ -32,23 +33,21 @@ export function voicing(chords: Sounding[]): number[][] {
   });
 }
 
-let ctx: AudioContext | null = null, wave: PeriodicWave | null = null, out: GainNode | null = null;
+let wave: PeriodicWave | null = null, out: GainNode | null = null;
 let stopNow: (() => void) | null = null;
 export const isPlaying = () => !!stopNow;
 export function stopPlaying() { stopNow?.(); }
-/** the sound, made on the first click, and a way in for what is about to play, which its end fades out */
+const output = audioOut(c => {
+  // a plucked string's harmonics, falling off
+  const amps = [0, 1, 0.5, 0.33, 0.18, 0.12, 0.06, 0.04]; wave = c.createPeriodicWave(new Float32Array(amps.length), new Float32Array(amps));
+  const lim = c.createDynamicsCompressor(); lim.threshold.value = -9; lim.ratio.value = 12;
+  out = c.createGain(); out.gain.value = 0.16; out.connect(lim); lim.connect(c.destination);
+});
+/** the sound, and a way in for what is about to play, which its end fades out */
 function audio(): { c: AudioContext; bus: GainNode } | null {
-  if (!ctx) {
-    const A = window.AudioContext ?? (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
-    if (!A) return null;
-    ctx = new A();
-    // a plucked string's harmonics, falling off
-    const amps = [0, 1, 0.5, 0.33, 0.18, 0.12, 0.06, 0.04]; wave = ctx.createPeriodicWave(new Float32Array(amps.length), new Float32Array(amps));
-    const lim = ctx.createDynamicsCompressor(); lim.threshold.value = -9; lim.ratio.value = 12;
-    out = ctx.createGain(); out.gain.value = 0.16; out.connect(lim); lim.connect(ctx.destination);
-  }
-  const bus = ctx.createGain(); bus.connect(out!); if (ctx.state !== 'running') void ctx.resume();      // (suspended; or, in Safari, interrupted by a call)
-  return { c: ctx, bus };
+  const c = output(); if (!c) return null;
+  const bus = c.createGain(); bus.connect(out!);
+  return { c, bus };
 }
 type Live = Set<AudioScheduledSourceNode>;
 /** one note on the guitar chosen, let ring for its time and then stopped by the hand; false: there is none, the synth plays it */

@@ -1,11 +1,12 @@
 // The book's one sound source (F30): additive synthesis on the browser's own Web Audio, nothing loaded. Every sound
 // is started by the reader's click (Safari allows sound only then), is quiet (peak −18 dBFS: each note's harmonics
 // are scaled to sum to at most 1, then the master gain), and ends by itself. One mute for the whole book, remembered.
+import { audioOut } from '../view/audioOut';
 import { F1, TAU } from './modes';
 import { envelope, tauOf, voicesOf, type Step, type Voice } from './listen';
 
 const MUTE = 'tonnetz-book-mute', PEAK = 10 ** (-18 / 20);
-let ctx: AudioContext | null = null, master: GainNode | null = null;
+let master: GainNode | null = null;
 let muted = (() => { try { return localStorage.getItem(MUTE) === '1'; } catch { return false; } })();
 const watchers = new Set<(m: boolean) => void>();
 
@@ -13,28 +14,19 @@ export const isMuted = () => muted;
 export function setMuted(m: boolean) {
   muted = m;
   try { localStorage.setItem(MUTE, m ? '1' : '0'); } catch { /* no storage */ }
-  if (ctx && master) master.gain.setTargetAtTime(m ? 0 : PEAK, ctx.currentTime, 0.02);
+  if (master) master.gain.setTargetAtTime(m ? 0 : PEAK, master.context.currentTime, 0.02);
   watchers.forEach(f => f(m));
 }
 export const onMute = (f: (m: boolean) => void) => { watchers.add(f); return () => watchers.delete(f); };
 
 /** the audio context, made on the first click that asks for sound (call it inside the click handler) */
-function audio(): AudioContext | null {
-  if (!ctx) {
-    const A = window.AudioContext ?? (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
-    if (!A) return null;
-    ctx = new A();
-    master = ctx.createGain(); master.gain.value = muted ? 0 : PEAK;
-    // a limiter after the gain, for safety: the scaling below already keeps the peak at −18 dBFS
-    const lim = ctx.createDynamicsCompressor();
-    lim.threshold.value = -6; lim.knee.value = 0; lim.ratio.value = 20; lim.attack.value = 0.002; lim.release.value = 0.1;
-    master.connect(lim); lim.connect(ctx.destination);
-  }
-  if (ctx.state === 'suspended') void ctx.resume();
-  return ctx;
-}
-/** the context's state, for the checks ('none' before the first sound) */
-export const audioState = () => ctx?.state ?? 'none';
+const audio = audioOut(c => {
+  master = c.createGain(); master.gain.value = muted ? 0 : PEAK;
+  // a limiter after the gain, for safety: the scaling below already keeps the peak at −18 dBFS
+  const lim = c.createDynamicsCompressor();
+  lim.threshold.value = -6; lim.knee.value = 0; lim.ratio.value = 20; lim.attack.value = 0.002; lim.release.value = 0.1;
+  master.connect(lim); lim.connect(c.destination);
+});
 
 export interface Playing { stop(): void; sounding: boolean;
   /** a pluck's harmonics switched off (false) or back on while it rings */

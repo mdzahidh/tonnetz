@@ -69,6 +69,7 @@ Three rules hold the structure together:
 | `songs.ts` | The songs of the Key tab (F142): title, guitarist, part, own key and genre, each on a row of `progressions.ts`; the chords' sources are in the feedback log |
 | `releases.ts` | The release log (`RELEASES.md`, bundled at build time) read, and its newest entry shown once to someone coming back |
 | `strum.ts` | The strums a song is played with (F212): the standard patterns, a bar long, and what each stroke of a chord sounds; pure, drawn by the Composer and laid out in time by `schedule`, straight or shuffled. The Composer decides every stroke; a guitar (`guitars.ts`) only sounds the notes it is given |
+| `audioOut.ts` | The way out to the speakers, for the app and the book: made on a click, woken by each one, replaced when the system has taken it away (F275) |
 | `play.ts`, `progRow.ts` | Chords heard (Web Audio; `voicing` moves each voice as the voice line says), the Composer's timeline in time (`playSong`, laid out on the audio clock from the pure `schedule`, its notes a few seconds ahead), one shape of the neck struck once (`playShape`), and a progression as the panels show it, with its play button |
 | `menu.ts` | The right click, or a long press, as a second way to what a control in sight does (`onMenu`, F228) |
 | `ctxMenu.ts` | The menu of what can be done with the thing under the pointer, or by its button (`openMenu`, F233, F240): rows, rows of steps that keep it open, dividers; on the map, the neck, the panel's moves and the Composer |

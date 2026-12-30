@@ -88,7 +88,7 @@ these tables, so keep the format exactly.
 | chord-boxes | The chord on display and the one to go to, each in its box, typed, clicked or built (`main.ts`) | DO-13 |
 | bass-note | The chord's lowest note chosen over the neck, and its inversion in the panel (`neckDock.ts`, `chordPanel.ts`) | DO-12 |
 | first-step | What a first-time visitor sees | DO-4 |
-| sound | Hearing a chord, a move, a progression; in the book, sound the reader starts | DO-5, DO-8 |
+| sound | Hearing a chord, a move, a progression; in the book, sound the reader starts | DO-5, DO-8, DO-31 |
 | composer | The user's own progression in time: a timeline of chords, shapes and bass line to build, hear, loop, move to another key and keep (`song.ts`, `composer.ts`, `play.ts`, `strum.ts`) | DO-6, DO-14, DO-20, DO-21, COMP-4, COMP-7 |
 | guitar-sound | The Composer and the progressions on a recorded guitar: nylon, clean electric, jazz electric (`guitars.ts`, `play.ts`) | DO-8, DO-5 |
 | composer-song | A whole song: passages repeated a set number of times, and rows as on a page (`song.ts`, `composer.ts`) | DO-18 |
