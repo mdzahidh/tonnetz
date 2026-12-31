@@ -4,6 +4,7 @@ import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { CHAPTERS, FIGURES, LISTENS, allBlocks, chapter, parseChapter, storyOf, type Block } from '../src/book/book';
 import { BRIDGE, DUR, F1, N, NOTE, SCALE_MM, TAU, cents, fretMm, fretsAt, nodeName, pluck, snapTouch, sounding, strengths, survives } from '../src/book/modes';
+import { sectionsOf } from '../src/book/sections';
 import { envelope, length, program, stepAt } from '../src/book/listen';
 import { ARTICLES, DRAFTS } from '../src/view/kbData';
 
@@ -27,6 +28,10 @@ describe('the book: chapters and directives', () => {
     expect(CHAPTERS.length).toBeGreaterThan(0);
     for (const c of CHAPTERS) { expect(c.title.length, c.id).toBeGreaterThan(3); expect(c.question, c.id).toMatch(/\?$/); }
     expect(CHAPTERS.map(c => c.order)).toEqual([...CHAPTERS.map(c => c.order)].sort((a, b) => a - b));
+  });
+  it('F280: "chord family" is a section of Chapter 10 that a search finds, with the standard term and its three uses (KB-9)', () => {
+    const s = sectionsOf(chapter('ch10')!).find(x => /chord family/i.test(x.title))!;
+    expect(s?.id).toBe('chord-family'); for (const w of [/diatonic chords/, /By job/, /By type/]) expect(s.text).toMatch(w);
   });
   it('every directive in Chapter 1 is one the app builds', () => {
     const bs = flat(ch1.blocks);

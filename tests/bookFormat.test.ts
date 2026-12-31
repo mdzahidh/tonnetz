@@ -3,11 +3,11 @@
 // level shows its sections and hides those above it (F65), the math at Advanced as the reader last left it; every link,
 // term and figure in the written chapters resolves; the contents lists every chapter planned.
 import { beforeEach, describe, expect, it } from 'vitest';
-import { ALL_CHAPTERS, CHAPTERS, DRAFT_CHAPTERS, FIGURES, LISTENS, allBlocks, chapterNo, entry, frontMatter, linksOf, loadChapter, marksOf, parseChapter, readLink, startsOpen, unbuilt, type Block, type Chapter } from '../src/book/book';
+import { ALL_CHAPTERS, CHAPTERS, DRAFT_CHAPTERS, FIGURES, LINK, LISTENS, allBlocks, chapterNo, entry, frontMatter, linksOf, loadChapter, marksOf, parseChapter, readLink, startsOpen, unbuilt, type Block, type Chapter } from '../src/book/book';
 import { CONTENTS, START_HERE, TOUR } from '../src/book/contents';
 import { SYMBOLS, clashes, parseSymbols, term } from '../src/book/lookup';
 import { renderChapter } from '../src/book/render';
-import { hiddenAt, landAt, shownAt, storyAt } from '../src/book/sections';
+import { hiddenAt, landAt, shownAt, storyAt, sectionsOf } from '../src/book/sections';
 import { ARTICLES, DRAFTS } from '../src/view/kbData';
 
 const doc = (body: string, meta = '') => `---\nid: ch99\ntitle: A test\n${meta}---\n${body}\n`;
@@ -240,6 +240,13 @@ describe('the book: every link, term and figure resolves', () => {
       else if (l.to === 'term') { if (!keyTermsOnly(c, l.id)) expect(term(l.id), `${c.id} → term:${l.id}`).toBeDefined(); }
       else expect(ARTICLES.has(l.id) || (c.absorbs.includes(l.id) && DRAFTS.includes(l.id)), `${c.id} → kb:${l.id}`).toBe(true);   // (a chapter may absorb a draft article)
     }
+  });
+  it('a link to a section lands on one that is there, and no link is left as raw brackets (F280)', () => {
+    for (const c of ALL_CHAPTERS) {
+      for (const l of linksOf(c)) if (l.section) { const to = ALL_CHAPTERS.find(x => x.id === l.id)!; expect(sectionsOf(to).map(s => s.id), `${c.id} → ${l.id}#${l.section}`).toContain(l.section); }
+      expect(JSON.stringify(c.blocks).replace(LINK, ''), c.id).not.toMatch(/\[\[[a-z]/i);
+    }
+    expect(linksOf(ALL_CHAPTERS.find(c => c.id === 'ch10')!)).toContainEqual({ to: 'chapter', id: 'ch11', section: 'three-jobs' });
   });
   it('the lookup entries still to be written (decision 38): the key terms no entry has yet, listed', () => {
     const missing = [...new Set(ALL_CHAPTERS.flatMap(c => c.terms).filter(id => !term(id)))].sort();

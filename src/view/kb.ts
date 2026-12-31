@@ -25,11 +25,11 @@ export { ARTICLES, GROUPS, article, type Article } from './kbData';
 // ---------------------------------------------------------------- Markdown, the small part we use
 // blocks: ## headings (an id may end one: `## Heading {#id}`), paragraphs, "- " and "1. " lists, | tables | (a first
 // cell may end `{#id}`: the row is a term's entry); inline: **bold**, *italic*, `code`, and links, each with an
-// optional |text: [[id]] or [[kb:id]] to an article (it lands in the book), [[ch05]] to a chapter, [[term:id]] to a
+// optional |text: [[id]] or [[kb:id]] to an article (it lands in the book), [[ch05]] to a chapter, [[ch05#id]] to its section, [[term:id]] to a
 // term's card (the book's lookup)
 function inline(s: string, go: (id: string) => void): Node[] {
   const out: Node[] = [];
-  const re = /\*\*(.+?)\*\*|\*(.+?)\*|`(.+?)`|\[\[([\w:-]+)(?:\|(.+?))?\]\]|\[([^\]]+)\]\((https:\/\/[^\s)]+)\)/g;
+  const re = /\*\*(.+?)\*\*|\*(.+?)\*|`(.+?)`|\[\[([\w:#-]+)(?:\|(.+?))?\]\]|\[([^\]]+)\]\((https:\/\/[^\s)]+)\)/g;
   let at = 0, m: RegExpExecArray | null;
   while ((m = re.exec(s))) {
     if (m.index > at) out.push(document.createTextNode(s.slice(at, m.index)));
@@ -56,8 +56,8 @@ function link(l: Link, text: string | undefined, go: (id: string) => void): Node
   if (l.to === 'chapter') {
     const c = chapter(l.id), name = text ?? `${chapterNo({ id: l.id })}, ${c?.title ?? entry(l.id)?.title ?? l.id}`;
     if (!c) return document.createTextNode(name);
-    const a = H('a', { href: `?kb=${BOOK}${c.id}`, class: 'kb-link', title: c.question }, name);
-    a.addEventListener('click', e => { e.preventDefault(); open(BOOK + c.id); });
+    const at = BOOK + c.id + (l.section ? `#${l.section}` : ''), a = H('a', { href: `?kb=${encodeURIComponent(at)}`, class: 'kb-link', title: c.question }, name);
+    a.addEventListener('click', e => { e.preventDefault(); open(at); });
     return a;
   }
   const a = ARTICLES.get(l.id);

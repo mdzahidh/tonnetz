@@ -260,10 +260,11 @@ export function unbuilt(bs: Block[]): string[] {
 /** the marks a chapter's sections carry (the contents shows the levels') */
 export const marksOf = (c: Chapter) => new Set(allBlocks(c.blocks).flatMap(b => (b.kind === 'section' ? [b.mark] : [])));
 /** a link in the book's text: [[ch05]], [[term:id]], [[kb:id]], or an article's own [[id]]; each with an optional |text */
-export const LINK = /\[\[([\w:-]+)(?:\|(.+?))?\]\]/g;
-export type Link = { to: 'chapter' | 'term' | 'article'; id: string };
+export const LINK = /\[\[([\w:#-]+)(?:\|(.+?))?\]\]/g;
+/** (`section`: a section of a chapter, `[[ch11#three-jobs]]`) */
+export type Link = { to: 'chapter' | 'term' | 'article'; id: string; section?: string };
 export function readLink(target: string): Link {
-  if (/^(ch\d\d|br[A-Z]|tour)$/.test(target)) return { to: 'chapter', id: target };
+  const c = /^(ch\d\d|br[A-Z]|tour)(?:#([\w-]+))?$/.exec(target); if (c) return { to: 'chapter', id: c[1], ...(c[2] ? { section: c[2] } : {}) };
   if (target.startsWith('term:')) return { to: 'term', id: target.slice(5) };
   if (target.startsWith('kb:')) return { to: 'article', id: target.slice(3) };
   return { to: 'article', id: target };

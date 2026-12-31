@@ -47,7 +47,7 @@ absorbs: [harmonics]            # knowledge-base articles this chapter replaces 
   and may end with *(Intermediate)* or *(Advanced)*; one may end with a `::show` line (on the line after it).
 - `## In short`: the summary, at most three short paragraphs, each with its kind label.
 - `## Key terms`: generated from `terms`; nothing to write.
-- Links: `[[ch05]]` to a chapter, `[[term:slash-chord]]` to the lookup, `[[kb:voicings]]` to an article. Each may
+- Links: `[[ch05]]` to a chapter, `[[ch05#its-section]]` to a section of it (the id its heading ends with), `[[term:slash-chord]]` to the lookup, `[[kb:voicings]]` to an article. Each may
   take its own text: `[[term:node|a node]]`. A link to a chapter not yet written shows its name without a link.
 - `draft: true` in the front matter keeps a chapter out of the app. A chapter that asks for a figure or a sound not
   yet built is a draft too, until it is built: the dev server shows it with a quiet placeholder, the build leaves it

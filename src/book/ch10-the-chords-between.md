@@ -123,6 +123,19 @@ Major, minor, minor, major, major, minor, diminished. Every major key has that p
 ::figure chord-grids chords=C,Dm,Em,F,G,Am,B°
   > The seven chords of C as the app's chord shapes, each with its numeral.
 
+## The key's chord family {#chord-family}
+
+Guitar teachers often call these seven the key's **chord family**: the chords made from the key's own notes. Textbooks call them the key's **diatonic chords**.
+
+You will hear "family" used for two other groups of chords.
+
+- **By job:** the chords that do the same work in a key. In C major, F and Dm both move away from home. [[ch11#three-jobs]] tells the three jobs.
+- **By type:** the chords built alike, on any root, in any key. C7, G7 and G9 are all of the dominant type. [[ch12]] sorts a key's 7th chords by type.
+
+So G7 is in the family of C major by its notes, with G and B° by its job, and with C7 by its type.
+
+{practice} "Family" is players' talk, with no single definition. What the group shares, notes, job or type, tells you which one is meant.
+
 ## The other home {#relative-minor}
 
 So far home has been C, the middle of the three major chords. Now rest somewhere else.

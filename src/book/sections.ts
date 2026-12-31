@@ -17,7 +17,7 @@ export interface Section {
 }
 
 /** a text's [[links]] read as their words, and the Markdown marks dropped */
-export const plain = (t: string) => t.replace(/\[([^\]]+)\]\(https:\/\/[^\s)]+\)/g, '$1').replace(/\[\[([\w:-]+)(?:\|(.+?))?\]\]/g, (_, id: string, txt?: string) => txt ?? id.replace(/^\w+:/, ''))
+export const plain = (t: string) => t.replace(/\[([^\]]+)\]\(https:\/\/[^\s)]+\)/g, '$1').replace(/\[\[([\w:#-]+)(?:\|(.+?))?\]\]/g, (_, id: string, txt?: string) => txt ?? id.replace(/^\w+:|#.*$/g, ''))
   .replace(/[*`#|]/g, ' ').replace(/\s+/g, ' ').trim();
 const HEAD = /^##\s+(.+)$/;
 
