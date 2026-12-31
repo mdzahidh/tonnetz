@@ -236,7 +236,7 @@ export function makeComposer(host: Host) {
     file.replaceChildren(H('div', {}, ...kids), x); file.hidden = false; host.changed();
   }
   /** the file's chords as they came in: not worked on yet, another part of the file takes their place, as one step to undo */
-  let brought: { o: Opened; slots: Slot[] } | null = null, asking = 0;
+  let brought: { o: Opened; slots: Slot[] } | null = null, asking = 0, /** what is said of the file, once more: closed, its other tracks are still to be had (F299) */ again1 = () => {};
   async function openFrom(f: File) {
     const me = ++asking; halt(); tellFile(H('span', { class: 'spin', 'aria-hidden': 'true' }), ` Reading ${f.name} …`);
     try { const o = await (await import('./openFile')).openFile(f); if (me === asking) bring(o, 0); }
@@ -254,14 +254,14 @@ export function makeComposer(host: Host) {
     const had = (again ? past[past.length - 1] : song).slots.length > 0; if (!again) aside();
     asCame = t.slots;
     meter = t.meter; if (t.bpm) bpm = t.bpm; shuffle = t.shuffle; if (t.strum) { strum = t.strum; flat = true; } if (again) song = past.pop()!; edit(() => ({ slots: t.slots, at: 0 })); brought = { o, slots: song.slots };
-    const pick = H('select', { 'aria-label': 'The part of the file its chords are from' }, ...o.parts.map((p, i) => H('option', { value: i, ...(i === k ? { selected: '' } : {}) }, `${p.name}, ${p.chords} chord${p.chords === 1 ? '' : 's'}`))) as HTMLSelectElement;
+    const pick = H('select', { 'aria-label': 'The track of the file its chords are from', title: 'One track of the file at a time: choose which' }, ...o.parts.map((p, i) => H('option', { value: i, ...(i === k ? { selected: '' } : {}) }, `${p.name}, ${p.chords} chord${p.chords === 1 ? '' : 's'}`))) as HTMLSelectElement;
     pick.addEventListener('change', () => { bring(o, Number(pick.value)); file.querySelector('select')?.focus(); });
     // (its keys, said by the file or read from its chords: offered, and set by a press)
-    const runs = !host.read().blues && t.keys && t.keys.length > 1 ? t.keys : null, one = o.key ?? (t.keys?.length === 1 ? keyIn(t.keys[0].key) : null), read = !!runs || !o.key && !!one, all = barsOf(t.slots, meter), bar1 = (i: number) => all.at(startOf(t.slots, i) + 1e-6).i + 1;
-    const home = runs ? H('button', { type: 'button' }, `Set its keys: ${runs.map((r, i) => keyName(r.key) + (i ? ` from bar ${bar1(r.from)}` : '')).join(', ')}`) : one && !host.isHome(one) ? H('button', { type: 'button' }, `Make ${one.tonic} ${one.kind ? 'minor' : 'major'} home`) : null;
+    const runs = !host.read().blues && t.keys && t.keys.length > 1 ? t.keys : null, one = o.key ?? (t.keys?.length === 1 ? keyIn(t.keys[0].key) : null), read = !!runs || !o.key && !!one ? ' Read from its chords, which can be heard another way.' : '', all = barsOf(t.slots, meter), bar1 = (i: number) => all.at(startOf(t.slots, i) + 1e-6).i + 1;
+    const home = runs ? H('button', { type: 'button', title: `${runs.map((r, i) => keyName(r.key) + (i ? ` from bar ${bar1(r.from)}` : '')).join(', ')}.${read}` }, `Set its keys: ${runs.map(r => pretty(r.key)).join(', ')}`) : one && !host.isHome(one) ? H('button', { type: 'button', ...(read ? { title: read.trim() } : {}) }, `Make ${one.tonic} ${one.kind ? 'minor' : 'major'} home`) : null;
     home?.addEventListener('click', () => { home.remove(); if (!runs) { host.home(one!); return; } edit(x => ({ ...x, slots: x.slots.map((s, i) => ({ ...s, key: runs.find(r => i >= r.from && i <= r.to)!.key })) })); brought = { o, slots: song.slots }; asCame = song.slots; keep(); });
-    tellFile(H('b', {}, o.name), ' · ', o.parts.length > 1 ? pick : o.parts[k].chords ? `${o.parts[k].name}, ${o.parts[k].chords} chord${o.parts[k].chords === 1 ? '' : 's'}` : o.parts[k].name, ...(home ? [' ', home] : []),
-      H('p', {}, t.said(read, !!runs, had)));
+    again1 = () => tellFile(H('b', {}, o.name), ' · ', o.parts.length > 1 ? pick : o.parts[k].chords ? `${o.parts[k].name}, ${o.parts[k].chords} chord${o.parts[k].chords === 1 ? '' : 's'}` : o.parts[k].name, ...(home ? [' ', home] : []),
+      H('p', {}, t.said(had))); again1();
   }
   const files = (e: DragEvent) => !!e.dataTransfer && [...e.dataTransfer.types].includes('Files');
   addEventListener('dragover', e => { if (files(e)) { e.preventDefault(); e.dataTransfer!.dropEffect = 'copy'; } });
@@ -302,7 +302,7 @@ export function makeComposer(host: Host) {
         return os.length ? os.map(o => line(() => { menu = null; add([slotOf(o.c)], true); }, H('b', {}, called(o.c.name)), H('span', {}, o.what))) : [H('p', {}, 'Pick a chord on the map, or type one in the Chord box.')]; }),
         btn('rest', 'Insert a rest', () => add([{ name: null, beats: meterHere() }], true))),
       group('History', 'cg-past', btn('undo', `Undo (${CMD}Z)`, () => step(past, next), { off: !past.length }), btn('redo', `Redo (${MAC ? '⇧⌘Z' : 'Ctrl+Shift+Z'})`, () => step(next, past), { off: !next.length })),
-      H('span', { class: 'cgap' }), group('View and more', 'cg-view', ...(over ? [btn('rows', rows ? 'In one long row' : 'In rows, as on a page', () => { paged = !rows; keep(false); draw(); reveal(); }, { on: rows })] : []), menuOf('more', btn('more', 'More: open a file, another key, a link, save a file, start again', () => { menu = menu === 'more' ? null : 'more'; drawBar(); }), () => [openLine(), ...(host.read().blues ? [] : [tryLine()]), ...(lone ? [] : [move, link, ...saves()]), ...(before() ? [line(() => { const b = before()!; menu = null; time(b.meter, b.bpm); hand(b.strum, b.flat, b.shuffle); edit(() => ({ slots: readSong(b.row, meter), at: 0 })); try { localStorage.removeItem(`${STORE}-before`); } catch { /* no storage */ } drawBar(); }, 'Your song from before this one')] : []), ...(lone ? [] : [line(() => { menu = null; edit(() => ({ slots: [], at: -1 })); }, 'Take everything out')])])));
+      H('span', { class: 'cgap' }), group('View and more', 'cg-view', ...(over ? [btn('rows', rows ? 'In one long row' : 'In rows, as on a page', () => { paged = !rows; keep(false); draw(); reveal(); }, { on: rows })] : []), menuOf('more', btn('more', 'More: open a file, another key, a link, save a file, start again', () => { menu = menu === 'more' ? null : 'more'; drawBar(); }), () => [openLine(), ...(file.hidden && brought && brought.o.parts.length > 1 ? [line(() => { menu = null; drawBar(); again1(); file.querySelector('select')?.focus(); }, 'Another track of the file')] : []), ...(host.read().blues ? [] : [tryLine()]), ...(lone ? [] : [move, link, ...saves()]), ...(before() ? [line(() => { const b = before()!; menu = null; time(b.meter, b.bpm); hand(b.strum, b.flat, b.shuffle); edit(() => ({ slots: readSong(b.row, meter), at: 0 })); try { localStorage.removeItem(`${STORE}-before`); } catch { /* no storage */ } drawBar(); }, 'Your song from before this one')] : []), ...(lone ? [] : [line(() => { menu = null; edit(() => ({ slots: [], at: -1 })); }, 'Take everything out')])])));
     fitMenuIn(scrolled);
   }
   const before = (): { row: string; meter?: number; bpm?: number; strum?: string; flat?: boolean; shuffle?: boolean } | null => { try { const b = JSON.parse(localStorage.getItem(`${STORE}-before`) ?? 'null'); return b?.row ? b : null; } catch { return null; } };

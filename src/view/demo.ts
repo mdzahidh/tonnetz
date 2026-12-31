@@ -9,4 +9,4 @@ const BRIDGE = 'k.A_s.D-DuUDuU_x2_A.4.x02220_C#m.4.x46654_F#m.4.244222_C#m.4.x46
 export const DEMO = `${VERSE}_${BRIDGE}`;
 const NOTE = 'Press play. In the verse A and C stay on top while the bass walks down, A, G, F♯, F: follow it in the row under the chords. At bar 17 the bridge turns from A minor to A major, the same home with a brighter 3rd, and the map turns with it. The strumming is ours, not the record’s.';
 export const demo: Opened = { name: 'While My Guitar Gently Weeps', key: null, parts: [{ name: 'by George Harrison, for the Beatles: verse and bridge', chords: 0,
-  take: () => ({ slots: readSong(DEMO, 4), meter: 4, bpm: 115, shuffle: false, strum: 'usual', told: [], keys: null, said: (_, __, had) => NOTE + (had ? ' Your earlier song is kept: Undo brings it back.' : '') }) }] };
+  take: () => ({ slots: readSong(DEMO, 4), meter: 4, bpm: 115, shuffle: false, strum: 'usual', told: [], keys: null, said: had => NOTE + (had ? ' Undo brings your earlier song back.' : '') }) }] };

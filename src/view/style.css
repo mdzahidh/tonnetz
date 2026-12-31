@@ -1367,7 +1367,7 @@ svg.map .seam path, .seam-key path { fill: var(--accent); }
 .cfile[hidden] { display: none; }
 .cfile > div { flex: 1; min-width: 0; line-height: 1.5; } .cfile p { margin: 3px 0 0; color: var(--ink-2); font-size: var(--fs-small); max-width: 110ch; }
 .cfile .spin { display: inline-block; vertical-align: -4px; margin-right: 4px; }
-.cfile select, .cfile div button { font: inherit; padding: 2px 8px; margin: 0 4px; border: 1px solid var(--line-strong); border-radius: 7px; background: var(--card); color: var(--ink); cursor: pointer; max-width: 320px; }
+.cfile select, .cfile div button { font: inherit; padding: 2px 8px; margin: 0 4px; border: 1px solid var(--line-strong); border-radius: 7px; background: var(--card); color: var(--ink); cursor: pointer; max-width: min(100%, 420px); }
 .cempty button { font: inherit; padding: 0; border: 0; background: none; color: var(--accent); text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
 .cwrap { display: flex; border-top: 1px solid var(--line); }
 .cscroll { flex: 1; min-width: 0; overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain; }

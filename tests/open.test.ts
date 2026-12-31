@@ -90,20 +90,25 @@ describe('a file from another program (F272, COMP-10)', () => {
     expect(heard((await best('a.gp', tex(`${G}.4 3.6.4 ${G}.4 2.5.4 | ${G}.4 3.6.4 ${G}.4 2.5.4`))).t)).toBe('0 2 4 6');
   });
   it('what is picked or in triplets is no strum, and that is said', async () => {
-    const o = await best('a.gp', tex('(3.5{ch "C"} 2.4 0.3 1.2 0.1).4 (3.5 2.4 0.3 1.2 0.1) (3.5 2.4 0.3 1.2 0.1) (3.5 2.4 0.3 1.2 0.1) | 3.5{ch "C"}.4 2.4 0.3 1.2')); expect(o.t.strum).toBe('downs'); expect(o.t.told.join()).toMatch(/1 bar not strummed, or in triplets/);
+    const o = await best('a.gp', tex('(3.5{ch "C"} 2.4 0.3 1.2 0.1).4 (3.5 2.4 0.3 1.2 0.1) (3.5 2.4 0.3 1.2 0.1) (3.5 2.4 0.3 1.2 0.1) | 3.5{ch "C"}.4 2.4 0.3 1.2')); expect(o.t.strum).toBe('downs'); expect(o.t.told.join()).toMatch(/1 bar not strummed, or in triplets, has the song’s main strum/);
     const q = await best('a.gp', tex('3.5{ch "C"}.4 2.4 0.3 1.2')); expect(q.t.strum).toBeNull();
   });
   it('a part without symbols is read from its strums, never from single notes', async () => {
     // a riff bar, an open G and C, an upstroke of the top strings, a chord with no plain name, dead strings
     const o = await best('a.gp', tex('\\title "T" \\tempo 100 . \\track "Lead" 3.1.4 5.1 7.1 8.1 | r.1 | r.1 | r.1 | r.1 \\track "Rhythm" 3.6.4 5.6 3.5 5.5 | (3.6 2.5 0.4 0.3 0.2 3.1).2 (0.3 0.2 3.1).2 | (3.5 2.4 0.3 1.2 0.1).2 (0.5 2.4 2.3 1.2 0.1).2 | (3.5 5.4).1 | (0.6 1.5 1.4).2 (x.6 x.5 x.4).2'));
     expect(o.parts.map(p => p.name)).toEqual(['Rhythm']); expect(row(o.t)).toBe('r_G_C.2_Am.2_C5_E Bb Eb'); expect(o.t.slots.map(s => (s.grip ? gripText(s.grip) : ''))).toEqual(['', '320003', 'x32010', 'x02210', 'x35xxx', '011xxx']); expect(o.t.bpm).toBe(100); expect(o.key).toBe(null);
-    expect(o.t.told.join('; ')).toMatch(/^1 bar with no chord named or strummed: a rest; 1 chord with no plain name: written as its notes, played as in the file/);
+    expect(o.t.told.join('; ')).toMatch(/^1 bar picked, not strummed, is a rest here$/);
     await expect(openFile(file('riff.gp', tex('3.6.4 5.6 3.5 5.5 | 3.1.1')))).rejects.toThrow(/No chords in riff\.gp/);
   });
-  it('F297: where the part with most chords rests and another plays, both together come first, and that is said; not where they are tuned apart', async () => {
-    const two = (tune = '') => tex(`\\track "One" ${G}.1 | ${D}.1 | ${G}.1 | r.1 | r.1 | r.1 | ${G}.1 \\track "Two" ${tune} r.1 | ${D}.1 | r.1 | r.1 | (3.5 2.4 0.3 1.2 0.1).1 | ${G}.1 | r.1`), o = await best('a.gp', two());
-    expect(o.parts.map(p => p.name)).toEqual(['One, and Two where it rests', 'One', 'Two']); expect(row(o.t)).toBe('G_D F# G E A_G_r_C_G_G'); expect(o.t.said(false, false, false)).toMatch(/Where One rests, the chords are those of Two: in bars 5 and 6\./); expect(o.parts[1].take().said(false, false, false)).not.toMatch(/those of/);
-    expect((await best('a.gp', two('\\tuning D4 A3 F3 C3 G2 D2 .'))).parts.map(p => p.name)).toEqual(['One', 'Two']);
+  it('F299: a long song opens at once: a chord struck a thousand times is named once', async () => {
+    const eighths = (g: string) => Array(8).fill(`${g}.8`).join(' '), f = tex(Array.from({ length: 160 }, (_, i) => eighths([G, D][i % 2])).join(' | ')); await best('a.gp', tex(`${G}.1`));
+    const a = performance.now(), o = await best('a.gp', f); expect(o.parts[0].chords).toBe(160); expect(performance.now() - a).toBeLessThan(2000);      // (3.5 s when each stroke was named afresh; 0.2 s now)
+  });
+  it('F299: one track at a time, the one with most chords first, a bar it rests in a rest, never another track’s; the note on it says only what differs from the file, a sentence each', async () => {
+    const two = tex(`\\track "One" ${G}.1 | ${D}.1 | ${G}.1 | r.1 | r.1 | r.1 | ${G}.1 \\track "Two" r.1 | ${D}.1 | r.1 | r.1 | (3.5 2.4 0.3 1.2 0.1).1 | r.1 | r.1`), o = await best('a.gp', two);
+    expect(o.parts.map(p => p.name)).toEqual(['One', 'Two']); expect(row(o.t)).toBe('G_D F# G E A_G_r_r_r_G'); expect(row(o.parts[1].take())).toBe('r_D F# G E A_r_r_C');
+    expect(o.t.said(false)).toBe('Its chords and strumming are here, not its melody.'); expect(o.t.said(true)).toBe('Its chords and strumming are here, not its melody. Undo brings your earlier song back.');
+    const low = await best('a.gp', tex('\\tuning Eb4 Bb3 Gb3 Db3 Ab2 Eb2 . (0.6 2.5 2.4 1.3 0.2 0.1).1 | 3.5.4 2.4 0.3 1.2')); expect(low.t.said(false)).toBe('Its chords and strumming are here, not its melody. Its guitar is tuned a half step down: the shapes are the same here, and sound a half step higher. 1 bar picked, not strummed, is a rest here.');
   });
   it('a silence inside a bar is the chord’s own; a bar of nothing in a strummed part is a rest, and the chord comes back after it', async () => {
     const { t } = await best('a.gp', tex('(3.5{ch "C"} 2.4 0.3 1.2 0.1).4 r (3.5 2.4 0.3 1.2 0.1) r | r.1 | (3.5 2.4 0.3 1.2 0.1).1').slice()); expect(row(t)).toBe('C_r_C');
@@ -117,8 +122,8 @@ describe('a file from another program (F272, COMP-10)', () => {
     expect(row(t).replace(/_end$/, '')).toMatch(/^C_Am_C_G_x3_D_E$/);
   });
   it('a capo and a lower tuning: chords by their shapes, and how much they sound away', async () => {
-    const capo = await best('a.gp', tex('\\capo 2 . (3.5 2.4 0.3 1.2 0.1).1 | (3.6 2.5 0.4 0.3 0.2 3.1).1')); expect(row(capo.t)).toBe('C_G'); expect(gripText(capo.t.slots[0].grip!)).toBe('x32010'); expect(capo.t.told).toEqual(['capo at fret 2: the chords are named by their shapes, and the file sounds 2 half steps higher']);
-    const low = await best('a.gp', tex('\\tuning Eb4 Bb3 Gb3 Db3 Ab2 Eb2 . (0.6 2.5 2.4 1.3 0.2 0.1).1')); expect(row(low.t)).toBe('E'); expect(low.t.told[0]).toMatch(/1 half step lower/);
+    const capo = await best('a.gp', tex('\\capo 2 . (3.5 2.4 0.3 1.2 0.1).1 | (3.6 2.5 0.4 0.3 0.2 3.1).1')); expect(row(capo.t)).toBe('C_G'); expect(gripText(capo.t.slots[0].grip!)).toBe('x32010'); expect(capo.t.told).toEqual(['it has a capo at fret 2: the shapes are the same here, and sound a whole step lower']);
+    const low = await best('a.gp', tex('\\tuning Eb4 Bb3 Gb3 Db3 Ab2 Eb2 . (0.6 2.5 2.4 1.3 0.2 0.1).1')); expect(row(low.t)).toBe('E'); expect(low.t.told[0]).toMatch(/^its guitar is tuned a half step down: the shapes are the same here, and sound a half step higher$/);
     const drop = await best('a.gp', tex('\\tuning E4 B3 G3 D3 A2 D2 . (0.6 0.5 0.4).2 (2.6 3.5 2.4 0.3 1.2 0.1).2')); expect(row(drop.t)).toBe('D5.2_C/E.2'); expect(drop.t.told).toEqual([]);
   });
   it('6/8 is two beats in a shuffle, a bar for a bar; 5/4 is 5/4; 7/8, no whole number of beats, keeps every length and says so', async () => {

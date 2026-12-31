@@ -76,7 +76,11 @@ interface Span { at: number; x: Chord | null }
 /** the same shape on more strings: an upstroke first, then the whole of it */
 const fuller = (g: Frets, than: Frets) => g.some((f, s) => f !== null && than[s] === null) && than.every((f, s) => f === null || f === g[s]);
 /** each bar's chords in the file's order, and what could not be read */
-function chordsIn(sheet: Sheet, p: Part) {
+function chordsIn(sheet: Sheet, p: Part): ReturnType<typeof readChords> { let r = readParts.get(p); if (!r) readParts.set(p, r = readChords(sheet, p)); return r; }
+const readParts = new WeakMap<Part, ReturnType<typeof readChords>>();
+function readChords(sheet: Sheet, p: Part) {
+  // (what is struck again and again is named once: a song has hundreds of strokes and a few dozen shapes)
+  const known = new Map<string, TypedChord | null>(), struck = (ms: number[]) => { const k = [...ms].sort((a, b) => a - b).join(); let c = known.get(k); if (c === undefined) known.set(k, c = readStruck(ms, spell)); return c; };
   const shift = shiftOf(p), spell = speller(shift ? null : sheet.key), odd = new Set<string>(); let clusters = 0, silent = 0, marks = 0, loud = 0, off = false;
   for (const b of p.bars) { if (b.some(h => h.notes.length || h.symbol)) loud++; marks += b.filter(h => h.symbol && readSymbol(h.symbol)).length; }
   /** the part is written in chord symbols: each holds till the next. `strummed`: over chords that are played, where a bar of nothing is a
@@ -94,7 +98,7 @@ function chordsIn(sheet: Sheet, p: Part) {
           const real = h.notes.length > 2 ? h.notes.map(x => mod(x.m, 12)) : null, own = c.notes.map(pcOf); if (shift && real && real.every(x => own.includes(x)) && !ms.every(x => own.includes(mod(x, 12)))) off = true;
           put(h.at, { c, grip: fits(c), n: h.notes.length }); continue; }
         if (NONE.test(h.symbol.trim())) { put(h.at, null); continue; }
-        const read = readStruck(ms, spell); if (!read) odd.add(h.symbol.trim()); put(h.at, read ? { c: read, grip: fits(read), n: h.notes.length } : null); continue;
+        const read = struck(ms); if (!read) odd.add(h.symbol.trim()); put(h.at, read ? { c: read, grip: fits(read), n: h.notes.length } : null); continue;
       }
       if (h.notes.length < few) continue;
       const cur: Read = now, own = cur?.c.notes.map(pcOf) ?? [], inside = !!cur && ms.every(m => own.includes(mod(m, 12)));
@@ -102,7 +106,7 @@ function chordsIn(sheet: Sheet, p: Part) {
       if (symbols) continue;
       // (fewer of its strings, as an upstroke has: still that chord)
       if (cur && inside && h.notes.length < cur.n) { if (from < i && !out.length) put(h.at, cur); continue; }
-      let c = readStruck(ms, spell); if (c?.unnamed && !fits(c) && !usualGrip(c)) c = null; if (!c) { if (new Set(ms.map(m => mod(m, 12))).size > 2) { clusters++; put(h.at, null); } continue; }
+      let c = struck(ms); if (c?.unnamed && !fits(c) && !usualGrip(c)) c = null; if (!c) { if (new Set(ms.map(m => mod(m, 12))).size > 2) { clusters++; put(h.at, null); } continue; }
       put(h.at, { c, grip: fits(c), n: h.notes.length });
     }
     // what stands at the start of the bar: with symbols the chord before holds on; else nothing till a chord is struck
@@ -113,14 +117,6 @@ function chordsIn(sheet: Sheet, p: Part) {
 }
 /** how many chords a part gives: which one a song is taken from first, and which are worth offering */
 export const chordCount = (sheet: Sheet, i: number) => { const all = chordsIn(sheet, sheet.parts[i]).bars.flat(); return all.filter((s, k) => s.x && s.x.c.name !== all[k - 1]?.x?.c.name).length; };
-
-/** a part with another's bars where it has no chord itself, and which those are, from 0: two guitars take turns, and the song goes on (F297).
- *  Only between parts tuned alike, whose chords are read from what is struck; null: nothing to fill */
-export function filled(sheet: Sheet, a: number, b: number): { part: Part; bars: number[] } | null {
-  const p = sheet.parts[a], q = sheet.parts[b], x = chordsIn(sheet, p), y = chordsIn(sheet, q); if (x.symbols || y.symbols || p.strings.length < 6 || q.strings.length < 6 || x.shift !== y.shift) return null;
-  const has = (all: Span[][], k: number) => !!all[k]?.some(s => s.x), bars = sheet.bars.flatMap((_, k) => (!has(x.bars, k) && has(y.bars, k) ? [k] : [])); if (bars.length < 2) return null;
-  return { part: { ...p, name: `${p.name}, and ${q.name} where it rests`, bars: sheet.bars.map((_, k) => (bars.includes(k) ? q : p).bars[k] ?? []) }, bars };
-}
 
 /** the bars in the order they are played, a plain repeat kept as one; with endings, or one inside another, written out */
 export function runs(bars: SheetBar[]): { bars: number[]; times: number }[] {
@@ -175,12 +171,12 @@ export function songFrom(sheet: Sheet, i: number): Taken {
   if (slots.length > MOST) { slots.length = MOST; told.push(`it is longer than the Composer holds: its first ${MOST} chords are here`); }
   const st = strumsOf(slots, new Map(Array.from({ length: t ? bs.at(t - 1e-6).i + 1 : 0 }, (_, k): [number, Strum | 'none' | null] => [k, readBar(struck[k] ?? [], dotted, bs.nth(k).len)])), bs, new Map([...held].map(([i, id]) => [slots[i], id])));
   // ---- what is not as in the file
-  if (st.strum && st.left) told.push(`${said(st.left, 'bar')} not strummed, or in triplets: the song’s own strum stands in`);
+  if (st.strum && st.left) told.push(`${said(st.left, 'bar')} not strummed, or in triplets, ${st.left === 1 ? 'has' : 'have'} the song’s main strum`);
   if (off) { for (const s of st.slots) { delete s.grip; delete s.slid; } told.push('the chords are named as they sound, not by the shapes over the capo'); }
-  else if (shift) told.push(`${p.capo ? `capo at fret ${p.capo}` : p.up && p.strings.length < 6 ? 'written for a transposing instrument' : 'tuned away from standard'}: the chords are named by their shapes, and the file sounds ${said(Math.abs(shift), 'half step')} ${shift > 0 ? 'higher' : 'lower'}`);
-  if (silent) told.push(`${said(silent, 'bar')} with no chord named or strummed: a rest`);
+  else if (shift) { const n = Math.abs(shift), by = n === 1 ? 'a half step' : n === 2 ? 'a whole step' : `${n} half steps`;      // (the shapes are what is read, so the app sounds them in standard tuning)
+    told.push(`${p.capo ? `it has a capo at fret ${p.capo}` : p.up && p.strings.length < 6 ? 'it is written for a transposing instrument' : p.strings.every((m, k) => m - TUNING[k - (p.strings.length - 6)] === shift) ? `its guitar is tuned ${by} ${shift > 0 ? 'up' : 'down'}` : 'its guitar is tuned away from standard'}: the shapes are the same here, and sound ${by} ${shift > 0 ? 'lower' : 'higher'}`); }
+  if (silent) told.push(`${said(silent, 'bar')} picked, not strummed, ${silent === 1 ? 'is a rest' : 'are rests'} here`);
   if (clusters) told.push(`notes struck together that no one shape plays, ${clusters === 1 ? 'once' : `${clusters} times`}: a rest`);
-  const nameless = new Set(st.slots.flatMap(s => (s.name && chordOf(s.name)?.unnamed ? [s.name] : []))).size; if (nameless) told.push(`${said(nameless, 'chord')} with no plain name: written as ${nameless === 1 ? 'its' : 'their'} notes, played as in the file`);
   if (odd.size) told.push(`not read: ${[...odd].slice(0, 4).join(', ')}${odd.size > 4 ? ' …' : ''}`);
   if (fast) told.push(`${said(fast, 'chord')} shorter than half a beat left out`);
   if (sheet.paces) told.push('its tempo changes on the way: here it keeps the first');
