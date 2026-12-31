@@ -26,6 +26,9 @@ It is also a working instrument for understanding harmony: the twelve notes, the
 and the moves between those chords, drawn as one map and read from whichever key the player is in, with every
 chord, note, move and shape one click away.
 
+**It writes nothing by itself.** The app composes no song and no progression, and does nothing magical. It is the map and
+the tools; every choice is the songwriter's (G12; F292, 2026-12-30).
+
 **What it is not.** It is not a tab or score editor, nor a studio. The detail of a finished song (its lead, its parts, its
 engraving) belongs to tools made for that, such as Guitar Pro, and a song goes there from here as a file. A feature
 that would make Tonnetz a second one of those is turned down; one that helps find or shape the harmony is welcome.
@@ -45,6 +48,13 @@ saying so.
 apart: a map on which near chords are near, the reason a chord works, the shape of it under the hand, and the user's own
 ear as the judge. (Others do parts of this, so the app never claims to be the only one.)
 
+**Why it has a book, when anyone can ask an AI.** Most people will learn music theory by asking: a search, a video, a long
+chat with an AI. Zahid learned that way, and met its limit: every search and every chat starts fresh, so the context is
+lost, and much in music confuses when it is met outside the larger picture. Each answer may be good and still not fit the
+last one, in its names, its numbering or its assumptions. So the app carries **one account of harmony**: concise,
+complete enough to stand on, and consistent throughout, with the same words and the same signs in the book, the panels,
+the map and the neck, tied to what the user is doing (F292).
+
 **What they use it for.** They come back to it regularly to **understand**, to **compose** and to
 **experiment** on their own musical journey. Teaching matters, and it happens as **learning by doing**: the
 user does something (picks a chord, tries a move, changes the key) and the app answers. The app is not a
@@ -63,7 +73,7 @@ way. This is the app's premise (Zahid, feedback F14, 2026-12-14).
 | **G1** | **Correct and sound** | Every statement about theory, the instrument and what musicians do holds against established theory and playing practice. Correctness is paramount: it is better to say less than to be wrong, to mislead or to confuse. A user may explore past what the knowledge base covers, and the app still never says something false or senseless about what they built. |
 | **G2** | **Learning by doing, at every level** | A beginner, an intermediate player and a professional each get an app that is complete and in their own words, and each learns by acting and seeing the answer. A teacher can teach with it. |
 | **G3** | **True to the guitar** | Guitar is the first instrument the app plays. What the neck shows is how the guitar is played and taught: shapes a hand can hold, the names guitarists use, the blues as it is played. |
-| **G4** | **Doorways to depth** | Whoever wants to learn about a thing can do so inside the app, in the context of what is on screen, through doorways that are easy to find and never in the way. |
+| **G4** | **Doorways to depth** | Whoever wants to learn about a thing can do so inside the app, in the context of what is on screen, through doorways that are easy to find and never in the way. What they find is one account, concise and coherent from end to end: a term means the same in the book, the panels and the map, and each part knows its place in the whole (F292). |
 | **G5** | **A clean tool for the working musician** | A player who already knows the terms has a clean, functional tool for trying ideas and looking up progressions, cadences and moves, with no clutter. A move musicians commonly make is there, whether it stays in the key or leaves it: no rule of the app's own stands in the way (F93). |
 | **G6** | **Every screen used well** | On each device (desktop first, then phone, then tablet) the layout and sizes make what matters in the context clear and readable: which chord, which note, which string, which box, which intervals, which fingers. What does not matter there is hidden or dimmed. |
 | **G7** | **Artful and elegant** | The look and the presentation suit people who love music: the app itself evokes art, and the art serves the function. |
@@ -71,7 +81,7 @@ way. This is the app's premise (Zahid, feedback F14, 2026-12-14).
 | **G9** | **Consistent and familiar** | Two similar activities work the same way. A control looks like what it does and works as people expect. One musical thing has one name, one look and one color everywhere, in every common browser. |
 | **G10** | **Fast and light** | The app runs fast and smoothly in the browser and uses no more of the user's machine (processor, memory, battery, data) than the task needs. An engineering goal, given by Zahid on 2026-12-13 (feedback F6). |
 | **G11** | **A place to compose** | Harmony explored first: wander, listen, keep what you like (F291). Start from any chord, hear what can come next, build a progression, and move to another key. The app offers what musicians do and says why it works; the user makes the music. (Zahid, feedback F95, 2026-12-22.) |
-| **G12** | **The musician decides** | The app is here to help, to show and to filter. It never decides for the musician or the composer, and does nothing magical or surprising. (Zahid, feedback F138, 2026-12-23.) |
+| **G12** | **The musician decides** | The app is here to help, to show and to filter. It never decides for the musician or the composer, and does nothing magical or surprising. It writes no song and no progression of its own: it gives the map and the tools, and the songwriter chooses (F292). (Zahid, feedback F138, 2026-12-23.) |
 
 ### The foundation
 
@@ -175,6 +185,15 @@ These bind every change, and CLAUDE.md's *What counts as correct* states the sta
   would judge it before it is built, and is declined, with the reason, when it is unsound
   (CLAUDE.md, *Feedback*).
 
+### Ahead: your own AI, with the app as its instrument (v0.3)
+
+(Zahid, feedback F292, 2026-12-30.) A user brings the AI they already use, and it works through the app: it sees what
+the user sees (the key, the song, the chord chosen), and answers with what the app has: a chord lit on the map, a move
+played, a shape on the neck, the page of the book that explains it. The app is the harness: it holds the context a fresh
+chat lacks, and the facts, so that the conversation stays on one account of harmony. It is a means to G2, G4 and G11, not
+a goal of its own, and the two tensions below bind it: it proposes, and the musician decides. An AI that writes the song for the user is
+not what it is for.
+
 ### Scope
 
 - **In:** harmony as a guitarist meets it: keys, chords, their functions and moves, scales and modes, the
@@ -205,6 +224,8 @@ These bind every change, and CLAUDE.md's *What counts as correct* states the sta
 | **G11 (offer what comes next) vs G1 (no rule of the app's own).** | A library can hide what it lacks. So a chord's own pulls are always shown, whatever the library holds; a row says its style and never how common it is; and progressions can be added. |
 | **G11 (compose) vs G5 (no clutter) and the scope.** | The app helps choose chords. It does not write songs, reharmonize by itself, or edit strumming, tab or notation. The Composer holds chords in time and has a tab of its own, out of the way until it is opened. |
 | **G12 (the musician decides) vs G2 (a beginner needs a place to start).** | A short list with the simplest option first is help, not a decision: its reason is given, the rest is a click away, and nothing happens until the user picks. |
+| **The user's own AI (ahead, v0.3) vs G1 (correct) and G12 (the musician decides).** | What the AI says is shown as the AI's, never as the app's; what can be computed (a name, a number, a job, a shape, a distance) it asks of the app. It acts only when asked, and what it would change is offered, heard and taken or left, one step to undo. |
+| **The user's own AI (ahead, v0.3) vs the app with no server, and privacy.** | It is off until the user connects it. Then the user's words and song go to the AI they chose, by their own account, and the app says so before the first time. Without it the app is whole, and nothing leaves the computer. |
 | **A pure browser app (ARCH §7) vs G10.** | With no server, every computation runs on the user's device, so the budgets are also held on a processor four times slower than the desktop's. |
 
 ## 4. Terms
