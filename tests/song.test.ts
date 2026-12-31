@@ -242,6 +242,20 @@ describe('strums of one’s own (F276, DO-32)', () => {
     // (the standard ones strike each chord as it comes in)
     expect(of('usual', 2, 2)).toBe('D0 U0.5 D1 U1.5');
   });
+  it('F294: a strum two bars long: the last stroke rings over the barline till its strings are struck again, and only while the chord stays', () => {
+    const s = (notes: number[] | null, id: string, start: number, beats = 4) => ({ notes, beats, start, strum: strokes(patternOf(id), 4), exact: true }), plan = (...x: ReturnType<typeof s>[]) => schedule(x, 0, 4).notes;
+    const p = plan(s(G, 'D-DUDUD-', 0), s(G, '-UDUDUDU', 4)), last = p.find(n => n.at === 3)!, up = p.find(n => n.at === 4.5)!;
+    expect(p.map(n => n.at)).toEqual([0, 1, 1.5, 2, 2.5, 3, 4.5, 5, 5.5, 6, 6.5, 7, 7.5]); expect(last.rings).toEqual([2, 2, 1.5, 1.5, 1.5, 1.5]);      // (the bass till the downstroke on 2)
+    for (const m of G) { let t = 0; for (const n of p) { const k = n.ms.indexOf(m); if (k < 0) continue; expect(n.at, `${m}`).toBeCloseTo(t); t = n.at + n.rings![k]; } expect(t).toBe(8); }
+    expect(up.up).toBe(true); expect(up.loud).toBe(p.find(n => n.at === 1.5)!.loud); expect(up.ms).toHaveLength(4);      // (an upstroke like any other, no accent)
+    // (another chord, a rest or a muted stroke ends it; over three bars it goes on; a bar begun inside changes nothing after it)
+    const A = G.map(m => m + 2), end = (x: ReturnType<typeof plan>) => { const n = x.find(h => h.at === 3)!; return n.at + Math.max(...n.rings!); };
+    expect(end(plan(s(G, 'D-DUDUD-', 0), s(A, '-UDUDUDU', 4)))).toBe(4); expect(end(plan(s(G, 'D-DUDUD-', 0), s(null, '-UDUDUDU', 4)))).toBe(4); expect(end(plan(s(G, 'D-DUDUD-', 0), s(G, '-u-U-U-U', 4)))).toBe(4.5); expect(end(plan(s(G, 'D-DUDUD-', 0), s(G, '-------U', 4), s(G, 'D-------', 8)))).toBe(8);
+    expect(schedule([s(G, 'D-DUDUD-', 0), s(G, '-UDUDUDU', 4)], 2.5, 4).notes.find(n => n.at === 0.5)!.rings).toEqual(last.rings);
+  });
+  it('F294: a chord that comes in on an upstroke is struck on every string, its bass with it', () => {
+    const h = strummed(G, 3.5, 4.5, strokes(patternOf('-UDUDUDU'), 4)!, 4, 0, true); expect(h[0]).toMatchObject({ at: 0, up: true, loud: 1 }); expect(h[0].ms).toEqual(G); expect(h[1].at).toBe(1); expect(h[1].ms).toHaveLength(4); expect(h[1].loud).toBeLessThan(0.7);
+  });
   it('keeps its first beats in three, and plays its last one again in four', () => { expect(inMeter('D-DU-UDU', 3)).toBe('D-DU-U'); expect(inMeter('D-DUdU', 4)).toBe('D-DUdUdU'); expect(inMeter('D---D-DUD---D-DU', 3)).toHaveLength(12); });
   it('a passage has its own, kept in the address, by edits, in copies and another key; what is put between its chords joins it', () => {
     const s = song('C_Am_F_G', 0), own = strumSpan(s, 1, 2, 'D-dU-UdU'), row = 'C_s.D-dU-UdU_Am_F_s_G'; expect(writeSong(own.slots, 4)).toBe(row); expect(readSong(row, 4)).toEqual(own.slots); expect(strumSpan(own, 0, 3, '')).toEqual({ ...s });

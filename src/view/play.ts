@@ -116,11 +116,19 @@ export function broken(ms: number[], beats: number, shuffle = false, off = false
   const eighths = written >= 1.5, step = eighths ? 0.5 : beats / 3, n = eighths ? Math.floor(written / step + 1e-6) : 3, of = (k: number) => [0, 1, 2, 1][k % 4], ks = [...Array(n).keys()], time = (k: number) => (shuffle && eighths && off ? (k ? 1 / 3 + swung(k - 1, step, true) : 0) : swung(k, step, shuffle && eighths));
   return ks.map(k => { const next = ks.find(j => j > k && of(j) === of(k)); return { at: time(k), beats: (next === undefined ? beats : time(next)) - time(k), m: ms[of(k)] }; });
 }
+/** a string rings till it is struck again, over the barline too, while the chord stays the one it is: where its next bar begins with a rest, or
+ *  with a stroke that leaves the bass out, the last stroke before is still heard (F294). `end`: where each slot ends */
+function ringOver(slots: Timed[], hits: Sound[][], end: number[]) {
+  hits.forEach((own, i) => { for (const h of own) { if (h.dead) continue; const rings = h.ms.map((m, k) => { let r = h.rings?.[k] ?? h.beats;
+    for (let j = i + 1; Math.abs(h.at + r - end[j - 1]) < 1e-6 && String(slots[j]?.notes) === String(slots[i].notes); j++) { const n = hits[j].find(x => x.dead || x.ms.includes(m)); r = (n?.at ?? end[j]) - h.at; if (n) break; } return r; });
+    if (rings.some((r, k) => r > (h.rings?.[k] ?? h.beats) + 1e-6)) { h.beats = Math.max(...rings); if (h.ms.length > 1) h.rings = rings; } } });
+}
 /** what sounds when, in beats from `from`: each slot's notes (the rest of one it starts inside), and the metronome's
  *  clicks, the first of each bar marked. Pure */
 export function schedule(slots: Timed[], from: number, meter: number): { notes: Sound[]; clicks: { at: number; first: boolean }[]; end: number } {
-  let t = 0;
-  const notes = slots.flatMap((s): Sound[] => { const a = t; t += s.beats; const b = Math.max(a, from); if (s.notes?.length === 3 && s.broken) return broken(s.notes, s.beats, s.shuffle, (s.start ?? a) % 1 > 1e-6, s.written).filter(x => a + x.at >= from - 1e-6).map(x => ({ at: a + x.at - from, beats: x.beats, ms: [x.m] })); if (s.notes && s.strum && t > b) return strummed(s.notes, s.start ?? a, s.beats, s.strum, meter, b - a, s.exact).map(h => ({ ...h, at: a + h.at - from })); return s.notes && t > b ? [{ at: b - from, beats: t - b, ms: s.notes }] : []; });
+  let t = 0; const ends: number[] = [];
+  const hits = slots.map((s): Sound[] => { const a = t; t += s.beats; ends.push(t - from); const b = Math.max(a, from); if (s.notes?.length === 3 && s.broken) return broken(s.notes, s.beats, s.shuffle, (s.start ?? a) % 1 > 1e-6, s.written).filter(x => a + x.at >= from - 1e-6).map(x => ({ at: a + x.at - from, beats: x.beats, ms: [x.m] })); if (s.notes && s.strum && t > b) return strummed(s.notes, s.start ?? a, s.beats, s.strum, meter, b - a, s.exact).map(h => ({ ...h, at: a + h.at - from })); return s.notes && t > b ? [{ at: b - from, beats: t - b, ms: s.notes }] : []; });
+  ringOver(slots, hits, ends); const notes = hits.flat();
   const clicks: { at: number; first: boolean }[] = []; let u = 0;
   for (const s of slots) { const w = s.start ?? u, off = Math.ceil(w - 1e-6) - w; for (let k = off; k < s.beats - 1e-6; k++) if (u + k >= from - 1e-6) clicks.push({ at: u + k - from, first: Math.round(w + k) % meter === 0 }); u += s.beats; }
   return { notes, clicks, end: Math.max(0, t - from) };

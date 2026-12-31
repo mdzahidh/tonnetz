@@ -46,15 +46,17 @@ export function notesOf(name: string, g: Frets): Note[] {
 
 interface Stroke { at: number; to: number; notes: Note[]; stroke: Beat['stroke']; ring: boolean; dead?: boolean; chord?: number }
 function strokesOf(slots: Slot[], f: Feel): Stroke[] {
-  let t = 0;
-  return slots.flatMap((s, i): Stroke[] => {
-    const a = t, to = Math.round((t += s.beats) * UNIT), g = gripOf(s), at = (x: number) => Math.round((a + x) * UNIT); if (!g || !s.name) return [{ at: at(0), to, notes: [], stroke: null, ring: false }];
+  let t = 0; const out: Stroke[] = [];
+  slots.forEach((s, i) => {
+    const a = t, to = Math.round((t += s.beats) * UNIT), g = gripOf(s), at = (x: number) => Math.round((a + x) * UNIT); if (!g || !s.name) { out.push({ at: at(0), to, notes: [], stroke: null, ring: false }); return; }
     const all = notesOf(s.name, g), ms = pitches(g), one = oneByOne(s, f), p = patternOf(s.strum ?? f.strum), bar = strokes(p, f.meter);
     const hits: Omit<Stroke, 'to'>[] = one ? broken(ms, s.beats).map(x => ({ at: at(x.at), notes: [all[ms.indexOf(x.m)]], stroke: null, ring: true }))
       : bar ? strummed(ms, a, s.beats, bar, f.meter, 0, p.own).map(h => ({ at: at(h.at), notes: h.up ? all.slice(-h.ms.length) : all, stroke: h.up ? 'up' : 'down', ring: false, dead: h.dead })) : [{ at: at(0), notes: all, stroke: null, ring: false }];
-    if (hits[0].at > at(0)) hits.unshift({ at: at(0), notes: [], stroke: null, ring: false });      // (a strum that begins with a rest)
-    return hits.map((h, k) => ({ ...h, to: hits[k + 1]?.at ?? to, ...(k ? {} : { chord: i }) }));
+    // (a strum that begins with a rest: the stroke before is held into it where the chord is the same, as it sounds, F294; not into or out of a repeat)
+    const was = slots[i - 1], before = out[out.length - 1]; if (hits[0].at > at(0)) { if (was?.name === s.name && was.rep === s.rep && String(gripOf(was)) === String(g) && before.notes.length && !before.dead) before.to = hits[0].at; else hits.unshift({ at: at(0), notes: [], stroke: null, ring: false }); }
+    out.push(...hits.map((h, k) => ({ ...h, to: hits[k + 1]?.at ?? to, ...(k ? {} : { chord: i }) })));
   });
+  return out;
 }
 const VALUE: [number, Beat['value'], boolean][] = [[48, 1, false], [36, 2, true], [24, 2, false], [18, 4, true], [12, 4, false], [9, 8, true], [6, 8, false], [3, 16, false]];
 

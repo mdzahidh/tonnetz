@@ -55,9 +55,10 @@ export function strummed(ms: number[], start: number, beats: number, bar: Stroke
   if (!at.length || at[0].at > from + 1e-6 && !(exact && (from || Math.abs(start - Math.round(start)) < 1e-6))) at.unshift({ at: from, up: false });
   // (a chord that comes in ahead of the beat is heard as it comes in, never as a muted stroke)
   if (at[0].dead && !from && start % 1 > 1e-6) at[0] = { at: at[0].at, up: at[0].up };
-  const hit = (s: Stroke) => (s.up ? ms.slice(-Math.min(HIGH, ms.length)) : ms);
+  // (the stroke a chord comes in on takes every string, an upstroke too: its bass is heard with it, F294)
+  const hit = (s: Stroke) => (s.up && !(s === at[0] && s.at < 1e-6) ? ms.slice(-Math.min(HIGH, ms.length)) : ms);
   return at.map((s, k) => {
     const mine = hit(s), rings = mine.map(m => (at.slice(k + 1).find(n => n.dead || hit(n).includes(m))?.at ?? beats) - s.at), first = Math.abs((start + s.at) % meter) < 1e-6;
-    return { at: s.at, beats: Math.max(...rings), ms: mine, rings, up: s.up, loud: first || !k && !from ? 1 : s.up ? 0.62 : 0.8, ...(s.dead ? { dead: true as const } : {}) };
+    return { at: s.at, beats: Math.max(...rings), ms: mine, rings, up: s.up, loud: first || !k && !from && s.at < 1e-6 ? 1 : s.up ? 0.62 : 0.8, ...(s.dead ? { dead: true as const } : {}) };
   });
 }
