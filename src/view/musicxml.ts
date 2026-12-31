@@ -29,15 +29,16 @@ function beat(b: Beat): string {
   const time = `<duration>${b.len}</duration>`, look = `<voice>1</voice><type>${TYPE[b.value]}</type>${b.dot ? '<dot/>' : ''}`, trip = b.trip ? '<time-modification><actual-notes>3</actual-notes><normal-notes>2</normal-notes></time-modification>' : '';
   if (!b.notes.length) return `<note><rest/>${time}${look}${trip}</note>`;
   return b.notes.map((n, k) => { const tie = [...(b.from ? [] : ['stop']), ...(b.on ? ['start'] : [])];
-    return `<note>${k ? '<chord/>' : ''}<pitch><step>${n.step}</step>${alter(n.alter)}<octave>${n.octave}</octave></pitch>${time}${tie.map(t => `<tie type="${t}"/>`).join('')}${look}${trip}<notations>${tie.map(t => `<tied type="${t}"/>`).join('')}<technical>${b.stroke && !k ? `<${b.stroke}-bow/>` : ''}<string>${6 - n.s}</string><fret>${n.f}</fret></technical></notations></note>`; }).join('');
+    return `<note>${k ? '<chord/>' : ''}<pitch><step>${n.step}</step>${alter(n.alter)}<octave>${n.octave}</octave></pitch>${time}${tie.map(t => `<tie type="${t}"/>`).join('')}${look}${trip}${b.dead ? '<notehead>x</notehead>' : ''}<notations>${tie.map(t => `<tied type="${t}"/>`).join('')}<technical>${b.stroke && !k ? `<${b.stroke}-bow/>` : ''}<string>${6 - n.s}</string><fret>${n.f}</fret></technical></notations></note>`; }).join('');
 }
 export function musicXmlOf(song: Song4): string {
-  const { slots, feel, bpm, title, key, sound } = song, bars = scoreOf(song), feels = swung(feel); let time = '';
+  const { slots, bpm, title, key, sound } = song, bars = scoreOf(song), feels = swung(song, bars); let time = '';
   const measure = (b: (typeof bars)[number], i: number) => {
     const now = String(b.time), beats = `<time><beats>${b.time[0]}</beats><beat-type>${b.time[1]}</beat-type></time>`, change = now !== time; time = now;
     return `<measure number="${i + 1}">` + (b.open ? '<barline location="left"><bar-style>heavy-light</bar-style><repeat direction="forward"/></barline>' : '')
       + (i ? change ? `<attributes>${beats}</attributes>` : '' : `<attributes><divisions>${UNIT}</divisions><key><fifths>${signature(key)}</fifths><mode>${key.mode ?? (key.kind ? 'minor' : 'major')}</mode></key>${beats}<clef><sign>G</sign><line>2</line><clef-octave-change>-1</clef-octave-change></clef></attributes>`
-        + `<direction placement="above"><direction-type><metronome><beat-unit>quarter</beat-unit><per-minute>${bpm}</per-minute></metronome></direction-type><sound tempo="${bpm}"/></direction>${feels ? `<direction placement="above"><direction-type><words>${feels === 'eighths' ? 'Shuffle' : 'Shuffled sixteenths'}</words></direction-type></direction><sound><swing><first>2</first><second>1</second><swing-type>${feels === 'eighths' ? 'eighth' : '16th'}</swing-type></swing></sound>` : ''}`)
+        + `<direction placement="above"><direction-type><metronome><beat-unit>quarter</beat-unit><per-minute>${bpm}</per-minute></metronome></direction-type><sound tempo="${bpm}"/></direction>`)
+      + (feels[i] && feels[i] !== feels[i - 1] ? `<direction placement="above"><direction-type><words>${feels[i] === 'eighths' ? 'Shuffle' : 'Shuffled sixteenths'}</words></direction-type></direction><sound><swing><first>2</first><second>1</second><swing-type>${feels[i] === 'eighths' ? 'eighth' : '16th'}</swing-type></swing></sound>` : '')
       + b.beats.map(x => (x.chord === undefined ? '' : harmony(slots[x.chord])) + beat(x)).join('')
       + (b.times > 2 ? `<direction placement="above"><direction-type><words>Play ${b.times} times</words></direction-type></direction>` : '')
       + (b.times > 1 ? `<barline location="right"><bar-style>light-heavy</bar-style><repeat direction="backward" times="${b.times}"/></barline>` : i === bars.length - 1 ? '<barline location="right"><bar-style>light-heavy</bar-style></barline>' : '') + '</measure>'; };

@@ -5,8 +5,9 @@ import { chordOf } from '../src/view/chordRead';
 import { tonicName } from '../src/view/homeMap';
 import { broken, heard, schedule } from '../src/view/play';
 import { chordsOf, modeOf, progressionsOf } from '../src/view/progressions';
-import { beatsSaid, canPush, clear, clearSpan, gripOf, gripText, isTriad, lengthOf, LONGEST, MOST, moveInto, moveNames, moveSong, moveSpan, moveTo, passes, passesOf, plays, push, put, putAt, putPassage, readSong, remove, removeRest, removeSpan, repeatPassage, setLength, setStart, slotAt, split, startOf, swungSlots, usualGrip, writeSong, type Song } from '../src/view/song';
-import { nameOf, patternOf, PATTERNS, STRUM, strokes, strummed } from '../src/view/strum';
+import { beatsSaid, canPush, clear, clearSpan, gripOf, gripText, isTriad, lengthOf, LONGEST, MOST, moveInto, moveNames, moveSong, moveSpan, moveTo, passes, passesOf, plays, push, put, putAt, putPassage, readSong, remove, removeRest, removeSpan, repeatPassage, setLength, setStart, slotAt, split, startOf, strumSpan, swungSlots, usualGrip, writeSong, type Song } from '../src/view/song';
+import { nameOf, patternOf, PATTERNS, STRUM, strokes, strummed, inMeter, isOwn } from '../src/view/strum';
+import { barOf, counted, pressed } from '../src/view/strumMenu';
 import { pcOf } from '../src/view/theory';
 import { timed } from '../src/view/timed';
 import { numeralFor, type Key } from '../src/view/transitions';
@@ -231,4 +232,25 @@ describe('a chord that comes in off the beat (F269, DO-30)', () => {
     const s = push(song('C_G', 1)).slots, on = (strum: string) => +timed(s, passes(s), { meter: 4, strum, flat: false, shuffle: true })[0].beats.toFixed(3); expect(on('sixteenths')).toBe(3.5); expect(on('usual')).toBe(3.667); expect(on('once')).toBe(3.667);
   });
   it('said as a player says it', () => expect([0.5, 1, 1.5, 4].map(beatsSaid)).toEqual(['½ beat', '1 beat', '1½ beats', '4 beats']));
+});
+
+describe('strums of one’s own (F276, DO-32)', () => {
+  const G = [43, 47, 50, 55, 59, 67], of = (id: string, start: number, beats: number, meter = 4) => strummed(G, start, beats, strokes(patternOf(id), meter)!, meter, 0, patternOf(id).own).map(h => `${h.dead ? 'x' : h.up ? 'U' : 'D'}${h.at}`).join(' ');
+  it('is played as drawn: a rest on the first beat is a rest, a muted stroke stops every string; a chord pushed in, or met by no stroke, is struck where it begins', () => {
+    expect(of('-D-D-D-D', 0, 4)).toBe('D0.5 D1.5 D2.5 D3.5'); expect(of('D-dU-UdU', 0, 4)).toBe('D0 x1 U1.5 U2.5 x3 U3.5'); expect(of('--D---D-', 3.5, 4.5)).toBe('D0 D1.5 D3.5'); expect(of('D-------', 2, 2)).toBe('D0');
+    const h = strummed(G, 0, 4, strokes(patternOf('D-d-----'), 4)!, 4, 0, true); expect(h[0].rings).toEqual([1, 1, 1, 1, 1, 1]);
+    // (the standard ones strike each chord as it comes in)
+    expect(of('usual', 2, 2)).toBe('D0 U0.5 D1 U1.5');
+  });
+  it('keeps its first beats in three, and plays its last one again in four', () => { expect(inMeter('D-DU-UDU', 3)).toBe('D-DU-U'); expect(inMeter('D-DUdU', 4)).toBe('D-DUdUdU'); expect(inMeter('D---D-DUD---D-DU', 3)).toHaveLength(12); });
+  it('a passage has its own, kept in the address, by edits, in copies and another key; what is put between its chords joins it', () => {
+    const s = song('C_Am_F_G', 0), own = strumSpan(s, 1, 2, 'D-dU-UdU'), row = 'C_s.D-dU-UdU_Am_F_s_G'; expect(writeSong(own.slots, 4)).toBe(row); expect(readSong(row, 4)).toEqual(own.slots); expect(strumSpan(own, 0, 3, '')).toEqual({ ...s });
+    expect(readSong('s.nonsense_C_s.DUDU_F', 4).some(x => x.strum)).toBe(false);
+    const put1 = put({ ...own, at: 1 }, [{ name: 'Dm', beats: 4 }]); expect(writeSong(put1.slots, 4)).toBe('C_s.D-dU-UdU_Am_Dm_F_s_G'); expect(writeSong(clear({ ...own, at: 1 }).slots, 4)).toBe('C_s.D-dU-UdU_r_F_s_G'); expect(writeSong(split({ ...own, at: 1 }, 4).slots, 4)).toBe('C_s.D-dU-UdU_Am.2_Am.2_F_s_G'); expect(writeSong(moveSong(own.slots, 'C', 'D'), 4)).toMatch(/^D_s\.D-dU-UdU_Bm_G_s_A$/);
+  });
+  it('a shuffle swings a passage by its own strum: a push in sixteenths stays on the even "and"', () => { const s = readSong('C.3h_s.sixteenths_F.4h', 4); expect(swungSlots(s, 'usual').map(x => x.beats)).toEqual([3.5, 4.5]); expect(swungSlots(readSong('C.3h_F.4h', 4), 'usual')[0].beats).toBeCloseTo(3 + 2 / 3); });
+  it('a box pressed: the hand’s own stroke, turned, muted, empty; in finer boxes each stroke stands where it stood', () => {
+    let b = '--------'; const seen = [0, 1].map(k => [1, 2, 3, 4].map(() => (b = pressed(b, k))[k]).join('')); expect(seen).toEqual(['DUd-', 'UDu-']);
+    expect(counted('D-dU-UDU', 4, 4)).toBe('D---d-D---D-D-D-'); expect(counted('D---d-D---D-D-D-', 4, 2)).toBe('D-dU-UDU'); for (const p of PATTERNS) for (const m of [3, 4]) expect(isOwn(barOf(p.id, m)), p.id).toBe(true);
+  });
 });

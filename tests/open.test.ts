@@ -18,8 +18,8 @@ const bytes = (s: string | Uint8Array) => (typeof s === 'string' ? new TextEncod
 const file = (name: string, s: string | Uint8Array) => { const b = bytes(s); return { name, arrayBuffer: async () => b.slice().buffer as ArrayBuffer }; };
 const song = (row: string, o: Partial<Song4['feel']> & { key?: Song4['key']; bpm?: number } = {}): Song4 => { const { key = { tonic: 'C', kind: '' }, bpm = 92, ...f } = o, feel = { meter: 4, strum: 'usual', flat: false, shuffle: false, ...f }; return { slots: readSong(row, feel.meter), feel, bpm, sound: 'nylon', key, title: 'A song' }; };
 const best = async (name: string, s: string | Uint8Array) => { const o = await openFile(file(name, s)); return { ...o, t: o.parts[0].take() }; };
-/** the row as names, lengths and repeats, without shapes */
-const row = (t: { slots: Song4['slots']; meter: number }) => writeSong(t.slots.map(({ grip: _, ...s }) => s), t.meter);
+/** the row as names, lengths and repeats, without shapes; and with its strums */
+const strummedRow = (t: { slots: Song4['slots']; meter: number }) => writeSong(t.slots.map(({ grip: _, ...s }) => s), t.meter), row = (t: { slots: Song4['slots']; meter: number }) => strummedRow({ ...t, slots: t.slots.map(({ strum: _, ...s }) => s) });
 const tex = (s: string) => new exporter.Gp7Exporter().export(importer.ScoreLoader.loadAlphaTex(s, new Settings()), new Settings());
 
 describe('a file from another program (F272, COMP-10)', () => {
@@ -37,6 +37,17 @@ describe('a file from another program (F272, COMP-10)', () => {
     const ok = musicXmlOf(song('C_Am_F_G7')), no = (s: string) => expect(openFile(file('a.musicxml', s))).rejects.toThrow(/could not be read/); await openFile(file('a.musicxml', ok));
     await no(ok.replace(/<beat-type>4</, '<beat-type>0<')); await no(ok.replace(/<duration>\d+</, '<duration>100000000000<')); await no(ok.replace(/<divisions>\d+</, '<divisions>0<'));
     await expect(openFile({ ...file('a.musicxml', ok), size: 1e9 })).rejects.toThrow(/too large/);
+  });
+  it('the strums come back too: the song’s, and a passage’s own, with its muted strokes, straight and shuffled, in both meters (F276)', async () => {
+    const back = async (r: string, o: Parameters<typeof song>[1]) => { const s = song(r, o); for (const [n, f] of [['a.gp', guitarProOf(s)], ['a.musicxml', musicXmlOf(s)]] as const) { const { t } = await best(n, f); expect([t.strum, strummedRow(t)], `${n} ${r} ${JSON.stringify(o)}`).toEqual([s.feel.strum, strummedRow({ slots: s.slots, meter: s.feel.meter })]); } };
+    for (const shuffle of [false, true]) {
+      for (const p of PATTERNS) await back('C_Am_F_G7', { strum: p.id, shuffle });
+      await back('C_Am_s.sixteenths_F_G_s_C_Am', { shuffle }); await back('C_Am_F_s.-D-D-D-D_G_G_s_C', { strum: 'downs', shuffle }); await back('C_s.D-dUD-dU_Am_F_s_G_C_Am', { shuffle }); await back('C_G_C', { strum: '-D-D-D', meter: 3, shuffle });
+      await back('x2_C_s.eighths_Am_end_s_F_G_C', { shuffle }); await back('C_Am.3h_F.4h_G', { shuffle }); }
+  });
+  it('what is picked or in triplets is no strum, and that is said', async () => {
+    const o = await best('a.gp', tex('(3.5{ch "C"} 2.4 0.3 1.2 0.1).4 (3.5 2.4 0.3 1.2 0.1) (3.5 2.4 0.3 1.2 0.1) (3.5 2.4 0.3 1.2 0.1) | 3.5{ch "C"}.4 2.4 0.3 1.2')); expect(o.t.strum).toBe('downs'); expect(o.t.told.join()).toMatch(/1 bar not strummed, or in triplets/);
+    const q = await best('a.gp', tex('3.5{ch "C"}.4 2.4 0.3 1.2')); expect(q.t.strum).toBeNull();
   });
   it('a part without symbols is read from its strums, never from single notes', async () => {
     // a riff bar, an open G and C, an upstroke of the top strings, a cluster that spells nothing, dead strings

@@ -33,7 +33,6 @@ import { renderKeyPanel, type KeyEvents } from './keyPanel';
 import { LEVELS, renderChordPanel, type ChordCtx, type ChordEvents, type Level } from './chordPanel';
 import { lineCard } from './lineDiagram';
 import { renderWay, wayLine } from './wayPanel';
-import { renderNotePanel } from './notePanel';
 import { purePitch } from './notes';
 import { onBox } from './neck';
 import { NOTATION_TIP, readChord, type TypedChord } from './chordText';
@@ -1553,6 +1552,8 @@ function renderPick(c: TypedChord, how: ChordCtx | { one(c: TypedChord): void; w
   const A = () => H('span', { class: 'mv-from' }, c.name), B = () => H('span', { class: 'mv-to' }, to.name);
   pickPane.prepend(H('div', { class: 'ds-tabs way-tabs', role: 'tablist', 'aria-label': 'Your two chords' }, tab('from', `${c.name}, on its own and in the key`, A()), tab('way', `The way from ${c.name} to ${to.name}`, A(), ' → ', B()), tab('to', `${to.name}, on its own and in the key`, B())));
 }
+/** a note's panel: with the page where the address opens it on a note, else a moment after it; drawn when it has come */
+let notePart: typeof import('./notePanel') | null = null; { const get = () => void import('./notePanel').then(m => { notePart = m; if (selNote && settings.mode === 'key') showSelection(); }); if (/[?&]note=/.test(location.search) || document.readyState === 'complete') get(); else addEventListener('load', get, { once: true }); }
 function showSelection() {
   lineSlot.replaceChildren(); shownPv = null; shownAlone = null; noteChord = null; neckPair = null; lookBase = null; lookAt = null;
   requestAnimationFrame(syncAddress);
@@ -1569,7 +1570,7 @@ function showSelection() {
   }
   if (selNote) {   // a note: its own panel; a chord row draws the chord on the map from it
     const { name: nm, alt } = noteNames(selNote);
-    renderNotePanel(pickPane, nm, alt, keyDegree(nm, fret(selNote), ...home), keyOf(), keyName(),
+    notePart?.renderNotePanel(pickPane, nm, alt, keyDegree(nm, fret(selNote), ...home), keyOf(), keyName(),
       { chord: c => { noteChord = c; handle.chord(c && { ...c, notes: readName(c.name)?.notes }); showCard(c?.name ?? null); }, close: () => selectNote(null) }, settings.level, pureLines(selNote, nm)); follow();
     paintSelection();
     showCard(null); syncTo();

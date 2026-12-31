@@ -60,6 +60,14 @@ function pluck(c: AudioContext, bus: AudioNode, live: Live, midi: number, t: num
 }
 /** how long a guitar on its way is waited for: then the synth plays, and the guitar takes over when it has come */
 const PATIENCE = 3000;
+/** a muted stroke, the hand lying on the strings: a short scrape, brighter upward, with a trace of the notes under it. */
+let scrape: AudioBuffer | null = null;
+function chuck(c: AudioContext, bus: AudioNode, live: Live, ms: number[], t: number, up: boolean, loud: number) {
+  if (!scrape || scrape.sampleRate !== c.sampleRate) { scrape = c.createBuffer(1, Math.round(c.sampleRate * 0.09), c.sampleRate); const d = scrape.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * Math.exp(-i / c.sampleRate / 0.014); }
+  const x = c.createBufferSource(), f = c.createBiquadFilter(), g = c.createGain(); x.buffer = scrape; f.type = 'bandpass'; f.frequency.value = up ? 2400 : 1700; f.Q.value = 0.8; g.gain.value = 1.5 * loud;
+  x.connect(f); f.connect(g); g.connect(bus); x.start(t); live.add(x); x.onended = () => { live.delete(x); g.disconnect(); };
+  ms.forEach((m, k) => pluck(c, bus, live, m, t + (up ? ms.length - 1 - k : k) * 0.005, 0.02, 0.3 * loud));
+}
 /** begun at once, or when the guitar chosen has come; the way to stop it, before or after */
 function whenReady(begin: () => (() => void) | null, stopped: () => void): () => void {
   const w = arriving(); if (!w) return begin() ?? (() => {});
@@ -98,9 +106,9 @@ export function playChords(chords: Sounding[], step: (i: number | null) => void,
 
 // ---------------------------------------------------------------- in time (the Composer)
 /** `start`: the beat it stands at on the timeline, where a repeat plays it at another (the metronome counts the bars as written) */
-export interface Timed { notes: number[] | null; beats: number; start?: number; /** a note at a time, not together (a triad, F211) */ broken?: boolean; /** the strokes of a bar it is strummed with; none: struck once (F212) */ strum?: Stroke[] | null; /** its eighths long and short (F213) */ shuffle?: boolean; /** its length as written, where a shuffle moves an end of it (F269) */ written?: number }
+export interface Timed { notes: number[] | null; beats: number; start?: number; /** a note at a time, not together (a triad, F211) */ broken?: boolean; /** the strokes of a bar it is strummed with; none: struck once (F212) */ strum?: Stroke[] | null; /** only as that pattern has it (one's own, F276) */ exact?: boolean; /** its eighths long and short (F213) */ shuffle?: boolean; /** its length as written, where a shuffle moves an end of it (F269) */ written?: number }
 /** what sounds together: from the lowest note, or on an upstroke from the highest; `rings`: how long each, where they differ */
-export interface Sound { at: number; beats: number; ms: number[]; rings?: number[]; up?: boolean; loud?: number }
+export interface Sound { at: number; beats: number; ms: number[]; rings?: number[]; up?: boolean; loud?: number; /** the strings muted (a chuck): no pitch to speak of */ dead?: true }
 /** three notes one at a time, up and back (low, middle, high, middle) in eighth notes, begun afresh with each chord; quicker in a chord too short for all
  *  three. Each rings until its string is struck again. In a shuffle one that comes in off the beat (`off`) is on it with its second
  *  note; `written`: its length on the page, where the shuffle moved an end of it */
@@ -112,7 +120,7 @@ export function broken(ms: number[], beats: number, shuffle = false, off = false
  *  clicks, the first of each bar marked. Pure */
 export function schedule(slots: Timed[], from: number, meter: number): { notes: Sound[]; clicks: { at: number; first: boolean }[]; end: number } {
   let t = 0;
-  const notes = slots.flatMap((s): Sound[] => { const a = t; t += s.beats; const b = Math.max(a, from); if (s.notes?.length === 3 && s.broken) return broken(s.notes, s.beats, s.shuffle, (s.start ?? a) % 1 > 1e-6, s.written).filter(x => a + x.at >= from - 1e-6).map(x => ({ at: a + x.at - from, beats: x.beats, ms: [x.m] })); if (s.notes && s.strum && t > b) return strummed(s.notes, s.start ?? a, s.beats, s.strum, meter, b - a).map(h => ({ ...h, at: a + h.at - from })); return s.notes && t > b ? [{ at: b - from, beats: t - b, ms: s.notes }] : []; });
+  const notes = slots.flatMap((s): Sound[] => { const a = t; t += s.beats; const b = Math.max(a, from); if (s.notes?.length === 3 && s.broken) return broken(s.notes, s.beats, s.shuffle, (s.start ?? a) % 1 > 1e-6, s.written).filter(x => a + x.at >= from - 1e-6).map(x => ({ at: a + x.at - from, beats: x.beats, ms: [x.m] })); if (s.notes && s.strum && t > b) return strummed(s.notes, s.start ?? a, s.beats, s.strum, meter, b - a, s.exact).map(h => ({ ...h, at: a + h.at - from })); return s.notes && t > b ? [{ at: b - from, beats: t - b, ms: s.notes }] : []; });
   const clicks: { at: number; first: boolean }[] = []; let u = 0;
   for (const s of slots) { const w = s.start ?? u, off = Math.ceil(w - 1e-6) - w; for (let k = off; k < s.beats - 1e-6; k++) if (u + k >= from - 1e-6) clicks.push({ at: u + k - from, first: Math.round(w + k) % meter === 0 }); u += s.beats; }
   return { notes, clicks, end: Math.max(0, t - from) };
@@ -156,7 +164,7 @@ function runSong(a: { c: AudioContext; bus: GainNode }, slots: Timed[], o: Timed
       const x = c.createOscillator(), g = c.createGain(); if (w) x.setPeriodicWave(w); x.frequency.value = hz; shape(g.gain);
       x.connect(g); g.connect(bus); x.start(t); x.stop(to); live.add(x); x.onended = () => { live.delete(x); g.disconnect(); };
     };
-    for (let n = plan.notes[r.note]; n && t0 + n.at * beat < far; n = plan.notes[++r.note]) { const { ms, at, beats, rings, up, loud = 1 } = n; if (t0 + (at + beats) * beat > c.currentTime) ms.forEach((m, k) => { const t = t0 + at * beat + (up ? ms.length - 1 - k : k) * 0.012, dur = (rings?.[k] ?? beats) * beat, l = loud * (k || up ? 1 : 1.2); if (pluck(c, bus, live, m, t, dur, l)) return;
+    for (let n = plan.notes[r.note]; n && t0 + n.at * beat < far; n = plan.notes[++r.note]) { const { ms, at, beats, rings, up, loud = 1, dead } = n; if (dead) { if (t0 + at * beat > c.currentTime - 0.05) chuck(c, bus, live, ms, t0 + at * beat, !!up, loud); } else if (t0 + (at + beats) * beat > c.currentTime) ms.forEach((m, k) => { const t = t0 + at * beat + (up ? ms.length - 1 - k : k) * 0.012, dur = (rings?.[k] ?? beats) * beat, l = loud * (k || up ? 1 : 1.2); if (pluck(c, bus, live, m, t, dur, l)) return;
       osc(440 * 2 ** ((m - 69) / 12), t, t + dur + 0.1, g => { g.setValueAtTime(0, t); g.linearRampToValueAtTime(loud * (k || up ? 0.6 : 0.95), t + 0.01); g.exponentialRampToValueAtTime(Math.max(0.02, loud * 0.6 * 0.5 ** dur), t + Math.max(0.02, dur * 0.94)); g.linearRampToValueAtTime(0, t + dur + 0.04); }, wave!); }); }
     for (let q = plan.clicks[r.tick]; q && t0 + q.at * beat < far; q = plan.clicks[++r.tick]) { const t = t0 + q.at * beat; if (!o.click() || t < c.currentTime - 0.05) continue; osc(q.first ? 1760 : 1175, t, t + 0.06, g => { g.setValueAtTime(q.first ? 0.8 : 0.5, t); g.exponentialRampToValueAtTime(0.001, t + 0.05); }); }
   };

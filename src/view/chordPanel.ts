@@ -13,7 +13,7 @@ import { cadencesOf, modeOf } from './progressions';
 import { changeLine } from './hear';
 import { songsSaid, songsWith } from './songs';
 import { holds, progRow, type PlayEvents } from './progRow';
-import { glyph } from './notePanel';
+import { glyph } from './glyph';
 import { previews, resolveSection, tritoneDiagram, type PanelEvents, type Preview } from './panel';
 import { H, warnIcon } from './svg';
 import { alsoPlain } from './homeMap';

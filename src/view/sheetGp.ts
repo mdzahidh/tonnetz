@@ -21,6 +21,8 @@ export function sheetOfGp(bytes: Uint8Array): Sheet {
           if (symbol && !h.symbol) h.symbol = symbol;
           // (a muted string and a harmonic are not the chord's notes)
           for (const n of x.notes) if (!n.isDead && n.harmonicType === model.HarmonicType.None) h.notes.push({ m: n.realValue, ...(n.isStringed ? { s: n.string - 1, f: n.fret } : {}) });
-          if (h.symbol || h.notes.length) hits.set(at, h); }
+          const fresh = x.notes.filter(n => !n.isTieDestination), B = model.BrushType, up = [B.BrushUp, B.ArpeggioUp].includes(x.brushType) || x.pickStroke === model.PickStroke.Up, dn = [B.BrushDown, B.ArpeggioDown].includes(x.brushType) || x.pickStroke === model.PickStroke.Down;
+          if (fresh.length) h.strike = { n: (h.strike?.n ?? 0) + fresh.length, dead: fresh.every(n => n.isDead) && (h.strike?.dead ?? true), ...(up || dn ? { way: up ? 'U' : 'D' } : {}) };
+          if (h.symbol || h.notes.length || h.strike) hits.set(at, h); }
         return [...hits.values()]; }) }; })) };
 }

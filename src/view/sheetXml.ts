@@ -46,7 +46,9 @@ export function sheetOfXml(source: string): Sheet {
         case 'note': {
           if (kid(e, 'grace') || kid(e, 'cue')) break; const len = num(e, 'duration') / div, chord = !!kid(e, 'chord'); if (!chord) { on = t; t += len; far = Math.max(far, t); }
           const p = kid(e, 'pitch'); if (!p) break; const tech = all(e, 'technical')[0], s = num(tech, 'string'), f = text(tech, 'fret'); if (s && f) tab = true;
-          at(on).notes.push({ m: pitch(text(p, 'step'), num(p, 'alter'), num(p, 'octave')) + up, ...(s && f ? { s: -s, f: Number(f) } : {}) }); break; }
+          const h = at(on), dead = text(e, 'notehead') === 'x', roll = all(e, 'arpeggiate')[0]?.getAttribute('direction'), way = kid(tech, 'up-bow') || roll === 'down' ? 'U' : kid(tech, 'down-bow') || roll === 'up' ? 'D' : h.strike?.way;
+          if (!kids(e, 'tie').some(x => x.getAttribute('type') === 'stop')) h.strike = { n: (h.strike?.n ?? 0) + 1, dead: dead && (h.strike?.dead ?? true), ...(way ? { way } : {}) };
+          if (!dead) h.notes.push({ m: pitch(text(p, 'step'), num(p, 'alter'), num(p, 'octave')) + up, ...(s && f ? { s: -s, f: Number(f) } : {}) }); break; }
         case 'barline': {
           const r = kid(e, 'repeat'), en = kid(e, 'ending'); if (r?.getAttribute('direction') === 'forward') open = true; if (r?.getAttribute('direction') === 'backward') times = Math.max(2, Number(r.getAttribute('times')) || 2);
           if (en?.getAttribute('type') === 'start') ending = (en.getAttribute('number') ?? '').split(/[,\s]+/).map(Number).filter(Boolean); else if (en) closes = true; break; }
