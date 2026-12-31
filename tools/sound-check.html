@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Sound check</title>
+<!-- How late sound reaches the ear in this browser, on this computer (F281). For development: served by bin/run at
+     /tools/sound-check.html, never part of the build. No test can hear a speaker, so a person presses Space at each sound. -->
+<style>
+  body { font: 18px/1.5 system-ui, sans-serif; max-width: 720px; margin: 48px auto; padding: 0 24px; color: #1d2b26; background: #fffaf0; }
+  button { font: inherit; font-weight: 700; padding: 10px 22px; border: 0; border-radius: 8px; background: #3b6355; color: #fff; cursor: pointer; } button.quiet { background: none; color: #3b6355; border: 1px solid #3b6355; }
+  #now { font-size: 24px; font-weight: 700; min-height: 80px; margin: 28px 0 12px; } pre { font: 14px/1.6 ui-monospace, monospace; background: #f1eadb; padding: 16px; border-radius: 8px; white-space: pre-wrap; user-select: all; } [hidden] { display: none; }
+</style></head><body>
+<h1>Sound check</h1>
+<p>Press <b>Space</b> the moment you hear each sound. There are twelve, with a silence of a different length before each. It takes about a minute.</p>
+<div id="now"></div>
+<button id="go">Start</button> <button id="none" class="quiet" hidden>I heard nothing</button>
+<pre id="out" hidden></pre>
+<script type="module">
+import { playSong, stopPlaying } from '/src/view/play.ts';
+import { arriving, guitar } from '/src/view/guitars.ts';
+const $ = id => document.getElementById(id), notes = [48, 55, 60, 64], made = [];
+// every way out made on the page, the app's own among them, so that what it reports can be read
+{ const A = window.AudioContext; window.AudioContext = class extends A { constructor(...a) { super(...a); made.push(this); } }; }
+const beep = (c, t) => { const o = c.createOscillator(), g = c.createGain(); o.frequency.value = 520; g.gain.setValueAtTime(0.25, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.5); o.connect(g); g.connect(c.destination); o.start(t); o.stop(t + 0.6); };
+let plain = null;
+/** each way to make a sound `wait` seconds on: `due(ms)` is told when the app would show it as heard */
+const byClock = (c, wait, due) => { void c.resume(); const t = c.currentTime + wait; beep(c, t); const f = () => { if (c.currentTime - (c.baseLatency || 0) - (c.outputLatency || 0) >= t) due(performance.now()); else requestAnimationFrame(f); }; f(); return c; };
+const app = (wait, due) => { let said = false; playSong([{ notes: null, beats: wait }, { notes, beats: 2 }], { bpm: 60, meter: 4, from: 0, click: () => false, again: () => false, done() {}, tick: b => { if (b >= wait && !said) { said = true; due(performance.now()); } return false; } }); return made[made.length - 1]; };
+const WAYS = [
+  ['a new way out, plain', (w, d) => byClock(plain = new AudioContext(), w, d)],
+  ['the same one again', (w, d) => byClock(plain, w, d)],
+  ['new, asked for playback', (w, d) => byClock(new AudioContext({ latencyHint: 'playback' }), w, d)],
+  ['the app, first play', app],
+  ['the app, second play', app],
+  ['the app, its way out replaced', (w, d) => { const n = Date.now; Date.now = () => n.call(Date) + 90000; const c = app(w, d); Date.now = n; return c; }],
+];
+const rows = []; let k = -1, seen = null, busy = false, ctx = null, rate = null;
+const order = [...WAYS.keys(), ...WAYS.keys()];
+function next() {
+  k++; if (k >= order.length) return finish();
+  stopPlaying(); const wait = 1.5 + Math.random() * 1.5; seen = null; busy = true; $('none').hidden = false; $('now').textContent = `${k + 1} of ${order.length}: listen ...`;
+  const me = k; ctx = WAYS[order[k]][1](wait, ms => { if (me === k) seen = ms; });
+  const c0 = ctx.currentTime, p0 = performance.now(); rate = null; setTimeout(() => { if (me === k) rate = (ctx.currentTime - c0) / ((performance.now() - p0) / 1000); }, 1300);
+}
+function answer(at) {
+  if (!busy) return; busy = false; $('none').hidden = true;
+  const late = at === null ? 'not heard' : seen === null ? 'pressed before it was due' : `${Math.round(at - seen)} ms after the marker`;
+  rows.push(`${WAYS[order[k]][0].padEnd(31)} ${late}   [${ctx.state}, ${ctx.sampleRate} Hz, says ${Math.round(((ctx.baseLatency || 0) + (ctx.outputLatency || 0)) * 1000)} ms, clock x${rate ? rate.toFixed(2) : '?'}]`);
+  next();
+}
+function finish() { stopPlaying(); $('now').textContent = 'Done. Copy the lines below into the chat.'; $('out').hidden = false; $('out').textContent = `guitar ${guitar() ? 'loaded' : 'not loaded'} · ${navigator.userAgent.replace(/^.*?(Version|Chrome)/, '$1')}\n${rows.join('\n')}`; $('go').hidden = true; }
+addEventListener('keydown', e => { if (e.code !== 'Space') return; e.preventDefault(); if (!e.repeat) answer(performance.now()); });
+$('none').addEventListener('click', () => answer(null));
+$('go').addEventListener('click', () => { $('go').hidden = true; $('go').blur(); next(); });
+$('go').disabled = true; $('now').textContent = 'Getting the guitar ...'; Promise.race([arriving(), new Promise(r => setTimeout(r, 8000))]).then(() => { $('go').disabled = false; $('now').textContent = ''; });
+</script></body></html>
