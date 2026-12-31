@@ -100,19 +100,25 @@ export function makeComposer(host: Host) {
   const time = (m: unknown, b: unknown) => { meter = Number(m) === 3 ? 3 : 4; const t = Math.round(Number(b)); if (t) bpm = Math.max(BPM[0], Math.min(BPM[1], t)); };
   const hand = (s: unknown, t: unknown, f: unknown) => { shuffle = f === true || f === 'shuffle'; strum = patternOf(s).id; flat = t === true || t === 'strummed'; };
   const take = (text: string) => { song = { slots: readSong(text, meter), at: 0 }; if (!song.slots.length) song.at = -1; };
-  try { const s = JSON.parse(localStorage.getItem(STORE) || '{}'); paged = s.rows === true; if (linked === null) { time(s.meter, s.bpm); hand(s.strum, s.flat, s.shuffle); take(String(s.row ?? '')); if (s.file) asCame = song.slots; } } catch { /* no storage */ }
+  // (this tab's own song, else the last one worked on in any)
+  try { const s = JSON.parse(sessionStorage.getItem(STORE) || localStorage.getItem(STORE) || '{}'); paged = s.rows === true; if (linked === null) { time(s.meter, s.bpm); hand(s.strum, s.flat, s.shuffle); take(String(s.row ?? '')); if (s.file) asCame = song.slots; } } catch { /* no storage */ }
   if (linked !== null) { time(q.get('meter'), q.get('bpm')); hand(q.get('strum'), q.get('triads'), q.get('feel')); take(linked); }
+  /** the page's address, with the song in it (a link to it) or without */
+  function address(whole: boolean): string {
+    const u = new URL(location.href), set = (k: string, v: string) => { if (whole && song.slots.length && v) u.searchParams.set(k, v); else u.searchParams.delete(k); };
+    set('row', writeSong(song.slots, meter)); set('meter', meter === 4 ? '' : String(meter)); set('bpm', bpm === TEMPO ? '' : String(bpm)); set('strum', strum === STRUM ? '' : strum); set('triads', flat ? 'strummed' : ''); set('feel', shuffle ? 'shuffle' : '');
+    return u.href;
+  }
   function keep(worked = true) {
-    const row = writeSong(song.slots, meter), on = host.read().open && song.slots.length > 0;
+    const row = writeSong(song.slots, meter);
     try {
       if (worked && !mine) { mine = true; const old = localStorage.getItem(STORE), r = old && JSON.parse(old).row; if (r && r !== linked) localStorage.setItem(`${STORE}-before`, old); }
-      if (mine) localStorage.setItem(STORE, JSON.stringify({ row, meter, bpm, strum, flat, shuffle, rows: paged, ...(song.slots === asCame ? { file: 1 } : {}) }));
+      if (mine) for (const s of [localStorage, sessionStorage]) s.setItem(STORE, JSON.stringify({ row, meter, bpm, strum, flat, shuffle, rows: paged, ...(song.slots === asCame ? { file: 1 } : {}) }));
       // (a linked song not worked on: the view chosen is the user's all the same, their own song untouched)
       else localStorage.setItem(STORE, JSON.stringify({ ...JSON.parse(localStorage.getItem(STORE) || '{}'), rows: paged }));
     } catch { /* no storage */ }
-    const u = new URL(location.href), set = (k: string, v: string) => { if (on && v) u.searchParams.set(k, v); else u.searchParams.delete(k); };
-    set('row', row); set('meter', meter === 4 ? '' : String(meter)); set('bpm', bpm === TEMPO ? '' : String(bpm)); set('strum', strum === STRUM ? '' : strum); set('triads', flat ? 'strummed' : ''); set('feel', shuffle ? 'shuffle' : '');
-    if (u.href !== location.href) try { history.replaceState(history.state, '', u); } catch { /* the browser limits how often */ }
+    // (the address holds no song, so it stays short (F284); a link's stays true to the page until its song is worked on)
+    if (worked) { const u = address(false); if (u !== location.href) try { history.replaceState(history.state, '', u); } catch { /* the browser limits how often */ } }
   }
 
   // ---- drawn
@@ -261,7 +267,7 @@ export function makeComposer(host: Host) {
     const move = H('select', { class: 'cmove', 'aria-label': 'Move it to another key' }, H('option', { value: '' }, 'Move to another key …'),
       ...[...Array(11).keys()].map(i => tonicName(mod(pcOf(key.tonic) + i + 1, 12), key.kind, key.mode)).map(t => H('option', { value: t }, host.called(t)))) as HTMLSelectElement;
     move.addEventListener('change', () => { const t = move.value; if (!t) return; menu = null; homes.set(song, key.tonic); edit(x => ({ slots: moveSong(x.slots, key.tonic, t), at: x.at }), false); host.move(t); tell(); });
-    const link = line(() => { const p = navigator.clipboard?.writeText(location.href), say = (t: string) => { link.textContent = t; }; if (p) p.then(() => say('Link copied'), () => say('Copy it from the address bar')); else say('Copy it from the address bar'); }, 'Copy a link to it');
+    const link = line(() => { const to = address(true), p = navigator.clipboard?.writeText(to), say = (t: string) => { link.textContent = t; }, no = () => { try { history.replaceState(history.state, '', to); } catch { /* */ } say('Copy it from the address bar'); }; if (p) p.then(() => say('Link copied'), no); else no(); }, 'Copy a link to it');
     // in groups by what they act on (F158): playing, the count, putting in, the chord chosen, history; the view at the right
     const group = (name: string, cls: string, ...kids: Node[]) => H('div', { class: `cgrp ${cls}`, role: 'group', 'aria-label': name }, ...kids);
     const scrolled = bar.querySelector('.cmenu')?.scrollTop ?? 0;
@@ -567,7 +573,7 @@ export function makeComposer(host: Host) {
   });
   // (in rows, or where one row no longer holds it: laid out again when the window's width, or the room over the neck, changes)
   new ResizeObserver(() => { const w = scroll.clientWidth; if (!stop && w && w !== wide && (rows || over !== tooLong())) requestAnimationFrame(draw); }).observe(scroll);
-  return { el, inRows: () => rows && host.read().open, /** the window's height changed */ fit() { if (rows && host.read().open) scroll.style.height = `${host.height(barL[barL.length - 1] + 1, rowH())}px`; }, linked: linked !== null && song.slots.length > 0, draw, paint, keep: () => keep(false), halt, /** played, or paused where it is: Space, from anywhere (F187) */ toggle, count: () => song.slots.filter(s => s.name).length,
+  return { el, inRows: () => rows && host.read().open, /** the window's height changed */ fit() { if (rows && host.read().open) scroll.style.height = `${host.height(barL[barL.length - 1] + 1, rowH())}px`; }, linked: linked !== null && song.slots.length > 0, draw, paint, keep: () => keep(false), /** the address that opens this page with its song */ link: () => address(true), halt, /** played, or paused where it is: Space, from anywhere (F187) */ toggle, count: () => song.slots.filter(s => s.name).length,
     /** chords put in from anywhere else in the app: where they begin on the very chord chosen here, it is not put in twice (F124) */
     take(cs: TypedChord[]) { const s = here(), on = s?.name ? chordOf(s.name) : null, all = on && cs.length > 1 && sameChord(cs[0], on) ? cs.slice(1) : cs; add(cs.length === 1 ? [slotOf(cs[0])] : all.map(c => ({ name: c.name, beats: meter })), false, all !== cs); },
     /** a form put in, each chord for its part of a bar (F213): in 3/4 a bar of two chords is 2 beats and 1 */
