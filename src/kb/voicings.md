@@ -13,7 +13,7 @@ For a chord in the box picked, the app lists the shapes you can actually play th
 - the bass (lowest note) is the chord's root, or the bass a slash chord names (C/G)
 - the strings played are adjacent; from Intermediate also the drop-3 voicings (root, 7th, 3rd, 5th), the 5th string muted by the finger on the root: 3x343x (G7), 3x443x (Gmaj7), 3x333x (Gm7, a ring-finger barre: 2 x 3 3 3), 7x776x (Bø7)
 - the fretted notes lie within four frets (at most 3 frets from the lowest to the highest), for at most 4 fingers; one finger can bar several strings at the same fret
-- open strings may ring between fretted notes (A7 x02020), but never under a barre
+- open strings may ring between fretted notes (A7 x02020), but never under a barre; up the neck too, where a box has no other shape of the chord and such a one lies well (Dadd9add11 x54055, Emadd9 075077)
 - every note of the chord is there, except that a chord of four notes or more may leave out its 5th, a 13th its 9 (a minor 13th its 11 too), and an 11th with a major 3rd is played without that 3rd, as guitarists do
 
 Example: in C major's A box (frets 2–6), G is the E-shape barre at fret 3, 355433. G's A shape is the barre at fret 10, x-10-12-12-12-10, in the D box.

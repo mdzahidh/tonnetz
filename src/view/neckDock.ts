@@ -27,7 +27,7 @@ import { closeButton, H, S, starPath } from './svg';
 import { INTERVALS, intervalNote, ordinal, pcOf, pretty, spellUp } from './theory';
 import { carriesAll, fingerMoves, fingerTravel, leastMove, leastTravel, steps, voiceSaid, voicesOf } from './shapeMoves';
 import type { Key } from './transitions';
-import { alteredInBox, bluesInBox, boxes, boxShapes, chordShapeIn, closeTriads, fingersFor, fretString, inBox, LAST_FRET, scaleInBox, shapeOf, threeOn, TUNING, type Box, type Voicing } from './voicings';
+import { alteredInBox, bluesInBox, boxes, boxShapes, chordShapeIn, closeTriads, fingersFor, fretString, inBox, LAST_FRET, scaleInBox, shapeOf, shapesInBoxes, threeOn, TUNING, type Box, type Voicing } from './voicings';
 
 
 
@@ -461,6 +461,11 @@ export function renderDock(el: HTMLElement, o: DockInput) {
       const ts = closeTriads(q[Math.min(pickOf(c!, 'triad'), q.length - 1)].pcs, LAST_FRET).filter(x => x.set === st.set), lies = (b: Box) => ts.some(x => inBox(x.frets, b) || (!!b.again && inBox(x.frets, b.again))), now = all[boxIndex()];
       if (!lies(now)) { const to = all.map((b, i) => ({ i, far: Math.abs(b.lo - now.lo) })).filter(x => lies(all[x.i])).sort((x, y) => x.far - y.far)[0]; if (to) { turnBox(to.i); high = false; } }
     }
+    // (nor on an empty neck where another box has a shape of it: a box with none cannot be picked, F310)
+    if (on && on !== seen && !triadsOn && !allOn && !ask?.fresh) {
+      const l = shapesInBoxes(c!, all, beginner), p = parts(c!), has = (i: number) => l[i].length > 0 || !!all[i].again && boxShapes(p.pcs, p.bass, p.optional, all[i].again!, p.voice, !beginner).length > 0, now = boxIndex();
+      if (!has(now)) { const to = all.map((b, i) => ({ i, far: Math.abs(b.lo - all[now].lo) })).filter(x => has(x.i)).sort((x, y) => x.far - y.far)[0]; if (to) { turnBox(to.i); high = false; } }
+    }
     seen = on;
   }
   const bx = all[boxNow()];
@@ -487,7 +492,7 @@ export function renderDock(el: HTMLElement, o: DockInput) {
   // saying why; a string set with no triad in the box is dimmed in the row over the neck
   const p = v === 'chord' ? parts(c!) : null;
   const fit = (b: typeof bx) => boxShapes(p!.pcs, p!.bass, p!.optional, b, p!.voice, !beginner);     // drop-3 voicings from Intermediate (decision 9)
-  const shapesIn = v === 'chord' && shapeOn ? all.map(b => fit(b)) : null;
+  const shapesIn = v === 'chord' && shapeOn ? shapesInBoxes(c!, all, beginner) : null;
   const minorChord = v === 'chord' && c!.formula.includes('♭3') && !c!.formula.includes('3');
   // the shape in the copy: the one drawn at the nut moved 12 frets, its open strings fretted at the 12th (the open C
   // x32010 becomes x-15-14-12-13-12), where a hand holds it there; else the copy's own first shape. Where the home
@@ -600,11 +605,11 @@ export function renderDock(el: HTMLElement, o: DockInput) {
     if (!both || !pr2) return null;
     const m = pr2.items[1].close || !pr2.items[0].close ? 1 : 0, into = m === 0, [cm, cf, fixed] = m ? [both.cb, both.ca, both.a] : [both.ca, both.cb, both.b], mine = m === pr2.on;
     interface At { frets: Frets; box: number; up: boolean; k: number; key: string; set: number }
-    const q = parts(cm), tri = mine ? triT && { pcs: triT.pcs, name: triT.name } : null, pcs3 = triadsOn ? tri?.pcs ?? both.theirTriadPcs : null, name3 = tri?.name ?? both.theirTriad;
+    const tri = mine ? triT && { pcs: triT.pcs, name: triT.name } : null, pcs3 = triadsOn ? tri?.pcs ?? both.theirTriadPcs : null, name3 = tri?.name ?? both.theirTriad;
     const lift = (fr: Frets, b: Box) => { const up = fr.map(f => (f === null ? null : f + 12)); return inBox(up, b) && fingersFor(up) ? up : null; };
-    const at = all.flatMap((b, i): At[] => {
+    const its = triadsOn ? [] : shapesInBoxes(cm, all, beginner), at = all.flatMap((b, i): At[] => {
       if (triadsOn) return (pcs3 ? closeTriads(pcs3, LAST_FRET) : []).filter(x => inBox(x.frets, b)).map((x, _, l) => ({ frets: Array.from({ length: 6 }, (_, s) => x.frets[s - x.set] ?? null), box: i, up: false, k: l.filter(y => y.set === x.set).indexOf(x), key: `${name3} ${x.set} ${b.lo}`, set: x.set }));
-      return boxShapes(q.pcs, q.bass, q.optional, b, q.voice, !beginner).flatMap((w, k) => { const up = b.again && !b.up ? lift(w.frets, b.again) : null; return [{ frets: w.frets, box: i, up: false, k, key: `${b.lo}`, set: st.set }, ...(up ? [{ frets: up, box: i, up: true, k, key: `${b.lo}`, set: st.set }] : [])]; });
+      return its[i].flatMap((w, k) => { const up = b.again && !b.up ? lift(w.frets, b.again) : null; return [{ frets: w.frets, box: i, up: false, k, key: `${b.lo}`, set: st.set }, ...(up ? [{ frets: up, box: i, up: true, k, key: `${b.lo}`, set: st.set }] : [])]; });
     });
     const at3 = (c: TypedChord, g: Frets): TypedChord => { if (!triadsOn) return c; const has = new Set(g.flatMap((f, s) => (f === null ? [] : [pcAt(s, f)]))), ix = c.notes.flatMap((n, i) => (has.has(pcOf(n)) ? [i] : [])); return { ...c, notes: ix.map(i => c.notes[i]), formula: ix.map(i => c.formula[i]) }; };
     const now = m ? both.b : both.a, smooth = leastMove(fixed, at3(cf, fixed), at3(cm, now), into, at), easy = leastTravel(fixed, into, at), travel = into ? fingerTravel(now, fixed) : fingerTravel(fixed, now), told = into ? voicesOf(now, fixed).total : voicesOf(fixed, now).total;

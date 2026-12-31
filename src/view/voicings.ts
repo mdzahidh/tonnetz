@@ -313,6 +313,36 @@ export const boxShapes = (tones: number[], bass: number, optional: number[], b: 
   return [...main, ...more.sort(order)];
 };
 
+/** The one shape with open strings ringing among notes up the neck that is practical in a box where the movable shapes give none (F310):
+ *  Dadd9add11 x54055, Emadd9 075077. Strict, so that nothing is offered only because it is possible: four strings or more side by
+ *  side, one or more of them open and two to four fingers on the rest, within three frets of each other; every note of the chord
+ *  there (its 5th left out only with a 7th in it, as elsewhere); each string at least as high as the one below it, with no gap over
+ *  an octave but over the bass, no 2nd at the bottom, and at most one half step between two strings; and well voiced, as every shape is */
+export function openShape(p: ReturnType<typeof partsOf>, b: Box, seventh: boolean): Voicing | null {
+  if (b.lo === 0 || b.hi > 12) return null;
+  const opts = TUNING.map(t => [0, ...Array.from({ length: b.hi - b.lo + 1 }, (_, i) => b.lo + i)].filter(f => p.pcs.includes(mod(t + f, 12))));
+  let best: [number, Voicing] | null = null;
+  blocks(opts, p.bass, fr => {
+    const midi = fr.flatMap((f, s) => (f === null ? [] : [TUNING[s] + f])), held = fr.filter((f): f is number => !!f), n = midi.length;
+    if (n < 4 || held.length === n || held.length < 2 || held.length > 4 || Math.max(...held) - Math.min(...held) > 2) return;
+    const got = new Set(midi.map(m => mod(m, 12))), steps = midi.slice(1).map((m, i) => m - midi[i]);
+    if (!p.pcs.every(x => got.has(x) || seventh && p.optional.includes(x)) || steps.some((d, i) => d < 0 || i > 0 && d > 12) || steps[0] < 3 || steps.filter(d => d === 1).length > 1) return;
+    const fg = fingering(fr); if (!fg) return;
+    const v: Voicing = { frets: fr, midi, pos: Math.min(...held), ...fg }; if (misvoiced(v, p.voice) || oddSplit(v)) return;
+    const score = got.size * 20 + n * 10 - fg.fingers * 3 - (Math.max(...held) - Math.min(...held)) + new Set(midi).size * 2 + standardness(fr) * 40;
+    if (!best || score > best[0]) best = [score, v];
+  });
+  return best && (best as [number, Voicing])[1];
+}
+/** a chord's shapes in each of the key's boxes, as the neck offers them; a box that has none, here or 12 frets up, takes the practical one
+ *  with open strings, where there is one that no other box shows. At Beginner only a chord with no shape anywhere has it */
+export function shapesInBoxes(c: TypedChord, bs: Box[], beginner: boolean): Voicing[][] {
+  const p = partsOf(c), of = (b: Box) => boxShapes(p.pcs, p.bass, p.optional, b, p.voice, !beginner), out = bs.map(of), seventh = c.formula.some(f => /^[♭𝄫]?7$/.test(f));
+  if (beginner && out.some(l => l.length)) return out;
+  bs.forEach((b, i) => { if (out[i].length || b.again && of(b.again).length) return; const v = openShape(p, b, seventh); if (v && !out.some(l => l.some(w => fretString(w) === fretString(v)))) out[i] = [v]; });
+  return out;
+}
+
 /** a shape no chart gives that splits the hand: fretted notes on both sides of two or more open strings ringing
  *  between them (F6/9 100011: the index on the 6th string, the middle and ring on the top two; A♭mMaj7 421003). It
  *  comes after a shape that keeps the hand together (F6/9 xx3233), however many strings that one has (RR2F15). A

@@ -445,3 +445,28 @@ describe('F35, F157: every box that is whole within 22 frets again, 12 frets up 
     expect(sib35(pcs, g).every(([, f]) => f >= 12 && f <= 16)).toBe(true);
   });
 });
+
+import { openShape, shapesInBoxes } from '../src/view/voicings';
+import { SYMBOLS } from '../src/view/chordText';
+describe('F310: open strings among notes up the neck, only where a box has no other shape and a player would use it (VOIC-5)', () => {
+  const get = (n: string) => { const r = readChord(n); if (!r.ok) throw new Error(n); return r.chord; }, G = boxes(7, false);
+  const at = (n: string, bs = G, beginner = false) => shapesInBoxes(get(n), bs, beginner).map(l => l.map(fs_));
+  it('Dadd9add11 in G is x54055, at every level; Emadd9 075077; Em7 in frets 5 and up 055000', () => {
+    for (const b of [false, true]) expect(at('Dadd9add11', G, b).flat()).toEqual(['x54055']);
+    const all = (n: string) => Array.from({ length: 12 }, (_, k) => at(n, boxes(k, false)).flat()).flat(); expect(all('Emadd9')).toContain('075077'); expect(all('Em7')).toContain('055000');
+  });
+  it('in every key, for every chord the app names: a box that had a shape is as it was; each new one is playable, whole, in order from the bass up, and in one box only', () => {
+    const bad: string[] = []; let n = 0;
+    for (const sym of [...CHORD_TYPES.map(t => t.sym), ...SYMBOLS]) for (const r of ['C', 'C#', 'D', 'Eb', 'E', 'F', 'F#', 'G', 'Ab', 'A', 'Bb', 'B']) { const c = get(r + sym.replace(/♯/g, '#').replace(/♭/g, 'b')), p = partsOf(c), sev = c.formula.some(f => /^[♭𝄫]?7$/.test(f));
+      for (let k = 0; k < 12; k++) { const bs = boxes(k, false), now = shapesInBoxes(c, bs, false); bs.forEach((b, i) => { const was = boxShapes(p.pcs, p.bass, p.optional, b, p.voice, true).map(fs_); if (was.length) { if (now[i].map(fs_).join() !== was.join()) bad.push(`${c.name} ${b.lo}: changed`); return; }
+        for (const v of now[i]) { n++; const held = v.frets.filter((f): f is number => !!f), pcs = new Set(v.midi.map(m => m % 12)), say = (ok: boolean, why: string) => { if (!ok) bad.push(`${c.name} ${fs_(v)}: ${why}`); };
+          say(v.frets.includes(0) && held.length >= 2 && held.length <= 4 && Math.max(...held) - Math.min(...held) <= 2 && v.midi.length >= 4 && !!fingersFor(v.frets), 'the hand'); say(held.every(f => f >= b.lo && f <= b.hi), 'outside its box');
+          say(v.midi.every((m, j) => !j || m >= v.midi[j - 1]) && v.midi[0] % 12 === p.bass && [...pcs].every(x => p.pcs.includes(x)) && p.pcs.every(x => pcs.has(x) || sev && p.optional.includes(x)), 'its notes');
+          say(now.flat().filter(w => fs_(w) === fs_(v)).length === 1, 'twice'); } }); } }
+    expect(bad.slice(0, 10)).toEqual([]); expect(n).toBeGreaterThan(300);
+  }, 60000);
+  it('a chord with no open string in it has none, nor is one offered at the nut or past the 12th fret; at Beginner only a chord with no shape at all has one', () => {
+    const p = partsOf(get('F#')); for (const b of G) expect(openShape(p, b, false)).toBe(null); expect(openShape(partsOf(get('E')), { shape: '', lo: 11, hi: 14 }, false)).toBe(null); expect(openShape(partsOf(get('E')), { shape: '', lo: 0, hi: 4 }, false)).toBe(null);
+    for (let k = 0; k < 12; k++) { const bs = boxes(k, false), q = partsOf(get('Em')); expect(at('Em', bs, true)).toEqual(bs.map(b => boxShapes(q.pcs, q.bass, q.optional, b, q.voice, false).map(fs_))); }
+  });
+});

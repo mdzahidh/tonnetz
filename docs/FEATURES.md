@@ -131,7 +131,7 @@ these tables, so keep the format exactly.
 | neck-card | Each chord on the neck: a card with its bass, shapes and notes, by its arrow or a right click, and a button that plays the shape shown (`neckDock.ts`, `menu.ts`, `play.ts`) | NECK-15, NECK-16 |
 | neck-grip | A chord put on the strings by hand, or a shape changed, named as it changes, with the player's own fingers (`gripEdit.ts`, `gripRead.ts`, `myFingers.ts`) | NECK-17, NECK-18 |
 | chord-shapes | A chord's shapes in each box, the standard one first (`voicings.ts`, `chordShapes.ts`) | VOIC-1, VOIC-2 |
-| fingerings | Which finger goes where (`voicings.ts`) | VOIC-3 |
+| fingerings | Which finger goes where (`voicings.ts`) | VOIC-3, VOIC-5 |
 | close-triads | A chord's triads on every string set (`voicings.ts`, `neckDock.ts`) | VOIC-4 |
 
 ### BLUES — The blues
