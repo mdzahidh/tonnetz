@@ -2658,7 +2658,8 @@ export const SCENARIOS = [
   { name: 'no-system-menu', finding: 'F261', does: 'Right-click the empty map, a button, the panel\'s text, and, in the book, a word and a figure: the browser\'s own menu does not open, and no word is left selected. Right-click a chord box: the browser\'s menu opens there, to paste. Select a sentence of the book and right-click it: the browser\'s menu opens, to copy, and the sentence stays selected.',
     async run(t) { const bad = [], say = (ok, m) => { if (!ok) bad.push(m); }, pg = await t.open('/?chord=G#0', { viewport: { width: 1440, height: 900 } });
       // (the last to hear of it says whether the browser's menu would open, and stops it: a test has nobody to close it)
-      const watch = p => p.evaluate(() => { window.__open = null; addEventListener('contextmenu', e => { window.__open = !e.defaultPrevented; e.preventDefault(); }); });
+      // (the app's own rule comes a moment after the page: heard after it, never before)
+      const watch = async p => { await p.waitForLoadState('networkidle'); await p.waitForTimeout(300); await p.evaluate(() => { window.__open = null; addEventListener('contextmenu', e => { window.__open = !e.defaultPrevented; e.preventDefault(); }); }); };
       const press = async (p, l, o = {}) => { await p.evaluate(() => { window.__open = null; }); await l.click({ button: 'right', ...o }); await p.waitForTimeout(120); return p.evaluate(() => ({ open: window.__open, sel: String(getSelection()) })); };
       await watch(pg); let r = await press(pg, pg.locator('svg.map'), { position: { x: 6, y: 6 }, force: true }); say(!r.open, 'over the empty map');
       r = await press(pg, pg.locator('button[data-level=advanced]')); say(r.open === false, 'on a button'); r = await press(pg, pg.locator('aside.panel .pane:not([hidden]) h2:visible').first()); say(!r.open && !r.sel, `on the panel: ${JSON.stringify(r)}`);
