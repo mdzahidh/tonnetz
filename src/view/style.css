@@ -1417,8 +1417,8 @@ svg.map .seam path, .seam-key path { fill: var(--accent); }
 @container (max-width: 960px) { .dock-comp .cbar { column-gap: 3px; padding-left: 142px; padding-right: 5px; } .cbar .cicon { width: 23px; } .cbar .cicon.play { width: 28px; } .cbar .cgap { display: none; } .cbar .cg-view { margin-left: auto; } .cbar .ck { display: none; } .cgrp .ctempo { padding: 0 2px; } .cgrp > .ctime { padding: 0 5px; min-width: 0; } }
 /* the strum (F212): the button is a bar of it, the menu each pattern's; in a narrow dock the button is an icon */
 .cstrum { display: inline-flex; align-items: center; padding: 0 5px; border: 0; background: none; color: var(--ink); cursor: pointer; } .cstrum:hover, .cstrum[aria-expanded="true"] { background: var(--soft); }
-.cstrum > svg:last-child { display: none; } .cstrokes { flex: none; } .cstrokes .sb { opacity: .45; } .cstrokes path { transition: color .28s, opacity .28s; } .cstrokes .sg { opacity: 0; stroke-width: 7px; }
-/* a stroke lights up as it is heard, on a dark display: down amber, up cyan, a muted one by its ✕; and fades (F287) */
+.cstrum > svg:last-child { display: none; } .cstrokes { flex: none; } .cstrokes .sb { opacity: .45; } .cstrokes path { transition: color .07s, opacity .07s; } .cstrokes .sg { opacity: 0; stroke-width: 7px; }
+/* a stroke lights up as it is heard, on a dark display: down amber, up cyan, a muted one by its ✕; and is out before the next (F287) */
 .face { box-sizing: content-box; padding: 4px 3px 3px; border-radius: 5px; background: var(--lamp); color: var(--unlit); }
 .cstrokes .on { transition: none; stroke-width: 3; } .cstrokes .sg.on { opacity: .45; stroke-width: 8px; } .d.on { color: var(--down); } .u.on { color: var(--up); }
 .ckey { position: absolute; height: 16px; padding: 0; border: 0; border-left: 3px solid var(--home); border-radius: 3px; background: var(--soft); color: var(--ink); font-family: inherit; font-size: var(--fs-caption); font-weight: 700; line-height: 16px; text-align: left; cursor: pointer; } .ckey span { position: sticky; left: 8px; padding: 0 6px; white-space: nowrap; } .ckey:hover { background: var(--line); }
