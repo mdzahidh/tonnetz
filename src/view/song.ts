@@ -173,11 +173,17 @@ export function put({ slots, at }: Song, add: Slot[]): Song {
 export function putAt(song: Song, add: Slot[], beat: number): Song {
   const { slots } = song;
   if (!add.length || !slots.length) return put(song, add);
-  const i = slotAt(slots, beat), here = slots[i], past = beat >= lengthOf(slots);
-  if (!past && !here.name && add[0].name) return put({ slots, at: i }, add);
-  const gap = past || beat - startOf(slots, i) >= here.beats / 2 ? i + 1 : i;
+  const { rest, gap } = landing(slots, beat);
+  if (rest >= 0 && add[0].name) return put({ slots, at: rest }, add);
   return keep([...slots.slice(0, gap), ...joined(add, slots[gap - 1], slots[gap]), ...slots.slice(gap)], gap + add.length - 1);
 }
+/** where the marker puts a chord: the rest it stands in (-1: none), and the place between two slots */
+export function landing(slots: Slot[], beat: number): { rest: number; gap: number } {
+  if (!slots.length || beat >= lengthOf(slots)) return { rest: -1, gap: slots.length };
+  const i = slotAt(slots, beat), late = beat - startOf(slots, i) >= slots[i].beats / 2; return { rest: slots[i].name ? -1 : i, gap: late ? i + 1 : i };
+}
+/** the beat a chord put in at the marker comes to stand at */
+export const landsOn = (slots: Slot[], beat: number, name = true) => { const { rest, gap } = landing(slots, beat); return startOf(slots, name && rest >= 0 ? rest : gap); };
 const restFor = (s: Slot, beats: number): Slot => ({ name: null, beats, ...(s.rep ? { rep: s.rep } : {}), ...(s.strum ? { strum: s.strum } : {}), ...(s.key ? { key: s.key } : {}), ...(s.meter ? { meter: s.meter } : {}) });
 /** a passage given a strum of its own; '': the song's again */
 export const strumSpan = (song: Song, a: number, z: number, strum: string): Song => ({ ...song, slots: song.slots.map((s, i) => { if (i < a || i > z) return s; const { strum: _, ...bare } = s; return strum ? { ...bare, strum } : bare; }) });
@@ -266,10 +272,10 @@ export function repeatPassage({ slots, at }: Song, a: number, z: number): Song {
   if (slots.slice(a, z + 1).some(s => s.rep)) return { slots, at };
   const rep = { n: 2 }; return { slots: slots.map((s, i) => (i >= a && i <= z ? { ...s, rep } : s)), at };
 }
-/** a passage put in at the marker, each chord for its own time: a rest there gives way to it, what is left of the rest staying a rest */
-export function putPassage(song: Song, add: Slot[], beat: number): Song {
+/** a passage put in at the marker, each chord for its own time: a rest there gives way to it, what is left of the rest staying a rest. One chord alone (`least`) fills the rest, unless its length was said */
+export function putPassage(song: Song, add: Slot[], beat: number, least = 2): Song {
   const { slots } = song, i = slots.length ? slotAt(slots, beat) : -1, here = slots[i];
-  if (add.length < 2 || !here || here.name || beat >= lengthOf(slots)) return putAt(song, add, beat);
+  if (add.length < least || !here || here.name || beat >= lengthOf(slots)) return putAt(song, add, beat);
   const left = here.beats - lengthOf(add);
   return keep([...slots.slice(0, i), ...joined(add, here, here), ...(left > 0 ? [restFor(here, left)] : []), ...slots.slice(i + 1)], i + add.length - 1);
 }

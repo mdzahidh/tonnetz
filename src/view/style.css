@@ -1362,6 +1362,10 @@ svg.map .seam path, .seam-key path { fill: var(--accent); }
 .cg-view .cmenu { left: auto; right: 0; } .cg-count .cmenu { overflow-y: auto; } .cmenu.up { top: auto; bottom: calc(100% + 5px); }
 .cmenu button, .cmove { display: flex; gap: 10px; align-items: baseline; width: 100%; padding: 7px 9px; border: 0; border-radius: 7px; background: none; color: var(--ink); font: inherit; font-size: var(--fs-ui); text-align: left; cursor: pointer; }
 .cmenu button:hover, .cmove:hover { background: var(--soft); }
+/* chords typed in a row (F313) */
+.cg-add .cmenu { width: 330px; box-sizing: border-box; } .ctypes { padding: 4px 4px 2px; } .ctypes + button { margin-top: 5px; }
+.ctype { box-sizing: border-box; width: 100%; height: 36px; padding: 0 10px; border: 1.5px solid var(--line-strong); border-radius: 7px; background: var(--card); color: var(--ink); font: inherit; font-size: var(--fs-body); font-weight: 600; } .ctype:focus { outline: 2px solid var(--accent); outline-offset: -1px; } .ctype::placeholder { font-weight: 400; color: var(--mute); }
+.cmenu .ctype-said { margin: 7px 3px 3px; font-size: var(--fs-small); line-height: 1.5; color: var(--ink-2); overflow-wrap: anywhere; } .ctype-said b { min-width: 0; color: var(--ink); } .ctype-said kbd { font: inherit; font-weight: 600; color: var(--ink); } .cmenu .ctype-said.bad { color: #b42318; font-weight: 600; }
 .cmenu b { min-width: 52px; } .cmenu p { margin: 6px 9px; font-size: var(--fs-ui); }
 /* what came in from a file, or why nothing did (F272) */
 .cfile { display: flex; align-items: flex-start; gap: 10px; padding: 7px 10px 8px 16px; border-top: 1px solid var(--line); background: var(--soft); font-size: var(--fs-ui); }
