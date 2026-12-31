@@ -563,7 +563,7 @@ for (const ev of ['pointerdown', 'focus', 'click'] as const) fbLink.addEventList
 
 app.append(
   // one bar: the title, the two views, then the home key; the knowledge base at its right
-  H('header', {}, H('div', { class: 'brand' }, H('div', { class: 'name' }, H('h1', {}, 'Tonnetz'), whatsNew(usedBefore, /[?&](chord|note|row|kb)=/.test(location.search)), H('p', { class: 'tagline' }, 'a map of harmony for guitar')), modeSeg, H('div', { class: 'pick' }, homePick, rootBtns, keyGrid), scaleStrip),
+  H('header', {}, H('div', { class: 'brand' }, H('div', { class: 'name' }, H('h1', {}, 'Tonnetz'), whatsNew(usedBefore, /[?&](chord|note|row|kb)=/.test(location.search)), H('p', { class: 'tagline' }, 'where songs find their harmony')), modeSeg, H('div', { class: 'pick' }, homePick, rootBtns, keyGrid), scaleStrip),
     H('div', { class: 'hd-tools' }, levelSeg, ghLink, fbLink)),
   toolbar, stage);
 

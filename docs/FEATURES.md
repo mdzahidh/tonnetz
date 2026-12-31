@@ -246,7 +246,7 @@ these tables, so keep the format exactly.
 |---|---|---|
 | small-controls | Visible, hittable controls with the right cursor | FAM-1 |
 | keyboard | Tab, focus and Esc | FAM-2 |
-| name | The app's name, Tonnetz, and what it is, "a map of harmony for guitar" | FAM-3 |
+| name | The app's name, Tonnetz, and what it is, "where songs find their harmony" | FAM-3 |
 
 ### PLAT — Every browser
 

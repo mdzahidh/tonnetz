@@ -34,7 +34,7 @@ async function torus(pg, base) {
 }
 
 export async function readmePictures(playwright, base, only) {
-  const browser = await playwright.webkit.launch(), page = async () => (await browser.newContext({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 2, colorScheme: 'light' })).newPage();
+  const browser = await playwright.webkit.launch(), page = async () => { const c = await browser.newContext({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 2, colorScheme: 'light' }); await c.addInitScript(() => localStorage.setItem('tonnetz-tour', '1')); return c.newPage(); };
   const told = f => console.log(`${f}  ${Math.round(statSync(f).size / 1024)} KB`), wanted = n => !only.length || only.includes(n);
   for (const p of PICTURES.filter(p => wanted(p.name))) {
     const pg = await page(), file = join(OUT, p.name + '.png'); pg.setDefaultTimeout(8000); await pg.goto(base + p.at); await pg.waitForSelector('.mapwrap svg'); await pg.click('button[data-level="intermediate"]'); await pg.waitForTimeout(900);

@@ -1,9 +1,14 @@
 # Tonnetz
 
-**A map of harmony for guitar.** Every major and minor chord is a triangle on one map. A key is a small region of
-it, and moving from chord to chord is moving across it. Pick a chord and Tonnetz tells you what it does in your key,
-where it wants to go, and where it sits under your hands on the neck. Put chords in a row, hear them strummed, and
-take the song with you.
+**Where songs find their harmony.** Harmony is the ground a song stands on: the voice and the lead play over it, and it
+carries the story, where the song rests and where it turns. Tonnetz is a space to find that ground. Wander over a map
+where near chords are near, hear each one, see why it works and where it sits under your hands, and keep what you like.
+
+It is for songwriters and composers looking for the next chord, and for teachers and players who want to know why it
+works. It is not a tab editor: when the harmony is there, take the song to Guitar Pro, to a notation program or to your
+studio, and finish it there. Guitar is the first instrument it plays.
+
+New to such a map? The app offers a tour in a minute: you build a progression, hear it, and make it yours.
 
 **[Open Tonnetz →](https://mdzahidh.github.io/tonnetz/)** It runs in the browser on a laptop or desktop screen, in
 Safari or Chrome. Nothing to install, no account.
@@ -31,7 +36,7 @@ Everything that changed is in the [release log](RELEASES.md).
 The *Tonnetz* ("tone network") is a lattice of notes first drawn by Leonhard Euler in 1739. Perfect fifths run to
 the right, major thirds up the slant, minor thirds down it, so every major and minor triad is a small triangle.
 Chords that share notes sit side by side, and the smoothest moves between chords are the shortest steps on the map.
-Tonnetz turns that lattice into an instrument for guitarists and their teachers.
+Tonnetz turns that lattice into an instrument for finding harmony.
 
 ### Write a song
 

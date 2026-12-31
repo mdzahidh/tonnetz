@@ -17,14 +17,33 @@ tensions and the points marked *added* are Claude's reading, for him to correct.
 
 ## 1. What Tonnetz is for, and for whom
 
-Tonnetz is a working instrument for understanding harmony on the guitar: the twelve notes, the chords they make
+**Tonnetz is a creative space for harmony.** Harmony is the ground a song stands on: the lead and the voice play over
+it, and it carries the song's story, where it rests, where it turns, where it changes key. Tonnetz is where that
+ground is found and shaped, by ear and by hand, before the song is worked out in full elsewhere (Zahid, feedback
+F291, 2026-12-30).
+
+It is also a working instrument for understanding harmony: the twelve notes, the chords they make
 and the moves between those chords, drawn as one map and read from whichever key the player is in, with every
 chord, note, move and shape one click away.
 
+**What it is not.** It is not a tab or score editor, nor a studio. The detail of a finished song (its lead, its parts, its
+engraving) belongs to tools made for that, such as Guitar Pro, and a song goes there from here as a file. A feature
+that would make Tonnetz a second one of those is turned down; one that helps find or shape the harmony is welcome.
+
+**Guitar is the first instrument, not the only one.** The map, the moves and the Composer are about harmony; the neck is how
+it is played today. Others may follow. Nothing in what the app says of harmony may depend on the guitar without
+saying so.
+
 **Who uses it:**
+- **Songwriters and composers**, professionals among them: to find the harmony under a tune or a lyric, to try the chord
+  they would not have thought of, and to shape how a song turns.
 - **Professional music teachers**, to teach with: in a lesson, on a shared screen, as something to send a
   student home with.
 - **Musicians, mostly guitarists, at every level**, from a beginner to a highly professional player.
+
+**Why it is needed.** Many tools suggest chords, and many write them down. Tonnetz joins four things that are usually
+apart: a map on which near chords are near, the reason a chord works, the shape of it under the hand, and the user's own
+ear as the judge. (Others do parts of this, so the app never claims to be the only one.)
 
 **What they use it for.** They come back to it regularly to **understand**, to **compose** and to
 **experiment** on their own musical journey. Teaching matters, and it happens as **learning by doing**: the
@@ -43,7 +62,7 @@ way. This is the app's premise (Zahid, feedback F14, 2026-12-14).
 |---|---|---|
 | **G1** | **Correct and sound** | Every statement about theory, the instrument and what musicians do holds against established theory and playing practice. Correctness is paramount: it is better to say less than to be wrong, to mislead or to confuse. A user may explore past what the knowledge base covers, and the app still never says something false or senseless about what they built. |
 | **G2** | **Learning by doing, at every level** | A beginner, an intermediate player and a professional each get an app that is complete and in their own words, and each learns by acting and seeing the answer. A teacher can teach with it. |
-| **G3** | **True to the guitar** | What the neck shows is how the guitar is played and taught: shapes a hand can hold, the names guitarists use, the blues as it is played. |
+| **G3** | **True to the guitar** | Guitar is the first instrument the app plays. What the neck shows is how the guitar is played and taught: shapes a hand can hold, the names guitarists use, the blues as it is played. |
 | **G4** | **Doorways to depth** | Whoever wants to learn about a thing can do so inside the app, in the context of what is on screen, through doorways that are easy to find and never in the way. |
 | **G5** | **A clean tool for the working musician** | A player who already knows the terms has a clean, functional tool for trying ideas and looking up progressions, cadences and moves, with no clutter. A move musicians commonly make is there, whether it stays in the key or leaves it: no rule of the app's own stands in the way (F93). |
 | **G6** | **Every screen used well** | On each device (desktop first, then phone, then tablet) the layout and sizes make what matters in the context clear and readable: which chord, which note, which string, which box, which intervals, which fingers. What does not matter there is hidden or dimmed. |
@@ -51,7 +70,7 @@ way. This is the app's premise (Zahid, feedback F14, 2026-12-14).
 | **G8** | **The maths and physics of music, told truly and well** | The app does not shy away from the deep technical ground when it shows why music works. It is accurate, told with a human voice and a poetic touch where that fits, names the real people behind the ideas, and uses no more jargon than the truth needs. It is built in layers, from what a thing means in music down to the maths and physics beneath. It is offered in small doses, at every level including Beginner, at the moment it explains what the user is doing: one true, plain sentence and a doorway. Meaning is what moves a learner on (F14). |
 | **G9** | **Consistent and familiar** | Two similar activities work the same way. A control looks like what it does and works as people expect. One musical thing has one name, one look and one color everywhere, in every common browser. |
 | **G10** | **Fast and light** | The app runs fast and smoothly in the browser and uses no more of the user's machine (processor, memory, battery, data) than the task needs. An engineering goal, given by Zahid on 2026-12-13 (feedback F6). |
-| **G11** | **A place to compose** | Start from any chord, hear what can come next, build a progression, and move to another key. The app offers what musicians do and says why it works; the user makes the music. (Zahid, feedback F95, 2026-12-22.) |
+| **G11** | **A place to compose** | Harmony explored first: wander, listen, keep what you like (F291). Start from any chord, hear what can come next, build a progression, and move to another key. The app offers what musicians do and says why it works; the user makes the music. (Zahid, feedback F95, 2026-12-22.) |
 | **G12** | **The musician decides** | The app is here to help, to show and to filter. It never decides for the musician or the composer, and does nothing magical or surprising. (Zahid, feedback F138, 2026-12-23.) |
 
 ### The foundation
@@ -61,7 +80,8 @@ key says what it means**.
 
 ### The bedrock: a note is its fret
 
-Tonnetz is about the guitar, so a note *is* its fret: one of twelve (Zahid, feedback F87, 2026-12-22). Everything
+On the guitar, the app's first instrument, a note *is* its fret: one of twelve, as on any instrument tuned in twelve equal
+steps (Zahid, feedback F87, 2026-12-22). Everything
 else in the app stands on this.
 
 - **The key decides a note's spelling, never its identity.** G♯ and A♭ are one note with two names; a chord is the
