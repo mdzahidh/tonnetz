@@ -240,6 +240,7 @@ these tables, so keep the format exactly.
 | Feature | What you can use | Requirements |
 |---|---|---|
 | one-name | One name per concept | UXC-1 |
+| one-chord | One chord, one shape and one home, the same on the map, the neck, in the panel and in the song (`main.ts`, `composer.ts`) | UXC-9 |
 | one-color | One color per meaning | UXC-2 |
 | one-control | One look and behavior per kind of control, one result from every way in, a control that does its whole job, one control per choice: one close button (`svg.ts`), drawn icons for the zoom; one spinner; seldom-changed settings remembered one way | UXC-3, UXC-4, UXC-5, UXC-6, UXC-7, UXC-8 |
 

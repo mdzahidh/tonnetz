@@ -204,6 +204,10 @@ git.
 
 **The in-process checks.** What the app says is checked without a browser: `tests/panels.test.ts` renders the real chord panel (happy-dom, a dev dependency) for every swept chord of all 24 keys at three levels and runs the sweep checks (`sweepList.mjs`, shared with the browser sweep); `tests/notePanel.test.ts` does the same for the note panel (every note drawn, 24 keys, three levels) and the map drawn with Scale boundary on; `tests/panels.test.ts`, `tests/notePanel.test.ts` and `tests/textsnap.test.ts` keep the text snapshot (`snapshots/`, in git): what the chord and note panels, popups and tips say in sample keys, which a change to the words must update on purpose.
 
+**The agreement check** (`uicheck/agree.mjs`, UXC-9) runs in the page of every scenario: before each press and key, and at the end, it
+compares what the map, the neck, the panel, the Chord box and the timeline say they drew, and a scenario in which two of them part
+fails, whatever it is about.
+
 **A ui-check scenario** is a few lines in `scenarios.mjs`: its name, what a user does and sees in plain
 words, the finding it is known to fail on (if any), and the walk itself. The sweep scenarios open every chord
 of every swept key at the three levels once and then read that one pass: all 24 keys with `--full`, the

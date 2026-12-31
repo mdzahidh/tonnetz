@@ -34,7 +34,7 @@ const cardOn = async pg => { if (await pg.locator('.card-host .chord-card').coun
 /** what is done with the chord chosen in the Composer: its menu, by the arrow on it, then a line of it or one of a row's two buttons (F240) */
 const onChord = async (pg, what) => { const m = pg.locator('.ctx-menu'); if (!await m.count()) await pg.click('.cmore'); const step = m.locator(`[aria-label^="${what}"]`); if (await step.count()) await step.click(); else await m.locator('button', { hasText: what }).first().click(); await pg.waitForTimeout(150); };
 /** a chord of the Composer chosen, whether it was already or not (a click on the one chosen lets it go, F267) */
-const choose = async (pg, slot) => { if (!/\bsel\b/.test(await slot.getAttribute('class'))) await slot.click(); };
+const choose = async (pg, slot) => { if (await pg.locator('.ctx-menu').count()) await pg.keyboard.press('Escape'); const k = await slot.getAttribute('class'); if (!/\bsel\b/.test(k) || /\baside\b/.test(k)) await slot.click(); };
 /** how long the chord chosen is, in beats */
 const beatsOf = async pg => (await pg.getAttribute('.cslot.sel[role=option]', 'aria-label')).match(/(\d+) beat/)[1];
 /** runs in the page before the app starts: counts redraws and timers, and notes when the map is first drawn */

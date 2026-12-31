@@ -1566,7 +1566,7 @@ const showAgain = () => { if (settings.mode === 'blues') draw(); else showSelect
 function renderPick(c: TypedChord, how: ChordCtx | { one(c: TypedChord): void; way(a: TypedChord, b: TypedChord): void }) {
   const to = pairTo(c);
   if (to && !pairOn) part = 'way';
-  pairOn = !!to;
+  pairOn = !!to; pickPane.dataset.chord = c.name;
   if ('one' in how) { if (to && part === 'way') how.way(c, to); else how.one(to && part === 'to' ? to : c); }
   else if (!to || part === 'from') renderChordPanel(pickPane, c, how, settings.level, chordEv);
   else if (part === 'way') renderWay(pickPane, c, to, how, settings.level, chordEv);
@@ -1587,7 +1587,7 @@ function showSelection() {
   requestAnimationFrame(syncAddress);
   const t = selected, tr = t ? triadOf(t) : null;
   // a new chord, note or key starts at the top of its tab; a redraw of the same one keeps its scroll
-  const pick = typed ? 'typed ' + typed.name : tr ? tr.names.join() + tr.kind : selNote ? 'note ' + selNote.join() : '';
+  const pick = typed ? 'typed ' + typed.name : tr ? tr.names.join() + tr.kind : selNote ? 'note ' + selNote.join() : ''; if (!typed && !tr) delete pickPane.dataset.chord;
   const follow = () => followPick(pick, `${home.join()}|${pick}|${tr || typed ? pairTo(sourceChord()) ? part : '' : ''}`);
   if (typed) {   // a chord typed in the toolbar: drawn on the map from the tonic, its own panel
     const c = typed;

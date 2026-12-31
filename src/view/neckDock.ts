@@ -1143,5 +1143,7 @@ export function renderDock(el: HTMLElement, o: DockInput) {
   heads.forEach((h, i) => { h.style.top = `${[15, 30.5, 39][two ? i : 0] / vb.height * 100}%`; if (!h.classList.contains('boxrule')) h.style.right = `${100 - 34 / vb.width * 100}%`; });
   el.replaceChildren(...(o.strip ? [] : [strip]), H('div', { class: 'dock-scale' }, H('div', { class: 'ds-side' }, tabs, subject, note), H('div', { class: 'ds-neck' }, svg, ...heads, marks)));
   o.strip?.replaceChildren(strip);
+  // (what is drawn, said on it: the checks compare it with the map and the Composer, UXC-9)
+  el.dataset.view = v; el.dataset.chord = c?.name ?? ''; el.dataset.grip = (c && v === 'chord' && shapeDrawn(c)?.map(f => f ?? 'x').join(' ')) || ''; el.dataset.home = home.name + (home.minor ? 'm' : '');
   if (el.isConnected) { if (card && cardOf) { card.remove(); cardHost.replaceChildren(card); document.body.append(cardHost); placeCard(); } else cardHost.remove(); }
 }

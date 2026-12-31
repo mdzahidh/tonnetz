@@ -21,6 +21,7 @@ import { spawn, spawnSync } from 'node:child_process';
 import { createServer } from 'node:net';
 import { FILES, OUT, ROOT, TARGETS, commit, loadMap, now, readJson, write } from '../lib.mjs';
 import { DESKTOP, SCENARIOS, sweep } from './scenarios.mjs';
+import { watchAgreement } from './agree.mjs';
 import { note } from '../passed.mjs';
 
 const args = process.argv.slice(2), has = a => args.includes(a), val = a => { const i = args.indexOf(a); return i >= 0 ? args[i + 1] : null; };
@@ -104,6 +105,7 @@ for (const target of targets) {
         // (settings put in the browser are not someone back from an older version, unless the scenario says so: news)
         // (nor someone to offer the tour to, unless it says so: tour)
         if (!tour) await pg.addInitScript(() => { try { localStorage.setItem('tonnetz-tour', '1'); } catch { /* a page whose storage is blocked */ } });
+        await pg.addInitScript(watchAgreement);
         if (init && !news) await pg.addInitScript(() => localStorage.setItem('tonnetz-seen', '99'));
         if (init) await pg.addInitScript(init);
         if (target === 'chromium') { pg.cdp = await ctx.newCDPSession(pg); if (cpu > 1) await pg.cdp.send('Emulation.setCPUThrottlingRate', { rate: cpu }); }
@@ -111,12 +113,14 @@ for (const target of targets) {
     let ok = true, detail = '';
     try { const saw = await s.run(t); if (typeof saw === 'string') detail = saw; else if (saw !== undefined) throw new Error('a scenario returns what it measured, as text, or nothing; it fails by check()'); const logged = errors.filter(e => !s.expects?.test(e)); if (logged.length) throw new Error(`the browser logged: ${logged.slice(0, 3).join(' | ')}`); }
     catch (e) { ok = false; const l = String(e.message || e).split('\n'), why = [l.find(x => /waiting for/.test(x)), l.find(x => /intercepts/.test(x))].filter(Boolean).map(x => x.trim().slice(0, 220)); detail = [l[0].slice(0, 600), ...(/Timeout/.test(l[0]) ? why : [])].join(' '); }
+    // (whatever a scenario is about, the map, the neck, the panel and the Composer agreed all the way: UXC-9)
+    if (ok && !s.apart) { const all = []; for (const c of pages) for (const p of c.pages()) all.push(...await p.evaluate(() => window.__apartNow?.() ?? []).catch(() => [])); if (all.length) { ok = false; detail = `out of step: ${[...new Set(all)].slice(0, 6).join(' · ')}`; } }
     for (const c of pages) if (!(swept && s.name.startsWith('sweep'))) await c.close().catch(() => {});
     const known = !ok && !!s.finding && openIds.has(s.finding);
     tr.scenarios[s.name] = { ok, known, finding: s.finding || '', ms: Date.now() - t0, detail };
     if (s.name === 'ui-rules') tr.rules = rules;
     if (!ok && (!known || stepping)) failed++;   // (stepping: any failure is a bad commit)
-    lines.set(s.name, `  ${ok ? '✓' : known ? '○' : '✗'} ${s.name.padEnd(22)} ${String(Date.now() - t0).padStart(6)}ms${ok ? detail && `  ${detail.slice(0, 220)}` : `  ${known ? `known (${s.finding}): ` : ''}${detail.slice(0, 220)}`}`);
+    lines.set(s.name, `  ${ok ? '✓' : known ? '○' : '✗'} ${s.name.padEnd(22)} ${String(Date.now() - t0).padStart(6)}ms${ok ? detail && `  ${detail.slice(0, 220)}` : `  ${known ? `known (${s.finding}): ` : ''}${detail.slice(0, detail.startsWith('out of step') ? 900 : 220)}`}`);
   };
   // several scenarios at once (each in its own browser context); the timed ones after, alone, so their timings hold
   const timed = list.filter(s => TIMED.has(s.name)), rest = list.filter(s => !TIMED.has(s.name)), queue = [...rest];

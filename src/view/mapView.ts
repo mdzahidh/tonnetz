@@ -245,7 +245,7 @@ export interface MapLayers { root: SVGGElement; defs: SVGDefsElement; halo: SVGG
 
 export function renderMap(svg: SVGSVGElement, m: MapModel, enc: Encoding, L: Layers, onPick: (t: MapTriangle, click?: MouseEvent) => void,
   onPickNote?: (p: Pt, click?: MouseEvent) => void, geo?: RingGeo): MapHandle {
-  svg.replaceChildren();
+  svg.replaceChildren(); svg.dataset.on = '';
   // the geometry: the flat lattice, or the circle's four rings (src/view/rings.ts), where a point's id is its copy in the
   // drawn window (twelve fifths along is the same place), and notes and names scale with the room they have
   // Every row, the faded lowest one too, is drawn at its true distances: each lowest note then lies on both of its
@@ -748,7 +748,7 @@ export function renderMap(svg: SVGSVGElement, m: MapModel, enc: Encoding, L: Lay
   // (on the whole torus, flat or as the circle, one copy, the one picked: the others would only repeat it, F96, F251)
   const twins = (q: Pt[]) => L.torus ? [] : copiesOf(q, m.notes, id);
   function selectNote(p: Pt | null) {
-    gLink.replaceChildren(); gSel.replaceChildren(); gBadge.replaceChildren(); transition(null); chord(null);
+    gLink.replaceChildren(); gSel.replaceChildren(); gBadge.replaceChildren(); transition(null); chord(null); says();
     selPlace = null; selPoint = p;
     svg.classList.toggle('selecting', !!p);
     const all = p ? [[p], ...twins([p])].flat() : [];
@@ -758,9 +758,11 @@ export function renderMap(svg: SVGSVGElement, m: MapModel, enc: Encoding, L: Lay
       gSel.append(S('circle', { cx: x, cy: y, r: nr(u) * 1.12, fill: 'none', stroke: PICK, 'stroke-width': FS * 0.3 }));
     }
   }
+  /** the chord drawn as the one chosen, said on the map itself: each view says what it drew, and the checks compare (UXC-9) */
+  const says = (name = '') => { svg.dataset.on = name; };
   function select(sel: Selection | null) {
     gLink.replaceChildren(); gSel.replaceChildren(); gBadge.replaceChildren(); transition(null); chord(null); selPoint = null;
-    svg.classList.toggle('selecting', !!sel);
+    svg.classList.toggle('selecting', !!sel); says(sel?.name);
     selPlace = sel?.place ?? null;
     const all = sel ? [tri(...sel.place), ...twins(tri(...sel.place))] : [];
     litSel = all.flatMap(q => [vkey(q), ...q.map(id)]);
@@ -930,8 +932,9 @@ export function renderMap(svg: SVGSVGElement, m: MapModel, enc: Encoding, L: Lay
   // look: 'pick', a chord picked (typed in, or from a note's chords), drawn as a click on the map draws its pick: a
   // outline along its edges, tinted and ringed; 'move', the other end of a move in the panel, in its end's color
   function chord(c: { name: string; root: number; shape: Pt[]; notes?: string[]; dir?: 'in' | 'out' } | null, look: 'pick' | 'move' = 'pick', at: Pt[] | null = null) {
-    chordAt = null; if (look === 'pick') pickQ = null;
+    chordAt = null; if (look === 'pick') { pickQ = null; if (c) says(c.name); }
     gPick.replaceChildren();
+    if (!c && !selPlace) says();
     if (!c) { gMoveBase.replaceChildren(); gMove.replaceChildren(); litMove = []; relight(); moveQ = null; if (wornSel || wornMove) { wornSel = wornMove = null; dress(); } return; }
     transition(null);
     // anchored on the selection; a chord typed in, with nothing selected, on the tonic
