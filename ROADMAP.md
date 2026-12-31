@@ -21,12 +21,13 @@ the app coherent. Nothing is deployed until all of them are built (Zahid, 2026-1
 | D8 | **Words and sections** | Write a line of lyrics over the chords; mark a verse, a chorus, a bridge | |
 | D9 | **Pivot chords** | Where a song changes key, the chord that opens the door is shown, with its job in both keys | |
 | D10 | **Your own AI** | Connect the AI you use: it sees the song and the map, answers with them (a chord lit, a move played, a page of the book), and proposes; you decide. Off until connected (`docs/GOALS.md`, *Ahead*) | to be designed with Zahid first |
+| D11 | **Several tracks** | Open a file with all its tracks, one under another in the same bars: hear them together, turn any one down, off or up alone, and choose the one the map and the neck follow. Until then a file opens one track at a time, the user's choice | v0.3, agreed 2026-12-30 |
 | D7 | **A passage in another key** | A passage of a song can have a home of its own, chosen by the user or offered from a file's chords, and is numbered and explained from it, on the map too. A strummed shape with no name, opened from a file, keeps its shape and its sound instead of a rest | built 2026-12-30 |
 
 D1 to D3, D5 and D7 are v0.2, with the Blues view's own way to pick, build and compare chords, and chords that come in half a
 beat early: finished on the branch `next`. v0.2 is the next public release, on Zahid's word (2026-12-27); the published
-version is tagged v0.1. v0.3 is, in this order (Zahid, 2026-12-30): D8 and D9, then D6 and D4, and a file's plucked parts and leads; and
-D10, its place in the order to be settled when it is designed.
+version is tagged v0.1. v0.3 is, in this order (Zahid, 2026-12-30): D8 and D9, then D6 and D4, then a file's plucked parts and leads,
+and with them D11, since most second tracks are a lead or a bass, which are plucked; and D10, its place in the order to be settled when it is designed.
 
 | | Milestone | What you can do then | How you judge it | Requirements |
 |---|---|---|---|---|
