@@ -94,11 +94,14 @@ export function readChord(text: string): ReadResult {
 /** the chords with a standard symbol that the panel has no type for, the plainest first; `ADDED`: the added 4ths, which are the
  *  chord only with every note there and on their root (F308: with a 3rd it is an added 11th, never a sus4) */
 export const ADDED = ['add11', 'madd11', 'add9add11', 'madd9add11'];
-const TWIN: Record<string, string> = Object.fromEntries([['C♯', 'D♭'], ['D♯', 'E♭'], ['F♯', 'G♭'], ['G♯', 'A♭'], ['A♯', 'B♭']].flatMap(([a, b]) => [[a, b], [b, a]]));
+/** a black key's other name */
+export const TWIN: Record<string, string> = Object.fromEntries([['C♯', 'D♭'], ['D♯', 'E♭'], ['F♯', 'G♭'], ['G♯', 'A♭'], ['A♯', 'B♭']].flatMap(([a, b]) => [[a, b], [b, a]]));
 /** how oddly a chord's notes are spelled: a double sharp or flat counts most, then E♯, B♯, C♭ and F♭ */
 export const oddly = (notes: string[]) => notes.reduce((n, x) => n + (/𝄪|𝄫|♯♯|♭♭/.test(x) ? 3 : /^(E♯|B♯|C♭|F♭)/.test(x) ? 1 : 0), 0);
 const STACKED = ['m(maj7)', 'maj7♯5'];
-export const SYMBOLS = ['7sus4', '7♯9', '6/9', 'm(maj7)', 'maj7♯5', 'maj7♯11', '7♯5', '7♯11', '7♭13', 'madd9', 'm6/9', '9sus4', 'm11', '11', '13sus4', 'maj13', 'm13', '13♭9', ...ADDED];
+/** the ♯9 is mostly written as the ♭3 it sounds like: E G♯ B D G is E7♯9 (F312) */
+const SHARP9 = ['7♯9', '7♯5♯9'];
+export const SYMBOLS = ['7sus4', '7♯9', '7♯5♯9', '6/9', 'm(maj7)', 'maj7♯5', 'maj7♯11', '7♯5', '7♯11', '7♭13', 'madd9', 'm6/9', '9sus4', 'm11', '11', '13sus4', 'maj13', 'm13', '13♭9', ...ADDED];
 let known: { sym: string; tones: [string, number, number][] }[] | null = null;
 const more = () => known ??= SYMBOLS.flatMap(sym => { const r = fromSymbol('C' + sym.replace(/♯/g, '#').replace(/♭/g, 'b')); return r.ok ? [{ sym, tones: r.chord.notes.map((n, i) => [r.chord.formula[i], ...interval('C', n)] as [string, number, number]) }] : []; });
 
@@ -133,7 +136,7 @@ function fromNotes(ns: string[]): ReadResult {
   for (const root of uniq.length > 2 ? uniq : []) for (const x of more()) {
     if (root !== uniq[0] && !STACKED.includes(x.sym) || new Set(x.tones.map(t => mod(t[2], 12))).size !== uniq.length) continue;
     const at = x.tones.map(([, , f]) => uniq.find(u => mod(pcOf(u) - pcOf(root), 12) === mod(f, 12))), right = at.every((n, i) => n && interval(root, n)[0] === x.tones[i][1]);
-    if (at.some(n => !n) || !right && !STACKED.includes(x.sym)) continue;
+    if (at.some(n => !n) || !right && !STACKED.includes(x.sym) && !SHARP9.includes(x.sym)) continue;
     // (a 7th chord typed by other letters is spelled as its name says, E♭ in Gmaj7♯5 as D♯, on the simpler of its root's two names)
     const as = (r: string) => { const ns = x.tones.map(([, s, f]) => pretty(spellUp(r, s, f))), low = ns.find(n => pcOf(n) === pcOf(uniq[0]))!; return { ns, c: build(pretty(r) + x.sym + (low === pretty(r) ? '' : '/' + low), r, x.tones, low === pretty(r) ? undefined : low) }; };
     const ways = [root, ...(right || !TWIN[root] ? [] : [TWIN[root]])].map(as).sort((a, b) => oddly(a.ns) - oddly(b.ns)); return { ok: true, chord: ways[0].c };
@@ -176,7 +179,7 @@ function fromSymbol(s: string): ReadResult {
     if (n === '5') { if (!plain || maj) return false; third = null; return true; }
     if (n === '6') { ext.add('6'); return true; }
     if (n === '69') { ext.add('6'); ext.add('9'); return true; }
-    sev = dim ? 'bb7' : maj ? '7' : 'b7';
+    sev = maj ? '7' : dim ? 'bb7' : 'b7';      // (Cdim(maj7) is 1 ♭3 ♭5 7: the maj says which 7th, F312)
     if (+n >= 9) ext.add('9');
     if (n === '11' || n === '13' && third === 'b3') ext.add('11');
     if (n === '13') ext.add('13');
@@ -205,7 +208,7 @@ function fromSymbol(s: string): ReadResult {
     if (!sev && (m = eat(/^(13|11|9|7)/))) { number(m[0]); continue; }
     const at = norm.length - q.length;
     // (7alt is a standard lead-sheet symbol, the altered dominant, but it names no one set of notes: RR3H8)
-    if (/^alt/i.test(q)) return fail(`“alt” leaves the altered notes to the player: write the ones you want, like ${pretty(root)}7♯9♭13.`);
+    if (/^alt/i.test(q)) return fail(`“alt” leaves the altered notes to the player: write the ones you want, like ${pretty(root)}7♯5♯9.`);
     return fail(`Can’t read “${q}”${at > 0 ? ` after “${pretty(root)}${norm.slice(0, at)}”` : ''}.`);
   }
   const degs = ['1', third, fifth, sev, ...ext].filter((d): d is string => !!d && !!DEG[d]);

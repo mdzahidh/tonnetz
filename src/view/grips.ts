@@ -19,6 +19,9 @@ const OPEN: [string, string?][] = [
   ['x32033', '-21-34'], ['x32210'],
   // the open Csus4 and Gsus4 of every chart, the 4th right above the bass (RR2F2)
   ['x33011', '-34-11'], ['330013', '23--14'], ['3x0013', '2---14'],
+  // the open 9ths, 13th, minor-major 7ths and added 9th every method has, and chords over their 3rd or 5th (F312)
+  ['x02423'], ['3x0201', '3--2-1'], ['020102'], ['020002'], ['x02413'], ['x02424'], ['020120'], ['x54230'], ['x02110'], ['021000'], ['xx0221'],
+  ['x32110'], ['xx0332'], ['032110'], ['x03221'], ['x21003'], ['x0121x'], ['xx0131'], ['022102'], ['022002'], ['x22100'], ['x22000'], ['002220'], ['002210'], ['xx0003'], ['xx0333'], ['4x2400', '3-14--'], ['x00232'], ['x00231'], ['2x2100', '2-31--'], ['xx023x'], ['022xxx'], ['x022xx'],
 ];
 /** the fingers taught for open shapes that are not on the list of grips (so not called standard), where the rules
  *  below would give another: the G family as G 2 1 – – – 3 is held, the middle on the 6th string, the index on the
@@ -53,6 +56,12 @@ const MOVABLE: Frets[] = [
   // the 11th and 9sus4 as players hold them, a bar on the 5th string's root (C11 x3333x: B♭/C; RR2F5); the
   // diminished 7th, root on the 6th string, the 5th string muted (G°7 3x232x; RR2F15)
   [x, 0, 0, 0, 0, x], [0, x, -1, 0, -1, x],
+  // (F312) power chords, root on the 6th and on the 5th string; the minor-major 7ths of the E and A forms; the 9th the 7♯9 and the 7♯5♯9
+  // (what most players mean by "alt") of the E and A forms, the A-form 13 and the added 9th; the 9sus4 as F/G is held (3x3211)
+  [0, 2, 2, x, x, x], [x, 0, 2, 2, x, x], [0, 2, 1, 0, 0, 0], [x, 0, 2, 1, 1, 0], [0, 2, 0, 1, 0, 2], [x, 0, -1, 0, 1, x], [x, 0, -1, 0, 1, 1], [x, 0, 2, 0, 2, 2],
+  [x, 0, -1, -3, 0, x], [0, x, 0, -1, -2, -2],
+  // the diminished triad and the augmented one; and the major and minor chord over its 5th: F/C x33211, D/A and C/G as barres
+  [x, 0, 1, 2, 1, x], [x, x, 0, 1, 3, 1], [x, 0, -1, -2, -2, x], [x, x, 0, -1, -1, -2], [x, 0, 0, -1, -2, -2], [x, 0, 0, -2, -2, -2], [x, 0, 0, 2, 3, 2], [x, 0, 0, 2, 3, 1], [0, 0, 2, 2, 2, 0], [0, 0, 2, 2, 1, 0],
 ];
 /** the movable grips, as templates (frets from the first string played), for the tests */
 export const MOVABLE_GRIPS: readonly Frets[] = MOVABLE;
@@ -86,6 +95,8 @@ const MOVABLE_FINGERS: [Frets, string][] = [
   // the A-form 6th, the ring (or little) finger across the top four strings: C6 x35555, 1 3 3 3 3 (RR2F3); and the
   // two forms that lay the ring across two strings, the E-form 6th (A6 577675: 1 3 3 2 4 1) and the A-form m6 (Cm6
   // x35545: 1 3 3 2 4), so that every grip on the list can be held
+  // (F312: the little finger across the top two, C7♯5♯9 x32344)
+  [[x, 0, -1, 0, 1, 1], '-21344'],
   [[x, 0, 2, 2, 2, 2], '-13333'], [[0, 2, 2, 1, 2, 0], '133241'], [[x, 0, 2, 2, 1, 2], '-13324'],
 ];
 /** the fingers taught for a grip, where the list gives them ('---134'), else null */

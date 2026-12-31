@@ -8,7 +8,7 @@ import { chordOf } from './chordRead';
 import { MODE, type ModeName } from './modes';
 import { broken } from './play';
 import { groups } from './bars';
-import { barsOf, gripOf, pitches, repeatAt, slidBy, startOf, type Slot } from './song';
+import { barsOf, pitches, repeatAt, slidBy, startOf, writtenOn, type Slot } from './song';
 import { patternOf, strummed, strumOf, swings } from './strum';
 import { pcOf } from './theory';
 import { oneByOne, type Feel } from './timed';
@@ -49,13 +49,13 @@ interface Stroke { at: number; to: number; notes: Note[]; stroke: Beat['stroke']
 function strokesOf(slots: Slot[], f: Feel): Stroke[] {
   let t = 0; const out: Stroke[] = [], bs = barsOf(slots, f.meter);
   slots.forEach((s, i) => {
-    const a = t, to = Math.round((t += s.beats) * UNIT), g = gripOf(s), at = (x: number) => Math.round((a + x) * UNIT); if (!g || !s.name) { out.push({ at: at(0), to, notes: [], stroke: null, ring: false }); return; }
+    const a = t, to = Math.round((t += s.beats) * UNIT), g = writtenOn(s), at = (x: number) => Math.round((a + x) * UNIT); if (!g || !s.name) { out.push({ at: at(0), to, notes: [], stroke: null, ring: false }); return; }
     const all = notesOf(s.name, g), ms = pitches(g), one = oneByOne(s, f), slid = !!slidBy(slots, i) && !one && !oneByOne(slots[i - 1], f) && slots[i - 1].rep === s.rep && !out[out.length - 1].dead, p = patternOf(s.strum ?? f.strum), bar = strumOf(p, false);
     const hits: Omit<Stroke, 'to'>[] = one ? broken(ms, s.beats).map(x => ({ at: at(x.at), notes: [all[ms.indexOf(x.m)]], stroke: null, ring: true }))
       : bar ? strummed(ms, a, s.beats, bar, bs, 0, p.own && (slid || !s.slid), slid).map(h => ({ at: at(h.at), notes: h.up ? all.slice(-h.ms.length) : all, stroke: h.up ? 'up' : 'down', ring: false, dead: h.dead })) : [{ at: at(0), notes: all, stroke: null, ring: false }];
     if (slid && bar && hits[0]?.at !== at(0)) hits.unshift({ at: at(0), notes: all, stroke: null, ring: false }); if (slid) hits[0].slid = !hits[0].stroke;
     // (a strum that begins with a rest: the stroke before is held into it where the chord is the same, as it sounds, F294; not into or out of a repeat)
-    const was = slots[i - 1], before = out[out.length - 1], first = hits[0]?.at ?? to; if (first > at(0)) { if (was?.name === s.name && was.rep === s.rep && String(gripOf(was)) === String(g) && before.notes.length && !before.dead) before.to = first; else hits.unshift({ at: at(0), notes: [], stroke: null, ring: false }); }
+    const was = slots[i - 1], before = out[out.length - 1], first = hits[0]?.at ?? to; if (first > at(0)) { if (was?.name === s.name && was.rep === s.rep && String(writtenOn(was)) === String(g) && before.notes.length && !before.dead) before.to = first; else hits.unshift({ at: at(0), notes: [], stroke: null, ring: false }); }
     out.push(...hits.map((h, k) => ({ ...h, to: hits[k + 1]?.at ?? to, ...(k ? {} : { chord: i }) })));
   });
   return out;

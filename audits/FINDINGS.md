@@ -39,11 +39,31 @@ caught it.
 | V2M11 | Low | A higher level shows less in two places: "What else fits here" between Bm7♭5 and Am offers more at Intermediate than at Advanced, and Am → D in A minor loses "Dorian vamp" at Advanced | LVL-2 | v02-music | open |
 | V2M12 | Low | ♯iv°7 has two spellings in the Blues in F♯ and B: B♯°7 in the jazz blues, C°7 in the list of substitutes | BLUES-6 | v02-music | open |
 | V2M13 | Low | "What else fits here": a triad's reason said of its 7th chord ("Leading-tone exchange" of Fmaj7); F and F7 with the same words at Beginner; in a blues, V7 offered for bar 4 before IV7 | COMP-8 | v02-music | open |
+| V2C11 | Medium | A song in G♭ shows G♭ on the timeline and F♯ on the neck: there is no G♭ major or E♭ minor home | UXC-3 | v02-composer | open |
+| V2C12 | Medium | Typing a chart takes many presses: Enter in the Chord box does not add, no key sets a length, a chord made shorter leaves a rest behind it | DO-14 | v02-composer | open |
+| V2C13 | Low | E°7 comes back from the app’s own Guitar Pro file as Edim7, F♯ø7 as F♯m7♭5 (the same chords, written another way; MusicXML keeps the name since F312) | COMP-10 | v02-composer | open |
+| V2C14 | Low | A saved file holds neither a passage’s key nor a rest after a chord in its bar (the chord is read as held) | COMP-9 | v02-composer | open |
+| V2C15 | Low | C G B D put on the strings by hand has no name, read from a MusicXML file it is Cmaj7sus2 (E G♯ B D G as E7♯9 fixed with F312) | DO-3 | v02-composer | open |
+| V2C16 | Low | A line cliché typed Am, Am/G♯, Am/G is rewritten by its 7th chords, so the held chord is not seen in the names; Am(maj7) stands beside AmMaj7/G♯ | DO-3 | v02-composer | open |
+| V2C17 | Low | A song moved to another key drops the user’s shapes with open strings, and nothing says so | DO-36 | v02-composer | open |
+| V2C18 | Low | A click on another chord, or an edit, stops the playing; the tempo, the strum and the loop do not | DO-15 | v02-composer | open |
+| V2C20 | Low | A projector of 1024×768 gets the notice for a small screen (it works after “Continue anyway”) | LAYOUT-1 | v02-composer | open |
 
 ## Closed
 
 | ID | Sev | Finding | Requirement | Report | Status |
 |---|---|---|---|---|---|
+| V2C1 | High | A chord with no shape went into Guitar Pro and MusicXML files as a rest with no name | COMP-9 | v02-composer | fixed 2026-12-31 F312 |
+| V2C2 | High | A blues moved to E♭ or A♭ was written in D♯ and G♯, with B♯7 and E♯m7 | DO-36 | v02-composer | fixed 2026-12-31 F312 |
+| V2C3 | High | Cdim(maj7) was shown with the notes of a diminished 7th | DO-3 | v02-composer | fixed 2026-12-31 F312 |
+| V2C4 | High | A chord with no usual shape sounded one way in the Composer and was drawn and played another on the neck | DO-14 | v02-composer | fixed 2026-12-31 F312 |
+| V2C5 | Medium | Slash and power chords got thin shapes an octave up, and some slash triads were played a note at a time unasked | DO-14 | v02-composer | fixed 2026-12-31 F312 |
+| V2C6 | Medium | A9, G9, E13, Dadd9 and F/G started at the 9th to 12th fret, where a standard shape stands at the nut | VOIC-2 | v02-composer | fixed 2026-12-31 F312 |
+| V2C7 | Medium | A song moved to another key wrote F♭7, B♯ø7 and A♯/D | DO-36 | v02-composer | fixed 2026-12-31 F312 |
+| V2C8 | Medium | Loaded again, the timeline marked its first chord, not the one chosen, and the neck drew its usual shape, not the song’s | DO-15 | v02-composer | fixed 2026-12-31 F312 |
+| V2C9 | Medium | C7♯5♯9 had no shape; the answer to “alt” named a chord whose shape nobody plays | VOIC-2 | v02-composer | fixed 2026-12-31 F312 |
+| V2C10 | Medium | A triad came back from the app’s own file as the full chord | COMP-10 | v02-composer | fixed 2026-12-31 F312 |
+| V2C19 | Low | Sharps and flats stood wide apart in the panel’s headings | FAM-1 | v02-composer | fixed 2026-12-31 F312 |
 | V2M1 | High | Hey Joe was said to sound a half step lower on the record; lessons and tabs of the 1966 single give standard tuning | COMP-6 | v02-music | fixed 2026-12-30 |
 | V2M2 | High | "As in Johnny B. Goode" was said of V7 → IV7, which the song does not play | THEORY-12 | v02-music | fixed 2026-12-30 |
 | V2M3 | High | The jazz blues in F♯ and C♯ wrote VI7 as E♭7 and B♭7, for D♯7 and A♯7; III in B and F♯ major likewise | BLUES-6 | v02-music | fixed 2026-12-30 |

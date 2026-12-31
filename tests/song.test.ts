@@ -1,6 +1,6 @@
 // The Composer's timeline (DO-6, DO-14, COMP-4): what each edit does, kept in an address, moved to another key, given its
 // shapes, and laid out in time.
-import { change, cutLoose, heardAs, holdsOn, readGrip, type Slot } from '../src/view/song';
+import { change, cutLoose, heardAs, holdsOn, readGrip, writtenOn, type Slot } from '../src/view/song';
 import { describe, expect, it } from 'vitest';
 import { chordOf } from '../src/view/chordRead';
 import { tonicName } from '../src/view/homeMap';
@@ -15,7 +15,7 @@ import { CHORD_TYPES } from '../src/view/notes';
 import { SYMBOLS } from '../src/view/chordText';
 import { timed } from '../src/view/timed';
 import { numeralFor, type Key } from '../src/view/transitions';
-import { boxes, boxShapes, fingersFor, partsOf } from '../src/view/voicings';
+import { boxes, boxShapes, fingersFor, partsOf, shapesInBoxes } from '../src/view/voicings';
 
 const KEYS: Key[] = [...Array(12).keys()].flatMap(r => (['', 'm'] as const).map((kind): Key => ({ tonic: tonicName(r, kind), kind })));
 const names = (key: Key) => progressionsOf(modeOf(key), 'advanced').map(p => chordsOf(p, key.tonic).map(c => c.name));
@@ -325,5 +325,33 @@ describe('F311: a song moved to another key', () => {
   it('every note of a chord with no name moves, letter by letter, and it is heard', () => {
     for (const [n, want] of [['D F♯ G E', 'E G♯ A F♯'], ['C D♭ E', 'D E♭ F♯'], ['Dadd9add11', 'Eadd9add11'], ['Am7/G', 'Bm7/A'], ['C6/9', 'D6/9']]) { const [m] = moveSong([{ name: chordOf(n)!.name, beats: 4 }], 'C', 'D'); expect(m.name).toBe(want); expect(heardAs(m), want).not.toBe(null); }
     const back = moveSong(moveSong([{ name: 'D F♯ G E', beats: 4 }], 'G', 'E♭'), 'E♭', 'G')[0].name; expect(back).toBe('D F♯ G E');
+  });
+});
+describe('F312: the shape a chord is given when none was chosen', () => {
+  const g = (n: string) => gripText(usualGrip(chordOf(n)!)!), ROOTS = ['C', 'D♭', 'D', 'E♭', 'E', 'F', 'F♯', 'G', 'A♭', 'A', 'B♭', 'B'], SYMS = [...new Set([...CHORD_TYPES.map(t => t.sym), ...SYMBOLS, '5'])];
+  it('is the one players know, near the nut where there is one, a slash chord on a real bass, a power chord on the low strings', () => {
+    const want: Record<string, string> = { A9: 'x02423', G9: '3x0201', E9: '020102', E13: '020120', D13: 'x57577', Amaj9: 'x02424', Dadd9: 'x54230', 'F/G': '3x3211', 'E/G♯': '4x2400', 'F/C': 'x33211', 'D/A': 'x00232', 'E♭/B♭': 'x11343', 'D♭m/A♭': '446654', 'A♭m/E♭': 'x66444', 'Bm/F♯': '224432',
+      G5: '355xxx', 'A♭5': '466xxx', 'E♭5': 'x688xx', E5: '022xxx', 'C7♯5♯9': 'x32344', 'C7♯9♭13': 'x32344', 'C7♯9': 'x3234x', 'F♯m(maj7)': '243222', 'C°': 'x3454x', 'D°': 'xx0131', 'Em/B': 'x22000', 'E/B': 'x22100', 'G/D': 'xx0003', 'A♭+': 'xx6554', Dadd9add11: 'x54055' };
+    for (const [n, x] of Object.entries(want)) expect(g(n), n).toBe(x);
+  });
+  it('is on four strings or more wherever a hand can, and a chord the neck can draw in some key always has one', () => {
+    const thin: string[] = [], none: string[] = [], all = Array.from({ length: 12 }, (_, k) => boxes(k, false));
+    for (const sym of SYMS) for (const r of ROOTS) for (const n of [null, ...chordOf(r + sym)!.notes.slice(1)]) { const c = chordOf(r + sym + (n ? `/${n}` : ''))!, x = usualGrip(c); if (x && c.notes.length > 2 && x.filter(f => f !== null).length < 4) thin.push(c.name); if (!x && all.some(bs => shapesInBoxes(c, bs, false).some(l => l.some(v => fingersFor(v.frets) && plays(v.frets, c))))) none.push(c.name); }
+    expect(thin.filter(n => !/add11/.test(n))).toEqual([]); expect(none).toEqual([]);
+  }, 60000);
+  it('is no triad: only a shape the user chose is played a note at a time', () => { for (const n of ['E/G♯', 'Badd11/E', 'D♭m/A♭', 'C']) expect(isTriad({ name: n, beats: 4 }), n).toBe(false); expect(isTriad({ name: 'F', beats: 4, grip: readGrip('xx321x')! })).toBe(true); });
+  it('a chord no hand holds is laid on the strings, within five frets, and heard as it is written', () => {
+    let n = 0; for (const c of ['Cm11/G', 'C11/E', 'Cm9/G', 'E7♯9/B', 'Fmaj13/C'].map(x => chordOf(x)!)) { const s = { name: c.name, beats: 4 }, w = writtenOn(s)!, on = w.filter((f): f is number => f !== null); expect(gripOf(s), c.name).toBe(null); n++; expect(Math.max(...on) - Math.min(...on), c.name).toBeLessThan(5); expect(plays(w, c), c.name).toBe(true); expect(new Set(on.map((_, i) => heardAs(s)![i] % 12)).size, c.name).toBe(new Set(c.notes.map(pcOf)).size); }
+    expect(n).toBe(5);
+  });
+});
+describe('F312: a song in another key is spelled as charts are', () => {
+  const to = (names: string, from: string, key: string) => moveNames(names.split(' '), from, key).join(' ');
+  it('no chord on F♭, C♭, E♯, B♯ or a double sharp or flat, from any key to any other', () => {
+    for (const from of KEYS) for (const key of KEYS) if (from.kind === key.kind) for (const n of moveNames(['C', 'D♭7', 'D♯°7', 'E♭', 'F♯ø7', 'G/B', 'A♭7', 'B♭7/A♭'], from.tonic, key.tonic)) expect(/^(F♭|C♭|E♯|B♯|.♯♯|.♭♭|.?[𝄪𝄫])/.test(n) || /[𝄪𝄫]/.test(n), `${n}, ${from.tonic} to ${key.tonic}`).toBe(false);
+  });
+  it('the bossa, the blues and the slash chords a player found wrong', () => {
+    expect(to('Fmaj7 G♭7 A♭°7 Gm7 C7/E', 'F', 'E♭')).toBe('E♭maj7 E7 G♭°7 Fm7 B♭7/D'); expect(to('A7 D7 E♭°7 F♯7 Bm7 E7', 'A', 'E♭')).toBe('E♭7 A♭7 A°7 C7 Fm7 B♭7'); expect(to('A7 D7 E♭°7', 'A', 'B♭')).toBe('B♭7 E♭7 E°7');
+    expect(to('A/C♯', 'F', 'F♯')).toBe('B♭/D'); expect(to('F/A C7/E', 'F', 'F♯')).toBe('F♯/A♯ C♯7/E♯'); expect(to('G7/B', 'C', 'E')).toBe('B7/D♯');
   });
 });

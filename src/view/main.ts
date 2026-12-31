@@ -476,6 +476,8 @@ const composer = makeComposer({
   home: k => setHome([pcOf(k.tonic), k.kind]),
   isHome: k => settings.mode === 'blues' || !keyOf().mode && keyOf().kind === k.kind && pcOf(keyOf().tonic) === pcOf(k.tonic),
   unfold: () => { if (!settings.composerOpen) openComposer(true); },
+  // (a blues by the names its own view has, E♭ and A♭, F312)
+  tonicAt: r => { const k = keyOf(); return settings.mode === 'blues' ? NAMES[r] : tonicName(r, k.kind, k.mode); },
   called: t => { const k = keyOf(); return settings.mode === 'blues' ? `Blues in ${t}` : homeCalled(pcOf(t), k.kind, k.mode); },
   height: rowsHeight,
   drawn: c => shapeDrawn(c),
@@ -2176,6 +2178,8 @@ void counting().then(m => m.startCounting()).catch(() => {});
 }
 { // a link can open a chord: ?chord=Am selects it on the map (Key view)
   const q = new URLSearchParams(location.search), any = q.get('chord') ?? '', c = any.match(/^([A-G][♯♭#b]?)(m?)$/);
+  // (the chord chosen in the song comes back in the shape it has there, not in its usual one: DO-15, F312)
+  const own = any ? readName(any) : null, held = own && composer.held(c => sameChord(own, c)); if (held?.grip) askShape(held.c, held.grip);
   if (settings.mode === 'blues') { if (any) goNamed(any); }
   else if (c) goChord(c[1].replace('#', '♯').replace(/(?<=.)b$/, '♭'), c[2] as '' | 'm');
   // ?note=C selects the drawn copy of that note nearest the home chord (Key view)

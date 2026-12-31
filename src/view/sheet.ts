@@ -13,7 +13,7 @@ import { barsBy, evenly, isMeter, onBar } from './bars';
 import { barFor, readBar, strumsOf, type Read as Strum } from './sheetStrum';
 import { ownId } from './strum';
 import { pcOf } from './theory';
-import { LAST_FRET, TUNING } from './voicings';
+import { fingersFor, LAST_FRET, threeOn, TUNING } from './voicings';
 
 /** a note struck: its pitch as it sounds, and its string (0 the lowest) and fret where the file gives them */
 export interface Struck { m: number; s?: number; f?: number }
@@ -72,6 +72,13 @@ function shapeOf(h: Hit, p: Part, shift: number): Frets | null {
   return g;
 }
 
+/** under a chord's symbol, its notes one at a time on three strings side by side, each at one fret: the triad the Composer plays so, and writes so (F312) */
+function triadIn(hits: Hit[], from: Hit, c: TypedChord, p: Part, shift: number): Frets | null {
+  const next = Math.min(...hits.filter(h => h.symbol && h.at > from.at).map(h => h.at)), own = hits.filter(h => h.at >= from.at && h.at < next && h.notes.length), g: Frets = Array(6).fill(null); if (own.length < 3) return null;
+  for (const h of own) { const x = h.notes.length === 1 ? shapeOf(h, p, shift) : null, s = x?.findIndex(f => f !== null) ?? -1; if (!x || s < 0 || g[s] !== null && g[s] !== x[s]) return null; g[s] = x[s]; }
+  return threeOn(g) >= 0 && c.notes.length === 3 && plays(g, c) ? g : null;
+}
+
 interface Span { at: number; x: Chord | null }
 /** the same shape on more strings: an upstroke first, then the whole of it */
 const fuller = (g: Frets, than: Frets) => g.some((f, s) => f !== null && than[s] === null) && than.every((f, s) => f === null || f === g[s]);
@@ -91,12 +98,12 @@ function readChords(sheet: Sheet, p: Part) {
     const few = hits.filter(h => h.notes.length === 1).length > hits.filter(h => h.notes.length > 1).length ? 3 : 2;
     let slidAt = -1; const out: Span[] = [], start = now, put = (at: number, y: Read) => { const x = y && slidAt === at ? { ...y, slid: true } : y; now = x; from = i; out.push({ at, x }); };
     for (const h of [...hits].sort((a, b) => a.at - b.at)) { slidAt = h.slid ? h.at : -1;
-      const ms = h.notes.map(x => x.m - shift), g = h.notes.length > 1 ? shapeOf(h, p, shift) : null, fits = (c: TypedChord) => (g && plays(g, c) && inReach(g) ? g : null);
+      const ms = h.notes.map(x => x.m - shift), g = h.notes.length > 1 ? shapeOf(h, p, shift) : null, fits = (c: TypedChord) => (g && plays(g, c) && inReach(g) && (fingersFor(g) || usualGrip(c)) ? g : null);
       if (h.symbol) {
         const c = readSymbol(h.symbol); if (c) {
           // (over a capo the symbol may name what sounds and not the shape: then it is the name that is taken)
           const real = h.notes.length > 2 ? h.notes.map(x => mod(x.m, 12)) : null, own = c.notes.map(pcOf); if (shift && real && real.every(x => own.includes(x)) && !ms.every(x => own.includes(mod(x, 12)))) off = true;
-          put(h.at, { c, grip: fits(c), n: h.notes.length }); continue; }
+          put(h.at, { c, grip: fits(c) ?? triadIn(hits, h, c, p, shift), n: h.notes.length }); continue; }
         if (NONE.test(h.symbol.trim())) { put(h.at, null); continue; }
         const read = struck(ms); if (!read) odd.add(h.symbol.trim()); put(h.at, read ? { c: read, grip: fits(read), n: h.notes.length } : null); continue;
       }

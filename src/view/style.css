@@ -15,7 +15,8 @@
   /* the neck drawn as a guitar's (F68): steel strings and their sheen, the quiet frets, the board's edge, the nut */
   --neck-str: #33363b; --neck-str-wound: #3a3732; --neck-sheen: #d9dce0; --neck-sheen-wound: #b9b4aa; --neck-fret: #d8cfb8; --neck-edge: #cfc5ab; --neck-nut: #4a463c;
   --font-ui: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-display: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  /* (the sans before the last: none of the serifs has ♭ and ♯, and what the system then finds stands wide apart, "A ♭ 7", F312) */
+  --font-display: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, "Noto Serif", "DejaVu Serif", Inter, system-ui, serif;
   --display-weight: 600; --display-track: .005em; --display-style: normal; --display-case: none;
   --radius: 14px; --radius-sm: 10px; --shadow: 0 1px 3px rgba(90, 70, 20, 0.10);
   --maj-soft: #fbd5ce; --min-soft: #c5d9f8; --dim-soft: #cfcfcc;   /* major and minor, in the map’s two hues, clear at a small size; diminished, a plain gray (F193) */

@@ -1,6 +1,8 @@
 // MusicXML read into a sheet (F272): .musicxml or .xml, or packed as .mxl. The chord symbols are read by their parts (root, kind, degrees,
 // bass), not by the letters printed over them, so that an altered or a slash chord loses nothing.
 import { chordOf } from './chordRead';
+import type { TypedChord } from './chordText';
+import { pcOf } from './theory';
 import { keyOfSignature, slides, type Hit, type Part, type Sheet, type SheetBar } from './sheet';
 
 const kids = (e: Element, tag: string) => [...e.children].filter(x => x.localName === tag), kid = (e: Element | undefined, tag: string) => (e ? [...e.children].find(x => x.localName === tag) : undefined);
@@ -21,7 +23,9 @@ export function symbolOf(h: Element): string {
     else if (v === 7) { if (a === 0) sus = '7'; else if (a === 1) sus = 'maj7'; else whole = false; } else tail += a ? sign(a) + v : `add${v}`; }
   // (an added 7th stands before the suspension: 7sus4)
   const parts = whole ? root + (sus && KIND[kind].startsWith('m') ? `m${sus === 'maj7' ? '(maj7)' : sus}${KIND[kind].slice(1)}` : sus + KIND[kind]) + tail + bass : '';
-  return parts && chordOf(parts) ? parts : root + printed + bass;
+  // (by its printed name where that says the same notes: A♭13sus4, not A♭13no3add4, F312)
+  const by = parts ? chordOf(parts) : null, as = printed ? chordOf(root + printed + bass) : null, own = (c: TypedChord) => [...new Set(c.notes.map(pcOf))].sort((x, y) => x - y).join();
+  return by && !(as && !as.unnamed && pcOf(as.root) === pcOf(by.root) && own(as) === own(by)) ? parts : root + printed + bass;
 }
 
 /** the longest bar read, in quarter notes, and the most a packed file may hold (bytes) */

@@ -11,7 +11,7 @@ import { openFile, Unread } from '../src/view/openFile';
 import type { Song4 } from '../src/view/score';
 import { readStruck } from '../src/view/sheet';
 import { schedule } from '../src/view/play';
-import { barsOf, gripOf, gripText, passes, readSong, writeSong } from '../src/view/song';
+import { barsOf, gripOf, gripText, heardAs, isTriad, passes, readSong, writeSong } from '../src/view/song';
 import { timed } from '../src/view/timed';
 import { PATTERNS } from '../src/view/strum';
 import { pcOf } from '../src/view/theory';
@@ -148,4 +148,9 @@ describe('a file from another program (F272, COMP-10)', () => {
   it('what is no song says so', async () => {
     for (const [n, b] of [['a.pdf', 'x'], ['a.mid', 'x'], ['a.gp5', 'nonsense'], ['a.gp', 'nonsense'], ['a.musicxml', '<html/>'], ['a.xml', 'not xml'], ['a.mxl', 'PK']] as const) await expect(openFile(file(n, b)), n).rejects.toBeInstanceOf(Unread);
   });
+  it('F312: a chord no hand holds is in the file by name and by its notes, and comes back; so does a triad played a note at a time', async () => {
+    for (const r of ['C_Ab7#5#9_C', 'C_E7b9/G#_Am', 'C_Cm11b5_F', 'C_C11/E_F', 'Dm.2_Cm11/G.2_C', 'C_F.4.xx321x', 'C_F.2.xx321x_G.2.xx543x_C', 'C_F.1.xx321x_G.3_C', 'F.4.xxx565']) { const s = song(r), was = s.slots.map(x => heardAs(x)?.join()).join(' ');
+      for (const [n, f] of [['a.gp', guitarProOf(s)], ['a.musicxml', musicXmlOf(s)]] as const) { const { t } = await best(n, f); expect(row(t), `${n} ${r}`).toBe(row({ slots: s.slots, meter: 4 })); expect(t.slots.map(x => heardAs(x)?.join()).join(' '), `${n} ${r}`).toBe(was); expect(t.slots.map(isTriad), `${n} ${r}`).toEqual(s.slots.map(isTriad)); expect(t.slots.some(x => x.strum), `${n} ${r}`).toBe(false); expect(t.told, `${n} ${r}`).toEqual([]); } }
+  });
+  it('F312: a name comes back from MusicXML as it was written, where it says the same notes as its parts', async () => { for (const n of ['A♭13sus4', 'D♭6/9', 'E°7', 'Am(maj7)']) { const c = chordOf(n)!; expect((await best('a.xml', musicXmlOf(song(writeSong([{ name: c.name, beats: 4 }], 4))))).t.slots[0].name).toBe(c.name); } });
 });

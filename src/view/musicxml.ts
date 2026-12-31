@@ -20,10 +20,11 @@ export function kindOf(formula: string[]): { kind: string; degrees: { value: num
 }
 const alter = (n: number, tag = 'alter') => (n ? `<${tag}>${n}</${tag}>` : '');
 function harmony(s: Slot): string {
-  const c = chordOf(s.name!)!, bass = c.bass && c.bass !== c.root ? c.bass : null, own = c.foreignBass ? c.formula.slice(0, -1) : c.formula, { kind, degrees } = kindOf(own), g = gripOf(s)!, on = g.flatMap(f => (f ? [f] : [])), top = Math.max(1, ...on), first = top <= 4 ? 1 : Math.min(...on), said = c.name.slice(c.root.length).replace(/\/[A-G][♯♭]*$/, '');
-  return `<harmony print-frame="yes"><root><root-step>${c.root[0]}</root-step>${alter(alterOf(c.root), 'root-alter')}</root><kind text="${xml(said)}">${kind}</kind>${bass ? `<bass><bass-step>${bass[0]}</bass-step>${alter(alterOf(bass), 'bass-alter')}</bass>` : ''}`
+  const c = chordOf(s.name!)!, bass = c.bass && c.bass !== c.root ? c.bass : null, own = c.foreignBass ? c.formula.slice(0, -1) : c.formula, { kind, degrees } = kindOf(own), g = gripOf(s) ?? [], on = g.flatMap(f => (f ? [f] : [])), top = Math.max(1, ...on), first = top <= 4 ? 1 : Math.min(...on), said = c.name.slice(c.root.length).replace(/\/[A-G][♯♭]*$/, '');
+  return `<harmony${g.length ? ' print-frame="yes"' : ''}><root><root-step>${c.root[0]}</root-step>${alter(alterOf(c.root), 'root-alter')}</root><kind text="${xml(said)}">${kind}</kind>${bass ? `<bass><bass-step>${bass[0]}</bass-step>${alter(alterOf(bass), 'bass-alter')}</bass>` : ''}`
     + degrees.map(d => `<degree print-object="no"><degree-value>${d.value}</degree-value><degree-alter>${d.alter}</degree-alter><degree-type>${d.type}</degree-type></degree>`).join('')
-    + `<frame><frame-strings>6</frame-strings><frame-frets>${Math.max(4, top - first + 1)}</frame-frets><first-fret>${first}</first-fret>${g.map((f, i) => (f === null ? '' : `<frame-note><string>${6 - i}</string><fret>${f}</fret></frame-note>`)).join('')}</frame></harmony>`;
+    // (a chord no hand holds has its name, and no picture of a shape)
+    + (g.length ? `<frame><frame-strings>6</frame-strings><frame-frets>${Math.max(4, top - first + 1)}</frame-frets><first-fret>${first}</first-fret>${g.map((f, i) => (f === null ? '' : `<frame-note><string>${6 - i}</string><fret>${f}</fret></frame-note>`)).join('')}</frame>` : '') + '</harmony>';
 }
 /** a string slid along, under a slur: not struck again where it arrives */
 const slide = (type: string, s: number) => `<slur type="${type}" number="${s + 1}"/><slide type="${type}" number="${s + 1}" line-type="solid"/>`;

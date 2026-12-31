@@ -192,3 +192,13 @@ describe('decision 32 (RR2D11): a chord over the note that makes it the sus domi
     }
   });
 });
+describe('F312: names a player types', () => {
+  const get = (s: string) => { const r = readChord(s); if (!r.ok) throw new Error(`${s}: ${r.error}`); return r.chord; };
+  it('Cdim(maj7) has a major 7th, C°7 a diminished one', () => {
+    for (const s of ['Cdim(maj7)', 'C°M7', 'Cdimmaj7']) { const c = get(s); expect([c.notes, c.formula], s).toEqual([['C', 'E♭', 'G♭', 'B'], ['1', '♭3', '♭5', '7']]); } expect(get('C°7').notes).toEqual(['C', 'E♭', 'G♭', 'B𝄫']);
+  });
+  it('the 7♯9 is that chord with its ♯9 typed as the ♭3 it sounds like, on its root; and what stands for “alt” has a shape and a name', () => {
+    expect(get('E G# B D G').name).toBe('E7♯9'); expect(get('C E Bb D# G#').name).toBe('C7♯5♯9'); expect(get('C E Bb Eb Ab').name).toBe('C7♯5♯9'); expect(get('G E G# B D').name).not.toMatch(/♯9/);
+    const no = readChord('C7alt'); expect(no.ok ? '' : no.error).toMatch(/like C7♯5♯9\.$/);
+  });
+});
