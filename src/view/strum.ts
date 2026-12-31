@@ -37,10 +37,10 @@ export function strokes(p: Pattern, meter: number, shuffle = false): Stroke[] | 
   return [...b].flatMap((x, i) => (x === '-' ? [] : [{ at: swung(i, meter / b.length, shuffle), up: /u/i.test(x), ...(/[du]/.test(x) ? { dead: true as const } : {}) }]));
 }
 /** the stroke of the bar that sounds at beat `b` of a song, in a chord that comes in at `start`, for half a beat from where it is struck;
- *  -1: none. A chord struck once: its one, where it comes in */
-export function strokeAt(bar: Stroke[] | null, meter: number, start: number, b: number): number {
-  const near = (at: number) => at <= b + 1e-6 && b - at < 0.5; if (!bar) return near(start) ? 0 : -1;
-  const b0 = Math.floor(b / meter + 1e-6) * meter; return bar.reduce((k, s, j) => (b0 + s.at >= start - 1e-6 && near(b0 + s.at) ? j : k), -1);
+ *  -1: none. A chord struck once: its one, where it comes in; `slid`: none there */
+export function strokeAt(bar: Stroke[] | null, meter: number, start: number, b: number, slid = false): number {
+  const near = (at: number) => at <= b + 1e-6 && b - at < 0.5; if (!bar) return near(start) && !slid ? 0 : -1;
+  const b0 = Math.floor(b / meter + 1e-6) * meter; return bar.reduce((k, s, j) => (b0 + s.at >= start + (slid ? 1e-6 : -1e-6) && near(b0 + s.at) ? j : k), -1);
 }
 /** a stroke of a chord as it sounds: its notes from the lowest, how long each rings (until its string is struck again), and
  *  how hard it is struck: the first of the bar the most, an upstroke the least */
@@ -48,13 +48,13 @@ export interface Hit { at: number; beats: number; ms: number[]; rings: number[];
 const HIGH = 4;   // the strings an upstroke reaches
 /** a chord strummed: from the beat it stands at (`start`), for its length. It is struck where it begins, whatever the pattern
  *  has there; `from`: begun inside it, it is struck there too. `exact`: only as the pattern has it, but a chord that comes in off the beat, or
- *  that no stroke falls in, is struck where it begins. A muted stroke stops every string */
-export function strummed(ms: number[], start: number, beats: number, bar: Stroke[], meter: number, from = 0, exact = false): Hit[] {
+ *  that no stroke falls in, is struck where it begins. A muted stroke stops every string. `slid`: a chord slid into, not struck as it comes in, whatever the pattern has there (F295) */
+export function strummed(ms: number[], start: number, beats: number, bar: Stroke[], meter: number, from = 0, exact = false, slid = false): Hit[] {
   const at: Stroke[] = [];
-  for (let b = Math.floor((start + from) / meter) * meter; b < start + beats; b += meter) for (const s of bar) { const t = b + s.at - start; if (t > from + 1e-6 && t < beats - 1e-6) at.push({ ...s, at: t }); else if (Math.abs(t - from) <= 1e-6) at.push({ ...s, at: from }); }
-  if (!at.length || at[0].at > from + 1e-6 && !(exact && (from || Math.abs(start - Math.round(start)) < 1e-6))) at.unshift({ at: from, up: false });
+  for (let b = Math.floor((start + from) / meter) * meter; b < start + beats; b += meter) for (const s of bar) { const t = b + s.at - start; if (t > from + 1e-6 && t < beats - 1e-6) at.push({ ...s, at: t }); else if (!slid && Math.abs(t - from) <= 1e-6) at.push({ ...s, at: from }); }
+  if (!slid && (!at.length || at[0].at > from + 1e-6 && !(exact && (from || Math.abs(start - Math.round(start)) < 1e-6)))) at.unshift({ at: from, up: false });
   // (a chord that comes in ahead of the beat is heard as it comes in, never as a muted stroke)
-  if (at[0].dead && !from && start % 1 > 1e-6) at[0] = { at: at[0].at, up: at[0].up };
+  if (at[0]?.dead && !from && start % 1 > 1e-6) at[0] = { at: at[0].at, up: at[0].up };
   // (the stroke a chord comes in on takes every string, an upstroke too: its bass is heard with it, F294)
   const hit = (s: Stroke) => (s.up && !(s === at[0] && s.at < 1e-6) ? ms.slice(-Math.min(HIGH, ms.length)) : ms);
   return at.map((s, k) => {

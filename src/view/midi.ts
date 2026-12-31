@@ -24,7 +24,9 @@ export function midiOf(song: Song4): Uint8Array {
   let at = 0; plan.forEach((p, i) => { const n = slots[order[i].i].name; if (n) lead.push([tick(at), 1, text(6, n)]); at += p.beats; });
   const guitar: Event[] = [[0, 0, text(3, 'Guitar')], [0, 0, [0xc0, PROGRAM[sound] ?? 24]]];
   // a pitch struck on two strings at once is one note here, and one struck again is let go first
-  const by = new Map<number, [number, number, number][]>(); for (const x of notes) x.ms.forEach((m, k) => { const l = by.get(m) ?? []; by.set(m, l); const a = tick(x.at), z = tick(x.at + (x.dead ? 1 / 16 : x.rings?.[k] ?? x.beats)), was = l[l.length - 1]; if (was && was[0] === a) was[1] = Math.max(was[1], z); else { if (was && was[1] > a) was[1] = a; l.push([a, z, Math.round((40 + 60 * (x.loud ?? 1)) * (x.dead ? 0.5 : 1))]); } });
+  const by = new Map<number, [number, number, number][]>(); // (a string slid to another fret: a softer note there, begun as the first ends)
+  const each = notes.flatMap(x => x.ms.flatMap((m, k) => { const z = x.dead ? 1 / 16 : x.rings?.[k] ?? x.beats, at = [[0, 0], ...(x.bends?.[k] ?? [])].filter(b => b[0] < z); return at.map(([a, to], j) => ({ m: m + to, a: tick(x.at + a), z: tick(x.at + (at[j + 1]?.[0] ?? z)), v: Math.round((40 + 60 * (x.loud ?? 1)) * (x.dead ? 0.5 : j ? 0.7 : 1)) })); })).sort((p, q) => p.a - q.a);
+  for (const { m, a, z, v } of each) { const l = by.get(m) ?? []; by.set(m, l); const was = l[l.length - 1]; if (was && was[0] === a) was[1] = Math.max(was[1], z); else { if (was && was[1] > a) was[1] = a; l.push([a, z, v]); } }
   for (const [m, l] of by) for (const [a, z, v] of l) guitar.push([a, 2, [0x90, m, v]], [z, 1, [0x80, m, 0]]);
   for (const x of [lead, guitar]) x.push([tick(end), 3, [0xff, 0x2f, 0]]);
   return Uint8Array.from([0x4d, 0x54, 0x68, 0x64, 0, 0, 0, 6, 0, 1, 0, 2, PPQ >> 8, PPQ & 255, ...track(lead), ...track(guitar)]);

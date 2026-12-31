@@ -45,6 +45,10 @@ describe('files for other software (F122, COMP-9)', () => {
     expect(own.filter(n => n[0] === 3).map(n => n[2])).toEqual([1.5, 1.5, 1.5, 1.5, 1.5]); expect(own.filter(n => n[0] === 7.5).every(n => n[2] === 0.5)).toBe(true);
     for (const make of [guitarProOf, musicXmlOf]) { const r = read(make(x)); expect(r.notes).toEqual(own); expect(r.bars.map(b => b.voices[0].beats[0].notes.length ? 'held' : 'rest')).toEqual([expect.anything(), 'held', 'rest']); }
   });
+  it('F295: a slide in a MIDI file: each string that moves goes on at its new pitch, softer, as the first ends', () => {
+    const s = song('Cadd9.4.x32033_s.--D-D-D-_D F# G E A.4.x54055.sl', { strum: 'D-D-D-D-' }), m = midi(midiOf(s)), at = (t: number) => m.notes.filter(n => n.at === t * 480).map(n => n.m); expect(at(3)).toEqual([48, 52, 55, 62, 67]); expect(at(4)).toEqual([50, 54, 64, 69]); expect(m.left).toBe(0);
+    expect(m.notes.filter(n => n.at === 3 * 480 && n.m !== 55).every(n => n.to === 4 * 480)).toBe(true); expect(m.notes.find(n => n.at === 3 * 480 && n.m === 55)!.to).toBe(5 * 480);
+  });
   it('a repeat is written with its signs and its count; one inside a bar cuts the bar in two', () => {
     for (const make of [guitarProOf, musicXmlOf]) { const bars = (row: string) => read(make(song(row))).bars.map(b => `${b.masterBar.timeSignatureNumerator}/${b.masterBar.timeSignatureDenominator}${b.masterBar.isRepeatStart ? ' [' : ''}${b.masterBar.repeatCount > 1 ? ` ]${b.masterBar.repeatCount}` : ''}`);
       expect(bars('x3_C_G_end_C')).toEqual(['4/4 [', '4/4 ]3', '4/4']); expect(bars('C.2_x2_G.3_end_F.3')).toEqual(['2/4', '2/4 [', '1/4 ]2', '3/4']); expect(bars('C.3h_x2_G.4_end_F.0h')).toEqual(['7/8', '1/8 [', '7/8 ]2', '1/8']); }

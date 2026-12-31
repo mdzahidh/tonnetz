@@ -49,7 +49,7 @@ describe('a file from another program (F272, COMP-10)', () => {
   });
   it('a bar of eight beats is two of the Composer’s, each with its own strokes, and 6/4 two of three (F282)', async () => {
     const A = '(0.6 2.5 2.4 0.3 0.2 0.1)', D = '(x.6 0.5 0.4 2.3 3.2 2.1)'.replace('x.6 ', ''), half = (c: string) => `${c}.4 ${c}.8 ${c}.4 ${c}.8 ${c}.4`, late = (c: string) => `${c}.8 ${c}.4 ${c}.8 ${c}.4 ${c}.4`;
-    const o = await best('a.gp', tex(`\\ts 8 4 ${half(A)} ${late(A)} | ${half(D)} ${late(D)}`)); expect(o.t.meter).toBe(4); expect(o.t.strum).toBe('D-DU-UD-'); expect(strummedRow(o.t)).toBe('Em_s.DU-UD-D-_Em_s_D/A_s.DU-UD-D-_D/A'); expect(o.t.told).toEqual([]);
+    const o = await best('a.gp', tex(`\\ts 8 4 ${half(A)} ${late(A)} | ${half(D)} ${late(D)}`)); expect(o.t.meter).toBe(4); expect(o.t.strum).toBe('D-DU-UD-'); expect(strummedRow(o.t)).toBe('Em_s.DU-UD-D-_Em_s_D/A_s.DU-UD-D-_D/A'); expect(o.t.told).toEqual(['its bars of 8/4 are two bars each here, so its bar 2 is bar 3']);
     const six = await best('a.gp', tex(`\\ts 6 4 ${A}.4 ${A} ${A} ${A} ${A} ${A} | ${D}.4 ${D} ${D} ${D} ${D} ${D}`)); expect([six.t.meter, six.t.strum, strummedRow(six.t)]).toEqual([3, 'downs', 'Em_Em_D/A_D/A']);
   });
   /** every stroke the Composer plays: when, in beats, and its notes, lowest first ("x": muted) */
@@ -67,6 +67,16 @@ describe('a file from another program (F272, COMP-10)', () => {
     expect(heard((await best('a.gp', tex(`${G}.1 | ${tied(G)}.1 | ${G}.4 ${G}.4 ${G}.2 | ${tied(G)}.1 | ${G}.1`))).t)).toBe('0 8 9 10 16');
     expect(heard((await best('a.gp', tex(`${G}.4 ${G} ${G} ${G} | ${G}.1 | 3.1.4 5.1 7.1 8.1 | ${G}.4 ${G} ${G} ${G}`))).t)).toBe('0 1 2 3 4 12 13 14 15');
     expect(heard((await best('a.gp', tex(`${G}.4 ${G} ${G} ${G}.8 ${D} | ${D}.4 ${D} ${D} ${X}.8 ${X} | ${G}.4 ${G} ${G} ${X}.8 ${D} | ${D}.4 ${D} ${D} ${X}.8 ${X}`))).t)).toBe('0 1 2 3 3.5 4 5 6 7x 7.5x 8 9 10 11x 11.5 12 13 14 15x 15.5x');
+  });
+  it('F295: a chord slid into is not struck: its strings ring on at the new frets; kept in a link and in saved files; a slide that is picked, or not of the whole hand, is a stroke', async () => {
+    const A = '(3.5{SL} 2.4{SL} 0.3 3.2{SL} 3.1{SL})', a = '(3.5 2.4 0.3 3.2 3.1)', B = '(5.5 4.4 0.3 5.2 5.1)', bar = (x: string) => tex(`${a}.4 ${a}.8 ${a} ${a} ${a} ${x}.8 ${B}.8 | ${B}.4 ${B} ${B} ${B}`);
+    const o = await best('a.gp', bar(A.replace(/SL/g, 'sl'))), t = o.t; expect(heard(t)).toBe('0 1 1.5 2 2.5 3 4 5 6 7'); expect(writeSong(t.slots, 4)).toMatch(/^Cadd9\.3h\.x32033_.*D F# G E A\.4h\.x54055\.sl$/); expect(t.slots.map(s => !!s.slid)).toEqual([false, true]);
+    const feel = { meter: 4 as const, strum: t.strum!, flat: true, shuffle: false }, plan = schedule(timed(t.slots, passes(t.slots), feel), 0, 4).notes.find(n => n.at === 3)!; expect(plan.bends).toEqual([[[0.5, 2]], [[0.5, 2]], [], [[0.5, 2]], [[0.5, 2]]]); expect(plan.rings).toEqual([1, 1, 1, 1, 1]);
+    const s: Song4 = { slots: t.slots, feel, bpm: 100, sound: 'nylon', key: { tonic: 'G', kind: '' }, title: 'A song' }; for (const [n, f] of [['b.gp', guitarProOf(s)], ['b.musicxml', musicXmlOf(s)]] as const) { const b = (await best(n, f)).t; const as = (x: typeof t) => x.slots.map(y => [y.beats, gripText(y.grip!), !!y.slid, y.strum]); expect([b.strum, as(b)], n).toEqual([t.strum, as(t)]); expect(heard(b)).toBe(heard(t)); }
+    // (as in the song it was found in: bars of eight, the second half's strum ending in muted strokes, one of them where the chord comes in)
+    const w = (await best('a.gp', tex(`\\ts 8 4 ${a}.4 ${a}.8 ${a} ${a} ${a} ${A.replace(/SL/g, 'sl')}.8 ${B}.4 ${B}.8 ${B} ${B} ${B} ${B} ${X}.8 ${X}`))).t; expect(t.slots[1].slid).toBe(true); expect(heard(w)).toBe('0 1 1.5 2 2.5 3 4.5 5 5.5 6 6.5 7x 7.5x');
+    // (a shift slide is picked where it arrives; one string sliding under a chord is not the hand)
+    expect(heard((await best('a.gp', bar(A.replace(/SL/g, 'ss')))).t)).toBe('0 1 1.5 2 2.5 3 3.5 4 5 6 7'); expect(heard((await best('a.gp', tex(`${a}.4 ${a} ${a} (3.5{sl} 2.4 0.3 3.2 3.1).8 (5.5 4.4 0.3 0.2 0.1) | ${a}.1`))).t)).toBe('0 1 2 3 3.5 4');
   });
   it('a tempo that changes on the way is said (F285)', async () => {
     const o = await best('a.gp', tex(`\\tempo 100 . ${G}.1 | \\tempo 140 ${G}.1`)); expect(o.t.bpm).toBe(100); expect(o.t.told.join()).toMatch(/its tempo changes on the way: here it keeps the first/);

@@ -13,7 +13,7 @@ import { fingersFor, LAST_FRET, partsOf, threeOn, TUNING, voicings } from './voi
 /** a passage played `n` times before what follows (F162); its slots share this very object */
 export interface Repeat { n: number }
 /** a chord (its name, and the shape chosen for it, if one was) or a rest, its length, and the repeat it stands in */
-export interface Slot { name: string | null; beats: number; grip?: Frets; rep?: Repeat; /** the strum it is played with, where it is not the song's (F276); rests have it too, so that a passage stays whole */ strum?: string; /** the key it is in, "B♭" or "Gm", in a song that changes key (F286): then every slot has one, else none */ key?: string }
+export interface Slot { name: string | null; beats: number; grip?: Frets; rep?: Repeat; /** the strum it is played with, where it is not the song's (F276); rests have it too, so that a passage stays whole */ strum?: string; /** the key it is in, "B♭" or "Gm", in a song that changes key (F286): then every slot has one, else none */ key?: string; /** come to by sliding the hand from the chord before, its strings still ringing, not struck (F295) */ slid?: true }
 export interface Song { slots: Slot[]; at: number }
 /** the shortest a chord is, and what lengths are counted in: half a beat, so that a chord can come in on the "and" (F269) */
 export const HALF = 0.5;
@@ -56,23 +56,32 @@ export const gripOf = (s: Slot): Frets | null => { const c = s.name ? chordOf(s.
 /** a triad: three notes on three strings side by side, as the neck's Triads puts them in; marked so, and played a note at a time (F211) */
 export const isTriad = (s: Slot): boolean => { const g = gripOf(s); return !!g && threeOn(g) >= 0 && new Set(pitches(g).map(m => mod(m, 12))).size === 3 && chordOf(s.name!)?.notes.length === 3; };
 
+/** how many frets the hand slides from one shape to another: every fretted string by as many, the open ones ringing on; 0: no slide. `some`: the
+ *  first may be on fewer strings, as an upstroke has it */
+export function slideOf(a: (number | null)[], b: (number | null)[], some = false): number {
+  let by = 0, n = 0; for (let i = 0; i < Math.max(a.length, b.length); i++) { const x = a[i] ?? null, y = b[i] ?? null; if (x === null && (y === null || some)) continue; if (x === null || y === null) return 0; if (x === y && !x) continue; if (!x || !y || by && y - x !== by) return 0; by = y - x; if (!by) return 0; n++; }
+  return n > 1 ? by : 0;
+}
+/** is this chord slid into, where it stands: the chord before is one its shape can be slid from; else it is struck like any other */
+export const slidBy = (slots: Slot[], i: number): number => { const s = slots[i], p = slots[i - 1]; if (!s?.slid || !p?.name) return 0; const a = gripOf(p), b = gripOf(s); return a && b ? slideOf(a, b) : 0; };
+
 // ---------------------------------------------------------------- the address
 const lengthText = (n: number) => `${Math.floor(n)}${n % 1 ? 'h' : ''}`;
 const plain = (n: string) => n.replace(/♯/g, '#').replace(/♭/g, 'b').replace(/°/g, 'dim');
 /** in an address: each slot its name in plain letters ("r" a rest), its beats where they are not a whole bar, its shape
  *  where one was chosen: "Dm7.2_G7.2_Cmaj7_r.2.". A row of names alone, as links before the Composer had it, reads as a
- *  bar each. "3h" is three beats and a half. A passage repeated stands between "x3" (played three times) and "end". From "s.eighths" to "s" stands a passage with a strum of its own ("s.D-DU-UDU"). "k.Gm": from here the key is G minor. Read back, a shape that does not play its chord, or that no hand reaches across, is not taken: the chord gets its usual one */
-export const writeSong = (slots: Slot[], meter: number) => slots.map((s, i) => (s.key !== slots[i - 1]?.key ? `k${s.key ? `.${plain(s.key)}` : ''}_` : '') + (s.strum !== slots[i - 1]?.strum ? `s${s.strum ? `.${s.strum}` : ''}_` : '') + (s.rep && slots[i - 1]?.rep !== s.rep ? `x${s.rep.n}_` : '') + [s.name ? plain(s.name) : 'r', ...(s.beats !== meter || s.grip ? [lengthText(s.beats)] : []), ...(s.name && s.grip ? [gripText(s.grip)] : [])].join('.') + (s.rep && slots[i + 1]?.rep !== s.rep ? '_end' : '')).join('_');
+ *  bar each. "3h" is three beats and a half. A passage repeated stands between "x3" (played three times) and "end". From "s.eighths" to "s" stands a passage with a strum of its own ("s.D-DU-UDU"). "k.Gm": from here the key is G minor. "sl" after a shape: slid into. Read back, a shape that does not play its chord, or that no hand reaches across, is not taken: the chord gets its usual one */
+export const writeSong = (slots: Slot[], meter: number) => slots.map((s, i) => (s.key !== slots[i - 1]?.key ? `k${s.key ? `.${plain(s.key)}` : ''}_` : '') + (s.strum !== slots[i - 1]?.strum ? `s${s.strum ? `.${s.strum}` : ''}_` : '') + (s.rep && slots[i - 1]?.rep !== s.rep ? `x${s.rep.n}_` : '') + [s.name ? plain(s.name) : 'r', ...(s.beats !== meter || s.grip ? [lengthText(s.beats)] : []), ...(s.name && s.grip ? [gripText(s.grip), ...(s.slid ? ['sl'] : [])] : [])].join('.') + (s.rep && slots[i + 1]?.rep !== s.rep ? '_end' : '')).join('_');
 export const readSong = (text: string, meter: number): Slot[] => { let rep: Repeat | undefined, strum = '', key = ''; const on = () => ({ ...(rep ? { rep } : {}), ...(strum ? { strum } : {}), ...(key ? { key } : {}) }); return text.split('_').flatMap((x): Slot[] => {
   const times = /^x(\d+)$/.exec(x); if (times) { const n = Number(times[1]); rep = n >= 2 && n <= TIMES ? { n } : undefined; return []; }
   if (x === 'end') { rep = undefined; return []; }
-  const [n, b, g] = x.split('.'), beats = b === undefined ? meter : Math.round(Number(b.replace(/h$/, ''))) + (/^\d+h$/.test(b) ? HALF : 0);
+  const [n, b, g, sl] = x.split('.'), beats = b === undefined ? meter : Math.round(Number(b.replace(/h$/, ''))) + (/^\d+h$/.test(b) ? HALF : 0);
   if (n === 's') { strum = isStrum(b) ? b : ''; return []; }
   if (n === 'k') { key = b && keyIn(b) ? pretty(b) : ''; return []; }
   if (!(beats >= HALF && beats <= LONGEST)) return [];
   if (n === 'r') return [{ name: null, beats, ...on() }];
   const c = chordOf(n.replace('dim', '°')), grip = c && g ? readGrip(g) : null;
-  return c ? [{ name: c.name, beats, ...(grip && plays(grip, c) && inReach(grip) ? { grip } : {}), ...on() }] : [];
+  return c ? [{ name: c.name, beats, ...(grip && plays(grip, c) && inReach(grip) ? { grip, ...(sl === 'sl' ? { slid: true as const } : {}) } : {}), ...on() }] : [];
 }).slice(0, MOST); };
 
 // ---------------------------------------------------------------- where things are
@@ -270,6 +279,6 @@ export function moveSong(slots: Slot[], from: string, to: string): Slot[] {
     const name = moveNames([s.name], from, to)[0], fretted = s.grip?.filter((f): f is number => f !== null) ?? [], low = Math.min(...fretted), high = Math.max(...fretted);
     // (a triad stays one: three strings go anywhere on the neck, F211)
     const tri = isTriad(s) && !!s.grip, by = tri ? [up, up - 12].filter(d => low + d >= 0 && high + d <= LAST_FRET).sort((a, b) => Math.abs(a) - Math.abs(b))[0] : !fretted.length || low === 0 ? null : [up, up - 12].filter(d => low + d >= 1 && high + d <= 15).sort((a, b) => Math.abs(a) - Math.abs(b))[0];
-    return { name, beats: s.beats, ...(s.rep ? { rep: s.rep } : {}), ...(s.strum ? { strum: s.strum } : {}), ...(s.key ? { key: s.key } : {}), ...(by !== null && by !== undefined ? { grip: s.grip!.map(f => (f === null ? null : f + by)) } : {}) };
+    return { name, beats: s.beats, ...(s.rep ? { rep: s.rep } : {}), ...(s.strum ? { strum: s.strum } : {}), ...(s.key ? { key: s.key } : {}), ...(by !== null && by !== undefined ? { grip: s.grip!.map(f => (f === null ? null : f + by)), ...(s.slid ? { slid: s.slid } : {}) } : {}) };
   });
 }

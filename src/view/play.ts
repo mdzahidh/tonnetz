@@ -50,11 +50,14 @@ function audio(): { c: AudioContext; bus: GainNode } | null {
   return { c, bus };
 }
 type Live = Set<AudioScheduledSourceNode>;
+/** a string slid along the neck, on arriving there as the new chord comes in: `bends`, when in seconds, and how many half steps from where it began */
+const SLIDE = 0.08;
+function glide(p: AudioParam, from: number, t: number, bends: [number, number][]) { let now = from; for (const [at, to] of bends) { p.setValueAtTime(now, Math.max(t, at - SLIDE)); now = from * 2 ** (to / 12); p.exponentialRampToValueAtTime(now, Math.max(t + 0.01, at)); } }
 /** one note on the guitar chosen, let ring for its time and then stopped by the hand; false: there is none, the synth plays it */
-function pluck(c: AudioContext, bus: AudioNode, live: Live, midi: number, t: number, dur: number, loud: number): boolean {
+function pluck(c: AudioContext, bus: AudioNode, live: Live, midi: number, t: number, dur: number, loud: number, bends: [number, number][] = []): boolean {
   const gt = guitar(); if (!gt) return false;
-  const n = nearest(gt.notes, midi), rate = 2 ** ((midi - n.key) / 12), x = c.createBufferSource(), g = c.createGain(), end = Math.min(t + dur, t + (n.end - n.at) / rate);
-  x.buffer = gt.buffer; x.playbackRate.value = rate; g.gain.setValueAtTime(loud, t); g.gain.setValueAtTime(loud, Math.max(t, end - 0.03)); g.gain.linearRampToValueAtTime(0, end + 0.07);
+  const n = nearest(gt.notes, midi), rate = 2 ** ((midi - n.key) / 12), x = c.createBufferSource(), g = c.createGain(), end = Math.min(t + dur, t + (n.end - n.at) / (rate * 2 ** (Math.max(0, ...bends.map(b => b[1])) / 12)));
+  x.buffer = gt.buffer; x.playbackRate.value = rate; glide(x.playbackRate, rate, t, bends); g.gain.setValueAtTime(loud, t); g.gain.setValueAtTime(loud, Math.max(t, end - 0.03)); g.gain.linearRampToValueAtTime(0, end + 0.07);
   x.connect(g); g.connect(bus); x.start(t, n.at); x.stop(end + 0.1); live.add(x); x.onended = () => { live.delete(x); g.disconnect(); };
   return true;
 }
@@ -106,9 +109,9 @@ export function playChords(chords: Sounding[], step: (i: number | null) => void,
 
 // ---------------------------------------------------------------- in time (the Composer)
 /** `start`: the beat it stands at on the timeline, where a repeat plays it at another (the metronome counts the bars as written) */
-export interface Timed { notes: number[] | null; beats: number; start?: number; /** a note at a time, not together (a triad, F211) */ broken?: boolean; /** the strokes of a bar it is strummed with; none: struck once (F212) */ strum?: Stroke[] | null; /** only as that pattern has it (one's own, F276) */ exact?: boolean; /** its eighths long and short (F213) */ shuffle?: boolean; /** its length as written, where a shuffle moves an end of it (F269) */ written?: number }
+export interface Timed { notes: number[] | null; beats: number; start?: number; /** a note at a time, not together (a triad, F211) */ broken?: boolean; /** the strokes of a bar it is strummed with; none: struck once (F212) */ strum?: Stroke[] | null; /** only as that pattern has it (one's own, F276) */ exact?: boolean; /** slid into from the one before, its strings still ringing, not struck (F295) */ slid?: boolean; /** its eighths long and short (F213) */ shuffle?: boolean; /** its length as written, where a shuffle moves an end of it (F269) */ written?: number }
 /** what sounds together: from the lowest note, or on an upstroke from the highest; `rings`: how long each, where they differ */
-export interface Sound { at: number; beats: number; ms: number[]; rings?: number[]; up?: boolean; loud?: number; /** the strings muted (a chuck): no pitch to speak of */ dead?: true }
+export interface Sound { at: number; beats: number; ms: number[]; rings?: number[]; up?: boolean; loud?: number; /** the strings muted (a chuck): no pitch to speak of */ dead?: true; /** where each string slides to another pitch: when, in beats from the stroke, and to how many half steps from its own (F295) */ bends?: [at: number, to: number][][] }
 /** three notes one at a time, up and back (low, middle, high, middle) in eighth notes, begun afresh with each chord; quicker in a chord too short for all
  *  three. Each rings until its string is struck again. In a shuffle one that comes in off the beat (`off`) is on it with its second
  *  note; `written`: its length on the page, where the shuffle moved an end of it */
@@ -117,18 +120,22 @@ export function broken(ms: number[], beats: number, shuffle = false, off = false
   return ks.map(k => { const next = ks.find(j => j > k && of(j) === of(k)); return { at: time(k), beats: (next === undefined ? beats : time(next)) - time(k), m: ms[of(k)] }; });
 }
 /** a string rings till it is struck again, over the barline too, while the chord stays the one it is: where its next bar begins with a rest, or
- *  with a stroke that leaves the bass out, the last stroke before is still heard (F294). `end`: where each slot ends */
-function ringOver(slots: Timed[], hits: Sound[][], end: number[]) {
-  hits.forEach((own, i) => { for (const h of own) { if (h.dead) continue; const rings = h.ms.map((m, k) => { let r = h.rings?.[k] ?? h.beats;
-    for (let j = i + 1; Math.abs(h.at + r - end[j - 1]) < 1e-6 && String(slots[j]?.notes) === String(slots[i].notes); j++) { const n = hits[j].find(x => x.dead || x.ms.includes(m)); r = (n?.at ?? end[j]) - h.at; if (n) break; } return r; });
-    if (rings.some((r, k) => r > (h.rings?.[k] ?? h.beats) + 1e-6)) { h.beats = Math.max(...rings); if (h.ms.length > 1) h.rings = rings; } } });
+ *  with a stroke that leaves the bass out, the last stroke before is still heard (F294); and into a chord slid to, at its new pitch (F295). `end`: where each slot ends; `slid`: which are slid into */
+function ringOver(slots: Timed[], hits: Sound[][], end: number[], slid: boolean[]) {
+  hits.forEach((own, i) => { for (const h of own) { if (h.dead) continue; const bends: [number, number][][] = h.ms.map(() => []), rings = h.ms.map((m, k) => { let r = h.rings?.[k] ?? h.beats, now = m;
+    for (let j = i + 1; slots[j]?.notes && Math.abs(h.at + r - end[j - 1]) < 1e-6; j++) {
+      if (slid[j]) { const to = slots[j].notes![slots[j - 1].notes!.indexOf(now)]; if (to !== now) bends[k].push([end[j - 1] - h.at, to - m]); now = to; } else if (String(slots[j].notes) !== String(slots[j - 1].notes)) break;
+      const n = hits[j].find(x => x.dead || x.ms.includes(now)); r = (n?.at ?? end[j]) - h.at; if (n) break; } return r; });
+    if (rings.some((r, k) => r > (h.rings?.[k] ?? h.beats) + 1e-6)) { h.beats = Math.max(...rings); if (h.ms.length > 1) h.rings = rings; } if (bends.some(b => b.length)) h.bends = bends; } });
 }
 /** what sounds when, in beats from `from`: each slot's notes (the rest of one it starts inside), and the metronome's
  *  clicks, the first of each bar marked. Pure */
 export function schedule(slots: Timed[], from: number, meter: number): { notes: Sound[]; clicks: { at: number; first: boolean }[]; end: number } {
-  let t = 0; const ends: number[] = [];
-  const hits = slots.map((s): Sound[] => { const a = t; t += s.beats; ends.push(t - from); const b = Math.max(a, from); if (s.notes?.length === 3 && s.broken) return broken(s.notes, s.beats, s.shuffle, (s.start ?? a) % 1 > 1e-6, s.written).filter(x => a + x.at >= from - 1e-6).map(x => ({ at: a + x.at - from, beats: x.beats, ms: [x.m] })); if (s.notes && s.strum && t > b) return strummed(s.notes, s.start ?? a, s.beats, s.strum, meter, b - a, s.exact).map(h => ({ ...h, at: a + h.at - from })); return s.notes && t > b ? [{ at: b - from, beats: t - b, ms: s.notes }] : []; });
-  ringOver(slots, hits, ends); const notes = hits.flat();
+  let t = 0, last: Sound[] = []; const ends: number[] = [], slid: boolean[] = [];
+  /** a slot's strokes; `on`: slid into, the strings of the one before still ringing */
+  const struck = (s: Timed, on: boolean): Sound[] => { const a = t; t += s.beats; ends.push(t - from); const b = Math.max(a, from); if (s.notes?.length === 3 && s.broken) return broken(s.notes, s.beats, s.shuffle, (s.start ?? a) % 1 > 1e-6, s.written).filter(x => a + x.at >= from - 1e-6).map(x => ({ at: a + x.at - from, beats: x.beats, ms: [x.m] })); if (on && !s.strum) return []; if (s.notes && s.strum && t > b) return strummed(s.notes, s.start ?? a, s.beats, s.strum, meter, b - a, s.exact && (on || !s.slid), on).map(h => ({ ...h, at: a + h.at - from })); return s.notes && t > b ? [{ at: b - from, beats: t - b, ms: s.notes }] : []; };
+  const hits = slots.map(s => { const on = !!s.slid && !!last.length && !last[last.length - 1].dead; slid.push(on); return (last = struck(s, on)); });
+  ringOver(slots, hits, ends, slid); const notes = hits.flat();
   const clicks: { at: number; first: boolean }[] = []; let u = 0;
   for (const s of slots) { const w = s.start ?? u, off = Math.ceil(w - 1e-6) - w; for (let k = off; k < s.beats - 1e-6; k++) if (u + k >= from - 1e-6) clicks.push({ at: u + k - from, first: Math.round(w + k) % meter === 0 }); u += s.beats; }
   return { notes, clicks, end: Math.max(0, t - from) };
@@ -168,12 +175,12 @@ function runSong(a: { c: AudioContext; bus: GainNode }, slots: Timed[], o: Timed
   /** its notes and clicks up to a little ahead of the clock */
   const feed = (r: Round) => {
     const { t0, plan, live } = r, far = c.currentTime + AHEAD;
-    const osc = (hz: number, t: number, to: number, shape: (g: AudioParam) => void, w?: PeriodicWave) => {
-      const x = c.createOscillator(), g = c.createGain(); if (w) x.setPeriodicWave(w); x.frequency.value = hz; shape(g.gain);
+    const osc = (hz: number, t: number, to: number, shape: (g: AudioParam) => void, w?: PeriodicWave, bends: [number, number][] = []) => {
+      const x = c.createOscillator(), g = c.createGain(); if (w) x.setPeriodicWave(w); x.frequency.value = hz; glide(x.frequency, hz, t, bends); shape(g.gain);
       x.connect(g); g.connect(bus); x.start(t); x.stop(to); live.add(x); x.onended = () => { live.delete(x); g.disconnect(); };
     };
-    for (let n = plan.notes[r.note]; n && t0 + n.at * beat < far; n = plan.notes[++r.note]) { const { ms, at, beats, rings, up, loud = 1, dead } = n; if (dead) { if (t0 + at * beat > c.currentTime - 0.05) chuck(c, bus, live, ms, t0 + at * beat, !!up, loud); } else if (t0 + (at + beats) * beat > c.currentTime) ms.forEach((m, k) => { const t = t0 + at * beat + (up ? ms.length - 1 - k : k) * 0.012, dur = (rings?.[k] ?? beats) * beat, l = loud * (k || up ? 1 : 1.2); if (pluck(c, bus, live, m, t, dur, l)) return;
-      osc(440 * 2 ** ((m - 69) / 12), t, t + dur + 0.1, g => { g.setValueAtTime(0, t); g.linearRampToValueAtTime(loud * (k || up ? 0.6 : 0.95), t + 0.01); g.exponentialRampToValueAtTime(Math.max(0.02, loud * 0.6 * 0.5 ** dur), t + Math.max(0.02, dur * 0.94)); g.linearRampToValueAtTime(0, t + dur + 0.04); }, wave!); }); }
+    for (let n = plan.notes[r.note]; n && t0 + n.at * beat < far; n = plan.notes[++r.note]) { const { ms, at, beats, rings, up, loud = 1, dead } = n; if (dead) { if (t0 + at * beat > c.currentTime - 0.05) chuck(c, bus, live, ms, t0 + at * beat, !!up, loud); } else if (t0 + (at + beats) * beat > c.currentTime) ms.forEach((m, k) => { const t = t0 + at * beat + (up ? ms.length - 1 - k : k) * 0.012, dur = (rings?.[k] ?? beats) * beat, l = loud * (k || up ? 1 : 1.2), bends = (n.bends?.[k] ?? []).map(([b, to]): [number, number] => [t0 + (at + b) * beat, to]); if (pluck(c, bus, live, m, t, dur, l, bends)) return;
+      osc(440 * 2 ** ((m - 69) / 12), t, t + dur + 0.1, g => { g.setValueAtTime(0, t); g.linearRampToValueAtTime(loud * (k || up ? 0.6 : 0.95), t + 0.01); g.exponentialRampToValueAtTime(Math.max(0.02, loud * 0.6 * 0.5 ** dur), t + Math.max(0.02, dur * 0.94)); g.linearRampToValueAtTime(0, t + dur + 0.04); }, wave!, bends); }); }
     for (let q = plan.clicks[r.tick]; q && t0 + q.at * beat < far; q = plan.clicks[++r.tick]) { const t = t0 + q.at * beat; if (!o.click() || t < c.currentTime - 0.05) continue; osc(q.first ? 1760 : 1175, t, t + 0.06, g => { g.setValueAtTime(q.first ? 0.8 : 0.5, t); g.exponentialRampToValueAtTime(0.001, t + 0.05); }); }
   };
   /** the time round being heard, and those laid after it */

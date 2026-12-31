@@ -21,7 +21,7 @@ export function readBar(hits: Hit[], thirds: boolean, meter: number): Read | 'no
 /** where a strum strikes in a bar that starts at beat `a`, with the chords as they stand there: each is struck as it comes in */
 function struckIn(id: string, slots: Slot[], a: number, meter: number): Stroke[] {
   const p = patternOf(id), bar = strokes(p, meter); let t = 0;
-  return slots.flatMap(s => { const start = t; t += s.beats; if (!s.name || t <= a || start >= a + meter) return []; return (bar ? strummed([0, 1, 2, 3, 4, 5], start, s.beats, bar, meter, 0, p.own) : [{ at: 0, up: false }]).map((h): Stroke => ({ at: start + h.at - a, up: h.up, ...('dead' in h && h.dead ? { dead: true as const } : {}) })).filter(h => h.at > -1e-6 && h.at < meter - 1e-6); });
+  return slots.flatMap(s => { const start = t; t += s.beats; if (!s.name || t <= a || start >= a + meter) return []; return (bar ? strummed([0, 1, 2, 3, 4, 5], start, s.beats, bar, meter, 0, p.own, !!s.slid) : s.slid ? [] : [{ at: 0, up: false }]).map((h): Stroke => ({ at: start + h.at - a, up: h.up, ...('dead' in h && h.dead ? { dead: true as const } : {}) })).filter(h => h.at > -1e-6 && h.at < meter - 1e-6); });
 }
 const said = (xs: Stroke[], ways: boolean) => xs.map(s => `${Math.round(s.at * 4)}${s.dead ? 'x' : ways ? (s.up ? 'U' : 'D') : ''}`).join(' ');
 

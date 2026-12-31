@@ -5,7 +5,7 @@ import { chordOf } from '../src/view/chordRead';
 import { tonicName } from '../src/view/homeMap';
 import { broken, heard, schedule } from '../src/view/play';
 import { chordsOf, modeOf, progressionsOf } from '../src/view/progressions';
-import { beatsSaid, canPush, clear, clearSpan, gripOf, gripText, isTriad, lengthOf, LONGEST, MOST, moveInto, moveNames, moveSong, moveSpan, moveTo, passes, passesOf, plays, push, put, putAt, putPassage, readSong, remove, removeRest, removeSpan, repeatPassage, setLength, setStart, slotAt, split, startOf, strumSpan, swungSlots, usualGrip, writeSong, type Song } from '../src/view/song';
+import { beatsSaid, canPush, clear, clearSpan, gripOf, gripText, isTriad, lengthOf, LONGEST, MOST, moveInto, moveNames, moveSong, moveSpan, moveTo, passes, passesOf, plays, push, put, putAt, putPassage, readSong, remove, removeRest, removeSpan, repeatPassage, setLength, setStart, slidBy, slideOf, slotAt, split, startOf, strumSpan, swungSlots, usualGrip, writeSong, type Song } from '../src/view/song';
 import { nameOf, patternOf, PATTERNS, STRUM, strokes, strummed, inMeter, isOwn } from '../src/view/strum';
 import { barOf, counted, pressed } from '../src/view/strumMenu';
 import { pcOf } from '../src/view/theory';
@@ -252,6 +252,12 @@ describe('strums of one’s own (F276, DO-32)', () => {
     const A = G.map(m => m + 2), end = (x: ReturnType<typeof plan>) => { const n = x.find(h => h.at === 3)!; return n.at + Math.max(...n.rings!); };
     expect(end(plan(s(G, 'D-DUDUD-', 0), s(A, '-UDUDUDU', 4)))).toBe(4); expect(end(plan(s(G, 'D-DUDUD-', 0), s(null, '-UDUDUDU', 4)))).toBe(4); expect(end(plan(s(G, 'D-DUDUD-', 0), s(G, '-u-U-U-U', 4)))).toBe(4.5); expect(end(plan(s(G, 'D-DUDUD-', 0), s(G, '-------U', 4), s(G, 'D-------', 8)))).toBe(8);
     expect(schedule([s(G, 'D-DUDUD-', 0), s(G, '-UDUDUDU', 4)], 2.5, 4).notes.find(n => n.at === 0.5)!.rings).toEqual(last.rings);
+  });
+  it('F295: slid into only from a shape the hand can slide from, and struck where nothing rings: begun there, the second time round, after another chord', () => {
+    expect(slideOf([null, 3, 2, 0, 3, 3], [null, 5, 4, 0, 5, 5])).toBe(2); expect(slideOf([null, 5, 4, 0, 5, 5], [null, 3, 2, 0, 3, 3])).toBe(-2); for (const g of [[null, 3, 2, 0, 1, 0], [3, 5, 4, 0, 5, 5], [null, 5, 5, 0, 5, 5], [null, 3, 2, 0, 3, 3]]) expect(slideOf([null, 3, 2, 0, 3, 3], g)).toBe(0);
+    const at = (row: string, from = 0) => { const s = readSong(row, 4); return schedule(timed(s, passes(s), { meter: 4, strum: 'D-D-D-D-', flat: true, shuffle: false }), from, 4).notes.map(n => n.at + from).join(' '); }, A = 'Cadd9.4.x32033', B = 's.--D-D-D-_D F# G E A.4.x54055.sl';
+    expect(at(`${A}_${B}`)).toBe('0 1 2 3 5 6 7'); expect(at(`${A}_${B}`, 4)).toBe('4 5 6 7'); expect(at(`G_${B}`)).toBe('0 1 2 3 4 5 6 7'); expect(at(`x2_${A}_${B}_end`)).toBe('0 1 2 3 5 6 7 8 9 10 11 13 14 15'); expect(at('Cadd9.4.x32033_s.once_D F# G E A.4.x54055.sl')).toBe('0 1 2 3');
+    expect(writeSong(readSong(`${A}_${B}`, 4), 4)).toBe(`${A}_${B}`); expect(readSong('C.4.x32010.sl', 4)[0].slid).toBe(true); expect(slidBy(readSong('C.4.x32010.sl', 4), 0)).toBe(0);
   });
   it('F294: a chord that comes in on an upstroke is struck on every string, its bass with it', () => {
     const h = strummed(G, 3.5, 4.5, strokes(patternOf('-UDUDUDU'), 4)!, 4, 0, true); expect(h[0]).toMatchObject({ at: 0, up: true, loud: 1 }); expect(h[0].ms).toEqual(G); expect(h[1].at).toBe(1); expect(h[1].ms).toHaveLength(4); expect(h[1].loud).toBeLessThan(0.7);

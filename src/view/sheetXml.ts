@@ -1,7 +1,7 @@
 // MusicXML read into a sheet (F272): .musicxml or .xml, or packed as .mxl. The chord symbols are read by their parts (root, kind, degrees,
 // bass), not by the letters printed over them, so that an altered or a slash chord loses nothing.
 import { chordOf } from './chordRead';
-import { keyOfSignature, type Hit, type Part, type Sheet, type SheetBar } from './sheet';
+import { keyOfSignature, slides, type Hit, type Part, type Sheet, type SheetBar } from './sheet';
 
 const kids = (e: Element, tag: string) => [...e.children].filter(x => x.localName === tag), kid = (e: Element | undefined, tag: string) => (e ? [...e.children].find(x => x.localName === tag) : undefined);
 const text = (e: Element | undefined, tag: string) => kid(e, tag)?.textContent?.trim() ?? '', num = (e: Element | undefined, tag: string, or = 0) => { const t = text(e, tag); return t && Number.isFinite(Number(t)) ? Number(t) : or; };
@@ -48,6 +48,7 @@ export function sheetOfXml(source: string): Sheet {
           const p = kid(e, 'pitch'); if (!p) break; const tech = all(e, 'technical')[0], s = num(tech, 'string'), f = text(tech, 'fret'); if (s && f) tab = true;
           const h = at(on), dead = text(e, 'notehead') === 'x', roll = all(e, 'arpeggiate')[0]?.getAttribute('direction'), way = kid(tech, 'up-bow') || roll === 'down' ? 'U' : kid(tech, 'down-bow') || roll === 'up' ? 'D' : h.strike?.way;
           if (!kids(e, 'tie').some(x => x.getAttribute('type') === 'stop')) h.strike = { n: (h.strike?.n ?? 0) + 1, dead: dead && (h.strike?.dead ?? true), ...(way ? { way } : {}) };
+          if (['slide', 'slur'].every(k => all(e, k).some(x => x.getAttribute('type') === 'stop'))) h.slid = true;
           if (!dead) h.notes.push({ m: pitch(text(p, 'step'), num(p, 'alter'), num(p, 'octave')) + up, ...(s && f ? { s: -s, f: Number(f) } : {}) }); break; }
         case 'barline': {
           const r = kid(e, 'repeat'), en = kid(e, 'ending'); if (r?.getAttribute('direction') === 'forward') open = true; if (r?.getAttribute('direction') === 'backward') times = Math.max(2, Number(r.getAttribute('times')) || 2);
@@ -66,7 +67,7 @@ export function sheetOfXml(source: string): Sheet {
     });
     // (a string is counted from the highest in the file, from the lowest here)
     for (const h of mine.flat()) for (const n of h.notes) if (n.s !== undefined) n.s += strings.length;
-    if (!drums) parts.push({ name: names.get(part.getAttribute('id')) || `Part ${pi + 1}`, strings: tab ? strings.map(s => s + capo + up) : [], capo, up, bars: mine });
+    if (!drums) parts.push({ name: names.get(part.getAttribute('id')) || `Part ${pi + 1}`, strings: tab ? strings.map(s => s + capo + up) : [], capo, up, bars: slides(mine) });
   });
   return { title: text(kid(top, 'work'), 'work-title') || text(top, 'movement-title'), bpm, shuffle, key, jumps, bars, parts };
 }
