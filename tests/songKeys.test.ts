@@ -11,7 +11,7 @@ describe('the keys of a song (F286, COMP-11)', () => {
     expect(read(`${times('G_C_Em_D', 4)}_${times('Bb_Eb_Cm_F', 4)}`)).toBe('G@0 B♭@16');
     expect(read(`${times('C_Am_F_G', 4)}_${times('D_Bm_G_A', 4)}`)).toBe('C@0 D@16');
     expect(read(`${times('Am_Dm_E7_Am', 4)}_${times('A_D_E7_A', 4)}`)).toBe('Am@0 A@16');
-    expect(read(`r_r_${times('G_Cadd9_Em7_Cadd9', 4)}_${times('Gm_Cm7_F_Bb', 2)}_D_D_${times('G_Cadd9_Em7_Cadd9', 2)}`)).toBe('G@0 Gm@18 G@26');
+    expect(read(`r_r_${times('G_Cadd9_Em7_Cadd9', 4)}_${times('Gm_Cm7_F_Bb', 2)}_D_D_${times('G_Cadd9_Em7_Cadd9', 2)}`)).toBe('G@0 Gm@18 G@28');
   });
   it('a borrowed chord, a secondary dominant or a chromatic line is no change of key', () => {
     for (const s of ['C_E7_Am_F', 'C_A7_D7_G7', 'C_F_Fm_C', 'G_B_C_Cm', 'C_Bb_F_C', 'Am_G_F_E7']) expect(keysOf(row(times(s, 4)))?.length ?? 1, s).toBe(1);

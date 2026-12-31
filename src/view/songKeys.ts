@@ -32,8 +32,11 @@ export function keysOf(slots: Slot[]): Stretch[] | null {
   const out: { from: number; to: number; scale: number }[] = [];
   scale.forEach((s, i) => { const last = out[out.length - 1]; if (last && (last.scale === s || !cs[i])) last.to = i; else if (!last) out.push({ from: i, to: i, scale: s }); else out.push({ from: i, to: i, scale: s }); });
   // ---- home in each (`been`: a home the song has had already; it comes back to one more often than not)
-  const been = new Set<number>();
-  const named = out.map(({ from, to }): Stretch | null => {
+  const been = new Set<number>(), root = (i: number) => (cs[i] ? pcOf(cs[i]!.root) : -1); let was = -1;
+  const named = out.map((x, n): Stretch | null => {
+    // (the dominant of the home it leaves, leading into a new stretch, still belongs to the old one: E at the end of a verse in A minor, before a bridge in A)
+    if (n && root(x.from) === mod(was + 7, 12) && cs[x.from]!.formula.includes('3')) { let k = x.from; while (k < x.to && root(k) === root(x.from)) k++; if (root(k) === mod(root(x.from) + 5, 12)) { x.from = k; out[n - 1].to = k - 1; } }
+    const { from, to } = x;
     const own = cs.slice(from, to + 1).flatMap((c, i) => (c ? [{ c, pcs: sets[from + i], beats: slots[from + i].beats }] : [])), all = own.reduce((n, x) => n + x.beats, 0), sum = (f: (x: (typeof own)[number]) => number) => own.reduce((n, x) => n + x.beats * f(x), 0) / all;
     // (the chord each phrase of sixteen beats begins on)
     const heads: (typeof own)[number][] = []; { let b = 0; for (const x of own) { if (Math.floor((b - 1e-6) / 16) < Math.floor((b + x.beats - 1e-6) / 16) || !b) heads.push(x); b += x.beats; } }
@@ -45,10 +48,11 @@ export function keysOf(slots: Slot[]): Stretch[] | null {
       const times = own.filter((x, i) => is(x) && !is(own[i - 1])).length, led = own.reduce((n, x, i) => { const v = own[i - 1]?.c; return n + (is(x) && v && pcOf(v.root) === mod(pc + 7, 12) && v.formula.includes('3') ? (v.formula.includes('♭7') ? 0.2 : 0.1) : 0); }, 0);
       const score = 0.7 * rests + (is(own[0]) ? 0.2 : 0) + 0.25 * heads.filter(x => is(x)).length / heads.length + (is(own[own.length - 1]) ? 0.1 : 0) + led / times + (been.has(pc) ? 0.3 : 0) - outside; if (!top || score > top.score + 1e-9) top = { key: minor ? tonicName(pc, 'm') + 'm' : tonicName(pc, ''), pc, score };
     }
-    if (top) been.add(top.pc);
+    if (top) { been.add(top.pc); was = top.pc; }
     return top && top.score > 0.25 ? { from, to, key: top.key } : null;
   });
   if (!named.length || named.some(x => !x)) return null;
+  named.forEach((x, n) => { x!.to = out[n].to; });
   // (two stretches with one home are one: its other color)
   const sure: Stretch[] = []; for (const x of named as Stretch[]) { const last = sure[sure.length - 1]; if (last?.key === x.key) last.to = x.to; else sure.push(x); }
   sure[0].from = 0; return sure;

@@ -28,7 +28,7 @@ import { makeComposer, type Offer } from './composer';
 import { playedLater, soonPlayed } from './guitars';
 import { onSpace } from './spaceKey';
 import type { GripHost } from './gripEdit';
-import { buildIcon, drawn } from './progRow';
+import { buildIcon, drawn, playIcon } from './progRow';
 import { renderKeyPanel, type KeyEvents } from './keyPanel';
 import { LEVELS, renderChordPanel, type ChordCtx, type ChordEvents, type Level } from './chordPanel';
 import { lineCard } from './lineDiagram';
@@ -49,7 +49,6 @@ import { bentGeometry, flatBox, mapBox, ringBox, ringGeometry, ringModel, ringTu
 import { H, S, HOME, closeButton, homeStar } from './svg';
 import './style.css';
 import { tellLateParts } from './lateParts';
-import { smallScreenNotice } from './smallScreen';
 
 
 type KeyHome = [number, '' | 'm'];
@@ -239,7 +238,9 @@ const neckName = foldName('On guitar', 'neck', () => { settings.dockOpen = !sett
 const compName = foldName('Composer', 'composer', () => openComposer(!settings.composerOpen));
 // (what is played on stands with the guitar's name, F222: it is for the Composer and the panel's progressions as well)
 const dockBar = H('div', { class: 'dock-bar' }, neckName.b, soundPicker());
-const compSec = H('div', { class: 'dock-comp shut' }, compName.b);
+// (a song to try, while the Composer is folded and empty: F288)
+const tryB = H('button', { type: 'button', class: 'btn try', title: 'Hear a song you may know, and see its chords, its bass and its change of key' }, playIcon(false), 'Try a song'); tryB.addEventListener('click', () => void composer.tryOne());
+const compSec = H('div', { class: 'dock-comp shut' }, compName.b, tryB);
 function openComposer(on: boolean) {
   if (!on) composer.halt();
   settings.composerOpen = on; save(); if (on) soonPlayed(); dockChrome(); composer.keep(); composer.draw();
@@ -472,7 +473,7 @@ const composer = makeComposer({
   // (in the Blues: its own moves and substitutes round its three chords; round any other, the blues' key as its panel reads it)
   fits: (c, before, after, then) => { const lv = settings.level; if (!fitting) return []; if (settings.mode === 'key') return fitting.fitsIn(keyOf(), lv, c, before, after);
     return fitting.fitsInBlues(bluesRoot(), lv, c, before, after, then); },
-  changed: () => { const n = composer?.count() ?? 0; compName.num.textContent = n ? String(n) : ''; requestAnimationFrame(fitPanels); },
+  changed: () => { const n = composer?.count() ?? 0; compName.num.textContent = n ? String(n) : ''; tryB.hidden = n > 0 || settings.mode === 'blues'; requestAnimationFrame(fitPanels); },
 });
 compSec.append(compGrip, composer.el);
 /** a chord chosen on the timeline, chosen in the view it is seen in: in the blues, one of its three where it is one */
@@ -2163,4 +2164,7 @@ void counting().then(m => m.startCounting()).catch(() => {});
 }
 
 // (F86) this version is made for a laptop or a desktop: a screen or window clearly too small gets a notice first
-smallScreenNotice(); tellLateParts();
+tellLateParts();
+// (the notice of a screen too small: fetched only when the window is; `smallScreen.ts` has the same two numbers)
+const tooSmall = () => { if (innerWidth >= 1100 && innerHeight >= 560) return; removeEventListener('resize', tooSmall); void import('./smallScreen').then(m => m.smallScreenNotice()); };
+addEventListener('resize', tooSmall); tooSmall();

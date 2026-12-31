@@ -230,6 +230,9 @@ export function makeComposer(host: Host) {
     try { const o = await (await import('./openFile')).openFile(f); if (me === asking) bring(o, 0); }
     catch (e) { if (me === asking) tellFile(e instanceof Error && e.name === 'Unread' ? e.message : `${f.name} could not be opened. Check the connection and try again.`); }
   }
+  /** a song to try (F288), in place of what is here, as a file's */
+  async function tryOne() { const me = ++asking; host.unfold(); try { const { demo } = await import('./demo'); if (me === asking) { bring(demo, 0); el.focus({ preventScroll: true }); } } catch { if (me === asking) tellFile('The song could not be fetched. Check the connection and try again.'); } }
+  const tryLine = () => line(() => { menu = null; drawBar(); void tryOne(); }, 'A song to try');
   /** the chords of one part of it, in place of what was here; Undo brings that back */
   function bring(o: Opened, k: number) {
     const t = o.parts[k].take(), again = brought?.o === o && song.slots === brought.slots && past.length > 0; halt();
@@ -244,7 +247,7 @@ export function makeComposer(host: Host) {
     const runs = !host.read().blues && t.keys && t.keys.length > 1 ? t.keys : null, one = o.key ?? (t.keys?.length === 1 ? keyIn(t.keys[0].key) : null), read = !!runs || !o.key && !!one, bar1 = (i: number) => Math.floor(startOf(t.slots, i) / meter + 1e-6) + 1;
     const home = runs ? H('button', { type: 'button' }, `Set its keys: ${runs.map((r, i) => keyName(r.key) + (i ? ` from bar ${bar1(r.from)}` : '')).join(', ')}`) : one && !host.isHome(one) ? H('button', { type: 'button' }, `Make ${one.tonic} ${one.kind ? 'minor' : 'major'} home`) : null;
     home?.addEventListener('click', () => { home.remove(); if (!runs) { host.home(one!); return; } edit(x => ({ ...x, slots: x.slots.map((s, i) => ({ ...s, key: runs.find(r => i >= r.from && i <= r.to)!.key })) })); brought = { o, slots: song.slots }; asCame = song.slots; keep(); });
-    tellFile(H('b', {}, o.name), ' · ', o.parts.length > 1 ? pick : `${o.parts[k].name}, ${o.parts[k].chords} chord${o.parts[k].chords === 1 ? '' : 's'}`, ...(home ? [' ', home] : []),
+    tellFile(H('b', {}, o.name), ' · ', o.parts.length > 1 ? pick : o.parts[k].chords ? `${o.parts[k].name}, ${o.parts[k].chords} chord${o.parts[k].chords === 1 ? '' : 's'}` : o.parts[k].name, ...(home ? [' ', home] : []),
       H('p', {}, t.said(read, !!runs, had)));
   }
   const files = (e: DragEvent) => !!e.dataTransfer && [...e.dataTransfer.types].includes('Files');
@@ -283,7 +286,7 @@ export function makeComposer(host: Host) {
         return os.length ? os.map(o => line(() => { menu = null; add([slotOf(o.c)], true); }, H('b', {}, called(o.c.name)), H('span', {}, o.what))) : [H('p', {}, 'Pick a chord on the map, or type one in the Chord box.')]; }),
         btn('rest', 'Insert a rest', () => add([{ name: null, beats: meter }], true))),
       group('History', 'cg-past', btn('undo', `Undo (${CMD}Z)`, () => step(past, next), { off: !past.length }), btn('redo', `Redo (${MAC ? '⇧⌘Z' : 'Ctrl+Shift+Z'})`, () => step(next, past), { off: !next.length })),
-      H('span', { class: 'cgap' }), group('View and more', 'cg-view', ...(over ? [btn('rows', rows ? 'In one long row' : 'In rows, as on a page', () => { paged = !rows; keep(false); draw(); reveal(); }, { on: rows })] : []), menuOf('more', btn('more', 'More: open a file, another key, a link, save a file, start again', () => { menu = menu === 'more' ? null : 'more'; drawBar(); }), () => [openLine(), ...(lone ? [] : [move, link, ...saves()]), ...(before() ? [line(() => { const b = before()!; menu = null; time(b.meter, b.bpm); hand(b.strum, b.flat, b.shuffle); edit(() => ({ slots: readSong(b.row, meter), at: 0 })); try { localStorage.removeItem(`${STORE}-before`); } catch { /* no storage */ } drawBar(); }, 'Your song from before this one')] : []), ...(lone ? [] : [line(() => { menu = null; edit(() => ({ slots: [], at: -1 })); }, 'Take everything out')])])));
+      H('span', { class: 'cgap' }), group('View and more', 'cg-view', ...(over ? [btn('rows', rows ? 'In one long row' : 'In rows, as on a page', () => { paged = !rows; keep(false); draw(); reveal(); }, { on: rows })] : []), menuOf('more', btn('more', 'More: open a file, another key, a link, save a file, start again', () => { menu = menu === 'more' ? null : 'more'; drawBar(); }), () => [openLine(), ...(host.read().blues ? [] : [tryLine()]), ...(lone ? [] : [move, link, ...saves()]), ...(before() ? [line(() => { const b = before()!; menu = null; time(b.meter, b.bpm); hand(b.strum, b.flat, b.shuffle); edit(() => ({ slots: readSong(b.row, meter), at: 0 })); try { localStorage.removeItem(`${STORE}-before`); } catch { /* no storage */ } drawBar(); }, 'Your song from before this one')] : []), ...(lone ? [] : [line(() => { menu = null; edit(() => ({ slots: [], at: -1 })); }, 'Take everything out')])])));
     fitMenuIn(scrolled);
   }
   const before = (): { row: string; meter?: number; bpm?: number; strum?: string; flat?: boolean; shuffle?: boolean } | null => { try { const b = JSON.parse(localStorage.getItem(`${STORE}-before`) ?? 'null'); return b?.row ? b : null; } catch { return null; } };
@@ -356,7 +359,7 @@ export function makeComposer(host: Host) {
     track.replaceChildren(...inside); paint(); head(paused ?? (slots.length ? startOf(slots, Math.max(0, at)) : 0));
     host.changed();
   }
-  const emptyLine = () => { const b = H('button', { type: 'button' }, 'open a Guitar Pro or MusicXML file'); b.addEventListener('click', () => pickFile.click()); return H('p', { class: 'cempty' }, 'Add a chord here, press + on a chord on the map, on the neck or in the panel, or ', b, '.'); };
+  const emptyLine = () => { const b = H('button', { type: 'button' }, 'open a Guitar Pro or MusicXML file'); const tryB = H('button', { type: 'button' }, 'try a song'); tryB.addEventListener('click', () => void tryOne()); b.addEventListener('click', () => pickFile.click()); return H('p', { class: 'cempty' }, 'Add a chord here, press + on a chord on the map, on the neck or in the panel, ', b, ...(host.read().blues ? [] : [', or ', tryB]), '.'); };
   const stand = (h: HTMLElement, beat: number) => { h.style.left = `${X(beat)}px`; h.style.top = `${lineOf(beat) * rowH()}px`; h.style.height = `${rowH()}px`; };
   let moreAt = [0, 0, 0];
   /** the arrow on the chord chosen stands in its middle, or beside the marker where that is in its way: neither covers the other */
@@ -584,7 +587,7 @@ export function makeComposer(host: Host) {
   });
   // (in rows, or where one row no longer holds it: laid out again when the window's width, or the room over the neck, changes)
   new ResizeObserver(() => { const w = scroll.clientWidth; if (!stop && w && w !== wide && (rows || over !== tooLong())) requestAnimationFrame(draw); }).observe(scroll);
-  return { el, inRows: () => rows && host.read().open, /** the window's height changed */ fit() { if (rows && host.read().open) scroll.style.height = `${host.height(barL[barL.length - 1] + 1, rowH())}px`; }, linked: linked !== null && song.slots.length > 0, draw, paint, keep: () => keep(false), /** the address that opens this page with its song */ link: () => address(true), halt, /** played, or paused where it is: Space, from anywhere (F187) */ toggle, count: () => song.slots.filter(s => s.name).length,
+  return { el, tryOne, inRows: () => rows && host.read().open, /** the window's height changed */ fit() { if (rows && host.read().open) scroll.style.height = `${host.height(barL[barL.length - 1] + 1, rowH())}px`; }, linked: linked !== null && song.slots.length > 0, draw, paint, keep: () => keep(false), /** the address that opens this page with its song */ link: () => address(true), halt, /** played, or paused where it is: Space, from anywhere (F187) */ toggle, count: () => song.slots.filter(s => s.name).length,
     /** chords put in from anywhere else in the app: where they begin on the very chord chosen here, it is not put in twice (F124) */
     take(cs: TypedChord[]) { const s = here(), on = s?.name ? chordOf(s.name) : null, all = on && cs.length > 1 && sameChord(cs[0], on) ? cs.slice(1) : cs; add(cs.length === 1 ? [slotOf(cs[0])] : all.map(c => ({ name: c.name, beats: meter })), false, all !== cs); },
     /** a form put in, each chord for its part of a bar (F213): in 3/4 a bar of two chords is 2 beats and 1 */

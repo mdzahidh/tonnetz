@@ -1320,7 +1320,7 @@ svg.map .seam path, .seam-key path { fill: var(--accent); }
 .dock-bar { display: flex; align-items: center; gap: 4px; padding: 5px 8px; }
 .dock-neck, .dock-comp { position: relative; }
 .dock-comp + .dock-neck { border-top: 1px solid var(--line-strong); }
-.dock-comp.shut { height: 32px; } .dock-comp.shut > :not(.dock-name) { display: none !important; } .dock-comp.shut > .dock-name { top: 2px; }
+.dock-comp.shut { height: 32px; } .dock-comp.shut > :not(.dock-name, .try:not([hidden])) { display: none !important; } .try { display: none; } .dock-comp.shut > .try { position: absolute; left: 124px; top: 3px; display: inline-flex; align-items: center; gap: 6px; padding: 2px 10px; font-size: var(--fs-ui); line-height: 20px; } .dock-comp.shut > .dock-name { top: 2px; }
 .dock-comp > .dock-name { position: absolute; left: 8px; top: 7px; z-index: 3; }
 .dock-name { display: inline-flex; align-items: center; gap: 5px; font: inherit; font-size: var(--fs-ui); font-weight: 700; line-height: 20px; padding: 4px 6px; border: 0; border-radius: 8px; background: none; color: var(--ink); cursor: pointer; white-space: nowrap; }
 .dock-name:hover { background: var(--soft); }

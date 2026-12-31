@@ -70,6 +70,7 @@ Three rules hold the structure together:
 | `songs.ts` | The songs of the Key tab (F142): title, guitarist, part, own key and genre, each on a row of `progressions.ts`; the chords' sources are in the feedback log |
 | `version.ts`, `releases.ts` | The version beside the app's name; and the release log (`RELEASES.md`, bundled at build time) with its card, fetched after the page: its newest entry is shown once to someone coming back |
 | `songKeys.ts` | Pure: the keys a song is in, read from its chords (F286): offered when a file is opened, never set by itself |
+| `demo.ts` | The song to try (F288), as an opened file gives one; fetched when its button is pressed |
 | `strumMenu.ts` | The Strum menu and the boxes a strum of one's own is made in (F276); comes when it is first opened |
 | `strum.ts` | The strums a song is played with (F212), or a passage of it (F276, `Slot.strum`): the standard patterns, and one's own, whose name is its bar (`D-DU-UDU`; `d` `u` muted), a bar long, and what each stroke of a chord sounds; pure, drawn by the Composer and laid out in time by `schedule`, straight or shuffled. The Composer decides every stroke; a guitar (`guitars.ts`) only sounds the notes it is given |
 | `audioOut.ts` | The way out to the speakers, for the app and the book: made on a click, woken by each one, replaced when its clock fell behind or it lay unused for a minute (F275) |
