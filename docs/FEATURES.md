@@ -97,6 +97,7 @@ these tables, so keep the format exactly.
 | chord-stays-key | The chord chosen heard from another home; any chord made home (`main.ts`) | DO-27 |
 | composer-save | The song as a file for Guitar Pro, notation programs and any music program (`files.ts`, `score.ts`, `guitarpro.ts`, `musicxml.ts`, `midi.ts`) | COMP-9 |
 | composer-open | A song from Guitar Pro or a notation program opened in the Composer: its chords (`openFile.ts`, `sheet.ts`, `sheetXml.ts`, `sheetGp.ts`) | COMP-10 |
+| composer-keys | A song that changes key: each passage read from its own home, set by the user or offered from a file's chords (`songKeys.ts`, `song.ts`, `composer.ts`) | COMP-11 |
 | composer-push | A chord comes in half a beat early, on the “and” (`song.ts`, `composer.ts`, `play.ts`) | DO-30 |
 | let-go | The chord or note chosen, clicked again, is let go: map, circle, Composer (`main.ts`, `composer.ts`) | DO-29 |
 | what-fits | What else fits between two chords of the timeline, each with its reasons, heard in place (`fits.ts`, `composer.ts`) | COMP-8 |

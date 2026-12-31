@@ -18,11 +18,11 @@ the app coherent. Nothing is deployed until all of them are built (Zahid, 2026-1
 | D4 | **Shapes along the neck** | The shapes there are for the next chord, to filter and choose from; discussed first | |
 | D5 | **In from and out to other software** | Open a Guitar Pro or MusicXML file for its chords and its strumming; save a song as a Guitar Pro, MusicXML or MIDI file | built 2026-12-28; strumming 2026-12-30 |
 | D6 | **Paste chords** | Paste a page of chords over lyrics, or a ChordPro song, into the Composer: its chords and sections, never its lyrics | |
-| D7 | **A passage in another key** | A passage of a song can have a home of its own, chosen by the user, and is numbered and explained from it, on the map too. A strummed shape with no name, opened from a file, keeps its shape and its sound instead of a rest | |
+| D7 | **A passage in another key** | A passage of a song can have a home of its own, chosen by the user or offered from a file's chords, and is numbered and explained from it, on the map too. A strummed shape with no name, opened from a file, keeps its shape and its sound instead of a rest | built 2026-12-30 |
 
-D1 to D3 and D5 are v0.2, with the Blues view's own way to pick, build and compare chords, and chords that come in half a
+D1 to D3, D5 and D7 are v0.2, with the Blues view's own way to pick, build and compare chords, and chords that come in half a
 beat early: finished on the branch `next`. v0.2 is the next public release, on Zahid's word (2026-12-27); the published
-version is tagged v0.1. D4, D6 and D7 are v0.3, D6 first.
+version is tagged v0.1. D4 and D6 are v0.3, D6 first; so are a file's plucked parts and leads.
 
 | | Milestone | What you can do then | How you judge it | Requirements |
 |---|---|---|---|---|

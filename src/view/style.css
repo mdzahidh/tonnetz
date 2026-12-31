@@ -9,6 +9,7 @@
   --fs-caption: 11px; --fs-small: 12.5px; --fs-ui: 14px; --fs-body: 16px; --fs-read: 17px; --fs-heading: 20px; --fs-title: 26px;
   --bg: #f5f0e4; --card: #fdfaf2; --soft: #f1ebdc; --line: #e2d6b8; --line-strong: #c4ad7a;
   --ink: #2a2a22; --ink-2: #44443a; --mute: #6b6a5a; --faint: #a7a38d; --on-ink: #fdfaf2;
+  --led-down: #0f9d58; --led-up: #1a73e8; --led-mute: #e02424;   /* the strokes as they sound (F287) */
   --accent: #3d6457; --accent-strong: #2c4b41; --accent-soft: #edf1ea; --accent-line: #d2ddd2;
   --map-bg: #fdfaf2; --map-ink: #2a2a22; --map-line: #5b5a48; --map-note: #fdfaf2; --map-bare: #f0ebde;
   /* the neck drawn as a guitar's (F68): steel strings and their sheen, the quiet frets, the board's edge, the nut */
@@ -1416,7 +1417,10 @@ svg.map .seam path, .seam-key path { fill: var(--accent); }
 @container (max-width: 960px) { .dock-comp .cbar { column-gap: 3px; padding-left: 142px; padding-right: 5px; } .cbar .cicon { width: 23px; } .cbar .cicon.play { width: 28px; } .cbar .cgap { display: none; } .cbar .cg-view { margin-left: auto; } .cbar .ck { display: none; } .cgrp .ctempo { padding: 0 2px; } .cgrp > .ctime { padding: 0 5px; min-width: 0; } }
 /* the strum (F212): the button is a bar of it, the menu each pattern's; in a narrow dock the button is an icon */
 .cstrum { display: inline-flex; align-items: center; padding: 0 8px; border: 0; background: none; color: var(--ink); cursor: pointer; } .cstrum:hover, .cstrum[aria-expanded="true"] { background: var(--soft); }
-.cstrum > svg:last-child { display: none; } .cstrokes { flex: none; } .cstrokes .sb { opacity: .45; } .cstrokes .ss.on { color: var(--accent); stroke-width: 2.800; }
+.cstrum > svg:last-child { display: none; } .cstrokes { flex: none; } .cstrokes .sb { opacity: .45; } .cstrokes .ss, .cstrokes .sg { transition: color .28s, opacity .28s; } .cstrokes .sg { opacity: 0; stroke-width: 7px; }
+/* a stroke lights up as it is heard, like a lamp: down green, up blue, muted red, and fades (F287) */
+.cstrokes .on { transition: none; stroke-width: 3; } .cstrokes .sg.on { opacity: .38; stroke-width: 8px; } .cstrokes .d.on { color: var(--led-down); } .cstrokes .u.on { color: var(--led-up); } .cstrokes .x.on { color: var(--led-mute); }
+.ckey { position: absolute; height: 16px; padding: 0; border: 0; border-left: 3px solid var(--home); border-radius: 3px; background: var(--soft); color: var(--ink); font-family: inherit; font-size: var(--fs-caption); font-weight: 700; line-height: 16px; text-align: left; cursor: pointer; } .ckey span { position: sticky; left: 8px; padding: 0 6px; white-space: nowrap; } .ckey:hover { background: var(--line); }
 .cg-count .cmenu { width: max-content; white-space: nowrap; } .cg-count .cmenu button { align-items: center; gap: 14px; } .cmenu button[aria-checked="true"] { background: var(--selected); color: var(--on-ink); }
 /* the chords that have a strum of their own (F276): a line under them, and its button */
 .cown { position: absolute; height: 3px; border-radius: 2px; background: var(--accent); } .cownb { position: absolute; z-index: 2; display: grid; place-items: center; width: 26px; height: 19px; padding: 0; border: 0; border-radius: 0 0 6px 6px; background: var(--accent); color: var(--on-ink); cursor: pointer; } .cownb:hover { background: var(--accent-strong); }

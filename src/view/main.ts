@@ -1,9 +1,9 @@
 // Tonnetz (named Harmonica until 2026-12-13; the settings kept in the browser keep that name, so they survive): the key's neighborhood map. The map, the numbers and the color code are the book's
 // (src/core, locked); everything here is the shell around them. The map starts bare: each mark the
 // book draws on top of the lattice is a layer you show or hide, and the legend lists only what is shown.
-import { count, startCounting } from './analytics';
+import type { Action } from './analytics';
 import { feedbackUrl, REPO } from './feedback';
-import { whatsNew } from './releases';
+import { whatsNew } from './version';
 import { popup } from './popup';
 import { openMenu, type Item } from './ctxMenu';
 import type { At } from './menu';
@@ -431,6 +431,9 @@ const scaleStrip = H('div', { class: 'strip-host' });
 // the book is a tab of the right panel (F225); on a narrow screen, with no side panel, this icon opens it as a drawer
 const bookBtn = H('button', { type: 'button', class: 'lg-btn bk-btn', 'aria-label': 'Open the book', title: 'Open the book' }, closedBookIcon(30));
 bookBtn.addEventListener('click', () => openKB());
+/** the visit counter (PLAT-6), fetched beside the page; without it nothing is counted and nothing else changes */
+function counting() { return import('./analytics'); }
+const count = (a: Action) => { void counting().then(m => m.count(a)).catch(() => {}); };
 { let shown = false; addEventListener('kb-open', e => { const was = shown; shown = (e as CustomEvent<boolean>).detail; if (shown && !was) count('open-book'); }); }
 // the map's top row (wide screens): the book, help and legend, the home the map counts from, back and forward, zoom.
 // The map is fitted under it where there is height for that; on a short window it lies over the map's faded edge
@@ -2135,7 +2138,7 @@ setFront('home'); setPanel(settings.panel === 'open'); syncLayers(); syncMode();
 requestAnimationFrame(() => requestAnimationFrame(() => pz.zoom(0)));
 // the book loads in the background once the first view is up: it never holds up the map (F47)
 preloadBook();
-startCounting();
+void counting().then(m => m.startCounting()).catch(() => {});
 { // ?kb=modes opens the book where that article is told; ?kb=book:ch01#many-ways at that section (decision 39: the
   // section may arrive as the page's own #fragment, when the link was not encoded)
   const k = new URLSearchParams(location.search).get('kb'), sec = location.hash.match(/^#([a-z][\w-]*)$/)?.[1];

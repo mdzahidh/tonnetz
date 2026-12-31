@@ -36,6 +36,12 @@ export function strokes(p: Pattern, meter: number, shuffle = false): Stroke[] | 
   const b = p.bar[meter === 3 ? 3 : 4]; if (!b) return null;
   return [...b].flatMap((x, i) => (x === '-' ? [] : [{ at: swung(i, meter / b.length, shuffle), up: /u/i.test(x), ...(/[du]/.test(x) ? { dead: true as const } : {}) }]));
 }
+/** the stroke of the bar that sounds at beat `b` of a song, in a chord that comes in at `start`, for half a beat from where it is struck;
+ *  -1: none. A chord struck once: its one, where it comes in */
+export function strokeAt(bar: Stroke[] | null, meter: number, start: number, b: number): number {
+  const near = (at: number) => at <= b + 1e-6 && b - at < 0.5; if (!bar) return near(start) ? 0 : -1;
+  const b0 = Math.floor(b / meter + 1e-6) * meter; return bar.reduce((k, s, j) => (b0 + s.at >= start - 1e-6 && near(b0 + s.at) ? j : k), -1);
+}
 /** a stroke of a chord as it sounds: its notes from the lowest, how long each rings (until its string is struck again), and
  *  how hard it is struck: the first of the bar the most, an upstroke the least */
 export interface Hit { at: number; beats: number; ms: number[]; rings: number[]; up: boolean; loud: number; dead?: true }
