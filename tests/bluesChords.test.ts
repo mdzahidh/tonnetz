@@ -1,4 +1,5 @@
 // @vitest-environment happy-dom
+import { readFileSync } from 'node:fs';
 import { expect, test } from 'vitest';
 import { barsSaid, bluesWay, inThree, numeralInBlues, renderBluesChord, renderBluesWay, roleInBlues } from '../src/view/bluesChords';
 import { chordOf } from '../src/view/chordRead';
@@ -25,4 +26,11 @@ test('the way between two chords is the blues’ own: A7 to D7 is I7 to IV7 (F21
   // (no name in the blues: how the root goes, and no name of the minor key's)
   expect(bluesWay('A', c('D7'), c('E7'), 'intermediate')).toEqual({ nums: 'IV7 → V7', head: 'The root goes up a whole step.', why: '' });
   expect(bluesWay('A', c('A7'), c('D7'), 'beginner').head).toBe('To the IV: the first change');
+});
+
+test('Beginner reads no term of a higher level about any chord, and a numeral is never given a capital (V2M7, V2M8)', () => {
+  const jargon = new RegExp(`\\b(${(JSON.parse(readFileSync('audit.json', 'utf8')).beginner_jargon.words as string[]).join('|')})\\b`, 'i');
+  for (const r of ['A', 'E', 'B♭', 'F♯']) for (const n of ['C', 'D♭', 'D', 'E♭', 'E', 'F', 'F♯', 'G', 'A♭', 'A', 'B♭', 'B']) for (const q of ['', 'm', '7', 'm7', '°7', 'maj7']) { const x = c(n + q);
+    const said = [roleInBlues(r, x, 'beginner'), ...[bluesWay(r, x, c(r + '7'), 'beginner'), bluesWay(r, c(r + '7'), x, 'beginner')].flatMap(w => [w.head, w.why])].join(' '); expect(said, `${n + q} in ${r}`).not.toMatch(jargon);
+    for (const lv of ['intermediate', 'advanced'] as const) expect(`${roleInBlues(r, x, lv)} ${bluesWay(r, x, c(r + '7'), lv).head} ${bluesWay(r, x, c({ A: 'E7', E: 'B7', 'B♭': 'F7', 'F♯': 'C♯7' }[r]!), lv).head}`).not.toMatch(/\bIi/); }
 });

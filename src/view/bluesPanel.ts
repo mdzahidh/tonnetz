@@ -10,6 +10,7 @@ import { addButton, playButton, type PlayEvents } from './progRow';
 import { info } from './info';
 import { term } from './kbLink';
 import { INTERVALS, blues, fitOver, intervalNote, markOver, pcOf, pretty, practiceMoves, type BluesChord, type PracticeMove, type Reason } from './theory';
+export { bluesWay, renderBluesChord, renderBluesWay } from './bluesChords';
 import { bluesMoves, type BluesMove, type BluesSub } from './bluesMoves';
 import { noteInBlues, chordInBlues, type Over } from './bluesContext';
 import { H, S } from './svg';

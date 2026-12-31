@@ -1268,6 +1268,9 @@ svg.map.building :is(g.note, g.tri) { cursor: copy; }
 .ds-pick { display: inline-flex; align-items: center; gap: 5px; font-size: var(--fs-small); color: var(--ink-2); }
 :is(.chord-card, .ds-row) .seg.small button { padding-inline: 7px; min-width: 0; } .ds-line { gap: 5px 8px; } .chord-card .dbass select { padding-inline: 5px 2px; }
 
+/* a late part that did not arrive (PLAT-10) */
+.late-part { position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%); z-index: 9999; display: flex; align-items: center; gap: 14px; max-width: calc(100vw - 40px); box-sizing: border-box; padding: 10px 12px 10px 18px; border: 1px solid var(--line-strong); border-radius: 10px; background: var(--card); color: var(--ink); font-size: var(--fs-ui); box-shadow: 0 6px 24px rgb(0 0 0 / .25); }
+.late-part button { font: inherit; font-weight: 700; padding: 5px 14px; border: 0; border-radius: var(--radius-sm); background: var(--accent); color: var(--on-ink); white-space: nowrap; cursor: pointer; }
 /* the small-screen notice (F86): over everything, at once; one title, one line, a way past it */
 .small-screen { position: fixed; inset: 0; z-index: 10000; display: grid; place-items: center; padding: 24px; box-sizing: border-box; background: var(--bg); }
 .small-screen[hidden] { display: none; }

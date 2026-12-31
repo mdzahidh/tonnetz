@@ -9,7 +9,7 @@ class Ctx { currentTime = 0; state = 'running'; woken = 0; closed = false;
 let made: Ctx[] = [], session: { type: string };
 /** time goes by, and the sound's clock with it, or not */
 const pass = (ms: number, runs = true) => { vi.advanceTimersByTime(ms); if (runs) made.at(-1)!.currentTime += ms / 1000; };
-beforeEach(() => { vi.useFakeTimers(); made = []; session = { type: 'auto' }; vi.stubGlobal('window', { AudioContext: Ctx }); vi.stubGlobal('navigator', { audioSession: session }); });
+beforeEach(() => { vi.useFakeTimers(); made = []; session = { type: 'auto' }; vi.stubGlobal('window', { AudioContext: Ctx }); vi.stubGlobal('navigator', { audioSession: session, maxTouchPoints: 5 }); });
 afterEach(() => { vi.useRealTimers(); vi.unstubAllGlobals(); });
 
 describe('the way out to the speakers (F275)', () => {
@@ -23,13 +23,15 @@ describe('the way out to the speakers (F275)', () => {
     for (const s of ['suspended', 'interrupted']) { pass(1000); made[0].state = s; out(); expect(made[0].state).toBe('running'); }
     expect(made.length).toBe(1); expect(made[0].woken).toBe(2);
   });
-  it('is replaced, and what hangs on it built again, when its clock stood still or it lay unused for a minute', () => {
-    const build = vi.fn(), out = audioOut(build), a = out(); pass(2000, false); const b = out(); expect(b).not.toBe(a);
+  it('is replaced, and what hangs on it built again, when its clock stopped some time after the last click, or it lay unused for a minute', () => {
+    const build = vi.fn(), out = audioOut(build), a = out(); pass(5000); pass(20000, false); const b = out(); expect(b).not.toBe(a);
     expect(made[0].closed).toBe(false); pass(400); expect(made[0].closed).toBe(true);
     pass(61000); expect(out()).not.toBe(b); expect(build).toHaveBeenCalledTimes(3);
   });
   it('says that it plays, so that a silent switch does not mute it; no sound in the browser: null', () => {
-    audioOut(() => {})(); expect(session.type).toBe('playback');
+    vi.stubGlobal('navigator', { audioSession: session, maxTouchPoints: 0 }); audioOut(() => {})(); expect(session.type, 'on a Mac').toBe('auto');
+    vi.stubGlobal('navigator', { audioSession: session, maxTouchPoints: 5 }); audioOut(() => {})(); expect(session.type).toBe('playback');
+    vi.stubGlobal('window', { AudioContext: class { constructor() { throw new Error('too many'); } } }); expect(audioOut(() => {})()).toBeNull();
     vi.stubGlobal('window', {}); expect(audioOut(() => {})()).toBeNull();
   });
 });

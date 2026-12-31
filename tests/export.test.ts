@@ -9,7 +9,7 @@ import { schedule } from '../src/view/play';
 import { scoreOf, signature, UNIT, type Song4 } from '../src/view/score';
 import { gripOf, passes, playedLength, readSong, writeSong } from '../src/view/song';
 import { PATTERNS } from '../src/view/strum';
-import { timed } from '../src/view/timed';
+import { laidOut, timed } from '../src/view/timed';
 import { chordOf } from '../src/view/chordRead';
 import { CHORD_TYPES } from '../src/view/notes';
 
@@ -49,8 +49,10 @@ describe('files for other software (F122, COMP-9)', () => {
     expect(read(guitarProOf(song('C.4.x-x-10-9-8-x'))).bars[0].voices[0].beats.every(b => b.notes.every(n => n.isLetRing))).toBe(true); expect(musicXmlOf(song('C')).match(/<down-bow\/>|<up-bow\/>/g)!.join('')).toBe('<down-bow/><down-bow/><up-bow/><up-bow/><down-bow/><up-bow/>');
   });
   it('MIDI: as it sounds, repeats played out, every note let go before it is struck again', () => {
-    for (const [what, s] of SONGS) for (const p of PATTERNS) for (const shuffle of [false, true]) { const x = { ...s, feel: { ...s.feel, strum: p.id, shuffle } }, m = midi(midiOf(x)), heard = schedule(timed(x.slots, passes(x.slots), x.feel), 0, x.feel.meter), want = new Set(heard.notes.flatMap(n => n.ms.map(k => `${Math.round(n.at * 480)} ${k}`)));
+    for (const [what, s] of SONGS) for (const p of PATTERNS) for (const shuffle of [false, true]) { const x = { ...s, feel: { ...s.feel, strum: p.id, shuffle } }, m = midi(midiOf(x)), heard = schedule(timed(x.slots, passes(laidOut(x.slots, x.feel)), x.feel), 0, x.feel.meter), want = new Set(heard.notes.flatMap(n => n.ms.map(k => `${Math.round(n.at * 480)} ${k}`)));
       expect(new Set(m.notes.map(n => `${n.at} ${n.m}`)), `${what} ${p.id}`).toEqual(want); expect(m.end).toBe(Math.round(playedLength(x.slots) * 480)); expect(m.left).toBe(0); for (const n of m.notes) expect(n.to).toBeGreaterThan(n.at); }
+    // (V2W1: a pushed chord in a shuffle comes in on the swung "and", and its next strokes are on the beat)
+    expect([...new Set(midi(midiOf(song('C.3h_F.4h', { strum: 'downs', shuffle: true }))).notes.map(n => Math.round(n.at / 160) / 3))].map(x => Math.round(x * 1000) / 1000).sort((a, b) => a - b)).toEqual([0, 1, 2, 3, 3.667, 4, 5, 6, 7]);
     const m = midi(midiOf(song('x3_C_G_end_Am', { bpm: 120, sound: 'jazz' }))); expect(m.bpm).toBe(120); expect(m.program).toBe(26); expect(m.marks).toEqual(['0 C', '1920 G', '3840 C', '5760 G', '7680 C', '9600 G', '11520 Am']); expect(m.times).toEqual(['0 4/4']);
     expect(midi(midiOf(song('C.2_x2_G.3_end_F.3'))).times).toEqual(['0 2/4', '1920 1/4', '2400 2/4', '3360 1/4', '3840 3/4']);
   });

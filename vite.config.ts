@@ -11,8 +11,9 @@ const build = [JSON.parse(readFileSync('package.json', 'utf8')).version, sha].fi
 // the start then measures is of an unstyled page. A plain script does wait for the sheets above it, in every browser, and a module
 // for the whole page to be read: so the sheets go first, then a script that does nothing. (A sheet that fails lets it go on.)
 // Not an `await` in the app: the build then cuts it into twenty files, 8 KB more to load.
-const stylesFirst = { name: 'styles-first', transformIndexHtml: { order: 'post' as const, handler: (html: string) => {
+const stylesFirst = { name: 'styles-first', transformIndexHtml: { order: 'post' as const, handler: (html: string, { bundle }: { bundle?: object }) => {
   const sheets = html.match(/ *<link rel="stylesheet"[^>]*>\n/g) ?? [];
+  if (bundle && !sheets.length) throw new Error('styles-first: no style sheet found in the page');
   return sheets.length ? sheets.reduce((h, l) => h.replace(l, ''), html).replace(/ *<script type="module"/, m => sheets.join('') + '  <script>0</script>\n' + m) : html; } } };
 export default defineConfig({ base: './', plugins: [stylesFirst], define: { __BUILD__: JSON.stringify(build) }, test: { testTimeout: 240000,   // (the sweeps over 24 keys, side by side, outlast the usual 5 s on a busy machine)
   exclude: [...configDefaults.exclude, '.claude/**'] } });

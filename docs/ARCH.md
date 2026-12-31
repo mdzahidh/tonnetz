@@ -54,6 +54,7 @@ Three rules hold the structure together:
 | `theory.ts` | Spelling by letter and interval; the one-step moves; the dominant 7th and its tritone substitute; keys that hold a triad; a chord's function |
 | `transitions.ts` | Moves out of and into a chord, named and ranked in the home key; numerals (by letter; a root that is the player's name for a borrowed degree, A in D♭ for B𝄫, is numbered as that degree, ♭VI); the lines from the bundled key-story data, shown only when free of the notes' metaphors and said in the app's words (`METAPHOR`, `standardLine`; decision 3, ERRATA E19); the roles of the key's chords ("Key role") are not shown |
 | `resolutions.ts` | Where a chord goes: cadences and resolutions, the commonest first; how the notes of two chords move, note by note |
+| `lateParts.ts` | Says it when a part loaded after the first view did not arrive (Vite's `vite:preloadError`, for every one of them) |
 | `smallScreen.ts` | The small-screen notice (F86): over the app on a screen or window clearly too small for this version, with what it needs (a tablet turned, a bigger window or a bigger screen) and "Continue anyway" for the visit |
 | `halfSteps.ts` | Moves that change one note by a half step |
 | `chordText.ts` | A typed chord symbol or note list, read and placed on the lattice; notes that spell no named chord are marked `unnamed`, a slash bass that is not a chord tone `foreignBass` |
@@ -69,7 +70,7 @@ Three rules hold the structure together:
 | `songs.ts` | The songs of the Key tab (F142): title, guitarist, part, own key and genre, each on a row of `progressions.ts`; the chords' sources are in the feedback log |
 | `releases.ts` | The release log (`RELEASES.md`, bundled at build time) read, and its newest entry shown once to someone coming back |
 | `strum.ts` | The strums a song is played with (F212): the standard patterns, a bar long, and what each stroke of a chord sounds; pure, drawn by the Composer and laid out in time by `schedule`, straight or shuffled. The Composer decides every stroke; a guitar (`guitars.ts`) only sounds the notes it is given |
-| `audioOut.ts` | The way out to the speakers, for the app and the book: made on a click, woken by each one, replaced when the system has taken it away (F275) |
+| `audioOut.ts` | The way out to the speakers, for the app and the book: made on a click, woken by each one, replaced when its clock fell behind or it lay unused for a minute (F275) |
 | `play.ts`, `progRow.ts` | Chords heard (Web Audio; `voicing` moves each voice as the voice line says), the Composer's timeline in time (`playSong`, laid out on the audio clock from the pure `schedule`, its notes a few seconds ahead), one shape of the neck struck once (`playShape`), and a progression as the panels show it, with its play button |
 | `menu.ts` | The right click, or a long press, as a second way to what a control in sight does (`onMenu`, F228) |
 | `ctxMenu.ts` | The menu of what can be done with the thing under the pointer, or by its button (`openMenu`, F233, F240): rows, rows of steps that keep it open, dividers; on the map, the neck, the panel's moves and the Composer |

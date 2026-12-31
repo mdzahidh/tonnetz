@@ -281,7 +281,8 @@ Common chords to play next.
   + Cm | V → i | Authentic cadence, minor
   + F7 | V → IV7 | V back to IV
   + B♭ | V → ♭VII | in I–V–♭VII–IV | rock, pop
-3 more
+  + C7 | V → I7 | in I7–IV7–I7–V7–I7 | blues, rock
+4 more
 What leads here
 Chords that come before it in C major: the key’s own first, then those from outside.
   Dm | ii → V | Predominant to dominant | ii–V: the standard approach to V in classical and jazz writing. | keeps D · F → G (+2), A → B (+2)
@@ -294,7 +295,7 @@ Chords that come before it in C major: the key’s own first, then those from ou
   + D♭ | ♭II → V | Neapolitan to dominant
   + A♭ | ♭VI → V | Borrowed ♭VI to the dominant
   + D | II → V | Down a 5th
-  + C7 | I7 → V | in I7–IV7–I7–V7–IV7–I7 | blues
+  + C7 | I7 → V | in I7–IV7–I7–V7–IV7–I7 | blues, rock
 6 more
 Stands in for
 Chords that can do the same job: swap one in for variety.
@@ -871,13 +872,13 @@ From C: VL 2 · TD₁₂ 4.74
 Where it goes
 Where it can go next.
   G | ♭VI → V | Borrowed ♭VI to the dominant | Every voice falls a half step: A♭ to G, C to B (the leading tone), E♭ to D. A predominant borrowed from the parallel minor. | A♭ → G (−1), C → B (−1), E♭ → D (−1)
-  B♭ | ♭VI → ♭VII | Aeolian cadence (♭VI–♭VII–I) | Both chords are borrowed from the parallel minor; ♭VII then steps up to I. The cadence of rock and film scores. | As in Crazy Little Thing Called Love (Brian May). | A♭ → B♭ (+2), C → D (+2), E♭ → F (+2)
+  B♭ | ♭VI → ♭VII | Aeolian cadence (♭VI–♭VII–I) | Both chords are borrowed from the parallel minor; ♭VII then steps up to I. The cadence of rock and film scores. | As in Crazy Little Thing Called Love (Freddie Mercury and Brian May). | A♭ → B♭ (+2), C → D (+2), E♭ → F (+2)
   C | ♭VI → I | Borrowed ♭VI home (chromatic mediant) | home | Two major chords a major 3rd apart share one note, C, the tonic. A♭ falls to G and E♭ rises to E: the minor key’s colors turn back into the major’s. | keeps C · A♭ → G (−1), E♭ → E (+1)
   E♭ | ♭VI → ♭III | in ♭VI–♭III–♭VII–IV–I | rock | Every root falls a 4th: four plagal moves in a row, the last one home. | As in Hey Joe (Jimi Hendrix). | keeps E♭ · A♭ → G (−1), C → B♭ (−2)
 What leads here
 Chords that come before it in C major: the key’s own first, then those from outside.
   E♭7 | V7 of ♭VI → ♭VI | Secondary dominant | Its 3rd rises a half step to A♭: for a moment A♭ is treated as home. | keeps E♭ · G → A♭ (+1), B♭ → A♭ (−2), D♭ → C (−1) | tritone: 6 half steps | +1 | −1 | G | D♭ | A♭ | C
-  C | I → ♭VI | Borrowed ♭VI | Home to the parallel minor’s ♭VI: the bass falls a major 3rd, one note stays (the tonic). | As in Crazy Little Thing Called Love (Brian May). | keeps C · E → E♭ (−1), G → A♭ (+1)
+  C | I → ♭VI | Borrowed ♭VI | Home to the parallel minor’s ♭VI: the bass falls a major 3rd, one note stays (the tonic). | As in Crazy Little Thing Called Love (Freddie Mercury and Brian May). | keeps C · E → E♭ (−1), G → A♭ (+1)
   G7 | V7 → ♭VI | Deceptive cadence to ♭VI | The leading tone rises as in V7 → I, but the bass steps up a half step to ♭VI. | G → A♭ (+1), B → C (+1), D → E♭ (+1), F → E♭ (−2)
   Fm | iv → ♭VI | Down a 3rd | iv and ♭VI share two notes, both from the parallel minor. | keeps A♭–C · F → E♭ (−2)
 Cadences
@@ -920,7 +921,7 @@ From C: VL 6 · TD₁₂ 7.23
 Where it goes
 Where it can go next.
   G | ♭VII → V | Down a 3rd | From ♭VII to V: the leading tone comes back where ♭VII had the ♭7. | keeps D · B♭ → B (+1), F → G (+2)
-  C | ♭VII → I | Mixolydian cadence | home | From a whole step below, as in rock (♭VII–I, or I–♭VII–IV–I): a gentler close with no leading tone. With a 7th, ♭VII7–I (often iv–♭VII7–I), it is jazz’s backdoor cadence. | As in Crazy Little Thing Called Love (Brian May). | B♭ → C (+2), D → E (+2), F → G (+2)
+  C | ♭VII → I | Mixolydian cadence | home | From a whole step below, as in rock (♭VII–I, or I–♭VII–IV–I): a gentler close with no leading tone. With a 7th, ♭VII7–I (often iv–♭VII7–I), it is jazz’s backdoor cadence. | As in Crazy Little Thing Called Love (Freddie Mercury and Brian May). | B♭ → C (+2), D → E (+2), F → G (+2)
   F | ♭VII → IV | Up a 5th | The root rises a 5th: the circle of 5ths run backward, a softer, lighter move. | As in Sweet Child o’ Mine (Slash) and Hey Joe (Jimi Hendrix). | keeps F · B♭ → A (−1), D → C (−2)
   Cm | ♭VII → i | Up a whole step | The root rises a whole step: no note is shared, every voice moves. | B♭ → C (+2), D → E♭ (+1), F → G (+2)
   E♭ | ♭VII → ♭III | Descending fifth | ♭VII–♭III: the circle of fifths in the parallel minor. | keeps B♭ · D → E♭ (+1), F → G (+2)
@@ -930,7 +931,7 @@ Chords that come before it in C major: the key’s own first, then those from ou
   F | IV → ♭VII | Descending fifth | IV–♭VII–I: a rock move, down a 5th to ♭VII, then up a whole step into home. | keeps F · A → B♭ (+1), C → D (+2)
   C | I → ♭VII | in I–♭VII–IV–I | rock | Mixolydian loop. Two falls of a 4th, ♭VII to IV to I: the plagal move twice, with no leading tone. | As in Sweet Child o’ Mine (Slash). | C → B♭ (−2), E → D (−2), G → F (−2)
   G | V → ♭VII | in I–V–♭VII–IV | rock, pop | The Mixolydian loop with V in front. | keeps D · G → F (−2), B → B♭ (−1)
-  A♭ | ♭VI → ♭VII | Aeolian cadence (♭VI–♭VII–I) | Both chords are borrowed from the parallel minor; ♭VII then steps up to I. The cadence of rock and film scores. | As in Crazy Little Thing Called Love (Brian May). | A♭ → B♭ (+2), C → D (+2), E♭ → F (+2)
+  A♭ | ♭VI → ♭VII | Aeolian cadence (♭VI–♭VII–I) | Both chords are borrowed from the parallel minor; ♭VII then steps up to I. The cadence of rock and film scores. | As in Crazy Little Thing Called Love (Freddie Mercury and Brian May). | A♭ → B♭ (+2), C → D (+2), E♭ → F (+2)
   + Fm | iv → ♭VII | Descending fifth
   + E♭ | ♭III → ♭VII | in ♭VI–♭III–♭VII–IV–I | rock
 2 more
@@ -1411,7 +1412,7 @@ Where it can go next.
   Fm | I7 → iv | Secondary dominant | Its 3rd rises a half step to F: for a moment Fm is treated as home. | keeps C · E → F (+1), G → A♭ (+1), B♭ → A♭ (−2)
 What leads here
 Chords that come before it in C major: the key’s own first, then those from outside.
-  G7 | V7 → I7 | dominant resolution (blues) | V7–I7: home in a blues, where the I is a dominant 7th itself. | keeps G · B → B♭ (−1), D → C (−2), F → E (−1)
+  G7 | V7 → I7 | dominant resolution (blues) | V7–I7: home in a blues, where the I is a dominant 7th itself. | As in Johnny B. Goode (Chuck Berry). | keeps G · B → B♭ (−1), D → C (−2), F → E (−1)
   C | I → I7 | I becomes V7 of IV | I–I7: the added ♭7 makes home the dominant 7th of IV, and leads on to it. | keeps C–E–G
   C6 | I6 → I7 | in I–I+–I6–I7–IV | pop, jazz | Major line cliché. One voice climbs by half steps over a held chord: 5 ♯5 6 ♭7. The ♭7 then falls a half step to 6, the 3rd of IV. | keeps C–E–G · A → B♭ (+1)
   F7 | IV7 → I7 | plagal return (blues) | IV7–I7: in a 12-bar blues, bars 6–7. | As in Johnny B. Goode (Chuck Berry) and Pride and Joy (Stevie Ray Vaughan). | keeps C · F → G (+2), A → B♭ (+1), E♭ → E (+1)
@@ -2111,7 +2112,8 @@ Common chords to play next.
   + E♭m | V → i | Authentic cadence, minor
   + A♭7 | V → IV7 | V back to IV
   + D♭ | V → ♭VII | in I–V–♭VII–IV | rock, pop
-3 more
+  + E♭7 | V → I7 | in I7–IV7–I7–V7–I7 | blues, rock
+4 more
 What leads here
 Chords that come before it in E♭ major: the key’s own first, then those from outside.
   Fm | ii → V | Predominant to dominant | ii–V: the standard approach to V in classical and jazz writing. | keeps F · A♭ → B♭ (+2), C → D (+2)
@@ -2124,7 +2126,7 @@ Chords that come before it in E♭ major: the key’s own first, then those from
   + F♭ | ♭II → V | Neapolitan to dominant
   + C♭ | ♭VI → V | Borrowed ♭VI to the dominant
   + F | II → V | Down a 5th
-  + E♭7 | I7 → V | in I7–IV7–I7–V7–IV7–I7 | blues
+  + E♭7 | I7 → V | in I7–IV7–I7–V7–IV7–I7 | blues, rock
 6 more
 Stands in for
 Chords that can do the same job: swap one in for variety.
@@ -2700,13 +2702,13 @@ Borrowed ♭VI : From the parallel minor: ♭VI–♭VII–I is the Aeolian cade
 Where it goes
 Where it can go next.
   B♭ | ♭VI → V | Borrowed ♭VI to the dominant | Every voice falls a half step: C♭ to B♭, E♭ to D (the leading tone), G♭ to F. A predominant borrowed from the parallel minor. | C♭ (B) → B♭ (−1), E♭ → D (−1), G♭ → F (−1)
-  D♭ | ♭VI → ♭VII | Aeolian cadence (♭VI–♭VII–I) | Both chords are borrowed from the parallel minor; ♭VII then steps up to I. The cadence of rock and film scores. | As in Crazy Little Thing Called Love (Brian May). | C♭ (B) → D♭ (+2), E♭ → F (+2), G♭ → A♭ (+2)
+  D♭ | ♭VI → ♭VII | Aeolian cadence (♭VI–♭VII–I) | Both chords are borrowed from the parallel minor; ♭VII then steps up to I. The cadence of rock and film scores. | As in Crazy Little Thing Called Love (Freddie Mercury and Brian May). | C♭ (B) → D♭ (+2), E♭ → F (+2), G♭ → A♭ (+2)
   E♭ | ♭VI → I | Borrowed ♭VI home (chromatic mediant) | home | Two major chords a major 3rd apart share one note, E♭, the tonic. C♭ falls to B♭ and G♭ rises to G: the minor key’s colors turn back into the major’s. | keeps E♭ · C♭ (B) → B♭ (−1), G♭ → G (+1)
   G♭ | ♭VI → ♭III | in ♭VI–♭III–♭VII–IV–I | rock | Every root falls a 4th: four plagal moves in a row, the last one home. | As in Hey Joe (Jimi Hendrix). | keeps G♭ · C♭ (B) → B♭ (−1), E♭ → D♭ (−2)
 What leads here
 Chords that come before it in E♭ major: the key’s own first, then those from outside.
   G♭7 | V7 of ♭VI → ♭VI | Secondary dominant | Its 3rd rises a half step to C♭: for a moment C♭ is treated as home. | keeps G♭ · B♭ → C♭ (B) (+1), D♭ → C♭ (B) (−2), F♭ (E) → E♭ (−1) | tritone: 6 half steps | +1 | −1 | B♭ | F♭ | C♭ | E♭
-  E♭ | I → ♭VI | Borrowed ♭VI | Home to the parallel minor’s ♭VI: the bass falls a major 3rd, one note stays (the tonic). | As in Crazy Little Thing Called Love (Brian May). | keeps E♭ · G → G♭ (−1), B♭ → C♭ (B) (+1)
+  E♭ | I → ♭VI | Borrowed ♭VI | Home to the parallel minor’s ♭VI: the bass falls a major 3rd, one note stays (the tonic). | As in Crazy Little Thing Called Love (Freddie Mercury and Brian May). | keeps E♭ · G → G♭ (−1), B♭ → C♭ (B) (+1)
   B♭7 | V7 → ♭VI | Deceptive cadence to ♭VI | The leading tone rises as in V7 → I, but the bass steps up a half step to ♭VI. | B♭ → C♭ (B) (+1), D → E♭ (+1), F → G♭ (+1), A♭ → G♭ (−2)
   A♭m | iv → ♭VI | Down a 3rd | iv and ♭VI share two notes, both from the parallel minor. | keeps C♭ (B)–E♭ · A♭ → G♭ (−2)
 Cadences
@@ -2745,7 +2747,7 @@ From E♭: VL 6 · TD₁₂ 7.23
 Where it goes
 Where it can go next.
   B♭ | ♭VII → V | Down a 3rd | From ♭VII to V: the leading tone comes back where ♭VII had the ♭7. | keeps F · D♭ → D (+1), A♭ → B♭ (+2)
-  E♭ | ♭VII → I | Mixolydian cadence | home | From a whole step below, as in rock (♭VII–I, or I–♭VII–IV–I): a gentler close with no leading tone. With a 7th, ♭VII7–I (often iv–♭VII7–I), it is jazz’s backdoor cadence. | As in Crazy Little Thing Called Love (Brian May). | D♭ → E♭ (+2), F → G (+2), A♭ → B♭ (+2)
+  E♭ | ♭VII → I | Mixolydian cadence | home | From a whole step below, as in rock (♭VII–I, or I–♭VII–IV–I): a gentler close with no leading tone. With a 7th, ♭VII7–I (often iv–♭VII7–I), it is jazz’s backdoor cadence. | As in Crazy Little Thing Called Love (Freddie Mercury and Brian May). | D♭ → E♭ (+2), F → G (+2), A♭ → B♭ (+2)
   A♭ | ♭VII → IV | Up a 5th | The root rises a 5th: the circle of 5ths run backward, a softer, lighter move. | As in Sweet Child o’ Mine (Slash) and Hey Joe (Jimi Hendrix). | keeps A♭ · D♭ → C (−1), F → E♭ (−2)
   E♭m | ♭VII → i | Up a whole step | The root rises a whole step: no note is shared, every voice moves. | D♭ → E♭ (+2), F → G♭ (+1), A♭ → B♭ (+2)
   G♭ | ♭VII → ♭III | Descending fifth | ♭VII–♭III: the circle of fifths in the parallel minor. | keeps D♭ · F → G♭ (+1), A♭ → B♭ (+2)
@@ -2755,7 +2757,7 @@ Chords that come before it in E♭ major: the key’s own first, then those from
   A♭ | IV → ♭VII | Descending fifth | IV–♭VII–I: a rock move, down a 5th to ♭VII, then up a whole step into home. | keeps A♭ · C → D♭ (+1), E♭ → F (+2)
   E♭ | I → ♭VII | in I–♭VII–IV–I | rock | Mixolydian loop. Two falls of a 4th, ♭VII to IV to I: the plagal move twice, with no leading tone. | As in Sweet Child o’ Mine (Slash). | E♭ → D♭ (−2), G → F (−2), B♭ → A♭ (−2)
   B♭ | V → ♭VII | in I–V–♭VII–IV | rock, pop | The Mixolydian loop with V in front. | keeps F · B♭ → A♭ (−2), D → D♭ (−1)
-  C♭ | ♭VI → ♭VII | Aeolian cadence (♭VI–♭VII–I) | Both chords are borrowed from the parallel minor; ♭VII then steps up to I. The cadence of rock and film scores. | As in Crazy Little Thing Called Love (Brian May). | C♭ (B) → D♭ (+2), E♭ → F (+2), G♭ → A♭ (+2)
+  C♭ | ♭VI → ♭VII | Aeolian cadence (♭VI–♭VII–I) | Both chords are borrowed from the parallel minor; ♭VII then steps up to I. The cadence of rock and film scores. | As in Crazy Little Thing Called Love (Freddie Mercury and Brian May). | C♭ (B) → D♭ (+2), E♭ → F (+2), G♭ → A♭ (+2)
   + A♭m | iv → ♭VII | Descending fifth
   + G♭ | ♭III → ♭VII | in ♭VI–♭III–♭VII–IV–I | rock
 2 more
@@ -3232,7 +3234,7 @@ Where it can go next.
   A♭m | I7 → iv | Secondary dominant | Its 3rd rises a half step to A♭: for a moment A♭m is treated as home. | keeps E♭ · G → A♭ (+1), B♭ → C♭ (B) (+1), D♭ → C♭ (B) (−2)
 What leads here
 Chords that come before it in E♭ major: the key’s own first, then those from outside.
-  B♭7 | V7 → I7 | dominant resolution (blues) | V7–I7: home in a blues, where the I is a dominant 7th itself. | keeps B♭ · D → D♭ (−1), F → E♭ (−2), A♭ → G (−1)
+  B♭7 | V7 → I7 | dominant resolution (blues) | V7–I7: home in a blues, where the I is a dominant 7th itself. | As in Johnny B. Goode (Chuck Berry). | keeps B♭ · D → D♭ (−1), F → E♭ (−2), A♭ → G (−1)
   E♭ | I → I7 | I becomes V7 of IV | I–I7: the added ♭7 makes home the dominant 7th of IV, and leads on to it. | keeps E♭–G–B♭
   E♭6 | I6 → I7 | in I–I+–I6–I7–IV | pop, jazz | Major line cliché. One voice climbs by half steps over a held chord: 5 ♯5 6 ♭7. The ♭7 then falls a half step to 6, the 3rd of IV. | keeps E♭–G–B♭ · C → D♭ (+1)
   A♭7 | IV7 → I7 | plagal return (blues) | IV7–I7: in a 12-bar blues, bars 6–7. | As in Johnny B. Goode (Chuck Berry) and Pride and Joy (Stevie Ray Vaughan). | keeps E♭ · A♭ → B♭ (+2), C → D♭ (+1), G♭ → G (+1)
@@ -3658,7 +3660,7 @@ Where it goes
 Common chords to play next.
   Bm | i → iv | Tonic to subdominant | Home to the subdominant. | As in Minor Swing (Django Reinhardt). | keeps F♯ · A → B (+2), C♯ → D (+1)
   C♯ | i → V | To the dominant | Home straight to the dominant; a phrase that stops on V is a half cadence. | keeps C♯ · F♯ → E♯ (−1), A → G♯ (−1)
-  D | i → ♭VI | Leading-tone exchange | L | The 5th rises a half step and two notes stay. | As in Ain’t Talkin’ ’bout Love (Eddie Van Halen) and Crazy on You (Nancy Wilson). | keeps F♯–A · C♯ → D (+1)
+  D | i → ♭VI | Leading-tone exchange | L | The 5th rises a half step and two notes stay. | As in Crazy on You (Nancy Wilson) and Hallowed Be Thy Name (Dave Murray and Adrian Smith). | keeps F♯–A · C♯ → D (+1)
   E | i → ♭VII | Down a whole step | The bass steps down a whole step: the first step of the Andalusian cadence i–♭VII–♭VI–V. | As in Stairway to Heaven (Jimmy Page) and Sultans of Swing (Mark Knopfler). | the Andalusian descent begins: home steps down a whole step | F♯ → E (−2), A → G♯ (−1), C♯ → B (−2)
   A | i → ♭III | Relative major | R | The same seven notes, re-rooted on the brighter chord. | As in Cemetery Gates (Dimebag Darrell). | brightening: same seven notes, re-rooted | keeps A–C♯ · F♯ → E (−2)
   + C♯m | i → v | Tonic to minor dominant
@@ -3679,7 +3681,7 @@ Chords that come before it in F♯ minor: the key’s own first, then those from
   C♯7 | V7 → i | Authentic cadence | Harmonic minor raises the 7th to make a leading tone; V7–i is the strongest close. | As in Still Got the Blues (Gary Moore) and Minor Swing (Django Reinhardt). | keeps C♯ · E♯ → F♯ (+1), G♯ → A (+1), B → A (−2) | tritone: 6 half steps | +1 | −2 | E♯ | B | F♯ | A
   C♯ | V → i | Authentic cadence (V, no 7th) | The raised 7th still rises to the root and the bass falls a fifth; without the 7th there is no tritone, so the pull is plainer than V7’s. | keeps C♯ · E♯ → F♯ (+1), G♯ → A (+1)
   Bm | iv → i | Plagal cadence | The root is held as a common tone: a soft close. | As in Comfortably Numb (David Gilmour). | soft, plagal: ♭6 falls to 5 | keeps F♯ · B → A (−2), D → C♯ (−1)
-  E | ♭VII → i | Subtonic cadence | From a whole step below with no leading tone; as ♭VI–♭VII–i it is the Aeolian cadence, common in rock and film. | As in Ain’t Talkin’ ’bout Love (Eddie Van Halen) and Hallowed Be Thy Name (Dave Murray and Adrian Smith). | the subtonic cadence: ♭7 climbs a whole step to 1, with no leading tone | E → F♯ (+2), G♯ → A (+1), B → C♯ (+2)
+  E | ♭VII → i | Subtonic cadence | From a whole step below with no leading tone; as ♭VI–♭VII–i it is the Aeolian cadence, common in rock and film. | As in Hallowed Be Thy Name (Dave Murray and Adrian Smith). | the subtonic cadence: ♭7 climbs a whole step to 1, with no leading tone | E → F♯ (+2), G♯ → A (+1), B → C♯ (+2)
   E♯°7 | vii°7 → i | Leading-tone diminished 7th | As E♯°7 (E♯ G♯ B D): its E♯, the leading tone, rises a half step to F♯, and the other notes step onto F♯m. | E♯ → F♯ (+1), G♯ → A (+1), B → A (−2), D → C♯ (−1)
   + C♯m | v → i | Natural-minor v
   + D | ♭VI → i | in i–♭III–♭VII–♭VI | pop, rock, folk
@@ -3992,7 +3994,7 @@ Bright and stable: home in a major key, and its I, IV and V.
 From F♯m: VL 1 · TD₁₂ 4.04
 Where it goes
 Common chords to play next.
-  E | ♭VI → ♭VII | Up a whole step to ♭VII | ♭VI–♭VII, on the way back to i without a leading tone. | As in Ain’t Talkin’ ’bout Love (Eddie Van Halen) and Hallowed Be Thy Name (Dave Murray and Adrian Smith). | D → E (+2), F♯ → G♯ (+2), A → B (+2)
+  E | ♭VI → ♭VII | Up a whole step to ♭VII | ♭VI–♭VII, on the way back to i without a leading tone. | As in Hallowed Be Thy Name (Dave Murray and Adrian Smith) and White Room (Eric Clapton). | D → E (+2), F♯ → G♯ (+2), A → B (+2)
   C♯ | ♭VI → V | Down a half step | ♭VI–V: the bass falls a half step onto the dominant, the last step of the Andalusian cadence i–♭VII–♭VI–V. | As in Sultans of Swing (Mark Knopfler). | D → C♯ (−1), F♯ → E♯ (−1), A → G♯ (−1)
   Bm | ♭VI → iv | Down a 3rd | R | ♭VI and iv share two notes: both lean away from home. | As in Comfortably Numb (David Gilmour). | two notes stay, ♭3 rises to 4 | keeps D–F♯ · A → B (+2)
   A | ♭VI → ♭III | Plagal motion | ♭VI–♭III is IV–I of the relative major. | As in Slow Dancing in a Burning Room (John Mayer). | keeps A · D → C♯ (−1), F♯ → E (−2)
@@ -4000,7 +4002,7 @@ Common chords to play next.
   G♯° | ♭VI → ii° | Descending fifth | ♭VI–ii°: one step of the circle of fifths toward V. | keeps D · F♯ → G♯ (+2), A → B (+2)
 What leads here
 Chords that come before it in F♯ minor: the key’s own first, then those from outside.
-  F♯m | i → ♭VI | Leading-tone exchange | The 5th rises a half step and two notes stay. | As in Ain’t Talkin’ ’bout Love (Eddie Van Halen) and Crazy on You (Nancy Wilson). | keeps F♯–A · C♯ → D (+1)
+  F♯m | i → ♭VI | Leading-tone exchange | The 5th rises a half step and two notes stay. | As in Crazy on You (Nancy Wilson) and Hallowed Be Thy Name (Dave Murray and Adrian Smith). | keeps F♯–A · C♯ → D (+1)
   E | ♭VII → ♭VI | Down a whole step | ♭VII–♭VI: the bass keeps falling, the middle of the Andalusian cadence i–♭VII–♭VI–V. | As in Stairway to Heaven (Jimmy Page) and Sultans of Swing (Mark Knopfler). | the Andalusian step: down a whole step | E → D (−2), G♯ → F♯ (−2), B → A (−2)
   A | ♭III → ♭VI | Descending fifth | ♭III–♭VI in the circle of fifths. | keeps A · C♯ → D (+1), E → F♯ (+2)
   C♯7 | V7 → ♭VI | Deceptive cadence | The leading tone rises to the tonic note as before, but the bass steps up a half step to ♭6: ♭VI in place of i. | the deceptive cadence: the raised 7 still rises to 1, but 5 rises to ♭6 | C♯ → D (+1), E♯ → F♯ (+1), G♯ → A (+1), B → A (−2)
@@ -4058,25 +4060,27 @@ From F♯m: VL 5 · TD₁₂ 4.81
 Where it goes
 Common chords to play next.
   A | ♭VII → ♭III | Descending fifth | ♭VII is the dominant of the relative major. | keeps E · G♯ → A (+1), B → C♯ (+2)
-  F♯m | ♭VII → i | Subtonic cadence | home | From a whole step below with no leading tone; as ♭VI–♭VII–i it is the Aeolian cadence, common in rock and film. | As in Ain’t Talkin’ ’bout Love (Eddie Van Halen) and Hallowed Be Thy Name (Dave Murray and Adrian Smith). | the subtonic cadence: ♭7 climbs a whole step to 1, with no leading tone | E → F♯ (+2), G♯ → A (+1), B → C♯ (+2)
+  F♯m | ♭VII → i | Subtonic cadence | home | From a whole step below with no leading tone; as ♭VI–♭VII–i it is the Aeolian cadence, common in rock and film. | As in Hallowed Be Thy Name (Dave Murray and Adrian Smith). | the subtonic cadence: ♭7 climbs a whole step to 1, with no leading tone | E → F♯ (+2), G♯ → A (+1), B → C♯ (+2)
   D | ♭VII → ♭VI | Down a whole step | ♭VII–♭VI: the bass keeps falling, the middle of the Andalusian cadence i–♭VII–♭VI–V. | As in Stairway to Heaven (Jimmy Page) and Sultans of Swing (Mark Knopfler). | the Andalusian step: down a whole step | E → D (−2), G♯ → F♯ (−2), B → A (−2)
   C♯ | ♭VII → V | Down a 3rd | From ♭VII to V: the ♭7 rises to the leading tone. | keeps G♯ · E → E♯ (+1), B → C♯ (+2)
   Bm | ♭VII → iv | in i–♭VII–iv | rock, pop | Down a whole step, then a fall of a 4th to iv: natural minor throughout. | keeps B · E → D (−2), G♯ → F♯ (−2)
+  + Bsus4 | ♭VII → IVsus4 | in i–♭VII–IVsus4–♭II–♭III | rock
   + F♯ | ♭VII → I | Mixolydian cadence
   + A7 | ♭VII → ♭III7 | on the way to D
   + B | ♭VII → IV | in i–♭III–♭VII–IV | rock, pop
-3 more
+4 more
 What leads here
 Chords that come before it in F♯ minor: the key’s own first, then those from outside.
   F♯m | i → ♭VII | Down a whole step | The bass steps down a whole step: the first step of the Andalusian cadence i–♭VII–♭VI–V. | As in Stairway to Heaven (Jimmy Page) and Sultans of Swing (Mark Knopfler). | the Andalusian descent begins: home steps down a whole step | F♯ → E (−2), A → G♯ (−1), C♯ → B (−2)
-  D | ♭VI → ♭VII | Up a whole step to ♭VII | ♭VI–♭VII, on the way back to i without a leading tone. | As in Ain’t Talkin’ ’bout Love (Eddie Van Halen) and Hallowed Be Thy Name (Dave Murray and Adrian Smith). | D → E (+2), F♯ → G♯ (+2), A → B (+2)
+  D | ♭VI → ♭VII | Up a whole step to ♭VII | ♭VI–♭VII, on the way back to i without a leading tone. | As in Hallowed Be Thy Name (Dave Murray and Adrian Smith) and White Room (Eric Clapton). | D → E (+2), F♯ → G♯ (+2), A → B (+2)
   A | ♭III → ♭VII | Up a 5th | The root rises a 5th: the circle of 5ths run backward, a softer, lighter move. | As in Cemetery Gates (Dimebag Darrell). | keeps E · A → G♯ (−1), C♯ → B (−2)
   Bm | iv → ♭VII | Descending fifth | iv–♭VII–♭III: the circle of fifths toward the relative major. | keeps B · D → E (+2), F♯ → G♯ (+2)
-  B7 | V7 of ♭VII → ♭VII | Secondary dominant | Its 3rd rises a half step to E: for a moment E is treated as home. | keeps B · D♯ → E (+1), F♯ → E (−2), A → G♯ (−1) | tritone: 6 half steps | +1 | −1 | D♯ | A | E | G♯
+  Bsus4 | IVsus4 → ♭VII | Down a 5th | The root falls a 5th (up a 4th): the strongest root motion, one step around the circle of 5ths. | keeps B–E · F♯ → G♯ (+2)
+  + B7 | V7 of ♭VII → ♭VII | Secondary dominant
   + D♯°7 | Leading-tone diminished 7th
   + D♯ø7 | Leading-tone 7th
   + B | IV → ♭VII | Down a 5th
-3 more
+4 more
 Stands in for
 Chords that can do the same job: swap one in for variety.
   C♯m | v | Also dominant, 2 notes shared | keeps E–G♯ · B → C♯ (+2)
@@ -4228,7 +4232,7 @@ Chords that come before it in F♯ minor: the key’s own first, then those from
   F♯m | i → ♭IIImaj7 | Relative major | The same seven notes, re-rooted on the brighter chord. | brightening: same seven notes, re-rooted | keeps A–C♯ · F♯ → E (−2)
   D | ♭VI → ♭IIImaj7 | Plagal motion | ♭VI–♭III is IV–I of the relative major. | keeps A · D → C♯ (−1), F♯ → E (−2)
   Bm | iv → ♭IIImaj7 | in i–iv–♭III–♭VI | rock | One move, up a 4th, made twice: from home, then from ♭III. | B → A (−2), D → C♯ (−1), F♯ → E (−2)
-  G | ♭II → ♭IIImaj7 | in i–♭III–IV–♭II–♭III | rock | IV has the raised 6th and ♭II the lowered 2nd, both from outside natural minor. | G → G♯ (+1), B → A (−2), D → C♯ (−1)
+  G | ♭II → ♭IIImaj7 | in i–♭VII–IVsus4–♭II–♭III | rock | IVsus4 has no 3rd, so it is neither major nor minor; ♭II has the lowered 2nd, from outside natural minor. | G → G♯ (+1), B → A (−2), D → C♯ (−1)
 Stands in for
 Chords that can do the same job: swap one in for variety.
   F♯m | i | Also tonic, 2 notes shared | keeps A–C♯ · E → F♯ (+2), G♯ → A (+1)
@@ -4564,9 +4568,7 @@ Where it can go next.
   F♯ | IV → I | Plagal cadence | The “Amen” close: the root rises a 5th to home, and the key’s 4th falls to its 3rd. | keeps F♯ · B → A♯ (−1), D♯ → C♯ (−2)
   C♯m | IV → v | Up a whole step | The root rises a whole step: no note is shared, every voice moves. | B → C♯ (+2), D♯ → E (+1), F♯ → G♯ (+2)
   C♯ | IV → V | Up a whole step | The root rises a whole step: no note is shared, every voice moves. | B → C♯ (+2), D♯ → E♯ (+2), F♯ → G♯ (+2)
-  + D | IV → ♭VI | in i–♭III–IV–♭VI | folk, rock
-  + G | IV → ♭II | in i–♭III–IV–♭II–♭III | rock
-2 more
+  D | IV → ♭VI | in i–♭III–IV–♭VI | folk, rock | IV has the raised 6th, which ♭VI takes back. | As in White Room (Eric Clapton). | keeps F♯ · B → A (−2), D♯ → D (−1)
 What leads here
 Chords that come before it in F♯ minor: the key’s own first, then those from outside.
   F♯7 | V7 of IV → IV | Secondary dominant | Its 3rd rises a half step to B: for a moment B is treated as home. | keeps F♯ · A♯ → B (+1), C♯ → B (−2), E → D♯ (−1) | tritone: 6 half steps | +1 | −1 | A♯ | E | B | D♯
@@ -4612,11 +4614,11 @@ Where it can go next.
   C♯ | ♭II → V | Neapolitan to dominant | A predominant a half step above home, usually in first inversion: its ♭2 (G) falls to the leading tone (E♯) and its ♭6 to 5 (C♯). Dark and dramatic, mostly in minor keys. | G → E♯ (−2), B → G♯ (−3), D → C♯ (−1)
   C♯7 | ♭II → V7 | Neapolitan to dominant | A predominant a half step above home, on its way to V7. Dark and dramatic. | keeps B · G → G♯ (+1), D → C♯ (−1)
   D | ♭II → ♭VI | Up a 5th | The root rises a 5th: the circle of 5ths run backward, a softer, lighter move. | keeps D · G → F♯ (−1), B → A (−2)
-  A | ♭II → ♭III | Up a whole step | The root rises a whole step: no note is shared, every voice moves. | G → A (+2), B → C♯ (+2), D → E (+2)
+  A | ♭II → ♭III | Up a whole step | The root rises a whole step: no note is shared, every voice moves. | As in A Tout le Monde (Marty Friedman). | G → A (+2), B → C♯ (+2), D → E (+2)
 What leads here
 Chords that come before it in F♯ minor: the key’s own first, then those from outside.
   D7 | V7 of ♭II → ♭II | Secondary dominant | Its 3rd rises a half step to G: for a moment G is treated as home. | keeps D · F♯ → G (+1), A → G (−2), C → B (−1) | tritone: 6 half steps | +1 | −1 | F♯ | C | G | B
-  B | IV → ♭II | in i–♭III–IV–♭II–♭III | rock | IV has the raised 6th and ♭II the lowered 2nd, both from outside natural minor. | keeps B · D♯ → D (−1), F♯ → G (+1)
+  Bsus4 | IVsus4 → ♭II | in i–♭VII–IVsus4–♭II–♭III | rock | IVsus4 has no 3rd, so it is neither major nor minor; ♭II has the lowered 2nd, from outside natural minor. | As in A Tout le Monde (Marty Friedman). | keeps B · E → D (−2), F♯ → G (+1)
 Keys with this chord
 G major (I) · D major (IV) · C major (V)
 E minor (♭III) · B minor (♭VI) · A minor (♭VII) · C minor (V)
@@ -4963,7 +4965,7 @@ Where it goes
 Common chords to play next.
   Dm | i → iv | Tonic to subdominant | Home to the subdominant. | As in Minor Swing (Django Reinhardt). | keeps A · C → D (+2), E → F (+1)
   E | i → V | To the dominant | Home straight to the dominant; a phrase that stops on V is a half cadence. | keeps E · A → G♯ (−1), C → B (−1)
-  F | i → ♭VI | Leading-tone exchange | L | The 5th rises a half step and two notes stay. | As in Ain’t Talkin’ ’bout Love (Eddie Van Halen) and Crazy on You (Nancy Wilson). | keeps A–C · E → F (+1)
+  F | i → ♭VI | Leading-tone exchange | L | The 5th rises a half step and two notes stay. | As in Crazy on You (Nancy Wilson) and Hallowed Be Thy Name (Dave Murray and Adrian Smith). | keeps A–C · E → F (+1)
   G | i → ♭VII | Down a whole step | The bass steps down a whole step: the first step of the Andalusian cadence i–♭VII–♭VI–V. | As in Stairway to Heaven (Jimmy Page) and Sultans of Swing (Mark Knopfler). | the Andalusian descent begins: home steps down a whole step | A → G (−2), C → B (−1), E → D (−2)
   C | i → ♭III | Relative major | R | The same seven notes, re-rooted on the brighter chord. | As in Cemetery Gates (Dimebag Darrell). | brightening: same seven notes, re-rooted | keeps C–E · A → G (−2)
   + Em | i → v | Tonic to minor dominant
@@ -4984,7 +4986,7 @@ Chords that come before it in A minor: the key’s own first, then those from ou
   E7 | V7 → i | Authentic cadence | Harmonic minor raises the 7th to make a leading tone; V7–i is the strongest close. | As in Still Got the Blues (Gary Moore) and Minor Swing (Django Reinhardt). | keeps E · G♯ → A (+1), B → C (+1), D → C (−2) | tritone: 6 half steps | +1 | −2 | G♯ | D | A | C
   E | V → i | Authentic cadence (V, no 7th) | The raised 7th still rises to the root and the bass falls a fifth; without the 7th there is no tritone, so the pull is plainer than V7’s. | keeps E · G♯ → A (+1), B → C (+1)
   Dm | iv → i | Plagal cadence | The root is held as a common tone: a soft close. | As in Comfortably Numb (David Gilmour). | soft, plagal: ♭6 falls to 5 | keeps A · D → C (−2), F → E (−1)
-  G | ♭VII → i | Subtonic cadence | From a whole step below with no leading tone; as ♭VI–♭VII–i it is the Aeolian cadence, common in rock and film. | As in Ain’t Talkin’ ’bout Love (Eddie Van Halen) and Hallowed Be Thy Name (Dave Murray and Adrian Smith). | the subtonic cadence: ♭7 climbs a whole step to 1, with no leading tone | G → A (+2), B → C (+1), D → E (+2)
+  G | ♭VII → i | Subtonic cadence | From a whole step below with no leading tone; as ♭VI–♭VII–i it is the Aeolian cadence, common in rock and film. | As in Hallowed Be Thy Name (Dave Murray and Adrian Smith). | the subtonic cadence: ♭7 climbs a whole step to 1, with no leading tone | G → A (+2), B → C (+1), D → E (+2)
   G♯°7 | vii°7 → i | Leading-tone diminished 7th | As G♯°7 (G♯ B D F): its G♯, the leading tone, rises a half step to A, and the other notes step onto Am. | G♯ → A (+1), B → C (+1), D → C (−2), F → E (−1)
   + Em | v → i | Natural-minor v
   + F | ♭VI → i | in i–♭III–♭VII–♭VI | pop, rock, folk
@@ -5297,7 +5299,7 @@ Bright and stable: home in a major key, and its I, IV and V.
 From Am: VL 1 · TD₁₂ 4.04
 Where it goes
 Common chords to play next.
-  G | ♭VI → ♭VII | Up a whole step to ♭VII | ♭VI–♭VII, on the way back to i without a leading tone. | As in Ain’t Talkin’ ’bout Love (Eddie Van Halen) and Hallowed Be Thy Name (Dave Murray and Adrian Smith). | F → G (+2), A → B (+2), C → D (+2)
+  G | ♭VI → ♭VII | Up a whole step to ♭VII | ♭VI–♭VII, on the way back to i without a leading tone. | As in Hallowed Be Thy Name (Dave Murray and Adrian Smith) and White Room (Eric Clapton). | F → G (+2), A → B (+2), C → D (+2)
   E | ♭VI → V | Down a half step | ♭VI–V: the bass falls a half step onto the dominant, the last step of the Andalusian cadence i–♭VII–♭VI–V. | As in Sultans of Swing (Mark Knopfler). | F → E (−1), A → G♯ (−1), C → B (−1)
   Dm | ♭VI → iv | Down a 3rd | R | ♭VI and iv share two notes: both lean away from home. | As in Comfortably Numb (David Gilmour). | two notes stay, ♭3 rises to 4 | keeps F–A · C → D (+2)
   C | ♭VI → ♭III | Plagal motion | ♭VI–♭III is IV–I of the relative major. | As in Slow Dancing in a Burning Room (John Mayer). | keeps C · F → E (−1), A → G (−2)
@@ -5305,7 +5307,7 @@ Common chords to play next.
   B° | ♭VI → ii° | Descending fifth | ♭VI–ii°: one step of the circle of fifths toward V. | keeps F · A → B (+2), C → D (+2)
 What leads here
 Chords that come before it in A minor: the key’s own first, then those from outside.
-  Am | i → ♭VI | Leading-tone exchange | The 5th rises a half step and two notes stay. | As in Ain’t Talkin’ ’bout Love (Eddie Van Halen) and Crazy on You (Nancy Wilson). | keeps A–C · E → F (+1)
+  Am | i → ♭VI | Leading-tone exchange | The 5th rises a half step and two notes stay. | As in Crazy on You (Nancy Wilson) and Hallowed Be Thy Name (Dave Murray and Adrian Smith). | keeps A–C · E → F (+1)
   G | ♭VII → ♭VI | Down a whole step | ♭VII–♭VI: the bass keeps falling, the middle of the Andalusian cadence i–♭VII–♭VI–V. | As in Stairway to Heaven (Jimmy Page) and Sultans of Swing (Mark Knopfler). | the Andalusian step: down a whole step | G → F (−2), B → A (−2), D → C (−2)
   C | ♭III → ♭VI | Descending fifth | ♭III–♭VI in the circle of fifths. | keeps C · E → F (+1), G → A (+2)
   E7 | V7 → ♭VI | Deceptive cadence | The leading tone rises to the tonic note as before, but the bass steps up a half step to ♭6: ♭VI in place of i. | the deceptive cadence: the raised 7 still rises to 1, but 5 rises to ♭6 | E → F (+1), G♯ → A (+1), B → C (+1), D → C (−2)
@@ -5363,25 +5365,27 @@ From Am: VL 5 · TD₁₂ 4.81
 Where it goes
 Common chords to play next.
   C | ♭VII → ♭III | Descending fifth | ♭VII is the dominant of the relative major. | keeps G · B → C (+1), D → E (+2)
-  Am | ♭VII → i | Subtonic cadence | home | From a whole step below with no leading tone; as ♭VI–♭VII–i it is the Aeolian cadence, common in rock and film. | As in Ain’t Talkin’ ’bout Love (Eddie Van Halen) and Hallowed Be Thy Name (Dave Murray and Adrian Smith). | the subtonic cadence: ♭7 climbs a whole step to 1, with no leading tone | G → A (+2), B → C (+1), D → E (+2)
+  Am | ♭VII → i | Subtonic cadence | home | From a whole step below with no leading tone; as ♭VI–♭VII–i it is the Aeolian cadence, common in rock and film. | As in Hallowed Be Thy Name (Dave Murray and Adrian Smith). | the subtonic cadence: ♭7 climbs a whole step to 1, with no leading tone | G → A (+2), B → C (+1), D → E (+2)
   F | ♭VII → ♭VI | Down a whole step | ♭VII–♭VI: the bass keeps falling, the middle of the Andalusian cadence i–♭VII–♭VI–V. | As in Stairway to Heaven (Jimmy Page) and Sultans of Swing (Mark Knopfler). | the Andalusian step: down a whole step | G → F (−2), B → A (−2), D → C (−2)
   E | ♭VII → V | Down a 3rd | From ♭VII to V: the ♭7 rises to the leading tone. | keeps B · G → G♯ (+1), D → E (+2)
   Dm | ♭VII → iv | in i–♭VII–iv | rock, pop | Down a whole step, then a fall of a 4th to iv: natural minor throughout. | keeps D · G → F (−2), B → A (−2)
+  + Dsus4 | ♭VII → IVsus4 | in i–♭VII–IVsus4–♭II–♭III | rock
   + A | ♭VII → I | Mixolydian cadence
   + C7 | ♭VII → ♭III7 | on the way to F
   + D | ♭VII → IV | in i–♭III–♭VII–IV | rock, pop
-3 more
+4 more
 What leads here
 Chords that come before it in A minor: the key’s own first, then those from outside.
   Am | i → ♭VII | Down a whole step | The bass steps down a whole step: the first step of the Andalusian cadence i–♭VII–♭VI–V. | As in Stairway to Heaven (Jimmy Page) and Sultans of Swing (Mark Knopfler). | the Andalusian descent begins: home steps down a whole step | A → G (−2), C → B (−1), E → D (−2)
-  F | ♭VI → ♭VII | Up a whole step to ♭VII | ♭VI–♭VII, on the way back to i without a leading tone. | As in Ain’t Talkin’ ’bout Love (Eddie Van Halen) and Hallowed Be Thy Name (Dave Murray and Adrian Smith). | F → G (+2), A → B (+2), C → D (+2)
+  F | ♭VI → ♭VII | Up a whole step to ♭VII | ♭VI–♭VII, on the way back to i without a leading tone. | As in Hallowed Be Thy Name (Dave Murray and Adrian Smith) and White Room (Eric Clapton). | F → G (+2), A → B (+2), C → D (+2)
   C | ♭III → ♭VII | Up a 5th | The root rises a 5th: the circle of 5ths run backward, a softer, lighter move. | As in Cemetery Gates (Dimebag Darrell). | keeps G · C → B (−1), E → D (−2)
   Dm | iv → ♭VII | Descending fifth | iv–♭VII–♭III: the circle of fifths toward the relative major. | keeps D · F → G (+2), A → B (+2)
-  D7 | V7 of ♭VII → ♭VII | Secondary dominant | Its 3rd rises a half step to G: for a moment G is treated as home. | keeps D · F♯ → G (+1), A → G (−2), C → B (−1) | tritone: 6 half steps | +1 | −1 | F♯ | C | G | B
+  Dsus4 | IVsus4 → ♭VII | Down a 5th | The root falls a 5th (up a 4th): the strongest root motion, one step around the circle of 5ths. | keeps D–G · A → B (+2)
+  + D7 | V7 of ♭VII → ♭VII | Secondary dominant
   + F♯°7 | Leading-tone diminished 7th
   + F♯ø7 | Leading-tone 7th
   + D | IV → ♭VII | Down a 5th
-3 more
+4 more
 Stands in for
 Chords that can do the same job: swap one in for variety.
   Em | v | Also dominant, 2 notes shared | keeps G–B · D → E (+2)
@@ -5533,7 +5537,7 @@ Chords that come before it in A minor: the key’s own first, then those from ou
   Am | i → ♭IIImaj7 | Relative major | The same seven notes, re-rooted on the brighter chord. | brightening: same seven notes, re-rooted | keeps C–E · A → G (−2)
   F | ♭VI → ♭IIImaj7 | Plagal motion | ♭VI–♭III is IV–I of the relative major. | keeps C · F → E (−1), A → G (−2)
   Dm | iv → ♭IIImaj7 | in i–iv–♭III–♭VI | rock | One move, up a 4th, made twice: from home, then from ♭III. | D → C (−2), F → E (−1), A → G (−2)
-  B♭ | ♭II → ♭IIImaj7 | in i–♭III–IV–♭II–♭III | rock | IV has the raised 6th and ♭II the lowered 2nd, both from outside natural minor. | B♭ → B (+1), D → C (−2), F → E (−1)
+  B♭ | ♭II → ♭IIImaj7 | in i–♭VII–IVsus4–♭II–♭III | rock | IVsus4 has no 3rd, so it is neither major nor minor; ♭II has the lowered 2nd, from outside natural minor. | B♭ → B (+1), D → C (−2), F → E (−1)
 Stands in for
 Chords that can do the same job: swap one in for variety.
   Am | i | Also tonic, 2 notes shared | keeps C–E · G → A (+2), B → C (+1)
@@ -5869,9 +5873,7 @@ Where it can go next.
   A | IV → I | Plagal cadence | The “Amen” close: the root rises a 5th to home, and the key’s 4th falls to its 3rd. | keeps A · D → C♯ (−1), F♯ → E (−2)
   Em | IV → v | Up a whole step | The root rises a whole step: no note is shared, every voice moves. | D → E (+2), F♯ → G (+1), A → B (+2)
   E | IV → V | Up a whole step | The root rises a whole step: no note is shared, every voice moves. | D → E (+2), F♯ → G♯ (+2), A → B (+2)
-  + F | IV → ♭VI | in i–♭III–IV–♭VI | folk, rock
-  + B♭ | IV → ♭II | in i–♭III–IV–♭II–♭III | rock
-2 more
+  F | IV → ♭VI | in i–♭III–IV–♭VI | folk, rock | IV has the raised 6th, which ♭VI takes back. | As in White Room (Eric Clapton). | keeps A · D → C (−2), F♯ → F (−1)
 What leads here
 Chords that come before it in A minor: the key’s own first, then those from outside.
   A7 | V7 of IV → IV | Secondary dominant | Its 3rd rises a half step to D: for a moment D is treated as home. | keeps A · C♯ → D (+1), E → D (−2), G → F♯ (−1) | tritone: 6 half steps | +1 | −1 | C♯ | G | D | F♯
@@ -5917,11 +5919,11 @@ Where it can go next.
   E | ♭II → V | Neapolitan to dominant | A predominant a half step above home, usually in first inversion: its ♭2 (B♭) falls to the leading tone (G♯) and its ♭6 to 5 (E). Dark and dramatic, mostly in minor keys. | B♭ → G♯ (−2), D → B (−3), F → E (−1)
   E7 | ♭II → V7 | Neapolitan to dominant | A predominant a half step above home, on its way to V7. Dark and dramatic. | keeps D · B♭ → B (+1), F → E (−1)
   F | ♭II → ♭VI | Up a 5th | The root rises a 5th: the circle of 5ths run backward, a softer, lighter move. | keeps F · B♭ → A (−1), D → C (−2)
-  C | ♭II → ♭III | Up a whole step | The root rises a whole step: no note is shared, every voice moves. | B♭ → C (+2), D → E (+2), F → G (+2)
+  C | ♭II → ♭III | Up a whole step | The root rises a whole step: no note is shared, every voice moves. | As in A Tout le Monde (Marty Friedman). | B♭ → C (+2), D → E (+2), F → G (+2)
 What leads here
 Chords that come before it in A minor: the key’s own first, then those from outside.
   F7 | V7 of ♭II → ♭II | Secondary dominant | Its 3rd rises a half step to B♭: for a moment B♭ is treated as home. | keeps F · A → B♭ (+1), C → B♭ (−2), E♭ → D (−1) | tritone: 6 half steps | +1 | −1 | A | E♭ | B♭ | D
-  D | IV → ♭II | in i–♭III–IV–♭II–♭III | rock | IV has the raised 6th and ♭II the lowered 2nd, both from outside natural minor. | keeps D · F♯ → F (−1), A → B♭ (+1)
+  Dsus4 | IVsus4 → ♭II | in i–♭VII–IVsus4–♭II–♭III | rock | IVsus4 has no 3rd, so it is neither major nor minor; ♭II has the lowered 2nd, from outside natural minor. | As in A Tout le Monde (Marty Friedman). | keeps D · G → F (−2), A → B♭ (+1)
 Keys with this chord
 B♭ major (I) · F major (IV) · E♭ major (V)
 G minor (♭III) · D minor (♭VI) · C minor (♭VII) · E♭ minor (V)

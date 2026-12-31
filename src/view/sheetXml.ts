@@ -24,8 +24,10 @@ export function symbolOf(h: Element): string {
   return parts && chordOf(parts) ? parts : root + printed + bass;
 }
 
+/** the longest bar read, in quarter notes, and the most a packed file may hold (bytes) */
+const LONG = 64, FULL = 6e7;
 export function sheetOfXml(source: string): Sheet {
-  const doc = new DOMParser().parseFromString(source, 'application/xml'), top = doc.documentElement; if (top.localName !== 'score-partwise') throw new Error('not a score by parts');
+  const doc = new DOMParser().parseFromString(source, 'application/xml'), top = doc.documentElement; if (all(top, 'parsererror').length) throw new Error('cut short'); if (top.localName !== 'score-partwise') throw new Error('not a score by parts');
   const bars: SheetBar[] = [], parts: Part[] = [], names = new Map(all(top, 'score-part').map(p => [p.getAttribute('id'), text(p, 'part-name')])); let bpm = 0, shuffle = false, key: Sheet['key'] = null, jumps = false;
   kids(top, 'part').forEach((part, pi) => {
     let div = 1, time: [number, number] = [4, 4], ending: number[] = [], up = 0, capo = 0, drums = false; const strings = [40, 45, 50, 55, 59, 64], mine: Hit[][] = []; let tab = false;
@@ -55,6 +57,7 @@ export function sheetOfXml(source: string): Sheet {
           const sw = all(e, 'swing')[0]; if (sw && !kid(sw, 'straight') && num(sw, 'first') > num(sw, 'second')) shuffle = true;
           if (all(e, 'words').some(w => /^\W*((easy|slow|medium|med\.?|fast|up|bright|hard)[\s-]*)*(swing|shuffle)\b/i.test(w.textContent ?? ''))) shuffle = true; } }
       const whole = time[0] * 4 / time[1];
+      if (!(div > 0 && whole > 0 && whole <= LONG && far <= LONG)) throw new Error('no such bar');
       if (!pi) bars.push({ len: far && (m.getAttribute('implicit') === 'yes' || !mi || far > whole) ? far : whole, time, open, times, on: ending });
       if (closes) ending = [];
       mine.push([...hits.values()].map(h => ({ ...h, notes: h.notes })));
@@ -69,12 +72,16 @@ const PC: Record<string, number> = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 }
 
 /** the text of a file, by the mark it starts with */
 export const textOf = (b: Uint8Array) => new TextDecoder(b[0] === 0xff && b[1] === 0xfe ? 'utf-16le' : b[0] === 0xfe && b[1] === 0xff ? 'utf-16be' : 'utf-8').decode(b);
+async function inflate(body: Uint8Array<ArrayBuffer>): Promise<Uint8Array> {
+  let n = 0; const count = new TransformStream<Uint8Array<ArrayBuffer>, Uint8Array<ArrayBuffer>>({ transform(x, to) { if ((n += x.length) > FULL) throw new Error('too large'); to.enqueue(x); } });
+  return new Uint8Array(await new Response(new Blob([body]).stream().pipeThrough(new DecompressionStream('deflate-raw')).pipeThrough(count)).arrayBuffer());
+}
 /** a packed file (.mxl is a zip): the score its container names */
 export async function unpack(b: Uint8Array): Promise<string | null> {
   const v = new DataView(b.buffer, b.byteOffset, b.byteLength), files = new Map<string, () => Promise<Uint8Array>>(); let end = b.length - 22; while (end >= 0 && v.getUint32(end, true) !== 0x06054b50) end--; if (end < 0) return null;
   for (let n = v.getUint16(end + 10, true), p = v.getUint32(end + 16, true); n > 0; n--) {
     const how = v.getUint16(p + 10, true), size = v.getUint32(p + 20, true), name = v.getUint16(p + 28, true), at = v.getUint32(p + 42, true), path = textOf(b.subarray(p + 46, p + 46 + name));
-    files.set(path, async () => { const a = at + 30 + v.getUint16(at + 26, true) + v.getUint16(at + 28, true), body = b.slice(a, a + size); return how ? new Uint8Array(await new Response(new Blob([body]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer()) : body; });
+    files.set(path, async () => { const a = at + 30 + v.getUint16(at + 26, true) + v.getUint16(at + 28, true), body = b.slice(a, a + size); return how ? inflate(body) : body; });
     p += 46 + name + v.getUint16(p + 30, true) + v.getUint16(p + 32, true);
   }
   const box = await files.get('META-INF/container.xml')?.(), path = box ? /full-path="([^"]+)"/.exec(textOf(box))?.[1] : [...files.keys()].find(k => /^[^/]+\.(musicxml|xml)$/i.test(k)), score = path ? await files.get(path)?.() : undefined;

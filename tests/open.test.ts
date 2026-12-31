@@ -33,6 +33,11 @@ describe('a file from another program (F272, COMP-10)', () => {
     for (const t of CHORD_TYPES) for (const root of ['C', 'F♯', 'B♭']) { const n = chordOf(root + t.sym)!, x = musicXmlOf(song(writeSong([{ name: n.name, beats: 4 }], 4))).replace(/<note>.*<\/note>/s, '<note><rest/><duration>48</duration></note>'), got = chordOf((await best('a.xml', x)).t.slots[0].name!)!;
       expect(got.notes.map(pcOf).sort(), n.name).toEqual(n.notes.map(pcOf).sort()); expect(got.root).toBe(n.root); }
   });
+  it('a damaged or hostile file is refused at once: a bar without end, a length of nothing, a file cut short, one too large (V2W2, V2W9, V2W10)', async () => {
+    const ok = musicXmlOf(song('C_Am_F_G7')), no = (s: string) => expect(openFile(file('a.musicxml', s))).rejects.toThrow(/could not be read/); await openFile(file('a.musicxml', ok));
+    await no(ok.replace(/<beat-type>4</, '<beat-type>0<')); await no(ok.replace(/<duration>\d+</, '<duration>100000000000<')); await no(ok.replace(/<divisions>\d+</, '<divisions>0<'));
+    await expect(openFile({ ...file('a.musicxml', ok), size: 1e9 })).rejects.toThrow(/too large/);
+  });
   it('a part without symbols is read from its strums, never from single notes', async () => {
     // a riff bar, an open G and C, an upstroke of the top strings, a cluster that spells nothing, dead strings
     const o = await best('a.gp', tex('\\title "T" \\tempo 100 . \\track "Lead" 3.1.4 5.1 7.1 8.1 | r.1 | r.1 | r.1 | r.1 \\track "Rhythm" 3.6.4 5.6 3.5 5.5 | (3.6 2.5 0.4 0.3 0.2 3.1).2 (0.3 0.2 3.1).2 | (3.5 2.4 0.3 1.2 0.1).2 (0.5 2.4 2.3 1.2 0.1).2 | (3.5 5.4).1 | (0.6 1.5 1.4).2 (x.6 x.5 x.4).2'));

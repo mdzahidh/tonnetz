@@ -12,5 +12,7 @@ describe('the 12-bar forms (F213, BLUES-6)', () => {
     expect(named('quick', 'A')).toBe('A7 D7 A7 A7 D7 D7 A7 A7 E7 D7 A7 E7');
     expect(named('minor', 'A')).toBe('Am7 Am7 Am7 Am7 Dm7 Dm7 Am7 Am7 F7 E7 Am7 E7');
     expect(named('jazz', 'B♭')).toBe('B♭7 E♭7 B♭7 B♭7 E♭7 E°7 B♭7 G7 Cm7 F7 B♭7 G7 Cm7 F7');
+    // (V2M3: VI7 is the dominant of ii, so it is spelled a 5th above it)
+    for (const [r, vi] of [['F♯', 'D♯7 G♯m7'], ['C♯', 'A♯7 D♯m7']]) { expect(named('jazz', r)).toContain(vi); expect(named('jazz', r)).not.toContain('♭'); }
   });
 });

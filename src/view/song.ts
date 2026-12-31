@@ -172,7 +172,7 @@ export function setStart({ slots, at }: Song, to: number): Song {
 }
 /** pushed: it comes in half a beat before its beat, on the "and" of the one before, whose chord gives way (F269); and back on the beat,
  *  the chord before held on to it. Not where there is nothing before it, or only half a beat */
-export const canPush = ({ slots, at }: Song): 'early' | 'back' | null => { const p = slots[at - 1], s = slots[at]; if (!p || !s?.name || p.rep !== s.rep) return null; return startOf(slots, at) % 1 ? (s.beats > HALF ? 'back' : null) : p.beats > HALF && s.beats < LONGEST ? 'early' : null; };
+export const canPush = ({ slots, at }: Song): 'early' | 'back' | null => { const p = slots[at - 1], s = slots[at]; if (!p || !s?.name || p.rep !== s.rep) return null; return startOf(slots, at) % 1 ? (s.beats > HALF && p.beats < LONGEST ? 'back' : null) : p.beats > HALF && s.beats < LONGEST ? 'early' : null; };
 export function push(song: Song): Song {
   const how = canPush(song), { slots, at } = song; if (!how) return song; const by = how === 'early' ? HALF : -HALF;
   return keep(slots.map((s, i) => (i === at - 1 ? { ...s, beats: s.beats - by } : i === at ? { ...s, beats: s.beats + by } : s)), at);

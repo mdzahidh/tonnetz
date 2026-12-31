@@ -3,7 +3,7 @@
 import { schedule } from './play';
 import { ascii, scoreOf, signature, UNIT, type Song4 } from './score';
 import { passes } from './song';
-import { timed } from './timed';
+import { laidOut, timed } from './timed';
 
 const PPQ = 480;
 /** the General MIDI guitar nearest the sound chosen */
@@ -16,7 +16,7 @@ function track(events: Event[]): number[] {
   return [0x4d, 0x54, 0x72, 0x6b, ...[24, 16, 8, 0].map(s => body.length >> s & 255), ...body];
 }
 export function midiOf(song: Song4): Uint8Array {
-  const { slots, feel, bpm, title, key, sound } = song, order = passes(slots), plan = timed(slots, order, feel), { notes, end } = schedule(plan, 0, feel.meter), tick = (b: number) => Math.round(b * PPQ), us = Math.round(6e7 / bpm), f = signature(key);
+  const { slots, feel, bpm, title, key, sound } = song, order = passes(laidOut(slots, feel)), plan = timed(slots, order, feel), { notes, end } = schedule(plan, 0, feel.meter), tick = (b: number) => Math.round(b * PPQ), us = Math.round(6e7 / bpm), f = signature(key);
   const lead: Event[] = [[0, 0, text(3, title)], [0, 0, [0xff, 0x51, 3, us >> 16 & 255, us >> 8 & 255, us & 255]], [0, 0, [0xff, 0x59, 2, f & 255, key.kind && !key.mode ? 1 : 0]]];
   // (the bars as they are played: a repeat's again each time round, and the count written wherever it changes)
   const bars = scoreOf(song), played: typeof bars = []; for (let i = 0, a = 0; i < bars.length; i++) { if (bars[i].open) a = i; played.push(bars[i]); for (let n = 1; n < bars[i].times; n++) played.push(...bars.slice(a, i + 1)); }

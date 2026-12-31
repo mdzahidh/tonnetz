@@ -17,6 +17,8 @@ import { guideTones, notesSection, tritones, wayNotes } from './wayPanel';
 const keyOn = (root: string): Key => ({ tonic: root, kind: 'm' });
 const same = (a: { root: string; notes: string[] }, b: { root: string; notes: string[] }) => pcOf(a.root) === pcOf(b.root) && a.notes.length === b.notes.length && a.notes.every(n => b.notes.some(m => pcOf(m) === pcOf(n)));
 const isName = (n: string, c: TypedChord) => { const x = chordOf(n); return !!x && same(x, c); };
+/** a capital first, but not on a numeral: "ii–V home" */
+const cap = (t: string) => (/^[iv]+(?![a-z])/.test(t) ? t : t[0].toUpperCase() + t.slice(1));
 const dom7 = (c: TypedChord) => has(c, '3') && has(c, '♭7');
 /** bars as a player says them: 1–4, 7, 8 and 11 */
 export function barsSaid(bars: number[]): string {
@@ -42,8 +44,10 @@ export function roleInBlues(root: string, c: TypedChord, lv: Level): string {
     if (dom7(c) && c.notes.length > 4 && !c.bass) return `${three.name}, the ${three.numeral}, with ${c.notes.length > 5 ? 'more notes' : 'one more note'} on top.`;
     if (q === '' && c.notes.length === 3) return `${three.name}, the ${three.numeral}, without its ♭7.`;
   }
+  // (the rest is in terms that come with the next level)
+  if (lv === 'beginner') return '';
   // (the substitutes: exactly the chord the blues' own list has)
-  const sub = lv === 'beginner' ? null : bluesMoves(root).subs.find(s => isName(s.src.name, c)); if (sub) return `${sub.term[0].toUpperCase()}${sub.term.slice(1)}. ${sub.why}`;
+  const sub = bluesMoves(root).subs.find(s => isName(s.src.name, c)); if (sub) return `${cap(sub.term)}. ${sub.why}`;
   const q = triadQ(c), sym = c.type?.sym ?? '', plain = q !== null && (c.notes.length === 3 || sym === '7' || sym === 'm7');
   if (!plain) return '';
   const role = chordInBlues(root, c.root, q as '' | 'm', c.notes).role;
@@ -67,7 +71,7 @@ export function renderBluesChord(box: HTMLElement, root: string, c: TypedChord, 
 
 /** what the blues calls the move from one chord to the other; '' and '': it has no name for it */
 export function bluesWay(root: string, a: TypedChord, b: TypedChord, lv: Level): { nums: string; head: string; why: string } {
-  const { moves, subs } = bluesMoves(root), m = moves.find(x => isName(x.from.name, a) && isName(x.to.name, b)), cap = (t: string) => t[0].toUpperCase() + t.slice(1), beginner = lv === 'beginner';
+  const { moves, subs } = bluesMoves(root), m = moves.find(x => isName(x.from.name, a) && isName(x.to.name, b)), beginner = lv === 'beginner';
   if (m) return { nums: `${m.from.numeral} → ${m.to.numeral}`, head: cap(beginner ? m.plain.term : m.term), why: beginner ? m.plain.why : m.why };
   const s = beginner ? undefined : subs.find(x => isName(x.src.name, a) && isName(x.next.name, b));
   if (s) return { nums: `${numeralInBlues(root, a)} → ${s.next.numeral}`, head: cap(s.term), why: s.why };
@@ -84,4 +88,4 @@ export function renderBluesWay(box: HTMLElement, root: string, a: TypedChord, b:
   if (tt.length) box.append(H('section', { class: 'psec' }, H('h3', {}, tt.length > 1 ? 'The tritones' : 'The tritone', info('tritone')), ...tt.map(t => H('p', { class: 'plain' }, t))));
   if (g.length) box.append(H('section', { class: 'psec' }, H('h3', {}, 'Guide tones'), H('p', { class: 'about' }, `The 3rd and 7th of ${a.name}, the notes that say what chord it is.`), ...g.map(t => H('p', { class: 'way-row' }, t))));
 }
-export const inThree = (root: string, c: TypedChord): number => blues(root).chords.findIndex(x => isName(x.name, c) && !c.bass);
+export { inThree } from './bluesContext';

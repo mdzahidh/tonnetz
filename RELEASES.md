@@ -8,7 +8,7 @@ What is new in each version of Tonnetz, newest first. The app shows the newest e
 - **In and out.** Open a Guitar Pro or MusicXML file and see its chords on the map and the neck. Share your own song as a link, or save it for Guitar Pro, for notation programs, or as MIDI.
 - **Any two chords.** Pick or build a chord, then where it goes: the map and the neck show what each note and each finger does. In the Blues too.
 - **The map goes round.** It has no edge any more: drag it any way, and the same notes and chords come round again. In the book you can roll it up into a torus, in 3D.
-- **The Key tab.** What a key holds, the chords of 36 songs guitarists know, from Chuck Berry to Metallica, in any key, and ways to change to another key.
+- **The Key tab.** What a key holds, the chords of 37 songs guitarists know, from Chuck Berry to Metallica, in any key, and ways to change to another key.
 - **For Intermediate and Advanced:** a mode can be home, and triads on every set of strings.
 
 ## 0.1 · 2026-12-19

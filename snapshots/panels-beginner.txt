@@ -1966,7 +1966,7 @@ Where it goes
 Common chords to play after F♯m.
   Bm | Leaving home | As in Minor Swing (Django Reinhardt). | keeps F♯ · A → B (+2), C♯ → D (+1)
   C♯ | Straight to the tension chord | keeps C♯ · F♯ → E♯ (−1), A → G♯ (−1)
-  D | Swap one note: a close neighbor | L | As in Ain’t Talkin’ ’bout Love (Eddie Van Halen) and Crazy on You (Nancy Wilson). | keeps F♯–A · C♯ → D (+1)
+  D | Swap one note: a close neighbor | L | As in Crazy on You (Nancy Wilson) and Hallowed Be Thy Name (Dave Murray and Adrian Smith). | keeps F♯–A · C♯ → D (+1)
   + E | Down a whole step
   + A | Its relative: most notes shared, other mood | R
   + C♯m | Leaving home
@@ -2139,7 +2139,7 @@ In F♯ minor: the ♭6 chord
 Moves away from home.
 Where it goes
 Common chords to play after D.
-  E | Up a whole step, rock style | As in Ain’t Talkin’ ’bout Love (Eddie Van Halen) and Hallowed Be Thy Name (Dave Murray and Adrian Smith). | D → E (+2), F♯ → G♯ (+2), A → B (+2)
+  E | Up a whole step, rock style | As in Hallowed Be Thy Name (Dave Murray and Adrian Smith). | D → E (+2), F♯ → G♯ (+2), A → B (+2)
   C♯ | Down a half step | As in Sultans of Swing (Mark Knopfler). | D → C♯ (−1), F♯ → E♯ (−1), A → G♯ (−1)
   Bm | A close neighbor: two notes shared | R | As in Comfortably Numb (David Gilmour). | keeps D–F♯ · A → B (+2)
   + A | The “amen” move: a soft landing
@@ -2148,7 +2148,7 @@ Common chords to play after D.
 3 more
 What leads here
 Chords that lead nicely into D.
-  F♯m | Swap one note: a close neighbor | As in Ain’t Talkin’ ’bout Love (Eddie Van Halen) and Crazy on You (Nancy Wilson). | keeps F♯–A · C♯ → D (+1)
+  F♯m | Swap one note: a close neighbor | As in Crazy on You (Nancy Wilson) and Hallowed Be Thy Name (Dave Murray and Adrian Smith). | keeps F♯–A · C♯ → D (+1)
   E | Down a whole step | As in Stairway to Heaven (Jimmy Page) and Sultans of Swing (Mark Knopfler). | E → D (−2), G♯ → F♯ (−2), B → A (−2)
   A | Falls a 5th: a strong, natural move | keeps A · C♯ → D (+1), E → F♯ (+2)
   + C♯7 | Surprise: D instead of home
@@ -2174,13 +2174,13 @@ Leans toward home, more softly than the major chord on the 5th.
 Where it goes
 Common chords to play after E.
   A | Falls a 5th: a strong, natural move | keeps E · G♯ → A (+1), B → C♯ (+2)
-  F♯m | The rock way home: from a step below | home | As in Ain’t Talkin’ ’bout Love (Eddie Van Halen) and Hallowed Be Thy Name (Dave Murray and Adrian Smith). | E → F♯ (+2), G♯ → A (+1), B → C♯ (+2)
+  F♯m | The rock way home: from a step below | home | As in Hallowed Be Thy Name (Dave Murray and Adrian Smith). | E → F♯ (+2), G♯ → A (+1), B → C♯ (+2)
   D | Down a whole step | As in Stairway to Heaven (Jimmy Page) and Sultans of Swing (Mark Knopfler). | E → D (−2), G♯ → F♯ (−2), B → A (−2)
   A7 | On the way to D | keeps E · G♯ → A (+1), B → A (−2)
 What leads here
 Chords that lead nicely into E.
   F♯m | Down a whole step | As in Stairway to Heaven (Jimmy Page) and Sultans of Swing (Mark Knopfler). | F♯ → E (−2), A → G♯ (−1), C♯ → B (−2)
-  D | Up a whole step, rock style | As in Ain’t Talkin’ ’bout Love (Eddie Van Halen) and Hallowed Be Thy Name (Dave Murray and Adrian Smith). | D → E (+2), F♯ → G♯ (+2), A → B (+2)
+  D | Up a whole step, rock style | As in Hallowed Be Thy Name (Dave Murray and Adrian Smith). | D → E (+2), F♯ → G♯ (+2), A → B (+2)
   A | Rises a 5th: a soft, light move | As in Cemetery Gates (Dimebag Darrell). | keeps E · A → G♯ (−1), C♯ → B (−2)
   + Bm | Falls a 5th: a strong, natural move
   + B7 | Its own pull chord
@@ -2689,7 +2689,7 @@ Where it goes
 Common chords to play after Am.
   Dm | Leaving home | As in Minor Swing (Django Reinhardt). | keeps A · C → D (+2), E → F (+1)
   E | Straight to the tension chord | keeps E · A → G♯ (−1), C → B (−1)
-  F | Swap one note: a close neighbor | L | As in Ain’t Talkin’ ’bout Love (Eddie Van Halen) and Crazy on You (Nancy Wilson). | keeps A–C · E → F (+1)
+  F | Swap one note: a close neighbor | L | As in Crazy on You (Nancy Wilson) and Hallowed Be Thy Name (Dave Murray and Adrian Smith). | keeps A–C · E → F (+1)
   + G | Down a whole step
   + C | Its relative: most notes shared, other mood | R
   + Em | Leaving home
@@ -2862,7 +2862,7 @@ In A minor: the ♭6 chord
 Moves away from home.
 Where it goes
 Common chords to play after F.
-  G | Up a whole step, rock style | As in Ain’t Talkin’ ’bout Love (Eddie Van Halen) and Hallowed Be Thy Name (Dave Murray and Adrian Smith). | F → G (+2), A → B (+2), C → D (+2)
+  G | Up a whole step, rock style | As in Hallowed Be Thy Name (Dave Murray and Adrian Smith). | F → G (+2), A → B (+2), C → D (+2)
   E | Down a half step | As in Sultans of Swing (Mark Knopfler). | F → E (−1), A → G♯ (−1), C → B (−1)
   Dm | A close neighbor: two notes shared | R | As in Comfortably Numb (David Gilmour). | keeps F–A · C → D (+2)
   + C | The “amen” move: a soft landing
@@ -2871,7 +2871,7 @@ Common chords to play after F.
 3 more
 What leads here
 Chords that lead nicely into F.
-  Am | Swap one note: a close neighbor | As in Ain’t Talkin’ ’bout Love (Eddie Van Halen) and Crazy on You (Nancy Wilson). | keeps A–C · E → F (+1)
+  Am | Swap one note: a close neighbor | As in Crazy on You (Nancy Wilson) and Hallowed Be Thy Name (Dave Murray and Adrian Smith). | keeps A–C · E → F (+1)
   G | Down a whole step | As in Stairway to Heaven (Jimmy Page) and Sultans of Swing (Mark Knopfler). | G → F (−2), B → A (−2), D → C (−2)
   C | Falls a 5th: a strong, natural move | keeps C · E → F (+1), G → A (+2)
   + E7 | Surprise: F instead of home
@@ -2897,13 +2897,13 @@ Leans toward home, more softly than the major chord on the 5th.
 Where it goes
 Common chords to play after G.
   C | Falls a 5th: a strong, natural move | keeps G · B → C (+1), D → E (+2)
-  Am | The rock way home: from a step below | home | As in Ain’t Talkin’ ’bout Love (Eddie Van Halen) and Hallowed Be Thy Name (Dave Murray and Adrian Smith). | G → A (+2), B → C (+1), D → E (+2)
+  Am | The rock way home: from a step below | home | As in Hallowed Be Thy Name (Dave Murray and Adrian Smith). | G → A (+2), B → C (+1), D → E (+2)
   F | Down a whole step | As in Stairway to Heaven (Jimmy Page) and Sultans of Swing (Mark Knopfler). | G → F (−2), B → A (−2), D → C (−2)
   C7 | On the way to F | keeps G · B → C (+1), D → C (−2)
 What leads here
 Chords that lead nicely into G.
   Am | Down a whole step | As in Stairway to Heaven (Jimmy Page) and Sultans of Swing (Mark Knopfler). | A → G (−2), C → B (−1), E → D (−2)
-  F | Up a whole step, rock style | As in Ain’t Talkin’ ’bout Love (Eddie Van Halen) and Hallowed Be Thy Name (Dave Murray and Adrian Smith). | F → G (+2), A → B (+2), C → D (+2)
+  F | Up a whole step, rock style | As in Hallowed Be Thy Name (Dave Murray and Adrian Smith). | F → G (+2), A → B (+2), C → D (+2)
   C | Rises a 5th: a soft, light move | As in Cemetery Gates (Dimebag Darrell). | keeps G · C → B (−1), E → D (−2)
   + Dm | Falls a 5th: a strong, natural move
   + D7 | Its own pull chord

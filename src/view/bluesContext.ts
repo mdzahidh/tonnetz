@@ -2,6 +2,8 @@
 // blues' root: a note by its interval (1 ♭3 4 …), a chord by its numeral (♭III, ii …). A note's fit over each of
 // the three chords is computed (its harmonic number in that root's series, as in the lead layer); the roles are
 // the standard ones of blues and jazz-blues practice.
+import { chordOf } from './chordRead';
+import type { TypedChord } from './chordText';
 import { mod } from '../core/cd';
 import { INTERVALS, blues, harmonicOf, intervalNote, markOf, pcOf, plainName, pretty, spellUp, type BluesChord, type Interval, type Mark } from './theory';
 
@@ -95,3 +97,6 @@ export function chordInBlues(root: string, chordRoot: string, kind: '' | 'm', no
 /** the Blues view counts degrees against the major scale (1 ♭3 4 5 ♭7), so its map writes the minor key's III, VI and
  *  VII as ♭III, ♭VI and ♭VII, as its panel does (R7F7) */
 export { countMinor as bluesNumeral } from './transitions';
+
+/** which of the three chords it is, exactly and over its root; -1: none */
+export const inThree = (root: string, c: TypedChord): number => blues(root).chords.findIndex(x => { const y = chordOf(x.name)!; return !c.bass && pcOf(y.root) === pcOf(c.root) && y.notes.length === c.notes.length && y.notes.every(n => c.notes.some(m => pcOf(m) === pcOf(n))); });

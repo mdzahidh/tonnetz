@@ -6,7 +6,8 @@ export interface Opened { name: string; key: Sheet['key']; /** the parts that gi
 const CANNOT = 'It opens Guitar Pro files (3 to 8) and MusicXML.';
 /** what is wrong, for the user */
 export class Unread extends Error { name = 'Unread'; }
-export async function openFile(file: { name: string; arrayBuffer(): Promise<ArrayBuffer> }): Promise<Opened> {
+export async function openFile(file: { name: string; size?: number; arrayBuffer(): Promise<ArrayBuffer> }): Promise<Opened> {
+  if (file.size! > 6e7) throw new Unread(`${file.name} is too large to be a song.`);
   const b = new Uint8Array(await file.arrayBuffer()), ext = /\.([^.]+)$/.exec(file.name)?.[1].toLowerCase() ?? ''; let sheet: Sheet;
   try {
     if (/^(gp|gp3|gp4|gp5|gpx)$/.test(ext)) sheet = (await import('./sheetGp')).sheetOfGp(b);

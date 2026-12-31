@@ -58,12 +58,14 @@ function pluck(c: AudioContext, bus: AudioNode, live: Live, midi: number, t: num
   x.connect(g); g.connect(bus); x.start(t, n.at); x.stop(end + 0.1); live.add(x); x.onended = () => { live.delete(x); g.disconnect(); };
   return true;
 }
+/** how long a guitar on its way is waited for: then the synth plays, and the guitar takes over when it has come */
+const PATIENCE = 3000;
 /** begun at once, or when the guitar chosen has come; the way to stop it, before or after */
 function whenReady(begin: () => (() => void) | null, stopped: () => void): () => void {
   const w = arriving(); if (!w) return begin() ?? (() => {});
   let off = false, stop: (() => void) | null = null;
   stopNow = () => { off = true; stopNow = null; stopped(); };
-  void w.then(() => { if (!off) { stopNow = null; stop = begin(); } });
+  void Promise.race([w, new Promise(ok => setTimeout(ok, PATIENCE))]).then(() => { if (!off) { stopNow = null; stop = begin(); } });
   return () => { if (stop) stop(); else { off = true; stopNow = null; } };
 }
 /** play the chords, `sec` seconds each, or each its own; `step(i)` as each begins, `step(null)` once at the end or when stopped. Call it inside the click handler: Safari starts sound only there */
@@ -86,7 +88,9 @@ export function playChords(chords: Sounding[], step: (i: number | null) => void,
       g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(k ? 0.6 : 0.9, t + 0.012); g.gain.exponentialRampToValueAtTime(0.2, t + dur * 0.9); g.gain.linearRampToValueAtTime(0, t + dur + 0.05);
       o.connect(g); g.connect(bus); o.start(t); o.stop(t + dur + 0.1); live.add(o); o.onended = () => live.delete(o);
     });
-    timers.push(window.setTimeout(() => { if (i + 1 < vs.length) chord(i + 1); else end(); }, dur * 1000));
+    // (by the sound's own clock, which starts late on a new way out; one that has not moved is dead: over)
+    const next = () => { const left = t0 + dur - c.currentTime; if (left > dur * 0.9) end(); else if (left > 0.05) timers.push(window.setTimeout(next, left * 1000)); else if (i + 1 < vs.length) chord(i + 1); else end(); };
+    timers.push(window.setTimeout(next, dur * 1000));
   };
   whenReady(() => { stopNow = end; chord(0); return end; }, () => step(null));
   return true;

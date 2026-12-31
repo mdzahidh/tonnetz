@@ -36,11 +36,29 @@ caught it.
 | RSB11 | Low | Small inconsistencies in Beginner’s lead list and popups ("1 → 2 of D7" beside "D7’s 9th"; "F → F♯ over D7" in bold when no listed move uses it; "blue 5th" unexplained; a minor key’s scale popup lands "in G major (relative of E minor)"; "tonic" for "home") **Done in RR5.6 to RR5.8 (2026-12-14):** "the 2 (the 9th)" in the IV’s row; a minor key’s scale popup lands on a minor key; "resolve" only from a note that rubs. "home" for "tonic" in Beginner’s circle popup. **Left (UI):** the bold F → F♯ pair with D7 picked; the legend of kinds over IV7; the blank faded triangle ("blue 5th" said as the ♭5 in its row, RR6.15) | UXC-1 | fresh read of RR5 (audits/review-rr5-b.md) | open |
 | RSA18 | Low | Legend and panel in minor keys: "the key’s one diminished chord" against the panel’s vii°; red for v and VII is "pulls home" in the legend and "leans" in the panel; the band’s two red rings are not in Beginner’s legend. **Theory done (decisions 22 and 26, RR6.15):** the band is "the scale’s diminished chord"; v and ♭VII are a gentler pull in the legend and the panel. **Left (UI):** the band’s two rings in Beginner’s legend | UXC-1 | fresh read of RR5 (audits/review-rr5-a.md) | open |
 | F120-a | Low | At Beginner a note named G♭ lists "G♭m: G♭ · B𝄫 · D♭" (right, but a double flat on a Beginner's screen; players write F♯m) | LVL-3 | F120, Fable's read 2026-12-23 | open |
+| V2M11 | Low | A higher level shows less in two places: "What else fits here" between Bm7♭5 and Am offers more at Intermediate than at Advanced, and Am → D in A minor loses "Dorian vamp" at Advanced | LVL-2 | v02-music | open |
+| V2M12 | Low | ♯iv°7 has two spellings in the Blues in F♯ and B: B♯°7 in the jazz blues, C°7 in the list of substitutes | BLUES-6 | v02-music | open |
+| V2M13 | Low | "What else fits here": a triad's reason said of its 7th chord ("Leading-tone exchange" of Fmaj7); F and F7 with the same words at Beginner; in a blues, V7 offered for bar 4 before IV7 | COMP-8 | v02-music | open |
 
 ## Closed
 
 | ID | Sev | Finding | Requirement | Report | Status |
 |---|---|---|---|---|---|
+| V2M1 | High | Hey Joe was said to sound a half step lower on the record; lessons and tabs of the 1966 single give standard tuning | COMP-6 | v02-music | fixed 2026-12-30 |
+| V2M2 | High | "As in Johnny B. Goode" was said of V7 → IV7, which the song does not play | THEORY-12 | v02-music | fixed 2026-12-30 |
+| V2M3 | High | The jazz blues in F♯ and C♯ wrote VI7 as E♭7 and B♭7, for D♯7 and A♯7; III in B and F♯ major likewise | BLUES-6 | v02-music | fixed 2026-12-30 |
+| V2M4 | High | The neck article called C E G A "Am/C"; it is Am7/C | KB-2 | v02-music | fixed 2026-12-30 |
+| V2M5 | Medium | A Tout le Monde: its second chord, its sus4 and the record’s tuning | COMP-6 | v02-music | fixed 2026-12-30 |
+| V2M6 | Medium | Two songs credited to a guitarist who does not play the part shown | COMP-6 | v02-music | fixed 2026-12-30 |
+| V2M7 | Medium | Beginner read "tritone", "plagal" and "V of ii" of a chord in the Blues, and "A tritone away" in What else fits here | LVL-3 | v02-music | fixed 2026-12-30 |
+| V2M8, V2M9, V2M10, V2M14 | Low | "Ii–V"; the neck article’s rule for Am(maj7); the count of songs; a passing chord cited as a song’s move | COMP-6 | v02-music | fixed 2026-12-30 |
+| V2W1 | Medium | The MIDI file put a pushed chord’s later strokes a sixth of a beat late in a shuffle | COMP-9 | v02-workings | fixed 2026-12-30 |
+| V2W2, V2W9, V2W10 | Medium | A MusicXML file with an endless bar froze the page; one with no lengths emptied the Composer; one cut short was read as whole | COMP-10 | v02-workings | fixed 2026-12-30 |
+| V2W3, V2W11, V2W12 | Medium | After a short interruption the first click was still silent; the session set on a Mac too; the first chord cut short on a new way out | DO-31 | v02-workings | fixed 2026-12-30 |
+| V2W4 | Medium | Play waited without limit for a recorded guitar that did not arrive | DO-31 | v02-workings | fixed 2026-12-30 |
+| V2W5, V2W8 | Medium | A file opened took the place of the user’s song for good once the page was left; Undo could bring an old tempo back twice | DO-6 | v02-workings | fixed 2026-12-30 |
+| V2W6 | Medium | Parts loaded late failed in silence | PLAT-10 | v02-workings | fixed 2026-12-30 |
+| V2W7, V2W13 | Low | "Come in on the beat" could make a chord longer than the longest; the build did not notice if the styles were not put first | DO-14 | v02-workings | fixed 2026-12-30 |
 | PRAC1 | High | Sentences written for a triad are shown for its 7th chord, of which they are false: Am → C7 in A minor "The same seven notes" (C7 has B♭), F → C7 "IV–I of the relative major". And the lists hide what the notes do: G7 → C in A minor is not under C though G7 lists C; F7 in C goes only to Em below Advanced | SAY-3 | [practice-moves.md](practice-moves.md) | fixed 2026-12-22 C0.1 |
 | RR3B1 | High | Book ch08, story: "every solid line on the map joins a note to one of its two nearest relatives" is false on the Beginner's map, which draws the minor-3rd edge solid too. The story now tells the three lines apart by direction (level: harmonic 3; up the slant: harmonic 5; slanting down: joins the two relatives) and never says solid or dotted; `tests/bookReviewB.test.ts` draws the piece of the map at the three levels and holds the text | KB-2 | fresh review RR7.1, third round (audits/review-rr7r3-b.md) | fixed 2026-12-15 RR7.1 round 3, pass B |
 | RR3B2 | Medium | Book ch02: "half step", "whole step" and "the 4th" reached the Beginner unexplained, and the two-notes figure's buttons read P5, m2, TT. The story defines the half and whole step at the first fret named; at Beginner the buttons read the words the chapter uses (5th, major 3rd, half step), the letters from Intermediate | KB-2 | fresh review RR7.1, third round (audits/review-rr7r3-b.md) | fixed 2026-12-15 RR7.1 round 3, pass B |

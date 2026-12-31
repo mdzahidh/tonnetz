@@ -27,11 +27,11 @@ Make G major home
 Progressions
 Songs players know, moved to C major.
 Classic and hard rock
-Slash, Angus and Malcolm Young, Joan Jett, Brian May
+Slash, Angus and Malcolm Young, Joan Jett, Freddie Mercury and Brian May
   Sweet Child o’ Mine Slash, Guns N’ Roses C I B♭ ♭VII F IV C I Verse. Two falls of a 4th, ♭VII to IV to I: the plagal move twice, with no leading tone. Original key: D major On the record it sounds a half step lower.
   You Shook Me All Night Long Angus and Malcolm Young, AC/DC C I F IV G V Verse. The key’s three major chords, round and round: up to the tension chord, and home. Original key: G major
   I Love Rock ’n’ Roll Joan Jett, The Blackhearts C I F IV G V Chorus. The key’s three major chords, round and round: up to the tension chord, and home. Original key: E major
-  Crazy Little Thing Called Love Brian May, Queen C I A♭ ♭VI B♭ ♭VII C I Chorus. Two major chords borrowed from the parallel minor climb by whole steps to home. Original key: D major
+  Crazy Little Thing Called Love Freddie Mercury and Brian May, Queen C I A♭ ♭VI B♭ ♭VII C I Chorus. Two major chords borrowed from the parallel minor climb by whole steps to home. Original key: D major
 Heavy metal
 Randy Rhoads
   Crazy Train Randy Rhoads, Ozzy Osbourne C I G V F IV C I Verse. V steps down to IV on the way home, as rock and blues do. The riff before it is in F♯ minor, its relative minor. Original key: A major
@@ -41,7 +41,7 @@ Mike McCready and Stone Gossard, Jonny Greenwood
   Creep Jonny Greenwood, Radiohead C I E III F IV Fm iv Throughout. III and iv come from outside the key: 5 rises to ♯5 and 6, then falls back through ♭6. Original key: G major
 Psychedelic rock
 Jimi Hendrix
-  Hey Joe Jimi Hendrix A♭ ♭VI E♭ ♭III B♭ ♭VII F IV C I Throughout. Every root falls a 4th: four plagal moves in a row, the last one home. Original key: E major On the record it sounds a half step lower.
+  Hey Joe Jimi Hendrix A♭ ♭VI E♭ ♭III B♭ ♭VII F IV C I Throughout. Every root falls a 4th: four plagal moves in a row, the last one home. Original key: E major
 Pop
 The Edge, Andy Summers, Prince
   With or Without You The Edge, U2 C I G V Am vi F IV Throughout. Four chords that go round: IV leads back to I with home’s own note held. Original key: D major
@@ -49,7 +49,7 @@ The Edge, Andy Summers, Prince
   Purple Rain Prince C I Am vi G V F IV Verse. The 50s progression with its last two chords the other way round: IV leads back to I. Original key: B♭ major
 Blues and rock ’n’ roll
 Chuck Berry, Stevie Ray Vaughan, Eric Clapton
-  Johnny B. Goode Chuck Berry C7 I7 F7 IV7 C7 I7 G7 V7 F7 IV7 C7 I7 Throughout. All three chords are dominant 7ths, and home is one of them. A 12-bar blues, with small changes of its own. Original key: B♭
+  Johnny B. Goode Chuck Berry C7 I7 F7 IV7 C7 I7 G7 V7 C7 I7 Throughout. V7 goes straight home, with no IV7 between. A 12-bar blues: V7 in bars 9 and 10. Original key: B♭
   Pride and Joy Stevie Ray Vaughan C7 I7 F7 IV7 C7 I7 G7 V7 F7 IV7 C7 I7 Throughout. All three chords are dominant 7ths, and home is one of them. A 12-bar blues, with small changes of its own. Original key: E On the record it sounds a half step lower.
   Key to the Highway Eric Clapton, Derek and the Dominos C I G V F IV C I G V C I G V Throughout. V comes in bar 2 already, and IV fills bars 3 and 4. Original key: A
 Jazz
@@ -127,12 +127,12 @@ Jimmy Page, Mark Knopfler, Eddie Van Halen, Nancy Wilson
   Ain’t Talkin’ ’bout Love Eddie Van Halen, Van Halen Am i F ♭VI G ♭VII Am i Main riff. The bass climbs by whole steps to home: the Aeolian cadence. ♭VI only passes: the song is mostly i and ♭VII. In its original key On the record it sounds a half step lower.
   Crazy on You Nancy Wilson, Heart Am i F ♭VI Am i G ♭VII F ♭VI Chorus. Home and ♭VI share two notes; the second time ♭VII comes between them, and the bass steps down. In its original key
 Heavy metal
-Kirk Hammett and James Hetfield, Tony Iommi, Dave Murray and Adrian Smith, Dimebag Darrell, Marty Friedman
-  Nothing Else Matters Kirk Hammett and James Hetfield, Metallica Am i G ♭VII F ♭VI Verse. Down by whole steps, and from ♭VI back to home with two notes held. Original key: E minor
+James Hetfield, Tony Iommi, Dave Murray and Adrian Smith, Dimebag Darrell, Marty Friedman
+  Nothing Else Matters James Hetfield, Metallica Am i G ♭VII F ♭VI Verse. Down by whole steps, and from ♭VI back to home with two notes held. Original key: E minor
   Paranoid Tony Iommi, Black Sabbath Am i G ♭VII C ♭III Am i Verse. ♭III, the relative major, stands between ♭VII and home, and holds two of home’s notes. Played in power chords, which have no 3rd: the key says which are minor. Original key: E minor
   Hallowed Be Thy Name Dave Murray and Adrian Smith, Iron Maiden Am i F ♭VI G ♭VII Am i Much of the song. The bass climbs by whole steps to home: the Aeolian cadence. Original key: E minor
   Cemetery Gates Dimebag Darrell, Pantera Am i C ♭III G ♭VII F ♭VI Opening and verse. Three major chords of the key around a minor home. Original key: F♯ minor
-  A Tout le Monde Marty Friedman, Megadeth Am i C ♭III D IV B♭ ♭II C ♭III Opening. IV has the raised 6th and ♭II the lowered 2nd, both from outside natural minor. IV is played as a sus4. Original key: F♯ minor
+  A Tout le Monde Marty Friedman, Megadeth Am i G ♭VII Dsus4 IVsus4 B♭ ♭II C ♭III Opening. IVsus4 has no 3rd, so it is neither major nor minor; ♭II has the lowered 2nd, from outside natural minor. Original key: F♯ minor On the record it sounds a half step lower.
 Grunge and the 90s
 Kurt Cobain
   Smells Like Teen Spirit Kurt Cobain, Nirvana Am i Dm iv C ♭III F ♭VI Verse and chorus. One move, up a 4th, made twice: from home, then from ♭III. Played in power chords, which have no 3rd: the key says which are minor. Original key: F minor
@@ -204,11 +204,11 @@ Make G minor home
 Progressions
 Songs players know, moved to E♭ major.
 Classic and hard rock
-Slash, Angus and Malcolm Young, Joan Jett, Brian May
+Slash, Angus and Malcolm Young, Joan Jett, Freddie Mercury and Brian May
   Sweet Child o’ Mine Slash, Guns N’ Roses E♭ I D♭ ♭VII A♭ IV E♭ I Verse. Two falls of a 4th, ♭VII to IV to I: the plagal move twice, with no leading tone. Original key: D major On the record it sounds a half step lower.
   You Shook Me All Night Long Angus and Malcolm Young, AC/DC E♭ I A♭ IV B♭ V Verse. The key’s three major chords, round and round: up to the tension chord, and home. Original key: G major
   I Love Rock ’n’ Roll Joan Jett, The Blackhearts E♭ I A♭ IV B♭ V Chorus. The key’s three major chords, round and round: up to the tension chord, and home. Original key: E major
-  Crazy Little Thing Called Love Brian May, Queen E♭ I C♭ ♭VI D♭ ♭VII E♭ I Chorus. Two major chords borrowed from the parallel minor climb by whole steps to home. Original key: D major
+  Crazy Little Thing Called Love Freddie Mercury and Brian May, Queen E♭ I C♭ ♭VI D♭ ♭VII E♭ I Chorus. Two major chords borrowed from the parallel minor climb by whole steps to home. Original key: D major
 Heavy metal
 Randy Rhoads
   Crazy Train Randy Rhoads, Ozzy Osbourne E♭ I B♭ V A♭ IV E♭ I Verse. V steps down to IV on the way home, as rock and blues do. The riff before it is in F♯ minor, its relative minor. Original key: A major
@@ -218,7 +218,7 @@ Mike McCready and Stone Gossard, Jonny Greenwood
   Creep Jonny Greenwood, Radiohead E♭ I G III A♭ IV A♭m iv Throughout. III and iv come from outside the key: 5 rises to ♯5 and 6, then falls back through ♭6. Original key: G major
 Psychedelic rock
 Jimi Hendrix
-  Hey Joe Jimi Hendrix C♭ ♭VI G♭ ♭III D♭ ♭VII A♭ IV E♭ I Throughout. Every root falls a 4th: four plagal moves in a row, the last one home. Original key: E major On the record it sounds a half step lower.
+  Hey Joe Jimi Hendrix C♭ ♭VI G♭ ♭III D♭ ♭VII A♭ IV E♭ I Throughout. Every root falls a 4th: four plagal moves in a row, the last one home. Original key: E major
 Pop
 The Edge, Andy Summers, Prince
   With or Without You The Edge, U2 E♭ I B♭ V Cm vi A♭ IV Throughout. Four chords that go round: IV leads back to I with home’s own note held. Original key: D major
@@ -226,7 +226,7 @@ The Edge, Andy Summers, Prince
   Purple Rain Prince E♭ I Cm vi B♭ V A♭ IV Verse. The 50s progression with its last two chords the other way round: IV leads back to I. Original key: B♭ major
 Blues and rock ’n’ roll
 Chuck Berry, Stevie Ray Vaughan, Eric Clapton
-  Johnny B. Goode Chuck Berry E♭7 I7 A♭7 IV7 E♭7 I7 B♭7 V7 A♭7 IV7 E♭7 I7 Throughout. All three chords are dominant 7ths, and home is one of them. A 12-bar blues, with small changes of its own. Original key: B♭
+  Johnny B. Goode Chuck Berry E♭7 I7 A♭7 IV7 E♭7 I7 B♭7 V7 E♭7 I7 Throughout. V7 goes straight home, with no IV7 between. A 12-bar blues: V7 in bars 9 and 10. Original key: B♭
   Pride and Joy Stevie Ray Vaughan E♭7 I7 A♭7 IV7 E♭7 I7 B♭7 V7 A♭7 IV7 E♭7 I7 Throughout. All three chords are dominant 7ths, and home is one of them. A 12-bar blues, with small changes of its own. Original key: E On the record it sounds a half step lower.
   Key to the Highway Eric Clapton, Derek and the Dominos E♭ I B♭ V A♭ IV E♭ I B♭ V E♭ I B♭ V Throughout. V comes in bar 2 already, and IV fills bars 3 and 4. Original key: A
 Jazz

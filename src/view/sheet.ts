@@ -138,7 +138,7 @@ export function songFrom(sheet: Sheet, i: number): Taken {
       t += len * by; }
     const rep: Repeat | undefined = run.times > 1 ? { n: run.times } : undefined, end = half(t);
     // a chord held over a barline is one in each bar, as it is counted; one that comes in just before the bar is held into it
-    spans.forEach(s => { for (let a = s.at; a < s.to;) { const line = (Math.floor(a / meter) + 1) * meter, z = Math.min(s.to, line - a < 1 && s.name ? line + meter : line); slots.push({ name: s.name, beats: z - a, ...(s.grip ? { grip: s.grip } : {}), ...(rep ? { rep } : {}) }); a = z; } });
+    spans.forEach(s => { for (let a = s.at; a < s.to && slots.length <= MOST;) { const line = (Math.floor(a / meter) + 1) * meter, z = Math.min(s.to, line - a < 1 && s.name ? line + meter : line); slots.push({ name: s.name, beats: z - a, ...(s.grip ? { grip: s.grip } : {}), ...(rep ? { rep } : {}) }); a = z; } });
     if (rep && t0 === end) continue;
   }
   while (slots.length && !slots[slots.length - 1].name && !slots[slots.length - 1].rep) slots.pop();

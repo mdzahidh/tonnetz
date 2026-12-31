@@ -32,14 +32,15 @@ export function struck(data: Float32Array, slots: number[][], rate = RATE): Stru
   });
 }
 export const nearest = (notes: Struck[], midi: number) => notes.reduce((a, n) => (Math.abs(n.key - midi) < Math.abs(a.key - midi) ? n : a));
+/** what reads the files: a context that plays nothing (no sound is opened before the user starts one, DO-8), held on to while it reads */
+let reader: OfflineAudioContext | null = null;
 let tell = () => {};   // the picker on the page: says that one is on its way
 function load(s: Sound): Promise<void> {
   if (s === 'synth' || got.has(s)) return Promise.resolve();
   if (!coming.has(s)) {
     failed.delete(s);
-    // (read by a context that plays nothing: no sound is opened before the user starts one, DO-8)
     coming.set(s, fetch(FILE[s]).then(r => { if (!r.ok) throw new Error(String(r.status)); return r.arrayBuffer(); })
-      .then(b => new OfflineAudioContext(1, 1, RATE).decodeAudioData(b)).then(buffer => { got.set(s, { buffer, notes: struck(buffer.getChannelData(0), index[s], buffer.sampleRate) }); })
+      .then(b => (reader ??= new OfflineAudioContext(1, 1, RATE)).decodeAudioData(b)).then(buffer => { got.set(s, { buffer, notes: struck(buffer.getChannelData(0), index[s], buffer.sampleRate) }); })
       .catch(() => { failed.add(s); }).finally(() => { coming.delete(s); }));
   }
   tell(); return coming.get(s)!;

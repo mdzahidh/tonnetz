@@ -209,7 +209,7 @@ describe('a chord that comes in off the beat (F269, DO-30)', () => {
     expect(out(push(song('C_r_Am', 2)))).toBe('C_r.3h_Am.4h');
   });
   it('not the first chord, not a rest, not past the longest, and not when only half a beat stands before', () => {
-    for (const [t, i] of [['C_G', 0], ['C_r_G', 1], ['C_G.16', 1], ['C.0h_G.0h', 1], ['x2_C_end_G', 1]] as const) { const s = song(t, i); expect(canPush(s), t).toBe(null); expect(push(s)).toBe(s); }
+    for (const [t, i] of [['C_G', 0], ['C_r_G', 1], ['C_G.16', 1], ['C.0h_G.0h', 1], ['x2_C_end_G', 1], ['Am.0h_C.16_G', 2]] as const) { const s = song(t, i); expect(canPush(s), t).toBe(null); expect(push(s)).toBe(s); }
   });
   it('lengths and starts go by halves, and every later chord keeps its beat', () => {
     expect(out(setLength(song('C_G_Am'), 3.5))).toBe('C.3h_r.0h_G_Am'); expect(out(setLength(song('C_G_Am'), 4.5))).toBe('C.4h_G.3h_Am');

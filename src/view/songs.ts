@@ -23,15 +23,15 @@ export const SONGS: Song[] = [
   s('major', HARD, 'I ♭VII IV I', 'Sweet Child o’ Mine', 'Slash', 'Guns N’ Roses', 'Verse', 'D', '', { low: true }),
   s('major', HARD, 'I IV V', 'You Shook Me All Night Long', 'Angus and Malcolm Young', 'AC/DC', 'Verse', 'G'),
   s('major', HARD, 'I IV V', 'I Love Rock ’n’ Roll', 'Joan Jett', 'The Blackhearts', 'Chorus', 'E'),
-  s('major', HARD, 'I ♭VI ♭VII I', 'Crazy Little Thing Called Love', 'Brian May', 'Queen', 'Chorus', 'D'),
+  s('major', HARD, 'I ♭VI ♭VII I', 'Crazy Little Thing Called Love', 'Freddie Mercury and Brian May', 'Queen', 'Chorus', 'D'),
   s('major', METAL, 'I V IV I', 'Crazy Train', 'Randy Rhoads', 'Ozzy Osbourne', 'Verse', 'A', 'The riff before it is in F♯ minor, its relative minor.'),
   s('major', NINETIES, 'I IV', 'Black', 'Mike McCready and Stone Gossard', 'Pearl Jam', 'Verse', 'E'),
   s('major', NINETIES, 'I III IV iv', 'Creep', 'Jonny Greenwood', 'Radiohead', 'Throughout', 'G'),
-  s('major', PSY, '♭VI ♭III ♭VII IV I', 'Hey Joe', 'Jimi Hendrix', '', 'Throughout', 'E', '', { low: true }),
+  s('major', PSY, '♭VI ♭III ♭VII IV I', 'Hey Joe', 'Jimi Hendrix', '', 'Throughout', 'E'),
   s('major', POP, 'I V vi IV', 'With or Without You', 'The Edge', 'U2', 'Throughout', 'D'),
   s('major', POP, 'I vi IV V', 'Every Breath You Take', 'Andy Summers', 'The Police', 'Verse', 'A', 'The chords have an added 9th.', { low: true }),
   s('major', POP, 'I vi V IV', 'Purple Rain', 'Prince', '', 'Verse', 'B♭'),
-  s('major', BLUES, 'I7 IV7 I7 V7 IV7 I7', 'Johnny B. Goode', 'Chuck Berry', '', 'Throughout', 'B♭', FORM, { called: 'B♭' }),
+  s('major', BLUES, 'I7 IV7 I7 V7 I7', 'Johnny B. Goode', 'Chuck Berry', '', 'Throughout', 'B♭', 'A 12-bar blues: V7 in bars 9 and 10.', { called: 'B♭' }),
   s('major', BLUES, 'I7 IV7 I7 V7 IV7 I7', 'Pride and Joy', 'Stevie Ray Vaughan', '', 'Throughout', 'E', FORM, { low: true, called: 'E' }),
   s('major', BLUES, 'I V IV I V I V', 'Key to the Highway', 'Eric Clapton', 'Derek and the Dominos', 'Throughout', 'A', '', { called: 'A' }),
   { mode: 'major', genre: JAZZ, nums: 'ii V I' }, { mode: 'major', genre: JAZZ, nums: 'ii7 V7 Imaj7' },
@@ -43,11 +43,11 @@ export const SONGS: Song[] = [
   s('minor', HARD, 'i ♭VII ♭VI V', 'Sultans of Swing', 'Mark Knopfler', 'Dire Straits', 'Verse', 'D'),
   s('minor', HARD, 'i ♭VI ♭VII i', 'Ain’t Talkin’ ’bout Love', 'Eddie Van Halen', 'Van Halen', 'Main riff', 'A', '♭VI only passes: the song is mostly i and ♭VII.', { low: true }),
   s('minor', HARD, 'i ♭VI i ♭VII ♭VI', 'Crazy on You', 'Nancy Wilson', 'Heart', 'Chorus', 'A'),
-  s('minor', METAL, 'i ♭VII ♭VI', 'Nothing Else Matters', 'Kirk Hammett and James Hetfield', 'Metallica', 'Verse', 'E'),
+  s('minor', METAL, 'i ♭VII ♭VI', 'Nothing Else Matters', 'James Hetfield', 'Metallica', 'Verse', 'E'),
   s('minor', METAL, 'i ♭VII ♭III i', 'Paranoid', 'Tony Iommi', 'Black Sabbath', 'Verse', 'E', POWER),
   s('minor', METAL, 'i ♭VI ♭VII i', 'Hallowed Be Thy Name', 'Dave Murray and Adrian Smith', 'Iron Maiden', 'Much of the song', 'E'),
   s('minor', METAL, 'i ♭III ♭VII ♭VI', 'Cemetery Gates', 'Dimebag Darrell', 'Pantera', 'Opening and verse', 'F♯'),
-  s('minor', METAL, 'i ♭III IV ♭II ♭III', 'A Tout le Monde', 'Marty Friedman', 'Megadeth', 'Opening', 'F♯', 'IV is played as a sus4.'),
+  s('minor', METAL, 'i ♭VII IVsus4 ♭II ♭III', 'A Tout le Monde', 'Marty Friedman', 'Megadeth', 'Opening', 'F♯', '', { low: true }),
   s('minor', NINETIES, 'i iv ♭III ♭VI', 'Smells Like Teen Spirit', 'Kurt Cobain', 'Nirvana', 'Verse and chorus', 'F', POWER),
   s('minor', PSY, 'i ♭VII ♭VI iv i', 'Comfortably Numb', 'David Gilmour', 'Pink Floyd', 'Verse and last solo', 'B'),
   s('minor', PSY, 'i ♭VII IV ♭VI ♭VII', 'White Room', 'Eric Clapton', 'Cream', 'Verse', 'D'),
@@ -63,10 +63,10 @@ export const SONGS: Song[] = [
 export const keyOfSong = (x: Song): KeyId & { called: string } => { const k: KeyId = { tonic: x.tonic!, kind: x.mode === 'minor' ? 'm' : '' }; return { ...k, called: x.called ?? calledKey(k) }; };
 export const progressionOf = (x: Song): Progression => PROGRESSIONS.find(p => p.mode === x.mode && p.nums === x.nums)!;
 /** songs that make the very move from one chord to the other, side by side in them, in the home key (F265): the same roots and the same
- *  notes, no 7th more or less. Not where the players leave out or change what the move is about: power chords, a chord played as a sus */
+ *  notes, no 7th more or less. Not where the players leave out or change what the move is about: power chords, a chord played as a sus, one that only passes */
 export function songsWith(a: Heard, b: Heard, key: Parameters<typeof modeOf>[0] & { tonic: string }, lv: Level): Song[] {
   const same = (x: Heard, y: Heard) => pcOf(x.root) === pcOf(y.root) && x.notes.length === y.notes.length && x.notes.every(n => y.notes.some(m => pcOf(m) === pcOf(n)));
-  return SONGS.filter(s => s.title && s.mode === modeOf(key) && s.note !== POWER && !/\bsus/.test(s.note ?? '') && upTo(lv)(progressionOf(s))
+  return SONGS.filter(s => s.title && s.mode === modeOf(key) && s.note !== POWER && !/\bsus|only passes/.test(s.note ?? '') && upTo(lv)(progressionOf(s))
     && chordsOf(s, key.tonic).some((c, i, cs) => !!cs[i + 1] && same(c, a) && same(cs[i + 1], b)));
 }
 /** "As in Hey Joe (Jimi Hendrix) and Creep (Jonny Greenwood)": two at most, in the list's order; '' for none */

@@ -17,12 +17,12 @@ const same = (a: { root: string; notes: string[] }, b: { root: string; notes: st
 /** nothing new: the chord here, or one of its notes fewer (G for G7) */
 const within = (c: TypedChord, here: TypedChord) => pcOf(c.root) === pcOf(here.root) && c.notes.every(n => here.notes.some(m => pcOf(m) === pcOf(n)));
 /** (a move known by a progression stays as the panel writes it: in I–IV–V–I) */
-const cap = (t: string) => (/^in /.test(t) ? t : t[0].toUpperCase() + t.slice(1));
+const cap = (t: string) => (/^in |^[iv]+(?![a-z])/.test(t) ? t : t[0].toUpperCase() + t.slice(1));
 const third = (c: { formula: string[] }) => c.formula.includes('3') || c.formula.includes('♭3');
 /** the root's way from one chord to the next, by its interval: true of any two chords, said where no better name is */
-function rootWay(a: TypedChord, b: TypedChord): string {
+function rootWay(a: TypedChord, b: TypedChord, lv: Level): string {
   const up = mod(pcOf(b.root) - pcOf(a.root), 12);
-  return ['', 'Up a half step', 'Up a whole step', 'Up a 3rd', 'Up a 3rd', 'Down a 5th', 'A tritone away', 'Up a 5th', 'Down a 3rd', 'Down a 3rd', 'Down a whole step', 'Down a half step'][up];
+  return ['', 'Up a half step', 'Up a whole step', 'Up a 3rd', 'Up a 3rd', 'Down a 5th', lv === 'beginner' ? 'Six frets away' : 'A tritone away', 'Up a 5th', 'Down a 3rd', 'Down a 3rd', 'Down a whole step', 'Down a half step'][up];
 }
 /** the same chord with or without its 7th: G and G7 */
 const kin = (a: { root: string; notes: string[] }, b: { root: string; notes: string[] }) => pcOf(a.root) === pcOf(b.root) && (a.notes.every(n => b.notes.some(m => pcOf(m) === pcOf(n))) || b.notes.every(n => a.notes.some(m => pcOf(m) === pcOf(n))));
@@ -58,7 +58,7 @@ export function fitsIn(key: Key, lv: Level, here: TypedChord, before: TypedChord
     if (o && /^Tritone sub/.test(o.term)) return;
     let a = !before ? null : job ?? say(o!, before, chord), b = !after ? null : n ? say(n, chord, after) : row!;
     // (known only from a progression these three are not in: the plain root motion, for a chord of the key; else it is not offered)
-    const plain = (x: TypedChord, y: TypedChord) => row ?? (inKey(key, chord.notes) ? rootWay(x, y) || null : null);
+    const plain = (x: TypedChord, y: TypedChord) => row ?? (inKey(key, chord.notes) ? rootWay(x, y, lv) || null : null);
     if (/^in |^Used in /.test(a ?? '')) a = plain(before!, chord); if (/^in |^Used in /.test(b ?? '')) b = plain(chord, after!); if (before && !a || after && !b) return;
     seen.push(chord); found.push({ chord, from: a, into: b, at: at - (after && !before && fifth(chord) ? 3 : 0) });
   };
@@ -68,7 +68,7 @@ export function fitsIn(key: Key, lv: Level, here: TypedChord, before: TypedChord
   // (of a dominant and the same without its 7th, the dominant: one line for one idea)
   let list = found.sort((a, b) => a.at - b.at).filter(f => !found.some(g => g !== f && kin(g.chord, f.chord) && g.chord.notes.length > f.chord.notes.length && /cadence|dominant/i.test(g.into ?? '')));
   // where the named moves are few, the key's own chords, by the way their roots go. Not after a dominant 7th, which has somewhere to be
-  if (list.length < 3 && before && after && !(before.formula.includes('3') && before.formula.includes('♭7'))) for (const y of keyChords(key)) { const c = y.q === '°' ? null : chordOf(y.root + y.q); if (!c || within(c, here) || [before, after, ...list.map(f => f.chord)].some(x => pcOf(x.root) === pcOf(c.root))) continue; list.push({ chord: c, from: rootWay(before, c), into: rootWay(c, after), at: 99 }); }
+  if (list.length < 3 && before && after && !(before.formula.includes('3') && before.formula.includes('♭7'))) for (const y of keyChords(key)) { const c = y.q === '°' ? null : chordOf(y.root + y.q); if (!c || within(c, here) || [before, after, ...list.map(f => f.chord)].some(x => pcOf(x.root) === pcOf(c.root))) continue; list.push({ chord: c, from: rootWay(before, c, lv), into: rootWay(c, after, lv), at: 99 }); }
   list = list.slice(0, MOST[lv]);
   return list.map(({ at: _, ...f }) => f);
 }

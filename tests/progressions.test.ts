@@ -135,7 +135,7 @@ describe('the Key tab’s songs (F142)', () => {
   it('in the song’s own key its chords are the ones its sources give', () => {
     const own: Record<string, string> = { 'Sweet Child o’ Mine': 'D C G D', 'You Shook Me All Night Long': 'G C D', 'Crazy Little Thing Called Love': 'D B♭ C D', 'Crazy Train': 'A E D A', Black: 'E A', Creep: 'G B C Cm', 'Hey Joe': 'C G D A E',
       'With or Without You': 'D A Bm G', 'Every Breath You Take': 'A F♯m D E', 'Purple Rain': 'B♭ Gm F E♭', 'Key to the Highway': 'A E D A E A E', 'Breezin’': 'Dmaj7 Bm7 Em7 A7', 'Always with Me, Always with You': 'B E F♯', 'The Spirit Carries On': 'D G D Bm E A',
-      'Stairway to Heaven': 'Am G F', 'I Love Rock ’n’ Roll': 'E A B', 'Ain’t Talkin’ ’bout Love': 'Am F G Am', 'Crazy on You': 'Am F Am G F', 'Sultans of Swing': 'Dm C B♭ A', 'Nothing Else Matters': 'Em D C', Paranoid: 'Em D G Em', 'Hallowed Be Thy Name': 'Em C D Em', 'Cemetery Gates': 'F♯m A E D', 'A Tout le Monde': 'F♯m A B G A', 'Smells Like Teen Spirit': 'Fm B♭m A♭ D♭', 'Comfortably Numb': 'Bm A G Em Bm', 'White Room': 'Dm C G B♭ C',
+      'Stairway to Heaven': 'Am G F', 'I Love Rock ’n’ Roll': 'E A B', 'Ain’t Talkin’ ’bout Love': 'Am F G Am', 'Crazy on You': 'Am F Am G F', 'Sultans of Swing': 'Dm C B♭ A', 'Nothing Else Matters': 'Em D C', Paranoid: 'Em D G Em', 'Hallowed Be Thy Name': 'Em C D Em', 'Cemetery Gates': 'F♯m A E D', 'A Tout le Monde': 'F♯m E Bsus4 G A', 'Johnny B. Goode': 'B♭7 E♭7 B♭7 F7 B♭7', 'Smells Like Teen Spirit': 'Fm B♭m A♭ D♭', 'Comfortably Numb': 'Bm A G Em Bm', 'White Room': 'Dm C G B♭ C',
       'Oye Como Va': 'Am7 D7', 'The Thrill Is Gone': 'Bm7 Em7 Bm7 Gmaj7 F♯7 Bm7', 'Still Got the Blues': 'Dm7 G7 Cmaj7 Fmaj7 Bø7 E7 Am', 'Slow Dancing in a Burning Room': 'C♯m A E', 'Minor Swing': 'Am Dm E7 Am', 'Blue Bossa': 'Dø7 G7 Cm' };
     for (const [t, chords] of Object.entries(own)) { const x = SONGS.find(y => y.title === t)!; expect(chordsOf(progressionOf(x), x.tonic!).map(c => c.name).join(' '), t).toBe(chords); }
   });
@@ -147,7 +147,7 @@ describe('the Key tab’s songs (F142)', () => {
   it('each says its original key: a button that makes it home, and in that key the words alone (F265)', () => {
     const went: string[] = [], draw = (key: Key) => { const b = document.createElement('div'); renderKeyPanel(b, key, 'x', 'intermediate', { home: (k: Key) => went.push(k.tonic + k.kind) } as unknown as Parameters<typeof renderKeyPanel>[4]); return (t: string) => [...b.querySelectorAll('.prow')].find(r => r.querySelector('.phd b')!.textContent === t)!.querySelector('.skey')!; };
     const c = draw({ tonic: 'C', kind: '' }), u2 = c('With or Without You'); expect(u2.textContent).toBe('Original key: D major'); u2.querySelector('button')!.click(); expect(went).toEqual(['D']);
-    expect(c('Hey Joe').textContent).toBe('Original key: E majorOn the record it sounds a half step lower.'); expect(c('Johnny B. Goode').textContent).toBe('Original key: B♭');
+    expect(c('Hey Joe').textContent).toBe('Original key: E major'); expect(c('Sweet Child o’ Mine').textContent).toBe('Original key: D majorOn the record it sounds a half step lower.'); expect(c('Johnny B. Goode').textContent).toBe('Original key: B♭');
     const d = draw({ tonic: 'D', kind: '' })('With or Without You'); expect(d.textContent).toBe('In its original key'); expect(d.querySelector('button')).toBeNull();
     const am = draw({ tonic: 'E', kind: 'm' }); expect(am('Autumn Leaves').textContent).toBe('Usual key: G minor'); expect(am('Oye Como Va').textContent).toBe('Original key: A minor (Dorian)');
   });
@@ -204,7 +204,10 @@ it('a move names a song that makes it, exactly and in this key (F265)', () => {
   expect(said('F', 'Fm', { tonic: 'C', kind: '' })).toBe('As in Creep (Jonny Greenwood).');
   // (the same chords from another home, with a 7th more, or turned round, are not that move)
   expect(said('C', 'G', { tonic: 'C', kind: '' })).not.toContain('Hey Joe'); expect(said('C7', 'G', { tonic: 'E', kind: '' })).toBe(''); expect(said('Fm', 'F', { tonic: 'C', kind: '' })).toBe('');
+  // (V2M2: Johnny B. Goode holds V and goes home; V2M3: a sharp root stays on its degree)
+  expect(said('F7', 'E♭7', { tonic: 'B♭', kind: '' })).toBe('As in Pride and Joy (Stevie Ray Vaughan).'); expect(said('F7', 'B♭7', { tonic: 'B♭', kind: '' })).toContain('Johnny B. Goode');
+  expect(['B', 'F♯'].map(t => chordsOf({ nums: 'I III IV iv' }, t).map(x => x.name).join(' '))).toEqual(['B D♯ E Em', 'F♯ A♯ B Bm']);
   // (none in a mode; none played in power chords, or with the chord changed)
   expect(said('G', 'F', { tonic: 'G', kind: '', mode: 'mixolydian' as never })).toBe('');
-  for (const s of SONGS) for (const t of ['C', 'E♭', 'F♯']) { if (!s.title) continue; const cs = chordsOf(s, t); for (let i = 0; i + 1 < cs.length; i++) for (const x of songsWith(cs[i], cs[i + 1], { tonic: t, kind: s.mode === 'minor' ? 'm' : '' }, 'advanced')) { expect(x.mode).toBe(s.mode); expect(x.note ?? '').not.toMatch(/power chords|\bsus/); } }
+  for (const s of SONGS) for (const t of ['C', 'E♭', 'F♯']) { if (!s.title) continue; const cs = chordsOf(s, t); for (let i = 0; i + 1 < cs.length; i++) for (const x of songsWith(cs[i], cs[i + 1], { tonic: t, kind: s.mode === 'minor' ? 'm' : '' }, 'advanced')) { expect(x.mode).toBe(s.mode); expect(x.note ?? '').not.toMatch(/power chords|\bsus|only passes/); } }
 });

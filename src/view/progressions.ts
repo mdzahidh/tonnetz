@@ -39,6 +39,7 @@ export const PROGRESSIONS: Progression[] = [
   p('major', B, 'I vi IV V', '50s progression', ['pop', 'soul'], 'Doo-wop’s loop: home, its relative minor, and the walk back up through IV and V.', true),
   p('major', B, 'ii V I', 'ii–V–I', ['jazz', 'pop', 'classical'], 'Two falls of a 5th that land on home.'),
   p('major', M, 'I7 IV7 I7 V7 IV7 I7', 'The 12-bar blues, in brief', ['blues'], 'All three chords are dominant 7ths, and home is one of them.'),
+  p('major', M, 'I7 IV7 I7 V7 I7', '12-bar blues with V7 held, in brief', ['blues', 'rock'], 'V7 goes straight home, with no IV7 between.'),
   p('major', B, 'vi IV I V', undefined, ['pop', 'rock'], 'The four-chord loop begun on vi, for a darker start.', true),
   p('major', B, 'I IV V IV', undefined, ['rock', 'pop'], 'Up to V and back down by the way it came.', true),
   p('major', B, 'I V IV I', undefined, ['rock', 'folk'], 'V steps down to IV on the way home, as rock and blues do.'),
@@ -124,7 +125,7 @@ export const PROGRESSIONS: Progression[] = [
   p('minor', B, 'i ♭VII ♭VI iv i', undefined, ['rock'], 'Down by whole steps, then home from iv: natural minor throughout.'),
   p('minor', B, 'i ♭VI ♭III', undefined, ['blues', 'pop', 'rock'], 'With ♭III heard as home, the same three chords are vi–IV–I: which one is home is the player’s to hear.', true),
   p('minor', M, 'i ♭VII IV ♭VI ♭VII', undefined, ['rock'], 'IV has the raised 6th, which ♭VI takes back; ♭VI and ♭VII then climb to home.', true),
-  p('minor', M, 'i ♭III IV ♭II ♭III', undefined, ['rock'], 'IV has the raised 6th and ♭II the lowered 2nd, both from outside natural minor.', true),
+  p('minor', M, 'i ♭VII IVsus4 ♭II ♭III', undefined, ['rock'], 'IVsus4 has no 3rd, so it is neither major nor minor; ♭II has the lowered 2nd, from outside natural minor.', true),
   p('minor', M, 'i7 iv7 i7 ♭VImaj7 V7 i7', 'Minor blues with ♭VImaj7', ['blues'], '♭VImaj7 is one of the key’s own chords, and its root falls a half step to V7’s.'),
   // ---- the modes as homes: each by the chords that hold its own note
   p('dorian', M, 'i IV', 'Dorian vamp', ['rock', 'soul', 'folk'], 'IV holds the 6, the note that makes the mode Dorian.', true),
@@ -182,11 +183,12 @@ export function readNumeral(n: string): [number, number, string] {
   return [deg, mod(STEPS[deg] + (m[1] === '♭' ? -1 : m[1] === '♯' ? 1 : 0), 12), sym];
 }
 const DOUBLE = /𝄪|𝄫|♯♯|♭♭/, PLAIN = ['C', 'D♭', 'D', 'E♭', 'E', 'F', 'F♯', 'G', 'A♭', 'A', 'B♭', 'B'];
-/** a numeral's chord from a home note, spelled on its degree; as players write it where that takes a double sharp or flat */
+/** a numeral's chord from a home note, spelled on its degree; as players write it where that takes a double sharp or flat. A sharp root stays
+ *  on its degree though the chord's 3rd is then a double sharp: D♯7 goes to G♯m, E♭7 would hide the fall of a 5th */
 export function chordAt(tonic: string, numeral: string): TypedChord {
   const [d, f, sym] = readNumeral(numeral), read = (root: string) => { const r = readChord(root + sym); return r.ok ? r.chord : null; };
   const root = pretty(spellUp(tonic, d, f)), k = DOUBLE.test(root) ? null : read(root);
-  if (k && !k.notes.some(n => DOUBLE.test(n))) return k;
+  if (k && (/^[DGA]♯$/.test(root) || !k.notes.some(n => DOUBLE.test(n)))) return k;
   const plain = read(PLAIN[pcOf(root)]);
   if (plain && (!k || !plain.notes.some(n => DOUBLE.test(n)))) return plain;
   if (k) return k;

@@ -27,14 +27,12 @@ import { fromBass, lookOf, moveBetween, readNotes, toggleNote } from './chordBui
 import { makeComposer, type Offer } from './composer';
 import { playedLater, soonPlayed } from './guitars';
 import { onSpace } from './spaceKey';
-import { noSystemMenu } from './systemMenu';
 import type { GripHost } from './gripEdit';
 import { buildIcon, drawn } from './progRow';
 import { renderKeyPanel, type KeyEvents } from './keyPanel';
 import { LEVELS, renderChordPanel, type ChordCtx, type ChordEvents, type Level } from './chordPanel';
 import { lineCard } from './lineDiagram';
 import { renderWay, wayLine } from './wayPanel';
-import { bluesWay, inThree, renderBluesChord, renderBluesWay } from './bluesChords';
 import { renderNotePanel } from './notePanel';
 import { purePitch } from './notes';
 import { onBox } from './neck';
@@ -43,7 +41,7 @@ import { scaleTip } from './scaleTip';
 import { askShape, neckAsks, bluesScale, modeScale, placeNeckLegend, renderDock, shapeDrawn, type NeckMarks } from './neckDock';
 import type { Key, Quality } from './transitions';
 import type { BluesPreview } from './bluesPanel';
-import { bluesNumeral, bluesTriadNames, chordInBlues } from './bluesContext';
+import { bluesNumeral, bluesTriadNames, chordInBlues, inThree } from './bluesContext';
 import { INTERVALS, TD_IS, plainName, spellUp, blues, fitOver, intervalNote, markOver, moves, moveTip, pcOf, pretty, qualityName, triadAt, triadName, spelledAs, type Move, type Triad } from './theory';
 import { panZoom, slideMs, type Limit } from './panzoom';
 import { fadeOver, inert } from './fadeOver';
@@ -51,6 +49,7 @@ import { around, aroundNote, aroundRun, homeNear, keyWindow, rowAt, seam, seamRo
 import { bentGeometry, flatBox, mapBox, ringBox, ringGeometry, ringModel, ringTurnDeg, tonicK, turnedRings, wayBox, type RingGeo } from './rings';
 import { H, S, HOME, closeButton, homeStar } from './svg';
 import './style.css';
+import { tellLateParts } from './lateParts';
 import { smallScreenNotice } from './smallScreen';
 
 
@@ -1083,8 +1082,8 @@ function drawBlues() {
   const src = sourceChord(), to = pairTo(src), root = bluesRoot();
   if (src && (to || bluesChord === null)) renderPick(src, { one: c => {
     const own = selected && c === src ? triadOf(selected) : null, bn = selected && own ? bluesTriadNames(root, selected.row.root, own.kind) : null;
-    if (own && bn && chordInBlues(root, bn[0], own.kind, bn).role) bluesTexts?.renderBluesTriad(pickPane, root, bn[0] + own.kind, qualityName(own), bn[0], own.kind, bn, () => select(null)); else renderBluesChord(pickPane, root, c, settings.level);
-  }, way: (a, b) => renderBluesWay(pickPane, root, a, b, settings.level, takeChords) });
+    if (own && bn && chordInBlues(root, bn[0], own.kind, bn).role) bluesTexts?.renderBluesTriad(pickPane, root, bn[0] + own.kind, qualityName(own), bn[0], own.kind, bn, () => select(null)); else bluesTexts?.renderBluesChord(pickPane, root, c, settings.level);
+  }, way: (a, b) => bluesTexts?.renderBluesWay(pickPane, root, a, b, settings.level, takeChords) });
   else { pairOn = false; if (selNote) { const { name: nm, alt } = noteNames(selNote); bluesTexts?.renderBluesNote(pickPane, root, nm, alt, () => selectNote(null), settings.level); } }
   paintBlues();
   showCard(baseChord());
@@ -1424,7 +1423,7 @@ function showMove(p: BluesPreview | null) {
     outOf = new Set([...p.held, ...p.moves.map(v => v.from)].map(pcOf));
   const added = pcs(dst.name).filter(n => !into.has(pcOf(n))), dropped = pcs(src.name).filter(n => !outOf.has(pcOf(n)));
   // (its line is the first of what the panel's part would say)
-  const [s, d] = [src, dst].map(x => readName(x.name)), say = !s || !d ? '' : settings.mode === 'key' ? wayLine(s, d, chordCtx(null, null), settings.level) : (w => [w.nums, w.head].filter(Boolean).join(' · '))(bluesWay(bluesRoot(), s, d, settings.level));
+  const [s, d] = [src, dst].map(x => readName(x.name)), say = !s || !d ? '' : settings.mode === 'key' ? wayLine(s, d, chordCtx(null, null), settings.level) : (w => [w?.nums, w?.head].filter(Boolean).join(' · '))(bluesTexts?.bluesWay(bluesRoot(), s, d, settings.level));
   const card = lineCard({ src, dst, held: p.held, moves: p.moves, added, dropped }, closeMove, !p.away ? { name: p.name, act: () => { const c = neckPair?.other; if (c && c.name !== p.name) goNamed(c.name, handle.moveAt()?.[0]); else goTo(p); } } : undefined, say, neckPair ? keepPair : undefined);
   // Intermediate up: how far the move goes, by both measures (F148)
   if (settings.level !== 'beginner') {
@@ -2128,7 +2127,7 @@ window.addEventListener('resize', () => { sizePanel(); draw(); composer.fit(); }
 if (composer.linked) settings.composerOpen = true;
 if (settings.composerOpen) playedLater();
 // Space plays and pauses the Composer from anywhere (F187); folded, it opens, so that what sounds is in sight
-noSystemMenu();
+addEventListener('load', () => void import('./systemMenu').then(m => m.noSystemMenu()), { once: true });
 onSpace(() => { if (!composer.count()) return false; if (!settings.composerOpen) openComposer(true); composer.toggle(); return true; });
 setFront('home'); setPanel(settings.panel === 'open'); syncLayers(); syncMode(); if (settings.mode === 'blues' && home[1] === '') setHome([settings.bluesRoot, 'm']); else setHome(place.key, place.mode);
 // once the dock has its height (the first layout done), fit the map again, clear of it
@@ -2160,4 +2159,4 @@ startCounting();
 }
 
 // (F86) this version is made for a laptop or a desktop: a screen or window clearly too small gets a notice first
-smallScreenNotice();
+smallScreenNotice(); tellLateParts();
