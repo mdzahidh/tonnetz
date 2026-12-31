@@ -1,5 +1,6 @@
 // The Composer's timeline (DO-6, DO-14, COMP-4): what each edit does, kept in an address, moved to another key, given its
 // shapes, and laid out in time.
+import { change, cutLoose, heardAs, holdsOn, readGrip, type Slot } from '../src/view/song';
 import { describe, expect, it } from 'vitest';
 import { chordOf } from '../src/view/chordRead';
 import { tonicName } from '../src/view/homeMap';
@@ -10,6 +11,8 @@ import { nameOf, patternOf, PATTERNS, STRUM, strokes, strummed, inMeter, isOwn, 
 import { inRows } from '../src/view/bars';
 import { barOf, counted, pressed } from '../src/view/strumMenu';
 import { pcOf } from '../src/view/theory';
+import { CHORD_TYPES } from '../src/view/notes';
+import { SYMBOLS } from '../src/view/chordText';
 import { timed } from '../src/view/timed';
 import { numeralFor, type Key } from '../src/view/transitions';
 import { boxes, boxShapes, fingersFor, partsOf } from '../src/view/voicings';
@@ -282,6 +285,13 @@ describe('strums of one’s own (F276, DO-32)', () => {
   it('F296: a strum with no stroke in it strikes nothing: the chord before rings on over the barline', () => {
     const s = readSong('s.8:D-DUDUD---------_G_m.2_s.2:----_G.2_s_G.2', 8), n = schedule(timed(s, passes(s), { meter: 8, strum: 'downs', flat: true, shuffle: false }), 0, barsOf(s, 8)).notes; expect(n.map(x => x.at)).toEqual([0, 1, 1.5, 2, 2.5, 3, 10, 11]); expect(Math.max(...n[5].rings!)).toBe(7);
   });
+  it('F311: a chord held on over a barline is struck where the playing starts in it, and where what it was held from is gone', () => {
+    const at = (slots: Slot[], from = 0) => schedule(timed(slots, passes(slots), { meter: 4, strum: 'usual', flat: true, shuffle: false }), from, 4).notes.map(n => n.at + from).join(' '), two = readSong('C.4_s.--------_C.4_s_G.4', 4);
+    expect(holdsOn(two, 1)).toBe(true); expect(at(two)).toBe('0 1 1.5 2.5 3 3.5 8 9 9.5 10.5 11 11.5'); expect(at(two, 4)).toBe('4 8 9 9.5 10.5 11 11.5'); expect(at(two, 5)).toBe('5 8 9 9.5 10.5 11 11.5');
+    const cut = (s: Slot[]) => cutLoose(s), am = cut(change({ slots: two, at: 0 }, { name: 'Am', grip: undefined }).slots); expect(am[1].strum).toBe('once'); expect(at(am)).toContain(' 4 8'); expect(cut(two)).toBe(two);
+    expect(cut(removeSpan({ slots: two, at: 0 }, 0, 0).slots)[0].strum).toBe('once'); expect(cut(change({ slots: two, at: 0 }, { grip: readGrip('x35553')! }).slots)[1].strum).toBe('once');
+    expect(at(readSong('C.4_x2_s.--------_C.4_s_G.4_end', 4))).toContain(' 12 ');      // (the second time round, after G: struck)
+  });
   it('F295: slid into only from a shape the hand can slide from, and struck where nothing rings: begun there, the second time round, after another chord', () => {
     expect(slideOf([null, 3, 2, 0, 3, 3], [null, 5, 4, 0, 5, 5])).toBe(2); expect(slideOf([null, 5, 4, 0, 5, 5], [null, 3, 2, 0, 3, 3])).toBe(-2); for (const g of [[null, 3, 2, 0, 1, 0], [3, 5, 4, 0, 5, 5], [null, 5, 5, 0, 5, 5], [null, 3, 2, 0, 3, 3]]) expect(slideOf([null, 3, 2, 0, 3, 3], g)).toBe(0);
     const at = (row: string, from = 0) => { const s = readSong(row, 4); return schedule(timed(s, passes(s), { meter: 4, strum: 'D-D-D-D-', flat: true, shuffle: false }), from, 4).notes.map(n => n.at + from).join(' '); }, A = 'Cadd9.4.x32033', B = 's.--D-D-D-_D F# G E A.4.x54055.sl';
@@ -301,5 +311,19 @@ describe('strums of one’s own (F276, DO-32)', () => {
   it('a box pressed: the hand’s own stroke, turned, muted, empty; in finer boxes each stroke stands where it stood', () => {
     let b = '--------'; const seen = [0, 1].map(k => [1, 2, 3, 4].map(() => (b = pressed(b, k))[k]).join('')); expect(seen).toEqual(['DUd-', 'UDu-']);
     expect(counted('D-dU-UDU', 4, 4)).toBe('D---d-D---D-D-D-'); expect(counted('D---d-D---D-D-D-', 4, 2)).toBe('D-dU-UDU'); for (const p of PATTERNS) for (const m of [3, 4]) expect(isOwn(barOf(p.id, m)), p.id).toBe(true);
+  });
+});
+describe('F311: no chord stands in a song and is not heard', () => {
+  it('every chord the app names, on every root, over its root and its 3rd: its own notes only, all of them where no hand holds them, its bass the lowest', () => {
+    const bad: string[] = []; let none = 0;
+    for (const sym of [...CHORD_TYPES.map(t => t.sym), ...SYMBOLS]) for (const r of ['C', 'D♭', 'D', 'E♭', 'E', 'F', 'F♯', 'G', 'A♭', 'A', 'B♭', 'B']) for (const inv of [false, true]) { const c0 = chordOf(r + sym)!, c = inv ? chordOf(`${c0.name}/${c0.notes[1]}`)! : c0, s = { name: c.name, beats: 4 }, ms = heardAs(s), own = new Set(c.notes.map(pcOf));
+      if (!gripOf(s)) none++; if (!ms || ms.some((m, i) => !own.has(m % 12) || i > 0 && m <= ms[i - 1] && !gripOf(s)) || ms[0] % 12 !== pcOf(c.bass ?? c.root) || !gripOf(s) && (new Set(ms.map(m => m % 12)).size !== own.size || ms[ms.length - 1] > 76)) bad.push(`${c.name}: ${ms}`); }
+    expect(bad).toEqual([]); expect(none).toBeGreaterThan(10);
+  });
+});
+describe('F311: a song moved to another key', () => {
+  it('every note of a chord with no name moves, letter by letter, and it is heard', () => {
+    for (const [n, want] of [['D F♯ G E', 'E G♯ A F♯'], ['C D♭ E', 'D E♭ F♯'], ['Dadd9add11', 'Eadd9add11'], ['Am7/G', 'Bm7/A'], ['C6/9', 'D6/9']]) { const [m] = moveSong([{ name: chordOf(n)!.name, beats: 4 }], 'C', 'D'); expect(m.name).toBe(want); expect(heardAs(m), want).not.toBe(null); }
+    const back = moveSong(moveSong([{ name: 'D F♯ G E', beats: 4 }], 'G', 'E♭'), 'E♭', 'G')[0].name; expect(back).toBe('D F♯ G E');
   });
 });

@@ -8,7 +8,7 @@ import { everyGrip, type Frets } from './grips';
 import { pcOf, plainName, pretty, spellUp } from './theory';
 import { inReach } from './myFingers';
 import { barsBy, evenly, isMeter, onBar, type Bars } from './bars';
-import { isStrum, patternOf, swings } from './strum';
+import { isSilent, isStrum, patternOf, swings } from './strum';
 import { fingersFor, LAST_FRET, partsOf, threeOn, TUNING, voicings } from './voicings';
 
 /** a passage played `n` times before what follows (F162); its slots share this very object */
@@ -54,6 +54,14 @@ export function usualGrip(c: TypedChord): Frets | null {
 }
 export const gripOf = (s: Slot): Frets | null => { const c = s.name ? chordOf(s.name) : null; return c && (s.grip && plays(s.grip, c) ? s.grip : usualGrip(c)); };
 
+/** what a slot sounds: its shape's notes; a chord no hand holds whole (E7♭9/G♯, all five notes) its notes from the bass up, so that no chord
+ *  stands in a song and is not heard (F311) */
+export function heardAs(s: Slot): number[] | null {
+  const g = gripOf(s); if (g) return pitches(g); const c = s.name ? chordOf(s.name) : null; if (!c) return null;
+  const bass = pcOf(c.bass ?? c.root), low = TUNING[0] + mod(bass - TUNING[0], 12), out = [low]; let at = Math.max(low + 2, 49);
+  for (const p of [...new Set(c.notes.map(pcOf))].filter(x => x !== bass).map(x => at + mod(x - at, 12)).sort((a, b) => a - b)) { out.push(p); at = p; } return out;
+}
+
 /** a triad: three notes on three strings side by side, as the neck's Triads puts them in; marked so, and played a note at a time (F211) */
 export const isTriad = (s: Slot): boolean => { const g = gripOf(s); return !!g && threeOn(g) >= 0 && new Set(pitches(g).map(m => mod(m, 12))).size === 3 && chordOf(s.name!)?.notes.length === 3; };
 
@@ -65,6 +73,11 @@ export function slideOf(a: (number | null)[], b: (number | null)[], some = false
 }
 /** is this chord slid into, where it stands: the chord before is one its shape can be slid from; else it is struck like any other */
 export const slidBy = (slots: Slot[], i: number): number => { const s = slots[i], p = slots[i - 1]; if (!s?.slid || !p?.name) return 0; const a = gripOf(p), b = gripOf(s); return a && b ? slideOf(a, b) : 0; };
+
+/** held on from the slot before, not struck again: a chord tied over a barline into bars of another length (F296). Only the same chord in the same shape is */
+export const holdsOn = (slots: Slot[], i: number): boolean => { const s = slots[i], p = slots[i - 1]; return !!s?.name && !!p?.name && isSilent(s.strum) && p.name === s.name && gripOf(p)?.join() === gripOf(s)?.join(); };
+/** after an edit: a chord that was held on from one that is there no more is struck, once, as it comes in; else it would stand there and never sound */
+export const cutLoose = (slots: Slot[]): Slot[] => (slots.some((s, i) => s.name && isSilent(s.strum) && !holdsOn(slots, i)) ? slots.map((s, i) => (s.name && isSilent(s.strum) && !holdsOn(slots, i) ? { ...s, strum: 'once' } : s)) : slots);
 
 // ---------------------------------------------------------------- the address
 const lengthText = (n: number) => `${Math.floor(n)}${n % 1 ? 'h' : ''}`;
@@ -282,7 +295,8 @@ const DOUBLE = /𝄪|𝄫|♯♯|♭♭/, LET = 'CDEFGAB';
  *  would take a double sharp or flat */
 export function moveNames(names: string[], from: string, to: string): string[] {
   const at = (n: string) => { const r = pretty(spellUp(to, mod(LET.indexOf(n[0]) - LET.indexOf(from[0]), 7), mod(pcOf(n) - pcOf(from), 12))); return DOUBLE.test(r) ? pretty(plainName(r)) : r; };
-  return names.map(n => n.replace(/^[A-G][♯♭]?/, at).replace(/(?<=\/)[A-G][♯♭]?$/, at));
+  // (a chord the app has no name for is called by its notes, D F♯ G E: every one of them moves)
+  return names.map(n => n.split(' ').map(x => x.replace(/^[A-G][♯♭]?/, at)).join(' ').replace(/(?<=\/)[A-G][♯♭]?$/, at));
 }
 /** the timeline in another key. A shape chosen moves along the neck where a hand can move it: with no open string, and
  *  still on the frets; else the chord takes its usual shape there */
