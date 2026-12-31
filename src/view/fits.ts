@@ -22,7 +22,7 @@ const third = (c: { formula: string[] }) => c.formula.includes('3') || c.formula
 /** the root's way from one chord to the next, by its interval: true of any two chords, said where no better name is */
 function rootWay(a: TypedChord, b: TypedChord, lv: Level): string {
   const up = mod(pcOf(b.root) - pcOf(a.root), 12);
-  return ['', 'Up a half step', 'Up a whole step', 'Up a 3rd', 'Up a 3rd', 'Down a 5th', lv === 'beginner' ? 'Three whole steps away' : 'A tritone away', 'Up a 5th', 'Down a 3rd', 'Down a 3rd', 'Down a whole step', 'Down a half step'][up];
+  return ['', 'Up a half step', 'Up a whole step', 'Up a 3rd', 'Up a 3rd', 'Down a 5th', lv === 'beginner' ? 'Six frets away' : 'A tritone away', 'Up a 5th', 'Down a 3rd', 'Down a 3rd', 'Down a whole step', 'Down a half step'][up];
 }
 /** the same chord with or without its 7th: G and G7 */
 const kin = (a: { root: string; notes: string[] }, b: { root: string; notes: string[] }) => pcOf(a.root) === pcOf(b.root) && (a.notes.every(n => b.notes.some(m => pcOf(m) === pcOf(n))) || b.notes.every(n => a.notes.some(m => pcOf(m) === pcOf(n))));

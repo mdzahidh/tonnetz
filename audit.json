@@ -18,7 +18,7 @@
     "\\bshadow tonic\\b|\\bkingdoms?\\b|\\bcastes?\\b|\\breturn engine\\b|\\bcousins?\\b": "decision 7 (S3): coined terms dropped; the standard terms are the relative minor, relative major and minor, stable and active degrees, the dominant",
     "\\bthe Blues Bend\\b": "decision 7 (S3): 'a bend from the 6 toward the ♭7'",
     "\\bsemitones?\\b|\\bclash(es|ed|ing)?\\b|\\bgrinds?\\b|\\bOff the [^.]{0,30} scale\\b": "decision 7 (U8): one name for one thing: 'half step', 'rubs', 'outside C major'",
-    "\\bVL, frets\\b|\\b(VL|distance) in frets\\b|\\bwithin \\d+ frets\\b|\\bfrets (away|apart)\\b|\\badd up the frets\\b": "decision 7 (U8): a distance is counted in half steps; 'fret' is a place on the neck or a bend",
+    "\\bVL, frets\\b|\\b(VL|distance) in frets\\b|\\bwithin \\d+ frets\\b|(?<!\\bSix )\\bfrets (away|apart)\\b|\\badd up the frets\\b": "decision 7 (U8): a distance is counted in half steps; 'fret' is a place on the neck or a bend. One exception (F279): a root a tritone off is 'Six frets away' at Beginner",
     "\\bKey role\\b|\\bdoorknob\\b|\\bdoorbell\\b|\\bpivot stone\\b|home-blooded|\\baway[- ]worlds?\\b|\\bdynasty\\b|\\bpedigree\\b|\\bcalling card\\b|\\bengine\\b|\\bgrandchild\\b|\\bancestor\\b|\\bsibling\\b": "decision 3 (K33): the notes' private metaphors; a chord shows its function, a note its scale-degree name and tendency"
   },
   "british_spellings": [
