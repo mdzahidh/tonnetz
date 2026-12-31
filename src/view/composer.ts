@@ -15,7 +15,7 @@ import { onMenu, type At } from './menu';
 import { playShape, playSong } from './play';
 import { popup } from './popup';
 import { addIcon, playIcon, sameChord } from './progRow';
-import { isMeter, METERS, onBar, type Bars } from './bars';
+import { isMeter, METERS, onBar, type Bars, inRows } from './bars';
 import { barsOf, beatsSaid, BPM, canPush, change, clear, clearSpan, gripOf, gripText, HALF, isTriad, lengthOf, LONGEST, meterRun, meterSpan, moveInto, moveSong, moveSpan, heardAt, passAt, passes, passesOf, pitches, playedLength, plays, push, put, putAt, putPassage, readSong, remove, removeRest, removeSpan, repeatAt, repeatBar, repeatPassage, repeatSpan, repeatTimes, setLength, setStart, keyIn, keyRuns, keySpan, unkeyed, slidBy, slotAt, split, startOf, strumSpan, TIMES, writeSong, type Repeat, type Slot, type Song } from './song';
 import { barIn, isOwn as isOwnStrum, isSilent, nameOf, patternOf, STRUM, strokes, strokeAt } from './strum';
 import type { FileKind } from './files';
@@ -146,7 +146,7 @@ export function makeComposer(host: Host) {
   // where each beat stands: a bar is as wide as its shortest chord needs, so every name can be read
   const BEAT = 22, EDGE = 10;   // room at the left for the marker on the first beat
   let perBeat: number[] = [], barX: number[] = [EDGE], barL: number[] = [0];
-  /** in rows: as many whole bars in each as fit, 16, 8, 4 or 2, so a phrase starts a row; the barlines under one another */
+  /** in rows: as many whole bars in each as fit (bars.ts) */
   let wide = 0;
   /** the bars as they stand: worked out again when the song or its meter changes */
   let bs: Bars = barsOf([], meter), ruledFor: Slot[] | null = null, ruledBy = 0;
@@ -162,10 +162,10 @@ export function makeComposer(host: Host) {
     // (where the meter changes, room for the bar's number and its count)
     if (song.slots.some(s => s.meter)) for (let i = 0; i < bars; i++) { const { len } = bs.nth(i); if (!i || len !== bs.nth(i - 1).len) perBeat[i] = Math.max(perBeat[i], 64 / len); }
     wide = scroll.clientWidth;
-    const room = wide - EDGE - 12, total = (l: number[]) => l.reduce((a, w) => a + w, 0), widths = perBeat.map((w, i) => w * bs.nth(i).len), columns = (k: number) => widths.slice(0, k).map((_, c) => Math.max(...widths.filter((_, i) => i % k === c)));
-    need = total(widths); over = tooLong(); rows = paged && over;
-    const all = !rows ? bars : [16, 8, 4, 2].find(k => k < bars && total(columns(k)) <= room) ?? 1;
-    if (all < bars) { const cs = columns(all), by = room / total(cs); perBeat = perBeat.map((_, i) => cs[i % all] * by / bs.nth(i).len); }
+    const room = wide - EDGE - 12, widths = perBeat.map((w, i) => w * bs.nth(i).len);
+    need = widths.reduce((a, w) => a + w, 0); over = tooLong(); rows = paged && over;
+    // (one size, whichever way it is laid out: the long row is the page's rows end to end, but that a crowded bar, drawn closer on the page, has all its room there)
+    const page = over ? inRows(widths, widths.map((_, i) => bs.nth(i).len), room) : null, all = rows ? page!.per : bars; if (page) perBeat = page.widths.map((w, i) => (rows ? w : Math.max(w, widths[i])) / bs.nth(i).len);
     barX = []; barL = []; perBeat.forEach((_, i) => { barL.push(Math.floor(i / all)); barX.push(i % all ? barX[i - 1] + perBeat[i - 1] * bs.nth(i - 1).len : EDGE); });
   }
   /** the last bar on a line ends at this beat */

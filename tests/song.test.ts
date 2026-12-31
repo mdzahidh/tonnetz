@@ -7,6 +7,7 @@ import { broken, heard, schedule } from '../src/view/play';
 import { chordsOf, modeOf, progressionsOf } from '../src/view/progressions';
 import { barsOf, beatsSaid, canPush, clear, clearSpan, gripOf, gripText, isTriad, lengthOf, LONGEST, meterRun, meterSpan, MOST, moveInto, moveNames, moveSong, moveSpan, moveTo, passes, passesOf, plays, push, put, putAt, putPassage, readSong, remove, removeRest, removeSpan, repeatPassage, setLength, setStart, slidBy, slideOf, slotAt, split, startOf, strumSpan, swungSlots, usualGrip, writeSong, type Song } from '../src/view/song';
 import { nameOf, patternOf, PATTERNS, STRUM, strokes, strummed, inMeter, isOwn, barIn, ownId, readOwn } from '../src/view/strum';
+import { inRows } from '../src/view/bars';
 import { barOf, counted, pressed } from '../src/view/strumMenu';
 import { pcOf } from '../src/view/theory';
 import { timed } from '../src/view/timed';
@@ -106,6 +107,17 @@ describe('a passage chosen (F236, DO-24)', () => {
   it('pasted, keeps each chord’s time: a rest gives way to it, and what is left of the rest stays', () => {
     const add = [{ name: 'Dm', beats: 1 }, { name: 'G', beats: 2 }];
     expect(out(putPassage(song('C_r_F', 1), add, 4))).toBe('C_Dm.1_G.2_r.1_F'); expect(out(putPassage(song('C_F'), add, 4))).toBe('C_Dm.1_G.2_F'); expect(out(putPassage(song('C_r.2_F'), [add[0]], 4))).toBe('C_Dm.2_F');
+  });
+});
+describe('as on a page (DO-18)', () => {
+  it('F300: a page of whole bars: one crowded bar thins out its own row, never the page', () => {
+    const sum = (xs: number[]) => xs.reduce((a, x) => a + x, 0), rows = (r: { per: number; widths: number[] }) => Array.from({ length: Math.ceil(r.widths.length / r.per) }, (_, k) => r.widths.slice(k * r.per, k * r.per + r.per));
+    const need = Array(40).fill(176), lens = Array(40).fill(8); let r = inRows(need, lens, 1280); expect(r.per).toBe(4); expect(new Set(r.widths)).toEqual(new Set([320]));
+    need[13] = 700; r = inRows(need, lens, 1280); expect(r.per).toBe(4); expect(rows(r)[3].map(Math.round)).toEqual([193, 700, 193, 193]); expect(rows(r).every((w, k) => k === 3 || w.every(x => x === 320))).toBe(true);
+    // (more than its row can hold: that row alone is drawn closer together; where most rows are crowded, fewer bars stand in each)
+    need[13] = 2000; r = inRows(need, lens, 1280); expect([r.per, Math.round(sum(rows(r)[3]))]).toEqual([4, 1280]); expect(inRows(Array(40).fill(500), lens, 1280).per).toBe(2); expect(inRows(Array(40).fill(1500), lens, 1280).per).toBe(1);
+    // (a bar of two beats among eights is a quarter as wide; a last row not full keeps the barlines of the others)
+    r = inRows([64, 176, 176, 176, 176, 176], [2, 8, 8, 8, 8, 8], 1300); expect(r.widths.map(Math.round)).toEqual([100, 400, 400, 400, 325, 325]);
   });
 });
 describe('put in at the marker (DO-14, F159)', () => {
