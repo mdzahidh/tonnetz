@@ -4,6 +4,7 @@
 // Key basics (the scale in the box). One box is picked for the key at a time, everywhere: picking it in either
 // place moves both.
 import { mod } from '../core/cd';
+import { capo } from './capo';
 import { S } from './svg';
 import { LAST_FRET, TUNING, type Box } from './voicings';
 
@@ -100,6 +101,9 @@ export function neckFrame(bx: Box, all: Box[], keyName: string, minor: boolean, 
     // (right after its string: hidden with it when the string is muted)
     S('line', { x1: X0, y1: y(s) - GAUGE[s] * 0.2, x2: END, y2: y(s) - GAUGE[s] * 0.2, class: 'fd-sheen' + (s < 3 ? ' wound' : ''), style: `--g: ${GAUGE[s] * (s < 3 ? 0.55 : 0.35)}` }));
   svg.append(S('line', { x1: X0, y1: y(5) - EDGE, x2: X0, y2: y(0) + EDGE, class: 'fd-nut' }));
+  // (the capo stands where the nut is, since every fret is counted from it: F314)
+  if (capo()) { const g = S('g', { class: 'fd-capo' }); g.append(S('title', {}, `Capo at fret ${capo()}: the frets here are counted from it, and everything sounds ${capo()} half step${capo() > 1 ? 's' : ''} higher than its name`),
+    S('line', { x1: X0, y1: y(5) - EDGE - 2, x2: X0, y2: y(0) + EDGE + 2 })); svg.append(g); }
   // (the frame over the board and its strings, under the notes)
   if (shade) for (const b of [bx, ...(copy ? [copy] : [])]) { const r = band(b, y(5), y(0)); if (o.up !== undefined && copy && o.up !== (b === copy)) r.classList.add('away'); svg.append(r); }
   // the fret numbers under the board; along its top edge the position markers, as on the side of a guitar's neck: one

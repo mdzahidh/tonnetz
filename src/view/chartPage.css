@@ -1,0 +1,28 @@
+/* The song as a page (F315): white paper over the app, in every theme, and alone on the paper that is printed. Comes with chartPage.ts */
+.chart-page { position: fixed; inset: 0; z-index: 200; display: flex; flex-direction: column; background: color-mix(in srgb, var(--ink) 55%, var(--bg)); }
+.cp-bar-top { display: flex; align-items: center; gap: 16px; padding: 9px 16px; background: var(--card); border-bottom: 1px solid var(--line-strong); font-size: var(--fs-ui); }
+.cp-bar-top label { display: inline-flex; align-items: center; gap: 7px; cursor: pointer; } .cp-bar-top input { width: 17px; height: 17px; margin: 0; accent-color: var(--accent); } .cp-gap { flex: 1; }
+.cp-print { height: 36px; padding: 0 18px; border: 0; border-radius: 8px; background: var(--selected); color: var(--on-ink); font: inherit; font-weight: 700; cursor: pointer; } .cp-print:hover { filter: brightness(1.1); }
+.cp-close { display: grid; place-items: center; width: 36px; height: 36px; padding: 0; border: 1px solid var(--line-strong); border-radius: 8px; background: var(--card); color: var(--ink); cursor: pointer; } .cp-close:hover { background: var(--soft); }
+.cp-scroll { flex: 1; min-height: 0; overflow: auto; padding: 24px 16px 40px; outline: none; }
+/* the paper has colors of its own: black on white, the root red */
+.cp-paper { --ink: #17181a; --ink-2: #3c3f44; --card: #fff; --faint: #9b9ea4; --home: #c5262c; --on-ink: #fff; box-sizing: border-box; width: min(100%, 820px); min-height: 1060px; margin: 0 auto; padding: 46px 48px; background: #fff; color: #17181a; box-shadow: 0 6px 30px rgba(0, 0, 0, .3); color-scheme: light; }
+.cp-title { box-sizing: border-box; width: 100%; padding: 2px 6px; margin: 0 0 0 -7px; border: 1px solid transparent; border-radius: 6px; background: none; color: inherit; font-family: var(--font-display); font-size: var(--fs-title); font-weight: 700; } .cp-title:hover { border-color: #b9bcc2; } .cp-title:focus { outline: 2px solid #2f6f5e; outline-offset: -1px; } .cp-title::placeholder { color: #75787e; font-weight: 400; }
+.cp-facts { margin: 4px 0 0; font-size: var(--fs-body); } .cp-play { display: flex; align-items: center; gap: 10px; margin: 8px 0 0; font-size: var(--fs-ui); color: var(--ink-2); } .cp-play svg { color: var(--ink); }
+.cp-shapes { display: flex; flex-wrap: wrap; gap: 12px 17px; margin: 18px 0 0; padding: 12px 0 0; border-top: 1px solid #c9ccd1; } .cp-shapes[hidden] { display: none; }
+.cp-shape { margin: 0; break-inside: avoid; } .cp-shape figcaption { margin: 0 0 1px 22px; font-size: var(--fs-ui); font-weight: 700; } .cp-shape small { font-weight: 400; color: var(--ink-2); } .cp-shape .fd-x { stroke: var(--ink); } .cp-shape svg { display: block; width: 96px; height: auto; }
+.cp-rows { margin-top: 22px; }
+.cp-row { display: grid; grid-template-columns: repeat(var(--per), minmax(min-content, 1fr)); margin-bottom: 16px; break-inside: avoid; }
+.cp-above { display: flex; align-items: flex-end; gap: 8px; height: 22px; padding: 0 4px 2px 0; font-size: var(--fs-small); } .cp-n { color: var(--ink-2); } .cp-key { padding: 0 6px; border: 1.300px solid var(--ink); border-radius: 4px; font-weight: 700; } .cp-times { margin-left: auto; font-weight: 700; font-size: var(--fs-ui); }
+.cp-line { display: flex; align-items: center; gap: 6px; height: 40px; border-left: 1.500px solid var(--ink); } .cp-bar:last-child .cp-line { border-right: 1.500px solid var(--ink); } .cp-bar.last:not(.turns) .cp-line { border-right-width: 5px; } .cp-bar.open .cp-line { border-left: 0; } .cp-bar.turns .cp-line { border-right: 0; } .cp-bar.turns + .cp-bar .cp-line { border-left: 0; }
+.cp-rep { flex: none; } .cp-meter { display: inline-flex; flex-direction: column; flex: none; margin-left: 5px; font-size: var(--fs-body); line-height: 16px; text-align: center; }
+.cp-marks { display: flex; flex: 1; align-items: center; min-width: min-content; padding-left: 6px; } .cp-m { position: relative; display: flex; align-items: center; flex: 1 0 auto; width: 0; min-width: min-content; padding-right: 6px; } .cp-m b { font-size: var(--fs-heading); white-space: nowrap; } .cp-m i { font-style: normal; font-size: var(--fs-read); color: var(--ink-2); }
+.cp-count { position: absolute; top: -13px; left: 0; font-size: var(--fs-caption); white-space: nowrap; }
+html.charting, html.charting body { overflow: hidden; }
+@page { margin: 14mm 13mm; }
+@media print {
+  html.charting, html.charting body { overflow: visible; height: auto; min-height: 0; background: #fff; margin: 0; padding: 0; display: block; }
+  html.charting body > :not(.chart-page) { display: none !important; }
+  .chart-page { position: static; display: block; background: none; } .cp-bar-top { display: none; } .cp-scroll { overflow: visible; padding: 0; }
+  .cp-paper { width: auto; min-height: 0; padding: 0; box-shadow: none; print-color-adjust: exact; -webkit-print-color-adjust: exact; } .cp-title { border: 0; margin: 0; padding: 0; } .cp-title:placeholder-shown { display: none; }
+}

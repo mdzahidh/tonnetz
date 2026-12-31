@@ -34,7 +34,7 @@ export function sheetOfXml(source: string): Sheet {
   const doc = new DOMParser().parseFromString(source, 'application/xml'), top = doc.documentElement; if (all(top, 'parsererror').length) throw new Error('cut short'); if (top.localName !== 'score-partwise') throw new Error('not a score by parts');
   const bars: SheetBar[] = [], parts: Part[] = [], names = new Map(all(top, 'score-part').map(p => [p.getAttribute('id'), text(p, 'part-name')])); let bpm = 0, shuffle = false, key: Sheet['key'] = null, jumps = false;
   kids(top, 'part').forEach((part, pi) => {
-    let div = 1, time: [number, number] = [4, 4], ending: number[] = [], up = 0, capo = 0, drums = false; const strings = [40, 45, 50, 55, 59, 64], mine: Hit[][] = []; let tab = false;
+    let div = 1, time: [number, number] = [4, 4], ending: number[] = [], up = 0, capo = 0, worded = 0, drums = false; const strings = [40, 45, 50, 55, 59, 64], mine: Hit[][] = []; let tab = false;
     kids(part, 'measure').forEach((m, mi) => {
       let t = 0, far = 0, on = 0, open = false, times = 1, closes = false; const hits = new Map<number, Hit>(), at = (x: number): Hit => { const k = Math.round(x * 48) / 48; if (!hits.has(k)) hits.set(k, { at: k, notes: [] }); return hits.get(k)!; };
       for (const e of m.children) switch (e.localName) {
@@ -58,6 +58,7 @@ export function sheetOfXml(source: string): Sheet {
           const r = kid(e, 'repeat'), en = kid(e, 'ending'); if (r?.getAttribute('direction') === 'forward') open = true; if (r?.getAttribute('direction') === 'backward') times = Math.max(2, Number(r.getAttribute('times')) || 2);
           if (en?.getAttribute('type') === 'start') ending = (en.getAttribute('number') ?? '').split(/[,\s]+/).map(Number).filter(Boolean); else if (en) closes = true; break; }
         case 'direction': case 'sound': {
+          for (const w of all(e, 'words')) worded ||= Number(/^\s*capo\s*(\d+)\s*$/i.exec(w.textContent ?? '')?.[1] ?? 0);
           const s = e.localName === 'sound' ? e : kid(e, 'sound'), tempo = Number(s?.getAttribute('tempo')); if (!bpm && tempo) bpm = tempo;
           const me = all(e, 'metronome')[0]; if (!bpm && me && num(me, 'per-minute')) bpm = num(me, 'per-minute') * ({ whole: 4, half: 2, quarter: 1, eighth: 0.5 }[text(me, 'beat-unit')] ?? 1) * (kid(me, 'beat-unit-dot') ? 1.5 : 1);
           if (s && ['dacapo', 'dalsegno', 'tocoda'].some(a => s.hasAttribute(a))) jumps = true;
@@ -71,7 +72,9 @@ export function sheetOfXml(source: string): Sheet {
     });
     // (a string is counted from the highest in the file, from the lowest here)
     for (const h of mine.flat()) for (const n of h.notes) if (n.s !== undefined) n.s += strings.length;
-    if (!drums) parts.push({ name: names.get(part.getAttribute('id')) || `Part ${pi + 1}`, strings: tab ? strings.map(s => s + capo + up) : [], capo, up, bars: slides(mine) });
+    // (a part that sounds as much higher than written as its capo is up: written by its shapes, as this app writes it)
+    const by = worded && worded === up && !capo;
+    if (!drums) parts.push({ name: names.get(part.getAttribute('id')) || `Part ${pi + 1}`, strings: tab ? strings.map(s => s + capo + up) : [], capo: by ? up : capo, up, bars: slides(mine) });
   });
   return { title: text(kid(top, 'work'), 'work-title') || text(top, 'movement-title'), bpm, shuffle, key, jumps, bars, parts };
 }

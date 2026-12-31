@@ -19,6 +19,7 @@ import { MODE, MODE_NAMES, isMode, modeStep, type ModeName } from './modes';
 import { beginnerChordName, jobIn, keyPcs, keySpelling, outsideWord, triadQ } from './chordRead';
 import { PALETTE } from '../core/palette';
 import { info, infoOpen, setInfoContext } from './info';
+import { capo } from './capo';
 import { soundPicker } from './guitars';
 import { mapHelp, neckHelp, setGuideLevel } from './guide';
 import { bookIcon, closedBookIcon, open as openKB, preloadBook, setBook, setPanelBox, setWidget, term } from './kbLink';
@@ -238,7 +239,10 @@ const foldName = (name: string, id: string, go: () => void) => { const chev = H(
 const neckName = foldName('On guitar', 'neck', () => { settings.dockOpen = !settings.dockOpen; save(); draw(); composer.draw(); });
 const compName = foldName('Composer', 'composer', () => openComposer(!settings.composerOpen));
 // (what is played on stands with the guitar's name, F222: it is for the Composer and the panel's progressions as well)
-const dockBar = H('div', { class: 'dock-bar' }, neckName.b, soundPicker());
+/** the capo (F314): on the guitar, beside what it sounds like; says where it is and what the home on show sounds in over it */
+const capoB = H('button', { type: 'button', class: 'capo-b', 'aria-haspopup': 'menu' }); capoB.addEventListener('click', () => { const r = capoB.getBoundingClientRect(); composer.capoMenu({ clientX: r.left - 2, clientY: r.bottom + 2, above: r.top - 2, target: capoB }, 'capo'); });
+function capoSaid() { const n = capo(), t = n ? tonicSounding(n) : ''; capoB.classList.toggle('on', n > 0); capoB.replaceChildren(n ? `Capo ${n}: sounds in ${t}` : 'No capo', chevronV(false)); capoB.title = n ? `The capo is at fret ${n}: frets are counted from it, chords are called by their shapes, and all sounds ${n} half step${n > 1 ? 's' : ''} higher` : 'Put a capo on: the same shapes sound higher, or the same sound comes from easier shapes'; }
+const dockBar = H('div', { class: 'dock-bar' }, neckName.b, soundPicker(), capoB);
 // (a song to try, while the Composer is folded and empty: F288)
 const tryB = H('button', { type: 'button', class: 'btn try', title: 'Hear a song you may know, and see its chords, its bass and its change of key' }, playIcon(false), 'Try a song'); tryB.addEventListener('click', () => void composer.tryOne());
 const compSec = H('div', { class: 'dock-comp shut' }, compName.b, tryB);
@@ -275,6 +279,7 @@ function sizeBy(grip: HTMLElement, height: () => number, set: (h: number | null)
 }
 sizeBy(dockGrip, () => dockBody.getBoundingClientRect().height, h => { settings.dockH = h === null ? null : Math.round(h); fitPanels(); });
 sizeBy(compGrip, () => compRows, h => { settings.compH = h === null ? null : Math.max(60, Math.round(h)); composer.fit(); fitPanels(); });
+const tonicSounding = (up: number) => settings.mode === 'blues' ? NAMES[mod(home[0] + up, 12)] : tonicName(mod(home[0] + up, 12), home[1], home[2]) + (home[2] ? '' : home[1]);
 /** the Composer's rows in sight, in px, and what they are by default */
 let compRows = 0, compUsual = 0;
 /** how tall the Composer's rows stand: by default three at most, then they scroll, and fewer where the map would lose the key's
@@ -480,6 +485,7 @@ const composer = makeComposer({
   tonicAt: r => { const k = keyOf(); return settings.mode === 'blues' ? NAMES[r] : tonicName(r, k.kind, k.mode); },
   called: t => { const k = keyOf(); return settings.mode === 'blues' ? `Blues in ${t}` : homeCalled(pcOf(t), k.kind, k.mode); },
   height: rowsHeight,
+  capoed: () => { capoSaid(); draw(); },
   drawn: c => shapeDrawn(c),
   // (in the Blues: its own moves and substitutes round its three chords; round any other, the blues' key as its panel reads it)
   fits: (c, before, after, then) => { const lv = settings.level; if (!fitting) return []; if (settings.mode === 'key') return fitting.fitsIn(keyOf(), lv, c, before, after);
@@ -798,7 +804,7 @@ function mapHomeView(): [number, number, number, number] {
 }
 
 function draw() {
-  home = homeAt(place);      // (the level or the view may have changed: a mode waits at Beginner and in the blues)
+  home = homeAt(place); capoSaid();      // (the level or the view may have changed: a mode waits at Beginner and in the blues)
   const isBlues = settings.mode === 'blues';
   tabHome.textContent = isBlues ? 'Blues' : 'Key';
   // (one pair of boxes for the two views, in the bar on show: F213)
@@ -2164,7 +2170,7 @@ if (composer.linked) { settings.composerOpen = true; save(); }   // (open after 
 if (settings.composerOpen) playedLater();
 // Space plays and pauses the Composer from anywhere (F187); folded, it opens, so that what sounds is in sight
 addEventListener('load', () => void import('./systemMenu').then(m => m.noSystemMenu()), { once: true });
-onSpace(() => { if (!composer.count()) return false; if (!settings.composerOpen) openComposer(true); composer.toggle(); return true; });
+onSpace(() => { if (!composer.count() || document.documentElement.classList.contains('charting')) return false; if (!settings.composerOpen) openComposer(true); composer.toggle(); return true; });
 setFront('home'); setPanel(settings.panel === 'open'); syncLayers(); syncMode(); if (settings.mode === 'blues' && home[1] === '') setHome([settings.bluesRoot, 'm']); else setHome(place.key, place.mode);
 // once the dock has its height (the first layout done), fit the map again, clear of it
 requestAnimationFrame(() => requestAnimationFrame(() => pz.zoom(0)));

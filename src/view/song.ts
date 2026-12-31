@@ -110,7 +110,7 @@ export const readSong = (text: string, meter: number): Slot[] => { let rep: Repe
   const [n, b, g, sl] = x.split('.'), beats = b === undefined ? meter : Math.round(Number(b.replace(/h$/, ''))) + (/^\d+h$/.test(b) ? HALF : 0);
   if (n === 's') { strum = isStrum(b) ? b : ''; return []; }
   if (n === 'm') { own = isMeter(Number(b)) && Number(b) !== meter ? Number(b) : 0; return []; }
-  if (n === 'k') { key = b && keyIn(b) ? pretty(b) : ''; return []; }
+  if (n === 'k') { const k = b ? keyIn(b) : null; key = k ? k.tonic + k.kind : ''; return []; }
   if (!(beats >= HALF && beats <= LONGEST)) return [];
   if (n === 'r') return [{ name: null, beats, ...on() }];
   const c = chordOf(n.replace('dim', '°')), grip = c && g ? readGrip(g) : null;
@@ -243,7 +243,7 @@ export function push(song: Song): Song {
   return keep(slots.map((s, i) => (i === at - 1 ? { ...s, beats: s.beats - by } : i === at ? { ...s, beats: s.beats + by } : s)), at);
 }
 /** a key as a slot holds it: "B♭", "Gm" */
-export const keyIn = (t: string): { tonic: string; kind: '' | 'm' } | null => { const m = /^([A-G][♯♭#b]?)(m?)$/.exec(t); return m && { tonic: pretty(m[1]), kind: m[2] as '' | 'm' }; };
+export const keyIn = (t: string): { tonic: string; kind: '' | 'm' } | null => { const m = /^([A-G][♯♭#b]?)(m?)$/.exec(t); return m && { tonic: m[1].replace('#', '♯').replace('b', '♭'), kind: m[2] as '' | 'm' }; };
 /** a passage said to be in a key; the rest of a song that had none is in `home`. One key all through is none to say: null, the home on show */
 export function keySpan(song: Song, a: number, z: number, key: string, home: string): Song {
   const slots = song.slots.map((s, i) => ({ ...s, key: i >= a && i <= z ? key : s.key ?? home })); return new Set(slots.map(s => s.key)).size > 1 ? { ...song, slots } : unkeyed(song);
@@ -340,3 +340,8 @@ export function moveSong(slots: Slot[], from: string, to: string): Slot[] {
     return { name, beats: s.beats, ...(s.rep ? { rep: s.rep } : {}), ...(s.strum ? { strum: s.strum } : {}), ...(s.key ? { key: s.key } : {}), ...(s.meter ? { meter: s.meter } : {}), ...(by !== null && by !== undefined ? { grip: s.grip!.map(f => (f === null ? null : f + by)), ...(s.slid ? { slid: s.slid } : {}) } : {}) };
   });
 }
+/** in a key of open strings, over a capo (F314): a chord whose usual shape there has an open string takes it, where the shape chosen before, moved along, has none.
+ *  A triad stays the triad it is */
+export const openUp = (slots: Slot[]): Slot[] => slots.map(s => { const c = s.name && s.grip && !isTriad(s) && !s.grip.includes(0) ? chordOf(s.name) : null; if (!c || !usualGrip(c)?.includes(0)) return s; const { grip: _, slid: __, ...bare } = s; return bare; });
+/** how many of the shapes chosen a move to another key has left behind: those with an open string stay where they are (F314) */
+export const shapesLost = (was: Slot[], now: Slot[]) => was.filter((s, i) => s.name && s.grip && !now[i]?.grip).length;

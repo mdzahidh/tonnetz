@@ -8,7 +8,8 @@ import { chordOf } from './chordRead';
 import { MODE, type ModeName } from './modes';
 import { broken } from './play';
 import { groups } from './bars';
-import { barsOf, pitches, repeatAt, slidBy, startOf, writtenOn, type Slot } from './song';
+import { tonicName } from './homeMap';
+import { barsOf, moveNames, pitches, repeatAt, slidBy, startOf, writtenOn, type Slot } from './song';
 import { patternOf, strummed, strumOf, swings } from './strum';
 import { pcOf } from './theory';
 import { oneByOne, type Feel } from './timed';
@@ -17,7 +18,7 @@ import type { Frets } from './grips';
 import { TUNING } from './voicings';
 
 export const UNIT = 12;
-export interface Song4 { slots: Slot[]; feel: Feel; bpm: number; title: string; key: { tonic: string; kind: '' | 'm'; mode?: ModeName }; sound: string }
+export interface Song4 { slots: Slot[]; feel: Feel; bpm: number; title: string; key: { tonic: string; kind: '' | 'm'; mode?: ModeName }; sound: string; /** the shapes are played over a capo at this fret (F314) */ capo?: number }
 /** a note: its string (0 the low E), its fret, its pitch, and its name in the chord */
 export interface Note { s: number; f: number; m: number; step: string; alter: number; octave: number }
 export interface Beat {
@@ -40,17 +41,20 @@ export const alterOf = (n: string) => [...n.slice(1)].reduce((a, x) => a + (({ '
 export function signature(k: Song4['key']): number { const f = FIFTHS[k.tonic[0]] + 7 * alterOf(k.tonic) + (k.mode ? [0, -2, -4, 1, -1][MODE[k.mode].at] : k.kind ? -3 : 0); return f > 7 ? f - 12 : f < -7 ? f + 12 : f; }
 
 const PC: Record<string, number> = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 };
-/** the notes of a shape, from the low string, each called what it is in its chord: E♯ is not F */
-export function notesOf(name: string, g: Frets): Note[] {
-  const own = chordOf(name)!.notes; return g.flatMap((f, s) => { if (f === null) return []; const m = TUNING[s] + f, n = own.find(x => pcOf(x) === mod(m, 12))!, alter = alterOf(n); return [{ s, f, m, step: n[0], alter, octave: (m - alter - PC[n[0]]) / 12 - 1 }]; });
+/** a song as it sounds over its capo (F314): the key, and each chord's name there; none on: as it is played */
+export interface Over { up: number; key: Song4['key']; name(n: string): string }
+export function overCapo({ capo: up = 0, key }: Pick<Song4, 'capo' | 'key'>): Over { if (!up) return { up, key, name: n => n }; const tonic = tonicName(mod(pcOf(key.tonic) + up, 12), key.kind, key.mode); return { up, key: { ...key, tonic }, name: n => moveNames([n], key.tonic, tonic)[0] }; }
+/** the notes of a shape, from the low string, each called what it is in its chord: E♯ is not F. `up`: over a capo, `name` what it sounds */
+export function notesOf(name: string, g: Frets, up = 0): Note[] {
+  const own = chordOf(name)!.notes; return g.flatMap((f, s) => { if (f === null) return []; const m = TUNING[s] + f + up, n = own.find(x => pcOf(x) === mod(m, 12))!, alter = alterOf(n); return [{ s, f, m, step: n[0], alter, octave: (m - alter - PC[n[0]]) / 12 - 1 }]; });
 }
 
 interface Stroke { at: number; to: number; notes: Note[]; stroke: Beat['stroke']; ring: boolean; dead?: boolean; slid?: boolean; chord?: number }
-function strokesOf(slots: Slot[], f: Feel): Stroke[] {
+function strokesOf(slots: Slot[], f: Feel, over?: Over): Stroke[] {
   let t = 0; const out: Stroke[] = [], bs = barsOf(slots, f.meter);
   slots.forEach((s, i) => {
     const a = t, to = Math.round((t += s.beats) * UNIT), g = writtenOn(s), at = (x: number) => Math.round((a + x) * UNIT); if (!g || !s.name) { out.push({ at: at(0), to, notes: [], stroke: null, ring: false }); return; }
-    const all = notesOf(s.name, g), ms = pitches(g), one = oneByOne(s, f), slid = !!slidBy(slots, i) && !one && !oneByOne(slots[i - 1], f) && slots[i - 1].rep === s.rep && !out[out.length - 1].dead, p = patternOf(s.strum ?? f.strum), bar = strumOf(p, false);
+    const all = over ? notesOf(over.name(s.name), g, over.up) : notesOf(s.name, g), ms = pitches(g), one = oneByOne(s, f), slid = !!slidBy(slots, i) && !one && !oneByOne(slots[i - 1], f) && slots[i - 1].rep === s.rep && !out[out.length - 1].dead, p = patternOf(s.strum ?? f.strum), bar = strumOf(p, false);
     const hits: Omit<Stroke, 'to'>[] = one ? broken(ms, s.beats).map(x => ({ at: at(x.at), notes: [all[ms.indexOf(x.m)]], stroke: null, ring: true }))
       : bar ? strummed(ms, a, s.beats, bar, bs, 0, p.own && (slid || !s.slid), slid).map(h => ({ at: at(h.at), notes: h.up ? all.slice(-h.ms.length) : all, stroke: h.up ? 'up' : 'down', ring: false, dead: h.dead })) : [{ at: at(0), notes: all, stroke: null, ring: false }];
     if (slid && bar && hits[0]?.at !== at(0)) hits.unshift({ at: at(0), notes: all, stroke: null, ring: false }); if (slid) hits[0].slid = !hits[0].stroke;
@@ -62,8 +66,9 @@ function strokesOf(slots: Slot[], f: Feel): Stroke[] {
 }
 const VALUE: [number, Beat['value'], boolean][] = [[48, 1, false], [36, 2, true], [24, 2, false], [18, 4, true], [12, 4, false], [9, 8, true], [6, 8, false], [3, 16, false]];
 
-export function scoreOf({ slots, feel }: Pick<Song4, 'slots' | 'feel'>): Bar[] {
-  const bs = barsOf(slots, feel.meter), all = strokesOf(slots, feel), last = all[all.length - 1]?.to ?? 0; if (!last) return [];
+/** `over`: its notes as they sound over the capo; else as the shapes are written */
+export function scoreOf({ slots, feel }: Pick<Song4, 'slots' | 'feel'>, over?: Over): Bar[] {
+  const bs = barsOf(slots, feel.meter), all = strokesOf(slots, feel, over), last = all[all.length - 1]?.to ?? 0; if (!last) return [];
   const reps = [...new Set(slots.flatMap(s => (s.rep ? [s.rep] : [])))].map(r => { const [a, z] = repeatAt(slots, r); return { a: Math.round(startOf(slots, a) * UNIT), z: Math.round((startOf(slots, z) + slots[z].beats) * UNIT), n: r.n }; });
   // (a repeat that starts or ends inside a bar cuts it in two, each with its own count)
   const z0 = bs.at(last / UNIT - 1e-6), end = (z0.a + z0.len) * UNIT, cuts = [...new Set([...Array(z0.i + 2).keys()].map(k => bs.nth(k).a * UNIT).concat(reps.flatMap(r => [r.a, r.z])))].sort((x, y) => x - y);

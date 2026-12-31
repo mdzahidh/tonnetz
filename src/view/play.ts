@@ -3,6 +3,7 @@
 // chord's bass. `voicing` is pure; the rest is Web Audio, one source a note.
 import { audioOut } from './audioOut';
 import { arriving, guitar, nearest } from './guitars';
+import { capo } from './capo';
 import { onBar, ruled, type Count } from './bars';
 import { strummed, swung, type Strum } from './strum';
 import { pcOf } from './theory';
@@ -84,7 +85,7 @@ function whenReady(begin: () => (() => void) | null, stopped: () => void): () =>
 export function playChords(chords: Sounding[], step: (i: number | null) => void, sec: number | number[] = 1.15): boolean {
   stopPlaying();
   const a = audio(); if (!a) return false;
-  const { c, bus } = a, live: Live = new Set(), timers: number[] = [], vs = voicing(chords);
+  const { c, bus } = a, live: Live = new Set(), timers: number[] = [], vs = voicing(chords).map(v => v.map(over => over + capo()));
   let over = false;
   const end = () => { if (over) return; over = true; stopNow = null; timers.forEach(clearTimeout); const t = c.currentTime;
     bus.gain.setValueAtTime(1, t); bus.gain.linearRampToValueAtTime(0, t + 0.06); live.forEach(o => { try { o.stop(t + 0.08); } catch { /* done */ } }); step(null); };
@@ -161,7 +162,8 @@ const AHEAD = 2.5;
  *  exact however busy the page is and a long song costs no more than a short one; and what is shown follows what is heard, not what the clock has got to */
 export function playSong(slots: Timed[], o: TimedPlay): (() => void) | null {
   stopPlaying();
-  const a = audio(); return a && whenReady(() => runSong(a, slots, o), () => o.done(false));
+  // (all that is played on the guitar sounds over its capo: F314)
+  const up = capo(), over = up ? slots.map(s => ({ ...s, notes: s.notes && s.notes.map(m => m + up) })) : slots, a = audio(); return a && whenReady(() => runSong(a, over, o), () => o.done(false));
 }
 /** one shape on the guitar as it is held, struck once and let ring: its notes from the lowest string up (F230); `done` when it is over */
 export const playShape = (ms: number[], done: () => void) => playSong([{ notes: ms, beats: 3 }], { bpm: 60, meter: 3, from: 0, click: () => false, again: () => false, tick: () => false, done });

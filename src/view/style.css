@@ -444,6 +444,9 @@ ul.facts { margin: 4px 0 0; padding-left: 18px; display: grid; gap: 4px; }
 .fd .fd-str.muted { stroke: var(--faint); stroke-width: 2.2; stroke-linecap: round; stroke-dasharray: 0 6; }   /* a muted string: round dots */
 .fd .fd-fret { stroke: var(--faint); stroke-width: 1.2; }
 .fd .fd-nut { stroke: var(--ink); stroke-width: 4; }
+/* the capo, over the nut (F314) */
+.fd-capo line { stroke: var(--accent); stroke-width: 9; stroke-linecap: round; }
+.capo-b { display: inline-flex; align-items: center; gap: 5px; height: 28px; margin-left: 4px; padding: 0 7px 0 9px; border: 1px solid var(--card-border); border-radius: var(--radius-sm); background: var(--card); color: var(--ink); font: inherit; font-size: var(--fs-small); font-weight: 600; white-space: nowrap; cursor: pointer; } .capo-b svg { width: 13px; height: 13px; } .capo-b:hover { background: var(--soft); } .capo-b.on { border-color: var(--accent); color: var(--accent); }
 .fd .fd-pos { font-size: 12px; font-weight: 700; fill: var(--ink); }
 .fd .fd-x { stroke: #dc2626; stroke-width: 2; stroke-linecap: round; }   /* a muted string: red, wherever a shape is drawn */
 .fd .fd-open { fill: var(--card); stroke: var(--ink); stroke-width: 1.6; }
@@ -1359,7 +1362,7 @@ svg.map .seam path, .seam-key path { fill: var(--accent); }
 .cbpm:focus { outline: 2px solid var(--accent); outline-offset: -1px; }
 .cmenu-host { position: relative; display: inline-flex; }
 .cmenu { position: absolute; z-index: 40; top: calc(100% + 5px); left: -6px; min-width: 220px; padding: 5px; background: var(--card); border: 1px solid var(--line-strong); border-radius: 10px; box-shadow: 0 8px 24px rgba(16, 24, 40, .16); }
-.cg-view .cmenu { left: auto; right: 0; } .cg-count .cmenu { overflow-y: auto; } .cmenu.up { top: auto; bottom: calc(100% + 5px); }
+.cg-view .cmenu { left: auto; right: 0; } :is(.cg-count, .cg-view) .cmenu { overflow-y: auto; } .cmenu.up { top: auto; bottom: calc(100% + 5px); }
 .cmenu button, .cmove { display: flex; gap: 10px; align-items: baseline; width: 100%; padding: 7px 9px; border: 0; border-radius: 7px; background: none; color: var(--ink); font: inherit; font-size: var(--fs-ui); text-align: left; cursor: pointer; }
 .cmenu button:hover, .cmove:hover { background: var(--soft); }
 /* chords typed in a row (F313) */

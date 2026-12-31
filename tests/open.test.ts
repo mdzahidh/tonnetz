@@ -122,7 +122,7 @@ describe('a file from another program (F272, COMP-10)', () => {
     expect(row(t).replace(/_end$/, '')).toMatch(/^C_Am_C_G_x3_D_E$/);
   });
   it('a capo and a lower tuning: chords by their shapes, and how much they sound away', async () => {
-    const capo = await best('a.gp', tex('\\capo 2 . (3.5 2.4 0.3 1.2 0.1).1 | (3.6 2.5 0.4 0.3 0.2 3.1).1')); expect(row(capo.t)).toBe('C_G'); expect(gripText(capo.t.slots[0].grip!)).toBe('x32010'); expect(capo.t.told).toEqual(['it has a capo at fret 2: the shapes are the same here, and sound a whole step lower']);
+    const capo = await best('a.gp', tex('\\capo 2 . (3.5 2.4 0.3 1.2 0.1).1 | (3.6 2.5 0.4 0.3 0.2 3.1).1')); expect(row(capo.t)).toBe('C_G'); expect(gripText(capo.t.slots[0].grip!)).toBe('x32010'); expect(capo.t.told).toEqual(['it has a capo at fret 2, and so has the guitar here']); expect(capo.t.capo).toBe(2);
     const low = await best('a.gp', tex('\\tuning Eb4 Bb3 Gb3 Db3 Ab2 Eb2 . (0.6 2.5 2.4 1.3 0.2 0.1).1')); expect(row(low.t)).toBe('E'); expect(low.t.told[0]).toMatch(/^its guitar is tuned a half step down: the shapes are the same here, and sound a half step higher$/);
     const drop = await best('a.gp', tex('\\tuning E4 B3 G3 D3 A2 D2 . (0.6 0.5 0.4).2 (2.6 3.5 2.4 0.3 1.2 0.1).2')); expect(row(drop.t)).toBe('D5.2_C/E.2'); expect(drop.t.told).toEqual([]);
   });
