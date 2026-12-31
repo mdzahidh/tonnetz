@@ -66,11 +66,12 @@
 .book-fig-torus .book-btn-play { min-width: 116px; }
 .book-torus-e { fill: none; stroke: var(--ink-2); stroke-width: 1.3; stroke-linecap: round; }
 .book-torus-e.min3 { stroke-dasharray: 2 4; }
-.book-torus-e.on { stroke: var(--accent); stroke-width: 3; stroke-dasharray: none; }
-.book-torus-e.rim { stroke: var(--accent); stroke-width: 3; stroke-dasharray: none; }
+/* green: the seam, as on the flat map; amber: what is picked, a family of lines or a note (F293) */
+.book-torus-e.rim { stroke: var(--accent); stroke-width: 6; }
+.book-torus-e.on { stroke: var(--mv-from); stroke-width: 3; stroke-dasharray: none; }
 .book-torus-n circle { fill: var(--card); stroke: var(--ink-2); stroke-width: 1.3; }
 .book-torus-n text { font-size: 11.5px; font-weight: 600; text-anchor: middle; fill: var(--ink); }
-.book-torus-n.lit circle { fill: var(--accent); stroke: var(--accent-strong); }
+.book-torus-n.lit circle { fill: var(--mv-from); stroke: var(--mv-from); }
 .book-torus-n.lit text { fill: var(--on-ink); }
 .book-tt-dot { fill: var(--card); stroke: var(--ink-2); stroke-width: 1.5; }
 .book-tt-dot.lit { fill: var(--accent); stroke: var(--accent-strong); }

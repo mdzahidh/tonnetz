@@ -93,7 +93,8 @@ function plainPainter(): Painter {
     const aspect = W / HT, c = camera(v, shot(aspect)), P = (a: number, b: number) => { const q = project(c, surface(onSheet(a, b, v.roll), v.roll, v.join), aspect); return { x: (W * (q[0] + 1)) / 2, y: (HT * (1 - q[1])) / 2, z: q[2] }; };
     const far = Math.max(...NOTES.map(n => Math.abs(P(n.a, n.b).z)), 0.01), fade = (z: number) => (far < 0.1 ? 1 : 0.58 + 0.42 * (z / far)).toFixed(2), items: { z: number; el: SVGElement }[] = [], taken: [number, number][] = [];
     for (const { u, v: w, way, rim } of EDGES) { const ps = Array.from({ length: 5 }, (_, i) => P(mix(u[0], w[0], i / 4), mix(u[1], w[1], i / 4))), z = ps[2].z;
-      items.push({ z: z - 0.02, el: S('path', { d: ps.map((q, i) => `${i ? 'L' : 'M'}${q.x.toFixed(1)} ${q.y.toFixed(1)}`).join(''), class: `book-torus-e ${way}${v.way === way ? ' on' : ''}${rim ? ' rim' : ''}`, opacity: fade(z) }) }); }
+      const d = ps.map((q, i) => `${i ? 'L' : 'M'}${q.x.toFixed(1)} ${q.y.toFixed(1)}`).join(''), line = (cls: string, under: number) => items.push({ z: z - under, el: S('path', { d, class: `book-torus-e ${cls}`, opacity: fade(z) }) });
+      if (rim) line('rim', 0.021); if (!rim || v.way === way) line(`${way}${v.way === way ? ' on' : ''}`, 0.02); }
     for (const q of seen(v, c, aspect).sort((a, b) => b.z - a.z)) { const x = (W * (q.x + 1)) / 2, y = (HT * (1 - q.y)) / 2, clear = q.front && !taken.some(([i, j]) => Math.hypot(i - x, j - y) < 24); if (clear) taken.push([x, y]);
       const g = S('g', { class: `book-torus-n${q.n.pc === v.lit ? ' lit' : ''}`, opacity: fade(q.z), 'data-n': plainName(q.n.name), transform: `translate(${x.toFixed(1)} ${y.toFixed(1)})` });
       g.append(S('circle', { r: clear ? 12 : 3 }), ...(clear ? [S('text', { y: 4 }, q.n.name)] : [])); items.push({ z: q.z, el: g }); }

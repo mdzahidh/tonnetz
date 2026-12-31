@@ -4,6 +4,7 @@
 // computed by the app's code, against the spec's tables and their derivations; each figure drawn in a page and its
 // main control answering.
 import { describe, expect, it } from 'vitest';
+import { readFileSync } from 'node:fs';
 import { ALL_CHAPTERS, unbuilt } from '../src/book/book';
 
 const hooks = (level: 'beginner' | 'intermediate' | 'advanced' = 'beginner') => ({ markdown: (t: string) => { const p = document.createElement('p'); p.textContent = t; return [p]; }, level, show() {}, go() {} });
@@ -293,6 +294,14 @@ describe('the figures in a page answer their controls', () => {
     expect(to(1000)).toBe('A torus: no edge anywhere. The 5ths run round the ring the long way: twelve steps and home. That is the circle of 5ths.');
     (el.querySelector('.book-seg button[data-v=maj3]') as HTMLButtonElement).click(); expect(said()).toMatch(/three steps and home\.$/);
     expect(el.querySelector('.book-btn-play')!.textContent).toBe('Unroll it');
+  });
+  it('the map rolled up: the seam and the lines brought out are never one color, and a line along the seam shows both (F293)', async () => {
+    const { el } = await mount('torus-3d', { way: '5ths' }, 'intermediate'), all = [...el.querySelectorAll('path.book-torus-e')], at = (c: string) => all.filter(p => p.matches(c)).map(p => p.getAttribute('d'));
+    expect(at('.rim').length).toBe(30); expect(at('.on').length).toBe(48); expect(at('.rim').filter(d => at('.on').includes(d)).length).toBe(24);   // (the top and bottom rows are 5ths and seam; the two ends, seam alone)
+    expect(at('.rim.on')).toEqual([]);
+    const css = readFileSync('src/book/figures/figures35.css', 'utf8'), ink = (c: string) => css.match(new RegExp(`\\.book-torus-${c}[^{]*\\{[^}]*?(?:stroke|fill): var\\((--[a-z-]+)\\)`))![1];
+    expect(ink('e\\.on')).toBe(ink('n\\.lit')); expect(ink('e\\.on')).not.toBe(ink('e\\.rim'));
+    const gl = readFileSync('src/book/figures/sheet3d.ts', 'utf8'), token = (k: string) => gl.match(new RegExp(`\\b${k}: '(--[a-z-]+)'`))![1]; expect([token('accent'), token('pick')]).toEqual([ink('e\\.rim'), ink('e\\.on')]);
   });
   it('flip: an edge flips the chord and draws the move; start again returns', async () => {
     const { el } = await mount('flip', { key: 'C', chord: 'C' });

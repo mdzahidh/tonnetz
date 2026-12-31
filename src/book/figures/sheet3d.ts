@@ -115,19 +115,20 @@ in vec4 at; in vec3 rim; out vec2 ab; flat out vec2 kind; flat out vec3 edge; ou
 void main() { vec3 n; vec3 p = turned(surface(onSheet(at.xy), n) - mid); ab = at.xy; kind = at.zw; edge = rim; nrm = turned(n); pos = p; gl_Position = lens(p); }`;
 const SHEET_F = `${COMMON}
 in vec2 ab; flat in vec2 kind; flat in vec3 edge; in vec3 nrm, pos; out vec4 color;
-uniform vec3 paper, ink, major, minor_, accent; uniform vec3 way; uniform float picked;   // way: the 5ths, the major 3rds, the minor 3rds, each 1 when it is the one brought out
+uniform vec3 paper, ink, major, minor_, accent, pick; uniform vec3 way; uniform float picked;   // way: the 5ths, the major 3rds, the minor 3rds, each 1 when it is the one brought out
 void main() {
   float lean = (1. - roll) * .5;
   vec3 g = vec3(ab.y, ab.x, ab.x + ab.y), k = vec3(1. / grid.y, length(vec2(1. / grid.x, lean / grid.y)), length(vec2(1. / grid.x, (1. - lean) / grid.y)));   // (each family of lines: its count, and how fast it runs)
-  vec3 d = abs(fract(g + .5) - .5) / k, aa = fwidth(g) / k * .8, w = mix(vec3(.028), mix(vec3(.02), vec3(.075), way), picked);
+  vec3 d = abs(fract(g + .5) - .5) / k, aa = fwidth(g) / k * .8, w = mix(vec3(.028), mix(vec3(.02), vec3(.06), way), picked);
   vec3 on = 1. - smoothstep(max(w - aa, 0.), w + aa, d);
   on.z *= mix(smoothstep(.25, .45, abs(fract(ab.y * 9.) - .5) * 2. ), 1., way.z);
   on *= mix(vec3(1.), mix(vec3(.3), vec3(1.), way), picked);
   bool back = !gl_FrontFacing;
   vec3 c = mix(paper, kind.x > .5 ? major : minor_, kind.y > .5 ? 1. : .42); c = mix(c, ink, .1 * (back ? 1. - roll : roll));   // (the far face a shade darker, to be told from the near one: the back while flat, the inside of the tube)
   float line = max(on.x, max(on.y, on.z)), out_ = max(on.x * way.x, max(on.y * way.y, on.z * way.z)) * picked;
-  c = mix(c, mix(paper, ink, .8), line * .9); c = mix(c, accent, out_);
-  vec3 rimmed = (1. - smoothstep(max(vec3(.085) - aa, 0.), vec3(.085) + aa, d)) * edge; c = mix(c, accent, max(rimmed.x, max(rimmed.y, rimmed.z)) * .75);   // (the edges that meet, as the flat map frames them)
+  c = mix(c, mix(paper, ink, .8), line * .9);
+  vec3 rimmed = (1. - smoothstep(max(vec3(.12) - aa, 0.), vec3(.12) + aa, d)) * edge; c = mix(c, accent, max(rimmed.x, max(rimmed.y, rimmed.z)) * .75);   // (the edges that meet, in green, as the flat map frames them)
+  c = mix(c, pick, out_);   // (the lines brought out, in the color of what is picked; where one is the seam too, the seam shows on both sides of it, F293)
   vec3 n = normalize(back ? -nrm : nrm); float lit = .7 + .36 * max(dot(n, normalize(vec3(-.35, .62, .7))), 0.);
   color = vec4(c * mix(1., min(lit, 1.03), smoothstep(0., .5, roll)), 1.); }`;
 const NAME_V = `${COMMON}
@@ -138,9 +139,9 @@ void main() { vec3 n; vec3 p = surface(onSheet(at.xy), n); float side = toward(p
   p = surface(onSheet(at.xy) + q * half_, n); vec3 e = turned(p + n * ${LIFT.toFixed(3)} * side - mid);
   face = side * toward(p, n); uv = (at.zw + vec2(q.x * side * stand * .5 + .5, .5 - q.y * stand * .5)) / cells; what = tag.xy; gl_Position = lens(e); }`;
 const NAME_F = `${COMMON}
-in vec2 uv; flat in vec2 what; in float face; out vec4 color; uniform sampler2D names; uniform vec3 paper, ink, accent, onAccent; uniform float lit;
+in vec2 uv; flat in vec2 what; in float face; out vec4 color; uniform sampler2D names; uniform vec3 paper, ink, pick, onAccent; uniform float lit;
 void main() { if (face < 0.) discard; vec4 t = texture(names, uv);
-  bool chosen = what.x >= 0. && abs(what.x - lit) < .5; vec3 disc = chosen ? accent : paper, mark = chosen ? onAccent : ink;
+  bool chosen = what.x >= 0. && abs(what.x - lit) < .5; vec3 disc = chosen ? pick : paper, mark = chosen ? onAccent : ink;
   float a = max(t.r, t.g) * smoothstep(0., .25, face) * what.y; color = vec4(mix(disc, mark, t.r / max(max(t.r, t.g), .001)) * a, a); }`;
 
 /** every name once, as masks: red the ink (letters, the ring), green the note's disc */
@@ -153,7 +154,7 @@ function nameSheet(): { pic: HTMLCanvasElement; cells: number; at: Map<string, [
     c.fillStyle = '#f00'; c.font = `${note ? 600 : 700} ${note ? 68 : 60}px Inter, system-ui, -apple-system, "Segoe UI", sans-serif`; c.fillText(s, x, y + 3, note ? 108 : 150); });
   return { pic, cells, at };
 }
-const INK = { paper: '--map-bg', ink: '--map-ink', major: '--maj-soft', minor_: '--min-soft', accent: '--accent', onAccent: '--on-ink' } as const;
+const INK = { paper: '--map-bg', ink: '--map-ink', major: '--maj-soft', minor_: '--min-soft', accent: '--accent', pick: '--mv-from', onAccent: '--on-ink' } as const;
 
 /** the sheet drawn with WebGL 2 on a canvas; null where the browser has none */
 export function glPainter(label: string): Painter | null {

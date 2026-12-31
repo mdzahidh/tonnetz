@@ -70,7 +70,7 @@ That is why notes and chords appear on the map more than once. The app draws the
 On the pure grid, twins are one of Chapter 7's commas apart. Under your fingers they are one place.
 
 ::figure torus-3d
-  > The app's map, twelve 5ths across and three major 3rds up. Press "Roll it up", or move the slider: its top row meets its bottom row in front of you and it is a tube, then the tube's two ends meet. Drag to turn it, and click a note to light its three copies. "5ths" and the two 3rds bring out one family of lines. On the ring no line is true to length any more, which is why the app draws the map flat.
+  > The app's map, twelve 5ths across and three major 3rds up. Press "Roll it up", or move the slider: its top row meets its bottom row in front of you and it is a tube, then the tube's two ends meet. The green lines are the edges that meet. Drag to turn it, and click a note to light its three copies. "5ths" and the two 3rds bring out one family of lines. On the ring no line is true to length any more, which is why the app draws the map flat.
 
 A surface like this, a ring with a hole, is called a **torus**. It has no edge and no corner: whichever way you walk, you come back. Every chord and every chord change your fretboard can play is somewhere on it.
 
