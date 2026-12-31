@@ -1375,6 +1375,7 @@ svg.map .seam path, .seam-key path { fill: var(--accent); }
 .cline { position: absolute; border-left: 1.5px solid var(--line-strong); padding-left: 12px; font-size: var(--fs-caption); line-height: 16px; color: var(--mute); }
 .composer.inrows .cscroll { overflow: hidden scroll; overscroll-behavior: contain; } .composer.inrows .ctrack { touch-action: pan-y; }
 .cline.rep { padding-left: 21px; }
+.cline b { margin-left: 6px; color: var(--ink); font-size: var(--fs-small); }   /* where the meter changes */
 /* a repeat's two signs, ‖: and :‖: the thick line down the row, the thin one and the dots in the strip of bar numbers */
 .crep { position: absolute; z-index: 2; width: 0; pointer-events: none; color: var(--ink); } .crep::before { content: ''; position: absolute; top: 0; bottom: 6px; left: 0; width: 3.5px; background: currentColor; } .crep.z::before { left: -3.500px; }
 .crepg { position: absolute; top: 1px; left: 3px; display: inline-flex; align-items: center; gap: 3px; height: 17px; padding-right: 3px; background: var(--card); cursor: ew-resize; pointer-events: auto; touch-action: none; } .crep.z .crepg { left: auto; right: 3px; padding: 0 0 0 4px; }

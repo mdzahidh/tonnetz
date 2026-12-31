@@ -3,7 +3,8 @@
 // chord's bass. `voicing` is pure; the rest is Web Audio, one source a note.
 import { audioOut } from './audioOut';
 import { arriving, guitar, nearest } from './guitars';
-import { strummed, swung, type Stroke } from './strum';
+import { onBar, ruled, type Count } from './bars';
+import { strummed, swung, type Strum } from './strum';
 import { pcOf } from './theory';
 import { voiceMoves } from './transitions';
 
@@ -109,7 +110,7 @@ export function playChords(chords: Sounding[], step: (i: number | null) => void,
 
 // ---------------------------------------------------------------- in time (the Composer)
 /** `start`: the beat it stands at on the timeline, where a repeat plays it at another (the metronome counts the bars as written) */
-export interface Timed { notes: number[] | null; beats: number; start?: number; /** a note at a time, not together (a triad, F211) */ broken?: boolean; /** the strokes of a bar it is strummed with; none: struck once (F212) */ strum?: Stroke[] | null; /** only as that pattern has it (one's own, F276) */ exact?: boolean; /** slid into from the one before, its strings still ringing, not struck (F295) */ slid?: boolean; /** its eighths long and short (F213) */ shuffle?: boolean; /** its length as written, where a shuffle moves an end of it (F269) */ written?: number }
+export interface Timed { notes: number[] | null; beats: number; start?: number; /** a note at a time, not together (a triad, F211) */ broken?: boolean; /** the strokes of a bar it is strummed with; none: struck once (F212) */ strum?: Strum | null; /** only as that pattern has it (one's own, F276) */ exact?: boolean; /** slid into from the one before, its strings still ringing, not struck (F295) */ slid?: boolean; /** its eighths long and short (F213) */ shuffle?: boolean; /** its length as written, where a shuffle moves an end of it (F269) */ written?: number }
 /** what sounds together: from the lowest note, or on an upstroke from the highest; `rings`: how long each, where they differ */
 export interface Sound { at: number; beats: number; ms: number[]; rings?: number[]; up?: boolean; loud?: number; /** the strings muted (a chuck): no pitch to speak of */ dead?: true; /** where each string slides to another pitch: when, in beats from the stroke, and to how many half steps from its own (F295) */ bends?: [at: number, to: number][][] }
 /** three notes one at a time, up and back (low, middle, high, middle) in eighth notes, begun afresh with each chord; quicker in a chord too short for all
@@ -130,17 +131,17 @@ function ringOver(slots: Timed[], hits: Sound[][], end: number[], slid: boolean[
 }
 /** what sounds when, in beats from `from`: each slot's notes (the rest of one it starts inside), and the metronome's
  *  clicks, the first of each bar marked. Pure */
-export function schedule(slots: Timed[], from: number, meter: number): { notes: Sound[]; clicks: { at: number; first: boolean }[]; end: number } {
-  let t = 0, last: Sound[] = []; const ends: number[] = [], slid: boolean[] = [];
+export function schedule(slots: Timed[], from: number, meter: Count): { notes: Sound[]; clicks: { at: number; first: boolean }[]; end: number } {
+  const bs = ruled(meter); let t = 0, last: Sound[] = []; const ends: number[] = [], slid: boolean[] = [];
   /** a slot's strokes; `on`: slid into, the strings of the one before still ringing */
-  const struck = (s: Timed, on: boolean): Sound[] => { const a = t; t += s.beats; ends.push(t - from); const b = Math.max(a, from); if (s.notes?.length === 3 && s.broken) return broken(s.notes, s.beats, s.shuffle, (s.start ?? a) % 1 > 1e-6, s.written).filter(x => a + x.at >= from - 1e-6).map(x => ({ at: a + x.at - from, beats: x.beats, ms: [x.m] })); if (on && !s.strum) return []; if (s.notes && s.strum && t > b) return strummed(s.notes, s.start ?? a, s.beats, s.strum, meter, b - a, s.exact && (on || !s.slid), on).map(h => ({ ...h, at: a + h.at - from })); return s.notes && t > b ? [{ at: b - from, beats: t - b, ms: s.notes }] : []; };
+  const struck = (s: Timed, on: boolean): Sound[] => { const a = t; t += s.beats; ends.push(t - from); const b = Math.max(a, from); if (s.notes?.length === 3 && s.broken) return broken(s.notes, s.beats, s.shuffle, (s.start ?? a) % 1 > 1e-6, s.written).filter(x => a + x.at >= from - 1e-6).map(x => ({ at: a + x.at - from, beats: x.beats, ms: [x.m] })); if (on && !s.strum) return []; if (s.notes && s.strum && t > b) return strummed(s.notes, s.start ?? a, s.beats, s.strum, bs, b - a, s.exact && (on || !s.slid), on).map(h => ({ ...h, at: a + h.at - from })); return s.notes && t > b ? [{ at: b - from, beats: t - b, ms: s.notes }] : []; };
   const hits = slots.map(s => { const on = !!s.slid && !!last.length && !last[last.length - 1].dead; slid.push(on); return (last = struck(s, on)); });
   ringOver(slots, hits, ends, slid); const notes = hits.flat();
   const clicks: { at: number; first: boolean }[] = []; let u = 0;
-  for (const s of slots) { const w = s.start ?? u, off = Math.ceil(w - 1e-6) - w; for (let k = off; k < s.beats - 1e-6; k++) if (u + k >= from - 1e-6) clicks.push({ at: u + k - from, first: Math.round(w + k) % meter === 0 }); u += s.beats; }
+  for (const s of slots) { const w = s.start ?? u, off = Math.ceil(w - 1e-6) - w; for (let k = off; k < s.beats - 1e-6; k++) if (u + k >= from - 1e-6) clicks.push({ at: u + k - from, first: onBar(bs, Math.round(w + k)) }); u += s.beats; }
   return { notes, clicks, end: Math.max(0, t - from) };
 }
-export interface TimedPlay { bpm: number; meter: number; from: number; click(): boolean; again(): boolean;
+export interface TimedPlay { bpm: number; meter: Count; from: number; click(): boolean; again(): boolean;
   /** on every frame, the beat heard, and the beat whose chord to draw now: a little on, by the time a new chord takes to
    *  be drawn, so that it is seen as it is heard. True when a new one was drawn (it is timed) */
   tick(beat: number, draw: number): boolean;

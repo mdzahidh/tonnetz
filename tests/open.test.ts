@@ -11,7 +11,7 @@ import { openFile, Unread } from '../src/view/openFile';
 import type { Song4 } from '../src/view/score';
 import { readStruck } from '../src/view/sheet';
 import { schedule } from '../src/view/play';
-import { gripOf, gripText, passes, readSong, writeSong } from '../src/view/song';
+import { barsOf, gripOf, gripText, passes, readSong, writeSong } from '../src/view/song';
 import { timed } from '../src/view/timed';
 import { PATTERNS } from '../src/view/strum';
 import { pcOf } from '../src/view/theory';
@@ -47,13 +47,17 @@ describe('a file from another program (F272, COMP-10)', () => {
       await back('C_Am_s.sixteenths_F_G_s_C_Am', { shuffle }); await back('C_Am_F_s.-D-D-D-D_G_G_s_C', { strum: 'downs', shuffle }); await back('C_s.D-dUD-dU_Am_F_s_G_C_Am', { shuffle }); await back('C_G_C', { strum: '-D-D-D', meter: 3, shuffle });
       await back('x2_C_s.eighths_Am_end_s_F_G_C', { shuffle }); await back('C_Am.3h_F.4h_G', { shuffle }); }
   });
-  it('a bar of eight beats is two of the Composer’s, each with its own strokes, and 6/4 two of three (F282)', async () => {
+  it('a bar of the file is a bar here, with its own strokes: 8/4, 6/4, and a song whose meter changes, a chord tied over into the shorter bar (F282, F296)', async () => {
     const A = '(0.6 2.5 2.4 0.3 0.2 0.1)', D = '(x.6 0.5 0.4 2.3 3.2 2.1)'.replace('x.6 ', ''), half = (c: string) => `${c}.4 ${c}.8 ${c}.4 ${c}.8 ${c}.4`, late = (c: string) => `${c}.8 ${c}.4 ${c}.8 ${c}.4 ${c}.4`;
-    const o = await best('a.gp', tex(`\\ts 8 4 ${half(A)} ${late(A)} | ${half(D)} ${late(D)}`)); expect(o.t.meter).toBe(4); expect(o.t.strum).toBe('D-DU-UD-'); expect(strummedRow(o.t)).toBe('Em_s.DU-UD-D-_Em_s_D/A_s.DU-UD-D-_D/A'); expect(o.t.told).toEqual(['its bars of 8/4 are two bars each here, so its bar 2 is bar 3']);
-    const six = await best('a.gp', tex(`\\ts 6 4 ${A}.4 ${A} ${A} ${A} ${A} ${A} | ${D}.4 ${D} ${D} ${D} ${D} ${D}`)); expect([six.t.meter, six.t.strum, strummedRow(six.t)]).toEqual([3, 'downs', 'Em_Em_D/A_D/A']);
+    const o = await best('a.gp', tex(`\\ts 8 4 ${half(A)} ${late(A)} | ${half(D)} ${late(D)}`)); expect(o.t.meter).toBe(8); expect(o.t.strum).toBe('8:D-DU-UD-DU-UD-D-'); expect(strummedRow(o.t)).toBe('Em_D/A'); expect(o.t.told).toEqual([]);
+    const six = await best('a.gp', tex(`\\ts 6 4 ${A}.4 ${A} ${A} ${A} ${A} ${A} | ${D}.4 ${D} ${D} ${D} ${D} ${D}`)); expect([six.t.meter, six.t.strum, strummedRow(six.t)]).toEqual([6, 'downs', 'Em_D/A']);
+    const tied = A.replace(/\d+\./g, '-.'), eight = `${A}.4 ${A} ${A} ${A} ${A} ${A} ${A} ${A}`, m = (await best('a.gp', tex(`\\ts 8 4 ${eight} | ${eight} | ${D}.1 ${D}.1 | \\ts 2 4 ${tied.replace(A, D).replace(/\(.*\)/, '(-.5 -.4 -.3 -.2 -.1)')}.2 | \\ts 6 4 ${A}.4 ${A} ${A} ${A} ${A} ${A} | \\ts 8 4 ${eight}`))).t;
+    expect(m.meter).toBe(8); const bs = barsOf(m.slots, 8); expect([0, 1, 2, 3, 4, 5, 6].map(i => [bs.nth(i).a, bs.nth(i).len])).toEqual([[0, 8], [8, 8], [16, 8], [24, 2], [26, 6], [32, 8], [40, 8]]);
+    expect(heard(m)).toBe([...Array(16).keys(), 16, 20, ...[...Array(14).keys()].map(k => 26 + k)].join(' ')); expect(m.told).toEqual([]);
+    const s: Song4 = { slots: m.slots, feel: { meter: 8, strum: m.strum!, flat: true, shuffle: false }, bpm: 100, sound: 'nylon', key: { tonic: 'G', kind: '' }, title: 'A song' }; for (const [n, f] of [['b.gp', guitarProOf(s)], ['b.musicxml', musicXmlOf(s)]] as const) { const b = (await best(n, f)).t; expect([b.meter, strummedRow(b)], n).toEqual([8, strummedRow(m)]); expect(heard(b)).toBe(heard(m)); }
   });
   /** every stroke the Composer plays: when, in beats, and its notes, lowest first ("x": muted) */
-  const heard = (t: { slots: Song4['slots']; meter: 3 | 4; strum: string | null; shuffle: boolean }) => schedule(timed(readSong(writeSong(t.slots, t.meter), t.meter), passes(t.slots), { meter: t.meter, strum: t.strum ?? 'usual', flat: true, shuffle: t.shuffle }), 0, t.meter).notes.map(n => `${n.at}${n.dead ? 'x' : ''}`).join(' ');
+  const heard = (t: { slots: Song4['slots']; meter: number; strum: string | null; shuffle: boolean }) => schedule(timed(readSong(writeSong(t.slots, t.meter), t.meter), passes(t.slots), { meter: t.meter, strum: t.strum ?? 'usual', flat: true, shuffle: t.shuffle }), 0, barsOf(t.slots, t.meter)).notes.map(n => `${n.at}${n.dead ? 'x' : ''}`).join(' ');
   const G = '(3.6 2.5 0.4 0.3 3.2 3.1)', D = '(5.5 4.4 0.3 5.2 5.1)', X = '(x.5 x.4 x.3 x.2 x.1)';
   it('F285: a chord with no plain name keeps its shape and is played, through a link too', async () => {
     const { t } = await best('a.gp', tex(`${G}.2 ${G}.2 | ${D}.2 ${D}.2`)); expect(t.slots.map(s => [s.name, s.grip && gripText(s.grip)])).toEqual([['G', '320033'], ['D F♯ G E A', 'x54055']]);
@@ -96,6 +100,11 @@ describe('a file from another program (F272, COMP-10)', () => {
     expect(o.t.told.join('; ')).toMatch(/^1 bar with no chord named or strummed: a rest; 1 chord with no plain name: written as its notes, played as in the file/);
     await expect(openFile(file('riff.gp', tex('3.6.4 5.6 3.5 5.5 | 3.1.1')))).rejects.toThrow(/No chords in riff\.gp/);
   });
+  it('F297: where the part with most chords rests and another plays, both together come first, and that is said; not where they are tuned apart', async () => {
+    const two = (tune = '') => tex(`\\track "One" ${G}.1 | ${D}.1 | ${G}.1 | r.1 | r.1 | r.1 | ${G}.1 \\track "Two" ${tune} r.1 | ${D}.1 | r.1 | r.1 | (3.5 2.4 0.3 1.2 0.1).1 | ${G}.1 | r.1`), o = await best('a.gp', two());
+    expect(o.parts.map(p => p.name)).toEqual(['One, and Two where it rests', 'One', 'Two']); expect(row(o.t)).toBe('G_D F# G E A_G_r_C_G_G'); expect(o.t.said(false, false, false)).toMatch(/Where One rests, the chords are those of Two: in bars 5 and 6\./); expect(o.parts[1].take().said(false, false, false)).not.toMatch(/those of/);
+    expect((await best('a.gp', two('\\tuning D4 A3 F3 C3 G2 D2 .'))).parts.map(p => p.name)).toEqual(['One', 'Two']);
+  });
   it('a silence inside a bar is the chord’s own; a bar of nothing in a strummed part is a rest, and the chord comes back after it', async () => {
     const { t } = await best('a.gp', tex('(3.5{ch "C"} 2.4 0.3 1.2 0.1).4 r (3.5 2.4 0.3 1.2 0.1) r | r.1 | (3.5 2.4 0.3 1.2 0.1).1').slice()); expect(row(t)).toBe('C_r_C');
   });
@@ -112,9 +121,10 @@ describe('a file from another program (F272, COMP-10)', () => {
     const low = await best('a.gp', tex('\\tuning Eb4 Bb3 Gb3 Db3 Ab2 Eb2 . (0.6 2.5 2.4 1.3 0.2 0.1).1')); expect(row(low.t)).toBe('E'); expect(low.t.told[0]).toMatch(/1 half step lower/);
     const drop = await best('a.gp', tex('\\tuning E4 B3 G3 D3 A2 D2 . (0.6 0.5 0.4).2 (2.6 3.5 2.4 0.3 1.2 0.1).2')); expect(row(drop.t)).toBe('D5.2_C/E.2'); expect(drop.t.told).toEqual([]);
   });
-  it('6/8 is a shuffle in 4/4, the same beats; 5/4 keeps every length and says so', async () => {
-    const six = await best('a.gp', tex('\\tempo 90 . \\ts 6 8 (3.5 2.4 0.3 1.2 0.1).2{d} | (0.5 2.4 2.3 1.2 0.1).2{d}')); expect([row(six.t), six.t.meter, six.t.bpm, six.t.shuffle]).toEqual(['C.2_Am.2', 4, 60, true]); expect(six.t.told[0]).toMatch(/^6\/8 is written here as 4\/4 with a shuffle/);
-    const five = await best('a.gp', tex('\\ts 5 4 (3.5 2.4 0.3 1.2 0.1).2{d} (0.5 2.4 2.3 1.2 0.1).2 | (3.5 2.4 0.3 1.2 0.1).2{d} (0.5 2.4 2.3 1.2 0.1).2')); expect(five.t.slots.reduce((n, s) => n + s.beats, 0)).toBe(10); expect(five.t.told[0]).toMatch(/^it is in 5\/4/);
+  it('6/8 is two beats in a shuffle, a bar for a bar; 5/4 is 5/4; 7/8, no whole number of beats, keeps every length and says so', async () => {
+    const six = await best('a.gp', tex('\\tempo 90 . \\ts 6 8 (3.5 2.4 0.3 1.2 0.1).2{d} | (0.5 2.4 2.3 1.2 0.1).2{d}')); expect([row(six.t), six.t.meter, six.t.bpm, six.t.shuffle]).toEqual(['C_Am', 2, 60, true]); expect(six.t.told[0]).toMatch(/^6\/8 is written here as 2\/4 with a shuffle/);
+    const five = await best('a.gp', tex('\\ts 5 4 (3.5 2.4 0.3 1.2 0.1).2{d} (0.5 2.4 2.3 1.2 0.1).2 | (3.5 2.4 0.3 1.2 0.1).2{d} (0.5 2.4 2.3 1.2 0.1).2')); expect(five.t.slots.reduce((n, s) => n + s.beats, 0)).toBe(10); expect([five.t.meter, five.t.told]).toEqual([5, []]);
+    const odd = await best('a.gp', tex('\\ts 7 8 (3.5 2.4 0.3 1.2 0.1).2 (0.5 2.4 2.3 1.2 0.1).4{d} | (3.5 2.4 0.3 1.2 0.1).2 (0.5 2.4 2.3 1.2 0.1).4{d}')); expect([odd.t.meter, odd.t.slots.reduce((n, s) => n + s.beats, 0)]).toEqual([4, 7]); expect(odd.t.told[0]).toMatch(/^it is in 7\/8/);
   });
   const xml = (measures: string, attr = '') => `<?xml version="1.0"?><!DOCTYPE score-partwise PUBLIC "-//Recordare//DTD MusicXML 3.1 Partwise//EN" "http://www.musicxml.org/dtds/partwise.dtd"><score-partwise version="3.1"><movement-title>Tune</movement-title><part-list><score-part id="P1"><part-name>Voice</part-name></score-part></part-list><part id="P1">${measures.replace('<measure number="1">', `<measure number="1"><attributes><divisions>2</divisions><key><fifths>-3</fifths><mode>minor</mode></key><time><beats>4</beats><beat-type>4</beat-type></time>${attr}</attributes>`)}</part></score-partwise>`;
   const note = (d: number, p = 'G', o = 4) => `<note><pitch><step>${p}</step><octave>${o}</octave></pitch><duration>${d}</duration></note>`, sym = (r: string, kind: string, more = '', a = 0) => `<harmony><root><root-step>${r}</root-step>${a ? `<root-alter>${a}</root-alter>` : ''}</root><kind text="?">${kind}</kind>${more}</harmony>`;

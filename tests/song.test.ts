@@ -5,8 +5,8 @@ import { chordOf } from '../src/view/chordRead';
 import { tonicName } from '../src/view/homeMap';
 import { broken, heard, schedule } from '../src/view/play';
 import { chordsOf, modeOf, progressionsOf } from '../src/view/progressions';
-import { beatsSaid, canPush, clear, clearSpan, gripOf, gripText, isTriad, lengthOf, LONGEST, MOST, moveInto, moveNames, moveSong, moveSpan, moveTo, passes, passesOf, plays, push, put, putAt, putPassage, readSong, remove, removeRest, removeSpan, repeatPassage, setLength, setStart, slidBy, slideOf, slotAt, split, startOf, strumSpan, swungSlots, usualGrip, writeSong, type Song } from '../src/view/song';
-import { nameOf, patternOf, PATTERNS, STRUM, strokes, strummed, inMeter, isOwn } from '../src/view/strum';
+import { barsOf, beatsSaid, canPush, clear, clearSpan, gripOf, gripText, isTriad, lengthOf, LONGEST, meterRun, meterSpan, MOST, moveInto, moveNames, moveSong, moveSpan, moveTo, passes, passesOf, plays, push, put, putAt, putPassage, readSong, remove, removeRest, removeSpan, repeatPassage, setLength, setStart, slidBy, slideOf, slotAt, split, startOf, strumSpan, swungSlots, usualGrip, writeSong, type Song } from '../src/view/song';
+import { nameOf, patternOf, PATTERNS, STRUM, strokes, strummed, inMeter, isOwn, barIn, ownId, readOwn } from '../src/view/strum';
 import { barOf, counted, pressed } from '../src/view/strumMenu';
 import { pcOf } from '../src/view/theory';
 import { timed } from '../src/view/timed';
@@ -252,6 +252,23 @@ describe('strums of one’s own (F276, DO-32)', () => {
     const A = G.map(m => m + 2), end = (x: ReturnType<typeof plan>) => { const n = x.find(h => h.at === 3)!; return n.at + Math.max(...n.rings!); };
     expect(end(plan(s(G, 'D-DUDUD-', 0), s(A, '-UDUDUDU', 4)))).toBe(4); expect(end(plan(s(G, 'D-DUDUD-', 0), s(null, '-UDUDUDU', 4)))).toBe(4); expect(end(plan(s(G, 'D-DUDUD-', 0), s(G, '-u-U-U-U', 4)))).toBe(4.5); expect(end(plan(s(G, 'D-DUDUD-', 0), s(G, '-------U', 4), s(G, 'D-------', 8)))).toBe(8);
     expect(schedule([s(G, 'D-DUDUD-', 0), s(G, '-UDUDUDU', 4)], 2.5, 4).notes.find(n => n.at === 0.5)!.rings).toEqual(last.rings);
+  });
+  it('F296: a strum in a bar of any length is put together in threes and fours; one’s own says its beats, and is cut or begun again', () => {
+    const say = (id: string, n: number) => barIn(patternOf(id), n); expect(say('usual', 8)).toBe('D-DU-UDUD-DU-UDU'); expect(say('usual', 5)).toBe('D-DUDUD-DU'); expect(say('usual', 6)).toBe('D-DUDUD-DUDU'); expect(say('usual', 7)).toBe('D-DU-UDUD-DUDU'); expect(say('usual', 2)).toBe('D-DU'); expect(say('once', 8)).toBeNull();
+    for (const p of PATTERNS) for (let n = 1; n <= 12; n++) { const b = barIn(p, n); if (b) expect(b.length % n, `${p.id} ${n}`).toBe(0); }
+    expect(readOwn('8:D-DUDUD--UDUDUDU')).toEqual({ beats: 8, bar: 'D-DUDUD--UDUDUDU' }); expect(readOwn('D-DUDUD--UDUDUDU')!.beats).toBe(4); for (const bad of ['8:D-DU', '13:' + 'D'.repeat(26), ':D-DU-UDU', '0:', '5:D']) expect(isOwn(bad), bad).toBe(false);
+    expect(ownId('D-DU', 2)).toBe('2:D-DU'); expect(ownId('D-DU-UDU', 4)).toBe('D-DU-UDU'); expect(inMeter('8:D-DUDUD--UDUDUDU', 6)).toBe('D-DUDUD--UDU'); expect(inMeter('D-DU-UDU', 8)).toBe('D-DU-UDUD-DU-UDU');
+  });
+  it('F296: a song whose meter changes: its bars, the metronome’s first beats, a pushed chord bringing the new count; kept in a link, through edits', () => {
+    const row = 'G.8_G.7h_m.6_C.6h_D.6_m_G.8', s = readSong(row, 8), bs = barsOf(s, 8); expect([0, 1, 2, 3, 4, 5].map(i => [bs.nth(i).a, bs.nth(i).len])).toEqual([[0, 8], [8, 8], [16, 6], [22, 6], [28, 8], [36, 8]]); expect(writeSong(s, 8)).toBe(row.replace(/G\.8/g, 'G'));
+    for (const b of [0, 7.5, 15.5, 16, 21.9, 22, 28, 40]) { const k = bs.at(b); expect(k.a <= b && b < k.a + k.len, `${b}`).toBe(true); }
+    expect(schedule(passes(s).map(p => ({ notes: null, beats: s[p.i].beats, start: p.start })), 0, bs).clicks.filter(c => c.first).map(c => c.at)).toEqual([0, 8, 16, 22, 28]);
+    expect(meterRun(s, 2)).toEqual([2, 3]); const all = (x: Song) => { const y = barsOf(x.slots, 8), n: number[] = []; for (let k = y.nth(0); k.a < lengthOf(x.slots); k = y.nth(k.i + 1)) n.push(k.len); return n; };
+    const at = (i: number) => ({ slots: s, at: i }); expect(all(meterSpan(at(2), 2, 3, 8, 8))).toEqual([8, 8, 8, 8, 8]); expect(all(remove(at(3)))).toEqual([8, 8, 6, 8]); expect(all(clear(at(3)))).toEqual([8, 8, 6, 6, 8]); expect(all(put(at(3), [{ name: 'E', beats: 6 }]))).toEqual([8, 8, 6, 6, 6, 8]); expect(all({ slots: moveSong(s, 'C', 'D'), at: 0 })).toEqual([8, 8, 6, 6, 8]);
+    expect(split({ slots: readSong('m.6_G.12', 8), at: 0 }, 8).slots.map(x => x.beats)).toEqual([6, 6]); expect(readSong('m.13_G.4', 4)[0].meter).toBeUndefined(); expect(readSong('m.4_G', 4)[0].meter).toBeUndefined();
+  });
+  it('F296: a strum with no stroke in it strikes nothing: the chord before rings on over the barline', () => {
+    const s = readSong('s.8:D-DUDUD---------_G_m.2_s.2:----_G.2_s_G.2', 8), n = schedule(timed(s, passes(s), { meter: 8, strum: 'downs', flat: true, shuffle: false }), 0, barsOf(s, 8)).notes; expect(n.map(x => x.at)).toEqual([0, 1, 1.5, 2, 2.5, 3, 10, 11]); expect(Math.max(...n[5].rings!)).toBe(7);
   });
   it('F295: slid into only from a shape the hand can slide from, and struck where nothing rings: begun there, the second time round, after another chord', () => {
     expect(slideOf([null, 3, 2, 0, 3, 3], [null, 5, 4, 0, 5, 5])).toBe(2); expect(slideOf([null, 5, 4, 0, 5, 5], [null, 3, 2, 0, 3, 3])).toBe(-2); for (const g of [[null, 3, 2, 0, 1, 0], [3, 5, 4, 0, 5, 5], [null, 5, 5, 0, 5, 5], [null, 3, 2, 0, 3, 3]]) expect(slideOf([null, 3, 2, 0, 3, 3], g)).toBe(0);

@@ -103,7 +103,7 @@ for (const target of targets) {
         pg.on('request', r => { if (!r.url().startsWith(base) && !r.url().startsWith('data:') && !r.url().startsWith('blob:')) { offsite++; errors.push('loads ' + r.url()); } });
         // (settings put in the browser are not someone back from an older version, unless the scenario says so: news)
         // (nor someone to offer the tour to, unless it says so: tour)
-        if (!tour) await pg.addInitScript(() => localStorage.setItem('tonnetz-tour', '1'));
+        if (!tour) await pg.addInitScript(() => { try { localStorage.setItem('tonnetz-tour', '1'); } catch { /* a page whose storage is blocked */ } });
         if (init && !news) await pg.addInitScript(() => localStorage.setItem('tonnetz-seen', '99'));
         if (init) await pg.addInitScript(init);
         if (target === 'chromium') { pg.cdp = await ctx.newCDPSession(pg); if (cpu > 1) await pg.cdp.send('Emulation.setCPUThrottlingRate', { rate: cpu }); }

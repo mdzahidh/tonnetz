@@ -45,6 +45,10 @@ describe('files for other software (F122, COMP-9)', () => {
     expect(own.filter(n => n[0] === 3).map(n => n[2])).toEqual([1.5, 1.5, 1.5, 1.5, 1.5]); expect(own.filter(n => n[0] === 7.5).every(n => n[2] === 0.5)).toBe(true);
     for (const make of [guitarProOf, musicXmlOf]) { const r = read(make(x)); expect(r.notes).toEqual(own); expect(r.bars.map(b => b.voices[0].beats[0].notes.length ? 'held' : 'rest')).toEqual([expect.anything(), 'held', 'rest']); }
   });
+  it('F296: a song whose meter changes is written bar for bar, each with its count', () => {
+    const s = song('G_m.2_C.2_m.6_D.6_Em.6_m_G', { meter: 8 }); expect(scoreOf(s).map(b => b.time.join('/'))).toEqual(['8/4', '2/4', '6/4', '6/4', '8/4']); const own = page(s);
+    for (const make of [guitarProOf, musicXmlOf]) { const r = read(make(s)); expect(r.notes).toEqual(own); expect(r.bars.map(b => `${b.masterBar.timeSignatureNumerator}/${b.masterBar.timeSignatureDenominator}`)).toEqual(['8/4', '2/4', '6/4', '6/4', '8/4']); } expect(midi(midiOf(s)).times).toEqual(['0 8/4', '3840 2/4', '4800 6/4', '10560 8/4']);
+  });
   it('F295: a slide in a MIDI file: each string that moves goes on at its new pitch, softer, as the first ends', () => {
     const s = song('Cadd9.4.x32033_s.--D-D-D-_D F# G E A.4.x54055.sl', { strum: 'D-D-D-D-' }), m = midi(midiOf(s)), at = (t: number) => m.notes.filter(n => n.at === t * 480).map(n => n.m); expect(at(3)).toEqual([48, 52, 55, 62, 67]); expect(at(4)).toEqual([50, 54, 64, 69]); expect(m.left).toBe(0);
     expect(m.notes.filter(n => n.at === 3 * 480 && n.m !== 55).every(n => n.to === 4 * 480)).toBe(true); expect(m.notes.find(n => n.at === 3 * 480 && n.m === 55)!.to).toBe(5 * 480);
