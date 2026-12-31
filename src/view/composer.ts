@@ -245,7 +245,7 @@ export function makeComposer(host: Host) {
     const home = runs ? H('button', { type: 'button' }, `Set its keys: ${runs.map((r, i) => keyName(r.key) + (i ? ` from bar ${bar1(r.from)}` : '')).join(', ')}`) : one && !host.isHome(one) ? H('button', { type: 'button' }, `Make ${one.tonic} ${one.kind ? 'minor' : 'major'} home`) : null;
     home?.addEventListener('click', () => { home.remove(); if (!runs) { host.home(one!); return; } edit(x => ({ ...x, slots: x.slots.map((s, i) => ({ ...s, key: runs.find(r => i >= r.from && i <= r.to)!.key })) })); brought = { o, slots: song.slots }; asCame = song.slots; keep(); });
     tellFile(H('b', {}, o.name), ' · ', o.parts.length > 1 ? pick : `${o.parts[k].name}, ${o.parts[k].chords} chord${o.parts[k].chords === 1 ? '' : 's'}`, ...(home ? [' ', home] : []),
-      H('p', {}, `The chords, their lengths and repeats, ${t.strum ? 'the shapes where it has them, and its strumming; not its melody' : 'and the shapes where it has them; not its melody. It has no strumming to take, so yours plays it'}.${read ? ` Its key${runs ? 's are' : ' is'} read from its chords, which can be heard another way.` : ''}${t.told.length ? ` Not as in the file: ${t.told.join('; ')}.` : ''}${had ? ' Your earlier song is kept: Undo brings it back, or the More menu on a later visit.' : ''}`));
+      H('p', {}, t.said(read, !!runs, had)));
   }
   const files = (e: DragEvent) => !!e.dataTransfer && [...e.dataTransfer.types].includes('Files');
   addEventListener('dragover', e => { if (files(e)) { e.preventDefault(); e.dataTransfer!.dropEffect = 'copy'; } });
