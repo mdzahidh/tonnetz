@@ -1423,12 +1423,12 @@ export const SCENARIOS = [
       if (!(await pg.evaluate(() => !document.querySelector('aside.kb').getClientRects().length))) bad.push('the second Esc does not close the book');
       // the book opened from a help card's link: the card closes, so one Esc closes the book (it took two, the card
       // lying hidden under the book)
-      await pg.click('.mapwrap > .guide .gd-head'); await pg.waitForTimeout(150); await pg.locator('.mapwrap .gd-links button').first().click(); await pg.waitForTimeout(400);
+      await pg.click('.mapwrap > .guide .gd-head'); await pg.waitForTimeout(150); await pg.locator('.mapwrap .gd-links .kb-term').first().click(); await pg.waitForTimeout(400);
       if (await shown('.mapwrap > .guide .gd-body')) bad.push('a help card stays open once its link has opened the book');
       // (opened from a help card's topic, the book is in its tab: never the old drawer from the right edge, F78)
       const how = () => pg.evaluate(() => { const c = document.documentElement.classList; return !document.querySelector('aside.kb').getClientRects().length ? 'closed' : c.contains('kb-tabbed') && !c.contains('kb-on') ? 'its tab' : 'the drawer'; });
       { const h = await how(); if (h !== 'its tab') bad.push(`a help card's topic opens the book as ${h}, not in its tab`); }
-      await pg.keyboard.press('Escape'); await pg.waitForTimeout(200);
+      await pg.keyboard.press('Escape'); await pg.waitForFunction(() => !document.querySelector('aside.kb').getClientRects().length, null, { timeout: 3000 }).catch(() => {});      // (one press; a busy machine may take a while to draw it)
       if (!(await pg.evaluate(() => !document.querySelector('aside.kb').getClientRects().length))) bad.push('opened from a help card\'s link, the book does not close on one Esc');
       // and from an ⓘ's "More in the book" alike
       await pg.locator('button.info:visible').first().click({ timeout: 3000 }).catch(() => bad.push('no ⓘ to click')); await pg.waitForTimeout(150); await pg.click('.info-pop .info-more', { timeout: 3000 }).catch(() => bad.push('no ⓘ with More in the book')); await pg.waitForTimeout(400);
@@ -1631,7 +1631,7 @@ export const SCENARIOS = [
       // (F84) with Chord/Note in front, a help card's topic brings the Book tab to the front, on that article
       await pg.click('.mapwrap > .guide .gd-head'); await pg.waitForTimeout(150);
       { const at = () => pg.evaluate(() => (document.querySelector('.kb-page h2')?.textContent ?? '') + '|' + (document.querySelector('.kb-list [aria-current="true"]')?.textContent ?? ''));
-        const before = await at(), lk = pg.locator('.mapwrap .gd-links button').first(), want = ((await lk.textContent()) ?? '').trim(); await lk.click(); await pg.waitForTimeout(300);
+        const before = await at(), lk = pg.locator('.mapwrap .gd-links .kb-term').first(), want = ((await lk.textContent()) ?? '').trim(); await lk.click(); await pg.waitForTimeout(300);
         if (!(await pg.isVisible('aside.kb')) || await pg.getAttribute('[data-tab=book]', 'aria-selected') !== 'true') bad.push('with Chord/Note in front, a help card\'s topic does not bring the Book tab to the front');
         else if (await at() === before) bad.push(`the book did not turn to "${want}"`); }
       await pg.click('[data-tab=pick]'); await pg.waitForTimeout(250);
@@ -1639,7 +1639,7 @@ export const SCENARIOS = [
       if (!(await pg.isVisible('aside.kb'))) bad.push('Book does not bring the book back');
       // (F224) the panel floats with the book in it, as with its other tabs: Esc folds it, its Book tab brings the book back where it was
       const m1 = await pg.evaluate(() => Math.round(document.querySelector('svg.map').getBoundingClientRect().width)); if (await pg.locator('.stage.float').count() !== 1) bad.push('with the book in it the panel does not float');
-      await pg.click('aside.kb .kb-page'); await pg.keyboard.press('Escape'); await pg.waitForTimeout(300);
+      await pg.click('aside.kb .kb-page'); await pg.keyboard.press('Escape'); await pg.waitForFunction(() => !document.querySelector('aside.kb').getClientRects().length, null, { timeout: 3000 }).catch(() => {}); await pg.waitForTimeout(300);
       if (await pg.isVisible('aside.kb') || await pg.locator('.rightcol.folded').count() !== 1) bad.push('Esc does not fold the panel with the book in it');
       if (await pg.evaluate(() => Math.round(document.querySelector('svg.map').getBoundingClientRect().width)) !== m1) bad.push('the map changes its width as the book folds away');
       await pg.click('[data-tab=book]'); await pg.waitForTimeout(300); if (!(await pg.isVisible('aside.kb'))) bad.push('folded, the Book tab on the rail does not bring the book back');
@@ -2020,10 +2020,10 @@ export const SCENARIOS = [
   { name: 'dim-stretch', finding: 'RR2A4, decision 29', does: 'In C major at Intermediate type B° and show its triads on strings 6–4 across all boxes: the root-position shape at 7–5–3 is drawn like every other inversion, and the line under the neck says "Root position on strings 6–4: a five-fret stretch near the nut, easier higher up."',
     async run(t) { const pg = await t.open('/#0'); await pg.click('button[data-level=intermediate]'); await foldPanel(pg); await type(pg, 'B°'); await pg.waitForTimeout(150);
       await pg.locator('.dock-body button', { hasText: /^Triads$/ }).first().click(); await pg.waitForTimeout(120);
-      await cardOn(pg); await pg.selectOption('.chord-card select[aria-label="Strings"]', { label: '6–4' }); await pg.waitForTimeout(120);
       await pg.click('.dock-body g.boxlab.all'); await pg.waitForTimeout(150);
+      await cardOn(pg); await pg.selectOption('.chord-card select[aria-label="Strings"]', { label: '6–4' }); await pg.waitForTimeout(150);
       const titles = await pg.$$eval('.dock-body polyline.fd-link > title', e => e.map(x => x.textContent));
-      const cap = ((await pg.textContent('.dock-body')) ?? '').replace(/\s+/g, ' ');
+      const cap = ((await pg.textContent('.chord-card')) ?? '').replace(/\s+/g, ' ');
       check(titles.some(x => /^root position: a five-fret stretch/.test(x)) && cap.includes('Root position on strings 6–4: a five-fret stretch near the nut, easier higher up.'),
         `titles: ${titles.join(' | ')}`); } },
 
@@ -2389,7 +2389,7 @@ export const SCENARIOS = [
       await pg.locator('button.info').first().click(); await pg.waitForTimeout(150);
       const pop = await closes(pg);
       await pg.keyboard.press('Escape'); await pg.click('.mapwrap > .guide .gd-head'); await pg.waitForTimeout(150);
-      await pg.locator('.mapwrap .gd-links button').first().click(); await pg.waitForTimeout(200); const kb = await closes(pg);
+      await pg.locator('.mapwrap .gd-links .kb-term').first().click(); await pg.waitForTimeout(200); const kb = await closes(pg);
       for (const c of [...pop, ...kb]) if (!c.shared || c.w !== 28 || c.icon !== 16) bad.push(`"${c.label}": ${c.shared ? '' : 'not the shared close button, '}${c.w}px with a ${c.icon}px icon`);
       // (the book opens floating from a help card's topic, F78, and has no ✕ there: its icon closes it, KB-19)
       if (!pop.length) bad.push('no close button on the ⓘ');
