@@ -134,7 +134,9 @@ export function songFrom(sheet: Sheet, i: number): Taken {
   for (const run of runs(sheet.bars)) {
     const spans: { name: string | null; grip: Frets | null; at: number; to: number }[] = [], t0 = half(t);
     for (const b of run.bars) { const own = bars[b] ?? [{ at: 0, x: null } as Span], len = sheet.bars[b].len, on = t / meter, whole = Math.abs(on - Math.round(on)) < 1e-6;
-      strums.set(Math.floor(on + 1e-6), whole ? readBar(p.bars[b] ?? [], len, by, dotted, meter) : null);
+      // (a bar of the file may be two or more of the Composer's, as in 8/4: each is read by itself)
+      const many = Math.round(len * by / meter), one = many > 1 && Math.abs(len * by - many * meter) < 1e-6 ? many : 1, long = len / one, hits = p.bars[b] ?? [];
+      for (let k = 0; k < one; k++) strums.set(Math.floor(on + 1e-6) + k, whole ? readBar(one < 2 ? hits : hits.filter(h => h.at > k * long - 1e-6 && h.at < (k + 1) * long - 1e-6).map(h => ({ ...h, at: h.at - k * long })), long, by, dotted, meter) : null);
       own.forEach(({ at: a0, x }, k) => { const s = { at: a0, name: x?.c.name ?? null, grip: x?.grip ?? null }, at = half(t + s.at * by), to = half(t + (own[k + 1]?.at ?? len) * by); if (to <= at) { if (s.name && (own[k + 1]?.at ?? len) > s.at) fast++; return; }
         const last = spans[spans.length - 1]; if (last && last.name === s.name && (s.name === null || String(last.grip) === String(s.grip) || !s.grip)) last.to = to; else spans.push({ ...s, at, to }); });
       t += len * by; }

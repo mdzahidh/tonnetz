@@ -45,6 +45,11 @@ describe('a file from another program (F272, COMP-10)', () => {
       await back('C_Am_s.sixteenths_F_G_s_C_Am', { shuffle }); await back('C_Am_F_s.-D-D-D-D_G_G_s_C', { strum: 'downs', shuffle }); await back('C_s.D-dUD-dU_Am_F_s_G_C_Am', { shuffle }); await back('C_G_C', { strum: '-D-D-D', meter: 3, shuffle });
       await back('x2_C_s.eighths_Am_end_s_F_G_C', { shuffle }); await back('C_Am.3h_F.4h_G', { shuffle }); }
   });
+  it('a bar of eight beats is two of the Composer’s, each with its own strokes, and 6/4 two of three (F282)', async () => {
+    const A = '(0.6 2.5 2.4 0.3 0.2 0.1)', D = '(x.6 0.5 0.4 2.3 3.2 2.1)'.replace('x.6 ', ''), half = (c: string) => `${c}.4 ${c}.8 ${c}.4 ${c}.8 ${c}.4`, late = (c: string) => `${c}.8 ${c}.4 ${c}.8 ${c}.4 ${c}.4`;
+    const o = await best('a.gp', tex(`\\ts 8 4 ${half(A)} ${late(A)} | ${half(D)} ${late(D)}`)); expect(o.t.meter).toBe(4); expect(o.t.strum).toBe('D-DU-UD-'); expect(strummedRow(o.t)).toBe('Em_s.DU-UD-D-_Em_s_D/A_s.DU-UD-D-_D/A'); expect(o.t.told).toEqual([]);
+    const six = await best('a.gp', tex(`\\ts 6 4 ${A}.4 ${A} ${A} ${A} ${A} ${A} | ${D}.4 ${D} ${D} ${D} ${D} ${D}`)); expect([six.t.meter, six.t.strum, strummedRow(six.t)]).toEqual([3, 'downs', 'Em_Em_D/A_D/A']);
+  });
   it('what is picked or in triplets is no strum, and that is said', async () => {
     const o = await best('a.gp', tex('(3.5{ch "C"} 2.4 0.3 1.2 0.1).4 (3.5 2.4 0.3 1.2 0.1) (3.5 2.4 0.3 1.2 0.1) (3.5 2.4 0.3 1.2 0.1) | 3.5{ch "C"}.4 2.4 0.3 1.2')); expect(o.t.strum).toBe('downs'); expect(o.t.told.join()).toMatch(/1 bar not strummed, or in triplets/);
     const q = await best('a.gp', tex('3.5{ch "C"}.4 2.4 0.3 1.2')); expect(q.t.strum).toBeNull();
