@@ -193,8 +193,12 @@ export function makeComposer(host: Host) {
   const line = (go: () => void, ...kids: (Node | string)[]) => { const b = H('button', { type: 'button', role: 'menuitem' }, ...kids); b.addEventListener('click', go); return b; };
   // ---- the strum (F212)
   /** a bar of it as print shows it: ⊓ a downstroke, V an up, where they fall; struck once, the one that starts the bar */
+  /** how many strokes a bar of it has room for */
+  const placesOf = (id: string, n: number) => barIn(patternOf(id), n)?.length ?? 0;
+  /** the display on the button is as wide as the song's fullest bar needs, whichever sounds, so that what stands beside it stays where it is (F305) */
+  const faceWide = () => Math.max(132, 15 * Math.max(...[...new Set([{ strum, meter }, ...song.slots].map(s => `${s.meter ?? meter} ${s.strum ?? strum}`))].map(x => placesOf(x.slice(x.indexOf(' ') + 1), parseInt(x)))));
   function strokesOf(id: string, cls: string, meter: number) {
-    const big = !cls, W = Math.max(big ? 190 : 122, (barIn(patternOf(id), meter)?.length ?? 0) * (big ? 9 : 7)), h = big ? 11 : 9, w = big ? 3 : 2.2, H0 = big ? 22 : 18, P = 5, all = strokes(patternOf(id), meter, shuffle) ?? [{ at: 0, up: false }], g = S('svg', { class: `cstrokes ${cls}`, viewBox: `0 0 ${W} ${H0}`, width: W, height: H0, 'aria-hidden': 'true' }), x = (b: number) => P + b * (W - 6) / meter;
+    const face = cls === 'face', big = !cls || face, W = face ? faceWide() : Math.max(big ? 190 : 122, placesOf(id, meter) * (big ? 9 : 7)), h = big ? 11 : 9, w = big ? 3 : 2.2, H0 = big ? 22 : 18, P = face ? 9 : 5, all = strokes(patternOf(id), meter, shuffle) ?? [{ at: 0, up: false }], g = S('svg', { class: `cstrokes ${cls}`, viewBox: `0 0 ${W} ${H0}`, width: W, height: H0, 'aria-hidden': 'true' }), x = (b: number) => P + b * (W - 6) / meter;
     for (let b = 0; b < meter; b++) g.append(S('path', { class: 'sb', d: `M${x(b)} ${H0 - 3}v2.500`, stroke: 'currentColor', 'stroke-width': 1.200 }));
     all.forEach((s, k) => { const mark = (cls: string) => S('path', { class: `${cls} ${s.up ? 'u' : 'd'}`, 'data-k': k, d: s.dead ? `M${x(s.at) - w} 4l${2 * w} ${h - 2}M${x(s.at) + w} 4l${-2 * w} ${h - 2}` : s.up ? `M${x(s.at) - w} 3l${w} ${h} ${w} ${-h}` : `M${x(s.at) - w} ${3 + h}v${-h}h${2 * w}v${h}`, fill: 'none', stroke: 'currentColor', 'stroke-width': big ? 2 : 1.700, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }); g.append(...(cls === 'face' ? [mark('sg')] : []), mark('ss')); });      // (`sg`: its glow, lit with it)
     return g;
