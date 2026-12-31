@@ -10,7 +10,9 @@ import { musicXmlOf } from '../src/view/musicxml';
 import { openFile, Unread } from '../src/view/openFile';
 import type { Song4 } from '../src/view/score';
 import { readStruck } from '../src/view/sheet';
-import { gripOf, gripText, readSong, writeSong } from '../src/view/song';
+import { schedule } from '../src/view/play';
+import { gripOf, gripText, passes, readSong, writeSong } from '../src/view/song';
+import { timed } from '../src/view/timed';
 import { PATTERNS } from '../src/view/strum';
 import { pcOf } from '../src/view/theory';
 
@@ -50,23 +52,46 @@ describe('a file from another program (F272, COMP-10)', () => {
     const o = await best('a.gp', tex(`\\ts 8 4 ${half(A)} ${late(A)} | ${half(D)} ${late(D)}`)); expect(o.t.meter).toBe(4); expect(o.t.strum).toBe('D-DU-UD-'); expect(strummedRow(o.t)).toBe('Em_s.DU-UD-D-_Em_s_D/A_s.DU-UD-D-_D/A'); expect(o.t.told).toEqual([]);
     const six = await best('a.gp', tex(`\\ts 6 4 ${A}.4 ${A} ${A} ${A} ${A} ${A} | ${D}.4 ${D} ${D} ${D} ${D} ${D}`)); expect([six.t.meter, six.t.strum, strummedRow(six.t)]).toEqual([3, 'downs', 'Em_Em_D/A_D/A']);
   });
+  /** every stroke the Composer plays: when, in beats, and its notes, lowest first ("x": muted) */
+  const heard = (t: { slots: Song4['slots']; meter: 3 | 4; strum: string | null; shuffle: boolean }) => schedule(timed(readSong(writeSong(t.slots, t.meter), t.meter), passes(t.slots), { meter: t.meter, strum: t.strum ?? 'usual', flat: true, shuffle: t.shuffle }), 0, t.meter).notes.map(n => `${n.at}${n.dead ? 'x' : ''}`).join(' ');
+  const G = '(3.6 2.5 0.4 0.3 3.2 3.1)', D = '(5.5 4.4 0.3 5.2 5.1)', X = '(x.5 x.4 x.3 x.2 x.1)';
+  it('F285: a chord with no plain name keeps its shape and is played, through a link too', async () => {
+    const { t } = await best('a.gp', tex(`${G}.2 ${G}.2 | ${D}.2 ${D}.2`)); expect(t.slots.map(s => [s.name, s.grip && gripText(s.grip)])).toEqual([['G', '320033'], ['D F♯ G E A', 'x54055']]);
+    const back = readSong(writeSong(t.slots, 4), 4); expect(back.map(s => gripText(gripOf(s)!))).toEqual(['320033', 'x54055']); expect(heard(t)).toBe('0 2 4 6');
+  });
+  it('F285: after a bar of two beats the strums are still where the file has them', async () => {
+    const { t } = await best('a.gp', tex(`\\ts 2 4 ${G}.4 ${G}.4 | \\ts 4 4 ${D}.4 ${D}.8 ${D}.4 ${D}.8 ${D}.4 | ${G}.4 ${G}.8 ${G}.4 ${G}.8 ${G}.4 | ${G}.2 ${G}.2`)); expect(heard(t)).toBe('0 1 2 3 3.5 4.5 5 6 7 7.5 8.5 9 10 12');
+  });
+  it('F285: a chord tied over a barline, or under a melody, is struck once and rings; one that comes in early is never a muted stroke', async () => {
+    const tied = (s: string) => s.replace(/(\d+)\./g, '-.');
+    expect(heard((await best('a.gp', tex(`${G}.1 | ${tied(G)}.1 | ${G}.4 ${G}.4 ${G}.2 | ${tied(G)}.1 | ${G}.1`))).t)).toBe('0 8 9 10 16');
+    expect(heard((await best('a.gp', tex(`${G}.4 ${G} ${G} ${G} | ${G}.1 | 3.1.4 5.1 7.1 8.1 | ${G}.4 ${G} ${G} ${G}`))).t)).toBe('0 1 2 3 4 12 13 14 15');
+    expect(heard((await best('a.gp', tex(`${G}.4 ${G} ${G} ${G}.8 ${D} | ${D}.4 ${D} ${D} ${X}.8 ${X} | ${G}.4 ${G} ${G} ${X}.8 ${D} | ${D}.4 ${D} ${D} ${X}.8 ${X}`))).t)).toBe('0 1 2 3 3.5 4 5 6 7x 7.5x 8 9 10 11x 11.5 12 13 14 15x 15.5x');
+  });
+  it('a tempo that changes on the way is said (F285)', async () => {
+    const o = await best('a.gp', tex(`\\tempo 100 . ${G}.1 | \\tempo 140 ${G}.1`)); expect(o.t.bpm).toBe(100); expect(o.t.told.join()).toMatch(/its tempo changes on the way: here it keeps the first/);
+  });
+  it('F285: two strings plucked together in a picked bar are no chord, and single notes between strums leave the strums as they are', async () => {
+    const pluck = '(3.5 3.1).8 0.4 2.3 3.1 0.4 2.3 3.1 0.4', o = await best('a.gp', tex(`${pluck} | ${G}.4 ${G} ${G} ${G}`)); expect(row(o.t)).toBe('r_G');
+    expect(heard((await best('a.gp', tex(`${G}.4 3.6.4 ${G}.4 2.5.4 | ${G}.4 3.6.4 ${G}.4 2.5.4`))).t)).toBe('0 2 4 6');
+  });
   it('what is picked or in triplets is no strum, and that is said', async () => {
     const o = await best('a.gp', tex('(3.5{ch "C"} 2.4 0.3 1.2 0.1).4 (3.5 2.4 0.3 1.2 0.1) (3.5 2.4 0.3 1.2 0.1) (3.5 2.4 0.3 1.2 0.1) | 3.5{ch "C"}.4 2.4 0.3 1.2')); expect(o.t.strum).toBe('downs'); expect(o.t.told.join()).toMatch(/1 bar not strummed, or in triplets/);
     const q = await best('a.gp', tex('3.5{ch "C"}.4 2.4 0.3 1.2')); expect(q.t.strum).toBeNull();
   });
   it('a part without symbols is read from its strums, never from single notes', async () => {
-    // a riff bar, an open G and C, an upstroke of the top strings, a cluster that spells nothing, dead strings
+    // a riff bar, an open G and C, an upstroke of the top strings, a chord with no plain name, dead strings
     const o = await best('a.gp', tex('\\title "T" \\tempo 100 . \\track "Lead" 3.1.4 5.1 7.1 8.1 | r.1 | r.1 | r.1 | r.1 \\track "Rhythm" 3.6.4 5.6 3.5 5.5 | (3.6 2.5 0.4 0.3 0.2 3.1).2 (0.3 0.2 3.1).2 | (3.5 2.4 0.3 1.2 0.1).2 (0.5 2.4 2.3 1.2 0.1).2 | (3.5 5.4).1 | (0.6 1.5 1.4).2 (x.6 x.5 x.4).2'));
-    expect(o.parts.map(p => p.name)).toEqual(['Rhythm']); expect(row(o.t)).toBe('r_G_C.2_Am.2_C5'); expect(o.t.slots.map(s => (s.grip ? gripText(s.grip) : ''))).toEqual(['', '320003', 'x32010', 'x02210', 'x35xxx']); expect(o.t.bpm).toBe(100); expect(o.key).toBe(null);
-    expect(o.t.told.join('; ')).toMatch(/^1 bar with no chord named or strummed: a rest; notes struck together that spell no chord, once: a rest/);
+    expect(o.parts.map(p => p.name)).toEqual(['Rhythm']); expect(row(o.t)).toBe('r_G_C.2_Am.2_C5_E Bb Eb'); expect(o.t.slots.map(s => (s.grip ? gripText(s.grip) : ''))).toEqual(['', '320003', 'x32010', 'x02210', 'x35xxx', '011xxx']); expect(o.t.bpm).toBe(100); expect(o.key).toBe(null);
+    expect(o.t.told.join('; ')).toMatch(/^1 bar with no chord named or strummed: a rest; 1 chord with no plain name: written as its notes, played as in the file/);
     await expect(openFile(file('riff.gp', tex('3.6.4 5.6 3.5 5.5 | 3.1.1')))).rejects.toThrow(/No chords in riff\.gp/);
   });
   it('a silence inside a bar is the chord’s own; a bar of nothing in a strummed part is a rest, and the chord comes back after it', async () => {
     const { t } = await best('a.gp', tex('(3.5{ch "C"} 2.4 0.3 1.2 0.1).4 r (3.5 2.4 0.3 1.2 0.1) r | r.1 | (3.5 2.4 0.3 1.2 0.1).1').slice()); expect(row(t)).toBe('C_r_C');
   });
-  it('the notes of a strum: a power chord, an inversion; two notes a third apart name nothing', () => {
+  it('the notes of a strum: a power chord, an inversion; two notes a third apart name nothing; three with no plain name are their notes (F285)', () => {
     const spell = (pc: number) => ({ name: ['C', 'C♯', 'D', 'E♭', 'E', 'F', 'F♯', 'G', 'A♭', 'A', 'B♭', 'B'][pc] }), n = (...ms: number[]) => readStruck(ms, spell)?.name ?? null;
-    expect([n(40, 47), n(40, 47, 52), n(52, 55, 60), n(48, 52), n(48, 49, 50), n(40, 47, 50, 56, 59, 64), n(45)]).toEqual(['E5', 'E5', 'C/E', null, null, 'E7', null]);
+    expect([n(40, 47), n(40, 47, 52), n(52, 55, 60), n(48, 52), n(48, 49, 50), n(40, 47, 50, 56, 59, 64), n(45), n(50, 54, 55, 64, 69)]).toEqual(['E5', 'E5', 'C/E', null, 'C C♯ D', 'E7', null, 'D F♯ G E A']);
   });
   it('endings are written out, a plain repeat stays one', async () => {
     const { t } = await best('a.gp', tex('\\ro (3.5 2.4 0.3 1.2 0.1).1 | \\ae 1 (0.5 2.4 2.3 1.2 0.1).1 | \\ae 2 \\rc 2 (3.6 2.5 0.4 0.3 0.2 3.1).1 | \\ro (0.4 2.3 3.2 2.1).1 | \\rc 3 (0.6 2.5 2.4 1.3 0.2 0.1).1'));

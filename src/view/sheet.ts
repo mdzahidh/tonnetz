@@ -8,7 +8,7 @@ import type { TypedChord } from './chordText';
 import { nameGrip, type Spell } from './gripRead';
 import type { Frets } from './grips';
 import { inReach } from './myFingers';
-import { BPM, MOST, plays, TIMES, type Repeat, type Slot } from './song';
+import { BPM, LONGEST, MOST, plays, usualGrip, TIMES, type Repeat, type Slot } from './song';
 import { readBar, strumsOf, type Read as Strum } from './sheetStrum';
 import { pcOf } from './theory';
 import { LAST_FRET, TUNING } from './voicings';
@@ -19,7 +19,7 @@ export interface Struck { m: number; s?: number; f?: number }
 export interface Hit { at: number; notes: Struck[]; symbol?: string; /** struck here, not held on from before: on how many strings, which way if the file says, and whether they were all muted */ strike?: { n: number; way?: 'D' | 'U'; dead: boolean } }
 export interface SheetBar { /** in quarter notes */ len: number; time: [number, number]; open: boolean; /** played so many times, back to the last open one */ times: number; /** a first or second ending: the times round it is played */ on: number[] }
 export interface Part { name: string; /** its open strings as they sound, the lowest first, a capo counted in; none: not a fretted part */ strings: number[]; capo: number; /** written for a transposing instrument: how much higher it sounds than written */ up: number; bars: Hit[][] }
-export interface Sheet { title: string; /** quarter notes a minute; 0: not said */ bpm: number; shuffle: boolean; key: { tonic: string; kind: '' | 'm' } | null; /** jumps by D.C., D.S. or a coda */ jumps: boolean; bars: SheetBar[]; parts: Part[] }
+export interface Sheet { title: string; /** quarter notes a minute; 0: not said */ bpm: number; shuffle: boolean; key: { tonic: string; kind: '' | 'm' } | null; /** jumps by D.C., D.S. or a coda */ jumps: boolean; /** its tempo changes on the way */ paces?: boolean; bars: SheetBar[]; parts: Part[] }
 export interface Taken { slots: Slot[]; meter: 3 | 4; bpm: number; shuffle: boolean; /** the song's strum; null: it is not strummed */ strum: string | null; /** what a reader must know of how it differs from the file */ told: string[] }
 
 const MAJORS = ['G♭', 'D♭', 'A♭', 'E♭', 'B♭', 'F', 'C', 'G', 'D', 'A', 'E', 'B', 'F♯', 'C♯'], MINORS = ['E♭', 'B♭', 'F', 'C', 'G', 'D', 'A', 'E', 'B', 'F♯', 'C♯', 'G♯', 'D♯', 'A♯'];
@@ -41,13 +41,15 @@ export function readSymbol(s: string): TypedChord | null {
   for (const t of tries) { const c = t ? chordOf(t) : null; if (c && !c.unnamed) return c; }
   return null;
 }
-/** the chord notes struck together spell: three different notes at least, or a root and its 5th (a power chord) */
+/** the chord notes struck together spell: three different notes at least, or a root and its 5th (a power chord). Three or more the app has no name
+ *  for are a chord all the same, called by its notes, the lowest first (D F♯ G E A: a D shape with open strings ringing) */
 export function readStruck(ms: number[], spell: Spell): TypedChord | null {
   const low = [...ms].sort((a, b) => a - b), pcs = [...new Set(low.map(m => mod(m, 12)))]; if (pcs.length < 2 || pcs.length > 6 || ms.length < 2) return null;
   if (pcs.length === 2 && ![5, 7].includes(mod(pcs[1] - pcs[0], 12))) return null;
   // (each note once, the lowest first, put on the strings by pitch alone: only which notes, and which is lowest, says the chord)
   let last = -Infinity; const g: Frets = Array(6).fill(null); pcs.forEach((p, i) => { let m = low.find(x => mod(x, 12) === p)!; while (m <= last) m += 12; last = m; g[i] = m - TUNING[i]; });
-  const c = nameGrip(g, spell).chord; return c && !c.unnamed && !c.foreignBass ? c : null;
+  const c = nameGrip(g, spell).chord; if (c && !c.unnamed && !c.foreignBass) return c;
+  const own = pcs.length > 2 ? chordOf(pcs.map(p => spell(p).name).join(' ')) : null; return own && (!own.bass || pcOf(own.bass) === pcs[0]) ? own : null;
 }
 
 /** how far a part's strings stand above a guitar's, a capo counted in: the shift most of its strings share */
@@ -73,6 +75,8 @@ function chordsIn(sheet: Sheet, p: Part) {
    *  rest; a silence inside a bar is the chord's own, as in a chopped rhythm */
   const symbols = marks > 0 && marks * 4 >= loud, strummed = p.bars.some(b => b.some(h => h.notes.length > 2)); let now: Read = null, from = -1;
   const bars = p.bars.map((hits, i): Span[] => {
+    // (in a bar that is picked, two strings plucked together are no power chord)
+    const few = hits.filter(h => h.notes.length === 1).length > hits.filter(h => h.notes.length > 1).length ? 3 : 2;
     const out: Span[] = [], start = now, put = (at: number, x: Read) => { now = x; from = i; out.push({ at, x }); };
     for (const h of [...hits].sort((a, b) => a.at - b.at)) {
       const ms = h.notes.map(x => x.m - shift), g = h.notes.length > 1 ? shapeOf(h, p, shift) : null, fits = (c: TypedChord) => (g && plays(g, c) && inReach(g) ? g : null);
@@ -84,13 +88,13 @@ function chordsIn(sheet: Sheet, p: Part) {
         if (NONE.test(h.symbol.trim())) { put(h.at, null); continue; }
         const read = readStruck(ms, spell); if (!read) odd.add(h.symbol.trim()); put(h.at, read ? { c: read, grip: fits(read), n: h.notes.length } : null); continue;
       }
-      if (h.notes.length < 2) continue;
+      if (h.notes.length < few) continue;
       const cur: Read = now, own = cur?.c.notes.map(pcOf) ?? [], inside = !!cur && ms.every(m => own.includes(mod(m, 12)));
       if (cur && g && inside && fits(cur.c) && (cur.grip ? fuller(g, cur.grip) : symbols)) { cur.grip = g; cur.n = h.notes.length; if (from === i || symbols) continue; }
       if (symbols) continue;
       // (fewer of its strings, as an upstroke has: still that chord)
       if (cur && inside && h.notes.length < cur.n) { if (from < i && !out.length) put(h.at, cur); continue; }
-      const c = readStruck(ms, spell); if (!c) { if (new Set(ms.map(m => mod(m, 12))).size > 2) { clusters++; put(h.at, null); } continue; }
+      let c = readStruck(ms, spell); if (c?.unnamed && !fits(c) && !usualGrip(c)) c = null; if (!c) { if (new Set(ms.map(m => mod(m, 12))).size > 2) { clusters++; put(h.at, null); } continue; }
       put(h.at, { c, grip: fits(c), n: h.notes.length });
     }
     // what stands at the start of the bar: with symbols the chord before holds on; else nothing till a chord is struck
@@ -121,7 +125,7 @@ export function runs(bars: SheetBar[]): { bars: number[]; times: number }[] {
 
 const said = (n: number, one: string, many = one + 's') => `${n} ${n === 1 ? one : many}`, half = (x: number) => Math.round(x * 2) / 2;
 export function songFrom(sheet: Sheet, i: number): Taken {
-  const p = sheet.parts[i], { bars, shift, odd, clusters, silent, off } = chordsIn(sheet, p), told: string[] = [];
+  const p = sheet.parts[i], { bars, shift, odd, clusters, silent, off, symbols } = chordsIn(sheet, p), told: string[] = [];
   // ---- the count: the meter most of it is in; three eighths to a beat are a shuffle's, so 12/8 is four beats and two bars of 6/8 a bar of four
   const much = new Map<string, number>(); for (const b of sheet.bars) much.set(b.time.join('/'), (much.get(b.time.join('/')) ?? 0) + b.len);
   const main = [...much].sort((a, b) => b[1] - a[1])[0]?.[0] ?? '4/4', [num, den] = main.split('/').map(Number), dotted = den >= 8 && num % 3 === 0 && num > 3, small = main === '3/8';
@@ -130,32 +134,38 @@ export function songFrom(sheet: Sheet, i: number): Taken {
   if (!fitsIn) told.push(`it is in ${main}: every chord keeps its length, but the Composer’s bars are of ${meter}`);
   else if (much.size > 1) told.push('its meter changes on the way: every chord keeps its length, and the bars are counted evenly here');
   // ---- the time line, in half beats
-  const slots: Slot[] = [], strums = new Map<number, Strum | 'none' | null>(); let t = 0, fast = 0;
+  // (what is struck, by the Composer's own bars: the file's may be longer, 8/4, or stand across them after a bar of 2/4, F285)
+  const slots: Slot[] = [], struck: Hit[][] = [], held = new Set<number>(); let t = 0, fast = 0;
   for (const run of runs(sheet.bars)) {
     const spans: { name: string | null; grip: Frets | null; at: number; to: number }[] = [], t0 = half(t);
-    for (const b of run.bars) { const own = bars[b] ?? [{ at: 0, x: null } as Span], len = sheet.bars[b].len, on = t / meter, whole = Math.abs(on - Math.round(on)) < 1e-6;
-      // (a bar of the file may be two or more of the Composer's, as in 8/4: each is read by itself)
-      const many = Math.round(len * by / meter), one = many > 1 && Math.abs(len * by - many * meter) < 1e-6 ? many : 1, long = len / one, hits = p.bars[b] ?? [];
-      for (let k = 0; k < one; k++) strums.set(Math.floor(on + 1e-6) + k, whole ? readBar(one < 2 ? hits : hits.filter(h => h.at > k * long - 1e-6 && h.at < (k + 1) * long - 1e-6).map(h => ({ ...h, at: h.at - k * long })), long, by, dotted, meter) : null);
+    for (const b of run.bars) { const own = bars[b] ?? [{ at: 0, x: null } as Span], len = sheet.bars[b].len;
+      for (const h of p.bars[b] ?? []) if (h.at < len - 1e-6) { const at = t + h.at * by, k = Math.floor(at / meter + 1e-6); struck[k] = [...(struck[k] ?? []), { ...h, at: at - k * meter }]; }
       own.forEach(({ at: a0, x }, k) => { const s = { at: a0, name: x?.c.name ?? null, grip: x?.grip ?? null }, at = half(t + s.at * by), to = half(t + (own[k + 1]?.at ?? len) * by); if (to <= at) { if (s.name && (own[k + 1]?.at ?? len) > s.at) fast++; return; }
         const last = spans[spans.length - 1]; if (last && last.name === s.name && (s.name === null || String(last.grip) === String(s.grip) || !s.grip)) last.to = to; else spans.push({ ...s, at, to }); });
       t += len * by; }
     const rep: Repeat | undefined = run.times > 1 ? { n: run.times } : undefined, end = half(t);
-    // a chord held over a barline is one in each bar, as it is counted; one that comes in just before the bar is held into it
-    spans.forEach(s => { for (let a = s.at; a < s.to && slots.length <= MOST;) { const line = (Math.floor(a / meter) + 1) * meter, z = Math.min(s.to, line - a < 1 && s.name ? line + meter : line); slots.push({ name: s.name, beats: z - a, ...(s.grip ? { grip: s.grip } : {}), ...(rep ? { rep } : {}) }); a = z; } });
+    // a chord held over a barline is one in each bar, as it is counted; one that comes in just before the bar is held into it. Not where the
+    // file ties it over, or has a melody over it: struck once, it rings on, from the last stroke before
+    const quiet = (k: number) => !!struck[k]?.some(h => h.notes.length > 1 || !symbols && h.notes.length) && !struck[k].some(h => h.strike && h.strike.n > 1), lastIn = (a: number, z: number) => { let at = -1; for (let k = Math.floor(a / meter); k * meter < z; k++) for (const h of struck[k] ?? []) { const x = half(k * meter + h.at); if (h.strike && h.strike.n > 1 && x >= a && x < z) at = Math.max(at, x); } return at; };
+    spans.forEach(s => { for (let a = s.at; a < s.to && slots.length <= MOST;) { const line = (Math.floor(a / meter) + 1) * meter; let z = Math.min(s.to, line - a < 1 && s.name ? line + meter : line), on = z;
+      if (s.name) while (on < s.to && on % meter === 0 && quiet(on / meter)) on = Math.min(s.to, on + meter);
+      const from = on > z ? lastIn(a, z) : -1; if (from === a) { z = Math.min(on, a + LONGEST); held.add(slots.length); } else if (from > a) z = from;
+      slots.push({ name: s.name, beats: z - a, ...(s.grip ? { grip: s.grip } : {}), ...(rep ? { rep } : {}) }); a = z; } });
     if (rep && t0 === end) continue;
   }
   while (slots.length && !slots[slots.length - 1].name && !slots[slots.length - 1].rep) slots.pop();
   if (slots.length > MOST) { slots.length = MOST; told.push(`it is longer than the Composer holds: its first ${MOST} chords are here`); }
-  const st = strumsOf(slots, strums, meter);
+  const st = strumsOf(slots, new Map(Array.from({ length: Math.ceil(t / meter - 1e-6) }, (_, k): [number, Strum | 'none' | null] => [k, readBar(struck[k] ?? [], dotted, meter)])), meter, new Set([...held].map(i => slots[i])));
   // ---- what is not as in the file
   if (st.strum && st.left) told.push(`${said(st.left, 'bar')} not strummed, or in triplets: the song’s own strum stands in`);
   if (off) { for (const s of st.slots) delete s.grip; told.push('the chords are named as they sound, not by the shapes over the capo'); }
   else if (shift) told.push(`${p.capo ? `capo at fret ${p.capo}` : p.up && p.strings.length < 6 ? 'written for a transposing instrument' : 'tuned away from standard'}: the chords are named by their shapes, and the file sounds ${said(Math.abs(shift), 'half step')} ${shift > 0 ? 'higher' : 'lower'}`);
   if (silent) told.push(`${said(silent, 'bar')} with no chord named or strummed: a rest`);
-  if (clusters) told.push(`notes struck together that spell no chord, ${clusters === 1 ? 'once' : `${clusters} times`}: a rest`);
+  if (clusters) told.push(`notes struck together that no one shape plays, ${clusters === 1 ? 'once' : `${clusters} times`}: a rest`);
+  const nameless = new Set(st.slots.flatMap(s => (s.name && chordOf(s.name)?.unnamed ? [s.name] : []))).size; if (nameless) told.push(`${said(nameless, 'chord')} with no plain name: written as ${nameless === 1 ? 'its' : 'their'} notes, played as in the file`);
   if (odd.size) told.push(`not read: ${[...odd].slice(0, 4).join(', ')}${odd.size > 4 ? ' …' : ''}`);
   if (fast) told.push(`${said(fast, 'chord')} shorter than half a beat left out`);
+  if (sheet.paces) told.push('its tempo changes on the way: here it keeps the first');
   if (sheet.jumps) told.push('its jumps (D.C., D.S., coda) are not followed');
   const bpm = sheet.bpm ? Math.round(sheet.bpm * by) : 0;
   return { slots: st.slots, strum: st.strum, meter, bpm: bpm ? Math.max(BPM[0], Math.min(BPM[1], bpm)) : 0, shuffle: sheet.shuffle || dotted, told };

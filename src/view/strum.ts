@@ -47,6 +47,8 @@ export function strummed(ms: number[], start: number, beats: number, bar: Stroke
   const at: Stroke[] = [];
   for (let b = Math.floor((start + from) / meter) * meter; b < start + beats; b += meter) for (const s of bar) { const t = b + s.at - start; if (t > from + 1e-6 && t < beats - 1e-6) at.push({ ...s, at: t }); else if (Math.abs(t - from) <= 1e-6) at.push({ ...s, at: from }); }
   if (!at.length || at[0].at > from + 1e-6 && !(exact && (from || Math.abs(start - Math.round(start)) < 1e-6))) at.unshift({ at: from, up: false });
+  // (a chord that comes in ahead of the beat is heard as it comes in, never as a muted stroke)
+  if (at[0].dead && !from && start % 1 > 1e-6) at[0] = { at: at[0].at, up: at[0].up };
   const hit = (s: Stroke) => (s.up ? ms.slice(-Math.min(HIGH, ms.length)) : ms);
   return at.map((s, k) => {
     const mine = hit(s), rings = mine.map(m => (at.slice(k + 1).find(n => n.dead || hit(n).includes(m))?.at ?? beats) - s.at), first = Math.abs((start + s.at) % meter) < 1e-6;
