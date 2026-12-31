@@ -233,12 +233,13 @@ export function makeComposer(host: Host) {
   /** a song to try (F288), in place of what is here, as a file's */
   async function tryOne() { const me = ++asking; host.unfold(); try { const { demo } = await import('./demo'); if (me === asking) { bring(demo, 0); el.focus({ preventScroll: true }); } } catch { if (me === asking) tellFile('The song could not be fetched. Check the connection and try again.'); } }
   const tryLine = () => line(() => { menu = null; drawBar(); void tryOne(); }, 'A song to try');
+  /** the song another takes the place of is kept, for Undo and for a later visit */
+  function aside() { feels.set(song, feel()); if (song.slots.length && mine && song.slots !== asCame) try { localStorage.setItem(`${STORE}-before`, localStorage.getItem(STORE)!); } catch { /* no storage */ } }
   /** the chords of one part of it, in place of what was here; Undo brings that back */
   function bring(o: Opened, k: number) {
     const t = o.parts[k].take(), again = brought?.o === o && song.slots === brought.slots && past.length > 0; halt();
     if (!t.slots.length) { tellFile(`${o.name}: ${o.parts[k].name} has no chord as long as half a beat, so nothing was taken.`); return; }
-    // (the song it takes the place of is kept, as before a link)
-    const had = (again ? past[past.length - 1] : song).slots.length > 0; if (!again) { feels.set(song, feel()); if (had && mine && song.slots !== asCame) try { localStorage.setItem(`${STORE}-before`, localStorage.getItem(STORE)!); } catch { /* no storage */ } }
+    const had = (again ? past[past.length - 1] : song).slots.length > 0; if (!again) aside();
     asCame = t.slots;
     meter = t.meter; if (t.bpm) bpm = t.bpm; shuffle = t.shuffle; if (t.strum) { strum = t.strum; flat = true; } if (again) song = past.pop()!; edit(() => ({ slots: t.slots, at: 0 })); brought = { o, slots: song.slots };
     const pick = H('select', { 'aria-label': 'The part of the file its chords are from' }, ...o.parts.map((p, i) => H('option', { value: i, ...(i === k ? { selected: '' } : {}) }, `${p.name}, ${p.chords} chord${p.chords === 1 ? '' : 's'}`))) as HTMLSelectElement;
@@ -589,7 +590,12 @@ export function makeComposer(host: Host) {
   });
   // (in rows, or where one row no longer holds it: laid out again when the window's width, or the room over the neck, changes)
   new ResizeObserver(() => { const w = scroll.clientWidth; if (!stop && w && w !== wide && (rows || over !== tooLong())) requestAnimationFrame(draw); }).observe(scroll);
-  return { el, tryOne, rest, inRows: () => rows && host.read().open, /** the window's height changed */ fit() { if (rows && host.read().open) scroll.style.height = `${host.height(barL[barL.length - 1] + 1, rowH())}px`; }, linked: linked !== null && song.slots.length > 0, draw, paint, keep: () => keep(false), /** the address that opens this page with its song */ link: () => address(true), halt, /** played, or paused where it is: Space, from anywhere (F187) */ toggle, count: () => song.slots.filter(s => s.name).length,
+  return { el, tryOne, rest,
+    // (for the tour, F290: an empty timeline to build in, going round; a chord changed and heard in its place; the chord sounding; two menus)
+    begin() { aside(); edit(() => ({ slots: [], at: -1 }), false); time(4, 92); hand(STRUM, false, false); loop = true; drawBar(); },
+    swap(i: number, c: TypedChord) { edit(s => ({ slots: s.slots.map((x, k) => (k === i ? { ...slotOf(c), beats: x.beats } : x)), at: i - 1 }), false, to => startOf(to.slots, i - 1)); play(); },
+    now: () => (stop ? song.at : -1), more: () => { menu = 'more'; drawBar(); }, offer(i: number) { choose(i); menuHere(); },
+    inRows: () => rows && host.read().open, /** the window's height changed */ fit() { if (rows && host.read().open) scroll.style.height = `${host.height(barL[barL.length - 1] + 1, rowH())}px`; }, linked: linked !== null && song.slots.length > 0, draw, paint, keep: () => keep(false), /** the address that opens this page with its song */ link: () => address(true), halt, /** played, or paused where it is: Space, from anywhere (F187) */ toggle, count: () => song.slots.filter(s => s.name).length,
     /** chords put in from anywhere else in the app: where they begin on the very chord chosen here, it is not put in twice (F124) */
     take(cs: TypedChord[]) { const s = here(), on = s?.name ? chordOf(s.name) : null, all = on && cs.length > 1 && sameChord(cs[0], on) ? cs.slice(1) : cs; add(cs.length === 1 ? [slotOf(cs[0])] : all.map(c => ({ name: c.name, beats: meter })), false, all !== cs); },
     /** a form put in, each chord for its part of a bar (F213): in 3/4 a bar of two chords is 2 beats and 1 */

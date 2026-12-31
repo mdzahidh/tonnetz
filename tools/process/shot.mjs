@@ -27,6 +27,7 @@ for (const target of TARGETS) {
   const browser = await playwright[target].launch();
   for (const scheme of ['light', 'dark']) {
     const ctx = await browser.newContext({ viewport: { width: w, height: h }, colorScheme: scheme, isMobile: phone && target !== 'firefox', hasTouch: phone });
+    await ctx.addInitScript(() => localStorage.setItem('tonnetz-tour', '1'));   // (the offer of the tour lies over the map)
     const page = await ctx.newPage();
     await page.goto(base + (address.startsWith('/') ? address : '/' + address)); await page.waitForSelector('svg.map, .mapwrap svg');
     if (opt('level')) await page.click(`button[data-level="${opt('level')}"]`);

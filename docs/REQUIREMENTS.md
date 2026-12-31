@@ -65,6 +65,7 @@ Aliases (files in `tests/`):
 | demo | tests/demo.test.ts | | |
 | songKeys | tests/songKeys.test.ts | | |
 | strokeAt | tests/strokeAt.test.ts | | |
+| tour | tests/tour.test.ts | | |
 | releases | tests/releases.test.ts | | |
 | blues-forms | tests/bluesForms.test.ts | blues-chords | tests/bluesChords.test.ts |
 | panel-claims | tests/bookPanelClaims.test.ts | review-d | tests/bookReviewD.test.ts |
@@ -471,3 +472,4 @@ production build, in both browsers, and the slow runs on a processor four times 
 | USER-1 | Nothing enters, leaves or changes in the user's progression, and the home key and the chosen chord do not change, unless the user did it. The Key view's home waits while the Blues view is on show; the chords chosen come back on the circle of fifths and off it. | G12, G11 | M | ✅ | `ui-check: nothing-by-itself` · `ui-check: own-comes-back` · manual: the G12 audit (audits/musician-decides.md) |
 | USER-2 | What is offered (a next chord, a route, a shape, a bass) comes with its reason and its alternatives; no text calls one the best or the right choice, and an ordered list says, or plainly shows, what it is ordered by. | G12, G1 | M | 🟡 | manual: the G12 audit (audits/musician-decides.md) |
 | USER-3 | A default is visible and can be changed, and what is on screen is what is played, added and kept: a chord drawn in one shape on the neck is added in that shape from anywhere. | G12, G9 | M | ✅ | `ui-check: added-as-drawn` · manual: the G12 audit (audits/musician-decides.md) |
+| USER-4 | Someone who has never seen such a map makes something of their own on it within a minute, by doing, not reading (F290). Offered once, on a first visit, by a small card that closes for good; always there in the map’s help card. Each step is one short line and one thing to press, which glows, in sight and clear of the card: G, B, C, Cm, each heard and written in the Composer; then play; then any triangle in place of the last chord, heard at once, while it goes round; then four ways on. No word of theory, and the map’s own labels of theory wait until it is over; the panel stays folded. A wrong press is named and heard, never a fault. What each card says is true of the chords and the shapes on the neck. The user’s own song is kept for Undo. | G1, G2, G11 | S | ✅ | `tour: the tour in a minute (F290, USER-4)` · `ui-check: tour` |

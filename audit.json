@@ -113,7 +113,7 @@
     "frame_worst_ms": 50,
     "max_elements": 4000,
     "max_heap_mb": 50,
-    "shipped_kb_gzip": 250
+    "shipped_kb_gzip": 275
   },
   "allowed_hosts": {
     "fetch(": {

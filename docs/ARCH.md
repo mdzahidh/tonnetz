@@ -71,6 +71,7 @@ Three rules hold the structure together:
 | `version.ts`, `releases.ts` | The version beside the app's name; and the release log (`RELEASES.md`, bundled at build time) with its card, fetched after the page: its newest entry is shown once to someone coming back |
 | `songKeys.ts` | Pure: the keys a song is in, read from its chords (F286): offered when a file is opened, never set by itself |
 | `demo.ts` | The song to try (F288), as an opened file gives one; fetched when its button is pressed |
+| `tour.ts` | The tour in a minute (F290): what to press next, lit on the map, through the app’s own picks and Composer; fetched after the page, on a first visit, or when asked for |
 | `strumMenu.ts` | The Strum menu and the boxes a strum of one's own is made in (F276); comes when it is first opened |
 | `strum.ts` | The strums a song is played with (F212), or a passage of it (F276, `Slot.strum`): the standard patterns, and one's own, whose name is its bar (`D-DU-UDU`; `d` `u` muted), a bar long, and what each stroke of a chord sounds; pure, drawn by the Composer and laid out in time by `schedule`, straight or shuffled. The Composer decides every stroke; a guitar (`guitars.ts`) only sounds the notes it is given |
 | `audioOut.ts` | The way out to the speakers, for the app and the book: made on a click, woken by each one, replaced when its clock fell behind or it lay unused for a minute (F275) |
@@ -262,6 +263,8 @@ shipped compressed, about 5 MB of memory and 1,730 page elements, both steady ov
 
 **Why budgets and not "as fast as possible":** a budget can fail a build. Each new feature (sound, a larger
 knowledge base, a progression editor) has to fit, or load on demand.
+
+The first load's budget is 275 KB compressed since 2026-12-30 (250 before), on Zahid's word (F290).
 
 ### D3. Anonymous visit counts (2026-12-17, Zahid)
 

@@ -4,7 +4,7 @@ What is new in each version of Tonnetz, newest first. The app shows the newest e
 
 ## 0.2 · 2026-12-28
 
-- **Compose.** Press Try a song to hear one, or put chords in a row in the Composer, in beats and bars, and hear them strummed on a guitar, straight or as a shuffle; a chord can come in half a beat early. Make a strum of your own, muted strokes too, and give a verse or a chorus its own. Repeat a passage, move it to another key, or start from a 12-bar blues.
+- **Compose.** New to the map? Build your first progression in a minute, or press Try a song to hear one. Put chords in a row in the Composer, in beats and bars, and hear them strummed on a guitar, straight or as a shuffle; a chord can come in half a beat early. Make a strum of your own, muted strokes too, and give a verse or a chorus its own. Repeat a passage, move it to another key, or start from a 12-bar blues.
 - **In and out.** Open a Guitar Pro or MusicXML file and see its chords on the map and the neck, strummed as in the file; where a song changes key, the map can follow it. Share your own song as a link, or save it for Guitar Pro, for notation programs, or as MIDI.
 - **Any two chords.** Pick or build a chord, then where it goes: the map and the neck show what each note and each finger does. In the Blues too.
 - **The map goes round.** It has no edge any more: drag it any way, and the same notes and chords come round again. In the book you can roll it up into a torus, in 3D.

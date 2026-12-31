@@ -397,7 +397,7 @@ new MutationObserver(() => {
   // (the key's own view opens nothing: at the start the map has the room, and its tab or its name over the map opens it)
   if (settings.mode === 'key' && !typed && !selected && !selNote) { openedFor = ''; return; }
   const k = [settings.mode, home.join(), typed?.name, selected ? triadOf(selected).names.join() + triadOf(selected).kind : '', selNote?.join(), bluesChord, bluesBarIdx].join('|');
-  if (k !== openedFor) { openedFor = k; if (!panelOpen && settings.panel !== 'shut') { setPanel(true); if (viewFresh) { clearRight = panelOver(); pz.refit(); } } if (bookTab && bookFront && (selected || selNote || typed)) tabPick.classList.add('new'); }
+  if (k !== openedFor) { openedFor = k; if (!panelOpen && settings.panel !== 'shut' && !tour?.running()) { setPanel(true); if (viewFresh) { clearRight = panelOver(); pz.refit(); } } if (bookTab && bookFront && (selected || selNote || typed)) tabPick.classList.add('new'); }
 }).observe(panel, { childList: true, subtree: true });
 
 function dockChrome() {
@@ -447,6 +447,9 @@ const toolbar = H('div', { class: 'toolbar' }, layerBar, bluesBar);
 /** the Composer (DO-6, DO-14): the user's own progression in time, the dock's other tab, in both views */
 // (what else fits a chord's place, F246: asked for from a menu, so it comes once the page has been drawn, F6's budget)
 let fitting: typeof import('./fits') | null = null; { const get = () => void import('./fits').then(m => { fitting = m; }); if (document.readyState === 'complete') get(); else addEventListener('load', get, { once: true }); }
+/** the tour in a minute (F290), once it is fetched; and whether a chord is being picked by the Composer, not by the user */
+let tour: import('./tour').Tour | null = null, composerPicks = false;
+const showShape = (c: TypedChord, grip: import('./grips').Frets | null) => { askShape(c, grip); composerPicks = true; chooseChord(c); composerPicks = false; };
 const composer = makeComposer({
   read: () => ({ key: settings.mode === 'blues' ? { tonic: bluesRoot(), kind: 'm' } : keyOf(), lv: settings.level, open: settings.composerOpen, blues: settings.mode === 'blues' }),
   offers: () => {
@@ -454,7 +457,7 @@ const composer = makeComposer({
     const own = sourceChord(), look = shownAlone ?? (shownPv && !isOwn(shownPv) ? readName(shownPv.name) : null);
     add(own, 'on display'); add(look, 'the quick look'); add(toChord(), 'in the “to” box'); return all;
   },
-  show: (c, grip) => { askShape(c, grip); chooseChord(c); },
+  show: showShape,
   shows: c => sameChord(sourceChord(), c),
   letGo: () => select(null),
   sound: (c, grip) => { if (c) askShape(c, grip ?? null); if (settings.mode === 'key') soundChord(c); else bluesSound(c); },
@@ -476,6 +479,10 @@ const composer = makeComposer({
   changed: () => { const n = composer?.count() ?? 0; compName.num.textContent = n ? String(n) : ''; tryB.hidden = n > 0 || settings.mode === 'blues'; requestAnimationFrame(fitPanels); },
 });
 compSec.append(compGrip, composer.el);
+const getTour = async () => tour ??= (await import('./tour')).makeTour({ wrap: mapwrap, svg, composer, song: () => void composer.tryOne(), book: () => openKB('readingMap'),
+  corners: n => { const c = readName(n)!, h = model.triangles.find(t => t.home)?.place ?? ['up', 0, 0], t = nearest(c.root, c.name.endsWith('m') ? 'm' : '', h[1], h[2]); return t ? svg.querySelectorAll('g.tri')[model.triangles.indexOf(t)]?.querySelector('polygon')?.getAttribute('points') ?? null : null; },
+  begin: () => { setHome([7, '']); select(null); setPanel(false); if (!settings.composerOpen) openComposer(true); }, end: () => { if (settings.panel === 'open') setPanel(true); }, look: (b, over) => pz.sliding() || pz.show(b, { over, boxes: [new DOMRect(...b)] }), shape: showShape });
+{ const b = H('button', { type: 'button', class: 'linklike' }, 'A tour in a minute'); b.addEventListener('click', () => void getTour().then(t => t.start())); guideCard.el.querySelector('.gd-links')!.prepend(b); }
 /** a chord chosen on the timeline, chosen in the view it is seen in: in the blues, one of its three where it is one */
 function chooseChord(c: TypedChord) {
   if (settings.mode === 'key') { chordEv.pick?.(c); return; }
@@ -1221,7 +1228,7 @@ const clearTyped = () => { if (!fromTyping) { pinAt = null; wrote = false; chord
 // (a chord picked, from the panel or the box even the one already picked, is what the user wants to see: the neck turns to it, F77)
 /** one of the blues' three chords (none: let go) */
 function pickThree(i: number | null, bar: number | null = null) { clearTyped(); selected = null; selNote = null; typed = null; bluesChord = i; bluesBarIdx = bar; draw(); }
-function select(t: MapTriangle | null) { pickedNow = !!t; clearTyped(); selected = t; selNote = null; typed = null; if (settings.mode === 'blues') { bluesChord = bluesBarIdx = null; neckPair = null; draw(); } else { showSelection(); remember(); } }
+function select(t: MapTriangle | null) { if (t && tour?.running() && !composerPicks) queueMicrotask(() => tour!.picked(triName(t))); pickedNow = !!t; clearTyped(); selected = t; selNote = null; typed = null; if (settings.mode === 'blues') { bluesChord = bluesBarIdx = null; neckPair = null; draw(); } else { showSelection(); remember(); } }
 /** a note's names as the map draws it where it was clicked (C♯ in a blues in A, G in E major), not the lattice's own
  *  spelling (D♭, F𝄪): the panel is titled by the name the user clicked */
 // (Beginner: the one name the map draws, the key's or the fret's plain one: R7E6; the Blues view keeps its own)
@@ -2165,6 +2172,8 @@ void counting().then(m => m.startCounting()).catch(() => {});
 
 // (F86) this version is made for a laptop or a desktop: a screen or window clearly too small gets a notice first
 tellLateParts();
+// (offered once, to someone who comes for the first time, not over what a link has brought)
+addEventListener('load', () => { try { if (settings.mode !== 'key' || localStorage.getItem('tonnetz-tour') || /[?]/.test(location.search)) return; } catch { return; } void getTour().then(t => t.invite()).catch(() => {}); }, { once: true });
 // (the notice of a screen too small: fetched only when the window is; `smallScreen.ts` has the same two numbers)
 const tooSmall = () => { if (innerWidth >= 1100 && innerHeight >= 560) return; removeEventListener('resize', tooSmall); void import('./smallScreen').then(m => m.smallScreenNotice()); };
 addEventListener('resize', tooSmall); tooSmall();
