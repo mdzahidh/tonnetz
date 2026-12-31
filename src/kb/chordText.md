@@ -14,7 +14,7 @@ The root first: a letter A–G, then # for sharp or b for flat (F#, Bb; ## and b
 - After it, in any order: b5 #5 b9 #9 #11 b13 to alter, add9 add11 add13 to add, no3 no5 to leave out. Brackets and commas are optional: C7(b9, #11) is C7b9#11.
 - A bass note after a slash: C/E, Am7/G. One that is not in the chord is added to it.
 
-Or list the notes from the bottom, separated by spaces or commas: C E G Bb. If they spell a chord in any inversion it is named (E G C is C/E); otherwise the first note is the root. The root is the note the letters stack in 3rds from, so a diminished 7th or an augmented triad, which sounds the same from any of its notes, is named by its spelling: D F A♭ B is B°7/D (B D F A♭), and E G♯ C is C+/E.
+Or list the notes from the bottom, separated by spaces or commas: C E G Bb. If they spell a chord in any inversion it is named (E G C is C/E); otherwise the first note is the root. A 3rd with a 4th above it is an added 11th, not a sus4, where the 4th takes the 3rd's place: D F♯ A E G is Dadd9add11, D G A is Dsus4. The root is the note the letters stack in 3rds from, so a diminished 7th or an augmented triad, which sounds the same from any of its notes, is named by its spelling: D F A♭ B is B°7/D (B D F A♭), and E G♯ C is C+/E.
 
 The box always holds the chord on display: a chord clicked on the map is written there too. A chord can also be built on the map: press the button with the note and the plus, beside the box, and click its notes, or click a chord to start from it; or ⌘ or Ctrl + click notes at any time. A click on a note already in the chord takes it out. The first note is the bass.
 

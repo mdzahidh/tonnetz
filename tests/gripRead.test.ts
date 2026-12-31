@@ -29,7 +29,7 @@ describe('F232: a shape as it is typed (NECK-17)', () => {
 describe('F229: the chord a grip plays (NECK-17)', () => {
   it('the grips players know, by the names they know', () => {
     for (const [g, want] of [['x32010', 'C'], ['x02210', 'Am'], ['200232', 'D/F♯'], ['x32310', 'C7'], ['3x34xx', 'G7'], ['x3233x', 'C9'], ['x02030', 'A7sus4'], ['x7678x', 'E7♯9'], ['x355xx', 'C5'], ['xx55xx', 'C5/G'],
-      ['x35xxx', 'C5'], ['x32210', 'Am/C'], ['x35555', 'C6'], ['0x2213', 'Am7/E'], ['x3323x', 'Dm7/C'], ['x02230', 'Asus4'], ['x7878x', 'Eø7'], ['x3211x', 'C+'], ['022100', 'E'], ['320003', 'G'], ['133211', 'F'], ['x24432', 'Bm'], ['xx0232', 'D'], ['x32000', 'Cmaj7'], ['x32030', 'Cadd9']]) expect(read(g).chord?.name, g).toBe(want);
+      ['x35xxx', 'C5'], ['x32210', 'Am/C'], ['x35555', 'C6'], ['0x2213', 'Am7/E'], ['x3323x', 'Dm7/C'], ['x02230', 'Asus4'], ['x7878x', 'Eø7'], ['x3211x', 'C+'], ['022100', 'E'], ['320003', 'G'], ['133211', 'F'], ['x24432', 'Bm'], ['xx0232', 'D'], ['x32000', 'Cmaj7'], ['x32030', 'Cadd9'], ['x54055', 'Dadd9add11'], ['x32011', 'Cadd11'], ['3x444x', 'Gmaj7♯5']]) expect(read(g).chord?.name, g).toBe(want);
   });
   it('a chord keeps its name while its shape is changed and still plays it; else it is read afresh', () => {
     expect(read('32x001', 'G7').chord!.name).toBe('G7'); expect(read('32x001', 'G7').without).toEqual(['5']); expect(read('x32210', 'C6').chord!.name).toBe('C6'); expect(read('x32210').others).toContain('C6');

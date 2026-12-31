@@ -60,7 +60,7 @@ describe('a file from another program (F272, COMP-10)', () => {
   const heard = (t: { slots: Song4['slots']; meter: number; strum: string | null; shuffle: boolean }) => schedule(timed(readSong(writeSong(t.slots, t.meter), t.meter), passes(t.slots), { meter: t.meter, strum: t.strum ?? 'usual', flat: true, shuffle: t.shuffle }), 0, barsOf(t.slots, t.meter)).notes.map(n => `${n.at}${n.dead ? 'x' : ''}`).join(' ');
   const G = '(3.6 2.5 0.4 0.3 3.2 3.1)', D = '(5.5 4.4 0.3 5.2 5.1)', X = '(x.5 x.4 x.3 x.2 x.1)';
   it('F285: a chord with no plain name keeps its shape and is played, through a link too', async () => {
-    const { t } = await best('a.gp', tex(`${G}.2 ${G}.2 | ${D}.2 ${D}.2`)); expect(t.slots.map(s => [s.name, s.grip && gripText(s.grip)])).toEqual([['G', '320033'], ['D F♯ G E A', 'x54055']]);
+    const { t } = await best('a.gp', tex(`${G}.2 ${G}.2 | ${D}.2 ${D}.2`)); expect(t.slots.map(s => [s.name, s.grip && gripText(s.grip)])).toEqual([['G', '320033'], ['Dadd9add11', 'x54055']]);
     const back = readSong(writeSong(t.slots, 4), 4); expect(back.map(s => gripText(gripOf(s)!))).toEqual(['320033', 'x54055']); expect(heard(t)).toBe('0 2 4 6');
   });
   it('F285: after a bar of two beats the strums are still where the file has them', async () => {
@@ -74,7 +74,7 @@ describe('a file from another program (F272, COMP-10)', () => {
   });
   it('F295: a chord slid into is not struck: its strings ring on at the new frets; kept in a link and in saved files; a slide that is picked, or not of the whole hand, is a stroke', async () => {
     const A = '(3.5{SL} 2.4{SL} 0.3 3.2{SL} 3.1{SL})', a = '(3.5 2.4 0.3 3.2 3.1)', B = '(5.5 4.4 0.3 5.2 5.1)', bar = (x: string) => tex(`${a}.4 ${a}.8 ${a} ${a} ${a} ${x}.8 ${B}.8 | ${B}.4 ${B} ${B} ${B}`);
-    const o = await best('a.gp', bar(A.replace(/SL/g, 'sl'))), t = o.t; expect(heard(t)).toBe('0 1 1.5 2 2.5 3 4 5 6 7'); expect(writeSong(t.slots, 4)).toMatch(/^Cadd9\.3h\.x32033_.*D F# G E A\.4h\.x54055\.sl$/); expect(t.slots.map(s => !!s.slid)).toEqual([false, true]);
+    const o = await best('a.gp', bar(A.replace(/SL/g, 'sl'))), t = o.t; expect(heard(t)).toBe('0 1 1.5 2 2.5 3 4 5 6 7'); expect(writeSong(t.slots, 4)).toMatch(/^Cadd9\.3h\.x32033_.*Dadd9add11\.4h\.x54055\.sl$/); expect(t.slots.map(s => !!s.slid)).toEqual([false, true]);
     const feel = { meter: 4 as const, strum: t.strum!, flat: true, shuffle: false }, plan = schedule(timed(t.slots, passes(t.slots), feel), 0, 4).notes.find(n => n.at === 3)!; expect(plan.bends).toEqual([[[0.5, 2]], [[0.5, 2]], [], [[0.5, 2]], [[0.5, 2]]]); expect(plan.rings).toEqual([1, 1, 1, 1, 1]);
     const s: Song4 = { slots: t.slots, feel, bpm: 100, sound: 'nylon', key: { tonic: 'G', kind: '' }, title: 'A song' }; for (const [n, f] of [['b.gp', guitarProOf(s)], ['b.musicxml', musicXmlOf(s)]] as const) { const b = (await best(n, f)).t; const as = (x: typeof t) => x.slots.map(y => [y.beats, gripText(y.grip!), !!y.slid, y.strum]); expect([b.strum, as(b)], n).toEqual([t.strum, as(t)]); expect(heard(b)).toBe(heard(t)); }
     // (as in the song it was found in: bars of eight, the second half's strum ending in muted strokes, one of them where the chord comes in)
@@ -106,7 +106,7 @@ describe('a file from another program (F272, COMP-10)', () => {
   });
   it('F299: one track at a time, the one with most chords first, a bar it rests in a rest, never another track’s; the note on it says only what differs from the file, a sentence each', async () => {
     const two = tex(`\\track "One" ${G}.1 | ${D}.1 | ${G}.1 | r.1 | r.1 | r.1 | ${G}.1 \\track "Two" r.1 | ${D}.1 | r.1 | r.1 | (3.5 2.4 0.3 1.2 0.1).1 | r.1 | r.1`), o = await best('a.gp', two);
-    expect(o.parts.map(p => p.name)).toEqual(['One', 'Two']); expect(row(o.t)).toBe('G_D F# G E A_G_r_r_r_G'); expect(row(o.parts[1].take())).toBe('r_D F# G E A_r_r_C');
+    expect(o.parts.map(p => p.name)).toEqual(['One', 'Two']); expect(row(o.t)).toBe('G_Dadd9add11_G_r_r_r_G'); expect(row(o.parts[1].take())).toBe('r_Dadd9add11_r_r_C');
     expect(o.t.said(false)).toBe('Its chords and strumming are here, not its melody.'); expect(o.t.said(true)).toBe('Its chords and strumming are here, not its melody. Undo brings your earlier song back.');
     const low = await best('a.gp', tex('\\tuning Eb4 Bb3 Gb3 Db3 Ab2 Eb2 . (0.6 2.5 2.4 1.3 0.2 0.1).1 | 3.5.4 2.4 0.3 1.2')); expect(low.t.said(false)).toBe('Its chords and strumming are here, not its melody. Its guitar is tuned a half step down: the shapes are the same here, and sound a half step higher. 1 bar picked, not strummed, is a rest here.');
   });
@@ -115,7 +115,7 @@ describe('a file from another program (F272, COMP-10)', () => {
   });
   it('the notes of a strum: a power chord, an inversion; two notes a third apart name nothing; three with no plain name are their notes (F285)', () => {
     const spell = (pc: number) => ({ name: ['C', 'C♯', 'D', 'E♭', 'E', 'F', 'F♯', 'G', 'A♭', 'A', 'B♭', 'B'][pc] }), n = (...ms: number[]) => readStruck(ms, spell)?.name ?? null;
-    expect([n(40, 47), n(40, 47, 52), n(52, 55, 60), n(48, 52), n(48, 49, 50), n(40, 47, 50, 56, 59, 64), n(45), n(50, 54, 55, 64, 69)]).toEqual(['E5', 'E5', 'C/E', null, 'C C♯ D', 'E7', null, 'D F♯ G E A']);
+    expect([n(40, 47), n(40, 47, 52), n(52, 55, 60), n(48, 52), n(48, 49, 50), n(40, 47, 50, 56, 59, 64), n(45), n(50, 54, 55, 64, 69)]).toEqual(['E5', 'E5', 'C/E', null, 'C C♯ D', 'E7', null, 'Dadd9add11']);
   });
   it('endings are written out, a plain repeat stays one', async () => {
     const { t } = await best('a.gp', tex('\\ro (3.5 2.4 0.3 1.2 0.1).1 | \\ae 1 (0.5 2.4 2.3 1.2 0.1).1 | \\ae 2 \\rc 2 (3.6 2.5 0.4 0.3 0.2 3.1).1 | \\ro (0.4 2.3 3.2 2.1).1 | \\rc 3 (0.6 2.5 2.4 1.3 0.2 0.1).1'));

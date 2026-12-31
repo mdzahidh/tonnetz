@@ -2,7 +2,7 @@
 import { describe, expect, it } from 'vitest';
 import { fret } from '../src/core/cd';
 import { CHORD_TYPES, chordOn } from '../src/view/notes';
-import { readChord, type TypedChord } from '../src/view/chordText';
+import { readChord, SYMBOLS, type TypedChord } from '../src/view/chordText';
 import { pcOf } from '../src/view/theory';
 
 const read = (s: string): TypedChord => { const r = readChord(s); if (!r.ok) throw new Error(`${s}: ${r.error}`); return r.chord; };
@@ -100,6 +100,15 @@ describe('notes listed from the bottom', () => {
     const c = read('Csus2sus4');
     expect(c.notes).toEqual(['C', 'D', 'F', 'G']);
     expect(c.type).toBeUndefined();
+  });
+  it('F308: an added 11th with its 3rd is named so, never a sus4, on the first note alone; a major 7th ♯5 in any inversion, by its own letters', () => {
+    const said = (t: string) => { const c = read(t); return `${c.name}: ${c.formula.join(' ')}`; };
+    expect(['D F# A E G', 'D F# G E A', 'C E F G', 'A C D E'].map(said)).toEqual(['Dadd9add11: 1 3 5 9 11', 'Dadd9add11: 1 3 5 9 11', 'Cadd11: 1 3 5 11', 'Amadd11: 1 ♭3 5 11']);
+    expect(read('D G A E').name).not.toMatch(/add11/); expect(read('E D F# G A').unnamed).toBe(true); expect(read('D F# E G').unnamed).toBe(true);      // (no 3rd; not on its root; no 5th)
+    expect(['G B D# F#', 'Eb F# G B', 'D# F# G B', 'C C# F A'].map(said)).toEqual(['Gmaj7♯5: 1 3 ♯5 7', 'Gmaj7♯5/D♯: 1 3 ♯5 7', 'Gmaj7♯5/D♯: 1 3 ♯5 7', 'D♭maj7♯5/C: 1 3 ♯5 7']); expect(read('Eb F# G B').notes).toEqual(['G', 'B', 'D♯', 'F♯']);
+    // what a chord of these is called reads back as the same notes over the same bass
+    const bad = SYMBOLS.flatMap(sym => ['C', 'E♭', 'F♯', 'A'].flatMap(r => { const c = read(r.replace('♯', '#').replace('♭', 'b') + sym.replace(/♯/g, '#').replace(/♭/g, 'b')), b = read(c.notes.join(' ')), pcs = (x: string[]) => x.map(pcOf).sort().join(); return pcs(b.notes) === pcs(c.notes) && !b.unnamed && pcOf(b.bass ?? b.root) === pcOf(c.root) ? [] : [`${c.name} as ${b.name}`]; }));
+    expect(bad).toEqual([]);
   });
   it('takes the first as the root when they spell no named chord', () => {
     const x = read('C Db E');

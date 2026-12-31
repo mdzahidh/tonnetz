@@ -25,12 +25,12 @@ describe('SAY-1: notes that spell no named chord get their notes and intervals o
     for (let d = b + 1; d < 12; d++) sets.push(['C', NAMES[a], NAMES[b], NAMES[d]]);
   }
 
-  it('every 3- and 4-note set on C with no named type, in any inversion, claims no numeral, role or move', () => {
+  it('every 3- and 4-note set on C with no name, in any inversion, claims no numeral, role or move', () => {
     let unnamed = 0;
     const bad: string[] = [];
     for (const s of sets) {
       const c = read(s.join(' '));
-      if (c.type) continue;
+      if (!c.unnamed) continue;      // (named by a standard symbol the panel has no type for, C E F G as Cadd11: held to SAY-3)
       unnamed++;
       expect(saysLess(c), s.join(' ')).toBe(true);
       for (const k of KEYS) for (const lv of LEVELS) { const x = claims(c, k, lv); if (x.length) bad.push(`${s.join(' ')} in ${k.keyName} (${lv}): ${x.slice(0, 3).join('; ')}`); }
@@ -62,7 +62,7 @@ describe('SAY-3: a role is shown only where its premises hold (K40, K42)', () =>
   // panel has no type for, and slash chords over a chord tone and over a note outside the chord
   const SYMS = ['', 'm', '7', 'maj7', 'm7', 'sus4', 'sus2', '6', 'm6', 'add9', '°', 'ø7', '°7', '+', '9', 'maj9', 'm9', '7♭9', '13',
     '5', '7sus4', 'mMaj7', '69', 'm11', 'maj13', '7♯9', '7♭5', '7♯5', '+7', 'maj7♯5', 'maj7♯11', '9♯11', '13♭9', '7♯9♯5',
-    'maj7♯5♭9♯11', 'add4', 'm7♭5', '7no3', 'sus4add9', '7/3', '/5', 'm7/♭7', '7/♯4', '/2', 'm/♯4', 'maj7/♭2'];
+    'maj7♯5♭9♯11', 'maj7♯5/3', 'add4', 'add11', 'madd11', 'add9add11', 'madd9add11', 'm7♭5', '7no3', 'sus4add9', '7/3', '/5', 'm7/♭7', '7/♯4', '/2', 'm/♯4', 'maj7/♭2'];
   const ROOTS = ['C', 'D♭', 'D', 'E♭', 'E', 'F', 'F♯', 'G', 'A♭', 'A', 'B♭', 'B'];
   // a slash part written as a degree above the root ('7/3' is C7/E), so the sweep moves with the root
   const STEP: Record<string, [number, number]> = { '3': [2, 4], '5': [4, 7], '♭7': [6, 10], '♯4': [3, 6], '2': [1, 2], '♭2': [1, 1] };

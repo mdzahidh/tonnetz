@@ -286,7 +286,7 @@ describe('strums of one’s own (F276, DO-32)', () => {
     expect(slideOf([null, 3, 2, 0, 3, 3], [null, 5, 4, 0, 5, 5])).toBe(2); expect(slideOf([null, 5, 4, 0, 5, 5], [null, 3, 2, 0, 3, 3])).toBe(-2); for (const g of [[null, 3, 2, 0, 1, 0], [3, 5, 4, 0, 5, 5], [null, 5, 5, 0, 5, 5], [null, 3, 2, 0, 3, 3]]) expect(slideOf([null, 3, 2, 0, 3, 3], g)).toBe(0);
     const at = (row: string, from = 0) => { const s = readSong(row, 4); return schedule(timed(s, passes(s), { meter: 4, strum: 'D-D-D-D-', flat: true, shuffle: false }), from, 4).notes.map(n => n.at + from).join(' '); }, A = 'Cadd9.4.x32033', B = 's.--D-D-D-_D F# G E A.4.x54055.sl';
     expect(at(`${A}_${B}`)).toBe('0 1 2 3 5 6 7'); expect(at(`${A}_${B}`, 4)).toBe('4 5 6 7'); expect(at(`G_${B}`)).toBe('0 1 2 3 4 5 6 7'); expect(at(`x2_${A}_${B}_end`)).toBe('0 1 2 3 5 6 7 8 9 10 11 13 14 15'); expect(at('Cadd9.4.x32033_s.once_D F# G E A.4.x54055.sl')).toBe('0 1 2 3');
-    expect(writeSong(readSong(`${A}_${B}`, 4), 4)).toBe(`${A}_${B}`); expect(readSong('C.4.x32010.sl', 4)[0].slid).toBe(true); expect(slidBy(readSong('C.4.x32010.sl', 4), 0)).toBe(0);
+    expect(writeSong(readSong(`${A}_${B}`, 4), 4)).toBe(`${A}_${B}`.replace('D F# G E A', 'Dadd9add11')); expect(readSong('C.4.x32010.sl', 4)[0].slid).toBe(true); expect(slidBy(readSong('C.4.x32010.sl', 4), 0)).toBe(0);
   });
   it('F294: a chord that comes in on an upstroke is struck on every string, its bass with it', () => {
     const h = strummed(G, 3.5, 4.5, strokes(patternOf('-UDUDUDU'), 4)!, 4, 0, true); expect(h[0]).toMatchObject({ at: 0, up: true, loud: 1 }); expect(h[0].ms).toEqual(G); expect(h[1].at).toBe(1); expect(h[1].ms).toHaveLength(4); expect(h[1].loud).toBeLessThan(0.7);

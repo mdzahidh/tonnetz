@@ -91,6 +91,17 @@ export function readChord(text: string): ReadResult {
   return fromSymbol(toks.join(''));
 }
 
+/** the chords with a standard symbol that the panel has no type for, the plainest first; `ADDED`: the added 4ths, which are the
+ *  chord only with every note there and on their root (F308: with a 3rd it is an added 11th, never a sus4) */
+export const ADDED = ['add11', 'madd11', 'add9add11', 'madd9add11'];
+const TWIN: Record<string, string> = Object.fromEntries([['C♯', 'D♭'], ['D♯', 'E♭'], ['F♯', 'G♭'], ['G♯', 'A♭'], ['A♯', 'B♭']].flatMap(([a, b]) => [[a, b], [b, a]]));
+/** how oddly a chord's notes are spelled: a double sharp or flat counts most, then E♯, B♯, C♭ and F♭ */
+export const oddly = (notes: string[]) => notes.reduce((n, x) => n + (/𝄪|𝄫|♯♯|♭♭/.test(x) ? 3 : /^(E♯|B♯|C♭|F♭)/.test(x) ? 1 : 0), 0);
+const STACKED = ['m(maj7)', 'maj7♯5'];
+export const SYMBOLS = ['7sus4', '7♯9', '6/9', 'm(maj7)', 'maj7♯5', 'maj7♯11', '7♯5', '7♯11', '7♭13', 'madd9', 'm6/9', '9sus4', 'm11', '11', '13sus4', 'maj13', 'm13', '13♭9', ...ADDED];
+let known: { sym: string; tones: [string, number, number][] }[] | null = null;
+const more = () => known ??= SYMBOLS.flatMap(sym => { const r = fromSymbol('C' + sym.replace(/♯/g, '#').replace(/♭/g, 'b')); return r.ok ? [{ sym, tones: r.chord.notes.map((n, i) => [r.chord.formula[i], ...interval('C', n)] as [string, number, number]) }] : []; });
+
 /** notes from the bottom: a chord they spell in any inversion is named from the root their letters stack in 3rds from
  *  (E G C is C/E; D F A♭ B is B°7/D); otherwise the first is the root */
 function fromNotes(ns: string[]): ReadResult {
@@ -116,6 +127,16 @@ function fromNotes(ns: string[]): ReadResult {
   if (fit) {
     const { root, type, tones } = fit, low = uniq[0] === root ? undefined : uniq[0];
     return { ok: true, chord: build(pretty(root) + type.sym + (low ? '/' + pretty(low) : ''), root, tones, low) };
+  }
+  // then the chords with a name of their own that the panel has no type for, every note there and each by its letter: on the
+  // first note (D F♯ A E G is Dadd9add11), and the 7th chords among them in any inversion (E♭ F♯ G B is Gmaj7♯5/E♭)
+  for (const root of uniq.length > 2 ? uniq : []) for (const x of more()) {
+    if (root !== uniq[0] && !STACKED.includes(x.sym) || new Set(x.tones.map(t => mod(t[2], 12))).size !== uniq.length) continue;
+    const at = x.tones.map(([, , f]) => uniq.find(u => mod(pcOf(u) - pcOf(root), 12) === mod(f, 12))), right = at.every((n, i) => n && interval(root, n)[0] === x.tones[i][1]);
+    if (at.some(n => !n) || !right && !STACKED.includes(x.sym)) continue;
+    // (a 7th chord typed by other letters is spelled as its name says, E♭ in Gmaj7♯5 as D♯, on the simpler of its root's two names)
+    const as = (r: string) => { const ns = x.tones.map(([, s, f]) => pretty(spellUp(r, s, f))), low = ns.find(n => pcOf(n) === pcOf(uniq[0]))!; return { ns, c: build(pretty(r) + x.sym + (low === pretty(r) ? '' : '/' + low), r, x.tones, low === pretty(r) ? undefined : low) }; };
+    const ways = [root, ...(right || !TWIN[root] ? [] : [TWIN[root]])].map(as).sort((a, b) => oddly(a.ns) - oddly(b.ns)); return { ok: true, chord: ways[0].c };
   }
   const root = uniq[0];
   const tones = uniq.map(n => { const [s, f] = interval(root, n); return [DEGREE[`${s},${f}`] ?? '?', s, f] as [string, number, number]; });

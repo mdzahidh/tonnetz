@@ -50,7 +50,7 @@ export function readSymbol(s: string): TypedChord | null {
   return null;
 }
 /** the chord notes struck together spell: three different notes at least, or a root and its 5th (a power chord). Three or more the app has no name
- *  for are a chord all the same, called by its notes, the lowest first (D F♯ G E A: a D shape with open strings ringing) */
+ *  for are a chord all the same, called by its notes, the lowest first (D F♯ G E: a D shape with open strings ringing) */
 export function readStruck(ms: number[], spell: Spell): TypedChord | null {
   const low = [...ms].sort((a, b) => a - b), pcs = [...new Set(low.map(m => mod(m, 12)))]; if (pcs.length < 2 || pcs.length > 6 || ms.length < 2) return null;
   if (pcs.length === 2 && ![5, 7].includes(mod(pcs[1] - pcs[0], 12))) return null;

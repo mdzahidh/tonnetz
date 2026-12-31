@@ -3,7 +3,7 @@
 // chord (C7 x32310). It is never named for a root that does not sound. Pure: no DOM.
 import { mod } from '../core/cd';
 import { readNotes, sameNotes, toggleNote } from './chordBuild';
-import { readChord, type TypedChord } from './chordText';
+import { ADDED, oddly, readChord, SYMBOLS, type TypedChord } from './chordText';
 import type { Frets } from './grips';
 import { CHORD_TYPES } from './notes';
 import { pcOf, pretty } from './theory';
@@ -41,8 +41,8 @@ export function gripPlays(g: Frets, c: TypedChord): boolean {
 }
 /** the chords read by symbol on the note in the bass, the plainest first: those the map's reader knows by their notes, and
  *  the ones it does not (a power chord, the suspended and altered dominants, the 6/9 and the longer stacks) */
-const ON_BASS = [...new Set(['5', ...CHORD_TYPES.map(t => t.sym), '7sus4', '7♯9', '6/9', 'm(maj7)', 'maj7♯11', '7♯5', '7♯11', '7♭13', 'madd9', 'm6/9', '9sus4', 'm11', '11', '13sus4', 'maj13', 'm13', '13♭9'])];
-const spelled = (c: TypedChord) => c.notes.reduce((n, x) => n + (/𝄪|𝄫|♯♯|♭♭/.test(x) ? 3 : /^(E♯|B♯|C♭|F♭)/.test(x) ? 1 : 0), 0);
+const ON_BASS = [...new Set(['5', ...CHORD_TYPES.map(t => t.sym), ...SYMBOLS])];
+const spelled = (c: TypedChord) => oddly(c.notes);
 const on = (root: string, sym: string) => { const r = readChord(root.replace(/♯/g, '#').replace(/♭/g, 'b') + sym.replace(/♯/g, '#').replace(/♭/g, 'b')); return r.ok ? r.chord : null; };
 
 /** `now`: the chord whose shape is being changed. While the grip still plays it, it keeps its name */
@@ -52,7 +52,7 @@ export function nameGrip(g: Frets, spell: Spell, now?: TypedChord | null): GripN
   const built = pcs.reduce<string[]>((ns, p) => { const n = spell(p); return toggleNote(ns, n.name, n.alt); }, []), read = readNotes(built);
   const names = spell(pcs[0]), roots = [...new Set([names.name, ...(names.alt ? [names.alt] : [])].map(pretty))];
   /** on the bass, by symbol; `whole`: with every note it has */
-  const byBass = (whole: boolean) => ON_BASS.flatMap(sym => {
+  const byBass = (whole: boolean) => ON_BASS.filter(s => whole || !ADDED.includes(s)).flatMap(sym => {
     const c = roots.map(r => on(r, sym)).filter((x): x is TypedChord => !!x && !x.foreignBass && !x.unnamed).sort((a, b) => spelled(a) - spelled(b))[0];
     return c && gripPlays(g, c) && (new Set(c.notes.map(pcOf)).size === pcs.length) === whole ? [c] : []; });
   const named = read && !read.unnamed ? read : null, out: TypedChord[] = [];
@@ -65,8 +65,8 @@ export function nameGrip(g: Frets, spell: Spell, now?: TypedChord | null): GripN
     out.push(...twin, ...byBass(true), named);
   }
   // (then whole over another of its notes: C7sus4/F, and two notes a 4th apart, the power chord with its 5th at the bottom)
-  // (not the 6/9 or the 9sus4, whose five notes are a pentatonic's and lean on no root but the one in the bass: the open strings stay notes)
-  if (!out.length) out.push(...ON_BASS.filter(s => !/6\/9|9sus4/.test(s)).flatMap(sym => pcs.slice(1).flatMap(p => { const n = spell(p); return [n.name, ...(n.alt ? [n.alt] : [])].flatMap(r => { const c = on(r, `${sym}/${names.name}`); return c && !c.foreignBass && !c.unnamed && new Set(c.notes.map(pcOf)).size === pcs.length && gripPlays(g, c) ? [c] : []; }).sort((a, b) => spelled(a) - spelled(b)).slice(0, 1); })).slice(0, 1));
+  // (not the added 11ths, nor the 6/9 or the 9sus4, whose five notes are a pentatonic's and lean on no root but the one in the bass: the open strings stay notes)
+  if (!out.length) out.push(...ON_BASS.filter(s => !/6\/9|9sus4|add11/.test(s)).flatMap(sym => pcs.slice(1).flatMap(p => { const n = spell(p); return [n.name, ...(n.alt ? [n.alt] : [])].flatMap(r => { const c = on(r, `${sym}/${names.name}`); return c && !c.foreignBass && !c.unnamed && new Set(c.notes.map(pcOf)).size === pcs.length && gripPlays(g, c) ? [c] : []; }).sort((a, b) => spelled(a) - spelled(b)).slice(0, 1); })).slice(0, 1));
   out.push(...byBass(false));
   const chord = out[0] ?? read, others = chord && !chord.unnamed ? [...new Set([...sameNotes(chord), ...out.slice(1).map(c => c.name)])].filter(n => n !== chord.name) : [];
   const has = new Set(pcs);
