@@ -1,5 +1,5 @@
 // Between two shapes on the neck (no DOM), what the map cannot show (NECK-14, F201): which finger goes where, and what the voices do.
-import { mod } from '../core/cd';
+import { distances, mod } from '../core/cd';
 import type { Frets } from './grips';
 import { pcOf, pretty } from './theory';
 import type { Key } from './transitions';
@@ -39,7 +39,14 @@ export function voicesOf(a: Frets, b: Frets): Voices {
 }
 /** the voices that carry on have every note of both chords: only then is VL the least they could move */
 export const carriesAll = (ca: TypedChord, cb: TypedChord, v: Voices) => ([[ca, 0], [cb, 1]] as const).every(([c, k]) => { const has = new Set(v.pairs.map(x => mod(x[k], 12))); return c.notes.every(n => has.has(pcOf(n))); });
-export const vlOf = (ca: TypedChord, cb: TypedChord) => wayNotes(ca, cb).moves.reduce((t, m) => t + Math.abs(m.frets), 0);
+const pcsIn = (c: TypedChord) => [...new Set(c.notes.map(pcOf))];
+/** VL, as the panel gives it: every note of both chords has a part, so into a chord of more notes one voice may stand for two (C → Cmaj7: 1, C → B; F298) */
+export const vlOf = (ca: TypedChord, cb: TypedChord) => distances(pcsIn(ca), pcsIn(cb)).vl;
+/** the parts that make it up: paired from the chord of more notes, whose every note has one */
+export function leastParts(ca: TypedChord, cb: TypedChord): { held: string[]; moves: { from: string; to: string; frets: number }[] } {
+  if (cb.notes.length <= ca.notes.length) return wayNotes(ca, cb); const w = wayNotes(cb, ca);
+  return { held: w.held.map(n => ca.notes.find(x => pcOf(x) === pcOf(n)) ?? n), moves: w.moves.map(m => ({ from: m.to, to: m.from, frets: -m.frets })) };
+}
 
 /** of the shapes a chord can take on this neck, the one whose voices move least from (or into) a given shape: only those that carry every note
  *  of both; of equals, the one that loses fewer notes, then whose top note moves less, then the nearest to the hand */
@@ -86,6 +93,6 @@ export function voiceSaid(ca: TypedChord, a: Frets, cb: TypedChord, b: Frets, ke
   if (v.dropped.length) more.push(`Drops out: ${v.dropped.map(m => name(ca, m)).join(', ')}`);
   for (const [c, g] of [[ca, a], [cb, b]] as const) { const has = new Set(pitches(g).map(x => mod(x, 12))), no = c.notes.filter(n => !has.has(pcOf(n))); if (no.length) more.push(`${c.name} without its ${no.map(pretty).join(' and ')}`); }
   const rows = [...v.pairs.map(([x, y]) => ({ at: v.added.length ? y : x, from: name(ca, x), to: name(cb, y), by: y - x })), ...v.added.map(y => ({ at: y, from: '', to: name(cb, y), by: 0 })), ...v.dropped.map(x => ({ at: x, from: name(ca, x), to: '', by: 0 }))].sort((x, y) => x.at - y.at).map(({ from, to, by }) => ({ from, to, by }));
-  const w = wayNotes(ca, cb), least = [w.moves.map(m => `${pretty(m.from)} → ${pretty(m.to)} (${steps(m.frets)})`).join(', '), w.held.length ? `${w.held.map(pretty).join(' and ')} stay${w.held.length > 1 ? '' : 's'}` : ''].filter(Boolean).join('; ');
+  const w = leastParts(ca, cb), least = [w.moves.map(m => `${pretty(m.from)} → ${pretty(m.to)} (${steps(m.frets)})`).join(', '), w.held.length ? `${w.held.map(pretty).join(' and ')} stay${w.held.length > 1 ? '' : 's'}` : ''].filter(Boolean).join('; ');
   return { rows, total: v.total, vl: carriesAll(ca, cb, v) ? vlOf(ca, cb) : null, least, pulls: said, more };
 }

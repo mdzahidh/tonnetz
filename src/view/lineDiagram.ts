@@ -22,7 +22,9 @@ const TT = ['#c53030', '#7c3aed'];
 
 /** `small`: the card on the map, drawn closer together (F150); the book's figures have the page's width */
 export function lineDiagram(m: LineMove, small = false) {
-  const { U, PADL, PADR, TOP, GAP, FOOT, R, UP, DOWN } = small ? SMALL : FULL;
+  const { U, PADL: pad, PADR, TOP, GAP, FOOT, R, UP, DOWN } = small ? SMALL : FULL;
+  // (a long name, D F♯ G E A, has the room it needs before its line)
+  const PADL = Math.max(pad, (small ? 8 : 16) + 8.4 * Math.max(m.src.name.length, m.dst.name.length));
   // the target chord in close position from its root (0 … 11 half steps); each source voice sits where its
   // move starts, the target note minus the move (a held note on the target note itself)
   const at = (n: string) => mod(pcOf(n) - pcOf(m.dst.root), 12);

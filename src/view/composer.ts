@@ -35,6 +35,8 @@ interface Host {
   show(c: TypedChord, grip: Frets | null): void;
   /** the chord chosen in the view is this one */
   shows(c: TypedChord): boolean;
+  /** the change from the chord chosen to this one, both on the neck (F298) */
+  change(to: TypedChord): void;
   /** nothing chosen any more, in any view (F267) */
   letGo(): void;
   /** the chord sounding, on the map and the neck; null when it stops */
@@ -130,6 +132,8 @@ export function makeComposer(host: Host) {
   const live = H('p', { class: 'sr-only', 'aria-live': 'polite' }); el.append(live);
   popup({ el: () => bar.querySelector('.cmenu-host.open'), open: () => !!menu && el.isConnected, close: () => { menu = null; aim = null; drawBar(); }, back: () => el });
   const here = (): Slot | undefined => song.slots[song.at];
+  /** the shape a chord has in the song, where it stands nearest a slot, what follows first; null: it is not in it */
+  const isIn = (s: Slot | undefined, c: TypedChord) => !!s?.name && chordOf(s.name)?.name === c.name, shapeNear = (c: TypedChord, at: number): Frets | null => { for (let d = 0; d < song.slots.length; d++) for (const s of [song.slots[at + d], song.slots[at - d]]) if (isIn(s, c)) return gripOf(s); return null; };
   /** the other end of a passage chosen by ⇧ and a click (F236), from the chord chosen; null: that chord alone. The one chosen stays
    *  the one chosen in every view; what is done here is done to the passage */
   let far: number | null = null;
@@ -515,7 +519,8 @@ export function makeComposer(host: Host) {
     if (i !== song.at || far !== null) choose(i);
     const put = (...xs: Slot[]) => edit(q => putPassage(q, xs, startOf(q.slots, i)), true, endOf), other = c && offer && offer.c.name !== c.name ? offer.c : null, two = s.beats >= 1, early = canPush({ ...song, at: i }), fits = c ? host.fits(c, ...around(i)) : [];
     const length: Steps = { name: 'Length', icons: ['minus', 'plus'], labels: ['Shorter by a beat', 'Longer by a beat, taken from what follows'], read: () => { const n = here()?.beats ?? 0; return { text: beatsSaid(n), less: n > HALF, more: n < LONGEST }; }, step: by => edit(x => { const n = here()!.beats; return setLength(x, by > 0 ? (n < 1 ? 1 : n + 1) : n <= 1 ? HALF : n - 1); }) };
-    openMenu(c ? called(c.name) : 'Rest', c ? [...(own ? [does('Hear it', () => { playShape(pitches(own), () => {}); })] : []), ...(to ? [does(`Use the guitar’s shape: ${gripText(to)}`, () => edit(q => change(q, { name: c.name, grip: to })))] : []),
+    const next = c ? around(i)[1] : null, change1: Item[] = c && next && next.name !== c.name ? [does(`Show the change to ${called(next.name)}`, () => host.change(next))] : [];
+    openMenu(c ? called(c.name) : 'Rest', c ? [...(own ? [does('Hear it', () => { playShape(pitches(own), () => {}); })] : []), ...change1, ...(to ? [does(`Use the guitar’s shape: ${gripText(to)}`, () => edit(q => change(q, { name: c.name, grip: to })))] : []),
       ...(other ? [does(`Put ${called(other.name)} in its place`, () => { const { name, grip } = slotOf(other); edit(q => change(q, { name, grip })); })] : []),
       ...(fits.length ? [{ name: 'What else fits here', more: true, go: () => fitMenu(i, fits, e) }] : []),
       null, length, ...(early ? [does(early === 'early' ? 'Push: come in half a beat early' : 'Come in on the beat', () => edit(q => push(q)))] : []), move, ...(two ? [does('Split in two', () => edit(q => split(q, meter), false))] : []), ...(s.rep ? repeatRows() : [does('Repeat this bar', repeats)]), does('Strum it another way', () => openStrum(span())), ...inKey(i, keyRuns(song.slots).find(r => i >= r.from && i <= r.to)?.to ?? song.slots.length - 1, 'The key from here'), inBars,
@@ -529,7 +534,7 @@ export function makeComposer(host: Host) {
     return [c(near(i, -1)), c(n), c(near(n, 1))];
   }
   function fitMenu(i: number, fits: Fit[], e: At) {
-    const [before, after] = around(i), nm = (c: TypedChord | null) => c && called(c.name), sounds = (c: TypedChord) => { const g = gripOf({ name: c.name, beats: 4 }); return g && pitches(g); };
+    const [before, after] = around(i), nm = (c: TypedChord | null) => c && called(c.name), sounds = (c: TypedChord) => { const g = (c === before || c === after) && shapeNear(c, i) || gripOf({ name: c.name, beats: 4 }); return g && pitches(g); };
     const hear = (c: TypedChord) => { const row = [before, c, after].filter((x): x is TypedChord => !!x); playSong(row.map(x => ({ notes: sounds(x), beats: 2 })), { bpm, meter: 4, from: 0, click: () => false, again: () => false, tick: () => false, done: () => {} }); };
     openMenu(before && after ? `Between ${nm(before)} and ${nm(after)}` : before ? `After ${nm(before)}` : `Before ${nm(after)}`, fits.map(f => ({ ...does(called(f.chord.name), () => { const { name, grip } = slotOf(f.chord); edit(q => change({ ...q, at: i }, { name, grip })); }), note: fitSaid(f, nm(before), nm(after)),
       aside: { label: `Hear ${[nm(before), called(f.chord.name), nm(after)].filter(Boolean).join(' → ')}`, icon: () => playIcon(false), go: () => hear(f.chord) } })), e);
@@ -621,6 +626,8 @@ export function makeComposer(host: Host) {
     /** the timeline's chord, when the neck shows that chord (over whatever bass) in another shape: what the neck's shape can replace */
     canTake(c: TypedChord, grip: Frets): string | null { const s = here(), on = s?.name ? chordOf(s.name) : null, g = s && gripOf(s);
       return on && pcOf(on.root) === pcOf(c.root) && on.name.split('/')[0] === c.name.split('/')[0] && g && g.join() !== grip.join() ? called(on.name) : null; },
+    /** the shape the song has for a chord beside the one chosen in it: where it stands nearest, what follows first (F298); null: `main` is not that chord, or the song has it nowhere */
+    shapeOf(c: TypedChord, main: TypedChord): Frets | null { const s = here(); return isIn(s, main) || isIn(s, c) ? shapeNear(c, song.at) : null; },
     reshape(c: TypedChord, grip: Frets) { edit(s => change(s, { name: c.name, grip }), false); } };
 }
 export type Composer = ReturnType<typeof makeComposer>;

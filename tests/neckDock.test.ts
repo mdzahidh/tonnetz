@@ -2,7 +2,7 @@
 // The neck under the map (src/view/neckDock.ts), rendered in-process: what it draws in a box, and what it names.
 import { fingerMoves } from '../src/view/shapeMoves';
 import { describe, expect, it, vi } from 'vitest';
-import { askShape, stringMoves, bluesScale, DOT, modeBeside, modeScale, pentatonicOf, renderDock, scaleOver, showOnNeck, type NeckMarks } from '../src/view/neckDock';
+import { askOther, askShape, shapeDrawn, stringMoves, bluesScale, DOT, modeBeside, modeScale, pentatonicOf, renderDock, scaleOver, showOnNeck, type NeckMarks } from '../src/view/neckDock';
 import { chordScale } from '../src/view/chordScale';
 import { boxIndex, fx, pickBox, wire } from '../src/view/neck';
 import { chordOf } from '../src/view/chordRead';
@@ -486,7 +486,22 @@ describe('two of a kind to compare (F182, F183, F184; NECK-12, NECK-13)', () => 
     const before = (a: string, b: string) => !!(d.el.querySelector(a)!.compareDocumentPosition(d.el.querySelector(b)!) & Node.DOCUMENT_POSITION_FOLLOWING);
     expect(before('.ds-both .seg', '.ds-subject .pc')).toBe(true); expect(before('.ds-subject .pc', '.dbass')).toBe(true); expect(before('.ds-subject .pc', '[aria-label="Shape"]')).toBe(true);
     d.press('.ds-both button', 'Triads'); expect(before('.ds-subject .pc', '[aria-label="Strings"]')).toBe(true); d.press('.ds-both button', 'Full'); showOnNeck('scale');
-  });  it('F188: both chords at once: each in the shape it has alone, an arrow for each finger that moves, clear of the notes; triads each on its own three strings', async () => {
+  });  it('F298: from one chord of a song to another, each stands in the shape the song has it in, a chord with no plain name too, wherever the neck was; what the user turns to or puts on by hand after that stands', () => {
+    const X = null, shapes: [string, (number | null)[], string, (number | null)[]][] = [['Cadd9', [X, 3, 2, 0, 3, 3], 'D F# G E A', [X, 5, 4, 0, 5, 5]], ['G', [3, 5, 5, 4, 3, 3], 'Em', [X, 7, 9, 9, 8, 7]], ['Am', [X, 0, 2, 2, 1, 0], 'G', [3, 2, 0, 0, 3, 3]], ['C', [X, 15, 14, 12, 13, 12], 'F', [1, 3, 3, 2, 1, 1]], ['C', [X, 3, 2, 0, 1, 0], 'F', [X, X, X, 10, 10, 8]]];
+    const text = (g: (number | null)[]) => { const t = g.map(f => (f === null ? 'x' : String(f))); return t.some(x => x.length > 1) ? t.join('-') : t.join(''); };
+    for (const [m, g, n, h] of shapes) for (const b of [0, 3]) for (const trans of [false, true]) {
+      const w = `${m} → ${n}, box ${b}`, main = chordOf(m)!, other = chordOf(n)!, pr = (on: number): In['pair'] => ({ items: [{ name: main.name, role: 'sel' }, { name: other.name, role: 'other' }], on, arrow: true, pick() {} });
+      make({ home: { name: 'D', minor: false } }); pickBox(b); showOnNeck('chord'); askShape(main, [...g]); askOther(main, other, null); askOther(main, other, [...h]);
+      const d = make({ chord: main, pair: pr(0) }); d.draw(); const both = [...d.el.querySelectorAll('.ds-both button')].find(x => x.textContent === 'Transition') as HTMLButtonElement, is = () => [shapeDrawn(main), shapeDrawn(other)].map(x => x && text(x)); if (trans) both.click(); d.draw();
+      expect(is(), w).toEqual([text(g), text(h)]); d.draw({ chord: other, pair: pr(1) }); expect(is(), `${w}, the second`).toEqual([text(g), text(h)]); d.draw({ chord: main, pair: pr(0) }); expect(is(), `${w}, the first again`).toEqual([text(g), text(h)]);
+      if (trans) ([...d.el.querySelectorAll('.ds-both button')].find(x => x.textContent === 'Transition') as HTMLButtonElement).click();
+    }
+    // (by hand: it stands, though the song has another)
+    const c = chordOf('C')!, f = chordOf('F')!, pr: In['pair'] = { items: [{ name: 'C', role: 'sel' }, { name: 'F', role: 'other' }], on: 0, arrow: true, pick() {} };
+    askShape(c, [X, 3, 2, 0, 1, 0]); askOther(c, f, [1, 3, 3, 2, 1, 1]); const d = make({ chord: c, pair: pr }); d.draw(); askOther(c, f, [X, 8, 10, 10, 10, 8], true); askOther(c, f, [1, 3, 3, 2, 1, 1]); d.draw(); expect(text(shapeDrawn(f)!)).toBe('x-8-10-10-10-8');
+    askShape(c, null); askOther(c, chordOf('Dm7')!, null); pickBox(0); showOnNeck('scale');
+  });
+  it('F188: both chords at once: each in the shape it has alone, an arrow for each finger that moves, clear of the notes; triads each on its own three strings', async () => {
     const both = (el: HTMLElement) => [...el.querySelectorAll('.ds-both button')].find(b => b.textContent === 'Transition') as HTMLButtonElement; let arrows = 0, held = 0, fingered = 0, near = 99;
     for (const [from, to] of [['E7', 'Am'], ['G', 'C'], ['Dm7', 'G7'], ['F', 'C/E'], ['C', 'G7'], ['G7', 'C'], ['C', 'Am']]) for (let b = 0; b < 5; b++) {
       await new Promise(r => setTimeout(r, 20));      // (what each drawing left for the next frame is let go)

@@ -3,8 +3,10 @@
 import { describe, expect, it } from 'vitest';
 import { readChord, type TypedChord } from '../src/view/chordText';
 import type { Frets } from '../src/view/grips';
-import { fingerMoves, fingerTravel, leastTravel, pulls, carriesAll, leastMove, steps, vlOf, voiceSaid, voicesOf } from '../src/view/shapeMoves';
+import { fingerMoves, fingerTravel, leastParts, leastTravel, pulls, carriesAll, leastMove, steps, vlOf, voiceSaid, voicesOf } from '../src/view/shapeMoves';
 import { boxes, boxShapes, partsOf } from '../src/view/voicings';
+import { distances } from '../src/core/cd';
+import { pcOf } from '../src/view/theory';
 
 const X = null, chord = (n: string): TypedChord => { const r = readChord(n); if (!r.ok) throw new Error(n); return r.chord; };
 const C = { tonic: 'C', kind: '' } as const, says = (a: string, x: Frets, b: string, y: Frets) => { const { rows, least, ...q } = voiceSaid(chord(a), x, chord(b), y, C); void least; return { moves: rows.filter(r => r.by).map(r => `${r.from} → ${r.to} (${steps(r.by)})`), ...q }; };
@@ -40,6 +42,12 @@ describe('between two shapes (F201)', () => {
   it('the shape that moves least: every note carried on; of equals the one that loses fewer notes', () => {
     const at = (...g: Frets[]) => g.map(frets => ({ frets })), from: Frets = [X, X, 10, 9, 8, 8], pick = (...g: Frets[]) => leastMove(from, chord('C'), chord('Am'), false, at(...g));
     expect(pick([X, X, 7, 5, 5, 5], [X, X, 7, 9, 10, 8])).toEqual({ shape: { frets: [X, X, 7, 9, 10, 8] }, total: 5 }); expect(pick([X, X, 10, 9, X, 8])).toBe(null);
+  });
+  it('F298: the least the neck gives is the panel’s VL, into a chord of more notes too, and its parts add up to it', () => {
+    const names = ['C', 'Am', 'G', 'G7', 'Cmaj7', 'Am7', 'Dm7', 'E7', 'Cadd9', 'Csus4', 'C6', 'G9', 'Bm7b5', 'D F# G E A'], pcs = (c: TypedChord) => [...new Set(c.notes.map(pcOf))];
+    for (const a of names) for (const b of names) if (a !== b) { const ca = chord(a), cb = chord(b), p = leastParts(ca, cb), w = `${a} → ${b}`; expect(vlOf(ca, cb), w).toBe(distances(pcs(ca), pcs(cb)).vl);
+      expect(p.moves.reduce((t, m) => t + Math.abs(m.frets), 0), w).toBe(vlOf(ca, cb)); const to = new Set([...p.held, ...p.moves.map(m => m.to)].map(pcOf)), from = new Set([...p.held, ...p.moves.map(m => m.from)].map(pcOf)); expect([from.size, to.size], w).toEqual([pcs(ca).length, pcs(cb).length]); }
+    expect(vlOf(chord('C'), chord('Cmaj7'))).toBe(1); expect(vlOf(chord('Cadd9'), chord('D F# G E A'))).toBe(4);
   });
   it('two shapes with all their notes never move less than VL; the voices never cross, and every note has a part', () => {
     let n = 0; const bs = boxes(0, false);

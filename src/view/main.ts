@@ -37,7 +37,7 @@ import { purePitch } from './notes';
 import { onBox } from './neck';
 import { NOTATION_TIP, readChord, type TypedChord } from './chordText';
 import { scaleTip } from './scaleTip';
-import { askShape, neckAsks, bluesScale, modeScale, placeNeckLegend, renderDock, shapeDrawn, type NeckMarks } from './neckDock';
+import { askOther, askShape, neckAsks, bluesScale, modeScale, placeNeckLegend, renderDock, shapeDrawn, type NeckMarks } from './neckDock';
 import type { Key, Quality } from './transitions';
 import type { BluesPreview } from './bluesPanel';
 import { bluesNumeral, bluesTriadNames, chordInBlues, inThree } from './bluesContext';
@@ -459,6 +459,7 @@ const composer = makeComposer({
   },
   show: showShape,
   shows: c => sameChord(sourceChord(), c),
+  change: to => { neckAsks({ both: true }); settings.dockOpen = true; save(); setTo(to.name); draw(); composer.draw(); },
   letGo: () => select(null),
   sound: (c, grip) => { if (c) askShape(c, grip ?? null); if (settings.mode === 'key') soundChord(c); else bluesSound(c); },
   // (a chord wears the color its triangle has on the map; in the blues, its three chords do)
@@ -502,7 +503,7 @@ const byHand: GripHost = {
   look: c => { if (c) { handle.select(null); handle.chord(typedShape(c), 'pick', null); } else { paintSelection(); if (shownPv) paintMove(shownPv); } },
   done: (name, frets, at) => {
     const r = readChord(name); if (!r.ok) return;
-    askShape(r.chord, frets);
+    if (at === 'other' && neckPair) askOther(neckPair.sel, r.chord, frets, true); else askShape(r.chord, frets);
     if ((at === 'other' ? neckPair?.other : sourceChord())?.name !== name) { if (at === 'other') setTo(name); else goNamed(name, whereNow()); }
     if (neckPair) { neckPair.on = at; showCard(neckPair[at]); } else showCard(cardChord);
   },
@@ -1357,6 +1358,8 @@ let shownPv: BluesPreview | null = null;
 function pairInput() {
   const np = neckPair;
   if (!np) return undefined;
+  // (from a chord of the song to another of it: that one in the song's shape too, F298)
+  askOther(np.sel, np.other, composer.shapeOf(np.other, np.sel));
   const order: ('sel' | 'other')[] = np.srcFirst ? ['sel', 'other'] : ['other', 'sel'];
   return { items: order.map(r => ({ name: np[r].name, role: r, ...(r === 'other' && !np.own ? { close: closeMove } : {}) })), on: order.indexOf(np.on), arrow: np.arrow,
     pick: (i: number) => { np.on = order[i]; showCard(np[np.on]); } };
