@@ -561,7 +561,9 @@ export function makeComposer(host: Host) {
   let resume = false;
   function halt() { resume = false; unlap(); if (!stop) return; stop(); stop = null; host.sound(null); }
   function pause() { const b = paused; halt(); paused = b; resume = true; draw(); }
-  function toggle() { if (stop) { pause(); told = true; tell(); } else play(); }
+  /** paused, and the chord it stands on is shown: while it plays the panel holds still, since no one reads that fast (F289) */
+  function rest() { if (stop) { pause(); told = true; tell(); } }
+  function toggle() { if (stop) rest(); else play(); }
   function back() { const was = stop; halt(); paused = null; if (song.slots.length && far === null) song = { ...song, at: kept ?? slotAt(song.slots, from) }; if (!was) host.sound(null);
     if (kept === null) { draw(); reveal(); tell(); return; }
     // (started from the marker: back to it, and nothing chosen but what was, F266)
@@ -587,7 +589,7 @@ export function makeComposer(host: Host) {
   });
   // (in rows, or where one row no longer holds it: laid out again when the window's width, or the room over the neck, changes)
   new ResizeObserver(() => { const w = scroll.clientWidth; if (!stop && w && w !== wide && (rows || over !== tooLong())) requestAnimationFrame(draw); }).observe(scroll);
-  return { el, tryOne, inRows: () => rows && host.read().open, /** the window's height changed */ fit() { if (rows && host.read().open) scroll.style.height = `${host.height(barL[barL.length - 1] + 1, rowH())}px`; }, linked: linked !== null && song.slots.length > 0, draw, paint, keep: () => keep(false), /** the address that opens this page with its song */ link: () => address(true), halt, /** played, or paused where it is: Space, from anywhere (F187) */ toggle, count: () => song.slots.filter(s => s.name).length,
+  return { el, tryOne, rest, inRows: () => rows && host.read().open, /** the window's height changed */ fit() { if (rows && host.read().open) scroll.style.height = `${host.height(barL[barL.length - 1] + 1, rowH())}px`; }, linked: linked !== null && song.slots.length > 0, draw, paint, keep: () => keep(false), /** the address that opens this page with its song */ link: () => address(true), halt, /** played, or paused where it is: Space, from anywhere (F187) */ toggle, count: () => song.slots.filter(s => s.name).length,
     /** chords put in from anywhere else in the app: where they begin on the very chord chosen here, it is not put in twice (F124) */
     take(cs: TypedChord[]) { const s = here(), on = s?.name ? chordOf(s.name) : null, all = on && cs.length > 1 && sameChord(cs[0], on) ? cs.slice(1) : cs; add(cs.length === 1 ? [slotOf(cs[0])] : all.map(c => ({ name: c.name, beats: meter })), false, all !== cs); },
     /** a form put in, each chord for its part of a bar (F213): in 3/4 a bar of two chords is 2 beats and 1 */

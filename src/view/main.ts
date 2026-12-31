@@ -242,7 +242,7 @@ const dockBar = H('div', { class: 'dock-bar' }, neckName.b, soundPicker());
 const tryB = H('button', { type: 'button', class: 'btn try', title: 'Hear a song you may know, and see its chords, its bass and its change of key' }, playIcon(false), 'Try a song'); tryB.addEventListener('click', () => void composer.tryOne());
 const compSec = H('div', { class: 'dock-comp shut' }, compName.b, tryB);
 function openComposer(on: boolean) {
-  if (!on) composer.halt();
+  if (!on) composer.rest();
   settings.composerOpen = on; save(); if (on) soonPlayed(); dockChrome(); composer.keep(); composer.draw();
   if (on) composer.el.focus({ preventScroll: true }); else compName.b.focus({ preventScroll: true });
 }
