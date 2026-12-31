@@ -250,7 +250,9 @@ function openComposer(on: boolean) {
 const dockBody = H('div', { class: 'dock-body' }, scaleBox);
 // each of the two has its own height (F194): a grip on its own top edge, dragged (or the arrow keys); a double click (or Enter)
 // gives back the usual height. The Composer's is there in rows, where there are more of them than are in sight
-const gripOf = (label: string, usual: string) => H('div', { class: 'dock-grip', role: 'separator', 'aria-orientation': 'horizontal', 'aria-label': label, tabindex: '0', title: `Drag to change the height; double-click for ${usual}` });
+/** what a handle is drawn as: an arrow both ways (F307); lying down on the panel's edge */
+const bothWays = () => { const g = S('svg', { viewBox: '0 0 27 13', 'aria-hidden': 'true' }); g.append(S('path', { d: 'M13.500 1.800v9.400M10.500 4.300l3-2.900 3 2.900M10.500 8.700l3 2.900 3-2.900', fill: 'none', stroke: 'currentColor', 'stroke-width': 1.700, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' })); return g; };
+const gripOf = (label: string, usual: string) => H('div', { class: 'dock-grip', role: 'separator', 'aria-orientation': 'horizontal', 'aria-label': label, tabindex: '0', title: `Drag to change the height; double-click for ${usual}` }, bothWays());
 const dockGrip = gripOf('The neck’s height', 'the height the neck needs'), compGrip = gripOf('The Composer’s height', 'the usual rows'); compGrip.classList.add('of-comp');
 // the neck's help: at the fretboard's top left, over the string names (put back each time the neck is drawn)
 const neckGuide = neckHelp();
@@ -292,7 +294,7 @@ const ROWS_USUAL = 3;
 // Its left edge drags for its width
 const rcFold = H('button', { type: 'button', class: 'rc-fold' });
 const rcEdge = H('div', { class: 'rc-edge', role: 'separator', 'aria-orientation': 'vertical', 'aria-label': 'The panel’s width', tabindex: '0',
-  title: 'Drag to change the width; double-click for the usual width' });
+  title: 'Drag to change the width; double-click for the usual width' }, bothWays());
 // its tabs (F118): Chord/Note (what is picked), Key (or Blues: home's own view), and the book (F225).
 // A pick brings Chord/Note forward, except over the book being read: there its tab gets a dot. Folded, they stand down
 // the rail, and one pressed opens the panel on it

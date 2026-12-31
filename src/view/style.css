@@ -601,10 +601,12 @@ button.alt[aria-pressed="true"] { border-color: var(--accent); color: var(--acce
 .dock-grip { display: none; }
 @media (min-width: 1101px) {
   .dock:not(.folded) .dock-neck > .dock-grip, .dock-comp:has(.composer.inrows) > .dock-grip:not([hidden]) { display: block; position: absolute; left: 0; right: 0; top: -7px; height: 14px; cursor: ns-resize; z-index: 4; touch-action: none; }
-  .dock-grip::after { content: ''; position: absolute; left: 50%; top: 3px; width: 48px; height: 8px; margin-left: -24px; border-radius: 4px;
-    background: var(--mute); border: 2px solid var(--card); box-sizing: border-box; }
-  .dock-grip:hover::after, .dock-grip:active::after { background: var(--ink); }
-  .dock-grip:focus-visible { outline: none; } .dock-grip:focus-visible::after { outline: 2px solid var(--accent); outline-offset: 1px; }
+  /* a handle, not a bar: an arrow both ways in a small tab, so that it is not taken for a scrollbar (F307) */
+  .dock-grip svg, .rc-edge svg { position: absolute; left: calc(50% - 15px); top: calc(50% - 8px); width: 30px; height: 16px; box-sizing: border-box; border: 1.5px solid var(--line-strong); border-radius: 8px; background: var(--card); color: var(--ink); }
+  .dock-grip:hover svg, .dock-grip:active svg, .rc-edge:hover svg, .sizing-w .rc-edge svg { background: var(--ink); border-color: var(--ink); color: var(--card); }
+  .dock-grip:focus-visible, .rc-edge:focus-visible { outline: none; } .dock-grip:focus-visible svg, .rc-edge:focus-visible svg { outline: 2px solid var(--accent); outline-offset: 1px; }
+  /* the long row's scrollbar stands clear of the neck's handle under it, and of what the handle takes hold of */
+  .dock-comp .composer:not(.inrows) .cscroll { margin-bottom: 9px; }
   .dock.sizing, .dock.sizing * { user-select: none; -webkit-user-select: none; cursor: ns-resize; }
 }
 .dock-pane { padding: 8px 16px 10px; font-size: var(--fs-ui); container-type: inline-size; }
@@ -840,10 +842,7 @@ table.harm.over .rub { color: #c2410c; }
   .rc-fold:hover { background: var(--soft); border-color: var(--ink); }
   .rc-fold:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   .rightcol:not(.folded) .rc-edge { display: block; position: absolute; left: -11px; top: 50px; bottom: 0; width: 12px; cursor: ew-resize; z-index: 3; touch-action: none; }
-  .rc-edge::after { content: ''; position: absolute; left: 2px; top: 50%; width: 8px; height: 48px; margin-top: -24px; border-radius: 4px;
-    background: var(--mute); border: 2px solid var(--card); box-sizing: border-box; }
-  .rc-edge:hover::after, .sizing-w .rc-edge::after { background: var(--ink); }
-  .rc-edge:focus-visible { outline: none; } .rc-edge:focus-visible::after { outline: 2px solid var(--accent); outline-offset: 1px; }
+  .rc-edge svg { transform: rotate(90deg); }
   .sizing-w, .sizing-w * { user-select: none; -webkit-user-select: none; cursor: ew-resize !important; }
   /* folded: a rail the panel's height, its button at the top and its tabs down it; a click anywhere opens it */
   .rightcol.folded { border: 1px solid var(--line); border-radius: var(--radius); background: var(--card); cursor: pointer; }
