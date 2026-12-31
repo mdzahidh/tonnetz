@@ -199,7 +199,7 @@ export function makeComposer(host: Host) {
   const faceWide = () => Math.max(132, 15 * Math.max(...[...new Set([{ strum, meter }, ...song.slots].map(s => `${s.meter ?? meter} ${s.strum ?? strum}`))].map(x => placesOf(x.slice(x.indexOf(' ') + 1), parseInt(x)))));
   function strokesOf(id: string, cls: string, meter: number) {
     const face = cls === 'face', big = !cls || face, W = face ? faceWide() : Math.max(big ? 190 : 122, placesOf(id, meter) * (big ? 9 : 7)), h = big ? 11 : 9, w = big ? 3 : 2.2, H0 = big ? 22 : 18, P = face ? 9 : 5, all = strokes(patternOf(id), meter, shuffle) ?? [{ at: 0, up: false }], g = S('svg', { class: `cstrokes ${cls}`, viewBox: `0 0 ${W} ${H0}`, width: W, height: H0, 'aria-hidden': 'true' }), x = (b: number) => P + b * (W - 6) / meter;
-    for (let b = 0; b < meter; b++) g.append(S('path', { class: 'sb', d: `M${x(b)} ${H0 - 3}v2.500`, stroke: 'currentColor', 'stroke-width': 1.200 }));
+    for (let b = 0; b < meter; b++) g.append(S('path', { class: `sb${b ? '' : ' one'}`, d: `M${x(b) - (face ? 4 : 3)} ${H0 - 2}h${face ? 8 : 6}`, stroke: 'currentColor', 'stroke-width': 2.500 }));      // a mark under every beat, the first of the bar the brightest (F306)
     all.forEach((s, k) => { const mark = (cls: string) => S('path', { class: `${cls} ${s.up ? 'u' : 'd'}`, 'data-k': k, d: s.dead ? `M${x(s.at) - w} 4l${2 * w} ${h - 2}M${x(s.at) + w} 4l${-2 * w} ${h - 2}` : s.up ? `M${x(s.at) - w} 3l${w} ${h} ${w} ${-h}` : `M${x(s.at) - w} ${3 + h}v${-h}h${2 * w}v${h}`, fill: 'none', stroke: 'currentColor', 'stroke-width': big ? 2 : 1.700, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }); g.append(...(cls === 'face' ? [mark('sg')] : []), mark('ss')); });      // (`sg`: its glow, lit with it)
     return g;
   }
@@ -291,8 +291,9 @@ export function makeComposer(host: Host) {
     tempo.addEventListener('change', () => { const v = Math.round(Number(tempo.value)); if (v) bpm = Math.max(BPM[0], Math.min(BPM[1], v)); tempo.value = String(bpm); keep(); if (stop) { pause(); play(); } else drawBar(); });
     tempo.addEventListener('keydown', e => { e.stopPropagation(); if (e.key === 'Enter') { tempo.blur(); el.focus({ preventScroll: true }); } });
     const m = H('select', { class: 'cmeter', 'aria-label': 'Meter', title: song.slots.some(s => s.meter) ? 'Meter: beats in a bar, where the chord chosen stands' : 'Meter: beats in a bar' }, ...[...new Set([...METERS, meter, ...song.slots.flatMap(s => s.meter ?? [])])].sort((a, b) => a - b).map(k => H('option', { value: k, ...(k === meterHere() ? { selected: '' } : {}) }, `${k}/4`))) as HTMLSelectElement;
+    const SIGNS = '⊓ down, V up, ✕ muted: a click with no pitch, the strings touched but not pressed. A line under each beat';
     const said = () => `Strum: ${nameOf(patternOf(strum), meterHere())}${shuffle ? ', shuffle' : ''}`;
-    const face = H('button', { type: 'button', class: 'cstrum', title: said(), 'aria-label': said() }, strokesOf(strum, 'face', meterHere()), icon('strum'));
+    const face = H('button', { type: 'button', class: 'cstrum', title: `${said()}\n${SIGNS}`, 'aria-label': said() }, strokesOf(strum, 'face', meterHere()), icon('strum'));
     face.addEventListener('click', e => { if (menu === 'strum') { menu = aim = null; drawBar(); } else openStrum(far === null ? null : span()); if (!e.detail) bar.querySelector<HTMLElement>('.cstrum')?.focus(); });
     // (in a song whose meter changes: of the passage in one meter that the chord chosen stands in)
     m.addEventListener('change', () => { halt(); const n = Number(m.value); if (song.slots.some(s => s.meter)) { edit(x => meterSpan(x, ...meterRun(x.slots, Math.max(0, x.at)), n, meter), false); return; } meter = n; keep(); draw(); });

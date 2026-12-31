@@ -37,7 +37,7 @@ export function strumItems(o: StrumState): Node[] {
   const editor = () => { const at = (k: number) => (k % per ? (per === 2 ? '&' : ['', 'e', '&', 'a'][k % 4]) : String(k / per + 1));
     return H('div', { class: 'cedit', role: 'group', 'aria-label': 'Your own strum, box by box' }, ...rows(mine!.length).map(([a, z]) => H('div', { class: `cboxes by${per}` }, ...[...mine!].slice(a, z).map((x, j) => [x, a + j] as const).map(([x, k]) => button(x !== '-', () => o.choose(ownId(pressed(mine!, k), meter)), [H('i', {}, at(k)), glyph(x)], { role: 'button', class: k % per ? '' : 'beat', 'aria-label': `${at(k)}: ${SAID[x]}` })))),
       pair('Each beat in', ['Eighths', per === 2, () => o.choose(ownId(counted(mine!, meter, 2), meter))], ['Sixteenths', per === 4, () => o.choose(ownId(counted(mine!, meter, 4), meter))]),
-      H('p', {}, 'Press a box for a stroke; again to turn it, to mute it, to empty it.')); };
+      H('p', {}, 'Press a box for a stroke; again to turn it, to mute it (✕), to empty it.')); };
   return [...(o.aim !== null ? [H('p', { class: 'cscope' }, `For ${o.aim}`), row(o.song, 'As the song', as, '')] : []),
     ...PATTERNS.map(p => row(p.id, nameOf(p, meter), p.id === o.now)), ...o.own.map(id => row(id, 'Your own', id === o.now)),
     ...(mine ? [editor()] : [button(false, () => o.choose(ownId(barOf(o.now || o.song, meter), meter)), [H('span', { class: 'cmake' }, 'Make your own …')], { role: 'menuitem' })]),
