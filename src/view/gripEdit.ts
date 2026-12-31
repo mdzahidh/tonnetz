@@ -12,6 +12,7 @@ import { popup } from './popup';
 import { drawn } from './progRow';
 import { gripText } from './song';
 import { H, S } from './svg';
+import './gripEdit.css';
 import { ordinal, pcOf, pretty } from './theory';
 import { boxes, LAST_FRET } from './voicings';
 

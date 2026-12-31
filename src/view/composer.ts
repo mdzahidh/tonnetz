@@ -312,7 +312,7 @@ export function makeComposer(host: Host) {
         const edge = (start: boolean) => { const h = H('span', { class: `clen${start ? ' a' : ''}`, title: `Drag to ${start ? 'start' : 'end'} it earlier or later; with ${MAC ? '⌥' : 'Alt'}, by half beats` }); h.addEventListener('pointerdown', ev => stretch(ev, i, start)); box.append(h); };
         if (first && s.name) edge(true); if (e === z) edge(false);
         const b0 = b, w0 = w; inside.push(box); b = e;
-        if (named && i === at && !stop) inside.push(moreOf(s.name ? name : 'the rest', X(b0) + 3 + w0 / 2, lineOf(a) * ROW + TOP));
+        if (named && i === at && !stop) inside.push(moreOf(s.name ? name : 'the rest', X(b0) + 3, w0, lineOf(b0), lineOf(b0) * ROW + TOP));
       }
       if (low[i] === null || !c) { last = null; return; }
       const n = c.notes.find(m => pcOf(m) === mod(low[i]!, 12));
@@ -330,11 +330,13 @@ export function makeComposer(host: Host) {
         const g = H('span', { class: 'crepg', title: end ? `Played ${r.n} times. Drag to end it elsewhere` : 'The repeat starts here. Drag to start it elsewhere' }, ...(end ? [H('b', { 'data-n': r.n }, `×${r.n}`)] : []), k); g.addEventListener('pointerdown', ev => bracket(ev, r, end));
         const x = X(end ? b1 : b0), l = lineOf(end ? b1 : b0); return H('div', { class: `crep ${end ? 'z' : 'a'}`, 'data-i': a, style: `${place(l)}left:${x}px` }, g); };
       inside.push(sign(false), sign(true)); });
-    // a passage with a strum of its own: a line under its chords, and at its start a button that opens its strum (F276)
+    // a passage with a strum of its own: a line under its chords, and hanging from its end a tab that opens its strum (F276): below, clear of the marker, the bars' numbers
+    // and the chord's own arrow. Not where it would cover the only bass note there: the chord's menu opens the same
     slots.forEach((s, i) => { if (!s.strum || slots[i - 1]?.strum === s.strum) return;
       let k = i; while (slots[k + 1]?.strum === s.strum) k++; const a = startOf(slots, i), z = startOf(slots, k) + slots[k].beats;
       for (let b = a; b < z;) { const l = lineOf(b), e = Math.min(z, (barL.lastIndexOf(l) + 1) * meter); inside.push(H('i', { class: 'cown', style: `left:${X(b) + 3}px;top:${l * ROW + TOP + TALL + 1}px;width:${X(e - 1e-9) - X(b) - 5}px` })); b = e; }
-      const said = `Its own strum: ${nameOf(patternOf(s.strum), meter)}`, g = H('button', { type: 'button', class: 'cownb', title: said, 'aria-label': said, style: `left:${X(a) + (a % meter ? 2 : 17)}px;top:${lineOf(a) * ROW}px` }, icon('strum'));
+      const l0 = lineOf(z - 1e-9), x1 = X(z - 1e-9) - 2; if (x1 - Math.max(X(a), barX[barL.indexOf(l0)]) < 52) return;
+      const said = `Its own strum: ${nameOf(patternOf(s.strum), meter)}`, g = H('button', { type: 'button', class: 'cownb', title: said, 'aria-label': said, style: `left:${x1 - 26}px;top:${l0 * ROW + TOP + TALL + 1}px` }, icon('strum'));
       g.addEventListener('pointerdown', e => e.stopPropagation()); g.addEventListener('click', e => { e.stopPropagation(); halt(); song = { ...song, at: i }; far = k > i ? k : null; draw(); openStrum([i, k]); }); inside.push(g); });
     if (!slots.length) inside.push(emptyLine());
     inside.push(joins, H('div', { class: 'cghost', hidden: '' }), H('div', { class: 'chead', ...(slots.length ? {} : { hidden: '' }) }));
@@ -343,7 +345,13 @@ export function makeComposer(host: Host) {
   }
   const emptyLine = () => { const b = H('button', { type: 'button' }, 'open a Guitar Pro or MusicXML file'); b.addEventListener('click', () => pickFile.click()); return H('p', { class: 'cempty' }, 'Add a chord here, press + on a chord on the map, on the neck or in the panel, or ', b, '.'); };
   const stand = (h: HTMLElement, beat: number) => { h.style.left = `${X(beat)}px`; h.style.top = `${lineOf(beat) * rowH()}px`; h.style.height = `${rowH()}px`; };
-  const head = (beat: number, heard = heardAt(song.slots, beat)) => { const h = track.querySelector<HTMLElement>('.chead'); if (h) stand(h, beat); const t = bar.querySelector('.ctime b'), s = clock(heard); if (t && t.textContent !== s) t.textContent = s; };
+  let moreAt = [0, 0, 0];
+  /** the arrow on the chord chosen stands in its middle, or beside the marker where that is in its way: neither covers the other */
+  function clearOf(x: number, line: number) {
+    const m = track.querySelector<HTMLElement>('.cmore'); if (!m) return; const [a, w, l] = moreAt, mid = a + w / 2;
+    m.style.left = `${l === line && Math.abs(mid - x) < 22 ? x + (x > mid ? -22 : 22) : mid}px`; // the side nearer the middle has the more room
+  }
+  const head = (beat: number, heard = heardAt(song.slots, beat)) => { const h = track.querySelector<HTMLElement>('.chead'); if (h) { stand(h, beat); clearOf(X(beat), lineOf(beat)); } const t = bar.querySelector('.ctime b'), s = clock(heard); if (t && t.textContent !== s) t.textContent = s; };
   /** each chord in its color on the map: the color code or the key changed, or the timeline was drawn */
   function paint() {
     track.querySelectorAll<HTMLElement>('.cslot').forEach(b => { const n = song.slots[Number(b.dataset.i)]?.name, c = n ? chordOf(n) : null, f = c && host.fill(c);
@@ -491,10 +499,10 @@ export function makeComposer(host: Host) {
       aside: { label: `Hear ${[nm(before), called(f.chord.name), nm(after)].filter(Boolean).join(' → ')}`, icon: () => playIcon(false), go: () => hear(f.chord) } })), e);
   }
   onMenu(track, e => { const t = e.target as Element, i = Number(t.closest<HTMLElement>('.cslot')?.dataset.i); if (t.closest('.cmore')) { menuHere(); return; } if (!song.slots[i]) return false; slotMenu(i, e); });
-  /** the arrow on the chord chosen: a tab on the middle of its box, so it covers no name however short the chord is, no bar's number and no repeat's sign */
-  function moreOf(name: string, middle: number, top: number) {
+  /** the arrow on the chord chosen: a tab over its box (`clearOf` says where), so it covers no name however short the chord is, no bar's number and no repeat's sign */
+  function moreOf(name: string, left: number, w: number, line: number, top: number) { moreAt = [left, w, line];
     const g = S('svg', { viewBox: '0 0 12 8', width: 12, height: 8, 'aria-hidden': 'true' }); g.append(S('path', { d: 'M2 1.700 6 6l4-4.300', fill: 'none', stroke: 'currentColor', 'stroke-width': 2, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }));
-    const what = far !== null || lap ? 'the chords chosen' : name, b = H('button', { type: 'button', class: 'cmore', tabindex: '-1', 'aria-haspopup': 'menu', 'aria-label': `What to do with ${what}`, title: `What to do with ${what} (Enter, or a right click)`, style: `left:${middle}px;top:${top}px` }, g);
+    const what = far !== null || lap ? 'the chords chosen' : name, b = H('button', { type: 'button', class: 'cmore', tabindex: '-1', 'aria-haspopup': 'menu', 'aria-label': `What to do with ${what}`, title: `What to do with ${what} (Enter, or a right click)`, style: `left:${left + w / 2}px;top:${top}px` }, g);
     b.addEventListener('pointerdown', e => e.stopPropagation()); b.addEventListener('click', e => { e.stopPropagation(); menuHere(); }); return b;
   }
   /** the same menu, under the chord chosen */
