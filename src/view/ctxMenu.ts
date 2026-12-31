@@ -54,5 +54,11 @@ export function openMenu(about: string, items: (Item | Steps | null)[], at: At, 
   document.body.append(el); const r = el.getBoundingClientRect();
   el.style.left = `${Math.round(Math.max(8, Math.min(at.clientX + 2, innerWidth - r.width - 8)))}px`;
   el.style.top = `${Math.round(Math.max(8, at.clientY + 2 + r.height > innerHeight - 8 ? Math.max(8, Math.min((at.above ?? at.clientY) - 2, innerHeight - 8) - r.height) : at.clientY + 2))}px`;
+  // (too long for the room under what it is about and over it: beside it, so that it covers neither that nor the button that closes it)
+  const b = at.above !== undefined && at.target instanceof Element ? at.target.getBoundingClientRect() : null;
+  if (b && at.clientY + 2 + r.height > innerHeight - 8 && at.above! - 2 - r.height < 8) {
+    const x = b.right + 6 + r.width <= innerWidth - 8 ? b.right + 6 : b.left - 6 - r.width >= 8 ? b.left - 6 - r.width : null;
+    if (x !== null) { el.style.left = `${Math.round(x)}px`; el.style.top = `${Math.round(Math.max(8, Math.min(at.above!, innerHeight - 8 - r.height)))}px`; }
+  }
   el.focus({ preventScroll: true });
 }

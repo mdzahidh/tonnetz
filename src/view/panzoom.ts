@@ -1,6 +1,8 @@
 // Zoom and pan by rewriting the SVG viewBox: ⌘ + scroll (Ctrl + scroll off the Mac) or a pinch zooms about
 // the pointer; a drag or a plain scroll pans. A scroll over the map never scrolls the page.
 // A drag longer than a few pixels swallows the click that follows, so panning never moves home.
+import { withCmd } from './keys';
+
 export interface PanZoom {
   /** show `focus` (else the box) whole; zooming out still reaches the whole box */
   fit(box: [number, number, number, number], focus?: [number, number, number, number], limit?: Limit): void;
@@ -128,7 +130,6 @@ export function panZoom(svg: SVGSVGElement, inset: () => { left: number; right?:
   };
   // a wider or narrower box: fitted again while the user has not moved the map, else the same view
   new ResizeObserver(() => { if (!touched && !raf) { vb = fitted(last, cap); home = [...vb]; set(); } else scale(); }).observe(svg);
-  const mac = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent);
   // a scroll over the map moves the map, never the page: a plain scroll (two fingers on a trackpad, the wheel, or
   // shift + wheel across) pans it, ⌘ + scroll (Ctrl + scroll off the Mac) or a pinch zooms about the pointer
   svg.addEventListener('wheel', e => {
@@ -136,7 +137,7 @@ export function panZoom(svg: SVGSVGElement, inset: () => { left: number; right?:
     const px = e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? 400 : 1;              // lines and pages to pixels
     const dx = e.deltaX * px, dy = e.deltaY * px;
     // a trackpad pinch arrives as a wheel event with ctrlKey set, on every platform
-    if (mac ? e.metaKey || e.ctrlKey : e.ctrlKey) {
+    if (withCmd(e) || e.ctrlKey) {
       // a pinch sends small steps; a mouse wheel ~100 px a notch
       zoomAt(Math.exp(-dy * (e.ctrlKey && Math.abs(dy) < 50 ? 0.01 : 0.0015)), e.clientX, e.clientY);
       return;

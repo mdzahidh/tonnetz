@@ -3,7 +3,7 @@ key app: Click a chord on the map to see its role in the key: at rest, moving aw
 key app: Click a chord, then a P, R or L badge on one of its edges, to step to the neighbor across that edge.
 key app: Type a chord, like G7 or Fmaj7, into the Chord box: the map marks its notes and its triangle.
 key app: ⌘ or Ctrl + click notes on the map to build a chord from them; click one again to take it out. The first note is the bass.
-key app: Write a second chord in the box marked “to”, or press its Build button and click one on the map: you see how each note moves.
+key app: With a chord chosen, ⌘ or Ctrl + click another, on the map, in the panel or in the Composer: it goes in the box marked “to”, and you see how each note moves.
 key app: One click in the panel is a quick look: it shows a chord or a move and changes nothing. A double-click goes there.
 key app: Scale boundary rings the key’s six chords; the red band marks the one left over, its diminished chord: click its name.
 key app: Circle of 5ths folds the map into the familiar circle: the key’s chords gather together at the top.
@@ -39,7 +39,7 @@ key app: Click a chord on the map to see its role in the key: at rest, moving aw
 key app: Click a chord, then a P, R or L badge on one of its edges, to step to the neighbor across that edge.
 key app: Type a chord, like G7 or Fmaj7, into the Chord box: the map marks its notes and its triangle.
 key app: ⌘ or Ctrl + click notes on the map to build a chord from them; click one again to take it out. The first note is the bass.
-key app: Write a second chord in the box marked “to”, or press its Build button and click one on the map: you see how each note moves.
+key app: With a chord chosen, ⌘ or Ctrl + click another, on the map, in the panel or in the Composer: it goes in the box marked “to”, and you see how each note moves.
 key app: One click in the panel is a quick look: it shows a chord or a move and changes nothing. A double-click goes there.
 key app: Turn on VL: every chord shows how many half steps its notes move, in all, to reach it from home.
 key app: Turn on TD₁₂: every chord shows its tonal distance from home on the frets, the app’s own measure.
@@ -91,7 +91,7 @@ key app: Click a chord on the map to see its role in the key: at rest, moving aw
 key app: Click a chord, then a P, R or L badge on one of its edges, to step to the neighbor across that edge.
 key app: Type a chord, like G7 or Fmaj7, into the Chord box: the map marks its notes and its triangle.
 key app: ⌘ or Ctrl + click notes on the map to build a chord from them; click one again to take it out. The first note is the bass.
-key app: Write a second chord in the box marked “to”, or press its Build button and click one on the map: you see how each note moves.
+key app: With a chord chosen, ⌘ or Ctrl + click another, on the map, in the panel or in the Composer: it goes in the box marked “to”, and you see how each note moves.
 key app: One click in the panel is a quick look: it shows a chord or a move and changes nothing. A double-click goes there.
 key app: Turn on VL: every chord shows how many half steps its notes move, in all, to reach it from home.
 key app: Turn on TD₁₂: every chord shows its tonal distance from home on the frets, the app’s own measure.

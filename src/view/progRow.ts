@@ -50,7 +50,7 @@ export function addButton(what: string, go: () => void, cls = '') {
 }
 /** a chord named in a panel: a click shows it, a second click no longer, a double click goes there (F139) */
 export function showChip(b: HTMLElement, c: TypedChord, name: string, ev: PlayEvents, dir?: 'in' | 'out') {
-  b.classList.add('mv'); b.setAttribute('aria-pressed', 'false'); b.title = `Click to show ${dir ? 'the move' : name} on the map and the neck; double-click to go to ${name}`;
+  b.classList.add('mv'); b.dataset.goes = c.name; b.setAttribute('aria-pressed', 'false'); b.title = `Click to show ${dir ? 'the move' : name} on the map and the neck; double-click to go to ${name}`;
   b.addEventListener('click', () => { const on = b.getAttribute('aria-pressed') !== 'true'; ev.show?.(on ? c : null, dir); b.setAttribute('aria-pressed', String(on)); });
   b.addEventListener('dblclick', e => { e.preventDefault(); ev.pick?.(c); });
   return b;
@@ -85,7 +85,7 @@ export function chordsRow(r: { id: string; title: string; styles?: string[]; abo
   const isHere = (i: number) => { const k = r.loop ? (i + cs.length) % cs.length : i; return !!here && !!cs[k] && sameChord(cs[k], here); };
   const chips = cs.map((c, i) => {
     const b = H('button', { type: 'button', class: 'pchip' + (isHere(i) ? ' here' : '') }, H('b', {}, names[i]), ...(r.under[i] ? [H('small', {}, r.under[i])] : []));
-    if (isHere(i)) { b.title = `${names[i]}, the chord on display`; b.addEventListener('click', () => ev.show?.(null)); return b; }
+    if (isHere(i)) { b.dataset.goes = c.name; b.title = `${names[i]}, the chord on display`; b.addEventListener('click', () => ev.show?.(null)); return b; }
     return showChip(b, c, names[i], ev, isHere(i - 1) ? 'out' : isHere(i + 1) ? 'in' : undefined);
   });
   return H('div', { class: 'prow', 'data-prog': r.id },

@@ -45,7 +45,7 @@ export function renderBlues(box: HTMLElement, st: BluesState, ev: BluesEvents) {
     const cur = st.bar === i, same = st.chord !== null && b.chords.indexOf(x) === st.chord;
     const btn = H('button', { type: 'button', class: `bar${cur ? ' cur' : same ? ' same' : ''}`, 'aria-pressed': String(cur) },
       H('b', {}, x.name), H('small', {}, x.numeral));
-    btn.addEventListener('click', () => ev.bar(i));
+    btn.dataset.goes = x.name; btn.addEventListener('click', () => ev.bar(i));
     return btn;
   });
   // (heard and put in the Composer whole, F213; the other forms with nothing picked, so that a chord's moves stay near the form)
@@ -68,7 +68,7 @@ export function renderBlues(box: HTMLElement, st: BluesState, ev: BluesEvents) {
   const here = { name: c.name, root: c.root, quality: '7' as const };
   /** a row that shows its move: one at a time across the panel, on the map, in a card and on the neck */
   const pick = (btn: HTMLElement, p: BluesPreview, m: BluesMove | null) => {
-    btn.setAttribute('aria-pressed', 'false');
+    btn.setAttribute('aria-pressed', 'false'); btn.dataset.goes = p.name;
     btn.title = 'Show this move on the map and the neck';
     btn.addEventListener('click', () => {
       const on = btn.getAttribute('aria-pressed') !== 'true';

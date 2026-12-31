@@ -9,7 +9,8 @@ import { openMenu, type Item } from './ctxMenu';
 import type { At } from './menu';
 import { hearChange, hearsBy } from './hear';
 import { playShape } from './play';
-import { pitches, usualGrip } from './song';
+import { keys, withCmd } from './keys';
+import { pitches, readGrip, usualGrip } from './song';
 import { distances, NAMES, fret, mod, name, names, tri, xy, type Pt, type Row } from '../core/cd';
 import { DEFAULT_ENCODING, cmapAt, levelText, levelsShown, type Encoding } from '../core/colour';
 import { type MapModel, type MapTriangle } from '../core/map';
@@ -127,7 +128,7 @@ function layersNow(): Layers {
     // the key's diminished chord has no triangle: its label opens it, as typing its name does
     add: n => { const c = readName(n); if (c) takeChords([c]); },
     menu: mapMenu,
-    pickDim: click => { const name = `${model.tritone.ends[0]}°`; if (click && !building && typed?.name === readName(name)?.name) { if (click.detail < 2) select(null); return; }
+    pickDim: click => { const name = `${model.tritone.ends[0]}°`; if (click && toHeld(click, readName(name))) return; if (click && !building && typed?.name === readName(name)?.name) { if (click.detail < 2) select(null); return; }
       chordIn.value = name; pinAt = null; readTyped(); } };
 }
 
@@ -166,7 +167,7 @@ const zoomIcon = (d: string) => { const g = S('svg', { viewBox: '0 0 16 16', wid
 /** the zoom's magnifier, its handle to the lower right */
 const LENS = 'M7 1.8a5.2 5.2 0 1 0 0 10.4a5.2 5.2 0 1 0 0-10.4M10.8 10.8L14.4 14.4';
 const zoomBar = H('div', { class: 'zoom' },
-  H('button', { class: 'btn icon', type: 'button', 'data-z': '1.4', 'aria-label': 'Zoom in', title: `Zoom in (or ${/Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent) ? '⌘' : 'Ctrl'} + scroll, or pinch; scroll to move)` }, zoomIcon(LENS + 'M7 4.8v4.4M4.8 7h4.4')),
+  H('button', { class: 'btn icon', type: 'button', 'data-z': '1.4', 'aria-label': 'Zoom in', title: `Zoom in (or ${keys('cmd')} + scroll, or pinch; scroll to move)` }, zoomIcon(LENS + 'M7 4.8v4.4M4.8 7h4.4')),
   H('button', { class: 'btn icon', type: 'button', 'data-z': '0.714', 'aria-label': 'Zoom out', title: 'Zoom out' }, zoomIcon(LENS + 'M4.8 7h4.4')),
   H('button', { class: 'btn icon', type: 'button', 'data-z': '0', 'aria-label': 'Center the view', title: 'Center the view on the key, or on what is picked or shown (on the circle, the whole circle)' }, zoomIcon('M2.5 5.5V2.5H5.5M10.5 2.5h3v3M13.5 10.5v3h-3M5.5 13.5h-3v-3M8 6.2v3.6M6.2 8h3.6')),
   H('button', { class: 'btn icon', type: 'button', 'data-z': 'all', 'aria-label': 'The whole map', title: 'The whole map, every chord once, with the same in its middle' }, zoomIcon('M4.6 3.5H15l-3.6 9H1zM8 6.7v2.6M6.7 8h2.6')));
@@ -459,7 +460,9 @@ const composer = makeComposer({
   },
   show: showShape,
   shows: c => sameChord(sourceChord(), c),
-  change: to => { neckAsks({ both: true }); settings.dockOpen = true; save(); setTo(to.name); draw(); composer.draw(); },
+  any: () => !!sourceChord(),
+  change: (to, grip, both) => { const ok = toThis(to, grip); if (ok && both) { neckAsks({ both: true }); settings.dockOpen = true; save(); draw(); composer.draw(); } return ok; },
+  goes: c => pairTo(sourceChord())?.name === c.name,
   letGo: () => select(null),
   sound: (c, grip) => { if (c) askShape(c, grip ?? null); if (settings.mode === 'key') soundChord(c); else bluesSound(c); },
   // (a chord wears the color its triangle has on the map; in the blues, its three chords do)
@@ -1048,6 +1051,7 @@ function drawBluesMap() {
   handle = renderMap(svg, m, enc(), { ...BARE, menu: mapMenu, add: n => { const c = readName(n); if (c) takeChords([c]); }, torus: true, level: settings.level, oneName: ns => ns[0], numeralAs: bluesNumeral }, (t, click) => {
     const i = b.chords.findIndex(x => pcOf(x.root) === t.row.root && t.row.kind === '');
     if (i < 0) { pickTri(t, click); return; }
+    if (click && toHeld(click, readName(b.chords[i].name))) return;
     if (building === 'to') { setTo(b.chords[i].name); return; }
     if (i === bluesChord && click && (building || click.detail > 1)) return;
     pickThree(i !== bluesChord || !click ? i : null);
@@ -1799,7 +1803,7 @@ chordIn.addEventListener('keydown', e => { if (e.key === 'Enter') readTyped(); }
 // (build: three of the map's notes joined into a chord, F147)
 const buildBtn = H('button', { type: 'button', class: 'ricon build', 'aria-pressed': 'false', 'aria-label': 'Build the chord on the map' }, buildIcon());
 const toBuild = H('button', { type: 'button', class: 'ricon build to', 'aria-pressed': 'false', 'aria-label': 'Build the chord to go to on the map' }, buildIcon());
-const toIn = H('input', { type: 'text', class: 'cinput to', id: 'chord-to', placeholder: 'G7 …', title: 'A chord to go to: see how the notes move from the chord on display to this one',
+const toIn = H('input', { type: 'text', class: 'cinput to', id: 'chord-to', placeholder: 'G7 …', title: `A chord to go to: see how the notes move from the chord on display to this one. ${keys('cmd')} and a click on any chord puts it here`,
   autocomplete: 'off', autocapitalize: 'off', spellcheck: 'false', 'aria-label': 'To this chord' });
 const swapBtn = H('button', { type: 'button', class: 'ricon swap', title: 'Turn it round: from the second chord to the first', 'aria-label': 'Swap the two chords' }, drawn('M3 5.5h9.5M9.8 2.8l2.8 2.7-2.8 2.7M13 10.5H3.5M6.2 7.8 3.4 10.5l2.8 2.7'));
 // (its ✕, in the box while it holds a chord: the one way the chord to go to is taken away, F184; a look at another chord stays)
@@ -1827,7 +1831,7 @@ function syncTo() {
   toIn.classList.toggle('bad', !!src && !toNote && !r.ok && !!r.error); toIn.classList.toggle('on', !!src && !!c); chordIn.classList.toggle('on', !!src);
   // (a quick look stands in for the move to it: it waits, in grey)
   toIn.classList.toggle('waits', !!c && (!!shownAlone || !!shownPv && !isOwn(shownPv)));
-  requestAnimationFrame(syncAddress);
+  composer.markTo(); requestAnimationFrame(syncAddress);
 }
 /** is this the move to the chord in "to"? */
 const isOwn = (p: BluesPreview | null) => !!p && !lookBase && p.dir === 'out' && !!toChord() && readName(p.name)?.name === toChord()!.name && !p.look;
@@ -1873,21 +1877,34 @@ const overBass = (name: string) => goNamed(name, whereNow());
 // ---- a chord built on the map (F129, F143): each box has its Build; while one is on, a click on a note adds it to that box's
 // chord or takes it out, and a click on a chord puts that chord in. ⌘ + click (Ctrl off the Mac) on a note does the same
 // for the first box at any time
-const MAC = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent);
 const syncBuild = () => {
   svg.classList.toggle('building', !!building);
   for (const [b, of, i] of [[buildBtn, 'from', chordIn], [toBuild, 'to', toIn]] as const) { const on = building === of; b.setAttribute('aria-pressed', String(on)); i.classList.toggle('target', on);
     b.title = on ? 'Building: click notes on the map to add them or take them out, or a chord to put it in. Double-click the last one, or click here, when done'
-      : of === 'to' ? 'Build the chord to go to: click its notes, or a chord, on the map' : `Build the chord: click its notes on the map (or ${MAC ? '⌘' : 'Ctrl'} + click them at any time)`; } };
+      : of === 'to' ? 'Build the chord to go to: click its notes, or a chord, on the map' : `Build the chord: click its notes on the map (or ${keys('cmd')} + click them at any time)`; } };
 const arm = (of: 'from' | 'to') => { building = building === of ? null : of; syncBuild(); syncTo(); };
 buildBtn.addEventListener('click', () => arm('from')); toBuild.addEventListener('click', () => arm('to')); syncBuild();
 /** a chord clicked on the map: chosen, or let go where it is the one chosen (F267); put in "to" while that box is being built.
  *  A second click of a double click takes nothing back, and while a chord is built a click only puts one in */
 function pickTri(t: MapTriangle, click?: MouseEvent) {
+  if (click && toHeld(click, readName(triName(t)))) return;
   if (building === 'to') { setTo(triName(t)); return; }
   if (click && !building && holdsTri(t)) { if (click.detail < 2) select(null); return; }
   select(t);
 }
+/** ⌘ (Ctrl) and a click on a chord, anywhere: it is the chord to go to, from the one chosen (F303), in the very shape it has where it was clicked, if it has one
+ *  there. That chord itself is nowhere to go; with none chosen, the click is a plain one */
+function toThis(c: TypedChord, grip: import('./grips').Frets | null = null): boolean {
+  const src = sourceChord(); if (!src || src.name === c.name) return false;
+  if (grip) askOther(src, c, grip, true); if (building) { building = null; syncBuild(); } setTo(c.name); return true;
+}
+const toHeld = (e: MouseEvent, c: TypedChord | null): boolean => { if (!withCmd(e) || !c || !sourceChord()) return false; if (e.detail < 2) toThis(c); return true; };
+// (in the panels and on the neck, whatever stands for one chord says which; a second click of a double click goes nowhere else)
+for (const kind of ['click', 'dblclick'] as const) addEventListener(kind, e => {
+  const b = withCmd(e) ? (e.target as Element).closest?.<HTMLElement>('.panel [data-goes], .panel [data-move], .dock [data-goes]') : null; if (!b || !sourceChord()) return;
+  const c = readName(b.dataset.goes ?? b.dataset.move!.replace(/^[a-z]+\|/, '')), g = b.dataset.grip; if (!c) return;
+  e.stopPropagation(); e.preventDefault(); if (kind === 'click' && e.detail < 2) toThis(c, g ? readGrip(g) : null);
+}, true);
 /** the chord chosen is this one, or is built on it: E7, written or from the Composer, on the triangle of E (as A7 is on A's in the Blues) */
 function holdsTri(t: MapTriangle): boolean {
   if (selected) return samePlace(selected.place, t.place);
@@ -1906,7 +1923,7 @@ svg.addEventListener('click', e => {
     if (e.defaultPrevented) return;
   }
   tap = null;
-  const n = (e.target as Element).closest<SVGElement>('g.note'), held = MAC ? e.metaKey : e.ctrlKey; if (!n || e.defaultPrevented || !(building || held)) return;
+  const n = (e.target as Element).closest<SVGElement>('g.note'), held = withCmd(e); if (!n || e.defaultPrevented || !(building || held)) return;
   e.stopPropagation(); e.preventDefault();
   const p = n.dataset.n!.split(',').map(Number) as Pt, { name, alt } = noteNames(p);
   if (building === 'to') {

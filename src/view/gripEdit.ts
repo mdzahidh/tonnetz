@@ -1,6 +1,7 @@
 // A shape put on the neck by hand (F229), new or changed from one on show: a click on a fret puts a finger there, one note a
 // string; a click on a note takes it off; a string is open or muted by its mark at the nut. What it makes is read as
 // the map's own Build reads its notes (gripRead.ts), and named as it changes. The map looks along; nothing is chosen until Done.
+import { withCmd } from './keys';
 import type { TypedChord } from './chordText';
 import { nameGrip, typedGrip, type GripName, type Spell } from './gripRead';
 import type { Frets } from './grips';
@@ -47,7 +48,7 @@ let keys: { cancel(): void; undo(): void } | null = null;
 document.addEventListener('keydown', e => {
   if (!ed || !keys || (e.target as Element).closest?.('input:not(.gr-text), textarea, select')) return;
   if (e.key === 'Escape') { e.stopImmediatePropagation(); keys.cancel(); }
-  else if ((e.metaKey || e.ctrlKey) && !e.shiftKey && e.key.toLowerCase() === 'z') { e.preventDefault(); e.stopImmediatePropagation(); keys.undo(); }
+  else if (withCmd(e) && !e.shiftKey && e.key.toLowerCase() === 'z') { e.preventDefault(); e.stopImmediatePropagation(); keys.undo(); }
 }, true);
 
 const DOT = 12.5, DIM = 7;

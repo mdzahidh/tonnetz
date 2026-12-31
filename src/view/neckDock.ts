@@ -1018,7 +1018,7 @@ export function renderDock(el: HTMLElement, o: DockInput) {
         chips.push(H('span', { class: 'pc-arrow', 'aria-hidden': 'true' }, head));
       }
       const b = chip(it.name, it.role, v === 'chord' && pr.on === i, () => { view = 'chord'; if (pr.on === i) redraw(); else pr.pick(i); }, i ? ' to' : ' from');
-      chips.push(it.close ? passing(b, it.name, it.close) : b);
+      b.dataset.goes = it.name; chips.push(it.close ? passing(b, it.name, it.close) : b);
     });
   } else if (c) { const b = chip(c.name, 'one', v === 'chord', () => { view = 'chord'; redraw(); }); chips.push(o.close ? passing(b, c.name, o.close) : b); }
   // the words about it, line by line

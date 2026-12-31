@@ -89,7 +89,7 @@ these tables, so keep the format exactly.
 | bass-note | The chord's lowest note chosen over the neck, and its inversion in the panel (`neckDock.ts`, `chordPanel.ts`) | DO-12 |
 | first-step | What a first-time visitor sees | DO-4 |
 | sound | Hearing a chord, a move, a progression; in the book, sound the reader starts | DO-5, DO-8, DO-31 |
-| composer | The user's own progression in time: a timeline of chords, shapes and bass line to build, hear, loop, move to another key and keep (`song.ts`, `composer.ts`, `play.ts`, `strum.ts`) | DO-6, DO-14, DO-20, DO-21, DO-32, DO-33, COMP-4, COMP-7 |
+| composer | The user's own progression in time: a timeline of chords, shapes and bass line to build, hear, loop, move to another key and keep (`song.ts`, `composer.ts`, `play.ts`, `strum.ts`) | DO-6, DO-14, DO-20, DO-21, DO-32, DO-33, DO-34, DO-35, COMP-4, COMP-7 |
 | guitar-sound | The Composer and the progressions on a recorded guitar: nylon, clean electric, jazz electric (`guitars.ts`, `play.ts`) | DO-8, DO-5 |
 | composer-song | A whole song: passages repeated a set number of times, and rows as on a page (`song.ts`, `composer.ts`) | DO-18 |
 | composer-passage | Several chords in a row chosen and worked on as one (`song.ts`, `composer.ts`) | DO-24 |
@@ -257,7 +257,7 @@ these tables, so keep the format exactly.
 | static-app | One static page, no server, nothing sent anywhere but an anonymous visit count | PLAT-5 |
 | visit-count | Anonymous, cookieless visit and use counts on the published site, for Zahid | PLAT-6 |
 | feedback | A Feedback link to a short form (no account; email optional), filled in with what the user was looking at, private to Zahid | PLAT-7 |
-| late-parts | One line when a part of the app did not arrive, with a button to load the page again (`lateParts.ts`) | PLAT-10 |
+| late-parts | One line when a part of the app did not arrive, with a button to load the page again (`lateParts.ts`) | PLAT-10, PLAT-11 |
 | contribute | A Contribute link beside it to the project on GitHub, at how to contribute (`feedback.ts`, `README.md`) | PLAT-9 |
 | process-map | This map, kept sound by a test and an audit check | PLAT-4 |
 
