@@ -61,7 +61,7 @@ if (has('--bisect')) {
 const stepping = has('--stepping');
 // how many scenarios run at once (--jobs N; 1 runs them one by one), and those that are timed, so run alone
 const JOBS = Math.max(1, Number(val('--jobs') ?? 4) || 4);
-const TIMED = new Set(['composer-sync', 'speed-first-view', 'speed-response', 'idle-quiet', 'smooth-pan-zoom', 'no-growth', 'key-slide', 'circle', 'torus-3d']);
+const TIMED = new Set(['composer-sync', 'song-keys', 'speed-first-view', 'speed-response', 'idle-quiet', 'smooth-pan-zoom', 'no-growth', 'key-slide', 'circle', 'torus-3d']);
 
 const freePort = () => new Promise(res => { const s = createServer(); s.listen(0, '127.0.0.1', () => { const p = s.address().port; s.close(() => res(p)); }); });
 const port = await freePort(), base = `http://127.0.0.1:${port}`;
