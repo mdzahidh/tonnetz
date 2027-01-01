@@ -9,7 +9,7 @@ on the screen; each of its faults was worked out again before it was accepted.
 **The cause.** Whether a chord is in the key was decided by the letters it is written with. So the same music was told differently in different keys: 1,551 of
 5,184 lists. Facts are now counted in half steps from home, and letters come after, for the eye ([ARCH](../docs/ARCH.md) D9). Of the same lists, none differs.
 
-**Found and fixed:** V2T19 to V2T30 in the [register](FINDINGS.md): one High, seven Medium, four Low.
+**Found and fixed:** V2T19 to V2T32 in the [register](FINDINGS.md): one High, eight Medium, five Low.
 
 **Kept as conventions, on purpose:** Cmsus4 is read as Csus4 (a sus chord has no 3rd to be minor); ♭VI in major is told as a borrowed subdominant and may also stand in for I (the
 deceptive close); F7 → E7 in A minor is named as the tritone substitute, its other name, the augmented sixth, being in the knowledge base.

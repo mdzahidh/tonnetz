@@ -2256,6 +2256,12 @@ export const SCENARIOS = [
       if (tags.some(x => /7th harmonic/.test(x))) bad.push('a move is tagged "7th harmonic"'); if (!tags.some(x => /blue 7th/.test(x))) bad.push('no move is tagged "blue 7th"');
       check(!bad.length, some(bad, 6)); } },
 
+  { name: 'facts-on-screen', finding: 'F335, F337', does: 'With G Mixolydian as home, pick G7: the panel says it is home, with no way home from it. In C major set Cmaj7 beside A7: the page of the two gives their numerals, I and VI7, and never a letter for one. The same move, IVm6 to I, has one name in C and in D♭: the minor plagal cadence.',
+    async run(t) { const bad = [], lv = async p => { await p.click('button[data-level=advanced]'); await p.waitForTimeout(350); return (await panelText(p)).replace(/\s+/g, ' '); };
+      const m = await t.open('/?chord=G7#0-mixolydian'), home = await lv(m); if (!/\bhome\b/i.test(home.slice(0, 260)) || /secondary dominant|V7 of|V7\/|outside/i.test(home.slice(0, 260))) bad.push(`G7 in G Mixolydian: ${home.slice(0, 260)}`); await m.close().catch(() => {});
+      const w = await t.open('/?chord=Cmaj7&to=A7#0'), two = await lv(w); if (!/\bI(maj7)?\b/.test(two.slice(0, 400)) || !/VI7/.test(two.slice(0, 400))) bad.push(`Cmaj7 → A7: ${two.slice(0, 400)}`); await w.close().catch(() => {});
+      for (const [c, k] of [['Fm6', 0], ['G♭m6', 1]]) { const p = await t.open(`/?chord=${encodeURIComponent(c)}#${k}`), x = await lv(p); if (!/Minor plagal cadence/.test(x)) bad.push(`${c} in key ${k}: no minor plagal cadence in: ${x.slice(0, 300)}`); await p.close().catch(() => {}); }
+      check(!bad.length, some(bad, 4)); } },
   { name: 'one-name', finding: 'S3, KB-kingdoms, RRA2, RRA3', does: 'In C major the neck names its five places "boxes" ("C (3) box"); type G and each box keeps its name and number, with the shape G takes there under it, with no number ("E shape": a number belongs to a box). In A minor, Key basics heads its first step "Three roots of C major (I, IV, V)" and calls C "C major\'s home", not "home". Pick the note F♯: it is "Outside C major". The legend\'s distance is in half steps, not frets. In the Blues view the legend and the blues basics call A, D and E "the three roots", never "the fundamentals" or a parent and a child, and nothing on screen says "the Blues Bend", "clashes" or "semitone".',
     async run(t) { const bad = [], pg = await t.open('/#C'); await pg.waitForTimeout(150);
       const words = async () => pg.$$eval('.dock-body g.boxlab:not(.all) .w', e => [...new Set(e.map(x => x.textContent.trim()))]);

@@ -59,6 +59,11 @@ export function lineDiagram(m: LineMove, small = false) {
     if (tts.length === 1) el('text', { x: (x(u.a) + x(w.a)) / 2, y: y - 3, class: 'ttl', style: `fill:${c}` }, 'tritone');
     else el('text', { x: x(u.a) - 5, y: y + 4, class: 'ttl', 'text-anchor': 'end', style: `fill:${c}; text-anchor:end` }, `tritone ${u.from}–${w.from}`);
   });
+  // (the label a third of the way down: on the inner side of two arrows that meet, which keeps theirs apart; where two arrows part from neighboring notes
+  //  that side is one and the same place, so there each goes to the outside)
+  const spot = (v: typeof voices[number]) => { const d = v.b - v.a; return { d, lx: x(v.a) + d * U * 0.36 + (d > 0 ? -7 : 7) }; }, W2 = 17;
+  const parted = (v: typeof voices[number]) => voices.some(w => w !== v && w.frets && v.frets && Math.sign(w.frets) !== Math.sign(v.frets) && (v.frets > 0 ? w.a < v.a : w.a > v.a)
+    && Math.abs(spot(v).lx - spot(w).lx) < 2 * W2);
   // each voice: a held note as a dashed line straight down; a moving one as an arrow, its frets beside it
   for (const v of voices) {
     const x1 = x(v.a), x2 = x(v.b), ti = ttOf(v), red = ti >= 0;
@@ -68,9 +73,8 @@ export function lineDiagram(m: LineMove, small = false) {
       const ex = x2, ey = Y2 - 8;
       el('line', { x1, y1: Y1 + 7, x2: ex, y2: ey, class: 'mv' });
       el('path', { d: `M${ex - h * ux - h * 0.55 * uy} ${ey - h * uy + h * 0.55 * ux} L${ex} ${ey} L${ex - h * ux + h * 0.55 * uy} ${ey - h * uy - h * 0.55 * ux}`, class: 'mv' });
-      // the label a third of the way down, on the arrow's outer side: arrows that meet on one note keep theirs apart
-      const k = 0.36, lx = x1 + dx * k, ly = Y1 + 7 + dy * k;
-      el('text', { x: lx + (dx > 0 ? -7 : 7), y: ly + 4, class: 'fr', 'text-anchor': dx > 0 ? 'end' : 'start' },
+      const k = 0.36, lx = x1 + dx * k, ly = Y1 + 7 + dy * k, left = dx > 0 !== parted(v);
+      el('text', { x: lx + (left ? -7 : 7), y: ly + 4, class: 'fr', 'text-anchor': left ? 'end' : 'start' },
         `${v.frets > 0 ? '+' : '−'}${Math.abs(v.frets)}`);
     }
     el('circle', { cx: x1, cy: Y1, r: R, class: 'n src' });

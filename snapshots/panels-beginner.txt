@@ -333,7 +333,7 @@ One note moves; the others stay.
 ### G7 in C
 G7 dominant 7th
 G · B · D · F
-Restless: it wants to move on, most often to the chord a 5th below. In a blues, all three chords are this type.
+Restless: it wants to move on, most often to the chord a 5th below. In the usual blues, all three chords are this type.
 In C major: the 5 chord
 The tension chord: it pulls you home.
 Where it goes
@@ -652,7 +652,7 @@ One note moves; the others stay.
 ### D7 in C
 D7 dominant 7th
 D · F♯ · A · C
-Restless: it wants to move on, most often to the chord a 5th below. In a blues, all three chords are this type.
+Restless: it wants to move on, most often to the chord a 5th below. In the usual blues, all three chords are this type.
 Outside C major
 The pull chord of G: it borrows a note from outside the key.
 Where it goes
@@ -677,7 +677,7 @@ One note moves; the others stay.
 ### E7 in C
 E7 dominant 7th
 E · G♯ · B · D
-Restless: it wants to move on, most often to the chord a 5th below. In a blues, all three chords are this type.
+Restless: it wants to move on, most often to the chord a 5th below. In the usual blues, all three chords are this type.
 Outside C major
 The pull chord of Am: it borrows a note from outside the key.
 Where it goes
@@ -702,7 +702,7 @@ One note moves; the others stay.
 ### A7 in C
 A7 dominant 7th
 A · C♯ · E · G
-Restless: it wants to move on, most often to the chord a 5th below. In a blues, all three chords are this type.
+Restless: it wants to move on, most often to the chord a 5th below. In the usual blues, all three chords are this type.
 Outside C major
 The pull chord of Dm: it borrows a note from outside the key.
 Where it goes
@@ -727,7 +727,7 @@ One note moves; the others stay.
 ### C7 in C
 C7 dominant 7th
 C · E · G · B♭
-Restless: it wants to move on, most often to the chord a 5th below. In a blues, all three chords are this type.
+Restless: it wants to move on, most often to the chord a 5th below. In the usual blues, all three chords are this type.
 Outside C major
 The pull chord of F: it borrows a note from outside the key.
 Where it goes
@@ -755,7 +755,7 @@ One note moves; the others stay.
 ### D♭7 in C
 D♭7 dominant 7th
 D♭ · F · A♭ · C♭ (B)
-Restless: it wants to move on, most often to the chord a 5th below. In a blues, all three chords are this type.
+Restless: it wants to move on, most often to the chord a 5th below. In the usual blues, all three chords are this type.
 Outside C major
 It uses notes from outside the key.
 Where it goes
@@ -779,7 +779,7 @@ One note moves; the others stay.
 ### A♭7 in C
 A♭7 dominant 7th
 A♭ · C · E♭ · G♭
-Restless: it wants to move on, most often to the chord a 5th below. In a blues, all three chords are this type.
+Restless: it wants to move on, most often to the chord a 5th below. In the usual blues, all three chords are this type.
 Outside C major
 It uses notes from outside the key.
 Where it goes
@@ -1306,7 +1306,7 @@ One note moves; the others stay.
 ### B♭7 in E♭
 B♭7 dominant 7th
 B♭ · D · F · A♭
-Restless: it wants to move on, most often to the chord a 5th below. In a blues, all three chords are this type.
+Restless: it wants to move on, most often to the chord a 5th below. In the usual blues, all three chords are this type.
 In E♭ major: the 5 chord
 The tension chord: it pulls you home.
 Where it goes
@@ -1627,7 +1627,7 @@ One note moves; the others stay.
 ### F7 in E♭
 F7 dominant 7th
 F · A · C · E♭
-Restless: it wants to move on, most often to the chord a 5th below. In a blues, all three chords are this type.
+Restless: it wants to move on, most often to the chord a 5th below. In the usual blues, all three chords are this type.
 Outside E♭ major
 The pull chord of B♭: it borrows a note from outside the key.
 Where it goes
@@ -1652,7 +1652,7 @@ One note moves; the others stay.
 ### G7 in E♭
 G7 dominant 7th
 G · B · D · F
-Restless: it wants to move on, most often to the chord a 5th below. In a blues, all three chords are this type.
+Restless: it wants to move on, most often to the chord a 5th below. In the usual blues, all three chords are this type.
 Outside E♭ major
 The pull chord of Cm: it borrows a note from outside the key.
 Where it goes
@@ -1677,7 +1677,7 @@ One note moves; the others stay.
 ### C7 in E♭
 C7 dominant 7th
 C · E · G · B♭
-Restless: it wants to move on, most often to the chord a 5th below. In a blues, all three chords are this type.
+Restless: it wants to move on, most often to the chord a 5th below. In the usual blues, all three chords are this type.
 Outside E♭ major
 The pull chord of Fm: it borrows a note from outside the key.
 Where it goes
@@ -1702,7 +1702,7 @@ One note moves; the others stay.
 ### E♭7 in E♭
 E♭7 dominant 7th
 E♭ · G · B♭ · D♭
-Restless: it wants to move on, most often to the chord a 5th below. In a blues, all three chords are this type.
+Restless: it wants to move on, most often to the chord a 5th below. In the usual blues, all three chords are this type.
 Outside E♭ major
 The pull chord of A♭: it borrows a note from outside the key.
 Where it goes
@@ -1730,7 +1730,7 @@ One note moves; the others stay.
 ### E7 in E♭
 E7 dominant 7th
 E · G♯ · B · D
-Restless: it wants to move on, most often to the chord a 5th below. In a blues, all three chords are this type.
+Restless: it wants to move on, most often to the chord a 5th below. In the usual blues, all three chords are this type.
 Outside E♭ major
 It uses notes from outside the key.
 Where it goes
@@ -1754,7 +1754,7 @@ One note moves; the others stay.
 ### B7 in E♭
 B7 dominant 7th
 B · D♯ · F♯ · A
-Restless: it wants to move on, most often to the chord a 5th below. In a blues, all three chords are this type.
+Restless: it wants to move on, most often to the chord a 5th below. In the usual blues, all three chords are this type.
 Outside E♭ major
 It uses notes from outside the key.
 Where it goes
@@ -2307,7 +2307,7 @@ One note moves; the others stay.
 ### C♯7 in F♯m
 C♯7 dominant 7th
 C♯ · E♯ · G♯ · B
-Restless: it wants to move on, most often to the chord a 5th below. In a blues, all three chords are this type.
+Restless: it wants to move on, most often to the chord a 5th below. In the usual blues, all three chords are this type.
 In F♯ minor: the 5 chord
 The tension chord: it pulls you home.
 Where it goes
@@ -2375,7 +2375,7 @@ One note moves; the others stay.
 ### E7 in F♯m
 E7 dominant 7th
 E · G♯ · B · D
-Restless: it wants to move on, most often to the chord a 5th below. In a blues, all three chords are this type.
+Restless: it wants to move on, most often to the chord a 5th below. In the usual blues, all three chords are this type.
 In F♯ minor: the chord on the ♭7
 The tension chord of A, the relative major: it pulls there, not home.
 Where it goes
@@ -2505,7 +2505,7 @@ One note moves; the others stay.
 ### G♯7 in F♯m
 G♯7 dominant 7th
 G♯ · B♯ (C) · D♯ · F♯
-Restless: it wants to move on, most often to the chord a 5th below. In a blues, all three chords are this type.
+Restless: it wants to move on, most often to the chord a 5th below. In the usual blues, all three chords are this type.
 Outside F♯ minor
 The pull chord of C♯: it borrows two notes from outside the key.
 Where it goes
@@ -2530,7 +2530,7 @@ One note moves; the others stay.
 ### D7 in F♯m
 D7 dominant 7th
 D · F♯ · A · C
-Restless: it wants to move on, most often to the chord a 5th below. In a blues, all three chords are this type.
+Restless: it wants to move on, most often to the chord a 5th below. In the usual blues, all three chords are this type.
 Outside F♯ minor
 It uses notes from outside the key.
 Where it goes
@@ -2556,7 +2556,7 @@ One note moves; the others stay.
 ### G7 in F♯m
 G7 dominant 7th
 G · B · D · F
-Restless: it wants to move on, most often to the chord a 5th below. In a blues, all three chords are this type.
+Restless: it wants to move on, most often to the chord a 5th below. In the usual blues, all three chords are this type.
 Outside F♯ minor
 It uses notes from outside the key.
 Where it goes
@@ -3027,7 +3027,7 @@ One note moves; the others stay.
 ### E7 in Am
 E7 dominant 7th
 E · G♯ · B · D
-Restless: it wants to move on, most often to the chord a 5th below. In a blues, all three chords are this type.
+Restless: it wants to move on, most often to the chord a 5th below. In the usual blues, all three chords are this type.
 In A minor: the 5 chord
 The tension chord: it pulls you home.
 Where it goes
@@ -3095,7 +3095,7 @@ One note moves; the others stay.
 ### G7 in Am
 G7 dominant 7th
 G · B · D · F
-Restless: it wants to move on, most often to the chord a 5th below. In a blues, all three chords are this type.
+Restless: it wants to move on, most often to the chord a 5th below. In the usual blues, all three chords are this type.
 In A minor: the chord on the ♭7
 The tension chord of C, the relative major: it pulls there, not home.
 Where it goes
@@ -3225,7 +3225,7 @@ One note moves; the others stay.
 ### B7 in Am
 B7 dominant 7th
 B · D♯ · F♯ · A
-Restless: it wants to move on, most often to the chord a 5th below. In a blues, all three chords are this type.
+Restless: it wants to move on, most often to the chord a 5th below. In the usual blues, all three chords are this type.
 Outside A minor
 The pull chord of E: it borrows two notes from outside the key.
 Where it goes
@@ -3250,7 +3250,7 @@ One note moves; the others stay.
 ### F7 in Am
 F7 dominant 7th
 F · A · C · E♭
-Restless: it wants to move on, most often to the chord a 5th below. In a blues, all three chords are this type.
+Restless: it wants to move on, most often to the chord a 5th below. In the usual blues, all three chords are this type.
 Outside A minor
 It uses notes from outside the key.
 Where it goes
@@ -3276,7 +3276,7 @@ One note moves; the others stay.
 ### B♭7 in Am
 B♭7 dominant 7th
 B♭ · D · F · A♭
-Restless: it wants to move on, most often to the chord a 5th below. In a blues, all three chords are this type.
+Restless: it wants to move on, most often to the chord a 5th below. In the usual blues, all three chords are this type.
 Outside A minor
 It uses notes from outside the key.
 Where it goes

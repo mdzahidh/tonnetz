@@ -21,7 +21,7 @@ export const PLAIN_FN: Record<string, string> = {
 export const PLAIN_USE: Record<string, string> = {
   '': 'Bright and stable: the chord a major key is built on.',
   m: 'The darker twin: the chord a minor key is built on.',
-  '7': 'Restless: it wants to move on, most often to the chord a 5th below. In a blues, all three chords are this type.',
+  '7': 'Restless: it wants to move on, most often to the chord a 5th below. In the usual blues, all three chords are this type.',
   maj7: 'Soft and open: a gentle, jazzy major chord.',
   m7: 'Mellow: a softer minor chord, at home in jazz, funk and soul.',
   sus4: 'No 3rd: neither major nor minor. Its 4th usually falls back to the 3rd.',

@@ -51,6 +51,8 @@ caught it.
 |---|---|---|---|---|---|
 | V2T15 | Low | Open-string shapes with no name are spelled with flats beside A, B and E (244200 as G♭ D♭ A B E) | SPELL-1 | v02-truth | fixed 2026-12-31 F335 |
 | V2T16 | Low | A MIDI file has the first key signature only, where a song changes key | COMP-9 | v02-truth | fixed 2026-12-31 F335 |
+| V2T31 | Medium | G7 as the home of G Mixolydian was headed “wants to resolve: it leads to the chord a fifth below”, and “Home chord” under it | SAY-9 | v02-facts | fixed 2026-12-31 F337. Cause: said of the family |
+| V2T32 | Low | On the page of two chords the numbers on two voices that part from neighboring notes were drawn on each other (Cmaj7 → A7) | MAP-21 | v02-facts | fixed 2026-12-31 F337 |
 | V2T30 | Low | Fm6 → C was “Up a 5th” where it is the minor plagal; D9 in A minor had no way back to Am; Cm(♭6), CMI7 and C7M were not read | THEORY-4 | v02-truth | fixed 2026-12-31 F335 |
 | V2T19 | High | A mode’s home chord was not always home: a chord with the mode’s own ♭7 on its root (G7 in G Mixolydian) was given a way home, and one with a note outside the mode was called home | THEORY-8 | v02-facts | fixed 2026-12-31 F335. Cause: two owners |
 | V2T20 | Medium | Whether a chord is in the key was decided by letters: of 5,184 lists of moves, 1,551 differed between keys, and D♭ major, D♯ minor and G♯ minor lost real moves | SAY-8 | v02-facts | fixed 2026-12-31 F335. Cause: by the letter |

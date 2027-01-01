@@ -22,7 +22,7 @@ const ct = (sym: string, name: string, group: string, f: string, use: string, pl
 export const CHORD_TYPES: ChordType[] = [
   ct('', 'major', 'Triads', '1 3 5', 'Bright and stable: home in a major key, and its I, IV and V.', 'Bright and stable: the home chord of a major key.'),
   ct('m', 'minor', 'Triads', '1 ♭3 5', 'The darker twin: home in a minor key, and ii, iii, vi in a major one.', 'The darker twin: the home chord of a minor key.'),
-  ct('7', 'dominant 7th', 'Sevenths', '1 3 5 ♭7', 'Its tritone (3 and ♭7) wants to resolve: it leads to the chord a fifth below. The blues’ I, IV and V.'),
+  ct('7', 'dominant 7th', 'Sevenths', '1 3 5 ♭7', 'Its tritone (3 and ♭7) leads it to the chord a fifth below. As the home chord of the blues or of Mixolydian, it stays.'),
   ct('maj7', 'major 7th', 'Sevenths', '1 3 5 7', 'Soft and open: I and IV in jazz, ballads and bossa nova.'),
   ct('m7', 'minor 7th', 'Sevenths', '1 ♭3 5 ♭7', 'Mellow: ii in ii–V–I, and the funk and soul vamp.'),
   ct('sus4', 'suspended 4th', 'Sus, 6 and add9', '1 4 5', 'No 3rd: neither major nor minor. The 4 usually falls to 3 (Vsus4–V).'),

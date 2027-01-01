@@ -844,7 +844,7 @@ Rarely used
 ### G7 in C
 G7 dominant 7th
 G 1 · B 3 · D 5 · F ♭7
-Its tritone (3 and ♭7) wants to resolve: it leads to the chord a fifth below. The blues’ I, IV and V.
+Its tritone (3 and ♭7) leads it to the chord a fifth below. As the home chord of the blues or of Mixolydian, it stays.
 V7 in C major · dominant
 Where it goes
 Common chords to play next.
@@ -1810,7 +1810,7 @@ Color shifts by one or no shared note: the sound of film scores.
 ### D7 in C
 D7 dominant 7th
 D 1 · F♯ 3 · A 5 · C ♭7
-Its tritone (3 and ♭7) wants to resolve: it leads to the chord a fifth below. The blues’ I, IV and V.
+Its tritone (3 and ♭7) leads it to the chord a fifth below. As the home chord of the blues or of Mixolydian, it stays.
 Outside C major · II7 · dominant of G
 V of V : A secondary dominant: its 3rd, F♯, is a leading tone to G, so for a moment G is treated as home (D → G, V/V → V).
 Where it goes
@@ -1866,7 +1866,7 @@ Voice leading: one note moves, the rest stay.
 ### E7 in C
 E7 dominant 7th
 E 1 · G♯ 3 · B 5 · D ♭7
-Its tritone (3 and ♭7) wants to resolve: it leads to the chord a fifth below. The blues’ I, IV and V.
+Its tritone (3 and ♭7) leads it to the chord a fifth below. As the home chord of the blues or of Mixolydian, it stays.
 Outside C major · III7 · dominant of Am
 V of vi : A secondary dominant: its 3rd, G♯, is a leading tone to A, so for a moment Am is treated as home (E → Am, V/vi → vi).
 Where it goes
@@ -1919,7 +1919,7 @@ Voice leading: one note moves, the rest stay.
 ### A7 in C
 A7 dominant 7th
 A 1 · C♯ 3 · E 5 · G ♭7
-Its tritone (3 and ♭7) wants to resolve: it leads to the chord a fifth below. The blues’ I, IV and V.
+Its tritone (3 and ♭7) leads it to the chord a fifth below. As the home chord of the blues or of Mixolydian, it stays.
 Outside C major · VI7 · dominant of Dm
 V of ii : A secondary dominant: its 3rd, C♯, is a leading tone to D, so for a moment Dm is treated as home (A → Dm, V/ii → ii).
 Where it goes
@@ -1973,7 +1973,7 @@ Voice leading: one note moves, the rest stay.
 ### C7 in C
 C7 dominant 7th
 C 1 · E 3 · G 5 · B♭ ♭7
-Its tritone (3 and ♭7) wants to resolve: it leads to the chord a fifth below. The blues’ I, IV and V.
+Its tritone (3 and ♭7) leads it to the chord a fifth below. As the home chord of the blues or of Mixolydian, it stays.
 Outside C major · I7 · dominant of F
 V of IV : A secondary dominant: its 3rd, E, is a leading tone to F, so for a moment F is treated as home (C → F, V/IV → IV).
 Where it goes
@@ -2029,7 +2029,7 @@ Voice leading: one note moves, the rest stay.
 ### D♭7 in C
 D♭7 dominant 7th
 D♭ 1 · F 3 · A♭ 5 · C♭ (B) ♭7
-Its tritone (3 and ♭7) wants to resolve: it leads to the chord a fifth below. The blues’ I, IV and V.
+Its tritone (3 and ♭7) leads it to the chord a fifth below. As the home chord of the blues or of Mixolydian, it stays.
 Outside C major · ♭II7 · tritone substitute, to C
 Where it goes
 Where it can go next.
@@ -2082,7 +2082,7 @@ Voice leading: one note moves, the rest stay.
 ### A♭7 in C
 A♭7 dominant 7th
 A♭ 1 · C 3 · E♭ 5 · G♭ ♭7
-Its tritone (3 and ♭7) wants to resolve: it leads to the chord a fifth below. The blues’ I, IV and V.
+Its tritone (3 and ♭7) leads it to the chord a fifth below. As the home chord of the blues or of Mixolydian, it stays.
 Outside C major · ♭VI7 · tritone substitute, to G
 Where it goes
 Where it can go next.
@@ -3326,7 +3326,7 @@ Rarely used
 ### B♭7 in E♭
 B♭7 dominant 7th
 B♭ 1 · D 3 · F 5 · A♭ ♭7
-Its tritone (3 and ♭7) wants to resolve: it leads to the chord a fifth below. The blues’ I, IV and V.
+Its tritone (3 and ♭7) leads it to the chord a fifth below. As the home chord of the blues or of Mixolydian, it stays.
 V7 in E♭ major · dominant
 Where it goes
 Common chords to play next.
@@ -4283,7 +4283,7 @@ Color shifts by one or no shared note: the sound of film scores.
 ### F7 in E♭
 F7 dominant 7th
 F 1 · A 3 · C 5 · E♭ ♭7
-Its tritone (3 and ♭7) wants to resolve: it leads to the chord a fifth below. The blues’ I, IV and V.
+Its tritone (3 and ♭7) leads it to the chord a fifth below. As the home chord of the blues or of Mixolydian, it stays.
 Outside E♭ major · II7 · dominant of B♭
 V of V : A secondary dominant: its 3rd, A, is a leading tone to B♭, so for a moment B♭ is treated as home (F → B♭, V/V → V).
 Where it goes
@@ -4339,7 +4339,7 @@ Voice leading: one note moves, the rest stay.
 ### G7 in E♭
 G7 dominant 7th
 G 1 · B 3 · D 5 · F ♭7
-Its tritone (3 and ♭7) wants to resolve: it leads to the chord a fifth below. The blues’ I, IV and V.
+Its tritone (3 and ♭7) leads it to the chord a fifth below. As the home chord of the blues or of Mixolydian, it stays.
 Outside E♭ major · III7 · dominant of Cm
 V of vi : A secondary dominant: its 3rd, B, is a leading tone to C, so for a moment Cm is treated as home (G → Cm, V/vi → vi).
 Where it goes
@@ -4392,7 +4392,7 @@ Voice leading: one note moves, the rest stay.
 ### C7 in E♭
 C7 dominant 7th
 C 1 · E 3 · G 5 · B♭ ♭7
-Its tritone (3 and ♭7) wants to resolve: it leads to the chord a fifth below. The blues’ I, IV and V.
+Its tritone (3 and ♭7) leads it to the chord a fifth below. As the home chord of the blues or of Mixolydian, it stays.
 Outside E♭ major · VI7 · dominant of Fm
 V of ii : A secondary dominant: its 3rd, E, is a leading tone to F, so for a moment Fm is treated as home (C → Fm, V/ii → ii).
 Where it goes
@@ -4446,7 +4446,7 @@ Voice leading: one note moves, the rest stay.
 ### E♭7 in E♭
 E♭7 dominant 7th
 E♭ 1 · G 3 · B♭ 5 · D♭ ♭7
-Its tritone (3 and ♭7) wants to resolve: it leads to the chord a fifth below. The blues’ I, IV and V.
+Its tritone (3 and ♭7) leads it to the chord a fifth below. As the home chord of the blues or of Mixolydian, it stays.
 Outside E♭ major · I7 · dominant of A♭
 V of IV : A secondary dominant: its 3rd, G, is a leading tone to A♭, so for a moment A♭ is treated as home (E♭ → A♭, V/IV → IV).
 Where it goes
@@ -4502,7 +4502,7 @@ Voice leading: one note moves, the rest stay.
 ### E7 in E♭
 E7 dominant 7th
 E 1 · G♯ 3 · B 5 · D ♭7
-Its tritone (3 and ♭7) wants to resolve: it leads to the chord a fifth below. The blues’ I, IV and V.
+Its tritone (3 and ♭7) leads it to the chord a fifth below. As the home chord of the blues or of Mixolydian, it stays.
 Outside E♭ major · ♭II7 · tritone substitute, to E♭
 Where it goes
 Where it can go next.
@@ -4555,7 +4555,7 @@ Voice leading: one note moves, the rest stay.
 ### B7 in E♭
 B7 dominant 7th
 B 1 · D♯ 3 · F♯ 5 · A ♭7
-Its tritone (3 and ♭7) wants to resolve: it leads to the chord a fifth below. The blues’ I, IV and V.
+Its tritone (3 and ♭7) leads it to the chord a fifth below. As the home chord of the blues or of Mixolydian, it stays.
 Outside E♭ major · ♭VI7 · tritone substitute, to B♭
 Where it goes
 Where it can go next.
@@ -5836,7 +5836,7 @@ Rarely used
 ### C♯7 in F♯m
 C♯7 dominant 7th
 C♯ 1 · E♯ 3 · G♯ 5 · B ♭7
-Its tritone (3 and ♭7) wants to resolve: it leads to the chord a fifth below. The blues’ I, IV and V.
+Its tritone (3 and ♭7) leads it to the chord a fifth below. As the home chord of the blues or of Mixolydian, it stays.
 V7 in F♯ minor · dominant
 Uses the raised 7th, E♯: the leading tone, a half step under F♯.
 Where it goes
@@ -5973,7 +5973,7 @@ Rarely used
 ### E7 in F♯m
 E7 dominant 7th
 E 1 · G♯ 3 · B 5 · D ♭7
-Its tritone (3 and ♭7) wants to resolve: it leads to the chord a fifth below. The blues’ I, IV and V.
+Its tritone (3 and ♭7) leads it to the chord a fifth below. As the home chord of the blues or of Mixolydian, it stays.
 ♭VII7 in F♯ minor · dominant
 It is V7 of ♭III (E7 → A) and points there first. Home it only steps up, with no leading tone.
 Where it goes
@@ -6367,7 +6367,7 @@ Color shifts by one or no shared note: the sound of film scores.
 ### G♯7 in F♯m
 G♯7 dominant 7th
 G♯ 1 · B♯ (C) 3 · D♯ 5 · F♯ ♭7
-Its tritone (3 and ♭7) wants to resolve: it leads to the chord a fifth below. The blues’ I, IV and V.
+Its tritone (3 and ♭7) leads it to the chord a fifth below. As the home chord of the blues or of Mixolydian, it stays.
 Outside F♯ minor · II7 · dominant of C♯
 V of V : A secondary dominant: its 3rd, B♯, is a leading tone to C♯, so for a moment C♯ is treated as home (G♯ → C♯, V/V → V).
 Where it goes
@@ -6420,7 +6420,7 @@ Voice leading: one note moves, the rest stay.
 ### D7 in F♯m
 D7 dominant 7th
 D 1 · F♯ 3 · A 5 · C ♭7
-Its tritone (3 and ♭7) wants to resolve: it leads to the chord a fifth below. The blues’ I, IV and V.
+Its tritone (3 and ♭7) leads it to the chord a fifth below. As the home chord of the blues or of Mixolydian, it stays.
 Outside F♯ minor · ♭VI7 · tritone substitute, to C♯
 Where it goes
 Where it can go next.
@@ -6471,7 +6471,7 @@ Voice leading: one note moves, the rest stay.
 ### G7 in F♯m
 G7 dominant 7th
 G 1 · B 3 · D 5 · F ♭7
-Its tritone (3 and ♭7) wants to resolve: it leads to the chord a fifth below. The blues’ I, IV and V.
+Its tritone (3 and ♭7) leads it to the chord a fifth below. As the home chord of the blues or of Mixolydian, it stays.
 Outside F♯ minor · ♭II7 · tritone substitute, to F♯m
 Where it goes
 Where it can go next.
@@ -7585,7 +7585,7 @@ Rarely used
 ### E7 in Am
 E7 dominant 7th
 E 1 · G♯ 3 · B 5 · D ♭7
-Its tritone (3 and ♭7) wants to resolve: it leads to the chord a fifth below. The blues’ I, IV and V.
+Its tritone (3 and ♭7) leads it to the chord a fifth below. As the home chord of the blues or of Mixolydian, it stays.
 V7 in A minor · dominant
 Uses the raised 7th, G♯: the leading tone, a half step under A.
 Where it goes
@@ -7722,7 +7722,7 @@ Rarely used
 ### G7 in Am
 G7 dominant 7th
 G 1 · B 3 · D 5 · F ♭7
-Its tritone (3 and ♭7) wants to resolve: it leads to the chord a fifth below. The blues’ I, IV and V.
+Its tritone (3 and ♭7) leads it to the chord a fifth below. As the home chord of the blues or of Mixolydian, it stays.
 ♭VII7 in A minor · dominant
 It is V7 of ♭III (G7 → C) and points there first. Home it only steps up, with no leading tone.
 Where it goes
@@ -8116,7 +8116,7 @@ Color shifts by one or no shared note: the sound of film scores.
 ### B7 in Am
 B7 dominant 7th
 B 1 · D♯ 3 · F♯ 5 · A ♭7
-Its tritone (3 and ♭7) wants to resolve: it leads to the chord a fifth below. The blues’ I, IV and V.
+Its tritone (3 and ♭7) leads it to the chord a fifth below. As the home chord of the blues or of Mixolydian, it stays.
 Outside A minor · II7 · dominant of E
 V of V : A secondary dominant: its 3rd, D♯, is a leading tone to E, so for a moment E is treated as home (B → E, V/V → V).
 Where it goes
@@ -8169,7 +8169,7 @@ Voice leading: one note moves, the rest stay.
 ### F7 in Am
 F7 dominant 7th
 F 1 · A 3 · C 5 · E♭ ♭7
-Its tritone (3 and ♭7) wants to resolve: it leads to the chord a fifth below. The blues’ I, IV and V.
+Its tritone (3 and ♭7) leads it to the chord a fifth below. As the home chord of the blues or of Mixolydian, it stays.
 Outside A minor · ♭VI7 · tritone substitute, to E
 Where it goes
 Where it can go next.
@@ -8220,7 +8220,7 @@ Voice leading: one note moves, the rest stay.
 ### B♭7 in Am
 B♭7 dominant 7th
 B♭ 1 · D 3 · F 5 · A♭ ♭7
-Its tritone (3 and ♭7) wants to resolve: it leads to the chord a fifth below. The blues’ I, IV and V.
+Its tritone (3 and ♭7) leads it to the chord a fifth below. As the home chord of the blues or of Mixolydian, it stays.
 Outside A minor · ♭II7 · tritone substitute, to Am
 Where it goes
 Where it can go next.
