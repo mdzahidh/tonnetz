@@ -7,7 +7,7 @@ Where the music rests.
 Where it goes
 Common chords to play after C.
   F | Leaving home | As in You Shook Me All Night Long (Angus and Malcolm Young) and I Love Rock ’n’ Roll (Joan Jett). | keeps C · E → F (+1), G → A (+2)
-  G | Straight to the tension chord | As in Crazy Train (Randy Rhoads) and With or Without You (The Edge). | keeps G · C → B (−1), E → D (−2)
+  G | Straight to the tension chord | As in You Shook Me All Night Long (Angus and Malcolm Young) and Crazy Train (Randy Rhoads). | keeps G · C → B (−1), E → D (−2)
   Am | Its relative: most notes shared, other mood | R | As in Every Breath You Take (Andy Summers) and Purple Rain (Prince). | keeps C–E · G → A (+2)
   + Dm | Up a whole step
   + Em | Home to a stand-in for it | L
@@ -19,7 +19,7 @@ What leads here
 Chords that lead nicely into C.
   G7 | Home: the strongest ending | keeps G · B → C (+1), D → C (−2), F → E (−1)
   G | Home: the strongest ending | As in Key to the Highway (Eric Clapton). | keeps G · B → C (+1), D → E (+2)
-  F | The “amen” ending: a soft way home | As in Crazy Train (Randy Rhoads) and Key to the Highway (Eric Clapton). | keeps C · F → E (−1), A → G (−2)
+  F | The “amen” ending: a soft way home | As in You Shook Me All Night Long (Angus and Malcolm Young) and Crazy Train (Randy Rhoads). | keeps C · F → E (−1), A → G (−2)
   + B° | Steps up into home
   + Fm | The “amen” ending: a soft way home
   + B♭ | The rock way home: from a step below
@@ -95,8 +95,8 @@ In C major: the 4 chord
 Moves away from home.
 Where it goes
 Common chords to play after F.
-  G | The run-up to the tension chord | As in You Shook Me All Night Long (Angus and Malcolm Young) and I Love Rock ’n’ Roll (Joan Jett). | F → G (+2), A → B (+2), C → D (+2)
-  C | The “amen” ending: a soft way home | home | As in Crazy Train (Randy Rhoads) and Key to the Highway (Eric Clapton). | keeps C · F → E (−1), A → G (−2)
+  G | The run-up to the tension chord | As in I Love Rock ’n’ Roll (Joan Jett) and Every Breath You Take (Andy Summers). | F → G (+2), A → B (+2), C → D (+2)
+  C | The “amen” ending: a soft way home | home | As in You Shook Me All Night Long (Angus and Malcolm Young) and Crazy Train (Randy Rhoads). | keeps C · F → E (−1), A → G (−2)
   G7 | The run-up to the tension chord | keeps F · A → G (−2), C → B (−1)
   + Dm | Same job, one more chord before the tension chord | R
   + B° | The run-up to the tension chord
@@ -139,8 +139,8 @@ Common chords to play after G.
 What leads here
 Chords that lead nicely into G.
   Dm | The run-up to the tension chord | keeps D · F → G (+2), A → B (+2)
-  F | The run-up to the tension chord | As in You Shook Me All Night Long (Angus and Malcolm Young) and I Love Rock ’n’ Roll (Joan Jett). | F → G (+2), A → B (+2), C → D (+2)
-  C | Straight to the tension chord | As in Crazy Train (Randy Rhoads) and With or Without You (The Edge). | keeps G · C → B (−1), E → D (−2)
+  F | The run-up to the tension chord | As in I Love Rock ’n’ Roll (Joan Jett) and Every Breath You Take (Andy Summers). | F → G (+2), A → B (+2), C → D (+2)
+  C | Straight to the tension chord | As in You Shook Me All Night Long (Angus and Malcolm Young) and Crazy Train (Randy Rhoads). | keeps G · C → B (−1), E → D (−2)
   + Am | Straight to the tension chord
   + D7 | Its own pull chord
   + D♭ | On to the tension chord
@@ -980,7 +980,7 @@ Where the music rests.
 Where it goes
 Common chords to play after E♭.
   A♭ | Leaving home | As in You Shook Me All Night Long (Angus and Malcolm Young) and I Love Rock ’n’ Roll (Joan Jett). | keeps E♭ · G → A♭ (+1), B♭ → C (+2)
-  B♭ | Straight to the tension chord | As in Crazy Train (Randy Rhoads) and With or Without You (The Edge). | keeps B♭ · E♭ → D (−1), G → F (−2)
+  B♭ | Straight to the tension chord | As in You Shook Me All Night Long (Angus and Malcolm Young) and Crazy Train (Randy Rhoads). | keeps B♭ · E♭ → D (−1), G → F (−2)
   Cm | Its relative: most notes shared, other mood | R | As in Every Breath You Take (Andy Summers) and Purple Rain (Prince). | keeps E♭–G · B♭ → C (+2)
   + Fm | Up a whole step
   + Gm | Home to a stand-in for it | L
@@ -992,7 +992,7 @@ What leads here
 Chords that lead nicely into E♭.
   B♭7 | Home: the strongest ending | keeps B♭ · D → E♭ (+1), F → E♭ (−2), A♭ → G (−1)
   B♭ | Home: the strongest ending | As in Key to the Highway (Eric Clapton). | keeps B♭ · D → E♭ (+1), F → G (+2)
-  A♭ | The “amen” ending: a soft way home | As in Crazy Train (Randy Rhoads) and Key to the Highway (Eric Clapton). | keeps E♭ · A♭ → G (−1), C → B♭ (−2)
+  A♭ | The “amen” ending: a soft way home | As in You Shook Me All Night Long (Angus and Malcolm Young) and Crazy Train (Randy Rhoads). | keeps E♭ · A♭ → G (−1), C → B♭ (−2)
   + D° | Steps up into home
   + A♭m | The “amen” ending: a soft way home
   + D♭ | The rock way home: from a step below
@@ -1068,8 +1068,8 @@ In E♭ major: the 4 chord
 Moves away from home.
 Where it goes
 Common chords to play after A♭.
-  B♭ | The run-up to the tension chord | As in You Shook Me All Night Long (Angus and Malcolm Young) and I Love Rock ’n’ Roll (Joan Jett). | A♭ → B♭ (+2), C → D (+2), E♭ → F (+2)
-  E♭ | The “amen” ending: a soft way home | home | As in Crazy Train (Randy Rhoads) and Key to the Highway (Eric Clapton). | keeps E♭ · A♭ → G (−1), C → B♭ (−2)
+  B♭ | The run-up to the tension chord | As in I Love Rock ’n’ Roll (Joan Jett) and Every Breath You Take (Andy Summers). | A♭ → B♭ (+2), C → D (+2), E♭ → F (+2)
+  E♭ | The “amen” ending: a soft way home | home | As in You Shook Me All Night Long (Angus and Malcolm Young) and Crazy Train (Randy Rhoads). | keeps E♭ · A♭ → G (−1), C → B♭ (−2)
   B♭7 | The run-up to the tension chord | keeps A♭ · C → B♭ (−2), E♭ → D (−1)
   + Fm | Same job, one more chord before the tension chord | R
   + D° | The run-up to the tension chord
@@ -1112,8 +1112,8 @@ Common chords to play after B♭.
 What leads here
 Chords that lead nicely into B♭.
   Fm | The run-up to the tension chord | keeps F · A♭ → B♭ (+2), C → D (+2)
-  A♭ | The run-up to the tension chord | As in You Shook Me All Night Long (Angus and Malcolm Young) and I Love Rock ’n’ Roll (Joan Jett). | A♭ → B♭ (+2), C → D (+2), E♭ → F (+2)
-  E♭ | Straight to the tension chord | As in Crazy Train (Randy Rhoads) and With or Without You (The Edge). | keeps B♭ · E♭ → D (−1), G → F (−2)
+  A♭ | The run-up to the tension chord | As in I Love Rock ’n’ Roll (Joan Jett) and Every Breath You Take (Andy Summers). | A♭ → B♭ (+2), C → D (+2), E♭ → F (+2)
+  E♭ | Straight to the tension chord | As in You Shook Me All Night Long (Angus and Malcolm Young) and Crazy Train (Randy Rhoads). | keeps B♭ · E♭ → D (−1), G → F (−2)
   + Cm | Straight to the tension chord
   + F7 | Its own pull chord
   + E | On to the tension chord
@@ -1968,12 +1968,12 @@ What leads here
 Chords that lead nicely into F♯m.
   C♯7 | Home: the strongest ending | As in Minor Swing (Django Reinhardt). | keeps C♯ · E♯ → F♯ (+1), G♯ → A (+1), B → A (−2)
   C♯ | Home: the strongest ending | keeps C♯ · E♯ → F♯ (+1), G♯ → A (+1)
-  Bm | The “amen” ending: a soft way home | As in Comfortably Numb (David Gilmour). | keeps F♯ · B → A (−2), D → C♯ (−1)
+  Bm | The “amen” ending: a soft way home | keeps F♯ · B → A (−2), D → C♯ (−1)
   + E | The rock way home: from a step below
   + E♯°7 | Every note moves a step: it leads into home
   + C♯m | Back home, gently
   + D | Used in pop and rock
-  + A | Used in rock and blues
+  + A | Used in blues and pop
 5 more
 Cadences
 Ways to end a phrase with F♯m.
@@ -2017,7 +2017,7 @@ Common chords to play after A.
   D | Falls a 5th: a strong, natural move | keeps A · C♯ → D (+1), E → F♯ (+2)
   Bm | Up a whole step | A → B (+2), C♯ → D (+1), E → F♯ (+2)
   E | Rises a 5th: a soft, light move | As in Cemetery Gates (Dimebag Darrell). | keeps E · A → G♯ (−1), C♯ → B (−2)
-  F♯m | Used in rock and blues | home | R | keeps A–C♯ · E → F♯ (+2)
+  F♯m | Used in blues and pop | home | R | keeps A–C♯ · E → F♯ (+2)
 What leads here
 Chords that lead nicely into A.
   E7 | Its own pull chord | keeps E · G♯ → A (+1), B → A (−2), D → C♯ (−1)
@@ -2045,7 +2045,7 @@ Moves away from home.
 Where it goes
 Common chords to play after Bm.
   C♯ | The run-up to the tension chord | B → G♯ (−3), D → C♯ (−1), F♯ → E♯ (−1)
-  F♯m | The “amen” ending: a soft way home | home | As in Comfortably Numb (David Gilmour). | keeps F♯ · B → A (−2), D → C♯ (−1)
+  F♯m | The “amen” ending: a soft way home | home | keeps F♯ · B → A (−2), D → C♯ (−1)
   C♯m | Up a whole step | B → C♯ (+2), D → E (+2), F♯ → G♯ (+2)
   + C♯7 | The run-up to the tension chord
   + E | Falls a 5th: a strong, natural move
@@ -2055,7 +2055,7 @@ Common chords to play after Bm.
 What leads here
 Chords that lead nicely into Bm.
   F♯m | Leaving home | As in Minor Swing (Django Reinhardt). | keeps F♯ · A → B (+2), C♯ → D (+1)
-  D | A close neighbor: two notes shared | As in Comfortably Numb (David Gilmour). | keeps D–F♯ · A → B (+2)
+  D | A close neighbor: two notes shared | keeps D–F♯ · A → B (+2)
   A | Up a whole step | A → B (+2), C♯ → D (+1), E → F♯ (+2)
   F♯7 | Its own pull chord | keeps F♯ · A♯ → B (+1), C♯ → D (+1), E → D (−2)
 Cadences
@@ -2131,7 +2131,7 @@ Where it goes
 Common chords to play after D.
   E | Up a whole step, rock style | As in Hallowed Be Thy Name (Dave Murray and Adrian Smith). | D → E (+2), F♯ → G♯ (+2), A → B (+2)
   C♯ | Down a half step | As in Sultans of Swing (Mark Knopfler). | D → C♯ (−1), F♯ → E♯ (−1), A → G♯ (−1)
-  Bm | A close neighbor: two notes shared | R | As in Comfortably Numb (David Gilmour). | keeps D–F♯ · A → B (+2)
+  Bm | A close neighbor: two notes shared | R | keeps D–F♯ · A → B (+2)
   + A | The “amen” move: a soft landing
   + F♯m | Used in pop and rock | home | L
   + G♯° | On to a tense chord
@@ -2671,12 +2671,12 @@ What leads here
 Chords that lead nicely into Am.
   E7 | Home: the strongest ending | As in Minor Swing (Django Reinhardt). | keeps E · G♯ → A (+1), B → C (+1), D → C (−2)
   E | Home: the strongest ending | keeps E · G♯ → A (+1), B → C (+1)
-  Dm | The “amen” ending: a soft way home | As in Comfortably Numb (David Gilmour). | keeps A · D → C (−2), F → E (−1)
+  Dm | The “amen” ending: a soft way home | keeps A · D → C (−2), F → E (−1)
   + G | The rock way home: from a step below
   + G♯°7 | Every note moves a step: it leads into home
   + Em | Back home, gently
   + F | Used in pop and rock
-  + C | Used in rock and blues
+  + C | Used in blues and pop
 5 more
 Cadences
 Ways to end a phrase with Am.
@@ -2720,7 +2720,7 @@ Common chords to play after C.
   F | Falls a 5th: a strong, natural move | keeps C · E → F (+1), G → A (+2)
   Dm | Up a whole step | C → D (+2), E → F (+1), G → A (+2)
   G | Rises a 5th: a soft, light move | As in Cemetery Gates (Dimebag Darrell). | keeps G · C → B (−1), E → D (−2)
-  Am | Used in rock and blues | home | R | keeps C–E · G → A (+2)
+  Am | Used in blues and pop | home | R | keeps C–E · G → A (+2)
 What leads here
 Chords that lead nicely into C.
   G7 | Its own pull chord | keeps G · B → C (+1), D → C (−2), F → E (−1)
@@ -2748,7 +2748,7 @@ Moves away from home.
 Where it goes
 Common chords to play after Dm.
   E | The run-up to the tension chord | D → B (−3), F → E (−1), A → G♯ (−1)
-  Am | The “amen” ending: a soft way home | home | As in Comfortably Numb (David Gilmour). | keeps A · D → C (−2), F → E (−1)
+  Am | The “amen” ending: a soft way home | home | keeps A · D → C (−2), F → E (−1)
   Em | Up a whole step | D → E (+2), F → G (+2), A → B (+2)
   + E7 | The run-up to the tension chord
   + G | Falls a 5th: a strong, natural move
@@ -2758,7 +2758,7 @@ Common chords to play after Dm.
 What leads here
 Chords that lead nicely into Dm.
   Am | Leaving home | As in Minor Swing (Django Reinhardt). | keeps A · C → D (+2), E → F (+1)
-  F | A close neighbor: two notes shared | As in Comfortably Numb (David Gilmour). | keeps F–A · C → D (+2)
+  F | A close neighbor: two notes shared | keeps F–A · C → D (+2)
   C | Up a whole step | C → D (+2), E → F (+1), G → A (+2)
   A7 | Its own pull chord | keeps A · C♯ → D (+1), E → F (+1), G → F (−2)
 Cadences
@@ -2834,7 +2834,7 @@ Where it goes
 Common chords to play after F.
   G | Up a whole step, rock style | As in Hallowed Be Thy Name (Dave Murray and Adrian Smith). | F → G (+2), A → B (+2), C → D (+2)
   E | Down a half step | As in Sultans of Swing (Mark Knopfler). | F → E (−1), A → G♯ (−1), C → B (−1)
-  Dm | A close neighbor: two notes shared | R | As in Comfortably Numb (David Gilmour). | keeps F–A · C → D (+2)
+  Dm | A close neighbor: two notes shared | R | keeps F–A · C → D (+2)
   + C | The “amen” move: a soft landing
   + Am | Used in pop and rock | home | L
   + B° | On to a tense chord

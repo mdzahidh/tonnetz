@@ -518,7 +518,7 @@ function readRaw(c: TypedChord, ctx: ChordCtx, lv: Level): RawReading {
     const k = goes.findIndex(g => g.other.name === V.name);
     if (k >= 0) goes.splice(k, 1);
     goes.push({ dir: 'out', other: otherOf(V), nums: `Ger+6 → V`, term: 'German augmented 6th (= subV7/V)',
-      why: `Heard as ${c.name}, but spelled ${ger.join(' ')}: the augmented 6th ${ger[0]}–${ger[3]} spreads outward by half steps onto the octave ${V.root}, the dominant. Classical harmony’s strongest approach to V; jazz hears the same chord as the tritone substitute of V7/V.`,
+      why: `Heard as ${c.name}, but spelled ${ger.join(' ')}: the augmented 6th ${ger[0]}–${ger[3]} spreads outward by half steps onto the octave ${V.root}, the dominant. One of classical harmony’s strongest approaches to V; jazz hears the same chord as the tritone substitute of V7/V.`,
       ...voiceMoves(c.notes, V.notes), rank: -1 });
   }
   // ♭VII7 in a major key: the backdoor cadence, first (B♭7 → C: A♭ falls to G, F to E, B♭ rises to C; RA11)

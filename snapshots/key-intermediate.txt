@@ -29,7 +29,7 @@ Songs players know, moved to C major.
 Classic and hard rock
 Slash, Angus and Malcolm Young, Joan Jett, Freddie Mercury and Brian May
   Sweet Child o’ Mine Slash, Guns N’ Roses C I B♭ ♭VII F IV C I Verse. Two falls of a 4th, ♭VII to IV to I: the plagal move twice, with no leading tone. Original key: D major On the record it sounds a half step lower.
-  You Shook Me All Night Long Angus and Malcolm Young, AC/DC C I F IV G V Verse. The key’s three major chords, round and round: up to the tension chord, and home. Original key: G major
+  You Shook Me All Night Long Angus and Malcolm Young, AC/DC C I F IV C I G V Verse. Out to IV and back, out to V and back: home stands between its two neighbors. Original key: G major
   I Love Rock ’n’ Roll Joan Jett, The Blackhearts C I F IV G V Chorus. The key’s three major chords, round and round: up to the tension chord, and home. Original key: E major
   Crazy Little Thing Called Love Freddie Mercury and Brian May, Queen C I A♭ ♭VI B♭ ♭VII C I Chorus. Two major chords borrowed from the parallel minor climb by whole steps to home. Original key: D major
 Heavy metal
@@ -58,8 +58,8 @@ George Benson
   Breezin’ George Benson Cmaj7 Imaj7 Am7 vi7 Dm7 ii7 G7 V7 Theme. Four chords that turn back to the top: vi, ii and V fall by 5ths. V is played suspended. Original key: D major
 Instrumental and progressive
 Joe Satriani, John Petrucci
-  Always with Me, Always with You Joe Satriani C I F IV G V Opening. The key’s three major chords, round and round: up to the tension chord, and home. Its middle part keeps the home and turns minor: i–iv–V. Original key: B major
-  The Spirit Carries On John Petrucci, Dream Theater C I F IV C I Am vi D II G V Verse. II is the dominant of V: its 3rd, the raised 4th, rises a half step to 5. Original key: D major
+  Always with Me, Always with You Joe Satriani C I F IV G V Opening. The key’s three major chords, round and round: up to the tension chord, and home. V is played suspended. Its middle part keeps the home and turns minor: i–iv–V. Original key: B major
+  The Spirit Carries On John Petrucci, Dream Theater C I F IV C I Am vi D II G V Verse. II is the dominant of V: its 3rd, the raised 4th, rises a half step to 5. The bass walks between the chords. Original key: D major
 Classical
 Johann Pachelbel
   Canon in D Johann Pachelbel C I G V Am vi Em iii F IV C I F IV G V Throughout. The bass falls a 4th three times, starting a 3rd lower each time; then IV and V lead back to home. Original key: D major
@@ -121,7 +121,7 @@ Jimmy Page, Mark Knopfler, Eddie Van Halen, Nancy Wilson
 Heavy metal
 James Hetfield, Tony Iommi, Dave Murray and Adrian Smith, Dimebag Darrell, Marty Friedman
   Nothing Else Matters James Hetfield, Metallica Am i G ♭VII F ♭VI Verse. Down by whole steps, and from ♭VI back to home with two notes held. Original key: E minor
-  Paranoid Tony Iommi, Black Sabbath Am i G ♭VII C ♭III Am i Verse. ♭III, the relative major, stands between ♭VII and home, and holds two of home’s notes. Played in power chords, which have no 3rd: the key says which are minor. Original key: E minor
+  Paranoid Tony Iommi, Black Sabbath Am i G ♭VII C ♭III G ♭VII Verse. ♭III, the relative major, stands between two ♭VIIs: natural minor throughout. Played in power chords, which have no 3rd: the key says which are minor. Original key: E minor
   Hallowed Be Thy Name Dave Murray and Adrian Smith, Iron Maiden Am i F ♭VI G ♭VII Am i Much of the song. The bass climbs by whole steps to home: the Aeolian cadence. Original key: E minor
   Cemetery Gates Dimebag Darrell, Pantera Am i C ♭III G ♭VII F ♭VI Opening and verse. Three major chords of the key around a minor home. Original key: F♯ minor
   A Tout le Monde Marty Friedman, Megadeth Am i G ♭VII Dsus4 IVsus4 B♭ ♭II C ♭III Opening. IVsus4 has no 3rd, so it is neither major nor minor; ♭II has the lowered 2nd, from outside natural minor. Original key: F♯ minor On the record it sounds a half step lower.
@@ -129,14 +129,13 @@ Grunge and the 90s
 Kurt Cobain
   Smells Like Teen Spirit Kurt Cobain, Nirvana Am i Dm iv C ♭III F ♭VI Verse and chorus. One move, up a 4th, made twice: from home, then from ♭III. Played in power chords, which have no 3rd: the key says which are minor. Original key: F minor
 Psychedelic rock
-David Gilmour, Eric Clapton, Carlos Santana
-  Comfortably Numb David Gilmour, Pink Floyd Am i G ♭VII F ♭VI Dm iv Am i Verse and last solo. Down by whole steps, then home from iv: natural minor throughout. Original key: B minor
-  White Room Eric Clapton, Cream Am i G ♭VII D IV F ♭VI G ♭VII Verse. IV has the raised 6th, which ♭VI takes back; ♭VI and ♭VII then climb to home. Original key: D minor
+David Gilmour, Carlos Santana
+  Comfortably Numb David Gilmour, Pink Floyd Am i G ♭VII F ♭VI Dm iv Am i Verse and last solo. Down by whole steps, then home from iv: natural minor throughout. The bass steps down between ♭VI and iv. Original key: B minor
   Oye Como Va Carlos Santana Am7 i7 D7 IV7 Throughout. The Dorian vamp in 7ths: the two chords of a ii–V that never goes on to its I. In its original key
 Blues and rock ’n’ roll
 B.B. King, Gary Moore, John Mayer
   The Thrill Is Gone B.B. King Am7 i7 Dm7 iv7 Am7 i7 Fmaj7 ♭VImaj7 E7 V7 Am7 i7 Throughout. ♭VImaj7 is one of the key’s own chords, and its root falls a half step to V7’s. Original key: B minor
-  Still Got the Blues Gary Moore Dm7 iv7 G7 ♭VII7 Cmaj7 ♭IIImaj7 Fmaj7 ♭VImaj7 Bø7 iiø7 E7 V7 Am i Opening. A ii–V–I of the relative major, then the minor key’s own. Every root falls a 5th; from ♭VI to iiø7 the 5th is a diminished one. In its original key
+  Still Got the Blues Gary Moore Dm7 iv7 G7 ♭VII7 Cmaj7 ♭IIImaj7 Fmaj7 ♭VImaj7 Bø7 iiø7 E7 V7 Am i Opening. A ii–V–I of the relative major, then the minor key’s own. Every root falls a 5th; from ♭VI to iiø7 the 5th is a diminished one. ♭VII7 is played suspended. In its original key
   Slow Dancing in a Burning Room John Mayer Am i F ♭VI C ♭III Opening. With ♭III heard as home, the same three chords are vi–IV–I: which one is home is the player’s to hear. Original key: C♯ minor
 Jazz
 Django Reinhardt
@@ -190,7 +189,7 @@ Songs players know, moved to E♭ major.
 Classic and hard rock
 Slash, Angus and Malcolm Young, Joan Jett, Freddie Mercury and Brian May
   Sweet Child o’ Mine Slash, Guns N’ Roses E♭ I D♭ ♭VII A♭ IV E♭ I Verse. Two falls of a 4th, ♭VII to IV to I: the plagal move twice, with no leading tone. Original key: D major On the record it sounds a half step lower.
-  You Shook Me All Night Long Angus and Malcolm Young, AC/DC E♭ I A♭ IV B♭ V Verse. The key’s three major chords, round and round: up to the tension chord, and home. Original key: G major
+  You Shook Me All Night Long Angus and Malcolm Young, AC/DC E♭ I A♭ IV E♭ I B♭ V Verse. Out to IV and back, out to V and back: home stands between its two neighbors. Original key: G major
   I Love Rock ’n’ Roll Joan Jett, The Blackhearts E♭ I A♭ IV B♭ V Chorus. The key’s three major chords, round and round: up to the tension chord, and home. Original key: E major
   Crazy Little Thing Called Love Freddie Mercury and Brian May, Queen E♭ I C♭ ♭VI D♭ ♭VII E♭ I Chorus. Two major chords borrowed from the parallel minor climb by whole steps to home. Original key: D major
 Heavy metal
@@ -219,8 +218,8 @@ George Benson
   Breezin’ George Benson E♭maj7 Imaj7 Cm7 vi7 Fm7 ii7 B♭7 V7 Theme. Four chords that turn back to the top: vi, ii and V fall by 5ths. V is played suspended. Original key: D major
 Instrumental and progressive
 Joe Satriani, John Petrucci
-  Always with Me, Always with You Joe Satriani E♭ I A♭ IV B♭ V Opening. The key’s three major chords, round and round: up to the tension chord, and home. Its middle part keeps the home and turns minor: i–iv–V. Original key: B major
-  The Spirit Carries On John Petrucci, Dream Theater E♭ I A♭ IV E♭ I Cm vi F II B♭ V Verse. II is the dominant of V: its 3rd, the raised 4th, rises a half step to 5. Original key: D major
+  Always with Me, Always with You Joe Satriani E♭ I A♭ IV B♭ V Opening. The key’s three major chords, round and round: up to the tension chord, and home. V is played suspended. Its middle part keeps the home and turns minor: i–iv–V. Original key: B major
+  The Spirit Carries On John Petrucci, Dream Theater E♭ I A♭ IV E♭ I Cm vi F II B♭ V Verse. II is the dominant of V: its 3rd, the raised 4th, rises a half step to 5. The bass walks between the chords. Original key: D major
 Classical
 Johann Pachelbel
   Canon in D Johann Pachelbel E♭ I B♭ V Cm vi Gm iii A♭ IV E♭ I A♭ IV B♭ V Throughout. The bass falls a 4th three times, starting a 3rd lower each time; then IV and V lead back to home. Original key: D major

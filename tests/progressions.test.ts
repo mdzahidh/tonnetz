@@ -134,11 +134,16 @@ describe('the Key tab’s songs (F142)', () => {
     for (const x of titled) { expect(x.by, x.title).toBeTruthy(); expect(x.part, x.title).toMatch(/^[A-Z][^.]*$/); expect(x.tonic, x.title).toMatch(/^[A-G][♭♯]?$/); }
   });
   it('in the song’s own key its chords are the ones its sources give', () => {
-    const own: Record<string, string> = { 'Sweet Child o’ Mine': 'D C G D', 'You Shook Me All Night Long': 'G C D', 'Crazy Little Thing Called Love': 'D B♭ C D', 'Crazy Train': 'A E D A', Black: 'E A', Creep: 'G B C Cm', 'Hey Joe': 'C G D A E',
+    const own: Record<string, string> = { 'Sweet Child o’ Mine': 'D C G D', 'You Shook Me All Night Long': 'G C G D', 'Crazy Little Thing Called Love': 'D B♭ C D', 'Crazy Train': 'A E D A', Black: 'E A', Creep: 'G B C Cm', 'Hey Joe': 'C G D A E',
       'With or Without You': 'D A Bm G', 'Every Breath You Take': 'A F♯m D E', 'Purple Rain': 'B♭ Gm F E♭', 'Key to the Highway': 'A E D A E A E', 'Breezin’': 'Dmaj7 Bm7 Em7 A7', 'Always with Me, Always with You': 'B E F♯', 'The Spirit Carries On': 'D G D Bm E A',
-      'Stairway to Heaven': 'Am G F', 'I Love Rock ’n’ Roll': 'E A B', 'Ain’t Talkin’ ’bout Love': 'Am F G Am', 'Crazy on You': 'Am F Am G F', 'Sultans of Swing': 'Dm C B♭ A', 'Nothing Else Matters': 'Em D C', Paranoid: 'Em D G Em', 'Hallowed Be Thy Name': 'Em C D Em', 'Cemetery Gates': 'F♯m A E D', 'A Tout le Monde': 'F♯m E Bsus4 G A', 'Johnny B. Goode': 'B♭7 E♭7 B♭7 F7 B♭7', 'Smells Like Teen Spirit': 'Fm B♭m A♭ D♭', 'Comfortably Numb': 'Bm A G Em Bm', 'White Room': 'Dm C G B♭ C',
+      'Stairway to Heaven': 'Am G F', 'I Love Rock ’n’ Roll': 'E A B', 'Ain’t Talkin’ ’bout Love': 'Am F G Am', 'Crazy on You': 'Am F Am G F', 'Sultans of Swing': 'Dm C B♭ A', 'Nothing Else Matters': 'Em D C', Paranoid: 'Em D G D', 'Hallowed Be Thy Name': 'Em C D Em', 'Cemetery Gates': 'F♯m A E D', 'A Tout le Monde': 'F♯m E Bsus4 G A', 'Johnny B. Goode': 'B♭7 E♭7 B♭7 F7 B♭7', 'Smells Like Teen Spirit': 'Fm B♭m A♭ D♭', 'Comfortably Numb': 'Bm A G Em Bm',
       'Oye Como Va': 'Am7 D7', 'The Thrill Is Gone': 'Bm7 Em7 Bm7 Gmaj7 F♯7 Bm7', 'Still Got the Blues': 'Dm7 G7 Cmaj7 Fmaj7 Bø7 E7 Am', 'Slow Dancing in a Burning Room': 'C♯m A E', 'Minor Swing': 'Am Dm E7 Am', 'Blue Bossa': 'Dø7 G7 Cm' };
     for (const [t, chords] of Object.entries(own)) { const x = SONGS.find(y => y.title === t)!; expect(chordsOf(progressionOf(x), x.tonic!).map(c => c.name).join(' '), t).toBe(chords); }
+  });
+  it('a song is named under a move only where its charts have the two chords side by side: no “As in You Shook Me” for IV → V, and none with a passing bass or a suspension between (V2T51)', () => {
+    const all = new Set<string>(); for (const mode of ['major', 'minor'] as const) for (const x of SONGS.filter(y => y.mode === mode && y.title)) { const key = { tonic: 'C', kind: mode === 'minor' ? 'm' : '' } as Key, cs = chordsOf(x, 'C'); cs.forEach((c, i) => { if (cs[i + 1]) for (const y of songsWith(c, cs[i + 1], key, 'advanced')) all.add(y.title!); }); }
+    expect(all.size).toBeGreaterThan(15); for (const t of ['The Spirit Carries On', 'Comfortably Numb', 'A Tout le Monde', 'Still Got the Blues', 'Paranoid', 'Always with Me, Always with You', 'Breezin’']) expect(all.has(t), t).toBe(false);
+    const C = { tonic: 'C', kind: '' } as Key; expect(songsWith(chordsOf({ nums: 'IV' }, 'C')[0], chordsOf({ nums: 'V' }, 'C')[0], C, 'advanced').map(x => x.title)).not.toContain('You Shook Me All Night Long');
   });
   it('by genre at every level, more with each level and never fewer, a genre a few songs at most', () => {
     for (const mode of ['major', 'minor'] as const) { const n = LEVELS.map(lv => songSet(mode, lv).reduce((a, g) => a + g.songs.length, 0));

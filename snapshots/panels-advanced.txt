@@ -6,7 +6,7 @@ Home chord of C major · tonic
 Where it goes
 Common chords to play next.
   F | I → IV | Tonic to subdominant | Home to the subdominant: the first move of I–IV–V–I. | As in You Shook Me All Night Long (Angus and Malcolm Young) and I Love Rock ’n’ Roll (Joan Jett). | keeps C · E → F (+1), G → A (+2)
-  G | I → V | To the dominant | Home straight to the dominant; a phrase that stops on V is a half cadence. | As in Crazy Train (Randy Rhoads) and With or Without You (The Edge). | keeps G · C → B (−1), E → D (−2)
+  G | I → V | To the dominant | Home straight to the dominant; a phrase that stops on V is a half cadence. | As in You Shook Me All Night Long (Angus and Malcolm Young) and Crazy Train (Randy Rhoads). | keeps G · C → B (−1), E → D (−2)
   Am | I → vi | Relative minor | R | The same key turned to its darker side. | As in Every Breath You Take (Andy Summers) and Purple Rain (Prince). | keeps C–E · G → A (+2)
   Dm | I → ii | Up a whole step | Opens I–ii–V–I, the ii–V–I with home in front. | C → D (+2), E → F (+1), G → A (+2)
   Em | I → iii | Tonic substitute | L | iii shares two notes with I and can stand in for it, a shade darker. | keeps E–G · C → B (−1)
@@ -32,7 +32,7 @@ What leads here
 Chords that come before it in C major: the key’s own first, then those from outside.
   G7 | V7 → I | Authentic cadence | The strongest close: the leading tone rises to the root and the 7th falls to the 3rd. | keeps G · B → C (+1), D → C (−2), F → E (−1) | tritone: 6 half steps | +1 | −1 | B | F | C | E
   G | V → I | Authentic cadence (V, no 7th) | The everyday close of folk, pop and hymns: the leading tone rises to the root and the bass falls a fifth. Without the 7th there is no tritone, so the pull is plainer than V7’s. | As in Key to the Highway (Eric Clapton). | keeps G · B → C (+1), D → E (+2)
-  F | IV → I | Plagal cadence | The “amen”: the tonic is held as a common tone. Softer than V–I. | As in Sweet Child o’ Mine (Slash) and Crazy Train (Randy Rhoads). | keeps C · F → E (−1), A → G (−2)
+  F | IV → I | Plagal cadence | The “amen”: the tonic is held as a common tone. Softer than V–I. | As in Sweet Child o’ Mine (Slash) and You Shook Me All Night Long (Angus and Malcolm Young). | keeps C · F → E (−1), A → G (−2)
   Dm | ii → I | in IV–iii–ii–I | pop, soul | The key’s chords stepping down to home. | D → C (−2), F → E (−1), A → G (−2)
   B° | vii° → I | Leading-tone chord | Dominant function without the dominant’s root: its root, the leading tone, rises a half step to the tonic. | B → C (+1), D → E (+2), F → G (+2)
   Fm | iv → I | Minor plagal cadence | The iv borrowed from the parallel minor: its ♭6 sinks a half step to the 5th. | keeps C · F → E (−1), A♭ → G (−1)
@@ -271,8 +271,8 @@ IV in C major · subdominant
 From C: VL 3 · TD₁₂ 4.77
 Where it goes
 Common chords to play next.
-  G | IV → V | Predominant to dominant | IV–V: the root rises a step, the turn toward home in I–IV–V–I. | As in You Shook Me All Night Long (Angus and Malcolm Young) and I Love Rock ’n’ Roll (Joan Jett). | F → G (+2), A → B (+2), C → D (+2)
-  C | IV → I | Plagal cadence | home | The “amen”: the tonic is held as a common tone. Softer than V–I. | As in Sweet Child o’ Mine (Slash) and Crazy Train (Randy Rhoads). | keeps C · F → E (−1), A → G (−2)
+  G | IV → V | Predominant to dominant | IV–V: the root rises a step, the turn toward home in I–IV–V–I. | As in I Love Rock ’n’ Roll (Joan Jett) and Every Breath You Take (Andy Summers). | F → G (+2), A → B (+2), C → D (+2)
+  C | IV → I | Plagal cadence | home | The “amen”: the tonic is held as a common tone. Softer than V–I. | As in Sweet Child o’ Mine (Slash) and You Shook Me All Night Long (Angus and Malcolm Young). | keeps C · F → E (−1), A → G (−2)
   G7 | IV → V7 | Predominant to dominant | IV–V: the root rises a step, the turn toward home in I–IV–V–I. | keeps F · A → G (−2), C → B (−1)
   Dm | IV → ii | Within the predominant | R | IV and ii share two notes and the same function: IV–ii adds motion before V. | keeps F–A · C → D (+2)
   Am | IV → vi | in I–IV–vi–V | pop, rock | L | The four-chord loop in another order: V leads back to I each time round. | keeps A–C · F → E (−1)
@@ -384,8 +384,8 @@ Common chords to play next.
 What leads here
 Chords that come before it in C major: the key’s own first, then those from outside.
   Dm | ii → V | Predominant to dominant | ii–V: the standard approach to V in classical and jazz writing. | keeps D · F → G (+2), A → B (+2)
-  F | IV → V | Predominant to dominant | IV–V: the root rises a step, the turn toward home in I–IV–V–I. | As in You Shook Me All Night Long (Angus and Malcolm Young) and I Love Rock ’n’ Roll (Joan Jett). | F → G (+2), A → B (+2), C → D (+2)
-  C | I → V | To the dominant | Home straight to the dominant; a phrase that stops on V is a half cadence. | As in Crazy Train (Randy Rhoads) and With or Without You (The Edge). | keeps G · C → B (−1), E → D (−2)
+  F | IV → V | Predominant to dominant | IV–V: the root rises a step, the turn toward home in I–IV–V–I. | As in I Love Rock ’n’ Roll (Joan Jett) and Every Breath You Take (Andy Summers). | F → G (+2), A → B (+2), C → D (+2)
+  C | I → V | To the dominant | Home straight to the dominant; a phrase that stops on V is a half cadence. | As in You Shook Me All Night Long (Angus and Malcolm Young) and Crazy Train (Randy Rhoads). | keeps G · C → B (−1), E → D (−2)
   Am | vi → V | To the dominant | vi–V: the bass steps down to the dominant, and no note is shared. | As in Purple Rain (Prince). | A → G (−2), C → B (−1), E → D (−2)
   D7 | V7/V → V | Secondary dominant | Its 3rd rises a half step to G: for a moment G is treated as home. | keeps D · F♯ → G (+1), A → G (−2), C → B (−1) | tritone: 6 half steps | +1 | −1 | F♯ | C | G | B
   B♭ | ♭VII → V | Down a 3rd | From ♭VII to V: the leading tone comes back where ♭VII had the ♭7. | keeps D · B♭ → B (+1), F → G (+2)
@@ -473,7 +473,7 @@ Common chords to play next.
   G | vi → V | To the dominant | vi–V: the bass steps down to the dominant, and no note is shared. | As in Purple Rain (Prince). | A → G (−2), C → B (−1), E → D (−2)
   Em | vi → iii | Up a 5th | vi–iii: the root rises a 5th, as in Pachelbel’s I–V–vi–iii–IV. | As in Canon in D (Johann Pachelbel). | Pachelbel's step: down a fourth | keeps E · A → G (−2), C → B (−1)
   D7 | vi → II7 | in vi–II7–IV–I | pop, rock | II7 goes to IV, not to V: its raised 4th falls a half step to 4. | keeps A–C · E → D (−2)
-  D | vi → II | in I–IV–I–vi–II–V | rock, pop | II is the dominant of V: its 3rd, the raised 4th, rises a half step to 5. | As in The Spirit Carries On (John Petrucci). | keeps A · C → D (+2), E → F♯ (+2)
+  D | vi → II | in I–IV–I–vi–II–V | rock, pop | II is the dominant of V: its 3rd, the raised 4th, rises a half step to 5. | keeps A · C → D (+2), E → F♯ (+2)
 What leads here
 Chords that come before it in C major: the key’s own first, then those from outside.
   C | I → vi | Relative minor | The same key turned to its darker side. | As in Every Breath You Take (Andy Summers) and Purple Rain (Prince). | keeps C–E · G → A (+2)
@@ -1472,7 +1472,7 @@ V of V : A secondary dominant: its 3rd, F♯, is a leading tone to G, so for a m
 From C: VL 6 · TD₁₂ 7.23
 Where it goes
 Where it can go next.
-  G | II → V | Down a 5th | The root falls a 5th (up a 4th): the strongest root motion, one step around the circle of 5ths. | As in The Spirit Carries On (John Petrucci). | keeps D · F♯ → G (+1), A → B (+2)
+  G | II → V | Down a 5th | The root falls a 5th (up a 4th): the strongest root motion, one step around the circle of 5ths. | keeps D · F♯ → G (+1), A → B (+2)
   Em | II → iii | Up a whole step | The root rises a whole step. | D → E (+2), F♯ → G (+1), A → B (+2)
   Gm | II → v | Down a 5th | The root falls a 5th (up a 4th): the strongest root motion, one step around the circle of 5ths. | keeps D · F♯ → G (+1), A → B♭ (+1)
   E♭ | II → ♭III | Up a half step | The root rises a half step. | D → E♭ (+1), F♯ → G (+1), A → B♭ (+1)
@@ -1483,7 +1483,7 @@ Chords that come before it in C major: the key’s own first, then those from ou
   A7 | V7/II → II | Secondary dominant | Its 3rd rises a half step to D: for a moment D is treated as home. | keeps A · C♯ → D (+1), E → D (−2), G → F♯ (−1) | tritone: 6 half steps | +1 | −1 | C♯ | G | D | F♯
   C | I → II | in I–II–IV–I | pop, rock | II brings the raised 4th, which falls back to 4 in IV. | C → D (+2), E → F♯ (+2), G → A (+2)
   F | IV → II | in I–III–IV–II | soul | Every chord is major: III and II come from outside the key, and each brings a note a half step above the key’s own. | keeps A · F → F♯ (+1), C → D (+2)
-  Am | vi → II | in I–IV–I–vi–II–V | rock, pop | II is the dominant of V: its 3rd, the raised 4th, rises a half step to 5. | As in The Spirit Carries On (John Petrucci). | keeps A · C → D (+2), E → F♯ (+2)
+  Am | vi → II | in I–IV–I–vi–II–V | rock, pop | II is the dominant of V: its 3rd, the raised 4th, rises a half step to 5. | keeps A · C → D (+2), E → F♯ (+2)
   E♭7 | subV7/II → II | Tritone substitute | The same tritone as the dominant 7th, with the bass a half step above the target. | E♭ → D (−1), G → F♯ (−1), B♭ → A (−1), D♭ → D (+1)
 Keys with this chord
 D major (I) · A major (IV) · G major (V)
@@ -2083,7 +2083,7 @@ Its tritone (3 and ♭7) leads it to the chord a fifth below. As the home chord 
 Outside C major · ♭VI7 · tritone substitute, to G
 Where it goes
 Where it can go next.
-  G | Ger+6 → V | German augmented 6th (= subV7/V) | Heard as A♭7, but spelled A♭ C E♭ F♯: the augmented 6th A♭–F♯ spreads outward by half steps onto the octave G, the dominant. Classical harmony’s strongest approach to V; jazz hears the same chord as the tritone substitute of V7/V. | A♭ → G (−1), C → B (−1), E♭ → D (−1), G♭ → G (+1)
+  G | Ger+6 → V | German augmented 6th (= subV7/V) | Heard as A♭7, but spelled A♭ C E♭ F♯: the augmented 6th A♭–F♯ spreads outward by half steps onto the octave G, the dominant. One of classical harmony’s strongest approaches to V; jazz hears the same chord as the tritone substitute of V7/V. | A♭ → G (−1), C → B (−1), E♭ → D (−1), G♭ → G (+1)
   D♭ | ♭VI7 → ♭II | Secondary dominant | Its 3rd rises a half step to D♭, its 7th falls to D♭’s 3rd: for a moment D♭ is treated as home. | keeps A♭ · C → D♭ (+1), E♭ → D♭ (−2), G♭ → F (−1)
   Gm7 | ♭VI7 → v7 | Tritone substitute | The same tritone as the dominant 7th, with the bass a half step above the target. | A♭ → G (−1), C → B♭ (−2), E♭ → D (−1), G♭ → F (−1)
   D♭7 | ♭VI7 → ♭II7 | Secondary dominant | keeps A♭ · C → C♭ (B) (−1), E♭ → D♭ (−2), G♭ → F (−1)
@@ -2484,7 +2484,7 @@ Home chord of E♭ major · tonic
 Where it goes
 Common chords to play next.
   A♭ | I → IV | Tonic to subdominant | Home to the subdominant: the first move of I–IV–V–I. | As in You Shook Me All Night Long (Angus and Malcolm Young) and I Love Rock ’n’ Roll (Joan Jett). | keeps E♭ · G → A♭ (+1), B♭ → C (+2)
-  B♭ | I → V | To the dominant | Home straight to the dominant; a phrase that stops on V is a half cadence. | As in Crazy Train (Randy Rhoads) and With or Without You (The Edge). | keeps B♭ · E♭ → D (−1), G → F (−2)
+  B♭ | I → V | To the dominant | Home straight to the dominant; a phrase that stops on V is a half cadence. | As in You Shook Me All Night Long (Angus and Malcolm Young) and Crazy Train (Randy Rhoads). | keeps B♭ · E♭ → D (−1), G → F (−2)
   Cm | I → vi | Relative minor | R | The same key turned to its darker side. | As in Every Breath You Take (Andy Summers) and Purple Rain (Prince). | keeps E♭–G · B♭ → C (+2)
   Fm | I → ii | Up a whole step | Opens I–ii–V–I, the ii–V–I with home in front. | E♭ → F (+2), G → A♭ (+1), B♭ → C (+2)
   Gm | I → iii | Tonic substitute | L | iii shares two notes with I and can stand in for it, a shade darker. | keeps G–B♭ · E♭ → D (−1)
@@ -2510,7 +2510,7 @@ What leads here
 Chords that come before it in E♭ major: the key’s own first, then those from outside.
   B♭7 | V7 → I | Authentic cadence | The strongest close: the leading tone rises to the root and the 7th falls to the 3rd. | keeps B♭ · D → E♭ (+1), F → E♭ (−2), A♭ → G (−1) | tritone: 6 half steps | +1 | −1 | D | A♭ | E♭ | G
   B♭ | V → I | Authentic cadence (V, no 7th) | The everyday close of folk, pop and hymns: the leading tone rises to the root and the bass falls a fifth. Without the 7th there is no tritone, so the pull is plainer than V7’s. | As in Key to the Highway (Eric Clapton). | keeps B♭ · D → E♭ (+1), F → G (+2)
-  A♭ | IV → I | Plagal cadence | The “amen”: the tonic is held as a common tone. Softer than V–I. | As in Sweet Child o’ Mine (Slash) and Crazy Train (Randy Rhoads). | keeps E♭ · A♭ → G (−1), C → B♭ (−2)
+  A♭ | IV → I | Plagal cadence | The “amen”: the tonic is held as a common tone. Softer than V–I. | As in Sweet Child o’ Mine (Slash) and You Shook Me All Night Long (Angus and Malcolm Young). | keeps E♭ · A♭ → G (−1), C → B♭ (−2)
   Fm | ii → I | in IV–iii–ii–I | pop, soul | The key’s chords stepping down to home. | F → E♭ (−2), A♭ → G (−1), C → B♭ (−2)
   D° | vii° → I | Leading-tone chord | Dominant function without the dominant’s root: its root, the leading tone, rises a half step to the tonic. | D → E♭ (+1), F → G (+2), A♭ → B♭ (+2)
   A♭m | iv → I | Minor plagal cadence | The iv borrowed from the parallel minor: its ♭6 sinks a half step to the 5th. | keeps E♭ · A♭ → G (−1), C♭ (B) → B♭ (−1)
@@ -2749,8 +2749,8 @@ IV in E♭ major · subdominant
 From E♭: VL 3 · TD₁₂ 4.77
 Where it goes
 Common chords to play next.
-  B♭ | IV → V | Predominant to dominant | IV–V: the root rises a step, the turn toward home in I–IV–V–I. | As in You Shook Me All Night Long (Angus and Malcolm Young) and I Love Rock ’n’ Roll (Joan Jett). | A♭ → B♭ (+2), C → D (+2), E♭ → F (+2)
-  E♭ | IV → I | Plagal cadence | home | The “amen”: the tonic is held as a common tone. Softer than V–I. | As in Sweet Child o’ Mine (Slash) and Crazy Train (Randy Rhoads). | keeps E♭ · A♭ → G (−1), C → B♭ (−2)
+  B♭ | IV → V | Predominant to dominant | IV–V: the root rises a step, the turn toward home in I–IV–V–I. | As in I Love Rock ’n’ Roll (Joan Jett) and Every Breath You Take (Andy Summers). | A♭ → B♭ (+2), C → D (+2), E♭ → F (+2)
+  E♭ | IV → I | Plagal cadence | home | The “amen”: the tonic is held as a common tone. Softer than V–I. | As in Sweet Child o’ Mine (Slash) and You Shook Me All Night Long (Angus and Malcolm Young). | keeps E♭ · A♭ → G (−1), C → B♭ (−2)
   B♭7 | IV → V7 | Predominant to dominant | IV–V: the root rises a step, the turn toward home in I–IV–V–I. | keeps A♭ · C → B♭ (−2), E♭ → D (−1)
   Fm | IV → ii | Within the predominant | R | IV and ii share two notes and the same function: IV–ii adds motion before V. | keeps A♭–C · E♭ → F (+2)
   Cm | IV → vi | in I–IV–vi–V | pop, rock | L | The four-chord loop in another order: V leads back to I each time round. | keeps C–E♭ · A♭ → G (−1)
@@ -2862,8 +2862,8 @@ Common chords to play next.
 What leads here
 Chords that come before it in E♭ major: the key’s own first, then those from outside.
   Fm | ii → V | Predominant to dominant | ii–V: the standard approach to V in classical and jazz writing. | keeps F · A♭ → B♭ (+2), C → D (+2)
-  A♭ | IV → V | Predominant to dominant | IV–V: the root rises a step, the turn toward home in I–IV–V–I. | As in You Shook Me All Night Long (Angus and Malcolm Young) and I Love Rock ’n’ Roll (Joan Jett). | A♭ → B♭ (+2), C → D (+2), E♭ → F (+2)
-  E♭ | I → V | To the dominant | Home straight to the dominant; a phrase that stops on V is a half cadence. | As in Crazy Train (Randy Rhoads) and With or Without You (The Edge). | keeps B♭ · E♭ → D (−1), G → F (−2)
+  A♭ | IV → V | Predominant to dominant | IV–V: the root rises a step, the turn toward home in I–IV–V–I. | As in I Love Rock ’n’ Roll (Joan Jett) and Every Breath You Take (Andy Summers). | A♭ → B♭ (+2), C → D (+2), E♭ → F (+2)
+  E♭ | I → V | To the dominant | Home straight to the dominant; a phrase that stops on V is a half cadence. | As in You Shook Me All Night Long (Angus and Malcolm Young) and Crazy Train (Randy Rhoads). | keeps B♭ · E♭ → D (−1), G → F (−2)
   Cm | vi → V | To the dominant | vi–V: the bass steps down to the dominant, and no note is shared. | As in Purple Rain (Prince). | C → B♭ (−2), E♭ → D (−1), G → F (−2)
   F7 | V7/V → V | Secondary dominant | Its 3rd rises a half step to B♭: for a moment B♭ is treated as home. | keeps F · A → B♭ (+1), C → B♭ (−2), E♭ → D (−1) | tritone: 6 half steps | +1 | −1 | A | E♭ | B♭ | D
   D♭ | ♭VII → V | Down a 3rd | From ♭VII to V: the leading tone comes back where ♭VII had the ♭7. | keeps F · D♭ → D (+1), A♭ → B♭ (+2)
@@ -2951,7 +2951,7 @@ Common chords to play next.
   B♭ | vi → V | To the dominant | vi–V: the bass steps down to the dominant, and no note is shared. | As in Purple Rain (Prince). | C → B♭ (−2), E♭ → D (−1), G → F (−2)
   Gm | vi → iii | Up a 5th | vi–iii: the root rises a 5th, as in Pachelbel’s I–V–vi–iii–IV. | As in Canon in D (Johann Pachelbel). | Pachelbel's step: down a fourth | keeps G · C → B♭ (−2), E♭ → D (−1)
   F7 | vi → II7 | in vi–II7–IV–I | pop, rock | II7 goes to IV, not to V: its raised 4th falls a half step to 4. | keeps C–E♭ · G → F (−2)
-  F | vi → II | in I–IV–I–vi–II–V | rock, pop | II is the dominant of V: its 3rd, the raised 4th, rises a half step to 5. | As in The Spirit Carries On (John Petrucci). | keeps C · E♭ → F (+2), G → A (+2)
+  F | vi → II | in I–IV–I–vi–II–V | rock, pop | II is the dominant of V: its 3rd, the raised 4th, rises a half step to 5. | keeps C · E♭ → F (+2), G → A (+2)
 What leads here
 Chords that come before it in E♭ major: the key’s own first, then those from outside.
   E♭ | I → vi | Relative minor | The same key turned to its darker side. | As in Every Breath You Take (Andy Summers) and Purple Rain (Prince). | keeps E♭–G · B♭ → C (+2)
@@ -3941,7 +3941,7 @@ V of V : A secondary dominant: its 3rd, A, is a leading tone to B♭, so for a m
 From E♭: VL 6 · TD₁₂ 7.23
 Where it goes
 Where it can go next.
-  B♭ | II → V | Down a 5th | The root falls a 5th (up a 4th): the strongest root motion, one step around the circle of 5ths. | As in The Spirit Carries On (John Petrucci). | keeps F · A → B♭ (+1), C → D (+2)
+  B♭ | II → V | Down a 5th | The root falls a 5th (up a 4th): the strongest root motion, one step around the circle of 5ths. | keeps F · A → B♭ (+1), C → D (+2)
   Gm | II → iii | Up a whole step | The root rises a whole step. | F → G (+2), A → B♭ (+1), C → D (+2)
   B♭m | II → v | Down a 5th | The root falls a 5th (up a 4th): the strongest root motion, one step around the circle of 5ths. | keeps F · A → B♭ (+1), C → D♭ (+1)
   G♭ | II → ♭III | Up a half step | The root rises a half step. | F → G♭ (+1), A → B♭ (+1), C → D♭ (+1)
@@ -3952,7 +3952,7 @@ Chords that come before it in E♭ major: the key’s own first, then those from
   C7 | V7/II → II | Secondary dominant | Its 3rd rises a half step to F: for a moment F is treated as home. | keeps C · E → F (+1), G → F (−2), B♭ → A (−1) | tritone: 6 half steps | +1 | −1 | E | B♭ | F | A
   E♭ | I → II | in I–II–IV–I | pop, rock | II brings the raised 4th, which falls back to 4 in IV. | E♭ → F (+2), G → A (+2), B♭ → C (+2)
   A♭ | IV → II | in I–III–IV–II | soul | Every chord is major: III and II come from outside the key, and each brings a note a half step above the key’s own. | keeps C · A♭ → A (+1), E♭ → F (+2)
-  Cm | vi → II | in I–IV–I–vi–II–V | rock, pop | II is the dominant of V: its 3rd, the raised 4th, rises a half step to 5. | As in The Spirit Carries On (John Petrucci). | keeps C · E♭ → F (+2), G → A (+2)
+  Cm | vi → II | in I–IV–I–vi–II–V | rock, pop | II is the dominant of V: its 3rd, the raised 4th, rises a half step to 5. | keeps C · E♭ → F (+2), G → A (+2)
   G♭7 | subV7/II → II | Tritone substitute | The same tritone as the dominant 7th, with the bass a half step above the target. | G♭ → F (−1), B♭ → A (−1), D♭ → C (−1), F♭ (E) → F (+1)
 Keys with this chord
 F major (I) · C major (IV) · B♭ major (V)
@@ -4552,7 +4552,7 @@ Its tritone (3 and ♭7) leads it to the chord a fifth below. As the home chord 
 Outside E♭ major · ♭VI7 · tritone substitute, to B♭
 Where it goes
 Where it can go next.
-  B♭ | Ger+6 → V | German augmented 6th (= subV7/V) | Heard as B7, but spelled C♭ E♭ G♭ A: the augmented 6th C♭–A spreads outward by half steps onto the octave B♭, the dominant. Classical harmony’s strongest approach to V; jazz hears the same chord as the tritone substitute of V7/V. | B → B♭ (−1), D♯ → D (−1), F♯ → F (−1), A → B♭ (+1)
+  B♭ | Ger+6 → V | German augmented 6th (= subV7/V) | Heard as B7, but spelled C♭ E♭ G♭ A: the augmented 6th C♭–A spreads outward by half steps onto the octave B♭, the dominant. One of classical harmony’s strongest approaches to V; jazz hears the same chord as the tritone substitute of V7/V. | B → B♭ (−1), D♯ → D (−1), F♯ → F (−1), A → B♭ (+1)
   E | Secondary dominant | Its 3rd rises a half step to E, its 7th falls to E’s 3rd: for a moment E is treated as home. | keeps B · D♯ → E (+1), F♯ → E (−2), A → G♯ (−1)
   B♭m7 | ♭VI7 → v7 | Tritone substitute | The same tritone as the dominant 7th, with the bass a half step above the target. | B → B♭ (−1), D♯ → D♭ (−2), F♯ → F (−1), A → A♭ (−1)
   E7 | ♭VI7 → ♭II7 | Secondary dominant | keeps B · D♯ → D (−1), F♯ → E (−2), A → G♯ (−1)
@@ -4972,14 +4972,14 @@ Common chords to play next.
 9 more
 What leads here
 Chords that come before it in F♯ minor: the key’s own first, then those from outside.
-  C♯7 | V7 → i | Authentic cadence | Harmonic minor raises the 7th to make a leading tone; V7–i is the strongest close. | As in Still Got the Blues (Gary Moore) and Minor Swing (Django Reinhardt). | keeps C♯ · E♯ → F♯ (+1), G♯ → A (+1), B → A (−2) | tritone: 6 half steps | +1 | −2 | E♯ | B | F♯ | A
+  C♯7 | V7 → i | Authentic cadence | Harmonic minor raises the 7th to make a leading tone; V7–i is the strongest close. | As in Minor Swing (Django Reinhardt) and Blue Bossa (a jazz standard). | keeps C♯ · E♯ → F♯ (+1), G♯ → A (+1), B → A (−2) | tritone: 6 half steps | +1 | −2 | E♯ | B | F♯ | A
   C♯ | V → i | Authentic cadence (V, no 7th) | The raised 7th still rises to the root and the bass falls a fifth; without the 7th there is no tritone, so the pull is plainer than V7’s. | keeps C♯ · E♯ → F♯ (+1), G♯ → A (+1)
-  Bm | iv → i | Plagal cadence | The root is held as a common tone: a soft close. | As in Comfortably Numb (David Gilmour). | soft, plagal: ♭6 falls to 5 | keeps F♯ · B → A (−2), D → C♯ (−1)
+  Bm | iv → i | Plagal cadence | The root is held as a common tone: a soft close. | soft, plagal: ♭6 falls to 5 | keeps F♯ · B → A (−2), D → C♯ (−1)
   E | ♭VII → i | Subtonic cadence | From a whole step below with no leading tone; as ♭VI–♭VII–i it is the Aeolian cadence, common in rock and film. | As in Hallowed Be Thy Name (Dave Murray and Adrian Smith). | the subtonic cadence: ♭7 climbs a whole step to 1, with no leading tone | E → F♯ (+2), G♯ → A (+1), B → C♯ (+2)
   E♯°7 | vii°7 → i | Leading-tone diminished 7th | As E♯°7 (E♯ G♯ B D): its E♯, the leading tone, rises a half step to F♯, and the other notes step onto F♯m. | E♯ → F♯ (+1), G♯ → A (+1), B → A (−2), D → C♯ (−1)
   C♯m | v → i | Natural-minor v | No leading tone, so its pull home is weak and modal: a succession more than a cadence. | natural minor's own v: its ♭7 is a whole step below 1, so it moves without pulling | keeps C♯ · E → F♯ (+2), G♯ → A (+1)
   D | ♭VI → i | in i–♭III–♭VII–♭VI | pop, rock, folk | Three major chords of the key around a minor home. | As in Crazy on You (Nancy Wilson). | keeps F♯–A · D → C♯ (−1)
-  A | ♭III → i | in i–♭VII–♭III–i | rock, blues, pop | ♭III, the relative major, stands between ♭VII and home, and holds two of home’s notes. | keeps A–C♯ · E → F♯ (+2)
+  A | ♭III → i | in i–♭VI–♭III | blues, pop, rock | With ♭III heard as home, the same three chords are vi–IV–I: which one is home is the player’s to hear. | keeps A–C♯ · E → F♯ (+2)
   + B7 | IV7 → i | Dorian IV back to i
   + B | IV → i | Dorian IV back to i
   + F♯m6 | i6 → i | in i–i(maj7)–i7–i6 | jazz, pop, film
@@ -5089,7 +5089,7 @@ Common chords to play next.
   Bm | ♭III → iv | Up a whole step | The root rises a whole step. | A → B (+2), C♯ → D (+1), E → F♯ (+2)
   E | ♭III → ♭VII | Up a 5th | The root rises a 5th: the circle of 5ths run backward, a softer, lighter move. | As in Cemetery Gates (Dimebag Darrell). | keeps E · A → G♯ (−1), C♯ → B (−2)
   C♯7 | ♭III → V7 | Up a 3rd | Back from the relative major: V7’s raised 7th turns the music to its minor home again. | keeps C♯ · A → G♯ (−1), E → E♯ (+1)
-  F♯m | ♭III → i | in i–♭VII–♭III–i | home | rock, blues, pop | R | ♭III, the relative major, stands between ♭VII and home, and holds two of home’s notes. | keeps A–C♯ · E → F♯ (+2)
+  F♯m | ♭III → i | in i–♭VI–♭III | home | blues, pop, rock | R | With ♭III heard as home, the same three chords are vi–IV–I: which one is home is the player’s to hear. | keeps A–C♯ · E → F♯ (+2)
   B | ♭III → IV | Up a whole step | The root rises a whole step. | A → B (+2), C♯ → D♯ (+2), E → F♯ (+2)
   D7 | ♭III → ♭VI7 | Descending fifth | ♭III–♭VI in the circle of fifths. | keeps A · C♯ → D (+1), E → D (−2)
 What leads here
@@ -5170,7 +5170,7 @@ From F♯m: VL 3 · TD₁₂ 4.77
 Where it goes
 Common chords to play next.
   C♯ | iv → V | Predominant to dominant | iv–V: a standard approach to the minor key’s dominant, V, which takes the raised 7th. | B → G♯ (−3), D → C♯ (−1), F♯ → E♯ (−1)
-  F♯m | iv → i | Plagal cadence | home | The root is held as a common tone: a soft close. | As in Comfortably Numb (David Gilmour). | soft, plagal: ♭6 falls to 5 | keeps F♯ · B → A (−2), D → C♯ (−1)
+  F♯m | iv → i | Plagal cadence | home | The root is held as a common tone: a soft close. | soft, plagal: ♭6 falls to 5 | keeps F♯ · B → A (−2), D → C♯ (−1)
   C♯m | iv → v | Up a whole step | iv–v: predominant to the natural-minor dominant. | a whole step up between minor chords: motion without a pull | B → C♯ (+2), D → E (+2), F♯ → G♯ (+2)
   C♯7 | iv → V7 | Predominant to dominant | iv–V: a standard approach to the minor key’s dominant, V, which takes the raised 7th. | As in Minor Swing (Django Reinhardt). | keeps B · D → C♯ (−1), F♯ → E♯ (−1)
   E | iv → ♭VII | Descending fifth | iv–♭VII–♭III: the circle of fifths toward the relative major. | keeps B · D → E (+2), F♯ → G♯ (+2)
@@ -5181,7 +5181,7 @@ Common chords to play next.
 What leads here
 Chords that come before it in F♯ minor: the key’s own first, then those from outside.
   F♯m | i → iv | Tonic to subdominant | Home to the subdominant. | As in Minor Swing (Django Reinhardt). | keeps F♯ · A → B (+2), C♯ → D (+1)
-  D | ♭VI → iv | Down a 3rd | ♭VI and iv share two notes: both lean away from home. | As in Comfortably Numb (David Gilmour). | two notes stay, ♭3 rises to 4 | keeps D–F♯ · A → B (+2)
+  D | ♭VI → iv | Down a 3rd | ♭VI and iv share two notes: both lean away from home. | two notes stay, ♭3 rises to 4 | keeps D–F♯ · A → B (+2)
   A | ♭III → iv | Up a whole step | The root rises a whole step. | A → B (+2), C♯ → D (+1), E → F♯ (+2)
   F♯mMaj7 | i(maj7) → iv | Down a 5th | The root falls a 5th (up a 4th): the strongest root motion, one step around the circle of 5ths. | keeps F♯ · A → B (+2), C♯ → D (+1), E♯ → F♯ (+1)
   E | ♭VII → iv | in i–♭VII–iv | rock, pop | Down a whole step, then a fall of a 4th to iv: natural minor throughout. | keeps B · E → D (−2), G♯ → F♯ (−2)
@@ -5337,7 +5337,7 @@ Chords that come before it in F♯ minor: the key’s own first, then those from
   F♯mMaj7 | i(maj7) → V | Up a 5th | The root rises a 5th: the circle of 5ths run backward, a softer, lighter move. | keeps C♯–E♯ · F♯ → E♯ (−1), A → G♯ (−1)
   G♯° | ii° → V | Predominant to dominant | ii°–V: the minor-key ii–V. D → E♯ is an augmented 2nd. In part-writing D falls to C♯ and the leading tone is reached from above. | keeps G♯ · B → C♯ (+2), D → E♯ (+3)
   G♯7 | V7/V → V | Secondary dominant | Its 3rd rises a half step to C♯: for a moment C♯ is treated as home. | keeps G♯ · B♯ (C) → C♯ (+1), D♯ → C♯ (−2), F♯ → E♯ (−1) | tritone: 6 half steps | +1 | −1 | B♯ | F♯ | C♯ | E♯
-  D7 | subV7/V → V | German augmented 6th (= subV7/V) | Heard as D7, but spelled D F♯ A B♯: the augmented 6th D–B♯ spreads outward by half steps onto the octave C♯, the dominant. Classical harmony’s strongest approach to V; jazz hears the same chord as the tritone substitute of V7/V. | D → C♯ (−1), F♯ → E♯ (−1), A → G♯ (−1), C → C♯ (+1)
+  D7 | subV7/V → V | German augmented 6th (= subV7/V) | Heard as D7, but spelled D F♯ A B♯: the augmented 6th D–B♯ spreads outward by half steps onto the octave C♯, the dominant. One of classical harmony’s strongest approaches to V; jazz hears the same chord as the tritone substitute of V7/V. | D → C♯ (−1), F♯ → E♯ (−1), A → G♯ (−1), C → C♯ (+1)
   + C°7 | ♯iv°7 → V | Leading-tone diminished 7th
   + G | ♭II → V | Neapolitan to dominant
   + B | IV → V | Up a whole step
@@ -5411,9 +5411,9 @@ Bright and stable: home in a major key, and its I, IV and V.
 From F♯m: VL 1 · TD₁₂ 4.04
 Where it goes
 Common chords to play next.
-  E | ♭VI → ♭VII | Up a whole step to ♭VII | ♭VI–♭VII, on the way back to i without a leading tone. | As in Hallowed Be Thy Name (Dave Murray and Adrian Smith) and White Room (Eric Clapton). | D → E (+2), F♯ → G♯ (+2), A → B (+2)
+  E | ♭VI → ♭VII | Up a whole step to ♭VII | ♭VI–♭VII, on the way back to i without a leading tone. | As in Hallowed Be Thy Name (Dave Murray and Adrian Smith). | D → E (+2), F♯ → G♯ (+2), A → B (+2)
   C♯ | ♭VI → V | Down a half step | ♭VI–V: the bass falls a half step onto the dominant, the last step of the Andalusian cadence i–♭VII–♭VI–V. | As in Sultans of Swing (Mark Knopfler). | D → C♯ (−1), F♯ → E♯ (−1), A → G♯ (−1)
-  Bm | ♭VI → iv | Down a 3rd | R | ♭VI and iv share two notes: both lean away from home. | As in Comfortably Numb (David Gilmour). | two notes stay, ♭3 rises to 4 | keeps D–F♯ · A → B (+2)
+  Bm | ♭VI → iv | Down a 3rd | R | ♭VI and iv share two notes: both lean away from home. | two notes stay, ♭3 rises to 4 | keeps D–F♯ · A → B (+2)
   A | ♭VI → ♭III | Plagal motion | ♭VI–♭III is IV–I of the relative major. | As in Slow Dancing in a Burning Room (John Mayer). | keeps A · D → C♯ (−1), F♯ → E (−2)
   F♯m | ♭VI → i | in i–♭III–♭VII–♭VI | home | pop, rock, folk | L | Three major chords of the key around a minor home. | As in Crazy on You (Nancy Wilson). | keeps F♯–A · D → C♯ (−1)
   G♯° | ♭VI → ii° | Descending fifth | ♭VI–ii°: one step of the circle of fifths toward V. | keeps D · F♯ → G♯ (+2), A → B (+2)
@@ -5507,14 +5507,14 @@ Common chords to play next.
   D | ♭VII → ♭VI | Down a whole step | ♭VII–♭VI: the bass keeps falling, the middle of the Andalusian cadence i–♭VII–♭VI–V. | As in Stairway to Heaven (Jimmy Page) and Sultans of Swing (Mark Knopfler). | the Andalusian step: down a whole step | E → D (−2), G♯ → F♯ (−2), B → A (−2)
   C♯ | ♭VII → V | Down a 3rd | From ♭VII to V: the ♭7 rises to the leading tone. | keeps G♯ · E → E♯ (+1), B → C♯ (+2)
   Bm | ♭VII → iv | in i–♭VII–iv | rock, pop | Down a whole step, then a fall of a 4th to iv: natural minor throughout. | keeps B · E → D (−2), G♯ → F♯ (−2)
-  Bsus4 | ♭VII → IVsus4 | in i–♭VII–IVsus4–♭II–♭III | rock | IVsus4 has no 3rd, so it is neither major nor minor; ♭II has the lowered 2nd, from outside natural minor. | As in A Tout le Monde (Marty Friedman). | keeps E–B · G♯ → F♯ (−2)
+  Bsus4 | ♭VII → IVsus4 | in i–♭VII–IVsus4–♭II–♭III | rock | IVsus4 has no 3rd, so it is neither major nor minor; ♭II has the lowered 2nd, from outside natural minor. | keeps E–B · G♯ → F♯ (−2)
   F♯ | ♭VII → I | Mixolydian cadence | The rock close: up a whole step to home, as in ♭VI → ♭VII → I. | E → F♯ (+2), G♯ → A♯ (+2), B → C♯ (+2)
-  B | ♭VII → IV | Up a 5th | The root rises a 5th: the circle of 5ths run backward, a softer, lighter move. | As in White Room (Eric Clapton). | keeps B · E → D♯ (−1), G♯ → F♯ (−2)
+  B | ♭VII → IV | Up a 5th | The root rises a 5th: the circle of 5ths run backward, a softer, lighter move. | keeps B · E → D♯ (−1), G♯ → F♯ (−2)
   A7 | ♭VII → ♭III7 | on the way to D | A7 is the dominant 7th of D. | keeps E · G♯ → A (+1), B → A (−2)
 What leads here
 Chords that come before it in F♯ minor: the key’s own first, then those from outside.
   F♯m | i → ♭VII | Down a whole step | The bass steps down a whole step: the first step of the Andalusian cadence i–♭VII–♭VI–V. | As in Stairway to Heaven (Jimmy Page) and Sultans of Swing (Mark Knopfler). | the Andalusian descent begins: home steps down a whole step | F♯ → E (−2), A → G♯ (−1), C♯ → B (−2)
-  D | ♭VI → ♭VII | Up a whole step to ♭VII | ♭VI–♭VII, on the way back to i without a leading tone. | As in Hallowed Be Thy Name (Dave Murray and Adrian Smith) and White Room (Eric Clapton). | D → E (+2), F♯ → G♯ (+2), A → B (+2)
+  D | ♭VI → ♭VII | Up a whole step to ♭VII | ♭VI–♭VII, on the way back to i without a leading tone. | As in Hallowed Be Thy Name (Dave Murray and Adrian Smith). | D → E (+2), F♯ → G♯ (+2), A → B (+2)
   A | ♭III → ♭VII | Up a 5th | The root rises a 5th: the circle of 5ths run backward, a softer, lighter move. | As in Cemetery Gates (Dimebag Darrell). | keeps E · A → G♯ (−1), C♯ → B (−2)
   Bm | iv → ♭VII | Descending fifth | iv–♭VII–♭III: the circle of fifths toward the relative major. | keeps B · D → E (+2), F♯ → G♯ (+2)
   Bsus4 | IVsus4 → ♭VII | Down a 5th | The root falls a 5th (up a 4th): the strongest root motion, one step around the circle of 5ths. | keeps B–E · F♯ → G♯ (+2)
@@ -5676,14 +5676,14 @@ iiø7 in F♯ minor · subdominant
 Where it goes
 Common chords to play next.
   C♯ | iiø7 → V | Predominant to dominant | ii°–V: the minor-key ii–V. | keeps G♯ · B → C♯ (+2), D → C♯ (−1), F♯ → E♯ (−1)
-  C♯7 | iiø7 → V7 | Minor ii–V | The ii–V of a minor key (iiø7 → V7 → i). The root falls a 5th; the ♭5, the key’s ♭6, falls a half step to the dominant’s root, and the 7th falls to its 3rd, the leading tone. | As in Still Got the Blues (Gary Moore) and Blue Bossa (a jazz standard). | keeps G♯–B · D → C♯ (−1), F♯ → E♯ (−1)
+  C♯7 | iiø7 → V7 | Minor ii–V | The ii–V of a minor key (iiø7 → V7 → i). The root falls a 5th; the ♭5, the key’s ♭6, falls a half step to the dominant’s root, and the 7th falls to its 3rd, the leading tone. | As in Blue Bossa (a jazz standard) and Autumn Leaves (a jazz standard). | keeps G♯–B · D → C♯ (−1), F♯ → E♯ (−1)
   A | iiø7 → ♭III | Leading-tone 7th | A dominant 9th without its root: every note steps into the major chord a half step up. | G♯ → A (+1), B → A (−2), D → C♯ (−1), F♯ → E (−2)
 What leads here
 Chords that come before it in F♯ minor: the key’s own first, then those from outside.
   Bm | iv → iiø7 | Within the predominant | keeps B–D–F♯
   D | ♭VI → iiø7 | Descending fifth | ♭VI–ii°: one step of the circle of fifths toward V. | keeps D–F♯ · A → G♯ (−1)
   F♯m | i → iiø7 | Tonic to predominant | Home to the predominant, on the way to V. | keeps F♯ · A → G♯ (−1), C♯ → D (+1)
-  Dmaj7 | ♭VImaj7 → iiø7 | in i7–iv7–♭VII7–♭IIImaj7–♭VImaj7–iiø7–V7–i7 | jazz, soul | Circle of 5ths in minor. iv7–♭VII7–♭IIImaj7 is a ii–V–I of the relative major, iiø7–V7–i7 the minor key’s own. | As in Still Got the Blues (Gary Moore) and Autumn Leaves (a jazz standard). | keeps D–F♯ · A → G♯ (−1), C♯ → B (−2)
+  Dmaj7 | ♭VImaj7 → iiø7 | in i7–iv7–♭VII7–♭IIImaj7–♭VImaj7–iiø7–V7–i7 | jazz, soul | Circle of 5ths in minor. iv7–♭VII7–♭IIImaj7 is a ii–V–I of the relative major, iiø7–V7–i7 the minor key’s own. | As in Autumn Leaves (a jazz standard). | keeps D–F♯ · A → G♯ (−1), C♯ → B (−2)
   D♯ø7 | in i7–viø7–iiø7–V7 | jazz | Minor turnaround. viø7, on the raised 6th, holds all of home’s triad over a new bass. | keeps F♯ · D♯ → D (−1), A → G♯ (−1), C♯ → B (−2)
 Stands in for
 Chords that can do the same job: swap one in for variety.
@@ -5716,7 +5716,7 @@ Soft and open: I and IV in jazz, ballads and bossa nova.
 ♭IIImaj7 in F♯ minor · tonic
 Where it goes
 Common chords to play next.
-  Dmaj7 | ♭IIImaj7 → ♭VImaj7 | Down a 5th | The root falls a 5th (up a 4th): the strongest root motion, one step around the circle of 5ths. | As in Still Got the Blues (Gary Moore) and Autumn Leaves (a jazz standard). | keeps A–C♯ · E → D (−2), G♯ → F♯ (−2)
+  Dmaj7 | ♭IIImaj7 → ♭VImaj7 | Down a 5th | The root falls a 5th (up a 4th): the strongest root motion, one step around the circle of 5ths. | As in Autumn Leaves (a jazz standard). | keeps A–C♯ · E → D (−2), G♯ → F♯ (−2)
   D | ♭IIImaj7 → ♭VI | Descending fifth | ♭III–♭VI in the circle of fifths. | keeps A · C♯ → D (+1), E → F♯ (+2), G♯ → A (+1)
   E | ♭IIImaj7 → ♭VII | Up a 5th | The root rises a 5th: the circle of 5ths run backward, a softer, lighter move. | keeps E–G♯ · A → G♯ (−1), C♯ → B (−2)
   F♯m7 | ♭IIImaj7 → i7 | Relative minor | To its relative minor, a quiet change of mood. Note by note: three notes stay; the 7th steps down to the new root. | keeps A–C♯–E · G♯ → F♯ (−2)
@@ -5724,7 +5724,7 @@ Common chords to play next.
   B | ♭IIImaj7 → IV | in i–♭III–IV–♭VI | folk, rock | IV has the raised 6th, which ♭VI takes back. | A → B (+2), C♯ → B (−2), E → D♯ (−1), G♯ → F♯ (−2)
 What leads here
 Chords that come before it in F♯ minor: the key’s own first, then those from outside.
-  E7 | V7/♭III → ♭IIImaj7 | Secondary dominant | Its leading tone, G♯, is held as the new major 7th. | As in Still Got the Blues (Gary Moore) and Autumn Leaves (a jazz standard). | keeps E–G♯ · B → A (−2), D → C♯ (−1)
+  E7 | V7/♭III → ♭IIImaj7 | Secondary dominant | Its leading tone, G♯, is held as the new major 7th. | As in Autumn Leaves (a jazz standard). | keeps E–G♯ · B → A (−2), D → C♯ (−1)
   E | ♭VII → ♭IIImaj7 | Descending fifth | ♭VII is the dominant of the relative major. | keeps E–G♯ · B → A (−2)
   F♯m | i → ♭IIImaj7 | Relative major | The same seven notes, re-rooted on the brighter chord. | brightening: same seven notes, re-rooted | keeps A–C♯ · F♯ → E (−2)
   D | ♭VI → ♭IIImaj7 | Plagal motion | ♭VI–♭III is IV–I of the relative major. | keeps A · D → C♯ (−1), F♯ → E (−2)
@@ -5771,7 +5771,7 @@ The same notes: D6/B .
 iv7 in F♯ minor · subdominant
 Where it goes
 Common chords to play next.
-  E7 | iv7 → ♭VII7 | Down a 5th | The root falls a 5th (up a 4th): the strongest root motion, one step around the circle of 5ths. | As in Still Got the Blues (Gary Moore) and Autumn Leaves (a jazz standard). | keeps B–D · F♯ → E (−2), A → G♯ (−1)
+  E7 | iv7 → ♭VII7 | Down a 5th | The root falls a 5th (up a 4th): the strongest root motion, one step around the circle of 5ths. | As in Autumn Leaves (a jazz standard). | keeps B–D · F♯ → E (−2), A → G♯ (−1)
   C♯7 | iv7 → V7 | Predominant to dominant | iv7–V7: iv to the dominant, with 7ths. | keeps B · D → C♯ (−1), F♯ → E♯ (−1), A → G♯ (−1)
   F♯m | iv7 → i | Plagal cadence, minor | home | In a minor key, iv falls back to i: the minor “Amen”. | keeps F♯–A · B → A (−2), D → C♯ (−1)
   F♯m7 | iv7 → i7 | in i7–iv7–i7–♭VI7–V7–i7 | blues, jazz | Minor blues, in brief. ♭VI7 falls a half step to V7: every voice slides down one fret. | As in The Thrill Is Gone (B.B. King). | keeps F♯–A · B → C♯ (+2), D → E (+2)
@@ -5837,7 +5837,7 @@ V7 in F♯ minor · dominant
 Uses the raised 7th, E♯: the leading tone, a half step under F♯.
 Where it goes
 Common chords to play next.
-  F♯m | V7 → i | Authentic cadence | home | Harmonic minor raises the 7th to make a leading tone; V7–i is the strongest close. | As in Still Got the Blues (Gary Moore) and Minor Swing (Django Reinhardt). | keeps C♯ · E♯ → F♯ (+1), G♯ → A (+1), B → A (−2)
+  F♯m | V7 → i | Authentic cadence | home | Harmonic minor raises the 7th to make a leading tone; V7–i is the strongest close. | As in Minor Swing (Django Reinhardt) and Blue Bossa (a jazz standard). | keeps C♯ · E♯ → F♯ (+1), G♯ → A (+1), B → A (−2)
   F♯m7 | V7 → i7 | Authentic cadence | Harmonic minor raises the 7th to make a leading tone; V7–i is the strongest close. | As in The Thrill Is Gone (B.B. King). | keeps C♯ · E♯ → E (−1), G♯ → F♯ (−2), B → A (−2)
   D | V7 → ♭VI | Deceptive cadence | The leading tone rises to the tonic note as before, but the bass steps up a half step to ♭6: ♭VI in place of i. | the deceptive cadence: the raised 7 still rises to 1, but 5 rises to ♭6 | C♯ → D (+1), E♯ → F♯ (+1), G♯ → A (+1), B → A (−2)
   Bm7 | V7 → iv7 | in i7–iv7–i7–V7–iv7–i7 | blues | Minor blues with V7–iv7. The 12-bar form in minor: V7 steps back down to iv7 on the way home. | keeps B · C♯ → D (+1), E♯ → F♯ (+1), G♯ → A (+1)
@@ -5850,7 +5850,7 @@ Chords that come before it in F♯ minor: the key’s own first, then those from
   Bm | iv → V7 | Predominant to dominant | iv–V: a standard approach to the minor key’s dominant, V, which takes the raised 7th. | As in Minor Swing (Django Reinhardt). | keeps B · D → C♯ (−1), F♯ → E♯ (−1)
   D | ♭VI → V7 | Down a half step | ♭VI–V: the bass falls a half step onto the dominant, the last step of the Andalusian cadence i–♭VII–♭VI–V. | D → C♯ (−1), F♯ → E♯ (−1), A → G♯ (−1)
   F♯m | i → V7 | To the dominant | Home straight to the dominant; a phrase that stops on V is a half cadence. | keeps C♯ · F♯ → E♯ (−1), A → G♯ (−1)
-  G♯ø7 | iiø7 → V7 | Minor ii–V | The ii–V of a minor key (iiø7 → V7 → i). The root falls a 5th; the ♭5, the key’s ♭6, falls a half step to the dominant’s root, and the 7th falls to its 3rd, the leading tone. | As in Still Got the Blues (Gary Moore) and Blue Bossa (a jazz standard). | keeps G♯–B · D → C♯ (−1), F♯ → E♯ (−1)
+  G♯ø7 | iiø7 → V7 | Minor ii–V | The ii–V of a minor key (iiø7 → V7 → i). The root falls a 5th; the ♭5, the key’s ♭6, falls a half step to the dominant’s root, and the 7th falls to its 3rd, the leading tone. | As in Blue Bossa (a jazz standard) and Autumn Leaves (a jazz standard). | keeps G♯–B · D → C♯ (−1), F♯ → E♯ (−1)
   A | ♭III → V7 | Up a 3rd | Back from the relative major: V7’s raised 7th turns the music to its minor home again. | keeps C♯ · A → G♯ (−1), E → E♯ (+1)
   F♯m7 | i7 → V7 | in i7–iv7–i7–V7–iv7–i7 | blues | Minor blues with V7–iv7. The 12-bar form in minor: V7 steps back down to iv7 on the way home. | keeps C♯ · F♯ → G♯ (+2), A → B (+2), E → E♯ (+1)
   Dmaj7 | ♭VImaj7 → V7 | in i7–iv7–i7–♭VImaj7–V7–i7 | blues | Minor blues with ♭VImaj7. ♭VImaj7 is one of the key’s own chords, and its root falls a half step to V7’s. | As in The Thrill Is Gone (B.B. King). | keeps C♯ · D → B (−3), F♯ → E♯ (−1), A → G♯ (−1)
@@ -5915,13 +5915,13 @@ Common chords to play next.
   Bm | ♭VImaj7 → iv | Down a 3rd | ♭VI and iv share two notes: both lean away from home. | two notes stay, ♭3 rises to 4 | keeps D–F♯ · A → B (+2), C♯ → D (+1)
   Bm7 | ♭VImaj7 → iv7 | Relative minor | To its relative minor, a quiet change of mood. Note by note: three notes stay; the 7th steps down to the new root. | keeps D–F♯–A · C♯ → B (−2)
   A | ♭VImaj7 → ♭III | Plagal motion | ♭VI–♭III is IV–I of the relative major. | keeps A–C♯ · D → C♯ (−1), F♯ → E (−2)
-  G♯ø7 | ♭VImaj7 → iiø7 | in i7–iv7–♭VII7–♭IIImaj7–♭VImaj7–iiø7–V7–i7 | jazz, soul | Circle of 5ths in minor. iv7–♭VII7–♭IIImaj7 is a ii–V–I of the relative major, iiø7–V7–i7 the minor key’s own. | As in Still Got the Blues (Gary Moore) and Autumn Leaves (a jazz standard). | keeps D–F♯ · A → G♯ (−1), C♯ → B (−2)
+  G♯ø7 | ♭VImaj7 → iiø7 | in i7–iv7–♭VII7–♭IIImaj7–♭VImaj7–iiø7–V7–i7 | jazz, soul | Circle of 5ths in minor. iv7–♭VII7–♭IIImaj7 is a ii–V–I of the relative major, iiø7–V7–i7 the minor key’s own. | As in Autumn Leaves (a jazz standard). | keeps D–F♯ · A → G♯ (−1), C♯ → B (−2)
   C♯7 | ♭VImaj7 → V7 | in i7–iv7–i7–♭VImaj7–V7–i7 | blues | Minor blues with ♭VImaj7. ♭VImaj7 is one of the key’s own chords, and its root falls a half step to V7’s. | As in The Thrill Is Gone (B.B. King). | keeps C♯ · D → B (−3), F♯ → E♯ (−1), A → G♯ (−1)
   F♯m | ♭VImaj7 → i | in i–♭III–♭VII–♭VI | home | pop, rock, folk | Three major chords of the key around a minor home. | keeps F♯–A–C♯ · D → C♯ (−1)
   G♯° | ♭VImaj7 → ii° | Descending fifth | ♭VI–ii°: one step of the circle of fifths toward V. | keeps D · F♯ → G♯ (+2), A → G♯ (−1), C♯ → B (−2)
 What leads here
 Chords that come before it in F♯ minor: the key’s own first, then those from outside.
-  Amaj7 | ♭IIImaj7 → ♭VImaj7 | Down a 5th | The root falls a 5th (up a 4th): the strongest root motion, one step around the circle of 5ths. | As in Still Got the Blues (Gary Moore) and Autumn Leaves (a jazz standard). | keeps A–C♯ · E → D (−2), G♯ → F♯ (−2)
+  Amaj7 | ♭IIImaj7 → ♭VImaj7 | Down a 5th | The root falls a 5th (up a 4th): the strongest root motion, one step around the circle of 5ths. | As in Autumn Leaves (a jazz standard). | keeps A–C♯ · E → D (−2), G♯ → F♯ (−2)
   E | ♭VII → ♭VImaj7 | Down a whole step | ♭VII–♭VI: the bass keeps falling, the middle of the Andalusian cadence i–♭VII–♭VI–V. | the Andalusian step: down a whole step | E → D (−2), G♯ → A (+1), B → A (−2)
   A | ♭III → ♭VImaj7 | Descending fifth | ♭III–♭VI in the circle of fifths. | keeps A–C♯ · E → D (−2)
   C♯7 | V7 → ♭VImaj7 | Deceptive cadence | The leading tone rises to the tonic note as before, but the bass steps up a half step to ♭6: ♭VI in place of i. | the deceptive cadence: the raised 7 still rises to 1, but 5 rises to ♭6 | keeps C♯ · E♯ → F♯ (+1), G♯ → A (+1), B → D (+3)
@@ -5976,7 +5976,7 @@ It is V7 of ♭III (E7 → A) and points there first. Home it only steps up, wit
 Where it goes
 Common chords to play next.
   A | ♭VII7 → ♭III | Secondary dominant | Its 3rd rises a half step to A: for a moment A is treated as home. | keeps E · G♯ → A (+1), B → A (−2), D → C♯ (−1)
-  Amaj7 | ♭VII7 → ♭IIImaj7 | Secondary dominant | As in Still Got the Blues (Gary Moore) and Autumn Leaves (a jazz standard). | keeps E–G♯ · B → A (−2), D → C♯ (−1)
+  Amaj7 | ♭VII7 → ♭IIImaj7 | Secondary dominant | As in Autumn Leaves (a jazz standard). | keeps E–G♯ · B → A (−2), D → C♯ (−1)
   F♯m | ♭VII7 → i | Deceptive resolution | home | It points at the chord a 5th below, but the bass steps up to F♯m instead. | E → F♯ (+2), G♯ → A (+1), B → A (−2), D → C♯ (−1)
   D | ♭VII7 → ♭VI | in i–♭VII–♭VI–V | flamenco, rock, pop | Andalusian cadence. The bass steps down from home to V. | keeps D · E → F♯ (+2), G♯ → A (+1), B → A (−2)
   Bm | ♭VII7 → iv | in i–♭VII–iv | rock, pop | Down a whole step, then a fall of a 4th to iv: natural minor throughout. | keeps B–D · E → D (−2), G♯ → F♯ (−2)
@@ -5985,7 +5985,7 @@ Common chords to play next.
 What leads here
 Chords that come before it in F♯ minor: the key’s own first, then those from outside.
   F♯m | i → ♭VII7 | Down a whole step | The bass steps down a whole step: the first step of the Andalusian cadence i–♭VII–♭VI–V. | the Andalusian descent begins: home steps down a whole step | F♯ → E (−2), A → G♯ (−1), C♯ → D (+1)
-  Bm7 | iv7 → ♭VII7 | Down a 5th | The root falls a 5th (up a 4th): the strongest root motion, one step around the circle of 5ths. | As in Still Got the Blues (Gary Moore) and Autumn Leaves (a jazz standard). | keeps B–D · F♯ → E (−2), A → G♯ (−1)
+  Bm7 | iv7 → ♭VII7 | Down a 5th | The root falls a 5th (up a 4th): the strongest root motion, one step around the circle of 5ths. | As in Autumn Leaves (a jazz standard). | keeps B–D · F♯ → E (−2), A → G♯ (−1)
   D | ♭VI → ♭VII7 | Up a whole step to ♭VII | ♭VI–♭VII, on the way back to i without a leading tone. | keeps D · F♯ → E (−2), A → G♯ (−1)
   Bm | iv → ♭VII7 | Descending fifth | iv–♭VII–♭III: the circle of fifths toward the relative major. | keeps B–D · F♯ → E (−2)
   A | ♭III → ♭VII7 | in i–♭VI–♭III–♭VII | pop, rock | The four-chord loop’s chords, with the minor chord as home. | keeps E · A → G♯ (−1), C♯ → D (+1)
@@ -6160,13 +6160,13 @@ Where it can go next.
   F♯ | IV → I | Plagal cadence | The “Amen” close: the root rises a 5th to home, and the key’s 4th falls to its 3rd. | keeps F♯ · B → A♯ (−1), D♯ → C♯ (−2)
   C♯m | IV → v | Up a whole step | The root rises a whole step. | B → C♯ (+2), D♯ → E (+1), F♯ → G♯ (+2)
   C♯ | IV → V | Up a whole step | The root rises a whole step. | B → C♯ (+2), D♯ → E♯ (+2), F♯ → G♯ (+2)
-  D | IV → ♭VI | in i–♭III–IV–♭VI | folk, rock | IV has the raised 6th, which ♭VI takes back. | As in White Room (Eric Clapton). | keeps F♯ · B → A (−2), D♯ → D (−1)
+  D | IV → ♭VI | in i–♭III–IV–♭VI | folk, rock | IV has the raised 6th, which ♭VI takes back. | keeps F♯ · B → A (−2), D♯ → D (−1)
 What leads here
 Chords that come before it in F♯ minor: the key’s own first, then those from outside.
   F♯7 | V7/IV → IV | Secondary dominant | Its 3rd rises a half step to B: for a moment B is treated as home. | keeps F♯ · A♯ → B (+1), C♯ → B (−2), E → D♯ (−1) | tritone: 6 half steps | +1 | −1 | A♯ | E | B | D♯
   F♯m | i → IV | Down a 5th | The root falls a 5th (up a 4th): the strongest root motion, one step around the circle of 5ths. | keeps F♯ · A → B (+2), C♯ → D♯ (+2)
   A | ♭III → IV | Up a whole step | The root rises a whole step. | A → B (+2), C♯ → D♯ (+2), E → F♯ (+2)
-  E | ♭VII → IV | Up a 5th | The root rises a 5th: the circle of 5ths run backward, a softer, lighter move. | As in White Room (Eric Clapton). | keeps B · E → D♯ (−1), G♯ → F♯ (−2)
+  E | ♭VII → IV | Up a 5th | The root rises a 5th: the circle of 5ths run backward, a softer, lighter move. | keeps B · E → D♯ (−1), G♯ → F♯ (−2)
   F♯mMaj7 | i(maj7) → IV | Down a 5th | The root falls a 5th (up a 4th): the strongest root motion, one step around the circle of 5ths. | keeps F♯ · A → B (+2), C♯ → D♯ (+2), E♯ → F♯ (+1)
   Bsus4 | IVsus4 → IV | Suspension | The 4th falls a half step to the 3rd: the suspension resolves. | keeps B–F♯ · E → D♯ (−1)
   C7 | subV7/IV → IV | Tritone substitute | The same tritone as the dominant 7th, with the bass a half step above the target. | C → B (−1), E → D♯ (−1), G → F♯ (−1), B♭ → B (+1)
@@ -6234,12 +6234,12 @@ Where it can go next.
   C♯ | ♭II → V | Neapolitan to dominant | A predominant a half step above home, usually in first inversion: its ♭2 (G) falls to the leading tone (E♯) and its ♭6 to 5 (C♯). Dark and dramatic, mostly in minor keys. | G → E♯ (−2), B → G♯ (−3), D → C♯ (−1)
   C♯7 | ♭II → V7 | Neapolitan to dominant | A predominant a half step above home, on its way to V7. Dark and dramatic. | keeps B · G → G♯ (+1), D → C♯ (−1)
   D | ♭II → ♭VI | Up a 5th | The root rises a 5th: the circle of 5ths run backward, a softer, lighter move. | keeps D · G → F♯ (−1), B → A (−2)
-  A | ♭II → ♭III | Up a whole step | The root rises a whole step. | As in A Tout le Monde (Marty Friedman). | G → A (+2), B → C♯ (+2), D → E (+2)
+  A | ♭II → ♭III | Up a whole step | The root rises a whole step. | G → A (+2), B → C♯ (+2), D → E (+2)
 What leads here
 Chords that come before it in F♯ minor: the key’s own first, then those from outside.
   D7 | V7/♭II → ♭II | Secondary dominant | Its 3rd rises a half step to G: for a moment G is treated as home. | keeps D · F♯ → G (+1), A → G (−2), C → B (−1) | tritone: 6 half steps | +1 | −1 | F♯ | C | G | B
   Bm | iv → ♭II | in iv–♭II–V–i | classical, film | ♭II, the Neapolitan, is a predominant a half step above home. | keeps B–D · F♯ → G (+1)
-  Bsus4 | IVsus4 → ♭II | in i–♭VII–IVsus4–♭II–♭III | rock | IVsus4 has no 3rd, so it is neither major nor minor; ♭II has the lowered 2nd, from outside natural minor. | As in A Tout le Monde (Marty Friedman). | keeps B · E → D (−2), F♯ → G (+1)
+  Bsus4 | IVsus4 → ♭II | in i–♭VII–IVsus4–♭II–♭III | rock | IVsus4 has no 3rd, so it is neither major nor minor; ♭II has the lowered 2nd, from outside natural minor. | keeps B · E → D (−2), F♯ → G (+1)
   G♯7 | subV7/♭II → ♭II | Tritone substitute | The same tritone as the dominant 7th, with the bass a half step above the target. | G♯ → G (−1), B♯ (C) → B (−1), D♯ → D (−1), F♯ → G (+1)
 Keys with this chord
 G major (I) · D major (IV) · C major (V)
@@ -6422,7 +6422,7 @@ Its tritone (3 and ♭7) leads it to the chord a fifth below. As the home chord 
 Outside F♯ minor · ♭VI7 · tritone substitute, to C♯
 Where it goes
 Where it can go next.
-  C♯ | Ger+6 → V | German augmented 6th (= subV7/V) | Heard as D7, but spelled D F♯ A B♯: the augmented 6th D–B♯ spreads outward by half steps onto the octave C♯, the dominant. Classical harmony’s strongest approach to V; jazz hears the same chord as the tritone substitute of V7/V. | D → C♯ (−1), F♯ → E♯ (−1), A → G♯ (−1), C → C♯ (+1)
+  C♯ | Ger+6 → V | German augmented 6th (= subV7/V) | Heard as D7, but spelled D F♯ A B♯: the augmented 6th D–B♯ spreads outward by half steps onto the octave C♯, the dominant. One of classical harmony’s strongest approaches to V; jazz hears the same chord as the tritone substitute of V7/V. | D → C♯ (−1), F♯ → E♯ (−1), A → G♯ (−1), C → C♯ (+1)
   C♯m | ♭VI7 → v | Tritone substitute | The same tritone as the dominant 7th, with the bass a half step above the target. | the tritone substitute: its root slides down a half step to 5 | D → C♯ (−1), F♯ → E (−2), A → G♯ (−1), C → C♯ (+1)
   G | ♭VI7 → ♭II | Secondary dominant | Its 3rd rises a half step to G, its 7th falls to G’s 3rd: for a moment G is treated as home. | keeps D · F♯ → G (+1), A → G (−2), C → B (−1)
   C♯7 | ♭VI7 → V7 | Tritone substitute | The same tritone as the dominant 7th, with the bass a half step above the target. | the tritone substitute: ♭6 slides down to 5 | D → C♯ (−1), F♯ → E♯ (−1), A → G♯ (−1), C → B (−1)
@@ -6703,14 +6703,14 @@ Common chords to play next.
 9 more
 What leads here
 Chords that come before it in A minor: the key’s own first, then those from outside.
-  E7 | V7 → i | Authentic cadence | Harmonic minor raises the 7th to make a leading tone; V7–i is the strongest close. | As in Still Got the Blues (Gary Moore) and Minor Swing (Django Reinhardt). | keeps E · G♯ → A (+1), B → C (+1), D → C (−2) | tritone: 6 half steps | +1 | −2 | G♯ | D | A | C
+  E7 | V7 → i | Authentic cadence | Harmonic minor raises the 7th to make a leading tone; V7–i is the strongest close. | As in Minor Swing (Django Reinhardt) and Blue Bossa (a jazz standard). | keeps E · G♯ → A (+1), B → C (+1), D → C (−2) | tritone: 6 half steps | +1 | −2 | G♯ | D | A | C
   E | V → i | Authentic cadence (V, no 7th) | The raised 7th still rises to the root and the bass falls a fifth; without the 7th there is no tritone, so the pull is plainer than V7’s. | keeps E · G♯ → A (+1), B → C (+1)
-  Dm | iv → i | Plagal cadence | The root is held as a common tone: a soft close. | As in Comfortably Numb (David Gilmour). | soft, plagal: ♭6 falls to 5 | keeps A · D → C (−2), F → E (−1)
+  Dm | iv → i | Plagal cadence | The root is held as a common tone: a soft close. | soft, plagal: ♭6 falls to 5 | keeps A · D → C (−2), F → E (−1)
   G | ♭VII → i | Subtonic cadence | From a whole step below with no leading tone; as ♭VI–♭VII–i it is the Aeolian cadence, common in rock and film. | As in Hallowed Be Thy Name (Dave Murray and Adrian Smith). | the subtonic cadence: ♭7 climbs a whole step to 1, with no leading tone | G → A (+2), B → C (+1), D → E (+2)
   G♯°7 | vii°7 → i | Leading-tone diminished 7th | As G♯°7 (G♯ B D F): its G♯, the leading tone, rises a half step to A, and the other notes step onto Am. | G♯ → A (+1), B → C (+1), D → C (−2), F → E (−1)
   Em | v → i | Natural-minor v | No leading tone, so its pull home is weak and modal: a succession more than a cadence. | natural minor's own v: its ♭7 is a whole step below 1, so it moves without pulling | keeps E · G → A (+2), B → C (+1)
   F | ♭VI → i | in i–♭III–♭VII–♭VI | pop, rock, folk | Three major chords of the key around a minor home. | As in Crazy on You (Nancy Wilson). | keeps A–C · F → E (−1)
-  C | ♭III → i | in i–♭VII–♭III–i | rock, blues, pop | ♭III, the relative major, stands between ♭VII and home, and holds two of home’s notes. | keeps C–E · G → A (+2)
+  C | ♭III → i | in i–♭VI–♭III | blues, pop, rock | With ♭III heard as home, the same three chords are vi–IV–I: which one is home is the player’s to hear. | keeps C–E · G → A (+2)
   + D7 | IV7 → i | Dorian IV back to i
   + D | IV → i | Dorian IV back to i
   + Am6 | i6 → i | in i–i(maj7)–i7–i6 | jazz, pop, film
@@ -6820,7 +6820,7 @@ Common chords to play next.
   Dm | ♭III → iv | Up a whole step | The root rises a whole step. | C → D (+2), E → F (+1), G → A (+2)
   G | ♭III → ♭VII | Up a 5th | The root rises a 5th: the circle of 5ths run backward, a softer, lighter move. | As in Cemetery Gates (Dimebag Darrell). | keeps G · C → B (−1), E → D (−2)
   E7 | ♭III → V7 | Up a 3rd | Back from the relative major: V7’s raised 7th turns the music to its minor home again. | keeps E · C → B (−1), G → G♯ (+1)
-  Am | ♭III → i | in i–♭VII–♭III–i | home | rock, blues, pop | R | ♭III, the relative major, stands between ♭VII and home, and holds two of home’s notes. | keeps C–E · G → A (+2)
+  Am | ♭III → i | in i–♭VI–♭III | home | blues, pop, rock | R | With ♭III heard as home, the same three chords are vi–IV–I: which one is home is the player’s to hear. | keeps C–E · G → A (+2)
   D | ♭III → IV | Up a whole step | The root rises a whole step. | C → D (+2), E → F♯ (+2), G → A (+2)
   F7 | ♭III → ♭VI7 | Descending fifth | ♭III–♭VI in the circle of fifths. | keeps C · E → F (+1), G → F (−2)
 What leads here
@@ -6901,7 +6901,7 @@ From Am: VL 3 · TD₁₂ 4.77
 Where it goes
 Common chords to play next.
   E | iv → V | Predominant to dominant | iv–V: a standard approach to the minor key’s dominant, V, which takes the raised 7th. | D → B (−3), F → E (−1), A → G♯ (−1)
-  Am | iv → i | Plagal cadence | home | The root is held as a common tone: a soft close. | As in Comfortably Numb (David Gilmour). | soft, plagal: ♭6 falls to 5 | keeps A · D → C (−2), F → E (−1)
+  Am | iv → i | Plagal cadence | home | The root is held as a common tone: a soft close. | soft, plagal: ♭6 falls to 5 | keeps A · D → C (−2), F → E (−1)
   Em | iv → v | Up a whole step | iv–v: predominant to the natural-minor dominant. | a whole step up between minor chords: motion without a pull | D → E (+2), F → G (+2), A → B (+2)
   E7 | iv → V7 | Predominant to dominant | iv–V: a standard approach to the minor key’s dominant, V, which takes the raised 7th. | As in Minor Swing (Django Reinhardt). | keeps D · F → E (−1), A → G♯ (−1)
   G | iv → ♭VII | Descending fifth | iv–♭VII–♭III: the circle of fifths toward the relative major. | keeps D · F → G (+2), A → B (+2)
@@ -6912,7 +6912,7 @@ Common chords to play next.
 What leads here
 Chords that come before it in A minor: the key’s own first, then those from outside.
   Am | i → iv | Tonic to subdominant | Home to the subdominant. | As in Minor Swing (Django Reinhardt). | keeps A · C → D (+2), E → F (+1)
-  F | ♭VI → iv | Down a 3rd | ♭VI and iv share two notes: both lean away from home. | As in Comfortably Numb (David Gilmour). | two notes stay, ♭3 rises to 4 | keeps F–A · C → D (+2)
+  F | ♭VI → iv | Down a 3rd | ♭VI and iv share two notes: both lean away from home. | two notes stay, ♭3 rises to 4 | keeps F–A · C → D (+2)
   C | ♭III → iv | Up a whole step | The root rises a whole step. | C → D (+2), E → F (+1), G → A (+2)
   AmMaj7 | i(maj7) → iv | Down a 5th | The root falls a 5th (up a 4th): the strongest root motion, one step around the circle of 5ths. | keeps A · C → D (+2), E → F (+1), G♯ → A (+1)
   G | ♭VII → iv | in i–♭VII–iv | rock, pop | Down a whole step, then a fall of a 4th to iv: natural minor throughout. | keeps D · G → F (−2), B → A (−2)
@@ -7068,7 +7068,7 @@ Chords that come before it in A minor: the key’s own first, then those from ou
   AmMaj7 | i(maj7) → V | Up a 5th | The root rises a 5th: the circle of 5ths run backward, a softer, lighter move. | keeps E–G♯ · A → G♯ (−1), C → B (−1)
   B° | ii° → V | Predominant to dominant | ii°–V: the minor-key ii–V. F → G♯ is an augmented 2nd. In part-writing F falls to E and the leading tone is reached from above. | keeps B · D → E (+2), F → G♯ (+3)
   B7 | V7/V → V | Secondary dominant | Its 3rd rises a half step to E: for a moment E is treated as home. | keeps B · D♯ → E (+1), F♯ → E (−2), A → G♯ (−1) | tritone: 6 half steps | +1 | −1 | D♯ | A | E | G♯
-  F7 | subV7/V → V | German augmented 6th (= subV7/V) | Heard as F7, but spelled F A C D♯: the augmented 6th F–D♯ spreads outward by half steps onto the octave E, the dominant. Classical harmony’s strongest approach to V; jazz hears the same chord as the tritone substitute of V7/V. | F → E (−1), A → G♯ (−1), C → B (−1), E♭ → E (+1)
+  F7 | subV7/V → V | German augmented 6th (= subV7/V) | Heard as F7, but spelled F A C D♯: the augmented 6th F–D♯ spreads outward by half steps onto the octave E, the dominant. One of classical harmony’s strongest approaches to V; jazz hears the same chord as the tritone substitute of V7/V. | F → E (−1), A → G♯ (−1), C → B (−1), E♭ → E (+1)
   + D♯°7 | ♯iv°7 → V | Leading-tone diminished 7th
   + B♭ | ♭II → V | Neapolitan to dominant
   + D | IV → V | Up a whole step
@@ -7142,9 +7142,9 @@ Bright and stable: home in a major key, and its I, IV and V.
 From Am: VL 1 · TD₁₂ 4.04
 Where it goes
 Common chords to play next.
-  G | ♭VI → ♭VII | Up a whole step to ♭VII | ♭VI–♭VII, on the way back to i without a leading tone. | As in Hallowed Be Thy Name (Dave Murray and Adrian Smith) and White Room (Eric Clapton). | F → G (+2), A → B (+2), C → D (+2)
+  G | ♭VI → ♭VII | Up a whole step to ♭VII | ♭VI–♭VII, on the way back to i without a leading tone. | As in Hallowed Be Thy Name (Dave Murray and Adrian Smith). | F → G (+2), A → B (+2), C → D (+2)
   E | ♭VI → V | Down a half step | ♭VI–V: the bass falls a half step onto the dominant, the last step of the Andalusian cadence i–♭VII–♭VI–V. | As in Sultans of Swing (Mark Knopfler). | F → E (−1), A → G♯ (−1), C → B (−1)
-  Dm | ♭VI → iv | Down a 3rd | R | ♭VI and iv share two notes: both lean away from home. | As in Comfortably Numb (David Gilmour). | two notes stay, ♭3 rises to 4 | keeps F–A · C → D (+2)
+  Dm | ♭VI → iv | Down a 3rd | R | ♭VI and iv share two notes: both lean away from home. | two notes stay, ♭3 rises to 4 | keeps F–A · C → D (+2)
   C | ♭VI → ♭III | Plagal motion | ♭VI–♭III is IV–I of the relative major. | As in Slow Dancing in a Burning Room (John Mayer). | keeps C · F → E (−1), A → G (−2)
   Am | ♭VI → i | in i–♭III–♭VII–♭VI | home | pop, rock, folk | L | Three major chords of the key around a minor home. | As in Crazy on You (Nancy Wilson). | keeps A–C · F → E (−1)
   B° | ♭VI → ii° | Descending fifth | ♭VI–ii°: one step of the circle of fifths toward V. | keeps F · A → B (+2), C → D (+2)
@@ -7238,14 +7238,14 @@ Common chords to play next.
   F | ♭VII → ♭VI | Down a whole step | ♭VII–♭VI: the bass keeps falling, the middle of the Andalusian cadence i–♭VII–♭VI–V. | As in Stairway to Heaven (Jimmy Page) and Sultans of Swing (Mark Knopfler). | the Andalusian step: down a whole step | G → F (−2), B → A (−2), D → C (−2)
   E | ♭VII → V | Down a 3rd | From ♭VII to V: the ♭7 rises to the leading tone. | keeps B · G → G♯ (+1), D → E (+2)
   Dm | ♭VII → iv | in i–♭VII–iv | rock, pop | Down a whole step, then a fall of a 4th to iv: natural minor throughout. | keeps D · G → F (−2), B → A (−2)
-  Dsus4 | ♭VII → IVsus4 | in i–♭VII–IVsus4–♭II–♭III | rock | IVsus4 has no 3rd, so it is neither major nor minor; ♭II has the lowered 2nd, from outside natural minor. | As in A Tout le Monde (Marty Friedman). | keeps G–D · B → A (−2)
+  Dsus4 | ♭VII → IVsus4 | in i–♭VII–IVsus4–♭II–♭III | rock | IVsus4 has no 3rd, so it is neither major nor minor; ♭II has the lowered 2nd, from outside natural minor. | keeps G–D · B → A (−2)
   A | ♭VII → I | Mixolydian cadence | The rock close: up a whole step to home, as in ♭VI → ♭VII → I. | G → A (+2), B → C♯ (+2), D → E (+2)
-  D | ♭VII → IV | Up a 5th | The root rises a 5th: the circle of 5ths run backward, a softer, lighter move. | As in White Room (Eric Clapton). | keeps D · G → F♯ (−1), B → A (−2)
+  D | ♭VII → IV | Up a 5th | The root rises a 5th: the circle of 5ths run backward, a softer, lighter move. | keeps D · G → F♯ (−1), B → A (−2)
   C7 | ♭VII → ♭III7 | on the way to F | C7 is the dominant 7th of F. | keeps G · B → C (+1), D → C (−2)
 What leads here
 Chords that come before it in A minor: the key’s own first, then those from outside.
   Am | i → ♭VII | Down a whole step | The bass steps down a whole step: the first step of the Andalusian cadence i–♭VII–♭VI–V. | As in Stairway to Heaven (Jimmy Page) and Sultans of Swing (Mark Knopfler). | the Andalusian descent begins: home steps down a whole step | A → G (−2), C → B (−1), E → D (−2)
-  F | ♭VI → ♭VII | Up a whole step to ♭VII | ♭VI–♭VII, on the way back to i without a leading tone. | As in Hallowed Be Thy Name (Dave Murray and Adrian Smith) and White Room (Eric Clapton). | F → G (+2), A → B (+2), C → D (+2)
+  F | ♭VI → ♭VII | Up a whole step to ♭VII | ♭VI–♭VII, on the way back to i without a leading tone. | As in Hallowed Be Thy Name (Dave Murray and Adrian Smith). | F → G (+2), A → B (+2), C → D (+2)
   C | ♭III → ♭VII | Up a 5th | The root rises a 5th: the circle of 5ths run backward, a softer, lighter move. | As in Cemetery Gates (Dimebag Darrell). | keeps G · C → B (−1), E → D (−2)
   Dm | iv → ♭VII | Descending fifth | iv–♭VII–♭III: the circle of fifths toward the relative major. | keeps D · F → G (+2), A → B (+2)
   Dsus4 | IVsus4 → ♭VII | Down a 5th | The root falls a 5th (up a 4th): the strongest root motion, one step around the circle of 5ths. | keeps D–G · A → B (+2)
@@ -7407,14 +7407,14 @@ iiø7 in A minor · subdominant
 Where it goes
 Common chords to play next.
   E | iiø7 → V | Predominant to dominant | ii°–V: the minor-key ii–V. | keeps B · D → E (+2), F → E (−1), A → G♯ (−1)
-  E7 | iiø7 → V7 | Minor ii–V | The ii–V of a minor key (iiø7 → V7 → i). The root falls a 5th; the ♭5, the key’s ♭6, falls a half step to the dominant’s root, and the 7th falls to its 3rd, the leading tone. | As in Still Got the Blues (Gary Moore) and Blue Bossa (a jazz standard). | keeps B–D · F → E (−1), A → G♯ (−1)
+  E7 | iiø7 → V7 | Minor ii–V | The ii–V of a minor key (iiø7 → V7 → i). The root falls a 5th; the ♭5, the key’s ♭6, falls a half step to the dominant’s root, and the 7th falls to its 3rd, the leading tone. | As in Blue Bossa (a jazz standard) and Autumn Leaves (a jazz standard). | keeps B–D · F → E (−1), A → G♯ (−1)
   C | iiø7 → ♭III | Leading-tone 7th | A dominant 9th without its root: every note steps into the major chord a half step up. | B → C (+1), D → C (−2), F → E (−1), A → G (−2)
 What leads here
 Chords that come before it in A minor: the key’s own first, then those from outside.
   Dm | iv → iiø7 | Within the predominant | keeps D–F–A
   F | ♭VI → iiø7 | Descending fifth | ♭VI–ii°: one step of the circle of fifths toward V. | keeps F–A · C → B (−1)
   Am | i → iiø7 | Tonic to predominant | Home to the predominant, on the way to V. | keeps A · C → B (−1), E → F (+1)
-  Fmaj7 | ♭VImaj7 → iiø7 | in i7–iv7–♭VII7–♭IIImaj7–♭VImaj7–iiø7–V7–i7 | jazz, soul | Circle of 5ths in minor. iv7–♭VII7–♭IIImaj7 is a ii–V–I of the relative major, iiø7–V7–i7 the minor key’s own. | As in Still Got the Blues (Gary Moore) and Autumn Leaves (a jazz standard). | keeps F–A · C → B (−1), E → D (−2)
+  Fmaj7 | ♭VImaj7 → iiø7 | in i7–iv7–♭VII7–♭IIImaj7–♭VImaj7–iiø7–V7–i7 | jazz, soul | Circle of 5ths in minor. iv7–♭VII7–♭IIImaj7 is a ii–V–I of the relative major, iiø7–V7–i7 the minor key’s own. | As in Autumn Leaves (a jazz standard). | keeps F–A · C → B (−1), E → D (−2)
   F♯ø7 | in i7–viø7–iiø7–V7 | jazz | Minor turnaround. viø7, on the raised 6th, holds all of home’s triad over a new bass. | keeps A · F♯ → F (−1), C → B (−1), E → D (−2)
 Stands in for
 Chords that can do the same job: swap one in for variety.
@@ -7447,7 +7447,7 @@ Soft and open: I and IV in jazz, ballads and bossa nova.
 ♭IIImaj7 in A minor · tonic
 Where it goes
 Common chords to play next.
-  Fmaj7 | ♭IIImaj7 → ♭VImaj7 | Down a 5th | The root falls a 5th (up a 4th): the strongest root motion, one step around the circle of 5ths. | As in Still Got the Blues (Gary Moore) and Autumn Leaves (a jazz standard). | keeps C–E · G → F (−2), B → A (−2)
+  Fmaj7 | ♭IIImaj7 → ♭VImaj7 | Down a 5th | The root falls a 5th (up a 4th): the strongest root motion, one step around the circle of 5ths. | As in Autumn Leaves (a jazz standard). | keeps C–E · G → F (−2), B → A (−2)
   F | ♭IIImaj7 → ♭VI | Descending fifth | ♭III–♭VI in the circle of fifths. | keeps C · E → F (+1), G → A (+2), B → C (+1)
   G | ♭IIImaj7 → ♭VII | Up a 5th | The root rises a 5th: the circle of 5ths run backward, a softer, lighter move. | keeps G–B · C → B (−1), E → D (−2)
   Am7 | ♭IIImaj7 → i7 | Relative minor | To its relative minor, a quiet change of mood. Note by note: three notes stay; the 7th steps down to the new root. | keeps C–E–G · B → A (−2)
@@ -7455,7 +7455,7 @@ Common chords to play next.
   D | ♭IIImaj7 → IV | in i–♭III–IV–♭VI | folk, rock | IV has the raised 6th, which ♭VI takes back. | C → D (+2), E → D (−2), G → F♯ (−1), B → A (−2)
 What leads here
 Chords that come before it in A minor: the key’s own first, then those from outside.
-  G7 | V7/♭III → ♭IIImaj7 | Secondary dominant | Its leading tone, B, is held as the new major 7th. | As in Still Got the Blues (Gary Moore) and Autumn Leaves (a jazz standard). | keeps G–B · D → C (−2), F → E (−1)
+  G7 | V7/♭III → ♭IIImaj7 | Secondary dominant | Its leading tone, B, is held as the new major 7th. | As in Autumn Leaves (a jazz standard). | keeps G–B · D → C (−2), F → E (−1)
   G | ♭VII → ♭IIImaj7 | Descending fifth | ♭VII is the dominant of the relative major. | keeps G–B · D → C (−2)
   Am | i → ♭IIImaj7 | Relative major | The same seven notes, re-rooted on the brighter chord. | brightening: same seven notes, re-rooted | keeps C–E · A → G (−2)
   F | ♭VI → ♭IIImaj7 | Plagal motion | ♭VI–♭III is IV–I of the relative major. | keeps C · F → E (−1), A → G (−2)
@@ -7502,7 +7502,7 @@ The same notes: F6/D .
 iv7 in A minor · subdominant
 Where it goes
 Common chords to play next.
-  G7 | iv7 → ♭VII7 | Down a 5th | The root falls a 5th (up a 4th): the strongest root motion, one step around the circle of 5ths. | As in Still Got the Blues (Gary Moore) and Autumn Leaves (a jazz standard). | keeps D–F · A → G (−2), C → B (−1)
+  G7 | iv7 → ♭VII7 | Down a 5th | The root falls a 5th (up a 4th): the strongest root motion, one step around the circle of 5ths. | As in Autumn Leaves (a jazz standard). | keeps D–F · A → G (−2), C → B (−1)
   E7 | iv7 → V7 | Predominant to dominant | iv7–V7: iv to the dominant, with 7ths. | keeps D · F → E (−1), A → G♯ (−1), C → B (−1)
   Am | iv7 → i | Plagal cadence, minor | home | In a minor key, iv falls back to i: the minor “Amen”. | keeps A–C · D → C (−2), F → E (−1)
   Am7 | iv7 → i7 | in i7–iv7–i7–♭VI7–V7–i7 | blues, jazz | Minor blues, in brief. ♭VI7 falls a half step to V7: every voice slides down one fret. | As in The Thrill Is Gone (B.B. King). | keeps A–C · D → E (+2), F → G (+2)
@@ -7568,7 +7568,7 @@ V7 in A minor · dominant
 Uses the raised 7th, G♯: the leading tone, a half step under A.
 Where it goes
 Common chords to play next.
-  Am | V7 → i | Authentic cadence | home | Harmonic minor raises the 7th to make a leading tone; V7–i is the strongest close. | As in Still Got the Blues (Gary Moore) and Minor Swing (Django Reinhardt). | keeps E · G♯ → A (+1), B → C (+1), D → C (−2)
+  Am | V7 → i | Authentic cadence | home | Harmonic minor raises the 7th to make a leading tone; V7–i is the strongest close. | As in Minor Swing (Django Reinhardt) and Blue Bossa (a jazz standard). | keeps E · G♯ → A (+1), B → C (+1), D → C (−2)
   Am7 | V7 → i7 | Authentic cadence | Harmonic minor raises the 7th to make a leading tone; V7–i is the strongest close. | As in The Thrill Is Gone (B.B. King). | keeps E · G♯ → G (−1), B → A (−2), D → C (−2)
   F | V7 → ♭VI | Deceptive cadence | The leading tone rises to the tonic note as before, but the bass steps up a half step to ♭6: ♭VI in place of i. | the deceptive cadence: the raised 7 still rises to 1, but 5 rises to ♭6 | E → F (+1), G♯ → A (+1), B → C (+1), D → C (−2)
   Dm7 | V7 → iv7 | in i7–iv7–i7–V7–iv7–i7 | blues | Minor blues with V7–iv7. The 12-bar form in minor: V7 steps back down to iv7 on the way home. | keeps D · E → F (+1), G♯ → A (+1), B → C (+1)
@@ -7581,7 +7581,7 @@ Chords that come before it in A minor: the key’s own first, then those from ou
   Dm | iv → V7 | Predominant to dominant | iv–V: a standard approach to the minor key’s dominant, V, which takes the raised 7th. | As in Minor Swing (Django Reinhardt). | keeps D · F → E (−1), A → G♯ (−1)
   F | ♭VI → V7 | Down a half step | ♭VI–V: the bass falls a half step onto the dominant, the last step of the Andalusian cadence i–♭VII–♭VI–V. | F → E (−1), A → G♯ (−1), C → B (−1)
   Am | i → V7 | To the dominant | Home straight to the dominant; a phrase that stops on V is a half cadence. | keeps E · A → G♯ (−1), C → B (−1)
-  Bø7 | iiø7 → V7 | Minor ii–V | The ii–V of a minor key (iiø7 → V7 → i). The root falls a 5th; the ♭5, the key’s ♭6, falls a half step to the dominant’s root, and the 7th falls to its 3rd, the leading tone. | As in Still Got the Blues (Gary Moore) and Blue Bossa (a jazz standard). | keeps B–D · F → E (−1), A → G♯ (−1)
+  Bø7 | iiø7 → V7 | Minor ii–V | The ii–V of a minor key (iiø7 → V7 → i). The root falls a 5th; the ♭5, the key’s ♭6, falls a half step to the dominant’s root, and the 7th falls to its 3rd, the leading tone. | As in Blue Bossa (a jazz standard) and Autumn Leaves (a jazz standard). | keeps B–D · F → E (−1), A → G♯ (−1)
   C | ♭III → V7 | Up a 3rd | Back from the relative major: V7’s raised 7th turns the music to its minor home again. | keeps E · C → B (−1), G → G♯ (+1)
   Am7 | i7 → V7 | in i7–iv7–i7–V7–iv7–i7 | blues | Minor blues with V7–iv7. The 12-bar form in minor: V7 steps back down to iv7 on the way home. | keeps E · A → B (+2), C → D (+2), G → G♯ (+1)
   Fmaj7 | ♭VImaj7 → V7 | in i7–iv7–i7–♭VImaj7–V7–i7 | blues | Minor blues with ♭VImaj7. ♭VImaj7 is one of the key’s own chords, and its root falls a half step to V7’s. | As in The Thrill Is Gone (B.B. King). | keeps E · F → D (−3), A → G♯ (−1), C → B (−1)
@@ -7646,13 +7646,13 @@ Common chords to play next.
   Dm | ♭VImaj7 → iv | Down a 3rd | ♭VI and iv share two notes: both lean away from home. | two notes stay, ♭3 rises to 4 | keeps F–A · C → D (+2), E → F (+1)
   Dm7 | ♭VImaj7 → iv7 | Relative minor | To its relative minor, a quiet change of mood. Note by note: three notes stay; the 7th steps down to the new root. | keeps F–A–C · E → D (−2)
   C | ♭VImaj7 → ♭III | Plagal motion | ♭VI–♭III is IV–I of the relative major. | keeps C–E · F → E (−1), A → G (−2)
-  Bø7 | ♭VImaj7 → iiø7 | in i7–iv7–♭VII7–♭IIImaj7–♭VImaj7–iiø7–V7–i7 | jazz, soul | Circle of 5ths in minor. iv7–♭VII7–♭IIImaj7 is a ii–V–I of the relative major, iiø7–V7–i7 the minor key’s own. | As in Still Got the Blues (Gary Moore) and Autumn Leaves (a jazz standard). | keeps F–A · C → B (−1), E → D (−2)
+  Bø7 | ♭VImaj7 → iiø7 | in i7–iv7–♭VII7–♭IIImaj7–♭VImaj7–iiø7–V7–i7 | jazz, soul | Circle of 5ths in minor. iv7–♭VII7–♭IIImaj7 is a ii–V–I of the relative major, iiø7–V7–i7 the minor key’s own. | As in Autumn Leaves (a jazz standard). | keeps F–A · C → B (−1), E → D (−2)
   E7 | ♭VImaj7 → V7 | in i7–iv7–i7–♭VImaj7–V7–i7 | blues | Minor blues with ♭VImaj7. ♭VImaj7 is one of the key’s own chords, and its root falls a half step to V7’s. | As in The Thrill Is Gone (B.B. King). | keeps E · F → D (−3), A → G♯ (−1), C → B (−1)
   Am | ♭VImaj7 → i | in i–♭III–♭VII–♭VI | home | pop, rock, folk | Three major chords of the key around a minor home. | keeps A–C–E · F → E (−1)
   B° | ♭VImaj7 → ii° | Descending fifth | ♭VI–ii°: one step of the circle of fifths toward V. | keeps F · A → B (+2), C → B (−1), E → D (−2)
 What leads here
 Chords that come before it in A minor: the key’s own first, then those from outside.
-  Cmaj7 | ♭IIImaj7 → ♭VImaj7 | Down a 5th | The root falls a 5th (up a 4th): the strongest root motion, one step around the circle of 5ths. | As in Still Got the Blues (Gary Moore) and Autumn Leaves (a jazz standard). | keeps C–E · G → F (−2), B → A (−2)
+  Cmaj7 | ♭IIImaj7 → ♭VImaj7 | Down a 5th | The root falls a 5th (up a 4th): the strongest root motion, one step around the circle of 5ths. | As in Autumn Leaves (a jazz standard). | keeps C–E · G → F (−2), B → A (−2)
   G | ♭VII → ♭VImaj7 | Down a whole step | ♭VII–♭VI: the bass keeps falling, the middle of the Andalusian cadence i–♭VII–♭VI–V. | the Andalusian step: down a whole step | G → F (−2), B → C (+1), D → C (−2)
   C | ♭III → ♭VImaj7 | Descending fifth | ♭III–♭VI in the circle of fifths. | keeps C–E · G → F (−2)
   E7 | V7 → ♭VImaj7 | Deceptive cadence | The leading tone rises to the tonic note as before, but the bass steps up a half step to ♭6: ♭VI in place of i. | the deceptive cadence: the raised 7 still rises to 1, but 5 rises to ♭6 | keeps E · G♯ → A (+1), B → C (+1), D → F (+3)
@@ -7707,7 +7707,7 @@ It is V7 of ♭III (G7 → C) and points there first. Home it only steps up, wit
 Where it goes
 Common chords to play next.
   C | ♭VII7 → ♭III | Secondary dominant | Its 3rd rises a half step to C: for a moment C is treated as home. | keeps G · B → C (+1), D → C (−2), F → E (−1)
-  Cmaj7 | ♭VII7 → ♭IIImaj7 | Secondary dominant | As in Still Got the Blues (Gary Moore) and Autumn Leaves (a jazz standard). | keeps G–B · D → C (−2), F → E (−1)
+  Cmaj7 | ♭VII7 → ♭IIImaj7 | Secondary dominant | As in Autumn Leaves (a jazz standard). | keeps G–B · D → C (−2), F → E (−1)
   Am | ♭VII7 → i | Deceptive resolution | home | It points at the chord a 5th below, but the bass steps up to Am instead. | G → A (+2), B → C (+1), D → C (−2), F → E (−1)
   F | ♭VII7 → ♭VI | in i–♭VII–♭VI–V | flamenco, rock, pop | Andalusian cadence. The bass steps down from home to V. | keeps F · G → A (+2), B → C (+1), D → C (−2)
   Dm | ♭VII7 → iv | in i–♭VII–iv | rock, pop | Down a whole step, then a fall of a 4th to iv: natural minor throughout. | keeps D–F · G → F (−2), B → A (−2)
@@ -7716,7 +7716,7 @@ Common chords to play next.
 What leads here
 Chords that come before it in A minor: the key’s own first, then those from outside.
   Am | i → ♭VII7 | Down a whole step | The bass steps down a whole step: the first step of the Andalusian cadence i–♭VII–♭VI–V. | the Andalusian descent begins: home steps down a whole step | A → G (−2), C → B (−1), E → F (+1)
-  Dm7 | iv7 → ♭VII7 | Down a 5th | The root falls a 5th (up a 4th): the strongest root motion, one step around the circle of 5ths. | As in Still Got the Blues (Gary Moore) and Autumn Leaves (a jazz standard). | keeps D–F · A → G (−2), C → B (−1)
+  Dm7 | iv7 → ♭VII7 | Down a 5th | The root falls a 5th (up a 4th): the strongest root motion, one step around the circle of 5ths. | As in Autumn Leaves (a jazz standard). | keeps D–F · A → G (−2), C → B (−1)
   F | ♭VI → ♭VII7 | Up a whole step to ♭VII | ♭VI–♭VII, on the way back to i without a leading tone. | keeps F · A → G (−2), C → B (−1)
   Dm | iv → ♭VII7 | Descending fifth | iv–♭VII–♭III: the circle of fifths toward the relative major. | keeps D–F · A → G (−2)
   C | ♭III → ♭VII7 | in i–♭VI–♭III–♭VII | pop, rock | The four-chord loop’s chords, with the minor chord as home. | keeps G · C → B (−1), E → F (+1)
@@ -7891,13 +7891,13 @@ Where it can go next.
   A | IV → I | Plagal cadence | The “Amen” close: the root rises a 5th to home, and the key’s 4th falls to its 3rd. | keeps A · D → C♯ (−1), F♯ → E (−2)
   Em | IV → v | Up a whole step | The root rises a whole step. | D → E (+2), F♯ → G (+1), A → B (+2)
   E | IV → V | Up a whole step | The root rises a whole step. | D → E (+2), F♯ → G♯ (+2), A → B (+2)
-  F | IV → ♭VI | in i–♭III–IV–♭VI | folk, rock | IV has the raised 6th, which ♭VI takes back. | As in White Room (Eric Clapton). | keeps A · D → C (−2), F♯ → F (−1)
+  F | IV → ♭VI | in i–♭III–IV–♭VI | folk, rock | IV has the raised 6th, which ♭VI takes back. | keeps A · D → C (−2), F♯ → F (−1)
 What leads here
 Chords that come before it in A minor: the key’s own first, then those from outside.
   A7 | V7/IV → IV | Secondary dominant | Its 3rd rises a half step to D: for a moment D is treated as home. | keeps A · C♯ → D (+1), E → D (−2), G → F♯ (−1) | tritone: 6 half steps | +1 | −1 | C♯ | G | D | F♯
   Am | i → IV | Down a 5th | The root falls a 5th (up a 4th): the strongest root motion, one step around the circle of 5ths. | keeps A · C → D (+2), E → F♯ (+2)
   C | ♭III → IV | Up a whole step | The root rises a whole step. | C → D (+2), E → F♯ (+2), G → A (+2)
-  G | ♭VII → IV | Up a 5th | The root rises a 5th: the circle of 5ths run backward, a softer, lighter move. | As in White Room (Eric Clapton). | keeps D · G → F♯ (−1), B → A (−2)
+  G | ♭VII → IV | Up a 5th | The root rises a 5th: the circle of 5ths run backward, a softer, lighter move. | keeps D · G → F♯ (−1), B → A (−2)
   AmMaj7 | i(maj7) → IV | Down a 5th | The root falls a 5th (up a 4th): the strongest root motion, one step around the circle of 5ths. | keeps A · C → D (+2), E → F♯ (+2), G♯ → A (+1)
   Dsus4 | IVsus4 → IV | Suspension | The 4th falls a half step to the 3rd: the suspension resolves. | keeps D–A · G → F♯ (−1)
   E♭7 | subV7/IV → IV | Tritone substitute | The same tritone as the dominant 7th, with the bass a half step above the target. | E♭ → D (−1), G → F♯ (−1), B♭ → A (−1), D♭ → D (+1)
@@ -7965,12 +7965,12 @@ Where it can go next.
   E | ♭II → V | Neapolitan to dominant | A predominant a half step above home, usually in first inversion: its ♭2 (B♭) falls to the leading tone (G♯) and its ♭6 to 5 (E). Dark and dramatic, mostly in minor keys. | B♭ → G♯ (−2), D → B (−3), F → E (−1)
   E7 | ♭II → V7 | Neapolitan to dominant | A predominant a half step above home, on its way to V7. Dark and dramatic. | keeps D · B♭ → B (+1), F → E (−1)
   F | ♭II → ♭VI | Up a 5th | The root rises a 5th: the circle of 5ths run backward, a softer, lighter move. | keeps F · B♭ → A (−1), D → C (−2)
-  C | ♭II → ♭III | Up a whole step | The root rises a whole step. | As in A Tout le Monde (Marty Friedman). | B♭ → C (+2), D → E (+2), F → G (+2)
+  C | ♭II → ♭III | Up a whole step | The root rises a whole step. | B♭ → C (+2), D → E (+2), F → G (+2)
 What leads here
 Chords that come before it in A minor: the key’s own first, then those from outside.
   F7 | V7/♭II → ♭II | Secondary dominant | Its 3rd rises a half step to B♭: for a moment B♭ is treated as home. | keeps F · A → B♭ (+1), C → B♭ (−2), E♭ → D (−1) | tritone: 6 half steps | +1 | −1 | A | E♭ | B♭ | D
   Dm | iv → ♭II | in iv–♭II–V–i | classical, film | ♭II, the Neapolitan, is a predominant a half step above home. | keeps D–F · A → B♭ (+1)
-  Dsus4 | IVsus4 → ♭II | in i–♭VII–IVsus4–♭II–♭III | rock | IVsus4 has no 3rd, so it is neither major nor minor; ♭II has the lowered 2nd, from outside natural minor. | As in A Tout le Monde (Marty Friedman). | keeps D · G → F (−2), A → B♭ (+1)
+  Dsus4 | IVsus4 → ♭II | in i–♭VII–IVsus4–♭II–♭III | rock | IVsus4 has no 3rd, so it is neither major nor minor; ♭II has the lowered 2nd, from outside natural minor. | keeps D · G → F (−2), A → B♭ (+1)
   B7 | subV7/♭II → ♭II | Tritone substitute | The same tritone as the dominant 7th, with the bass a half step above the target. | B → B♭ (−1), D♯ → D (−1), F♯ → F (−1), A → B♭ (+1)
 Keys with this chord
 B♭ major (I) · F major (IV) · E♭ major (V)
@@ -8153,7 +8153,7 @@ Its tritone (3 and ♭7) leads it to the chord a fifth below. As the home chord 
 Outside A minor · ♭VI7 · tritone substitute, to E
 Where it goes
 Where it can go next.
-  E | Ger+6 → V | German augmented 6th (= subV7/V) | Heard as F7, but spelled F A C D♯: the augmented 6th F–D♯ spreads outward by half steps onto the octave E, the dominant. Classical harmony’s strongest approach to V; jazz hears the same chord as the tritone substitute of V7/V. | F → E (−1), A → G♯ (−1), C → B (−1), E♭ → E (+1)
+  E | Ger+6 → V | German augmented 6th (= subV7/V) | Heard as F7, but spelled F A C D♯: the augmented 6th F–D♯ spreads outward by half steps onto the octave E, the dominant. One of classical harmony’s strongest approaches to V; jazz hears the same chord as the tritone substitute of V7/V. | F → E (−1), A → G♯ (−1), C → B (−1), E♭ → E (+1)
   Em | ♭VI7 → v | Tritone substitute | The same tritone as the dominant 7th, with the bass a half step above the target. | the tritone substitute: its root slides down a half step to 5 | F → E (−1), A → G (−2), C → B (−1), E♭ → E (+1)
   B♭ | ♭VI7 → ♭II | Secondary dominant | Its 3rd rises a half step to B♭, its 7th falls to B♭’s 3rd: for a moment B♭ is treated as home. | keeps F · A → B♭ (+1), C → B♭ (−2), E♭ → D (−1)
   E7 | ♭VI7 → V7 | Tritone substitute | The same tritone as the dominant 7th, with the bass a half step above the target. | the tritone substitute: ♭6 slides down to 5 | F → E (−1), A → G♯ (−1), C → B (−1), E♭ → D (−1)

@@ -25,7 +25,7 @@ Progressions
 Songs players know, moved to C major.
 Classic and hard rock
 Angus and Malcolm Young, Joan Jett
-  You Shook Me All Night Long Angus and Malcolm Young, AC/DC C F G Verse. Original key: G major
+  You Shook Me All Night Long Angus and Malcolm Young, AC/DC C F C G Verse. Original key: G major
   I Love Rock ’n’ Roll Joan Jett, The Blackhearts C F G Chorus. Original key: E major
 Heavy metal
 Randy Rhoads
@@ -89,7 +89,7 @@ Jimmy Page, Mark Knopfler, Eddie Van Halen, Nancy Wilson
 Heavy metal
 James Hetfield, Tony Iommi, Dave Murray and Adrian Smith, Dimebag Darrell
   Nothing Else Matters James Hetfield, Metallica Am G F Verse. Original key: E minor
-  Paranoid Tony Iommi, Black Sabbath Am G C Am Verse. Original key: E minor
+  Paranoid Tony Iommi, Black Sabbath Am G C G Verse. Original key: E minor
   Hallowed Be Thy Name Dave Murray and Adrian Smith, Iron Maiden Am F G Am Much of the song. Original key: E minor
   Cemetery Gates Dimebag Darrell, Pantera Am C G F Opening and verse. Original key: F♯ minor
 Grunge and the 90s
@@ -137,7 +137,7 @@ Progressions
 Songs players know, moved to E♭ major.
 Classic and hard rock
 Angus and Malcolm Young, Joan Jett
-  You Shook Me All Night Long Angus and Malcolm Young, AC/DC E♭ A♭ B♭ Verse. Original key: G major
+  You Shook Me All Night Long Angus and Malcolm Young, AC/DC E♭ A♭ E♭ B♭ Verse. Original key: G major
   I Love Rock ’n’ Roll Joan Jett, The Blackhearts E♭ A♭ B♭ Chorus. Original key: E major
 Heavy metal
 Randy Rhoads

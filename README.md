@@ -30,7 +30,7 @@ Version 0.1 showed you the harmony. With 0.2 you make music with it.
 - **Your song goes with you**, as a link or as a file for Guitar Pro, notation programs or MIDI.
 - **Any chord to any chord**, drawn note by note on the map and finger by finger on the neck.
 - **A map with no edge**: drag it any way, or roll it up into a torus.
-- **37 songs guitarists know**, in any key.
+- **36 songs guitarists know**, in any key.
 - **The Blues view does all of this too.**
 
 Everything that changed is in the [release log](RELEASES.md).
@@ -90,7 +90,7 @@ torus, and in the book you can roll it up and turn it in your hands.
 
 ### Start from songs you know
 
-The Key tab shows what a key holds, ways to change to another key, and the chords of 37 songs, from Chuck Berry and
+The Key tab shows what a key holds, ways to change to another key, and the chords of 36 songs, from Chuck Berry and
 B.B. King to Metallica: hear them, see why they work, and put them in the Composer. A mode can be home too, D Dorian say,
 and everything then counts from D.
 

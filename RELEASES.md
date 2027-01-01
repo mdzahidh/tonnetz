@@ -9,7 +9,7 @@ someone coming back.
 - **Bring one you know.** Open a Guitar Pro or MusicXML file: its chords come up on the map and the neck.
 - **See any change of chord.** Pick two chords: what each note does, and where each finger goes.
 - **Take it with you.** Keep songs by name, share a link, print a chord chart, or save for Guitar Pro.
-- **Start from a classic.** The chords of 37 songs, from Chuck Berry to Metallica, in any key.
+- **Start from a classic.** The chords of 36 songs, from Chuck Berry to Metallica, in any key.
 
 **Coming next:** arpeggios and picking patterns, melodies and leads over your chords, lessons a teacher can send as a file, a left-handed neck, and a piano.
 
@@ -19,7 +19,7 @@ someone coming back.
 - **In and out.** Open a Guitar Pro or MusicXML file and see its chords on the map and the neck, strummed as in the file; where a song changes key, the map can follow it. Share your own song as a link, print it as a page to play from, or save it for Guitar Pro, for notation programs, or as MIDI. Put a capo on, or tune the guitar down to E♭ or lower: the same shapes sounding higher or lower, or the same sound from easier shapes.
 - **Any two chords.** Pick or build a chord, then where it goes: the map and the neck show what each note and each finger does. In the Blues too.
 - **The map goes round.** It has no edge any more: drag it any way, and the same notes and chords come round again. In the book you can roll it up into a torus, in 3D.
-- **The Key tab.** What a key holds, the chords of 37 songs guitarists know, from Chuck Berry to Metallica, in any key, and ways to change to another key.
+- **The Key tab.** What a key holds, the chords of 36 songs guitarists know, from Chuck Berry to Metallica, in any key, and ways to change to another key.
 - **For Intermediate and Advanced:** a mode can be home, and triads on every set of strings.
 
 ## 0.1 · 2026-12-19
