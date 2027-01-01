@@ -2,7 +2,7 @@
 // ids, for book.ts's lists. Kept apart so the parts' builders add to the lists without touching each other's lines.
 
 /** the figures (src/book/figures/partThree.ts) */
-export const FIGURES_35 = ['flip', 'move-diagram', 'neck-triads', 'dominant-of', 'tritone-pull', 'torus-3d', 'shared-tritone', 'rings', 'two-rulers',
+export const FIGURES_35 = ['flip', 'move-diagram', 'neck-triads', 'dominant-of', 'tritone-pull', 'torus-3d', 'map-on-neck', 'shared-tritone', 'rings', 'two-rulers',
   'five-boxes', 'neck-box', 'box-grips', 'neck-sixths', 'chord-scale', 'added-note', 'upper-triads', 'twelve-bars', 'blues-box', 'blues-fit',
   'guide-tones', 'two-shapes'] as const;
 /** the sounds (src/book/listen35.ts) */

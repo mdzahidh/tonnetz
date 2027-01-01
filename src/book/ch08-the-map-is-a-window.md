@@ -4,12 +4,13 @@ title: The map is a window
 part: "I · Why notes agree"
 order: 8
 question: So what am I looking at when I open this app?
-summary: The map is the grid of pure 5ths and major 3rds; a triangle is a chord (point up major, point down minor). The screen is a window on the endless grid, and the twelve frets fold it, so some notes and chords appear twice. The map draws the pure ties and counts by the frets.
+summary: The map is the grid of pure 5ths and major 3rds; a triangle is a chord (point up major, point down minor). The screen is a window on the endless grid, and the twelve frets fold it, so some notes and chords appear twice. Your fretboard is a strip of it, turned over. The map draws the pure ties and counts by the frets.
 needs: [ch03, ch05, ch06, ch07]
 after:
   - read a note, an edge and a triangle on the map
   - find a faded chord's twin, and say why there are two
   - say what the map draws (the pure grid) and what it counts by (the frets)
+  - find a triangle of the map under your hand, and say what changes between the G and B strings
 terms: [tonnetz, edge, triangle, twin, syntonic-comma, lesser-diesis, torus]
 next: ch09
 absorbs: [readingMap@grid]
@@ -103,6 +104,32 @@ and below it where that is negative. Check: (4, −1) → 7.82 + 13.69 = 21.51, 
 
 :::
 
+## Your fretboard is a strip of the map {#neck}
+
+A fretboard is a grid of the same twelve notes. So how does the map lie on it? Put a finger on C, the A string's 3rd fret, and take the map's two steps from there.
+
+- **A 5th up, to G:** the next lower string, same fret. (It is the G below your C, the same note an octave down.)
+- **A major 3rd up, to E:** the next higher string, one fret back.
+
+C, G and E are the corners of C's triangle, and now they are a shape under your hand: 3rd fret, 3rd fret, 2nd fret on the three lowest strings. Those two steps reach every spot on the neck, and no two spots are the same point of the map.
+
+::figure map-on-neck
+  > The strip of the map that is your fretboard, and a maple neck drawn as a real one is, its frets closer together as they go up. Press "Lay it on the neck", or move the slider. Pick a chord to light it wherever it lies, or click a triangle to hear it.
+
+The strip has to be turned over first: on a right-handed neck the map is seen in a mirror. Then it turns to lie along the strings, leans a little, and is squeezed onto the frets.
+
+It fits but for one seam. Every string is a 4th above the last, except B, which is a major 3rd above G. So between those two strings the map moves on one fret, and a chord shape that crosses them changes by a fret. Away from the seam, a triangle slid along the strings or across them keeps its shape.
+
+:::math The step from the map to the neck | Why does every spot get one point, and why the mirror?
+
+Number the strings upward from the low E. The point (a, b), a 5ths and b major 3rds from a note, lies b − a strings higher and b frets lower. Check it in half steps, with the strings a 4th (5 half steps) apart: 5·(b − a) − b = 4b − 5a, and −5 and 7 are the same note, so that is 7a + 4b.
+
+From strings and frets you can go back: b is the frets down, and a is b less the strings up. Whole numbers give whole numbers both ways, so every spot is one point and every point one spot, on a neck with strings and frets enough.
+
+The mirror is the sign. On the map, the turn from the 5th to the major 3rd is counterclockwise. On the neck, drawn with the nut at the left and the high E on top, the 5th points down and the major 3rd up and to the left: clockwise. No turning or leaning changes that; only turning the sheet over does. On a left-handed neck, its nut at the right, it needs no turning over.
+
+:::
+
 ## The agreement the map keeps
 
 So the map does two things at once, on purpose.
@@ -128,7 +155,7 @@ You have notes, intervals, chords, frets and a map. Now put a song on it. Why do
 
 ## In short
 
-{worked out} The map is the endless grid of pure 5ths and major 3rds, seen through a window; on the frets two walks return to the start, which folds the grid onto twelve notes and draws some notes twice, as twins.
+{worked out} The map is the endless grid of pure 5ths and major 3rds, seen through a window; on the frets two walks return to the start, which folds the grid onto twelve notes and draws some notes twice, as twins. A fretboard is a strip of the same map, turned over and leaned, with a step of one fret between the G and B strings.
 
 {practice} Drawing the pure grid while naming and counting by the frets is the app's choice, and so are the lengths and the angle of the drawing.
 
