@@ -1,6 +1,10 @@
 // The user's songs, kept by name in this browser (DO-40): every song worked on in the Composer stays here until it is taken off, so a second
 // song does not cost the first. No account and no server (ARCH D1): the browser's own storage, which the user is told. Pure but for the
-// storage handed in.
+// storage handed in. All of them go into one file, the user's own copy, and come back from it, here or in another browser (DO-41).
+import { isMeter } from './bars';
+import { capoFrom } from './capo';
+import { readSong } from './song';
+import { patternOf } from './strum';
 export interface Kept { id: string; title: string; row: string; meter: number; bpm: number; strum: string; flat: boolean; shuffle: boolean; capo: number;
   /** the home it is read from, as the page writes one: "7", "9m", "2-dorian"; "blues-9" in the Blues view */ where: string; /** when it was last worked on */ when: number }
 export const SHELF = 'tonnetz-songs';
@@ -19,6 +23,24 @@ export function shelve(store: Store, k: Kept, worked = true): boolean {
   return write(store, [{ ...k, when: worked || !was ? k.when : was.when }, ...l.filter(x => x.id !== k.id)]);
 }
 export function unshelve(store: Store, id: string) { const l = shelf(store); if (l.some(x => x.id === id)) write(store, l.filter(x => x.id !== id)); }
+
+/** all the songs as the text of a file */
+export const packed = (l: Kept[]) => JSON.stringify({ tonnetz: 'songs', version: 1, songs: l }, null, 1);
+/** the songs in such a file, each value read with care, since a file can come from anywhere; null: it is not one */
+export function unpacked(text: string, now: number): Kept[] | null {
+  let o: { tonnetz?: unknown; songs?: unknown } | null; try { o = JSON.parse(text); } catch { return null; }
+  if (o?.tonnetz !== 'songs' || !Array.isArray(o.songs)) return null;
+  return o.songs.filter(sound).map(k => { const meter = isMeter(Number(k.meter)) ? Number(k.meter) : 4, say = (v: unknown, n: number) => (typeof v === 'string' ? v.slice(0, n) : '');
+    return { id: k.id.slice(0, 40), title: say(k.title, 120), row: k.row, meter, bpm: Number(k.bpm) || 92, strum: patternOf(k.strum).id, flat: k.flat === true, shuffle: k.shuffle === true, capo: capoFrom(k.capo), where: say(k.where, 40), when: Math.min(Number(k.when) || 0, now) }; })
+    .filter(k => k.id && readSong(k.row, k.meter).length > 0);
+}
+/** a file's songs put with the ones here: one not here is added, one worked on later in the file takes the place of the one here, and one
+ *  worked on later here stays as it is. null: the browser would not keep them */
+export function gather(store: Store, from: Kept[]): { added: number; newer: string[]; had: number } | null {
+  const l = new Map(shelf(store).map(k => [k.id, k])), newer: string[] = []; let added = 0, had = 0;
+  for (const k of from) { const here = l.get(k.id); if (here && (here.when || 0) >= k.when) { had++; continue; } if (here) newer.push(k.id); else added++; l.set(k.id, k); }
+  return !added && !newer.length || write(store, [...l.values()]) ? { added, newer, had } : null;
+}
 export const newId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
 
 /** what a song is called in a list: its title; with none, its first chords, as a notebook calls a page by its first line */

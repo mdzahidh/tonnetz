@@ -1,6 +1,6 @@
 // The songs kept by name in this browser (DO-40): the list, a song put on it and taken off, what an untitled song is called, how long ago.
 import { describe, expect, it } from 'vitest';
-import { agoSaid, calledBy, newId, SHELF, shelf, shelve, unshelve, type Kept } from '../src/view/shelf';
+import { agoSaid, calledBy, gather, newId, packed, SHELF, shelf, shelve, unpacked, unshelve, type Kept } from '../src/view/shelf';
 
 const store = (first: Record<string, string> = {}) => { const m = new Map(Object.entries(first)); return { getItem: (k: string) => m.get(k) ?? null, setItem: (k: string, v: string) => { m.set(k, v); } }; };
 const song = (id: string, when: number, o: Partial<Kept> = {}): Kept => ({ id, title: '', row: 'C_F_G7', meter: 4, bpm: 92, strum: 'usual', flat: false, shuffle: false, capo: 0, where: '0', when, ...o });
@@ -31,6 +31,29 @@ describe('the songs kept (DO-40)', () => {
     expect(shelve(full, song('a', 1))).toBe(false); expect(shelve(store(), song('a', 1))).toBe(true);
   });
   it('ids do not repeat', () => { expect(new Set(Array.from({ length: 500 }, newId)).size).toBe(500); });
+});
+
+describe('all the songs in one file (DO-41)', () => {
+  const from = (l: Kept[], now = 1e6) => unpacked(packed(l), now)!;
+  it('what is saved comes back whole in an empty browser', () => {
+    const l = [song('a', 300, { title: 'Low tide', row: 'G_D_Em_C', bpm: 120, capo: 2, where: '7', shuffle: true }), song('b', 200, { meter: 3, where: 'blues-9' })], s = store();
+    expect(gather(s, from(l))).toEqual({ added: 2, newer: [], had: 0 }); expect(shelf(s)).toEqual(l);
+  });
+  it('opened twice, nothing changes; a song here and not in the file stays', () => {
+    const s = store(); shelve(s, song('a', 100)); shelve(s, song('mine', 50)); const was = shelf(s);
+    expect(gather(s, from([song('a', 100)]))).toEqual({ added: 0, newer: [], had: 1 }); expect(shelf(s)).toEqual(was);
+  });
+  it('of two versions of one song the later stays, whichever side it is on', () => {
+    const s = store(); shelve(s, song('a', 500, { row: 'G_C' })); shelve(s, song('b', 100, { row: 'A_D' }));
+    expect(gather(s, from([song('a', 400, { row: 'E_A' }), song('b', 200, { row: 'D_G' })]))).toEqual({ added: 0, newer: ['b'], had: 1 });
+    expect(Object.fromEntries(shelf(s).map(k => [k.id, k.row]))).toEqual({ a: 'G_C', b: 'D_G' });
+  });
+  it('another file is not taken for one, and a broken song is left out or made sound', () => {
+    for (const t of ['', '{', 'null', '[]', '{"songs":[]}', '{"tonnetz":"songs"}']) expect(unpacked(t, 1)).toBeNull();
+    const odd = { ...song('x', 9e15), meter: 99, bpm: 'fast', capo: 40, title: 7, strum: '<b>', where: null }, l = unpacked(JSON.stringify({ tonnetz: 'songs', songs: [null, { id: 'y' }, odd] }), 1000)!;
+    expect(l).toEqual([{ ...song('x', 1000), title: '', where: '' }]);      // (a clock that ran ahead does not win for ever)
+  });
+  it('a browser that will not keep them says so', () => { expect(gather({ getItem: () => null, setItem: () => { throw new Error('QuotaExceededError'); } }, [song('a', 1)])).toBeNull(); });
 });
 
 describe('what a song is called in the list', () => {

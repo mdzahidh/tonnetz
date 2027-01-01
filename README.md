@@ -110,7 +110,8 @@ Found something wrong, or have an idea? Use **Send feedback** in the app.
 ## Your privacy
 
 **Tonnetz runs only in your browser, on your own computer.** There is no server behind it. The chords, the sound and
-your files are made and read right there, and your songs are kept there. We never see them.
+your files are made and read right there, and your songs are kept there. We never see them. A browser may clear what it
+keeps, so save all your songs in one file now and then, from **Your songs**.
 
 - **Counted, without cookies:** visits, and how often the book, a view or a level is opened. Never your music.
 - **Shared only by you:** a link you copy holds its song, and feedback goes when you press Submit.

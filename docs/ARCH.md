@@ -68,7 +68,7 @@ Three rules hold the structure together:
 | `naming.ts` | The one namer (D8): a chord's name in a key (`nameIn`, by the map's rule), a note's (`noteIn`), names moved to another key (`moveNames`), and Guitar Pro's plain letters read back (`fromPlain`). A chord built on the map, put on the strings by hand or read from a file gets its name here |
 | `instrument.ts` | The guitar between a chord and the song (D8), pure: the shape a chord gets when none is asked for (`usualGrip`, `shapeFor`), whether a shape plays a chord (`plays`), the notes a shape gives (`pitches`), a shape as text, and how far a hand slides |
 | `capo.ts` | The one capo (F314): its fret, read by the player, the neck and the files. The song keeps it; names and frets are the shapes' everywhere, and what sounds is worked out in one place each: `play.ts` for the ear, `overCapo` in `score.ts` for the files |
-| `shelf.ts` | The songs kept by name (DO-40): the list in the browser's storage (`tonnetz-songs`: each song's row, count, tempo, strum, capo, title, the home it is read from as the address writes one, and when it was last worked on), a song put on it and taken off, what an untitled song is called. Pure but for the storage handed in. The Composer's one stored song (`tonnetz-row`) is still the song open in this tab, and now says which of the list it is; the one song once kept "from before" is moved onto the list on a first visit |
+| `shelf.ts` | The songs kept by name (DO-40): the list in the browser's storage (`tonnetz-songs`: each song's row, count, tempo, strum, capo, title, the home it is read from as the address writes one, and when it was last worked on), a song put on it and taken off, what an untitled song is called; all of them as one file's text and back, each value checked, the later of two versions kept (DO-41; `download.ts` hands any file to the browser). Pure but for the storage handed in. The Composer's one stored song (`tonnetz-row`) is still the song open in this tab, and now says which of the list it is; the one song once kept "from before" is moved onto the list on a first visit |
 | `chart.ts`, `chartPage.ts` | The song as a chord chart (F315): what stands in each bar, pure; and the page it is drawn on, over the app and alone on paper. Loaded when it is asked for |
 | `composer.ts` | The Composer, over the neck in the dock in both views, each folding by itself: tools, timeline, keys, drag. A chord’s shape is kept with it and drawn by the neck. It tells `main.ts` which chord is chosen and is told nothing back but what to add. The neck shows a chosen chord's own shape by `askShape` (`neckDock.ts`) |
 | `keyPanel.ts` | The key's view, shown while nothing is picked: chords by job, progressions, endings, chords from outside, Change key |
@@ -259,6 +259,9 @@ time, and no server stands behind it. GitHub Pages hosts it as it is.
 
 **What would reopen it:** a goal that needs one of the rows above. Then the backend is added for that feature
 alone, as a small service beside the static page, and the app must still work in full without it.
+
+**To be looked at again for v0.3 (Zahid, 2026-12-31):** whether the app is also installed, as an app of its own, and whether
+songs are kept on a server as well as in the browser (D15 in the roadmap). Until that is decided, D1 stands as written.
 
 **What keeps the door open at no cost today:** state stays serializable (a key, a view, a chord, a level and,
 later, a progression can be written as an address or a file), and the theory stays in pure modules with no

@@ -28,7 +28,8 @@ import { H, S } from './svg';
 import { pcOf, pretty } from './theory';
 import { laidOut, soundOf, timed } from './timed';
 import { readRow, roomIn } from './typed';
-import { agoSaid, calledBy, newId, shelf, shelve, unshelve, type Kept } from './shelf';
+import { gather, packed, unpacked, agoSaid, calledBy, newId, shelf, shelve, unshelve, type Kept } from './shelf';
+import { download } from './download';
 import type { Key } from './transitions';
 
 export interface Offer { c: TypedChord; what: string }
@@ -306,13 +307,25 @@ export function makeComposer(host: Host) {
       return H('div', { class: 'csong' }, line(() => turnTo(k), H('b', {}, called1), H('span', {}, `${host.whereSaid(k.where)} · ${n} chord${n === 1 ? '' : 's'} · ${agoSaid(k.when, now)}`)), off); });
     return [H('div', { class: 'ctypes' }, name), ...(song.slots.length || title ? [line(() => turnTo(null), H('b', {}, 'New song'), H('span', {}, stays ? 'This one stays in your songs' : ''))] : []),
       ...(rows.length ? [H('div', { class: 'csaves csonglist', role: 'group', 'aria-label': 'Your songs' }, H('span', {}, 'Your songs'), ...rows)] : []),
-      H('p', { class: 'csongs-note' }, 'Kept in this browser only. To carry a song elsewhere, save a file or copy a link.')];
+      H('div', { class: 'csaves csongfile', role: 'group', 'aria-label': 'All your songs in one file' }, ...(keptSongs().length ? [line(saveAll, H('b', {}, 'Save all my songs'), H('span', {}, 'In one file'))] : []), line(() => { menu = null; drawBar(); pickFile.click(); }, H('b', {}, 'Open saved songs …'), H('span', {}, 'They join the songs here'))),
+      H('p', { class: 'csongs-note' }, 'Your songs are kept in this browser only, and a browser may clear them: Safari does when you have used it for seven days without coming here. A file keeps them safe, and opens in any browser.')];
+  }
+  /** all the songs kept, in one file of the user's own (DO-41) */
+  function saveAll() { const l = keptSongs(), d = new Date(), two = (n: number) => String(n).padStart(2, '0'); menu = null; drawBar(); el.focus({ preventScroll: true }); download(`Tonnetz songs ${d.getFullYear()}-${two(d.getMonth() + 1)}-${two(d.getDate())}.json`, 'application/json', packed(l)); }
+  /** and back from it, or from another browser's */
+  async function gatherFrom(f: File) {
+    const from = unpacked(await f.text(), Date.now()); if (!from) { tellFile(`${f.name} is not a file of songs saved here.`); return; } if (!from.length) { tellFile(`${f.name} has no song in it.`); return; }
+    let r: ReturnType<typeof gather> = null; try { r = gather(localStorage, from); } catch { /* no storage */ } if (!r) { tellFile('This browser would not keep these songs.'); return; }
+    // (the song open here, worked on since in another browser: as it is there)
+    const now = r.newer.includes(id) && mine ? keptSongs().find(k => k.id === id) : null; if (now) turnTo(now); else drawBar();
+    const n = r.newer.length, songs = (x: number) => `${x} song${x === 1 ? '' : 's'}`;
+    tellFile([r.added ? `${songs(r.added)} added to Your songs.` : '', n ? `${songs(n)} brought up to date: the file had the later version.` : '', r.had ? (r.added || n ? `${songs(r.had)} already here, left as ${r.had === 1 ? 'it is' : 'they are'}.` : 'Every song in the file is already here. Nothing was changed.') : ''].filter(Boolean).join(' '));
   }
   // ---- a song from another program (F272)
   /** the count and feel a song was played in, kept with it where a file has changed them, for undo */
   interface Held { meter: number; bpm: number; shuffle: boolean; strum: string; flat: boolean; title: string; capo: number; id: string }
   const feels = new WeakMap<Song, Partial<Held>>(), feel = (): Held => ({ meter, bpm, shuffle, strum, flat, title, capo: capo(), id });
-  const pickFile = H('input', { type: 'file', accept: '.gp,.gpx,.gp5,.gp4,.gp3,.musicxml,.mxl,.xml', hidden: '' }) as HTMLInputElement; el.append(pickFile);
+  const pickFile = H('input', { type: 'file', accept: '.gp,.gpx,.gp5,.gp4,.gp3,.musicxml,.mxl,.xml,.json', hidden: '' }) as HTMLInputElement; el.append(pickFile);
   pickFile.addEventListener('change', () => { const f = pickFile.files?.[0]; pickFile.value = ''; if (f) void openFrom(f); });
   const openLine = () => line(() => { menu = null; drawBar(); pickFile.click(); }, H('b', {}, 'Open a file …'), H('span', {}, 'Guitar Pro or MusicXML'));
   /** one line under the bar: what is being read, what came in and how it differs from the file, or why nothing did */
@@ -324,7 +337,7 @@ export function makeComposer(host: Host) {
   let brought: { o: Opened; slots: Slot[] } | null = null, asking = 0, /** what is said of the file, once more: closed, its other tracks are still to be had (F299) */ again1 = () => {};
   async function openFrom(f: File) {
     const me = ++asking; halt(); tellFile(H('span', { class: 'spin', 'aria-hidden': 'true' }), ` Reading ${f.name} …`);
-    try { const o = await (await import('./openFile')).openFile(f); if (me === asking) bring(o, 0); }
+    try { if (/\.json$/i.test(f.name)) { await gatherFrom(f); return; } const o = await (await import('./openFile')).openFile(f); if (me === asking) bring(o, 0); }
     catch (e) { if (me === asking) tellFile(e instanceof Error && e.name === 'Unread' ? e.message : `${f.name} could not be opened. Check the connection and try again.`); }
   }
   /** a song to try (F288), in place of what is here, as a file's */
