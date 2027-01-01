@@ -22,6 +22,8 @@ export const RT = (3 * H) / TAU, RR = (12 * L3) / TAU;
 const flat = homeMap(0, '', 1), W = { center: 0, bottom: keyWindow(flat).bottom - 1 }, MODEL = torusModel(flat, 0, '', W), MID = W.bottom + 1.5;
 const bare = (names: string[]) => ordered(names)[0].replace(/\s*\(.*$/, '').replace(/♯♯/g, '𝄪').replace(/♭♭/g, '𝄫');
 export interface Tri { kind: TriKind; a: number; b: number; name: string; own: boolean }
+/** home, C, the note lit at first */
+export const HOME_PC = 0;
 export interface Note { a: number; b: number; pc: number; name: string; home: boolean }
 export const TRIS: Tri[] = MODEL.triangles.map(t => ({ kind: t.place[0], a: t.place[1], b: t.place[2], name: bare(t.names), own: !t.faded }));
 export const NOTES: Note[] = MODEL.notes.map(n => ({ a: n.a, b: n.b, pc: fret([n.a, n.b]), name: bare(n.names), home: n.root }));
@@ -155,7 +157,7 @@ function nameSheet(): { pic: HTMLCanvasElement; cells: number; at: Map<string, [
     c.fillStyle = '#f00'; c.font = `${note ? 600 : 700} ${note ? 68 : 60}px Inter, system-ui, -apple-system, "Segoe UI", sans-serif`; c.fillText(s, x, y + 3, note ? 108 : 150); });
   return { pic, cells, at };
 }
-const INK = { paper: '--map-bg', ink: '--map-ink', major: '--maj-soft', minor_: '--min-soft', accent: '--accent', pick: '--mv-from', onAccent: '--on-ink' } as const;
+const INK = { paper: '--map-bg', ink: '--map-ink', major: '--maj-soft', minor_: '--min-soft', accent: '--accent', pick: '--mv-from', home: '--home', onAccent: '--on-ink' } as const;
 
 /** the sheet drawn with WebGL 2 on a canvas; null where the browser has none */
 export function glPainter(label: string): Painter | null {
@@ -198,7 +200,7 @@ export function glPainter(label: string): Painter | null {
       for (const [k, x] of Object.entries(colors)) if (p.u(k)) g.uniform3fv(p.u(k), x); }
     g.useProgram(kit.sheet.p); g.uniform3fv(kit.sheet.u('way'), way); g.uniform1f(kit.sheet.u('picked'), v.way === 'all' ? 0 : 1); g.disable(g.BLEND); g.depthMask(true); g.bindVertexArray(kit.sheetVao); g.drawArrays(g.TRIANGLES, 0, kit.corners);
     const order = backToFront(v, c); for (const { b, k, from } of kit.lists) { g.bindBuffer(g.ARRAY_BUFFER, b); g.bufferSubData(g.ARRAY_BUFFER, 0, new Float32Array(order.flatMap(i => from.slice(i * k, i * k + k)))); }
-    g.useProgram(kit.name.p); g.uniform1f(kit.name.u('half_'), 0.5); g.uniform1f(kit.name.u('cells'), kit.cells); g.uniform1f(kit.name.u('lit'), v.lit); g.enable(g.BLEND); g.blendFunc(g.ONE, g.ONE_MINUS_SRC_ALPHA); g.depthMask(false); g.bindVertexArray(kit.nameVao); g.drawArraysInstanced(g.TRIANGLES, 0, kit.quad, kit.names); g.depthMask(true); g.bindVertexArray(null);
+    g.useProgram(kit.name.p); g.uniform1f(kit.name.u('half_'), 0.5); g.uniform1f(kit.name.u('cells'), kit.cells); g.uniform1f(kit.name.u('lit'), v.lit); if (v.lit === HOME_PC) g.uniform3fv(kit.name.u('pick'), colors.home);   /* (home is red, as on the map: F387) */ g.enable(g.BLEND); g.blendFunc(g.ONE, g.ONE_MINUS_SRC_ALPHA); g.depthMask(false); g.bindVertexArray(kit.nameVao); g.drawArraysInstanced(g.TRIANGLES, 0, kit.quad, kit.names); g.depthMask(true); g.bindVertexArray(null);
   };
   el.addEventListener('webglcontextlost', e => { e.preventDefault(); kit = null; });
   el.addEventListener('webglcontextrestored', () => { if (last) draw(...last); });
