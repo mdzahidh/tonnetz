@@ -14,7 +14,7 @@ import { chordInBlues, noteInBlues } from '../src/models/bluesContext';
 import { bluesMoves } from '../src/models/bluesMoves';
 import { pitchName, pitches } from '../src/models/pitch';
 import { homeRoot, keyNotes, tonicName, type Key, type ModeName } from '../src/models/scales';
-import { jobIn, keyChords, readIn, type ChordCtx } from '../src/view/chordRead';
+import { jobIn, keyChords, keySpelling, readIn, type ChordCtx } from '../src/view/chordRead';
 import { nameGrip } from '../src/view/gripRead';
 import { voiceMoves } from '../src/view/transitions';
 
@@ -32,9 +32,9 @@ const degree = (k: Key, n: string) => { const d = degreeOver(k.tonic, n); return
 const ctxOf = (k: Key): ChordCtx => ({ key: k, keyName: called(k), homeName: k.tonic + k.kind, triad: null, row: null }), numeral = (k: Key, c: TypedChord) => jobIn(c, ctxOf(k), 'advanced')?.num ?? '';
 const shape = (c: TypedChord) => { const g = usualGrip(c); return g ? `${gripText(g)}: ${pitches(g).map(p => pitchName(p, c.notes)).join(' ')}` : 'no shape for one hand'; };
 export function aboutChord(given: TypedChord, k: Key): string[] {
-  const c = nameIn(given, k), out = foreign(k, c.notes), ctx: ChordCtx = { key: k, keyName: called(k), homeName: k.tonic + k.kind, triad: null, row: null }, r = readIn(c, ctx, 'advanced'), row = (m: { num?: string; term: string; other: { name: string } }) => `${m.other.name} (${m.term})`;
-  return [`${c.name} in ${called(k)}`, line('notes', c.notes.map((n, i) => (i < c.formula.length ? `${n} (${c.formula[i]})` : n)).join(' ')), line('in the key', c.notes.map(n => `${n} ${degree(k, n)}`).join(' ')),
-    line('numeral', numeral(k, c) || 'none'), line('place', isHome(k, c) ? 'home' : within(k, c.notes) ? `in the key${functionIn(k, c) ? `, ${functionIn(k, c)}` : ''}` : `outside: ${out.join(' ')} not the key’s`),
+  const c = nameIn(given, k), w = keySpelling(c, k), out = foreign(k, c.notes), ctx: ChordCtx = { key: k, keyName: called(k), homeName: k.tonic + k.kind, triad: null, row: null }, r = readIn(c, ctx, 'advanced'), row = (m: { num?: string; term: string; other: { name: string } }) => `${m.other.name} (${m.term})`;
+  return [`${c.name} in ${called(k)}`, line('notes', c.notes.map((n, i) => (i < c.formula.length ? `${n} (${c.formula[i]})` : n)).join(' ')), line('in the key', (w ?? c).notes.map(n => `${n} ${degree(k, n)}`).join(' ')), ...(w ? [line('written', `${w.name} in this key`)] : []),
+    line('numeral', numeral(k, w ?? c) || 'none'), line('place', isHome(k, c) ? 'home' : within(k, c.notes) ? `in the key${functionIn(k, c) ? `, ${functionIn(k, c)}` : ''}` : `outside: ${out.join(' ')} not the key’s`),
     ...sourcesOf(k, c).map(s => line('why', 'to' in s ? `${s.is}, toward ${noteIn((pcOf(k.tonic) + s.to) % 12, k)}${s.q}` : s.is)), line('scale', `${chordScale(c, k).name}: ${chordScale(c, k).how}`), line('usual shape', shape(c)),
     line('goes to', r.goes.slice(0, 8).map(row).join(', ') || 'nothing said'), line('led to by', r.leads.slice(0, 8).map(row).join(', ') || 'nothing said')];
 }

@@ -24,6 +24,8 @@ describe('asking the models (F337, SAY-10)', () => {
     const c = said('C in A blues'); for (const x of ['♭3, the blue third', 'over A7 ♭3: blue', 'over D7 ♭7: fit', 'fits in 3, the blue note in 7']) expect(c).toContain(x);
     expect(said('E7 D7 in A blues')).toContain('the blues retrogression'); expect(said('Db7 in Db')).toContain('D♭7 in D♭ major');
   });
-  it('a chord given by its notes, and a chord with no numeral of its own', () => { expect(said('C E G B A in C')).toContain('Cmaj7add13 in C major'); expect(said('G#m in C')).toContain('numeral none'); });
+  it('a chord given by its notes, and a chord with no numeral of its own', () => { expect(said('C E G B A in C')).toContain('Cmaj7add13 in C major'); expect(said('G#m in C')).toContain('numeral ♭vi'); expect(said('F# in C')).toContain('numeral none'); });
+  it('a chord the key writes by another name is counted by that name, as the panel and the map count it (F386)', () => {
+    for (const [q, xs] of [['B in Bbm', ['C♭ ♭2 E♭ 4 G♭ ♭6', 'written C♭', 'numeral ♭II']], ['B in Ab', ['C♭ ♭3 E♭ 5 G♭ ♭7', 'numeral ♭III']], ['E in Gb', ['F♭ ♭7 A♭ 2 C♭ 4', 'numeral ♭VII']]] as const) for (const x of xs) expect(said(q), q).toContain(x); });
   it('what it cannot read, it says so', () => { expect(said('Hm in C')).toContain('not a chord'); expect(said('C in Q')).toContain('not a key'); });
 });

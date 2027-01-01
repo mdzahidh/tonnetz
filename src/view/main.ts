@@ -1658,7 +1658,8 @@ function tellChord(name: string) {
   const c = readName(name);
   if (!c) return null;
   const key = keyOf(), b = settings.level === 'beginner', k = keySpelling(c, key, settings.level) ?? c, j = jobIn(k, chordCtx(null, null), settings.level), word = outsideWord(k, j, key);
-  return { notes: c.notes, num: b && word ? '' : j?.num ?? '', word: b && word ? 'outside' : word };
+  // (a note's number is the same at every level, F386: Beginner's panel keeps the one name, the map has the key's under it)
+  return { notes: c.notes, written: keySpelling(c, key)?.notes ?? null, num: b && word ? '' : j?.num ?? '', word: b && word ? 'outside' : word };
 }
 /** what lies over the map: the strip of its buttons, the neck, a move's card, a book open there (a tag keeps clear of it, F141) */
 const overMap = () => { const r = svg.getBoundingClientRect();

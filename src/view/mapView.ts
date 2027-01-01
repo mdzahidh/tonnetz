@@ -32,7 +32,7 @@ export interface Layers {
   scale: boolean;      // the key's outline, continued along its tritone
   color: 'off' | 'mm' | 'td' | 'vl' | 'fn';   // off: bare (the blues view); mm: major / minor; td, vl: the book's Parula code; fn: function in the key
   /** what a lit chord is in the key (F91, F100): its notes as it spells them, its numeral, and from outside the key the word why */
-  tell?: (name: string) => { notes: string[]; num: string; word: string } | null;
+  tell?: (name: string) => { notes: string[]; /** its notes as the key writes the chord, where that differs (C♭ E♭ G♭ for B in B♭ minor) */ written: string[] | null; num: string; word: string } | null;
   /** what lies over the map, on screen (F141) */
   over?: () => DOMRect[];
   /** the learner's level: how much the map says (Beginner: no faded names, one spelling per note, no fret counts) */
@@ -340,8 +340,10 @@ export function renderMap(svg: SVGSVGElement, m: MapModel, enc: Encoding, L: Lay
   const firstTri = (c: Pt[]) => { const by = (u: Pt, w: Pt) => { const da = w[0] - u[0], db = w[1] - u[1]; return Math.abs(da) + Math.abs(db) === 1 || da * db === -1 && Math.abs(da) === 1; };
     for (let i = 0; i < c.length; i++) for (let j = i + 1; j < c.length; j++) for (let k = j + 1; k < c.length; k++) if (by(c[i], c[j]) && by(c[j], c[k]) && by(c[i], c[k])) return [c[i], c[j], c[k]]; return null; };
   /** a note as a chord names it: its number in the key beside that name where players count it so (D♭, the ♭2), else
-   *  beside the map's own name under it (C♭ over B (7)) */
-  function noteWorn(nm: string, n: MapNote, at: string, alt: string) {
+   *  beside the map's own name under it (C♭ over B (7)). Where the key writes the chord by other names, the number stands with
+   *  those, under the chord's own: B over C♭ (♭2), the root of ♭II in B♭ minor, never B (♯1) (F386) */
+  function noteWorn(nm: string, n: MapNote, at: string, alt: string, written?: string[] | null) {
+    const w = written?.find(x => pcOf(x) === pcOf(nm)); if (w && drawn(w) !== drawn(nm)) { const d = keyDegree(w, ...L.home!); if (standardDegree(d)) return { num: '', other: `${drawn(w)} (${d})` }; }
     const f = fret([n.a, n.b]), deg = keyDegree(nm, ...L.home!), one = drawn(oneNoteName(n.names, f, ...L.home!)).match(/\((.*)\)$/)?.[1] ?? '', same = at === drawn(nm);
     const std = standardDegree(deg);
     return { num: std ? deg : same ? one : '', other: same ? alt : at + (std || !one ? '' : ` (${one})`) };
@@ -381,16 +383,16 @@ export function renderMap(svg: SVGSVGElement, m: MapModel, enc: Encoding, L: Lay
       put(e.g, (into, fill) => nameLines(into, x, y + FS * (e.place[0] === 'up' ? 0.25 : -0.1) * k, drawn(w.name), is.num, '',
         FS * 1.5 * k, 0.8 * k, { fill, 'text-anchor': 'middle' }, { fill, 'text-anchor': 'middle' }));
     }
-    for (const w of [wornSel, wornMove]) for (const nm of (w && L.tell(w.name)?.notes) ?? []) for (const p of w!.q.filter(p => fret(p) === pcOf(nm))) {
+    for (const w of [wornSel, wornMove]) { const told = w && L.tell(w.name); for (const nm of told?.notes ?? []) for (const p of w!.q.filter(p => fret(p) === pcOf(nm))) {
       const at0 = id(p), e = noteEls.find(n => id([n.a, n.b]) === at0), n = m.notes.find(n => id([n.a, n.b]) === at0);
       if (!e || !n || seen.has(e.g)) continue;
       seen.add(e.g);
       const at = own(e.g)[0]?.firstChild?.textContent ?? '', name = drawn(nm);
-      if (e.used && at === name) continue;
-      const { num, other } = noteWorn(nm, n, at, own(e.g)[1]?.textContent ?? ''), [x, y] = P(p);
+      if (e.used && at === name && !told!.written) continue;
+      const { num, other } = noteWorn(nm, n, at, own(e.g)[1]?.textContent ?? '', told!.written), [x, y] = P(p);
       put(e.g, into => nameLines(into, x, y + (n.root ? FS * 0.6 : 0), name, num, other, FS * (other ? 1.25 : 1.5), NR * 1.8,
         { fill: 'var(--map-ink)', 'text-anchor': 'middle' }, { fill: 'var(--mute)', 'text-anchor': 'middle' }));
-    }
+    } }
   }
 
   // why a lit chord from outside the key is there (F100), on a tag just outside its triangle (F141), in the color of its end
@@ -816,13 +818,14 @@ export function renderMap(svg: SVGSVGElement, m: MapModel, enc: Encoding, L: Lay
         S('text', { x, y: y + FS * 0.35, 'font-size': FS, 'font-weight': 700, fill: 'var(--map-ink)', 'text-anchor': 'middle', class: 'past' }, txt));
     }
   }
-  function pastNotes(layer: SVGElement, q: Pt[], ink: string, notes?: string[]) {
+  function pastNotes(layer: SVGElement, q: Pt[], ink: string, notes?: string[], name = '') {
+    const written = name ? L.tell?.(name)?.written : null;
     for (const p of q) if (!has.has(id(p))) {
       const [x, y] = P(p);
       layer.append(S('circle', { cx: x, cy: y, r: NR, fill: 'var(--map-note)', stroke: ink, 'stroke-width': FS * 0.12, 'stroke-dasharray': `${FS * 0.3} ${FS * 0.25}`, class: 'past' }));
       // (named and numbered as on the map: C♭ over B (7), F91)
       const nm = calledAs(p, notes), like = L.torus && L.home ? m.notes.find(n => n.used && fret([n.a, n.b]) === fret(p)) : undefined, g = S('g', { class: 'past' });
-      if (like) { layer.append(g); const at = drawn(oneNoteName(like.names, fret(p), ...L.home!)).replace(/ \(.*\)$/, ''), w = noteWorn(nm, like, at, '');
+      if (like) { layer.append(g); const at = drawn(oneNoteName(like.names, fret(p), ...L.home!)).replace(/ \(.*\)$/, ''), w = noteWorn(nm, like, at, '', written);
         nameLines(g, x, y, nm, w.num, w.other, FS * (w.other ? 1.25 : 1.5), NR * 1.8, { fill: 'var(--map-ink)', 'text-anchor': 'middle' }, { fill: 'var(--mute)', 'text-anchor': 'middle' }); }
       else layer.append(S('text', { x, y: y + NR * 0.08, 'font-size': FS * 0.8, 'font-weight': 600, fill: 'var(--map-ink)', 'text-anchor': 'middle', class: 'past' }, nm));
     }
@@ -839,7 +842,7 @@ export function renderMap(svg: SVGSVGElement, m: MapModel, enc: Encoding, L: Lay
    *  lattice neighbor in it on a thin line from the root, and every note of it on the map ringed, a note it adds
    *  (C → Cadd9: D) as much as one an arrow reaches */
   function drawOther(q: Pt[], ink: string, notes?: string[], name?: string) {
-    pastTris(gMoveBase, q, notes, name); pastNotes(gMove, q, ink, notes);
+    pastTris(gMoveBase, q, notes, name); pastNotes(gMove, q, ink, notes, name);
     const on = (p: Pt) => has.has(id(p));
     const adj = (u: Pt, w: Pt) => { const da = w[0] - u[0], db = w[1] - u[1];
       return (Math.abs(da) + Math.abs(db) === 1 || (da === 1 && db === -1) || (da === -1 && db === 1)); };
@@ -993,7 +996,7 @@ export function renderMap(svg: SVGSVGElement, m: MapModel, enc: Encoding, L: Lay
       gBase.append(S('line', { x1, y1, x2, y2, stroke: ink, 'stroke-width': FS * 0.12, 'stroke-dasharray': `${FS * 0.4} ${FS * 0.3}` }));
     }
     // its notes ringed (picked: only a note no edge reaches, as a picked note is ringed)
-    if (pick) all.forEach(q => pastNotes(gPick, q, ink, c.notes));
+    if (pick) all.forEach(q => pastNotes(gPick, q, ink, c.notes, c.name));
     // its name: inside its first triangle, under the map's own chord name; a chord with no triangle (sus,
     // diminished) at its middle, moved below any note circle it would sit on
     const mean = (ps: Pt[]) => ps.map(P).reduce(([x, y], [u, v]) => [x + u / ps.length, y + v / ps.length], [0, 0]);
