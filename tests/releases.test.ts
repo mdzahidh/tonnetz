@@ -2,7 +2,8 @@
 // The release log and what is shown of it (F140, DO-22).
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { RELEASES, unseen } from '../src/view/releases';
+import { releaseCard, RELEASES, unseen } from '../src/view/releases';
+import { SONGS } from '../src/view/songs';
 
 describe('the release log (F140, DO-22)', () => {
   it('has the version being built on top, each with a date and three to six lines in a musician’s words', () => {
@@ -10,6 +11,12 @@ describe('the release log (F140, DO-22)', () => {
     for (const r of RELEASES) { expect(r.date).toMatch(/^20\d\d-\d\d-\d\d$/); expect(r.lines.length).toBeGreaterThanOrEqual(3); expect(r.lines.length).toBeLessThanOrEqual(6); for (const [b, t] of r.lines) { expect(b).not.toBe(''); expect(b + t).not.toMatch(/\*|`|\bF\d+|refactor|\bbug|Zahid/i); } }
     expect(RELEASES.map(r => r.version)).toEqual([...RELEASES].map(r => r.version).sort((a, b) => Number(b.split('.')[1]) - Number(a.split('.')[1])));
   });
+  it('is short on the card, led by what matters most, and says what comes next (F330); the rest is for the reader of the log', () => {
+    const r = RELEASES[0]; expect(r.lines.length).toBeLessThanOrEqual(5); for (const [b, t] of r.lines) expect((b + t).length, b).toBeLessThan(115);
+    expect(r.next.length).toBeGreaterThan(40); expect(r.next.length).toBeLessThan(190); expect(r.next).not.toMatch(/20\d\d|0\.\d/);      // (a plan, no date and no version)
+    const card = releaseCard(false, () => {}, () => {}).textContent!; expect(card).toContain('Coming next'); expect(card).not.toContain('In detail'); expect(releaseCard(true, () => {}, () => {}).querySelectorAll('.ver-next').length).toBe(1);
+  });
+  it('the number of songs is the number there are, here and in the README', () => { const n = new Set(SONGS.flatMap(s => s.title ?? [])).size; for (const f of ['RELEASES.md', 'README.md']) for (const m of readFileSync(f, 'utf8').matchAll(/(\d+) songs/g)) expect(Number(m[1]), f).toBe(n); });
   it('is news only to someone who was here before, and once', () => {
     expect(unseen(RELEASES, null, false)).toEqual([]); expect(unseen(RELEASES, null, true).map(r => r.version)).toEqual(RELEASES.map(r => r.version).filter(v => v !== '0.1')); expect(unseen(RELEASES, RELEASES[0].version, true)).toEqual([]);
   });

@@ -27,10 +27,26 @@ Version 0.1 showed you the harmony. With 0.2 you make music with it.
 - **Your song goes with you**, as a link or as a file for Guitar Pro, notation programs or MIDI.
 - **Any chord to any chord**, drawn note by note on the map and finger by finger on the neck.
 - **A map with no edge**: drag it any way, or roll it up into a torus.
-- **36 songs guitarists know**, in any key.
+- **37 songs guitarists know**, in any key.
 - **The Blues view does all of this too.**
 
 Everything that changed is in the [release log](RELEASES.md).
+
+## Coming next
+
+Tonnetz is young, and today it speaks in chords. Next come single notes, and more ways to teach and learn with it:
+
+- **Arpeggios and picking patterns:** a chord played string by string, with a pattern you choose or make.
+- **Melodies, riffs and leads** over the chords, each note shown for what it is as it sounds: the 3rd of this chord, a
+  passing note, the ♭7 that wants to fall.
+- **Lessons in a file:** a teacher sends a song with their own words at the bars they are about, by any means they like. The
+  student opens it, plays with it and sends it back. Free, with no account and no server to set up.
+- **Words and sections:** lyrics over the chords, and a verse, a chorus and a bridge marked.
+- **More than one track** of a file, heard together.
+- **A left-handed neck**, and **a piano** beside the guitar.
+
+These are plans, not promises, and the order can change. Which would you use first? Tell us with **Send feedback** in the app,
+or in an [issue](https://github.com/mdzahidh/tonnetz/issues).
 
 ## What you can do with it
 
@@ -71,7 +87,7 @@ torus, and in the book you can roll it up and turn it in your hands.
 
 ### Start from songs you know
 
-The Key tab shows what a key holds, ways to change to another key, and the chords of 36 songs, from Chuck Berry and
+The Key tab shows what a key holds, ways to change to another key, and the chords of 37 songs, from Chuck Berry and
 B.B. King to Metallica: hear them, see why they work, and put them in the Composer. A mode can be home too, D Dorian say,
 and everything then counts from D.
 

@@ -74,7 +74,7 @@ Three rules hold the structure together:
 | `keyPanel.ts` | The key's view, shown while nothing is picked: chords by job, progressions, endings, chords from outside, Change key |
 | `progressions.ts` | The library: progressions and cadences in common use, by numerals, with mode, name, styles and level; a new one is a new row. `chordRead.ts` reads its links into the chord's lists, so a change inside a listed progression is a move at both its ends |
 | `songs.ts` | The songs of the Key tab (F142): title, guitarist, part, own key and genre, each on a row of `progressions.ts`; the chords' sources are in the feedback log |
-| `version.ts`, `releases.ts` | The version beside the app's name; and the release log (`RELEASES.md`, bundled at build time) with its card, fetched after the page: its newest entry is shown once to someone coming back |
+| `version.ts`, `releases.ts` | The version beside the app's name; and the release log (`RELEASES.md`, bundled at build time) with its card, fetched after the page: the short lines of its newest entry, and what comes next, is shown once to someone coming back |
 | `songKeys.ts` | Pure: the keys a song is in, read from its chords (F286): offered when a file is opened, never set by itself |
 | `demo.ts` | The song to try (F288), as an opened file gives one; fetched when its button is pressed |
 | `tour.ts` | The tour in a minute (F290): what to press next, lit on the map, through the app’s own picks and Composer; fetched after the page, on a first visit, or when asked for |

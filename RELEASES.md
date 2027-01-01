@@ -1,8 +1,19 @@
 # Release log
 
-What is new in each version of Tonnetz, newest first. The app shows the newest entry once to someone coming back.
+What is new in each version of Tonnetz, newest first. The app shows the first lines of the newest entry once to
+someone coming back.
 
 ## 0.2 · 2026-12-28
+
+- **Write a song.** Put chords in bars, give them a strum, and hear them on a recorded guitar.
+- **Bring one you know.** Open a Guitar Pro or MusicXML file: its chords come up on the map and the neck.
+- **See any change of chord.** Pick two chords: what each note does, and where each finger goes.
+- **Take it with you.** Keep songs by name, share a link, print a chord chart, or save for Guitar Pro.
+- **Start from a classic.** The chords of 37 songs, from Chuck Berry to Metallica, in any key.
+
+**Coming next:** arpeggios and picking patterns, melodies and leads over your chords, lessons a teacher can send as a file, a left-handed neck, and a piano.
+
+### In detail
 
 - **Compose.** New to the map? Build your first progression in a minute, or press Try a song to hear one. Put chords in a row in the Composer, or type them as a chart is written, in beats and bars of any length, and hear them strummed on a guitar, straight or as a shuffle; a chord can come in half a beat early. Make a strum of your own, muted strokes too, and give a verse or a chorus its own. Repeat a passage, move it to another key, or start from a 12-bar blues. Give a song a name and start another: your songs are kept in this browser, each with its key, tempo and capo, and all of them can be saved in one file, to keep safe or to open in another browser.
 - **In and out.** Open a Guitar Pro or MusicXML file and see its chords on the map and the neck, strummed as in the file; where a song changes key, the map can follow it. Share your own song as a link, print it as a page to play from, or save it for Guitar Pro, for notation programs, or as MIDI. Put a capo on: the same shapes sounding higher, or the same sound from easier shapes.
