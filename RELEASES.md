@@ -15,10 +15,8 @@ someone coming back.
 
 ### Known issues
 
-- **Sound in Safari.** It sometimes stops. Quit Safari and open it again.
-- **Songs kept in Safari.** Safari may clear them after seven days of use without a visit here. Save them in a file, from Your songs.
-- **Phones and small screens.** Tonnetz is made for a laptop or desktop screen. On a phone it is hard to use.
-- **Keyboard only.** The map cannot be reached with the keyboard. Type chords and notes in the Chord box instead.
+- **Sound may stop in Safari.** This is a Safari issue. Quit Safari and open it again.
+- **Safari may clear your songs** after seven days of use without a visit here. Save them in a file, from Your songs.
 
 ### In detail
 

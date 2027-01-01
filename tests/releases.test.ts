@@ -2,7 +2,7 @@
 // The release log and what is shown of it (F140, DO-22).
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { releaseCard, RELEASES, unseen } from '../src/view/releases';
+import { PRIVACY, releaseCard, RELEASES, unseen } from '../src/view/releases';
 import { SONGS } from '../src/view/songs';
 
 describe('the release log (F140, DO-22)', () => {
@@ -18,9 +18,13 @@ describe('the release log (F140, DO-22)', () => {
   });
   it('says what does not work yet, each with what to do about it, and the README says the same words (F380)', () => {
     const r = RELEASES[0]; expect(r.issues.length).toBeGreaterThan(0); expect(r.issues.length).toBeLessThanOrEqual(5);
-    for (const [b, t] of r.issues) { expect(b).toMatch(/\.$/); expect((b + t).length, b).toBeLessThan(140); expect(b + t).not.toMatch(/\*|`|\bF\d+|\bbug|Zahid/i); }
+    for (const [b, t] of r.issues) { expect(b).not.toBe(''); expect((b + t).length, b).toBeLessThan(140); expect(b + t).not.toMatch(/\*|`|\bF\d+|\bbug|Zahid/i); }
     const readme = /^## Known issues\n\n((?:- .+\n)+)/m.exec(readFileSync('README.md', 'utf8'))?.[1].trim().split('\n'); expect(readme).toEqual(r.issues.map(([b, t]) => `- **${b}**${t}`));
     const said = (all: boolean) => [...releaseCard(all, () => {}, () => {}).querySelectorAll('.ver-issues li')].map(e => e.textContent); expect(said(false)).toEqual(r.issues.map(x => x.join(''))); expect(said(true)).toEqual(said(false));
+  });
+  it('says where the app runs and the one thing it sends, on the card and in the README in the same words (F381, PLAT-5, PLAT-6)', () => {
+    expect(releaseCard(false, () => {}, () => {}).querySelector('.ver-privacy p')!.textContent).toBe(`${PRIVACY.where} ${PRIVACY.rest}`);
+    expect(readFileSync('README.md', 'utf8')).toContain(`## Your privacy\n\n**${PRIVACY.where}** ${PRIVACY.rest}\n`); for (const w of ['Umami', 'without cookies', 'anonymous', 'the book, a view or a level']) expect(PRIVACY.rest).toContain(w);
   });
   it('the number of songs is the number there are, here and in the README', () => { const n = new Set(SONGS.flatMap(s => s.title ?? [])).size; for (const f of ['RELEASES.md', 'README.md']) for (const m of readFileSync(f, 'utf8').matchAll(/(\d+) songs/g)) expect(Number(m[1]), f).toBe(n); });
   it('is news only to someone who was here before, and once', () => {

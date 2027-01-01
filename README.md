@@ -53,10 +53,8 @@ or in an [issue](https://github.com/mdzahidh/tonnetz/issues).
 
 ## Known issues
 
-- **Sound in Safari.** It sometimes stops. Quit Safari and open it again.
-- **Songs kept in Safari.** Safari may clear them after seven days of use without a visit here. Save them in a file, from Your songs.
-- **Phones and small screens.** Tonnetz is made for a laptop or desktop screen. On a phone it is hard to use.
-- **Keyboard only.** The map cannot be reached with the keyboard. Type chords and notes in the Chord box instead.
+- **Sound may stop in Safari.** This is a Safari issue. Quit Safari and open it again.
+- **Safari may clear your songs** after seven days of use without a visit here. Save them in a file, from Your songs.
 
 ## What you can do with it
 
@@ -135,12 +133,12 @@ Found something wrong, or have an idea? Use **Send feedback** in the app.
 
 ## Your privacy
 
-**Tonnetz runs only in your browser, on your own computer.** There is no server behind it. The chords, the sound and
-your files are made and read right there, and your songs are kept there. We never see them. A browser may clear what it
-keeps, so save all your songs in one file now and then, from **Your songs**.
+**Tonnetz runs only in your browser, on your own computer.** Your songs and files stay there, unless you share them. The only thing it sends on its own is an anonymous count of visits, and of how often the book, a view or a level is opened, by Umami, without cookies.
 
-- **Counted, without cookies:** visits, and how often the book, a view or a level is opened. Never your music.
-- **Shared only by you:** a link you copy holds its song, and feedback goes when you press Submit.
+- **Never counted:** your music, or anything you type, pick or play.
+- **Shared only by you:** a link you copy holds its song. **Send feedback** opens a form at Google with a link to what you were
+  looking at already filled in; nothing reaches us until you press Submit.
+- **Keep a copy:** a browser may clear what it keeps, so save all your songs in one file now and then, from **Your songs**.
 
 ## How it is built
 

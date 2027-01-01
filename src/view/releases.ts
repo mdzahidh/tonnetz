@@ -18,9 +18,11 @@ const num = (v: string) => { const [a = 0, b = 0] = v.split('.').map(Number); re
  *  (0.1), or never */
 export const unseen = (log: Release[], seen: string | null, usedBefore: boolean): Release[] => (seen === null && !usedBefore ? [] : log.filter(r => num(r.version) > num(seen ?? '0.1')));
 
+/** where the app runs and the one thing it sends (PLAT-5, PLAT-6, F381), in the README's words */
+export const PRIVACY = { where: 'Tonnetz runs only in your browser, on your own computer.', rest: 'Your songs and files stay there, unless you share them. The only thing it sends on its own is an anonymous count of visits, and of how often the book, a view or a level is opened, by Umami, without cookies.' };
 /** the card: the newest entry, or `all`; `close` and `more`: its ✕ and "Earlier versions" */
 export function releaseCard(all: boolean, close: () => void, more: () => void): HTMLElement {
   const x = closeButton('Close what is new'), b = H('button', { type: 'button', class: 'linklike' }, 'Earlier versions'); x.addEventListener('click', close); b.addEventListener('click', more);
   const list = (title: string, cls: string, lines: Release['lines']) => H('section', { class: cls }, H('h3', {}, title), H('ul', {}, ...lines.map(([b, t]) => H('li', {}, ...(b ? [H('b', {}, b)] : []), t)))), entry = (r: Release) => list(`Version ${r.version}${r.beta ? ' (beta)' : ''}`, 'ver-new', r.lines);
-  return H('div', { class: 'ver-card', role: 'dialog', 'aria-label': 'What is new' }, H('div', { class: 'ver-head' }, H('h2', {}, 'What is new'), x), ...(all ? RELEASES : RELEASES.slice(0, 1)).flatMap((r, i) => [entry(r), ...(!i && r.issues.length ? [list('Known issues', 'ver-issues', r.issues)] : []), ...(!i && r.next ? [H('p', { class: 'ver-next' }, H('b', {}, 'Coming next'), ' ', r.next[0].toUpperCase() + r.next.slice(1))] : [])]), ...(!all && RELEASES.length > 1 ? [b] : []));
+  return H('div', { class: 'ver-card', role: 'dialog', 'aria-label': 'What is new' }, H('div', { class: 'ver-head' }, H('h2', {}, 'What is new'), x), ...(all ? RELEASES : RELEASES.slice(0, 1)).flatMap((r, i) => [entry(r), ...(!i && r.issues.length ? [list('Known issues', 'ver-issues', r.issues)] : []), ...(!i && r.next ? [H('p', { class: 'ver-next' }, H('b', {}, 'Coming next'), ' ', r.next[0].toUpperCase() + r.next.slice(1))] : [])]), H('section', { class: 'ver-privacy' }, H('h3', {}, 'Your privacy'), H('p', {}, H('b', {}, PRIVACY.where), ' ', PRIVACY.rest)), ...(!all && RELEASES.length > 1 ? [b] : []));
 }
