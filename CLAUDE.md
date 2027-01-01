@@ -132,7 +132,7 @@ Zahid says which mode a session is in ("batch mode: F12–F15, then nightly"); w
 The policy and the log are `AUDIT.md`. In short:
 - Two kinds. **Automated:** `bin/audit`. **Review:** the musician's and teacher's read of the running app, against **What counts as correct**, in every key and at every level, written up in `audits/` with each finding in the register.
 - Run `bin/audit --quick` at the start of every development session; `bin/deploy` and the nightly run it in full.
-- **A High finding (a wrong statement shown to a user, a shape no hand can play, something broken in a key or at a level) is fixed at once, before other work.** The fix ships with a test that would have caught it.
+- **A High finding (a wrong statement shown to a user, a shape no hand can play, something broken in a key or at a level) is fixed at once, before other work.** The fix ships with a test that would have caught it, and the finding is closed with its cause (`audits/causes.md`): why it was there, whether there is more of the same, and the cause fixed, not only the case. So is a serious fault Zahid finds.
 - At each milestone, and after feedback has been taken in: the review audit over what changed, then the goal audit (`docs/GOALS.md` §7), logged in `AUDIT.md` §4.
 - A finding a script could have caught becomes a check or a ui-check scenario with its fix.
 

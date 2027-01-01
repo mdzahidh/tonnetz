@@ -24,7 +24,10 @@ ui-check scenario with its fix, so the same mistake cannot return unseen.
   some key or at some level; something that stops a first-time user; a locked file or number changed; a build
   that fails. **Fixed before any other work, even if its area is slated for a later milestone.** The fix
   ships with a test that would have caught it, moves the finding to Closed in the register, and adds a line
-  in §4. `bin/deploy` refuses to deploy while one is open.
+  in §4. **It is closed with its cause** (Zahid, 2026-12-31, F316), and so is a serious fault he finds: why it was
+  there, as one of the causes in [audits/causes.md](audits/causes.md) or a new one added to them (`Cause: two owners` in
+  the finding's status), with a look for more of the same. The cause is what gets fixed, not only the case.
+  `bin/deploy` refuses to deploy while one is open.
 - **Medium:** misleading, nonstandard or at the wrong level; teaches a habit a teacher would correct; the
   app's own model passed off as theory; a failing test; a built Must requirement with no automated test; a
   problem in the map. Fixed in the current milestone, or put on the [roadmap](ROADMAP.md) with its step.

@@ -48,6 +48,10 @@ describe('the map from goals to tests', () => {
   it('every ui-check scenario says in plain words what a user does and sees', () => {
     for (const s of SCENARIOS) expect(s.does.length, s.name).toBeGreaterThan(30);
   });
+  it('a High finding closed since 2027 says its cause, one that audits/causes.md names (F316)', () => {
+    const causes = [...readFileSync('audits/causes.md', 'utf8').matchAll(/^\| \*\*(.+?)\*\*/gm)].map(m => m[1]); expect(causes.length).toBeGreaterThan(4);
+    for (const l of readFileSync('audits/FINDINGS.md', 'utf8').split('\n')) { const day = /\| High \|.*fixed (20\d\d-\d\d-\d\d)/.exec(l)?.[1]; if (day && day >= '2027') expect(causes, l.slice(0, 80)).toContain(/Cause: ([^.;|]+?)\s*[.;|]/.exec(l)?.[1]); }
+  });
 });
 
 describe('a deploy runs only the checks that have not passed on its code (tools/process/passed.mjs)', () => {
