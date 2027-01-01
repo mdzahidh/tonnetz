@@ -2,7 +2,7 @@
 // standard notation (tab is the Guitar Pro file's), every note marked with its string and fret, the chord's name and its shape above, the strokes, ties, repeats, tempo and feel. Pure: gives the text.
 import { chordOf } from './chordRead';
 import { PROGRAM } from './midi';
-import { alterOf, scoreOf, signature, swung, UNIT, xml, type Beat, type Song4 } from './score';
+import { alterOf, keysIn, scoreOf, signature, swung, UNIT, xml, type Beat, type Song4 } from './score';
 import { gripOf, type Slot } from './song';
 
 const TYPE: Record<Beat['value'], string> = { 1: 'whole', 2: 'half', 4: 'quarter', 8: 'eighth', 16: '16th' };
@@ -26,6 +26,7 @@ function harmony(s: Slot): string {
     // (a chord no hand holds has its name, and no picture of a shape)
     + (g.length ? `<frame><frame-strings>6</frame-strings><frame-frets>${Math.max(4, top - first + 1)}</frame-frets><first-fret>${first}</first-fret>${g.map((f, i) => (f === null ? '' : `<frame-note><string>${6 - i}</string><fret>${f}</fret></frame-note>`)).join('')}</frame>` : '') + '</harmony>';
 }
+const NONE = '<harmony><root><root-step text="">C</root-step></root><kind text="N.C.">none</kind></harmony>';      // (the format wants a root even here: it is not shown)
 /** a string slid along, under a slur: not struck again where it arrives */
 const slide = (type: string, s: number) => `<slur type="${type}" number="${s + 1}"/><slide type="${type}" number="${s + 1}" line-type="solid"/>`;
 /** `was`: the strings the beat before slides on */
@@ -36,17 +37,17 @@ function beat(b: Beat, was: number[]): string {
     return `<note>${k ? '<chord/>' : ''}<pitch><step>${n.step}</step>${alter(n.alter)}<octave>${n.octave}</octave></pitch>${time}${tie.map(t => `<tie type="${t}"/>`).join('')}${look}${trip}${b.dead ? '<notehead>x</notehead>' : ''}<notations>${tie.map(t => `<tied type="${t}"/>`).join('')}${b.slid && was.includes(n.s) ? slide('stop', n.s) : ''}${b.slides.includes(n.s) ? slide('start', n.s) : ''}<technical>${b.stroke && !k ? `<${b.stroke}-bow/>` : ''}<string>${6 - n.s}</string><fret>${n.f}</fret></technical></notations></note>`; }).join('');
 }
 export function musicXmlOf(song: Song4): string {
-  const { slots, bpm, title, key, sound, capo = 0 } = song, bars = scoreOf(song), feels = swung(song, bars); let time = '';
+  const { slots, bpm, title, sound, capo = 0 } = song, bars = scoreOf(song), feels = swung(song, bars), keys = keysIn(song, bars); let time = '';
   let x0: number[] = [], x1: number[] = [];      // (the strings the beat before slides on)
   const measure = (b: (typeof bars)[number], i: number) => {
-    const now = String(b.time), beats = `<time><beats>${b.time[0]}</beats><beat-type>${b.time[1]}</beat-type></time>`, change = now !== time; time = now;
+    const now = String(b.time), beats = `<time><beats>${b.time[0]}</beats><beat-type>${b.time[1]}</beat-type></time>`, change = now !== time, k = keys[i], turn = !!i && (k.tonic !== keys[i - 1].tonic || k.kind !== keys[i - 1].kind), signed = `<key><fifths>${signature(k)}</fifths><mode>${k.mode ?? (k.kind ? 'minor' : 'major')}</mode></key>`; time = now;
     return `<measure number="${i + 1}">` + (b.open ? '<barline location="left"><bar-style>heavy-light</bar-style><repeat direction="forward"/></barline>' : '')
-      + (i ? change ? `<attributes>${beats}</attributes>` : '' : `<attributes><divisions>${UNIT}</divisions><key><fifths>${signature(key)}</fifths><mode>${key.mode ?? (key.kind ? 'minor' : 'major')}</mode></key>${beats}<clef><sign>G</sign><line>2</line><clef-octave-change>-1</clef-octave-change></clef>${capo ? `<transpose><chromatic>${capo}</chromatic></transpose>` : ''}</attributes>`
+      + (i ? change || turn ? `<attributes>${turn ? signed : ''}${change ? beats : ''}</attributes>` : '' : `<attributes><divisions>${UNIT}</divisions>${signed}${beats}<clef><sign>G</sign><line>2</line><clef-octave-change>-1</clef-octave-change></clef>${capo ? `<transpose><chromatic>${capo}</chromatic></transpose>` : ''}</attributes>`
         // (written as the hand plays it, and sounding higher: a part that transposes; the words say why)
         + (capo ? `<direction placement="above"><direction-type><words>Capo ${capo}</words></direction-type></direction>` : '')
         + `<direction placement="above"><direction-type><metronome><beat-unit>quarter</beat-unit><per-minute>${bpm}</per-minute></metronome></direction-type><sound tempo="${bpm}"/></direction>`)
       + (feels[i] && feels[i] !== feels[i - 1] ? `<direction placement="above"><direction-type><words>${feels[i] === 'eighths' ? 'Shuffle' : 'Shuffled sixteenths'}</words></direction-type></direction><sound><swing><first>2</first><second>1</second><swing-type>${feels[i] === 'eighths' ? 'eighth' : '16th'}</swing-type></swing></sound>` : '')
-      + b.beats.map(x => (x.chord === undefined ? '' : harmony(slots[x.chord])) + beat(x, [x0 = x1, x1 = x.slides][0])).join('')
+      + b.beats.map(x => (x.none ? NONE : x.chord === undefined ? '' : harmony(slots[x.chord])) + beat(x, [x0 = x1, x1 = x.slides][0])).join('')
       + (b.times > 2 ? `<direction placement="above"><direction-type><words>Play ${b.times} times</words></direction-type></direction>` : '')
       + (b.times > 1 ? `<barline location="right"><bar-style>light-heavy</bar-style><repeat direction="backward" times="${b.times}"/></barline>` : i === bars.length - 1 ? '<barline location="right"><bar-style>light-heavy</bar-style></barline>' : '') + '</measure>'; };
   return `<?xml version="1.0" encoding="UTF-8"?>\n<score-partwise version="4.0"><work><work-title>${xml(title)}</work-title></work><identification><encoding><software>Tonnetz</software></encoding></identification>`

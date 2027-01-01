@@ -7,14 +7,14 @@ import { keyOfSignature, slides, type Hit, type Sheet } from './sheet';
 Logger.logLevel = LogLevel.None;
 const TICKS = 960;      // to a quarter note
 export function sheetOfGp(bytes: Uint8Array): Sheet {
-  const score = importer.ScoreLoader.loadScoreFromBytes(bytes), first = score.masterBars[0], F = model.TripletFeel;
+  const score = importer.ScoreLoader.loadScoreFromBytes(bytes), first = score.masterBars[0], F = model.TripletFeel, home = score.tracks[0]?.staves[0]?.bars ?? [], chosen = home.some(b => b.keySignature || b.keySignatureType);
   return {
     title: [score.title, score.artist].filter(Boolean).join(', '), bpm: score.tempo, shuffle: score.masterBars.some(b => b.tripletFeel === F.Triplet8th || b.tripletFeel === F.Triplet16th),
     // (C major is what the program writes when nobody chose a key, so it says nothing)
     key: (k => (k && (k.keySignature || k.keySignatureType) ? keyOfSignature(k.keySignature, k.keySignatureType === model.KeySignatureType.Minor) : null))(score.tracks[0]?.staves[0]?.bars[0]),
     paces: score.masterBars.some(b => b.tempoAutomations.some(a => Math.abs(a.value - score.tempo) > 0.5)),
     jumps: score.masterBars.some(b => !!b.directions?.size),
-    bars: score.masterBars.map(b => ({ len: b.calculateDuration() / TICKS, time: [b.timeSignatureNumerator, b.timeSignatureDenominator], open: b.isRepeatStart && !(b === first && !score.masterBars.some(x => x.isRepeatEnd)), times: b.isRepeatEnd ? Math.max(2, b.repeatCount) : 1,
+    bars: score.masterBars.map((b, i) => ({ key: chosen && home[i] ? keyOfSignature(home[i].keySignature, home[i].keySignatureType === model.KeySignatureType.Minor) : null, len: b.calculateDuration() / TICKS, time: [b.timeSignatureNumerator, b.timeSignatureDenominator], open: b.isRepeatStart && !(b === first && !score.masterBars.some(x => x.isRepeatEnd)), times: b.isRepeatEnd ? Math.max(2, b.repeatCount) : 1,
       on: Array.from({ length: 8 }, (_, k) => k + 1).filter(k => b.alternateEndings >> (k - 1) & 1) })),
     parts: score.tracks.flatMap(t => t.staves.filter(s => !s.isPercussion).map((s, i) => { const strings = [...s.tuning].reverse().map(m => m + s.capo);
       return { name: t.name.trim() + (i ? ` (${i + 1})` : '') || 'Track', strings, capo: s.capo, up: 0, bars: slides(s.bars.map(bar => { const hits = new Map<number, Hit>();

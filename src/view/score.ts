@@ -10,7 +10,7 @@ import { broken } from './play';
 import { groups } from './bars';
 import { tonicName } from './homeMap';
 import { moveNames } from './naming';
-import { barsOf, repeatAt, slidBy, startOf, writtenOn, type Slot } from './song';
+import { barsOf, keyIn, repeatAt, slidBy, startOf, writtenOn, type Slot } from './song';
 import { pitches } from './instrument';
 import { patternOf, strummed, strumOf, swings } from './strum';
 import { pcOf } from './theory';
@@ -34,7 +34,7 @@ export interface Beat {
   from: boolean; on: boolean;
   stroke: 'down' | 'up' | null; /** let ring: a triad one note at a time */ ring: boolean; /** the strings muted: written with crosses */ dead: boolean; /** slid into from the beat before, not struck; and the beat it is slid from, on the strings that move (F295) */ slid: boolean; slides: number[];
   /** the slot whose chord starts here */
-  chord?: number }
+  chord?: number; /** the chord before ends here, and a rest begins: marked N.C., or a reader holds the chord on through it (V2C14) */ none?: true }
 export interface Bar { at: number; len: number; time: [number, number]; open: boolean; /** played so many times, back to the last open one */ times: number; beats: Beat[] }
 
 const FIFTHS: Record<string, number> = { F: -1, C: 0, G: 1, D: 2, A: 3, E: 4, B: 5 };
@@ -51,11 +51,11 @@ export function notesOf(name: string, g: Frets, up = 0): Note[] {
   const own = chordOf(name)!.notes; return g.flatMap((f, s) => { if (f === null) return []; const m = TUNING[s] + f + up, n = own.find(x => pcOf(x) === mod(m, 12))!, alter = alterOf(n); return [{ s, f, m, step: n[0], alter, octave: (m - alter - PC[n[0]]) / 12 - 1 }]; });
 }
 
-interface Stroke { at: number; to: number; notes: Note[]; stroke: Beat['stroke']; ring: boolean; dead?: boolean; slid?: boolean; chord?: number }
+interface Stroke { at: number; to: number; notes: Note[]; stroke: Beat['stroke']; ring: boolean; dead?: boolean; slid?: boolean; chord?: number; none?: true }
 function strokesOf(slots: Slot[], f: Feel, over?: Over): Stroke[] {
   let t = 0; const out: Stroke[] = [], bs = barsOf(slots, f.meter);
   slots.forEach((s, i) => {
-    const a = t, to = Math.round((t += s.beats) * UNIT), g = writtenOn(s), at = (x: number) => Math.round((a + x) * UNIT); if (!g || !s.name) { out.push({ at: at(0), to, notes: [], stroke: null, ring: false }); return; }
+    const a = t, to = Math.round((t += s.beats) * UNIT), g = writtenOn(s), at = (x: number) => Math.round((a + x) * UNIT); if (!g || !s.name) { out.push({ at: at(0), to, notes: [], stroke: null, ring: false, ...(!s.name && slots[i - 1]?.name ? { none: true as const } : {}) }); return; }
     const all = over ? notesOf(over.name(s.name), g, over.up) : notesOf(s.name, g), ms = pitches(g), one = oneByOne(s, f), slid = !!slidBy(slots, i) && !one && !oneByOne(slots[i - 1], f) && slots[i - 1].rep === s.rep && !out[out.length - 1].dead, p = patternOf(s.strum ?? f.strum), bar = strumOf(p, false);
     const hits: Omit<Stroke, 'to'>[] = one ? broken(ms, s.beats).map(x => ({ at: at(x.at), notes: [all[ms.indexOf(x.m)]], stroke: null, ring: true }))
       : bar ? strummed(ms, a, s.beats, bar, bs, 0, p.own && (slid || !s.slid), slid).map(h => ({ at: at(h.at), notes: h.up ? all.slice(-h.ms.length) : all, stroke: h.up ? 'up' : 'down', ring: false, dead: h.dead })) : [{ at: at(0), notes: all, stroke: null, ring: false }];
@@ -87,7 +87,7 @@ export function scoreOf({ slots, feel }: Pick<Song4, 'slots' | 'feel'>, over?: O
         else { let room = to - p; for (let q = Math.floor(p / 6) * 6 + 6; q < p + room; q += 6) if (triplet(q)) room = q - p;      // (up to the first triplet)
           if (o) room = Math.min(room, UNIT - o); else if (into) { let g = 0; for (const n of own.len === 4 ? [2, 2] : groups(own.len)) { g += n * UNIT; if (g > into) break; } room = Math.min(room, g - into); }      // (the middle of a bar of four is always seen, and the parts of a longer one)
           [n, value, dot] = VALUE.find(([v]) => v <= room)!; }
-        beats.push({ at: p - a, len: n, value, dot, trip: !!t, notes: x.notes, from: p === x.at, on: p + n < x.to && !!x.notes.length, stroke: p === x.at ? x.stroke : null, ring: x.ring, dead: !!x.dead, slid: !!x.slid && p === x.at, slides: [], ...(p === x.at && x.chord !== undefined ? { chord: x.chord } : {}) }); p += n;
+        beats.push({ at: p - a, len: n, value, dot, trip: !!t, notes: x.notes, from: p === x.at, on: p + n < x.to && !!x.notes.length, stroke: p === x.at ? x.stroke : null, ring: x.ring, dead: !!x.dead, slid: !!x.slid && p === x.at, slides: [], ...(p === x.at && x.chord !== undefined ? { chord: x.chord } : {}), ...(p === x.at && x.none ? { none: true as const } : {}) }); p += n;
       } }
     return { at: a, len, time: len % UNIT ? [len / 6, 8] : [len / UNIT, 4], open: reps.some(r => r.a === a), times: reps.find(r => r.z === z)?.n ?? 1, beats };
   });
@@ -98,6 +98,10 @@ export function scoreOf({ slots, feel }: Pick<Song4, 'slots' | 'feel'>, over?: O
 export function swung({ slots, feel: f }: Pick<Song4, 'slots' | 'feel'>, bars: Bar[]): ('eighths' | 'sixteenths' | null)[] {
   let t = 0; const at = slots.map(s => { const a = t * UNIT; t += s.beats; return { a, z: t * UNIT, by: swings(patternOf(s.strum ?? f.strum)) }; });
   return bars.map(b => (!f.shuffle ? null : at.some(s => s.by === 'sixteenths' && s.a < b.at + b.len && s.z > b.at) ? 'sixteenths' : 'eighths'));
+}
+/** the key each bar is in: a passage's own where it has one (D7), from the bar it holds the start of */
+export function keysIn({ slots, key }: Pick<Song4, 'slots' | 'key'>, bars: Bar[]): Song4['key'][] {
+  let t = 0; const ends = slots.map(s => (t += s.beats) * UNIT); return bars.map(b => keyIn(slots[ends.findIndex(z => z > b.at + 1e-6)]?.key ?? '') ?? key);
 }
 /** a name in plain letters, for a file's name or a program that has no sharp sign */
 export const ascii = (s: string) => s.replace(/♯|𝄪/g, x => (x === '♯' ? '#' : '##')).replace(/♭|𝄫/g, x => (x === '♭' ? 'b' : 'bb')).replace(/°/g, 'dim').replace(/ø/g, 'm7b5').replace(/[^\x20-\x7e]/g, '');

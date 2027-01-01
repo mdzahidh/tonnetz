@@ -11,7 +11,7 @@ import { openFile, Unread } from '../src/view/openFile';
 import type { Song4 } from '../src/view/score';
 import { readStruck } from '../src/view/sheet';
 import { schedule } from '../src/view/play';
-import { barsOf, gripOf, heardAs, isTriad, passes, readSong, writeSong } from '../src/view/song';
+import { barsOf, gripOf, heardAs, isTriad, keyIn, passes, readSong, writeSong } from '../src/view/song';
 import { gripText } from '../src/view/instrument';
 import { timed } from '../src/view/timed';
 import { PATTERNS } from '../src/view/strum';
@@ -31,6 +31,18 @@ describe('a file from another program (F272, COMP-10)', () => {
       for (const p of PATTERNS) for (const shuffle of [false, true]) { const s = song(r, { strum: p.id, shuffle, key: { tonic: 'G', kind: '' } }), want = writeSong(s.slots, 4), shapes = (x: Song4['slots']) => x.map(y => gripOf(y)?.join()).join(' ');
         for (const [n, f] of [['a.gp', guitarProOf(s)], ['a.musicxml', musicXmlOf(s)]] as const) { const { t, key } = await best(n, f); expect(row(t), `${n} ${p.id}`).toBe(row({ slots: readSong(want, 4), meter: 4 })); expect(shapes(t.slots), `${n} ${p.id} ${r}`).toBe(shapes(s.slots)); expect([t.bpm, t.meter, t.shuffle, key, t.told]).toEqual([92, 4, shuffle, { tonic: 'G', kind: '' }, []]); } }
     const three = await best('a.gp', guitarProOf(song('C_F_G7_C', { meter: 3 }))); expect([three.t.meter, row(three.t)]).toEqual([3, 'C_F_G7_C']);
+  });
+  it('V2C14: a rest after a chord in its bar comes back as a rest, and the chord after it', async () => {
+    for (const r of ['G.2_r.2_C', 'G.2_r.2_r_G.1_r.3_C', 'E7_r_A.3_r.1_E7', 'x2_C.2_r.2_end_F']) for (const strum of ['usual', 'downs']) { const s = song(r, { strum }); for (const [n, f] of [['a.gp', guitarProOf(s)], ['a.musicxml', musicXmlOf(s)]] as const) expect(row((await best(n, f)).t), `${n} ${strum}`).toBe(row({ slots: s.slots, meter: 4 })); }
+  });
+  it('V2C14: a passage keeps its key: written where it begins, and offered when the file is opened, by the shapes over a capo too', async () => {
+    for (const [r, keys] of [['k.G_G_C_D_G_k.Bb_Bb_Eb_F_Bb_k.G_G_D', ['G', 'B♭', 'G']], ['k.Em_Em_C_D_Em_k.Gm_Gm_Eb_F_Gm', ['Em', 'Gm']], ['k.C_C_G.3h_k.A_A.4h_D_E7_A', ['C', 'A']]] as const) for (const capo of [0, 2]) { const s = { ...song(r), capo }; s.key = keyIn(s.slots[0].key!)!;
+      for (const [n, f] of [['a.gp', guitarProOf(s)], ['a.musicxml', musicXmlOf(s)]] as const) { const { t } = await best(n, f), put = t.slots.map((_, i) => t.keys!.find(k => i >= k.from && i <= k.to)!.key); expect(t.stated, `${n} ${r} ${capo}`).toBe(true); expect(t.keys!.map(k => k.key), `${n} ${capo}`).toEqual([...keys]); expect(put, `${n} ${r} ${capo}`).toEqual(s.slots.map(x => x.key)); } }
+    // (in one key, or with no key chosen in the file: nothing is stated)
+    for (const k of ['G', 'C']) { const o = (await best('a.gp', guitarProOf(song('C_G_C_G', { key: { tonic: k, kind: '' } })))).t; expect([o.stated, o.written]).toEqual([false, null]); }
+  });
+  it('V2C14: a signature with no mode is read by its chords: one flat under Dm and A7 is D minor', async () => {
+    const s = song('k.Am_Am_Dm_E7_Am_k.Dm_Dm_Gm_A7_Dm'); s.key = { tonic: 'A', kind: 'm' }; expect((await best('a.xml', musicXmlOf(s).replace(/<mode>minor<\/mode>/g, ''))).t.keys!.map(k => k.key)).toEqual(['Am', 'Dm']);
   });
   it('every chord the app names comes back by its symbol alone from MusicXML', async () => {
     for (const t of CHORD_TYPES) for (const root of ['C', 'F♯', 'B♭']) { const n = chordOf(root + t.sym)!, x = musicXmlOf(song(writeSong([{ name: n.name, beats: 4 }], 4))).replace(/<note>.*<\/note>/s, '<note><rest/><duration>48</duration></note>'), got = chordOf((await best('a.xml', x)).t.slots[0].name!)!;

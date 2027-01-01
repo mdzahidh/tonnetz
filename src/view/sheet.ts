@@ -17,6 +17,7 @@ import { barFor, readBar, strumsOf, type Read as Strum } from './sheetStrum';
 import { ownId } from './strum';
 import { pcOf } from './theory';
 import type { Key } from './transitions';
+import type { Stretch } from './songKeys';
 import { fingersFor, LAST_FRET, threeOn, TUNING } from './voicings';
 
 /** a note struck: its pitch as it sounds, and its string (0 the lowest) and fret where the file gives them */
@@ -29,10 +30,10 @@ export function slides(bars: Hit[][]): Hit[][] {
   for (const h of bars.flatMap(b => [...b].sort((x, y) => x.at - y.at))) { if (h.slid) { if (was && slideOf(shape(was), shape(h), true)) delete h.strike; else delete h.slid; } if (h.notes.length || h.strike) was = h.strike?.dead ? null : h; }
   return bars;
 }
-export interface SheetBar { /** in quarter notes */ len: number; time: [number, number]; open: boolean; /** played so many times, back to the last open one */ times: number; /** a first or second ending: the times round it is played */ on: number[] }
+export interface SheetBar { /** in quarter notes */ len: number; time: [number, number]; open: boolean; /** played so many times, back to the last open one */ times: number; /** a first or second ending: the times round it is played */ on: number[]; /** the key its signature says, where the file says one */ key?: Sheet['key'] }
 export interface Part { name: string; /** its open strings as they sound, the lowest first, a capo counted in; none: not a fretted part */ strings: number[]; capo: number; /** written for a transposing instrument: how much higher it sounds than written */ up: number; bars: Hit[][] }
 export interface Sheet { title: string; /** quarter notes a minute; 0: not said */ bpm: number; shuffle: boolean; key: { tonic: string; kind: '' | 'm' } | null; /** jumps by D.C., D.S. or a coda */ jumps: boolean; /** its tempo changes on the way */ paces?: boolean; bars: SheetBar[]; parts: Part[] }
-export interface Taken { slots: Slot[]; /** the beats of its bars; a passage counted otherwise has its own on its slots */ meter: number; bpm: number; shuffle: boolean; /** the song's strum; null: it is not strummed */ strum: string | null; /** the fret of the capo its shapes are played over; 0: none */ capo: number; /** the key it is written in is that of the shapes, not of what sounds: so far above them */ keyUp: number; /** what a reader must know of how it differs from the file */ told: string[] }
+export interface Taken { slots: Slot[]; /** the keys the file's signatures go through, by its chords; null: it stays in one, or says none (V2C14) */ written: Stretch[] | null; /** the beats of its bars; a passage counted otherwise has its own on its slots */ meter: number; bpm: number; shuffle: boolean; /** the song's strum; null: it is not strummed */ strum: string | null; /** the fret of the capo its shapes are played over; 0: none */ capo: number; /** the key it is written in is that of the shapes, not of what sounds: so far above them */ keyUp: number; /** what a reader must know of how it differs from the file */ told: string[] }
 
 const MAJORS = ['G♭', 'D♭', 'A♭', 'E♭', 'B♭', 'F', 'C', 'G', 'D', 'A', 'E', 'B', 'F♯', 'C♯'], MINORS = ['E♭', 'B♭', 'F', 'C', 'G', 'D', 'A', 'E', 'B', 'F♯', 'C♯', 'G♯', 'D♯', 'A♯'];
 /** the key a signature of so many sharps (or flats, below 0) is */
@@ -154,10 +155,10 @@ export function songFrom(sheet: Sheet, i: number): Taken {
   if (!exact) told.push(isMeter(beats) || Number.isInteger(meter / beats) ? 'some of its bars are not a whole number of beats: every chord keeps its length, and the bars are counted evenly here' : `it is in ${main}: every chord keeps its length, but the Composer’s bars are of ${meter}`);
   // ---- the time line, in half beats
   // (what is struck, by the Composer's own bars: the file's may be longer, 8/4, or stand across them after a bar of 2/4, F285)
-  const slots: Slot[] = [], struck: Hit[][] = [], held = new Map<number, string>(); let t = 0, fast = 0;
+  const slots: Slot[] = [], struck: Hit[][] = [], held = new Map<number, string>(), turns: { a: number; key: Sheet['key'] }[] = []; let t = 0, fast = 0;
   for (const run of order) {
     const spans: { name: string | null; grip: Frets | null; slid?: boolean; at: number; to: number }[] = [], t0 = half(t);
-    for (const b of run.bars) { const own = bars[b] ?? [{ at: 0, x: null } as Span], len = sheet.bars[b].len;
+    for (const b of run.bars) { const own = bars[b] ?? [{ at: 0, x: null } as Span], len = sheet.bars[b].len; turns.push({ a: t, key: sheet.bars[b].key ?? null });
       for (const h of p.bars[b] ?? []) if (h.at < len - 1e-6) { const at = t + h.at * by, k = bs.at(at + 1e-6); struck[k.i] = [...(struck[k.i] ?? []), { ...h, at: at - k.a }]; }
       own.forEach(({ at: a0, x }, k) => { const s = { at: a0, name: x?.c.name ?? null, grip: x?.grip ?? null, slid: x?.slid }, at = half(t + s.at * by), to = half(t + (own[k + 1]?.at ?? len) * by); if (to <= at) { if (s.name && (own[k + 1]?.at ?? len) > s.at) fast++; return; }
         const last = spans[spans.length - 1]; if (last && last.name === s.name && (s.name === null || String(last.grip) === String(s.grip) || !s.grip)) last.to = to; else spans.push({ ...s, at, to }); });
@@ -190,6 +191,8 @@ export function songFrom(sheet: Sheet, i: number): Taken {
   if (fast) told.push(`${said(fast, 'chord')} shorter than half a beat left out`);
   if (sheet.paces) told.push('its tempo changes on the way: here it keeps the first');
   if (sheet.jumps) told.push('its jumps (D.C., D.S., coda) are not followed');
+  // (a chord that comes in just before the bar belongs to it)
+  let u = 0; const written: Stretch[] = []; let clear = true; st.slots.forEach((s, i) => { const at = u + Math.min(s.beats, 1) - 1e-3, k = turns.filter(x => x.a <= at).pop()?.key, last = written[written.length - 1]; u += s.beats; if (!k) clear = false; else if (last?.key === k.tonic + k.kind) last.to = i; else written.push({ from: i, to: i, key: k.tonic + k.kind }); });
   const bpm = sheet.bpm ? Math.round(sheet.bpm * by) : 0;
-  return { capo, keyUp: capo && !p.up ? capo : 0, slots: st.slots, strum: st.strum, meter, bpm: bpm ? Math.max(BPM[0], Math.min(BPM[1], bpm)) : 0, shuffle: sheet.shuffle || dotted, told };
+  return { capo, keyUp: capo && !p.up ? capo : 0, slots: st.slots, written: clear && written.length > 1 ? written : null, strum: st.strum, meter, bpm: bpm ? Math.max(BPM[0], Math.min(BPM[1], bpm)) : 0, shuffle: sheet.shuffle || dotted, told };
 }

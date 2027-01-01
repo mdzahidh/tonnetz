@@ -34,13 +34,13 @@ export function sheetOfXml(source: string): Sheet {
   const doc = new DOMParser().parseFromString(source, 'application/xml'), top = doc.documentElement; if (all(top, 'parsererror').length) throw new Error('cut short'); if (top.localName !== 'score-partwise') throw new Error('not a score by parts');
   const bars: SheetBar[] = [], parts: Part[] = [], names = new Map(all(top, 'score-part').map(p => [p.getAttribute('id'), text(p, 'part-name')])); let bpm = 0, shuffle = false, key: Sheet['key'] = null, jumps = false;
   kids(top, 'part').forEach((part, pi) => {
-    let div = 1, time: [number, number] = [4, 4], ending: number[] = [], up = 0, capo = 0, worded = 0, drums = false; const strings = [40, 45, 50, 55, 59, 64], mine: Hit[][] = []; let tab = false;
+    let div = 1, signed: Sheet['key'] = null, time: [number, number] = [4, 4], ending: number[] = [], up = 0, capo = 0, worded = 0, drums = false; const strings = [40, 45, 50, 55, 59, 64], mine: Hit[][] = []; let tab = false;
     kids(part, 'measure').forEach((m, mi) => {
       let t = 0, far = 0, on = 0, open = false, times = 1, closes = false; const hits = new Map<number, Hit>(), at = (x: number): Hit => { const k = Math.round(x * 48) / 48; if (!hits.has(k)) hits.set(k, { at: k, notes: [] }); return hits.get(k)!; };
       for (const e of m.children) switch (e.localName) {
         case 'attributes': {
           div = num(e, 'divisions', div); const s = kid(e, 'time'); if (s && text(s, 'beats')) time = [text(s, 'beats').split('+').reduce((a, x) => a + Number(x), 0) || 4, num(s, 'beat-type', 4)];
-          const k = kid(e, 'key'); if (k && !key && !pi && text(k, 'fifths')) { const f = num(k, 'fifths'), mode = text(k, 'mode'); if (!mode && f || /^(major|minor|ionian|aeolian)$/.test(mode)) key = keyOfSignature(f, /^(minor|aeolian)$/.test(mode)); }
+          const k = kid(e, 'key'); if (k && !pi && text(k, 'fifths')) { const f = num(k, 'fifths'), mode = text(k, 'mode'); signed = !mode || /^(major|minor|ionian|aeolian)$/.test(mode) ? keyOfSignature(f, /^(minor|aeolian)$/.test(mode)) : null; if (!key && (mode || f)) key = signed; }
           const tr = kid(e, 'transpose'); if (tr) up = num(tr, 'chromatic') + 12 * num(tr, 'octave-change');
           for (const d of kids(e, 'staff-details')) { capo = num(d, 'capo', capo); const own = kids(d, 'staff-tuning'); if (own.length > 5) { strings.length = 0; own.sort((a, b) => Number(a.getAttribute('line')) - Number(b.getAttribute('line'))).forEach(x => strings.push(pitch(text(x, 'tuning-step'), num(x, 'tuning-alter'), num(x, 'tuning-octave')))); } }
           if (kids(e, 'clef').some(c => text(c, 'sign') === 'percussion')) drums = true; break; }
@@ -66,7 +66,7 @@ export function sheetOfXml(source: string): Sheet {
           if (all(e, 'words').some(w => /^\W*((easy|slow|medium|med\.?|fast|up|bright|hard)[\s-]*)*(swing|shuffle)\b/i.test(w.textContent ?? ''))) shuffle = true; } }
       const whole = time[0] * 4 / time[1];
       if (!(div > 0 && whole > 0 && whole <= LONG && far <= LONG)) throw new Error('no such bar');
-      if (!pi) bars.push({ len: far && (m.getAttribute('implicit') === 'yes' || !mi || far > whole) ? far : whole, time, open, times, on: ending });
+      if (!pi) bars.push({ len: far && (m.getAttribute('implicit') === 'yes' || !mi || far > whole) ? far : whole, time, open, times, on: ending, key: signed });
       if (closes) ending = [];
       mine.push([...hits.values()].map(h => ({ ...h, notes: h.notes })));
     });
