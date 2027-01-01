@@ -4,7 +4,7 @@
 and a list of what a skeptic would object to), then the 65 articles, the ⓘ popups, the Blues, the note panel and a Beginner's panels (8 findings). Each was derived again before it
 was taken. The blues was then brought into the shared models and worked out a second time in all 12 keys.
 
-**Found and fixed:** V2T33 to V2T51 in the [register](FINDINGS.md): one High, ten Medium, eight Low.
+**Found and fixed:** V2T33 to V2T52 in the [register](FINDINGS.md): one High, eleven Medium, eight Low. The last was our own, made while closing the first and found the same day by the long sweep (`TRUTH=full`), which the quick one now sees too.
 
 **The High one** is a cause we have met before, *said of the family*. A chord and its own 7th are read as one, Am7 as Am; that is true of the 7ths a chart may write or leave out, and not of
 the raised 7th in AmMaj7. The rule now says so, and a test walks every chord, key and progression for a note that the progression has a half step lower.

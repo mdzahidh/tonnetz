@@ -278,7 +278,7 @@ export function readIn(c: TypedChord, ctx: ChordCtx, lv: Level): ChordReading {
   // (a change of exactly these chords names the row, before one of their 7ths)
   const plain = c.notes.length === 3 && triadQ(c) !== null, usedBy = (e: Link) => lib.get(`${pid(e.from)}>${pid(e.to)}`) ?? [],
     // (the progressions the chord can stand in for its triad in: not with a major 7th where the loop has the note a half step lower, B in C–B♭–F, V2T33)
-    sitsIn = (e: Link) => usedBy(e).filter(pr => plain || !clashes(c, chordsOf(pr, ctx.key.tonic))), exact = t.filter(e => pid(e.from) === me || pid(e.to) === me), kin = t.filter(e => e.used && e.ff !== e.tf && (e.ff === mf || e.tf === mf) && !exact.includes(e))
+    sitsIn = (e: Link) => usedBy(e).filter(pr => plain || !clashes(c, chordsOf(pr, ctx.key.tonic), ctx.key.tonic)), exact = t.filter(e => pid(e.from) === me || pid(e.to) === me), kin = t.filter(e => e.used && e.ff !== e.tf && (e.ff === mf || e.tf === mf) && !exact.includes(e))
     // (said by its use: the names of triads' moves are the triads' own; and a 7th from outside the key is its own chord, Gmaj7 in C)
     .filter(e => sitsIn(e).length > 0 && (plain || ofKey(ctx.key, c.notes)) && [e.from, e.to].every(x => /^(m|°|7|maj7|m7|ø7|m7♭5)?$/.test(x.name.slice(x.root.length)))).map((e): Link => ({ ...e, say: byUse(sitsIn(e)[0]), weak: true }));
   const usedIn = (e: Link) => { const u = pid(e.from) === me || pid(e.to) === me ? usedBy(e) : sitsIn(e); return u.length ? { used: u } : {}; };
@@ -308,8 +308,10 @@ export function readIn(c: TypedChord, ctx: ChordCtx, lv: Level): ChordReading {
 }
 type Raw = MoveData & { rank?: number };
 const pid = (o: { name: string; root: string }) => `${pcOf(o.root)}|${o.name.slice(o.root.length).replace(/^m7♭5$/, 'ø7')}`;
-/** a note the chord adds to its triad is, in these chords, a half step lower on the same letter, and never as it stands */
-const clashes = (c: TypedChord, cs: TypedChord[]) => { const ns = cs.flatMap(x => x.notes); return c.notes.slice(3).some(n => !ns.some(x => pcOf(x) === pcOf(n)) && ns.some(x => x[0] === n[0] && halfStepsUp(x, n) === 1)); };
+/** a note the chord adds to its triad is, in these chords, a half step lower on the same degree (♭7 for 7, ♭2 for 2), and never as it stands. Counted from home, as every fact
+ *  is, never by letters: in D♭ the ♭2 is written D, not E𝄫 */
+const RAISED = [2, 4, 6, 9, 11];
+const clashes = (c: TypedChord, cs: TypedChord[], tonic: string) => { const up = (n: string) => halfStepsUp(tonic, n), ns = new Set(cs.flatMap(x => x.notes.map(up))); return c.notes.slice(3).map(up).some(n => RAISED.includes(n) && !ns.has(n) && ns.has(n - 1)); };
 /** the notes are the key's own, by pitch, a minor key's raised 7th among them */
 const ofKey = (key: Key, notes: string[]) => { const own = keyPcs(key); return notes.every(n => own.includes(pcOf(n))); };
 /** a chord and its own 7th, as one: the root and the triad; a dominant 7th from outside the key stands apart (C7 in C) */

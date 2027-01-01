@@ -13,7 +13,7 @@ import { claims, mod, pc } from './claims';
 const ALL = process.env.TRUTH === 'full', HOMES = [['', undefined], ['m', undefined], ['m', 'dorian'], ['m', 'phrygian'], ['', 'lydian'], ['', 'mixolydian']] as const;
 const keyAt = (p: number, kind: '' | 'm', mode?: 'dorian' | 'phrygian' | 'lydian' | 'mixolydian') => ({ tonic: tonicName(p, kind, mode), kind, ...(mode ? { mode } : {}) }) as Key;
 const SCALE: Record<string, number[]> = { '': [0, 2, 4, 5, 7, 9, 11], m: [0, 2, 3, 5, 7, 8, 10], dorian: [0, 2, 3, 5, 7, 9, 10], phrygian: [0, 1, 3, 5, 7, 8, 10], lydian: [0, 2, 4, 6, 7, 9, 11], mixolydian: [0, 2, 4, 5, 7, 9, 10] };
-const SH = ['C', 'C♯', 'D', 'D♯', 'E', 'F', 'F♯', 'G', 'G♯', 'A', 'A♯', 'B'], SYMS = [...new Set([...CHORD_TYPES.map(t => t.sym), ...SYMBOLS])], FEW = ['', 'm', '°', '+', 'sus4', '7', 'maj7', 'm7', 'ø7', '°7', '7♯5'];
+const SH = ['C', 'C♯', 'D', 'D♯', 'E', 'F', 'F♯', 'G', 'G♯', 'A', 'A♯', 'B'], SYMS = [...new Set([...CHORD_TYPES.map(t => t.sym), ...SYMBOLS])], FEW = ['', 'm', '°', '+', 'sus4', '7', 'maj7', 'm7', 'ø7', '°7', '7♯5', '6', 'add9', 'mMaj7'];
 const rootOf = (n: string) => n.match(/^[A-G](?:𝄪|𝄫|♯♯|♭♭|[♯♭])?/u)![0], few = (xs: string[]) => [...new Set(xs)].slice(0, 12).join('\n') + (xs.length > 12 ? `\n… ${xs.length}` : ''), said = (k: Key) => `${k.tonic}${k.mode ? ` ${k.mode}` : k.kind}`;
 const has = (c: TypedChord, ...fs: string[]) => fs.every(f => c.formula.includes(f)), read = (c: TypedChord, key: Key, lv: 'beginner' | 'intermediate' | 'advanced') => readIn(c, { key, keyName: '', homeName: key.tonic + key.kind, triad: null, row: null }, lv);
 const job = (c: TypedChord, key: Key) => jobIn(c, { key, keyName: '', homeName: '', triad: null, row: null }, 'advanced')!;
@@ -70,10 +70,10 @@ describe('the truth sweep: a chord’s place in its key (F335, SAY-7)', { timeou
   });
   it('a chord is said to be in a progression in use only where the progression has room for it: no note of it a half step over one the progression has in its place (V2T33)', () => {
     const bad: string[] = [], by = new Map(PROGRESSIONS.map(p => [`${p.mode} ${titleOf(p)}`, p])); let n = 0;
-    for (const [kind, mode] of HOMES) for (let p = 0; p < 12; p++) { const key = keyAt(p, kind, mode); for (const r0 of SH) for (const q of ['', 'm', '7', 'maj7', 'm7', 'mMaj7', 'ø7', 'maj9', 'm9']) { const c = nameIn(chordOf(r0 + q)!, key), r = read(c, key, 'advanced');
+    for (const [kind, mode] of HOMES) for (let p = 0; p < 12; p++) { const key = keyAt(p, kind, mode); for (const r0 of SH) for (const q of ['', 'm', '7', 'maj7', 'm7', 'mMaj7', 'ø7', 'maj9', 'm9', '6', 'add9', '6/9']) { const c = nameIn(chordOf(r0 + q)!, key), r = read(c, key, 'advanced');
       for (const m of [...r.goes, ...r.leads]) for (const pr of m.used ?? []) { n++; const cs = chordsOf(pr, key.tonic), ns = cs.flatMap(x => x.notes), exact = cs.some(x => x.name.slice(x.root.length) === q && pc(x.root) === pc(c.root)); if (exact || c.notes.length < 4) continue;
         if (q === 'mMaj7') bad.push(`${c.name} in ${said(key)}, ${m.other.name}: in ${titleOf(pr)}`);
-        for (const x of c.notes.slice(3)) if (!ns.some(y => pc(y) === pc(x)) && ns.some(y => y[0] === x[0] && mod(pc(x) - pc(y)) === 1)) bad.push(`${c.name} in ${said(key)}, ${m.other.name}: in ${titleOf(pr)}, which has no ${x}`); } } }
+        for (const x of c.notes.slice(3)) if (!ns.some(y => pc(y) === pc(x)) && [2, 4, 6, 9, 11].includes(mod(pc(x) - p)) && ns.some(y => mod(pc(x) - pc(y)) === 1)) bad.push(`${c.name} in ${said(key)}, ${m.other.name}: in ${titleOf(pr)}, which has no ${x}`); } } }
     expect(by.size).toBeGreaterThan(50); expect(n).toBeGreaterThan(5000); expect(few(bad)).toBe('');
   });
   it('the progressions, the cadences and the blues say of their chords what the chords do', () => {
