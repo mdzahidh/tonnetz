@@ -419,6 +419,12 @@ describe('RR6.21: the articles and tips, second fresh read', () => {
     expect(levelText({ ...(await import('../src/core/colour')).DEFAULT_ENCODING, colour_by: 'vl' }).join(' ')).not.toMatch(/\bTD\b(?!₁₂)/);
     expect(art('color').summary).toContain('(TD₁₂ or VL)');
   });
+  it('KB-layers (DEEP-1): reading the map starts with what it means in music, in the article and where the help card’s link lands; the numbers come after', () => {
+    const a = body('readingMap'), at = (x: string | RegExp) => a.search(x), MATHS = /\d\/\d|ᵃ|ᵇ|\bratio|determinant|torus|harmonic|\|4·3|half steps above|¢/;
+    expect(at('## The math')).toBeGreaterThan(at('## The edges, in ratios')); expect(a.slice(0, at('## Why a note'))).not.toMatch(MATHS); expect(a.slice(0, at('## The math'))).not.toMatch(/torus|\(4, −1\)|modulo/);
+    const ch8 = readFileSync('src/book/ch08-the-map-is-a-window.md', 'utf8'), sec = ch8.slice(ch8.indexOf('{#grid}'), ch8.indexOf('That is all you need to use the map.'));
+    expect(sec.length).toBeGreaterThan(600); expect(sec).not.toMatch(MATHS); expect(sec).not.toMatch(/\[\[ch/);
+  });
   it('RR2B7, RR2B8: the Dorian tip counts one way, and the start page does not overclaim', () => {
     const tips = readFileSync('src/view/tips.ts', 'utf8');
     expect(tips).not.toMatch(/raised 6th|sounding sad/);

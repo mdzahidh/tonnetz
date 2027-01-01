@@ -15,19 +15,25 @@ next: ch09
 absorbs: [readingMap@grid]
 ---
 
-## The grid you already drew {#grid}
+## Reading the map {#grid}
 
-Play the D on your B string's 3rd fret, then open the map in the key of C and look for D. It is there twice. One note under your finger, two points on the map: what is the map a picture of, that it needs two?
+Play an open C chord, then open the map in the key of C. Your chord is the triangle with the red star.
 
-It is the grid of [[ch05]] and [[ch07]]: a step to the right is a 5th, a step up the slant is a major 3rd. So a level line on the map joins a note to its harmonic 3, and a line up the slant joins it to its harmonic 5: its two nearest relatives. A third line, slanting down, joins those two relatives to each other and closes the triangle. A line on the map is called an **edge**.
+**A circle is a note.** One step to the right is a 5th up, C to G. One step up the slant is a major 3rd, C to E. One step down the slant is a minor 3rd, C to E♭. The line between two neighbors is called an **edge**.
 
 ::figure map-piece key=C notes=C,G,E
   > A small piece of the map around C. The level edge runs from C to G, a 5th. The slanted edge runs from C to E, a major 3rd. Click a note to hear it.
 
-A **triangle** pointing up, ▲, is a root with its harmonics 3 and 5: the major chord of [[ch03]]. Pointing down, ▼, it is a minor chord. Two triangles that share an edge share two notes, so chords that sit together on the map have notes in common ([[tour]]).
+**A triangle is a chord:** the three notes at its corners. Pointing up, ▲, it is major. Pointing down, ▼, it is minor. Two triangles that share an edge share two notes, so from one to the other only one note moves. From C to A minor it is G, which goes up to A.
 
 ::figure map-piece key=C chords=C,Am
   > Two triangles. C major points up: C, E, G. A minor points down: A, C, E. They share the edge from C to E, so they share those two notes. Click a triangle to hear its chord.
+
+**The star is home.** The triangles around it with a Roman numeral are the chords of your key.
+
+That is all you need to use the map. The rest of this chapter is why it looks as it does.
+
+It is the grid of [[ch05]] and [[ch07]]. A level line joins a note to its harmonic 3, and a line up the slant joins it to its harmonic 5: its two nearest relatives. The third line joins those two relatives to each other and closes the triangle. So ▲ is a root with its harmonics 3 and 5, the major chord of [[ch03]].
 
 Such a net of notes is called a **Tonnetz**, German for "tone network".
 
@@ -48,6 +54,8 @@ Read right to left, each edge is its inversion: a 4th, a minor 6th, a major 6th.
 :::
 
 ## A window on an endless sheet
+
+Play the D on your B string's 3rd fret, then look for D on the map in the key of C. It is there more than once. One note under your finger, several points on the map: what is the map a picture of, that it needs them?
 
 The pure grid never ends and never repeats ([[ch07]]). It will not fit on a screen.
 
