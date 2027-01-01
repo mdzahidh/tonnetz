@@ -7,7 +7,7 @@ import { HOMES } from './homes';
 import { describe, expect, it } from 'vitest';
 import { Window } from 'happy-dom';
 import { fret, tri } from '../src/core/cd';
-import { drawn, keyDegree } from '../src/models/naming';
+import { calledIn, drawn, keyDegree } from '../src/models/naming';
 import { homeMap, noteLines, noteTitle } from '../src/view/homeMap';
 import { homeRoot, keySpelled, tonicName } from '../src/models/scales';
 import { standardDegree, pcOf } from '../src/models/note';
@@ -116,8 +116,12 @@ describe('the note panel and the map’s note names, all 24 keys at the three le
     const e = all.find(p => p.key === 'F♯' && p.lv === 'intermediate' && p.title === 'E♯')!;
     expect(e.text).toMatch(/^Chords with F as the root/m);
     expect(e.text.slice(e.text.indexOf('Chords with F as the root'))).not.toMatch(/G𝄪/);
-    // a note whose title is its list's root has no second name at Beginner
-    expect(some(all.filter(p => p.lv === 'beginner' && listOn(p) === p.title && p.text.split('\n')[1] !== 'note').map(p => `${p.key} ${p.title}`))).toBe('');
+    // F120: at Beginner the two chords are called as the map calls them, and the title has a second name exactly where one of them is on it
+    const built = (p: Shown) => { const t = p.text.slice(p.text.indexOf('\nChords built on ')).split('\n'); return (['major', 'minor'] as const).map(q => t[t.indexOf(q) - 1]); }, rootOf = (x: string) => x.replace(/m$/, '');
+    for (const p of all.filter(p => p.lv === 'beginner')) { const names = built(p), key = { tonic: p.key.replace(/m$/, ''), kind: p.key.endsWith('m') ? 'm' : '' } as const, at = `${p.key} ${p.title}`;
+      for (const x of names) expect(calledIn(x, key), at).toBe(x);
+      const other = names.map(rootOf).find(r => r !== p.title); expect(p.text.split('\n')[1], at).toBe(other ? `note · also ${other}` : 'note'); }
+    const g = all.find(p => p.key === 'C' && p.lv === 'beginner' && p.title === 'G♭')!; expect(built(g)).toEqual(['G♭', 'F♯m']); expect(g.text).toMatch(/^G♭\nnote · also F♯\n/); expect(g.text).not.toMatch(/𝄫/);
   });
   it('RR2E15: the chords built on a note all have one root', () => {
     const bad = all.filter(p => p.lv === 'advanced').filter(p => {

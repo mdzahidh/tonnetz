@@ -1,6 +1,6 @@
 ### G♭ (♭5) in C
 G♭
-note
+note · also F♯
 Outside C major
 G♭ in C major
 Degrees count from home, C, against the major scale.
@@ -11,14 +11,14 @@ G♭
 major
 G♭ · B♭ · D♭
 Bright and stable: the home chord of a major key.
-G♭m
+F♯m
 minor
-G♭ · B𝄫 · D♭
+F♯ · A · C♯
 The darker twin: the home chord of a minor key.
 
 ### D♭ (♭2) in C
 D♭
-note
+note · also C♯
 Outside C major
 D♭ in C major
 Degrees count from home, C, against the major scale.
@@ -29,14 +29,14 @@ D♭
 major
 D♭ · F · A♭
 Bright and stable: the home chord of a major key.
-D♭m
+C♯m
 minor
-D♭ · F♭ · A♭
+C♯ · E · G♯
 The darker twin: the home chord of a minor key.
 
 ### A♭ (♭6) in C
 A♭
-note
+note · also G♯
 Outside C major
 A♭ in C major
 Degrees count from home, C, against the major scale.
@@ -47,9 +47,9 @@ A♭
 major
 A♭ · C · E♭
 Bright and stable: the home chord of a major key.
-A♭m
+G♯m
 minor
-A♭ · C♭ · E♭
+G♯ · B · D♯
 The darker twin: the home chord of a minor key.
 
 ### E♭ (♭3) in C
@@ -241,20 +241,20 @@ The darker twin: the home chord of a minor key.
 
 ### A♯ (6) in C♯m
 A♯
-note
+note · also B♭
 Outside C♯ minor
 A♯ in C♯ minor
 Degrees count from home, C♯, against the major scale.
 It is not one of the key’s seven notes.
-Chords built on A♯
+Chords built on B♭
 Triads
-A♯
+B♭
 major
-A♯ · C𝄪 · E♯
+B♭ · D · F
 Bright and stable: the home chord of a major key.
-A♯m
+B♭m
 minor
-A♯ · C♯ · E♯
+B♭ · D♭ · F
 The darker twin: the home chord of a minor key.
 
 ### F (3) in C♯m
@@ -540,7 +540,7 @@ The darker twin: the home chord of a minor key.
 
 ### G♭ (♭3) in E♭
 G♭
-note
+note · also F♯
 Outside E♭ major
 G♭ in E♭ major
 Degrees count from home, E♭, against the major scale.
@@ -551,14 +551,14 @@ G♭
 major
 G♭ · B♭ · D♭
 Bright and stable: the home chord of a major key.
-G♭m
+F♯m
 minor
-G♭ · B𝄫 · D♭
+F♯ · A · C♯
 The darker twin: the home chord of a minor key.
 
 ### D♭ (♭7) in E♭
 D♭
-note
+note · also C♯
 Outside E♭ major
 D♭ in E♭ major
 Degrees count from home, E♭, against the major scale.
@@ -569,9 +569,9 @@ D♭
 major
 D♭ · F · A♭
 Bright and stable: the home chord of a major key.
-D♭m
+C♯m
 minor
-D♭ · F♭ · A♭
+C♯ · E · G♯
 The darker twin: the home chord of a minor key.
 
 ### A♭ (4) in E♭
@@ -972,16 +972,16 @@ The darker twin: the home chord of a minor key.
 
 ### D♯ (6) in F♯m
 D♯
-note
+note · also E♭
 Outside F♯ minor
 D♯ in F♯ minor
 Degrees count from home, F♯, against the major scale.
 It is not one of the key’s seven notes.
 Chords built on D♯
 Triads
-D♯
+E♭
 major
-D♯ · F𝄪 · A♯
+E♭ · G · B♭
 Bright and stable: the home chord of a major key.
 D♯m
 minor
@@ -990,20 +990,20 @@ The darker twin: the home chord of a minor key.
 
 ### A♯ (3) in F♯m
 A♯
-note
+note · also B♭
 Outside F♯ minor
 A♯ in F♯ minor
 Degrees count from home, F♯, against the major scale.
 It is not one of the key’s seven notes.
-Chords built on A♯
+Chords built on B♭
 Triads
-A♯
+B♭
 major
-A♯ · C𝄪 · E♯
+B♭ · D · F
 Bright and stable: the home chord of a major key.
-A♯m
+B♭m
 minor
-A♯ · C♯ · E♯
+B♭ · D♭ · F
 The darker twin: the home chord of a minor key.
 
 ### E♯ (7) in F♯m
@@ -1235,16 +1235,16 @@ The darker twin: the home chord of a minor key.
 
 ### C♯ (3) in Am
 C♯
-note
+note · also D♭
 Outside A minor
 C♯ in A minor
 Degrees count from home, A, against the major scale.
 It is not one of the key’s seven notes.
 Chords built on C♯
 Triads
-C♯
+D♭
 major
-C♯ · E♯ · G♯
+D♭ · F · A♭
 Bright and stable: the home chord of a major key.
 C♯m
 minor
@@ -1253,7 +1253,7 @@ The darker twin: the home chord of a minor key.
 
 ### G♯ (7) in Am
 G♯
-note
+note · also A♭
 The raised 7th of A minor
 G♯ in A minor
 Degrees count from home, A, against the major scale.
@@ -1263,9 +1263,9 @@ E
 E7
 Chords built on G♯
 Triads
-G♯
+A♭
 major
-G♯ · B♯ · D♯
+A♭ · C · E♭
 Bright and stable: the home chord of a major key.
 G♯m
 minor

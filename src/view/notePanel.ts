@@ -7,6 +7,7 @@ import { info } from './info';
 import { CHORD_TYPES, chordOn, type ChordType } from '../models/chordTypes';
 import { noteInKey } from './notes';
 import { H, warnIcon } from './svg';
+import { calledIn } from '../models/naming';
 import { pcOf, plainName, pretty } from '../models/note';
 import { shownNumeral } from '../models/numerals';
 import type { Key } from '../models/scales';
@@ -47,7 +48,10 @@ export function renderNotePanel(box: HTMLElement, note: string, alt: string | un
   // list (R7E13, RR2E15). The title then carries that name as its "also", at every level, so the panel never changes
   // a note's name unsaid (RR3H3); any other note of the key has one name, and Beginner one name for every other note
   const root = plainName(note), rn = pretty(root);
-  const also = alt && !beginner ? pretty(alt) : rn !== n ? rn : undefined;
+  // (Beginner's two chords on it are called as the map calls them: F♯m on a G♭, not G♭m with its B𝄫; the title then says both names: F120)
+  const BUILT = CHORD_TYPES.filter(c => c.sym === '' || c.sym === 'm'), rootOf = (c: ChordType) => { if (!beginner) return root; const name = calledIn(root + c.sym, key); return name.slice(0, name.length - c.sym.length); };
+  const other = BUILT.map(c => pretty(rootOf(c))).find(r => r !== n), onOne = new Set(BUILT.map(rootOf)).size === 1;
+  const also = alt && !beginner ? pretty(alt) : rn !== n ? rn : other;
   const raised = key.kind === 'm' && !key.mode && mod(pc - pcOf(key.tonic), 12) === 11 && /7/.test(mapDegree);   // spelled as a 7th, not A♭
   box.append(
     H('div', { class: 'phead' }, H('h2', {}, n, H('span', { class: 'sub' }, also ? `note · also ${also}` : 'note')), hearButton(n, [null, null, null, mod(pc - 7, 12), null, null])),
@@ -90,7 +94,7 @@ export function renderNotePanel(box: HTMLElement, note: string, alt: string | un
   const row = (c: ChordType) => {
     // (a chord whose spelling from this name takes a triple sharp or flat, C♭°7's B𝄫♭, is named from the plain
     // root, B°7: R7E13)
-    const on = chordOn(root, c);
+    const on = chordOn(rootOf(c), c);
     const b = H('button', { type: 'button', class: 'move crow' }, glyph(on.shape),
       H('span', { class: 'mtxt' },
         H('span', { class: 'ihead' }, H('b', {}, on.name), H('span', { class: 'term' }, c.name)),
@@ -98,6 +102,6 @@ export function renderNotePanel(box: HTMLElement, note: string, alt: string | un
         H('span', { class: 'about' }, beginner ? c.plain ?? c.use : c.use)));
     return shows(b, { name: on.name, root: pc, shape: on.shape }, ev);
   };
-  box.append(group(beginner ? `Chords built on ${rn}` : 'Any key', beginner ? '' : `Chords with ${rn} as the root, the simplest first. Each shape is the chord on the map’s lattice.`,
-    ...groups.map(g => sec(g, H('div', { class: 'moves' }, ...CHORD_TYPES.filter(c => c.group === g && (!beginner || c.sym === '' || c.sym === 'm')).map(row))))));
+  box.append(group(beginner ? `Chords built on ${onOne ? pretty(rootOf(BUILT[0])) : rn}` : 'Any key', beginner ? '' : `Chords with ${rn} as the root, the simplest first. Each shape is the chord on the map’s lattice.`,
+    ...groups.map(g => sec(g, H('div', { class: 'moves' }, ...(beginner ? BUILT : CHORD_TYPES).filter(c => c.group === g).map(row))))));
 }
