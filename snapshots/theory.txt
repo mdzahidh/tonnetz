@@ -788,67 +788,67 @@ the ⓘ popups | pentatonic, key D♭ | 46d89da2
 the chord panel | C in D♭ | 99b852a3
 the two-chord page | C in D♭ | 9c58f8eb
 what else fits here | C in D♭ | 13ec7a31
-the neck | C in D♭ | 05d23d91
+the neck | C in D♭ | 7eb1d561
 the chord panel | Dm in D♭ | 11421933
 the two-chord page | Dm in D♭ | 2db76f8e
 what else fits here | Dm in D♭ | 13ec7a31
-the neck | Dm in D♭ | 7f405bd8
+the neck | Dm in D♭ | 8f74355a
 the chord panel | Em in D♭ | afca58c5
 the two-chord page | Em in D♭ | 199eb895
 what else fits here | Em in D♭ | 13ec7a31
-the neck | Em in D♭ | d0131597
+the neck | Em in D♭ | 32e1cdea
 the chord panel | F in D♭ | 37dc98f6
 the two-chord page | F in D♭ | a68226a4
 what else fits here | F in D♭ | 13ec7a31
-the neck | F in D♭ | 653e53cb
+the neck | F in D♭ | 1f43a06c
 the chord panel | G in D♭ | 84fcce6e
 the two-chord page | G in D♭ | c4724713
 what else fits here | G in D♭ | 13ec7a31
-the neck | G in D♭ | 9db3d4a1
+the neck | G in D♭ | c606149f
 the chord panel | Am in D♭ | 46f7d514
 the two-chord page | Am in D♭ | d468e43a
 what else fits here | Am in D♭ | 13ec7a31
-the neck | Am in D♭ | bc561649
+the neck | Am in D♭ | b7f5c2ca
 the chord panel | G7 in D♭ | 0ddf30a9
 the two-chord page | G7 in D♭ | 3b54815f
 what else fits here | G7 in D♭ | 13ec7a31
-the neck | G7 in D♭ | 20863552
+the neck | G7 in D♭ | bf77c473
 the chord panel | Cmaj7 in D♭ | 4a0de776
 the two-chord page | Cmaj7 in D♭ | 863015ba
 what else fits here | Cmaj7 in D♭ | 13ec7a31
-the neck | Cmaj7 in D♭ | e0b4a892
+the neck | Cmaj7 in D♭ | 11489017
 the chord panel | Fmaj7 in D♭ | 110fa542
 the two-chord page | Fmaj7 in D♭ | d75fb005
 what else fits here | Fmaj7 in D♭ | 13ec7a31
-the neck | Fmaj7 in D♭ | c7380834
+the neck | Fmaj7 in D♭ | 8ede7395
 the chord panel | Dm7 in D♭ | 8184e6ca
 the two-chord page | Dm7 in D♭ | 263cb759
 what else fits here | Dm7 in D♭ | 13ec7a31
-the neck | Dm7 in D♭ | 01e729e2
+the neck | Dm7 in D♭ | d0a49b79
 the chord panel | Bø7 in D♭ | 5c677f11
 the two-chord page | Bø7 in D♭ | 50f75ccb
 what else fits here | Bø7 in D♭ | 13ec7a31
-the neck | Bø7 in D♭ | 7050d206
+the neck | Bø7 in D♭ | e87c237b
 the chord panel | E7 in D♭ | 43e6db46
 the two-chord page | E7 in D♭ | ed0f398a
 what else fits here | E7 in D♭ | 13ec7a31
-the neck | E7 in D♭ | 6a1a4c0c
+the neck | E7 in D♭ | bcb1b880
 the chord panel | Csus4 in D♭ | 89acf0ac
 the two-chord page | Csus4 in D♭ | f15550ba
 what else fits here | Csus4 in D♭ | 13ec7a31
-the neck | Csus4 in D♭ | cbe46515
+the neck | Csus4 in D♭ | 29e651e5
 the chord panel | A♭ in D♭ | e2dda3dc
 the two-chord page | A♭ in D♭ | a1753620
 what else fits here | A♭ in D♭ | b537b0e0
-the neck | A♭ in D♭ | 572ef59d
+the neck | A♭ in D♭ | 25114c4d
 the chord panel | D7 in D♭ | b18aa5ce
 the two-chord page | D7 in D♭ | de6ffc09
 what else fits here | D7 in D♭ | 13ec7a31
-the neck | D7 in D♭ | 40910641
+the neck | D7 in D♭ | 0e6825bf
 the chord panel | A♭maj7 in D♭ | 2af07bcd
 the two-chord page | A♭maj7 in D♭ | aedbf5f6
 what else fits here | A♭maj7 in D♭ | b537b0e0
-the neck | A♭maj7 in D♭ | 6cbfbd38
+the neck | A♭maj7 in D♭ | 34d5715e
 the note panel | C in D♭ | c461a01a
 the note panel | D in D♭ | 8526a23d
 the note panel | E in D♭ | 59bf3891
