@@ -623,7 +623,7 @@ function mapNeed(): number {
 /** side by side: the neck's height as the size of its picked notes' names (not the dimmed ones): the dock body is
  *  `fixed + k·s` px tall when those names are s times the map's smallest readable size (READ_PX.note, their boxes'
  *  height); null before the neck is drawn */
-// (the names' box per unit of font size, a constant of the font, measured once on whichever name the neck shows: so
+// (the names' box per unit of font size, a constant of the font, measured once: so
 // the neck's size does not hang on which chord is shown, nor on whether it shows a picked note at all, LAYOUT-6)
 let labRatio = 0;
 const PICKED_FS = 12;   // the picked notes' names on the neck (style.css .fd .sc-lab), in its drawing's units
@@ -632,8 +632,8 @@ function neckScale(): { fixed: number, k: number } | null {
   const r = ns?.getBoundingClientRect(), vb = ns?.viewBox.baseVal;
   if (!nk || !ns || !r?.height || !vb?.height) return null;
   if (!labRatio) {
-    const lab = ns.querySelector<SVGTextElement>('.sc-lab, .fd-lab'), fs = lab ? parseFloat(getComputedStyle(lab).fontSize) : 0, box = lab?.getBBox().height ?? 0;
-    if (fs > 0 && box > 0) labRatio = box / fs;
+    // (on a letter 100 units high, drawn for the purpose: Chromium gives a small name's box to the whole pixel, and a tablet turned would keep the ratio of its first size)
+    const lab = S('text', { class: 'sc-lab', style: 'font-size: 100px' }, 'B') as SVGTextElement; ns.append(lab); labRatio = lab.getBBox().height / 100; lab.remove();
   }
   if (!labRatio) return null;
   const top = nk.getBoundingClientRect().top - dockBody.getBoundingClientRect().top + dockBody.scrollTop;

@@ -95,7 +95,7 @@ const FS = 0.2, NR = 0.4;                       // font size and note radius, la
  *  that, small, its other spelling, if it has one. `y` is the middle of it all; the name is smaller only where it would not fit in `room`. (The
  *  space between the two is there for whoever reads the page aloud, and takes no room) */
 function nameLines(g: SVGElement, x: number, y: number, name: string, num: string, other: string, size: number, room: number, ink: Record<string, string>, ink2: Record<string, string>, room2 = Infinity) {
-  const fs = size * Math.min(1, room / ([...name].length * 0.64 * size)), small = Math.min(size * 0.68, room / (([...num].length + 1) * 0.6)), less = Math.min(size * 0.62, room2 / ([...other].length * 0.53));
+  const fs = size * Math.min(1, room / ([...name].length * 0.64 * size)), small = Math.min(size * 0.68, room / (([...num].length + 1) * 0.6)), less = Math.min(size * 0.68, room2 / ([...other].length * 0.53));
   const tall = 0.72 * fs + (num ? small : 0) + (other ? less : 0), y0 = y - tall / 2 + 0.72 * fs, y1 = y0 + (num ? small : 0);
   const t = S('text', { x, y: y0, 'font-size': fs, 'font-weight': 700, ...ink }, name);
   if (num) t.append(S('tspan', { 'font-size': 0 }, ' '), S('tspan', { x, y: y1, 'font-size': small, 'font-weight': 600 }, `(${num})`));

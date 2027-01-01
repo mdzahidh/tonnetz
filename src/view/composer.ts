@@ -379,7 +379,8 @@ export function makeComposer(host: Host) {
     pick.addEventListener('change', () => { bring(o, Number(pick.value)); file.querySelector('select')?.focus(); });
     // (a song of one key: home goes there as it opens; after that it is where the user puts it)
     const one = t.key ?? (t.keys?.length === 1 ? keyIn(t.keys[0].key) : null), read = runs ? !t.stated : !t.key, all = barsOf(t.slots, meter), bar1 = (i: number) => all.at(startOf(t.slots, i) + 1e-6).i + 1;
-    if (!runs && one && !host.read().blues && !host.isHome(one)) host.home(one);
+    // (and the chord chosen stands on the neck in the file's own shape again, which a new home lets go)
+    if (!runs && one && !host.read().blues && !host.isHome(one)) { host.home(one); tell(); }
     const say = host.read().blues ? '' : runs ? runs.map((r, i) => keyName(r.key) + (i ? ` from bar ${bar1(r.from)}` : '')).join(', ') : one ? keyName(one.tonic + one.kind) : '';
     again1 = () => tellFile(H('b', {}, o.name), ' · ', o.parts.length > 1 ? pick : o.parts[k].chords ? `${o.parts[k].name}, ${o.parts[k].chords} chord${o.parts[k].chords === 1 ? '' : 's'}` : o.parts[k].name, ...(say ? [' · ', H('span', read ? { class: 'ckeys', title: 'Read from its chords, which can be heard another way' } : { class: 'ckeys' }, `${say}${read ? ', as its chords are heard' : ''}`)] : []),
       H('p', {}, t.said(had))); again1();
