@@ -24,7 +24,7 @@ export const READINGS: { r: Ratio; p: [number, number] | null; deg: string }[][]
   [{ r: [3, 2], p: [1, 0], deg: '5' }], [{ r: [8, 5], p: [0, -1], deg: '♭6' }], [{ r: [5, 3], p: [-1, 1], deg: '6' }],
   [{ r: [16, 9], p: [-2, 0], deg: '♭7' }, { r: [9, 5], p: [2, -1], deg: '♭7' }], [{ r: [15, 8], p: [1, 1], deg: '7' }],
 ];
-export const FOLD: Record<string, number[]> = { major: stepsOf(''), minor: stepsOf('m'), fifth: [0, 7], inverted: [4, 7, 12], major7: [-4, 0, 3, 7], 'root-5-7': [0, 7, 11] };
+export const FOLD: Record<string, number[]> = { major: stepsOf(''), minor: stepsOf('m'), fifth: [0, 7], inverted: [4, 7, 12], major7: [-4, 0, 3, 7], 'root-5-7': stepsOf('maj7').filter(f => f !== 4) };
 export interface FoldNote { d: number; alt: number }
 /** a note's reading: its exact ratio to the root (octaves included), its name and degree */
 export function reading(n: FoldNote) {

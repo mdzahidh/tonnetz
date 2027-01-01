@@ -3,12 +3,13 @@
 import { fixed } from '../models/fixed';
 import type { Level } from './chordRead';
 import { chordOf, type TypedChord } from '../models/chordText';
+import { formNumerals } from '../models/blues';
 import { isOdd, plainName } from '../models/note';
 import { chordsOf } from './progressions';
 
 export interface BluesForm { id: string; name: string; level: Level; about: string; /** twelve bars, two chords in one a half bar each */ bars: string[]; /** songs in it (F142; songs.ts) */ songs?: string }
 export const FORMS: BluesForm[] = [
-  { id: 'basic', name: '12-bar blues', level: 'beginner', about: '', bars: 'I7 I7 I7 I7 IV7 IV7 I7 I7 V7 IV7 I7 V7'.split(' '),
+  { id: 'basic', name: '12-bar blues', level: 'beginner', about: '', bars: formNumerals(),
     songs: 'Johnny B. Goode (Chuck Berry) and Pride and Joy (Stevie Ray Vaughan) are 12-bar blues; Johnny B. Goode stays on V for bars 9 and 10.' },
   { id: 'quick', name: 'Quick change', level: 'beginner', about: 'IV7 comes in bar 2 already, for one bar, and then goes back home.', bars: 'I7 IV7 I7 I7 IV7 IV7 I7 I7 V7 IV7 I7 V7'.split(' ') },
   { id: 'minor', name: 'Minor blues', level: 'intermediate', about: 'Home and the 4 chord are minor. In bars 9 and 10, ♭VI7 falls a half step to V7.', bars: 'i7 i7 i7 i7 iv7 iv7 i7 i7 ♭VI7 V7 i7 V7'.split(' '), songs: 'The Thrill Is Gone (B.B. King) is a minor blues, with ♭VImaj7 in place of ♭VI7.' },

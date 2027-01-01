@@ -3,6 +3,7 @@
 // 3rd out of the 5th), each of its notes outside the key ringed and named. Under the map, the move into the target.
 // The reader picks another chord of the key (the diminished chord has no dominant of its own: a chord with no perfect
 // 5th is not tonicized); a click on the dominant sounds the two chords. From Intermediate, the written form (V7/ii).
+import { ownTriads } from '../../models/keyChords';
 import { H, S } from '../../view/svg';
 import { mod, tri, type Pt } from '../../core/cd';
 import { inKey } from '../../view/transitions';
@@ -24,8 +25,7 @@ export function dominantFor(target: string) {
 /** the key's six major and minor chords, in scale order, with their numerals */
 export function sixOf(key: string) {
   const k = { tonic: key, kind: '' as const };
-  const steps: [number, number, '' | 'm'][] = [[0, 0, ''], [1, 2, 'm'], [2, 4, 'm'], [3, 5, ''], [4, 7, ''], [5, 9, 'm']];
-  return steps.map(([s, f, q]) => { const root = spellUp(key, s, f); return { name: root + q, numeral: numeralOf(k, root, q) }; });
+  return ownTriads(k).filter(c => c.q !== '°').map(({ root, q }) => ({ name: root + q, numeral: numeralOf(k, root, q) }));
 }
 /** the written form: V7 for the key's own dominant, V7/x for another chord's */
 export const writtenFor = (numeral: string) => (/^[Ii]$/.test(numeral) ? 'V7' : `V7/${numeral}`);

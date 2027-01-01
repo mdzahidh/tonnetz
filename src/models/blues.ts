@@ -29,6 +29,8 @@ export interface Bend { from: BluesNote; to: string; toPc: number; frets: number
 
 /** the 12-bar form the view draws, by the three chords: I I I I, IV IV I I, V IV I V */
 const FORM = [0, 0, 0, 0, 1, 1, 0, 0, 2, 1, 0, 2];
+/** the form in numerals, a chord to a bar */
+export const formNumerals = () => blues('A').form.map(c => c.numeral);
 export function blues(root: string) {
   const chords: BluesChord[] = ([['I7', 0, 0, 0], ['IV7', 3, 5, -1], ['V7', 4, 7, 1]] as const).map(([numeral, s, f, step]) => {
     const r = spellUp(root, s, f);

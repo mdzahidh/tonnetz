@@ -5,6 +5,7 @@
 // "Where it goes" and "What leads here" are function (what players and composers do next); "Smoothest moves" is voice leading
 // (what the hand does cheaply). Each move is listed once, in the section of the question it answers, with its
 // numerals in the home key. A row shows its move on the map and the neck; the card's Go goes there.
+import { otherName } from '../models/chordTypes';
 import { inversionOf, sameNotes } from './chordBuild';
 import { atLeast, keySpelling, outsideWord, asLeadingTone7, readIn, saysLess, type ChordCtx, type Level, type MoveData } from './chordRead';
 import { chordOf, type TypedChord } from '../models/chordText';
@@ -73,17 +74,7 @@ export function moveRow(m: MoveData, lv: Level, ev: PanelEvents & PlayEvents, he
   const cs = (out ? pair : pair.reverse()) as TypedChord[];
   return changeLine(b, cs as [TypedChord, TypedChord], ev.take);
 }
-/** the type's name for a chord with no card of its own, by its formula, as lead sheets name it; '' where none is usual */
-const TYPE_NAMES: Record<string, string> = {
-  '1 4 5 ♭7': 'dominant 7th sus4', '1 ♭3 5 7': 'minor-major 7th', '1 5': 'power chord: root and 5th', '1 3 5 6 9': 'six-nine',
-  '1 ♭3 5 6 9': 'minor six-nine', '1 3 5 ♭7 9 11': 'dominant 11th', '1 ♭3 5 ♭7 9 11': 'minor 11th', '1 ♭3 5 ♭7 9 11 13': 'minor 13th',
-  '1 3 5 7 9 13': 'major 13th', '1 3 ♯5 ♭7': 'augmented 7th', '1 3 ♭5 ♭7': 'dominant 7th ♭5', '1 3 5 ♭7 ♯9': 'dominant 7th ♯9',
-  '1 3 5 ♭7 ♯11': 'dominant 7th ♯11', '1 3 5 ♭7 ♭13': 'dominant 7th ♭13', '1 3 5 7 ♯11': 'major 7th ♯11', '1 2 4 5': 'sus2 sus4',
-  '1 4 5 ♭7 9': 'dominant 9th sus4', '1 ♭3 5 9': 'minor added 9th',
-  // (the sus dominant read from a slash chord, F/G and Fmaj7/G: decision 32)
-  '1 4 ♭7 9': 'dominant 9th sus4, no 5th', '1 4 5 ♭7 9 13': 'dominant 13th sus4', '1 4 ♭7 9 13': 'dominant 13th sus4, no 5th',
-};
-const typeName = (c: TypedChord) => c.bass ? '' : TYPE_NAMES[c.formula.join(' ')] ?? '';
+const typeName = (c: TypedChord) => (c.bass ? '' : otherName(c.formula));
 export const section = (title: string, kb: string | null, ...body: (Node | null)[]) =>
   H('section', { class: 'psec csec' }, H('h3', {}, title, ...(kb ? [info(kb)] : [])), ...body.filter((x): x is Node => !!x));
 /** a list's first rows, and a button that opens the rest in place */

@@ -41,9 +41,22 @@ export const CHORD_TYPES: ChordType[] = [
   ct('7♭9', 'dominant 7th ♭9', 'Extended', '1 3 5 ♭7 ♭9', 'The tense dominant of minor keys: its top four notes are a diminished 7th.'),
   ct('13', 'dominant 13th', 'Extended', '1 3 5 ♭7 9 13', 'The big band and jazz dominant (the 11 left out).'),
 ];
+/** the name of a chord with no card of its own, by its formula, as lead sheets name it */
+const OTHER_NAMES: Record<string, string> = {
+  '1 4 5 ♭7': 'dominant 7th sus4', '1 ♭3 5 7': 'minor-major 7th', '1 5': 'power chord: root and 5th', '1 3 5 6 9': 'six-nine',
+  '1 ♭3 5 6 9': 'minor six-nine', '1 3 5 ♭7 9 11': 'dominant 11th', '1 ♭3 5 ♭7 9 11': 'minor 11th', '1 ♭3 5 ♭7 9 11 13': 'minor 13th',
+  '1 3 5 7 9 13': 'major 13th', '1 3 ♯5 ♭7': 'augmented 7th', '1 3 ♭5 ♭7': 'dominant 7th ♭5', '1 3 5 ♭7 ♯9': 'dominant 7th ♯9',
+  '1 3 5 ♭7 ♯11': 'dominant 7th ♯11', '1 3 5 ♭7 ♭13': 'dominant 7th ♭13', '1 3 5 7 ♯11': 'major 7th ♯11', '1 2 4 5': 'sus2 sus4',
+  '1 4 5 ♭7 9': 'dominant 9th sus4', '1 ♭3 5 9': 'minor added 9th',
+  // (the sus dominant read from a slash chord, F/G and Fmaj7/G: decision 32)
+  '1 4 ♭7 9': 'dominant 9th sus4, no 5th', '1 4 5 ♭7 9 13': 'dominant 13th sus4', '1 4 ♭7 9 13': 'dominant 13th sus4, no 5th',
+  '1 3 ♯5 7': 'augmented major 7th',
+};
+/** that name; '' where none is usual */
+export const otherName = (formula: string[]) => OTHER_NAMES[formula.join(' ')] ?? '';
 /** a chord type on a root: its name, notes (spelled from the root) and the formula */
 export function chordOn(root: string, c: ChordType) {
   return { name: root + c.sym, notes: c.tones.map(([, s, f]) => pretty(spellUp(root, s, f))), formula: c.tones.map(t => t[0]), shape: c.tones.map(t => t[3]) };
 }
 
-fixed({ CHORD_TYPES, T });
+fixed({ CHORD_TYPES, OTHER_NAMES, T });

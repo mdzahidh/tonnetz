@@ -7,14 +7,12 @@ import { alterOf, keysIn, scoreOf, signature, swung, UNIT, xml, type Beat, type 
 import { gripOf, type Slot } from './song';
 
 const TYPE: Record<Beat['value'], string> = { 1: 'whole', 2: 'half', 4: 'quarter', 8: 'eighth', 16: '16th' };
-/** the kinds MusicXML names, by their notes against the root */
-const KINDS: [string, string][] = [['major', '1 3 5'], ['minor', '1 ♭3 5'], ['augmented', '1 3 ♯5'], ['diminished', '1 ♭3 ♭5'], ['dominant', '1 3 5 ♭7'], ['major-seventh', '1 3 5 7'], ['minor-seventh', '1 ♭3 5 ♭7'], ['diminished-seventh', '1 ♭3 ♭5 𝄫7'],
-  ['augmented-seventh', '1 3 ♯5 ♭7'], ['half-diminished', '1 ♭3 ♭5 ♭7'], ['major-minor', '1 ♭3 5 7'], ['major-sixth', '1 3 5 6'], ['minor-sixth', '1 ♭3 5 6'], ['dominant-ninth', '1 3 5 ♭7 9'], ['major-ninth', '1 3 5 7 9'], ['minor-ninth', '1 ♭3 5 ♭7 9'],
-  ['dominant-11th', '1 3 5 ♭7 9 11'], ['minor-11th', '1 ♭3 5 ♭7 9 11'], ['dominant-13th', '1 3 5 ♭7 9 13'], ['major-13th', '1 3 5 7 9 13'], ['minor-13th', '1 ♭3 5 ♭7 9 11 13'], ['suspended-second', '1 2 5'], ['suspended-fourth', '1 4 5'], ['power', '1 5']];
+/** MusicXML's names for the kinds of chord, each by our symbol; its notes are the models' */
+const KINDS: [string, string[]][] = Object.entries({ 'major': '', 'minor': 'm', 'augmented': '+', 'diminished': '°', 'dominant': '7', 'major-seventh': 'maj7', 'minor-seventh': 'm7', 'diminished-seventh': '°7', 'augmented-seventh': '+7', 'half-diminished': 'ø7', 'major-minor': 'mMaj7', 'major-sixth': '6', 'minor-sixth': 'm6', 'dominant-ninth': '9', 'major-ninth': 'maj9', 'minor-ninth': 'm9', 'dominant-11th': '11', 'minor-11th': 'm11', 'dominant-13th': '13', 'major-13th': 'maj13', 'minor-13th': 'm13', 'suspended-second': 'sus2', 'suspended-fourth': 'sus4', 'power': '5' }).map(([kind, sym]) => [kind, chordOf('C' + sym)!.formula]);
 const number = (d: string) => Number(d.replace(/\D/g, '')), bend = (d: string) => alterOf('x' + d.replace(/\d/g, ''));
 /** a chord's kind, and what it has besides, or changed, or left out */
 export function kindOf(formula: string[]): { kind: string; degrees: { value: number; alter: number; type: 'add' | 'alter' | 'subtract' }[] } {
-  const [kind, own] = KINDS.map(([k, f]) => [k, f.split(' ')] as const).map(x => [x, x[1].filter(d => !formula.includes(d)).length * 1.01 + formula.filter(d => !x[1].includes(d)).length] as const).sort((a, b) => a[1] - b[1])[0][0];
+  const [kind, own] = KINDS.map(x => [x, x[1].filter(d => !formula.includes(d)).length * 1.01 + formula.filter(d => !x[1].includes(d)).length] as const).sort((a, b) => a[1] - b[1])[0][0];
   const gone = own.filter(d => !formula.includes(d)), more = formula.filter(d => !own.includes(d)), as = (d: string) => gone.find(g => number(g) === number(d));
   return { kind, degrees: [...gone.filter(g => !more.some(d => as(d) === g)).map(d => ({ value: number(d), alter: 0, type: 'subtract' as const })),
     ...more.map(d => { const g = as(d); return g ? { value: number(d), alter: bend(d) - bend(g), type: 'alter' as const } : { value: number(d), alter: bend(d) + (number(d) === 7 ? 1 : 0), type: 'add' as const }; })] };      // (an added 7th is counted from the dominant's)

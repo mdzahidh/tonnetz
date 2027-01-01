@@ -4,8 +4,13 @@
 // numbers, the sound plays them, and tests/bookFigures.test.ts checks them against docs/BOOK_FIGURES.md.
 
 import { A4, STRING_NAMES, TUNING, midiHz, octaveOf } from '../models/pitch';
-import { stepsOf } from '../models/chordText';
+import { chordOf, stepsOf } from '../models/chordText';
 export { A4 };
+const notesOf = (name: string) => [...chordOf(name)!.notes];
+/** its root put on top: the 1st inversion */
+const turned = <T,>(x: T[]) => [...x.slice(1), x[0]];
+/** its root, 5th and 7th */
+const shell = <T,>(x: T[]) => [x[0], x[2], x[3]];
 
 /** a fretted (12-TET) pitch, n half steps from A4 */
 export const fretHz = (n: number) => midiHz(n + 69);
@@ -242,10 +247,10 @@ export function foldTwos(ratios: Ratio[]) {
 export const hzGcd = (fs: number[]) => fs.map(f => Math.round(f * 1000)).reduce((a, b) => gcd(a, b)) / 1000;
 /** the fold-twos presets: the notes as frets above the lowest, from a lowest note (half steps from A4) */
 export const FOLD_PRESETS: Record<string, { low: number; frets: number[]; names: string[] }> = {
-  major: { low: -12, frets: stepsOf(''), names: ['A', 'C♯', 'E'] },
-  minor: { low: -12, frets: stepsOf('m'), names: ['A', 'C', 'E'] },
+  major: { low: -12, frets: stepsOf(''), names: notesOf('A') },
+  minor: { low: -12, frets: stepsOf('m'), names: notesOf('Am') },
   fifth: { low: -12, frets: [0, 7], names: ['A', 'E'] },
-  inverted: { low: -8, frets: [0, 3, 8], names: ['C♯', 'E', 'A'] },
-  major7: { low: -16, frets: stepsOf('maj7'), names: ['F', 'A', 'C', 'E'] },
-  'root-5-7': { low: -12, frets: [0, 7, 11], names: ['A', 'E', 'G♯'] },
+  inverted: { low: -8, frets: [0, 3, 8], names: turned(notesOf('A')) },
+  major7: { low: -16, frets: stepsOf('maj7'), names: notesOf('Fmaj7') },
+  'root-5-7': { low: -12, frets: shell(stepsOf('maj7')), names: shell(notesOf('Amaj7')) },
 };

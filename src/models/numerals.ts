@@ -5,7 +5,8 @@ import { mod } from '../core/cd';
 import { MAJOR, accidentals, degreeOver, halfStepsUp } from './note';
 import type { Key, ModeName } from './scales';
 
-export type Quality = '' | 'm' | '7' | 'm7' | '°' | '°7';
+export const QUALITIES = ['', 'm', '7', 'm7', '°', '°7'] as const;
+export type Quality = typeof QUALITIES[number];
 export const ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII'];
 /** a numeral taken apart: ♭VII7 is the 7th letter (6) from home, 10 half steps up, upper case, and 7; null: no numeral */
 export function partsOfNumeral(n: string): { letter: number; at: number; lower: boolean; rest: string } | null {
@@ -71,4 +72,4 @@ export function numeralFor(key: Key, c: { root: string; formula: string[]; type?
 /** a note's degree in the key, against the tonic's major scale: 1 … 7, ♭3, ♯4 */
 export const degreeIn = (key: Key, note: string) => degreeOver(key.tonic, note);
 
-fixed({ ROMAN });
+fixed({ QUALITIES, ROMAN });

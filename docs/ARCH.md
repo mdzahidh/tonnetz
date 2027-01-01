@@ -69,6 +69,7 @@ table of notes, a scale, a numeral or a tuning of its own (`tests/layers.test.ts
 | `pitch.ts` | Register: a note at its octave, by its MIDI number, its name (C♭4 and B3 are one fret), its hertz; the strings of the guitar |
 | `chordTypes.ts` | The chord types by name: symbol, formula, notes by letter and half steps, place on the lattice |
 | `chordText.ts` | A typed chord symbol or note list, read and placed on the lattice; notes that spell no named chord are marked `unnamed`, a slash bass that is not a chord tone `foreignBass` |
+| `keyChords.ts` | The chords a key or a mode makes of its own notes, triads and 7ths, by stacking 3rds on its scale |
 | `facts.ts` | What is true of a chord in a home, worked out from the notes alone, counted from home (D9): in the key or not, its job, home, a dominant, why it is there. The only place any of it is decided |
 | `moves.ts` | The register of moves' names (D9): each once, with the condition that makes it true, its Beginner wording and its kind; and `shown`, the one door a row's name passes |
 | `naming.ts` | The one namer (D8), of notes too (`noteIn`, `calledIn`, a degree by letter): a chord's name in a key (`nameIn`, by the map's rule), a note's (`noteIn`), names moved to another key (`moveNames`), and Guitar Pro's plain letters read back (`fromPlain`). A chord built on the map, put on the strings by hand or read from a file gets its name here |
@@ -525,7 +526,7 @@ the minor scale; 11 listed the numerals; the book had its own tuning, octaves an
 **Held by:** SAY-10 (`tests/layers.test.ts`, `tests/models.test.ts`, `tests/truthBook.test.ts`), SAY-8 (`tests/layers.test.ts`: each fact in one place, no view that matches the words of a name, one door) and SAY-7 (`tests/truth.test.ts`, `truthFacts.test.ts`,
 `truthWay.test.ts`), which work out each claim a second time by arithmetic of their own, whoever decided it. A short sample runs each time; `TRUTH=full` walks everything.
 
-**Nothing in the models changes while the app runs** (SAY-11): every table and every kept answer is frozen (`fixed.ts`), and a caller that tried to change one would stop with an error. What is
+**Nothing in the models changes while the app runs** (SAY-11; as the app is developed they change freely): every table and every kept answer is frozen (`fixed.ts`), and a caller that tried to change one would stop with an error. What is
 kept is only an answer already worked out (a chord's usual shape), which hangs on the question alone. So any number of views can ask, in any order, and there is no lock and no queue: a model is a
 function in the page, not a service. Measured 2026-12-31: a chord read in 13 µs, named in a key in 36, its job in 2, its scale in 37; its usual shape in 0.7 ms the first time (2.5 at worst), then
 at once. An action has 100 ms (PERF-2).
@@ -535,7 +536,8 @@ at once. An action has 100 ms (PERF-2).
 | | Held how |
 |---|---|
 | A name, a spelling, a numeral, a fact, a pitch or a shape asked of the models is the same wherever it appears | By construction: one function answers |
-| New code does not keep a copy of its own (a table of notes, a chord's or a scale's half steps, its own count of what lies in a key), in any folder of the app | By `tests/layers.test.ts`, which reads the code and fails. It knows a copy by its form, so one written in a form it does not know can pass: a net, not a proof |
+| No code keeps a copy of its own, in any folder of the app (SAY-12, a hard rule) | By `tools/process/theoryCopies.mjs`, run by `tests/theoryCopies.test.ts` and `bin/audit`: it reads the code's structure and finds every table, list, set of rows or pattern made of notes, degrees, numerals, chord types, modes or half steps. Each is gone, or on record with its reason (`audits/theory-in-code.json`); one that must be written out (a shape, the notes a sound plays) names its chord and is held to the models. A single fact worked out in a line of arithmetic is not a table: `tests/layers.test.ts` knows the usual ones, and a reader the rest |
+| The models can change as the app is developed, and nothing goes on saying the old thing | Code asks at run time. Sentences written by hand: `snapshots/models.txt` holds what the models answered about each chord, key and blues when they were written; when an answer changes, the test lists it and every sentence that names it, to be read again |
 | What the models say is true | By the second reckoning (`tests/truth*`, `models`, `bluesTruth`), for every chord type, root, key, mode and blues they walk. A new kind of chord or fact needs its own check added |
 | A hand-written sentence, in the book or an article, was checked when it was written | By `tests/statements.test.ts`: every chord and scale it spells has the models' letters; a sentence new or changed, by a person or a model, fails until its basis is recorded (`audits/statements.json`), and one the models contradict cannot be recorded |
 | A hand-written sentence is true | By machine, only its claims in a form the reader knows (notes of a chord, a numeral, a ratio, a grip). The figures' numbers have tests of their own. Of the book's and the articles' sentences most have no such claim, and stand on derivation, a looked-up source and a person's read |

@@ -65,7 +65,7 @@ export function renderBlues(box: HTMLElement, st: BluesState, ev: BluesEvents) {
     return;
   }
   const c = b.chords[st.chord], { moves, subs } = bluesMoves(st.root);
-  const ROLE = ['1', '3', '5', '♭7'];
+  const ROLE = chordOf('C7')!.formula;
   const ring = (m: BluesMove | null) => bars.forEach((el, i) => el.classList.toggle('hl', !!m && m.bars.some(([f, t]) => i === f - 1 || i === t - 1)));
   const here = { name: c.name, root: c.root, quality: '7' as const };
   /** a row that shows its move: one at a time across the panel, on the map, in a card and on the neck */
@@ -134,7 +134,7 @@ export function renderBluesBasics(side: HTMLElement, st: Pick<BluesState, 'root'
     H('p', { class: 'ex' }, 'Each root with its 3rd, 5th and ♭7: a dominant 7th. One explanation: a dominant 7th is close to harmonics 4 : 5 : 6 : 7 of its root, which is why it can sound settled.'),
     miniMap(st.root, st.chord === null ? null : b.chords[st.chord]),
     H('table', { class: 'harm' },
-      H('thead', {}, H('tr', {}, H('th', {}, ''), ...['1', '3', '5', '♭7'].map(h => H('th', {}, h)))),
+      H('thead', {}, H('tr', {}, H('th', {}, ''), ...chordOf('C7')!.formula.map(h => H('th', {}, h)))),
       H('tbody', {},
         ...order.map(c => H('tr', { class: st.chord !== null && b.chords[st.chord] === c ? 'cur' : '' },
           H('td', {}, H('b', {}, c.name), ' ', H('small', {}, c.numeral)), ...c.tones.map((t, i) => H('td', { class: i === 3 ? 'h7' : '' }, t)))),

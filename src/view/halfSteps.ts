@@ -2,8 +2,8 @@
 // the map's P and L (R moves a whole step); for a 7th chord or any other, they are the smoothest changes there are
 // (VL 1). A move is kept when the notes it gives make a chord with a name. Pure: no DOM.
 import { mod } from '../core/cd';
-import { CHORD_TYPES } from '../models/chordTypes';
-import { readChord, stepsOf, type TypedChord } from '../models/chordText';
+import { CHORD_TYPES, otherName } from '../models/chordTypes';
+import { chordOf, readChord, stepsOf, type TypedChord } from '../models/chordText';
 import { pcOf, pretty, isDouble, FLATS, SHARPS } from '../models/note';
 
 export interface HalfStep {
@@ -19,11 +19,12 @@ export interface HalfStep {
 export interface Use { name: string; about: string; as?: string }
 
 /** the chord types a move can land on: the app's own, then common 7ths it has no card for (named here only) */
+const other = (sym: string) => ({ sym, name: otherName(chordOf('C' + sym)!.formula), frets: stepsOf(sym) });
 const TYPES: { sym: string; name: string; frets: number[] }[] = [
   ...CHORD_TYPES.map(t => ({ sym: t.sym, name: t.name, frets: t.tones.map(x => x[2]) })),
-  { sym: '+7', name: 'augmented 7th', frets: stepsOf('+7') }, { sym: 'mMaj7', name: 'minor-major 7th', frets: stepsOf('mMaj7') },
-  { sym: '7sus4', name: 'dominant 7th sus4', frets: stepsOf('7sus4') }, { sym: '7♭5', name: 'dominant 7th ♭5', frets: stepsOf('7♭5') },
-  { sym: '+maj7', name: 'augmented major 7th', frets: stepsOf('+maj7') },
+  other('+7'), other('mMaj7'),
+  other('7sus4'), other('7♭5'),
+  other('+maj7'),
 ];
 const key = (xs: number[]) => [...new Set(xs.map(x => mod(x, 12)))].sort((a, b) => a - b).join();
 

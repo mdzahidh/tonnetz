@@ -157,6 +157,9 @@ paperwork in step 6 is closed. "It should work" is not done.
 Most of the open findings are statements an earlier session wrote with confidence and got wrong. Assume the
 same can happen to you.
 
+- **No code keeps a copy of the theory (a hard rule: Zahid, 2026-12-31, SAY-12).** The models may change as the app is developed, and everything must follow. So outside `src/models/` (and the locked core) there is no table, list or
+  pattern of notes, degrees, numerals, chord types or half steps: add what is missing to a model and ask it. `tests/theoryCopies.test.ts` and `bin/audit` read the code for one. What a model cannot hold (a library of practice, a teaching order, the notes a
+  sound plays) goes on record in `audits/theory-in-code.json` with its reason, never to quiet the test. After a change to a model, `tests/statements.test.ts` lists the chords and keys it now answers otherwise about and the book's sentences that name them: read each again, then record it.
 - **Ask the models first.** `bash bin/ask Fm6 in C` (also a move, `G7 C in Am`; a note, `F# in Bb`; a shape, `x32010 in G`; a key, `key D Dorian`) prints the
   names, spelling, numeral, place, scale, shape and moves the app goes by. Write from that. Never add a table of notes, a scale, a numeral or a
   tuning, nor a rule of spelling, outside `src/models/` (ARCH D9): the tests refuse it. If you think a model is wrong, derive it, and fix it there.

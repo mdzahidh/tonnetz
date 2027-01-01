@@ -2,7 +2,9 @@
 // (neo-Riemannian P, R, L) as reflections on the lattice, the dominant seventh that resolves to a
 // chord and its tritone substitute, the keys that contain a triad, and a chord's function in a key.
 // Pure: no DOM. Spellings follow standard practice: an interval is a letter step plus a size in frets.
-import { WRITTEN_MAJOR, WRITTEN_MINOR } from '../models/scales';
+import { WRITTEN_MAJOR, WRITTEN_MINOR, type Key } from '../models/scales';
+import { keyChords } from '../models/keyChords';
+import { numeralOf } from '../models/numerals';
 import { pcOf, plainName, pretty, spellUp } from '../models/note';
 import { NAMES, fret, mod, spell, tri, type Pt, type TriKind } from '../core/cd';
 
@@ -114,8 +116,9 @@ const practical = (n: string, list: string[]) => list.includes(n) ? n
  *  major V every minor key takes from its harmonic form (E is V in A minor) */
 export function keysOf(t: Triad) {
   const R = t.names[0];
-  const maj: [number, number, string][] = t.kind ? [[6, 10, 'ii'], [5, 8, 'iii'], [2, 3, 'vi']] : [[0, 0, 'I'], [4, 7, 'IV'], [3, 5, 'V']];
-  const min: [number, number, string][] = t.kind ? [[0, 0, 'i'], [4, 7, 'iv'], [3, 5, 'v']] : [[5, 9, 'III'], [2, 4, 'VI'], [1, 2, 'VII'], [3, 5, 'V']];
+  // (the key lies as far under the chord's root as the chord lies over it; a minor key's V, from its harmonic form, last)
+  const held = (kind: '' | 'm') => { const key: Key = { tonic: 'C', kind }; return keyChords(key).filter(c => c.q === t.kind).map(c => [mod(7 - c.step, 7), mod(12 - c.at, 12), numeralOf(key, c.root, c.q)] as [number, number, string]).sort((a, b) => +(a[2] === 'V' && !!kind) - +(b[2] === 'V' && !!kind)); };
+  const maj = held(''), min = held('m');
   // (a key written under its other name spells the chord on another letter: A♭ is V of C♯ minor written G♯, RR2D17)
   const fmt = (list: string[], rows: [number, number, string][]) => rows.map(([s, f, rn]) => {
     const key = practical(spellUp(R, s, f), list), there = pretty(spellUp(key, mod(7 - s, 7), mod(12 - f, 12)));

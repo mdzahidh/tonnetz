@@ -3,6 +3,7 @@
 // Intermediate each chip's number from the root. Under it the neck: the chord's shape in a box of the key, the gap
 // notes around it, an avoid note ringed. A click on a gap note sounds the chord with that note held over it; the
 // reader picks another seventh chord of the key.
+import { ownSevenths } from '../../models/keyChords';
 import { H } from '../../view/svg';
 import { mod } from '../../core/cd';
 import { readChord } from '../../models/chordText';
@@ -19,8 +20,7 @@ import type { BookState } from './state';
 
 /** the key's seven seventh chords, I to vii */
 export function sevenths(key: string) {
-  const q = ['maj7', 'm7', 'm7', 'maj7', '7', 'm7', 'ø7'], f = MAJOR;
-  return f.map((x, s) => spellUp(key, s, x) + q[s]);
+  return ownSevenths({ tonic: key, kind: '' }).map(c => c.root + c.q);
 }
 export function scaleOf(key: string, chord: string) {
   const r = readChord(chord);

@@ -5,7 +5,7 @@
 // own root (D Dorian counts from D: 1 2 ♭3 4 5 6 ♭7) or the chord's root (G7: 1 3 5 ♭7, the other notes as
 // tensions 9 11 13). With a chord shown, the key's home is marked by a red star at each of its dots. Beside the neck, the scale's
 // table and its modes. The chord's scale and its avoid notes are here too, on the chord.
-import { MAJOR_PENTA, MINOR, MINOR_PENTA, type Key } from '../models/scales';
+import { MAJOR_PENTA, MINOR, MINOR_PENTA, modeOn, SEVEN_MODES, type Key } from '../models/scales';
 import { BLUES_STEPS } from '../models/blues';
 import { saysLess } from './chordRead';
 import { withBass } from './chordBuild';
@@ -90,10 +90,7 @@ const sameNotes = (a: TypedChord, b: TypedChord) => pcOf(a.root) === pcOf(b.root
 // ---------------------------------------------------------------- the scale and its modes
 // the seven modes: the major scale's notes with home on each of its degrees in turn (the standard names, and the degrees
 // that set each apart from the major or natural minor scale on the same root)
-const MODES: [string, number[], string][] = [
-  ['Ionian', [], ''], ['Dorian', [5], 'a major 6th'], ['Phrygian', [1], 'a ♭2'], ['Lydian', [3], 'a ♯4'],
-  ['Mixolydian', [6], 'a ♭7'], ['Aeolian', [], ''], ['Locrian', [1, 4], 'a ♭2 and a ♭5'],
-];
+const MODES = SEVEN_MODES.map((name, i): [string, number[], string] => { const m = modeOn(i); return [name, m.own, m.own.map(d => { const g = degreeOver('C', spellUp('C', d, m.steps[d])); return g === '6' ? 'a major 6th' : `a ${g}`; }).join(' and ')]; });
 /** the modes by the triad on their home (the 1, 3 and 5 of each), brightest first: indices into MODES. Each
  *  differs from the next by one lowered note (Lydian ♯4 → Ionian → Mixolydian ♭7; Dorian → Aeolian ♭6 → Phrygian ♭2) */
 const MODE_GROUPS: [string, number[]][] = [['Major', [3, 0, 4]], ['Minor', [1, 5, 2]], ['Diminished', [6]]];
@@ -102,7 +99,7 @@ const LOCRIAN = 6;
  *  5th the major pentatonic, 1 2 3 5 6; over a minor 3rd and a perfect 5th the minor one, 1 ♭3 4 5 ♭7. Both leave out just the
  *  two notes that differ from mode to mode of their kind. Locrian, with no perfect 5th, holds neither */
 export const pentatonicOf = (mode: number): { name: string; at: number[]; kb: 'majorPentatonic' | 'pentatonic' } | null => mode === LOCRIAN ? null
-  : [0, 3, 4].includes(mode) ? { name: 'major pentatonic', at: [0, 1, 2, 4, 5], kb: 'majorPentatonic' } : { name: 'minor pentatonic', at: [0, 2, 3, 4, 6], kb: 'pentatonic' };
+  : !modeOn(mode).kind ? { name: 'major pentatonic', at: MAJOR_PENTA.map(f => MAJOR.indexOf(f)), kb: 'majorPentatonic' } : { name: 'minor pentatonic', at: MINOR_PENTA.map(f => MINOR.indexOf(f)), kb: 'pentatonic' };
 let modeFor = '', modePick = 0;
 /** a scale beside the home's, to compare (F184): the one a chord's words name, a mode of the key (its index) or none (−1; E7 in
  *  A minor: E Phrygian dominant). It never moves home; it goes by its ✕, when another takes its place, or when home changes */

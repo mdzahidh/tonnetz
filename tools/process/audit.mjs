@@ -17,6 +17,7 @@ import { transformSync } from 'esbuild';
 import { FILES, OUT, ROOT, TARGETS, commit, git, loadMap, mapProblems, now, read, readJson, write } from './lib.mjs';
 import { SCENARIOS } from './uicheck/scenarios.mjs';
 import { note } from './passed.mjs';
+import { audited } from './theoryCopies.mjs';
 
 const run = (cmd, args) => { const r = spawnSync(cmd, args, { cwd: ROOT, encoding: 'utf8' }); return { ok: r.status === 0, out: (r.stdout || '') + (r.stderr || '') }; };
 const tail = (s, n = 3) => s.trim().split('\n').slice(-n).join(' / ').slice(0, 300);
@@ -80,6 +81,10 @@ const CHECKS = [
     }
     if (drafts.length) out.push({ sev: 'Low', what: `${drafts.length} articles are drafts still to be written: ${drafts.join(', ')}` });
     return out;
+  } },
+  { id: 'theory-copies', title: 'no code keeps a copy of the theory: every table of it outside the models is on record with its reason (SAY-12)', run() {
+    const { fresh, stale } = audited();
+    return [...fresh.map(c => ({ sev: 'High', what: `\`${c.file}\` keeps ${c.what} of its own (${c.text.slice(0, 80)}): ask src/models` })), ...stale.map(e => ({ sev: 'Low', what: `audits/theory-in-code.json names a place that is gone: ${e.file} ${e.starts ?? ''}` }))];
   } },
   { id: 'never-shown', title: 'the app shows no text it must never show (the book as a source, a developer path)', run(cfg) {
     const out = [];

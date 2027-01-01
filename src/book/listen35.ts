@@ -2,6 +2,7 @@
 // on the frets as guitarists grip them (each string's note from the grip, standard tuning, A4 = 440 Hz), a few pure
 // ones, each step labeled for the strip drawn under its button. Pure: listen.ts plays these and the strip draws them.
 // (No runtime import from listen.ts, which spreads these programs into its own: the string tone is made here too.)
+import { blues } from '../models/blues';
 import { pitchName, midiHz, midiOf, pitches } from '../models/pitch';
 import type { Step, Voice } from './listen';
 import type { Listen35 } from './ids35';
@@ -124,7 +125,7 @@ export const PROGRAMS_35: Record<Listen35, () => Step[]> = {
   // ---- Chapter 22: the form in guide tones alone, the root a quiet plain tone under them
   'guide-tones-alone': () => {
     const bar: Record<string, [string, string, string]> = { A7: ['G3', 'C♯4', 'A2'], D7: ['F♯3', 'C4', 'D3'], E7: ['G♯3', 'D4', 'E2'] };
-    const form = ['A7', 'A7', 'A7', 'A7', 'D7', 'D7', 'A7', 'A7', 'E7', 'D7', 'A7', 'E7', 'A7'];
+    const form = [...blues('A').form.map(c => c.name), 'A7'];
     return form.map((c, i) => { const [a, b, r] = bar[c];
       return step(1.2, [string(hzOf(a)), string(hzOf(b)), plainTone(hzOf(r), 0.6)], `${i < 12 ? `bar ${i + 1}` : 'and home'}, ${c}: ${a.replace(/\d/, '')} + ${b.replace(/\d/, '')}, ${notes([hzOf(a), hzOf(b)])} over ${r.replace(/\d/, '')}`); });
   },

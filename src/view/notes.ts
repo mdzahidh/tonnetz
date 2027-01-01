@@ -9,7 +9,9 @@ import { pretty, spellUp, halfStepsUp } from '../models/note';
 import { stepRatio } from './theory';
 import { MODE, modeLabel, scaleOf, type Key } from '../models/scales';
 import { degreeIn, numeralOf, type Quality } from '../models/numerals';
-import { inKey, modeChords } from './transitions';
+import { inKey } from './transitions';
+import { keyChords, ownTriads } from '../models/keyChords';
+import { tonesOf } from '../models/chordText';
 
 // ---------------------------------------------------------------- the note in the key
 interface MajorNote { deg: string; pc: number; ratio: [number, number] }
@@ -54,16 +56,12 @@ const DEGREE: Record<'' | 'm', Record<number, [string, string]>> = {
     5: ['subdominant', 'tends down to ♭3'], 7: ['dominant', 'stable'], 8: ['submediant', 'tends down a half step to 5'],
     10: ['subtonic', 'a whole step under the tonic; no leading-tone pull'] },
 };
-/** the key's chords, most common first, as [half steps of the root above the tonic, quality] */
-const COMMON: Record<'' | 'm', [number, Quality][]> = {
-  '': [[0, ''], [5, ''], [7, ''], [7, '7'], [9, 'm'], [2, 'm'], [4, 'm'], [11, '°']],
-  m: [[0, 'm'], [5, 'm'], [7, ''], [7, '7'], [8, ''], [3, ''], [10, ''], [7, 'm'], [2, '°']],
-};
+/** the order the key's chords are listed in, the most used first (classical numerals, as numeralOf writes them) */
+const COMMON: Record<'' | 'm', string> = { '': 'I IV V V7 vi ii iii vii°', m: 'i iv V V7 VI III VII v ii°' };
+const inUse = (key: Key): [string, Quality][] => { const own = keyChords(key), all = [...own, ...own.filter(c => c.at === 7 && c.q === '').map(c => ({ ...c, q: '7' as const }))];
+  return COMMON[key.kind].split(' ').map(n => all.find(c => numeralOf(key, c.root, c.q) === n)!).map(c => [c.root, c.q]); };
 const ROLE = ['root', '3rd', '5th', '7th'];
-const SHAPE7: Record<string, [number, number][]> = {
-  '': [[2, 4], [4, 7]], m: [[2, 3], [4, 7]], '7': [[2, 4], [4, 7], [6, 10]], '°': [[2, 3], [4, 6]],
-};
-const notesOf = (root: string, q: string) => [root, ...SHAPE7[q].map(([s, f]) => spellUp(root, s, f))];
+const notesOf = (root: string, q: string) => tonesOf(q).map(([s, f]) => spellUp(root, s, f));
 
 export interface NoteInKey {
   degree: string; onScale: boolean; off?: string;
@@ -87,7 +85,7 @@ export function noteInKey(key: Key, note: string): NoteInKey {
   const dn = onScale && (!key.mode || s === 0) ? DEGREE[key.kind][s] : undefined;
   if (dn) Object.assign(out, { name: dn[0], tendency: dn[1] });
   // the key's chords that hold it, as spelled: in A minor A♭ is no tone of E (V); G♯ is (RB6)
-  const common: [string, Quality][] = key.mode ? modeChords(key).map(y => [y.root, y.q]) : COMMON[key.kind].map(([h, q]) => [spellUp(key.tonic, [0, 1, 1, 2, 2, 3, 3, 4, 5, 5, 6, 6][h], h), q]);
+  const common: [string, Quality][] = key.mode ? ownTriads(key).map(y => [y.root, y.q]) : inUse(key);
   for (const [root, q] of common) {
     const ns = notesOf(root, q), i = ns.findIndex(n => pretty(n) === pretty(note));
     if (i >= 0) out.inChords.push({ chord: root + q, numeral: numeralOf(key, root, q), root, quality: q, part: ROLE[i] });

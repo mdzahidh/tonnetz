@@ -13,7 +13,7 @@ import { progressionOf, songSet, type Song } from './songs';
 import { chordsRow, progRow, songRow, showChip, type PlayEvents } from './progRow';
 import { H } from './svg';
 import { functionIn } from '../models/facts';
-import { pcOf, pretty, spellUp, isDouble } from '../models/note';
+import { INTERVALS, pcOf, pretty, spellUp, isDouble } from '../models/note';
 import { countMinor, numeralOf } from '../models/numerals';
 import { inKey } from './transitions';
 
@@ -78,7 +78,7 @@ let genre: string | null | undefined;
 export function renderKeyPanel(box: HTMLElement, key: Key, keyName: string, lv: Level, ev: KeyEvents, to?: KeyId | null) {
   const beginner = lv === 'beginner', mode = modeOf(key), steps = scaleOf(key);
   if (to !== undefined) going = to;
-  const nums = ['1', '♭2', '2', '♭3', '3', '4', '♯4', '5', '♭6', '6', '♭7', '7'], nameOf = (c: TypedChord) => beginner ? calledIn(c.name, key) : c.name;
+  const nums = INTERVALS.map(d => (d === '♭5' ? '♯4' : d)), nameOf = (c: TypedChord) => beginner ? calledIn(c.name, key) : c.name;
   box.replaceChildren(H('div', { class: 'phead' }, H('h2', {}, keyName, H('span', { class: 'sub' }, key.mode ? 'mode' : 'key'))),
     H('p', { class: 'pnotes' }, ...steps.flatMap((s, d) => [...(d ? [' · '] : []), H('b', {}, pretty(spellUp(key.tonic, d, s))), ...(beginner ? [] : [` ${nums[s]}`])])),
     H('p', { class: 'hint' }, 'Click on a chord or a note and find out more about them.'));

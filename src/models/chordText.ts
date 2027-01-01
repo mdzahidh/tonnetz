@@ -94,6 +94,14 @@ export function readChord(text: string): ReadResult {
 export const chordOf = (name: string) => { const r = readChord(name); return r.ok ? r.chord : null; };
 /** a chord's half steps above its root, in the order of its formula, by its symbol (“maj7”: 0 4 7 11) */
 export const stepsOf = (sym: string) => { const c = chordOf('C' + sym); if (!c) throw new Error(`no chord type: ${sym}`); return c.notes.map(pcOf); };
+/** its tones, each as letters and half steps above the root (a 3rd: 2 and 4, or 2 and 3) */
+export const tonesOf = (sym: string) => chordOf('C' + sym)!.notes.map((n): [number, number] => [lettersUp('C', n), halfStepsUp('C', n)]);
+/** its place on the map, from its root */
+export const latticeShape = (sym: string) => chordOf('C' + sym)!.shape;
+/** the symbol of the type these half steps are, if it has a name */
+export const isNamed = (frets: number[]) => typeOf(frets)?.sym;
+/** its notes part the octave evenly (+ and °7): any of them can be called the root */
+export const even = (c: TypedChord) => { const fs = c.notes.map(n => halfStepsUp(c.root, n)).sort((a, b) => a - b); return !c.foreignBass && fs.length > 2 && fs.every((f, i) => f === i * 12 / fs.length); };
 /** the chord has this degree */
 export const has = (c: { formula: string[] }, d: string) => c.formula.includes(d);
 

@@ -8,6 +8,7 @@
 // first. One more, which no 5-limit ratio holds: harmonic 7 on the ♭7's fret, a lime disc, near and not on (31.2¢).
 // Beside the mark, Chapter 5's family word where it says more: parent, or sibling under which parent (F56). The footnotes (1 to 5) are the figure's own, each with its link into the book.
 // Every cell from the core and the lattice, never retyped. It plays nothing: Chapter 5's other figures sound them.
+import { INTERVALS } from '../../models/note';
 import { H } from '../../view/svg';
 import { STEPS, fret, type Pt } from '../../core/cd';
 import { stepInterval, stepRatio } from '../../view/theory';
@@ -16,7 +17,7 @@ import { ct, oddPart, type Ratio } from '../tuning';
 import './figures.css';
 import type { BookState } from './state';
 
-const DEGREE = ['1', '♭2', '2', '♭3', '3', '4', '♭5', '5', '♭6', '6', '♭7', '7', '8'];
+const DEGREE = [...INTERVALS, '8'];
 /** a parent named by its interval over the root (the 4 and the ♭6 are the two a sibling can have, odd parts ≤ 9) */
 const NAME: Record<number, string> = { 5: 'perfect\u00a04th', 8: 'minor\u00a06th' };   // (a name never breaks across lines)
 /** the fret against the pure note, in words: d = pure − fret; the pure note below the fret means the fret is sharp

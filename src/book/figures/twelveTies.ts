@@ -3,6 +3,8 @@
 // row under both, with the two harmonics that make the tie lit. The reader picks a degree (the tie is drawn and the
 // notes sound), flips pure / on the frets, adds the parent, shows one kind of tie at a time, tries harmonic 7 against
 // the ♭7's fret, reads a degree's other pure reading, and can hold C as a drone under it all.
+import { mod } from '../../core/cd';
+import { FLATS } from '../../models/note';
 import { H, S } from '../../view/svg';
 import { C4, H7, TIES, ct, parentOf, pureMinusFret, ratioText, centsWords, val, type Tie, type TieKind } from '../tuning';
 import { tone } from '../listen';
@@ -21,7 +23,7 @@ export function tieRows(t: Tie, pure: boolean, parent: boolean, ratio = t.ratio)
   const voices = [C4, f];
   if (par) {
     const pf = C4 / par;
-    rows.push({ f: pf, n: Math.max(p, par) + 1, name: ['', '', 'C', 'F', 'C', 'A♭'][par] ?? '', y: 238, cls: 'parent' });
+    rows.push({ f: pf, n: Math.max(p, par) + 1, name: par > 1 && par < 6 ? FLATS[mod(-Math.round(12 * Math.log2(par)), 12)] : '', y: 238, cls: 'parent' });
     cmp.push({ a: 2, b: 1, only: [par, 1] }, { a: 2, b: 0, only: [p, 1] });
     voices.unshift(pf);
   }

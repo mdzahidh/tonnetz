@@ -1,6 +1,7 @@
 // Tonnetz (named Harmonica until 2026-12-13; the settings kept in the browser keep that name, so they survive): the key's neighborhood map. The map, the numbers and the color code are the book's
 // (src/core, locked); everything here is the shell around them. The map starts bare: each mark the
 // book draws on top of the lattice is a layer you show or hide, and the legend lists only what is shown.
+import { keySevenths, ownSevenths, ownTriads } from '../models/keyChords';
 import type { Action } from './analytics';
 import { feedbackUrl, REPO } from './feedback';
 import { whatsNew } from './version';
@@ -15,7 +16,7 @@ import { readGrip, usualGrip } from '../models/instrument';
 import { distances, NAMES, fret, mod, name, names, tri, xy, type Pt, type Row } from '../core/cd';
 import { DEFAULT_ENCODING, cmapAt, levelText, levelsShown, type Encoding } from '../core/colour';
 import type { MapModel, MapTriangle } from '../core/map';
-import { homeCalled, mapRoot, tonicName, type Home, MODE, MODE_NAMES, isMode, modeStep, type ModeName, keyPcs, type Key } from '../models/scales';
+import { homeCalled, mapRoot, tonicName, type Home, MODE, MODE_NAMES, isMode, modeStep, type ModeName, keyPcs, MAJOR_PENTA, type Key } from '../models/scales';
 import { homeMap, noteTitle, shownNames, shownTriad } from './homeMap';
 import { keyDegree, calledIn, nameIn } from '../models/naming';
 import { jobIn, keySpelling, outsideWord, triadQ } from './chordRead';
@@ -38,7 +39,7 @@ import { lineCard } from './lineDiagram';
 import { renderWay, wayLine } from './wayPanel';
 import { purePitch } from './notes';
 import { onBox } from './neck';
-import { NOTATION_TIP, readChord, type TypedChord } from '../models/chordText';
+import { latticeShape, NOTATION_TIP, readChord, type TypedChord } from '../models/chordText';
 import { scaleTip } from './scaleTip';
 import { askOther, askShape, neckAsks, bluesScale, modeScale, placeNeckLegend, renderDock, shapeDrawn, type NeckMarks } from './neckDock';
 import type { Quality } from '../models/numerals';
@@ -1191,7 +1192,7 @@ function showBluesLegend() {
   }
   if (bluesMajor()) items.push(item(swatch(S('line', { x1: 5, y1: 8, x2: 23, y2: 8, stroke: '#db2777', 'stroke-opacity': 0.2, 'stroke-width': 9, 'stroke-linecap': 'round' }),
     S('circle', { cx: 5, cy: 8, r: 4, fill: 'var(--map-note)', stroke: '#db2777', 'stroke-width': 1.6 }), S('circle', { cx: 23, cy: 8, r: 4, fill: 'var(--map-note)', stroke: '#db2777', 'stroke-width': 1.6 })),
-    `the ${r} major pentatonic: ${(['1', '2', '3', '5', '6'] as const).map(d => intervalNote(r, INTERVALS.indexOf(d))).join(' ')}, borrowed over ${b.chords[0].name}`));
+    `the ${r} major pentatonic: ${MAJOR_PENTA.map(f => intervalNote(r, f)).join(' ')}, borrowed over ${b.chords[0].name}`));
   items.splice(1, 0, ...majorMinorKeys(false));
   if (settings.level !== 'beginner') items.push(...EDGES.map(e => item(edgeSwatch(e), e[5])));
   items.push(edgeKey());
@@ -1376,12 +1377,8 @@ function showRow(key: string) {
   return true;
 }
 /** a move from the panel, for the map: the other chord's shape on the lattice, and its voices as pitch classes */
-const SHAPE: Record<Quality, Pt[]> = {
-  '': [[0, 0], [0, 1], [1, 0]], m: [[0, 0], [1, -1], [1, 0]], '7': [[0, 0], [0, 1], [1, 0], [2, -1]], m7: [[0, 0], [1, -1], [1, 0], [2, -1]],
-  '°': [[0, 0], [1, -1], [2, -2]], '°7': [[0, 0], [1, -1], [2, -2], [3, -3]],
-};
 const transitionView = (p: Preview): TransitionView => ({
-  name: p.name, root: pcOf(p.root), shape: p.shape ?? SHAPE[p.quality], free: !!p.shape, notes: readName(p.name)?.notes, dir: p.dir, held: p.held.map(pcOf),
+  name: p.name, root: pcOf(p.root), shape: p.shape ?? latticeShape(p.quality), free: !!p.shape, notes: readName(p.name)?.notes, dir: p.dir, held: p.held.map(pcOf),
   moves: p.moves.map(v => ({ from: pcOf(v.from), to: pcOf(v.to), frets: v.frets })),
 });
 let shownFor = '';
@@ -1409,7 +1406,7 @@ let noteChord: Parameters<MapHandle['chord']>[0] = null;   // a note panel's cho
 /** a move on the map: its other chord, or its transition from the selection */
 function paintMove(p: BluesPreview | null) {
   if (p && lookBase) { handle.select(null); handle.chord(typedShape(lookBase), 'pick', lookAt); }
-  if (p?.away) { handle.transition(null); handle.chord({ name: p.name, root: pcOf(p.root), shape: SHAPE[p.quality], notes: readName(p.name)?.notes, dir: p.dir }, 'move'); }
+  if (p?.away) { handle.transition(null); handle.chord({ name: p.name, root: pcOf(p.root), shape: latticeShape(p.quality), notes: readName(p.name)?.notes, dir: p.dir }, 'move'); }
   else handle.transition(p && transitionView(p));
 }
 const unpress = () => panel.querySelectorAll(SHOWN).forEach(b => b.setAttribute('aria-pressed', 'false'));
@@ -2033,11 +2030,8 @@ function syncChordList() {
   const b = settings.level === 'beginner' && settings.mode === 'key';
   if (b) chordIn.setAttribute('list', 'chord-list'); else chordIn.removeAttribute('list');
   if (!b) return;
-  const k = keyOf(), steps: [number, number][] = k.kind ? [[0, 0], [1, 2], [2, 3], [3, 5], [4, 7], [5, 8], [6, 10]] : [[0, 0], [1, 2], [2, 4], [3, 5], [4, 7], [5, 9], [6, 11]];
-  const qs = k.kind ? ['m', '°', '', 'm', 'm', '', ''] : ['', 'm', 'm', '', '', 'm', '°'];
-  const sev = k.kind ? ['m7', 'ø7', 'maj7', 'm7', 'm7', 'maj7', '7'] : ['maj7', 'm7', 'm7', 'maj7', '7', 'm7', 'ø7'];
-  const roots = steps.map(([s, f]) => spellUp(k.tonic, s, f));
-  chordList.replaceChildren(...[...roots.map((r, i) => r + qs[i]), ...roots.map((r, i) => r + sev[i]), ...(k.kind ? [spellUp(k.tonic, 4, 7) + '7'] : [])]
+  const k = keyOf();
+  chordList.replaceChildren(...[...ownTriads(k), ...ownSevenths(k), ...(k.kind && !k.mode ? keySevenths(k).filter(c => c.at === 7 && c.q === '7') : [])].map(c => c.root + c.q)
     .map(v => H('option', { value: v })));
 }
 syncChordList();

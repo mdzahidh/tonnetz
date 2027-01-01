@@ -74,6 +74,8 @@ export const degreeOver = (root: string, n: string) => { const d = lettersUp(roo
  *  diminished octave; ♭4; 𝄫7, a chord-tone name), which no one reads as a degree: such a name is never drawn first */
 export const standardDegree = (d: string) => /^(1|♭2|♯1|2|♭3|♯2|3|4|♯4|♭5|5|♯5|♭6|6|♯6|♭7|7)$/.test(d);
 /** an interval as a word: 5 is "5th" */
+/** the note's place on the line of 5ths, C 0: how many sharps its major key has (or flats, below 0) */
+export const onFifths = (n: string) => { const f = mod(7 * MAJOR[LETTERS.indexOf(n[0])] + 1, 12) - 1, acc = [...n.slice(1)].reduce((a, x) => a + (x === '♯' ? 1 : x === '♭' ? -1 : x === '𝄪' ? 2 : x === '𝄫' ? -2 : 0), 0); return f + 7 * acc; };
 export const ordinal = (l: string) => l === '1' ? 'root' : l.replace(/\d+$/, n => n + (/1\d$/.test(n) ? 'th' : n.endsWith('1') ? 'st' : n.endsWith('2') ? 'nd' : n.endsWith('3') ? 'rd' : 'th'));
 
 // (the map's own tables with them: the core is locked, and says nothing of this)

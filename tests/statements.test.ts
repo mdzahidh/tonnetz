@@ -1,15 +1,17 @@
 // What is written by hand asks the models too (SAY-11, F342): the book and the articles spell every chord and scale as the models do, letter for letter; and no sentence
 // of theirs is new or changed without its basis on record (audits/statements.json), so that none goes out that nobody derived.
 //   A new sentence: ask the models (bash bin/ask G7 C in Am), derive it or open its source, then
+//   (and when the models change what they answer, every recorded sentence that names what changed is read again: the same line records that)
 //   STATED="F350: worked out with bin/ask" npx vitest run tests/statements.test.ts
 import { createHash } from 'node:crypto';
 import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { chordOf } from '../src/models/chordText';
 import { claims } from './claims';
+import { answers } from './modelAnswers';
 import { keyNotes, type Key, type ModeName } from '../src/models/scales';
 
-const LEDGER = 'audits/statements.json', files = ['src/book', 'src/kb'].flatMap(d => readdirSync(d).filter(f => f.endsWith('.md')).map(f => `${d}/${f}`));
+const LEDGER = 'audits/statements.json', ANSWERS = 'snapshots/models.txt', files = ['src/book', 'src/kb'].flatMap(d => readdirSync(d).filter(f => f.endsWith('.md')).map(f => `${d}/${f}`));
 const plain = (t: string) => t.replace(/<!--[\s\S]*?-->/g, '').replace(/\[([^\]]*)\]\([^)]*\)/g, '$1').replace(/\[\[[^\]|]*\|?([^\]]*)\]\]/g, '$1').replace(/\*\*?|`/g, '');
 /** its sentences, as they stand: a line of a table, a caption and a heading are each one; the frame (ids, order, links) is none */
 const sentences = (f: string) => readFileSync(f, 'utf8').replace(/<!--[\s\S]*?-->/g, '').split('\n').filter(l => !/^(---|id:|order:|needs:|next:|absorbs:|terms:|see:|group:|part:|::\w+|:::$|\|[-| :]+\|$)/.test(l))
@@ -45,5 +47,12 @@ describe('what is written by hand asks the models (SAY-11)', () => {
       writeFileSync(LEDGER, JSON.stringify(Object.fromEntries(kept.filter(([, x]) => x.length).map(([b, x]) => [b, x.sort().join(' ')])), null, 1) + '\n'); return;
     }
     expect(fresh.map(x => { const c = claims(x.s), p = spelled(plain(x.s)), bad = [...c.wrong, ...p.wrong]; return `${x.f}: ${x.s} [${bad.length ? `WRONG: ${bad.join('; ')}` : c.read + p.read ? `${c.read + p.read} claims worked out and right; derive the rest` : 'nothing here a check can read: derive it, or open its source'}]`; }), 'ask the models (bash bin/ask …) or open the source, then record the basis: see the head of this file').toEqual([]);
+  });
+  it('when the models answer otherwise, what was written from the old answer is read again', () => {
+    const now = answers(), had = existsSync(ANSWERS) ? readFileSync(ANSWERS, 'utf8').trim().split('\n') : [], of = (l: string) => l.slice(0, l.indexOf(' = '));
+    if (process.env.STATED?.trim()) { writeFileSync(ANSWERS, now.join('\n') + '\n'); return; }
+    const old = new Map(had.map(l => [of(l), l])), changed = [...now.filter(l => old.get(of(l)) !== l).map(of), ...had.filter(l => !now.some(x => of(x) === of(l))).map(of)];
+    const names = new Set(changed), says = changed.length ? files.flatMap(f => sentences(f).filter(x => (x.match(/[A-G][♯♭]?(?:maj|m|ø|°|sus|add|[679]|1[13]|\+|[♯♭])*[\d♯♭/A-G]*(?: major| minor)?/gu) ?? []).some(w => names.has(w))).map(x => `read again: ${f}: ${x}`)) : [];
+    expect([...changed.map(c => `the models now answer otherwise about ${c}`), ...says], 'read each sentence again against the new answer, put right what is no longer so, then record it: see the head of this file').toEqual([]);
   });
 });

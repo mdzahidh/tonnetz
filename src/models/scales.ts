@@ -17,6 +17,13 @@ export const MODE: Record<ModeName, { at: number; kind: '' | 'm'; scale: number[
   lydian: { at: 3, kind: '', scale: [0, 2, 4, 6, 7, 9, 11], own: [3, 6, '♯4'] },
   mixolydian: { at: 4, kind: '', scale: [0, 2, 4, 5, 7, 9, 10], own: [6, 10, '♭7'] },
 };
+/** the seven modes of the major scale, from its 1st degree to its 7th */
+export const SEVEN_MODES = ['Ionian', 'Dorian', 'Phrygian', 'Lydian', 'Mixolydian', 'Aeolian', 'Locrian'];
+/** a mode of the major scale by its degree (0 Ionian): its steps, the plain scale of its kind, major or minor, and which of its degrees differ from that (Dorian: the 6th) */
+export function modeOn(i: number) {
+  const steps = MAJOR.map((_, d) => mod(MAJOR[(i + d) % 7] - MAJOR[i], 12)), plain = steps[2] === 4 ? MAJOR : MINOR;
+  return { name: SEVEN_MODES[i], steps, kind: (steps[2] === 4 ? '' : 'm') as '' | 'm', fifth: steps[4], own: steps.flatMap((f, d) => (f !== plain[d] ? [d] : [])) };
+}
 export const modeLabel = (m: ModeName) => m[0].toUpperCase() + m.slice(1);
 /** the two pentatonics, in half steps above the root */
 export const MINOR_PENTA = [0, 3, 5, 7, 10], MAJOR_PENTA = [0, 2, 4, 7, 9];
@@ -64,4 +71,4 @@ export function writtenIn(key: Key, names: string[], strict = false) {
   });
 }
 
-fixed({ MODE_NAMES, MODE, MINOR_PENTA, MAJOR_PENTA, MINOR, HARMONIC, MELODIC, MAJOR_TONICS, MINOR_TONICS, WRITTEN_MAJOR, WRITTEN_MINOR });
+fixed({ SEVEN_MODES, MODE_NAMES, MODE, MINOR_PENTA, MAJOR_PENTA, MINOR, HARMONIC, MELODIC, MAJOR_TONICS, MINOR_TONICS, WRITTEN_MAJOR, WRITTEN_MINOR });

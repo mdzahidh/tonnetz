@@ -1,6 +1,7 @@
 // What the figures of Parts III to V share about chords: a chord's name read into its notes (spelled by letter, as the
 // app spells them), the move from one chord to another as the app pairs it (VL's pairing, transitions.ts voiceMoves),
 // a chord's numeral in a key, and a chord voiced close above its root for the sound. Pure: no DOM.
+import { tonesOf } from '../../models/chordText';
 import { mod } from '../../core/cd';
 import { pcOf, spellUp } from '../../models/note';
 import { numeralOf, type Quality } from '../../models/numerals';
@@ -9,18 +10,13 @@ import type { Key } from '../../models/scales';
 import type { LineMove } from '../../view/lineDiagram';
 
 export type Kind35 = '' | 'm' | '7' | 'maj7' | 'm7' | 'ø7' | '°';
-/** each kind's notes above the root: [letter steps, frets] */
-const SHAPE: Record<Kind35, [number, number][]> = {
-  '': [[0, 0], [2, 4], [4, 7]], m: [[0, 0], [2, 3], [4, 7]], '°': [[0, 0], [2, 3], [4, 6]],
-  '7': [[0, 0], [2, 4], [4, 7], [6, 10]], maj7: [[0, 0], [2, 4], [4, 7], [6, 11]], m7: [[0, 0], [2, 3], [4, 7], [6, 10]], 'ø7': [[0, 0], [2, 3], [4, 6], [6, 10]],
-};
 export interface Chord35 { name: string; root: string; kind: Kind35; notes: string[] }
 /** "C", "Am", "A7", "D♭7", "Cmaj7", "Bø7", "B°" */
 export function chordOf(name: string): Chord35 {
   const m = name.match(/^([A-G][♯♭]?)(maj7|m7|ø7|m|7|°)?$/);
   if (!m) throw new Error(`a chord the figures read: ${name}`);
   const root = m[1], kind = (m[2] ?? '') as Kind35;
-  return { name, root, kind, notes: SHAPE[kind].map(([s, f]) => spellUp(root, s, f)) };
+  return { name, root, kind, notes: tonesOf(kind).map(([s, f]) => spellUp(root, s, f)) };
 }
 /** the move as the app pairs it: each voice the short way round, every target note reached, the fewest frets in all */
 export function moveOf(from: string, to: string): LineMove & { total: number } {

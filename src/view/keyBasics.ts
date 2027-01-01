@@ -8,7 +8,7 @@ import { fret, xy, type Pt } from '../core/cd';
 import { info } from './info';
 import { term } from './kbLink';
 import { H, S, homeStar } from './svg';
-import { spellUp, lettersUp } from '../models/note';
+import { INTERVAL_LETTER, spellUp, lettersUp } from '../models/note';
 import { stepInterval, stepRatio } from './theory';
 
 const sec = (title: string, key: Parameters<typeof info>[0], ...body: Node[]) =>
@@ -74,9 +74,7 @@ function miniLattice(T: string, o: { notes: Pt[]; fresh?: Pt[]; up?: Pt[]; dn?: 
   return s;
 }
 /** letter steps and half steps above the tonic for each pitch class above it (the major scale's spelling) */
-const STEP: Record<number, [number, number]> = {
-  0: [0, 0], 2: [1, 2], 4: [2, 4], 5: [3, 5], 7: [4, 7], 9: [5, 9], 11: [6, 11], 10: [6, 10], 1: [1, 1], 3: [2, 3], 6: [3, 6], 8: [5, 8],
-};
+const STEP = INTERVAL_LETTER.map((l, f): [number, number] => (f === 6 ? [3, 6] /* (♯4) */ : [l, f]));
 
 /** the seven notes on the frets: each just note against its fret, the steps between them */
 function scaleLine(T: string) {

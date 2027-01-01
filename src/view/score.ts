@@ -12,7 +12,7 @@ import { moveNames } from '../models/naming';
 import { barsOf, keyIn, repeatAt, slidBy, startOf, writtenOn, type Slot } from './song';
 import { pitches, TUNING } from '../models/pitch';
 import { patternOf, strummed, strumOf, swings } from './strum';
-import { pcOf } from '../models/note';
+import { onFifths, pcOf } from '../models/note';
 import { oneByOne, type Feel } from './timed';
 import { mod } from '../core/cd';
 import type { Frets } from '../models/grips';
@@ -35,18 +35,16 @@ export interface Beat {
   chord?: number; /** the chord before ends here, and a rest begins: marked N.C., or a reader holds the chord on through it (V2C14) */ none?: true }
 export interface Bar { at: number; len: number; time: [number, number]; open: boolean; /** played so many times, back to the last open one */ times: number; beats: Beat[] }
 
-const FIFTHS: Record<string, number> = { F: -1, C: 0, G: 1, D: 2, A: 3, E: 4, B: 5 };
 export const alterOf = (n: string) => [...n.slice(1)].reduce((a, x) => a + (({ '♯': 1, '♭': -1, '𝄪': 2, '𝄫': -2 } as Record<string, number>)[x] ?? 0), 0);
 /** the key signature, in sharps (or flats, below 0) */
-export function signature(k: Song4['key']): number { const f = FIFTHS[k.tonic[0]] + 7 * alterOf(k.tonic) + (k.mode ? [0, -2, -4, 1, -1][MODE[k.mode].at] : k.kind ? -3 : 0); return f > 7 ? f - 12 : f < -7 ? f + 12 : f; }
+export function signature(k: Song4['key']): number { const f = onFifths(k.tonic) + (k.mode ? [0, -2, -4, 1, -1][MODE[k.mode].at] : k.kind ? -3 : 0); return f > 7 ? f - 12 : f < -7 ? f + 12 : f; }
 
-const PC: Record<string, number> = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 };
 /** a song as it sounds over its capo (F314): the key, and each chord's name there; none on: as it is played */
 export interface Over { up: number; key: Song4['key']; name(n: string): string }
 export function overCapo({ capo: up = 0, key }: Pick<Song4, 'capo' | 'key'>): Over { if (!up) return { up, key, name: n => n }; const tonic = tonicName(mod(pcOf(key.tonic) + up, 12), key.kind, key.mode); return { up, key: { ...key, tonic }, name: n => moveNames([n], key.tonic, tonic, key.kind)[0] }; }
 /** the notes of a shape, from the low string, each called what it is in its chord: E♯ is not F. `up`: over a capo, `name` what it sounds */
 export function notesOf(name: string, g: Frets, up = 0): Note[] {
-  const own = chordOf(name)!.notes; return g.flatMap((f, s) => { if (f === null) return []; const m = TUNING[s] + f + up, n = own.find(x => pcOf(x) === mod(m, 12))!, alter = alterOf(n); return [{ s, f, m, step: n[0], alter, octave: (m - alter - PC[n[0]]) / 12 - 1 }]; });
+  const own = chordOf(name)!.notes; return g.flatMap((f, s) => { if (f === null) return []; const m = TUNING[s] + f + up, n = own.find(x => pcOf(x) === mod(m, 12))!, alter = alterOf(n); return [{ s, f, m, step: n[0], alter, octave: (m - alter - pcOf(n[0])) / 12 - 1 }]; });
 }
 
 interface Stroke { at: number; to: number; notes: Note[]; stroke: Beat['stroke']; ring: boolean; dead?: boolean; slid?: boolean; chord?: number; none?: true }

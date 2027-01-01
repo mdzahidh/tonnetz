@@ -28,6 +28,8 @@ const has = (c: Notes, ...fs: string[]) => fs.every(f => c.formula.includes(f));
 export const triadOf = (c: Notes): '' | 'm' | '°' | null => (has(c, '3', '5') ? '' : has(c, '♭3', '5') ? 'm' : has(c, '♭3', '♭5') ? '°' : null);
 /** a dominant 7th, whatever else it holds: a major 3rd and a minor 7th, and so a tritone */
 export const isDominant = (c: Notes) => has(c, '3', '♭7');
+/** a dominant 7th in a plain dress (7, 9, 13, 7♭9) on its own root */
+export const plainDominant = (c: Notes & { type?: object }) => !!c.type && !c.bass && isDominant(c);
 /** with a 5th, a 9th or a 13th that a player alters on its way down a 5th */
 const altered = (c: Notes) => ['♯5', '♭9', '♯9', '♭13'].some(f => c.formula.includes(f));
 /** a diminished 7th, 1 ♭3 ♭5 𝄫7: a minor 3rd between each note and the next */

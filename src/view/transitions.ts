@@ -9,6 +9,7 @@
 // a chord on the raised 7th (the leading tone) is written without a sharp, as in classical analysis
 // (V, V7, vii°, vii°7); a minor triad there is ♯vii, since vii is the minor chord on ♭7.
 // Secondary dominants are V7/x, their tritone substitutes subV7/x (Berklee usage).
+import { tonesOf } from '../models/chordText';
 import { type Quality, applied, degreeIn, numeralOf } from '../models/numerals';
 import majorJson from '../../reference/key-story/data/major.json';
 import minorJson from '../../reference/key-story/data/minor.json';
@@ -24,10 +25,7 @@ const MAJOR = majorJson as unknown as MajorData, MINOR = minorJson as unknown as
 
 
 // ---------------------------------------------------------------- chords and numerals
-const SHAPE: Record<Quality, [number, number][]> = {
-  '': [[2, 4], [4, 7]], m: [[2, 3], [4, 7]], '7': [[2, 4], [4, 7], [6, 10]], m7: [[2, 3], [4, 7], [6, 10]], '°': [[2, 3], [4, 6]], '°7': [[2, 3], [4, 6], [6, 9]],
-};
-export const chordNotes = (root: string, q: Quality) => [root, ...SHAPE[q].map(([s, f]) => spellUp(root, s, f))];
+export const chordNotes = (root: string, q: Quality) => tonesOf(q).map(([s, f]) => spellUp(root, s, f));
 export const chordName = (root: string, q: Quality) => root + q;
 
 const qualityOf = (t: Triad): Quality => t.kind;
@@ -367,9 +365,6 @@ function modeRules(key: Key, X: string, onTonic: boolean): Rule[] {
   if (!onTonic && mod(pcOf(X) + 7 - pcOf(key.tonic), 12) === 0 && !key.kind && s.includes(10)) return [...out, SUB];
   return onTonic && key.mode === 'lydian' ? [{ ...out[0], why: 'The root falls a 5th onto home, and the leading tone rises into it.' }, dom, SUB] : [...out, dom, SUB];
 }
-/** a mode's own triads, stacked in 3rds on its seven notes */
-export const modeChords = (key: Key) => { const s = scaleOf(key); return s.map((f, d) => { const up = (k: number) => mod(s[(d + k) % 7] - f, 12);
-  return { root: spellUp(key.tonic, d, f), q: (up(2) === 4 ? '' : up(4) === 6 ? '°' : 'm') as Quality }; }); };
 /** the note that makes a mode, spelled from its home: B in D Dorian */
 export const modeNote = (key: Key) => key.mode ? spellUp(key.tonic, MODE[key.mode].own[0], MODE[key.mode].own[1]) : '';
 export function movesIn(key: Key, t: Triad): In[] {
