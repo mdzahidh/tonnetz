@@ -200,7 +200,8 @@ not what it is for.
   neck and its shapes, the blues, tuning and the harmonic series as the ground beneath them.
 - **In since 2026-12-23 (the Composer):** a progression in time: beats, bars, tempo and rests, each chord with its shape.
 - **Out, for now:** rhythm within a chord (strumming, picking), notation and tab editing, ear training as drills, other instruments'
-  fingerings, accounts and stored user data. (Sound, and building a progression, are *in*:
+  fingerings, accounts, and anything of the user's stored on a server. (Since v0.2 the user's songs are kept by name in
+  their own browser, DO-40: Zahid, 2026-12-31.) (Sound, and building a progression, are *in*:
   see §7b.)
 
 ## 3. Tensions, and how they are resolved

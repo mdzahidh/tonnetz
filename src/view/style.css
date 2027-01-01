@@ -1470,3 +1470,15 @@ details.genre { border-top: 1px solid var(--line); } details.genre:last-of-type 
 .genre .ptxt p.skey { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; margin: 8px 0 2px; font-size: var(--fs-small); color: var(--ink-2); } .skey small { font-size: inherit; } .skey > span { font-weight: 600; color: var(--accent); }
 .okey { font: inherit; color: var(--ink); background: var(--card); border: 1px solid var(--line-strong); border-radius: 8px; padding: 4px 10px; cursor: pointer; } @media (hover: hover) { .okey:hover { border-color: var(--accent); color: var(--accent); } }
 @media (hover: hover) { .genre > summary:hover b { color: var(--accent); } }
+/* the songs kept by name (DO-40): the song's name first in the Composer's bar, and under it the title to type, a new song, the others */
+.cicon.csongs { width: auto; display: inline-flex; align-items: center; gap: 6px; padding: 0 9px 0 7px; font: inherit; font-size: var(--fs-ui); }
+.csongs b { max-width: 14ch; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; }
+.cg-song .cmenu { width: 340px; box-sizing: border-box; left: 0; overflow-y: auto; } .cmenu .ctitle { font-weight: 600; }
+.csonglist { margin-bottom: 0; border-bottom: 0; padding-bottom: 0; }
+.csong { display: flex; align-items: center; gap: 2px; } .csong > [role=menuitem] { flex: 1; min-width: 0; flex-direction: column; gap: 1px; align-items: stretch; }
+.csong b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .csong span { font-size: var(--fs-small); color: var(--ink-2); }
+.cmenu .csong-off { flex: none; width: 30px; height: 30px; padding: 0; display: grid; place-items: center; color: var(--ink-2); } .cmenu .csong-off:hover { color: var(--ink); }
+.cmenu .csong-sure { flex: none; width: auto; padding: 6px 9px; white-space: nowrap; font-weight: 600; color: #b42318; border: 1px solid currentColor; }
+.cmenu .csongs-note { margin: 8px 9px 4px; font-size: var(--fs-small); line-height: 1.45; color: var(--ink-2); }
+:is(.csongs, .csong-off, .csong-sure):focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+@container (max-width: 1140px) { .cbar .csongs b { display: none; } .cbar .cicon.csongs { width: 26px; padding: 0; justify-content: center; } }

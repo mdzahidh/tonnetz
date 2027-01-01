@@ -496,6 +496,12 @@ const composer = makeComposer({
   called: t => { const k = keyOf(); return settings.mode === 'blues' ? `Blues in ${t}` : homeCalled(pcOf(t), k.kind, k.mode); },
   height: rowsHeight,
   capoed: () => { capoSaid(); draw(); },
+  // (a song kept comes back in the home and the view it was written in: DO-40)
+  where: () => (settings.mode === 'blues' ? `blues-${pcOf(bluesRoot())}` : placeId(place)),
+  goTo: w => { const b = /^blues-(\d{1,2})$/.exec(w), p = b ? null : placeOf(w);
+    if (b && +b[1] < 12) { if (settings.mode === 'blues') setHome([+b[1], 'm']); else showIn('blues', NAMES[+b[1]], ''); }
+    else if (p) { if (settings.mode !== 'key') showIn('map', tonicName(...p.key), ''); if (placeId(place) !== placeId(p)) setHome(p.key, p.mode); } },
+  whereSaid: w => { const b = /^blues-(\d{1,2})$/.exec(w), p = b ? null : placeOf(w); return b ? `Blues in ${NAMES[+b[1] % 12]}` : p ? homeCalled(p.key[0], p.key[1], p.mode) : ''; },
   drawn: c => shapeDrawn(c),
   // (in the Blues: its own moves and substitutes round its three chords; round any other, the blues' key as its panel reads it)
   fits: (c, before, after, then) => { const lv = settings.level; if (!fitting) return []; if (settings.mode === 'key') return fitting.fitsIn(keyOf(), lv, c, before, after);
