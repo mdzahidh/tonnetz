@@ -14,8 +14,11 @@ const BARS = 110;
 /** What is missing, if anything: 'turn' only where turning is enough. A touch screen held upright, the page as wide as the screen
  *  (not one of two apps side by side), and room on it sideways: an iPad mini, Air or Pro; not a 10.2-inch iPad (1080 px), nor a phone.
  *  (An iPad gives its screen's size as held upright, whichever way it is held; others turn the numbers with it.) */
-export function lacks(w: number, h: number, screenW: number, screenH: number, touch: boolean): null | 'turn' | 'window' | 'screen' {
+export function lacks(w: number, h: number, screenW: number, screenH: number, touch: boolean, outerW = w, outerH = h): null | 'turn' | 'window' | 'screen' {
   if (w >= TOO_NARROW && h >= TOO_SHORT) return null;
+  // (the window is large enough and the page in it is zoomed: the user wants it larger, and gets it in one column, F322. The window's own
+  // size does not change with the zoom, the page's does)
+  if (outerW >= w * 1.05 && outerW >= TOO_NARROW && outerH - BARS >= TOO_SHORT) return null;
   const long = Math.max(screenW, screenH), short = Math.min(screenW, screenH);
   if (touch && h > w && w >= short - 2 && long >= TOO_NARROW && short - BARS >= TOO_SHORT) return 'turn';
   return screenW >= 1280 && screenH >= 720 ? 'window' : 'screen';
@@ -49,7 +52,7 @@ export function smallScreenNotice() {
     H('div', { class: 'ss-card' }, art, title, text, go));
   const ok = () => { try { return sessionStorage.getItem(KEY) === '1'; } catch { return false; } };
   const sync = () => {
-    const what = lacks(innerWidth, innerHeight, screen.width, screen.height, navigator.maxTouchPoints > 0 || matchMedia('(any-pointer: coarse)').matches);
+    const what = lacks(innerWidth, innerHeight, screen.width, screen.height, navigator.maxTouchPoints > 0 || matchMedia('(any-pointer: coarse)').matches, outerWidth, outerHeight);
     el.hidden = !what || ok();
     document.documentElement.classList.toggle('ss-on', !el.hidden);
     if (what) { [title.textContent, text.textContent] = SAYS[what]; art.replaceChildren(what === 'turn' ? turning() : laptop()); }

@@ -3279,7 +3279,7 @@ export const SCENARIOS = [
         const all = await pg.evaluate(() => document.querySelector('.dock-body .boxlab.all')?.getAttribute('aria-pressed'));
         on.push(...await pg.$$eval('select[aria-label="Strings"] option:checked', e => e.map(o => o.textContent))); if (!on.includes('Triads') || !on.includes('3–1') || all !== 'true') bad.push(`Chapter 18\'s Show me: pressed ${on.join(', ')}; All boxes ${all}`); }
       check(!bad.length, some(bad, 4)); } },
-  { name: 'small-screen', finding: 'F86', does: 'On a phone (390 × 844) a notice covers the app at once: "Tonnetz needs a bigger screen", a laptop or desktop at least 1280 × 720, best at 1920 × 1080. "Continue anyway" lets the visitor in, and the notice stays away for the visit (after a reload too). A laptop\'s window (1280 × 690, 1366 × 650) never sees it. A window too narrow (1000 × 800) gets it, and loses it once widened.',
+  { name: 'small-screen', finding: 'F86', does: 'On a phone (390 × 844) a notice covers the app at once: "Tonnetz needs a bigger screen", a laptop or desktop at least 1280 × 720, best at 1920 × 1080. "Continue anyway" lets the visitor in, and the notice stays away for the visit (after a reload too). A laptop\'s window (1280 × 690, 1366 × 650) never sees it. A window too narrow (1000 × 800) gets it, and loses it once widened. A laptop\'s window zoomed to 150 % does not (F322): the page is one column, nothing runs off its side, and the neck has the whole width, its controls over it.',
     async run(t) { const bad = [], pg = await t.open('/', { viewport: PHONE, mobile: true }); await pg.waitForTimeout(300);
       const st = p => p.evaluate(() => { const e = document.querySelector('.small-screen'); if (!e || e.hidden) return null; const r = e.getBoundingClientRect();
         return { text: e.textContent.replace(/\s+/g, ' '), covers: r.left <= 0 && r.top <= 0 && r.width >= innerWidth && r.height >= innerHeight }; });
@@ -3295,6 +3295,11 @@ export const SCENARIOS = [
       if (!(await st(w))) bad.push('a 1000px window gets no notice');
       await w.setViewportSize({ width: 1300, height: 800 }); await w.waitForTimeout(200);
       if (await st(w)) bad.push('widened to 1300px, the window keeps the notice');
+      // (150 % on a 1440 × 900 laptop: the page is 960 px wide, the window still 1440)
+      const z = await t.open('/?row=C_Am7_F_G7&chord=Am7', { viewport: { width: 960, height: 542 }, init: () => { Object.defineProperty(window, 'outerWidth', { get: () => 1440 }); Object.defineProperty(window, 'outerHeight', { get: () => 900 }); } }); await z.waitForTimeout(500);
+      if (await st(z)) bad.push('a laptop zoomed to 150 % gets the notice');
+      const q = await z.evaluate(() => { const r = s => document.querySelector(s).getBoundingClientRect(); return { over: document.documentElement.scrollWidth - innerWidth, neck: r('.ds-neck > svg.fd').width, dock: r('.ds-neck').top - r('.ds-side').bottom }; });
+      if (q.over > 1 || q.neck < 820 || q.dock < -1) bad.push(`zoomed: ${q.over}px off the side, the neck ${Math.round(q.neck)}px wide, ${Math.round(q.dock)}px under its controls`);
       check(!bad.length, some(bad, 6)); } },
   { name: 'turn-tablet', finding: 'F274', does: 'An iPad mini and an iPad Air held upright: the notice says "Turn your screen sideways", with a picture of it, and nothing about a laptop. Turned: the notice goes by itself, and the map, the neck and the panel stand as if the page had been opened that way. A 10.2-inch iPad, too narrow either way, is asked for a bigger screen.',
     async run(t) { const bad = [], says = p => p.evaluate(() => { const e = document.querySelector('.small-screen'); return !e || e.hidden ? '' : e.innerText.replace(/\s+/g, ' ').trim(); });
