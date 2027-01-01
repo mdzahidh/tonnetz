@@ -257,6 +257,13 @@ export function dim7Targets(c: TypedChord, key: Key): MoveData[] {
   });
 }
 
+/** the moves of a chord that have a name of their own at Intermediate, kept for the chords last read: the same chord is read many times while it is on show */
+const BELOW = new Map<string, MoveData[]>();
+function namedBelow(c: TypedChord, key: Key): MoveData[] {
+  const k = `${key.tonic}|${key.kind}|${key.mode ?? ''}|${c.name}|${c.notes.join()}`; let m = BELOW.get(k);
+  if (!m) { const r = readIn(c, { key, keyName: '', homeName: '', triad: null, row: null }, 'intermediate'); m = [...r.goes, ...r.leads].filter(x => !is(x.term, 'moves')); if (BELOW.size > 200) BELOW.clear(); BELOW.set(k, m); }
+  return m;
+}
 /** everything the chord panel claims about chord c in the home key, at level lv. "Where it goes" and "What leads here" are
  *  one relation read from either end (ARCH D5, THEORY-11): what the chord's own reading finds, what the other chord's
  *  reading finds of this one, and the links of the progressions in use, under one name */
@@ -295,7 +302,7 @@ export function readIn(c: TypedChord, ctx: ChordCtx, lv: Level): ChordReading {
   // (a level adds and never takes away: a move this one knows by its root's motion alone keeps the name the level before had for it, C → Fm, the
   //  borrowed subdominant; Am → D in A minor, the Dorian vamp: V2M11)
   if (lv === 'advanced') { const bare = [...goes, ...leads].filter(m => is(m.term, 'moves'));
-    if (bare.length) { const had = readIn(c, ctx, 'intermediate'); for (const m of bare) { const h = (m.dir === 'out' ? had.goes : had.leads).find(x => pid(x.other) === pid(m.other)); if (h && !is(h.term, 'moves')) Object.assign(m, { term: h.term, why: h.why ?? m.why, story: h.story }); } } }
+    if (bare.length) { const had = namedBelow(c, ctx.key); for (const m of bare) { const h = had.find(x => x.dir === m.dir && pid(x.other) === pid(m.other)); if (h) Object.assign(m, { term: h.term, why: h.why ?? m.why, story: h.story }); } } }
   const tier = (m: Raw, i: number) => ({ m, i, t: tierOf(m, c, ctx.key, own.job!.inside || own.job!.isHome) });
   const order = (l: Raw[]) => l.map(tier).sort((a, b) => a.t - b.t || a.i - b.i).map(x => x.m);
   // (Beginner's lists leave out, from both ends, what only surprises from outside the key, and altered triads: they come with

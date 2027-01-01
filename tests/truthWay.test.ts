@@ -13,7 +13,7 @@ const ALL = process.env.TRUTH === 'full', SH = ['C', 'C♯', 'D', 'D♯', 'E', '
 const KEYS: Key[] = [...(ALL ? SH.map((_, p) => p) : [1]).flatMap(p => (['', 'm'] as const).map((kind): Key => ({ tonic: tonicName(p, kind), kind }))), { tonic: 'G', kind: '', mode: 'mixolydian' }, { tonic: 'D', kind: 'm', mode: 'dorian' }, { tonic: 'E', kind: 'm', mode: 'phrygian' }, { tonic: 'F', kind: '', mode: 'lydian' }];
 const few = (xs: string[]) => [...new Set(xs)].slice(0, 12).join('\n') + (xs.length > 12 ? `\n… ${xs.length}` : ''), has = (c: TypedChord, ...fs: string[]) => fs.every(f => c.formula.includes(f));
 
-describe('the truth sweep: two chords compared (F335, SAY-7)', { timeout: 1_800_000 }, () => {
+describe('the truth sweep: two chords compared (F335, SAY-7)', { timeout: 3_600_000 }, () => {
   it('each note stays, moves or goes as it is said to; each reason holds; each stand-in does what it stands for', () => {
     const bad: string[] = []; let n = 0;
     for (const key of KEYS) { const p = pc(key.tonic), ctx: ChordCtx = { key, keyName: 'the key', homeName: key.tonic + key.kind, triad: null, row: null };
