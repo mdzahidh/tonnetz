@@ -94,7 +94,7 @@ the neck | Bø7 in C | 725cb1c5
 the chord panel | E7 in C | 3c334903
 the two-chord page | E7 in C | bb316b38
 what else fits here | E7 in C | 85deef07
-the neck | E7 in C | 5a4002d9
+the neck | E7 in C | 159e4483
 the chord panel | Csus4 in C | 1d624031
 the two-chord page | Csus4 in C | f78c5cf5
 what else fits here | Csus4 in C | 85deef07
@@ -656,7 +656,7 @@ the neck | Bø7 in Em | 2979b9ae
 the chord panel | E7 in Em | 236955ce
 the two-chord page | E7 in Em | 7a1f9226
 what else fits here | E7 in Em | 6c0ea6a7
-the neck | E7 in Em | ff8ea3c9
+the neck | E7 in Em | 67a9ed52
 the chord panel | Csus4 in Em | 0ca99152
 the two-chord page | Csus4 in Em | b4c3df82
 what else fits here | Csus4 in Em | 6c0ea6a7

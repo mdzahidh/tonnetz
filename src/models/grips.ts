@@ -16,6 +16,8 @@ const OPEN: [string, string?][] = [
   ['x02222'], ['022120'], ['xx0202'], ['320000'], ['x02212'], ['022020'],
   ['xx0233', '---134'], ['xx0230', '---13-'], ['x02230'], ['x02200'], ['022200', '-234--'], ['020200'], ['xx0213'],
   ['x32030'], ['x30033'], ['xx0101'], ['320202', '21-3-4'], ['032010'], ['332010'], ['x20003'], ['200232'],
+  // E7 with its 7th high up, as Em7 has (022030): the same low E, fuller (F369)
+  ['022130', '-2314-'],
   // the Cadd9 and C6 every chart has (RNA10)
   ['x32033', '-21-34'], ['x32210'],
   // the open Csus4 and Gsus4 of every chart, the 4th right above the bass (RR2F2)

@@ -9,6 +9,7 @@ import { addIcon, drawn, SWAP_IN } from './progRow';
 import type { Frets } from '../models/grips';
 import { playShape } from './play';
 import { pitches } from '../models/pitch';
+import { chordsOf, PROGRESSIONS } from './progressions';
 import { readGrip, usualGrip } from '../models/instrument';
 import { closeButton, H, S } from './svg';
 
@@ -17,8 +18,8 @@ export interface TourHost { wrap: HTMLElement; svg: SVGElement; /** the corners 
   shape(c: TypedChord, grip: Frets | null): void; composer: Composer; song(): void; book(): void }
 
 const SEEN = 'tonnetz-tour';
-/** the song: four chords, two beats each, round and round; the last is the one to find */
-export const SONG: { name: string; grip: string }[] = [{ name: 'Am', grip: 'x02210' }, { name: 'G', grip: '320003' }, { name: 'F', grip: '133211' }, { name: 'E', grip: '022100' }];
+/** the song: four chords, two beats each, round and round; the last is the one to find. The chords are the library's and the models', and so are their shapes (SAY-12) */
+export const SONG = chordsOf(PROGRESSIONS.find(p => p.name === 'Andalusian cadence')!, 'A').map(c => c.name);
 export const FIND = 'E', WITHOUT = 'Em', BACK = 'E7', HOME = 'Am';
 /** at the song's own pace, with its swing */
 export const TIME = { bpm: 172, strum: 'D-DUD-DU' };
@@ -34,9 +35,11 @@ export const SAY = {
   move: ['E stays. G♯ and B rise one fret, D falls two. Nothing jumps: that’s why it’s so smooth.', 'See it on the guitar: press Transition.'],
   hand: ['The same move, finger by finger.', 'Now open E7: beside its name, press'],
   shape: ['One chord, many shapes, all over the neck.', 'Pick another and hear it.'],
+  thin: ['That one has no low E, and the song’s bass walks down to it.', 'Try another shape.'],
+  away: [`Looking around? Good. This part is about ${BACK} going home to ${HOME}.`, 'Come back when you like.'],
   put: ['Nice. How would the song sound with that one?', 'Put it in: press'],
   again: ['Your E7 is in the song.', 'Play it again. Press play, or hit the Space bar.'],
-  heard: ['Did you hear the difference? Same chord, same pull home, another color.', 'Listen as long as you like.'],
+  heard: ['Did you hear the difference? The same E7, with its D an octave higher.', 'Listen as long as you like.'],
   end: ['So much more in here. It opens Guitar Pro and MusicXML files too.', 'Keep exploring. Compose your own.'],
 };
 
@@ -46,7 +49,7 @@ const said = (e: HTMLElement) => (e.textContent ?? '').trim();
 type Need = [is: () => boolean, make: () => void];
 /** a step: its words; how things stand as it begins, put so whichever way it is come to, forward or back (F361); what stands in the light; what to press, aglow, on the page or a
  *  chord on the map; and how it is known to be done */
-interface Step { say: string[]; from: Need[]; lit: () => (Element | null)[]; press?: () => HTMLElement | null; chord?: string; done?(): boolean; /** done once the song has gone round */ round?: true; /** the sign to press, as it looks there, after the words */ sign?: () => Node; button?: [string, () => void] }
+interface Step { say: string[]; from: Need[]; /** what its words are about: while it is not so, the card does not say them (F370) */ about?: Need[]; lit: () => (Element | null)[]; press?: () => HTMLElement | null; chord?: string; done?(): boolean; /** done once the song has gone round */ round?: true; /** the sign to press, as it looks there, after the words */ sign?: () => Node; button?: [string, () => void] }
 
 export function makeTour(host: TourHost) {
   const c = host.composer, LAST = SONG.length - 1;
@@ -56,7 +59,7 @@ export function makeTour(host: TourHost) {
   soft.append(S('feGaussianBlur', { stdDeviation: 11 })); mask.append(S('rect', { width: '100%', height: '100%', fill: '#fff' }), holes); dim.append(soft, mask, S('rect', { class: 'dark', width: '100%', height: '100%', mask: 'url(#tour-holes)' })); document.body.append(dim);
   const point = S('svg', { class: 'tour-point', 'aria-hidden': 'true' }); document.body.append(point); let ringed = '';
   const shut = closeButton('Close the tour'), grip = H('button', { type: 'button', class: 'tour-grip', title: 'Move this card: drag it, or use the arrow keys', 'aria-label': 'Move this card: drag it, or use the arrow keys' }); shut.addEventListener('click', close); card.append(shut, grip, body); document.body.append(card);
-  let at = -1, round = false, clock = 0, until = 0, /** the chord picked and not yet added, and how many the song had */ held: { c: TypedChord; grip: Frets | null; had: number } | null = null, /** the shape E7 had on the neck */ was = '', /** the step stands as it begins; how often that was tried */ set = false, tries = 0, /** as far as the user has been: the arrow goes on no further, what is new is theirs to do */ top = 0, /** the circle round what to press, when asked for (F362) */ pointing = false, /** where the user put the card; null: the map's corner */ put: [number, number] | null = null, /** out of the way of what is shown, for this step only */ aside: [number, number] | null = null;
+  let at = -1, round = false, clock = 0, until = 0, /** the chord picked and not yet added, and how many the song had */ held: { c: TypedChord; grip: Frets | null; had: number } | null = null, /** the shape E7 had on the neck */ was = '', /** the user is elsewhere than the step: since when, and whether the card says so */ strayed = 0, astray = false, /** the step stands as it begins; how often that was tried */ set = false, tries = 0, /** as far as the user has been: the arrow goes on no further, what is new is theirs to do */ top = 0, /** the circle round what to press, when asked for (F362) */ pointing = false, /** where the user put the card; null: the map's corner */ put: [number, number] | null = null, /** out of the way of what is shown, for this step only */ aside: [number, number] | null = null;
   const seen = () => { try { localStorage.setItem(SEEN, '1'); } catch { /* no storage */ } };
   const button = (text: string, go: () => void, cls = 'btn') => { const b = H('button', { type: 'button', class: cls }, text); b.addEventListener('click', go); return b; };
   function tell(...kids: (Node | string)[]) { body.replaceChildren(...kids); card.hidden = false; place(); }
@@ -76,20 +79,20 @@ export function makeTour(host: TourHost) {
   addEventListener('resize', place);
   const row = () => document.querySelector('.dock-comp'), neck = () => document.querySelector('.dock-neck'), play = () => one('.dock-comp .cicon.play'), tab = () => one('.rightcol [data-tab=pick]'), first = () => one('.panel .mrow'), trans = () => one('.dock-neck button', e => said(e) === 'Transition');
   const opener = () => one('.dock-neck .pc-open', e => e.getAttribute('aria-label')!.startsWith(`${BACK}:`)), grips = () => one('.dock-neck [data-grip]', e => said(e).startsWith(BACK))?.dataset.grip ?? '';
-  /** another of the shapes on E7's card */
-  const other = () => one('.chord-card button', e => /^\d$/.test(said(e)) && e.getAttribute('aria-pressed') === 'false' && !(e as HTMLButtonElement).disabled);
+  /** another of the shapes on E7's card, on the same low string: the song's bass walks down to it (F369) */
+  const low = (g: Frets | null) => (g ? Math.min(...pitches(g)) : 0), other = () => one('.chord-card button', e => { const g = /^\d$/.test(said(e)) && e.getAttribute('aria-pressed') === 'false' ? readGrip(/: ([\dx-]+)/.exec(e.title)?.[1] ?? '') : null; return !!g && !like(g, usual) && low(g) === low(usual); });
   // ---- how things stand as a step begins
-  const names = (last: string | null) => [...SONG.slice(0, LAST).map(x => x.name), ...(last ? [last] : [])], shapeOf = (n: string) => readGrip(SONG.find(x => x.name === n)?.grip ?? '') ?? usualGrip(chordOf(n)!);
+  const names = (last: string | null) => [...SONG.slice(0, LAST), ...(last ? [last] : [])], shapeOf = (n: string) => usualGrip(chordOf(n)!);
   const song = (last: string | null): Need => [() => c.names().join() === names(last).join(), () => c.begin(names(last).map(n => { const g = shapeOf(n); return { name: n, beats: 2, ...(g ? { grip: g } : {}) }; }), TIME)];
   // (E7 in the shape it came in, in the song and on the neck; or in the one the user picked)
-  const like = (a: Frets | null, b: Frets | null) => String(a) === String(b), usual = shapeOf(BACK), came: Need = [() => like(c.gripAt(LAST), usual), () => song(BACK)[1]()], onNeck = (own: boolean): Need => [() => !grips() || like(readGrip(grips()), usual) === own, () => (own ? one('.chord-card button', e => said(e) === '1') : other())?.click()];
+  const like = (a: Frets | null, b: Frets | null) => String(a) === String(b), usual = shapeOf(BACK), came: Need = [() => like(c.gripAt(LAST), usual), () => song(BACK)[1]()], onNeck = (own: boolean): Need => [() => { const g = readGrip(grips()); return !g || (own ? like(g, usual) : !like(g, usual) && low(g) === low(usual)); }, () => (own ? one('.chord-card button', e => said(e) === '1') : other())?.click()];
   /** from the top, so that the whole of it is heard */
   const fromTop: Need = [() => c.at() === 0, () => c.pickAt(0)];
   const changed: Need = [() => !like(c.gripAt(LAST), usual), () => swapIn()?.click()], swapIn = () => one('.dock-neck .swapin');
   /** whole chords on the neck, not their triads */
   const how = (name: string) => one('.ds-both button', e => said(e) === name), whole: Need = [() => how('Triads')?.getAttribute('aria-pressed') !== 'true', () => how('Full')?.click()];
   const quiet: Need = [() => c.now() < 0, () => c.hush()], sounds: Need = [() => c.now() >= 0, () => c.toggle()], folded: Need = [() => !!document.querySelector('.rightcol.folded'), host.fold], open: Need = [() => !document.querySelector('.rightcol.folded'), () => tab()?.click()];
-  const chosen: Need = [() => c.at() === LAST && host.shown() === BACK, () => c.pickAt(LAST)], moved: Need = [() => !!one('.line-card'), () => first()?.click()], noMove: Need = [() => !one('.line-card'), () => one('.line-card .x-close')?.click()];
+  const chosen: Need = [() => c.at() === LAST && host.shown() === BACK, () => c.pickAt(LAST)], moved: Need = [() => !!one('.line-card .lc-head b', e => said(e).replace(/\s+/g, ' ') === `${BACK} → ${HOME}`), () => first()?.click()], noMove: Need = [() => !one('.line-card'), () => one('.line-card .x-close')?.click()];
   const both = (on: boolean): Need => [() => !trans() && !on || trans()?.getAttribute('aria-pressed') === String(on), () => trans()?.click()], card2 = (on: boolean): Need => [() => !!one('.chord-card') === on, () => opener()?.click()], away = [noMove, card2(false)];
   const steps: Step[] = [
     { say: SAY.find, from: [quiet, ...away, folded, song(null)], lit: () => [], chord: FIND },
@@ -97,11 +100,11 @@ export function makeTour(host: TourHost) {
     { say: SAY.tease, from: [...away, folded, song(FIND), sounds], lit: () => [host.svg, row()], chord: WITHOUT },
     { say: SAY.without, from: [...away, folded, song(WITHOUT), sounds], lit: () => [host.svg, row()], button: [`Make it ${BACK}`, () => swap(BACK)] },
     { say: SAY.why, from: [...away, folded, song(BACK), sounds], lit: () => [host.svg, row(), tab()], press: tab, done: open[0] },
-    { say: SAY.goes, from: [quiet, song(BACK), chosen, open, whole, card2(false), noMove], lit: () => [document.querySelector('.rightcol')], press: first, done: moved[0] },
-    { say: SAY.move, from: [quiet, song(BACK), chosen, open, whole, card2(false), moved, both(false)], lit: () => [one('.line-card'), host.svg, trans()], press: trans, done: both(true)[0] },
-    { say: SAY.hand, from: [quiet, song(BACK), chosen, open, whole, card2(false), moved, both(true)], lit: () => [neck()], press: opener, sign: () => H('span', { class: 'tour-sign opens' }, drawn('M3.5 6l4.5 4.5L12.500 6')), done: card2(true)[0] },
-    { say: SAY.shape, from: [quiet, song(BACK), came, chosen, open, whole, moved, both(true), card2(true), onNeck(true)], lit: () => [neck(), one('.chord-card')], press: other, done: () => { const g = grips(); if (!g || g === was) return false; const f = readGrip(g); if (f) playShape(pitches(f), () => {}); return true; } },
-    { say: SAY.put, from: [quiet, song(BACK), came, chosen, open, whole, moved, both(true), card2(true), onNeck(false)], lit: () => [neck(), one('.chord-card')], press: swapIn, sign: () => H('span', { class: 'tour-sign plain' }, drawn(SWAP_IN, 18)), done: changed[0] },
+    { say: SAY.goes, about: [chosen], from: [quiet, song(BACK), chosen, open, whole, card2(false), noMove], lit: () => [document.querySelector('.rightcol')], press: first, done: moved[0] },
+    { say: SAY.move, about: [chosen, moved], from: [quiet, song(BACK), chosen, open, whole, card2(false), moved, both(false)], lit: () => [one('.line-card'), host.svg, trans()], press: trans, done: both(true)[0] },
+    { say: SAY.hand, about: [chosen, moved], from: [quiet, song(BACK), chosen, open, whole, card2(false), moved, both(true)], lit: () => [neck()], press: opener, sign: () => H('span', { class: 'tour-sign opens' }, drawn('M3.5 6l4.5 4.5L12.500 6')), done: card2(true)[0] },
+    { say: SAY.shape, about: [chosen], from: [quiet, song(BACK), came, chosen, open, whole, moved, both(true), card2(true), onNeck(true)], lit: () => [neck(), one('.chord-card')], press: other, done: () => { const g = grips(), f = readGrip(g); if (!f || g === was) return false; was = g; playShape(pitches(f), () => {}); /* (the card says what is true of the shape on the neck now: back at the first one, its first words) */ if (like(f, usual)) { card1(); return false; } if (low(f) === low(usual)) return true; card1(SAY.thin); return false; } },
+    { say: SAY.put, about: [chosen], from: [quiet, song(BACK), came, chosen, open, whole, moved, both(true), card2(true), onNeck(false)], lit: () => [neck(), one('.chord-card')], press: swapIn, sign: () => H('span', { class: 'tour-sign plain' }, drawn(SWAP_IN, 18)), done: changed[0] },
     { say: SAY.again, round: true, from: [quiet, song(BACK), card2(false), changed, fromTop], lit: () => [play(), document.querySelector('.composer .cscroll')], press: play },
     { say: SAY.heard, from: [song(BACK), card2(false), changed, sounds], lit: () => [row(), host.svg], button: ['What else is there?', () => step(at + 1)] },
   ];
@@ -153,6 +156,9 @@ export function makeTour(host: TourHost) {
     place(); const s = steps[at];
     // (one thing after another: the page is drawn between them. What cannot be had is let be)
     if (s && !set) { for (const [is, make] of s.from) if (!is()) { make(); if (!is() && tries++ < 25) return; } set = true; was = grips(); round = false; if (s.chord) until = performance.now() + 1500; }
+    // (the user has gone to something else: the card offers the way back, and says nothing of what is no longer there. Not for a moment's redrawing)
+    if (s?.about && set && !s.about.every(([is]) => is())) { strayed ||= performance.now(); if (!astray && performance.now() - strayed > 500) { astray = true; pointing = false; document.querySelectorAll('.tour-lit').forEach(e => e.classList.remove('tour-lit')); tell(...lines(SAY.away), H('div', { class: 'tour-do' }, button(`Return to ${BACK}`, () => step(at), 'btn tour-go')), H('div', { class: 'tour-row' }, turn(-1), dots(), turn(1))); } return; }
+    strayed = 0; if (astray) { astray = false; card1(); }
     // (picked: what to press is the add mark on the chord; added, by that mark or any other: the next one. Let go of before that: picked again)
     const adds = [...document.querySelectorAll<SVGElement>('svg.map .addb')];
     if (held && c.count() > held.had) { held = null; step(at + 1); return; }
@@ -168,7 +174,7 @@ export function makeTour(host: TourHost) {
     else if (s?.done?.()) step(at + 1);
   }
   function step(to: number) {
-    at = Math.min(to, steps.length); top = Math.max(top, at); pointing = false; aside = null; held = null; set = false; tries = 0; const s = steps[at]; if (!s) { card.removeAttribute('data-aside'); over(); mark(); return; }
+    at = Math.min(to, steps.length); top = Math.max(top, at); pointing = false; aside = null; astray = false; strayed = 0; held = null; set = false; tries = 0; const s = steps[at]; if (!s) { card.removeAttribute('data-aside'); over(); mark(); return; }
     host.wrap.classList.toggle('touring', at < 4); card.toggleAttribute('data-aside', true); card1(); mark();
   }
   /** the end of it: what else there is, each a press that does it */
@@ -182,7 +188,7 @@ export function makeTour(host: TourHost) {
   function picked(name: string) {
     const x = chordOf(name), s = steps[at]; if (!x || !s?.chord) return; pointing = false;
     if (at) { c.swap(LAST, x); if (name === s.chord) step(at + 1); else card1([`${name} in its place. Another color!`, s.say.at(-1)!]); return; }
-    const right = name === s.chord, grip = right ? readGrip(SONG[LAST].grip)! : usualGrip(x); held = null; if (grip) playShape(pitches(grip), () => {});
+    const right = name === s.chord, grip = usualGrip(x); held = null; if (grip) playShape(pitches(grip), () => {});
     if (!right) { until = performance.now() + 1500; card1([`That’s ${name}.`, s.say.at(-1)!]); mark(); return; }
     host.shape(x, grip); held = { c: x, grip, had: c.count() }; until = performance.now() + 1500; card1(SAY.add, document.createTextNode(' '), H('span', { class: 'tour-sign' }, addIcon(18))); mark();
   }

@@ -1,16 +1,23 @@
 // The demo (F290, F357, USER-4): what its cards say is true of the chords it plays, by the models, and in few words
 import { describe, expect, it } from 'vitest';
 import { chordOf } from '../src/models/chordText';
-import { gripText, plays, readGrip } from '../src/models/instrument';
+import { gripText, plays, usualGrip } from '../src/models/instrument';
+import type { Frets } from '../src/models/grips';
+import { pitches } from '../src/models/pitch';
+import { boxes, shapesInBoxes } from '../src/models/voicings';
 import { pcOf } from '../src/models/note';
 import { keyPcs } from '../src/models/scales';
 import { BACK, FIND, HOME, SAY, SONG, TIME, WITHOUT } from '../src/view/tour';
 import { patternOf, strokes } from '../src/view/strum';
 
-const notes = (n: string) => chordOf(n)!.notes, pcs = (n: string) => notes(n).map(pcOf), key = keyPcs({ tonic: 'A', kind: 'm' }, true);
+const noteAt = (m: number) => `${'C C♯ D D♯ E F F♯ G G♯ A A♯ B'.split(' ')[m % 12]}${Math.floor(m / 12) - 1}`, notes = (n: string) => chordOf(n)!.notes, pcs = (n: string) => notes(n).map(pcOf), key = keyPcs({ tonic: 'A', kind: 'm' }, true);
 describe('the demo (F290, F357, USER-4)', () => {
-  it('each chord is in a shape that plays it', () => { for (const s of SONG) { const g = readGrip(s.grip)!; expect(plays(g, chordOf(s.name)!), s.name).toBe(true); expect(gripText(g)).toBe(s.grip); } expect(SONG.at(-1)!.name).toBe(FIND); });
-  it('of the song’s four chords only E leaves the scale of A minor, by its G♯ alone', () => { for (const s of SONG) expect(notes(s.name).filter(n => !key.includes(pcOf(n))), s.name).toEqual(s.name === FIND ? ['G♯'] : []); });
+  it('F369: the song’s bass walks down A G F E in the shapes the models give, and E7 has another shape on the same low E, at every level, its D an octave higher', () => {
+    const low = (g: Frets) => Math.min(...pitches(g)), us = (n: string) => usualGrip(chordOf(n)!)!; expect(SONG.at(-1)).toBe(FIND); for (const n of [...SONG, WITHOUT, BACK]) expect(plays(us(n), chordOf(n)!), n).toBe(true);
+    expect(SONG.map(n => noteAt(low(us(n))))).toEqual(['A2', 'G2', 'F2', 'E2']); expect([FIND, WITHOUT, BACK].map(n => low(us(n)))).toEqual([40, 40, 40]);
+    for (const beginner of [true, false]) { const more = shapesInBoxes(chordOf(BACK)!, boxes(9, true), beginner)[0].map(v => v.frets).filter(g => low(g) === 40 && String(g) !== String(us(BACK))); expect(more.map(gripText), `beginner ${beginner}`).toEqual(['022130']);
+      const ds = (g: Frets) => pitches(g).filter(m => m % 12 === 2); expect(ds(us(BACK))).toEqual([50]); expect(ds(more[0])).toEqual([62]); } });
+  it('of the song’s four chords only E leaves the scale of A minor, by its G♯ alone', () => { for (const s of SONG) expect(notes(s).filter(n => !key.includes(pcOf(n))), s).toEqual(s === FIND ? ['G♯'] : []); });
   it('Em is E with G♯ let down to G, in the scale; E7 has the G♯ again and one note more', () => {
     expect(notes(FIND).filter(n => !notes(WITHOUT).includes(n))).toEqual(['G♯']); expect(notes(WITHOUT).filter(n => !notes(FIND).includes(n))).toEqual(['G']); expect(pcs(WITHOUT).every(p => key.includes(p))).toBe(true);
     expect(notes(BACK).slice(0, 3)).toEqual(notes(FIND)); expect(notes(BACK)).toHaveLength(4); });
