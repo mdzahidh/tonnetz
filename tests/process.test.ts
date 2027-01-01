@@ -1,6 +1,7 @@
 // The process map (docs/GOALS.md §6): goals → capabilities → features → requirements → tests, and the register
 // of review findings. A problem in the map (a requirement in no feature, a link to a test that does not exist,
 // a finding that names no requirement) fails here, so the docs cannot drift from the tests.
+import { execFileSync } from 'node:child_process';
 import { readFileSync, readdirSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 // @ts-expect-error plain JavaScript modules, shared with bin/audit and bin/goal-health
@@ -47,6 +48,9 @@ describe('the map from goals to tests', () => {
   });
   it('every ui-check scenario says in plain words what a user does and sees', () => {
     for (const s of SCENARIOS) expect(s.does.length, s.name).toBeGreaterThan(30);
+  });
+  it('no song file of another program is in the repository', () => {
+    expect(execFileSync('git', ['ls-files'], { encoding: 'utf8' }).split('\n').filter(f => /\.(gp|gp[345x]|musicxml|mxl)$/i.test(f))).toEqual([]);
   });
   it('a High finding closed since 2027 says its cause, one that audits/causes.md names (F316)', () => {
     const causes = [...readFileSync('audits/causes.md', 'utf8').matchAll(/^\| \*\*(.+?)\*\*/gm)].map(m => m[1]); expect(causes.length).toBeGreaterThan(4);

@@ -16,3 +16,9 @@ reports/
 # private: Zahid's feedback in his own words (the inbox and the log stay on his machine; the lasting rules are in docs/REQUIREMENTS.md)
 docs/FEEDBACK_LOG.md
 docs/FEEDBACK_INBOX.md
+
+# song files of other programs: never in the repository (they can be someone's work; the tests make their own)
+*.gp
+*.gp[345x]
+*.musicxml
+*.mxl
