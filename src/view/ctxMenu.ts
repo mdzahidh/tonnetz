@@ -4,7 +4,7 @@ import type { At } from './menu';
 import { popup } from './popup';
 import { H, S } from './svg';
 
-export interface Item { name: string; go: () => void; /** the keys that do the same */ keys?: string; /** a line under it: why */ note?: string; /** it opens another menu in this one's place */ more?: boolean;
+export interface Item { name: string; go: () => void; /** the keys that do the same */ keys?: string; /** a line under it: why */ note?: string; /** a word at its right on the color it has elsewhere (a mode's Major, Minor, Diminished) */ tag?: { text: string; cls: string }; /** what stands already: in the list, not to press */ off?: boolean; /** it opens another menu in this one's place */ more?: boolean;
   /** a second thing done with it, at its right: the menu stays (to hear one after another) */ aside?: { label: string; icon: () => Node; go: () => void } }
 /** a row with a button at either side of what it counts, pressed as often as one likes: the menu stays */
 export interface Steps { name: string; icons: [string, string]; labels: [string, string]; keys?: string; read: () => { text: string; less: boolean; more: boolean }; step: (by: -1 | 1) => void }
@@ -32,7 +32,7 @@ function stepsRow(s: Steps): HTMLElement {
   fresh(); const row = H('div', { class: 'ctx-steps', role: 'group', 'aria-label': s.name }, H('span', {}, s.name), less, b, more); row.addEventListener('ctx-fresh', fresh); return row;
 }
 const itemRow = (it: Item) => {
-  const b = H('button', { type: 'button', role: 'menuitem' }, H('span', {}, it.name, ...(it.note ? [H('small', {}, it.note)] : [])), ...(it.more ? [chevron()] : []), ...(it.keys ? [H('kbd', {}, it.keys)] : [])); b.addEventListener('click', () => { shut(); it.go(); });
+  const b = H('button', { type: 'button', role: 'menuitem', ...(it.off ? { disabled: '' } : {}) }, H('span', {}, it.name, ...(it.tag ? [H('i', { class: `ctx-tag ${it.tag.cls}` }, it.tag.text)] : []), ...(it.note ? [H('small', {}, it.note)] : [])), ...(it.more ? [chevron()] : []), ...(it.keys ? [H('kbd', {}, it.keys)] : [])); b.addEventListener('click', () => { shut(); it.go(); });
   if (!it.aside) return b;
   const a = H('button', { type: 'button', class: 'ctx-aside', role: 'menuitem', title: it.aside.label, 'aria-label': it.aside.label }, it.aside.icon()); a.addEventListener('click', it.aside.go); return H('div', { class: 'ctx-two' }, b, a);
 };

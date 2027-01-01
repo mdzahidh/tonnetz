@@ -18,7 +18,7 @@ import { pcOf } from '../src/models/note';
 
 Logger.logLevel = LogLevel.Error;
 if (typeof DOMParser === 'undefined') (globalThis as { DOMParser?: unknown }).DOMParser = new Window().DOMParser;
-const song = (row: string, up: number, tonic = 'G', kind: '' | 'm' = ''): Song4 => ({ slots: readSong(row, 4), feel: { meter: 4, strum: 'downs', flat: false, shuffle: false }, bpm: 92, title: 'A song', key: { tonic, kind }, sound: 'nylon', capo: up });
+const song = (row: string, up: number, tonic = 'G', kind: '' | 'm' = ''): Song4 => ({ slots: readSong(row, 4), feel: { meter: 4, strum: 'downs', shuffle: false }, bpm: 92, title: 'A song', key: { tonic, kind }, sound: 'nylon', capo: up });
 const ROW = 'G.4.320033_Cadd9.4.x32033_D.2.xx0232_Em7.2.022033_C';
 describe('a capo (F314, DO-38)', () => {
   it('stands at a fret from 1 to 11, or is off', () => { for (const [x, n] of [[3, 3], ['2', 2], [0, 0], [12, 0], [-1, -1], [-5, -5], [-6, 0], ['x', 0], [null, 0], [undefined, 0]] as const) expect(capoFrom(x)).toBe(n); setCapo(4); expect(capo()).toBe(4); setCapo(0); expect(capo()).toBe(0); });

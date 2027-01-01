@@ -16,7 +16,7 @@ import { readGrip, usualGrip } from '../models/instrument';
 import { distances, NAMES, fret, mod, name, names, tri, xy, type Pt, type Row } from '../core/cd';
 import { DEFAULT_ENCODING, cmapAt, levelText, levelsShown, type Encoding } from '../core/colour';
 import type { MapModel, MapTriangle } from '../core/map';
-import { homeCalled, mapRoot, tonicName, type Home, MODE, MODE_NAMES, isMode, modeStep, type ModeName, keyPcs, MAJOR_PENTA, type Key } from '../models/scales';
+import { homeCalled, mapRoot, tonicName, type Home, MODE, MODE_NAMES, isMode, modeStep, type ModeName, keyPcs, keyNotes, MAJOR_PENTA, type Key } from '../models/scales';
 import { homeMap, noteTitle, shownNames, shownTriad } from './homeMap';
 import { keyDegree, calledIn, nameIn } from '../models/naming';
 import { jobIn, keySpelling, outsideWord, triadQ } from './chordRead';
@@ -41,7 +41,7 @@ import { purePitch } from './notes';
 import { onBox } from './neck';
 import { latticeShape, NOTATION_TIP, readChord, type TypedChord } from '../models/chordText';
 import { scaleTip } from './scaleTip';
-import { askOther, askShape, neckAsks, bluesScale, modeScale, placeNeckLegend, renderDock, shapeDrawn, type NeckMarks } from './neckDock';
+import { askOther, askShape, neckAsks, bluesScale, modeScale, placeNeckLegend, putBeside, renderDock, shapeDrawn, type NeckMarks } from './neckDock';
 import type { Quality } from '../models/numerals';
 import type { BluesPreview } from './bluesPanel';
 import { bluesNumeral, bluesTriadNames, chordInBlues, inThree } from '../models/bluesContext';
@@ -370,9 +370,10 @@ let panelOpen = false;
 function setPanel(open: boolean) {
   panelOpen = open;
   rightCol.classList.toggle('folded', !open);
-  rcFold.replaceChildren(chevronH(open));
+  // (open, it floats over the map and the neck: a ✕ in its corner, as on everything else that is closed, F360; folded, the arrow that opens it)
+  rcFold.replaceChildren(open ? closeButton('').firstElementChild! : chevronH(open));
   rcFold.setAttribute('aria-expanded', String(open));
-  rcFold.title = open ? 'Fold the panel (Esc): it stays folded until you open it' : 'Open the panel';
+  rcFold.title = open ? 'Close the panel (Esc): it stays closed until you open it' : 'Open the panel'; rcFold.setAttribute('aria-label', open ? 'Close the panel' : 'Open the panel');
   sizePanel();
 }
 /** opened or folded by the user: it stays so, whatever is picked, and on the next visit too */
@@ -514,8 +515,8 @@ const composer = makeComposer({
 compSec.append(compGrip, composer.el);
 const getTour = async () => tour ??= (await import('./tour')).makeTour({ wrap: mapwrap, svg, composer, song: () => void composer.tryOne(), book: () => openKB('readingMap'),
   corners: n => { const c = readName(n)!, h = model.triangles.find(t => t.home)?.place ?? ['up', 0, 0], t = nearest(c.root, c.name.endsWith('m') ? 'm' : '', h[1], h[2]); return t ? svg.querySelectorAll('g.tri')[model.triangles.indexOf(t)]?.querySelector('polygon')?.getAttribute('points') ?? null : null; },
-  begin: () => { setHome([7, '']); select(null); setPanel(false); if (!settings.composerOpen) openComposer(true); }, end: () => { if (settings.panel === 'open') setPanel(true); }, look: (b, over) => pz.sliding() || pz.show(b, { over, boxes: [new DOMRect(...b)] }), shape: showShape });
-{ const b = H('button', { type: 'button', class: 'linklike' }, 'A tour in a minute'); b.addEventListener('click', () => void getTour().then(t => t.start())); guideCard.el.querySelector('.gd-links')!.prepend(b); }
+  begin: () => { setHome([9, 'm']); select(null); setPanel(false); if (!settings.dockOpen) { settings.dockOpen = true; draw(); } if (!settings.composerOpen) openComposer(true); }, end: () => { if (settings.panel === 'open') setPanel(true); }, fold: () => setPanel(false), shown: () => chordIn.value, look: (b, over) => pz.sliding() || pz.show(b, { over, boxes: [new DOMRect(...b)] }), shape: showShape });
+{ const b = H('button', { type: 'button', class: 'linklike' }, 'Run the demo'); b.addEventListener('click', () => void getTour().then(t => t.start())); guideCard.el.querySelector('.gd-links')!.prepend(b); }
 /** a chord chosen on the timeline, chosen in the view it is seen in: in the blues, one of its three where it is one */
 function chooseChord(c: TypedChord) {
   if (settings.mode === 'key') { chordEv.pick?.(c); return; }
@@ -525,7 +526,7 @@ function chooseChord(c: TypedChord) {
 function flashComposer() { const b = compName.b; b.classList.remove('added'); void b.offsetWidth; b.classList.add('added'); }
 /** a chord as it sounds in the Blues view: drawn on the map and the neck; null: what was picked comes back */
 function bluesSound(c: TypedChord | null) { if (c) { handle.select(null); handle.chord(typedShape(c), 'pick', null); showCard(c); } else { handle.chord(null); paintBlues(); showCard(baseChord()); followTo(); } }
-function takeChords(cs: TypedChord[]) { composer.take(cs); flashComposer(); }
+function takeChords(cs: TypedChord[]) { if (!(cs.length === 1 && tour?.add(cs[0]))) composer.take(cs); flashComposer(); }
 /** a shape put on the neck by hand (F229): read with the map's own names for its notes, looked at on the map as it changes, and once
  *  done, chosen in the box it was opened for */
 /** where a note of the map is heard, as in its panel: on the open G string and up */
@@ -587,7 +588,10 @@ const fbLink = H('a', { class: 'fb-link', target: '_blank', rel: 'noopener', hre
 // and beside it the way to the code (F273), with GitHub's mark: outlined, so that the way open to everyone stands out
 const ghIcon = S('svg', { viewBox: '0 0 16 16', width: 16, height: 16, 'aria-hidden': 'true' });
 ghIcon.append(S('path', { fill: 'currentColor', d: 'M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z' }));
-const ghLink = H('a', { class: 'fb-link gh-link', target: '_blank', rel: 'noopener', href: REPO, title: 'Help build Tonnetz: its code is on GitHub (opens in a new tab)' }, ghIcon, 'Contribute');
+const ghLink = H('a', { class: 'fb-link gh-link', target: '_blank', rel: 'noopener', href: REPO, title: 'Contribute: help build Tonnetz, its code is on GitHub (opens in a new tab)', 'aria-label': 'Contribute' }, ghIcon, H('span', { class: 'gh-word' }, 'Contribute'));
+// and the demo (F350): the guided minute, in sight for whoever shows the app to someone, or wants it again
+const demoBtn = H('button', { type: 'button', class: 'fb-link gh-link demo-go', title: 'A famous song with one chord missing: find it, hear it, and see why it works' }, drawn('M5 3.200v9.600L12.800 8Z', 15), 'Demo');
+demoBtn.addEventListener('click', () => void getTour().then(t => { if (settings.mode !== 'key') showIn('map', 'G', ''); t.start(); }));
 const where = () => settings.mode === 'blues'
   ? { view: 'blues' as const, level: settings.level, place: `blues in ${bluesHome()}`, picked: bluesChord === null ? '' : blues(bluesHome()).chords[bluesChord].name, address: composer.link() }
   : { view: 'key' as const, level: settings.level, place: keyName(), picked: (s => s.kind === 'none' ? '' : stopName(s))(current()), address: composer.link() };
@@ -597,7 +601,7 @@ for (const ev of ['pointerdown', 'focus', 'click'] as const) fbLink.addEventList
 app.append(
   // one bar: the title, the two views, then the home key; the knowledge base at its right
   H('header', {}, H('div', { class: 'brand' }, H('div', { class: 'name' }, H('h1', {}, 'Tonnetz'), whatsNew(usedBefore, /[?&](chord|note|row|kb)=/.test(location.search)), H('p', { class: 'tagline' }, 'where songs find their harmony')), modeSeg, H('div', { class: 'pick' }, homePick, rootBtns, keyGrid), scaleStrip),
-    H('div', { class: 'hd-tools' }, levelSeg, ghLink, fbLink)),
+    H('div', { class: 'hd-tools' }, levelSeg, demoBtn, ghLink, fbLink)),
   toolbar, stage);
 
 // side by side (wide screens), each panel scrolls by itself and is never taller than the window below its
@@ -1705,7 +1709,8 @@ for (let i = 0; i < 12; i++) {
   const key = (root: number, k: '' | 'm') => {
     const b = H('button', { type: 'button', 'data-r': root, 'data-k': k }, tonicName(root, k) + k);
     // (the key already home: the map comes back to its own part, whatever is picked and shown kept, MAP-19)
-    b.addEventListener('click', () => { if (!home[2] && home[0] === root && home[1] === k && settings.mode === 'key') { if (!pz.busy()) { seatedAt = null; clearRight = panelOver(); pz.reset(...resetView()); } } else setHome([root, k]); });
+    b.addEventListener('click', e => { if (withCmd(e) && settings.mode === 'key' && settings.level !== 'beginner') { const t = tonicName(root, k); putBeside(t, k ? 5 : 0, keyNotes({ tonic: t, kind: k })); settings.dockOpen = true; save(); draw(); return; }
+      if (!home[2] && home[0] === root && home[1] === k && settings.mode === 'key') { if (!pz.busy()) { seatedAt = null; clearRight = panelOver(); pz.reset(...resetView()); } } else setHome([root, k]); });
     scaleTip(b, () => ({ ...modeScale(tonicName(r, ''), k ? 5 : 0, settings.level), name: `${tonicName(root, k)} ${k ? 'minor' : 'major'}`, more: '' }));
     return b;
   };

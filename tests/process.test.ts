@@ -2,7 +2,7 @@
 // of review findings. A problem in the map (a requirement in no feature, a link to a test that does not exist,
 // a finding that names no requirement) fails here, so the docs cannot drift from the tests.
 import { execFileSync } from 'node:child_process';
-import { readFileSync, readdirSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 // @ts-expect-error plain JavaScript modules, shared with bin/audit and bin/goal-health
 import { loadMap, loadPlan, mapProblems, planProblems } from '../tools/process/lib.mjs';
@@ -22,6 +22,17 @@ describe('the role every model inherits', () => {
   it('comes before anything else in AGENTS.md', () => {
     const s = readFileSync('AGENTS.md', 'utf8');
     expect(s.indexOf('## Your role')).toBeLessThan(s.indexOf('## What this is'));
+  });
+  it('sends an agent only to files, commands and requirements that exist (F345)', () => {
+    const s = readFileSync('AGENTS.md', 'utf8'), missing: string[] = [], is = (p: string) => existsSync(p) || missing.push(p);
+    for (const m of s.matchAll(/\]\(([^)#]+)\)/g)) is(m[1]);
+    for (const m of s.matchAll(/`((?:src|docs|tests|tools|audits|snapshots|golden|reference)\/[\w./-]*)`/g)) if (!/zz-/.test(m[1])) is(m[1]);
+    for (const m of s.matchAll(/\bbin\/([a-z-]+)/g)) is(`bin/${m[1]}`);
+    const req = readFileSync('docs/REQUIREMENTS.md', 'utf8'), arch = readFileSync('docs/ARCH.md', 'utf8');
+    for (const m of s.matchAll(/\((SAY-\d+)\)/g)) if (!req.includes(`| ${m[1]} |`)) missing.push(m[1]);
+    for (const m of s.matchAll(/ARCH (D\d+)/g)) if (!arch.includes(`### ${m[1]}.`)) missing.push(m[1]);
+    for (const m of s.matchAll(/CLAUDE\.md(?:'s|,)\s+\*([^*]+)\*/g)) if (!readFileSync('CLAUDE.md', 'utf8').includes(m[1].replace(/\s+/g, ' '))) missing.push(m[1]);
+    expect(missing).toEqual([]);
   });
   it('opens every prompt the nightly run gives a model', () => {
     for (const f of readdirSync('tools/process/nightly_prompts')) expect(readFileSync(`tools/process/nightly_prompts/${f}`, 'utf8').startsWith('Your role, before anything else'), f).toBe(true);

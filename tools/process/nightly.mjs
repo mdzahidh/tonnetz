@@ -107,7 +107,7 @@ function route(q) {
 const plan = [
   inbox.length && (ai ? `inbox: log ${inbox.length} feedback item(s), each weighed as the musician (Opus)` : `inbox: ${inbox.length} item(s) wait (no AI step tonight)`),
   ...queue.map(q => { const r = route(q); return r.skip ? `dev: not tonight: ${r.skip}` : ai ? `dev: ${q.slice(0, 90)} (${r.step === 'dev' ? 'Sonnet' : 'Opus'})` : `dev: waits (no AI step tonight): ${q.slice(0, 70)}`; }),
-  'ci: bin/audit · bin/test · bin/ui-check --full (webkit, chromium) · bin/goal-health',
+  'ci: bin/audit · bin/test · bin/mutants · bin/ui-check --full (webkit, chromium) · bin/goal-health',
   ai ? 'fix: what stays failed (Sonnet, then Opus once)' : null,
   ai && codeChanged ? 'docs: review the docs against the changes (Sonnet)' : null,
   'report: docs/NIGHTLY_LOG.md, reports/', dirty ? 'tag: none (uncommitted changes)' : `tag: nightly-${today}`,
@@ -153,6 +153,7 @@ function runCi() {
   ci('audit', 'bash', ['bin/audit']);
   process.env.TRUTH = 'full';      // (the truth sweep whole: every mode on every root, every inversion, at three levels)
   if (!ci('test', 'bash', ['bin/test']).ok) fails.push('bin/test fails (type check, unit tests, golden or story check): run it for the detail');
+  if (!ci('mutants', 'bash', ['bin/mutants', '--checks']).ok) fails.push('bin/mutants: a part of the app does not follow the models made wrong on purpose, or no check notices one (SAY-13): run it for the detail');
   for (const t of ['webkit', 'chromium']) ci(`ui-${t}`, 'bash', ['bin/ui-check', '--full', `--${t}`]);
   const ui = readJson(OUT.ui, { targets: {} }), au = readJson(OUT.audit, { findings: [] });
   for (const [t, r] of Object.entries(ui.targets)) for (const [n, s] of Object.entries(r.scenarios)) if (!s.ok && !s.known) fails.push(`ui-check ${n} in ${t}: ${s.detail.slice(0, 200)}`);

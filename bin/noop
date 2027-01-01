@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+# Before and after (SAY-14): a change that was to leave the theory alone: is every answer of the models and of every part of the app what it was?
+#   bin/noop [commit]     against the last commit, or any other
+set -uo pipefail
+cd "$(dirname "$0")/.."
+node tools/process/noop.mjs "$@"

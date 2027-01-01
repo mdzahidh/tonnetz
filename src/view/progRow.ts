@@ -41,6 +41,8 @@ export function playButton(label: string, chords: () => TypedChord[], chips: () 
   return b;
 }
 /** a small line drawing for a button, in the text's color */
+/** the sign of a shape that takes another's place in the song */
+export const SWAP_IN = 'M3 5.5h9.5M9.8 2.8l2.8 2.7-2.8 2.7M13 10.5H3.5M6.2 7.8 3.4 10.500l2.8 2.7';
 export const drawn = (d: string, size = 16) => { const g = S('svg', { viewBox: '0 0 16 16', width: size, height: size, 'aria-hidden': 'true' }); g.append(S('path', { d, fill: 'none', stroke: 'currentColor', 'stroke-width': 2, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' })); return g; };
 export const addIcon = (size = 17) => { const g = drawn(ADD_LINES, size); g.prepend(S('ellipse', { ...ADD_HEAD, fill: 'currentColor' })); return g; };
 /** the button that carries it */
@@ -94,5 +96,5 @@ export function chordsRow(r: { id: string; title: string; styles?: string[]; abo
     H('div', { class: 'ptxt' }, H('p', { class: 'phd' }, H('b', {}, title), ...(r.styles?.length ? [H('span', { class: 'styles' }, r.styles.join(', '))] : [])),
       H('div', { class: 'pchips' }, ...chips), ...(r.about ? [H('p', { class: 'about' }, r.about)] : [])), ...(ev.take ? [addButton(title, () => ev.take!(cs))] : []));
 }
-/** building a chord, on the map or on the neck: three notes joined */
-export const buildIcon = () => { const g = drawn('M4.300 10.800 7 5.600M9 5.600l2.700 5.200M5.300 12.500h5.400', 17); g.append(...([[8, 3.700, 0], [3.300, 12.500, 1], [12.700, 12.500, 1]] as const).map(([cx, cy, f]) => S('circle', { cx, cy, r: 2.100, fill: f ? 'currentColor' : 'none', stroke: 'currentColor', 'stroke-width': 1.600 }))); return g; };
+/** building a chord, on the map or on the neck: a chord as the map draws it, one large triangle, told from the add button's note by its outline alone (F338) */
+export const buildIcon = () => { const g = drawn('M8 2.400 14.300 13.400H1.700Z', 18); g.firstElementChild!.setAttribute('fill', 'currentColor'); g.firstElementChild!.setAttribute('fill-opacity', '0.16'); return g; };

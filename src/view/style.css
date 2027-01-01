@@ -9,7 +9,7 @@
   --fs-caption: 11px; --fs-small: 12.5px; --fs-ui: 14px; --fs-body: 16px; --fs-read: 17px; --fs-heading: 20px; --fs-title: 26px;
   --bg: #f5f0e4; --card: #fdfaf2; --soft: #f1ebdc; --line: #e2d6b8; --line-strong: #c4ad7a;
   --ink: #2a2a22; --ink-2: #44443a; --mute: #6b6a5a; --faint: #a7a38d; --on-ink: #fdfaf2;
-  --lamp: #14201c; --unlit: #cbd8d1; --down: #ffb300; --up: #1fe0ff;   /* the strokes on their dark display (F287) */
+  --lamp: #14201c; --unlit: #cbd8d1; --down: #ffb300; --on-down: #2a2a22; --down-line: #b97f00; --down-over: #ffc53d; --up: #1fe0ff;   /* the strokes on their dark display (F287) */
   --accent: #3d6457; --accent-strong: #2c4b41; --accent-soft: #edf1ea; --accent-line: #d2ddd2;
   --map-bg: #fdfaf2; --map-ink: #2a2a22; --map-note: #fdfaf2; --map-bare: #f0ebde;
   /* the neck drawn as a guitar's (F68): steel strings and their sheen, the quiet frets, the board's edge, the nut */
@@ -494,21 +494,21 @@ button.alt[aria-pressed="true"] { border-color: var(--accent); color: var(--acce
 .boxneck .boxlab { cursor: pointer; }
 .boxneck .boxlab rect { fill: var(--card); stroke: var(--line-strong); stroke-width: 1.2; }
 .boxneck .boxlab:hover rect { fill: var(--soft); }
-.boxneck .boxlab text { font-size: 11px; fill: var(--ink); }   /* a size under the neck's subject and controls: the pills' outline finds them (F77) */
+.boxneck .boxlab text { font-size: 13px; fill: var(--ink); }   /* a size under the neck's subject and controls: the pills' outline finds them (F77) */
 .boxneck .boxlab .l { font-weight: 800; }
-.boxneck .boxlab .n { font-size: 9px; fill: var(--mute); }
+.boxneck .boxlab .n { font-size: 11px; fill: var(--ink-2); }
 .boxneck .boxlab.on rect { fill: var(--accent); stroke: var(--accent); }
-.boxneck .boxlab text.sh { font-size: 10px; font-weight: 600; fill: var(--ink-2); }
+.boxneck .boxlab text.sh { font-size: 13px; font-weight: 600; fill: var(--ink); }
 .boxneck .boxlab.none text.sh { fill: var(--faint); }
-.boxneck .boxlab text.w { font-size: 8.5px; font-weight: 500; fill: var(--mute); letter-spacing: .02em; }
-.boxneck .boxlab.on text, .boxneck .boxlab.on .n { fill: var(--card); }
+.boxneck .boxlab text.w, .boxneck .boxlab .w { font-size: 11px; font-weight: 500; fill: var(--ink-2); }
+.boxneck .boxlab.on text, .boxneck .boxlab.on .n, .boxneck .boxlab.on .w { fill: var(--card); }
 /* (the chord's shape lies under the pill, not on it: it keeps its ink when the box is picked, F19) */
 .boxneck .boxlab.on text.sh { fill: var(--ink); font-weight: 700; }
 .boxneck .boxlab:focus-visible { outline: none; }
 /* a box where the chord has nothing to show: dimmed, dashed, its name saying why on hover */
 .boxneck .boxlab.none { cursor: not-allowed; }
 .boxneck .boxlab.none rect, .boxneck .boxlab.none:hover rect { fill: var(--soft); stroke: var(--line-strong); stroke-dasharray: 3 3; }
-.boxneck .boxlab.none text, .boxneck .boxlab.none .n { fill: var(--faint); }
+.boxneck .boxlab.none text, .boxneck .boxlab.none .n, .boxneck .boxlab.none .w { fill: var(--faint); }
 .boxneck .boxlab.on.none rect { stroke: var(--accent); stroke-dasharray: 3 3; }
 .boxneck .boxlab:focus-visible rect { stroke: var(--accent); stroke-width: 2.4; }
 .fd.neck { display: block; width: 100%; height: auto; max-width: 420px; }
@@ -541,7 +541,7 @@ button.alt[aria-pressed="true"] { border-color: var(--accent); color: var(--acce
 .sc-dot.extra { fill: var(--card); stroke: var(--accent); stroke-width: 2; }
 .fd .sc-dot.moved { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 2.4; } .key-moved { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 2.4; }   /* a note the key's own scale has not (F178) */
 .fd .sc-dot.dim { fill: var(--line); stroke: var(--line-strong); stroke-width: 1; }
-.fd .sc-lab { font-size: 12px; font-weight: 700; fill: var(--ink); pointer-events: none; }
+.fd .sc-lab { font-size: 13.5px; font-weight: 700; fill: var(--ink); pointer-events: none; }
 .fd .sc-lab.one { fill: var(--card); }
 .fd .sc-lab.dim { font-size: 9px; font-weight: 600; fill: var(--faint); }
 .fd .sc-lab.extra { font-size: 9px; font-weight: 700; fill: var(--ink); }
@@ -659,7 +659,7 @@ button.alt[aria-pressed="true"] { border-color: var(--accent); color: var(--acce
 /* feedback (F76): the one filled button in the header's corner, so a first visitor sees it (Zahid, 2026-12-18) */
 .fb-link { display: inline-flex; align-items: center; gap: 7px; padding: 5px 14px; border-radius: var(--radius-sm); background: var(--accent); color: var(--on-ink); font-size: var(--fs-ui); font-weight: 700; text-decoration: none; white-space: nowrap; cursor: pointer; box-shadow: 0 1px 3px rgba(40, 60, 50, .25); }
 .fb-link:hover { background: var(--accent-strong); }
-.gh-link { background: var(--card); color: var(--ink); box-shadow: inset 0 0 0 1px var(--line-strong); } .gh-link:hover { background: var(--soft); }
+.gh-link { background: var(--card); color: var(--ink); box-shadow: inset 0 0 0 1px var(--line-strong); } .gh-link:hover { background: var(--soft); } /* (the demo in yellow, the one bright thing in the head of the page: someone new should not miss it, F364) */ .demo-go { border: 0; background: var(--down); color: var(--on-down); box-shadow: inset 0 0 0 1px var(--down-line); } .demo-go:hover { background: var(--down-over); } .demo-go svg path { fill: currentColor; } .hd-tools > .fb-link { align-self: stretch; }
 .fb-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .kb-open:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 /* a term linked to its article: text with a dotted underline, the knowledge base on a click */
@@ -866,11 +866,10 @@ table.harm.over .rub { color: #c2410c; }
   .rightcol.folded .rc-tabs { flex-direction: column; align-items: center; gap: 8px; padding: 50px 0 0; }
   .rightcol.folded .rc-tab, .rightcol.folded .rc-tab[aria-selected="true"] { writing-mode: vertical-rl; padding: 12px 6px; background: none; color: var(--ink); letter-spacing: .04em; }
   .rightcol.folded .rc-tab:hover { background: var(--card); border-color: var(--line-strong); }
-  /* floating (F220): over the map and the guitar, under the map's row of buttons, its fold button where the rail has it */
+  /* floating (F220): over the map and the guitar, under the map's row of buttons; its ✕ in its own corner (F360) */
   .stage.three.float { grid-template-columns: minmax(0, 1fr) 44px; }
   .stage.float > .rightcol { justify-self: end; width: var(--rw, clamp(330px, 26vw, 480px)); margin-top: 54px; z-index: 9; box-sizing: border-box; border: 1px solid var(--line-strong); border-radius: var(--radius); background: var(--card); box-shadow: -8px 10px 30px rgba(17, 24, 39, .2); gap: 0; }
-  .stage.float > .rightcol .rc-tabs { padding-right: 6px; } .stage.float > .rightcol > .panel { border-width: 1px 0 0; border-radius: 0 0 var(--radius) var(--radius); }
-  .stage.float > .rightcol:not(.folded) .rc-fold { right: 6px; top: -43px; }
+  .stage.float > .rightcol > .panel { border-width: 1px 0 0; border-radius: 0 0 var(--radius) var(--radius); }
   .stage.float .dock-comp { padding-right: var(--panel-over, 0px); }
 }
 
@@ -968,7 +967,8 @@ table.harm.over .rub { color: #c2410c; }
 .mrows [hidden], .prows [hidden] { display: none !important; }
 .mmore { justify-self: start; align-self: flex-start; font: inherit; font-size: var(--fs-small); font-weight: 600; color: var(--ink); background: none; border: 1px solid var(--line-strong); border-radius: 999px; padding: 3px 12px; margin: 4px 0 0; cursor: pointer; }
 .mmore:hover { background: var(--soft); }
-.mbadge.also { width: auto; min-width: 18px; height: 18px; padding: 0 5px; margin: 0; border-radius: 9px; background: none; border: 1.5px solid var(--ink-2); color: var(--ink); align-self: center; }
+.to-smooth { display: inline-flex; align-items: center; gap: 6px; align-self: center; cursor: pointer; } .to-smooth .mbadge { margin: 0; } .ts-is { color: var(--ink-2); } .to-smooth:hover .ts-is { color: var(--ink); text-decoration: underline; } .to-smooth:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 10px; }
+.mrow.found { animation: row-found 1.4s ease-out; } @keyframes row-found { 0%, 40% { background: var(--accent-soft); } } @media (prefers-reduced-motion: reduce) { .mrow.found { animation: none; } }
 .styles { font-size: var(--fs-small); color: var(--mute); }
 /* the chord's two halves: in the key, and on its own (F98) */
 .panel .phalf { margin: 20px 0 8px; padding: 6px 10px; border-radius: 6px; background: var(--soft); font-family: var(--font-display); font-size: var(--fs-heading); font-weight: 700; line-height: 1.25; }
@@ -1028,6 +1028,9 @@ body[data-level="beginner"] .ds-neck .sc-lab:not(.dim) { transform: translateY(3
    one on the neck filled. The row's heading, so a size up from its buttons and bold */
 .ds-subject { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; white-space: nowrap; }
 .ds-row { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; }
+/* another scale beside the home's (F358): what opens the choice, and the two names in the colors of their notes while both are on the neck */
+.ds-compare { display: inline-flex; align-items: center; gap: 4px; padding: 3px 6px 3px 9px; border: 1px solid var(--line-strong); border-radius: 7px; background: var(--card); color: var(--ink); font: inherit; font-size: var(--fs-small); cursor: pointer; } .ds-compare:hover { background: var(--soft); }
+.pc.scale.tw { background: var(--card); color: var(--ink); border: 2.5px solid var(--mv-from); } .pc.scale.tw.to { border-color: var(--mv-to); }
 .ds-subject .pc { font: inherit; font-size: var(--fs-ui); font-weight: 800; line-height: 1; padding: 0 8px; height: 26px; box-sizing: border-box; max-width: 100%;
   border-radius: var(--radius-sm); cursor: pointer; background: var(--card); border: 2px solid currentColor;
   display: inline-flex; flex-wrap: wrap; align-items: center; align-content: center; gap: 0 5px; }
@@ -1067,6 +1070,7 @@ body[data-level="beginner"] .ds-neck .sc-lab:not(.dim) { transform: translateY(3
 /* the menu of a right click (F233): the Composer's menus' look, headed by what it is about */
 .ctx-menu { position: fixed; z-index: 60; min-width: 190px; max-width: min(340px, calc(100vw - 16px)); padding: 5px; background: var(--card); color: var(--ink); border: 1px solid var(--line-strong); border-radius: 10px; box-shadow: 0 8px 24px rgba(16, 24, 40, .18); font-size: var(--fs-ui); outline: none; }
 .ctx-menu > b.ctx-of { display: block; padding: 5px 9px 7px; border-bottom: 1px solid var(--line); margin-bottom: 4px; } .ctx-menu button { display: flex; justify-content: space-between; gap: 18px; width: 100%; padding: 7px 9px; border: 0; border-radius: 7px; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; } .ctx-menu button:hover, .ctx-menu button:focus-visible { background: var(--soft); } .ctx-menu kbd { font: inherit; color: var(--mute); }
+/* (a word on the color it has elsewhere, F366; what stands already is in the list, paler, and no button) */ .ctx-tag { margin-left: 8px; padding: 1px 7px; border: 1px solid var(--line-strong); border-radius: 6px; background: var(--kind); color: var(--ink); font-style: normal; font-size: var(--fs-small); } .ctx-menu button:disabled { cursor: default; } .ctx-menu button:disabled > span { opacity: .7; }
 .ctx-menu { max-height: calc(100dvh - 16px); overflow-y: auto; } .ctx-menu hr { height: 0; margin: 4px 0; border: 0; border-top: 1px solid var(--line); } .ctx-menu small { display: block; margin-top: 1px; font-size: var(--fs-small); color: var(--ink-2); }
 /* the name as a button: it opens the right panel on it (F255) */
 .ctx-menu > button.ctx-of { align-items: center; margin-bottom: 9px; position: relative; } .ctx-menu > button.ctx-of::after { content: ''; position: absolute; left: 0; right: 0; bottom: -5px; border-bottom: 1px solid var(--line); pointer-events: none; }
@@ -1231,7 +1235,7 @@ svg.map.building :is(g.note, g.tri) { cursor: copy; }
   .strip-host { margin-left: 6px; }
   .brand .tagline, .kb-open, .tabs button { white-space: nowrap; }
   /* the level switch over the knowledge base and the two links under it: two rows, the key picker's height */
-  .hd-tools { display: grid; grid-template-columns: auto auto; justify-content: end; justify-items: start; gap: 4px 6px; }
+  .hd-tools { display: grid; grid-template-columns: auto auto auto; justify-content: end; justify-items: start; gap: 4px 6px; }
   .hd-tools > .seg.level { grid-column: 1 / -1; justify-self: end; }
   .hd-tools > .seg.level button { padding: 3px 10px; }
   .hd-tools > .kb-open { padding: 3px 10px; gap: 6px; border-radius: var(--radius-sm); font-size: var(--fs-ui); }
@@ -1312,6 +1316,8 @@ svg.map .seam path, .seam-key path { fill: var(--accent); }
 @media (min-width: 1101px) and (max-width: 1759px) { .brand .tagline { display: none; } .brand { gap: 8px; } .pick { margin-left: 4px; gap: 6px; } .keygrid button { min-width: 34px; padding: 3px 2px; } .keygrid { grid-template-columns: repeat(12, minmax(30px, 1fr)); }
   .hd-tools > .seg.level button { padding: 3px 7px; } header { gap: 8px; }
   .hd-tools { column-gap: 4px; } .hd-tools > .fb-link { padding: 4px 6px; gap: 5px; font-size: var(--fs-small); } }
+/* (the demo, the code and the feedback under the levels, no wider than they: the code by its mark alone, its name pointed at or read aloud, F350) */
+@media (min-width: 1101px) and (max-width: 1699px) { .gh-word { display: none; } }
 /* (room for the line in the header's one row: its cells closer; then the two views stand one on the other, as the level and the feedback do) */
 @media (min-width: 1280px) and (max-width: 1559px) { .mode-line .mode-chip { padding: 0 4px; } .hd-tools > .seg.level button { padding: 3px 5px; } }
 @media (min-width: 1280px) and (max-width: 1399px) { .scale-strip { gap: 4px; } .strip-host { margin-left: 2px; } header .pick { margin-left: 0; } header .brand { gap: 6px; } .ss-key { column-gap: 5px; } .mode-line .mode-chip { padding: 0 3px; } .pick > .k { display: none; } .keygrid { grid-template-columns: repeat(12, minmax(31px, 1fr)); } .keygrid button { min-width: 31px; padding-inline: 1px; } header .tabs { flex-direction: column; gap: 3px; } header .tabs button { padding-block: 2px; } }
@@ -1428,8 +1434,8 @@ svg.map .seam path, .seam-key path { fill: var(--accent); }
 .cslot.tight .clen::after { top: 1px; height: 5px; right: 2px; } .cslot.tight .clen.a::after { right: auto; left: 2px; }
 .cslot:hover .clen::after, .cslot.sel .clen::after { opacity: 1; }
 .cdrop { position: absolute; width: 6px; margin-left: -1px; border-radius: 3px; background: var(--mv-from); box-shadow: 0 0 0 2px var(--card); z-index: 7; pointer-events: none; }
-.cbassn { position: absolute; height: 14px; display: flex; align-items: center; gap: 4px; color: var(--ink); font-size: var(--fs-caption); line-height: 14px; overflow: hidden; } .cbassn b { font-weight: 700; padding-left: 4px; } .cbassn::after { content: ''; flex: 1; height: 2px; background: var(--bass); }
-.cjoins { position: absolute; left: 0; top: 0; pointer-events: none; } .cjoins line { stroke: var(--bass); stroke-width: 2; }
+.cbassn { position: absolute; height: 14px; display: flex; align-items: center; gap: 4px; color: var(--ink); font-size: var(--fs-caption); line-height: 14px; overflow: hidden; } .cbassn b { font-weight: 700; padding-left: 4px; } .cbassn::after { content: ''; flex: 1; height: 2px; background: color-mix(in srgb, var(--bass) 55%, transparent); }
+.cjoins { position: absolute; left: 0; top: 0; pointer-events: none; } .cjoins line { stroke: var(--bass); stroke-width: 2; } .cjoins line.moves { stroke: var(--ink); stroke-width: 2.5; stroke-linecap: round; }
 /* the marker: where play starts, and what sounds now (F152); a faint one under the pointer shows the beat a press goes to */
 .chead, .cghost { position: absolute; width: 3px; margin-left: -1px; background: var(--accent); z-index: 3; pointer-events: none; } .chead { z-index: 6; }
 .chead { box-shadow: 0 0 0 1.5px var(--card); }
@@ -1443,18 +1449,18 @@ svg.map .seam path, .seam-key path { fill: var(--accent); }
 @container (max-width: 960px) { .dock-comp .cbar { column-gap: 3px; padding-left: 142px; padding-right: 5px; } .cbar .cicon { width: 23px; } .cbar .cicon.play { width: 28px; } .cbar .cgap { display: none; } .cbar .cg-view { margin-left: auto; } .cbar .ck { display: none; } .cgrp .ctempo { padding: 0 2px; } .cgrp > .ctime { padding: 0 5px; min-width: 0; } }
 /* the strum (F212): the button is a bar of it, the menu each pattern's; in a narrow dock the button is an icon */
 .cstrum { display: inline-flex; align-items: center; padding: 0 5px; border: 0; background: none; color: var(--ink); cursor: pointer; } .cstrum:hover, .cstrum[aria-expanded="true"] { background: var(--soft); }
-.cstrum > svg:last-child { display: none; } .cstrokes { flex: none; } .cstrokes .sb { opacity: .7; } .cstrokes .one { opacity: 1; } .cstrokes path { transition: color .07s, opacity .07s; } .cstrokes .sg { opacity: 0; stroke-width: 7px; }
+.cstrum { gap: 5px; } .cstrum > svg:nth-child(2) { display: none; } .cstrum > .copens { flex: none; transition: transform .15s; } .cstrum[aria-expanded="true"] > .copens { transform: rotate(180deg); } .cstrokes { flex: none; } .cstrokes .sb { opacity: .7; } .cstrokes .one { opacity: 1; } .cstrokes path { transition: color .07s, opacity .07s; } .cstrokes .sg { opacity: 0; stroke-width: 7px; }
 /* a stroke lights up as it is heard, on a dark display: down amber, up cyan, a muted one by its ✕; and is out before the next (F287) */
-.face { box-sizing: content-box; max-width: calc(100cqw - 900px); padding: 2px 5px 1px; border-radius: 5px; background: var(--lamp); color: var(--unlit); }
+.face { box-sizing: content-box; max-width: calc(100cqw - 917px); padding: 2px 5px 1px; border-radius: 5px; background: var(--lamp); color: var(--unlit); }
 .cstrokes .on { transition: none; stroke-width: 3; } .cstrokes .sg.on { opacity: .45; stroke-width: 8px; } .d.on { color: var(--down); } .u.on { color: var(--up); }
 /* (tinted as the bar of modes; marked only where a key begins, so that a change is seen: F328) */
-.ckey { position: absolute; height: 16px; padding: 0 0 0 3px; border: 0; border-radius: 3px; background: var(--maj-soft); color: var(--ink); font-family: inherit; font-size: var(--fs-caption); font-weight: 400; line-height: 16px; text-align: left; cursor: pointer; } .ckey span { position: sticky; left: 8px; padding: 0 6px; white-space: nowrap; } .ckey.minor { background: var(--min-soft); } .ckey.new { padding-left: 0; border-left: 5px solid var(--home); font-weight: 700; } .ckey.found { box-sizing: border-box; line-height: 14px; background: transparent; border: 1px dashed color-mix(in srgb, var(--maj-soft) 55%, var(--ink)); } .ckey.found.minor { border-color: color-mix(in srgb, var(--min-soft) 55%, var(--ink)); } .ckey.found.new { border-left: 5px solid var(--home); } .ckey:hover { background: var(--line); }
+.ckey { position: absolute; height: 16px; padding: 0 0 0 3px; border: 0; border-radius: 3px; background: var(--maj-soft); color: var(--ink); font-family: inherit; font-size: var(--fs-caption); font-weight: 400; line-height: 16px; text-align: left; cursor: pointer; } .ckey span { position: sticky; left: 8px; padding: 0 6px; white-space: nowrap; } .ckey.minor { background: var(--min-soft); } .ckey.new { padding-left: 0; border-left: 5px solid var(--home); font-weight: 700; } .ckey.found { box-sizing: border-box; line-height: 14px; border: 1px dashed color-mix(in srgb, var(--maj-soft) 55%, var(--ink)); } .ckey.found.minor { border-color: color-mix(in srgb, var(--min-soft) 55%, var(--ink)); } .ckey.found.new { border-left: 5px solid var(--home); } .ckey:hover { background: var(--line); }
 .cg-count .cmenu { width: max-content; white-space: nowrap; } .cg-count .cmenu button { align-items: center; gap: 14px; } .cmenu button[aria-checked="true"] { background: var(--selected); color: var(--on-ink); }
 /* the chords that have a strum of their own (F276): a line under them, and its button */
 .cown { position: absolute; height: 3px; border-radius: 2px; background: var(--accent); } .cownb { position: absolute; z-index: 2; display: grid; place-items: center; width: 26px; height: 19px; padding: 0; border: 0; border-radius: 0 0 6px 6px; background: var(--accent); color: var(--on-ink); cursor: pointer; } .cownb:hover { background: var(--accent-strong); }
 .csaves { margin: 5px 0; padding: 5px 0; border: solid var(--line); border-width: 1px 0; } .csaves > span { display: block; padding: 4px 9px; font-size: var(--fs-small); color: var(--ink-2); } .csaves button { white-space: nowrap; } .csaves b { min-width: 78px; }
 .ctriads { display: flex; align-items: center; gap: 4px; margin-top: 5px; padding: 6px 0 0 9px; border-top: 1px solid var(--line); font-size: var(--fs-ui); } .ctriads > span { flex: 1; } .cg-count .cmenu .ctriads button { width: auto; white-space: nowrap; }
-@container (max-width: 1200px) { .cstrum { padding: 0 5px; } .cstrum > .face { display: none; } .cstrum > svg:last-child { display: block; } }
+@container (max-width: 1100px) { .cstrum { padding: 0 5px; } .cstrum > .face, .cstrum > .copens { display: none; } .cstrum > svg:nth-child(2) { display: block; } }
 @container (max-width: 1020px) { .cbar .cof { display: none; } }
 /* the version beside the name, and what is new (F140) */
 .ver-host { position: relative; align-self: flex-start; line-height: 1; }

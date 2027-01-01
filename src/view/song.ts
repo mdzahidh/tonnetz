@@ -36,7 +36,7 @@ export const writtenOn = (s: Slot): Frets | null => { const c = s.name ? chordOf
 /** what a slot sounds: the notes a page of it has. So no chord stands in a song and is not heard (F311), and a file of it is what was heard */
 export const heardAs = (s: Slot): number[] | null => { const g = writtenOn(s); return g && pitches(g); };
 
-/** a triad: three notes on three strings side by side, as the neck's Triads puts them in; marked so, and played a note at a time (F211). Only
+/** a triad: three notes on three strings side by side, as the neck's Triads draws them: in another key it stays on three strings (F211). The neck's own go into no song for now (F363). Only
  *  one the user chose: a chord whose usual shape is on three strings is strummed like its neighbors (F312, G12) */
 export const isTriad = (s: Slot): boolean => { const g = s.grip ? gripOf(s) : null; return !!g && threeOn(g) >= 0 && new Set(pitches(g).map(m => mod(m, 12))).size === 3 && chordOf(s.name!)?.notes.length === 3; };
 

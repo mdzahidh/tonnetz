@@ -7,9 +7,9 @@ Where it goes
 Common chords to play next.
   F | I → IV | Tonic to subdominant | Home to the subdominant: the first move of I–IV–V–I. | As in You Shook Me All Night Long (Angus and Malcolm Young) and I Love Rock ’n’ Roll (Joan Jett). | keeps C · E → F (+1), G → A (+2)
   G | I → V | To the dominant | Home straight to the dominant; a phrase that stops on V is a half cadence. | As in You Shook Me All Night Long (Angus and Malcolm Young) and Crazy Train (Randy Rhoads). | keeps G · C → B (−1), E → D (−2)
-  Am | I → vi | Relative minor | R | The same key turned to its darker side. | As in Every Breath You Take (Andy Summers) and Purple Rain (Prince). | keeps C–E · G → A (+2)
+  Am | I → vi | Relative minor | R | Relative minor | The same key turned to its darker side. | As in Every Breath You Take (Andy Summers) and Purple Rain (Prince). | keeps C–E · G → A (+2)
   Dm | I → ii | Up a whole step | Opens I–ii–V–I, the ii–V–I with home in front. | C → D (+2), E → F (+1), G → A (+2)
-  Em | I → iii | Tonic substitute | L | iii shares two notes with I and can stand in for it, a shade darker. | keeps E–G · C → B (−1)
+  Em | I → iii | Tonic substitute | L | Leading-tone exchange | iii shares two notes with I and can stand in for it, a shade darker. | keeps E–G · C → B (−1)
   G7 | I → V7 | To the dominant | Home straight to the dominant; a phrase that stops on V is a half cadence. | keeps G · C → B (−1), E → F (+1)
   B° | I → vii° | Passing chord | A passing chord between two positions of home: under I, vii° and I again the bass walks up by step, 1–2–3. | C → B (−1), E → D (−2), G → F (−2)
   C7 | I → I7 | I becomes V7 of IV | I–I7: the added ♭7 makes home the dominant 7th of IV, and leads on to it. | keeps C–E–G
@@ -125,7 +125,7 @@ Common chords to play next.
   G | ii → V | Predominant to dominant | ii–V: the standard approach to V in classical and jazz writing. | keeps D · F → G (+2), A → B (+2)
   G7 | ii → V7 | Predominant to dominant | ii–V: the standard approach to V in classical and jazz writing. | keeps D–F · A → G (−2)
   Am | ii → vi | Up a 5th | The root rises a 5th: the circle of 5ths run backward, a softer, lighter move. | keeps A · D → C (−2), F → E (−1)
-  F | ii → IV | in I–ii–IV–V | pop, folk, rock | R | ii and IV share two notes and one job, the way to V. | keeps F–A · D → C (−2)
+  F | ii → IV | in I–ii–IV–V | pop, folk, rock | R | Relative major | ii and IV share two notes and one job, the way to V. | keeps F–A · D → C (−2)
   Em | ii → iii | in I–ii–iii–IV | pop, soul | The key’s chords climbed by step. | D → E (+2), F → G (+2), A → B (+2)
   C | ii → I | in IV–iii–ii–I | home | pop, soul | The key’s chords stepping down to home. | D → C (−2), F → E (−1), A → G (−2)
   B° | ii → vii° | Predominant to dominant | ii–vii°: two notes stay; vii° is V7 without its root. | keeps D–F · A → B (+2)
@@ -274,13 +274,13 @@ Common chords to play next.
   G | IV → V | Predominant to dominant | IV–V: the root rises a step, the turn toward home in I–IV–V–I. | As in I Love Rock ’n’ Roll (Joan Jett) and Every Breath You Take (Andy Summers). | F → G (+2), A → B (+2), C → D (+2)
   C | IV → I | Plagal cadence | home | The “amen”: the tonic is held as a common tone. Softer than V–I. | As in Sweet Child o’ Mine (Slash) and You Shook Me All Night Long (Angus and Malcolm Young). | keeps C · F → E (−1), A → G (−2)
   G7 | IV → V7 | Predominant to dominant | IV–V: the root rises a step, the turn toward home in I–IV–V–I. | keeps F · A → G (−2), C → B (−1)
-  Dm | IV → ii | Within the predominant | R | IV and ii share two notes and the same function: IV–ii adds motion before V. | keeps F–A · C → D (+2)
-  Am | IV → vi | in I–IV–vi–V | pop, rock | L | The four-chord loop in another order: V leads back to I each time round. | keeps A–C · F → E (−1)
+  Dm | IV → ii | Within the predominant | R | Relative minor | IV and ii share two notes and the same function: IV–ii adds motion before V. | keeps F–A · C → D (+2)
+  Am | IV → vi | in I–IV–vi–V | pop, rock | L | Leading-tone exchange | The four-chord loop in another order: V leads back to I each time round. | keeps A–C · F → E (−1)
   Em | IV → iii | in IV–iii–ii–I | pop, soul | The key’s chords stepping down to home. | F → E (−1), A → G (−2), C → B (−1)
   B° | IV → vii° | Predominant to dominant | IV–vii°: vii° is V7 without its root, so this is IV–V7 in lighter dress; also a step in the fifths sequence IV–vii°–iii–vi. | keeps F · A → B (+2), C → D (+2)
   B♭ | IV → ♭VII | Down a 5th | The root falls a 5th (up a 4th): the strongest root motion, one step around the circle of 5ths. | keeps F · A → B♭ (+1), C → D (+2)
   + Gm | IV → v | Up a whole step
-  + Fm | IV → iv | Modal mixture | P
+  + Fm | IV → iv | Modal mixture | P | Parallel minor
   + B♭7 | IV → ♭VII7 | Descending fifth
   + D | IV → II | in I–III–IV–II | soul
   + F♯°7 | IV → ♯iv°7 | in IV–♯iv°7–V7–I | gospel, jazz
@@ -374,7 +374,7 @@ Common chords to play next.
   F | V → IV | V back to IV | V–IV runs against the classical flow, on the way home in V–IV–I: the standard move in rock; in a 12-bar blues it is bars 9–10. | As in Crazy Train (Randy Rhoads) and Purple Rain (Prince). | G → F (−2), B → A (−2), D → C (−2)
   Am | V → vi | Deceptive cadence | Instead of falling home to I, the bass steps up to vi. | As in With or Without You (The Edge) and Canon in D (Johann Pachelbel). | G → A (+2), B → C (+1), D → E (+2)
   Dm | V → ii | in I–V–ii–IV | pop, rock | The four-chord loop with ii in vi’s place. | keeps D · G → F (−2), B → A (−2)
-  Em | V → iii | in IV–V–iii–vi | pop | R | Royal road (J-pop). V goes to iii in place of I, so the loop never quite comes home. | keeps G–B · D → E (+2)
+  Em | V → iii | in IV–V–iii–vi | pop | R | Relative minor | Royal road (J-pop). V goes to iii in place of I, so the loop never quite comes home. | keeps G–B · D → E (+2)
   Cm | V → i | Authentic cadence, minor | The major V of a minor key (its raised 7th) pulls into the minor home. | keeps G · B → C (+1), D → E♭ (+1)
   A♭ | V → ♭VI | Deceptive cadence to ♭VI | Instead of falling home, the bass steps up a half step to ♭VI: a minor key’s deceptive cadence (V → ♭VI). | G → A♭ (+1), B → C (+1), D → E♭ (+1)
   F7 | V → IV7 | V back to IV | V–IV runs against the classical flow, on the way home in V–IV–I: the standard move in rock; in a 12-bar blues it is bars 9–10. | G → F (−2), B → C (+1), D → E♭ (+1)
@@ -469,7 +469,7 @@ From C: VL 2 · TD₁₂ 3.17
 Where it goes
 Common chords to play next.
   Dm | vi → ii | Descending fifth | The circle-of-fifths motion that drives vi–ii–V–I. | keeps A · C → D (+2), E → F (+1)
-  F | vi → IV | Down a 3rd | L | vi and IV share two notes: the turn in I–V–vi–IV. | As in With or Without You (The Edge) and Every Breath You Take (Andy Summers). | two notes stay, 3 rises to 4 | keeps A–C · E → F (+1)
+  F | vi → IV | Down a 3rd | L | Leading-tone exchange | vi and IV share two notes: the turn in I–V–vi–IV. | As in With or Without You (The Edge) and Every Breath You Take (Andy Summers). | two notes stay, 3 rises to 4 | keeps A–C · E → F (+1)
   G | vi → V | To the dominant | vi–V: the bass steps down to the dominant, and no note is shared. | As in Purple Rain (Prince). | A → G (−2), C → B (−1), E → D (−2)
   Em | vi → iii | Up a 5th | vi–iii: the root rises a 5th, as in Pachelbel’s I–V–vi–iii–IV. | As in Canon in D (Johann Pachelbel). | Pachelbel's step: down a fourth | keeps E · A → G (−2), C → B (−1)
   D7 | vi → II7 | in vi–II7–IV–I | pop, rock | II7 goes to IV, not to V: its raised 4th falls a half step to 4. | keeps A–C · E → D (−2)
@@ -1098,7 +1098,7 @@ Where it can go next.
   C | iv → I | Minor plagal cadence | home | The iv borrowed from the parallel minor: its ♭6 sinks a half step to the 5th. | keeps C · F → E (−1), A♭ → G (−1)
   Cm | iv → i | Plagal cadence, minor | In a minor key, iv falls back to i: the minor “Amen”. | keeps C · F → E♭ (−2), A♭ → G (−1)
   B♭ | iv → ♭VII | Down a 5th | The root falls a 5th (up a 4th): the strongest root motion, one step around the circle of 5ths. | keeps F · A♭ → B♭ (+2), C → D (+2)
-  A♭ | iv → ♭VI | Up a 3rd | R | iv and ♭VI share two notes, both from the parallel minor. | keeps A♭–C · F → E♭ (−2)
+  A♭ | iv → ♭VI | Up a 3rd | R | Relative major | iv and ♭VI share two notes, both from the parallel minor. | keeps A♭–C · F → E♭ (−2)
   B♭7 | iv → ♭VII7 | in IVmaj7–iv7–♭VII7–Imaj7 | jazz, soul | Backdoor ii–V. iv7 and ♭VII7 are borrowed from the parallel minor, and ♭VII7 steps up to home. | keeps F–A♭ · C → B♭ (−2)
 What leads here
 Chords that come before it in C major: the key’s own first, then those from outside.
@@ -2485,9 +2485,9 @@ Where it goes
 Common chords to play next.
   A♭ | I → IV | Tonic to subdominant | Home to the subdominant: the first move of I–IV–V–I. | As in You Shook Me All Night Long (Angus and Malcolm Young) and I Love Rock ’n’ Roll (Joan Jett). | keeps E♭ · G → A♭ (+1), B♭ → C (+2)
   B♭ | I → V | To the dominant | Home straight to the dominant; a phrase that stops on V is a half cadence. | As in You Shook Me All Night Long (Angus and Malcolm Young) and Crazy Train (Randy Rhoads). | keeps B♭ · E♭ → D (−1), G → F (−2)
-  Cm | I → vi | Relative minor | R | The same key turned to its darker side. | As in Every Breath You Take (Andy Summers) and Purple Rain (Prince). | keeps E♭–G · B♭ → C (+2)
+  Cm | I → vi | Relative minor | R | Relative minor | The same key turned to its darker side. | As in Every Breath You Take (Andy Summers) and Purple Rain (Prince). | keeps E♭–G · B♭ → C (+2)
   Fm | I → ii | Up a whole step | Opens I–ii–V–I, the ii–V–I with home in front. | E♭ → F (+2), G → A♭ (+1), B♭ → C (+2)
-  Gm | I → iii | Tonic substitute | L | iii shares two notes with I and can stand in for it, a shade darker. | keeps G–B♭ · E♭ → D (−1)
+  Gm | I → iii | Tonic substitute | L | Leading-tone exchange | iii shares two notes with I and can stand in for it, a shade darker. | keeps G–B♭ · E♭ → D (−1)
   B♭7 | I → V7 | To the dominant | Home straight to the dominant; a phrase that stops on V is a half cadence. | keeps B♭ · E♭ → D (−1), G → A♭ (+1)
   D° | I → vii° | Passing chord | A passing chord between two positions of home: under I, vii° and I again the bass walks up by step, 1–2–3. | E♭ → D (−1), G → F (−2), B♭ → A♭ (−2)
   E♭7 | I → I7 | I becomes V7 of IV | I–I7: the added ♭7 makes home the dominant 7th of IV, and leads on to it. | keeps E♭–G–B♭
@@ -2603,7 +2603,7 @@ Common chords to play next.
   B♭ | ii → V | Predominant to dominant | ii–V: the standard approach to V in classical and jazz writing. | keeps F · A♭ → B♭ (+2), C → D (+2)
   B♭7 | ii → V7 | Predominant to dominant | ii–V: the standard approach to V in classical and jazz writing. | keeps F–A♭ · C → B♭ (−2)
   Cm | ii → vi | Up a 5th | The root rises a 5th: the circle of 5ths run backward, a softer, lighter move. | keeps C · F → E♭ (−2), A♭ → G (−1)
-  A♭ | ii → IV | in I–ii–IV–V | pop, folk, rock | R | ii and IV share two notes and one job, the way to V. | keeps A♭–C · F → E♭ (−2)
+  A♭ | ii → IV | in I–ii–IV–V | pop, folk, rock | R | Relative major | ii and IV share two notes and one job, the way to V. | keeps A♭–C · F → E♭ (−2)
   Gm | ii → iii | in I–ii–iii–IV | pop, soul | The key’s chords climbed by step. | F → G (+2), A♭ → B♭ (+2), C → D (+2)
   E♭ | ii → I | in IV–iii–ii–I | home | pop, soul | The key’s chords stepping down to home. | F → E♭ (−2), A♭ → G (−1), C → B♭ (−2)
   D° | ii → vii° | Predominant to dominant | ii–vii°: two notes stay; vii° is V7 without its root. | keeps F–A♭ · C → D (+2)
@@ -2752,13 +2752,13 @@ Common chords to play next.
   B♭ | IV → V | Predominant to dominant | IV–V: the root rises a step, the turn toward home in I–IV–V–I. | As in I Love Rock ’n’ Roll (Joan Jett) and Every Breath You Take (Andy Summers). | A♭ → B♭ (+2), C → D (+2), E♭ → F (+2)
   E♭ | IV → I | Plagal cadence | home | The “amen”: the tonic is held as a common tone. Softer than V–I. | As in Sweet Child o’ Mine (Slash) and You Shook Me All Night Long (Angus and Malcolm Young). | keeps E♭ · A♭ → G (−1), C → B♭ (−2)
   B♭7 | IV → V7 | Predominant to dominant | IV–V: the root rises a step, the turn toward home in I–IV–V–I. | keeps A♭ · C → B♭ (−2), E♭ → D (−1)
-  Fm | IV → ii | Within the predominant | R | IV and ii share two notes and the same function: IV–ii adds motion before V. | keeps A♭–C · E♭ → F (+2)
-  Cm | IV → vi | in I–IV–vi–V | pop, rock | L | The four-chord loop in another order: V leads back to I each time round. | keeps C–E♭ · A♭ → G (−1)
+  Fm | IV → ii | Within the predominant | R | Relative minor | IV and ii share two notes and the same function: IV–ii adds motion before V. | keeps A♭–C · E♭ → F (+2)
+  Cm | IV → vi | in I–IV–vi–V | pop, rock | L | Leading-tone exchange | The four-chord loop in another order: V leads back to I each time round. | keeps C–E♭ · A♭ → G (−1)
   Gm | IV → iii | in IV–iii–ii–I | pop, soul | The key’s chords stepping down to home. | A♭ → G (−1), C → B♭ (−2), E♭ → D (−1)
   D° | IV → vii° | Predominant to dominant | IV–vii°: vii° is V7 without its root, so this is IV–V7 in lighter dress; also a step in the fifths sequence IV–vii°–iii–vi. | keeps A♭ · C → D (+2), E♭ → F (+2)
   D♭ | IV → ♭VII | Down a 5th | The root falls a 5th (up a 4th): the strongest root motion, one step around the circle of 5ths. | keeps A♭ · C → D♭ (+1), E♭ → F (+2)
   + B♭m | IV → v | Up a whole step
-  + A♭m | IV → iv | Modal mixture | P
+  + A♭m | IV → iv | Modal mixture | P | Parallel minor
   + D♭7 | IV → ♭VII7 | Descending fifth
   + F | IV → II | in I–III–IV–II | soul
   + A°7 | IV → ♯iv°7 | in IV–♯iv°7–V7–I | gospel, jazz
@@ -2852,7 +2852,7 @@ Common chords to play next.
   A♭ | V → IV | V back to IV | V–IV runs against the classical flow, on the way home in V–IV–I: the standard move in rock; in a 12-bar blues it is bars 9–10. | As in Crazy Train (Randy Rhoads) and Purple Rain (Prince). | B♭ → A♭ (−2), D → C (−2), F → E♭ (−2)
   Cm | V → vi | Deceptive cadence | Instead of falling home to I, the bass steps up to vi. | As in With or Without You (The Edge) and Canon in D (Johann Pachelbel). | B♭ → C (+2), D → E♭ (+1), F → G (+2)
   Fm | V → ii | in I–V–ii–IV | pop, rock | The four-chord loop with ii in vi’s place. | keeps F · B♭ → A♭ (−2), D → C (−2)
-  Gm | V → iii | in IV–V–iii–vi | pop | R | Royal road (J-pop). V goes to iii in place of I, so the loop never quite comes home. | keeps B♭–D · F → G (+2)
+  Gm | V → iii | in IV–V–iii–vi | pop | R | Relative minor | Royal road (J-pop). V goes to iii in place of I, so the loop never quite comes home. | keeps B♭–D · F → G (+2)
   E♭m | V → i | Authentic cadence, minor | The major V of a minor key (its raised 7th) pulls into the minor home. | keeps B♭ · D → E♭ (+1), F → G♭ (+1)
   C♭ | V → ♭VI | Deceptive cadence to ♭VI | Instead of falling home, the bass steps up a half step to ♭VI: a minor key’s deceptive cadence (V → ♭VI). | B♭ → C♭ (B) (+1), D → E♭ (+1), F → G♭ (+1)
   A♭7 | V → IV7 | V back to IV | V–IV runs against the classical flow, on the way home in V–IV–I: the standard move in rock; in a 12-bar blues it is bars 9–10. | B♭ → A♭ (−2), D → E♭ (+1), F → G♭ (+1)
@@ -2947,7 +2947,7 @@ From E♭: VL 2 · TD₁₂ 3.17
 Where it goes
 Common chords to play next.
   Fm | vi → ii | Descending fifth | The circle-of-fifths motion that drives vi–ii–V–I. | keeps C · E♭ → F (+2), G → A♭ (+1)
-  A♭ | vi → IV | Down a 3rd | L | vi and IV share two notes: the turn in I–V–vi–IV. | As in With or Without You (The Edge) and Every Breath You Take (Andy Summers). | two notes stay, 3 rises to 4 | keeps C–E♭ · G → A♭ (+1)
+  A♭ | vi → IV | Down a 3rd | L | Leading-tone exchange | vi and IV share two notes: the turn in I–V–vi–IV. | As in With or Without You (The Edge) and Every Breath You Take (Andy Summers). | two notes stay, 3 rises to 4 | keeps C–E♭ · G → A♭ (+1)
   B♭ | vi → V | To the dominant | vi–V: the bass steps down to the dominant, and no note is shared. | As in Purple Rain (Prince). | C → B♭ (−2), E♭ → D (−1), G → F (−2)
   Gm | vi → iii | Up a 5th | vi–iii: the root rises a 5th, as in Pachelbel’s I–V–vi–iii–IV. | As in Canon in D (Johann Pachelbel). | Pachelbel's step: down a fourth | keeps G · C → B♭ (−2), E♭ → D (−1)
   F7 | vi → II7 | in vi–II7–IV–I | pop, rock | II7 goes to IV, not to V: its raised 4th falls a half step to 4. | keeps C–E♭ · G → F (−2)
@@ -3576,7 +3576,7 @@ Where it can go next.
   E♭ | iv → I | Minor plagal cadence | home | The iv borrowed from the parallel minor: its ♭6 sinks a half step to the 5th. | keeps E♭ · A♭ → G (−1), C♭ (B) → B♭ (−1)
   E♭m | iv → i | Plagal cadence, minor | In a minor key, iv falls back to i: the minor “Amen”. | keeps E♭ · A♭ → G♭ (−2), C♭ (B) → B♭ (−1)
   D♭ | iv → ♭VII | Down a 5th | The root falls a 5th (up a 4th): the strongest root motion, one step around the circle of 5ths. | keeps A♭ · C♭ (B) → D♭ (+2), E♭ → F (+2)
-  C♭ | iv → ♭VI | Up a 3rd | R | iv and ♭VI share two notes, both from the parallel minor. | keeps C♭ (B)–E♭ · A♭ → G♭ (−2)
+  C♭ | iv → ♭VI | Up a 3rd | R | Relative major | iv and ♭VI share two notes, both from the parallel minor. | keeps C♭ (B)–E♭ · A♭ → G♭ (−2)
   D♭7 | iv → ♭VII7 | in IVmaj7–iv7–♭VII7–Imaj7 | jazz, soul | Backdoor ii–V. iv7 and ♭VII7 are borrowed from the parallel minor, and ♭VII7 steps up to home. | keeps A♭–C♭ (B) · E♭ → D♭ (−2)
 What leads here
 Chords that come before it in E♭ major: the key’s own first, then those from outside.
@@ -4954,9 +4954,9 @@ Where it goes
 Common chords to play next.
   Bm | i → iv | Tonic to subdominant | Home to the subdominant. | As in Minor Swing (Django Reinhardt). | keeps F♯ · A → B (+2), C♯ → D (+1)
   C♯ | i → V | To the dominant | Home straight to the dominant; a phrase that stops on V is a half cadence. | keeps C♯ · F♯ → E♯ (−1), A → G♯ (−1)
-  D | i → ♭VI | Leading-tone exchange | L | The 5th rises a half step and two notes stay. | As in Crazy on You (Nancy Wilson) and Hallowed Be Thy Name (Dave Murray and Adrian Smith). | keeps F♯–A · C♯ → D (+1)
+  D | i → ♭VI | Leading-tone exchange | L | Leading-tone exchange | The 5th rises a half step and two notes stay. | As in Crazy on You (Nancy Wilson) and Hallowed Be Thy Name (Dave Murray and Adrian Smith). | keeps F♯–A · C♯ → D (+1)
   E | i → ♭VII | Down a whole step | The bass steps down a whole step: the first step of the Andalusian cadence i–♭VII–♭VI–V. | As in Stairway to Heaven (Jimmy Page) and Sultans of Swing (Mark Knopfler). | the Andalusian descent begins: home steps down a whole step | F♯ → E (−2), A → G♯ (−1), C♯ → B (−2)
-  A | i → ♭III | Relative major | R | The same seven notes, re-rooted on the brighter chord. | As in Cemetery Gates (Dimebag Darrell). | brightening: same seven notes, re-rooted | keeps A–C♯ · F♯ → E (−2)
+  A | i → ♭III | Relative major | R | Relative major | The same seven notes, re-rooted on the brighter chord. | As in Cemetery Gates (Dimebag Darrell). | brightening: same seven notes, re-rooted | keeps A–C♯ · F♯ → E (−2)
   C♯m | i → v | Tonic to minor dominant | Home to v; without a leading tone v will not pull back strongly. | keeps C♯ · F♯ → E (−2), A → G♯ (−1)
   E7 | i → ♭VII7 | Down a whole step | The bass steps down a whole step: the first step of the Andalusian cadence i–♭VII–♭VI–V. | the Andalusian descent begins: home steps down a whole step | F♯ → E (−2), A → G♯ (−1), C♯ → D (+1)
   Bm7 | i → iv7 | Tonic to subdominant | Home to the subdominant. | keeps F♯–A · C♯ → D (+1)
@@ -5089,7 +5089,7 @@ Common chords to play next.
   Bm | ♭III → iv | Up a whole step | The root rises a whole step. | A → B (+2), C♯ → D (+1), E → F♯ (+2)
   E | ♭III → ♭VII | Up a 5th | The root rises a 5th: the circle of 5ths run backward, a softer, lighter move. | As in Cemetery Gates (Dimebag Darrell). | keeps E · A → G♯ (−1), C♯ → B (−2)
   C♯7 | ♭III → V7 | Up a 3rd | Back from the relative major: V7’s raised 7th turns the music to its minor home again. | keeps C♯ · A → G♯ (−1), E → E♯ (+1)
-  F♯m | ♭III → i | in i–♭VI–♭III | home | blues, pop, rock | R | With ♭III heard as home, the same three chords are vi–IV–I: which one is home is the player’s to hear. | keeps A–C♯ · E → F♯ (+2)
+  F♯m | ♭III → i | in i–♭VI–♭III | home | blues, pop, rock | R | Relative minor | With ♭III heard as home, the same three chords are vi–IV–I: which one is home is the player’s to hear. | keeps A–C♯ · E → F♯ (+2)
   B | ♭III → IV | Up a whole step | The root rises a whole step. | A → B (+2), C♯ → D♯ (+2), E → F♯ (+2)
   D7 | ♭III → ♭VI7 | Descending fifth | ♭III–♭VI in the circle of fifths. | keeps A · C♯ → D (+1), E → D (−2)
 What leads here
@@ -5177,7 +5177,7 @@ Common chords to play next.
   A | iv → ♭III | in i–iv–♭III–♭VI | rock | One move, up a 4th, made twice: from home, then from ♭III. | B → A (−2), D → C♯ (−1), F♯ → E (−2)
   G♯° | iv → ii° | Within the predominant | iv–ii°: they share two notes and the same job before V. | keeps B–D · F♯ → G♯ (+2)
   F♯ | iv → I | Minor plagal cadence | The minor iv: its ♭3 (the key’s ♭6) sinks a half step to the 5th of home. A wistful “Amen”. | keeps F♯ · B → A♯ (−1), D → C♯ (−1)
-  G | iv → ♭II | in iv–♭II–V–i | classical, film | L | ♭II, the Neapolitan, is a predominant a half step above home. | keeps B–D · F♯ → G (+1)
+  G | iv → ♭II | in iv–♭II–V–i | classical, film | L | Leading-tone exchange | ♭II, the Neapolitan, is a predominant a half step above home. | keeps B–D · F♯ → G (+1)
 What leads here
 Chords that come before it in F♯ minor: the key’s own first, then those from outside.
   F♯m | i → iv | Tonic to subdominant | Home to the subdominant. | As in Minor Swing (Django Reinhardt). | keeps F♯ · A → B (+2), C♯ → D (+1)
@@ -5413,9 +5413,9 @@ Where it goes
 Common chords to play next.
   E | ♭VI → ♭VII | Up a whole step to ♭VII | ♭VI–♭VII, on the way back to i without a leading tone. | As in Hallowed Be Thy Name (Dave Murray and Adrian Smith). | D → E (+2), F♯ → G♯ (+2), A → B (+2)
   C♯ | ♭VI → V | Down a half step | ♭VI–V: the bass falls a half step onto the dominant, the last step of the Andalusian cadence i–♭VII–♭VI–V. | As in Sultans of Swing (Mark Knopfler). | D → C♯ (−1), F♯ → E♯ (−1), A → G♯ (−1)
-  Bm | ♭VI → iv | Down a 3rd | R | ♭VI and iv share two notes: both lean away from home. | two notes stay, ♭3 rises to 4 | keeps D–F♯ · A → B (+2)
+  Bm | ♭VI → iv | Down a 3rd | R | Relative minor | ♭VI and iv share two notes: both lean away from home. | two notes stay, ♭3 rises to 4 | keeps D–F♯ · A → B (+2)
   A | ♭VI → ♭III | Plagal motion | ♭VI–♭III is IV–I of the relative major. | As in Slow Dancing in a Burning Room (John Mayer). | keeps A · D → C♯ (−1), F♯ → E (−2)
-  F♯m | ♭VI → i | in i–♭III–♭VII–♭VI | home | pop, rock, folk | L | Three major chords of the key around a minor home. | As in Crazy on You (Nancy Wilson). | keeps F♯–A · D → C♯ (−1)
+  F♯m | ♭VI → i | in i–♭III–♭VII–♭VI | home | pop, rock, folk | L | Leading-tone exchange | Three major chords of the key around a minor home. | As in Crazy on You (Nancy Wilson). | keeps F♯–A · D → C♯ (−1)
   G♯° | ♭VI → ii° | Descending fifth | ♭VI–ii°: one step of the circle of fifths toward V. | keeps D · F♯ → G♯ (+2), A → B (+2)
 What leads here
 Chords that come before it in F♯ minor: the key’s own first, then those from outside.
@@ -6685,9 +6685,9 @@ Where it goes
 Common chords to play next.
   Dm | i → iv | Tonic to subdominant | Home to the subdominant. | As in Minor Swing (Django Reinhardt). | keeps A · C → D (+2), E → F (+1)
   E | i → V | To the dominant | Home straight to the dominant; a phrase that stops on V is a half cadence. | keeps E · A → G♯ (−1), C → B (−1)
-  F | i → ♭VI | Leading-tone exchange | L | The 5th rises a half step and two notes stay. | As in Crazy on You (Nancy Wilson) and Hallowed Be Thy Name (Dave Murray and Adrian Smith). | keeps A–C · E → F (+1)
+  F | i → ♭VI | Leading-tone exchange | L | Leading-tone exchange | The 5th rises a half step and two notes stay. | As in Crazy on You (Nancy Wilson) and Hallowed Be Thy Name (Dave Murray and Adrian Smith). | keeps A–C · E → F (+1)
   G | i → ♭VII | Down a whole step | The bass steps down a whole step: the first step of the Andalusian cadence i–♭VII–♭VI–V. | As in Stairway to Heaven (Jimmy Page) and Sultans of Swing (Mark Knopfler). | the Andalusian descent begins: home steps down a whole step | A → G (−2), C → B (−1), E → D (−2)
-  C | i → ♭III | Relative major | R | The same seven notes, re-rooted on the brighter chord. | As in Cemetery Gates (Dimebag Darrell). | brightening: same seven notes, re-rooted | keeps C–E · A → G (−2)
+  C | i → ♭III | Relative major | R | Relative major | The same seven notes, re-rooted on the brighter chord. | As in Cemetery Gates (Dimebag Darrell). | brightening: same seven notes, re-rooted | keeps C–E · A → G (−2)
   Em | i → v | Tonic to minor dominant | Home to v; without a leading tone v will not pull back strongly. | keeps E · A → G (−2), C → B (−1)
   G7 | i → ♭VII7 | Down a whole step | The bass steps down a whole step: the first step of the Andalusian cadence i–♭VII–♭VI–V. | the Andalusian descent begins: home steps down a whole step | A → G (−2), C → B (−1), E → F (+1)
   Dm7 | i → iv7 | Tonic to subdominant | Home to the subdominant. | keeps A–C · E → F (+1)
@@ -6820,7 +6820,7 @@ Common chords to play next.
   Dm | ♭III → iv | Up a whole step | The root rises a whole step. | C → D (+2), E → F (+1), G → A (+2)
   G | ♭III → ♭VII | Up a 5th | The root rises a 5th: the circle of 5ths run backward, a softer, lighter move. | As in Cemetery Gates (Dimebag Darrell). | keeps G · C → B (−1), E → D (−2)
   E7 | ♭III → V7 | Up a 3rd | Back from the relative major: V7’s raised 7th turns the music to its minor home again. | keeps E · C → B (−1), G → G♯ (+1)
-  Am | ♭III → i | in i–♭VI–♭III | home | blues, pop, rock | R | With ♭III heard as home, the same three chords are vi–IV–I: which one is home is the player’s to hear. | keeps C–E · G → A (+2)
+  Am | ♭III → i | in i–♭VI–♭III | home | blues, pop, rock | R | Relative minor | With ♭III heard as home, the same three chords are vi–IV–I: which one is home is the player’s to hear. | keeps C–E · G → A (+2)
   D | ♭III → IV | Up a whole step | The root rises a whole step. | C → D (+2), E → F♯ (+2), G → A (+2)
   F7 | ♭III → ♭VI7 | Descending fifth | ♭III–♭VI in the circle of fifths. | keeps C · E → F (+1), G → F (−2)
 What leads here
@@ -6908,7 +6908,7 @@ Common chords to play next.
   C | iv → ♭III | in i–iv–♭III–♭VI | rock | One move, up a 4th, made twice: from home, then from ♭III. | D → C (−2), F → E (−1), A → G (−2)
   B° | iv → ii° | Within the predominant | iv–ii°: they share two notes and the same job before V. | keeps D–F · A → B (+2)
   A | iv → I | Minor plagal cadence | The minor iv: its ♭3 (the key’s ♭6) sinks a half step to the 5th of home. A wistful “Amen”. | keeps A · D → C♯ (−1), F → E (−1)
-  B♭ | iv → ♭II | in iv–♭II–V–i | classical, film | L | ♭II, the Neapolitan, is a predominant a half step above home. | keeps D–F · A → B♭ (+1)
+  B♭ | iv → ♭II | in iv–♭II–V–i | classical, film | L | Leading-tone exchange | ♭II, the Neapolitan, is a predominant a half step above home. | keeps D–F · A → B♭ (+1)
 What leads here
 Chords that come before it in A minor: the key’s own first, then those from outside.
   Am | i → iv | Tonic to subdominant | Home to the subdominant. | As in Minor Swing (Django Reinhardt). | keeps A · C → D (+2), E → F (+1)
@@ -7144,9 +7144,9 @@ Where it goes
 Common chords to play next.
   G | ♭VI → ♭VII | Up a whole step to ♭VII | ♭VI–♭VII, on the way back to i without a leading tone. | As in Hallowed Be Thy Name (Dave Murray and Adrian Smith). | F → G (+2), A → B (+2), C → D (+2)
   E | ♭VI → V | Down a half step | ♭VI–V: the bass falls a half step onto the dominant, the last step of the Andalusian cadence i–♭VII–♭VI–V. | As in Sultans of Swing (Mark Knopfler). | F → E (−1), A → G♯ (−1), C → B (−1)
-  Dm | ♭VI → iv | Down a 3rd | R | ♭VI and iv share two notes: both lean away from home. | two notes stay, ♭3 rises to 4 | keeps F–A · C → D (+2)
+  Dm | ♭VI → iv | Down a 3rd | R | Relative minor | ♭VI and iv share two notes: both lean away from home. | two notes stay, ♭3 rises to 4 | keeps F–A · C → D (+2)
   C | ♭VI → ♭III | Plagal motion | ♭VI–♭III is IV–I of the relative major. | As in Slow Dancing in a Burning Room (John Mayer). | keeps C · F → E (−1), A → G (−2)
-  Am | ♭VI → i | in i–♭III–♭VII–♭VI | home | pop, rock, folk | L | Three major chords of the key around a minor home. | As in Crazy on You (Nancy Wilson). | keeps A–C · F → E (−1)
+  Am | ♭VI → i | in i–♭III–♭VII–♭VI | home | pop, rock, folk | L | Leading-tone exchange | Three major chords of the key around a minor home. | As in Crazy on You (Nancy Wilson). | keeps A–C · F → E (−1)
   B° | ♭VI → ii° | Descending fifth | ♭VI–ii°: one step of the circle of fifths toward V. | keeps F · A → B (+2), C → D (+2)
 What leads here
 Chords that come before it in A minor: the key’s own first, then those from outside.

@@ -83,8 +83,8 @@ const CHECKS = [
     return out;
   } },
   { id: 'theory-copies', title: 'no code keeps a copy of the theory: every table of it outside the models is on record with its reason (SAY-12)', run() {
-    const { fresh, stale } = audited();
-    return [...fresh.map(c => ({ sev: 'High', what: `\`${c.file}\` keeps ${c.what} of its own (${c.text.slice(0, 80)}): ask src/models` })), ...stale.map(e => ({ sev: 'Low', what: `audits/theory-in-code.json names a place that is gone: ${e.file} ${e.starts ?? ''}` }))];
+    const { fresh, stale, loose } = audited();
+    return [...loose.map(e => ({ sev: 'Medium', what: `audits/theory-in-code.json gives one reason for several lists in ${e.file}: one each (“starts”)` })), ...fresh.map(c => ({ sev: 'High', what: `\`${c.file}\` keeps ${c.what} of its own (${c.text.slice(0, 80)}): ask src/models` })), ...stale.map(e => ({ sev: 'Low', what: `audits/theory-in-code.json names a place that is gone: ${e.file} ${e.starts ?? ''}` }))];
   } },
   { id: 'never-shown', title: 'the app shows no text it must never show (the book as a source, a developer path)', run(cfg) {
     const out = [];

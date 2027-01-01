@@ -1,0 +1,12 @@
+[
+  {"mutant": "maj7", "part": "the book’s figures", "n": 6, "why": "A button of the folding figure spells four notes, F A C E. On record in audits/theory-in-code.json as Fmaj7, and the quick tests hold it to the models: a changed formula fails there, and the button is written again."},
+  {"mutant": "half-dim", "part": "the chord panel", "n": 10, "why": "The name and the reason of a taught pair, half- and fully diminished (halfSteps.ts), a sentence written by hand in the textbook's words. A change of a chord's name is a change of wording: this list shows the sentence, and it is written again."},
+  {"mutant": "minor-6", "part": "the map", "n": 2, "why": "Which triangles of a plain major or minor key are lit is the locked map (src/core, golden/). The chords and the numerals on it are held to the models in all 24 keys by tests/mutants.test.ts, which would fail."},
+  {"mutant": "lydian", "part": "the note panel", "n": 4, "why": "What a ♯4 is there for, in words written by hand (notes.ts): “the Lydian 4th”. A mode given another name: this list shows the sentence, and it is written again."},
+  {"mutant": "d-flat", "part": "the two-chord page", "n": 6, "why": "Right as it is: a parent scale that would need seven sharps is called by the name players write (chordScale.ts, a rule of the models), so C♯ major's is the D♭ major scale."},
+  {"mutant": "d-flat", "part": "the neck", "n": 6, "why": "The scale over a chord, by the same rule of the models: the usual name of a scale that would need seven sharps."},
+  {"mutant": "numeral-vi", "part": "the map", "n": 1, "why": "The locked map carries the numerals of a plain key itself (src/core, golden/). Held to the models in all 24 keys by tests/mutants.test.ts, which would fail."},
+  {"mutant": "numeral-vi", "part": "the ⓘ popups", "n": 12, "why": "Two popups read the numerals from the locked map, held to the models the same way."},
+  {"mutant": "numeral-vi", "part": "the book’s figures", "n": 21, "why": "The figures that draw the map read its numerals, held to the models the same way."},
+  {"mutant": "a440", "part": "the book’s sounds", "n": 6, "why": "Experiments with tones of 440 and 110 Hz: the chapter's sentences give these numbers, whatever concert pitch is. Nothing to bring up to date."}
+]

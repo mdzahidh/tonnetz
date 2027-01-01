@@ -14,7 +14,7 @@ import { chordOf } from '../src/models/chordText';
 import { CHORD_TYPES } from '../src/models/chordTypes';
 
 Logger.logLevel = LogLevel.Error;      // (it says of each MusicXML note that a staff in standard notation shows no fret)
-const song = (row: string, o: Partial<Song4['feel']> & { bpm?: number; sound?: string; key?: Song4['key'] } = {}): Song4 => { const { bpm = 92, sound = 'nylon', key = { tonic: 'C', kind: '' }, ...f } = o, feel = { meter: 4, strum: 'usual', flat: false, shuffle: false, ...f }; return { slots: readSong(row, feel.meter), feel, bpm, sound, key, title: 'Progression in C major' }; };
+const song = (row: string, o: Partial<Song4['feel']> & { bpm?: number; sound?: string; key?: Song4['key'] } = {}): Song4 => { const { bpm = 92, sound = 'nylon', key = { tonic: 'C', kind: '' }, ...f } = o, feel = { meter: 4, strum: 'usual', shuffle: false, ...f }; return { slots: readSong(row, feel.meter), feel, bpm, sound, key, title: 'Progression in C major' }; };
 type Struck = [at: number, pitch: number, len: number];
 const sorted = (x: Struck[]) => x.map(([a, m, l]): Struck => [Math.round(a * 1000) / 1000, m, Math.round(l * 1000) / 1000]).sort((a, b) => a[0] - b[0] || a[1] - b[1] || a[2] - b[2]);
 /** what our own page says: each stroke once, ties joined, the bars in the order written */
@@ -57,9 +57,9 @@ describe('files for other software (F122, COMP-9)', () => {
     for (const make of [guitarProOf, musicXmlOf]) { const bars = (row: string) => read(make(song(row))).bars.map(b => `${b.masterBar.timeSignatureNumerator}/${b.masterBar.timeSignatureDenominator}${b.masterBar.isRepeatStart ? ' [' : ''}${b.masterBar.repeatCount > 1 ? ` ]${b.masterBar.repeatCount}` : ''}`);
       expect(bars('x3_C_G_end_C')).toEqual(['4/4 [', '4/4 ]3', '4/4']); expect(bars('C.2_x2_G.3_end_F.3')).toEqual(['2/4', '2/4 [', '1/4 ]2', '3/4']); expect(bars('C.3h_x2_G.4_end_F.0h')).toEqual(['7/8', '1/8 [', '7/8 ]2', '1/8']); }
   });
-  it('strokes: down and up; a triad one note at a time rings', () => {
+  it('strokes: down and up', () => {
     const gp = read(guitarProOf(song('C'))).bars[0].voices[0].beats; expect(gp.map(b => model.BrushType[b.brushType])).toEqual(['BrushDown', 'BrushDown', 'BrushUp', 'None', 'BrushUp', 'BrushDown', 'BrushUp'].slice(0, gp.length)); expect(gp.map(b => b.notes.length)).toEqual([5, 5, 4, 4, 4, 5, 4].slice(0, gp.length));
-    expect(read(guitarProOf(song('C.4.x-x-10-9-8-x'))).bars[0].voices[0].beats.every(b => b.notes.every(n => n.isLetRing))).toBe(true); expect(musicXmlOf(song('C')).match(/<down-bow\/>|<up-bow\/>/g)!.join('')).toBe('<down-bow/><down-bow/><up-bow/><up-bow/><down-bow/><up-bow/>');
+    expect(musicXmlOf(song('C')).match(/<down-bow\/>|<up-bow\/>/g)!.join('')).toBe('<down-bow/><down-bow/><up-bow/><up-bow/><down-bow/><up-bow/>');
   });
   it('MIDI: as it sounds, repeats played out, every note let go before it is struck again', () => {
     for (const [what, s] of SONGS) for (const p of PATTERNS) for (const shuffle of [false, true]) { const x = { ...s, feel: { ...s.feel, strum: p.id, shuffle } }, m = midi(midiOf(x)), heard = schedule(timed(x.slots, passes(laidOut(x.slots, x.feel)), x.feel), 0, x.feel.meter), want = new Set(heard.notes.flatMap(n => n.ms.map(k => `${Math.round(n.at * 480)} ${k}`)));

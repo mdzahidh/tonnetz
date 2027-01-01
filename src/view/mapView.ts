@@ -91,14 +91,16 @@ export const inkOver = (fill: string) => (inkOf(fill).startsWith('rgba(255') ? '
 /** the one watcher of each map's zoom, for its tags' size (F141) */
 const tagWatch = new WeakMap<SVGSVGElement, MutationObserver>();
 const FS = 0.2, NR = 0.4;                       // font size and note radius, lattice units
-/** a chord's or note's name on the map (F103): the name, large, and its number or numeral beside it on one line, made
- *  smaller only where the two would not fit in `room`; under it, small, its other spelling, if it has one */
+/** a chord's or note's name on the map (F103, F348): the name, large, and under it, in brackets, its number in the key (the interval from home, or the numeral); under
+ *  that, small, its other spelling, if it has one. `y` is the middle of it all; the name is smaller only where it would not fit in `room`. (The
+ *  space between the two is there for whoever reads the page aloud, and takes no room) */
 function nameLines(g: SVGElement, x: number, y: number, name: string, num: string, other: string, size: number, room: number, ink: Record<string, string>, ink2: Record<string, string>, room2 = Infinity) {
-  const wide = [...name].length * 0.64 * size + (num ? ([...num].length + 2.6) * 0.5 * size * 0.74 : 0), fs = size * Math.min(1, room / wide);
-  const t = S('text', { x, y, 'font-size': fs, 'font-weight': 700, ...ink }, name);
-  if (num) t.append(S('tspan', { 'font-size': fs * 0.74, 'font-weight': 500 }, ` (${num})`));
+  const fs = size * Math.min(1, room / ([...name].length * 0.64 * size)), small = Math.min(size * 0.68, room / (([...num].length + 1) * 0.6)), less = Math.min(size * 0.62, room2 / ([...other].length * 0.53));
+  const tall = 0.72 * fs + (num ? small : 0) + (other ? less : 0), y0 = y - tall / 2 + 0.72 * fs, y1 = y0 + (num ? small : 0);
+  const t = S('text', { x, y: y0, 'font-size': fs, 'font-weight': 700, ...ink }, name);
+  if (num) t.append(S('tspan', { 'font-size': 0 }, ' '), S('tspan', { x, y: y1, 'font-size': small, 'font-weight': 600 }, `(${num})`));
   g.append(t);
-  if (other) g.append(S('text', { x, y: y + size * 0.78, 'font-size': Math.min(size * 0.75, room2 / ([...other].length * 0.53)), 'font-weight': 500, ...ink2, class: 'sub' }, other));
+  if (other) g.append(S('text', { x, y: y1 + less, 'font-size': less, 'font-weight': 500, ...ink2, class: 'sub' }, other));
 }
 export const Pflat = (p: Pt): Pt => { const [x, y] = xy(p); return [x, -y]; };   // screen: y down
 const idf = (p: Pt) => p[0] + ',' + p[1];
@@ -376,8 +378,8 @@ export function renderMap(svg: SVGSVGElement, m: MapModel, enc: Encoding, L: Lay
       seen.add(e.g);
       if (!e.faded && w.q.length === 3 && own(e.g)[0]?.textContent === drawn(w.name) + (is.num ? ` (${is.num})` : '')) continue;    // the map's own says it
       const q = tri(...e.place), k = geo ? geo.triScale(q) : 1, [x, y] = centroidPt(q.map(P) as Pt[]);
-      put(e.g, (into, fill) => nameLines(into, x, y + FS * 0.45 * k, drawn(w.name), is.num, '',
-        FS * 1.5 * k, 0.94 * k, { fill, 'text-anchor': 'middle' }, { fill, 'text-anchor': 'middle' }));
+      put(e.g, (into, fill) => nameLines(into, x, y + FS * (e.place[0] === 'up' ? 0.25 : -0.1) * k, drawn(w.name), is.num, '',
+        FS * 1.5 * k, 0.8 * k, { fill, 'text-anchor': 'middle' }, { fill, 'text-anchor': 'middle' }));
     }
     for (const w of [wornSel, wornMove]) for (const nm of (w && L.tell(w.name)?.notes) ?? []) for (const p of w!.q.filter(p => fret(p) === pcOf(nm))) {
       const at0 = id(p), e = noteEls.find(n => id([n.a, n.b]) === at0), n = m.notes.find(n => id([n.a, n.b]) === at0);
@@ -386,7 +388,7 @@ export function renderMap(svg: SVGSVGElement, m: MapModel, enc: Encoding, L: Lay
       const at = own(e.g)[0]?.firstChild?.textContent ?? '', name = drawn(nm);
       if (e.used && at === name) continue;
       const { num, other } = noteWorn(nm, n, at, own(e.g)[1]?.textContent ?? ''), [x, y] = P(p);
-      put(e.g, into => nameLines(into, x, y + (other ? FS * 0.15 : FS * 0.42) + (n.root ? FS * 0.25 : 0), name, num, other, FS * 1.25, NR * 1.8,
+      put(e.g, into => nameLines(into, x, y + (n.root ? FS * 0.6 : 0), name, num, other, FS * (other ? 1.25 : 1.5), NR * 1.8,
         { fill: 'var(--map-ink)', 'text-anchor': 'middle' }, { fill: 'var(--mute)', 'text-anchor': 'middle' }));
     }
   }
@@ -478,7 +480,7 @@ export function renderMap(svg: SVGSVGElement, m: MapModel, enc: Encoding, L: Lay
       // (F103) the name and its numeral on one line; where the chord has two spellings, the other one small under it
       const lead = ownName ?? (L.oneName ? L.oneName(t.names) : t.names[0]), other = beginner || ownName ? '' : plainFirst(t.names).find(n => n !== lead) ?? '';
       const num = t.numeral && !t.faded ? (L.numeralAs ? L.numeralAs(t.numeral) : t.numeral) : '';
-      const y0 = cy + ts * (other ? (t.place[0] === 'up' ? FS * 0.3 : -FS * 0.05) : FS * (geo && t.star && !rolling ? 0.62 : 0.45));
+      const y0 = cy + ts * FS * (t.place[0] === 'up' ? 0.25 : -0.1);
       nameLines(g, cx, y0, drawn(lead), num, drawn(other), FS * 1.5 * ts, ts, lab, lab);
     } else {
       // (Beginner: a repeat is a blank ghost, named while it is lit: F88; a click still shows where the map has it)
@@ -615,7 +617,7 @@ export function renderMap(svg: SVGSVGElement, m: MapModel, enc: Encoding, L: Lay
     const one = n.names.length === 1 || beginner || !!(L.home && n.used && keyNameIn(n.names, ...L.home));
     // the tonic: a star in home's red inside its circle, just above the name, which steps down to make room
     const sh = n.root ? 0.15 : 0, y0 = (one ? 0.08 : -0.16) + sh;
-    if (n.root) g.append(L.torus ? homeStar(x, y - FS * 0.58, FS * 1.42) : homeStar(x, y + NR * (y0 - 0.36), FS * 0.95));   // (midway between the circle's top and the name, as large as the room lets it be, F163)
+    if (n.root) g.append(L.torus ? homeStar(x, y - FS * 0.72, FS * 1.3) : homeStar(x, y + NR * (y0 - 0.36), FS * 0.95));   // (midway between the circle's top and the name, as large as the room lets it be, F163)
     // (the names drawn, a level's: homeMap's noteLines, which the note panel's title follows)
     // (a note a figure names itself, asNamed: its names as given, no level's or key's renaming; the book's flips)
     const f = fret([n.a, n.b]), { lines, swapped } = (n as NamedNote).asNamed ? { lines: n.names, swapped: false } : noteLines(n.names, f, n.used, L.level ?? 'intermediate', L.home);
@@ -626,7 +628,7 @@ export function renderMap(svg: SVGSVGElement, m: MapModel, enc: Encoding, L: Lay
       const own = L.home ? keyNameIn(n.names, ...L.home) : null, single = L.home && (own || beginner || !n.used) ? split(drawn(oneNoteName(n.names, f, ...L.home))) : null;
       const [top, num] = single ?? split(lines[0] ?? all[0][0]);
       const other = beginner || own ? '' : all.map(a => a[0]).find(x => x !== top && !/𝄪|𝄫/.test(x)) ?? '';
-      nameLines(g, x, y + (other ? FS * 0.15 : FS * 0.42) + (n.root ? FS * 0.25 : 0), top, n.used ? num : '', other, FS * 1.25, NR * 1.8,
+      nameLines(g, x, y + (n.root ? FS * 0.6 : 0), top, n.used ? num : '', other, FS * (other ? 1.25 : 1.5), NR * 1.8,
         { fill: n.used ? ink : 'var(--mute)', 'text-anchor': 'middle' }, { fill: mute, 'text-anchor': 'middle' });
     } else lines.forEach((txt, i) => {
       const lattice = swapped && i === 1 && !beginner;
@@ -807,7 +809,7 @@ export function renderMap(svg: SVGSVGElement, m: MapModel, enc: Encoding, L: Lay
       if (is && vkey(c) === f3) {      // (the lit chord's own name, numeral and word, as on the map: F100)
         layer.append(S('polygon', { points: pts(c), fill: fill ?? 'var(--map-bare)', 'fill-opacity': 0.6, class: 'past' }));
         const g = S('g', { class: 'worn' }), ink = { fill: 'var(--map-ink)', 'text-anchor': 'middle' }; layer.append(g);
-        nameLines(g, x, y + FS * 0.45, drawn(name), is.num, '', FS * 1.5, 1, ink, ink);
+        nameLines(g, x, y + FS * (kind === 'up' ? 0.25 : -0.1), drawn(name), is.num, '', FS * 1.5, 1, ink, ink);
         continue;
       }
       layer.append(S('polygon', { points: pts(c), fill: fill ?? 'var(--map-bare)', 'fill-opacity': 0.6, class: 'past' }),
@@ -821,7 +823,7 @@ export function renderMap(svg: SVGSVGElement, m: MapModel, enc: Encoding, L: Lay
       // (named and numbered as on the map: C♭ over B (7), F91)
       const nm = calledAs(p, notes), like = L.torus && L.home ? m.notes.find(n => n.used && fret([n.a, n.b]) === fret(p)) : undefined, g = S('g', { class: 'past' });
       if (like) { layer.append(g); const at = drawn(oneNoteName(like.names, fret(p), ...L.home!)).replace(/ \(.*\)$/, ''), w = noteWorn(nm, like, at, '');
-        nameLines(g, x, y + (w.other ? FS * 0.15 : FS * 0.42), nm, w.num, w.other, FS * 1.25, NR * 1.8, { fill: 'var(--map-ink)', 'text-anchor': 'middle' }, { fill: 'var(--mute)', 'text-anchor': 'middle' }); }
+        nameLines(g, x, y, nm, w.num, w.other, FS * (w.other ? 1.25 : 1.5), NR * 1.8, { fill: 'var(--map-ink)', 'text-anchor': 'middle' }, { fill: 'var(--mute)', 'text-anchor': 'middle' }); }
       else layer.append(S('text', { x, y: y + NR * 0.08, 'font-size': FS * 0.8, 'font-weight': 600, fill: 'var(--map-ink)', 'text-anchor': 'middle', class: 'past' }, nm));
     }
   }
@@ -1057,8 +1059,8 @@ export function renderMap(svg: SVGSVGElement, m: MapModel, enc: Encoding, L: Lay
       if (has.has(id(sev))) gBluesBase.append(S('line', { x1: cp[2][0], y1: cp[2][1], x2: P(sev)[0], y2: P(sev)[1], stroke: 'var(--mute)',
         'stroke-width': beginner ? w * 1.5 : w * 2.4, 'stroke-linecap': 'round', 'stroke-dasharray': beginner ? 'none' : `0 ${FS * 0.75}` }));
       if (has.has(id(sev))) sevens.push(sev);
-      gBluesBase.append(S('text', { 'data-name': `${vkey(q)} ${c.name}`, x: cx, y: cy + FS * 0.2, 'font-size': FS * 1.1, 'font-weight': 700, fill: 'var(--map-ink)', 'text-anchor': 'middle' }, c.name),
-        S('text', { x: cx, y: cy + FS * 1.05, 'font-size': FS * 0.7, 'font-weight': 600, fill: 'var(--mute)', 'text-anchor': 'middle' }, c.numeral));
+      gBluesBase.append(S('text', { 'data-name': `${vkey(q)} ${c.name}`, x: cx, y: cy + FS * 0.28, 'font-size': FS * 1.5, 'font-weight': 700, fill: 'var(--map-ink)', 'text-anchor': 'middle' }, c.name),   // (as the map's own names are: nameLines)
+        S('text', { x: cx, y: cy + FS * 1.3, 'font-size': FS * 1.02, 'font-weight': 600, fill: 'var(--map-ink)', 'text-anchor': 'middle' }, `(${c.numeral})`));
     }
     // the ♭7s: a ring as fine as the chord outlines, and a tag
     for (const p of sevens) {

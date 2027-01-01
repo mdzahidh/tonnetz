@@ -5,7 +5,7 @@ import { isMeter } from './bars';
 import { capoFrom } from './capo';
 import { readSong } from './song';
 import { patternOf } from './strum';
-export interface Kept { id: string; title: string; row: string; meter: number; bpm: number; strum: string; flat: boolean; shuffle: boolean; capo: number;
+export interface Kept { id: string; title: string; row: string; meter: number; bpm: number; strum: string; shuffle: boolean; capo: number;
   /** the home it is read from, as the page writes one: "7", "9m", "2-dorian"; "blues-9" in the Blues view */ where: string; /** when it was last worked on */ when: number }
 export const SHELF = 'tonnetz-songs';
 type Store = Pick<Storage, 'getItem' | 'setItem'>;
@@ -31,7 +31,7 @@ export function unpacked(text: string, now: number): Kept[] | null {
   let o: { tonnetz?: unknown; songs?: unknown } | null; try { o = JSON.parse(text); } catch { return null; }
   if (o?.tonnetz !== 'songs' || !Array.isArray(o.songs)) return null;
   return o.songs.filter(sound).map(k => { const meter = isMeter(Number(k.meter)) ? Number(k.meter) : 4, say = (v: unknown, n: number) => (typeof v === 'string' ? v.slice(0, n) : '');
-    return { id: k.id.slice(0, 40), title: say(k.title, 120), row: k.row, meter, bpm: Number(k.bpm) || 92, strum: patternOf(k.strum).id, flat: k.flat === true, shuffle: k.shuffle === true, capo: capoFrom(k.capo), where: say(k.where, 40), when: Math.min(Number(k.when) || 0, now) }; })
+    return { id: k.id.slice(0, 40), title: say(k.title, 120), row: k.row, meter, bpm: Number(k.bpm) || 92, strum: patternOf(k.strum).id, shuffle: k.shuffle === true, capo: capoFrom(k.capo), where: say(k.where, 40), when: Math.min(Number(k.when) || 0, now) }; })
     .filter(k => k.id && readSong(k.row, k.meter).length > 0);
 }
 /** a file's songs put with the ones here: one not here is added, one worked on later in the file takes the place of the one here, and one

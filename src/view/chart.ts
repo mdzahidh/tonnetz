@@ -3,14 +3,14 @@
 // drawn by chartPage.ts.
 import type { Frets } from '../models/grips';
 import { scoreOf, UNIT } from './score';
-import { barsOf, gripOf, holdsOn, isTriad, startOf, type Slot } from './song';
+import { barsOf, gripOf, holdsOn, startOf, type Slot } from './song';
 import { isSilent } from './strum';
 import type { Feel } from './timed';
 
 /** what stands in a bar, from left to right: a chord or a rest where it comes in, or a slash, one beat more of what sounds */
 export interface Mark { kind: 'chord' | 'rest' | 'slash'; name?: string; /** the beat it stands on, from 0, and how long till the next */ at: number; len: number; /** it comes in between two beats: how a player counts it, "4 &" */ count?: string }
 export interface ChartBar { /** its number, where the Composer's bar begins */ n: number | null; marks: Mark[]; open: boolean; times: number; /** beats in a bar, where that is new */ meter: number | null; /** the key and the strum from here, where they change on the way */ key: string | null; strum: string | null }
-export interface Chart { rows: ChartBar[][]; /** how many bars a full row has */ per: number; shapes: { name: string; grip: Frets; /** played a note at a time */ triad: boolean }[] }
+export interface Chart { rows: ChartBar[][]; /** how many bars a full row has */ per: number; shapes: { name: string; grip: Frets }[] }
 
 /** the bar needs no more said of when each chord comes in: one, or as many as share it evenly */
 const plain = (ms: { at: number }[], len: number) => ms.every((m, i) => Math.abs(m.at - i * len / ms.length) < 1e-6);
@@ -31,7 +31,7 @@ export function chartOf(slots: Slot[], feel: Feel): Chart {
     bars.push({ n: Math.abs(k.a - a) < 1e-6 ? k.i + 1 : null, marks, open: b.open, times: b.times, meter: k.len !== meter ? k.len : null, key: bars.length && first?.key && first.key !== key ? first.key : null, strum: now !== (strum ?? '') ? now : null });
     meter = k.len; key = first?.key ?? key; strum = now;
   }
-  const seen = new Set<string>(), shapes = slots.flatMap(s => { const grip = gripOf(s), id = `${s.name} ${grip}`; if (!s.name || !grip || seen.has(id)) return []; seen.add(id); return [{ name: s.name, grip, triad: isTriad(s) }]; });
+  const seen = new Set<string>(), shapes = slots.flatMap(s => { const grip = gripOf(s), id = `${s.name} ${grip}`; if (!s.name || !grip || seen.has(id)) return []; seen.add(id); return [{ name: s.name, grip }]; });
   const per = [4, 2, 1].find(p => rowsOf(bars, p).every(r => r.reduce((w, b) => w + wide(b), 0) <= ROOM)) ?? 1;
   return { rows: rowsOf(bars, per), per, shapes };
 }

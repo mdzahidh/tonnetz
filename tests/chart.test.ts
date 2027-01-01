@@ -4,7 +4,7 @@ import { chartOf, type ChartBar } from '../src/view/chart';
 import { lengthOf, readSong } from '../src/view/song';
 import type { Feel } from '../src/view/timed';
 
-const feel = (meter = 4): Feel => ({ meter, strum: 'usual', flat: false, shuffle: false }), chart = (row: string, meter = 4) => chartOf(readSong(row, meter), feel(meter));
+const feel = (meter = 4): Feel => ({ meter, strum: 'usual', shuffle: false }), chart = (row: string, meter = 4) => chartOf(readSong(row, meter), feel(meter));
 const bar = (b: ChartBar) => `${b.open ? '|:' : ''}${b.meter ? `(${b.meter})` : ''}${b.key ? `[${b.key}]` : ''}${b.marks.map(m => (m.count ? `${m.count.replace(' ', '')}:` : '') + (m.kind === 'chord' ? m.name : m.kind === 'rest' ? '-' : '/')).join(' ')}${b.times > 1 ? `:|${b.times}` : ''}`, said = (row: string, meter = 4) => chart(row, meter).rows.map(r => r.map(bar).join(' | ')).join(' || ');
 describe('a chord chart (F315, DO-39)', () => {
   it('a bar of one chord, or of chords that share it evenly, is their names; any other shows the beats between', () => {

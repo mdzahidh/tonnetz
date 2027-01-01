@@ -15,6 +15,8 @@ const all: Popup[] = [];
 export const popup = (p: Popup) => { all.push(p); };
 export const popupOpen = () => all.some(p => p.open());
 document.addEventListener('pointerdown', e => {
+  // (a card that tells the user what to do in the page is no press elsewhere: what it speaks of stays open, F362)
+  if ((e.target as Element).closest?.('[data-aside]')) return;
   for (const p of all) if (p.open() && !p.el()?.contains(e.target as Node) && !p.button?.()?.contains(e.target as Node)) p.close();
 }, true);
 document.addEventListener('keydown', e => {

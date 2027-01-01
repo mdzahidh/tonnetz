@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+# The models made wrong on purpose, one fact at a time (SAY-13): does every part of the app follow them, and do our checks notice?
+#   bin/mutants [id …] [--checks]     some minutes; run after a change to src/models, at night and before a deploy
+set -uo pipefail
+cd "$(dirname "$0")/.."
+node tools/process/mutants.mjs "$@"

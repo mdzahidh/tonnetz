@@ -64,7 +64,7 @@ these tables, so keep the format exactly.
 | unnamed-chords | Notes that spell no named chord: shown, and nothing claimed (`chordText.ts`, `chordPanel.ts`) | SAY-1 |
 | unreadable-input | Text that is not a chord: refused with the reason (`chordText.ts`) | SAY-2 |
 | statements-in-scope | Each line shown only for the chords it is true of: worked out from the notes in one place (`facts.ts`), each name of a move with its condition (`moves.ts`), and held against a second reckoning for every chord, key and mode | SAY-3, SAY-7, SAY-8, SAY-9 |
-| one-set-of-models | The same name, spelling, numeral, scale and pitch for a thing wherever it appears, in the keys, in the blues and in the book (`src/models/`, `bin/ask`) | SAY-10, SAY-11, SAY-12 |
+| one-set-of-models | The same name, spelling, numeral, scale and pitch for a thing wherever it appears, in the keys, in the blues and in the book (`src/models/`, `bin/ask`) | SAY-10, SAY-11, SAY-12, SAY-13, SAY-14 |
 | convention-said | Conventions and competing explanations marked as such | SAY-4 |
 | clean-sources | No book, private notes or developer path in the app's text; quoted notes checked first; no claims about hearing or frequency | SAY-5, SAY-6 |
 
@@ -92,7 +92,7 @@ these tables, so keep the format exactly.
 | first-step | What a first-time visitor sees | DO-4 |
 | sound | Hearing a chord, a move, a progression; in the book, sound the reader starts | DO-5, DO-8, DO-31 |
 | composer | The user's own progression in time: a timeline of chords, shapes and bass line to build, hear, loop, move to another key and keep (`song.ts`, `composer.ts`, `play.ts`, `strum.ts`) | DO-6, DO-14, DO-20, DO-21, DO-32, DO-33, DO-34, DO-35, DO-36, COMP-4, COMP-7 |
-| guitar-sound | The Composer and the progressions on a recorded guitar: nylon, clean electric, jazz electric (`guitars.ts`, `play.ts`) | DO-8, DO-5 |
+| guitar-sound | The Composer and the progressions on a recorded guitar: nylon, clean electric, jazz electric (`guitars.ts`, `play.ts`, `chuck.ts`) | DO-8, DO-5, DO-42 |
 | composer-song | A whole song: passages repeated a set number of times, and rows as on a page (`song.ts`, `composer.ts`) | DO-18 |
 | composer-type | Chords typed in a row, with bars and beats, as a chart is written (`typed.ts`, `composer.ts`) | DO-37 |
 | composer-passage | Several chords in a row chosen and worked on as one (`song.ts`, `composer.ts`) | DO-24 |
@@ -106,7 +106,7 @@ these tables, so keep the format exactly.
 | composer-open | A song from Guitar Pro or a notation program opened in the Composer: its chords (`openFile.ts`, `sheet.ts`, `sheetXml.ts`, `sheetGp.ts`) | COMP-10 |
 | composer-keys | A song that changes key: each passage read from its own home, set by the user or offered from a file's chords (`songKeys.ts`, `song.ts`, `composer.ts`) | COMP-11 |
 | try-a-song | A song guitarists know, put in the Composer by one press, to hear and see the app at work (`demo.ts`, `composer.ts`, `main.ts`) | COMP-12 |
-| tour | A minute on the map for a newcomer: build a progression, hear it, make it one’s own (`tour.ts`) | USER-4 |
+| tour | The demo: a song with a chord missing, to find, hear and change, and from there into the panel, the move and the neck (`tour.ts`) | USER-4 |
 | composer-push | A chord comes in half a beat early, on the “and” (`song.ts`, `composer.ts`, `play.ts`) | DO-30 |
 | let-go | The chord or note chosen, clicked again, is let go: map, circle, Composer (`main.ts`, `composer.ts`) | DO-29 |
 | what-fits | What else fits between two chords of the timeline, each with its reasons, heard in place (`fits.ts`, `composer.ts`) | COMP-8 |
@@ -133,7 +133,7 @@ these tables, so keep the format exactly.
 |---|---|---|
 | neck-pentatonic | The scale on the neck full, or the pentatonic in it, marked on the map too (`neckDock.ts`, `mapView.ts`) | NECK-10 |
 | neck-minor | The scale on the neck following the chord (harmonic minor over V7), the raised 7th ringed on neck and map, and a chord's own scale (`neckDock.ts`, `voicings.ts`, `mapView.ts`) | NECK-11 |
-| neck-compare | Two chords, each in its own voicing, full or as triads, or two scales, side by side on the neck; what is only looked at has a ✕ (`neckDock.ts`, `main.ts`) | NECK-12, NECK-13 |
+| neck-compare | Two chords, each in its own voicing, full or as triads, or two scales, any key or mode, side by side on the neck, and only what changes; what is only looked at has a ✕ (`neckDock.ts`, `main.ts`) | NECK-12, NECK-13, NECK-19 |
 | neck-transition | Two chords' shapes on the neck at once, which finger goes where, and what the voices do (`neckDock.ts`, `shapeMoves.ts`) | NECK-14 |
 | neck-card | Each chord on the neck: a card with its bass, shapes and notes, by its arrow or a right click, and a button that plays the shape shown (`neckDock.ts`, `menu.ts`, `play.ts`) | NECK-15, NECK-16 |
 | neck-grip | A chord put on the strings by hand, or a shape changed, named as it changes, with the player's own fingers (`gripEdit.ts`, `gripRead.ts`, `myFingers.ts`) | NECK-17, NECK-18 |

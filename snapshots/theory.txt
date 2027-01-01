@@ -1,0 +1,1285 @@
+the map | key C | ab3567d2
+the map | C in C | a7316777
+the map | Dm in C | d3d5902d
+the map | Em in C | 64843112
+the map | F in C | 9a8fda59
+the map | G in C | 8e475c08
+the map | Am in C | 882f927f
+the key panel | key C | 460bc161
+the ⓘ popups | intervals, key C | 7c370d95
+the ⓘ popups | modes, key C | 7c370d95
+the ⓘ popups | boxes, key C | 7c370d95
+the ⓘ popups | voicings, key C | 7c370d95
+the ⓘ popups | closeTriads, key C | 7c370d95
+the ⓘ popups | upperTriads, key C | 7c370d95
+the ⓘ popups | cadence, key C | 7c370d95
+the ⓘ popups | progressions, key C | 7c370d95
+the ⓘ popups | vl, key C | 56aa3886
+the ⓘ popups | distances, key C | cc304468
+the ⓘ popups | td, key C | 5c77d94e
+the ⓘ popups | scale, key C | 95c4d479
+the ⓘ popups | circle, key C | 4d27d6b4
+the ⓘ popups | color, key C | 2f6c6e60
+the ⓘ popups | moves, key C | eedb6d4a
+the ⓘ popups | v7, key C | 9457f4a6
+the ⓘ popups | toAny, key C | 98d7c3d7
+the ⓘ popups | readings, key C | f30bb90f
+the ⓘ popups | into, key C | 8da0c7ab
+the ⓘ popups | sub, key C | b860154f
+the ⓘ popups | keys, key C | df9d0e40
+the ⓘ popups | function, key C | ae40572b
+the ⓘ popups | bluesScale, key C | 040eef11
+the ⓘ popups | twelveBar, key C | 7c370d95
+the ⓘ popups | fit, key C | 7800d9b2
+the ⓘ popups | bends, key C | 970a6ede
+the ⓘ popups | blue3, key C | d011dec1
+the ⓘ popups | harmonic7, key C | 1828a5c1
+the ⓘ popups | keyFundamentals, key C | d0152acb
+the ⓘ popups | keyTriads, key C | 13b1d724
+the ⓘ popups | keyScale, key C | 8bf2a26f
+the ⓘ popups | keyChords, key C | fd77dad1
+the ⓘ popups | keyNeck, key C | 7c370d95
+the ⓘ popups | keyRelative, key C | 6a83161b
+the ⓘ popups | fundamentals, key C | 6d852ebf
+the ⓘ popups | majorPentatonic, key C | 323ff021
+the ⓘ popups | chordText, key C | 7c370d95
+the ⓘ popups | bluesMoves, key C | 7c370d95
+the ⓘ popups | chordScale, key C | 7c370d95
+the ⓘ popups | avoidNote, key C | 7c370d95
+the ⓘ popups | pentatonic, key C | 5a2b1a25
+the chord panel | C in C | c5a56ab9
+the two-chord page | C in C | 9c2ae922
+what else fits here | C in C | 85deef07
+the neck | C in C | 67849c49
+the chord panel | Dm in C | 93facd41
+the two-chord page | Dm in C | 3a030d0b
+what else fits here | Dm in C | c54f0ff5
+the neck | Dm in C | a771dd3e
+the chord panel | Em in C | b819316b
+the two-chord page | Em in C | db040994
+what else fits here | Em in C | 85deef07
+the neck | Em in C | e47e7eb9
+the chord panel | F in C | 35a9d1a2
+the two-chord page | F in C | abff2411
+what else fits here | F in C | a3b7e8c6
+the neck | F in C | 8d26a009
+the chord panel | G in C | 22eff73c
+the two-chord page | G in C | df0f48ed
+what else fits here | G in C | 85deef07
+the neck | G in C | 4b05942a
+the chord panel | Am in C | df092955
+the two-chord page | Am in C | c1624b65
+what else fits here | Am in C | 8d9169ab
+the neck | Am in C | a596f828
+the chord panel | G7 in C | e0c51799
+the two-chord page | G7 in C | 4a6510d8
+what else fits here | G7 in C | 85deef07
+the neck | G7 in C | afdb5da0
+the chord panel | Cmaj7 in C | c0a3373f
+the two-chord page | Cmaj7 in C | a5170df6
+what else fits here | Cmaj7 in C | 85deef07
+the neck | Cmaj7 in C | ba8fa340
+the chord panel | Fmaj7 in C | bc1fa0f6
+the two-chord page | Fmaj7 in C | 1cb72b2b
+what else fits here | Fmaj7 in C | a3b7e8c6
+the neck | Fmaj7 in C | 16729e9c
+the chord panel | Dm7 in C | c49b572b
+the two-chord page | Dm7 in C | 101f575e
+what else fits here | Dm7 in C | 6ea0d119
+the neck | Dm7 in C | 2d871b3d
+the chord panel | Bø7 in C | f82677fd
+the two-chord page | Bø7 in C | 7f77db2e
+what else fits here | Bø7 in C | 85deef07
+the neck | Bø7 in C | 725cb1c5
+the chord panel | E7 in C | 3c334903
+the two-chord page | E7 in C | bb316b38
+what else fits here | E7 in C | 85deef07
+the neck | E7 in C | 5a4002d9
+the chord panel | Csus4 in C | 1d624031
+the two-chord page | Csus4 in C | f78c5cf5
+what else fits here | Csus4 in C | 85deef07
+the neck | Csus4 in C | 8a887cb2
+the chord panel | A♭ in C | c260c31d
+the two-chord page | A♭ in C | 6aeae9f7
+what else fits here | A♭ in C | 85deef07
+the neck | A♭ in C | 201d5d8c
+the chord panel | D7 in C | 4438b821
+the two-chord page | D7 in C | 68641b2f
+what else fits here | D7 in C | b6d09155
+the neck | D7 in C | 85b06ce8
+the chord panel | A♭maj7 in C | 07aaf5ef
+the two-chord page | A♭maj7 in C | 6ea45a14
+what else fits here | A♭maj7 in C | 85deef07
+the neck | A♭maj7 in C | 994a8002
+the note panel | C in C | 793f8fb7
+the note panel | D in C | b81eb419
+the note panel | E in C | a9c6255b
+the note panel | F in C | ef6ce331
+the note panel | G in C | 5930a33d
+the note panel | A in C | 021244fb
+the note panel | B in C | 167885d4
+the note panel | B♭ in C | ad9fc6de
+the way to another key | key C | 54026143
+the library | I IV V7 I in C | 30c69ce0
+the library | I V vi IV in C | 1aa6f7b1
+the library | I vi IV V in C | 7e33a2ad
+the library | ii V I in C | 4148d85e
+the library | I7 IV7 I7 V7 IV7 I7 in C | 486b7efa
+the library | I7 IV7 I7 V7 I7 in C | 3629792d
+the library | vi IV I V in C | 2c8b2a90
+the library | I IV V IV in C | 6cbf96a3
+the library | I V IV I in C | 7cb4bf14
+the library | I IV V in C | 6dda30ab
+the library | I IV in C | 6be798cc
+the library | I IV I V in C | 1f54c993
+the library | I ii IV V in C | 2f790d8b
+the library | I V ii IV in C | 25fd6433
+the library | I iii IV V in C | bfeb1627
+the library | ii7 V7 Imaj7 in C | 07f077e3
+the library | Imaj7 vi7 ii7 V7 in C | 398dc6ea
+the library | vi ii V I in C | c9f39932
+the library | I ♭VII IV I in C | d49e9fb2
+the library | I IV vi V in C | dddab4e6
+the library | vi V IV V in C | 825a0b7c
+the library | IV V vi in C | 010dc89e
+the library | I V vi iii IV I IV V in C | bc09b541
+the library | I ♭VI ♭VII I in C | 1b058d57
+the library | I ♭III IV I in C | ae174a16
+the library | I V ♭VII IV in C | 5553d6ef
+the library | I I7 IV iv in C | 849dce61
+the library | I III7 vi in C | 0869d566
+the library | I II7 V7 I in C | 2e906590
+the library | I VI7 ii V7 in C | cb64dd51
+the library | iii7 vi7 ii7 V7 in C | 7af6c668
+the library | I III7 VI7 II7 V7 I in C | 790990c8
+the library | I IV vii° iii vi ii V I in C | bad67274
+the library | IV V iii vi in C | 29093a6d
+the library | I ii iii IV in C | fa9fd329
+the library | IV iii ii I in C | 57e321fc
+the library | I II IV I in C | 5333fb08
+the library | I III IV II in C | 1e698443
+the library | I III IV iv in C | 125917ed
+the library | vi II7 IV I in C | 5f93e098
+the library | I I7 IV7 ♯iv°7 I V7 in C | 64f90c84
+the library | IV ♯iv°7 V7 I in C | e14f4716
+the library | I ♯i°7 ii7 V7 in C | 6f8c545c
+the library | IVmaj7 iv7 ♭VII7 Imaj7 in C | 319a21ea
+the library | I I+ I6 I7 IV in C | 205e3363
+the library | ii7 ♭II7 Imaj7 in C | 52e5f8be
+the library | Imaj7 VI7 ii7 ♭II7 in C | 09cc169c
+the library | iiø7 V7 I in C | c68e3015
+the library | I ♭II V I in C | 35b214bc
+the library | Imaj7 ♭III7 ♭VImaj7 VII7 IIImaj7 V7 in C | c19310a5
+the library | I vi V IV in C | 1c831cb7
+the library | I V IV I V I V in C | d3ba4feb
+the library | ♭VI ♭III ♭VII IV I in C | 2a7c749c
+the library | I IV I vi II V in C | 700d9b14
+the library | V7 I in C | 0958927a
+the library | IV I in C | e9258f35
+the library | I V in C | c1ab6347
+the library | V7 vi in C | 3b63c6f9
+the library | iv I in C | 6e9f0506
+the library | ♭VII I in C | e9917c2f
+the library | ♭VI ♭VII I in C | 401150c5
+the library | iv7 ♭VII7 Imaj7 in C | 08487c64
+the library | ♭II7 I in C | b0b26cff
+the library | V7 ♭VI in C | fc67a4db
+the name of a shape | shape x32010 in C | 4d437905
+the name of a shape | shape x35553 in C | 4d437905
+the name of a shape | shape xx0232 in C | dff2f609
+the name of a shape | shape 320001 in C | 853705cb
+the name of a shape | shape x24432 in C | 68f086b2
+the name of a shape | shape xx3210 in C | 644a7dd3
+the name of a shape | shape x32000 in C | 54bb75fe
+the map | key Am | f20c63e7
+the map | C in Am | 3c612cfe
+the map | Dm in Am | 6fb4144e
+the map | Em in Am | 4c94485e
+the map | F in Am | 235a396e
+the map | G in Am | 2043c3ac
+the map | Am in Am | cf254351
+the key panel | key Am | 7fffa298
+the ⓘ popups | intervals, key Am | 7c370d95
+the ⓘ popups | modes, key Am | 7c370d95
+the ⓘ popups | boxes, key Am | 7c370d95
+the ⓘ popups | voicings, key Am | 7c370d95
+the ⓘ popups | closeTriads, key Am | 7c370d95
+the ⓘ popups | upperTriads, key Am | 7c370d95
+the ⓘ popups | cadence, key Am | 7c370d95
+the ⓘ popups | progressions, key Am | 7c370d95
+the ⓘ popups | vl, key Am | b45b8bfe
+the ⓘ popups | distances, key Am | b2d11397
+the ⓘ popups | td, key Am | 442cd466
+the ⓘ popups | scale, key Am | ee4b9bd7
+the ⓘ popups | circle, key Am | 2b3160e5
+the ⓘ popups | color, key Am | efb7d5e6
+the ⓘ popups | moves, key Am | 21e3bb0c
+the ⓘ popups | v7, key Am | fc599b65
+the ⓘ popups | toAny, key Am | 6a334323
+the ⓘ popups | readings, key Am | 4eb3ef0a
+the ⓘ popups | into, key Am | be28c4d5
+the ⓘ popups | sub, key Am | 8a1f85d1
+the ⓘ popups | keys, key Am | daa172c6
+the ⓘ popups | function, key Am | 50b5d475
+the ⓘ popups | bluesScale, key Am | 3e079046
+the ⓘ popups | twelveBar, key Am | feeb6122
+the ⓘ popups | fit, key Am | 9ae1bf1e
+the ⓘ popups | bends, key Am | 970a6ede
+the ⓘ popups | blue3, key Am | 951fac30
+the ⓘ popups | harmonic7, key Am | cab96b9c
+the ⓘ popups | keyFundamentals, key Am | 6d852ebf
+the ⓘ popups | keyTriads, key Am | 13b1d724
+the ⓘ popups | keyScale, key Am | 8bf2a26f
+the ⓘ popups | keyChords, key Am | fd77dad1
+the ⓘ popups | keyNeck, key Am | 7c370d95
+the ⓘ popups | keyRelative, key Am | ccdb2eb0
+the ⓘ popups | fundamentals, key Am | 71b145a8
+the ⓘ popups | majorPentatonic, key Am | 323ff021
+the ⓘ popups | chordText, key Am | 7c370d95
+the ⓘ popups | bluesMoves, key Am | 7c370d95
+the ⓘ popups | chordScale, key Am | 7c370d95
+the ⓘ popups | avoidNote, key Am | 7c370d95
+the ⓘ popups | pentatonic, key Am | 00a6f088
+the chord panel | C in Am | 544e5ae9
+the two-chord page | C in Am | c4aa8658
+what else fits here | C in Am | 7044b6bc
+the neck | C in Am | b84d2ac8
+the chord panel | Dm in Am | 795f28f7
+the two-chord page | Dm in Am | 29bcfbe9
+what else fits here | Dm in Am | c8e39d61
+the neck | Dm in Am | aae70d5e
+the chord panel | Em in Am | cd746ddf
+the two-chord page | Em in Am | 883fe9da
+what else fits here | Em in Am | 93504c4f
+the neck | Em in Am | 676da0a8
+the chord panel | F in Am | 6b919b4a
+the two-chord page | F in Am | fa948031
+what else fits here | F in Am | d87dacef
+the neck | F in Am | e67576f9
+the chord panel | G in Am | 95aacf91
+the two-chord page | G in Am | f11dde82
+what else fits here | G in Am | 93504c4f
+the neck | G in Am | 59d6fb7b
+the chord panel | Am in Am | 8e9de7e1
+the two-chord page | Am in Am | c04e1f6e
+what else fits here | Am in Am | 93504c4f
+the neck | Am in Am | 167b21d5
+the chord panel | G7 in Am | 9050f3cd
+the two-chord page | G7 in Am | 9060fa41
+what else fits here | G7 in Am | 93504c4f
+the neck | G7 in Am | 4ea1b97e
+the chord panel | Cmaj7 in Am | d5b5cd24
+the two-chord page | Cmaj7 in Am | 1cd87f66
+what else fits here | Cmaj7 in Am | 7044b6bc
+the neck | Cmaj7 in Am | aabff2f3
+the chord panel | Fmaj7 in Am | a9a74cd8
+the two-chord page | Fmaj7 in Am | 344a0cdc
+what else fits here | Fmaj7 in Am | d87dacef
+the neck | Fmaj7 in Am | 20adb44e
+the chord panel | Dm7 in Am | fdfaaea1
+the two-chord page | Dm7 in Am | d6a06c04
+what else fits here | Dm7 in Am | 4768f035
+the neck | Dm7 in Am | 4cc6d07a
+the chord panel | Bø7 in Am | 9f722874
+the two-chord page | Bø7 in Am | dbc8f2f1
+what else fits here | Bø7 in Am | 93504c4f
+the neck | Bø7 in Am | 6ca002cf
+the chord panel | E7 in Am | 57911fcd
+the two-chord page | E7 in Am | 476f71bc
+what else fits here | E7 in Am | 93504c4f
+the neck | E7 in Am | 71d02bc8
+the chord panel | Csus4 in Am | b2515957
+the two-chord page | Csus4 in Am | be463e4d
+what else fits here | Csus4 in Am | 93504c4f
+the neck | Csus4 in Am | 8ee3a412
+the chord panel | A♭ in Am | 2b748d02
+the two-chord page | A♭ in Am | 0b9ef9ff
+what else fits here | A♭ in Am | 93504c4f
+the neck | A♭ in Am | 58d2f40d
+the chord panel | D7 in Am | 8dbb77f9
+the two-chord page | D7 in Am | 76ddcac2
+what else fits here | D7 in Am | 93504c4f
+the neck | D7 in Am | 87f07b3d
+the chord panel | A♭maj7 in Am | e219ad22
+the two-chord page | A♭maj7 in Am | 8a2bb465
+what else fits here | A♭maj7 in Am | 93504c4f
+the neck | A♭maj7 in Am | 111a64f0
+the note panel | C in Am | 6a205337
+the note panel | D in Am | 07316933
+the note panel | E in Am | c77808ef
+the note panel | F in Am | 0aeda522
+the note panel | G in Am | caa86e8b
+the note panel | A in Am | c2a24875
+the note panel | B in Am | e3726370
+the note panel | B♭ in Am | 5f50fc53
+the way to another key | key Am | ff63fa3a
+the library | i iv V7 i in Am | 6149c3be
+the library | i ♭VII ♭VI V in Am | a7372202
+the library | i ♭VI ♭III ♭VII in Am | 2c8b2a90
+the library | i ♭VII ♭VI ♭VII in Am | 825a0b7c
+the library | i ♭VI ♭VII i in Am | 8e57ad5e
+the library | i iv in Am | 0dfbab5c
+the library | i iv v i in Am | 212876b9
+the library | i ♭III ♭VII ♭VI in Am | 55669777
+the library | i v ♭VI ♭VII in Am | 3b43d91c
+the library | i ♭VI iv V in Am | a8121299
+the library | i ♭VII ♭III ♭VI iv V in Am | 54d152d4
+the library | i ♭III iv V in Am | a4c48cb3
+the library | i ii° V i in Am | 11b35322
+the library | iiø7 V7 i in Am | 80ed33cf
+the library | i7 iv7 ♭VII7 ♭IIImaj7 ♭VImaj7 iiø7 V7 i7 in Am | 8224bde6
+the library | iv7 ♭VII7 ♭IIImaj7 ♭VImaj7 iiø7 V7 i in Am | 8bc74706
+the library | i7 iv7 i7 ♭VI7 V7 i7 in Am | d560f096
+the library | i7 viø7 iiø7 V7 in Am | d8dc333b
+the library | i I7 iv V7 in Am | e86f1c48
+the library | i ♭VII7 ♭III in Am | 94775a9b
+the library | i ♭III IV ♭VI in Am | cfd4281b
+the library | i ♭III ♭VII IV in Am | 75252ea4
+the library | i IV in Am | 6d23116a
+the library | i7 IV7 in Am | 42619a36
+the library | i ♭VII iv in Am | 56926528
+the library | i7 iv7 i7 V7 iv7 i7 in Am | b5fe47ff
+the library | i i(maj7) i7 i6 in Am | 4ec812a5
+the library | i vii°7 i in Am | 97c23cee
+the library | iv ♭II V i in Am | ae1db0f9
+the library | viø7 II7 V7 i in Am | 328ecff7
+the library | i ♭VII ♭VI in Am | 50d2da11
+the library | i ♭VI i ♭VII ♭VI in Am | 6412dc65
+the library | i ♭VII ♭III ♭VII in Am | 451dc9f1
+the library | i iv ♭III ♭VI in Am | 8908763c
+the library | i ♭VII ♭VI iv i in Am | f3fb154d
+the library | i ♭VI ♭III in Am | 4d3bebc6
+the library | i ♭VII IV ♭VI ♭VII in Am | 60ce9cdb
+the library | i ♭VII IVsus4 ♭II ♭III in Am | f6682036
+the library | i7 iv7 i7 ♭VImaj7 V7 i7 in Am | ce0125fc
+the library | V7 i in Am | 0413d4de
+the library | iv i in Am | f3939d0a
+the library | iv V in Am | 8319f803
+the library | V7 ♭VI in Am | 9a18028a
+the library | ♭VI ♭VII i in Am | 010dc89e
+the library | V7 I in Am | 5809dae4
+the library | vii°7 i in Am | 3cb51de8
+the library | ♭II7 i in Am | 0b485ae0
+the name of a shape | shape x32010 in Am | 4d437905
+the name of a shape | shape x35553 in Am | 4d437905
+the name of a shape | shape xx0232 in Am | dff2f609
+the name of a shape | shape 320001 in Am | 853705cb
+the name of a shape | shape x24432 in Am | 68f086b2
+the name of a shape | shape xx3210 in Am | 644a7dd3
+the name of a shape | shape x32000 in Am | 54bb75fe
+the map | key F | 4f21a81c
+the map | C in F | 8e475c08
+the map | Dm in F | 882f927f
+the map | Em in F | e3b0c442
+the map | F in F | a7316777
+the map | G in F | e3b0c442
+the map | Am in F | 64843112
+the key panel | key F | 475e77d7
+the ⓘ popups | intervals, key F | 7c370d95
+the ⓘ popups | modes, key F | 7c370d95
+the ⓘ popups | boxes, key F | 7c370d95
+the ⓘ popups | voicings, key F | 7c370d95
+the ⓘ popups | closeTriads, key F | 7c370d95
+the ⓘ popups | upperTriads, key F | 7c370d95
+the ⓘ popups | cadence, key F | 7c370d95
+the ⓘ popups | progressions, key F | 7c370d95
+the ⓘ popups | vl, key F | 9d799951
+the ⓘ popups | distances, key F | 7331d2da
+the ⓘ popups | td, key F | 40232d33
+the ⓘ popups | scale, key F | d386fc97
+the ⓘ popups | circle, key F | e493b4bc
+the ⓘ popups | color, key F | 8353e061
+the ⓘ popups | moves, key F | cf0c0b22
+the ⓘ popups | v7, key F | d9ff494b
+the ⓘ popups | toAny, key F | 867806c2
+the ⓘ popups | readings, key F | b6130443
+the ⓘ popups | into, key F | 1fe73059
+the ⓘ popups | sub, key F | 83ee8393
+the ⓘ popups | keys, key F | 8e4f05ba
+the ⓘ popups | function, key F | c007ab03
+the ⓘ popups | bluesScale, key F | 27bb0392
+the ⓘ popups | twelveBar, key F | 7c370d95
+the ⓘ popups | fit, key F | 218388de
+the ⓘ popups | bends, key F | 970a6ede
+the ⓘ popups | blue3, key F | 8a0e7760
+the ⓘ popups | harmonic7, key F | a8b26915
+the ⓘ popups | keyFundamentals, key F | 9ea8fad0
+the ⓘ popups | keyTriads, key F | c3f5ed47
+the ⓘ popups | keyScale, key F | 8bf2a26f
+the ⓘ popups | keyChords, key F | e5ad0d56
+the ⓘ popups | keyNeck, key F | 7c370d95
+the ⓘ popups | keyRelative, key F | 00c28ff4
+the ⓘ popups | fundamentals, key F | bb42baa6
+the ⓘ popups | majorPentatonic, key F | 323ff021
+the ⓘ popups | chordText, key F | 7c370d95
+the ⓘ popups | bluesMoves, key F | 7c370d95
+the ⓘ popups | chordScale, key F | 7c370d95
+the ⓘ popups | avoidNote, key F | 7c370d95
+the ⓘ popups | pentatonic, key F | fa7b5381
+the chord panel | C in F | a1f2e1ab
+the two-chord page | C in F | 4de00ffa
+what else fits here | C in F | 7e119907
+the neck | C in F | fff3392e
+the chord panel | Dm in F | a85a3445
+the two-chord page | Dm in F | 8e30f824
+what else fits here | Dm in F | 535c7124
+the neck | Dm in F | 67eb370d
+the chord panel | Em in F | f1a0dd63
+the two-chord page | Em in F | 90be65e7
+what else fits here | Em in F | 8aded2a3
+the neck | Em in F | 48f9a7ea
+the chord panel | F in F | 0f73f73e
+the two-chord page | F in F | 665f0d34
+what else fits here | F in F | 8aded2a3
+the neck | F in F | a2dd1927
+the chord panel | G in F | 0323cb79
+the two-chord page | G in F | 52c8cc2e
+what else fits here | G in F | 8aded2a3
+the neck | G in F | e8385bb3
+the chord panel | Am in F | 2156bdbd
+the two-chord page | Am in F | 84306623
+what else fits here | Am in F | f78a5793
+the neck | Am in F | 0a01e7cc
+the chord panel | G7 in F | 703cacc7
+the two-chord page | G7 in F | d23262cd
+what else fits here | G7 in F | 8aded2a3
+the neck | G7 in F | 2befe01d
+the chord panel | Cmaj7 in F | 46408ca0
+the two-chord page | Cmaj7 in F | 35bceed1
+what else fits here | Cmaj7 in F | 7e119907
+the neck | Cmaj7 in F | 2f01937c
+the chord panel | Fmaj7 in F | 952ec529
+the two-chord page | Fmaj7 in F | 84acd288
+what else fits here | Fmaj7 in F | 8aded2a3
+the neck | Fmaj7 in F | d96b8ed1
+the chord panel | Dm7 in F | 60d5c27f
+the two-chord page | Dm7 in F | b20a664d
+what else fits here | Dm7 in F | 535c7124
+the neck | Dm7 in F | 905c1659
+the chord panel | Bø7 in F | 7e6bec90
+the two-chord page | Bø7 in F | 5df84501
+what else fits here | Bø7 in F | 8aded2a3
+the neck | Bø7 in F | 56b72eb3
+the chord panel | E7 in F | 70777c31
+the two-chord page | E7 in F | 80a61302
+what else fits here | E7 in F | 8aded2a3
+the neck | E7 in F | aaa1846b
+the chord panel | Csus4 in F | bd659b1c
+the two-chord page | Csus4 in F | 81b1f74f
+what else fits here | Csus4 in F | 8aded2a3
+the neck | Csus4 in F | f27b155e
+the chord panel | A♭ in F | 18d46809
+the two-chord page | A♭ in F | 62d729cc
+what else fits here | A♭ in F | 8aded2a3
+the neck | A♭ in F | 0d91e341
+the chord panel | D7 in F | 2468ba7c
+the two-chord page | D7 in F | 7236182e
+what else fits here | D7 in F | 8aded2a3
+the neck | D7 in F | f6bac48c
+the chord panel | A♭maj7 in F | ce0f753c
+the two-chord page | A♭maj7 in F | 510b09bf
+what else fits here | A♭maj7 in F | 8aded2a3
+the neck | A♭maj7 in F | 7c8c562b
+the note panel | C in F | 86da63e2
+the note panel | D in F | ddacc762
+the note panel | E in F | 3c9d81b7
+the note panel | F in F | a844bbae
+the note panel | G in F | f361e43c
+the note panel | A in F | 87dc21d5
+the note panel | B in F | 69455afd
+the note panel | B♭ in F | 7b266c9b
+the way to another key | key F | 1f1dfc93
+the library | I IV V7 I in F | 704c5ea7
+the library | I V vi IV in F | ba48c119
+the library | I vi IV V in F | fa0786cc
+the library | ii V I in F | 356e0f6a
+the library | I7 IV7 I7 V7 IV7 I7 in F | 7f7d654c
+the library | I7 IV7 I7 V7 I7 in F | 6242159f
+the library | vi IV I V in F | 86df90bc
+the library | I IV V IV in F | 3a7bcd3e
+the library | I V IV I in F | f957a2f8
+the library | I IV V in F | 60cecf62
+the library | I IV in F | a5909735
+the library | I IV I V in F | fd2dc2dc
+the library | I ii IV V in F | 7a164014
+the library | I V ii IV in F | b0b3b1e5
+the library | I iii IV V in F | 7c8ed01b
+the library | ii7 V7 Imaj7 in F | 3bc67f6b
+the library | Imaj7 vi7 ii7 V7 in F | 3f4b6ad6
+the library | vi ii V I in F | 630a6c69
+the library | I ♭VII IV I in F | 30f987d4
+the library | I IV vi V in F | b3007005
+the library | vi V IV V in F | c0d1e7c1
+the library | IV V vi in F | bb1fcaf7
+the library | I V vi iii IV I IV V in F | c1deba26
+the library | I ♭VI ♭VII I in F | 013a7b4d
+the library | I ♭III IV I in F | e7cffc7e
+the library | I V ♭VII IV in F | e1995c0c
+the library | I I7 IV iv in F | d0996134
+the library | I III7 vi in F | 9a601ef8
+the library | I II7 V7 I in F | fc796fa7
+the library | I VI7 ii V7 in F | f12ec181
+the library | iii7 vi7 ii7 V7 in F | cc94a254
+the library | I III7 VI7 II7 V7 I in F | 189ede9e
+the library | I IV vii° iii vi ii V I in F | 2d49ddf7
+the library | IV V iii vi in F | 6eceb9b4
+the library | I ii iii IV in F | f48fc1d7
+the library | IV iii ii I in F | d481464d
+the library | I II IV I in F | 1ae672f0
+the library | I III IV II in F | 1fcf2441
+the library | I III IV iv in F | f1d6dede
+the library | vi II7 IV I in F | 5df2506d
+the library | I I7 IV7 ♯iv°7 I V7 in F | e3bc8f74
+the library | IV ♯iv°7 V7 I in F | 329b0023
+the library | I ♯i°7 ii7 V7 in F | 3f1caa9b
+the library | IVmaj7 iv7 ♭VII7 Imaj7 in F | d8ea9985
+the library | I I+ I6 I7 IV in F | e551c70c
+the library | ii7 ♭II7 Imaj7 in F | 1cbfe16e
+the library | Imaj7 VI7 ii7 ♭II7 in F | 52fbda20
+the library | iiø7 V7 I in F | b7dbd035
+the library | I ♭II V I in F | 0a6aecc5
+the library | Imaj7 ♭III7 ♭VImaj7 VII7 IIImaj7 V7 in F | 13285761
+the library | I vi V IV in F | 40cb0e1c
+the library | I V IV I V I V in F | 0346a0c0
+the library | ♭VI ♭III ♭VII IV I in F | 5d2cf6d4
+the library | I IV I vi II V in F | df84bf9d
+the library | V7 I in F | 16cc2f49
+the library | IV I in F | 6a14e05f
+the library | I V in F | e9258f35
+the library | V7 vi in F | 8e0735c2
+the library | iv I in F | efd826fc
+the library | ♭VII I in F | 74394284
+the library | ♭VI ♭VII I in F | 79f28fb2
+the library | iv7 ♭VII7 Imaj7 in F | 99aaf4e4
+the library | ♭II7 I in F | 2a4e36f7
+the library | V7 ♭VI in F | a6246f31
+the name of a shape | shape x32010 in F | 4d437905
+the name of a shape | shape x35553 in F | 4d437905
+the name of a shape | shape xx0232 in F | dff2f609
+the name of a shape | shape 320001 in F | 853705cb
+the name of a shape | shape x24432 in F | 68f086b2
+the name of a shape | shape xx3210 in F | 644a7dd3
+the name of a shape | shape x32000 in F | 54bb75fe
+the map | key Em | 9d63fd71
+the map | C in Em | 235a396e
+the map | Dm in Em | e3b0c442
+the map | Em in Em | cf254351
+the map | F in Em | e3b0c442
+the map | G in Em | 3c612cfe
+the map | Am in Em | 6fb4144e
+the key panel | key Em | eb08d653
+the ⓘ popups | intervals, key Em | 7c370d95
+the ⓘ popups | modes, key Em | 7c370d95
+the ⓘ popups | boxes, key Em | 7c370d95
+the ⓘ popups | voicings, key Em | 7c370d95
+the ⓘ popups | closeTriads, key Em | 7c370d95
+the ⓘ popups | upperTriads, key Em | 7c370d95
+the ⓘ popups | cadence, key Em | 7c370d95
+the ⓘ popups | progressions, key Em | 7c370d95
+the ⓘ popups | vl, key Em | 734fed13
+the ⓘ popups | distances, key Em | 7924dc63
+the ⓘ popups | td, key Em | 27aeac23
+the ⓘ popups | scale, key Em | 760ea7d1
+the ⓘ popups | circle, key Em | 4ae7afac
+the ⓘ popups | color, key Em | d2330234
+the ⓘ popups | moves, key Em | 8c777691
+the ⓘ popups | v7, key Em | 7fddb12e
+the ⓘ popups | toAny, key Em | ca498ea4
+the ⓘ popups | readings, key Em | e32c7d45
+the ⓘ popups | into, key Em | d395185d
+the ⓘ popups | sub, key Em | 5dc94aa3
+the ⓘ popups | keys, key Em | 159b91c6
+the ⓘ popups | function, key Em | de57ce11
+the ⓘ popups | bluesScale, key Em | 78c4cb52
+the ⓘ popups | twelveBar, key Em | cea44a5a
+the ⓘ popups | fit, key Em | d4470b1a
+the ⓘ popups | bends, key Em | 970a6ede
+the ⓘ popups | blue3, key Em | 785d1677
+the ⓘ popups | harmonic7, key Em | 0944ed28
+the ⓘ popups | keyFundamentals, key Em | 7a8a2c8d
+the ⓘ popups | keyTriads, key Em | 45709ebf
+the ⓘ popups | keyScale, key Em | 8bf2a26f
+the ⓘ popups | keyChords, key Em | b5d44214
+the ⓘ popups | keyNeck, key Em | 7c370d95
+the ⓘ popups | keyRelative, key Em | 68a73893
+the ⓘ popups | fundamentals, key Em | 228ba4b6
+the ⓘ popups | majorPentatonic, key Em | 323ff021
+the ⓘ popups | chordText, key Em | 7c370d95
+the ⓘ popups | bluesMoves, key Em | 7c370d95
+the ⓘ popups | chordScale, key Em | 7c370d95
+the ⓘ popups | avoidNote, key Em | 7c370d95
+the ⓘ popups | pentatonic, key Em | f0dd9a01
+the chord panel | C in Em | 41292807
+the two-chord page | C in Em | 8398763a
+what else fits here | C in Em | 1ff09fb7
+the neck | C in Em | 785d6366
+the chord panel | Dm in Em | 4b5dd3c3
+the two-chord page | Dm in Em | a272642a
+what else fits here | Dm in Em | 6c0ea6a7
+the neck | Dm in Em | 3893e749
+the chord panel | Em in Em | a6b0f001
+the two-chord page | Em in Em | 5a0b2845
+what else fits here | Em in Em | 6c0ea6a7
+the neck | Em in Em | 9463b90e
+the chord panel | F in Em | 6ace596f
+the two-chord page | F in Em | ed8d2b41
+what else fits here | F in Em | 6c0ea6a7
+the neck | F in Em | 0e013da8
+the chord panel | G in Em | 46e53b93
+the two-chord page | G in Em | 01b2588f
+what else fits here | G in Em | 6c0ea6a7
+the neck | G in Em | 40df405a
+the chord panel | Am in Em | d99b0984
+the two-chord page | Am in Em | febb7639
+what else fits here | Am in Em | f1828af3
+the neck | Am in Em | 38ba6cbb
+the chord panel | G7 in Em | a6153b34
+the two-chord page | G7 in Em | 1481f9e2
+what else fits here | G7 in Em | 6c0ea6a7
+the neck | G7 in Em | f49050af
+the chord panel | Cmaj7 in Em | cfa9d958
+the two-chord page | Cmaj7 in Em | 494b2c9d
+what else fits here | Cmaj7 in Em | 1ff09fb7
+the neck | Cmaj7 in Em | 382d9d9a
+the chord panel | Fmaj7 in Em | 5a33857f
+the two-chord page | Fmaj7 in Em | 502787bc
+what else fits here | Fmaj7 in Em | 6c0ea6a7
+the neck | Fmaj7 in Em | 0a19a158
+the chord panel | Dm7 in Em | 2ae43852
+the two-chord page | Dm7 in Em | 6115bd22
+what else fits here | Dm7 in Em | 6c0ea6a7
+the neck | Dm7 in Em | 4e547da7
+the chord panel | Bø7 in Em | 6496be9a
+the two-chord page | Bø7 in Em | d13f04ce
+what else fits here | Bø7 in Em | 6c0ea6a7
+the neck | Bø7 in Em | 2979b9ae
+the chord panel | E7 in Em | 236955ce
+the two-chord page | E7 in Em | 7a1f9226
+what else fits here | E7 in Em | 6c0ea6a7
+the neck | E7 in Em | ff8ea3c9
+the chord panel | Csus4 in Em | 0ca99152
+the two-chord page | Csus4 in Em | b4c3df82
+what else fits here | Csus4 in Em | 6c0ea6a7
+the neck | Csus4 in Em | d923ec9f
+the chord panel | A♭ in Em | 2a8f28e1
+the two-chord page | A♭ in Em | 9b627a64
+what else fits here | A♭ in Em | 6c0ea6a7
+the neck | A♭ in Em | bb605f65
+the chord panel | D7 in Em | 8076fbc4
+the two-chord page | D7 in Em | 34cdc3f4
+what else fits here | D7 in Em | ef2743a2
+the neck | D7 in Em | a7b1f905
+the chord panel | A♭maj7 in Em | 16b54198
+the two-chord page | A♭maj7 in Em | 37e23cde
+what else fits here | A♭maj7 in Em | 6c0ea6a7
+the neck | A♭maj7 in Em | c50bee84
+the note panel | C in Em | f5fb86ce
+the note panel | D in Em | 6091a4c9
+the note panel | E in Em | d2ff8996
+the note panel | F in Em | db2d4e5d
+the note panel | G in Em | 29bc5adf
+the note panel | A in Em | 0350f716
+the note panel | B in Em | 0da4088c
+the note panel | B♭ in Em | e52cd4c6
+the way to another key | key Em | a0fc025c
+the library | i iv V7 i in Em | bd41d4e0
+the library | i ♭VII ♭VI V in Em | 6e272334
+the library | i ♭VI ♭III ♭VII in Em | b7c48275
+the library | i ♭VII ♭VI ♭VII in Em | 0c3cc2e9
+the library | i ♭VI ♭VII i in Em | cdc4b374
+the library | i iv in Em | b2f06f74
+the library | i iv v i in Em | ae1328c4
+the library | i ♭III ♭VII ♭VI in Em | c043647f
+the library | i v ♭VI ♭VII in Em | 923a289b
+the library | i ♭VI iv V in Em | 688ee0d4
+the library | i ♭VII ♭III ♭VI iv V in Em | b948febc
+the library | i ♭III iv V in Em | c063fa23
+the library | i ii° V i in Em | 00cb78b3
+the library | iiø7 V7 i in Em | 659fff23
+the library | i7 iv7 ♭VII7 ♭IIImaj7 ♭VImaj7 iiø7 V7 i7 in Em | 996b5390
+the library | iv7 ♭VII7 ♭IIImaj7 ♭VImaj7 iiø7 V7 i in Em | e0025f6c
+the library | i7 iv7 i7 ♭VI7 V7 i7 in Em | b8ee9034
+the library | i7 viø7 iiø7 V7 in Em | e626ff68
+the library | i I7 iv V7 in Em | c2b70a3b
+the library | i ♭VII7 ♭III in Em | d30475c0
+the library | i ♭III IV ♭VI in Em | dbc52d82
+the library | i ♭III ♭VII IV in Em | 04a9b0f8
+the library | i IV in Em | e0c78217
+the library | i7 IV7 in Em | c0df2c56
+the library | i ♭VII iv in Em | 24418545
+the library | i7 iv7 i7 V7 iv7 i7 in Em | ec4a3bc3
+the library | i i(maj7) i7 i6 in Em | 02c755a1
+the library | i vii°7 i in Em | 7de24738
+the library | iv ♭II V i in Em | d2fa9fb9
+the library | viø7 II7 V7 i in Em | c9108200
+the library | i ♭VII ♭VI in Em | 635dc867
+the library | i ♭VI i ♭VII ♭VI in Em | 40ecdbe1
+the library | i ♭VII ♭III ♭VII in Em | 117ffe68
+the library | i iv ♭III ♭VI in Em | c6e736e2
+the library | i ♭VII ♭VI iv i in Em | 341efe75
+the library | i ♭VI ♭III in Em | 0009afac
+the library | i ♭VII IV ♭VI ♭VII in Em | d42c60ef
+the library | i ♭VII IVsus4 ♭II ♭III in Em | 1f0244a5
+the library | i7 iv7 i7 ♭VImaj7 V7 i7 in Em | aa03bbd3
+the library | V7 i in Em | b2bf44ac
+the library | iv i in Em | 627b5acb
+the library | iv V in Em | 9e21aaad
+the library | V7 ♭VI in Em | f6355efe
+the library | ♭VI ♭VII i in Em | 0429ed4e
+the library | V7 I in Em | 59396c06
+the library | vii°7 i in Em | f480b6c8
+the library | ♭II7 i in Em | 86bfd7ce
+the name of a shape | shape x32010 in Em | 4d437905
+the name of a shape | shape x35553 in Em | 4d437905
+the name of a shape | shape xx0232 in Em | dff2f609
+the name of a shape | shape 320001 in Em | 853705cb
+the name of a shape | shape x24432 in Em | 68f086b2
+the name of a shape | shape xx3210 in Em | 644a7dd3
+the name of a shape | shape x32000 in Em | 54bb75fe
+the map | key D♭ | aa8bc85d
+the map | C in D♭ | e3b0c442
+the map | Dm in D♭ | e3b0c442
+the map | Em in D♭ | e3b0c442
+the map | F in D♭ | e3b0c442
+the map | G in D♭ | e3b0c442
+the map | Am in D♭ | e3b0c442
+the key panel | key D♭ | 09f609cf
+the ⓘ popups | intervals, key D♭ | 7c370d95
+the ⓘ popups | modes, key D♭ | 7c370d95
+the ⓘ popups | boxes, key D♭ | 7c370d95
+the ⓘ popups | voicings, key D♭ | 7c370d95
+the ⓘ popups | closeTriads, key D♭ | 7c370d95
+the ⓘ popups | upperTriads, key D♭ | 7c370d95
+the ⓘ popups | cadence, key D♭ | 7c370d95
+the ⓘ popups | progressions, key D♭ | 7c370d95
+the ⓘ popups | vl, key D♭ | 8bd3f3fb
+the ⓘ popups | distances, key D♭ | d1c7f625
+the ⓘ popups | td, key D♭ | 8c9d1371
+the ⓘ popups | scale, key D♭ | bf91208b
+the ⓘ popups | circle, key D♭ | 65683a0b
+the ⓘ popups | color, key D♭ | 6407ddf4
+the ⓘ popups | moves, key D♭ | 45f57f80
+the ⓘ popups | v7, key D♭ | 2df6c0a6
+the ⓘ popups | toAny, key D♭ | 7c54754f
+the ⓘ popups | readings, key D♭ | 46a2b05a
+the ⓘ popups | into, key D♭ | 841817bd
+the ⓘ popups | sub, key D♭ | 6a9219ca
+the ⓘ popups | keys, key D♭ | 203e1ddf
+the ⓘ popups | function, key D♭ | 0ec12409
+the ⓘ popups | bluesScale, key D♭ | bb143e86
+the ⓘ popups | twelveBar, key D♭ | 7c370d95
+the ⓘ popups | fit, key D♭ | b54d640d
+the ⓘ popups | bends, key D♭ | 970a6ede
+the ⓘ popups | blue3, key D♭ | 7060dfe8
+the ⓘ popups | harmonic7, key D♭ | 8df73e2e
+the ⓘ popups | keyFundamentals, key D♭ | ab54e363
+the ⓘ popups | keyTriads, key D♭ | 1be96562
+the ⓘ popups | keyScale, key D♭ | 8bf2a26f
+the ⓘ popups | keyChords, key D♭ | 18158c3d
+the ⓘ popups | keyNeck, key D♭ | 7c370d95
+the ⓘ popups | keyRelative, key D♭ | 537f40c1
+the ⓘ popups | fundamentals, key D♭ | 90b9e52a
+the ⓘ popups | majorPentatonic, key D♭ | 323ff021
+the ⓘ popups | chordText, key D♭ | 7c370d95
+the ⓘ popups | bluesMoves, key D♭ | 7c370d95
+the ⓘ popups | chordScale, key D♭ | 7c370d95
+the ⓘ popups | avoidNote, key D♭ | 7c370d95
+the ⓘ popups | pentatonic, key D♭ | 46d89da2
+the chord panel | C in D♭ | 99b852a3
+the two-chord page | C in D♭ | 9c58f8eb
+what else fits here | C in D♭ | a125e8ac
+the neck | C in D♭ | 05d23d91
+the chord panel | Dm in D♭ | 11421933
+the two-chord page | Dm in D♭ | 2db76f8e
+what else fits here | Dm in D♭ | a125e8ac
+the neck | Dm in D♭ | 7f405bd8
+the chord panel | Em in D♭ | afca58c5
+the two-chord page | Em in D♭ | 199eb895
+what else fits here | Em in D♭ | a125e8ac
+the neck | Em in D♭ | d0131597
+the chord panel | F in D♭ | 37dc98f6
+the two-chord page | F in D♭ | a68226a4
+what else fits here | F in D♭ | a125e8ac
+the neck | F in D♭ | 653e53cb
+the chord panel | G in D♭ | 84fcce6e
+the two-chord page | G in D♭ | c4724713
+what else fits here | G in D♭ | a125e8ac
+the neck | G in D♭ | 9db3d4a1
+the chord panel | Am in D♭ | 46f7d514
+the two-chord page | Am in D♭ | d468e43a
+what else fits here | Am in D♭ | a125e8ac
+the neck | Am in D♭ | bc561649
+the chord panel | G7 in D♭ | 0ddf30a9
+the two-chord page | G7 in D♭ | 3b54815f
+what else fits here | G7 in D♭ | a125e8ac
+the neck | G7 in D♭ | 20863552
+the chord panel | Cmaj7 in D♭ | 4a0de776
+the two-chord page | Cmaj7 in D♭ | 863015ba
+what else fits here | Cmaj7 in D♭ | a125e8ac
+the neck | Cmaj7 in D♭ | e0b4a892
+the chord panel | Fmaj7 in D♭ | 110fa542
+the two-chord page | Fmaj7 in D♭ | d75fb005
+what else fits here | Fmaj7 in D♭ | a125e8ac
+the neck | Fmaj7 in D♭ | c7380834
+the chord panel | Dm7 in D♭ | 8184e6ca
+the two-chord page | Dm7 in D♭ | 263cb759
+what else fits here | Dm7 in D♭ | a125e8ac
+the neck | Dm7 in D♭ | 01e729e2
+the chord panel | Bø7 in D♭ | 5c677f11
+the two-chord page | Bø7 in D♭ | 50f75ccb
+what else fits here | Bø7 in D♭ | a125e8ac
+the neck | Bø7 in D♭ | 7050d206
+the chord panel | E7 in D♭ | 43e6db46
+the two-chord page | E7 in D♭ | ed0f398a
+what else fits here | E7 in D♭ | a125e8ac
+the neck | E7 in D♭ | 6a1a4c0c
+the chord panel | Csus4 in D♭ | 89acf0ac
+the two-chord page | Csus4 in D♭ | f15550ba
+what else fits here | Csus4 in D♭ | a125e8ac
+the neck | Csus4 in D♭ | cbe46515
+the chord panel | A♭ in D♭ | e2dda3dc
+the two-chord page | A♭ in D♭ | a1753620
+what else fits here | A♭ in D♭ | b537b0e0
+the neck | A♭ in D♭ | 572ef59d
+the chord panel | D7 in D♭ | b18aa5ce
+the two-chord page | D7 in D♭ | de6ffc09
+what else fits here | D7 in D♭ | a125e8ac
+the neck | D7 in D♭ | 40910641
+the chord panel | A♭maj7 in D♭ | 2af07bcd
+the two-chord page | A♭maj7 in D♭ | aedbf5f6
+what else fits here | A♭maj7 in D♭ | b537b0e0
+the neck | A♭maj7 in D♭ | 6cbfbd38
+the note panel | C in D♭ | c461a01a
+the note panel | D in D♭ | 8526a23d
+the note panel | E in D♭ | 59bf3891
+the note panel | F in D♭ | 19880f96
+the note panel | G in D♭ | c8bdb8b4
+the note panel | A in D♭ | ce4ed1f9
+the note panel | B in D♭ | 9c869686
+the note panel | B♭ in D♭ | fe8bf289
+the way to another key | key D♭ | d7609cf3
+the library | I IV V7 I in D♭ | 7a0482f1
+the library | I V vi IV in D♭ | e8fcd1bb
+the library | I vi IV V in D♭ | 62434f31
+the library | ii V I in D♭ | 04f8c561
+the library | I7 IV7 I7 V7 IV7 I7 in D♭ | 49277b14
+the library | I7 IV7 I7 V7 I7 in D♭ | bb08ae69
+the library | vi IV I V in D♭ | 3e4ebaa7
+the library | I IV V IV in D♭ | 88865da9
+the library | I V IV I in D♭ | aaa0de1e
+the library | I IV V in D♭ | 86e1b46a
+the library | I IV in D♭ | 0c6a6df8
+the library | I IV I V in D♭ | 6b4e33b3
+the library | I ii IV V in D♭ | d600c799
+the library | I V ii IV in D♭ | f653ffdc
+the library | I iii IV V in D♭ | a328e53e
+the library | ii7 V7 Imaj7 in D♭ | d3ab3d4a
+the library | Imaj7 vi7 ii7 V7 in D♭ | 92757fcb
+the library | vi ii V I in D♭ | 5c9344dd
+the library | I ♭VII IV I in D♭ | 856b37cf
+the library | I IV vi V in D♭ | 704124da
+the library | vi V IV V in D♭ | cce37691
+the library | IV V vi in D♭ | 27b9df56
+the library | I V vi iii IV I IV V in D♭ | 3d40b710
+the library | I ♭VI ♭VII I in D♭ | 373f4532
+the library | I ♭III IV I in D♭ | 62986190
+the library | I V ♭VII IV in D♭ | 23c8839d
+the library | I I7 IV iv in D♭ | 4e9e064f
+the library | I III7 vi in D♭ | 419755f8
+the library | I II7 V7 I in D♭ | 4250a7f5
+the library | I VI7 ii V7 in D♭ | 7694b04f
+the library | iii7 vi7 ii7 V7 in D♭ | 6ed1ab72
+the library | I III7 VI7 II7 V7 I in D♭ | 859d3636
+the library | I IV vii° iii vi ii V I in D♭ | 5ce4f53c
+the library | IV V iii vi in D♭ | 45878110
+the library | I ii iii IV in D♭ | 62e956d8
+the library | IV iii ii I in D♭ | 135774f2
+the library | I II IV I in D♭ | ba4d22ae
+the library | I III IV II in D♭ | 0a8073a7
+the library | I III IV iv in D♭ | bccc3e67
+the library | vi II7 IV I in D♭ | 097d42ce
+the library | I I7 IV7 ♯iv°7 I V7 in D♭ | 40a2c40f
+the library | IV ♯iv°7 V7 I in D♭ | cff2f98b
+the library | I ♯i°7 ii7 V7 in D♭ | d479f36d
+the library | IVmaj7 iv7 ♭VII7 Imaj7 in D♭ | 0b5504cd
+the library | I I+ I6 I7 IV in D♭ | 44e461d7
+the library | ii7 ♭II7 Imaj7 in D♭ | 21b6c2b5
+the library | Imaj7 VI7 ii7 ♭II7 in D♭ | 954b21f4
+the library | iiø7 V7 I in D♭ | 96332d05
+the library | I ♭II V I in D♭ | 93d4ac8c
+the library | Imaj7 ♭III7 ♭VImaj7 VII7 IIImaj7 V7 in D♭ | 7496df16
+the library | I vi V IV in D♭ | b967ba9a
+the library | I V IV I V I V in D♭ | e2e5e650
+the library | ♭VI ♭III ♭VII IV I in D♭ | efa26f45
+the library | I IV I vi II V in D♭ | 75e117fe
+the library | V7 I in D♭ | 8ee11278
+the library | IV I in D♭ | 096d2492
+the library | I V in D♭ | 5df5db3c
+the library | V7 vi in D♭ | 0b8eac3e
+the library | iv I in D♭ | f35bb571
+the library | ♭VII I in D♭ | a91a8fe0
+the library | ♭VI ♭VII I in D♭ | a73db92b
+the library | iv7 ♭VII7 Imaj7 in D♭ | 61666e75
+the library | ♭II7 I in D♭ | 2679cc38
+the library | V7 ♭VI in D♭ | 7351b2bb
+the name of a shape | shape x32010 in D♭ | 4d437905
+the name of a shape | shape x35553 in D♭ | 4d437905
+the name of a shape | shape xx0232 in D♭ | dff2f609
+the name of a shape | shape 320001 in D♭ | 853705cb
+the name of a shape | shape x24432 in D♭ | 68f086b2
+the name of a shape | shape xx3210 in D♭ | 644a7dd3
+the name of a shape | shape x32000 in D♭ | 54bb75fe
+half-step moves | C | c4d77242
+the Composer’s own shape | usual C | 45013bd5
+half-step moves | Dm | 35609a4a
+the Composer’s own shape | usual Dm | cbfe6d88
+half-step moves | Em | 82260f1b
+the Composer’s own shape | usual Em | 6983c1ea
+half-step moves | F | 31aba0a3
+the Composer’s own shape | usual F | 932d02af
+half-step moves | G | b50c4e70
+the Composer’s own shape | usual G | a8ceab5f
+half-step moves | Am | 3b437751
+the Composer’s own shape | usual Am | 6320cf32
+half-step moves | G7 | d85f976d
+the Composer’s own shape | usual G7 | ba5ef303
+half-step moves | Cmaj7 | 9bfaf800
+the Composer’s own shape | usual Cmaj7 | f3beaf13
+half-step moves | Fmaj7 | aabf21c1
+the Composer’s own shape | usual Fmaj7 | 93e39185
+half-step moves | Dm7 | 06afa615
+the Composer’s own shape | usual Dm7 | b39e630f
+half-step moves | Bø7 | b60e7220
+the Composer’s own shape | usual Bø7 | e23ed2b5
+half-step moves | E7 | 3a4c9f5c
+the Composer’s own shape | usual E7 | 4de23c20
+half-step moves | Csus4 | 69e89968
+the Composer’s own shape | usual Csus4 | 8ef648fe
+half-step moves | A♭ | 3f6c6d46
+the Composer’s own shape | usual A♭ | 4a9a437f
+half-step moves | D7 | b7a2a493
+the Composer’s own shape | usual D7 | c6ebd593
+half-step moves | A♭maj7 | 03a31c55
+the Composer’s own shape | usual A♭maj7 | 57284dd1
+the Blues | blues A | 0913cb76
+the Blues | C, blues A | b18e3734
+the Blues | D, blues A | 6f5c1380
+the Blues | E♭, blues A | 4f07e640
+the Blues | G, blues A | 119d2931
+the Blues | A7, blues A | 761f6601
+the Blues | D7, blues A | 532dda75
+the Blues | E7, blues A | 9190c134
+the Blues | Cmaj7, blues A | 7dd5751a
+the Blues | Bø7, blues A | 49ad810c
+the neck | blues scale A | 7690afae
+the Blues | forms A | c78145ee
+the Blues | blues E | b252d734
+the Blues | C, blues E | 1db78f9b
+the Blues | D, blues E | 20c7f2db
+the Blues | E♭, blues E | dd89975e
+the Blues | G, blues E | e3f285c6
+the Blues | A7, blues E | cb649553
+the Blues | D7, blues E | 7ad129e8
+the Blues | E7, blues E | 9d007680
+the Blues | Cmaj7, blues E | 9eaf8c6d
+the Blues | Bø7, blues E | 20c26c43
+the neck | blues scale E | 04faa32e
+the Blues | forms E | 38e6db64
+MusicXML | song C_Am_F_G7 | 46e27485
+MIDI | song C_Am_F_G7 | ed3b4768
+Guitar Pro | song C_Am_F_G7 | 1247ce74
+a song’s key | key of C_Am_F_G7 | 9567c5ce
+MusicXML | song Cmaj7_Fmaj7_Dm7_G7 | ee3565fe
+MIDI | song Cmaj7_Fmaj7_Dm7_G7 | 260fa2cd
+Guitar Pro | song Cmaj7_Fmaj7_Dm7_G7 | 5a62dc5d
+a song’s key | key of Cmaj7_Fmaj7_Dm7_G7 | 9567c5ce
+MusicXML | song E7_Am_Dm_E7 | 338fb693
+MIDI | song E7_Am_Dm_E7 | b353dc76
+Guitar Pro | song E7_Am_Dm_E7 | 7ef7afeb
+a song’s key | key of E7_Am_Dm_E7 | 7acb4a9a
+the book’s figures | tour string 0 | e3b0c442
+the book’s figures | tour string 1 | e3b0c442
+the book’s figures | tour string 2 | e3b0c442
+the book’s figures | tour harmonic-rows 3 | e3b0c442
+the book’s figures | tour harmonic-rows 4 | e3b0c442
+the book’s figures | tour harmonic-rows 5 | e3b0c442
+the book’s figures | ch01 string 0 | e3b0c442
+the book’s figures | ch01 string 1 | e3b0c442
+the book’s figures | ch01 string 2 | e3b0c442
+the book’s figures | ch01 harmonic-rows 3 | e3b0c442
+the book’s figures | ch01 harmonic-rows 4 | e3b0c442
+the book’s figures | ch01 harmonic-rows 5 | e3b0c442
+the book’s figures | ch01 spectrogram 6 | e3b0c442
+the book’s figures | ch01 spectrogram 7 | e3b0c442
+the book’s figures | ch01 spectrogram 8 | e3b0c442
+the book’s figures | ch01 plate 9 | e3b0c442
+the book’s figures | ch01 plate 10 | e3b0c442
+the book’s figures | ch01 plate 11 | e3b0c442
+the book’s figures | ch02 two-notes 0 | 52fc87dd
+the book’s figures | ch02 two-notes 1 | 05dce2c3
+the book’s figures | ch02 two-notes 2 | 05dce2c3
+the book’s figures | ch02 roughness-curve 3 | 46403558
+the book’s figures | ch02 roughness-curve 4 | 46403558
+the book’s figures | ch02 roughness-curve 5 | 46403558
+the book’s figures | ch03 platform 0 | cb2e7bb8
+the book’s figures | ch03 platform 1 | cb2e7bb8
+the book’s figures | ch03 platform 2 | cb2e7bb8
+the book’s figures | ch03 fold-twos 3 | 1f63fba0
+the book’s figures | ch03 fold-twos 4 | 1f63fba0
+the book’s figures | ch03 fold-twos 5 | 1f63fba0
+the book’s figures | ch03 platform 6 | 342b4d7b
+the book’s figures | ch03 platform 7 | 342b4d7b
+the book’s figures | ch03 platform 8 | 342b4d7b
+the book’s figures | ch03 fold-twos 9 | 91f89727
+the book’s figures | ch03 fold-twos 10 | 91f89727
+the book’s figures | ch03 fold-twos 11 | 91f89727
+the book’s figures | ch03 triad-family 12 | 24899d90
+the book’s figures | ch03 triad-family 13 | 24899d90
+the book’s figures | ch03 triad-family 14 | 24899d90
+the book’s figures | ch04 ruler 0 | e9385366
+the book’s figures | ch04 ruler 1 | e9385366
+the book’s figures | ch04 ruler 2 | e9385366
+the book’s figures | ch04 ruler 3 | 1363e205
+the book’s figures | ch04 ruler 4 | 1363e205
+the book’s figures | ch04 ruler 5 | 1363e205
+the book’s figures | ch04 open-strings 6 | 66fe1da6
+the book’s figures | ch04 open-strings 7 | 66fe1da6
+the book’s figures | ch04 open-strings 8 | 66fe1da6
+the book’s figures | ch05 twelve-ties 0 | 6cbb4532
+the book’s figures | ch05 twelve-ties 1 | 6cbb4532
+the book’s figures | ch05 twelve-ties 2 | 6cbb4532
+the book’s figures | ch05 tie-steps 3 | f661276d
+the book’s figures | ch05 tie-steps 4 | 76e74a7e
+the book’s figures | ch05 tie-steps 5 | 24d3f807
+the book’s figures | ch05 interval-table 6 | d661c5f9
+the book’s figures | ch05 interval-table 7 | d661c5f9
+the book’s figures | ch05 interval-table 8 | d661c5f9
+the book’s figures | ch06 comma-loop 0 | 7d157f8c
+the book’s figures | ch06 comma-loop 1 | 7d157f8c
+the book’s figures | ch06 comma-loop 2 | 7d157f8c
+the book’s figures | ch06 price-list 3 | 4f8179cb
+the book’s figures | ch06 price-list 4 | 4f8179cb
+the book’s figures | ch06 price-list 5 | 4f8179cb
+the book’s figures | ch07 walk 0 | 6fd24477
+the book’s figures | ch07 walk 1 | 142c2fa7
+the book’s figures | ch07 walk 2 | b6246a19
+the book’s figures | ch07 walk 3 | aa57b417
+the book’s figures | ch07 walk 4 | 7fd00550
+the book’s figures | ch07 walk 5 | 513c2644
+the book’s figures | ch08 map-piece 0 | 49e0d994
+the book’s figures | ch08 map-piece 1 | 49e0d994
+the book’s figures | ch08 map-piece 2 | 2d01a4a8
+the book’s figures | ch08 map-piece 3 | 26e91c93
+the book’s figures | ch08 map-piece 4 | 26e91c93
+the book’s figures | ch08 map-piece 5 | 10a52806
+the book’s figures | ch08 window 6 | 248221fd
+the book’s figures | ch08 window 7 | c288d9d5
+the book’s figures | ch08 window 8 | ed9157db
+the book’s figures | ch08 torus-3d 9 | 58d0a7aa
+the book’s figures | ch08 torus-3d 10 | 58d0a7aa
+the book’s figures | ch08 torus-3d 11 | 58d0a7aa
+the book’s figures | ch09 key-build 0 | b9a8a291
+the book’s figures | ch09 key-build 1 | b9a8a291
+the book’s figures | ch09 key-build 2 | 6cbcbfa8
+the book’s figures | ch09 scale-string 3 | f9378070
+the book’s figures | ch09 scale-string 4 | f9378070
+the book’s figures | ch09 scale-string 5 | f9378070
+the book’s figures | ch09 chord-grids 6 | 4e3e79cf
+the book’s figures | ch09 chord-grids 7 | 4e3e79cf
+the book’s figures | ch09 chord-grids 8 | 4e3e79cf
+the book’s figures | ch10 key-chords 0 | 23485045
+the book’s figures | ch10 key-chords 1 | 23485045
+the book’s figures | ch10 key-chords 2 | 23485045
+the book’s figures | ch10 platform 3 | 1ebf4ce1
+the book’s figures | ch10 platform 4 | 1ebf4ce1
+the book’s figures | ch10 platform 5 | 1ebf4ce1
+the book’s figures | ch10 chord-grids 6 | 7eaa78b8
+the book’s figures | ch10 chord-grids 7 | 7eaa78b8
+the book’s figures | ch10 chord-grids 8 | 7eaa78b8
+the book’s figures | ch10 two-homes 9 | 49fd51ed
+the book’s figures | ch10 two-homes 10 | a53c5502
+the book’s figures | ch10 two-homes 11 | a53c5502
+the book’s figures | brA torus-3d 0 | be1fa65f
+the book’s figures | brA torus-3d 1 | be1fa65f
+the book’s figures | brA torus-3d 2 | be1fa65f
+the book’s figures | ch11 functions 0 | 8b85545d
+the book’s figures | ch11 functions 1 | 3f1fe403
+the book’s figures | ch11 functions 2 | 3f1fe403
+the book’s figures | ch11 move 3 | 2ea0119e
+the book’s figures | ch11 move 4 | 2ea0119e
+the book’s figures | ch11 move 5 | 2ea0119e
+the book’s figures | ch11 chord-grids 6 | 931d9ac7
+the book’s figures | ch11 chord-grids 7 | 931d9ac7
+the book’s figures | ch11 chord-grids 8 | 931d9ac7
+the book’s figures | ch12 chord-grids 0 | 009a9ec4
+the book’s figures | ch12 chord-grids 1 | 009a9ec4
+the book’s figures | ch12 chord-grids 2 | 009a9ec4
+the book’s figures | ch12 add-seventh 3 | 5adb261f
+the book’s figures | ch12 add-seventh 4 | 5adb261f
+the book’s figures | ch12 add-seventh 5 | 7e26a728
+the book’s figures | ch12 platform 6 | 82662ea1
+the book’s figures | ch12 platform 7 | 82662ea1
+the book’s figures | ch12 platform 8 | 82662ea1
+the book’s figures | ch12 chord-grids 9 | f0569f9d
+the book’s figures | ch12 chord-grids 10 | f0569f9d
+the book’s figures | ch12 chord-grids 11 | f0569f9d
+the book’s figures | ch13 move 0 | 5c0a6a79
+the book’s figures | ch13 move 1 | 5c0a6a79
+the book’s figures | ch13 move 2 | 5c0a6a79
+the book’s figures | ch13 two-switches 3 | 7b3f6378
+the book’s figures | ch13 two-switches 4 | 7b3f6378
+the book’s figures | ch13 two-switches 5 | 7b3f6378
+the book’s figures | ch13 platform 6 | 34978135
+the book’s figures | ch13 platform 7 | 34978135
+the book’s figures | ch13 platform 8 | 34978135
+the book’s figures | ch13 chord-grids 9 | 22a7736e
+the book’s figures | ch13 chord-grids 10 | 22a7736e
+the book’s figures | ch13 chord-grids 11 | 22a7736e
+the book’s figures | ch14 map-piece 0 | 26e91c93
+the book’s figures | ch14 map-piece 1 | 26e91c93
+the book’s figures | ch14 map-piece 2 | 10a52806
+the book’s figures | ch14 flip 3 | e84fd28c
+the book’s figures | ch14 flip 4 | e84fd28c
+the book’s figures | ch14 flip 5 | e84fd28c
+the book’s figures | ch14 platform 6 | cb2e7bb8
+the book’s figures | ch14 platform 7 | cb2e7bb8
+the book’s figures | ch14 platform 8 | cb2e7bb8
+the book’s figures | ch14 move-diagram 9 | d5e0d29b
+the book’s figures | ch14 move-diagram 10 | d5e0d29b
+the book’s figures | ch14 move-diagram 11 | d5e0d29b
+the book’s figures | ch14 two-shapes 12 | 5d38a39d
+the book’s figures | ch14 two-shapes 13 | 5d38a39d
+the book’s figures | ch14 two-shapes 14 | 5d38a39d
+the book’s figures | ch14 neck-triads 15 | 7e2fb30a
+the book’s figures | ch14 neck-triads 16 | 503d7863
+the book’s figures | ch14 neck-triads 17 | 503d7863
+the book’s figures | ch15 move-diagram 0 | 015a38a3
+the book’s figures | ch15 move-diagram 1 | d89e0840
+the book’s figures | ch15 move-diagram 2 | d89e0840
+the book’s figures | ch15 chord-grids 3 | 1794ba8e
+the book’s figures | ch15 chord-grids 4 | 1794ba8e
+the book’s figures | ch15 chord-grids 5 | 1794ba8e
+the book’s figures | ch15 dominant-of 6 | 811bdacb
+the book’s figures | ch15 dominant-of 7 | 0ff07d1e
+the book’s figures | ch15 dominant-of 8 | 0ff07d1e
+the book’s figures | ch24 tritone-pull 0 | ad85d8ef
+the book’s figures | ch24 tritone-pull 1 | ad85d8ef
+the book’s figures | ch24 tritone-pull 2 | ad85d8ef
+the book’s figures | ch24 shared-tritone 3 | e2f70f25
+the book’s figures | ch24 shared-tritone 4 | e2f70f25
+the book’s figures | ch24 shared-tritone 5 | e2f70f25
+the book’s figures | ch24 chord-grids 6 | 31b4b59d
+the book’s figures | ch24 chord-grids 7 | 31b4b59d
+the book’s figures | ch24 chord-grids 8 | 31b4b59d
+the book’s figures | ch16 move-diagram 0 | 64e95e17
+the book’s figures | ch16 move-diagram 1 | 66dcd730
+the book’s figures | ch16 move-diagram 2 | 66dcd730
+the book’s figures | ch16 rings 3 | d35fa4b9
+the book’s figures | ch16 rings 4 | fd6f533e
+the book’s figures | ch16 rings 5 | fd6f533e
+the book’s figures | brB two-rulers 0 | 92b2eba5
+the book’s figures | brB two-rulers 1 | 92b2eba5
+the book’s figures | brB two-rulers 2 | 92b2eba5
+the book’s figures | ch17 five-boxes 0 | 46c9ba06
+the book’s figures | ch17 five-boxes 1 | 46c9ba06
+the book’s figures | ch17 five-boxes 2 | 46c9ba06
+the book’s figures | ch17 neck-box 3 | e0823853
+the book’s figures | ch17 neck-box 4 | e0823853
+the book’s figures | ch17 neck-box 5 | e0823853
+the book’s figures | ch18 neck-triads 0 | 6eb61d4f
+the book’s figures | ch18 neck-triads 1 | 9a2d0e6c
+the book’s figures | ch18 neck-triads 2 | 9a2d0e6c
+the book’s figures | ch18 platform 3 | 242766be
+the book’s figures | ch18 platform 4 | 242766be
+the book’s figures | ch18 platform 5 | 242766be
+the book’s figures | ch23 neck-sixths 0 | f43f52ae
+the book’s figures | ch23 neck-sixths 1 | d4d2a7b1
+the book’s figures | ch23 neck-sixths 2 | d4d2a7b1
+the book’s figures | ch23 box-grips 3 | 46788102
+the book’s figures | ch23 box-grips 4 | 46788102
+the book’s figures | ch23 box-grips 5 | 46788102
+the book’s figures | ch19 chord-scale 0 | 801874fd
+the book’s figures | ch19 chord-scale 1 | 42d63711
+the book’s figures | ch19 chord-scale 2 | 42d63711
+the book’s figures | ch19 added-note 3 | 9531d590
+the book’s figures | ch19 added-note 4 | 9531d590
+the book’s figures | ch19 added-note 5 | 9531d590
+the book’s figures | ch19 upper-triads 6 | 0e45341c
+the book’s figures | ch19 upper-triads 7 | 0e45341c
+the book’s figures | ch19 upper-triads 8 | ff15038b
+the book’s figures | ch20 chord-grids 0 | 2d194855
+the book’s figures | ch20 chord-grids 1 | 2d194855
+the book’s figures | ch20 chord-grids 2 | 2d194855
+the book’s figures | ch20 twelve-bars 3 | cf0e9e7b
+the book’s figures | ch20 twelve-bars 4 | e5fb098b
+the book’s figures | ch20 twelve-bars 5 | 68e2350e
+the book’s figures | ch20 platform 6 | 910c8742
+the book’s figures | ch20 platform 7 | 910c8742
+the book’s figures | ch20 platform 8 | 910c8742
+the book’s figures | ch21 blues-box 0 | cac68174
+the book’s figures | ch21 blues-box 1 | d89e54b9
+the book’s figures | ch21 blues-box 2 | d89e54b9
+the book’s figures | ch21 blues-fit 3 | 8e04fdcc
+the book’s figures | ch21 blues-fit 4 | cf3482c1
+the book’s figures | ch21 blues-fit 5 | cf3482c1
+the book’s figures | ch21 blues-box 6 | 781d46ec
+the book’s figures | ch21 blues-box 7 | c317955a
+the book’s figures | ch21 blues-box 8 | c317955a
+the book’s figures | ch22 guide-tones 0 | 2b619363
+the book’s figures | ch22 guide-tones 1 | 8796505c
+the book’s figures | ch22 guide-tones 2 | 8796505c
+the book’s figures | ch22 move-diagram 3 | 548b8951
+the book’s figures | ch22 move-diagram 4 | 548b8951
+the book’s figures | ch22 move-diagram 5 | 548b8951
+the book’s sounds | one-note-moves | 262f3f56
+the book’s sounds | with-its-dominant | 8018cbd7
+the book’s sounds | tritone-swap | 8ffa288d
+the book’s sounds | key-change | 415d2d8c
+the book’s sounds | two-ways-out | 96468947
+the book’s sounds | four-doors | 204f8fdf
+the book’s sounds | borrowed-loop | 64c7c33b
+the book’s sounds | borrowed-ending | b8fa5256
+the book’s sounds | phrase-home | d710dfed
+the book’s sounds | three-forms | 936bacaa
+the book’s sounds | bass-takes-turns | a17d2cd8
+the book’s sounds | inversion-endings | eb874ce2
+the book’s sounds | sixths-walk | 28e34481
+the book’s sounds | bass-walks-down | febb2c69
+the book’s sounds | em-then-c-over-e | 90fec96f
+the book’s sounds | sus-dominant | 9e123478
+the book’s sounds | clear-or-rub | 4c5fde92
+the book’s sounds | seventh-pure-fret | 3f267b7d
+the book’s sounds | seven-and-its-fret | f9654c3a
+the book’s sounds | curl | fef5a239
+the book’s sounds | guide-tones-alone | 5f846562
+the book’s sounds | same-shape-two-basses | ce0d6718
+the book’s sounds | build-up | bcb1a0ff
+the book’s sounds | touch-12 | 3ecf344b
+the book’s sounds | solo-3 | 3865e69f
+the book’s sounds | pluck-point | 3ecf344b
+the book’s sounds | beat-slow | 97098279
+the book’s sounds | third-pure-fret | 13436e7c
+the book’s sounds | draw-apart | 826decb1
+the book’s sounds | missing-fundamental | ea6116bd
+the book’s sounds | series-to-chord | 5a2073fd
+the book’s sounds | chord-with-root | 272f925b
+the book’s sounds | octaves | b0e7eab5
+the book’s sounds | equal-length-scale | 446a5092
+the book’s sounds | with-parent | 0d14dac4
+the book’s sounds | two-tensions | c31b63e9
+the book’s sounds | home-after-five | 573075cf
+the book’s sounds | sour-fifth | 7fc27ed1
+the book’s sounds | twelve-fifths | 6fbcff98
+the book’s sounds | three-thirds | 46b4eb6c
+the book’s sounds | twins | e7ee1bc1
+the book’s sounds | three-chords | 60ff92a8
+the book’s sounds | dim-on-g | 02745fee
+the book’s sounds | two-rests | 0a5944bd
+the book’s sounds | around-the-circle | 7e3abd52
+the book’s sounds | three-jobs | 8f9f4155
+the book’s sounds | three-endings | 05cc2baf
+the book’s sounds | four-sevenths | d2d95efb
+the book’s sounds | sus-and-six | a598af0b
+the book’s sounds | three-endings-minor | 8b38a129
+the book’s sounds | am-to-f | b47036b6
+the book’s sounds | walking-line | 41f1b52e

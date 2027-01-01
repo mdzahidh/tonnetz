@@ -23,6 +23,8 @@ A key's seven notes can take any of them as home. Each choice is a mode, named b
 
 **A mode as home.** The modes stand beside the key's button, in the order of the key's notes, colored by the same three groups. Pick one: the star moves to its home, and the map, the neck and the panel all count from there. In G Mixolydian the notes are C major's, G is 1 and F is ♭7; I is G, ♭VII is F, v is Dm. The key's button brings its own major or minor back. What you had picked stays picked.
 
+**The modes of one home** (parallel modes) keep the 1 and change the notes. From G Ionian, G Mixolydian lowers the 7, F♯ to F; G Dorian lowers the 3 as well, B to B♭. Under *On guitar*, on the Scale tab, *Compare* puts another mode of your home beside it, and *Transition* shows only the notes that change.
+
 **What makes a tune sound modal** is staying on home and using the chords that hold the mode's own note: i–IV in Dorian, I–♭VII–IV in Mixolydian, I–II in Lydian, i–♭II in Phrygian. The key's own V7 → I pulls the ear back to the major key, so modal tunes mostly leave it out. Locrian's home chord is diminished and does not sound settled, so it is shown as a scale and not as a home.
 
 **Over a chord,** the mode on the chord's root is its [[chordScale|chord scale]]. Dm7 in C is D Dorian.

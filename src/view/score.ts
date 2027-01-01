@@ -6,14 +6,13 @@
 // shuffle is written as print writes it: even eighths, or sixteenths, and the word at the top.
 import { chordOf } from '../models/chordText';
 import { MODE, type ModeName, tonicName } from '../models/scales';
-import { broken } from './play';
 import { groups } from './bars';
 import { moveNames } from '../models/naming';
 import { barsOf, keyIn, repeatAt, slidBy, startOf, writtenOn, type Slot } from './song';
 import { pitches, TUNING } from '../models/pitch';
 import { patternOf, strummed, strumOf, swings } from './strum';
 import { onFifths, pcOf } from '../models/note';
-import { oneByOne, type Feel } from './timed';
+import { type Feel } from './timed';
 import { mod } from '../core/cd';
 import type { Frets } from '../models/grips';
 
@@ -30,7 +29,7 @@ export interface Beat {
   notes: Note[];
   /** the first piece of a stroke, or one held on; held on into the next */
   from: boolean; on: boolean;
-  stroke: 'down' | 'up' | null; /** let ring: a triad one note at a time */ ring: boolean; /** the strings muted: written with crosses */ dead: boolean; /** slid into from the beat before, not struck; and the beat it is slid from, on the strings that move (F295) */ slid: boolean; slides: number[];
+  stroke: 'down' | 'up' | null; /** the strings muted: written with crosses */ dead: boolean; /** slid into from the beat before, not struck; and the beat it is slid from, on the strings that move (F295) */ slid: boolean; slides: number[];
   /** the slot whose chord starts here */
   chord?: number; /** the chord before ends here, and a rest begins: marked N.C., or a reader holds the chord on through it (V2C14) */ none?: true }
 export interface Bar { at: number; len: number; time: [number, number]; open: boolean; /** played so many times, back to the last open one */ times: number; beats: Beat[] }
@@ -47,17 +46,16 @@ export function notesOf(name: string, g: Frets, up = 0): Note[] {
   const own = chordOf(name)!.notes; return g.flatMap((f, s) => { if (f === null) return []; const m = TUNING[s] + f + up, n = own.find(x => pcOf(x) === mod(m, 12))!, alter = alterOf(n); return [{ s, f, m, step: n[0], alter, octave: (m - alter - pcOf(n[0])) / 12 - 1 }]; });
 }
 
-interface Stroke { at: number; to: number; notes: Note[]; stroke: Beat['stroke']; ring: boolean; dead?: boolean; slid?: boolean; chord?: number; none?: true }
+interface Stroke { at: number; to: number; notes: Note[]; stroke: Beat['stroke']; dead?: boolean; slid?: boolean; chord?: number; none?: true }
 function strokesOf(slots: Slot[], f: Feel, over?: Over): Stroke[] {
   let t = 0; const out: Stroke[] = [], bs = barsOf(slots, f.meter);
   slots.forEach((s, i) => {
-    const a = t, to = Math.round((t += s.beats) * UNIT), g = writtenOn(s), at = (x: number) => Math.round((a + x) * UNIT); if (!g || !s.name) { out.push({ at: at(0), to, notes: [], stroke: null, ring: false, ...(!s.name && slots[i - 1]?.name ? { none: true as const } : {}) }); return; }
-    const all = over ? notesOf(over.name(s.name), g, over.up) : notesOf(s.name, g), ms = pitches(g), one = oneByOne(s, f), slid = !!slidBy(slots, i) && !one && !oneByOne(slots[i - 1], f) && slots[i - 1].rep === s.rep && !out[out.length - 1].dead, p = patternOf(s.strum ?? f.strum), bar = strumOf(p, false);
-    const hits: Omit<Stroke, 'to'>[] = one ? broken(ms, s.beats).map(x => ({ at: at(x.at), notes: [all[ms.indexOf(x.m)]], stroke: null, ring: true }))
-      : bar ? strummed(ms, a, s.beats, bar, bs, 0, p.own && (slid || !s.slid), slid).map(h => ({ at: at(h.at), notes: h.up ? all.slice(-h.ms.length) : all, stroke: h.up ? 'up' : 'down', ring: false, dead: h.dead })) : [{ at: at(0), notes: all, stroke: null, ring: false }];
-    if (slid && bar && hits[0]?.at !== at(0)) hits.unshift({ at: at(0), notes: all, stroke: null, ring: false }); if (slid) hits[0].slid = !hits[0].stroke;
+    const a = t, to = Math.round((t += s.beats) * UNIT), g = writtenOn(s), at = (x: number) => Math.round((a + x) * UNIT); if (!g || !s.name) { out.push({ at: at(0), to, notes: [], stroke: null, ...(!s.name && slots[i - 1]?.name ? { none: true as const } : {}) }); return; }
+    const all = over ? notesOf(over.name(s.name), g, over.up) : notesOf(s.name, g), ms = pitches(g), slid = !!slidBy(slots, i) && slots[i - 1].rep === s.rep && !out[out.length - 1].dead, p = patternOf(s.strum ?? f.strum), bar = strumOf(p, false);
+    const hits: Omit<Stroke, 'to'>[] = bar ? strummed(ms, a, s.beats, bar, bs, 0, p.own && (slid || !s.slid), slid).map(h => ({ at: at(h.at), notes: h.up ? all.slice(-h.ms.length) : all, stroke: h.up ? 'up' : 'down', dead: h.dead })) : [{ at: at(0), notes: all, stroke: null }];
+    if (slid && bar && hits[0]?.at !== at(0)) hits.unshift({ at: at(0), notes: all, stroke: null }); if (slid) hits[0].slid = !hits[0].stroke;
     // (a strum that begins with a rest: the stroke before is held into it where the chord is the same, as it sounds, F294; not into or out of a repeat)
-    const was = slots[i - 1], before = out[out.length - 1], first = hits[0]?.at ?? to; if (first > at(0)) { if (was?.name === s.name && was.rep === s.rep && String(writtenOn(was)) === String(g) && before.notes.length && !before.dead) before.to = first; else hits.unshift({ at: at(0), notes: [], stroke: null, ring: false }); }
+    const was = slots[i - 1], before = out[out.length - 1], first = hits[0]?.at ?? to; if (first > at(0)) { if (was?.name === s.name && was.rep === s.rep && String(writtenOn(was)) === String(g) && before.notes.length && !before.dead) before.to = first; else hits.unshift({ at: at(0), notes: [], stroke: null }); }
     out.push(...hits.map((h, k) => ({ ...h, to: hits[k + 1]?.at ?? to, ...(k ? {} : { chord: i }) })));
   });
   return out;
@@ -76,14 +74,14 @@ export function scoreOf({ slots, feel }: Pick<Song4, 'slots' | 'feel'>, over?: O
     const h = b + (p - b >= 6 ? 6 : 0); return off.some(k => b + k > h && b + k < h + 6 && k % 3) ? { a: h, z: h + 6 } : null; };
   const bars = cuts.slice(0, -1).map((a, k): Bar => {
     const z = cuts[k + 1], len = z - a, beats: Beat[] = [];
-    for (const x of [...all, ...(end > last ? [{ at: last, to: end, notes: [], stroke: null, ring: false } as Stroke] : [])]) { let p = Math.max(x.at, a); const to = Math.min(x.to, z);
+    for (const x of [...all, ...(end > last ? [{ at: last, to: end, notes: [], stroke: null } as Stroke] : [])]) { let p = Math.max(x.at, a); const to = Math.min(x.to, z);
       while (p < to) {
         const t = triplet(p), o = p % UNIT, own = bs.at(p / UNIT), into = p - own.a * UNIT; let n: number, value: Beat['value'], dot = false;
         if (t) { n = Math.min(to, t.z) - p; const third = (t.z - t.a) / 3; value = t.z - t.a === UNIT ? (n === third ? 8 : 4) : n === third ? 16 : 8; }
         else { let room = to - p; for (let q = Math.floor(p / 6) * 6 + 6; q < p + room; q += 6) if (triplet(q)) room = q - p;      // (up to the first triplet)
           if (o) room = Math.min(room, UNIT - o); else if (into) { let g = 0; for (const n of own.len === 4 ? [2, 2] : groups(own.len)) { g += n * UNIT; if (g > into) break; } room = Math.min(room, g - into); }      // (the middle of a bar of four is always seen, and the parts of a longer one)
           [n, value, dot] = VALUE.find(([v]) => v <= room)!; }
-        beats.push({ at: p - a, len: n, value, dot, trip: !!t, notes: x.notes, from: p === x.at, on: p + n < x.to && !!x.notes.length, stroke: p === x.at ? x.stroke : null, ring: x.ring, dead: !!x.dead, slid: !!x.slid && p === x.at, slides: [], ...(p === x.at && x.chord !== undefined ? { chord: x.chord } : {}), ...(p === x.at && x.none ? { none: true as const } : {}) }); p += n;
+        beats.push({ at: p - a, len: n, value, dot, trip: !!t, notes: x.notes, from: p === x.at, on: p + n < x.to && !!x.notes.length, stroke: p === x.at ? x.stroke : null, dead: !!x.dead, slid: !!x.slid && p === x.at, slides: [], ...(p === x.at && x.chord !== undefined ? { chord: x.chord } : {}), ...(p === x.at && x.none ? { none: true as const } : {}) }); p += n;
       } }
     return { at: a, len, time: len % UNIT ? [len / 6, 8] : [len / UNIT, 4], open: reps.some(r => r.a === a), times: reps.find(r => r.z === z)?.n ?? 1, beats };
   });

@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { agoSaid, calledBy, gather, newId, packed, SHELF, shelf, shelve, unpacked, unshelve, type Kept } from '../src/view/shelf';
 
 const store = (first: Record<string, string> = {}) => { const m = new Map(Object.entries(first)); return { getItem: (k: string) => m.get(k) ?? null, setItem: (k: string, v: string) => { m.set(k, v); } }; };
-const song = (id: string, when: number, o: Partial<Kept> = {}): Kept => ({ id, title: '', row: 'C_F_G7', meter: 4, bpm: 92, strum: 'usual', flat: false, shuffle: false, capo: 0, where: '0', when, ...o });
+const song = (id: string, when: number, o: Partial<Kept> = {}): Kept => ({ id, title: '', row: 'C_F_G7', meter: 4, bpm: 92, strum: 'usual', shuffle: false, capo: 0, where: '0', when, ...o });
 
 describe('the songs kept (DO-40)', () => {
   it('a second song does not cost the first: both are kept, the one worked on last first', () => {

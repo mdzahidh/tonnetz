@@ -8,10 +8,10 @@ import { mod, type Pt } from '../core/cd';
 import { pretty, spellUp, halfStepsUp } from '../models/note';
 import { stepRatio } from './theory';
 import { MODE, modeLabel, scaleOf, type Key } from '../models/scales';
-import { degreeIn, numeralOf, type Quality } from '../models/numerals';
+import { degreeIn, numeralFor, numeralOf, type Quality } from '../models/numerals';
 import { inKey } from './transitions';
-import { keyChords, ownTriads } from '../models/keyChords';
-import { tonesOf } from '../models/chordText';
+import { keyChords, ownSevenths, ownTriads } from '../models/keyChords';
+import { chordOf, tonesOf } from '../models/chordText';
 
 // ---------------------------------------------------------------- the note in the key
 interface MajorNote { deg: string; pc: number; ratio: [number, number] }
@@ -59,7 +59,8 @@ const DEGREE: Record<'' | 'm', Record<number, [string, string]>> = {
 /** the order the key's chords are listed in, the most used first (classical numerals, as numeralOf writes them) */
 const COMMON: Record<'' | 'm', string> = { '': 'I IV V V7 vi ii iii vii°', m: 'i iv V V7 VI III VII v ii°' };
 const inUse = (key: Key): [string, Quality][] => { const own = keyChords(key), all = [...own, ...own.filter(c => c.at === 7 && c.q === '').map(c => ({ ...c, q: '7' as const }))];
-  return COMMON[key.kind].split(' ').map(n => all.find(c => numeralOf(key, c.root, c.q) === n)!).map(c => [c.root, c.q]); };
+  const order = COMMON[key.kind].split(' '), at = (c: typeof own[number]) => { const i = order.indexOf(numeralOf(key, c.root, c.q)); return i < 0 ? order.length : i; };   // (one the order does not name comes last, and is not lost)
+  return [...all].sort((a, b) => at(a) - at(b)).map(c => [c.root, c.q]); };
 const ROLE = ['root', '3rd', '5th', '7th'];
 const notesOf = (root: string, q: string) => tonesOf(q).map(([s, f]) => spellUp(root, s, f));
 
@@ -70,7 +71,7 @@ export interface NoteInKey {
   /** the key's chords that hold the note, most common first, and its part in each */
   inChords: { chord: string; numeral: string; root: string; quality: Quality; part: string }[];
   /** the key's own chords on the note (on the scale only): triad and 7th */
-  onIt: { chord: string; numeral: string; root: string; quality: Quality | 'maj7' | 'm7' | 'ø7' }[];
+  onIt: { chord: string; numeral: string; root: string; quality: string }[];
   facts: string[];
 }
 export function noteInKey(key: Key, note: string): NoteInKey {
@@ -92,13 +93,7 @@ export function noteInKey(key: Key, note: string): NoteInKey {
   }
   // the key's own chords on it: stack the scale's 3rds (natural minor; V and V7 on 5 in minor too)
   if (onScale) {
-    const scale = scaleOf(key), d = scale.indexOf(s);
-    const up = (k: number) => mod(scale[(d + k) % 7] - s, 12), [t3, t5, t7] = [up(2), up(4), up(6)];
-    const q: Quality = t3 === 4 ? '' : t5 === 6 ? '°' : 'm';
-    const q7 = q === '' ? (t7 === 11 ? 'maj7' : '7') : q === 'm' ? 'm7' : 'ø7';
-    const tri = numeralOf(key, note, q);
-    out.onIt.push({ chord: note + q, numeral: tri, root: note, quality: q },
-      { chord: note + q7, numeral: tri.replace(/°$/, 'ø') + (q7 === 'maj7' ? 'maj7' : '7'), root: note, quality: q7 });
+    for (const c of [ownTriads(key), ownSevenths(key)].map(l => l.find(x => x.at === s)!)) out.onIt.push({ chord: note + c.q, numeral: numeralFor(key, chordOf(note + c.q)!), root: note, quality: c.q });
     // (and the key's V, which the chords that hold the note list too: RR2E15)
     if (key.kind === 'm' && !key.mode && s === 7) out.onIt.push({ chord: note, numeral: 'V', root: note, quality: '' }, { chord: note + '7', numeral: 'V7', root: note, quality: '7' });
   }

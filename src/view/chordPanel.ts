@@ -40,13 +40,20 @@ const voiceText = (held: string[], mv: VoiceMove[], key: { tonic: string; kind: 
 
 /** the panel's chord, at the near end of every row, and the key's tonic */
 interface Here { name: string; root: string; notes: string[]; tonic: string; kind: '' | 'm'; mode?: Key['mode']; /** told of in this key, where a song that makes the move is named; not among what is true in any key */ songs?: true }
+/** on a row: it is also one of the chord's smoothest moves, by the label the map has for it and by its name; a click goes to that move, further down (F359) */
+function toSmooth(badge: string, name?: string): HTMLElement {
+  const say = `Also one of the chord’s own smoothest moves${name ? `: ${name}` : ''}. Click to go to it`, l = H('span', { class: 'to-smooth', role: 'link', tabindex: '0', title: say, 'aria-label': say }, H('span', { class: 'mbadge' }, badge), ...(name ? [H('span', { class: 'ts-is' }, name)] : []));
+  const go = (e: Event) => { e.stopPropagation(); e.preventDefault(); const to = () => [...document.querySelectorAll<HTMLElement>('.panel .mrow')].find(r => r.querySelector(':scope > .mbadge')?.textContent === badge), row = to(); if (!row) return; if (row.getAttribute('aria-pressed') !== 'true') row.click();
+    requestAnimationFrame(() => { const r = to(); if (!r) return; r.scrollIntoView({ block: 'center', behavior: 'smooth' }); r.focus({ preventScroll: true }); r.classList.add('found'); setTimeout(() => r.classList.remove('found'), 1400); }); };
+  l.addEventListener('click', go); l.addEventListener('dblclick', e => e.stopPropagation()); l.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') go(e); }); return l;
+}
 export function moveRow(m: MoveData, lv: Level, ev: PanelEvents & PlayEvents, here: Here) {
   const beginner = lv === 'beginner', of = (t: string) => ofNumeral(t, lv === 'advanced');
   // (Beginner names each chord as players write it, so a chord and its other mood can differ in name on one fret, A♭
   // and G♯m: no text bridges the two names, decision 26; the row names no note kept where they spell it two ways)
   const styles = [...new Set((m.used ?? []).flatMap(u => u.styles))], byUse = byUseOf(m.term);
-  const out = m.dir === 'out', plain = (t: string, home?: boolean) => byUse ? `Used in ${styles.slice(0, 2).join(' and ')}` : plainMove(t, !!home, { dir: m.dir, from: out ? here.name : m.other.name,
-    to: out ? m.other.name : here.name, fromNotes: out ? here.notes : m.other.notes, toNotes: out ? m.other.notes : here.notes, tonic: here.tonic });
+  const out = m.dir === 'out', words = (t: string, home?: boolean) => plainMove(t, !!home, { dir: m.dir, from: out ? here.name : m.other.name,
+    to: out ? m.other.name : here.name, fromNotes: out ? here.notes : m.other.notes, toNotes: out ? m.other.notes : here.notes, tonic: here.tonic }), plain = (t: string, home?: boolean) => byUse ? `Used in ${styles.slice(0, 2).join(' and ')}` : words(t, home);
   const said = !here.songs ? '' : songsSaid(out ? songsWith(here, m.other, here, lv) : songsWith(m.other, here, here, lv));      // (a song that makes it: F265)
   const b = H('button', { type: 'button', class: 'mrow' },
     // (P, R, L at every level: the row carries the letter of the map's badge, and its words explain it: decision 20;
@@ -57,7 +64,7 @@ export function moveRow(m: MoveData, lv: Level, ev: PanelEvents & PlayEvents, he
         H('span', { class: 'term' }, beginner ? plain(m.term, m.landsHome ?? m.home) : of(m.term)),
         ...(m.home ? [H('span', { class: 'tag home', title: 'It lands on the key’s home chord' }, 'home')] : []),
         ...(byUse && !beginner && styles.length ? [H('span', { class: 'styles' }, styles.slice(0, 3).join(', '))] : []),
-        ...(m.also ? [H('span', { class: 'mbadge also', title: 'Also one of the chord’s own smoothest moves: one note moves' }, m.also)] : [])),
+        ...(m.also ? [toSmooth(m.also, m.alsoIs && (beginner ? words(m.alsoIs) : of(m.alsoIs)))] : [])),
       ...(!beginner && m.why ? [H('span', { class: 'about' }, m.why)] : []),
       // shown when the row is picked: the notes' line, the voices, any diagram
       H('span', { class: 'more' }, ...(said ? [H('span', { class: 'insong' }, said)] : []), ...(!beginner && m.story ? [H('q', { class: 'story' }, m.story)] : []),

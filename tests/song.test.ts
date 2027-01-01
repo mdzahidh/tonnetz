@@ -6,7 +6,7 @@ import { describe, expect, it } from 'vitest';
 import { chordOf, SYMBOLS } from '../src/models/chordText';
 import { moveNames } from '../src/models/naming';
 import { tonicName, type Key } from '../src/models/scales';
-import { broken, heard, schedule } from '../src/view/play';
+import { heard, schedule } from '../src/view/play';
 import { chordsOf, modeOf, progressionsOf } from '../src/view/progressions';
 import { nameOf, patternOf, PATTERNS, STRUM, strokes, strummed, inMeter, isOwn, barIn, ownId, readOwn } from '../src/view/strum';
 import { inRows } from '../src/view/bars';
@@ -157,11 +157,7 @@ describe('played in time (DO-5, DO-14)', () => {
 describe('a triad in the Composer (F211)', () => {
   const has = (t: string) => readSong(t, 4).map(isTriad);
   it('is a chord of three notes on three strings side by side, and no other shape is', () => { expect(has('C/G.4.xx555x_G/B.2.xxx433_C.4.x32010_C_Am/C.1.xxx555_r_G7.4.323001')).toEqual([true, true, false, false, true, false, false]); });
-  it('is played one note at a time, low to high and back, all three even in one beat, inside its own time; other chords as before', () => {
-    expect(broken([55, 60, 64], 4).map(x => [x.at, x.m])).toEqual([[0, 55], [0.5, 60], [1, 64], [1.5, 60], [2, 55], [2.5, 60], [3, 64], [3.5, 60]]);
-    for (let b = 1; b <= 16; b++) { const q = broken([1, 2, 3], b); expect(new Set(q.map(x => x.m)).size).toBe(3); expect(new Set(q.map(x => x.at)).size).toBe(q.length); for (const x of q) { expect(x.beats).toBeGreaterThan(0); expect(x.at + x.beats).toBeLessThanOrEqual(b + 1e-6); } }
-    const s = [{ notes: [55, 60, 64], beats: 2, broken: true }, { notes: [40, 47, 52], beats: 1 }], p = schedule(s, 0, 4); expect(p.notes.map(n => n.ms.length)).toEqual([1, 1, 1, 1, 3]); expect(p.end).toBe(3); expect(schedule(s, 1, 4).notes.map(n => [n.at, ...n.ms])).toEqual([[0, 64], [0.5, 60], [1, 40, 47, 52]]);
-  });
+  it('F363: in a song it is struck and strummed as any other shape is', () => { const s = readSong('C/G.4.xx555x_G7.4.323001', 4), t = timed(s, passes(s), { meter: 4, strum: 'usual', shuffle: false }), p = schedule(t, 0, 4); expect(p.notes[0].ms).toHaveLength(3); expect(p.notes.filter(n => n.at < 4).map(n => n.at)).toEqual(p.notes.filter(n => n.at >= 4).map(n => n.at - 4)); });
   it('stays a triad in another key, all twelve, open strings or not', () => { for (const [k, g] of [['C/E', 'xxx988'], ['C/G', 'xx555x'], ['G', 'xx543x'], ['C/E', 'xx201x'], ['C/E', 'xxx-12-13-12']]) for (const to of ['Db', 'D', 'Eb', 'E', 'F', 'Gb', 'G', 'Ab', 'A', 'Bb', 'B']) { const s = [{ name: k, beats: 4, grip: readSong(`${k.replace('/', '/')}.4.${g}`, 4)[0].grip }]; if (!s[0].grip || !isTriad(s[0])) continue; const m = moveSong(s, 'C', to); expect(isTriad(m[0]), `${k} ${g} in ${to}: ${m[0].name} ${gripText(gripOf(m[0])!)}`).toBe(true); } });
 });
 
@@ -183,12 +179,11 @@ describe('a song strummed (F212, DO-21)', () => {
   it('shuffled, what falls between the beats comes late, long and short 2 to 1, and what falls on them stays (F213)', () => {
     const at = (id: string, m = 4) => strokes(patternOf(id), m, true)!.map(s => Math.round(s.at * 300) / 300); expect(at('eighths')).toEqual([0, 0.67, 1, 1.67, 2, 2.67, 3, 3.67].map(x => Math.round(x * 3) / 3).map(x => Math.round(x * 300) / 300)); expect(at('downs')).toEqual([0, 1, 2, 3]); expect(strokes(patternOf('once'), 4, true)).toBeNull();
     for (const p of PATTERNS) for (const m of [3, 4]) { const a = strokes(p, m), b = strokes(p, m, true); a?.forEach((s, i) => { expect(b![i].up).toBe(s.up); if (s.up) expect(b![i].at).toBeGreaterThan(s.at); else expect(b![i].at).toBeCloseTo(s.at); }); }
-    const tri = broken([55, 60, 64], 2, true); expect(tri.map(x => x.at)).toEqual([0, expect.closeTo(2 / 3), 1, expect.closeTo(5 / 3)]); expect(broken([55, 60, 64], 2).map(x => x.at)).toEqual([0, 0.5, 1, 1.5]);
   });
   it('in time: from the bar as written, the metronome unmoved; struck once, as before', () => {
     const s = { notes: G, beats: 4, strum: bar('eighths') }, p = schedule([{ notes: null, beats: 4 }, s, { ...s, start: 4 }], 0, 4); expect(p.notes.map(n => n.at)).toEqual([...Array(16).keys()].map(i => 4 + i / 2)); expect(p.end).toBe(12); expect(p.clicks).toHaveLength(12);
     expect(schedule([{ notes: G, beats: 4, strum: null }], 0, 4).notes).toEqual([{ at: 0, beats: 4, ms: G }]);
-    expect(schedule([{ notes: [55, 60, 64], beats: 4, strum: bar('eighths'), broken: true }], 0, 4).notes.every(n => n.ms.length === 1)).toBe(true); expect(schedule([s], 1, 4).notes[0].at).toBe(0);
+    expect(schedule([s], 1, 4).notes[0].at).toBe(0);
   });
 });
 describe('what is heard now (DO-5)', () => {
@@ -240,11 +235,8 @@ describe('a chord that comes in off the beat (F269, DO-30)', () => {
       expect(p.clicks.map(c => +c.at.toFixed(6))).toEqual([0, 1, 2, 3, 4, 5, 6, 7]); expect(p.clicks.filter(c => c.first).map(c => +c.at.toFixed(6))).toEqual([0, 4]);
       const hits = [...new Set(p.notes.map(n => +n.at.toFixed(3)))]; expect(hits.some(h => Math.abs(h - when) < 0.03), `${hits}`).toBe(true); expect(p.end).toBeCloseTo(8); }
   });
-  it('a triad played one note at a time keeps inside an odd length', () => { for (const b of [0.5, 1.5, 3.5, 4.5]) for (const sh of [false, true]) { const n = broken([60, 64, 67], b, sh); expect(n.length, `${b}`).toBeGreaterThan(0); for (const x of n) { expect(x.at).toBeLessThan(b); expect(x.at + x.beats).toBeLessThanOrEqual(b + 1e-6); } } });
-  it('in a shuffle a triad pushed is on the beat with its second note; with sixteenths the eighths stay even, the push halfway', () => {
-    expect(broken([1, 2, 3], 4 + 1 / 3, true, true, 4.5).slice(0, 5).map(x => +(x.at + 2 / 3).toFixed(3))).toEqual([0.667, 1, 1.667, 2, 2.667]);
-    expect(broken([1, 2, 3], 1 + 1 / 3, true, true, 1.5).map(x => +x.at.toFixed(3))).toEqual([0, 0.333, 1]);
-    const s = push(song('C_G', 1)).slots, on = (strum: string) => +timed(s, passes(s), { meter: 4, strum, flat: false, shuffle: true })[0].beats.toFixed(3); expect(on('sixteenths')).toBe(3.5); expect(on('usual')).toBe(3.667); expect(on('once')).toBe(3.667);
+  it('in a shuffle a chord pushed comes in with its third of a beat; with sixteenths the eighths stay even, the push halfway', () => {
+    const s = push(song('C_G', 1)).slots, on = (strum: string) => +timed(s, passes(s), { meter: 4, strum, shuffle: true })[0].beats.toFixed(3); expect(on('sixteenths')).toBe(3.5); expect(on('usual')).toBe(3.667); expect(on('once')).toBe(3.667);
   });
   it('said as a player says it', () => expect([0.5, 1, 1.5, 4].map(beatsSaid)).toEqual(['½ beat', '1 beat', '1½ beats', '4 beats']));
 });
@@ -283,10 +275,10 @@ describe('strums of one’s own (F276, DO-32)', () => {
     expect(split({ slots: readSong('m.6_G.12', 8), at: 0 }, 8).slots.map(x => x.beats)).toEqual([6, 6]); expect(readSong('m.13_G.4', 4)[0].meter).toBeUndefined(); expect(readSong('m.4_G', 4)[0].meter).toBeUndefined();
   });
   it('F296: a strum with no stroke in it strikes nothing: the chord before rings on over the barline', () => {
-    const s = readSong('s.8:D-DUDUD---------_G_m.2_s.2:----_G.2_s_G.2', 8), n = schedule(timed(s, passes(s), { meter: 8, strum: 'downs', flat: true, shuffle: false }), 0, barsOf(s, 8)).notes; expect(n.map(x => x.at)).toEqual([0, 1, 1.5, 2, 2.5, 3, 10, 11]); expect(Math.max(...n[5].rings!)).toBe(7);
+    const s = readSong('s.8:D-DUDUD---------_G_m.2_s.2:----_G.2_s_G.2', 8), n = schedule(timed(s, passes(s), { meter: 8, strum: 'downs', shuffle: false }), 0, barsOf(s, 8)).notes; expect(n.map(x => x.at)).toEqual([0, 1, 1.5, 2, 2.5, 3, 10, 11]); expect(Math.max(...n[5].rings!)).toBe(7);
   });
   it('F311: a chord held on over a barline is struck where the playing starts in it, and where what it was held from is gone', () => {
-    const at = (slots: Slot[], from = 0) => schedule(timed(slots, passes(slots), { meter: 4, strum: 'usual', flat: true, shuffle: false }), from, 4).notes.map(n => n.at + from).join(' '), two = readSong('C.4_s.--------_C.4_s_G.4', 4);
+    const at = (slots: Slot[], from = 0) => schedule(timed(slots, passes(slots), { meter: 4, strum: 'usual', shuffle: false }), from, 4).notes.map(n => n.at + from).join(' '), two = readSong('C.4_s.--------_C.4_s_G.4', 4);
     expect(holdsOn(two, 1)).toBe(true); expect(at(two)).toBe('0 1 1.5 2.5 3 3.5 8 9 9.5 10.5 11 11.5'); expect(at(two, 4)).toBe('4 8 9 9.5 10.5 11 11.5'); expect(at(two, 5)).toBe('5 8 9 9.5 10.5 11 11.5');
     const cut = (s: Slot[]) => cutLoose(s), am = cut(change({ slots: two, at: 0 }, { name: 'Am', grip: undefined }).slots); expect(am[1].strum).toBe('once'); expect(at(am)).toContain(' 4 8'); expect(cut(two)).toBe(two);
     expect(cut(removeSpan({ slots: two, at: 0 }, 0, 0).slots)[0].strum).toBe('once'); expect(cut(change({ slots: two, at: 0 }, { grip: readGrip('x35553')! }).slots)[1].strum).toBe('once');
@@ -294,7 +286,7 @@ describe('strums of one’s own (F276, DO-32)', () => {
   });
   it('F295: slid into only from a shape the hand can slide from, and struck where nothing rings: begun there, the second time round, after another chord', () => {
     expect(slideOf([null, 3, 2, 0, 3, 3], [null, 5, 4, 0, 5, 5])).toBe(2); expect(slideOf([null, 5, 4, 0, 5, 5], [null, 3, 2, 0, 3, 3])).toBe(-2); for (const g of [[null, 3, 2, 0, 1, 0], [3, 5, 4, 0, 5, 5], [null, 5, 5, 0, 5, 5], [null, 3, 2, 0, 3, 3]]) expect(slideOf([null, 3, 2, 0, 3, 3], g)).toBe(0);
-    const at = (row: string, from = 0) => { const s = readSong(row, 4); return schedule(timed(s, passes(s), { meter: 4, strum: 'D-D-D-D-', flat: true, shuffle: false }), from, 4).notes.map(n => n.at + from).join(' '); }, A = 'Cadd9.4.x32033', B = 's.--D-D-D-_D F# G E A.4.x54055.sl';
+    const at = (row: string, from = 0) => { const s = readSong(row, 4); return schedule(timed(s, passes(s), { meter: 4, strum: 'D-D-D-D-', shuffle: false }), from, 4).notes.map(n => n.at + from).join(' '); }, A = 'Cadd9.4.x32033', B = 's.--D-D-D-_D F# G E A.4.x54055.sl';
     expect(at(`${A}_${B}`)).toBe('0 1 2 3 5 6 7'); expect(at(`${A}_${B}`, 4)).toBe('4 5 6 7'); expect(at(`G_${B}`)).toBe('0 1 2 3 4 5 6 7'); expect(at(`x2_${A}_${B}_end`)).toBe('0 1 2 3 5 6 7 8 9 10 11 13 14 15'); expect(at('Cadd9.4.x32033_s.once_D F# G E A.4.x54055.sl')).toBe('0 1 2 3');
     expect(writeSong(readSong(`${A}_${B}`, 4), 4)).toBe(`${A}_${B}`.replace('D F# G E A', 'Dadd9add11')); expect(readSong('C.4.x32010.sl', 4)[0].slid).toBe(true); expect(slidBy(readSong('C.4.x32010.sl', 4), 0)).toBe(0);
   });
@@ -339,7 +331,7 @@ describe('F312: the shape a chord is given when none was chosen', () => {
     for (const sym of SYMS) for (const r of ROOTS) for (const n of [null, ...chordOf(r + sym)!.notes.slice(1)]) { const c = chordOf(r + sym + (n ? `/${n}` : ''))!, x = usualGrip(c); if (x && c.notes.length > 2 && x.filter(f => f !== null).length < 4) thin.push(c.name); if (!x && all.some(bs => shapesInBoxes(c, bs, false).some(l => l.some(v => fingersFor(v.frets) && plays(v.frets, c))))) none.push(c.name); }
     expect(thin.filter(n => !/add11/.test(n))).toEqual([]); expect(none).toEqual([]);
   }, 60000);
-  it('is no triad: only a shape the user chose is played a note at a time', () => { for (const n of ['E/G♯', 'Badd11/E', 'D♭m/A♭', 'C']) expect(isTriad({ name: n, beats: 4 }), n).toBe(false); expect(isTriad({ name: 'F', beats: 4, grip: readGrip('xx321x')! })).toBe(true); });
+  it('is no three-string triad unless its shape is one', () => { for (const n of ['E/G♯', 'Badd11/E', 'D♭m/A♭', 'C']) expect(isTriad({ name: n, beats: 4 }), n).toBe(false); expect(isTriad({ name: 'F', beats: 4, grip: readGrip('xx321x')! })).toBe(true); });
   it('a chord no hand holds is laid on the strings, within five frets, and heard as it is written', () => {
     let n = 0; for (const c of ['Cm11/G', 'C11/E', 'Cm9/G', 'E7♯9/B', 'Fmaj13/C'].map(x => chordOf(x)!)) { const s = { name: c.name, beats: 4 }, w = writtenOn(s)!, on = w.filter((f): f is number => f !== null); expect(gripOf(s), c.name).toBe(null); n++; expect(Math.max(...on) - Math.min(...on), c.name).toBeLessThan(5); expect(plays(w, c), c.name).toBe(true); expect(new Set(on.map((_, i) => heardAs(s)![i] % 12)).size, c.name).toBe(new Set(c.notes.map(pcOf)).size); }
     expect(n).toBe(5);

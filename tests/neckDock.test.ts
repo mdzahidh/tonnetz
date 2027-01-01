@@ -425,25 +425,18 @@ describe('two of a kind to compare (F182, F183, F184; NECK-12, NECK-13)', () => 
     d.draw({ mode: 4 }); expect(d.chips()).toBe('G Mixolydian*');
     d.draw({ mode: 0, chord: chordOf('C') }); showOnNeck('chord'); d.draw(); d.press('.chord-card .mode-chip'); expect(d.chips()).toBe('C Ionian*');       // (the home's own: nothing to set beside it)
   });
-  it('a triad goes into the Composer as drawn, under the name of its lowest note, and comes back from the address and onto the neck the same', async () => {
-    const { plays } = await import('../src/models/instrument'), { readSong, writeSong } = await import('../src/view/song'), names = new Set<string>(); let n = 0;
-    for (const name of ['C', 'Am', 'Bdim', 'G7', 'Dm7']) for (let b = 0; b < 5; b++) {
-      const got: [NonNullable<ReturnType<typeof chordOf>>, (number | null)[]][] = []; pickBox(b); showOnNeck('chord'); const d = make({ chord: chordOf(name), take: (c, g) => got.push([c, g!]) });
-      d.press('[aria-label="How much of the chord"] button', 'Triads');
-      for (const set of ['6–4', '5–3', '4–2', '3–1']) { if (strOff(d.el, set)) continue; strSet(d.el, set);
-        for (let k = 0; k < Math.max(1, d.el.querySelectorAll('[aria-label="Shape"] button').length); k++) { const s = d.el.querySelectorAll<HTMLButtonElement>('[aria-label="Shape"] button')[k]; s?.click();
-          got.length = 0; d.press('.put'); const [c, g] = got[0], w = `${name}, box ${b}, ${set}: ${c.name} ${g.join()}`; n++; names.add(c.name);
-          expect(g.filter(f => f !== null).length, w).toBe(3); expect(plays(g, c), w).toBe(true);
-          expect(readSong(writeSong([{ name: c.name, beats: 4, grip: g }], 4), 4)[0], w).toEqual({ name: c.name, beats: 4, grip: g });
-          const e = make({ chord: c }); askShape(c, g); e.draw(); e.draw(); expect(e.el.querySelector('[aria-label="How much of the chord"] [aria-pressed="true"]')!.textContent, w).toBe('Triads');
-          expect(e.words().split(',')[0].replace(/-/g, ' '), w).toBe(g.some(f => f !== null && f > 9) ? g.map(f => f ?? 'x').join(' ') : g.map(f => f ?? 'x').join(''));
-          pickBox(b); showOnNeck('chord'); d.draw(); } }
-      d.press('.boxlab.all'); expect(d.el.querySelector('.put')!.getAttribute('aria-disabled'), `${name}: every box`).toBe('true'); d.press('.boxlab:not(.all)'); d.press('[aria-label="How much of the chord"] button', 'Full');
-    }
+  it('F363: triads stay on the neck: the add button is dim there, says why, and adds nothing; with Full it adds the chord', () => {
+    const got: string[] = []; for (const name of ['C', 'Am', 'G7', 'Dm7']) for (let b = 0; b < 5; b++) { pickBox(b); showOnNeck('chord'); const d = make({ chord: chordOf(name), take: c => got.push(c.name), canTake: () => 'C', reshape: () => got.push('reshaped') });
+      d.press('.ds-both button', 'Triads'); const p = d.el.querySelector<HTMLElement>('.put')!; expect(p.getAttribute('aria-disabled')).toBe('true'); expect(p.title).toMatch(/Full/); p.click(); expect(d.el.querySelector('.swapin')).toBeNull(); expect(got).toEqual([]);
+      d.press('.ds-both button', 'Full'); d.press('.put'); expect(got).toEqual([name]); got.length = 0; }
+  });
+  it('a shape on three strings in a song is shown on the neck as the triad it is', async () => {
+    for (const [name, g] of [['C/G', [null, null, 5, 5, 5, null]], ['Am/C', [null, null, null, 5, 5, 5]], ['C/E', [null, null, null, 9, 8, 8]]] as const) { const c = chordOf(name)!, e = make({ chord: c }); askShape(c, [...g]); e.draw(); e.draw();
+      expect(e.el.querySelector('[aria-label="How much of the chord"] [aria-pressed="true"]')!.textContent, name).toBe('Triads'); expect(e.words().split(',')[0], name).toBe(g.map(f => f ?? 'x').join('')); askShape(c, null); }
     // (a shape of the Composer is shown as what it is; the user's own Full or Triads comes back with the next chord)
     { const which = () => d.el.querySelector('[aria-label="How much of the chord"] [aria-pressed="true"]')!.textContent, d = make({ chord: chordOf('F') }); d.press('.ds-both button', 'Triads'); expect(which()).toBe('Triads');
       askShape(chordOf('F')!, [1, 3, 3, 2, 1, 1]); d.draw(); d.draw(); expect(which()).toBe('Full'); d.draw({ chord: chordOf('G') }); expect(which()).toBe('Triads'); d.press('.ds-both button', 'Full'); askShape(chordOf('F')!, null); }
-    expect(n).toBeGreaterThan(60); expect([...names]).toEqual(expect.arrayContaining(['C', 'C/E', 'C/G', 'Am/C'])); pickBox(0); showOnNeck('scale');
+    pickBox(0); showOnNeck('scale');
   });
   it('F199, F228, F230: under each of the two chords its own add and sound buttons, each for the shape that chord has there, whichever is chosen and with Transition too', async () => {
     let n = 0; const three = (g: (number | null)[]) => g.filter(f => f !== null).length, text = (g: (number | null)[]) => g.map(f => f ?? 'x').join(g.some(f => f !== null && f > 9) ? '-' : '');

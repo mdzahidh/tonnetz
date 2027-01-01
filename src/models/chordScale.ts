@@ -13,7 +13,7 @@ import { isDominant } from './facts';
 import { mod } from '../core/cd';
 import { readChord, typeOf, type TypedChord } from './chordText';
 import { pcOf, pretty, spellUp, halfStepsUp, isDouble, isTheoretical, lettersUp, INTERVAL_LETTER, MAJOR, TWIN } from './note';
-import { scaleOf, HARMONIC, MELODIC, MINOR, type Key } from './scales';
+import { modeOn, scaleOf, HARMONIC, MELODIC, MINOR, SEVEN_MODES, type Key } from './scales';
 
 const steps = (root: string, n: string) => lettersUp(root, n);
 const frets = (root: string, n: string) => halfStepsUp(root, n);
@@ -28,11 +28,10 @@ export const keyScale = (key: Key) => scaleOf(key).map((f, s) => pretty(spellUp(
 
 // the names of the seven-note scales, by their frets above the root
 const MODES: Record<string, string> = {
-  '0,2,4,5,7,9,11': 'Ionian (major)', '0,2,3,5,7,9,10': 'Dorian', '0,1,3,5,7,8,10': 'Phrygian', '0,2,4,6,7,9,11': 'Lydian',
-  '0,2,4,5,7,9,10': 'Mixolydian', '0,2,3,5,7,8,10': 'Aeolian (natural minor)', '0,1,3,5,6,8,10': 'Locrian',
-  '0,2,3,5,7,8,11': 'harmonic minor', '0,1,4,5,7,8,10': 'Phrygian dominant', '0,1,3,5,6,9,10': 'Locrian ♮6',
+  ...Object.fromEntries(SEVEN_MODES.map((n, i) => [modeOn(i).steps.join(), n + (i === 0 ? ' (major)' : i === 5 ? ' (natural minor)' : '')])),
+  [HARMONIC.join()]: 'harmonic minor', [MELODIC.join()]: 'melodic minor', '0,1,4,5,7,8,10': 'Phrygian dominant', '0,1,3,5,6,9,10': 'Locrian ♮6',
   '0,2,4,5,8,9,11': 'Ionian ♯5', '0,2,3,6,7,9,10': 'Dorian ♯4', '0,3,4,6,7,9,11': 'Lydian ♯2', '0,1,3,4,6,8,9': 'Ultralocrian', '0,1,3,5,6,8,9': 'Locrian 𝄫7',
-  '0,2,3,5,7,9,11': 'melodic minor', '0,1,3,5,7,9,10': 'Dorian ♭2', '0,2,4,6,8,9,11': 'Lydian augmented',
+  '0,1,3,5,7,9,10': 'Dorian ♭2', '0,2,4,6,8,9,11': 'Lydian augmented',
   '0,2,4,6,7,9,10': 'Lydian dominant', '0,2,4,5,7,8,10': 'Mixolydian ♭13', '0,2,3,5,6,8,10': 'Locrian ♮2', '0,1,3,4,6,8,10': 'altered',
 };
 
@@ -240,7 +239,7 @@ export function chordScale(c: TypedChord, key: Key, again = false): ChordScale {
 // dominant (Phrygian dominant), melodic minor's (Mixolydian ♭13, Lydian dominant and the altered scale for a
 // dominant, Locrian ♮2 for a half-diminished chord), and for a diminished 7th the 7th mode of harmonic minor
 // (Ultralocrian) or of harmonic major (Locrian 𝄫7); the diminished scale, which fits any °7, is named beside them
-const PLAIN_MODES = new Set(['Ionian (major)', 'Dorian', 'Phrygian', 'Lydian', 'Mixolydian', 'Aeolian (natural minor)', 'Locrian',
+const PLAIN_MODES = new Set([...SEVEN_MODES.map((_, i) => MODES[modeOn(i).steps.join()]),
   'harmonic minor', 'melodic minor', 'Locrian ♮2', 'Ultralocrian', 'Locrian 𝄫7']);
 const DOMINANT_MODES = new Set(['Phrygian dominant', 'Mixolydian ♭13', 'Lydian dominant', 'altered']);
 function suits(mode: string | undefined, tones: number[], changed: number) {

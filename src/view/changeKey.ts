@@ -5,14 +5,19 @@
 // cadence in the new key, its own V7 and home.
 import { keyNotes, type Key } from '../models/scales';
 import type { Level } from './chordRead';
+import { ownTriads } from '../models/keyChords';
+import { numeralOf, shownNumeral } from '../models/numerals';
 import { chordAt } from './progressions';
 import type { TypedChord } from '../models/chordText';
 import { pcOf, pretty, spellUp, halfStepsUp } from '../models/note';
 
 export interface KeyId { tonic: string; kind: '' | 'm' }
 export const calledKey = (k: KeyId) => `${k.tonic} ${k.kind ? 'minor' : 'major'}`;
-const OWN: Record<'' | 'm', string[]> = { '': ['I', 'ii', 'iii', 'IV', 'V', 'vi'], m: ['i', '♭III', 'iv', 'v', '♭VI', '♭VII'] };
-const LENT: Record<'' | 'm', string[]> = { '': ['iv', '♭VI', '♭VII', '♭III', 'i', 'v'], m: ['IV'] };
+/** a key's own major and minor triads, as the models stack them on its scale: numerals counted from the same home, whatever the key's name */
+const triadsOf = (kind: '' | 'm') => ownTriads({ tonic: 'C', kind }).filter(c => c.q === '' || c.q === 'm').map(c => ({ ...c, num: shownNumeral(numeralOf({ tonic: 'C', kind }, c.root, c.q), { tonic: 'C', kind }) }));
+const OWN = { '': triadsOf('').map(c => c.num), m: triadsOf('m').map(c => c.num) };
+/** the chords it borrows on the way: a major key all of its parallel minor's, a minor key the major IV */
+const LENT: Record<'' | 'm', string[]> = { '': OWN.m, m: ['IV'] };
 /** the roles a chord can take on the way to the new dominant, the strongest first */
 const ROLES: Record<'' | 'm', string[]> = { '': ['ii', 'IV', 'vi'], m: ['iv', '♭VI'] };
 const LENT_ROLES: Record<'' | 'm', string[]> = { '': ['iv', '♭VI'], m: ['♭II'] };
@@ -61,9 +66,10 @@ export function routes(from: KeyId, to: KeyId, lv: Level): Route[] {
     `${v7.name} is the tension chord of ${end.name}.`);
   return out;
 }
-/** the closely related keys: the relative, and the keys a 5th up and down with theirs (one note's difference at most) */
+/** the degrees whose chords are the homes of the closely related keys, the nearest first */
+const NEAR = { '': [6, 5, 4, 3, 2], m: [3, 5, 4, 7, 6] };
+/** the closely related keys, each the key of a chord of this one: the relative, and the keys a 5th up and down with theirs (one note's difference at most) */
 export function nearKeys(k: KeyId): KeyId[] {
-  const t = (d: number, f: number, kind: '' | 'm'): KeyId => ({ tonic: pretty(spellUp(k.tonic, d, f)), kind });
-  return k.kind ? [t(2, 3, ''), t(4, 7, 'm'), t(3, 5, 'm'), t(6, 10, ''), t(5, 8, '')] : [t(5, 9, 'm'), t(4, 7, ''), t(3, 5, ''), t(2, 4, 'm'), t(1, 2, 'm')];
+  return NEAR[k.kind].flatMap(d => triadsOf(k.kind).filter(c => c.step + 1 === d)).map(c => ({ tonic: pretty(spellUp(k.tonic, c.step, c.at)), kind: c.q as '' | 'm' }));
 }
 export const idOf = (key: Key): KeyId => ({ tonic: key.tonic, kind: key.kind });

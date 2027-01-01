@@ -81,7 +81,7 @@ export interface MoveData {
   /** there by use: the progressions of the library it is a link of */
   used?: Progression[];
   /** it is also one of the chord's own smoothest moves: that move's badge (ARCH D5, rule 3) */
-  also?: string;
+  also?: string; /** and what that move is called: the parallel minor */ alsoIs?: string;
   /** a dominant's tritone resolving here: the row's diagram */
   tritone?: Tritone;
   /** the two chords spell a note they share two ways (B's D♯, E♭'s E♭): the row names no note as kept (RR2C5) */
@@ -291,7 +291,7 @@ export function readIn(c: TypedChord, ctx: ChordCtx, lv: Level): ChordReading {
   for (const m of goes) { const u = lib.get(`${me}>${pid(m.other)}`); if (u) m.used = u; }
   for (const m of leads) { const u = lib.get(`${pid(m.other)}>${me}`); if (u) m.used = u; }
   const smooth = own.finish([], []);
-  for (const m of [...goes, ...leads]) if (m.dir === 'out') { const s = [...smooth.smooth, ...smooth.steps].find(x => pid(x.other) === pid(m.other)); if (s?.badge) m.also = s.badge; }
+  for (const m of [...goes, ...leads]) if (m.dir === 'out') { const s = [...smooth.smooth, ...smooth.steps].find(x => pid(x.other) === pid(m.other)); if (s?.badge) { m.also = s.badge; if (/^[PRL]$/.test(s.badge)) m.alsoIs = s.term; } }
   const tier = (m: Raw, i: number) => ({ m, i, t: tierOf(m, c, ctx.key, own.job!.inside || own.job!.isHome) });
   const order = (l: Raw[]) => l.map(tier).sort((a, b) => a.t - b.t || a.i - b.i).map(x => x.m);
   // (Beginner's lists leave out, from both ends, what only surprises from outside the key, and altered triads: they come with

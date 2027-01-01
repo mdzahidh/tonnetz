@@ -9,12 +9,12 @@ import { H, S } from './svg';
 import './strumMenu.css';
 
 export interface StrumState {
-  /** the beats of the bar it is made in */ meter: number; shuffle: boolean; flat: boolean; /** the song has triads, played a note at a time or strummed */ triads: boolean;
+  /** the beats of the bar it is made in */ meter: number; shuffle: boolean;
   /** the strum of what the menu is for, and the song's; `aim`: the chords it is for, as said; null: the song */
   now: string; song: string; aim: string | null;
   /** the strums of one's own that the song has */
   own: string[];
-  draw(id: string): Node; choose(id: string): void; feel(shuffle: boolean): void; flatten(on: boolean): void }
+  draw(id: string): Node; choose(id: string): void; feel(shuffle: boolean): void }
 
 const down = (k: number) => k % 2 === 0, natural = (k: number, dead: boolean) => { const s = down(k) ? 'D' : 'U'; return dead ? s.toLowerCase() : s; };
 /** what a press makes of box k: its own stroke, the other way, muted, empty */
@@ -41,8 +41,7 @@ export function strumItems(o: StrumState): Node[] {
   return [...(o.aim !== null ? [H('p', { class: 'cscope' }, `For ${o.aim}`), row(o.song, 'As the song', as, '')] : []),
     ...PATTERNS.map(p => row(p.id, nameOf(p, meter), p.id === o.now)), ...o.own.map(id => row(id, 'Your own', id === o.now)),
     ...(mine ? [editor()] : [button(false, () => o.choose(ownId(barOf(o.now || o.song, meter), meter)), [H('span', { class: 'cmake' }, 'Make your own …')], { role: 'menuitem' })]),
-    ...(o.aim !== null ? [] : [pair('Feel', ['Straight', !o.shuffle, () => o.feel(false), 'Down and up evenly apart'], ['Shuffle', o.shuffle, () => o.feel(true), 'Each beat long and short, about 2 to 1, as most blues are played. It moves the strokes between the beats: a strum with none sounds the same']),
-      ...(o.triads ? [pair('Triads', ['A note at a time', !o.flat, () => o.flatten(false)], ['Strummed', o.flat, () => o.flatten(true)])] : [])])];
+    ...(o.aim !== null ? [] : [pair('Feel', ['Straight', !o.shuffle, () => o.feel(false), 'Down and up evenly apart'], ['Shuffle', o.shuffle, () => o.feel(true), 'Each beat long and short, about 2 to 1, as most blues are played. It moves the strokes between the beats: a strum with none sounds the same']),])];
 }
 /** a stroke in its box, by the signs of print: ⊓ down, V up, a cross where the strings are muted */
 const glyph = (x: string): Node => { const g = S('svg', { viewBox: '0 0 16 16', width: 16, height: 16, 'aria-hidden': 'true' });

@@ -24,10 +24,10 @@ const sign = (end: boolean) => { const g = S('svg', { class: `cp-rep ${end ? 'z'
   g.append(path(`M${x(2)} 0v40`, { 'stroke-width': 4, 'stroke-linecap': 'butt' }), path(`M${x(7)} 0v40`, { 'stroke-width': 1.300, 'stroke-linecap': 'butt' }), ...[14, 26].map(cy => S('circle', { cx: x(11.500), cy, r: 2, fill: 'currentColor' }))); return g; };
 
 /** a shape as the app draws one, its dots with the fingers that hold them */
-function shape(name: string, grip: Frets, o: Page, triad: boolean): HTMLElement {
+function shape(name: string, grip: Frets, o: Page): HTMLElement {
   const c = chordOf(name)!, ms = pitches(grip), by = fingersFor(grip), on = grip.flatMap((f, s) => (f === null ? [] : [{ f, n: by?.[s] ?? null }])), first = on.filter(x => x.n === 1), barre = first.length > 1 && first.every(x => x.f === first[0].f) && on[on.length - 1].n === 1 ? first[0].f : null;      // (laid to the last string sounded; two notes a finger takes inside a shape are seen by their 1s)
   const finger = (m: number) => { const k = ms.indexOf(m), n = on[k]?.n; return n ? String(n) : ''; }, fretted = on.map(x => x.f).filter(Boolean);
-  return H('figure', { class: 'cp-shape' }, H('figcaption', {}, o.called(name), ...(triad ? [H('small', {}, ' triad')] : [])), diagram({ frets: grip, midi: ms, pos: Math.min(...fretted, 0), fingers: 0, barre }, finger, mod(pcOf(c.root), 12)));
+  return H('figure', { class: 'cp-shape' }, H('figcaption', {}, o.called(name)), diagram({ frets: grip, midi: ms, pos: Math.min(...fretted, 0), fingers: 0, barre }, finger, mod(pcOf(c.root), 12)));
 }
 function mark(m: Mark, o: Page): HTMLElement {
   const it = m.kind === 'chord' ? H('b', {}, o.called(m.name!)) : m.kind === 'rest' ? rest() : H('i', { 'aria-label': 'one beat more' }, '/');
@@ -44,7 +44,7 @@ const SHAPES = 'tonnetz-chart-shapes';
 /** opened over the app; `back`: where the focus goes when it closes */
 export function openChart(o: Page, back: () => void) {
   const c = chartOf(o.slots, o.feel); let withShapes = true; try { withShapes = localStorage.getItem(SHAPES) !== 'no'; } catch { /* no storage */ }
-  const title = H('input', { class: 'cp-title', 'aria-label': 'The song’s title', placeholder: 'Type a title', value: o.title, spellcheck: 'false', autocomplete: 'off' }), shapes = H('section', { class: 'cp-shapes', 'aria-label': 'The shapes' }, ...c.shapes.map(x => shape(x.name, x.grip, o, x.triad)));
+  const title = H('input', { class: 'cp-title', 'aria-label': 'The song’s title', placeholder: 'Type a title', value: o.title, spellcheck: 'false', autocomplete: 'off' }), shapes = H('section', { class: 'cp-shapes', 'aria-label': 'The shapes' }, ...c.shapes.map(x => shape(x.name, x.grip, o)));
   const facts = [o.key, `${o.feel.meter}/4`, `${o.bpm} bpm`, ...(o.feel.shuffle ? ['Shuffle'] : [])].join(' · '), n = c.rows.flat().length;
   const paper = H('article', { class: 'cp-paper', 'aria-label': 'The chart' }, H('div', { class: 'cp-head' }, title, H('p', { class: 'cp-facts' }, facts, ...(o.capo ? [' · ', H('b', {}, o.capo)] : [])),
     H('p', { class: 'cp-play' }, H('span', {}, 'Strum'), o.strokes(o.feel.strum, o.feel.meter), H('span', {}, o.strumName(o.feel.strum, o.feel.meter)))), shapes,

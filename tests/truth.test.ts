@@ -90,7 +90,7 @@ describe('the truth sweep (F332, SAY-7): what is said of a chord, worked out a s
     expect(few(bad)).toBe('');
   });
   it('a chord’s symbol in a file is the chord it was, on every root, and where the file changes a note of a plain triad (H2)', () => {
-    const bad: string[] = [], song = (name: string) => ({ slots: [{ name, beats: 4 }], feel: { meter: 4, strum: 'downs', flat: false, shuffle: false }, bpm: 92, title: 'A song', key: { tonic: 'C', kind: '' as const }, sound: 'nylon' });
+    const bad: string[] = [], song = (name: string) => ({ slots: [{ name, beats: 4 }], feel: { meter: 4, strum: 'downs', shuffle: false }, bpm: 92, title: 'A song', key: { tonic: 'C', kind: '' as const }, sound: 'nylon' });
     for (const r of ROOTS) for (const s of [...SYMS, '(♭5)', '(♯11)', '(♭9)', '(add♭13)', '7(♭9)']) { const c = chordOf(r + s); if (!c) continue; const back = sheetOfXml(musicXmlOf(song(c.name))).parts[0].bars[0].find(h => h.symbol)?.symbol, b = back ? chordOf(back) : null, set = (x: TypedChord) => [...new Set(x.notes.map(pc))].sort((u, v) => u - v).join();
       if (!b || pc(b.root) !== pc(c.root) || set(b) !== set(c)) bad.push(`${c.name}: in the file ${back}, read as ${b?.name}`); }
     expect(few(bad)).toBe('');

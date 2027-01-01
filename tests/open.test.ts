@@ -19,7 +19,7 @@ import { pcOf } from '../src/models/note';
 
 const bytes = (s: string | Uint8Array) => (typeof s === 'string' ? new TextEncoder().encode(s) : s);
 const file = (name: string, s: string | Uint8Array) => { const b = bytes(s); return { name, arrayBuffer: async () => b.slice().buffer as ArrayBuffer }; };
-const song = (row: string, o: Partial<Song4['feel']> & { key?: Song4['key']; bpm?: number } = {}): Song4 => { const { key = { tonic: 'C', kind: '' }, bpm = 92, ...f } = o, feel = { meter: 4, strum: 'usual', flat: false, shuffle: false, ...f }; return { slots: readSong(row, feel.meter), feel, bpm, sound: 'nylon', key, title: 'A song' }; };
+const song = (row: string, o: Partial<Song4['feel']> & { key?: Song4['key']; bpm?: number } = {}): Song4 => { const { key = { tonic: 'C', kind: '' }, bpm = 92, ...f } = o, feel = { meter: 4, strum: 'usual', shuffle: false, ...f }; return { slots: readSong(row, feel.meter), feel, bpm, sound: 'nylon', key, title: 'A song' }; };
 const best = async (name: string, s: string | Uint8Array) => { const o = await openFile(file(name, s)); return { ...o, t: o.parts[0].take() }; };
 /** the row as names, lengths and repeats, without shapes; and with its strums */
 const strummedRow = (t: { slots: Song4['slots']; meter: number }) => writeSong(t.slots.map(({ grip: _, ...s }) => s), t.meter), row = (t: { slots: Song4['slots']; meter: number }) => strummedRow({ ...t, slots: t.slots.map(({ strum: _, ...s }) => s) });
@@ -67,10 +67,10 @@ describe('a file from another program (F272, COMP-10)', () => {
     const tied = A.replace(/\d+\./g, '-.'), eight = `${A}.4 ${A} ${A} ${A} ${A} ${A} ${A} ${A}`, m = (await best('a.gp', tex(`\\ts 8 4 ${eight} | ${eight} | ${D}.1 ${D}.1 | \\ts 2 4 ${tied.replace(A, D).replace(/\(.*\)/, '(-.5 -.4 -.3 -.2 -.1)')}.2 | \\ts 6 4 ${A}.4 ${A} ${A} ${A} ${A} ${A} | \\ts 8 4 ${eight}`))).t;
     expect(m.meter).toBe(8); const bs = barsOf(m.slots, 8); expect([0, 1, 2, 3, 4, 5, 6].map(i => [bs.nth(i).a, bs.nth(i).len])).toEqual([[0, 8], [8, 8], [16, 8], [24, 2], [26, 6], [32, 8], [40, 8]]);
     expect(heard(m)).toBe([...Array(16).keys(), 16, 20, ...[...Array(14).keys()].map(k => 26 + k)].join(' ')); expect(m.told).toEqual([]);
-    const s: Song4 = { slots: m.slots, feel: { meter: 8, strum: m.strum!, flat: true, shuffle: false }, bpm: 100, sound: 'nylon', key: { tonic: 'G', kind: '' }, title: 'A song' }; for (const [n, f] of [['b.gp', guitarProOf(s)], ['b.musicxml', musicXmlOf(s)]] as const) { const b = (await best(n, f)).t; expect([b.meter, strummedRow(b)], n).toEqual([8, strummedRow(m)]); expect(heard(b)).toBe(heard(m)); }
+    const s: Song4 = { slots: m.slots, feel: { meter: 8, strum: m.strum!, shuffle: false }, bpm: 100, sound: 'nylon', key: { tonic: 'G', kind: '' }, title: 'A song' }; for (const [n, f] of [['b.gp', guitarProOf(s)], ['b.musicxml', musicXmlOf(s)]] as const) { const b = (await best(n, f)).t; expect([b.meter, strummedRow(b)], n).toEqual([8, strummedRow(m)]); expect(heard(b)).toBe(heard(m)); }
   });
   /** every stroke the Composer plays: when, in beats, and its notes, lowest first ("x": muted) */
-  const heard = (t: { slots: Song4['slots']; meter: number; strum: string | null; shuffle: boolean }) => schedule(timed(readSong(writeSong(t.slots, t.meter), t.meter), passes(t.slots), { meter: t.meter, strum: t.strum ?? 'usual', flat: true, shuffle: t.shuffle }), 0, barsOf(t.slots, t.meter)).notes.map(n => `${n.at}${n.dead ? 'x' : ''}`).join(' ');
+  const heard = (t: { slots: Song4['slots']; meter: number; strum: string | null; shuffle: boolean }) => schedule(timed(readSong(writeSong(t.slots, t.meter), t.meter), passes(t.slots), { meter: t.meter, strum: t.strum ?? 'usual', shuffle: t.shuffle }), 0, barsOf(t.slots, t.meter)).notes.map(n => `${n.at}${n.dead ? 'x' : ''}`).join(' ');
   const G = '(3.6 2.5 0.4 0.3 3.2 3.1)', D = '(5.5 4.4 0.3 5.2 5.1)', X = '(x.5 x.4 x.3 x.2 x.1)';
   it('F285: a chord with no plain name keeps its shape and is played, through a link too', async () => {
     const { t } = await best('a.gp', tex(`${G}.2 ${G}.2 | ${D}.2 ${D}.2`)); expect(t.slots.map(s => [s.name, s.grip && gripText(s.grip)])).toEqual([['G', '320033'], ['Dadd9add11', 'x54055']]);
@@ -88,7 +88,7 @@ describe('a file from another program (F272, COMP-10)', () => {
   it('F295: a chord slid into is not struck: its strings ring on at the new frets; kept in a link and in saved files; a slide that is picked, or not of the whole hand, is a stroke', async () => {
     const A = '(3.5{SL} 2.4{SL} 0.3 3.2{SL} 3.1{SL})', a = '(3.5 2.4 0.3 3.2 3.1)', B = '(5.5 4.4 0.3 5.2 5.1)', bar = (x: string) => tex(`${a}.4 ${a}.8 ${a} ${a} ${a} ${x}.8 ${B}.8 | ${B}.4 ${B} ${B} ${B}`);
     const o = await best('a.gp', bar(A.replace(/SL/g, 'sl'))), t = o.t; expect(heard(t)).toBe('0 1 1.5 2 2.5 3 4 5 6 7'); expect(writeSong(t.slots, 4)).toMatch(/^Cadd9\.3h\.x32033_.*Dadd9add11\.4h\.x54055\.sl$/); expect(t.slots.map(s => !!s.slid)).toEqual([false, true]);
-    const feel = { meter: 4 as const, strum: t.strum!, flat: true, shuffle: false }, plan = schedule(timed(t.slots, passes(t.slots), feel), 0, 4).notes.find(n => n.at === 3)!; expect(plan.bends).toEqual([[[0.5, 2]], [[0.5, 2]], [], [[0.5, 2]], [[0.5, 2]]]); expect(plan.rings).toEqual([1, 1, 1, 1, 1]);
+    const feel = { meter: 4 as const, strum: t.strum!, shuffle: false }, plan = schedule(timed(t.slots, passes(t.slots), feel), 0, 4).notes.find(n => n.at === 3)!; expect(plan.bends).toEqual([[[0.5, 2]], [[0.5, 2]], [], [[0.5, 2]], [[0.5, 2]]]); expect(plan.rings).toEqual([1, 1, 1, 1, 1]);
     const s: Song4 = { slots: t.slots, feel, bpm: 100, sound: 'nylon', key: { tonic: 'G', kind: '' }, title: 'A song' }; for (const [n, f] of [['b.gp', guitarProOf(s)], ['b.musicxml', musicXmlOf(s)]] as const) { const b = (await best(n, f)).t; const as = (x: typeof t) => x.slots.map(y => [y.beats, gripText(y.grip!), !!y.slid, y.strum]); expect([b.strum, as(b)], n).toEqual([t.strum, as(t)]); expect(heard(b)).toBe(heard(t)); }
     // (as in the song it was found in: bars of eight, the second half's strum ending in muted strokes, one of them where the chord comes in)
     const w = (await best('a.gp', tex(`\\ts 8 4 ${a}.4 ${a}.8 ${a} ${a} ${a} ${A.replace(/SL/g, 'sl')}.8 ${B}.4 ${B}.8 ${B} ${B} ${B} ${B} ${X}.8 ${X}`))).t; expect(t.slots[1].slid).toBe(true); expect(heard(w)).toBe('0 1 1.5 2 2.5 3 4.5 5 5.5 6 6.5 7x 7.5x');
@@ -161,7 +161,7 @@ describe('a file from another program (F272, COMP-10)', () => {
   it('what is no song says so', async () => {
     for (const [n, b] of [['a.pdf', 'x'], ['a.mid', 'x'], ['a.gp5', 'nonsense'], ['a.gp', 'nonsense'], ['a.musicxml', '<html/>'], ['a.xml', 'not xml'], ['a.mxl', 'PK']] as const) await expect(openFile(file(n, b)), n).rejects.toBeInstanceOf(Unread);
   });
-  it('F312: a chord no hand holds is in the file by name and by its notes, and comes back; so does a triad played a note at a time', async () => {
+  it('F312: a chord no hand holds is in the file by name and by its notes, and comes back; so does a shape on three strings', async () => {
     for (const r of ['C_Ab7#5#9_C', 'C_E7b9/G#_Am', 'C_Cm11b5_F', 'C_C11/E_F', 'Dm.2_Cm11/G.2_C', 'C_F.4.xx321x', 'C_F.2.xx321x_G.2.xx543x_C', 'C_F.1.xx321x_G.3_C', 'F.4.xxx565']) { const s = song(r), was = s.slots.map(x => heardAs(x)?.join()).join(' ');
       for (const [n, f] of [['a.gp', guitarProOf(s)], ['a.musicxml', musicXmlOf(s)]] as const) { const { t } = await best(n, f); expect(row(t), `${n} ${r}`).toBe(row({ slots: s.slots, meter: 4 })); expect(t.slots.map(x => heardAs(x)?.join()).join(' '), `${n} ${r}`).toBe(was); expect(t.slots.map(isTriad), `${n} ${r}`).toEqual(s.slots.map(isTriad)); expect(t.slots.some(x => x.strum), `${n} ${r}`).toBe(false); expect(t.told, `${n} ${r}`).toEqual([]); } }
   });

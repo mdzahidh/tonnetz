@@ -34,3 +34,11 @@ export function inRows(need: number[], lens: number[], room: number): { per: num
   }
   return { per, widths };
 }
+
+/** how far down each lowest note stands in the bass line, from the highest, in the height there is (F346): a note is always at the same height and a higher one higher.
+ *  Each change gets a height that can be seen, and only what is left is shared by the size of the steps, so one wide leap in a song does not flatten the rest */
+export function bassHeights(pitches: number[], room: number, least = 5): Map<number, number> {
+  const ps = [...new Set(pitches)].sort((a, b) => b - a), n = ps.length - 1; if (n < 1) return new Map(ps.map(p => [p, room / 2]));
+  const each = Math.min(least, room / n), left = room - each * n;
+  return new Map(ps.map((p, i) => [p, each * i + left * (ps[0] - p) / (ps[0] - ps[n])]));
+}

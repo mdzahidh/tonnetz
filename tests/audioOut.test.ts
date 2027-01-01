@@ -1,6 +1,6 @@
 // DO-31: the way out to the speakers comes back after the system has taken it away (F275).
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { audioOut } from '../src/view/audioOut';
+import { audioOut, runAhead } from '../src/view/audioOut';
 
 class Ctx { currentTime = 0; state = 'running'; woken = 0; closed = false;
   constructor() { made.push(this); }
@@ -33,5 +33,12 @@ describe('the way out to the speakers (F275)', () => {
     vi.stubGlobal('navigator', { audioSession: session, maxTouchPoints: 5 }); audioOut(() => {})(); expect(session.type).toBe('playback');
     vi.stubGlobal('window', { AudioContext: class { constructor() { throw new Error('too many'); } } }); expect(audioOut(() => {})()).toBeNull();
     vi.stubGlobal('window', {}); expect(audioOut(() => {})()).toBeNull();
+  });
+});
+describe('a clock that runs ahead of the sound (F281, F353)', () => {
+  it('the way out is replaced at the next click once its clock has run ahead of the time gone by: what it makes would be heard late', () => { const out = audioOut(() => {}), a = out(); pass(4000); expect(out()).toBe(a); pass(4000); made[0].currentTime += 0.65; expect(out()).not.toBe(a); });
+  it('a steady clock, its small steps and a stop are no delay; what it has counted beyond the time gone by is', () => {
+    const a = runAhead(); expect(a(10, 100)).toBe(0); expect(a(11.03, 101)).toBe(0); expect(a(11.03, 106)).toBe(0); expect(a(12.03, 107)).toBe(0);
+    expect(a(13.68, 108)).toBeCloseTo(0.65, 5); expect(a(14.68, 109)).toBeCloseTo(0.65, 5); let last = 0; for (let t = 1; t < 20; t++) { const v = a(14.68 + t * 1.09, 109 + t); expect(v).toBeGreaterThan(last); last = v; }
   });
 });

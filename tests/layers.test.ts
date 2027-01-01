@@ -67,7 +67,7 @@ describe('one set of models for everything that is said (SAY-10)', () => {
     expect(who(/CDEFGAB|'C', ?'D', ?'E', ?'F'/)).toEqual(['models/note.ts']);
     expect(who(/'C', ?'(C♯|D♭)', ?'D'|'A', ?'(A♯|B♭)', ?'B'/)).toEqual(['models/note.ts', 'models/scales.ts'].filter(f => who(/'C', ?'(C♯|D♭)'/).includes(f)));
     expect(who(/\[0, ?2, ?4, ?5, ?7, ?9, ?11\]/)).toEqual(['models/note.ts']);
-    expect(who(/\[0, ?2, ?3, ?5, ?7, ?8, ?1[01]\]/)).toEqual(['models/scales.ts']);
+    expect(who(/\[0, ?2, ?3, ?5, ?7, ?8, ?1[01]\]/)).toEqual([]);   // (the minor scales and the modes are worked out from the major one: F344)
     expect(who(/'I', ?'(♭II', ?')?II', ?'(♭III', ?')?III'/)).toEqual(['models/numerals.ts']);
     // (the blues' scale, its pentatonics and its form: F339)
     expect(who(/\[0, ?3, ?5, ?(6, ?)?7, ?10\]|\[0, ?2, ?4, ?7, ?9\]/)).toEqual(['models/scales.ts']); expect(who(/0, 0, 0, 0, 1, 1, 0, 0/)).toEqual(['models/blues.ts']);

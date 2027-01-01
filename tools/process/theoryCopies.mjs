@@ -72,5 +72,7 @@ export function audited(list = copies(), ledger = JSON.parse(readFileSync(join(R
     const e = ledger.filter(x => x.file === c.file && c.text.startsWith(x.starts ?? '')).sort((a, b) => (b.starts ?? '').length - (a.starts ?? '').length)[0];
     if (e) used.add(e); return { ...c, entry: e };
   });
-  return { held, fresh: held.filter(c => !c.entry), stale: ledger.filter(e => !used.has(e)) };
+  // (one reason for a whole file hides what is added to it: the list of a key's own chords stood under “the order pivots are tried in” until F344. Only a library may say so)
+  const loose = ledger.filter(e => !e.library && (e.starts ?? '').length < 3 && held.filter(c => c.entry === e).length > 1);
+  return { held, loose, fresh: held.filter(c => !c.entry), stale: ledger.filter(e => !used.has(e)) };
 }

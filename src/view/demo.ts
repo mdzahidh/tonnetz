@@ -5,7 +5,7 @@ import type { Opened } from './openFile';
 import { readSong } from './song';
 
 const VERSE = 'k.Am_Am.4.x02210_Am/G.4.3x2210_Am/F#.4.2x2210_F.4.133211_Am.4.x02210_G.4.320003_D.4.xx0232_E.4.022100_Am.4.x02210_Am/G.4.3x2210_Am/F#.4.2x2210_F.4.133211_Am.4.x02210_G.4.320003_C.4.x32010_E.4.022100';
-const BRIDGE = 'k.A_s.D-DuUDuU_x2_A.4.x02220_C#m.4.x46654_F#m.4.244222_C#m.4.x46654_Bm.8.x24432_E.8.022100_end';
+const BRIDGE = 'k.A_s.D-dU-UdU_x2_A.4.x02220_C#m.4.x46654_F#m.4.244222_C#m.4.x46654_Bm.8.x24432_E.8.022100_end';
 export const DEMO = `${VERSE}_${BRIDGE}`;
 const NOTE = 'Press play. In the verse A and C stay on top while the bass walks down, A, G, F♯, F: follow it in the row under the chords. At bar 17 the bridge turns from A minor to A major, the same home with a brighter 3rd, and the map turns with it. The strumming is ours, not the record’s.';
 export const demo: Opened = { name: 'While My Guitar Gently Weeps', key: null, parts: [{ name: 'by George Harrison, for the Beatles: verse and bridge', chords: 0,

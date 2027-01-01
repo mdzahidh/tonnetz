@@ -2,9 +2,10 @@
 // is heard is what is said: from chord to chord each voice moves as the app's voice line says (voiceMoves), over the
 // chord's bass. `voicing` is pure; the rest is Web Audio, one source a note.
 import { midiHz } from '../models/pitch';
-import { audioOut } from './audioOut';
+import { audioOut, runAhead } from './audioOut';
 import { arriving, guitar, nearest } from './guitars';
 import { capo } from './capo';
+import { chuck } from './chuck';
 import { onBar, ruled, type Count } from './bars';
 import { strummed, swung, type Strum } from './strum';
 import { pcOf } from '../models/note';
@@ -57,23 +58,15 @@ type Live = Set<AudioScheduledSourceNode>;
 const SLIDE = 0.08;
 function glide(p: AudioParam, from: number, t: number, bends: [number, number][]) { let now = from; for (const [at, to] of bends) { p.setValueAtTime(now, Math.max(t, at - SLIDE)); now = from * 2 ** (to / 12); p.exponentialRampToValueAtTime(now, Math.max(t + 0.01, at)); } }
 /** one note on the guitar chosen, let ring for its time and then stopped by the hand; false: there is none, the synth plays it */
-function pluck(c: AudioContext, bus: AudioNode, live: Live, midi: number, t: number, dur: number, loud: number, bends: [number, number][] = []): boolean {
+function pluck(c: AudioContext, bus: AudioNode, live: Live, midi: number, t: number, dur: number, loud: number, bends: [number, number][] = [], /** the hand that stops it falls on the strings (a muted stroke): at once, not let go of */ slapped = false): boolean {
   const gt = guitar(); if (!gt) return false;
   const n = nearest(gt.notes, midi), rate = 2 ** ((midi - n.key) / 12), x = c.createBufferSource(), g = c.createGain(), end = Math.min(t + dur, t + (n.end - n.at) / (rate * 2 ** (Math.max(0, ...bends.map(b => b[1])) / 12)));
-  x.buffer = gt.buffer; x.playbackRate.value = rate; glide(x.playbackRate, rate, t, bends); g.gain.setValueAtTime(loud, t); g.gain.setValueAtTime(loud, Math.max(t, end - 0.03)); g.gain.linearRampToValueAtTime(0, end + 0.07);
+  x.buffer = gt.buffer; x.playbackRate.value = rate; glide(x.playbackRate, rate, t, bends); g.gain.setValueAtTime(loud, t); g.gain.setValueAtTime(loud, Math.max(t, slapped ? end - 0.005 : end - 0.03)); g.gain.linearRampToValueAtTime(0, end + (slapped ? 0.015 : 0.07));
   x.connect(g); g.connect(bus); x.start(t, n.at); x.stop(end + 0.1); live.add(x); x.onended = () => { live.delete(x); g.disconnect(); };
   return true;
 }
 /** how long a guitar on its way is waited for: then the synth plays, and the guitar takes over when it has come */
 const PATIENCE = 3000;
-/** a muted stroke, the hand lying on the strings: a short scrape, brighter upward, with a trace of the notes under it. */
-let scrape: AudioBuffer | null = null;
-function chuck(c: AudioContext, bus: AudioNode, live: Live, ms: number[], t: number, up: boolean, loud: number) {
-  if (!scrape || scrape.sampleRate !== c.sampleRate) { scrape = c.createBuffer(1, Math.round(c.sampleRate * 0.09), c.sampleRate); const d = scrape.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * Math.exp(-i / c.sampleRate / 0.014); }
-  const x = c.createBufferSource(), f = c.createBiquadFilter(), g = c.createGain(); x.buffer = scrape; f.type = 'bandpass'; f.frequency.value = up ? 2400 : 1700; f.Q.value = 0.8; g.gain.value = 1.5 * loud;
-  x.connect(f); f.connect(g); g.connect(bus); x.start(t); live.add(x); x.onended = () => { live.delete(x); g.disconnect(); };
-  ms.forEach((m, k) => pluck(c, bus, live, m, t + (up ? ms.length - 1 - k : k) * 0.005, 0.02, 0.3 * loud));
-}
 /** begun at once, or when the guitar chosen has come; the way to stop it, before or after */
 function whenReady(begin: () => (() => void) | null, stopped: () => void): () => void {
   const w = arriving(); if (!w) return begin() ?? (() => {});
@@ -112,16 +105,9 @@ export function playChords(chords: Sounding[], step: (i: number | null) => void,
 
 // ---------------------------------------------------------------- in time (the Composer)
 /** `start`: the beat it stands at on the timeline, where a repeat plays it at another (the metronome counts the bars as written) */
-export interface Timed { notes: number[] | null; beats: number; start?: number; /** a note at a time, not together (a triad, F211) */ broken?: boolean; /** the strokes of a bar it is strummed with; none: struck once (F212) */ strum?: Strum | null; /** only as that pattern has it (one's own, F276) */ exact?: boolean; /** slid into from the one before, its strings still ringing, not struck (F295) */ slid?: boolean; /** held on from the one before, not struck (F296); where the playing starts in it, it is */ held?: true; /** its eighths long and short (F213) */ shuffle?: boolean; /** its length as written, where a shuffle moves an end of it (F269) */ written?: number }
+export interface Timed { notes: number[] | null; beats: number; start?: number; /** the strokes of a bar it is strummed with; none: struck once (F212) */ strum?: Strum | null; /** only as that pattern has it (one's own, F276) */ exact?: boolean; /** slid into from the one before, its strings still ringing, not struck (F295) */ slid?: boolean; /** held on from the one before, not struck (F296); where the playing starts in it, it is */ held?: true; /** its eighths long and short (F213) */ shuffle?: boolean; /** its length as written, where a shuffle moves an end of it (F269) */ written?: number }
 /** what sounds together: from the lowest note, or on an upstroke from the highest; `rings`: how long each, where they differ */
 export interface Sound { at: number; beats: number; ms: number[]; rings?: number[]; up?: boolean; loud?: number; /** the strings muted (a chuck): no pitch to speak of */ dead?: true; /** where each string slides to another pitch: when, in beats from the stroke, and to how many half steps from its own (F295) */ bends?: [at: number, to: number][][] }
-/** three notes one at a time, up and back (low, middle, high, middle) in eighth notes, begun afresh with each chord; quicker in a chord too short for all
- *  three. Each rings until its string is struck again. In a shuffle one that comes in off the beat (`off`) is on it with its second
- *  note; `written`: its length on the page, where the shuffle moved an end of it */
-export function broken(ms: number[], beats: number, shuffle = false, off = false, written = beats): { at: number; beats: number; m: number }[] {
-  const eighths = written >= 1.5, step = eighths ? 0.5 : beats / 3, n = eighths ? Math.floor(written / step + 1e-6) : 3, of = (k: number) => [0, 1, 2, 1][k % 4], ks = [...Array(n).keys()], time = (k: number) => (shuffle && eighths && off ? (k ? 1 / 3 + swung(k - 1, step, true) : 0) : swung(k, step, shuffle && eighths));
-  return ks.map(k => { const next = ks.find(j => j > k && of(j) === of(k)); return { at: time(k), beats: (next === undefined ? beats : time(next)) - time(k), m: ms[of(k)] }; });
-}
 /** a string rings till it is struck again, over the barline too, while the chord stays the one it is: where its next bar begins with a rest, or
  *  with a stroke that leaves the bass out, the last stroke before is still heard (F294); and into a chord slid to, at its new pitch (F295). `end`: where each slot ends; `slid`: which are slid into */
 function ringOver(slots: Timed[], hits: Sound[][], end: number[], slid: boolean[]) {
@@ -136,7 +122,7 @@ function ringOver(slots: Timed[], hits: Sound[][], end: number[], slid: boolean[
 export function schedule(slots: Timed[], from: number, meter: Count): { notes: Sound[]; clicks: { at: number; first: boolean }[]; end: number } {
   const bs = ruled(meter); let t = 0, last: Sound[] = []; const ends: number[] = [], slid: boolean[] = [];
   /** a slot's strokes; `on`: slid into, the strings of the one before still ringing */
-  const struck = (s: Timed, on: boolean): Sound[] => { const a = t; t += s.beats; ends.push(t - from); const b = Math.max(a, from); if (s.notes?.length === 3 && s.broken) return broken(s.notes, s.beats, s.shuffle, (s.start ?? a) % 1 > 1e-6, s.written).filter(x => a + x.at >= from - 1e-6).map(x => ({ at: a + x.at - from, beats: x.beats, ms: [x.m] })); if (on && !s.strum) return []; if (s.notes && s.strum && t > b && !(s.held && from >= a)) return strummed(s.notes, s.start ?? a, s.beats, s.strum, bs, b - a, s.exact && (on || !s.slid), on).map(h => ({ ...h, at: a + h.at - from })); return s.notes && t > b ? [{ at: b - from, beats: t - b, ms: s.notes }] : []; };
+  const struck = (s: Timed, on: boolean): Sound[] => { const a = t; t += s.beats; ends.push(t - from); const b = Math.max(a, from); if (on && !s.strum) return []; if (s.notes && s.strum && t > b && !(s.held && from >= a)) return strummed(s.notes, s.start ?? a, s.beats, s.strum, bs, b - a, s.exact && (on || !s.slid), on).map(h => ({ ...h, at: a + h.at - from })); return s.notes && t > b ? [{ at: b - from, beats: t - b, ms: s.notes }] : []; };
   const hits = slots.map(s => { const on = !!s.slid && !!last.length && !last[last.length - 1].dead; slid.push(on); return (last = struck(s, on)); });
   ringOver(slots, hits, ends, slid); const notes = hits.flat();
   const clicks: { at: number; first: boolean }[] = []; let u = 0;
@@ -169,13 +155,13 @@ export function playSong(slots: Timed[], o: TimedPlay): (() => void) | null {
 /** one shape on the guitar as it is held, struck once and let ring: its notes from the lowest string up (F230); `done` when it is over */
 export const playShape = (ms: number[], done: () => void) => playSong([{ notes: ms, beats: 3 }], { bpm: 60, meter: 3, from: 0, click: () => false, again: () => false, tick: () => false, done });
 function runSong(a: { c: AudioContext; bus: GainNode }, slots: Timed[], o: TimedPlay): () => void {
-  interface Round { t0: number; from: number; plan: ReturnType<typeof schedule>; live: Live; note: number; tick: number }
+  interface Round { t0: number; from: number; plan: ReturnType<typeof schedule>; live: Live; note: number; tick: number; /** when a hand falls on the strings, in thousandths of a beat */ mutes: Set<number> }
   const { c, bus } = a, beat = 60 / o.bpm;
-  let over = false, raf = 0, lag: number | null = null, cost = 0.03;
+  let over = false, raf = 0, lag: number | null = null, cost = 0.03; const unheard = runAhead();
   // (after the next paint: how long the chord took from the frame that drew it)
   const paint = new MessageChannel(); let drawnAt = 0;
   paint.port1.onmessage = () => { cost += (Math.min(0.15, (performance.now() - drawnAt) / 1000) - cost) * 0.4; };
-  const lay = (t0: number, from: number): Round => { const r = { t0, from, plan: schedule(slots, from, o.meter), live: new Set() as Live, note: 0, tick: 0 }; feed(r); return r; };
+  const lay = (t0: number, from: number): Round => { const plan = schedule(slots, from, o.meter), r = { t0, from, plan, live: new Set() as Live, note: 0, tick: 0, mutes: new Set(plan.notes.filter(n => n.dead).map(n => Math.round(n.at * 1000))) }; feed(r); return r; };
   /** its notes and clicks up to a little ahead of the clock */
   const feed = (r: Round) => {
     const { t0, plan, live } = r, far = c.currentTime + AHEAD;
@@ -183,7 +169,7 @@ function runSong(a: { c: AudioContext; bus: GainNode }, slots: Timed[], o: Timed
       const x = c.createOscillator(), g = c.createGain(); if (w) x.setPeriodicWave(w); x.frequency.value = hz; glide(x.frequency, hz, t, bends); shape(g.gain);
       x.connect(g); g.connect(bus); x.start(t); x.stop(to); live.add(x); x.onended = () => { live.delete(x); g.disconnect(); };
     };
-    for (let n = plan.notes[r.note]; n && t0 + n.at * beat < far; n = plan.notes[++r.note]) { const { ms, at, beats, rings, up, loud = 1, dead } = n; if (dead) { if (t0 + at * beat > c.currentTime - 0.05) chuck(c, bus, live, ms, t0 + at * beat, !!up, loud); } else if (t0 + (at + beats) * beat > c.currentTime) ms.forEach((m, k) => { const t = t0 + at * beat + (up ? ms.length - 1 - k : k) * 0.012, dur = (rings?.[k] ?? beats) * beat, l = loud * (k || up ? 1 : 1.2), bends = (n.bends?.[k] ?? []).map(([b, to]): [number, number] => [t0 + (at + b) * beat, to]); if (pluck(c, bus, live, m, t, dur, l, bends)) return;
+    for (let n = plan.notes[r.note]; n && t0 + n.at * beat < far; n = plan.notes[++r.note]) { const { ms, at, beats, rings, up, loud = 1, dead } = n; if (dead) { if (t0 + at * beat > c.currentTime - 0.05) chuck(c, bus, live, ms, t0 + at * beat, !!up, loud); } else if (t0 + (at + beats) * beat > c.currentTime) ms.forEach((m, k) => { const t = t0 + at * beat + (up ? ms.length - 1 - k : k) * 0.012, dur = (rings?.[k] ?? beats) * beat, l = loud * (k || up ? 1 : 1.2), bends = (n.bends?.[k] ?? []).map(([b, to]): [number, number] => [t0 + (at + b) * beat, to]); if (pluck(c, bus, live, m, t, dur, l, bends, r.mutes.has(Math.round((at + (rings?.[k] ?? beats)) * 1000)))) return;
       osc(midiHz(m), t, t + dur + 0.1, g => { g.setValueAtTime(0, t); g.linearRampToValueAtTime(loud * (k || up ? 0.6 : 0.95), t + 0.01); g.exponentialRampToValueAtTime(Math.max(0.02, loud * 0.6 * 0.5 ** dur), t + Math.max(0.02, dur * 0.94)); g.linearRampToValueAtTime(0, t + dur + 0.04); }, wave!, bends); }); }
     for (let q = plan.clicks[r.tick]; q && t0 + q.at * beat < far; q = plan.clicks[++r.tick]) { const t = t0 + q.at * beat; if (!o.click() || t < c.currentTime - 0.05) continue; osc(q.first ? 1760 : 1175, t, t + 0.06, g => { g.setValueAtTime(q.first ? 0.8 : 0.5, t); g.exponentialRampToValueAtTime(0.001, t + 0.05); }); }
   };
@@ -199,7 +185,7 @@ function runSong(a: { c: AudioContext; bus: GainNode }, slots: Timed[], o: Timed
     rounds.forEach(feed);
   };
   // (the clock standing still, the sound taken away by the system: over, not playing in silence)
-  const timer = window.setInterval(() => { stood = c.currentTime === was ? stood + 1 : 0; was = c.currentTime; if (stood > 15) stopNow?.(); else ahead(); }, 200);
+  const timer = window.setInterval(() => { unheard(c.currentTime, performance.now() / 1000); stood = c.currentTime === was ? stood + 1 : 0; was = c.currentTime; if (stood > 15) stopNow?.(); else ahead(); }, 200);
   const halt = () => { if (over) return; over = true; stopNow = null; cancelAnimationFrame(raf); clearInterval(timer); paint.port1.close(); const t = c.currentTime;
     bus.gain.setValueAtTime(1, t); bus.gain.linearRampToValueAtTime(0, t + 0.05); rounds.forEach(r => drop(r, t + 0.06)); };
   const frame = () => {
@@ -208,7 +194,7 @@ function runSong(a: { c: AudioContext; bus: GainNode }, slots: Timed[], o: Timed
     // (until sound comes out, Chrome reports no delay at all: the first chord would be lit before it is heard)
     if (lag === null && c.outputLatency === 0 && c.currentTime < rounds[0].t0 + 0.2) { raf = requestAnimationFrame(frame); return; }
     // (the delay read smoothly: a device reports it in steps, and the marker would shake)
-    const d = c.currentTime - heard(c); lag = lag === null || Math.abs(d - lag) > 0.08 ? d : lag + (d - lag) * 0.1;
+    const more = unheard(c.currentTime, performance.now() / 1000), d = Math.max(c.currentTime - heard(c), more && more + (c.baseLatency || 0)); lag = lag === null || Math.abs(d - lag) > 0.08 ? d : lag + (d - lag) * 0.1;
     const now = c.currentTime - lag + 1 / 60;      // (drawn now, seen a frame later)
     while (rounds[1] && now >= rounds[1].t0) rounds.shift();
     const r = rounds[0], at = (now - r.t0) / beat;

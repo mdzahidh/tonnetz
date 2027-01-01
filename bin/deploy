@@ -2,7 +2,7 @@
 # Deploy: the working branch → main. Everything must pass first: the tests, ui-check in both browsers, and the
 # audit (no High finding open). Then main fast-forwards to the working branch and both are pushed; GitHub
 # Actions builds main and publishes it to GitHub Pages (.github/workflows/deploy.yml). Only when Zahid says so.
-# A check that has already passed on exactly this code is not run again (it says so): run the checks, then deploy.
+# Also the trials with false models (bin/mutants). A check that has already passed on exactly this code is not run again (it says so): run the checks, then deploy.
 #   bin/deploy            check, then deploy: the full ui-check (every scenario, all 24 keys) in both browsers
 #   bin/deploy --quick    check, then deploy: the ui-check's smoke set only (the main paths a user takes), in both
 #                         browsers; the tests and the audit are the same. For a small change; the nightly runs the rest
@@ -22,6 +22,8 @@ if [ "$(git rev-parse main)" = "$(git rev-parse "$branch")" ]; then echo "main i
 done_on() { node tools/process/passed.mjs has "$@"; }
 echo "== tests"
 done_on test || bash bin/test
+echo "== the models made wrong on purpose (SAY-13)"
+done_on mutants || bash bin/mutants --checks || { echo "error: a part of the app does not follow the models, or no check notices a false one" >&2; exit 1; }
 echo "== ui-check ($ui)"
 ok=()
 for b in webkit chromium; do

@@ -3,32 +3,35 @@
 // Pure: no DOM.
 import { fixed } from './fixed';
 import { mod } from '../core/cd';
-import { MAJOR, halfStepsUp, lettersUp, pretty, spellUp, writtenOut, pcOf } from './note';
+import { MAJOR, accidentals, halfStepsUp, lettersUp, pretty, spellUp, writtenOut, pcOf } from './note';
 
 /** the modes that can be home (Locrian's own chord is diminished: it is a scale over iiø7, not a home) */
 export type ModeName = 'dorian' | 'phrygian' | 'lydian' | 'mixolydian';
 export const MODE_NAMES: ModeName[] = ['dorian', 'phrygian', 'lydian', 'mixolydian'];
 export const isMode = (s: string): s is ModeName => (MODE_NAMES as string[]).includes(s);
-/** each mode's place in its major scale (Dorian on the 2nd note), the quality of its home chord, its scale above home, and
- *  the note that sets it apart from plain major or minor: letter steps, half steps, its number */
-export const MODE: Record<ModeName, { at: number; kind: '' | 'm'; scale: number[]; own: [number, number, string] }> = {
-  dorian: { at: 1, kind: 'm', scale: [0, 2, 3, 5, 7, 9, 10], own: [5, 9, '6'] },
-  phrygian: { at: 2, kind: 'm', scale: [0, 1, 3, 5, 7, 8, 10], own: [1, 1, '♭2'] },
-  lydian: { at: 3, kind: '', scale: [0, 2, 4, 6, 7, 9, 11], own: [3, 6, '♯4'] },
-  mixolydian: { at: 4, kind: '', scale: [0, 2, 4, 5, 7, 9, 10], own: [6, 10, '♭7'] },
-};
 /** the seven modes of the major scale, from its 1st degree to its 7th */
 export const SEVEN_MODES = ['Ionian', 'Dorian', 'Phrygian', 'Lydian', 'Mixolydian', 'Aeolian', 'Locrian'];
+/** the major scale's notes from another of them (0: itself), in half steps above it */
+const from = (i: number) => MAJOR.map((_, d) => mod(MAJOR[(i + d) % 7] - MAJOR[i], 12)), raised = (l: number[], ...ds: number[]) => l.map((f, d) => (ds.includes(d + 1) ? f + 1 : f));
+/** the minor scales, in half steps above the tonic: natural (the major scale from its 6th), with its 7th raised, with its 6th and 7th raised */
+export const MINOR = from(5), HARMONIC = raised(MINOR, 7), MELODIC = raised(MINOR, 6, 7);
 /** a mode of the major scale by its degree (0 Ionian): its steps, the plain scale of its kind, major or minor, and which of its degrees differ from that (Dorian: the 6th) */
 export function modeOn(i: number) {
-  const steps = MAJOR.map((_, d) => mod(MAJOR[(i + d) % 7] - MAJOR[i], 12)), plain = steps[2] === 4 ? MAJOR : MINOR;
+  const steps = from(i), plain = steps[2] === 4 ? MAJOR : MINOR;
   return { name: SEVEN_MODES[i], steps, kind: (steps[2] === 4 ? '' : 'm') as '' | 'm', fifth: steps[4], own: steps.flatMap((f, d) => (f !== plain[d] ? [d] : [])) };
 }
+/** the modes of one home (parallel modes): the same 1 and seven scales on it, in the order of the degrees of the major key each is from (Ionian on its 1st, Dorian on its 2nd …). Each with the
+ *  quality of its home chord; the major key whose notes it has (its `parent`; `written`: that key is written so, not only heard); and what it changes in the plain major or minor
+ *  scale on the same 1, as degrees counted against the major scale */
+export const parallelModes = (tonic: string) => SEVEN_MODES.map((_, i) => { const m = modeOn(i), notes = m.steps.map((f, d) => spellUp(tonic, d, f)), plain = m.kind ? MINOR : MAJOR, parent = notes[(7 - i) % 7], say = (l: number[]) => m.own.map(d => accidentals(l[d] - MAJOR[d]) + (d + 1)), written = WRITTEN_MAJOR.includes(parent);
+  return { name: m.name, notes, quality: m.fifth === 6 ? 'Diminished' : m.kind ? 'Minor' : 'Major', kind: m.kind, parent: written ? parent : MAJOR_TONICS[pcOf(parent)], written, was: say(plain), is: say(m.steps) }; });
 export const modeLabel = (m: ModeName) => m[0].toUpperCase() + m.slice(1);
+/** each mode's place in its major scale (Dorian on the 2nd note), the quality of its home chord, its scale above home, and
+ *  the note that sets it apart from plain major or minor: letter steps, half steps, its number */
+export const MODE = Object.fromEntries(MODE_NAMES.map(m => { const at = SEVEN_MODES.indexOf(modeLabel(m)), { steps, kind, own: [d] } = modeOn(at);
+  return [m, { at, kind, scale: steps, own: [d, steps[d], accidentals(steps[d] - MAJOR[d]) + (d + 1)] }]; })) as Record<ModeName, { at: number; kind: '' | 'm'; scale: number[]; own: [number, number, string] }>;
 /** the two pentatonics, in half steps above the root */
 export const MINOR_PENTA = [0, 3, 5, 7, 10], MAJOR_PENTA = [0, 2, 4, 7, 9];
-/** the minor scales, in half steps above the tonic: natural, with its 7th raised, with its 6th and 7th raised */
-export const MINOR = [0, 2, 3, 5, 7, 8, 10], HARMONIC = [0, 2, 3, 5, 7, 8, 11], MELODIC = [0, 2, 3, 5, 7, 9, 11];
 /** half steps from the parent major's tonic up to the mode's home */
 export const modeStep = (m: ModeName) => MAJOR[MODE[m].at];
 /** the seven notes of a home, in half steps above it: major, natural minor, or the mode */

@@ -8,9 +8,9 @@ Where it goes
 Common chords to play after C.
   F | Leaving home | As in You Shook Me All Night Long (Angus and Malcolm Young) and I Love Rock ’n’ Roll (Joan Jett). | keeps C · E → F (+1), G → A (+2)
   G | Straight to the tension chord | As in You Shook Me All Night Long (Angus and Malcolm Young) and Crazy Train (Randy Rhoads). | keeps G · C → B (−1), E → D (−2)
-  Am | Its relative: most notes shared, other mood | R | As in Every Breath You Take (Andy Summers) and Purple Rain (Prince). | keeps C–E · G → A (+2)
+  Am | Its relative: most notes shared, other mood | R | Its relative: most notes shared, other mood | As in Every Breath You Take (Andy Summers) and Purple Rain (Prince). | keeps C–E · G → A (+2)
   + Dm | Up a whole step
-  + Em | Home to a stand-in for it | L
+  + Em | Home to a stand-in for it | L | Swap one note: a close neighbor
   + B° | On to a passing chord
   + C7 | Home leans toward the 4 chord
   + F7 | Leaving home
@@ -47,7 +47,7 @@ Where it goes
 Common chords to play after Dm.
   G | The run-up to the tension chord | keeps D · F → G (+2), A → B (+2)
   Am | Rises a 5th: a soft, light move | keeps A · D → C (−2), F → E (−1)
-  F | Used in pop and folk | R | keeps F–A · D → C (−2)
+  F | Used in pop and folk | R | Its relative: most notes shared, other mood | keeps F–A · D → C (−2)
   B° | The run-up to the tension chord | keeps D–F · A → B (+2)
 What leads here
 Chords that lead nicely into Dm.
@@ -98,7 +98,7 @@ Common chords to play after F.
   G | The run-up to the tension chord | As in I Love Rock ’n’ Roll (Joan Jett) and Every Breath You Take (Andy Summers). | F → G (+2), A → B (+2), C → D (+2)
   C | The “amen” ending: a soft way home | home | As in You Shook Me All Night Long (Angus and Malcolm Young) and Crazy Train (Randy Rhoads). | keeps C · F → E (−1), A → G (−2)
   G7 | The run-up to the tension chord | keeps F · A → G (−2), C → B (−1)
-  + Dm | Same job, one more chord before the tension chord | R
+  + Dm | Same job, one more chord before the tension chord | R | Its relative: most notes shared, other mood
   + B° | The run-up to the tension chord
   + B♭ | Falls a 5th: a strong, natural move
 3 more
@@ -166,7 +166,7 @@ Restful: it shares two notes with home and can stand in for it.
 Where it goes
 Common chords to play after Am.
   Dm | Falls a 5th: a strong, natural move | keeps A · C → D (+2), E → F (+1)
-  F | A close neighbor: two notes shared | L | As in With or Without You (The Edge) and Every Breath You Take (Andy Summers). | keeps A–C · E → F (+1)
+  F | A close neighbor: two notes shared | L | Swap one note: a close neighbor | As in With or Without You (The Edge) and Every Breath You Take (Andy Summers). | keeps A–C · E → F (+1)
   G | Straight to the tension chord | As in Purple Rain (Prince). | A → G (−2), C → B (−1), E → D (−2)
   Em | Rises a 5th: a soft, light move | keeps E · A → G (−2), C → B (−1)
 What leads here
@@ -981,9 +981,9 @@ Where it goes
 Common chords to play after E♭.
   A♭ | Leaving home | As in You Shook Me All Night Long (Angus and Malcolm Young) and I Love Rock ’n’ Roll (Joan Jett). | keeps E♭ · G → A♭ (+1), B♭ → C (+2)
   B♭ | Straight to the tension chord | As in You Shook Me All Night Long (Angus and Malcolm Young) and Crazy Train (Randy Rhoads). | keeps B♭ · E♭ → D (−1), G → F (−2)
-  Cm | Its relative: most notes shared, other mood | R | As in Every Breath You Take (Andy Summers) and Purple Rain (Prince). | keeps E♭–G · B♭ → C (+2)
+  Cm | Its relative: most notes shared, other mood | R | Its relative: most notes shared, other mood | As in Every Breath You Take (Andy Summers) and Purple Rain (Prince). | keeps E♭–G · B♭ → C (+2)
   + Fm | Up a whole step
-  + Gm | Home to a stand-in for it | L
+  + Gm | Home to a stand-in for it | L | Swap one note: a close neighbor
   + D° | On to a passing chord
   + E♭7 | Home leans toward the 4 chord
   + A♭7 | Leaving home
@@ -1020,7 +1020,7 @@ Where it goes
 Common chords to play after Fm.
   B♭ | The run-up to the tension chord | keeps F · A♭ → B♭ (+2), C → D (+2)
   Cm | Rises a 5th: a soft, light move | keeps C · F → E♭ (−2), A♭ → G (−1)
-  A♭ | Used in pop and folk | R | keeps A♭–C · F → E♭ (−2)
+  A♭ | Used in pop and folk | R | Its relative: most notes shared, other mood | keeps A♭–C · F → E♭ (−2)
   D° | The run-up to the tension chord | keeps F–A♭ · C → D (+2)
 What leads here
 Chords that lead nicely into Fm.
@@ -1071,7 +1071,7 @@ Common chords to play after A♭.
   B♭ | The run-up to the tension chord | As in I Love Rock ’n’ Roll (Joan Jett) and Every Breath You Take (Andy Summers). | A♭ → B♭ (+2), C → D (+2), E♭ → F (+2)
   E♭ | The “amen” ending: a soft way home | home | As in You Shook Me All Night Long (Angus and Malcolm Young) and Crazy Train (Randy Rhoads). | keeps E♭ · A♭ → G (−1), C → B♭ (−2)
   B♭7 | The run-up to the tension chord | keeps A♭ · C → B♭ (−2), E♭ → D (−1)
-  + Fm | Same job, one more chord before the tension chord | R
+  + Fm | Same job, one more chord before the tension chord | R | Its relative: most notes shared, other mood
   + D° | The run-up to the tension chord
   + D♭ | Falls a 5th: a strong, natural move
 3 more
@@ -1139,7 +1139,7 @@ Restful: it shares two notes with home and can stand in for it.
 Where it goes
 Common chords to play after Cm.
   Fm | Falls a 5th: a strong, natural move | keeps C · E♭ → F (+2), G → A♭ (+1)
-  A♭ | A close neighbor: two notes shared | L | As in With or Without You (The Edge) and Every Breath You Take (Andy Summers). | keeps C–E♭ · G → A♭ (+1)
+  A♭ | A close neighbor: two notes shared | L | Swap one note: a close neighbor | As in With or Without You (The Edge) and Every Breath You Take (Andy Summers). | keeps C–E♭ · G → A♭ (+1)
   B♭ | Straight to the tension chord | As in Purple Rain (Prince). | C → B♭ (−2), E♭ → D (−1), G → F (−2)
   Gm | Rises a 5th: a soft, light move | keeps G · C → B♭ (−2), E♭ → D (−1)
 What leads here
@@ -1956,9 +1956,9 @@ Where it goes
 Common chords to play after F♯m.
   Bm | Leaving home | As in Minor Swing (Django Reinhardt). | keeps F♯ · A → B (+2), C♯ → D (+1)
   C♯ | Straight to the tension chord | keeps C♯ · F♯ → E♯ (−1), A → G♯ (−1)
-  D | Swap one note: a close neighbor | L | As in Crazy on You (Nancy Wilson) and Hallowed Be Thy Name (Dave Murray and Adrian Smith). | keeps F♯–A · C♯ → D (+1)
+  D | Swap one note: a close neighbor | L | Swap one note: a close neighbor | As in Crazy on You (Nancy Wilson) and Hallowed Be Thy Name (Dave Murray and Adrian Smith). | keeps F♯–A · C♯ → D (+1)
   + E | Down a whole step
-  + A | Its relative: most notes shared, other mood | R
+  + A | Its relative: most notes shared, other mood | R | Its relative: most notes shared, other mood
   + C♯m | Leaving home
   + G♯° | Leaving home
   + F♯7 | Home leans toward the 4 chord
@@ -2017,7 +2017,7 @@ Common chords to play after A.
   D | Falls a 5th: a strong, natural move | keeps A · C♯ → D (+1), E → F♯ (+2)
   Bm | Up a whole step | A → B (+2), C♯ → D (+1), E → F♯ (+2)
   E | Rises a 5th: a soft, light move | As in Cemetery Gates (Dimebag Darrell). | keeps E · A → G♯ (−1), C♯ → B (−2)
-  F♯m | Used in blues and pop | home | R | keeps A–C♯ · E → F♯ (+2)
+  F♯m | Used in blues and pop | home | R | Its relative: most notes shared, other mood | keeps A–C♯ · E → F♯ (+2)
 What leads here
 Chords that lead nicely into A.
   E7 | Its own pull chord | keeps E · G♯ → A (+1), B → A (−2), D → C♯ (−1)
@@ -2131,9 +2131,9 @@ Where it goes
 Common chords to play after D.
   E | Up a whole step, rock style | As in Hallowed Be Thy Name (Dave Murray and Adrian Smith). | D → E (+2), F♯ → G♯ (+2), A → B (+2)
   C♯ | Down a half step | As in Sultans of Swing (Mark Knopfler). | D → C♯ (−1), F♯ → E♯ (−1), A → G♯ (−1)
-  Bm | A close neighbor: two notes shared | R | keeps D–F♯ · A → B (+2)
+  Bm | A close neighbor: two notes shared | R | Its relative: most notes shared, other mood | keeps D–F♯ · A → B (+2)
   + A | The “amen” move: a soft landing
-  + F♯m | Used in pop and rock | home | L
+  + F♯m | Used in pop and rock | home | L | Swap one note: a close neighbor
   + G♯° | On to a tense chord
 3 more
 What leads here
@@ -2659,9 +2659,9 @@ Where it goes
 Common chords to play after Am.
   Dm | Leaving home | As in Minor Swing (Django Reinhardt). | keeps A · C → D (+2), E → F (+1)
   E | Straight to the tension chord | keeps E · A → G♯ (−1), C → B (−1)
-  F | Swap one note: a close neighbor | L | As in Crazy on You (Nancy Wilson) and Hallowed Be Thy Name (Dave Murray and Adrian Smith). | keeps A–C · E → F (+1)
+  F | Swap one note: a close neighbor | L | Swap one note: a close neighbor | As in Crazy on You (Nancy Wilson) and Hallowed Be Thy Name (Dave Murray and Adrian Smith). | keeps A–C · E → F (+1)
   + G | Down a whole step
-  + C | Its relative: most notes shared, other mood | R
+  + C | Its relative: most notes shared, other mood | R | Its relative: most notes shared, other mood
   + Em | Leaving home
   + B° | Leaving home
   + A7 | Home leans toward the 4 chord
@@ -2720,7 +2720,7 @@ Common chords to play after C.
   F | Falls a 5th: a strong, natural move | keeps C · E → F (+1), G → A (+2)
   Dm | Up a whole step | C → D (+2), E → F (+1), G → A (+2)
   G | Rises a 5th: a soft, light move | As in Cemetery Gates (Dimebag Darrell). | keeps G · C → B (−1), E → D (−2)
-  Am | Used in blues and pop | home | R | keeps C–E · G → A (+2)
+  Am | Used in blues and pop | home | R | Its relative: most notes shared, other mood | keeps C–E · G → A (+2)
 What leads here
 Chords that lead nicely into C.
   G7 | Its own pull chord | keeps G · B → C (+1), D → C (−2), F → E (−1)
@@ -2834,9 +2834,9 @@ Where it goes
 Common chords to play after F.
   G | Up a whole step, rock style | As in Hallowed Be Thy Name (Dave Murray and Adrian Smith). | F → G (+2), A → B (+2), C → D (+2)
   E | Down a half step | As in Sultans of Swing (Mark Knopfler). | F → E (−1), A → G♯ (−1), C → B (−1)
-  Dm | A close neighbor: two notes shared | R | keeps F–A · C → D (+2)
+  Dm | A close neighbor: two notes shared | R | Its relative: most notes shared, other mood | keeps F–A · C → D (+2)
   + C | The “amen” move: a soft landing
-  + Am | Used in pop and rock | home | L
+  + Am | Used in pop and rock | home | L | Swap one note: a close neighbor
   + B° | On to a tense chord
 3 more
 What leads here

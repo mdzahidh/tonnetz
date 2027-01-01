@@ -10,7 +10,7 @@ import { halfStepsUp, pcOf } from '../src/models/note';
 
 const what = (code: string) => copiesIn(code).map(c => c.what);
 describe('no code keeps a copy of the theory (SAY-12)', () => {
-  const { held, fresh, stale } = audited();
+  const { held, fresh, stale, loose } = audited();
   it('the reader knows a copy however it is written', () => {
     expect(what(`const t: number[] = [0, 4, 7, 10];`)).toEqual(['a list of half steps']); expect(what(`const q = ['maj7', 'm7', 'm7', 'maj7'];`)).toEqual(['a list of chord types']);
     expect(what(`const S = { '': [[2, 4], [4, 7]], m: [[2, 3], [4, 7]], '7': 1 } as const;`)).toEqual(['a table by chord type']); expect(what(`const k = [[0, 0, ''], [1, 2, 'm'], [2, 4, 'm']];`)).toEqual(['rows of steps']);
@@ -20,6 +20,7 @@ describe('no code keeps a copy of the theory (SAY-12)', () => {
   });
   it('every place left is on record with what it is for, and no record is left of one that is gone', () => {
     expect(fresh.map(c => `${c.file}: ${c.what}: ${c.text.slice(0, 120)}`), 'ask the models (src/models) instead of keeping a copy; only what they cannot hold goes on record').toEqual([]);
+    expect(loose.map(e => e.file), 'a reason is for one list: say which (“starts”), or that the file is a library').toEqual([]);
     expect(stale).toEqual([]); for (const c of held) expect(c.entry!.why.length, c.file).toBeGreaterThan(15);
   });
   it('inside the models too, a chord is one thing: its formula, and its symbol as it is read', () => {

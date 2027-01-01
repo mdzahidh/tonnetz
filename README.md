@@ -8,7 +8,7 @@ It is for songwriters and composers looking for the next chord, and for teachers
 works. It is not a tab editor: when the harmony is there, take the song to Guitar Pro, to a notation program or to your
 studio, and finish it there. Guitar is the first instrument it plays.
 
-New to such a map? The app offers a tour in a minute: you build a progression, hear it, and make it yours.
+New to such a map? Press Demo: a song you know has a chord missing. Find it on the map, hear it, and see why it works.
 
 **[Open Tonnetz →](https://mdzahidh.github.io/tonnetz/)** It runs in the browser on a laptop or desktop screen, in
 Safari or Chrome. Nothing to install, no account.

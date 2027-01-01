@@ -5,7 +5,9 @@
 // own root (D Dorian counts from D: 1 2 ♭3 4 5 6 ♭7) or the chord's root (G7: 1 3 5 ♭7, the other notes as
 // tensions 9 11 13). With a chord shown, the key's home is marked by a red star at each of its dots. Beside the neck, the scale's
 // table and its modes. The chord's scale and its avoid notes are here too, on the chord.
-import { MAJOR_PENTA, MINOR, MINOR_PENTA, modeOn, SEVEN_MODES, type Key } from '../models/scales';
+import { MAJOR_PENTA, MINOR, MINOR_PENTA, modeOn, parallelModes, SEVEN_MODES, type Key } from '../models/scales';
+import { openMenu } from './ctxMenu';
+import { keys, withCmd } from './keys';
 import { BLUES_STEPS } from '../models/blues';
 import { saysLess } from './chordRead';
 import { withBass } from './chordBuild';
@@ -14,11 +16,11 @@ import { alsoPlain } from '../models/naming';
 import type { GripHost } from './gripEdit';
 import { changeButton, hearButton } from './hear';
 import { fingerName, heldBy } from './myFingers';
-import { addButton, buildIcon, drawn } from './progRow';
+import { addButton, buildIcon, drawn, SWAP_IN } from './progRow';
 import { mod } from '../core/cd';
 import { pitches, TUNING } from '../models/pitch';
 import { bluesChordScale, chordScale, triadsIn, type ChordScale } from '../models/chordScale';
-import { partsOf as parts, alteredInBox, bluesInBox, boxes, boxShapes, chordShapeIn, closeTriads, fingersFor, fretString, inBox, LAST_FRET, scaleInBox, shapeOf, shapesInBoxes, threeOn, type Box, type Voicing } from '../models/voicings';
+import { partsOf as parts, alteredInBox, bluesInBox, boxes, boxShapes, chordShapeIn, closeTriads, fingersFor, fretString, inBox, LAST_FRET, scaleInBox, scaleShift, shapeOf, shapesInBoxes, threeOn, type Box, type Voicing } from '../models/voicings';
 import { readChord, stepsOf, type TypedChord } from '../models/chordText';
 import { info } from './info';
 import { popup } from './popup';
@@ -105,8 +107,10 @@ let modeFor = '', modePick = 0;
  *  A minor: E Phrygian dominant). It never moves home; it goes by its ✕, when another takes its place, or when home changes */
 interface Beside { at: string; name: string; root: string; notes: string[]; mode: number; how: string; over: string;
   /** the pentatonic in it alone: each of the two scales has its own choice */
-  five: boolean }
-let beside: Beside | null = null, besideOn = false;
+  five: boolean; /** put there by the user (F358), not by a chord: it stays whatever chord is picked */ own?: true }
+let beside: Beside | null = null, besideOn = false, /** the two scales at once: only the notes that change */ besideBoth = false, asked2: { root: string; mode: number; notes: string[] } | null = null;
+/** another key or mode put beside the home's scale (F358), from wherever it is picked: shown at the next drawing of the neck */
+export const putBeside = (root: string, mode: number, notes: string[]) => { asked2 = { root, mode, notes }; };
 /** the chord whose own change of the scale is turned off: the home's scale pressed while it is on show (F223) */
 let homeKept = '';
 /** the scale over a chord that has a note off the key's: the home's with just the notes the chord's scale has in place of
@@ -350,6 +354,8 @@ export function renderDock(el: HTMLElement, o: DockInput) {
   const homeMode = o.mode ?? (home.minor ? 5 : 0), keyId = `${T}|${home.minor}|${homeMode}`;
   if (modeFor !== keyId) { modeFor = keyId; modePick = homeMode; }
   if (beside && beside.at !== keyId) { beside = null; besideOn = false; }
+  if (asked2 && !probing) { const { root, mode, notes } = asked2, name = `${pretty(root)} ${SEVEN_MODES[mode]}`, within = MAJOR.findIndex((_, i) => pretty(names[i]) === pretty(root) && SEVEN_MODES[i] === SEVEN_MODES[mode]); asked2 = null; view = 'scale';
+    if (within === modePick) { beside = null; besideOn = false; } else { beside = { at: keyId, name, root, notes: notes.map(n => pretty(n)), mode: within, how: '', over: '', five: false, own: true }; besideOn = true; } }
   const turnTo = (i: number) => { view = 'scale'; besideOn = false; lineHeld = true; if (o.setMode && i !== LOCRIAN) { modePick = i; o.setMode(i); } else { modePick = i; redraw(); } };
   // in the blues a dominant 7th's own scale is its Mixolydian; another chord there gets no scale line (G7)
   const blSc = o.blues && c ? bluesChordScale(c) : null, blDom = !!blSc;
@@ -364,7 +370,9 @@ export function renderDock(el: HTMLElement, o: DockInput) {
   const v: View = c ? view : 'scale';
   const bl = o.blues;
   // the scale on the neck: the home's, or the one beside it
-  const cmp = v === 'scale' && !bl && !beginner && besideOn ? beside : null, mp = cmp && cmp.mode >= 0 ? cmp.mode : modePick;
+  /** both scales at once, when it is the change that is looked at */
+  const twin = v === 'scale' && !bl && !beginner && besideBoth ? beside : null;
+  const cmp = v === 'scale' && !bl && !beginner && besideOn && !twin ? beside : null, mp = cmp && cmp.mode >= 0 ? cmp.mode : modePick;
   const modeRoot = bl ? home.name : names[mp];
   // a chord's own scale that is no mode of the key, where it has a name
   const ownName = sc && !bl && !beginner && !less && chordModeIx < 0 && sc.notes.length === 7 && sc.name !== sc.notes.map(n => pretty(n.name)).join(' ') ? sc.name.replace(/ \(.*\)$/, '') : null;
@@ -374,21 +382,26 @@ export function renderDock(el: HTMLElement, o: DockInput) {
     if (besideOn) beside = { at: keyId, name: ownName ?? `${names[chordModeIx]} ${MODES[chordModeIx][0]}`, root: c!.root, notes: sc!.notes.map(n => pretty(n.name)), mode: chordModeIx, how: sc!.how, over: c!.name, five: false };
     redraw(); };
   const spell = (pc: number) => intervalNote(home.name, pc - pcOf(home.name));
-  const five = !bl && !ownSc && (cmp ? cmp.five : st.five) ? pentatonicOf(mp) : null;
+  const five = !bl && !ownSc && !twin && (cmp ? cmp.five : st.five) ? pentatonicOf(mp) : null;
   // the scale follows the chord (F223): over one with a note off the key's, the home's scale with that note in its place, till the
   // home's own is pressed; Beginner's while it is the home's still, a note or two moved. The pentatonic holds through the changes
   let over = c && sc && !bl && modePick === homeMode ? scaleOver(names, homeMode, c, sc) : null;
   if (beginner && over && (over.root !== names[homeMode] || over.out.length > 2)) over = null;
   if (over && beginner) over.name = `The ${keyName} scale with ${over.out.join(' and ')}`;
-  if (over && beside && beside.over !== c!.name) { beside = null; besideOn = false; }
-  const overId = c ? `${keyId}|${c.name}` : '', follows = !!over && !cmp && !five && v === 'scale' && homeKept !== overId;
+  if (over && beside && !beside.own && beside.over !== c!.name) { beside = null; besideOn = false; }
+  const overId = c ? `${keyId}|${c.name}` : '', follows = !!over && !cmp && !twin && !five && v === 'scale' && homeKept !== overId;
   if (homeKept !== overId) homeKept = '';
   /** a note marked, not in the scale shown: at rest in a minor key the raised 7th its V brings; over a pentatonic, the chord's
    *  notes that are not in it */
-  const seventh = !bl && !beginner && v === 'scale' && !c && !cmp && !five && homeMode === 5 && modePick === 5 ? pretty(spellUp(T, 4, 8)) : null;
+  const seventh = !bl && !beginner && v === 'scale' && !c && !cmp && !twin && !five && homeMode === 5 && modePick === 5 ? pretty(spellUp(T, 4, 8)) : null;
   const scaleRoot = ownSc ? cmp!.root : follows ? over!.root : modeRoot;
   /** the seven notes on the neck, by name, where they are not the key's own */
   const notes7 = ownSc ? cmp!.notes : follows ? over!.notes : null, moved = notes7 ? notes7.filter(n => !names.some(m => pcOf(m) === pcOf(n))) : [];
+  /** what changes from the home's scale to the one beside it, note by note: each with its number in its own scale */
+  const shift = twin || cmp?.own ? scaleShift(names.map(pcOf), (twin ?? cmp)!.notes.map(pcOf)) : new Map<number, number>();
+  const mine = names[modePick], homeScale = `${pretty(mine)} ${MODES[modePick][0]}`, changes = (b: Beside) => names.flatMap(n => { const by = shift.get(pcOf(n)); if (!by) return []; const to = b.notes.find(m => pcOf(m) === mod(pcOf(n) + by, 12))!; return [{ from: pretty(n), to, was: degree(mine, n), is: degree(b.root, to), by }]; });
+  const changeSaid = (b: Beside): string[] => { const l = changes(b), same = pcOf(b.root) === pcOf(mine), n = ['No note changes', 'One note changes', 'Two notes change', 'Three notes change', 'Four notes change', 'Five notes change', 'Six notes change'][l.length];
+    return l.length ? [`${n}: ${l.map(x => `${x.from} → ${x.to}${same ? ` (${x.was} → ${x.is})` : ''}`).join(', ')}`, same ? `The same home, ${pretty(mine)}` : `Home moves from ${pretty(mine)} to ${pretty(b.root)}`] : [`The same seven notes, counted from ${pretty(b.root)}`]; };
   let scaleName: string, showPcs: number[], backPcs: number[], strip: HTMLElement;
   const about: string[] = [];                // what is said of the scale, on the neck's words
   if (bl) {
@@ -410,6 +423,7 @@ export function renderDock(el: HTMLElement, o: DockInput) {
   } else {
     scaleName = `${modeRoot} ${MODES[mp][0]}`; showPcs = names.map(pcOf); backPcs = showPcs;
     if (notes7) { scaleName = ownSc ?? over!.name; showPcs = backPcs = notes7.map(pcOf); }
+    if (twin) backPcs = showPcs.filter(p => !shift.get(p));
     if (five) { scaleName = `${modeRoot} ${five.name}`; showPcs = five.at.map(k => pcOf(names[(mp + k) % 7])); }
 
     // ---- beside the key's button (F156): the modes of its seven notes, in the key's own order from its home, each colored by the triad on
@@ -424,13 +438,14 @@ export function renderDock(el: HTMLElement, o: DockInput) {
       const b = H('button', { type: 'button', class: `mode-chip ${['maj', 'min', 'dim'][g]}` + (i === homeMode ? ' home' : i === modePick ? ' look' : '') + (i === chordModeIx ? ` chord${o.pair?.on === 1 ? ' to' : ''}` : ''), 'aria-pressed': String(i === modePick) },
         H('b', {}, names[i]), H('span', {}, ` ${MODES[i][0]}`));
       scaleTip(b, () => { const s = modeScale(T, i); return { ...s, more: `${i === keyMode ? `${keyName}, the key you picked` : s.more}${i === chordModeIx ? `. The scale of ${c!.name}, the chord you picked` : ''}` }; });
-      b.addEventListener('click', () => turnTo(i));
+      b.addEventListener('click', e => { if (withCmd(e) && !beginner) { putBeside(names[i], i, MAJOR.map((_, k) => names[(i + k) % 7])); redraw(); } else turnTo(i); });
       return b;
     };
     strip = H('div', { class: 'scale-strip', role: 'group', 'aria-label': 'Modes' }, ...(beginner ? [] : [H('div', { class: 'ss-head' }, H('span', { class: 'ss-title' }, 'Modes', info('modes')), H('span', { class: 'ss-key' }, ...MODE_GROUPS.map(([g], k) => H('span', {}, H('i', { class: ['maj', 'min', 'dim'][k] }), g)))),
       H('div', { class: 'mode-line' }, ...MODES.map((_, k) => chip((lineFrom + k) % 7)))]));
     if (five) { const out = [1, 2, 3, 4, 5, 6].filter(k => !five.at.includes(k)).map(k => names[(mp + k) % 7]);
       about.push(`${pretty(scaleName)}: ${beginner ? `the ${keyName} scale` : `${modeRoot} ${MODES[mp][0]}`} without its ${out.map(n => (beginner ? pretty(n) : `${degree(modeRoot, n)} (${pretty(n)})`)).join(' and ')}`); }
+    else if (twin || cmp?.own) about.push(...changeSaid((twin ?? cmp)!));
     else if (ownSc) about.push(`Over ${cmp!.over}: ${cmp!.how}`);
     else if (follows) { const own = sc!.name.replace(/ \(.*\)$/, ''), and = (xs: string[]) => xs.join(xs.length > 2 ? ' ' : ' and ');
       about.push(`Over ${c!.name}: ${and(over!.out)} in place of ${and(over!.gone)}`, ...(!beginner && sc!.notes.length === 7 && own !== over!.name ? [`From ${pretty(c!.root)} it is ${own}, ${sc!.how}`] : [])); }
@@ -659,7 +674,7 @@ export function renderDock(el: HTMLElement, o: DockInput) {
   const muted: number[] = [];
   let mutedFar: number[] | null = null;          // past the last fret, where the copy's shape differs (F35)
   const fingerAt = new Map<string, number>();     // "string,fret" → the finger on it (the overlay), once per barre
-  let caption: Node[] = [];
+  let caption: Node[] = []; const steps2: [[number, number], [number, number] | null][] = [];     // (two scales at once: where each note that changes was, and where it goes)
 
   if (v === 'scale') {
     // (in the box at the nut a pitch is played once: the B on the G string's 4th fret is the open B string, so the
@@ -671,7 +686,9 @@ export function renderDock(el: HTMLElement, o: DockInput) {
       ? [0, 1, 2, 3, 4, 5].flatMap(s => [...Array(LAST_FRET + 1).keys()].filter(f => showPcs.includes(pcAt(s, f))).map(f => [s, f] as [number, number]))
       : (nut => [...nut, ...(copy ? nut.filter(([, f]) => f + 12 <= LAST_FRET).map(([s, f]) => { again.add(`${s},${f + 12}`); return [s, f + 12] as [number, number]; }) : [])])(
         bl && BLUES_SCALES[bluesPick][0] === 'blues scale' ? bluesInBox(pcOf(modeRoot), bx) : notes7 ? alteredInBox(names.map(pcOf), showPcs, bx) : scaleInBox(showPcs, bx));
-    for (const [s, f] of notes) bold.set(`${s},${f}`, pcAt(s, f));
+    for (const [s, f] of notes) { const by = twin ? shift.get(pcAt(s, f)) : 0; if (by === 0 || by === undefined) { if (!twin) bold.set(`${s},${f}`, pcAt(s, f)); continue; }
+      // (a note moved past the nut is played on the string below)
+      const g = f + by, to: [number, number] | null = g > LAST_FRET ? null : g >= 0 ? [s, g] : s ? [s - 1, g + TUNING[s] - TUNING[s - 1]] : null; bold.set(`${s},${f}`, pcAt(s, f)); if (to) bold.set(to.join(), pcAt(...to)); steps2.push([[s, f], to]); }
   }
   const alts: [string, boolean, () => void][] = [];     // [frets, shown, pick]
   let gripNow: Voicing | null = null;                     // the one shape drawn, said under the neck (RNA4)
@@ -750,7 +767,7 @@ export function renderDock(el: HTMLElement, o: DockInput) {
   let homeSeen = false;
   const keepOff: [number, number, number][] = [], homes: [number, number, number][] = [];     // [x, y, the dot's radius]: each star placed once all is drawn
   // (over a chord alone: with the scale shown its red 1 is home already, F176)
-  const homeStar = (cx: number, cy: number, r: number) => { if (v === 'scale' && pcOf(scaleRoot) === homePc) return; homeSeen = true; homes.push([cx, cy, r]); };
+  const homeStar = (cx: number, cy: number, r: number) => { if (v === 'scale' && !twin && pcOf(scaleRoot) === homePc) return; homeSeen = true; homes.push([cx, cy, r]); };
   for (let s = 0; s < 6; s++) for (let f = 0; f <= LAST_FRET; f++) {
     const pc = pcAt(s, f);
     if (bold.has(`${s},${f}`) || !backPcs.includes(pc) || (f === 0 && muted.includes(s))) continue;
@@ -786,7 +803,7 @@ export function renderDock(el: HTMLElement, o: DockInput) {
     const as = (ch: TypedChord, pc: number) => { const i = ch.notes.findIndex(n => pcOf(n) === pc); return i < 0 ? ['', ''] : [pretty(ch.notes[i]), ch.formula[i]]; };
     const dot = (s: number, f: number, cls: string, name: string, iv: string, tip: string) => { const g = S('g', { class: `sc-note tr ${cls}` });
       g.append(S('title', {}, `${tip} (string ${6 - s}, fret ${f})`), S('circle', { cx: x(f), cy: y(s), r: DOT, class: 'sc-dot tr-dot' }), ...(cls === 'held' ? [S('circle', { cx: x(f), cy: y(s), r: DOT - 2.6, class: 'tr-in' })] : []),
-        S('text', { x: x(f), y: y(s) + (iv ? 0.2 : 4), class: 'sc-lab', 'text-anchor': 'middle' }, name), S('text', { x: x(f), y: y(s) + 8.2, class: 'sc-iv', 'text-anchor': 'middle' }, iv)); svg.append(g);
+        S('text', { x: x(f), y: y(s) + (iv ? 1 : 4.5), class: 'sc-lab', 'text-anchor': 'middle' }, name), S('text', { x: x(f), y: y(s) + 8.2, class: 'sc-iv', 'text-anchor': 'middle' }, iv)); svg.append(g);
       if (pcAt(s, f) === homePc) homeStar(x(f), y(s), DOT); };
     for (const { s, from, to } of both.moves) {
       const p = from === null ? null : as(both.ca, pcAt(s, from)), q = to === null ? null : as(both.cb, pcAt(s, to));
@@ -818,14 +835,20 @@ export function renderDock(el: HTMLElement, o: DockInput) {
     // (the home stars keep clear of the numbers and the arrows)
     keepOff.push(...badges.map(([bx1, by1]) => [bx1, by1, 7] as [number, number, number]), ...drawn1.map(([px, py]) => [px, py, 1.5] as [number, number, number]));
   }
-  if (!both) for (const [at, pc] of bold) {
+  // (two scales: only what changes, the home's note in the first color and the other's in the second, as the two chords are, an arrow from one to the other)
+  if (twin) for (const [[s, f], to] of steps2) { const ch = changes(twin).find(x => pcOf(x.from) === pcAt(s, f))!;
+    const dot = (s: number, f: number, cls: string, name: string, iv: string, of: string) => { const g = S('g', { class: `sc-note tr ${cls}` }); g.append(S('title', {}, `${name}: ${iv} of ${of} (string ${6 - s}, fret ${f})`), S('circle', { cx: x(f), cy: y(s), r: DOT, class: 'sc-dot tr-dot' }), S('text', { x: x(f), y: y(s) + 1, class: 'sc-lab', 'text-anchor': 'middle' }, name), S('text', { x: x(f), y: y(s) + 8.2, class: 'sc-iv', 'text-anchor': 'middle' }, iv)); svg.append(g); };
+    dot(s, f, 'from', ch.from, ch.was, homeScale); if (!to) continue; dot(...to, 'to', ch.to, ch.is, twin.name); if (to[0] !== s) continue;
+    const way = Math.sign(to[1] - f), a = [x(f) + way * DOT * 0.7, y(s) - DOT * 0.8], b = [x(to[1]) - way * DOT * 0.7, y(s) - DOT * 0.8], m = (a[0] + b[0]) / 2, top = a[1] - 9, an = Math.atan2(b[1] - top, b[0] - m), hd = (t: number) => `${(b[0] - 5.5 * Math.cos(an + t)).toFixed(1)} ${(b[1] - 5.5 * Math.sin(an + t)).toFixed(1)}`;
+    svg.append(S('path', { d: `M${a[0].toFixed(1)} ${a[1].toFixed(1)}Q${m.toFixed(1)} ${top.toFixed(1)} ${b[0].toFixed(1)} ${b[1].toFixed(1)}M${hd(0.5)}L${b[0].toFixed(1)} ${b[1].toFixed(1)}L${hd(-0.5)}`, class: 'tr-line' })); }
+  if (!both && !twin) for (const [at, pc] of bold) {
     const [s, f] = at.split(',').map(Number);
     const cls = (pc === onePc ? ' one' : pc === homePc ? ' home' : '') + (tri.has(at) ? ' tri' : '') + (again.has(at) ? ' again' : '') + (v === 'scale' && pc !== onePc && moved.some(n => pcOf(n) === pc) ? ' moved' : '');
     const g = S('g', { class: 'sc-note' + cls + (away.has(at) ? ' away' : '') });
     g.append(S('title', {}, `${nameOf(pc)}: ${ivOf(pc)} from ${pretty(one)}${pc === homePc && pc !== onePc ? `; the key’s home` : ''} (string ${6 - s}, fret ${f})`),
       // the note's name over its interval, both in the dot
       S('circle', { cx: x(f), cy: y(s), r: DOT, class: 'sc-dot' + cls }),
-      S('text', { x: x(f), y: y(s) + 0.2, class: 'sc-lab' + cls, 'text-anchor': 'middle' }, label(pc)),
+      S('text', { x: x(f), y: y(s) + 1, class: 'sc-lab' + cls, 'text-anchor': 'middle' }, label(pc)),
       S('text', { x: x(f), y: y(s) + 8.8, class: 'sc-iv' + cls, 'text-anchor': 'middle' }, ivOf(pc)));
     const k = fingerAt.get(at);
     if (k) {     // the finger, a dark badge on the string at the dot's right, clear of every other note of the
@@ -999,13 +1022,13 @@ export function renderDock(el: HTMLElement, o: DockInput) {
   /** what is only looked at (F184): a broken outline, and a ✕ of its own. What the user put there has neither */
   const passing = (b: HTMLElement, name: string, close: () => void) => { const x = closeButton(`Take ${name} away`, `Take ${name} away`); x.addEventListener('click', close);
     return H('span', { class: `pc-temp${b.getAttribute('aria-pressed') === 'true' ? ' on' : ''}${b.classList.contains('scale') ? '' : b.classList.contains('to') ? ' to' : ' from'}` }, b, x); };
-  const scaleChip = H('button', { type: 'button', class: 'pc scale', 'aria-pressed': String(v === 'scale' && !cmp && !follows), title: `Show ${homeLabel} on the neck` }, homeLabel);
-  scaleChip.addEventListener('click', () => { view = 'scale'; besideOn = false; if (over) homeKept = overId; redraw(); });
+  const scaleChip = H('button', { type: 'button', class: `pc scale${twin ? ' tw from' : ''}`, 'aria-pressed': String(v === 'scale' && !cmp && !follows), title: `Show ${homeLabel} on the neck` }, homeLabel);
+  scaleChip.addEventListener('click', () => { view = 'scale'; besideOn = besideBoth = false; if (over) homeKept = overId; redraw(); });
   // (the scale over the chord on show, beside the home's: it comes and goes with the chord, so it has no ✕)
   const overChip = over && !five && !(beside && !beginner) ? H('button', { type: 'button', class: 'pc scale', 'aria-pressed': String(follows), title: `The scale over ${c!.name}: ${over.out.join(' ')} in place of ${over.gone.join(' ')}` }, over.name) : null;
   overChip?.addEventListener('click', () => { homeKept = ''; besideOn = false; redraw(); });
-  const second = beside && !bl && !beginner ? H('button', { type: 'button', class: 'pc scale', 'aria-pressed': String(!!cmp), title: `The scale of ${beside.over}, to compare: home stays where it is` }, beside.name) : null;
-  second?.addEventListener('click', () => { view = 'scale'; besideOn = true; redraw(); });
+  const second = beside && !bl && !beginner ? H('button', { type: 'button', class: `pc scale${twin ? ' tw to' : ''}`, 'aria-pressed': String(!!cmp || !!twin), title: beside.own ? `${beside.name}, to compare: home stays where it is` : `The scale of ${beside.over}, to compare: home stays where it is` }, beside.name) : null;
+  second?.addEventListener('click', () => { view = 'scale'; besideOn = true; besideBoth = false; redraw(); });
   const besideChip = second ? [passing(second, beside!.name, () => { beside = null; besideOn = false; redraw(); })] : [];
   const chips: (HTMLElement | SVGElement)[] = [scaleChip];
   if (c) chips.push(H('span', { class: 'pc-rule', 'aria-hidden': 'true' }));
@@ -1076,14 +1099,14 @@ export function renderDock(el: HTMLElement, o: DockInput) {
     b.addEventListener('click', () => go(cardOf !== name));
     return { b, open: () => go(true) };
   };
-  const putsOf = (ch: TypedChord, fr: Frets | null, triad: string | undefined): HTMLElement[] => {
+  const putsOf = (c: TypedChord, fr: Frets | null): HTMLElement[] => {
     if (!o.take) return [];
-    let put: TypedChord | null = ch;
-    if (triadsOn) { const s = fr ? threeOn(fr) : -1, low = fr && triad ? readChord(triad) : null, r = low?.ok && s >= 0 ? readChord(withBass(low.chord, low.chord.notes.find(n => pcOf(n) === pcAt(s, fr![s]!))!)) : null; put = r?.ok ? r.chord : null; }
-    if (!put) { const tip = 'Several triads are on show: pick one set of strings and one box to add one', b = addButton('', () => {}, 'put off'); b.title = tip; b.setAttribute('aria-label', tip); b.setAttribute('aria-disabled', 'true'); return [b]; }
-    if (!triadsOn && allOn) { const tip = 'Several shapes are on show: pick one box to add one', b = addButton('', () => {}, 'put off'); b.title = tip; b.setAttribute('aria-label', tip); b.setAttribute('aria-disabled', 'true'); return [b]; }
-    const c = put, old = fr && o.canTake?.(c, fr), out = [addButton(`${c.name}${fr ? ', in this shape,' : ''}`, () => { o.take!(c, fr); redraw(); }, 'put')];
-    if (old) { const tip = `Use this shape for the ${old} chosen in the Composer`, b = H('button', { type: 'button', class: 'takeb swapin', title: tip, 'aria-label': tip }, drawn('M3 5.5h9.5M9.8 2.8l2.8 2.7-2.8 2.7M13 10.5H3.5M6.2 7.8 3.4 10.500l2.8 2.7')); b.addEventListener('click', () => { o.reshape!(c, fr!); redraw(); }); out.push(b); }
+    const not = (tip: string) => { const b = addButton('', () => {}, 'put off'); b.title = tip; b.setAttribute('aria-label', tip); b.setAttribute('aria-disabled', 'true'); return [b]; };
+    // (triads are for the neck: a song takes whole chords, until it can play notes one at a time, F363)
+    if (triadsOn) return not('The Composer takes whole chords: press Full to add this one');
+    if (allOn) return not('Several shapes are on show: pick one box to add one');
+    const old = fr && o.canTake?.(c, fr), out = [addButton(`${c.name}${fr ? ', in this shape,' : ''}`, () => { o.take!(c, fr); redraw(); }, 'put')];
+    if (old) { const tip = `Use this shape for the ${old} chosen in the Composer`, b = H('button', { type: 'button', class: 'takeb swapin', title: tip, 'aria-label': tip }, drawn(SWAP_IN)); b.addEventListener('click', () => { o.reshape!(c, fr!); redraw(); }); out.push(b); }
     return out;
   };
   // beside the neck, from the top (F181): the sound, which is for all that is played; two tabs, the scale and the chord, one at a
@@ -1101,6 +1124,13 @@ export function renderDock(el: HTMLElement, o: DockInput) {
   // strings; the fingers); under them, what is the picked one's own (its bass, its shape, how much of the scale)
   // (with two chords: both at once. In one box and, for triads, on one set of strings: a shape goes to a shape)
   const way = o.pair ? [H('div', { class: 'seg small' }, pressed('Transition', st.both, `Both chords on the neck, and which finger goes where from ${o.pair.items[0].name} to ${o.pair.items[1].name}`, () => { st.both = !st.both; if (st.both) { st.all = false; if (st.set < 0) st.set = 3; } }))] : [];
+  // (another scale beside the home's, F358: a mode of the same home from here, any key or mode by a click with a key held; the two are turned between as two chords are, and looked at together)
+  const twoB = beside && !bl && !beginner ? [H('div', { class: 'seg small' }, pressed('Transition', !!twin, `Only the notes that change from ${homeLabel} to ${beside.name}, on the neck together`, () => { besideBoth = !besideBoth; }))] : [];
+  // (in the order of the degrees they are from, each with the plain scale it is nearest and what it changes there, and the major key whose notes it has, F366)
+  const pickScale = (e: MouseEvent) => openMenu(`The modes of ${pretty(mine)}`, parallelModes(names[modePick]).map((m, i) => ({ name: `${pretty(mine)} ${m.name}`, off: i === modePick, tag: { text: m.quality, cls: { Major: 'maj', Minor: 'min', Diminished: 'dim' }[m.quality]! },
+    note: `${pretty(mine)} ${m.kind ? 'minor' : 'major'}${m.is.length ? ` with ${m.was.join(' ')} → ${m.is.join(' ')}` : ''}${m.parent === names[modePick] ? '' : ` · ${m.written ? 'notes of' : 'sounds as'} ${pretty(m.parent)} major`}${i === modePick ? ' · on the neck' : ''}`, go: () => { putBeside(names[modePick], i, m.notes); redraw(); } })), e, 'compare');
+  const compareB = bl || beginner ? [] : [(() => { const b = H('button', { type: 'button', class: 'btn-quiet ds-compare', 'aria-haspopup': 'menu', title: `Put another scale beside ${homeLabel}` }, 'Compare', drawn('M3.5 6l4.5 4.5L12.500 6')); b.addEventListener('click', pickScale); return b; })(),
+    info({ title: 'Two scales, compared', summary: `Pick another mode of ${pretty(mine)} here, or ${keys('cmd')}-click any key or mode at the top: it stands beside yours, and home stays. Press either one’s name to see it; Transition shows only the notes that change.` })];
   const line = (...k: (HTMLElement | SVGElement)[]) => H('div', { class: 'ds-row' }, ...k);
   // the chords in columns (F199): each name with its arrow, for what is its own (F228), and under it what puts it in the Composer as it
   // stands on the neck
@@ -1122,14 +1152,14 @@ export function renderDock(el: HTMLElement, o: DockInput) {
       const mine = i === on, name = o.pair ? o.pair.items[i].name : c!.name, w = opener(name, i, mine), held = e.classList.contains('pc-temp') ? e : H('span', { class: `pc-own${e.classList.contains('to') ? ' to' : ' from'}${mine ? ' on' : ''}` }, e);
       if (held === e) e.querySelector('.x-close')!.before(w.b); else held.append(w.b);
       onMenu(held, w.open);
-      const heard = mine ? myFrets : their?.frets ?? null, puts = mine ? putsOf(c!, myFrets, triT?.name) : so?.ok ? putsOf(so.chord, their!.frets, their!.triad) : [];
+      const heard = mine ? myFrets : their?.frets ?? null, puts = mine ? putsOf(c!, myFrets) : so?.ok ? putsOf(so.chord, their!.frets) : [];
       return H('div', { class: `pc-cell c${i}${o.pair ? '' : ' pc-solo'}` }, H('div', { class: 'pc-top' }, held, ...(!i && arrow ? [arrow] : [])), H('div', { class: 'pc-puts' }, hearButton(name, allOn ? null : heard), ...puts, ...(o.grip ? [handed(i, mine ? c! : so?.ok ? so.chord : null, allOn ? null : heard)] : []))); }));
   };
   const said1 = (l: (string | Node)[]) => H('span', { class: 'said' }, ...l);
   if (!probing) { if (cardOf && c && cardOf !== c.name) cardOf = cardStays ? c.name : ''; cardStays = false; if (v !== 'chord') cardOf = ''; }
   const card = v === 'chord' ? H('div', { class: 'chord-card', role: 'dialog', 'aria-label': `${c!.name} on the guitar`, ...(cardOf ? {} : { hidden: '' }) }, H('b', { class: 'cc-name' }, c!.name),
     ...[...groups, ...alt3].map(e => H('div', { class: 'ds-line' }, e)), H('div', { class: 'cc-notes' }, ...mineSaid.map(said1))) : null;
-  const subject = H('div', { class: 'ds-subject' }, ...(v === 'scale' ? [line(scaleChip, ...(overChip ? [overChip] : []), ...besideChip), ...(!bl && !ownSc ? [line(howMany)] : [])]
+  const subject = H('div', { class: 'ds-subject' }, ...(v === 'scale' ? [line(scaleChip, ...(overChip ? [overChip] : []), ...besideChip), ...(!bl && (!ownSc || beside?.own) ? [line(...(ownSc || twin ? [] : [howMany]), ...twoB, ...compareB)] : [])]
     : [H('div', { class: 'ds-both' }, line(...(beginner ? [] : [howFull]), fingers, ...way)), columns(), ...(card ? [card] : [])]));
   const legendEl = neckKey(), marks = H('div', { class: 'ds-marks' }, H('span', { class: 'ds-help' }), ...(legendEl ? [legendEl] : []));
   // the two rows over the frets say whose they are, quietly, a faint line between them; one ⓘ for both (F166, F180)
