@@ -7,6 +7,7 @@ import { BRIDGE, DUR, F1, N, NOTE, SCALE_MM, TAU, cents, fretMm, fretsAt, nodeNa
 import { sectionsOf } from '../src/book/sections';
 import { envelope, length, program, stepAt } from '../src/book/listen';
 import { ARTICLES, DRAFTS } from '../src/view/kbData';
+import '../src/view/kbBodies';
 
 const flat = allBlocks;
 /** the directives' blocks (a Show me in Try it included) */

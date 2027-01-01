@@ -7,6 +7,7 @@ import { beforeEach, describe, expect, it } from 'vitest';
 import { CHAPTERS, LINK, allBlocks, readLink } from '../src/book/book';
 import { duplicateIds, hiddenAt, landAt, readAddress, sectionsOf, storyAt } from '../src/book/sections';
 import { ARTICLES } from '../src/view/kbData';
+import '../src/view/kbBodies';
 import { INFO } from '../src/view/infoFacts';
 import { MAP_TIPS, NECK_TIPS } from '../src/view/tips';
 import { GUIDE_LINKS } from '../src/view/guide';

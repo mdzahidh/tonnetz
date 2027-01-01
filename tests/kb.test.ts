@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { readdirSync, readFileSync } from 'node:fs';
 import { ARTICLES, DRAFTS, GROUPS } from '../src/view/kbData';
+import '../src/view/kbBodies';
 
 const ids = new Set(ARTICLES.keys());
 describe('the knowledge base', () => {

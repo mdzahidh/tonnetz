@@ -6,6 +6,7 @@ import { HOMES } from './homes';
 import { describe, expect, it } from 'vitest';
 import { INFO, type InfoContext } from '../src/view/infoFacts';
 import { article } from '../src/view/kbData';
+import '../src/view/kbBodies';
 import { homeMap, shownTriad } from '../src/view/homeMap';
 import { tonicName } from '../src/models/scales';
 import { MAP_TIPS, NECK_TIPS, tipFits, tipText } from '../src/view/tips';

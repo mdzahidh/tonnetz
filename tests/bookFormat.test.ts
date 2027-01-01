@@ -9,6 +9,7 @@ import { SYMBOLS, clashes, parseSymbols, term } from '../src/book/lookup';
 import { renderChapter } from '../src/book/render';
 import { hiddenAt, landAt, shownAt, storyAt, sectionsOf } from '../src/book/sections';
 import { ARTICLES, DRAFTS } from '../src/view/kbData';
+import '../src/view/kbBodies';
 
 const doc = (body: string, meta = '') => `---\nid: ch99\ntitle: A test\n${meta}---\n${body}\n`;
 const only = <K extends Block['kind']>(bs: Block[], k: K) => allBlocks(bs).filter((b): b is Extract<Block, { kind: K }> => b.kind === k);

@@ -16,6 +16,8 @@ const stylesFirst = { name: 'styles-first', transformIndexHtml: { order: 'post' 
   if (bundle && !sheets.length) throw new Error('styles-first: no style sheet found in the page');
   return sheets.length ? sheets.reduce((h, l) => h.replace(l, ''), html).replace(/ *<script type="module"/, m => sheets.join('') + '  <script>0</script>\n' + m) : html; } } };
 // The articles go to the reader without their authors' notes (<!-- … -->: sources, what is left to check), which no page shows
-const noNotes = { name: 'no-notes', enforce: 'pre' as const, load(id: string) { const m = /^(.*\/src\/kb\/[^/]+\.md)\?raw$/.exec(id); return m ? `export default ${JSON.stringify(readFileSync(m[1], 'utf8').replace(/<!--[\s\S]*?-->/g, ''))}` : null; } };
+// (?head: an article's head alone, its title and summary, which is all the page itself needs: src/view/kbData.ts)
+const noNotes = { name: 'no-notes', enforce: 'pre' as const, load(id: string) { const m = /^(.*\/src\/kb\/[^/]+\.md)\?(raw|head)$/.exec(id); if (!m) return null;
+  const text = readFileSync(m[1], 'utf8').replace(/<!--[\s\S]*?-->/g, ''); return `export default ${JSON.stringify(m[2] === 'raw' ? text : text.match(/^---\n[\s\S]*?\n---/)?.[0] ?? '')}`; } };
 export default defineConfig({ base: './', plugins: [noNotes, stylesFirst], define: { __BUILD__: JSON.stringify(build) }, test: { testTimeout: 240000,   // (the sweeps over 24 keys, side by side, outlast the usual 5 s on a busy machine)
   exclude: [...configDefaults.exclude, '.claude/**'] } });

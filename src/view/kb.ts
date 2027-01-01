@@ -13,6 +13,7 @@ import { intervalWidget } from '../book/figures/intervalTable';
 import { torusWidget } from '../book/figures/torus3d';
 
 import { ARTICLES, GROUPS, type Article } from './kbData';
+import './kbBodies';
 import { ALL_CHAPTERS, chapter, chapterNo, entry, headingId, marksOf, readLink, type Chapter, type Link, type Mark } from '../book/book';
 import { CONTENTS, START_HERE, TOUR, type Entry } from '../book/contents';
 import { renderChapter, tag, type ChapterHooks, type Level } from '../book/render';
