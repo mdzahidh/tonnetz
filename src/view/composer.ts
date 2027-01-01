@@ -10,7 +10,7 @@ import type { Level } from './chordRead';
 import type { Fit } from './fits';
 import { fitSaid } from './plainWords';
 import type { Frets } from '../models/grips';
-import { tonicName, type Key } from '../models/scales';
+import { keysFrom, tonicName, type Key } from '../models/scales';
 import { openMenu, type Item, type Steps } from './ctxMenu';
 import { onMenu, type At } from './menu';
 import { playShape, playSong } from './play';
@@ -427,7 +427,7 @@ export function makeComposer(host: Host) {
     // (in a song whose meter changes: of the passage in one meter that the chord chosen stands in)
     m.addEventListener('change', () => { halt(); const n = Number(m.value); if (song.slots.some(s => s.meter)) { edit(x => meterSpan(x, ...meterRun(x.slots, Math.max(0, x.at)), n, meter), false); return; } meter = n; keep(); draw(); });
     const move = H('select', { class: 'cmove', 'aria-label': 'Move it to another key' }, H('option', { value: '' }, 'Move to another key …'),
-      ...[...Array(11).keys()].map(i => host.tonicAt(mod(pcOf(key.tonic) + i + 1, 12))).map(t => H('option', { value: t }, host.called(t)))) as HTMLSelectElement;
+      ...(host.read().blues ? [...Array(11).keys()].map(i => host.tonicAt(mod(pcOf(key.tonic) + i + 1, 12))) : keysFrom(pcOf(key.tonic), key.kind, key.mode).map(k => k.tonic).filter(t => t !== key.tonic)).map(t => H('option', { value: t }, host.called(t)))) as HTMLSelectElement;
     move.addEventListener('change', () => { const t = move.value; if (!t) return; menu = null; const was = song.slots; intoKey(t); const lost = shapesLost(was, song.slots), at = capo() + halfStepsUp(key.tonic, t); if (!lost) return;
       // (shapes with an open string stay at the nut: said, with the way to keep them: F314)
       const keep1 = H('button', { type: 'button' }, `Keep the shapes: ${at > 0 ? 'c' + capoSays(at).slice(1) : at ? capoSays(at) : 'no capo'}`); keep1.addEventListener('click', () => { step(past, next); putCapo(at); file.hidden = true; host.changed(); el.focus({ preventScroll: true }); });
@@ -681,7 +681,7 @@ export function makeComposer(host: Host) {
   function slotMenu(i: number, e: At, button = '') {
     const s = song.slots[i], c = s.name ? chordOf(s.name) : null, own = gripOf(s), neck = c && host.drawn(c), to = neck && own && neck.join() !== own.join() && plays(neck, c!) ? neck : null, held = clip, copied = !held ? '' : held.length > 1 ? `the ${held.length} copied` : held[0].name ? called(held[0].name) : 'the rest';   // (the neck's shape, before the choice turns the neck to this one)
     const offer = host.offers()[0]; halt();
-    const { key: hk, blues } = host.read(), hs = hk.tonic + hk.kind, inKey = (a: number, z: number, name: string): Item[] => { if (blues) return []; const kinds = (kind: '' | 'm'): Item => ({ name: kind ? 'Minor' : 'Major', more: true, go: () => openMenu(name, Array.from({ length: 12 }, (_, pc) => { const k = tonicName(pc, kind) + kind; return does(keyName(k), () => { edit(q => keySpan(q, a, z, k, hs), false, undefined, far); tell(); }); }), e) }); return [{ name: `${name} …`, more: true, go: () => openMenu(name, [kinds(''), kinds('m')], e) }]; };
+    const { key: hk, blues } = host.read(), hs = hk.tonic + hk.kind, inKey = (a: number, z: number, name: string): Item[] => { if (blues) return []; const kinds = (kind: '' | 'm'): Item => ({ name: kind ? 'Minor' : 'Major', more: true, go: () => openMenu(name, keysFrom(0, kind).map(x => { const k = x.tonic + kind; return does(keyName(k), () => { edit(q => keySpan(q, a, z, k, hs), false, undefined, far); tell(); }); }), e) }); return [{ name: `${name} …`, more: true, go: () => openMenu(name, [kinds(''), kinds('m')], e) }]; };
     // (to the end of the stretch counted as it is now)
     const inBars: Item = { name: 'The meter from here …', more: true, go: () => openMenu('The meter from here', METERS.map(n => does(`${n}/4`, () => edit(q => meterSpan(q, i, meterRun(q.slots, i)[1], n, meter), false))), e) };
     const many = far !== null && i >= span()[0] && i <= span()[1], move: Steps = { name: 'Move', icons: ['left', 'right'], labels: [`Earlier (${keys('shift', '←')})`, `Later (${keys('shift', '→')})`], read: () => { const [a, z] = span(); return { text: '', less: a > 0, more: z < song.slots.length - 1 }; }, step: shift };

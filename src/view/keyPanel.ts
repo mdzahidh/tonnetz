@@ -7,7 +7,7 @@ import { list, section } from './chordPanel';
 import { atLeast, keyChords, type Level } from './chordRead';
 import { calledIn } from '../models/naming';
 import { chordOf, type TypedChord } from '../models/chordText';
-import { tonicName, MODE, scaleOf, type Key } from '../models/scales';
+import { homeCalled, homeRoot, keysFrom, otherName, tonicName, MODE, scaleOf, type Key } from '../models/scales';
 import { cadencesOf, chordAt, modeOf, progressionsOf } from './progressions';
 import { progressionOf, songSet, type Song } from './songs';
 import { chordsRow, progRow, songRow, showChip, type PlayEvents } from './progRow';
@@ -69,7 +69,7 @@ export function changeLine(from: KeyId, to: KeyId): string {
   return d.in.length === 1 ? `One note changes: ${d.out[0]} becomes ${d.in[0]}.` : `${['Two', 'Three', 'Four', 'Five', 'Six'][d.in.length - 2]} notes change: ${said(d.out)} go, ${said(d.in)} come in.`;
 }
 const same = (a: KeyId, b: KeyId) => pcOf(a.tonic) === pcOf(b.tonic) && a.kind === b.kind;
-const asNamed = (k: KeyId): KeyId => ({ tonic: tonicName(pcOf(k.tonic), k.kind), kind: k.kind });
+const asNamed = (k: KeyId): KeyId => ({ tonic: tonicName(homeRoot(k), k.kind), kind: k.kind });
 /** the key the user is looking at going to: kept while the app is open, so that home can move there and the way back shows */
 let going: KeyId | null = null;
 /** the genre open in Progressions, kept while the app is open; undefined: the first; null: closed by the user */
@@ -77,11 +77,14 @@ let genre: string | null | undefined;
 
 export function renderKeyPanel(box: HTMLElement, key: Key, keyName: string, lv: Level, ev: KeyEvents, to?: KeyId | null) {
   const beginner = lv === 'beginner', mode = modeOf(key), steps = scaleOf(key);
+  // (F♯ and G♭ major, D♯ and E♭ minor: one key, six sharps or six flats; the other name is one press away, F371)
+  const twin = () => { const o = key.mode || beginner ? null : otherName(homeRoot(key), key.kind); if (o === null) return []; const t = { tonic: tonicName(o, key.kind), kind: key.kind }, b = H('button', { type: 'button', class: 'ktwin' }, homeCalled(o, key.kind));
+    b.addEventListener('click', () => ev.home(t)); return [H('p', { class: 'twin' }, 'Also written ', b)]; };
   if (to !== undefined) going = to;
   const nums = INTERVALS.map(d => (d === '♭5' ? '♯4' : d)), nameOf = (c: TypedChord) => beginner ? calledIn(c.name, key) : c.name;
   box.replaceChildren(H('div', { class: 'phead' }, H('h2', {}, keyName, H('span', { class: 'sub' }, key.mode ? 'mode' : 'key'))),
     H('p', { class: 'pnotes' }, ...steps.flatMap((s, d) => [...(d ? [' · '] : []), H('b', {}, pretty(spellUp(key.tonic, d, s))), ...(beginner ? [] : [` ${nums[s]}`])])),
-    H('p', { class: 'hint' }, 'Click on a chord or a note and find out more about them.'));
+    ...twin(), H('p', { class: 'hint' }, 'Click on a chord or a note and find out more about them.'));
   const chip = ({ c, under }: { c: TypedChord; under: string }) => { const n = nameOf(c), b = H('button', { type: 'button', class: 'pchip' }, H('b', {}, n), ...(beginner || !under ? [] : [H('small', {}, under)]));
     return showChip(b, c, n, ev); };
   const rows = (l: KeyRow[]) => l.filter(r => r.chords.length).map(r => H('div', { class: 'kjob' }, H('p', { class: 'khd' }, H('b', {}, beginner ? r.plain : r.label)),
@@ -117,8 +120,8 @@ export function renderKeyPanel(box: HTMLElement, key: Key, keyName: string, lv: 
       const t = going && (!beginner || near.some(n => same(n, going!))) ? going : null;
       const keys = near.map(k => { const b = H('button', { type: 'button', class: 'pchip kpick', 'aria-pressed': String(!!t && same(k, t)) }, H('b', {}, calledKey(k))); b.addEventListener('click', () => pick(t && same(k, t) ? null : k)); return b; });
       const sel = H('select', { class: 'kany', 'aria-label': 'Another key' }, H('option', { value: '' }, 'Another key …'),
-        ...(['', 'm'] as const).flatMap(k => [...Array(12).keys()].map(i => asNamed({ tonic: tonicName(mod(i * 7 + pcOf(from.tonic), 12), k), kind: k }))).filter(k => !same(k, from))
-          .map(k => H('option', { value: calledKey(k), ...(t && same(k, t) ? { selected: '' } : {}) }, calledKey(k)))) as HTMLSelectElement;
+        ...(['', 'm'] as const).flatMap(k => keysFrom(pcOf(from.tonic), k, undefined, 7)).filter(k => !same(k, from))
+          .map(k => H('option', { value: calledKey(k), ...(t && calledKey(k) === calledKey(t) ? { selected: '' } : {}) }, calledKey(k)))) as HTMLSelectElement;
       sel.addEventListener('change', () => { const [tonic, m] = sel.value.split(' '); pick(sel.value ? { tonic, kind: m === 'minor' ? 'm' : '' } : null); });
       slot.replaceChildren(H('p', { class: 'about' }, beginner ? 'Keys with almost the same notes.' : 'The closely related keys, or any other.'), H('div', { class: 'pchips' }, ...keys, ...(beginner ? [] : [sel])));
       if (!t) return;

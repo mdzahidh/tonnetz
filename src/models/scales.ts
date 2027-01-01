@@ -41,10 +41,13 @@ export const scaleOf = (key: { kind: '' | 'm'; mode?: ModeName }) => key.mode ? 
 export interface Key { tonic: string; kind: '' | 'm';
   /** a mode as home (D6); none: the key's own major or minor */
   mode?: ModeName }
-/** a home: its root, major or minor by its own chord, and the mode where it is one (G Mixolydian: 7, '', 'mixolydian') */
+/** a home: its root, major or minor by its own chord, and the mode where it is one (G Mixolydian: 7, '', 'mixolydian'). Its root is its fret, 0–11, and is called as
+ *  tonicName says; the same less twelve is that home on its flat side, where it has one (`FLAT_SIDE`): 6 is F♯ major, −6 G♭ major */
 export type Home = [number, '' | 'm', ModeName?];
 /** the relative major's root: the one map a key and its relative minor share */
-export const mapRoot = (r: number, k: '' | 'm', mode?: ModeName) => mode ? mod(r - modeStep(mode), 12) : k === '' ? r : mod(r + 3, 12);
+export const mapRoot = (r: number, k: '' | 'm', mode?: ModeName) => homeUp(r, mode ? -modeStep(mode) : k === '' ? 0 : 3);
+/** a root so many half steps over (or under) another, on the same side: E♭ minor, −9, is 9 over G♭, −6 */
+export const homeUp = (r: number, by: number) => mod(r + by, 12) - (r < 0 ? 12 : 0);
 
 /** the twelve homes by the names players write: D♭ major (5♭, not C♯'s 7♯), G♯ minor (5♯, not A♭'s 7♭), D♯ minor (6♯, on F♯ major's map, its relative) */
 export const MAJOR_TONICS = ['C', 'D♭', 'D', 'E♭', 'E', 'F', 'F♯', 'G', 'A♭', 'A', 'B♭', 'B'];
@@ -54,8 +57,19 @@ export const keyBySignature = (sharps: number, from = 'C') => spellUp(from, mod(
 /** the keys written on sheet music, up to seven sharps, then up to seven flats */
 const fifths = (from: string) => [0, 1, 2, 3, 4, 5, 6, 7, -1, -2, -3, -4, -5, -6, -7].map(k => keyBySignature(k, from));
 export const WRITTEN_MAJOR = fifths('C'), WRITTEN_MINOR = fifths('A');
+/** F♯ major has six sharps and G♭ major six flats: one key under two names, neither the plainer, and so with the minor and the modes on their notes (D♯ and E♭ minor). Here alone
+ *  the song's letters, or the user's, say which (F371); in every other pair one name has fewer sharps or flats, and is the one used */
+export const FLAT_SIDE = keyBySignature(-6);
+const onFlats = (r: number, k: '' | 'm', mode?: ModeName) => r < 0 && mod(mapRoot(r, k, mode), 12) === pcOf(FLAT_SIDE);
 /** a key's tonic as the map spells its home */
-export const tonicName = (r: number, k: '' | 'm', mode?: ModeName): string => mode ? spellUp(MAJOR_TONICS[mapRoot(r, k, mode)], MODE[mode].at, modeStep(mode)) : (k === '' ? MAJOR_TONICS : MINOR_TONICS)[mod(r, 12)];
+export const tonicName = (r: number, k: '' | 'm', mode?: ModeName): string => { const flat = onFlats(r, k, mode); return mode ? spellUp(flat ? FLAT_SIDE : MAJOR_TONICS[mod(mapRoot(r, k, mode), 12)], MODE[mode].at, modeStep(mode))
+  : flat ? spellUp(FLAT_SIDE, k ? 5 : 0, k ? 9 : 0) : (k === '' ? MAJOR_TONICS : MINOR_TONICS)[mod(r, 12)]; };
+/** the root of a home, from a key as it is written: its fret, or that less twelve where it is written on the flat side (G♭ major, E♭ minor, A♭ Dorian) */
+export const homeRoot = ({ tonic, kind, mode }: Key): number => { const r = pcOf(tonic); return onFlats(r - 12, kind, mode) && tonicName(r - 12, kind, mode) === tonic ? r - 12 : r; };
+/** the same home by its other name, where neither is the plainer: F♯ major for G♭ major; else null */
+export const otherName = (r: number, k: '' | 'm', mode?: ModeName): number | null => (mod(mapRoot(r, k, mode), 12) === pcOf(FLAT_SIDE) ? (r < 0 ? r + 12 : r - 12) : null);
+/** the twelve homes of a kind by the names players write, from a tonic up by half steps (or by fifths, `step` 7), the one of two names under both */
+export const keysFrom = (from: number, kind: '' | 'm', mode?: ModeName, step = 1): Key[] => [...Array(12).keys()].flatMap(i => { const r = mod(from + step * i, 12), o = otherName(r, kind, mode); return [r, ...(o === null ? [] : [o])].map(x => ({ tonic: tonicName(x, kind, mode), kind, ...(mode ? { mode } : {}) })); });
 /** the home as it is called: C major, A minor, G Mixolydian */
 export const homeCalled = (r: number, k: '' | 'm', mode?: ModeName) => `${tonicName(r, k, mode)} ${mode ? modeLabel(mode) : k ? 'minor' : 'major'}`;
 /** the notes of a key in half steps over its tonic; a minor key's raised 7th with them unless `strict` */

@@ -3537,7 +3537,7 @@ vl: From B♭m, 7 chords are within 2 half steps: G♭, B♭, D♭, G♭m, F, Dm
 distances: D♭, the key’s 3rd, is VL 3, TD₁₂ 2.46: 3 half steps from B♭, yet a minor 3rd, 6:5, a simple ratio, so a small TD₁₂. G♭ is VL 1, TD₁₂ 4.04: only one note moves, a half step, yet a half step is far from any simple ratio (its simplest is 16:15), so a larger TD₁₂.
 td: The chord with the lowest TD₁₂ from B♭m is D♭ (♭III), at 3.17. B♭m → A moves only 2 half steps, yet its TD₁₂ is 7.61: near for the hand, far in tonal distance.
 scale: Slide the outline one step right and you are in F minor: only one note changes, G♭ becomes G. Neighboring keys on the circle of fifths are neighbors on the map.
-circle: B♭ minor is the arc G♭ D♭ A♭ E♭ B♭ F C: four fifths below home to two above. One step clockwise is F minor, one step back E♭ minor (listed here as D♯ minor): each keeps six of these notes.
+circle: B♭ minor is the arc G♭ D♭ A♭ E♭ B♭ F C: four fifths below home to two above. One step clockwise is F minor, one step back E♭ minor: each keeps six of these notes.
 moves: Alternate P and L from B♭m and after six chords you are back where you started: B♭m → B♭ → Dm → D → G♭m → G♭ → B♭m. Film composers love this loop of six chords.
 v7: Any major or minor chord can be approached from its own V7.
 toAny: Click a chord to see the moves that lead to it in any key.
@@ -3562,7 +3562,7 @@ vl: From B♭m, 7 chords are within 2 half steps: G♭, B♭, D♭, G♭m, F, Dm
 distances: D♭, the key’s 3rd, is VL 3, TD₁₂ 2.46: 3 half steps from B♭, yet a minor 3rd, 6:5, a simple ratio, so a small TD₁₂. G♭ is VL 1, TD₁₂ 4.04: only one note moves, a half step, yet a half step is far from any simple ratio (its simplest is 16:15), so a larger TD₁₂.
 td: The chord with the lowest TD₁₂ from B♭m is D♭ (♭III), at 3.17. B♭m → A moves only 2 half steps, yet its TD₁₂ is 7.61: near for the hand, far in tonal distance.
 scale: Slide the outline one step right and you are in F minor: only one note changes, G♭ becomes G. Neighboring keys on the circle of fifths are neighbors on the map.
-circle: B♭ minor is the arc G♭ D♭ A♭ E♭ B♭ F C: four fifths below home to two above. One step clockwise is F minor, one step back E♭ minor (listed here as D♯ minor): each keeps six of these notes.
+circle: B♭ minor is the arc G♭ D♭ A♭ E♭ B♭ F C: four fifths below home to two above. One step clockwise is F minor, one step back E♭ minor: each keeps six of these notes.
 moves: Alternate P and L from B♭m and after six chords you are back where you started: B♭m → B♭ → Dm → D → G♭m → G♭ → B♭m. Film composers love this loop of six chords.
 v7: F7 → B♭m works from anywhere: whatever came before, F7 announces that B♭m is coming.
 toAny: F7 and B7 lead to B♭m in every key, and B♭, D♭, G♭ lead back by one flip. Below them, the home key decides which of these matter most, and adds its own.
@@ -3589,7 +3589,7 @@ vl: From B♭m, 7 chords are within 2 half steps: G♭, B♭, D♭, G♭m, F, Dm
 distances: D♭, the key’s 3rd, is VL 3, TD₁₂ 2.46: 3 half steps from B♭, yet a minor 3rd, 6:5, a simple ratio, so a small TD₁₂. G♭ is VL 1, TD₁₂ 4.04: only one note moves, a half step, yet a half step is far from any simple ratio (its simplest is 16:15), so a larger TD₁₂.
 td: The chord with the lowest TD₁₂ from B♭m is D♭ (♭III), at 3.17. B♭m → A moves only 2 half steps, yet its TD₁₂ is 7.61: near for the hand, far in tonal distance.
 scale: B♭ minor (natural minor) has its relative major’s tritone, C–G♭, in ii°; for a real pull home, minor keys raise the 7th: F7 → B♭m. Slide the outline one step right and you are in F minor: only one note changes, G♭ becomes G. Neighboring keys on the circle of fifths are neighbors on the map.
-circle: B♭ minor is the arc G♭ D♭ A♭ E♭ B♭ F C: four fifths below the tonic to two above. One step clockwise is F minor, one step back E♭ minor (listed here as D♯ minor): each keeps six of these notes.
+circle: B♭ minor is the arc G♭ D♭ A♭ E♭ B♭ F C: four fifths below the tonic to two above. One step clockwise is F minor, one step back E♭ minor: each keeps six of these notes.
 color: 8 of the 23 other triads are near B♭m (TD₁₂ < 5.5), and 3 of those are outside the key: B♭, G♭m and Dm. By the app’s own measure, they are the outside chords nearest home.
 moves: Alternate P and L from B♭m and after six chords you are back where you started: B♭m → B♭ → Dm → D → G♭m → G♭ → B♭m. This is the hexatonic cycle; film scores use its steps, two or three chords at a time.
 v7: Any major or minor chord can be approached from its own V7.
@@ -3615,7 +3615,7 @@ vl: From B♭m, 7 chords are within 2 half steps: G♭, B♭, D♭, G♭m, F, Dm
 distances: D♭, the key’s 3rd, is VL 3, TD₁₂ 2.46: 3 half steps from B♭, yet a minor 3rd, 6:5, a simple ratio, so a small TD₁₂. G♭ is VL 1, TD₁₂ 4.04: only one note moves, a half step, yet a half step is far from any simple ratio (its simplest is 16:15), so a larger TD₁₂.
 td: The chord with the lowest TD₁₂ from B♭m is D♭ (♭III), at 3.17. B♭m → A moves only 2 half steps, yet its TD₁₂ is 7.61: near for the hand, far in tonal distance.
 scale: B♭ minor (natural minor) has its relative major’s tritone, C–G♭, in ii°; for a real pull home, minor keys raise the 7th: F7 → B♭m. Slide the outline one step right and you are in F minor: only one note changes, G♭ becomes G. Neighboring keys on the circle of fifths are neighbors on the map.
-circle: B♭ minor is the arc G♭ D♭ A♭ E♭ B♭ F C: four fifths below the tonic to two above. One step clockwise is F minor, one step back E♭ minor (listed here as D♯ minor): each keeps six of these notes.
+circle: B♭ minor is the arc G♭ D♭ A♭ E♭ B♭ F C: four fifths below the tonic to two above. One step clockwise is F minor, one step back E♭ minor: each keeps six of these notes.
 color: 8 of the 23 other triads are near B♭m (TD₁₂ < 5.5), and 3 of those are outside the key: B♭, G♭m and Dm. By the app’s own measure, they are the outside chords nearest home.
 moves: Alternate P and L from B♭m and after six chords you are back where you started: B♭m → B♭ → Dm → D → G♭m → G♭ → B♭m. This is the hexatonic cycle; film scores use its steps, two or three chords at a time.
 v7: F7 → B♭m works from anywhere: whatever came before, F7 announces that B♭m is coming.
@@ -3643,7 +3643,7 @@ vl: From B♭m, 7 chords are within 2 half steps: G♭, B♭, D♭, G♭m, F, Dm
 distances: D♭, the key’s 3rd, is VL 3, TD₁₂ 2.46: 3 half steps from B♭, yet a minor 3rd, 6:5, a simple ratio, so a small TD₁₂. G♭ is VL 1, TD₁₂ 4.04: only one note moves, a half step, yet a half step is far from any simple ratio (its simplest is 16:15), so a larger TD₁₂.
 td: The chord with the lowest TD₁₂ from B♭m is D♭ (♭III), at 3.17. B♭m → A moves only 2 half steps, yet its TD₁₂ is 7.61: near for the hand, far in tonal distance.
 scale: B♭ minor (natural minor) has its relative major’s tritone, C–G♭, in ii°; for a real pull home, minor keys raise the 7th: F7 → B♭m. Slide the outline one step right and you are in F minor: only one note changes, G♭ becomes G. Neighboring keys on the circle of fifths are neighbors on the map.
-circle: B♭ minor is the arc G♭ D♭ A♭ E♭ B♭ F C: four fifths below the tonic to two above. One step clockwise is F minor, one step back E♭ minor (listed here as D♯ minor): each keeps six of these notes.
+circle: B♭ minor is the arc G♭ D♭ A♭ E♭ B♭ F C: four fifths below the tonic to two above. One step clockwise is F minor, one step back E♭ minor: each keeps six of these notes.
 color: 8 of the 23 other triads are near B♭m (TD₁₂ < 5.5), and 3 of those are outside the key: B♭, G♭m and Dm. By the app’s own measure, they are the outside chords nearest home.
 moves: Alternate P and L from B♭m and after six chords you are back where you started: B♭m → B♭ → Dm → D → G♭m → G♭ → B♭m. This is the hexatonic cycle; film scores use its steps, two or three chords at a time.
 v7: Any major or minor chord can be approached from its own V7.
@@ -3669,7 +3669,7 @@ vl: From B♭m, 7 chords are within 2 half steps: G♭, B♭, D♭, G♭m, F, Dm
 distances: D♭, the key’s 3rd, is VL 3, TD₁₂ 2.46: 3 half steps from B♭, yet a minor 3rd, 6:5, a simple ratio, so a small TD₁₂. G♭ is VL 1, TD₁₂ 4.04: only one note moves, a half step, yet a half step is far from any simple ratio (its simplest is 16:15), so a larger TD₁₂.
 td: The chord with the lowest TD₁₂ from B♭m is D♭ (♭III), at 3.17. B♭m → A moves only 2 half steps, yet its TD₁₂ is 7.61: near for the hand, far in tonal distance.
 scale: B♭ minor (natural minor) has its relative major’s tritone, C–G♭, in ii°; for a real pull home, minor keys raise the 7th: F7 → B♭m. Slide the outline one step right and you are in F minor: only one note changes, G♭ becomes G. Neighboring keys on the circle of fifths are neighbors on the map.
-circle: B♭ minor is the arc G♭ D♭ A♭ E♭ B♭ F C: four fifths below the tonic to two above. One step clockwise is F minor, one step back E♭ minor (listed here as D♯ minor): each keeps six of these notes.
+circle: B♭ minor is the arc G♭ D♭ A♭ E♭ B♭ F C: four fifths below the tonic to two above. One step clockwise is F minor, one step back E♭ minor: each keeps six of these notes.
 color: 8 of the 23 other triads are near B♭m (TD₁₂ < 5.5), and 3 of those are outside the key: B♭, G♭m and Dm. By the app’s own measure, they are the outside chords nearest home.
 moves: Alternate P and L from B♭m and after six chords you are back where you started: B♭m → B♭ → Dm → D → G♭m → G♭ → B♭m. This is the hexatonic cycle; film scores use its steps, two or three chords at a time.
 v7: F7 → B♭m works from anywhere: whatever came before, F7 announces that B♭m is coming.
@@ -4024,3 +4024,323 @@ keyRelative: B minor uses the notes of D major.
 fundamentals: In B the three roots are E ← B → F♯. In B, one of the three roots (E) is an open bass string.
 majorPentatonic: Between the two pentatonics lie the blues’ gap bends: ♭3 → 3, the blue third, and 6 → ♭7.
 pentatonic: Drop the B minor key’s tritone and the pentatonic is what is left: five notes with no half step and no tritone between any two of them.
+### G♭ major (beginner)
+vl: From G♭, 7 chords are within 2 half steps: B♭m, G♭m, E♭m, B♭, Bm, D and Gm. 5 of them are outside the key (G♭m, B♭, Bm, D and Gm), while A♭m (ii), inside it, is 5 half steps away. Close for the hand is not the same as close in the key.
+distances: B♭, the key’s 3rd, is VL 4, TD₁₂ 2.37: 4 half steps from G♭, yet a major 3rd, 5:4, a simple ratio, so a small TD₁₂. B♭m is VL 1, TD₁₂ 4.04: only one note moves, a half step, yet a half step is far from any simple ratio (its simplest is 16:15), so a larger TD₁₂.
+td: The chord with the lowest TD₁₂ from G♭ is E♭m (vi), at 3.17. G♭ → Gm moves only 2 half steps, yet its TD₁₂ is 7.61: near for the hand, far in tonal distance.
+scale: Slide the outline one step right and you are in D♭ major: only one note changes, C♭ becomes C. Neighboring keys on the circle of fifths are neighbors on the map.
+circle: G♭ major is the arc C♭ G♭ D♭ A♭ E♭ B♭ F: a fifth below home to five above. One step clockwise, D♭ major, keeps six of them and sharpens C♭.
+moves: Alternate P and L from G♭ and after six chords you are back where you started: G♭ → G♭m → D → Dm → B♭ → B♭m → G♭. Film composers love this loop of six chords.
+v7: Any major or minor chord can be approached from its own V7.
+toAny: Click a chord to see the moves that lead to it in any key.
+readings: Click a chord to see which of its moves the key gives a meaning to.
+sub: ii–V–I into G♭: A♭m7 → D♭7 → G♭. With the substitute: A♭m7 → G7 → G♭, and the bass walks down by half steps, A♭, G, G♭.
+function: In G♭ major: G♭ (I), E♭m (vi), B♭m (iii), C♭ (IV), D♭ (V), A♭m (ii).
+bluesScale: The "minor" notes of the blues are not foreign to its major-sounding chords: in a blues in F♯, the ♭3 and ♭7 are the frets nearest the 7th harmonics of the IV and the I (31¢ above them).
+fit: Take A in a blues in F♯: over F♯7 it is the blue note (~), the chord’s ♭3 against its 3; over B7 it fits (✓), the chord’s ♭7; over C♯7 it rubs (X). Same note, three marks.
+bends: The ♭3 curl over the I chord is the signature sound of the blues: it lives in the half step between the ♭3 and the chord’s 3rd.
+blue3: In F♯ it lives between A and A♯: curl A over F♯7, and leave it alone over B7, where A is the chord’s own ♭7.
+harmonic7: Bend the 6th (D♯ over F♯7) up about 69¢, two thirds of a half step, and it reaches F♯’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (E).
+keyFundamentals: In G♭ major: C♭ → G♭ → D♭.
+keyTriads: C♭ E♭ G♭, G♭ B♭ D♭ and D♭ F A♭: every note of G♭ major, each once (only G♭ and D♭ twice).
+keyScale: The two whole-tone sizes differ by the syntonic comma, 81/80 (21.5¢): the reason no fixed tuning gets every chord of a key pure.
+keyChords: In G♭ major, the A♭ of A♭m is up and to the left of C♭ on the map, not the A♭ to the right of D♭.
+keyRelative: G♭ major’s relative minor is E♭ minor.
+fundamentals: In F♯ the three roots are B ← F♯ → C♯.
+majorPentatonic: Between the two pentatonics lie the blues’ gap bends: ♭3 → 3, the blue third, and 6 → ♭7.
+pentatonic: Leave out two notes of the F♯ minor scale, G♯ and D, and the pentatonic is what is left: five notes with no half step between any two of them.
+### G♭ major (beginner), home chord picked
+vl: From G♭, 7 chords are within 2 half steps: B♭m, G♭m, E♭m, B♭, Bm, D and Gm. 5 of them are outside the key (G♭m, B♭, Bm, D and Gm), while A♭m (ii), inside it, is 5 half steps away. Close for the hand is not the same as close in the key.
+distances: B♭, the key’s 3rd, is VL 4, TD₁₂ 2.37: 4 half steps from G♭, yet a major 3rd, 5:4, a simple ratio, so a small TD₁₂. B♭m is VL 1, TD₁₂ 4.04: only one note moves, a half step, yet a half step is far from any simple ratio (its simplest is 16:15), so a larger TD₁₂.
+td: The chord with the lowest TD₁₂ from G♭ is E♭m (vi), at 3.17. G♭ → Gm moves only 2 half steps, yet its TD₁₂ is 7.61: near for the hand, far in tonal distance.
+scale: Slide the outline one step right and you are in D♭ major: only one note changes, C♭ becomes C. Neighboring keys on the circle of fifths are neighbors on the map.
+circle: G♭ major is the arc C♭ G♭ D♭ A♭ E♭ B♭ F: a fifth below home to five above. One step clockwise, D♭ major, keeps six of them and sharpens C♭.
+moves: Alternate P and L from G♭ and after six chords you are back where you started: G♭ → G♭m → D → Dm → B♭ → B♭m → G♭. Film composers love this loop of six chords.
+v7: D♭7 → G♭ works from anywhere: whatever came before, D♭7 announces that G♭ is coming.
+toAny: D♭7 and G7 lead to G♭ in every key, and G♭m, E♭m, B♭m lead back by one flip. Below them, the home key decides which of these matter most, and adds its own.
+readings: All three of G♭’s moves read differently in G♭ major.
+into: In G♭ major, the first chord that leads into G♭ is D♭7. Home: the strongest ending.
+sub: ii–V–I into G♭: A♭m7 → D♭7 → G♭. With the substitute: A♭m7 → G7 → G♭, and the bass walks down by half steps, A♭, G, G♭.
+keys: G♭ is in G♭ major and D♭ major, two of its keys that are neighbors on the circle of fifths: they differ by one note, so G♭ can be the pivot of a move from one key to the other.
+function: In G♭ major: G♭ (I), E♭m (vi), B♭m (iii), C♭ (IV), D♭ (V), A♭m (ii).
+bluesScale: The "minor" notes of the blues are not foreign to its major-sounding chords: in a blues in F♯, the ♭3 and ♭7 are the frets nearest the 7th harmonics of the IV and the I (31¢ above them).
+fit: Take A in a blues in F♯: over F♯7 it is the blue note (~), the chord’s ♭3 against its 3; over B7 it fits (✓), the chord’s ♭7; over C♯7 it rubs (X). Same note, three marks.
+bends: The ♭3 curl over the I chord is the signature sound of the blues: it lives in the half step between the ♭3 and the chord’s 3rd.
+blue3: In F♯ it lives between A and A♯: curl A over F♯7, and leave it alone over B7, where A is the chord’s own ♭7.
+harmonic7: Bend the 6th (D♯ over F♯7) up about 69¢, two thirds of a half step, and it reaches F♯’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (E).
+keyFundamentals: In G♭ major: C♭ → G♭ → D♭.
+keyTriads: C♭ E♭ G♭, G♭ B♭ D♭ and D♭ F A♭: every note of G♭ major, each once (only G♭ and D♭ twice).
+keyScale: The two whole-tone sizes differ by the syntonic comma, 81/80 (21.5¢): the reason no fixed tuning gets every chord of a key pure.
+keyChords: In G♭ major, the A♭ of A♭m is up and to the left of C♭ on the map, not the A♭ to the right of D♭.
+keyRelative: G♭ major’s relative minor is E♭ minor.
+fundamentals: In F♯ the three roots are B ← F♯ → C♯.
+majorPentatonic: Between the two pentatonics lie the blues’ gap bends: ♭3 → 3, the blue third, and 6 → ♭7.
+pentatonic: Leave out two notes of the F♯ minor scale, G♯ and D, and the pentatonic is what is left: five notes with no half step between any two of them.
+### G♭ major (intermediate)
+vl: From G♭, 7 chords are within 2 half steps: B♭m, G♭m, E♭m, B♭, Bm, D and Gm. 5 of them are outside the key (G♭m, B♭, Bm, D and Gm), while A♭m (ii), inside it, is 5 half steps away. Close for the hand is not the same as close in the key.
+distances: B♭, the key’s 3rd, is VL 4, TD₁₂ 2.37: 4 half steps from G♭, yet a major 3rd, 5:4, a simple ratio, so a small TD₁₂. B♭m is VL 1, TD₁₂ 4.04: only one note moves, a half step, yet a half step is far from any simple ratio (its simplest is 16:15), so a larger TD₁₂.
+td: The chord with the lowest TD₁₂ from G♭ is E♭m (vi), at 3.17. G♭ → Gm moves only 2 half steps, yet its TD₁₂ is 7.61: near for the hand, far in tonal distance.
+scale: The tritone here is F–C♭; put D♭ under it and you get D♭7, the dominant 7th that resolves to G♭. Slide the outline one step right and you are in D♭ major: only one note changes, C♭ becomes C. Neighboring keys on the circle of fifths are neighbors on the map.
+circle: G♭ major is the arc C♭ G♭ D♭ A♭ E♭ B♭ F: a fifth below the tonic to five above. One step clockwise, D♭ major, keeps six of them and sharpens C♭.
+color: 8 of the 23 other triads are near G♭ (TD₁₂ < 5.5), and 3 of those are outside the key: G♭m, B♭ and D. By the app’s own measure, they are the outside chords nearest home.
+moves: Alternate P and L from G♭ and after six chords you are back where you started: G♭ → G♭m → D → Dm → B♭ → B♭m → G♭. This is the hexatonic cycle; film scores use its steps, two or three chords at a time.
+v7: Any major or minor chord can be approached from its own V7.
+toAny: Click a chord to see the moves that lead to it in any key.
+readings: Click a chord to see which of its moves the key gives a meaning to.
+sub: ii–V–I into G♭: A♭m7 → D♭7 → G♭. With the substitute: A♭m7 → G7 → G♭, and the bass walks down by half steps, A♭, G, G♭.
+function: In G♭ major: G♭ (I), E♭m (vi), B♭m (iii), C♭ (IV), D♭ (V), A♭m (ii).
+bluesScale: The "minor" notes of the blues are not foreign to its major-sounding chords: in a blues in F♯, the ♭3 and ♭7 are the frets nearest the 7th harmonics of the IV and the I (31¢ above them).
+fit: Take A in a blues in F♯: over F♯7 it is the blue note (~), the chord’s ♭3 against its 3; over B7 it fits (✓), the chord’s ♭7; over C♯7 it rubs (X). Same note, three marks.
+bends: The ♭3 curl over the I chord is the signature sound of the blues: it lives in the half step between the ♭3 and the chord’s 3rd.
+blue3: In F♯ it lives between A and A♯: curl A over F♯7, and leave it alone over B7, where A is the chord’s own ♭7.
+harmonic7: Bend the 6th (D♯ over F♯7) up about 69¢, two thirds of a half step, and it reaches F♯’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (E).
+keyFundamentals: In G♭ major: C♭ → G♭ → D♭.
+keyTriads: C♭ E♭ G♭, G♭ B♭ D♭ and D♭ F A♭: every note of G♭ major, each once (only G♭ and D♭ twice).
+keyScale: The two whole-tone sizes differ by the syntonic comma, 81/80 (21.5¢): the reason no fixed tuning gets every chord of a key pure.
+keyChords: In G♭ major, ii is A♭m: on the map its A♭ is up and to the left of C♭, not the A♭ to the right of D♭.
+keyRelative: G♭ major’s relative minor is E♭ minor.
+fundamentals: In F♯ the three roots are B ← F♯ → C♯.
+majorPentatonic: Between the two pentatonics lie the blues’ gap bends: ♭3 → 3, the blue third, and 6 → ♭7.
+pentatonic: Drop the F♯ minor key’s tritone and the pentatonic is what is left: five notes with no half step and no tritone between any two of them.
+### G♭ major (intermediate), home chord picked
+vl: From G♭, 7 chords are within 2 half steps: B♭m, G♭m, E♭m, B♭, Bm, D and Gm. 5 of them are outside the key (G♭m, B♭, Bm, D and Gm), while A♭m (ii), inside it, is 5 half steps away. Close for the hand is not the same as close in the key.
+distances: B♭, the key’s 3rd, is VL 4, TD₁₂ 2.37: 4 half steps from G♭, yet a major 3rd, 5:4, a simple ratio, so a small TD₁₂. B♭m is VL 1, TD₁₂ 4.04: only one note moves, a half step, yet a half step is far from any simple ratio (its simplest is 16:15), so a larger TD₁₂.
+td: The chord with the lowest TD₁₂ from G♭ is E♭m (vi), at 3.17. G♭ → Gm moves only 2 half steps, yet its TD₁₂ is 7.61: near for the hand, far in tonal distance.
+scale: The tritone here is F–C♭; put D♭ under it and you get D♭7, the dominant 7th that resolves to G♭. Slide the outline one step right and you are in D♭ major: only one note changes, C♭ becomes C. Neighboring keys on the circle of fifths are neighbors on the map.
+circle: G♭ major is the arc C♭ G♭ D♭ A♭ E♭ B♭ F: a fifth below the tonic to five above. One step clockwise, D♭ major, keeps six of them and sharpens C♭.
+color: 8 of the 23 other triads are near G♭ (TD₁₂ < 5.5), and 3 of those are outside the key: G♭m, B♭ and D. By the app’s own measure, they are the outside chords nearest home.
+moves: Alternate P and L from G♭ and after six chords you are back where you started: G♭ → G♭m → D → Dm → B♭ → B♭m → G♭. This is the hexatonic cycle; film scores use its steps, two or three chords at a time.
+v7: D♭7 → G♭ works from anywhere: whatever came before, D♭7 announces that G♭ is coming.
+toAny: D♭7 and G7 lead to G♭ in every key, and G♭m, E♭m, B♭m lead back by one flip. Below them, the home key decides which of these matter most, and adds its own.
+readings: All three of G♭’s moves read differently in G♭ major.
+into: In G♭ major, the first move that leads to G♭ is D♭7 (V7): authentic cadence.
+sub: ii–V–I into G♭: A♭m7 → D♭7 → G♭. With the substitute: A♭m7 → G7 → G♭, and the bass walks down by half steps, A♭, G, G♭.
+keys: G♭ is in G♭ major and D♭ major, two of its keys that are neighbors on the circle of fifths: they differ by one note, so G♭ can be the pivot of a move from one key to the other.
+function: In G♭ major: G♭ (I), E♭m (vi), B♭m (iii), C♭ (IV), D♭ (V), A♭m (ii).
+bluesScale: The "minor" notes of the blues are not foreign to its major-sounding chords: in a blues in F♯, the ♭3 and ♭7 are the frets nearest the 7th harmonics of the IV and the I (31¢ above them).
+fit: Take A in a blues in F♯: over F♯7 it is the blue note (~), the chord’s ♭3 against its 3; over B7 it fits (✓), the chord’s ♭7; over C♯7 it rubs (X). Same note, three marks.
+bends: The ♭3 curl over the I chord is the signature sound of the blues: it lives in the half step between the ♭3 and the chord’s 3rd.
+blue3: In F♯ it lives between A and A♯: curl A over F♯7, and leave it alone over B7, where A is the chord’s own ♭7.
+harmonic7: Bend the 6th (D♯ over F♯7) up about 69¢, two thirds of a half step, and it reaches F♯’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (E).
+keyFundamentals: In G♭ major: C♭ → G♭ → D♭.
+keyTriads: C♭ E♭ G♭, G♭ B♭ D♭ and D♭ F A♭: every note of G♭ major, each once (only G♭ and D♭ twice).
+keyScale: The two whole-tone sizes differ by the syntonic comma, 81/80 (21.5¢): the reason no fixed tuning gets every chord of a key pure.
+keyChords: In G♭ major, ii is A♭m: on the map its A♭ is up and to the left of C♭, not the A♭ to the right of D♭.
+keyRelative: G♭ major’s relative minor is E♭ minor.
+fundamentals: In F♯ the three roots are B ← F♯ → C♯.
+majorPentatonic: Between the two pentatonics lie the blues’ gap bends: ♭3 → 3, the blue third, and 6 → ♭7.
+pentatonic: Drop the F♯ minor key’s tritone and the pentatonic is what is left: five notes with no half step and no tritone between any two of them.
+### G♭ major (advanced)
+vl: From G♭, 7 chords are within 2 half steps: B♭m, G♭m, E♭m, B♭, Bm, D and Gm. 5 of them are outside the key (G♭m, B♭, Bm, D and Gm), while A♭m (ii), inside it, is 5 half steps away. Close for the hand is not the same as close in the key.
+distances: B♭, the key’s 3rd, is VL 4, TD₁₂ 2.37: 4 half steps from G♭, yet a major 3rd, 5:4, a simple ratio, so a small TD₁₂. B♭m is VL 1, TD₁₂ 4.04: only one note moves, a half step, yet a half step is far from any simple ratio (its simplest is 16:15), so a larger TD₁₂.
+td: The chord with the lowest TD₁₂ from G♭ is E♭m (vi), at 3.17. G♭ → Gm moves only 2 half steps, yet its TD₁₂ is 7.61: near for the hand, far in tonal distance.
+scale: The tritone here is F–C♭; put D♭ under it and you get D♭7, the dominant 7th that resolves to G♭. Slide the outline one step right and you are in D♭ major: only one note changes, C♭ becomes C. Neighboring keys on the circle of fifths are neighbors on the map.
+circle: G♭ major is the arc C♭ G♭ D♭ A♭ E♭ B♭ F: a fifth below the tonic to five above. One step clockwise, D♭ major, keeps six of them and sharpens C♭.
+color: 8 of the 23 other triads are near G♭ (TD₁₂ < 5.5), and 3 of those are outside the key: G♭m, B♭ and D. By the app’s own measure, they are the outside chords nearest home.
+moves: Alternate P and L from G♭ and after six chords you are back where you started: G♭ → G♭m → D → Dm → B♭ → B♭m → G♭. This is the hexatonic cycle; film scores use its steps, two or three chords at a time.
+v7: Any major or minor chord can be approached from its own V7.
+toAny: Click a chord to see the moves that lead to it in any key.
+readings: Click a chord to see which of its moves the key gives a meaning to.
+sub: ii–V–I into G♭: A♭m7 → D♭7 → G♭. With the substitute: A♭m7 → G7 → G♭, and the bass walks down by half steps, A♭, G, G♭.
+function: In G♭ major: G♭ (I), E♭m (vi), B♭m (iii), C♭ (IV), D♭ (V), A♭m (ii).
+bluesScale: The "minor" notes of the blues are not foreign to its major-sounding chords: in a blues in F♯, the ♭3 and ♭7 are the frets nearest the 7th harmonics of the IV and the I (31¢ above them).
+fit: Take A in a blues in F♯: over F♯7 it is the blue note (~), the chord’s ♭3 against its 3; over B7 it fits (✓), the chord’s ♭7; over C♯7 it rubs (X). Same note, three marks.
+bends: The ♭3 curl over the I chord is the signature sound of the blues: it lives in the half step between the ♭3 and the chord’s 3rd.
+blue3: In F♯ it lives between A and A♯: curl A over F♯7, and leave it alone over B7, where A is the chord’s own ♭7.
+harmonic7: Bend the 6th (D♯ over F♯7) up about 69¢, two thirds of a half step, and it reaches F♯’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (E).
+keyFundamentals: In G♭ major: C♭ → G♭ → D♭.
+keyTriads: C♭ E♭ G♭, G♭ B♭ D♭ and D♭ F A♭: every note of G♭ major, each once (only G♭ and D♭ twice).
+keyScale: The two whole-tone sizes differ by the syntonic comma, 81/80 (21.5¢): the reason no fixed tuning gets every chord of a key pure.
+keyChords: In G♭ major, ii is A♭m: on the map its A♭ is up and to the left of C♭, not the A♭ to the right of D♭.
+keyRelative: G♭ major’s relative minor is E♭ minor.
+fundamentals: In F♯ the three roots are B ← F♯ → C♯.
+majorPentatonic: Between the two pentatonics lie the blues’ gap bends: ♭3 → 3, the blue third, and 6 → ♭7.
+pentatonic: Drop the F♯ minor key’s tritone and the pentatonic is what is left: five notes with no half step and no tritone between any two of them.
+### G♭ major (advanced), home chord picked
+vl: From G♭, 7 chords are within 2 half steps: B♭m, G♭m, E♭m, B♭, Bm, D and Gm. 5 of them are outside the key (G♭m, B♭, Bm, D and Gm), while A♭m (ii), inside it, is 5 half steps away. Close for the hand is not the same as close in the key.
+distances: B♭, the key’s 3rd, is VL 4, TD₁₂ 2.37: 4 half steps from G♭, yet a major 3rd, 5:4, a simple ratio, so a small TD₁₂. B♭m is VL 1, TD₁₂ 4.04: only one note moves, a half step, yet a half step is far from any simple ratio (its simplest is 16:15), so a larger TD₁₂.
+td: The chord with the lowest TD₁₂ from G♭ is E♭m (vi), at 3.17. G♭ → Gm moves only 2 half steps, yet its TD₁₂ is 7.61: near for the hand, far in tonal distance.
+scale: The tritone here is F–C♭; put D♭ under it and you get D♭7, the dominant 7th that resolves to G♭. Slide the outline one step right and you are in D♭ major: only one note changes, C♭ becomes C. Neighboring keys on the circle of fifths are neighbors on the map.
+circle: G♭ major is the arc C♭ G♭ D♭ A♭ E♭ B♭ F: a fifth below the tonic to five above. One step clockwise, D♭ major, keeps six of them and sharpens C♭.
+color: 8 of the 23 other triads are near G♭ (TD₁₂ < 5.5), and 3 of those are outside the key: G♭m, B♭ and D. By the app’s own measure, they are the outside chords nearest home.
+moves: Alternate P and L from G♭ and after six chords you are back where you started: G♭ → G♭m → D → Dm → B♭ → B♭m → G♭. This is the hexatonic cycle; film scores use its steps, two or three chords at a time.
+v7: D♭7 → G♭ works from anywhere: whatever came before, D♭7 announces that G♭ is coming.
+toAny: D♭7 and G7 lead to G♭ in every key, and G♭m, E♭m, B♭m lead back by one flip. Below them, the home key decides which of these matter most, and adds its own.
+readings: All three of G♭’s moves read differently in G♭ major.
+into: In G♭ major, the first move that leads to G♭ is D♭7 (V7): authentic cadence.
+sub: ii–V–I into G♭: A♭m7 → D♭7 → G♭. With the substitute: A♭m7 → G7 → G♭, and the bass walks down by half steps, A♭, G, G♭.
+keys: G♭ is in G♭ major and D♭ major, two of its keys that are neighbors on the circle of fifths: they differ by one note, so G♭ can be the pivot of a move from one key to the other.
+function: In G♭ major: G♭ (I), E♭m (vi), B♭m (iii), C♭ (IV), D♭ (V), A♭m (ii).
+bluesScale: The "minor" notes of the blues are not foreign to its major-sounding chords: in a blues in F♯, the ♭3 and ♭7 are the frets nearest the 7th harmonics of the IV and the I (31¢ above them).
+fit: Take A in a blues in F♯: over F♯7 it is the blue note (~), the chord’s ♭3 against its 3; over B7 it fits (✓), the chord’s ♭7; over C♯7 it rubs (X). Same note, three marks.
+bends: The ♭3 curl over the I chord is the signature sound of the blues: it lives in the half step between the ♭3 and the chord’s 3rd.
+blue3: In F♯ it lives between A and A♯: curl A over F♯7, and leave it alone over B7, where A is the chord’s own ♭7.
+harmonic7: Bend the 6th (D♯ over F♯7) up about 69¢, two thirds of a half step, and it reaches F♯’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (E).
+keyFundamentals: In G♭ major: C♭ → G♭ → D♭.
+keyTriads: C♭ E♭ G♭, G♭ B♭ D♭ and D♭ F A♭: every note of G♭ major, each once (only G♭ and D♭ twice).
+keyScale: The two whole-tone sizes differ by the syntonic comma, 81/80 (21.5¢): the reason no fixed tuning gets every chord of a key pure.
+keyChords: In G♭ major, ii is A♭m: on the map its A♭ is up and to the left of C♭, not the A♭ to the right of D♭.
+keyRelative: G♭ major’s relative minor is E♭ minor.
+fundamentals: In F♯ the three roots are B ← F♯ → C♯.
+majorPentatonic: Between the two pentatonics lie the blues’ gap bends: ♭3 → 3, the blue third, and 6 → ♭7.
+pentatonic: Drop the F♯ minor key’s tritone and the pentatonic is what is left: five notes with no half step and no tritone between any two of them.
+### E♭ minor (beginner)
+vl: From E♭m, 7 chords are within 2 half steps: C♭, E♭, G♭, Bm, B♭, Gm and D. 4 of them are outside the key (E♭, Bm, Gm and D), while D♭ (♭VII), inside it, is 5 half steps away. Close for the hand is not the same as close in the key.
+distances: G♭, the key’s 3rd, is VL 3, TD₁₂ 2.46: 3 half steps from E♭, yet a minor 3rd, 6:5, a simple ratio, so a small TD₁₂. C♭ is VL 1, TD₁₂ 4.04: only one note moves, a half step, yet a half step is far from any simple ratio (its simplest is 16:15), so a larger TD₁₂.
+td: The chord with the lowest TD₁₂ from E♭m is G♭ (♭III), at 3.17. E♭m → D moves only 2 half steps, yet its TD₁₂ is 7.61: near for the hand, far in tonal distance.
+scale: Slide the outline one step right and you are in B♭ minor: only one note changes, C♭ becomes C. Neighboring keys on the circle of fifths are neighbors on the map.
+circle: E♭ minor is the arc C♭ G♭ D♭ A♭ E♭ B♭ F: four fifths below home to two above. One step clockwise is B♭ minor, one step back A♭ minor (listed here as G♯ minor): each keeps six of these notes.
+moves: Alternate P and L from E♭m and after six chords you are back where you started: E♭m → E♭ → Gm → G → Bm → C♭ → E♭m. Film composers love this loop of six chords.
+v7: Any major or minor chord can be approached from its own V7.
+toAny: Click a chord to see the moves that lead to it in any key.
+readings: Click a chord to see which of its moves the key gives a meaning to.
+sub: iiø–V–i into E♭m: Fø7 → B♭7 → E♭m. With the substitute: Fø7 → E7 → E♭m, and the bass walks down by half steps, F, E, E♭.
+function: In E♭ minor: E♭m (i), G♭ (♭III), C♭ (♭VI), A♭m (iv), B♭m (v), B♭ (V), D♭ (♭VII).
+bluesScale: The "minor" notes of the blues are not foreign to its major-sounding chords: in a blues in E♭, the ♭3 and ♭7 are the frets nearest the 7th harmonics of the IV and the I (31¢ above them).
+fit: Take G♭ in a blues in E♭: over E♭7 it is the blue note (~), the chord’s ♭3 against its 3; over A♭7 it fits (✓), the chord’s ♭7; over B♭7 it rubs (X). Same note, three marks.
+bends: The ♭3 curl over the I chord is the signature sound of the blues: it lives in the half step between the ♭3 and the chord’s 3rd.
+blue3: In E♭ it lives between G♭ and G: curl G♭ over E♭7, and leave it alone over A♭7, where G♭ is the chord’s own ♭7.
+harmonic7: Bend the 6th (C over E♭7) up about 69¢, two thirds of a half step, and it reaches E♭’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (D♭).
+keyFundamentals: In G♭ major: C♭ → G♭ → D♭.
+keyTriads: C♭ E♭ G♭, G♭ B♭ D♭ and D♭ F A♭: every note of G♭ major, each once (only G♭ and D♭ twice).
+keyScale: The two whole-tone sizes differ by the syntonic comma, 81/80 (21.5¢): the reason no fixed tuning gets every chord of a key pure.
+keyChords: In G♭ major, the A♭ of A♭m is up and to the left of C♭ on the map, not the A♭ to the right of D♭.
+keyRelative: E♭ minor uses the notes of G♭ major.
+fundamentals: In E♭ the three roots are A♭ ← E♭ → B♭.
+majorPentatonic: Between the two pentatonics lie the blues’ gap bends: ♭3 → 3, the blue third, and 6 → ♭7.
+pentatonic: Leave out two notes of the E♭ minor scale, F and C♭, and the pentatonic is what is left: five notes with no half step between any two of them.
+### E♭ minor (beginner), home chord picked
+vl: From E♭m, 7 chords are within 2 half steps: C♭, E♭, G♭, Bm, B♭, Gm and D. 4 of them are outside the key (E♭, Bm, Gm and D), while D♭ (♭VII), inside it, is 5 half steps away. Close for the hand is not the same as close in the key.
+distances: G♭, the key’s 3rd, is VL 3, TD₁₂ 2.46: 3 half steps from E♭, yet a minor 3rd, 6:5, a simple ratio, so a small TD₁₂. C♭ is VL 1, TD₁₂ 4.04: only one note moves, a half step, yet a half step is far from any simple ratio (its simplest is 16:15), so a larger TD₁₂.
+td: The chord with the lowest TD₁₂ from E♭m is G♭ (♭III), at 3.17. E♭m → D moves only 2 half steps, yet its TD₁₂ is 7.61: near for the hand, far in tonal distance.
+scale: Slide the outline one step right and you are in B♭ minor: only one note changes, C♭ becomes C. Neighboring keys on the circle of fifths are neighbors on the map.
+circle: E♭ minor is the arc C♭ G♭ D♭ A♭ E♭ B♭ F: four fifths below home to two above. One step clockwise is B♭ minor, one step back A♭ minor (listed here as G♯ minor): each keeps six of these notes.
+moves: Alternate P and L from E♭m and after six chords you are back where you started: E♭m → E♭ → Gm → G → Bm → C♭ → E♭m. Film composers love this loop of six chords.
+v7: B♭7 → E♭m works from anywhere: whatever came before, B♭7 announces that E♭m is coming.
+toAny: B♭7 and E7 lead to E♭m in every key, and E♭, G♭, C♭ lead back by one flip. Below them, the home key decides which of these matter most, and adds its own.
+readings: Two of E♭m’s three moves read differently in E♭ minor.
+into: In E♭ minor, the first chord that leads into E♭m is B♭7. Home: the strongest ending.
+sub: iiø–V–i into E♭m: Fø7 → B♭7 → E♭m. With the substitute: Fø7 → E7 → E♭m, and the bass walks down by half steps, F, E, E♭.
+keys: E♭m is in G♭ major and D♭ major, two of its keys that are neighbors on the circle of fifths: they differ by one note, so E♭m can be the pivot of a move from one key to the other.
+function: In E♭ minor: E♭m (i), G♭ (♭III), C♭ (♭VI), A♭m (iv), B♭m (v), B♭ (V), D♭ (♭VII).
+bluesScale: The "minor" notes of the blues are not foreign to its major-sounding chords: in a blues in E♭, the ♭3 and ♭7 are the frets nearest the 7th harmonics of the IV and the I (31¢ above them).
+fit: Take G♭ in a blues in E♭: over E♭7 it is the blue note (~), the chord’s ♭3 against its 3; over A♭7 it fits (✓), the chord’s ♭7; over B♭7 it rubs (X). Same note, three marks.
+bends: The ♭3 curl over the I chord is the signature sound of the blues: it lives in the half step between the ♭3 and the chord’s 3rd.
+blue3: In E♭ it lives between G♭ and G: curl G♭ over E♭7, and leave it alone over A♭7, where G♭ is the chord’s own ♭7.
+harmonic7: Bend the 6th (C over E♭7) up about 69¢, two thirds of a half step, and it reaches E♭’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (D♭).
+keyFundamentals: In G♭ major: C♭ → G♭ → D♭.
+keyTriads: C♭ E♭ G♭, G♭ B♭ D♭ and D♭ F A♭: every note of G♭ major, each once (only G♭ and D♭ twice).
+keyScale: The two whole-tone sizes differ by the syntonic comma, 81/80 (21.5¢): the reason no fixed tuning gets every chord of a key pure.
+keyChords: In G♭ major, the A♭ of A♭m is up and to the left of C♭ on the map, not the A♭ to the right of D♭.
+keyRelative: E♭ minor uses the notes of G♭ major.
+fundamentals: In E♭ the three roots are A♭ ← E♭ → B♭.
+majorPentatonic: Between the two pentatonics lie the blues’ gap bends: ♭3 → 3, the blue third, and 6 → ♭7.
+pentatonic: Leave out two notes of the E♭ minor scale, F and C♭, and the pentatonic is what is left: five notes with no half step between any two of them.
+### E♭ minor (intermediate)
+vl: From E♭m, 7 chords are within 2 half steps: C♭, E♭, G♭, Bm, B♭, Gm and D. 4 of them are outside the key (E♭, Bm, Gm and D), while D♭ (♭VII), inside it, is 5 half steps away. Close for the hand is not the same as close in the key.
+distances: G♭, the key’s 3rd, is VL 3, TD₁₂ 2.46: 3 half steps from E♭, yet a minor 3rd, 6:5, a simple ratio, so a small TD₁₂. C♭ is VL 1, TD₁₂ 4.04: only one note moves, a half step, yet a half step is far from any simple ratio (its simplest is 16:15), so a larger TD₁₂.
+td: The chord with the lowest TD₁₂ from E♭m is G♭ (♭III), at 3.17. E♭m → D moves only 2 half steps, yet its TD₁₂ is 7.61: near for the hand, far in tonal distance.
+scale: E♭ minor (natural minor) has its relative major’s tritone, F–C♭, in ii°; for a real pull home, minor keys raise the 7th: B♭7 → E♭m. Slide the outline one step right and you are in B♭ minor: only one note changes, C♭ becomes C. Neighboring keys on the circle of fifths are neighbors on the map.
+circle: E♭ minor is the arc C♭ G♭ D♭ A♭ E♭ B♭ F: four fifths below the tonic to two above. One step clockwise is B♭ minor, one step back A♭ minor (listed here as G♯ minor): each keeps six of these notes.
+color: 8 of the 23 other triads are near E♭m (TD₁₂ < 5.5), and 3 of those are outside the key: E♭, Bm and Gm. By the app’s own measure, they are the outside chords nearest home.
+moves: Alternate P and L from E♭m and after six chords you are back where you started: E♭m → E♭ → Gm → G → Bm → C♭ → E♭m. This is the hexatonic cycle; film scores use its steps, two or three chords at a time.
+v7: Any major or minor chord can be approached from its own V7.
+toAny: Click a chord to see the moves that lead to it in any key.
+readings: Click a chord to see which of its moves the key gives a meaning to.
+sub: iiø–V–i into E♭m: Fø7 → B♭7 → E♭m. With the substitute: Fø7 → E7 → E♭m, and the bass walks down by half steps, F, E, E♭.
+function: In E♭ minor: E♭m (i), G♭ (♭III), C♭ (♭VI), A♭m (iv), B♭m (v), B♭ (V), D♭ (♭VII).
+bluesScale: The "minor" notes of the blues are not foreign to its major-sounding chords: in a blues in E♭, the ♭3 and ♭7 are the frets nearest the 7th harmonics of the IV and the I (31¢ above them).
+fit: Take G♭ in a blues in E♭: over E♭7 it is the blue note (~), the chord’s ♭3 against its 3; over A♭7 it fits (✓), the chord’s ♭7; over B♭7 it rubs (X). Same note, three marks.
+bends: The ♭3 curl over the I chord is the signature sound of the blues: it lives in the half step between the ♭3 and the chord’s 3rd.
+blue3: In E♭ it lives between G♭ and G: curl G♭ over E♭7, and leave it alone over A♭7, where G♭ is the chord’s own ♭7.
+harmonic7: Bend the 6th (C over E♭7) up about 69¢, two thirds of a half step, and it reaches E♭’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (D♭).
+keyFundamentals: In G♭ major: C♭ → G♭ → D♭.
+keyTriads: C♭ E♭ G♭, G♭ B♭ D♭ and D♭ F A♭: every note of G♭ major, each once (only G♭ and D♭ twice).
+keyScale: The two whole-tone sizes differ by the syntonic comma, 81/80 (21.5¢): the reason no fixed tuning gets every chord of a key pure.
+keyChords: In G♭ major, ii is A♭m: on the map its A♭ is up and to the left of C♭, not the A♭ to the right of D♭.
+keyRelative: E♭ minor uses the notes of G♭ major.
+fundamentals: In E♭ the three roots are A♭ ← E♭ → B♭.
+majorPentatonic: Between the two pentatonics lie the blues’ gap bends: ♭3 → 3, the blue third, and 6 → ♭7.
+pentatonic: Drop the E♭ minor key’s tritone and the pentatonic is what is left: five notes with no half step and no tritone between any two of them.
+### E♭ minor (intermediate), home chord picked
+vl: From E♭m, 7 chords are within 2 half steps: C♭, E♭, G♭, Bm, B♭, Gm and D. 4 of them are outside the key (E♭, Bm, Gm and D), while D♭ (♭VII), inside it, is 5 half steps away. Close for the hand is not the same as close in the key.
+distances: G♭, the key’s 3rd, is VL 3, TD₁₂ 2.46: 3 half steps from E♭, yet a minor 3rd, 6:5, a simple ratio, so a small TD₁₂. C♭ is VL 1, TD₁₂ 4.04: only one note moves, a half step, yet a half step is far from any simple ratio (its simplest is 16:15), so a larger TD₁₂.
+td: The chord with the lowest TD₁₂ from E♭m is G♭ (♭III), at 3.17. E♭m → D moves only 2 half steps, yet its TD₁₂ is 7.61: near for the hand, far in tonal distance.
+scale: E♭ minor (natural minor) has its relative major’s tritone, F–C♭, in ii°; for a real pull home, minor keys raise the 7th: B♭7 → E♭m. Slide the outline one step right and you are in B♭ minor: only one note changes, C♭ becomes C. Neighboring keys on the circle of fifths are neighbors on the map.
+circle: E♭ minor is the arc C♭ G♭ D♭ A♭ E♭ B♭ F: four fifths below the tonic to two above. One step clockwise is B♭ minor, one step back A♭ minor (listed here as G♯ minor): each keeps six of these notes.
+color: 8 of the 23 other triads are near E♭m (TD₁₂ < 5.5), and 3 of those are outside the key: E♭, Bm and Gm. By the app’s own measure, they are the outside chords nearest home.
+moves: Alternate P and L from E♭m and after six chords you are back where you started: E♭m → E♭ → Gm → G → Bm → C♭ → E♭m. This is the hexatonic cycle; film scores use its steps, two or three chords at a time.
+v7: B♭7 → E♭m works from anywhere: whatever came before, B♭7 announces that E♭m is coming.
+toAny: B♭7 and E7 lead to E♭m in every key, and E♭, G♭, C♭ lead back by one flip. Below them, the home key decides which of these matter most, and adds its own.
+readings: Two of E♭m’s three moves read differently in E♭ minor.
+into: In E♭ minor, the first move that leads to E♭m is B♭7 (V7): authentic cadence.
+sub: iiø–V–i into E♭m: Fø7 → B♭7 → E♭m. With the substitute: Fø7 → E7 → E♭m, and the bass walks down by half steps, F, E, E♭.
+keys: E♭m is in G♭ major and D♭ major, two of its keys that are neighbors on the circle of fifths: they differ by one note, so E♭m can be the pivot of a move from one key to the other.
+function: In E♭ minor: E♭m (i), G♭ (♭III), C♭ (♭VI), A♭m (iv), B♭m (v), B♭ (V), D♭ (♭VII).
+bluesScale: The "minor" notes of the blues are not foreign to its major-sounding chords: in a blues in E♭, the ♭3 and ♭7 are the frets nearest the 7th harmonics of the IV and the I (31¢ above them).
+fit: Take G♭ in a blues in E♭: over E♭7 it is the blue note (~), the chord’s ♭3 against its 3; over A♭7 it fits (✓), the chord’s ♭7; over B♭7 it rubs (X). Same note, three marks.
+bends: The ♭3 curl over the I chord is the signature sound of the blues: it lives in the half step between the ♭3 and the chord’s 3rd.
+blue3: In E♭ it lives between G♭ and G: curl G♭ over E♭7, and leave it alone over A♭7, where G♭ is the chord’s own ♭7.
+harmonic7: Bend the 6th (C over E♭7) up about 69¢, two thirds of a half step, and it reaches E♭’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (D♭).
+keyFundamentals: In G♭ major: C♭ → G♭ → D♭.
+keyTriads: C♭ E♭ G♭, G♭ B♭ D♭ and D♭ F A♭: every note of G♭ major, each once (only G♭ and D♭ twice).
+keyScale: The two whole-tone sizes differ by the syntonic comma, 81/80 (21.5¢): the reason no fixed tuning gets every chord of a key pure.
+keyChords: In G♭ major, ii is A♭m: on the map its A♭ is up and to the left of C♭, not the A♭ to the right of D♭.
+keyRelative: E♭ minor uses the notes of G♭ major.
+fundamentals: In E♭ the three roots are A♭ ← E♭ → B♭.
+majorPentatonic: Between the two pentatonics lie the blues’ gap bends: ♭3 → 3, the blue third, and 6 → ♭7.
+pentatonic: Drop the E♭ minor key’s tritone and the pentatonic is what is left: five notes with no half step and no tritone between any two of them.
+### E♭ minor (advanced)
+vl: From E♭m, 7 chords are within 2 half steps: C♭, E♭, G♭, Bm, B♭, Gm and D. 4 of them are outside the key (E♭, Bm, Gm and D), while D♭ (♭VII), inside it, is 5 half steps away. Close for the hand is not the same as close in the key.
+distances: G♭, the key’s 3rd, is VL 3, TD₁₂ 2.46: 3 half steps from E♭, yet a minor 3rd, 6:5, a simple ratio, so a small TD₁₂. C♭ is VL 1, TD₁₂ 4.04: only one note moves, a half step, yet a half step is far from any simple ratio (its simplest is 16:15), so a larger TD₁₂.
+td: The chord with the lowest TD₁₂ from E♭m is G♭ (♭III), at 3.17. E♭m → D moves only 2 half steps, yet its TD₁₂ is 7.61: near for the hand, far in tonal distance.
+scale: E♭ minor (natural minor) has its relative major’s tritone, F–C♭, in ii°; for a real pull home, minor keys raise the 7th: B♭7 → E♭m. Slide the outline one step right and you are in B♭ minor: only one note changes, C♭ becomes C. Neighboring keys on the circle of fifths are neighbors on the map.
+circle: E♭ minor is the arc C♭ G♭ D♭ A♭ E♭ B♭ F: four fifths below the tonic to two above. One step clockwise is B♭ minor, one step back A♭ minor (listed here as G♯ minor): each keeps six of these notes.
+color: 8 of the 23 other triads are near E♭m (TD₁₂ < 5.5), and 3 of those are outside the key: E♭, Bm and Gm. By the app’s own measure, they are the outside chords nearest home.
+moves: Alternate P and L from E♭m and after six chords you are back where you started: E♭m → E♭ → Gm → G → Bm → C♭ → E♭m. This is the hexatonic cycle; film scores use its steps, two or three chords at a time.
+v7: Any major or minor chord can be approached from its own V7.
+toAny: Click a chord to see the moves that lead to it in any key.
+readings: Click a chord to see which of its moves the key gives a meaning to.
+sub: iiø–V–i into E♭m: Fø7 → B♭7 → E♭m. With the substitute: Fø7 → E7 → E♭m, and the bass walks down by half steps, F, E, E♭.
+function: In E♭ minor: E♭m (i), G♭ (♭III), C♭ (♭VI), A♭m (iv), B♭m (v), B♭ (V), D♭ (♭VII).
+bluesScale: The "minor" notes of the blues are not foreign to its major-sounding chords: in a blues in E♭, the ♭3 and ♭7 are the frets nearest the 7th harmonics of the IV and the I (31¢ above them).
+fit: Take G♭ in a blues in E♭: over E♭7 it is the blue note (~), the chord’s ♭3 against its 3; over A♭7 it fits (✓), the chord’s ♭7; over B♭7 it rubs (X). Same note, three marks.
+bends: The ♭3 curl over the I chord is the signature sound of the blues: it lives in the half step between the ♭3 and the chord’s 3rd.
+blue3: In E♭ it lives between G♭ and G: curl G♭ over E♭7, and leave it alone over A♭7, where G♭ is the chord’s own ♭7.
+harmonic7: Bend the 6th (C over E♭7) up about 69¢, two thirds of a half step, and it reaches E♭’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (D♭).
+keyFundamentals: In G♭ major: C♭ → G♭ → D♭.
+keyTriads: C♭ E♭ G♭, G♭ B♭ D♭ and D♭ F A♭: every note of G♭ major, each once (only G♭ and D♭ twice).
+keyScale: The two whole-tone sizes differ by the syntonic comma, 81/80 (21.5¢): the reason no fixed tuning gets every chord of a key pure.
+keyChords: In G♭ major, ii is A♭m: on the map its A♭ is up and to the left of C♭, not the A♭ to the right of D♭.
+keyRelative: E♭ minor uses the notes of G♭ major.
+fundamentals: In E♭ the three roots are A♭ ← E♭ → B♭.
+majorPentatonic: Between the two pentatonics lie the blues’ gap bends: ♭3 → 3, the blue third, and 6 → ♭7.
+pentatonic: Drop the E♭ minor key’s tritone and the pentatonic is what is left: five notes with no half step and no tritone between any two of them.
+### E♭ minor (advanced), home chord picked
+vl: From E♭m, 7 chords are within 2 half steps: C♭, E♭, G♭, Bm, B♭, Gm and D. 4 of them are outside the key (E♭, Bm, Gm and D), while D♭ (♭VII), inside it, is 5 half steps away. Close for the hand is not the same as close in the key.
+distances: G♭, the key’s 3rd, is VL 3, TD₁₂ 2.46: 3 half steps from E♭, yet a minor 3rd, 6:5, a simple ratio, so a small TD₁₂. C♭ is VL 1, TD₁₂ 4.04: only one note moves, a half step, yet a half step is far from any simple ratio (its simplest is 16:15), so a larger TD₁₂.
+td: The chord with the lowest TD₁₂ from E♭m is G♭ (♭III), at 3.17. E♭m → D moves only 2 half steps, yet its TD₁₂ is 7.61: near for the hand, far in tonal distance.
+scale: E♭ minor (natural minor) has its relative major’s tritone, F–C♭, in ii°; for a real pull home, minor keys raise the 7th: B♭7 → E♭m. Slide the outline one step right and you are in B♭ minor: only one note changes, C♭ becomes C. Neighboring keys on the circle of fifths are neighbors on the map.
+circle: E♭ minor is the arc C♭ G♭ D♭ A♭ E♭ B♭ F: four fifths below the tonic to two above. One step clockwise is B♭ minor, one step back A♭ minor (listed here as G♯ minor): each keeps six of these notes.
+color: 8 of the 23 other triads are near E♭m (TD₁₂ < 5.5), and 3 of those are outside the key: E♭, Bm and Gm. By the app’s own measure, they are the outside chords nearest home.
+moves: Alternate P and L from E♭m and after six chords you are back where you started: E♭m → E♭ → Gm → G → Bm → C♭ → E♭m. This is the hexatonic cycle; film scores use its steps, two or three chords at a time.
+v7: B♭7 → E♭m works from anywhere: whatever came before, B♭7 announces that E♭m is coming.
+toAny: B♭7 and E7 lead to E♭m in every key, and E♭, G♭, C♭ lead back by one flip. Below them, the home key decides which of these matter most, and adds its own.
+readings: Two of E♭m’s three moves read differently in E♭ minor.
+into: In E♭ minor, the first move that leads to E♭m is B♭7 (V7): authentic cadence.
+sub: iiø–V–i into E♭m: Fø7 → B♭7 → E♭m. With the substitute: Fø7 → E7 → E♭m, and the bass walks down by half steps, F, E, E♭.
+keys: E♭m is in G♭ major and D♭ major, two of its keys that are neighbors on the circle of fifths: they differ by one note, so E♭m can be the pivot of a move from one key to the other.
+function: In E♭ minor: E♭m (i), G♭ (♭III), C♭ (♭VI), A♭m (iv), B♭m (v), B♭ (V), D♭ (♭VII).
+bluesScale: The "minor" notes of the blues are not foreign to its major-sounding chords: in a blues in E♭, the ♭3 and ♭7 are the frets nearest the 7th harmonics of the IV and the I (31¢ above them).
+fit: Take G♭ in a blues in E♭: over E♭7 it is the blue note (~), the chord’s ♭3 against its 3; over A♭7 it fits (✓), the chord’s ♭7; over B♭7 it rubs (X). Same note, three marks.
+bends: The ♭3 curl over the I chord is the signature sound of the blues: it lives in the half step between the ♭3 and the chord’s 3rd.
+blue3: In E♭ it lives between G♭ and G: curl G♭ over E♭7, and leave it alone over A♭7, where G♭ is the chord’s own ♭7.
+harmonic7: Bend the 6th (C over E♭7) up about 69¢, two thirds of a half step, and it reaches E♭’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (D♭).
+keyFundamentals: In G♭ major: C♭ → G♭ → D♭.
+keyTriads: C♭ E♭ G♭, G♭ B♭ D♭ and D♭ F A♭: every note of G♭ major, each once (only G♭ and D♭ twice).
+keyScale: The two whole-tone sizes differ by the syntonic comma, 81/80 (21.5¢): the reason no fixed tuning gets every chord of a key pure.
+keyChords: In G♭ major, ii is A♭m: on the map its A♭ is up and to the left of C♭, not the A♭ to the right of D♭.
+keyRelative: E♭ minor uses the notes of G♭ major.
+fundamentals: In E♭ the three roots are A♭ ← E♭ → B♭.
+majorPentatonic: Between the two pentatonics lie the blues’ gap bends: ♭3 → 3, the blue third, and 6 → ♭7.
+pentatonic: Drop the E♭ minor key’s tritone and the pentatonic is what is left: five notes with no half step and no tritone between any two of them.

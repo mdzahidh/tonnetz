@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { HOMES } from './homes';
 import { INFO, openRoots, type InfoContext, keyAs, loopPL } from '../src/view/infoFacts';
 import { keySpelled, tonicName } from '../src/models/scales';
 import { triadAt, triadName, type Triad, moves, moveTip } from '../src/view/theory';
@@ -37,7 +38,7 @@ describe('ⓘ facts: the keys a chord links', () => {
   it('Am: C and G', () => expect(INFO.keys.fact(ctx([0, ''], triadAt('dn', -1, 0)))).toMatch(/^Am is in C major and G major/));
   it('RR2E11: G♭ is in G♭ major and D♭ major, named from its own spelling, the key list’s name said once', () => {
     const gb = TRIADS.find(t => triadName(t) === 'G♭');
-    if (gb) expect(INFO.keys.fact(ctx([0, ''], gb))).toMatch(/^G♭ is in G♭ major \(listed here as F♯ major\) and D♭ major, /);
+    if (gb) expect(INFO.keys.fact(ctx([0, ''], gb))).toMatch(/^G♭ is in G♭ major and D♭ major, /);
     for (const t of TRIADS) expect(INFO.keys.fact(ctx([0, ''], t)).match(/listed here as/g)?.length ?? 0, triadName(t)).toBeLessThan(2);
   });
 });
@@ -94,7 +95,7 @@ describe('ⓘ facts: the circle of fifths in a minor key', () => {
 });
 
 import { readFileSync } from 'node:fs';
-import type { Row } from '../src/core/cd';
+import { mod, type Row } from '../src/core/cd';
 // RR1.8 (H7, H8, H9, B10): tooltips, facts and tips
 describe('the P, R and L badges say what each move is, from the move itself', () => {
   // P keeps the root and swaps major and minor; R goes to the relative (C → Am, Am → C); L to the chord a major 3rd
@@ -122,7 +123,7 @@ describe('ⓘ facts and tips: the small errors are gone', () => {
     expect(INFO.v7.fact({ ...ctx([0, ''], triadAt('dn', -2, 0)), selRow: { key: 'ii' } as Row })).toMatch(/A7 → Dm borrows a dominant from outside the key/);
   });
   it('the blues on home has one name in every ⓘ of a key: in D♭ major none says a blues in D♭, which the Blues view calls C♯ (V2T43)', () => {
-    for (let r = 0; r < 12; r++) for (const k of ['', 'm'] as const) for (const [id, e] of Object.entries(INFO)) { let t = ''; try { t = e.fact(ctx([r, k])); } catch { continue; } for (const m of t.matchAll(/blues in ([A-G][♯♭]?)/g)) expect(m[1], `${id} in ${tonicName(r, k)}: ${t}`).toBe(bluesRoot(r)); }
+    for (const [r, k] of HOMES) for (const [id, e] of Object.entries(INFO)) { let t = ''; try { t = e.fact(ctx([r, k])); } catch { continue; } for (const m of t.matchAll(/blues in ([A-G][♯♭]?)/g)) expect(m[1], `${id} in ${tonicName(r, k)}: ${t}`).toBe(bluesRoot(r)); }
   });
   it('the blue note’s fact names the three marks the panel draws, in every blues key', () => {
     for (let r = 0; r < 12; r++) {
@@ -164,8 +165,7 @@ const INFO_KEY_CHORDS = ([r, k]: [number, '' | 'm']) => {
 import { calledIn } from '../src/models/naming';
 describe('ⓘ facts: popups name chords and keys as the screen does (RR5.6)', () => {
   const JARGON: string[] = JSON.parse(readFileSync('audit.json', 'utf8')).beginner_jargon.words;
-  const KEYS: [number, '' | 'm'][] = [];
-  for (let r = 0; r < 12; r++) KEYS.push([r, ''], [r, 'm']);
+  const KEYS = HOMES;
   const at = (home: [number, '' | 'm'], t: Triad, level: InfoContext['level']) => ({ ...ctx(home, t), level });
   const keyOf = (home: [number, '' | 'm']) => ({ tonic: tonicName(...home), kind: home[1] });
 
@@ -208,13 +208,14 @@ describe('ⓘ facts: popups name chords and keys as the screen does (RR5.6)', ()
       expect(f).toContain(`: ${hex.join(' → ')} → ${hex[0]}.`);
       // P keeps the root (and its name) and swaps the mood; L: a major 3rd up from a major chord, down from a minor one
       expect(hex.length).toBe(6);
-      const own = keySpelled(...home);
+      // (C♭ major is the key's own in G♭ major and E♭ minor; its minor is written Bm: F371)
+      const own = keySpelled(...home), odd = (n: string) => own.includes('C♭') && /^(C♭|Bm)$/.test(n), tonic = (n: string) => (odd(n) ? 'B' : n.replace(/m$/, ''));
       for (let i = 0; i < 6; i++) {
         const a = hex[i], b = hex[(i + 1) % 6];
         expect(minor(b), f).toBe(!minor(a));
         expect((pc(b) - pc(a) + 12) % 12, f).toBe(i % 2 === 0 ? 0 : minor(a) ? 8 : 4);
-        if (i % 2 === 0) expect(b.replace(/m$/, ''), f).toBe(a.replace(/m$/, ''));
-        expect(a, f).not.toMatch(/𝄫|𝄪|♭♭|♯♯|^(E♯|B♯|F♭|C♭)m?$/);
+        if (i % 2 === 0) expect(tonic(b), f).toBe(tonic(a));
+        if (!odd(a)) expect(a, f).not.toMatch(/𝄫|𝄪|♭♭|♯♯|^(E♯|B♯|F♭|C♭)m?$/);
         // a key's own chord carries the key's spelling (A major's iii is C♯m, never D♭m)
         const kc = INFO_KEY_CHORDS(home).find(x => x.pc === pc(a) && x.minor === minor(a));
         if (kc) expect(own, f).toContain(a.replace(/m$/, ''));
@@ -248,7 +249,7 @@ describe('ⓘ facts: popups name chords and keys as the screen does (RR5.6)', ()
     }
     expect(INFO.scale.plain!.fact!(ctx([3, 'm']))).toMatch(/^Slide the outline one step right and you are in A♯ minor \(listed here as B♭ minor\): only one note changes, B becomes B♯\./);
     expect(INFO.scale.plain!.fact!(ctx([6, '']))).toMatch(/you are in C♯ major \(listed here as D♭ major\): only one note changes, B becomes B♯\./);
-    expect(INFO.circle.fact(ctx([10, 'm']))).toMatch(/One step clockwise is F minor, one step back E♭ minor \(listed here as D♯ minor\)/);
+    expect(INFO.circle.fact(ctx([10, 'm']))).toMatch(/One step clockwise is F minor, one step back E♭ minor: each/);
     expect(keyAs('G', '')).toBe('G major');
   });
 });
@@ -259,7 +260,7 @@ describe('ⓘ facts name a chord the way the map draws it (R7E8)', () => {
   // drawn A), and at Beginner a dominant is spelled from the chord it pulls into (C♯7 → F♯m, not D♭7)
   it('no double accidental in any fact, and a pull chord on the same side as its chord', () => {
     const L = 'CDEFGAB', bad: string[] = [];
-    for (const k of ['', 'm'] as const) for (let r = 0; r < 12; r++) {
+    for (const [r, k] of HOMES) {
       const tonic = tonicName(r, k), m = homeMap(r, k);
       for (const t of m.triangles) for (const level of ['beginner', 'intermediate', 'advanced'] as const) {
         const c: InfoContext = { home: [r, k], homeName: tonic + k, keyName: `${tonic} ${k ? 'minor' : 'major'}`, rows: m.neighbourhood, sel: shownTriad(t, r, k), selRow: t.row ?? null, level };
@@ -283,12 +284,12 @@ describe('ⓘ facts name a chord the way the map draws it (R7E8)', () => {
 
 describe('the VL and color facts count and call things what they are (R7E9, R7E10)', () => {
   it('every outside chord in the VL list is named, and TD₁₂ is called the app’s own measure, not playing practice', () => {
-    for (let r = 0; r < 12; r++) for (const k of ['', 'm'] as const) {
+    for (const [r, k] of HOMES) {
       const m = homeMap(r, k), tonic = tonicName(r, k);
       const c: InfoContext = { home: [r, k], homeName: tonic + k, keyName: `${tonic} ${k ? 'minor' : 'major'}`, rows: m.neighbourhood, sel: null, selRow: null };
       const vl = INFO.vl.fact(c), color = INFO.color.fact(c);
       const outs = m.neighbourhood.filter(x => x.kind !== '°' && !x.home && x.vl <= 2 && x.order > 0
-        && !(k === 'm' && x.kind === '' && x.root === (r + 7) % 12)).length;   // (a minor key's V is its own: RRA7)
+        && !(k === 'm' && x.kind === '' && x.root === mod(r + 7, 12))).length;   // (a minor key's V is its own: RRA7)
       if (outs) expect(vl, vl).toMatch(new RegExp(outs === 1 ? 'One is outside' : `${outs} of them are outside`));
       expect(color).not.toMatch(/easiest|to borrow/);
     }
@@ -315,7 +316,7 @@ import { FN_WORD } from '../src/view/mapView';
 import { numeralOf as numeralOf6 } from '../src/models/numerals';
 describe('ⓘ facts, RR6.19', () => {
   const picks = function* () {
-    for (let r = 0; r < 12; r++) for (const k of ['', 'm'] as const) {
+    for (const [r, k] of HOMES) {
       const m = homeMap(r, k);
       for (const t of m.triangles.filter(x => !x.faded)) yield { home: [r, k] as [number, '' | 'm'], m, t, sel: shownTriad(t, r, k) };
     }
@@ -362,7 +363,7 @@ describe('ⓘ facts, RR6.19', () => {
     expect(INFO.keyFundamentals.fact(ctx([0, 'm']))).toBe('In E♭ major: A♭ → E♭ → B♭.');
   });
   it('RR2E16: Beginner’s keyChords popup has no numeral and no “tritone”; the function legend one colon a row', () => {
-    for (let r = 0; r < 12; r++) for (const k of ['', 'm'] as const) {
+    for (const [r, k] of HOMES) {
       const f = INFO.keyChords.plain!.fact!({ ...ctx([r, k]), level: 'beginner' });
       expect(f).not.toMatch(/\b(ii|iii|vi|vii°)\b|tritone/);
     }

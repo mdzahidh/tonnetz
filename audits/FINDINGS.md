@@ -25,7 +25,6 @@ caught it.
 | V2T14 | Low | D♭/C in C lists no way home | THEORY-4 | v02-truth | open |
 | V2T17 | Low | 3x3433, a common G7, gets no fingering | SAY-2 | v02-truth | open |
 | V2T18 | Low | Over a capo the neck goes on past a real guitar’s last fret: 22 frets are counted from the capo | DO-38 | v02-truth | open |
-| CIT1 | Low | Three attributions stated from memory, to check against the source before more text leans on them: Persichetti's "mild" and "sharp" dissonance and his word for the tritone (*Twentieth-Century Harmony*, 1961, ch. 1; `src/kb/measures.md`, Chapter 2); "about 31¢ is at the edge of fusion" with Moore et al. (the mistuned-harmonic studies; Chapter 3 and the intervals table's fit rule); the covering rule for chords of different sizes credited to Tymoczko (decision 41). Found by the feedback-log review, 2026-12-18 | DEEP-3, DEEP-2 | feedback-log review (Fable and Claude, 2026-12-18) | open |
 | U3 | Medium | On a phone (390×844) a tap on a chord looks as if it did nothing: its panel opens far below the screen, and the page scrolls sideways (421px wide); the knowledge base's index shows 7 of its titles (from U7). (High until 2026-12-15: Zahid took the phone out of this version, desktop first; back to High when phone work starts) | LAYOUT-2 | b §12 | open |
 | U5 | Medium | Keyboard: the map's chords and notes cannot be reached by Tab; some controls take focus with no visible mark | FAM-2 | b §12 | open |
 | U6 | Medium | Small marks, against the rule for small controls | FAM-1 | b §12 | open |
@@ -41,13 +40,14 @@ caught it.
 | F120-a | Low | At Beginner a note named G♭ lists "G♭m: G♭ · B𝄫 · D♭" (right, but a double flat on a Beginner's screen; players write F♯m) | LVL-3 | F120, Fable's read 2026-12-23 | open |
 | V2M11 | Low | A higher level shows less in two places: "What else fits here" between Bm7♭5 and Am offers more at Intermediate than at Advanced, and Am → D in A minor loses "Dorian vamp" at Advanced | LVL-2 | v02-music | open |
 | V2M13 | Low | "What else fits here": a triad's reason said of its 7th chord ("Leading-tone exchange" of Fmaj7); F and F7 with the same words at Beginner; in a blues, V7 offered for bar 4 before IV7 | COMP-8 | v02-music | open |
-| V2C11 | Medium | A song in G♭ shows G♭ on the timeline and F♯ on the neck: there is no G♭ major or E♭ minor home | UXC-3 | v02-composer | open |
 | V2C20 | Low | A projector of 1024×768 gets the notice for a small screen (it works after “Continue anyway”) | LAYOUT-1 | v02-composer | open |
 
 ## Closed
 
 | ID | Sev | Finding | Requirement | Report | Status |
 |---|---|---|---|---|---|
+| V2C11 | Medium | A song in G♭ shows G♭ on the timeline and F♯ on the neck: there is no G♭ major or E♭ minor home | UXC-3 | v02-composer | fixed 2027-01-01 F371: both are homes, by the song’s own letters. Cause: a home was kept as its fret alone, and a fret has no letter |
+| CIT1 | Low | Three attributions stated from memory, to check against the source before more text leans on them: Persichetti's "mild" and "sharp" dissonance and his word for the tritone (*Twentieth-Century Harmony*, 1961, ch. 1; `src/kb/measures.md`, Chapter 2); "about 31¢ is at the edge of fusion" with Moore et al. (the mistuned-harmonic studies; Chapter 3 and the intervals table's fit rule); the covering rule for chords of different sizes credited to Tymoczko (decision 41). Found by the feedback-log review, 2026-12-18 | DEEP-3, DEEP-2 | feedback-log review (Fable and Claude, 2026-12-18) | fixed 2027-01-01 F372: all three opened. Persichetti p. 14: “sharp”, “mild” and “ambiguous” are his; “perfect” and “imperfect” consonance, credited to him in a source note, are not. Moore et al.: 1% to 3%, of the first six harmonics only, now said. Tymoczko 2008 p. 4: every note of each chord used; not credited in the app. Cause: written before the source was opened (SAY-11 now asks for it) |
 | V2M12 | Low | ♯iv°7 has two spellings in the Blues in F♯ and B: B♯°7 in the jazz blues, C°7 in the list of substitutes | BLUES-6 | v02-music | fixed 2026-12-31 F342. Cause: two owners |
 | V2T15 | Low | Open-string shapes with no name are spelled with flats beside A, B and E (244200 as G♭ D♭ A B E) | SPELL-1 | v02-truth | fixed 2026-12-31 F335 |
 | V2T16 | Low | A MIDI file has the first key signature only, where a song changes key | COMP-9 | v02-truth | fixed 2026-12-31 F335 |

@@ -43,7 +43,7 @@ these tables, so keep the format exactly.
 
 | Feature | What you can use | Requirements |
 |---|---|---|
-| spelling | Notes and chords spelled by letter and interval, and shown as typed or clicked (`theory.ts`, `chordText.ts`) | SPELL-1 |
+| spelling | Notes and chords spelled by letter and interval, and shown as typed or clicked (`theory.ts`, `chordText.ts`); the one key of two names, F♯ and G♭ major, by the song's own (`scales.ts`, `homeMap.ts`) | SPELL-1, SPELL-4 |
 | players-spelling | Chord names as players write them, one name per chord (`transitions.ts`, `halfSteps.ts`) | SPELL-2 |
 | how-to-spell | How to spell a triad: the letters, then the frets (Chapter 10, `#spelling`) | SPELL-3 |
 

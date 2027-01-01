@@ -3,12 +3,13 @@
 // 24 keys at the three levels, titled as the map names it (homeMap's noteTitle, which main.ts calls) and rendered by the
 // real panel; with the map's own lines for it (noteLines) and, at Advanced, its pure pitch and hover. The checks on what
 // it says run here; its words are held by a text snapshot (snapshots/notes-<level>.txt), like the chord panels'.
+import { HOMES } from './homes';
 import { describe, expect, it } from 'vitest';
 import { Window } from 'happy-dom';
 import { fret, tri } from '../src/core/cd';
 import { drawn, keyDegree } from '../src/models/naming';
 import { homeMap, noteLines, noteTitle } from '../src/view/homeMap';
-import { keySpelled, tonicName } from '../src/models/scales';
+import { homeRoot, keySpelled, tonicName } from '../src/models/scales';
 import { standardDegree, pcOf } from '../src/models/note';
 import { renderNotePanel } from '../src/view/notePanel';
 import { latticeName, pureHover, purePitch } from '../src/view/notes';
@@ -20,7 +21,7 @@ const bare = (n: string) => n.replace(/ \(.*\)$/, '');
 
 async function sweep(): Promise<Shown[]> {
   const out: Shown[] = [], page = globalThis.document;
-  for (let r = 0; r < 12; r++) for (const k of ['', 'm'] as const) {
+  for (const [r, k] of HOMES) {
     const tonic = tonicName(r, k), m = homeMap(r, k, 1), root = m.notes.find(n => n.root)!, key = { tonic, kind: k };
     const win = new Window(); (globalThis as { document: Document }).document = win.document as unknown as Document;
     const box = document.createElement('aside');
@@ -62,7 +63,7 @@ describe('the note panel and the map’s note names, all 24 keys at the three le
   });
   it('RR2E2, decision 21: a fret of the key’s own notes takes the key’s spelling at every level, with its degree', () => {
     const bad = all.filter(p => {
-      const [r, k] = [pcOf(p.key.replace(/m$/, '')), p.minor ? 'm' as const : '' as const];
+      const k = p.minor ? 'm' as const : '' as const, r = homeRoot({ tonic: p.key.replace(/m$/, ''), kind: k });
       const own = keySpelled(r, k).find(n => pcOf(n) === p.f);
       return own && bare(p.lines[0]) !== drawn(own);
     });

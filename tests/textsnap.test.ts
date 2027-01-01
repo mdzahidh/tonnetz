@@ -2,6 +2,7 @@
 // three levels (no chord, then the key's home chord picked), and every tip as each level reads it. With the panels'
 // snapshot (tests/panels.test.ts) it holds what users read: a change to the words fails until it is accepted on
 // purpose (npx vitest run -u tests/textsnap.test.ts), and the file's diff is the change, seen in the commit.
+import { HOMES } from './homes';
 import { describe, expect, it } from 'vitest';
 import { INFO, type InfoContext } from '../src/view/infoFacts';
 import { article } from '../src/view/kbData';
@@ -16,7 +17,7 @@ describe('the text snapshot: popups and tips', () => {
     const out: string[] = LEVELS.flatMap(lv => [`### answers (${lv})`, ...Object.entries(INFO).map(([id, e]) =>
       `${id}: ${(lv === 'beginner' ? e.plain?.lead : undefined) ?? article(id)?.summary ?? ''}`)]);
     // the facts, which do
-    for (let r = 0; r < 12; r++) for (const k of ['', 'm'] as const) {
+    for (const [r, k] of HOMES) {
       const tonic = tonicName(r, k), m = homeMap(r, k), home = m.triangles.find(t => t.home)!;
       for (const lv of LEVELS) for (const sel of [null, shownTriad(home, r, k)]) {
         const c: InfoContext = { home: [r, k], homeName: tonic + k, keyName: `${tonic} ${k ? 'minor' : 'major'}`, rows: m.neighbourhood, sel, selRow: sel ? home.row : null, level: lv };

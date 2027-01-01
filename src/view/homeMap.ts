@@ -7,9 +7,9 @@
 // spells C♯m as D♭♭…). Drawing the major's copy keeps the two maps identical, spelling included.
 // Every number still comes from core: the minor home's rows are matched to the major map by chord.
 import { bare, degreeOfName, drawn, keyDegree, keyNameIn, oneNoteName, ordered, spellDegree } from '../models/naming';
-import { fret, mod, names, pcTD, type Pt, type Row } from '../core/cd';
+import { fret, mod, names, pcTD, tri, xy, type Place, type Pt, type Row } from '../core/cd';
 import { buildMap, type MapModel, type MapTriangle } from '../core/map';
-import { MODE, type ModeName, type Home, homeCalled, keySpelled, mapRoot, tonicName } from '../models/scales';
+import { MODE, type ModeName, type Home, homeCalled, keySpelled, mapRoot, otherName, tonicName } from '../models/scales';
 import { numeralOf } from '../models/numerals';
 import { pcOf, plainName, spellUp, standardDegree, writtenOut } from '../models/note';
 import { triadAt, type Triad } from './theory';
@@ -57,13 +57,27 @@ export function keyNamed(ns: string[], f: number, r: number, k: '' | 'm', mode?:
   return [ns[0], `${sp} (${keyDegree(sp, r, k, mode)})`];
 }
 
+/** The same map twelve fifths to the left, where the lattice itself spells it in flats: G♭ major's for F♯ major's (F371). A turn round the torus: every place, fret, distance and
+ *  number is core's, and only the letters are the other copy's */
+function onFlats(M: MapModel, r0: number): MapModel {
+  const by = -12, dx = xy([by, 0])[0], at = <T extends Place>([t, a, b]: T) => [t, a + by, b] as T, pt = ([a, b]: Pt): Pt => [a + by, b];
+  const rows = new Map(M.neighbourhood.map(r => { const place = at(r.place), [n, alt = ''] = place[0] === 'dim' ? [spellUp(tonicName(r0, ''), 6, 11)] : names(tri(place[0], place[1], place[2])[0]); return [key(r), { ...r, place, chord: n + r.kind, alt: alt && alt + r.kind }]; }));
+  const ends = M.tritone.chain.map(pt), dim = rows.get(key(M.tritone.row))!;
+  return { ...M, name: tonicName(r0, ''), window: [M.window[0] + dx, M.window[1] + dx], neighbourhood: M.neighbourhood.map(r => rows.get(key(r))!), keyPlaces: M.keyPlaces.map(at),
+    triangles: M.triangles.map(t => { const place = at(t.place), row = rows.get(key(t.row))!; return { ...t, place, row, chord: row.chord, names: names(tri(...place)[0]).map(n => n + row.kind) }; }),
+    notes: M.notes.map(n => { const p = pt([n.a, n.b]); return { ...n, a: p[0], xy: xy(p), names: names(p).map(s => `${s} (${keyDegree(s, r0, '')})`) }; }),
+    tritone: { chord: `${dim.chord} (${dim.key})`, chain: ends, ends: [names(ends[0])[0], names(ends[2])[0]], row: dim } };
+}
+/** a major key's map as core draws it, or on its flat side */
+const majorMap = (r0: number, below: number) => { const M = buildMap(mod(r0, 12), '', 3, below); return otherName(r0, '') !== null && r0 < 0 ? onFlats(M, r0) : M; };
+
 /** below: rows of notes under the neighbourhood. The Key view adds one: it repeats the pitches three rows
  *  up, shifted along the fifths, so the map shows how its top continues (three major 3rds make an octave) */
 export function homeMap(r0: number, k0: '' | 'm', below = 0, mode?: ModeName): MapModel {
   if (mode) return modeMap(r0, k0, mode, below);
-  const M = buildMap(mapRoot(r0, k0), '', 3, below);
+  const M = majorMap(mapRoot(r0, k0), below);
   if (k0 === '') return { ...M, notes: M.notes.map(n => ({ ...n, names: keyNamed(n.names, fret([n.a, n.b]), r0, k0) })) };
-  const m = buildMap(r0, 'm');
+  const m = buildMap(mod(r0, 12), 'm');
   const own = new Map(M.neighbourhood.map(r => [key(r), r]));
   // the minor home's numbers (numeral, VL, TD from home), at the major map's place and spelling
   const rowOf = new Map(m.neighbourhood.map(r => {
@@ -75,7 +89,7 @@ export function homeMap(r0: number, k0: '' | 'm', below = 0, mode?: ModeName): M
   const ra = I[1] - 1, rb = I[2] + 1;                          // its root, a major 6th above the major's
   return {
     ...M,
-    name: m.name,
+    name: r0 < 0 ? tonicName(r0, 'm') + 'm' : m.name,
     neighbourhood: m.neighbourhood.map(r => rowOf.get(key(r))!),
     triangles: M.triangles.map(t => {
       const row = rowOf.get(key(t.row))!;
@@ -97,13 +111,13 @@ export function homeMap(r0: number, k0: '' | 'm', below = 0, mode?: ModeName): M
 /** A mode as home (ARCH D6): its parent major's map, place for place and note for note; the numbers, the numerals, the
  *  distances and the star are the mode's home's. The distances are core's for the major or minor chord that is home. */
 function modeMap(r0: number, k0: '' | 'm', mode: ModeName, below: number): MapModel {
-  const M = homeMap(mapRoot(r0, k0, mode), '', below), m = buildMap(r0, k0), key4 = { tonic: tonicName(r0, k0, mode), kind: k0, mode };
+  const M = homeMap(mapRoot(r0, k0, mode), '', below), m = buildMap(mod(r0, 12), k0), key4 = { tonic: tonicName(r0, k0, mode), kind: k0, mode };
   const from = new Map(m.neighbourhood.map(r => [key(r), r]));
   const rowOf = new Map(M.neighbourhood.map(o => {
-    const r = from.get(key(o)), home = o.root === r0 && o.kind === k0;
+    const r = from.get(key(o)), home = o.root === mod(r0, 12) && o.kind === k0;
     return [key(o), { ...o, ...(r ? { vl: r.vl, td12: r.td12, td: r.td } : {}), home, key: o.key ? numeralOf(key4, spellFrom(key4.tonic, o.root, MODE[mode].scale), o.kind) : '' }];
   }));
-  const at = M.triangles.find(t => !t.faded && t.row.root === r0 && t.row.kind === k0 && t.numeral)!.place, [ra, rb] = [at[1], at[2] + (at[0] === 'dn' ? 1 : 0)];
+  const at = M.triangles.find(t => !t.faded && t.row.root === mod(r0, 12) && t.row.kind === k0 && t.numeral)!.place, [ra, rb] = [at[1], at[2] + (at[0] === 'dn' ? 1 : 0)];
   const dim = rowOf.get(key(M.tritone.row)) ?? M.tritone.row;
   return {
     ...M, name: homeCalled(r0, k0, mode), neighbourhood: M.neighbourhood.map(r => rowOf.get(key(r))!),

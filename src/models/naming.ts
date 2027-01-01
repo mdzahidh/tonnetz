@@ -4,7 +4,7 @@
 import { mod } from '../core/cd';
 import { chordOf, has, type TypedChord } from './chordText';
 import { FLATS, INTERVALS, INTERVAL_LETTER, SHARPS, TWIN, USUAL, degreeOver, halfStepsUp, isDouble, isOdd, isTheoretical, lettersUp, pcOf, plainName, pretty, spellUp, standardDegree, writtenOut, rootIn } from './note';
-import { keyNotes, keySpelled, tonicName, type Key, type ModeName } from './scales';
+import { homeRoot, keyNotes, keySpelled, tonicName, type Key, type ModeName } from './scales';
 
 // ---------------------------------------------------------------- a note in a key
 /** a note's degree (♭3, ♯4 …) in the key on root r, counted by letter from the tonic as tonicName spells it and
@@ -31,8 +31,8 @@ export const bare = (n: string) => n.replace(/ \(.*\)$/, '');
 /** a note as a sentence names it (F91): a name that hides a plainer one on the same fret carries it, C♭ (B), unless it is
  *  the key's own (C♭ in G♭ major) */
 export const alsoPlain = (n: string, key: { tonic: string; kind: string }): string => {
-  const f = pcOf(key.tonic), ascii = writtenOut(n);
-  return isTheoretical(n) && !keySpelled(f, key.kind === 'm' ? 'm' : '').includes(ascii) ? `${n} (${plainName(ascii)})` : n;
+  const kind = key.kind === 'm' ? 'm' : '', ascii = writtenOut(n);
+  return isTheoretical(n) && !keySpelled(homeRoot({ tonic: key.tonic, kind }), kind).includes(ascii) ? `${n} (${plainName(ascii)})` : n;
 };
 /** One name for a note in a key (RR6.6: R7E5, R7E6, R7E7): the key's own spelling where the note is the key's;
  *  else the map's, unless that is a theoretical name (C♭, F♭, E♯, B♯, a double sharp or flat), when the fret's plain
@@ -54,10 +54,10 @@ export function keyNameIn(names: string[], r: number, k: '' | 'm', mode?: ModeNa
   return names.find(n => { return own.includes(writtenOut(rootIn(n))); }) ?? null;
 }
 /** one name for a note in a key (oneNoteName): the key's letter, else the one players use */
-export const noteIn = (pc: number, key: Key): string => keySpelled(pcOf(key.tonic), key.kind, key.mode).map(pretty).find(n => pcOf(n) === pc) ?? oneNoteName([USUAL[pc], ...(TWIN[USUAL[pc]] ? [TWIN[USUAL[pc]]] : [])], pc, pcOf(key.tonic), key.kind, key.mode).replace(/ \(.*\)$/, '');
+export const noteIn = (pc: number, key: Key): string => keySpelled(homeRoot(key), key.kind, key.mode).map(pretty).find(n => pcOf(n) === pc) ?? oneNoteName([USUAL[pc], ...(TWIN[USUAL[pc]] ? [TWIN[USUAL[pc]]] : [])], pc, homeRoot(key), key.kind, key.mode).replace(/ \(.*\)$/, '');
 /** Notes that spell no chord, each by its name in the key, but each on a letter of its own where that can be: D F♯ G E, not D G♭ G E */
 export function notesIn(pcs: number[], key: Key): string[] {
-  const own = keySpelled(pcOf(key.tonic), key.kind, key.mode).map(pretty);
+  const own = keySpelled(homeRoot(key), key.kind, key.mode).map(pretty);
   // (the notes from outside the key are all sharps or all flats, whichever spells more of the 5ths and 3rds between the notes as 5ths and 3rds: F♯ C♯ A B E,
   //  the open strings with two fretted, and not G♭ D♭ beside an A and a B: F335)
   const side = (acc: string) => pcs.map(p => { const n = noteIn(p, key); return own.includes(n) || n.length < 2 || n.includes(acc) ? n : TWIN[n] ?? n; });

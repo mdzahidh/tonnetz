@@ -3,6 +3,7 @@
 // (renderChordPanel) with the context the app gives it (a typed major or minor triad is its nearest copy on the map,
 // as readTyped picks it). The checks on what the panels say run here, in seconds; the browser sweep (bin/ui-check)
 // keeps what only a page can show: that the panels open without an error, through the real clicks and keys.
+import { HOMES } from './homes';
 import { describe, expect, it } from 'vitest';
 import { Window } from 'happy-dom';
 import { readFileSync } from 'node:fs';
@@ -18,7 +19,7 @@ const ev = { preview() {}, close() {} };
 /** every panel of the sweep: the real panel's text (one text node a line) and its rows, by section */
 async function sweep(): Promise<SweptPanel[]> {
   const out: SweptPanel[] = [], page = globalThis.document;
-  for (let r = 0; r < 12; r++) for (const k of ['', 'm'] as const) {
+  for (const [r, k] of HOMES) {
     const tonic = tonicName(r, k), label = tonic + k, model = homeMap(r, k);
     const ctxBase = { key: { tonic, kind: k }, keyName: `${tonic} ${k ? 'minor' : 'major'}`, homeName: label };
     const [, ha, hb] = model.triangles.find(t => t.home)?.place ?? ['up', 0, 0];
@@ -135,7 +136,7 @@ describe('R7D4: a chord typed under the other name of the key’s notes is the k
   it('in all 24 keys, each of the key’s triads typed by its other name is never called outside', () => {
     const bad: string[] = [];
     let n = 0;
-    for (let r = 0; r < 12; r++) for (const k of ['', 'm'] as const) {
+    for (const [r, k] of HOMES) {
       const tonic = tonicName(r, k), m = homeMap(r, k);
       for (const t of m.triangles.filter(x => x.numeral && !x.faded)) {
         const own = triadAt(...t.place), other = t.names.map(n => n.replace(/[()]/g, '')).find(n => n !== triadName(own) && !/𝄪|𝄫|♯♯|♭♭/.test(n));

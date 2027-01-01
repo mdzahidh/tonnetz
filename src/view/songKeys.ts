@@ -9,9 +9,9 @@
 import { mod } from '../core/cd';
 import { chordOf } from '../models/chordText';
 import { isDominant } from '../models/facts';
-import { HARMONIC, MELODIC, MINOR, tonicName } from '../models/scales';
+import { HARMONIC, MELODIC, MINOR, homeRoot, tonicName } from '../models/scales';
 import type { Slot } from './song';
-import { pcOf, halfStepsUp, MAJOR } from '../models/note';
+import { pcOf, pretty, halfStepsUp, MAJOR } from '../models/note';
 
 /** what a change costs, in notes outside the key times beats: four bars of one such note are a color, not a key */
 const CHANGE = 10;
@@ -48,7 +48,7 @@ export function keysOf(slots: Slot[]): Stretch[] | null {
       // (a major key's ♭7 and a minor key's raised 6 and 7 are too common to count as outside)
       const inside = (minor ? [...new Set([...MINOR, ...HARMONIC, ...MELODIC])] : [...MAJOR, 10]).map(n => mod(n + pc, 12)), outside = sum(x => x.pcs.filter(n => !inside.includes(n)).length / x.pcs.length);
       const times = own.filter((x, i) => is(x) && !is(own[i - 1])).length, led = own.reduce((n, x, i) => { const v = own[i - 1]?.c; return n + (is(x) && v && pcOf(v.root) === mod(pc + 7, 12) && v.formula.includes('3') ? (v.formula.includes('♭7') ? 0.2 : 0.1) : 0); }, 0);
-      const score = 0.7 * rests + (is(own[0]) ? 0.2 : 0) + 0.25 * heads.filter(x => is(x)).length / heads.length + (is(own[own.length - 1]) ? 0.1 : 0) + led / times + (been.has(pc) ? 0.3 : 0) - outside; if (!top || score > top.score + 1e-9) top = { key: minor ? tonicName(pc, 'm') + 'm' : tonicName(pc, ''), pc, score };
+      const score = 0.7 * rests + (is(own[0]) ? 0.2 : 0) + 0.25 * heads.filter(x => is(x)).length / heads.length + (is(own[own.length - 1]) ? 0.1 : 0) + led / times + (been.has(pc) ? 0.3 : 0) - outside; if (!top || score > top.score + 1e-9) { const kind = minor ? 'm' : '', tonic = pretty(own.find(x => is(x))!.c.root); top = { key: tonicName(homeRoot({ tonic, kind }), kind) + kind, pc, score }; }
     }
     if (top) { been.add(top.pc); was = top.pc; }
     return top && top.score > 0.25 ? { from, to, key: top.key } : null;

@@ -13,7 +13,7 @@ import { blues, bluesRoot, practiceMoves } from '../src/models/blues';
 import { chordInBlues, noteInBlues } from '../src/models/bluesContext';
 import { bluesMoves } from '../src/models/bluesMoves';
 import { pitchName, pitches } from '../src/models/pitch';
-import { keyNotes, tonicName, type Key, type ModeName } from '../src/models/scales';
+import { homeRoot, keyNotes, tonicName, type Key, type ModeName } from '../src/models/scales';
 import { jobIn, keyChords, readIn, type ChordCtx } from '../src/view/chordRead';
 import { nameGrip } from '../src/view/gripRead';
 import { voiceMoves } from '../src/view/transitions';
@@ -23,7 +23,7 @@ const sign = (s: string) => s.replace(/(?<=^|\/|[\s(])([A-Ga-g])(#|b)(?!\w*[a-z]
 export function keyFrom(text: string): Key | null {
   const m = sign(text.trim()).match(/^([A-G][♯♭]?)\s*(m|min|minor|maj|major|dorian|phrygian|lydian|mixolydian)?$/i); if (!m) return null;
   const w = (m[2] ?? '').toLowerCase(), mode = /^(dorian|phrygian|lydian|mixolydian)$/.test(w) ? w as ModeName : undefined, kind = m[2] === 'm' || /^min/.test(w) || mode === 'dorian' || mode === 'phrygian' ? 'm' : '';
-  return { tonic: tonicName(pcOf(m[1]), kind, mode), kind, ...(mode ? { mode } : {}) };
+  return { tonic: tonicName(homeRoot({ tonic: pretty(m[1]), kind, mode }), kind, mode), kind, ...(mode ? { mode } : {}) };
 }
 const called = (k: Key) => `${k.tonic} ${k.mode ?? (k.kind ? 'minor' : 'major')}`, line = (a: string, b: string) => `  ${a.padEnd(14)}${b}`;
 /** a note's degree in the key; by sound where its letter gives none players use (D♭7's C♭ in C is the 7) */

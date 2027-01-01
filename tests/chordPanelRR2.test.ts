@@ -3,6 +3,7 @@
 // swept over all 24 keys and the three levels, the way the panel reads a chord: typed or clicked, respelled where the
 // key writes it on another letter (keySpelling), then read in the key (readIn). The chords: the panel sweep's, and
 // every common type on every root, as typed.
+import { HOMES } from './homes';
 import { describe, expect, it } from 'vitest';
 import { readChord, type TypedChord } from '../src/models/chordText';
 import { LEVELS, keySpelling, onLetter, readIn, type ChordCtx, type Level, type MoveData } from '../src/view/chordRead';
@@ -19,7 +20,7 @@ import { sweptChords } from '../tools/process/sweepList.mjs';
 
 const read = (s: string): TypedChord => { const r = readChord(s); if (!r.ok) throw new Error(`${s}: ${r.error}`); return r.chord; };
 const KEYS: ChordCtx[] = [];
-for (let r = 0; r < 12; r++) for (const k of ['', 'm'] as const) {
+for (const [r, k] of HOMES) {
   const tonic = tonicName(r, k);
   KEYS.push({ key: { tonic, kind: k }, keyName: `${tonic} ${k ? 'minor' : 'major'}`, homeName: tonic + k, triad: null, row: null });
 }

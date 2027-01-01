@@ -1,8 +1,8 @@
 // The ⓘ popups' facts: for each term, a sentence about what is on screen (the home key or the chord selected).
 // Pure: no DOM, so each fact can be tested in every key (info.ts draws the popup).
-import { NAMES, pcTD, type Row } from '../core/cd';
+import { mod, NAMES, pcTD, type Row } from '../core/cd';
 import { homeMap, shownTriad } from './homeMap';
-import { keySpelled, mapRoot, tonicName, WRITTEN_MAJOR, scaleOf } from '../models/scales';
+import { homeRoot, homeUp, keySpelled, mapRoot, tonicName, WRITTEN_MAJOR, scaleOf } from '../models/scales';
 import { within } from '../models/facts';
 import { calledIn } from '../models/naming';
 import { chordOf } from '../models/chordText';
@@ -34,7 +34,7 @@ interface Entry { fact(c: InfoContext): string;
 
 const triads = (c: InfoContext) => c.rows.filter(r => r.kind !== '°' && !r.home);
 /** the key's own chord: one of its seven, or a minor key's major V, its dominant (decision 22; RRA7) */
-const own = (c: InfoContext, r: Row) => r.order === 0 || (c.home[1] === 'm' && r.kind === '' && r.root === (c.home[0] + 7) % 12);
+const own = (c: InfoContext, r: Row) => r.order === 0 || (c.home[1] === 'm' && r.kind === '' && r.root === mod(c.home[0] + 7, 12));
 /** a row's chord as the panels name it (R7E8): a key chord by the key's spelling, any other by its plain name, so no
  *  sentence lists B♭♭ or F♯♯m where the map and the panel say A and Gm */
 const rowName = (c: InfoContext, r: Row) => {
@@ -79,9 +79,9 @@ export function neighborKeys(t: Triad): [string, string] {
 }
 
 /** a key by the name the sentence spells it with, and, where the app's key list has it under the other name, that
- *  name once (finding RSB8): from F♯ major the key a 5th up is C♯ major, which the list calls D♭ major */
+ *  name once (finding RSB8): from F♯ major the key a 5th up is C♯ major, which the list calls D♭ major (G♭ major and E♭ minor are homes by their own names, F371) */
 export const keyAs = (name: string, k: '' | 'm') => {
-  const w = k ? 'minor' : 'major', listed = tonicName(pcOf(name), k);
+  const w = k ? 'minor' : 'major', listed = tonicName(homeRoot({ tonic: name, kind: k }), k);
   return listed === name ? `${name} ${w}` : `${name} ${w} (listed here as ${listed} ${w})`;
 };
 /** one step along the row of fifths: the next key, and the one note that changes. Spelled from the home key's own
@@ -113,8 +113,8 @@ export function loopPL(c: InfoContext, t: Triad): string[] {
     else if (pair && !clean(root)) root = [SHARPS[pc], FLATS[pc]].find(clean) ?? root;
     roots.push(root);
   }
-  const out = [roots[0] + q0, roots[0] + q1, roots[1] + q0, roots[1] + q1, roots[2] + q0, roots[2] + q1];
-  return out.map(pretty);
+  // (C♭ major is a chord of G♭ major, but C♭ minor, with its E𝄫, no player writes: it is Bm here as in every list and on the map, F371)
+  return roots.flatMap(x => [q0, q1].map(q => pretty(isOdd(x) && !isKey(pcOf(x), q) ? plainName(x) : x) + q));
 }
 const none = { fact: () => '' };
 const RAW: Record<string, Entry> = {
@@ -254,7 +254,7 @@ const RAW: Record<string, Entry> = {
       // (where the chord's own spelling names two keys of the circle, the keys are named so: G♭ is in G♭ major and D♭
       // major, not "G♭ (written F♯ there) … F♯ major and C♯ major (listed here as D♭ major)": RR2E11)
       const mine = t.kind ? spellUp(t.names[0], 2, 3) : t.names[0], mineNext = spellUp(mine, 4, 7);
-      const listed = (n: string) => tonicName(pcOf(n), '') === n;
+      const listed = (n: string) => tonicName(homeRoot({ tonic: n, kind: '' }), '') === n;
       if (nm !== triadName(t) && WRITTEN_MAJOR.includes(mine) && WRITTEN_MAJOR.includes(mineNext) && (listed(mine) || listed(mineNext)))
         return `${triadName(t)} is in ${keyAs(mine, '')} and ${keyAs(mineNext, '')}, two of its keys that are neighbors on the circle of fifths: they differ by one note, so ${triadName(t)} can be the pivot of a move from one key to the other.`;
       const as = nm === triadName(t) ? nm : `${triadName(t)} (written ${nm} there)`;
@@ -333,7 +333,7 @@ const RAW: Record<string, Entry> = {
     plain: { lead: 'The neck under the map shows the key’s notes, and on top the scale or the chord on display, one box at a time.' },
   },
   keyRelative: {
-    fact: c => c.home[1] ? `${c.keyName} uses the notes of ${tonicName(mapRoot(...c.home), '')} major.` : `${c.keyName}’s relative minor is ${tonicName(c.home[0] + 9, 'm')} minor.`,
+    fact: c => c.home[1] ? `${c.keyName} uses the notes of ${tonicName(mapRoot(...c.home), '')} major.` : `${c.keyName}’s relative minor is ${tonicName(homeUp(c.home[0], 9), 'm')} minor.`,
   },
   fundamentals: {
     fact: c => {

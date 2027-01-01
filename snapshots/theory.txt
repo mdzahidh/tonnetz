@@ -5,7 +5,7 @@ the map | Em in C | 64843112
 the map | F in C | 9a8fda59
 the map | G in C | 8e475c08
 the map | Am in C | 882f927f
-the key panel | key C | 460bc161
+the key panel | key C | d359c591
 the ⓘ popups | intervals, key C | 7c370d95
 the ⓘ popups | modes, key C | 7c370d95
 the ⓘ popups | boxes, key C | 7c370d95
@@ -198,7 +198,7 @@ the map | Em in Am | 4c94485e
 the map | F in Am | 235a396e
 the map | G in Am | 2043c3ac
 the map | Am in Am | cf254351
-the key panel | key Am | 7fffa298
+the key panel | key Am | 03463504
 the ⓘ popups | intervals, key Am | 7c370d95
 the ⓘ popups | modes, key Am | 7c370d95
 the ⓘ popups | boxes, key Am | 7c370d95
@@ -374,7 +374,7 @@ the map | Em in F | e3b0c442
 the map | F in F | a7316777
 the map | G in F | e3b0c442
 the map | Am in F | 64843112
-the key panel | key F | 475e77d7
+the key panel | key F | 4dcf1b6a
 the ⓘ popups | intervals, key F | 7c370d95
 the ⓘ popups | modes, key F | 7c370d95
 the ⓘ popups | boxes, key F | 7c370d95
@@ -567,7 +567,7 @@ the map | Em in Em | cf254351
 the map | F in Em | e3b0c442
 the map | G in Em | 3c612cfe
 the map | Am in Em | 6fb4144e
-the key panel | key Em | eb08d653
+the key panel | key Em | c31189dd
 the ⓘ popups | intervals, key Em | 7c370d95
 the ⓘ popups | modes, key Em | 7c370d95
 the ⓘ popups | boxes, key Em | 7c370d95
@@ -743,7 +743,7 @@ the map | Em in D♭ | e3b0c442
 the map | F in D♭ | e3b0c442
 the map | G in D♭ | e3b0c442
 the map | Am in D♭ | e3b0c442
-the key panel | key D♭ | 09f609cf
+the key panel | key D♭ | 9efb676a
 the ⓘ popups | intervals, key D♭ | 7c370d95
 the ⓘ popups | modes, key D♭ | 7c370d95
 the ⓘ popups | boxes, key D♭ | 7c370d95
