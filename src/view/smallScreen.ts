@@ -23,7 +23,7 @@ export function lacks(w: number, h: number, screenW: number, screenH: number, to
   if (touch && h > w && w >= short - 2 && long >= TOO_NARROW && short - BARS >= TOO_SHORT) return 'turn';
   return screenW >= 1280 && screenH >= 720 ? 'window' : 'screen';
 }
-const SAYS = {
+export const SAYS = {
   turn: ['Turn your screen sideways', 'Tonnetz fits this screen in landscape, and opens as soon as you turn it.'],
   window: ['Make this window bigger', 'Tonnetz needs at least 1280 × 720.'],
   screen: ['Tonnetz needs a bigger screen', 'Open it on a laptop or desktop: at least 1280 × 720, best at 1920 × 1080.'],

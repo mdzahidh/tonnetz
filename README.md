@@ -10,8 +10,10 @@ studio, and finish it there. Guitar is the first instrument it plays.
 
 New to such a map? Press Demo: a song you know has a chord missing. Find it on the map, hear it, and see why it works.
 
-**[Open Tonnetz →](https://mdzahidh.github.io/tonnetz/)** It runs in the browser on a laptop or desktop screen, in
-Safari or Chrome. Nothing to install, no account.
+**[Open Tonnetz →](https://mdzahidh.github.io/tonnetz/)** It runs in the browser, in Safari or Chrome. Nothing to install,
+no account.
+
+**Screen size:** This version is made for a larger screen: ideally 1920 × 1080, at least 1280 × 720. An iPad should fit too, 10.9-inch or larger, held sideways. It is not made for phones yet.
 
 **This is version 0.2 (beta).** It is ready to use, and still growing: some things will change, and what you tell us will shape
 them.

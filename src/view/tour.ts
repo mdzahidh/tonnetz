@@ -15,7 +15,7 @@ import { closeButton, H, S } from './svg';
 
 export interface TourHost { wrap: HTMLElement; svg: SVGElement; /** the corners of a chord's triangle by home, as the map draws it now */ corners(name: string): string | null;
   /** A minor is home, nothing is chosen, the Composer and the neck are open and the panel out of the way; and, over, as it was */ begin(): void; end(): void; /** the panel folded, without its being the user's choice */ fold(): void; /** the chord on show */ shown(): string; /** the map slid just enough for this part of it to be in sight, clear of the card */ look(box: [number, number, number, number], over: DOMRect): void;
-  shape(c: TypedChord, grip: Frets | null): void; composer: Composer; song(): void; book(): void }
+  shape(c: TypedChord, grip: Frets | null): void; composer: Composer; song(): void; book(): void; /** what the app keeps and sends, on the version's card (F385) */ privacy(): void }
 
 const SEEN = 'tonnetz-tour';
 /** the song: four chords, two beats each, round and round; the last is the one to find. The chords are the library's and the models', and so are their shapes (SAY-12) */
@@ -41,6 +41,7 @@ export const SAY = {
   again: ['Your E7 is in the song.', 'Play it again. Press play, or hit the Space bar.'],
   heard: ['Did you hear the difference? The same E7, with its D an octave higher.', 'Listen as long as you like.'],
   end: ['So much more in here. It opens Guitar Pro and MusicXML files too.', 'Keep exploring. Compose your own.'],
+  local: ['It all runs in your browser: your files and songs stay on your computer.'],
 };
 
 const one = (q: string, has = (_: HTMLElement) => true) => [...document.querySelectorAll<HTMLElement>(q)].find(e => e.getBoundingClientRect().width > 0 && has(e)) ?? null;
@@ -180,7 +181,7 @@ export function makeTour(host: TourHost) {
   /** the end of it: what else there is, each a press that does it */
   function over() {
     const more = (name: string, go: () => void) => button(name, () => { c.hush(); go(); });
-    tell(...lines(SAY.end), H('div', { class: 'tour-on' }, more('Open a file', c.openFile), more('Hear a song', host.song), more('Change the strum', c.strumming), more('What else fits?', () => { c.offer(LAST); [...document.querySelectorAll<HTMLElement>('.ctx-menu button')].find(b => b.textContent?.startsWith('What else fits'))?.click(); }), more('Why it works', host.book), button('Done', close, 'btn tour-go')), H('div', { class: 'tour-row' }, turn(-1), dots(), H('span', { class: 'tour-turn none' })));
+    const [first, act] = lines(SAY.end); tell(first, H('p', { class: 'tour-local' }, `${SAY.local[0]} `, button('Your privacy', host.privacy, 'linklike')), act, H('div', { class: 'tour-on' }, more('Open a file', c.openFile), more('Hear a song', host.song), more('Change the strum', c.strumming), more('What else fits?', () => { c.offer(LAST); [...document.querySelectorAll<HTMLElement>('.ctx-menu button')].find(b => b.textContent?.startsWith('What else fits'))?.click(); }), more('Why it works', host.book), button('Done', close, 'btn tour-go')), H('div', { class: 'tour-row' }, turn(-1), dots(), H('span', { class: 'tour-turn none' })));
   }
   function start() { seen(); soonPlayed(); const dark = !!steps[at]; host.begin(); clearInterval(clock); clock = window.setInterval(mark, 120); step(0); if (!dark) darken(); }
   function close() { const ran = at >= 0; at = -1; card.removeAttribute('data-aside'); held = null; seen(); clearInterval(clock); mark(); glow.remove(); host.wrap.classList.remove('touring'); card.hidden = true; if (ran) host.end(); }

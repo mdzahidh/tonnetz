@@ -11,6 +11,8 @@ someone coming back.
 - **Take it with you.** Keep songs by name, share a link, print a chord chart, or save for Guitar Pro.
 - **Start from a classic.** The chords of 36 songs, from Chuck Berry to Metallica, in any key.
 
+**Screen size:** This version is made for a larger screen: ideally 1920 × 1080, at least 1280 × 720. An iPad should fit too, 10.9-inch or larger, held sideways. It is not made for phones yet.
+
 **Coming next:** arpeggios and picking patterns, melodies and leads over your chords, lessons a teacher can send as a file, a left-handed neck, and a piano.
 
 ### Known issues

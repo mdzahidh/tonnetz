@@ -7,6 +7,9 @@ import { H } from './svg';
 
 /** the version, "0.2", and as it is shown: a beta says so (package.json: 0.2.0-beta) */
 const [, VERSION, BETA] = /^(.*?)(?:\.0)?(-beta)?$/.exec(BUILD.split('+')[0])!, SHOWN = `v${VERSION}${BETA ? ' (beta)' : ''}`, SEEN = 'tonnetz-seen';
+let privacy = () => {};
+/** the card opened at what it says of the user's privacy (F385) */
+export const showPrivacy = () => privacy();
 /** `usedBefore`: something of the app's is kept in this browser; `quiet`: opened by a link that shows something, so the card waits for the next visit */
 export function whatsNew(usedBefore: boolean, quiet: boolean): HTMLElement {
   let open = false, all = false, late: typeof import('./releases') | null = null, seen: string | null = VERSION;
@@ -21,5 +24,6 @@ export function whatsNew(usedBefore: boolean, quiet: boolean): HTMLElement {
   btn.addEventListener('click', () => { set(!open); }); btn.addEventListener('pointerenter', () => { void get(); }, { once: true });
   popup({ el: () => el, open: () => open, close: () => set(false), back: () => btn });
   addEventListener('load', () => void get().then(() => { if (!late!.unseen(late!.RELEASES, seen, usedBefore).length) see(); else if (!quiet) { see(); if (!open) set(true); } }), { once: true });
+  privacy = () => void get().then(() => { set(true); el.querySelector('.ver-privacy')?.scrollIntoView({ block: 'nearest' }); });
   return el;
 }

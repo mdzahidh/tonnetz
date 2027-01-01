@@ -3,6 +3,7 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { PRIVACY, releaseCard, RELEASES, unseen } from '../src/view/releases';
+import { lacks, SAYS } from '../src/view/smallScreen';
 import { SONGS } from '../src/view/songs';
 
 describe('the release log (F140, DO-22)', () => {
@@ -25,6 +26,12 @@ describe('the release log (F140, DO-22)', () => {
   it('says where the app runs and the one thing it sends, on the card and in the README in the same words (F381, PLAT-5, PLAT-6)', () => {
     expect(releaseCard(false, () => {}, () => {}).querySelector('.ver-privacy p')!.textContent).toBe(`${PRIVACY.where} ${PRIVACY.rest}`);
     expect(readFileSync('README.md', 'utf8')).toContain(`## Your privacy\n\n**${PRIVACY.where}** ${PRIVACY.rest}\n`); for (const w of ['Umami', 'no cookies', 'anonymous', 'songs and settings are stored there']) expect(PRIVACY.rest).toContain(w);
+  });
+  it('says what screen it is made for, in the log, on the card and in the README, with the sizes the small-screen notice gives (F384, PLAT-8)', () => {
+    const s = RELEASES[0].screen; expect(readFileSync('README.md', 'utf8')).toContain(`**Screen size:** ${s}\n`); expect(releaseCard(false, () => {}, () => {}).querySelector('.ver-screen p')!.textContent).toBe(s);
+    const sizes = SAYS.screen[1].match(/\d+ × \d+/g)!; expect(sizes).toHaveLength(2); for (const x of sizes) expect(s).toContain(x);
+    // (an iPad of 10.9 inches, 1180 × 820, sideways under its browser's bars, is let in; a 10.2-inch one, 1080 wide, is not)
+    expect(lacks(1180, 820 - 110, 820, 1180, true)).toBe(null); expect(lacks(1080, 810 - 110, 810, 1080, true)).not.toBe(null);
   });
   it('the number of songs is the number there are, here and in the README', () => { const n = new Set(SONGS.flatMap(s => s.title ?? [])).size; for (const f of ['RELEASES.md', 'README.md']) for (const m of readFileSync(f, 'utf8').matchAll(/(\d+) songs/g)) expect(Number(m[1]), f).toBe(n); });
   it('is news only to someone who was here before, and once', () => {

@@ -4,7 +4,7 @@
 import { keySevenths, ownSevenths, ownTriads } from '../models/keyChords';
 import type { Action } from './analytics';
 import { feedbackUrl, REPO } from './feedback';
-import { whatsNew } from './version';
+import { showPrivacy, whatsNew } from './version';
 import { popup } from './popup';
 import { openMenu, type Item } from './ctxMenu';
 import type { At } from './menu';
@@ -64,6 +64,10 @@ let bluesFit: [number, number, number, number] | null = null;
 // ---------------------------------------------------------------- state (remembered per browser)
 const STORE = 'harmonica-settings-v2';
 const BARE: Layers = { scale: false, color: 'off' };
+/** the neck folded to leave the map room (giveWay), not by the user: so it is kept as open */
+let gaveWay = false, neckKept = false;
+/** the neck, asked for: it stays, whatever room there is */
+const openNeck = () => { settings.dockOpen = true; gaveWay = false; neckKept = true; };
 const settings = { layers: { ...BARE, color: 'mm' } as Layers, mode: 'key' as 'key' | 'blues', penta: false, major: false, lead: false, dockOpen: true, circle: false,
   /** the Composer, over the neck, open (each folds by itself) */
   composerOpen: false,
@@ -118,7 +122,7 @@ try {
   // (an address with a home and no view is the Key view's, whatever view was last open here)
   else if (/^#\d+m?(-|$)/.test(location.hash)) settings.mode = 'key';
 }
-const save = () => { try { localStorage.setItem(STORE, JSON.stringify(settings)); } catch { /* no storage */ } };
+const save = () => { try { localStorage.setItem(STORE, JSON.stringify({ ...settings, dockOpen: settings.dockOpen || gaveWay })); } catch { /* no storage */ } };
 /** the book's color code (Parula, TD on [0, 12] or VL), keyed by the color layer */
 const enc = (): Encoding => ({ ...DEFAULT_ENCODING, colour_by: layersNow().color === 'vl' ? 'vl' : 'td' });
 /** the layers as drawn at this level: Beginner has no VL or TD, and its own color (function by default); a
@@ -249,7 +253,15 @@ const chevronH = (open: boolean) => {
 };
 const foldName = (name: string, id: string, go: () => void) => { const chev = H('span', { class: 'fb-chev' }), num = H('span', { class: 'dcount' }), b = H('button', { type: 'button', class: 'dock-name', 'data-dock': id }, chev, name, ...(id === 'composer' ? [num] : []));
   b.addEventListener('click', go); return { b, num, set: (open: boolean) => { chev.replaceChildren(chevronV(!open)); b.setAttribute('aria-expanded', String(open)); b.title = `${open ? 'Fold' : 'Open'} ${name === 'Composer' ? 'the Composer' : 'the neck'}`; } }; };
-const neckName = foldName('On guitar', 'neck', () => { settings.dockOpen = !settings.dockOpen; save(); draw(); composer.draw(); });
+/** on a short window the Composer and the neck together leave the map a strip: as the Composer opens, the neck folds to its bar (LAYOUT-8: the
+ *  dock gives way before the map, F383), and comes back as the Composer closes. Opened by hand since, or for a pair or the demo, it stays */
+const neckName = foldName('On guitar', 'neck', () => { settings.dockOpen = !settings.dockOpen; gaveWay = false; neckKept = settings.dockOpen; save(); draw(); composer.draw(); });
+const MAP_LEAST = 130;   // px of map in sight above the dock (a song just opened, with its note, leaves 25 at 1366 × 650 and 110 at 1280 × 690; 160 at 1440 × 790)
+function giveWay() {
+  if (!wide.matches || !settings.composerOpen || !settings.dockOpen || neckKept || !dock.offsetHeight) return;
+  if (dock.getBoundingClientRect().top - svg.getBoundingClientRect().top >= MAP_LEAST) return;
+  settings.dockOpen = false; gaveWay = true; draw(); composer.draw();
+}
 const compName = foldName('Composer', 'composer', () => openComposer(!settings.composerOpen));
 // (what is played on stands with the guitar's name, F222: it is for the Composer and the panel's progressions as well)
 /** the capo (F314): on the guitar, beside what it sounds like; says where it is and what the home on show sounds in over it */
@@ -261,7 +273,7 @@ const tryB = H('button', { type: 'button', class: 'btn try', title: 'Hear a song
 const compSec = H('div', { class: 'dock-comp shut' }, compName.b, tryB);
 function openComposer(on: boolean) {
   if (!on) composer.rest();
-  settings.composerOpen = on; save(); if (on) soonPlayed(); dockChrome(); composer.keep(); composer.draw();
+  settings.composerOpen = on; if (!on) { neckKept = false; if (gaveWay) { gaveWay = false; settings.dockOpen = true; draw(); } } save(); if (on) soonPlayed(); dockChrome(); composer.keep(); composer.draw();
   if (on) composer.el.focus({ preventScroll: true }); else compName.b.focus({ preventScroll: true });
 }
 const dockBody = H('div', { class: 'dock-body' }, scaleBox);
@@ -482,7 +494,7 @@ const composer = makeComposer({
   show: showShape,
   shows: c => sameChord(sourceChord(), c),
   any: () => !!sourceChord(),
-  change: (to, grip, both) => { const ok = toThis(to, grip); if (ok && both) { neckAsks({ both: true }); settings.dockOpen = true; save(); draw(); composer.draw(); } return ok; },
+  change: (to, grip, both) => { const ok = toThis(to, grip); if (ok && both) { neckAsks({ both: true }); openNeck(); save(); draw(); composer.draw(); } return ok; },
   goes: c => pairTo(sourceChord())?.name === c.name,
   letGo: () => select(null),
   sound: (c, grip) => { if (c) askShape(c, grip ?? null); if (settings.mode === 'key') soundChord(c); else bluesSound(c); },
@@ -510,12 +522,12 @@ const composer = makeComposer({
   // (in the Blues: its own moves and substitutes round its three chords; round any other, the blues' key as its panel reads it)
   fits: (c, before, after, then) => { const lv = settings.level; if (!fitting) return []; if (settings.mode === 'key') return fitting.fitsIn(keyOf(), lv, c, before, after);
     return fitting.fitsInBlues(bluesHome(), lv, c, before, after, then); },
-  changed: () => { const n = composer?.count() ?? 0; compName.num.textContent = n ? String(n) : ''; tryB.hidden = n > 0 || settings.mode === 'blues'; requestAnimationFrame(fitPanels); },
+  changed: () => { const n = composer?.count() ?? 0; compName.num.textContent = n ? String(n) : ''; tryB.hidden = n > 0 || settings.mode === 'blues'; requestAnimationFrame(() => { fitPanels(); requestAnimationFrame(giveWay); }); },
 });
 compSec.append(compGrip, composer.el);
-const getTour = async () => tour ??= (await import('./tour')).makeTour({ wrap: mapwrap, svg, composer, song: () => void composer.tryOne(), book: () => openKB('readingMap'),
+const getTour = async () => tour ??= (await import('./tour')).makeTour({ wrap: mapwrap, svg, composer, song: () => void composer.tryOne(), book: () => openKB('readingMap'), privacy: showPrivacy,
   corners: n => { const c = readName(n)!, h = model.triangles.find(t => t.home)?.place ?? ['up', 0, 0], t = nearest(c.root, c.name.endsWith('m') ? 'm' : '', h[1], h[2]); return t ? svg.querySelectorAll('g.tri')[model.triangles.indexOf(t)]?.querySelector('polygon')?.getAttribute('points') ?? null : null; },
-  begin: () => { setHome([9, 'm']); select(null); setPanel(false); if (!settings.dockOpen) { settings.dockOpen = true; draw(); } if (!settings.composerOpen) openComposer(true); }, end: () => { if (settings.panel === 'open') setPanel(true); }, fold: () => setPanel(false), shown: () => chordIn.value, look: (b, over) => pz.sliding() || pz.show(b, { over, boxes: [new DOMRect(...b)] }), shape: showShape });
+  begin: () => { setHome([9, 'm']); select(null); setPanel(false); const shut = !settings.dockOpen; openNeck(); if (shut) draw(); if (!settings.composerOpen) openComposer(true); }, end: () => { if (settings.panel === 'open') setPanel(true); }, fold: () => setPanel(false), shown: () => chordIn.value, look: (b, over) => pz.sliding() || pz.show(b, { over, boxes: [new DOMRect(...b)] }), shape: showShape });
 { const b = H('button', { type: 'button', class: 'linklike' }, 'Run the demo'); b.addEventListener('click', () => void getTour().then(t => t.start())); guideCard.el.querySelector('.gd-links')!.prepend(b); }
 /** a chord chosen on the timeline, chosen in the view it is seen in: in the blues, one of its three where it is one */
 function chooseChord(c: TypedChord) {
@@ -1711,7 +1723,7 @@ for (let i = 0; i < 12; i++) {
     // (the key already home: the map comes back to its own part, whatever is picked and shown kept, MAP-19)
     // (F♯ major's pair reads G♭ and E♭m while home is there: one column, one map, under the name in use, F371)
     const now = () => (+b.dataset.r! < 0 ? homeUp(root, 0) - 12 : root);
-    b.addEventListener('click', e => { if (withCmd(e) && settings.mode === 'key' && settings.level !== 'beginner') { const t = tonicName(now(), k); putBeside(t, k ? 5 : 0, keyNotes({ tonic: t, kind: k })); settings.dockOpen = true; save(); draw(); return; }
+    b.addEventListener('click', e => { if (withCmd(e) && settings.mode === 'key' && settings.level !== 'beginner') { const t = tonicName(now(), k); putBeside(t, k ? 5 : 0, keyNotes({ tonic: t, kind: k })); openNeck(); save(); draw(); return; }
       if (!home[2] && home[0] === now() && home[1] === k && settings.mode === 'key') { if (!pz.busy()) { seatedAt = null; clearRight = panelOver(); pz.reset(...resetView()); } } else setHome([now(), k]); });
     scaleTip(b, () => ({ ...modeScale(tonicName(mapRoot(now(), k), ''), k ? 5 : 0, settings.level), name: homeCalled(now(), k), more: '' }));
     return b;
@@ -2165,7 +2177,7 @@ function showIn(view: 'map' | 'neck' | 'blues', key: string, chord: string, opts
     setHome([settings.bluesRoot, 'm']); return;
   }
   if (settings.mode !== 'key') { settings.mode = 'key'; swapTrails(); hold(null); wrote = false; building = null; syncBuild(); save(); syncMode(); }
-  if (view === 'neck' && !settings.dockOpen) { settings.dockOpen = true; save(); }
+  if (view === 'neck') { openNeck(); save(); }
   setHome([homeRoot({ tonic: k[1], kind: k[2] as '' | 'm' }), k[2] as '' | 'm']);
   // (F85) what the Show me asks for is done, as the toolbar's and the neck's own controls would do it
   if (opts.triads || opts.boxes) neckAsks(opts);
