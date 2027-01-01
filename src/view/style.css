@@ -861,8 +861,8 @@ table.harm.over .rub { color: #c2410c; }
   .rightcol.folded > .panel { display: none; }
   .rightcol.folded .rc-fold { left: 6px; border-color: transparent; box-shadow: none; border-radius: var(--radius-sm); background: transparent; }
   /* open: the button in the panel's top-right corner, a plain icon button like the panel's own; the head keeps clear */
-  .rightcol:not(.folded) .rc-fold { left: auto; right: 10px; top: 7px; width: 30px; height: 30px; border-color: transparent; box-shadow: none; border-radius: var(--radius-sm); }
-  .rightcol:not(.folded) .rc-fold:hover { border-color: transparent; background: var(--soft); }
+  .rightcol:not(.folded) .rc-fold { left: auto; right: 10px; top: 8px; width: 28px; height: 28px; border: 0; box-shadow: none; border-radius: var(--radius-sm); }
+  .rightcol:not(.folded) .rc-fold:hover { background: var(--soft); }
   .rightcol.folded .rc-tabs { flex-direction: column; align-items: center; gap: 8px; padding: 50px 0 0; }
   .rightcol.folded .rc-tab, .rightcol.folded .rc-tab[aria-selected="true"] { writing-mode: vertical-rl; padding: 12px 6px; background: none; color: var(--ink); letter-spacing: .04em; }
   .rightcol.folded .rc-tab:hover { background: var(--card); border-color: var(--line-strong); }
@@ -1111,7 +1111,9 @@ body[data-level="beginner"] .ds-neck .sc-lab:not(.dim) { transform: translateY(3
 .nk-legend .lg-btn { width: 28px; height: 28px; box-shadow: none; }
 .nk-legend .nk-card { position: absolute; top: 0; right: calc(100% + 6px); width: 250px; box-sizing: border-box; padding: 10px 12px;
   background: var(--card); border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 8px 24px rgba(16, 24, 40, .12); }   /* as the help marks' cards (F71) */
-.nk-legend .nk-card[hidden] { display: none; }
+.nk-legend .nk-card[hidden] { display: none; } .nk-legend .nk-card { overflow-y: auto; overscroll-behavior: contain; }
+/* every window that floats over the app has a layer of its own (F368): without one Safari paints the scrollbar of what lies under it, the song's, over it */
+:is(.gd-body, .mapside > .legend, .nk-card, .card-host, .nk-note.open .ds-what, .vl-why, .dist-menu, .cmenu, .ctx-menu, .ver-card, .info-pop, .scale-tip, .bar-err, .finger-menu) { will-change: transform; }
 .legend > .gd-title { margin: 0; }   /* (the card's own gap spaces it) */
 .nk-legend .keys { flex-direction: column; gap: 7px; }
 .nk-legend .key-root { fill: var(--home); stroke: var(--home); }
@@ -1334,7 +1336,8 @@ svg.map .seam path, .seam-key path { fill: var(--accent); }
 .ricon:disabled, .takeb:disabled { opacity: .35; cursor: default; } 
 /* the dock's two parts, one on the other, each named by the button that folds it (F123, F145) */
 .dock-bar { display: flex; align-items: center; gap: 4px; padding: 5px 8px; }
-.dock-neck, .dock-comp { position: relative; }
+/* (each keeps its layers to itself, or the song's marker stands over the neck's cards; the neck's open over the Composer, and the Composer, with a menu open, stands over the neck: F368) */
+.dock-neck, .dock-comp { position: relative; isolation: isolate; } .dock-comp:has(.cmenu) { z-index: 1; }
 .dock-comp + .dock-neck { border-top: 1px solid var(--line-strong); }
 .dock-comp.shut { height: 32px; } .dock-comp.shut > :not(.dock-name, .try:not([hidden])) { display: none !important; } .try { display: none; } .dock-comp.shut > .try { position: absolute; left: 124px; top: 3px; display: inline-flex; align-items: center; gap: 6px; padding: 2px 10px; font-size: var(--fs-ui); line-height: 20px; } .dock-comp.shut > .dock-name { top: 2px; }
 .dock-comp > .dock-name { position: absolute; left: 8px; top: 7px; z-index: 3; }

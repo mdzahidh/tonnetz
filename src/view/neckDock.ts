@@ -944,7 +944,9 @@ export function renderDock(el: HTMLElement, o: DockInput) {
     // open, the card goes where it hides least, beside its button: over the neck, or over the text, scored by how much of the text column, the box and the active dots it would cover
     const place = () => {
       if (card.hidden || !wrap.isConnected) return;
-      const host = wrap.getBoundingClientRect(), w = card.offsetWidth, h = card.offsetHeight, nk = svg.getBoundingClientRect();
+      card.style.maxHeight = `${innerHeight - 24}px`;
+      // (level with its button, or as much higher as it takes to stand whole in the window; over the page, as the help card, so that no pane cuts it off)
+      const host = wrap.getBoundingClientRect(), w = card.offsetWidth, h = card.offsetHeight, top = Math.max(12, Math.min(host.top, innerHeight - h - 12)), nk = svg.getBoundingClientRect();
       const lefts = [34, -(w + 6)];   // beside its button, never at the neck's far end (Zahid, F62: it must read as the button's)
       const avoid: [DOMRect, number][] = [
         ...[...(wrap.closest('.dock-scale')?.querySelectorAll('.pc-puts > *, .ds-both > *') ?? [])].map(e => [e.getBoundingClientRect(), 3] as [DOMRect, number]),
@@ -952,11 +954,10 @@ export function renderDock(el: HTMLElement, o: DockInput) {
         ...[...svg.querySelectorAll('circle:not(.dim)')].map(e => [e.getBoundingClientRect(), 2] as [DOMRect, number])];
       const cost = (l: number) => avoid.reduce((sum, [r, k]) => {
         const x = Math.max(0, Math.min(r.right, host.left + l + w) - Math.max(r.left, host.left + l)),
-          y = Math.max(0, Math.min(r.bottom, host.top + h) - Math.max(r.top, host.top));
+          y = Math.max(0, Math.min(r.bottom, top + h) - Math.max(r.top, top));
         return sum + k * x * y;
       }, 0) + (host.left + l < 0 || host.left + l + w > innerWidth ? 1e9 : 0);
-      card.style.right = 'auto';
-      card.style.left = `${lefts.reduce((b, l) => cost(l) < cost(b) ? l : b)}px`;
+      Object.assign(card.style, { position: 'fixed', right: 'auto', top: `${Math.round(top)}px`, left: `${Math.round(host.left + lefts.reduce((b, l) => cost(l) < cost(b) ? l : b))}px` });
     };
     const sync = () => { card.hidden = !nkLegendOpen; btn.setAttribute('aria-expanded', String(nkLegendOpen)); btn.title = nkLegendOpen ? 'Hide the legend' : 'The legend'; requestAnimationFrame(place); };
     btn.addEventListener('click', () => { nkLegendOpen = !nkLegendOpen; sync(); });

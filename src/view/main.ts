@@ -372,7 +372,7 @@ function setPanel(open: boolean) {
   rightCol.classList.toggle('folded', !open);
   // (open, it floats over the map and the neck: a ✕ in its corner, as on everything else that is closed, F360; folded, the arrow that opens it)
   rcFold.replaceChildren(open ? closeButton('').firstElementChild! : chevronH(open));
-  rcFold.setAttribute('aria-expanded', String(open));
+  rcFold.classList.toggle('x-close', open); rcFold.setAttribute('aria-expanded', String(open));
   rcFold.title = open ? 'Close the panel (Esc): it stays closed until you open it' : 'Open the panel'; rcFold.setAttribute('aria-label', open ? 'Close the panel' : 'Open the panel');
   sizePanel();
 }
