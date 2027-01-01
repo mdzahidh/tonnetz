@@ -5,13 +5,14 @@ import { BUILD } from './feedback';
 import { popup } from './popup';
 import { H } from './svg';
 
-const VERSION = BUILD.split('+')[0].replace(/\.0$/, ''), SEEN = 'tonnetz-seen';
+/** the version, "0.2", and as it is shown: a beta says so (package.json: 0.2.0-beta) */
+const [, VERSION, BETA] = /^(.*?)(?:\.0)?(-beta)?$/.exec(BUILD.split('+')[0])!, SHOWN = `v${VERSION}${BETA ? ' (beta)' : ''}`, SEEN = 'tonnetz-seen';
 /** `usedBefore`: something of the app's is kept in this browser; `quiet`: opened by a link that shows something, so the card waits for the next visit */
 export function whatsNew(usedBefore: boolean, quiet: boolean): HTMLElement {
   let open = false, all = false, late: typeof import('./releases') | null = null, seen: string | null = VERSION;
   try { seen = localStorage.getItem(SEEN); } catch { /* no storage: never by itself */ }
   const see = () => { try { localStorage.setItem(SEEN, VERSION); } catch { /* no storage */ } }, get = () => import('./releases').then(m => { late = m; });
-  const btn = H('button', { type: 'button', class: 'ver', title: 'What is new in this version', 'aria-haspopup': 'dialog' }, `v${VERSION}`), el = H('span', { class: 'ver-host' }, btn);
+  const btn = H('button', { type: 'button', class: 'ver', title: 'What is new in this version', 'aria-haspopup': 'dialog' }, SHOWN), el = H('span', { class: 'ver-host' }, btn);
   function draw() {
     btn.setAttribute('aria-expanded', String(open)); el.querySelector('.ver-card')?.remove(); if (!open) return;
     if (late) el.append(late.releaseCard(all, () => set(false), () => { all = true; draw(); })); else void get().then(draw);

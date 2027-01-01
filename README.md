@@ -13,11 +13,14 @@ New to such a map? The app offers a tour in a minute: you build a progression, h
 **[Open Tonnetz →](https://mdzahidh.github.io/tonnetz/)** It runs in the browser on a laptop or desktop screen, in
 Safari or Chrome. Nothing to install, no account.
 
+**This is version 0.2 (beta).** It is ready to use, and still growing: some things will change, and what you tell us will shape
+them.
+
 **It runs in your browser, on your own computer.** No server behind it, no account, no cookies. [Your privacy](#your-privacy)
 
 ![The Key view in C major: a song in the Composer with G7 chosen, its move to C drawn note by note on the map, told in the panel, and finger by finger on the neck](docs/images/key-view.png)
 
-## New in 0.2
+## New in 0.2 (beta)
 
 Version 0.1 showed you the harmony. With 0.2 you make music with it.
 
