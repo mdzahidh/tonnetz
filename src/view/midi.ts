@@ -1,7 +1,7 @@
 // A song of the Composer as a standard MIDI file (F122): as it sounds, repeats played out, each note as long as its string rings, a
 // shuffle long and short; with the tempo, the meter, the key and each chord's name where it comes in. Pure: gives the bytes.
 import { schedule } from './play';
-import { ascii, overCapo, scoreOf, signature, UNIT, type Song4 } from './score';
+import { ascii, keysIn, overCapo, scoreOf, signature, UNIT, type Song4 } from './score';
 import { barsOf, passes } from './song';
 import { laidOut, timed } from './timed';
 
@@ -16,11 +16,12 @@ function track(events: Event[]): number[] {
   return [0x4d, 0x54, 0x72, 0x6b, ...[24, 16, 8, 0].map(s => body.length >> s & 255), ...body];
 }
 export function midiOf(song: Song4): Uint8Array {
-  const { slots, feel, bpm, title, sound } = song, { up, key, name } = overCapo(song), order = passes(laidOut(slots, feel)), plan = timed(slots, order, feel), { notes, end } = schedule(plan, 0, barsOf(slots, feel.meter)), tick = (b: number) => Math.round(b * PPQ), us = Math.round(6e7 / bpm), f = signature(key);
-  const lead: Event[] = [[0, 0, text(3, title)], [0, 0, [0xff, 0x51, 3, us >> 16 & 255, us >> 8 & 255, us & 255]], [0, 0, [0xff, 0x59, 2, f & 255, key.kind && !key.mode ? 1 : 0]]];
+  const { slots, feel, bpm, title, sound } = song, { up, key, name } = overCapo(song), order = passes(laidOut(slots, feel)), plan = timed(slots, order, feel), { notes, end } = schedule(plan, 0, barsOf(slots, feel.meter)), tick = (b: number) => Math.round(b * PPQ), us = Math.round(6e7 / bpm), sign = (k: typeof key) => [0xff, 0x59, 2, signature(k) & 255, k.kind && !k.mode ? 1 : 0];
+  const lead: Event[] = [[0, 0, text(3, title)], [0, 0, [0xff, 0x51, 3, us >> 16 & 255, us >> 8 & 255, us & 255]]];
   // (the bars as they are played: a repeat's again each time round, and the count written wherever it changes)
-  const bars = scoreOf(song), played: typeof bars = []; for (let i = 0, a = 0; i < bars.length; i++) { if (bars[i].open) a = i; played.push(bars[i]); for (let n = 1; n < bars[i].times; n++) played.push(...bars.slice(a, i + 1)); }
-  let t = 0, time = ''; for (const b of played) { if (String(b.time) !== time) { lead.push([tick(t), 0, [0xff, 0x58, 4, b.time[0], b.time[1] === 8 ? 3 : 2, 24, 8]]); time = String(b.time); } t += b.len / UNIT; }
+  const bars = scoreOf(song), keys = keysIn(song, bars), played: typeof bars = []; for (let i = 0, a = 0; i < bars.length; i++) { if (bars[i].open) a = i; played.push(bars[i]); for (let n = 1; n < bars[i].times; n++) played.push(...bars.slice(a, i + 1)); }
+  // (and the key wherever it changes, as it sounds over the capo)
+  let t = 0, time = '', signed = ''; for (const b of played) { const k = overCapo({ ...song, key: keys[bars.indexOf(b)] }).key, now = `${k.tonic}${k.kind}${k.mode ?? ''}`; if (now !== signed) { lead.push([tick(t), 0, sign(k)]); signed = now; } if (String(b.time) !== time) { lead.push([tick(t), 0, [0xff, 0x58, 4, b.time[0], b.time[1] === 8 ? 3 : 2, 24, 8]]); time = String(b.time); } t += b.len / UNIT; }
   let at = 0; plan.forEach((p, i) => { const n = slots[order[i].i].name; if (n) lead.push([tick(at), 1, text(6, name(n))]); at += p.beats; });
   const guitar: Event[] = [[0, 0, text(3, 'Guitar')], [0, 0, [0xc0, PROGRAM[sound] ?? 24]]];
   // a pitch struck on two strings at once is one note here, and one struck again is let go first

@@ -54,7 +54,8 @@ function wrong(m: MoveData, c: TypedChord, key: Key): string[] {
   is(/^Backdoor/, toHome && up === 2, 'backdoor'); is(/^Mixolydian cadence/, toHome && up === 2, 'mixolydian cadence');
   for (const [re, n] of WAY) is(re, up === n, `the root goes ${up} up, not ${n}`);
   if (/strongest (close|pull)/i.test(text) && (low || !onV || !toHome)) bad.push('called the strongest close');
-  if (!/imperfect/.test(m.term) && low && /\bbass\b/.test(text)) bad.push('a line on the bass, which is another note');
+  is(/^(Cadential six-four|Home over its 5th)/, [a, b].some(x => !!x.bass && mod(pc(x.bass) - t) === 7 && pc(x.root) === t), 'no six-four of home');
+  if (!/imperfect|six-four|over its 5th/.test(m.term) && low && /\bbass\b/.test(text)) bad.push('a line on the bass, which is another note');
   const to = m.nums?.split(' → ')[1]; if (to && /^[iI](?![iIvV])/.test(to) && !toHome) bad.push(`${m.nums}, and it is not home`);
   return bad.map(x => `${a.name} → ${b.name} in ${said(key)}: “${m.term}”: ${x}`);
 }

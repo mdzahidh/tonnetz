@@ -22,10 +22,8 @@ caught it.
 
 | ID | Sev | Finding | Requirement | Report | Status |
 |---|---|---|---|---|---|
-| V2T14 | Low | Moves missing or thinly named: Fm6 → C is “Up a 5th” where it is the minor plagal; D9 in A minor has no way back to Am; D♭/C in C lists no way home | THEORY-4 | v02-truth | open |
-| V2T15 | Low | Open-string shapes with no name are spelled with flats beside A, B and E (244200 as G♭ D♭ A B E) | SPELL-1 | v02-truth | open |
-| V2T16 | Low | A MIDI file has the first key signature only, where a song changes key | COMP-9 | v02-truth | open |
-| V2T17 | Low | Symbols: Cm(♭6), CMI7 and C7M are not read, Cmsus4 is taken for Csus4; 3x3433, a common G7, gets no fingering | SAY-2 | v02-truth | open |
+| V2T14 | Low | D♭/C in C lists no way home | THEORY-4 | v02-truth | open |
+| V2T17 | Low | 3x3433, a common G7, gets no fingering | SAY-2 | v02-truth | open |
 | V2T18 | Low | Over a capo the neck goes on past a real guitar’s last fret: 22 frets are counted from the capo | DO-38 | v02-truth | open |
 | CIT1 | Low | Three attributions stated from memory, to check against the source before more text leans on them: Persichetti's "mild" and "sharp" dissonance and his word for the tritone (*Twentieth-Century Harmony*, 1961, ch. 1; `src/kb/measures.md`, Chapter 2); "about 31¢ is at the edge of fusion" with Moore et al. (the mistuned-harmonic studies; Chapter 3 and the intervals table's fit rule); the covering rule for chords of different sizes credited to Tymoczko (decision 41). Found by the feedback-log review, 2026-12-18 | DEEP-3, DEEP-2 | feedback-log review (Fable and Claude, 2026-12-18) | open |
 | U3 | Medium | On a phone (390×844) a tap on a chord looks as if it did nothing: its panel opens far below the screen, and the page scrolls sideways (421px wide); the knowledge base's index shows 7 of its titles (from U7). (High until 2026-12-15: Zahid took the phone out of this version, desktop first; back to High when phone work starts) | LAYOUT-2 | b §12 | open |
@@ -51,6 +49,20 @@ caught it.
 
 | ID | Sev | Finding | Requirement | Report | Status |
 |---|---|---|---|---|---|
+| V2T15 | Low | Open-string shapes with no name are spelled with flats beside A, B and E (244200 as G♭ D♭ A B E) | SPELL-1 | v02-truth | fixed 2026-12-31 F335 |
+| V2T16 | Low | A MIDI file has the first key signature only, where a song changes key | COMP-9 | v02-truth | fixed 2026-12-31 F335 |
+| V2T30 | Low | Fm6 → C was “Up a 5th” where it is the minor plagal; D9 in A minor had no way back to Am; Cm(♭6), CMI7 and C7M were not read | THEORY-4 | v02-truth | fixed 2026-12-31 F335 |
+| V2T19 | High | A mode’s home chord was not always home: a chord with the mode’s own ♭7 on its root (G7 in G Mixolydian) was given a way home, and one with a note outside the mode was called home | THEORY-8 | v02-facts | fixed 2026-12-31 F335. Cause: two owners |
+| V2T20 | Medium | Whether a chord is in the key was decided by letters: of 5,184 lists of moves, 1,551 differed between keys, and D♭ major, D♯ minor and G♯ minor lost real moves | SAY-8 | v02-facts | fixed 2026-12-31 F335. Cause: by the letter |
+| V2T21 | Medium | In a mode, a note of the mode could be called outside, by its letter | THEORY-8 | v02-facts | fixed 2026-12-31 F335. Cause: by the letter |
+| V2T22 | Medium | V with no 7th, going home, was “the strongest close in tonal music”; that is V7’s | THEORY-4 | v02-facts | fixed 2026-12-31 F335. Cause: said of the family |
+| V2T23 | Medium | iv → ♭VI was “Down a 3rd”: the root goes up one (Fm → A♭) | THEORY-4 | v02-facts | fixed 2026-12-31 F335. Cause: from memory |
+| V2T24 | Medium | An altered dominant of the key was called “outside”; B♭7♯11 in C a tritone substitute, where it is ♭VII7 | THEORY-2 | v02-facts | fixed 2026-12-31 F335. Cause: said of the family |
+| V2T25 | Medium | Home over its 5th was told as home; before V it is the cadential six-four, and a cadence onto C/G is not a full close | THEORY-4 | v02-facts | fixed 2026-12-31 F335. Cause: said of the family |
+| V2T26 | Low | ♭VII7 said nothing of the backdoor; the note is now there, from Intermediate | THEORY-4 | v02-facts | fixed 2026-12-31 F335 |
+| V2T27 | Low | Em7♭5 in C was not read as the ii of Dm | THEORY-2 | v02-facts | fixed 2026-12-31 F335 |
+| V2T28 | Low | The title of the two-chord page gave note labels for numerals, and offered A♭7 in place of a plain D | THEORY-4 | v02-facts | fixed 2026-12-31 F335 |
+| V2T29 | Medium | B♭maj7 in C minor was told it is the dominant of the relative major: only B♭ and B♭7 are (caught before it was shown) | THEORY-2 | v02-facts | fixed 2026-12-31 F335. Cause: said of the family |
 | V2T1 | High | With a mode as home, the scale over each of two chords was the plain minor or major’s (Dm in D Dorian: Aeolian) | THEORY-8 | v02-truth | fixed 2026-12-31 F332. Cause: two owners |
 | V2T2 | High | A MusicXML file’s plain triad with a changed degree opened on the wrong root (C with a ♭5 as C♭5) | COMP-10 | v02-truth | fixed 2026-12-31 F332. Cause: checked against itself |
 | V2T3 | High | The whole-tone scale was said to fit 7♯5♯9, 7♯5♭9 and maj7♯5, which it does not hold; “no scale players name” where they name one | THEORY-8 | v02-truth | fixed 2026-12-31 F332. Cause: said of the family |

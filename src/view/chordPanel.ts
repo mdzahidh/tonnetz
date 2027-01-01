@@ -8,6 +8,8 @@
 import { inversionOf, sameNotes } from './chordBuild';
 import { atLeast, chordOf, keySpelling, outsideWord, asLeadingTone7, readIn, saysLess, type ChordCtx, type Level, type MoveData } from './chordRead';
 import { type TypedChord } from './chordText';
+import { isTonic } from './facts';
+import { byUse as byUseOf } from './moves';
 import { info } from './info';
 import { cadencesOf, chordsOf, modeOf } from './progressions';
 import { changeLine } from './hear';
@@ -20,7 +22,7 @@ import { alsoPlain } from './homeMap';
 import { keysOf, pcOf, pretty, spellUp } from './theory';
 import { mod } from '../core/cd';
 import { PLAIN_NAME, PLAIN_USE, plainDegree, plainJob, plainMove } from './plainWords';
-import { countMinor, inKey, numeralFor, ofNumeral, voiceMoves, type Key, type VoiceMove } from './transitions';
+import { countMinor, inKey, numeralFor, ofNumeral, outsideNotes, voiceMoves, type Key, type VoiceMove } from './transitions';
 
 export { LEVELS, type ChordCtx, type Level } from './chordRead';
 /** how many rows a list shows at first at each level; the rest open on a click (ARCH D5, rule 10) */
@@ -38,7 +40,7 @@ export function moveRow(m: MoveData, lv: Level, ev: PanelEvents & PlayEvents, he
   const beginner = lv === 'beginner', of = (t: string) => ofNumeral(t, lv === 'advanced');
   // (Beginner names each chord as players write it, so a chord and its other mood can differ in name on one fret, A♭
   // and G♯m: no text bridges the two names, decision 26; the row names no note kept where they spell it two ways)
-  const styles = [...new Set((m.used ?? []).flatMap(u => u.styles))], byUse = /^in /.test(m.term);
+  const styles = [...new Set((m.used ?? []).flatMap(u => u.styles))], byUse = byUseOf(m.term);
   const out = m.dir === 'out', plain = (t: string, home?: boolean) => byUse ? `Used in ${styles.slice(0, 2).join(' and ')}` : plainMove(t, !!home, { dir: m.dir, from: out ? here.name : m.other.name,
     to: out ? m.other.name : here.name, fromNotes: out ? here.notes : m.other.notes, toNotes: out ? m.other.notes : here.notes, tonic: here.tonic });
   const said = !here.songs ? '' : songsSaid(out ? songsWith(here, m.other, here, lv) : songsWith(m.other, here, here, lv));      // (a song that makes it: F265)
@@ -138,7 +140,7 @@ export function renderChordPanel(box: HTMLElement, typed: TypedChord, ctx: Chord
   } else if (j.isHome) {
     // the home chord with a color note from outside the key (Am6 in A minor: F♯) is still home: said so, and the
     // note named (R7C5)
-    const out = c.notes.filter(n => !inKey(ctx.key, [n]));
+    const out = outsideNotes(ctx.key, c.notes);
     job.append(H('p', { class: 'pkey' }, `Home chord of ${ctx.keyName}`),
       H('p', { class: 'plain' }, `With ${out.join(' and ')} from outside ${ctx.keyName}.`));
   } else {
@@ -183,7 +185,7 @@ export function renderChordPanel(box: HTMLElement, typed: TypedChord, ctx: Chord
     const has7th = pcOf(c.root) === mod(pcOf(ctx.key.tonic) + 7, 12) && c.notes.length > 3;
     const mode = modeOf(ctx.key), mine = { root: c.root, notes: c.notes }, row = (x: Parameters<typeof progRow>[0]) => progRow(x, ctx.key, lv, events, mine);
     // (a half cadence rests on the plain V: V7 is not at rest)
-    const cads = cadencesOf(mode, lv).filter(x => holds(x, ctx.key, mine) && (inKey(ctx.key, c.notes) || pcOf(c.root) === pcOf(ctx.key.tonic) && !c.formula.includes('♭7') || chordsOf(x, ctx.key.tonic).some(k => k.name.slice(k.root.length) === c.name.slice(c.root.length) && pcOf(k.root) === pcOf(c.root))) && !(x.name === 'Half cadence' && has7th));
+    const cads = cadencesOf(mode, lv).filter(x => holds(x, ctx.key, mine) && (inKey(ctx.key, c.notes) || isTonic(ctx.key, c) || chordsOf(x, ctx.key.tonic).some(k => k.name.slice(k.root.length) === c.name.slice(c.root.length) && pcOf(k.root) === pcOf(c.root))) && !(x.name === 'Half cadence' && has7th));
     if (cads.length) box.append(section('Cadences', 'cadence', H('p', { class: 'about' }, `Ways to end a phrase with ${c.name}.`), list(cads.map(row), beginner ? 2 : 3, 'prows')));
   }
 

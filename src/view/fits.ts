@@ -5,6 +5,8 @@ import { mod } from '../core/cd';
 import { bluesMoves } from './bluesMoves';
 import { chordOf, keyChords, readIn, type Level, type MoveData } from './chordRead';
 import type { TypedChord } from './chordText';
+import { isDominant, sourcesOf } from './facts';
+import { DECEPTIVE, byUse, is, named } from './moves';
 import { plainMove } from './plainWords';
 import { chordsOf, modeOf, progressionsOf, titleOf } from './progressions';
 import { pcOf } from './theory';
@@ -15,7 +17,7 @@ const MOST: Record<Level, number> = { beginner: 4, intermediate: 6, advanced: 8 
 const same = (a: { root: string; notes: string[] }, b: { root: string; notes: string[] }) => pcOf(a.root) === pcOf(b.root) && a.notes.length === b.notes.length && a.notes.every(n => b.notes.some(m => pcOf(m) === pcOf(n)));
 
 /** nothing new: the chord here, or one of its notes fewer (G for G7) */
-const within = (c: TypedChord, here: TypedChord) => pcOf(c.root) === pcOf(here.root) && c.notes.every(n => here.notes.some(m => pcOf(m) === pcOf(n)));
+const isPartOf = (c: TypedChord, here: TypedChord) => pcOf(c.root) === pcOf(here.root) && c.notes.every(n => here.notes.some(m => pcOf(m) === pcOf(n)));
 /** (a move known by a progression stays as the panel writes it: in I–IV–V–I) */
 const cap = (t: string) => (/^in |^[iv]+(?![a-z])/.test(t) ? t : t[0].toUpperCase() + t.slice(1));
 const third = (c: { formula: string[] }) => c.formula.includes('3') || c.formula.includes('♭3');
@@ -39,23 +41,23 @@ export function fitsIn(key: Key, lv: Level, here: TypedChord, before: TypedChord
     const is = (a: TypedChord, c: TypedChord) => same(a, c) || c !== x && kin(a, c) && inKey(key, a.notes, true) && inKey(key, c.notes, true); return [...Array(ends).keys()].some(i => row.every((c, k) => is(cs[i + k], c))); });
   const used = (x: TypedChord) => { const pr = inRow(x); return !pr ? null : lv !== 'beginner' ? `in ${titleOf(pr)}` : pr.styles.length ? `Used in ${pr.styles.slice(0, 2).join(' and ')}` : null; };
   // (a predominant goes to the dominant, whichever chord does its job: V7, vii°7, ♭II7)
-  const toV = out.some(m => /^Predominant to dominant/.test(m.term));
+  const toV = out.some(m => named(m.term, 'Predominant to dominant'));
   const say = (m: MoveData, a: TypedChord, b: TypedChord): string => {
     if (lv === 'beginner') { const w = m.term, plain = plainMove(w, !!(m.landsHome ?? m.home), { dir: m.dir, from: a.name, to: b.name, fromNotes: a.notes, toNotes: b.notes, tonic: key.tonic });
       return cap(/^Its own pull chord/.test(plain) ? `The chord that pulls to ${b.name}` : /^Same job/.test(plain) ? 'A close neighbor' : plain); }
     // (a level adds and never takes away: where the plain root motion is all this one says, a name the level before had)
-    const by = m.dir === 'out' ? b : a, had = /^(Down|Up) a|^Descending/.test(m.term) ? mild.find(x => x.dir === m.dir && same(x.other, by))?.term : undefined;
-    const t = (had && !/^in /.test(had) ? had : m.term).replace(/^Descending fifth/, 'Down a 5th');
+    const by = m.dir === 'out' ? b : a, had = is(m.term, 'moves') ? mild.find(x => x.dir === m.dir && same(x.other, by))?.term : undefined;
+    const t0 = had && !byUse(had) ? had : m.term, t = named(t0, 'Descending fifth') ? 'Down a 5th' : t0;
     // (a major triad from outside the key falling a 5th is a dominant without its 7th: D before G in C)
-    return cap(m.dir === 'in' && /^Down a 5th/.test(t) && a.notes.length === 3 && a.formula.includes('3') && a.formula.includes('5') && !inKey(key, a.notes) ? 'Secondary dominant (no 7th)' : t);
+    return cap(m.dir === 'in' && named(t, 'Down a 5th') && a.notes.length === 3 && sourcesOf(key, a).some(s => s.is === 'dominant') ? 'Secondary dominant (no 7th)' : t);
   };
   const seen: TypedChord[] = [], found: (Fit & { at: number })[] = [], add = (chord: TypedChord | null, at: number) => {
-    if (!chord || seen.some(x => same(x, chord)) || within(chord, here) || [before, after].some(x => x && same(x, chord))) return;
-    const o = before ? out.find(m => same(m.other, chord)) ?? out.find(m => kin(m.other, chord) && !/cadence|resolution|^I becomes/i.test(m.term)) : null, n = after ? into.find(m => same(m.other, chord)) : null, row = used(chord);
-    const job = home && toV && n && /leading-tone|^Tritone sub/i.test(n.term) ? (lv === 'beginner' ? 'The run-up to the tension chord' : 'Predominant to dominant') : null;
+    if (!chord || seen.some(x => same(x, chord)) || isPartOf(chord, here) || [before, after].some(x => x && same(x, chord))) return;
+    const o = before ? out.find(m => same(m.other, chord)) ?? out.find(m => kin(m.other, chord) && !is(m.term, 'closes') && !named(m.term, ...DECEPTIVE, 'Deceptive resolution', 'I becomes V7 of IV', 'i becomes V7 of iv')) : null, n = after ? into.find(m => same(m.other, chord)) : null, row = used(chord);
+    const job = home && toV && n && (is(n.term, 'sub') || named(n.term, 'Leading-tone chord', 'Leading-tone seventh', 'Leading-tone triad', 'Leading-tone triad, minor', 'Leading-tone 7th', 'Leading-tone diminished 7th')) ? (lv === 'beginner' ? 'The run-up to the tension chord' : 'Predominant to dominant') : null;
     if (before && !o && !job || after && !n && !(o && row)) return;
     // (a chord that would have to be a tritone substitute's own target says nothing a player could use: E7, E♭)
-    if (o && /^Tritone sub/.test(o.term)) return;
+    if (o && is(o.term, 'sub')) return;
     let a = !before ? null : job ?? say(o!, before, chord), b = !after ? null : n ? say(n, chord, after) : row!;
     // (known only from a progression these three are not in: the plain root motion, for a chord of the key; else it is not offered)
     const plain = (x: TypedChord, y: TypedChord) => row ?? (inKey(key, chord.notes) ? rootWay(x, y, lv) || null : null);
@@ -68,7 +70,7 @@ export function fitsIn(key: Key, lv: Level, here: TypedChord, before: TypedChord
   // (of a dominant and the same without its 7th, the dominant: one line for one idea)
   let list = found.sort((a, b) => a.at - b.at).filter(f => !found.some(g => g !== f && kin(g.chord, f.chord) && g.chord.notes.length > f.chord.notes.length && /cadence|dominant/i.test(g.into ?? '')));
   // where the named moves are few, the key's own chords, by the way their roots go. Not after a dominant 7th, which has somewhere to be
-  if (list.length < 3 && before && after && !(before.formula.includes('3') && before.formula.includes('♭7'))) for (const y of keyChords(key)) { const c = y.q === '°' ? null : chordOf(y.root + y.q); if (!c || within(c, here) || [before, after, ...list.map(f => f.chord)].some(x => pcOf(x.root) === pcOf(c.root))) continue; list.push({ chord: c, from: rootWay(before, c, lv), into: rootWay(c, after, lv), at: 99 }); }
+  if (list.length < 3 && before && after && !isDominant(before)) for (const y of keyChords(key)) { const c = y.q === '°' ? null : chordOf(y.root + y.q); if (!c || isPartOf(c, here) || [before, after, ...list.map(f => f.chord)].some(x => pcOf(x.root) === pcOf(c.root))) continue; list.push({ chord: c, from: rootWay(before, c, lv), into: rootWay(c, after, lv), at: 99 }); }
   list = list.slice(0, MOST[lv]);
   return list.map(({ at: _, ...f }) => f);
 }

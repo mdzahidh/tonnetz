@@ -150,15 +150,6 @@ export function keysOf(t: Triad) {
   return { major: fmt(MAJOR_KEYS, maj), minor: fmt(MINOR_KEYS, min) };
 }
 
-// ---------------------------------------------------------------- function in the home key
-const FUNCTION: Record<string, string> = {
-  I: 'tonic', vi: 'tonic', iii: 'tonic', IV: 'subdominant', ii: 'subdominant', V: 'dominant', 'vii°': 'dominant',
-  // minor: VII, the chord on the subtonic (♭7), is a dominant without a leading tone: it leads to III as its V, or
-  // back to i in the Aeolian cadence (VI–VII–i). Three functions, as Riemann's theory has them; "subtonic" is a degree
-  i: 'tonic', III: 'tonic', iv: 'subdominant', VI: 'subdominant', 'ii°': 'subdominant', v: 'dominant', VII: 'dominant',
-};
-export const functionOf = (numeral: string) => FUNCTION[numeral] ?? '';
-
 // ---------------------------------------------------------------- the blues
 // The 12-bar blues' three roots, I IV V, one step each way along the fifths row. Each chord is harmonics 4–7 of
 // its root (a dominant 7th). The lead is one fixed scale; over each chord a note either fits (it is a

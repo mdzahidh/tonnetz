@@ -49,12 +49,12 @@ describe('the key’s diminished chord, spelled from the key', () => {
 
 describe('K37: a minor key’s V on the map (decision 4)', () => {
   it('the major triad on the 5th has the numeral V and the dominant color, in all 12 minor keys; v keeps its own', async () => {
-    const { functionOf } = await import('../src/view/theory');
+    const { functionAt, stepOf } = await import('../src/view/facts');
     for (let r = 0; r < 12; r++) {
       const m = homeMap(r, 'm'), five = (r + 7) % 12;
       const V = m.triangles.filter(t => t.row.root === five && t.row.kind === '' && !t.faded);
       expect(V.length, `${NAMES[r]}m`).toBeGreaterThan(0);
-      for (const t of V) { expect(t.numeral, `${NAMES[r]}m: ${t.chord}`).toBe('V'); expect(functionOf(t.numeral)).toBe('dominant'); }
+      for (const t of V) { expect(t.numeral, `${NAMES[r]}m: ${t.chord}`).toBe('V'); expect(functionAt('m', stepOf('m', t.numeral))).toBe('dominant'); }
       const v = m.triangles.filter(t => t.row.root === five && t.row.kind === 'm' && !t.faded);
       for (const t of v) expect(t.numeral, `${NAMES[r]}m: ${t.chord}`).toBe('v');
     }

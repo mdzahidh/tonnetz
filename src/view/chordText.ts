@@ -170,7 +170,7 @@ function fromSymbol(s: string): ReadResult {
   if (eat(/^(ø|hdim)/)) { third = 'b3'; fifth = 'b5'; sev = 'b7'; eat(/^7/); plain = false; }
   else if (eat(/^(dim|°|o)/)) { third = 'b3'; fifth = 'b5'; dim = true; plain = false; }
   else if (eat(/^(aug|\+)/)) { fifth = '#5'; plain = false; }
-  else if (eat(/^(min|mi|m(?!aj|a(?!dd))|-)/)) { third = 'b3'; plain = false; }   // "ma7" is maj7; "madd9" is minor add9
+  else if (eat(/^(min|MIN|Min|mi|MI|Mi|m(?!aj|a(?!dd))|-)/)) { third = 'b3'; plain = false; }   // "ma7" is maj7; "madd9" is minor add9
   const mj = eat(/^(maj|Maj|MAJ|ma|MA|M|Δ|△)/);
   if (mj) maj = true;
   // the 6th, 7th or extension: 9, 11 and 13 bring the 7th and the extensions below them (13 leaves out the
@@ -186,6 +186,8 @@ function fromSymbol(s: string): ReadResult {
     return true;
   };
   const num = eat(/^(13|11|9|7|69|6|5)/);
+  // (C7M, as charts in Brazil and France write Cmaj7)
+  if (num && /^(7|9|13)$/.test(num[0]) && !dim && eat(/^M(?![a-zA-Z])/)) maj = true;
   if (num && !number(num[0])) return fail(`“5” alone is a power chord (C5): root and 5th.`);
   // symbols that charts write two ways: refused, with the two spellings that say which is meant
   const sofar = () => pretty(root) + norm.slice(0, norm.length - q.length);
@@ -199,6 +201,8 @@ function fromSymbol(s: string): ReadResult {
     // (both suspensions, Csus2sus4, keep both: C D F G; the second does not replace the first, RR2D12)
     if ((m = eat(/^sus(2|4)?/))) { const d = m[1] === '2' ? '2' : '4'; if (third === '2' || third === '4') ext.add(d); else third = d; continue; }
     if ((m = eat(/^add(b|#)?(2|4|6|9|11|13)/))) { ext.add((m[1] ?? '') + m[2]); continue; }
+    // (Cm(♭6): the ♭13 by its other number)
+    if (third === 'b3' && eat(/^b6/)) { ext.add('b13'); continue; }
     if ((m = eat(/^(b|#|\+|-)(5|9|11|13)/))) {
       const lab = (m[1] === '+' ? '#' : m[1] === '-' ? 'b' : m[1]) + m[2];
       if (m[2] === '5') fifth = lab; else { ext.delete(m[2]); ext.add(lab); }

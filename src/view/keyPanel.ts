@@ -12,7 +12,8 @@ import { cadencesOf, chordAt, modeOf, progressionsOf } from './progressions';
 import { progressionOf, songSet, type Song } from './songs';
 import { chordsRow, progRow, songRow, showChip, type PlayEvents } from './progRow';
 import { H } from './svg';
-import { functionOf, pcOf, pretty, spellUp } from './theory';
+import { functionIn } from './facts';
+import { pcOf, pretty, spellUp } from './theory';
 import { countMinor, inKey, numeralOf, type Key } from './transitions';
 
 export interface KeyEvents extends PlayEvents { home(k: KeyId): void }
@@ -33,7 +34,7 @@ export function chordsByJob(key: Key): KeyRow[] {
       row('The others', '', ys.filter(y => pcOf(y.c.root) !== pcOf(key.tonic) && !has(y.c)))]; }
   const name = (f: string) => f[0].toUpperCase() + f.slice(1);
   // (a minor key's v and ♭VII: the softer way home, apart from V)
-  const soft = (n: string) => n === 'v' || n === 'VII', rows = JOBS.map(([f, plain, about]): KeyRow => ({ label: name(f), plain, about, chords: ys.filter(y => functionOf(y.num) === f && !soft(y.num)).map(y => ({ c: y.c, under: countMinor(y.num) })) }));
+  const soft = (n: string) => n === 'v' || n === 'VII', rows = JOBS.map(([f, plain, about]): KeyRow => ({ label: name(f), plain, about, chords: ys.filter(y => functionIn(key, y.c) === f && !soft(y.num)).map(y => ({ c: y.c, under: countMinor(y.num) })) }));
   if (key.kind) { rows[2].chords.push({ c: chordOf(spellUp(key.tonic, 6, 11) + '°')!, under: 'vii°' });
     rows[2].about = `They hold ${pretty(spellUp(key.tonic, 6, 11))}, the raised 7th, which pulls back home.`;
     rows[2].note = `These two use ${pretty(spellUp(key.tonic, 6, 11))} in place of ${pretty(spellUp(key.tonic, 6, 10))}: it is one fret under home.`;

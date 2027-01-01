@@ -414,7 +414,7 @@ let openedFor = '';
 new MutationObserver(() => {
   // (the key's own view opens nothing: at the start the map has the room, and its tab or its name over the map opens it)
   if (settings.mode === 'key' && !typed && !selected && !selNote) { openedFor = ''; return; }
-  const k = [settings.mode, home.join(), typed?.name, selected ? triadOf(selected).names.join() + triadOf(selected).kind : '', selNote?.join(), bluesChord, bluesBarIdx].join('|');
+  const k = [settings.mode, home.join(), typed?.name, selected ? triangleOf(selected).names.join() + triangleOf(selected).kind : '', selNote?.join(), bluesChord, bluesBarIdx].join('|');
   if (k !== openedFor) { openedFor = k; if (!panelOpen && settings.panel !== 'shut' && !tour?.running()) { setPanel(true); if (viewFresh) { clearRight = panelOver(); pz.refit(); } } if (bookTab && bookFront && (selected || selNote || typed)) tabPick.classList.add('new'); }
 }).observe(panel, { childList: true, subtree: true });
 
@@ -1121,7 +1121,7 @@ function drawBlues() {
   // (the chord chosen, and with one in "To" the way there: the panel's parts are the Key view's, what they say the blues')
   const src = sourceChord(), to = pairTo(src), root = bluesRoot();
   if (src && (to || bluesChord === null)) renderPick(src, { one: c => {
-    const own = selected && c === src ? triadOf(selected) : null, bn = selected && own ? bluesTriadNames(root, selected.row.root, own.kind) : null;
+    const own = selected && c === src ? triangleOf(selected) : null, bn = selected && own ? bluesTriadNames(root, selected.row.root, own.kind) : null;
     if (own && bn && chordInBlues(root, bn[0], own.kind, bn).role) bluesTexts?.renderBluesTriad(pickPane, root, bn[0] + own.kind, qualityName(own), bn[0], own.kind, bn, () => select(null)); else bluesTexts?.renderBluesChord(pickPane, root, c, settings.level);
   }, way: (a, b) => bluesTexts?.renderBluesWay(pickPane, root, a, b, settings.level, takeChords) });
   else { pairOn = false; if (selNote) { const { name: nm, alt } = noteNames(selNote); bluesTexts?.renderBluesNote(pickPane, root, nm, alt, () => selectNote(null), settings.level); } }
@@ -1238,13 +1238,13 @@ const homeName = () => homeTonic() + home[1];
 // decides its spelling, D4; torusOff is the way from there to the copy)
 const ownPlace = (t: MapTriangle) => keyMap().flat.triangles.find(u => !u.faded && u.row === t.row)?.place ?? t.place;
 const torusOff = (t: MapTriangle): Pt => { const o = ownPlace(t); return [t.place[1] - o[1], t.place[2] - o[2]]; };
-const triadOf = (t: MapTriangle): Triad => triadAt(...ownPlace(t));
+const triangleOf = (t: MapTriangle): Triad => triadAt(...ownPlace(t));
 /** the one name of a triangle's chord in the Key view: the one the map draws large, A and not B𝄫 (F254); a root the user typed
  *  is kept as typed (SPELL-1) */
 const triName = (t: MapTriangle): string => {
   // (in the blues spelled from its root, as its panel is: F♯ is the VI in A, R7F1)
-  if (settings.mode === 'blues') { const k = triadOf(t).kind as '' | 'm'; return bluesTriadNames(bluesRoot(), t.row.root, k)[0] + k; }
-  const own = triadName(triadOf(t));
+  if (settings.mode === 'blues') { const k = triangleOf(t).kind as '' | 'm'; return bluesTriadNames(bluesRoot(), t.row.root, k)[0] + k; }
+  const own = triadName(triangleOf(t));
   if (asSong && own !== asSong.name && asSong.notes.length === 3 && !asSong.bass && pcOf(asSong.root) === t.row.root && triadQ(asSong) === t.row.kind || asSong?.name === own) return asSong!.name;
   return wrote && readName(chordIn.value)?.name === own ? own : beginnerChordName(own, keyOf());
 };
@@ -1337,7 +1337,7 @@ function nearest(name: string, kind: '' | 'm', a: number, b: number, spelled = f
   // spelled: only a copy whose root is written as the name is (a C♭ typed is not the map's B)
   // (or as the map draws it large: A, over the lattice's B𝄫)
   const ok = (t: (typeof model.triangles)[number]) => { if (t.row.root !== pcOf(name) || t.row.kind !== kind) return false;
-    const own = triadOf(t).names[0]; return !spelled || own === pretty(name) || beginnerChordName(own + kind, keyOf()) === pretty(name) + kind; };
+    const own = triangleOf(t).names[0]; return !spelled || own === pretty(name) || beginnerChordName(own + kind, keyOf()) === pretty(name) + kind; };
   const same = model.triangles.filter(t => ok(t) && !t.faded);
   const all = same.length ? same : model.triangles.filter(ok);
   return all.sort((u, w) => Math.hypot(u.place[1] - a, u.place[2] - b) - Math.hypot(w.place[1] - a, w.place[2] - b))[0] ?? null;
@@ -1563,7 +1563,7 @@ function paintSelection() {
     handle.selectNote(selNote);
     if (noteChord) handle.chord({ ...noteChord, notes: readName(noteChord.name)?.notes });
   } else if (selected) {
-    const tr = triadOf(selected), off = torusOff(selected), said = spelledAs(tr, readName(triName(selected))!.root), as = (x: Triad) => spelledAs(x, readName(beginnerChordName(triadName(x), keyOf()))!.root);
+    const tr = triangleOf(selected), off = torusOff(selected), said = spelledAs(tr, readName(triName(selected))!.root), as = (x: Triad) => spelledAs(x, readName(beginnerChordName(triadName(x), keyOf()))!.root);
     handle.select({
       place: selected.place, name: triName(selected),
       edges: moves(tr).map(m => ({ edge: m.edge.map(([a, b]) => [a + off[0], b + off[1]]) as [Pt, Pt], label: m.key, tip: moveTip(said, { ...m, target: as(m.target) }), show: () => { if (pairOn && part !== 'from' || !showRow(`out|${triadName(as(m.target))}`)) { const x = readName(triadName(as(m.target))), src = sourceChord(); if (pairOn && x && src) { unpress(); showMove(moveBetween(src, x, 'out')); } else follow(m); } }, go: () => follow(m) })),
@@ -1588,7 +1588,7 @@ function renderPick(c: TypedChord, how: ChordCtx | { one(c: TypedChord): void; w
   else if (part === 'way') renderWay(pickPane, c, to, how, settings.level, chordEv);
   else {
     const f = to.formula.join(' '), t = f === '1 3 5' || f === '1 ♭3 5' ? to.bass ? null : nearest(to.root, f === '1 3 5' ? '' : 'm', ...(selected ? [selected.place[1], selected.place[2]] : [0, 0]) as Pt, true) : null;
-    renderChordPanel(pickPane, to, t ? chordCtx(spelledAs(triadOf(t), to.root), t.row) : chordCtx(null, null), settings.level, chordEv);
+    renderChordPanel(pickPane, to, t ? chordCtx(spelledAs(triangleOf(t), to.root), t.row) : chordCtx(null, null), settings.level, chordEv);
   }
   if (!to) return;
   const tab = (p: Part, title: string, ...kids: (Node | string)[]) => { const b = H('button', { type: 'button', role: 'tab', 'aria-selected': String(part === p), 'data-part': p, title }, ...kids);
@@ -1603,7 +1603,7 @@ function noLook() { lineSlot.replaceChildren(); shownPv = null; shownAlone = nul
 function showSelection() {
   noLook();
   requestAnimationFrame(syncAddress);
-  const t = selected, tr = t ? triadOf(t) : null;
+  const t = selected, tr = t ? triangleOf(t) : null;
   // a new chord, note or key starts at the top of its tab; a redraw of the same one keeps its scroll
   const pick = typed ? 'typed ' + typed.name : tr ? tr.names.join() + tr.kind : selNote ? 'note ' + selNote.join() : ''; if (!typed && !tr) delete pickPane.dataset.chord;
   const follow = () => followPick(pick, `${home.join()}|${pick}|${tr || typed ? pairTo(sourceChord()) ? part : '' : ''}`);

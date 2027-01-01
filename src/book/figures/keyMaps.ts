@@ -7,7 +7,7 @@ import { H, S } from '../../view/svg';
 import { chord as chordPts, fret, names, tri, type Pt } from '../../core/cd';
 import { buildMap, type MapTriangle } from '../../core/map';
 import { FN_FILL, FN_WORD } from '../../view/mapView';
-import { functionOf } from '../../view/theory';
+import { functionAt, stepOf } from '../../view/facts';
 import { readChord } from '../../view/chordText';
 import { pcOf } from '../../view/theory';
 import { GRIPS, chordOf, keyOf, numeralIn, scaleOf, strumGrip } from '../keyTheory';
@@ -190,10 +190,10 @@ export function twoHomes(st: BookState, params: Record<string, string>, level: L
 
 // ---------------------------------------------------------------- functions (11a)
 export const FUNCTIONS = ['tonic', 'subdominant', 'dominant'] as const;
-/** the key's seven chords grouped by function (the app's: functionOf on the numeral) */
+/** the key's seven chords grouped by function (the app's own fact: facts.ts) */
 export function functionsOf(key: string) {
   const p = patch(key), sv = sevenChords(p), minor = p.k.kind === 'm';
-  const fn = (numeral: string) => functionOf(minor ? numeral.replace(/♭/g, '') : numeral);
+  const kind = minor ? 'm' as const : '' as const, fn = (numeral: string) => functionAt(kind, stepOf(kind, numeral));
   return { p, sv, groups: FUNCTIONS.map(f => ({ f, chords: sv.filter(c => fn(c.numeral) === f) })) };
 }
 /** the notes two chords share */

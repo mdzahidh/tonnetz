@@ -3,6 +3,7 @@
 // G7 reads as V7, so G7 → C is V7 → I. Pure: no DOM.
 import { mod } from '../core/cd';
 import { readChord, type TypedChord } from './chordText';
+import { MOTION } from './moves';
 import { pcOf, spellUp, tritoneLine } from './theory';
 
 export interface Resolution {
@@ -34,7 +35,8 @@ const RULES: Record<Family, Rule[]> = {
     [3, 5, 'm', 'Vsus4 → i', 'Sus dominant, minor', 'The dominant’s job with no leading tone: its root falls a 5th to the minor home, and its 4th is home’s own root.'],
   ],
   maj: [
-    [3, 5, '', 'V → I', 'Authentic cadence', 'The strongest close in tonal music: the root falls a 5th to home, the 3rd (the leading tone) rises to it.'],
+    // (no 7th, no tritone: a close, and not the strongest, which is V7's: F335)
+    [3, 5, '', 'V → I', 'Authentic cadence (V, no 7th)', 'The root falls a 5th to home and the 3rd, the leading tone, rises to it. Without the 7th there is no tritone, so the pull is plainer than V7’s.'],
     [4, 7, '', 'IV → I', 'Plagal cadence', 'The “Amen” close: the root rises a 5th to home, and the key’s 4th falls to its 3rd.'],
     [3, 5, 'm', 'V → i', 'Authentic cadence, minor', 'The major V of a minor key (its raised 7th) pulls into the minor home.'],
     [1, 2, 'm', 'V → vi', 'Deceptive cadence', 'Instead of falling home to I, the bass steps up to vi.'],
@@ -203,14 +205,6 @@ export function holdsInKey(r: Resolution, tonic: string, minor = false) {
   if (minor && /^(ii|iii|vi)\b/.test(t)) return false;
   return to !== null && to === mod(pcOf(r.chord.root) - pcOf(tonic), 12);
 }
-const MOTION: Record<number, [string, string]> = {
-  5: ['Down a 5th', 'The root falls a 5th (up a 4th): the strongest root motion, one step around the circle of 5ths.'],
-  7: ['Up a 5th', 'The root rises a 5th: the circle of 5ths run backward, a softer, lighter move.'],
-  2: ['Up a whole step', 'The root rises a whole step: no note is shared, every voice moves.'],
-  1: ['Up a half step', 'The root rises a half step.'],
-  10: ['Down a whole step', 'The root falls a whole step.'],
-  11: ['Down a half step', 'The root slides down a half step.'],
-};
 /** an authentic cadence with either chord over another of its notes than its root: the bass does not fall a 5th, so it is no full close (an imperfect
  *  authentic cadence, as the textbooks have it). What the bass does is read from the two chords (F332, H6) */
 export function imperfect(from: TypedChord, to: TypedChord): string {
@@ -221,8 +215,9 @@ export function imperfect(from: TypedChord, to: TypedChord): string {
   return `${lead}, and the bass ${d === 0 ? 'stays' : `${Math.abs(d) < 3 ? (d > 0 ? 'steps up' : 'steps down') : (d > 0 ? 'rises' : 'falls')} to ${land}`}${!to.bass && land !== to.root ? `, home over its 3rd (${to.name}/${land})` : ''}. Softer, and good inside a phrase.`;
 }
 /** the move named as it holds in a key where its numerals do not: what the chord itself does, or its root motion */
-export function asMotion(c: TypedChord, r: Resolution, numbered = true): { term: string; about: string } {
-  const fam = family(c), t = r.chord.name, iv = mod(pcOf(r.chord.root) - pcOf(c.root), 12);
+/** `rests`: the chord is home itself, a dominant 7th that stays home (G7 in G Mixolydian): it pulls nowhere, and its moves are its root's */
+export function asMotion(c: TypedChord, r: Resolution, numbered = true, rests = false): { term: string; about: string } {
+  const fam = rests ? null : family(c), t = r.chord.name, iv = mod(pcOf(r.chord.root) - pcOf(c.root), 12);
   // (a secondary dominant is the dominant of a chord the key numbers; into any other chord, D♭7 → G♭ in C, it is that
   // chord's own dominant 7th: RR2E6. An augmented triad into one is named by its root motion)
   if (fam === 'dom' || fam === 'aug') {
@@ -237,7 +232,8 @@ export function asMotion(c: TypedChord, r: Resolution, numbered = true): { term:
   if ((fam === 'dim' || fam === 'hdim') && iv === 5) return { term: 'Minor ii–V, applied',
     about: `${c.name} and ${t} make the ii–V of ${spellUp(r.chord.root, 3, 5)} minor: ${t} points on at ${spellUp(r.chord.root, 3, 5)}m.` };
   if (iv === 0 || ((fam === 'dim' || fam === 'dim7' || fam === 'hdim') && iv === 1)) return { term: r.term, about: r.about };
-  const [term, about] = MOTION[iv] ?? [r.term, r.about];
+  // (a 3rd away the table names a relation of the two chords themselves, F → Dm7: true in any key)
+  const [term, about] = [3, 4, 8, 9].includes(iv) ? [r.term, r.about] : MOTION[iv];
   return { term, about };
 }
 

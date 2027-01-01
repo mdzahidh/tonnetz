@@ -9,6 +9,7 @@
 // Cmaj7 is Csus4 waiting to resolve). On a dominant 7th the ♭9 and ♭13 are standard tensions (the chord is
 // tense already); only the 11, a half step above its 3rd, is avoided. In a sus chord the 3rd it replaces is
 // avoided too.
+import { isDominant } from './facts';
 import { mod } from '../core/cd';
 import { readChord, typeOf, type TypedChord } from './chordText';
 import { pcOf, pretty, spellUp } from './theory';
@@ -55,7 +56,7 @@ export interface ChordScale {
  *  D major scale from A), never one read from a minor key, which the blues is not in; null for any other chord,
  *  which gets no scale line there (G7) */
 export function bluesChordScale(c: TypedChord): ChordScale | null {
-  if (!(c.formula.includes('3') && c.formula.includes('♭7'))) return null;
+  if (!isDominant(c)) return null;
   return chordScale(c, { tonic: spellUp(c.root, 3, 5), kind: '' });
 }
 

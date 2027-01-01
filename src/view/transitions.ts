@@ -14,6 +14,7 @@ import minorJson from '../../reference/key-story/data/minor.json';
 import transitionsJson from '../../reference/key-story/data/transitions.json';
 import { mod } from '../core/cd';
 import type { MajorData, MinorData } from '../core/keyStory';
+import { foreign, minorV, over, sourcesOf, triadOf, within, type Notes, type Source } from './facts';
 import { MODE, scaleOf, type ModeName } from './modes';
 import { moves, pcOf, plainName, spellUp, tritoneLine, type Move, type MoveKey, type Triad } from './theory';
 
@@ -172,8 +173,10 @@ export function degreeIn(key: Key, note: string) {
   const acc = mod(pcOf(note) - pcOf(key.tonic) - SCALE[''][deg] + 6, 12) - 6;
   return (acc > 0 ? '♯'.repeat(acc) : '♭'.repeat(-acc)) + (deg + 1);
 }
-/** every note on the key's own scale (natural minor, plus the raised 7th of V) */
-export function inKey(key: Key, names: string[], strict = false) {
+/** every note is the key's own, whatever letters it is written with: a fact (facts.ts). The names are the chord's, its root first */
+export const inKey = (key: Key, names: string[], strict = false) => within(key, names, strict);
+/** every note is written as the key writes it (natural minor, plus the raised 7th of V): a question of spelling, for the names only */
+export function writtenIn(key: Key, names: string[], strict = false) {
   return names.every(n => {
     const deg = mod(LETTERS.indexOf(n[0]) - LETTERS.indexOf(key.tonic[0]), 7);
     const acc = mod(pcOf(n) - pcOf(key.tonic) - scaleOf(key)[deg] + 6, 12) - 6;
@@ -185,7 +188,7 @@ export function inKey(key: Key, names: string[], strict = false) {
 // Outside the key's own seven chords (natural minor in a minor key, as the map counts them), a chord can
 // still matter: the minor key's major V, a chord borrowed from the parallel key, a secondary dominant,
 // the Neapolitan, or one that is simply close by tonal distance. Standard teaching for each.
-export interface Reading { head: string; why: string }
+export interface Reading { head: string; why: string; /** the fact it says */ src?: Source }
 const BORROWED: Record<string, Record<number, Reading>> = {   // [key kind][semitones above the tonic + quality]
   '': {
     0.5: { head: 'Parallel minor', why: 'i, borrowed from the parallel minor: home turns dark without the root moving.' },
@@ -201,37 +204,16 @@ const BORROWED: Record<string, Record<number, Reading>> = {   // [key kind][semi
     7: { head: 'The minor key’s dominant', why: 'Natural minor has no leading tone; raising its 7th makes v major, as in harmonic minor. V → i is the authentic cadence, the strongest way home.' },
   },
 };
-/** a reading holds for a chord only where the scale it names holds all the chord's notes (R7C6): B♭maj7 in C is no
- *  chord of C minor (its A), but of C Mixolydian; D7 in A minor is A Dorian's IV7, not A major's; E9 in A minor is V9
- *  of melodic minor. Readings that name no source scale hold as they are */
-export function readingHolds(key: Key, head: string, notes: string[]): boolean {
-  const scale = (st: number[]) => st.map(x => (pcOf(key.tonic) + x) % 12), all = (st: number[]) => notes.every(n => scale(st).includes(pcOf(n)));
-  const NAT = [0, 2, 3, 5, 7, 8, 10], MAJ = [0, 2, 4, 5, 7, 9, 11], MIX = [0, 2, 4, 5, 7, 9, 10];
-  const DOR = [0, 2, 3, 5, 7, 9, 10], HAR = [0, 2, 3, 5, 7, 8, 11], MEL = [0, 2, 3, 5, 7, 9, 11];
-  if (!key.kind) {
-    if (/^(Parallel minor|Borrowed ♭III|Minor iv|Borrowed ♭VI)$/.test(head)) return all(NAT);
-    if (/^(Mixolydian v|Borrowed ♭VII)$/.test(head)) return all(NAT) || all(MIX);
-    return true;
-  }
-  if (head === 'Picardy third') return all(MAJ);
-  if (head === 'Dorian IV') return all(DOR) || all(MEL);
-  if (head === 'The minor key’s dominant') return all(HAR) || all(MEL);
-  return true;
-}
-/** why a chord outside the key is worth knowing about (none: it is simply far from the key) */
-export function outsideReadings(key: Key, t: Triad, near: boolean, td12: number, home: string): Reading[] {
-  const s = mod(pcOf(t.names[0]) - pcOf(key.tonic), 12), out: Reading[] = [];
-  // (each borrowed chord is a major or a minor triad: a diminished one is none of them)
-  const own = t.kind === '' || t.kind === 'm' ? BORROWED[key.kind][s + (t.kind ? 0.5 : 0)] : undefined;
-  if (own) out.push(own);
-  if (s === 1 && !t.kind) out.push({ head: 'Neapolitan', why: '♭II: a predominant a half step above home, usually in first inversion, on its way to V.' });
-  if (!t.kind) {   // a major chord a fifth above one of the key's own major or minor chords (not home) is its V
-    // in a minor key, a major chord on 2 points at the key's major V (harmonic minor's), not at natural v: B → E in A minor
-    const root = spellUp(t.names[0], 3, 5), toV = key.kind === 'm' && mod(pcOf(root) - pcOf(key.tonic), 12) === 7;
-    const q = toV ? '' as const : (['', 'm'] as const).find(q => inKey(key, chordNotes(root, q), true));
-    if (q !== undefined && pcOf(root) !== pcOf(key.tonic) && numeralOf(key, root, q)) {
-      const num = numeralOf(key, root, q), tgt = chordName(root, q);
-      out.push({ head: `V of ${num}`, why: `A secondary dominant: its 3rd, ${t.names[1]}, is a leading tone to ${root}, so for a moment ${tgt} is treated as home (${triadNameOf(t)} → ${tgt}, V/${num} → ${num}).` });
+/** why a chord outside the key is worth knowing about, in the order of the facts (facts.ts: sourcesOf), which decide it; here it is only said. None:
+ *  it is simply far from the key. `near`: it is close on the app's own measure */
+export function outsideReadings(key: Key, c: Notes, near = false, td12 = 99, home = ''): Reading[] {
+  const at = over(key, c.root), tri = triadOf(c), out: Reading[] = minorV(key, c) ? [BORROWED.m[7]] : [];
+  for (const s of tri === null ? [] : sourcesOf(key, c)) {
+    if (s.is === 'borrowed') { const r = tri === '°' ? undefined : BORROWED[key.kind][at + (tri ? 0.5 : 0)]; if (r) out.push({ ...r, src: s }); }
+    else if (s.is === 'neapolitan') out.push({ src: s, head: 'Neapolitan', why: '♭II: a predominant a half step above home, usually in first inversion, on its way to V.' });
+    else if (s.is === 'dominant') {
+      const root = spellUp(c.root, 3, 5), num = numeralOf(key, root, s.q), tgt = chordName(root, s.q);
+      if (num) out.push({ src: s, head: `V of ${num}`, why: `A secondary dominant: its 3rd, ${c.notes[1]}, is a leading tone to ${root}, so for a moment ${tgt} is treated as home (${c.root} → ${tgt}, V/${num} → ${num}).` });
     }
   }
   if (near) out.push({ head: 'Close by', why: `On the app’s own measure of tonal distance, TD₁₂ ${td12.toFixed(2)} from ${home}, as low as some of the key’s own chords.` });
@@ -310,7 +292,7 @@ const IN: Record<string, Rule[]> = {
   ':♭VI': [
     r(0, 0, '', 'Borrowed ♭VI', 'Home to the parallel minor’s ♭VI: the bass falls a major 3rd, one note stays (the tonic).'),
     r(4, 7, '7', 'Deceptive cadence to ♭VI', 'The leading tone rises as in V7 → I, but the bass steps up a half step to ♭VI.'),
-    r(3, 5, 'm', 'Down a 3rd', 'iv and ♭VI share two notes, both from the parallel minor.'),
+    r(3, 5, 'm', 'Up a 3rd', 'iv and ♭VI share two notes, both from the parallel minor.'),
     DOM, SUB,
   ],
   ':♭VII': [
@@ -443,16 +425,18 @@ const simple = (n: string) => SIMPLE[n] ?? (/𝄪|𝄫|♯♯|♭♭/.test(n) ? 
 /** what leads into a chord with a mode as home (ARCH D6): the mode's own chord a 5th above it, and its own dominant 7th.
  *  The rest is use: the mode's progressions and cadences, which the reader adds (chordRead.ts). No function names: a mode
  *  has a home and the chords that show its own note, not a tonic, subdominant and dominant */
-function modeRules(key: Key, X: string, isTonic: boolean): Rule[] {
+function modeRules(key: Key, X: string, onTonic: boolean): Rule[] {
   const s = scaleOf(key), d = s.indexOf(mod(pcOf(X) - pcOf(key.tonic), 12)), out: Rule[] = [];
   if (d >= 0) {
     const k = (d + 4) % 7, up = (j: number) => mod(s[(k + j) % 7] - s[k], 12), q: Quality = up(2) === 4 ? '' : up(4) === 6 ? '°' : 'm';
-    if (up(3) === 5 && q !== '°') out.push(r(k, s[k], q, 'Down a 5th', isTonic ? 'The root falls a 5th onto home. With no leading tone in it, this is a gentle landing.' : 'The root falls a 5th: one step around the circle of 5ths.'));
+    if (up(3) === 5 && q !== '°') out.push(r(k, s[k], q, 'Down a 5th', onTonic ? 'The root falls a 5th onto home. With no leading tone in it, this is a gentle landing.' : 'The root falls a 5th: one step around the circle of 5ths.'));
   }
-  const dom: Rule = isTonic ? { from: 'dom', term: 'V7, from outside the mode', why: key.mode === 'lydian'
+  const dom: Rule = onTonic ? { from: 'dom', term: 'V7, from outside the mode', why: key.mode === 'lydian'
     ? 'The strongest pull home there is, but its 7th is the plain 4, not Lydian’s ♯4: for a moment the music is in major.'
     : 'The strongest pull home there is, but its 3rd is the raised 7th, which the mode has not got: for a moment the music is in plain major or minor.' } : DOM;
-  return isTonic && key.mode === 'lydian' ? [{ ...out[0], why: 'The root falls a 5th onto home, and the leading tone rises into it.' }, dom, SUB] : [...out, dom, SUB];
+  // (G7 in G Mixolydian is home, and leads to C as home does: no dominant of it. F335)
+  if (!onTonic && mod(pcOf(X) + 7 - pcOf(key.tonic), 12) === 0 && !key.kind && s.includes(10)) return [...out, SUB];
+  return onTonic && key.mode === 'lydian' ? [{ ...out[0], why: 'The root falls a 5th onto home, and the leading tone rises into it.' }, dom, SUB] : [...out, dom, SUB];
 }
 /** a mode's own triads, stacked in 3rds on its seven notes */
 export const modeChords = (key: Key) => { const s = scaleOf(key); return s.map((f, d) => { const up = (k: number) => mod(s[(d + k) % 7] - f, 12);
@@ -466,21 +450,21 @@ export function movesIn(key: Key, t: Triad): In[] {
   // it, so no secondary dominant (or its substitute) leads to it, and on the tonic's root no cadence closes on it
   // (V7 → i°7 is no authentic cadence: finding RA2)
   const stable = q === '' || q === 'm';
-  const isTonic = pcOf(X) === pcOf(key.tonic) && stable;
-  const rules = key.mode ? modeRules(key, X, isTonic) : IN[`${key.kind}:${num}`] ?? (isTonic ? OTHER_MODE_TONIC : OUTSIDE);
+  const onTonic = pcOf(X) === pcOf(key.tonic) && stable;
+  const rules = key.mode ? modeRules(key, X, onTonic) : IN[`${key.kind}:${num}`] ?? (onTonic ? OTHER_MODE_TONIC : OUTSIDE);
   const out: In[] = [];
   for (const rule of rules) {
     if ((rule.from === 'dom' || rule.from === 'sub') && !stable) continue;
     let root: string, rq: Quality, numeral: string;
-    if (rule.from === 'dom') { root = spellUp(X, 4, 7); rq = '7'; numeral = isTonic ? numeralOf(key, root, rq) : applied('V7', num); }
-    else if (rule.from === 'sub') { root = simple(spellUp(X, 1, 1)); rq = '7'; numeral = isTonic ? numeralOf(key, root, rq) : applied('subV7', num); }
+    if (rule.from === 'dom') { root = spellUp(X, 4, 7); rq = '7'; numeral = onTonic ? numeralOf(key, root, rq) : applied('V7', num); }
+    else if (rule.from === 'sub') { root = simple(spellUp(X, 1, 1)); rq = '7'; numeral = onTonic ? numeralOf(key, root, rq) : applied('subV7', num); }
     else { root = spellUp(key.tonic, rule.from[0], rule.from[1]); rq = rule.from[2]; numeral = numeralOf(key, root, rq); }
     // (a chord's own dominant 7th is listed beside the major triad on the same root, never folded into it: the 7th brings
     // the tritone, and G7 is as much a way into C in A minor as in C: F92, THEORY-10)
     if (pcOf(root) === pcOf(X) && rq === q) continue;                    // never the chord itself
     // (a secondary dominant only into a chord the key numbers; into any other, its own dominant 7th: RR2E6)
-    const term = rule.from === 'dom' && !isTonic ? (num ? DOM.term : 'Dominant 7th') : rule.term;
-    const why = rule.from === 'dom' && !isTonic ? `Its 3rd rises a half step to ${X}: for a moment ${chordName(X, q)} is treated as home.` : rule.from === 'sub' && !isTonic ? SUB.why : rule.why;
+    const term = rule.from === 'dom' && !onTonic ? (num ? DOM.term : 'Dominant 7th') : rule.term;
+    const why = rule.from === 'dom' && !onTonic ? `Its 3rd rises a half step to ${X}: for a moment ${chordName(X, q)} is treated as home.` : rule.from === 'sub' && !onTonic ? SUB.why : rule.why;
     out.push({ chord: chordName(root, rq), root, quality: rq, numeral, term, why, story: noteMove(key, 'in', numeral, num)?.line,
       ...voiceMoves(chordNotes(root, rq), t.names), rank: 0 });
   }
@@ -509,16 +493,11 @@ export interface AnyIn { kind: AnyKind; chord: string; root: string; quality: Qu
 // whole step: the same chord resolves into either mode. The tritone substitute holds the same two notes
 // (the tritone is half the octave, so a root a tritone away has them too) with their roles swapped.
 /** the notes of a chord outside the key (a minor key's raised 7th counts as in it): A♭ in C brings A♭ and E♭ */
-export const outsideNotes = (key: Key, names: string[]) => names.filter(n => !inKey(key, [n]));
+export const outsideNotes = (key: Key, names: string[]) => foreign(key, names);
 const COUNT = ['no notes', 'a note', 'two notes', 'three notes', 'four notes'];
 /** "it borrows two notes from outside the key", counted */
-// (counted by pitch, as the hand plays them: C♯ in C borrows two, C♯ and G♯; its E♯ is the key's F. R7C13. A minor
-// key's raised 7th counts as its own only spelled as the 7th: A♭ in Fm is outside A minor, though G♯ is not, RR2C2)
-export const borrowsLine = (key: Key, names: string[]) => {
-  const own = (key.kind ? [0, 2, 3, 5, 7, 8, 10] : [0, 2, 4, 5, 7, 9, 11]).map(x => (pcOf(key.tonic) + x) % 12);
-  const out = names.filter(n => !own.includes(pcOf(n)) && !(key.kind && inKey(key, [n])));
-  return `it borrows ${COUNT[new Set(out.map(pcOf)).size] ?? 'notes'} from outside the key`;
-};
+// (counted by pitch, as the hand plays them: C♯ in C borrows two, C♯ and G♯; its E♯ is the key's F. R7C13)
+export const borrowsLine = (key: Key, names: string[]) => `it borrows ${COUNT[new Set(outsideNotes(key, names).map(pcOf)).size] ?? 'notes'} from outside the key`;
 export function movesToAnyKey(t: Triad): AnyIn[] {
   const X = t.names[0], third = t.names[1], name = triadNameOf(t);
   const dom = spellUp(X, 4, 7), sub = simple(spellUp(X, 1, 1));

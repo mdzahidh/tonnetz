@@ -52,6 +52,8 @@ Three rules hold the structure together:
 | File | What it holds |
 |---|---|
 | `theory.ts` | Spelling by letter and interval; the one-step moves; the dominant 7th and its tritone substitute; keys that hold a triad; a chord's function |
+| `facts.ts` | What is true of a chord in a home, worked out from the notes alone, counted from home (D9): in the key or not, its job, home, a dominant, why it is there. The only place any of it is decided |
+| `moves.ts` | The register of moves' names (D9): each once, with the condition that makes it true, its Beginner wording and its kind; and `shown`, the one door a row's name passes |
 | `transitions.ts` | Moves out of and into a chord, named and ranked in the home key; numerals (by letter; a root that is the player's name for a borrowed degree, A in D♭ for B𝄫, is numbered as that degree, ♭VI); the lines from the bundled key-story data, shown only when free of the notes' metaphors and said in the app's words (`METAPHOR`, `standardLine`; decision 3, ERRATA E19); the roles of the key's chords ("Key role") are not shown |
 | `resolutions.ts` | Where a chord goes: cadences and resolutions, the commonest first; how the notes of two chords move, note by note |
 | `lateParts.ts` | Says it when a part loaded after the first view did not arrive (Vite's `vite:preloadError`, for every one of them) |
@@ -475,16 +477,23 @@ A second instrument (a keyboard, D14 in the roadmap) takes the guitar's place in
 **Held by:** UXC-9; `tests/layers.test.ts` (on the code: who may lean on whom, one setter, one namer), `tests/naming.test.ts`, and the
 agreement check in every ui-check scenario.
 
-### D9. One owner for what is said of a chord (proposed 2026-12-31, for v0.3; Zahid to decide)
+### D9. One owner for what is said of a chord (2026-12-31, Zahid, feedback F335; before v0.2)
 
-**Why:** five tables each know a part of what a chord does in a key (its job, its cadence, its scale, its way home), each written for kinds of chord, and a
-new home, a mode, or a new kind of chord has to be taught to every one. The names had the same trouble, and it ended with one namer (D8).
+**Why:** five tables each knew a part of what a chord does in a key (its job, its cadence, its scale, its way home), each written for kinds of chord, and a
+new home, a mode, or a new kind of chord had to be taught to every one. Measured before the change: whether a chord is in the key was decided by the
+letters it is written with, so what was said changed with the key's spelling. Of 5,184 lists of moves compared between keys, 1,551 differed
+(D♭ major, D♯ minor and G♯ minor lost real moves). After it, none does.
 
-**Proposed:** one module of facts, pure: for a chord, or two, in a key or a mode, it gives facts worked out from the notes, not sentences: the degree, the
-function, whether the move is V to home and on which bass, which scales hold it. The panel, the neck, the map's tags and the
-Composer put them into words, and decide nothing. A new feature asks; it cannot have an opinion of its own.
+**How it works,** pure, and each step leans only on the one before:
+1. **Facts** (`facts.ts`): every note is counted in half steps from home. From that alone: whether a chord lies in the key, its job, whether it is home, whether it
+   acts as a dominant, and why an outside chord is there (borrowed, a dominant of something, a tritone substitute …). No fact asks how a key is spelled.
+2. **Names of moves** (`moves.ts`): a register. Each name stands once, with the condition on the two chords that makes it true, its plain wording for a Beginner, and what kind
+   of move it is (it closes, it pulls, it is a substitute). A view asks the register what a move is; it never reads the words of a name.
+3. **One door** (`shown`): every row of moves passes it on the way to the screen. A name whose condition fails for these two chords is replaced by what is true of them, the motion of the
+   roots.
+4. **Words:** the panel, the map's tags, the neck, the two-chord page, the Composer and the Blues put the facts in sentences at the reader's level, and decide nothing.
 
-**Order:** first of v0.3, before notes one at a time (D17), which will ask the same questions of every note. Moved over one table at a time, the truth sweep and the text
-snapshot saying at each step that no word changed but those meant.
+**Held by:** SAY-8 (`tests/layers.test.ts`: each fact in one place, no view that matches the words of a name, one door) and SAY-7 (`tests/truth.test.ts`, `truthFacts.test.ts`,
+`truthWay.test.ts`), which work out each claim a second time by arithmetic of their own, whoever decided it. A short sample runs each time; `TRUTH=full` walks everything.
 
-**Held by, already:** SAY-7 (`tests/truth.test.ts`), which checks the outcome whoever decides it.
+**Not covered by a check, and so read by a person:** sentences with no claim a machine can read (what a move is used for, in which style), and the articles' prose.

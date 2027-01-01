@@ -3,6 +3,7 @@
 // dominant 7th's tritone diagram. The chord panel itself is chordPanel.ts.
 import type { Pt } from '../core/cd';
 import { info } from './info';
+import { is } from './moves';
 import { resolutions, type Resolution } from './resolutions';
 import { pcOf } from './theory';
 import { type TypedChord } from './chordText';
@@ -53,18 +54,18 @@ const RESOLVES = { title: 'Where it resolves', summary: 'Where a chord goes when
  *  triad), not every way it can go on */
 export function resolveSection(c: TypedChord, ev: PanelEvents, here?: Preview['here'], home?: [number, '' | 'm'], pulls = false) {
   // the one that lands on the key's home chord comes first, marked
-  const isHome = (r: Resolution) => !!home && pcOf(r.chord.root) === home[0] && r.chord.type?.sym === home[1];
+  const landsHome = (r: Resolution) => !!home && pcOf(r.chord.root) === home[0] && r.chord.type?.sym === home[1];
   // (a minor-major 7th is no ii, iv or vi of any key, A C E G♯ holds G♯, which G major's ii lacks: read from its own
   // root it resolves nowhere; in a key it keeps the key's moves, RR2D10)
-  const isPull = (r: Resolution) => /^(Authentic|Tritone|Leading|Suspension|Sus dominant|Augmented|Common-tone)/.test(r.term) && (c.notes.length > 3 || !c.formula.includes('5'));
+  const isPull = (r: Resolution) => is(r.term, 'pulls') && (c.notes.length > 3 || !c.formula.includes('5'));
   const mMaj7 = c.formula.includes('♭3') && c.formula.includes('7');
-  const rs = (mMaj7 ? [] : resolutions(c)).filter(r => !pulls || isPull(r)).sort((a, b) => +isHome(b) - +isHome(a));
+  const rs = (mMaj7 ? [] : resolutions(c)).filter(r => !pulls || isPull(r)).sort((a, b) => +landsHome(b) - +landsHome(a));
   if (!rs.length) return null;
   const rows = rs.map(r => {
     const sym = r.chord.type?.sym, triad = sym === '' || sym === 'm', { held, moves } = voiceMoves(c.notes, r.chord.notes);
     const b = H('button', { type: 'button', class: 'srow res', title: `${r.term}: ${r.about} Click to show the move on the map` },
       H('span', { class: 'snote' }, r.numerals), H('b', {}, r.chord.name),
-      H('span', { class: 'stype' }, r.term, ...(isHome(r) ? [H('span', { class: 'tag home', title: 'It lands on the key’s home chord' }, 'home')] : [])));
+      H('span', { class: 'stype' }, r.term, ...(landsHome(r) ? [H('span', { class: 'tag home', title: 'It lands on the key’s home chord' }, 'home')] : [])));
     return previews(b, { name: r.chord.name, root: r.chord.root, quality: triad ? sym as Quality : '', ...(triad ? {} : { shape: r.chord.shape }),
       dir: 'out', held, moves, ...(here ? { here } : {}) }, ev);
   });

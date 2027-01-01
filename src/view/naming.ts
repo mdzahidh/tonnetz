@@ -16,7 +16,12 @@ const FRET = ['C', 'C♯', 'D', 'E♭', 'E', 'F', 'F♯', 'G', 'A♭', 'A', 'B�
 export const noteIn = (pc: number, key: Key): string => keySpelled(pcOf(key.tonic), key.kind, key.mode).map(pretty).find(n => pcOf(n) === pc) ?? oneNoteName([FRET[pc], ...(TWIN[FRET[pc]] ? [TWIN[FRET[pc]]] : [])], pc, pcOf(key.tonic), key.kind, key.mode).replace(/ \(.*\)$/, '');
 /** Notes that spell no chord, each by its name in the key, but each on a letter of its own where that can be: D F♯ G E, not D G♭ G E */
 export function notesIn(pcs: number[], key: Key): string[] {
-  const ns = pcs.map(p => noteIn(p, key));
+  const own = keySpelled(pcOf(key.tonic), key.kind, key.mode).map(pretty);
+  // (the notes from outside the key are all sharps or all flats, whichever spells more of the 5ths and 3rds between the notes as 5ths and 3rds: F♯ C♯ A B E,
+  //  the open strings with two fretted, and not G♭ D♭ beside an A and a B: F335)
+  const side = (acc: string) => pcs.map(p => { const n = noteIn(p, key); return own.includes(n) || n.length < 2 || n.includes(acc) ? n : TWIN[n] ?? n; });
+  const STEPS: Record<number, number> = { 3: 2, 4: 2, 7: 4 }, spells = (ns: string[]) => ns.reduce((s, a) => s + ns.filter(b => { const st = STEPS[mod(pcOf(b) - pcOf(a), 12)]; return st !== undefined && mod(LET.indexOf(b[0]) - LET.indexOf(a[0]), 7) === st; }).length, 0);
+  const asIs = pcs.map(p => noteIn(p, key)), ns = [side('♯'), side('♭')].reduce((best, x) => (spells(x) > spells(best) ? x : best), asIs);
   return ns.map((n, i) => { const has = (x: string) => ns.some((m, k) => k !== i && m[0] === x[0]), twin = TWIN[n]; return twin && has(n) && !has(twin) ? twin : n; });
 }
 /** The chord as it is called in a key, by the map's rule (F254): a root that is a note of the key by the key's letter, any other by the name

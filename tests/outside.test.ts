@@ -19,7 +19,7 @@ const MAJOR: Row[] = [
   [3, 5, 'm', 'borrowed'], [5, 8, '', 'borrowed'], [2, 3, '', 'borrowed'], [6, 10, '', 'borrowed'], [6, 10, '7', 'borrowed'], [0, 0, 'm', 'borrowed'], [4, 7, 'm', 'borrowed'], [3, 5, 'm7', 'borrowed'], [1, 2, 'm7b5', 'borrowed'],
   [1, 2, '', [4, 7, '']], [1, 2, '7', [4, 7, '']], [2, 4, '7', [5, 9, 'm']], [5, 9, '7', [1, 2, 'm']], [0, 0, '7', [3, 5, '']],
   [1, 1, '7', 'sub:0,0,'], [5, 8, '7', 'sub:4,7,'], [2, 3, '7', 'sub:1,2,m'], [1, 1, '', 'Neapolitan'], [3, 6, 'm', 'outside'], [3, 5, '7', 'from the blues'], [3, 5, '9', 'from the blues'],
-  [3, 6, 'dim7', 'leads:4,7,'], [0, 1, 'dim7', 'leads:1,2,m'], [1, 3, 'dim7', 'leads:2,4,m'], [4, 8, 'dim7', 'leads:5,9,m'], [6, 11, 'dim7', 'borrowed'], [2, 3, 'dim7', 'outside'],
+  [3, 6, 'dim7', 'leads:4,7,'], [0, 1, 'dim7', 'leads:1,2,m'], [1, 3, 'dim7', 'leads:2,4,m'], [4, 8, 'dim7', 'leads:5,9,m'], [6, 11, 'dim7', 'borrowed'], [2, 3, 'dim7', 'leads:2,4,m'],      // (E♭°7 is D♯°7, the same four frets: F335)
   [4, 6, '7', 'sub:3,5,'], [3, 6, '7', 'sub:3,5,'], [4, 7, '+', ''], [4, 7, '7b9', ''], [0, 0, '+', ''], [1, 1, 'maj7', 'borrowed'],
   [0, 0, '', ''], [1, 2, 'm', ''], [4, 7, '7', ''], [6, 11, 'm7b5', ''],
 ];

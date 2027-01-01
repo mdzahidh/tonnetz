@@ -26,3 +26,22 @@ describe('one owner for each thing (UXC-9)', () => {
   it('the capo is put on in one place, and the song only keeps it', () => { expect(users(/\bsetCapo\b/)).toEqual(['capo.ts', 'composer.ts']); });
   it('the mark on the song’s chord is read off the chord at hand, not kept', () => { expect(code('composer.ts')).toMatch(/function markAt\(\)[^\n]*host\.shows\(c\)/); });
 });
+
+// ARCH D9 (F335): what is said of a chord has one owner. The facts are worked out on the sound and never ask for a letter; a move's name is made true or
+// let go in one place; and no view reads a name or a sentence back to learn a fact.
+describe('one owner for what is said of a chord (SAY-8)', () => {
+  it('the facts lean on nothing that names, words or draws, and never on how the key is written', () => {
+    expect(imports('facts.ts').sort()).toEqual(['modes', 'theory']); expect(imports('moves.ts')).toEqual(['facts']);
+    // (a note's letter is read only against the chord's own root)
+    expect([...code('facts.ts').matchAll(/letter\((?!n\)|notes\[0\]\))[^)]*\)/g)].map(m => m[0]).filter(x => !/^letter\(n/.test(x))).toEqual([]); expect(code('facts.ts')).not.toMatch(/key\.tonic\[|spellUp|pretty/);
+  });
+  it('the job, home, a dominant 7th, a diminished 7th and why an outside chord is there are each decided in one place', () => {
+    for (const f of ['functionIn', 'functionAt', 'isHome', 'isTonic', 'isDim7', 'triadOf', 'sourcesOf', 'within', 'actsAsDominant', 'isSixFour']) expect(users(new RegExp(`(function|const) ${f}\\b`)).filter(x => x !== 'facts.ts'), f).toEqual([]);
+    expect(files.filter(f => f !== 'facts.ts' && /includes\('3'\) && [\w.!]*includes\('♭7'\)|has\((\w+), '3'\) && has\(\1, '♭7'\)/.test(code(f)))).toEqual([]);
+  });
+  it('no view matches the words of a move’s name, or of a reading’s head, to learn what it is: it asks the register', () => {
+    const bad = files.filter(f => f !== 'moves.ts').flatMap(f => [...code(f).matchAll(/\/(?:\\.|[^/\n])+\/[gimu]*\.test\((?:\w+[.!?]*)*\.?(?:term|head)\)|\b(?:term|head)\b\.(?:startsWith|includes|match)\(/g)].map(m => `${f}: ${m[0]}`));
+    expect(bad).toEqual([]);
+  });
+  it('a row’s name goes through the one door', () => { expect(users(/\bdoor\(m,/)).toEqual(['chordRead.ts']); expect(code('chordRead.ts').match(/\bdoor\(m,/g)).toHaveLength(1); });
+});

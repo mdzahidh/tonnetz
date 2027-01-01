@@ -826,7 +826,7 @@ Where it can go next.
   C | iv → I | Minor plagal cadence | home | The iv borrowed from the parallel minor: its ♭6 sinks a half step to the 5th. | keeps C · F → E (−1), A♭ → G (−1)
   Cm | iv → i | Plagal cadence, minor | In a minor key, iv falls back to i: the minor “Amen”. | keeps C · F → E♭ (−2), A♭ → G (−1)
   B♭ | iv → ♭VII | Descending fifth | iv–♭VII: the start of jazz’s backdoor progression iv–♭VII7–I. | keeps F · A♭ → B♭ (+2), C → D (+2)
-  A♭ | iv → ♭VI | Down a 3rd | R | iv and ♭VI share two notes, both from the parallel minor. | keeps A♭–C · F → E♭ (−2)
+  A♭ | iv → ♭VI | Up a 3rd | R | iv and ♭VI share two notes, both from the parallel minor. | keeps A♭–C · F → E♭ (−2)
   B♭7 | iv → ♭VII7 | in IVmaj7–iv7–♭VII7–Imaj7 | jazz, soul | Backdoor ii–V. iv7 and ♭VII7 are borrowed from the parallel minor, and ♭VII7 steps up to home. | keeps F–A♭ · C → B♭ (−2)
 What leads here
 Chords that come before it in C major: the key’s own first, then those from outside.
@@ -879,7 +879,7 @@ Chords that come before it in C major: the key’s own first, then those from ou
   E♭7 | V7 of ♭VI → ♭VI | Secondary dominant | Its 3rd rises a half step to A♭: for a moment A♭ is treated as home. | keeps E♭ · G → A♭ (+1), B♭ → A♭ (−2), D♭ → C (−1) | tritone: 6 half steps | +1 | −1 | G | D♭ | A♭ | C
   C | I → ♭VI | Borrowed ♭VI | Home to the parallel minor’s ♭VI: the bass falls a major 3rd, one note stays (the tonic). | As in Crazy Little Thing Called Love (Freddie Mercury and Brian May). | keeps C · E → E♭ (−1), G → A♭ (+1)
   G7 | V7 → ♭VI | Deceptive cadence to ♭VI | The leading tone rises as in V7 → I, but the bass steps up a half step to ♭VI. | G → A♭ (+1), B → C (+1), D → E♭ (+1), F → E♭ (−2)
-  Fm | iv → ♭VI | Down a 3rd | iv and ♭VI share two notes, both from the parallel minor. | keeps A♭–C · F → E♭ (−2)
+  Fm | iv → ♭VI | Up a 3rd | iv and ♭VI share two notes, both from the parallel minor. | keeps A♭–C · F → E♭ (−2)
 Cadences
 Ways to end a phrase with A♭.
   Aeolian cadence: A♭ B♭ C
@@ -2648,7 +2648,7 @@ Where it can go next.
   E♭ | iv → I | Minor plagal cadence | home | The iv borrowed from the parallel minor: its ♭6 sinks a half step to the 5th. | keeps E♭ · A♭ → G (−1), C♭ (B) → B♭ (−1)
   E♭m | iv → i | Plagal cadence, minor | In a minor key, iv falls back to i: the minor “Amen”. | keeps E♭ · A♭ → G♭ (−2), C♭ (B) → B♭ (−1)
   D♭ | iv → ♭VII | Descending fifth | iv–♭VII: the start of jazz’s backdoor progression iv–♭VII7–I. | keeps A♭ · C♭ (B) → D♭ (+2), E♭ → F (+2)
-  C♭ | iv → ♭VI | Down a 3rd | R | iv and ♭VI share two notes, both from the parallel minor. | keeps C♭ (B)–E♭ · A♭ → G♭ (−2)
+  C♭ | iv → ♭VI | Up a 3rd | R | iv and ♭VI share two notes, both from the parallel minor. | keeps C♭ (B)–E♭ · A♭ → G♭ (−2)
   D♭7 | iv → ♭VII7 | in IVmaj7–iv7–♭VII7–Imaj7 | jazz, soul | Backdoor ii–V. iv7 and ♭VII7 are borrowed from the parallel minor, and ♭VII7 steps up to home. | keeps A♭–C♭ (B) · E♭ → D♭ (−2)
 What leads here
 Chords that come before it in E♭ major: the key’s own first, then those from outside.
@@ -2700,7 +2700,7 @@ Chords that come before it in E♭ major: the key’s own first, then those from
   G♭7 | V7 of ♭VI → ♭VI | Secondary dominant | Its 3rd rises a half step to C♭: for a moment C♭ is treated as home. | keeps G♭ · B♭ → C♭ (B) (+1), D♭ → C♭ (B) (−2), F♭ (E) → E♭ (−1) | tritone: 6 half steps | +1 | −1 | B♭ | F♭ | C♭ | E♭
   E♭ | I → ♭VI | Borrowed ♭VI | Home to the parallel minor’s ♭VI: the bass falls a major 3rd, one note stays (the tonic). | As in Crazy Little Thing Called Love (Freddie Mercury and Brian May). | keeps E♭ · G → G♭ (−1), B♭ → C♭ (B) (+1)
   B♭7 | V7 → ♭VI | Deceptive cadence to ♭VI | The leading tone rises as in V7 → I, but the bass steps up a half step to ♭VI. | B♭ → C♭ (B) (+1), D → E♭ (+1), F → G♭ (+1), A♭ → G♭ (−2)
-  A♭m | iv → ♭VI | Down a 3rd | iv and ♭VI share two notes, both from the parallel minor. | keeps C♭ (B)–E♭ · A♭ → G♭ (−2)
+  A♭m | iv → ♭VI | Up a 3rd | iv and ♭VI share two notes, both from the parallel minor. | keeps C♭ (B)–E♭ · A♭ → G♭ (−2)
 Cadences
 Ways to end a phrase with C♭.
   Aeolian cadence: C♭ D♭ E♭
@@ -3668,9 +3668,9 @@ Chords that come before it in F♯ minor: the key’s own first, then those from
   + C♯m | v → i | Natural-minor v
   + D | ♭VI → i | in i–♭III–♭VII–♭VI | pop, rock, folk
   + A | ♭III → i | in i–♭VII–♭III–i | rock, blues, pop
+  + B7 | IV7 → i | Dorian IV back to i
   + B | IV → i | Dorian IV back to i
   + F♯m6 | i6 → i | in i–i(maj7)–i7–i6 | jazz, pop, film
-  + B7 | IV7 → i | in i7–IV7 | jazz, soul
 6 more
 Stands in for
 Chords that can do the same job: swap one in for variety.
@@ -3918,7 +3918,7 @@ Common chords to play next.
   F♯m | V → i | Authentic cadence (V, no 7th) | home | The raised 7th still rises to the root and the bass falls a fifth; without the 7th there is no tritone, so the pull is plainer than V7’s. | keeps C♯ · E♯ → F♯ (+1), G♯ → A (+1)
   D | V → ♭VI | Deceptive cadence | Instead of falling home, the bass steps up a half step to ♭VI: a minor key’s deceptive cadence (V → ♭VI). | C♯ → D (+1), E♯ → F♯ (+1), G♯ → A (+1)
   Bm7 | V → iv7 | in i7–iv7–i7–V7–iv7–i7 | blues | Minor blues with V7–iv7. The 12-bar form in minor: V7 steps back down to iv7 on the way home. | C♯ → D (+1), E♯ → F♯ (+1), G♯ → A (+1)
-  F♯ | V → I | Authentic cadence | The strongest close in tonal music: the root falls a 5th to home, the 3rd (the leading tone) rises to it. | keeps C♯ · E♯ → F♯ (+1), G♯ → A♯ (+2)
+  F♯ | V → I | Authentic cadence (V, no 7th) | The root falls a 5th to home and the 3rd, the leading tone, rises to it. Without the 7th there is no tritone, so the pull is plainer than V7’s. | keeps C♯ · E♯ → F♯ (+1), G♯ → A♯ (+2)
 What leads here
 Chords that come before it in F♯ minor: the key’s own first, then those from outside.
   Bm | iv → V | Predominant to dominant | iv–V: a standard approach to the minor key’s dominant, V, which takes the raised 7th. | B → G♯ (−3), D → C♯ (−1), F♯ → E♯ (−1)
@@ -4404,7 +4404,7 @@ E7 dominant 7th
 E 1 · G♯ 3 · B 5 · D ♭7
 Its tritone (3 and ♭7) wants to resolve: it leads to the chord a fifth below. The blues’ I, IV and V.
 ♭VII7 in F♯ minor · dominant
-No leading tone: a weak, modal pull home. It is also V of ♭III (E → A).
+It is V7 of ♭III (E7 → A) and points there first. Home it only steps up, with no leading tone.
 Where it goes
 Common chords to play next.
   A | ♭VII7 → ♭III | Secondary dominant | Its 3rd rises a half step to A: for a moment A is treated as home. | keeps E · G♯ → A (+1), B → A (−2), D → C♯ (−1)
@@ -4500,7 +4500,7 @@ Where it can go next.
 What leads here
 Chords that come before it in F♯ minor: the key’s own first, then those from outside.
   C♯7 | V7 → I | Authentic cadence | The dominant fits either mode: its leading tone rises to the root and its 7th falls to the 3rd, a half step into major, a whole step into minor. | keeps C♯ · E♯ → F♯ (+1), G♯ → F♯ (−2), B → A♯ (−1) | tritone: 6 half steps | +1 | −1 | E♯ | B | F♯ | A♯
-  C♯ | V → I | Authentic cadence | The strongest close in tonal music: the root falls a 5th to home, the 3rd (the leading tone) rises to it. | keeps C♯ · E♯ → F♯ (+1), G♯ → A♯ (+2)
+  C♯ | V → I | Authentic cadence (V, no 7th) | The leading tone rises to the root and the bass falls a fifth: the dominant triad closes into either mode. | keeps C♯ · E♯ → F♯ (+1), G♯ → A♯ (+2)
   Bm | iv → I | Minor plagal cadence | The minor iv: its ♭3 (the key’s ♭6) sinks a half step to the 5th of home. A wistful “Amen”. | keeps F♯ · B → A♯ (−1), D → C♯ (−1)
   C♯m | v → I | Down a 5th | The root falls a 5th (up a 4th): the strongest root motion, one step around the circle of 5ths. | keeps C♯ · E → F♯ (+2), G♯ → A♯ (+2)
   E | ♭VII → I | Mixolydian cadence | The rock close: up a whole step to home, as in ♭VI → ♭VII → I. | E → F♯ (+2), G♯ → A♯ (+2), B → C♯ (+2)
@@ -4969,9 +4969,9 @@ Chords that come before it in A minor: the key’s own first, then those from ou
   + Em | v → i | Natural-minor v
   + F | ♭VI → i | in i–♭III–♭VII–♭VI | pop, rock, folk
   + C | ♭III → i | in i–♭VII–♭III–i | rock, blues, pop
+  + D7 | IV7 → i | Dorian IV back to i
   + D | IV → i | Dorian IV back to i
   + Am6 | i6 → i | in i–i(maj7)–i7–i6 | jazz, pop, film
-  + D7 | IV7 → i | in i7–IV7 | jazz, soul
 6 more
 Stands in for
 Chords that can do the same job: swap one in for variety.
@@ -5219,7 +5219,7 @@ Common chords to play next.
   Am | V → i | Authentic cadence (V, no 7th) | home | The raised 7th still rises to the root and the bass falls a fifth; without the 7th there is no tritone, so the pull is plainer than V7’s. | keeps E · G♯ → A (+1), B → C (+1)
   F | V → ♭VI | Deceptive cadence | Instead of falling home, the bass steps up a half step to ♭VI: a minor key’s deceptive cadence (V → ♭VI). | E → F (+1), G♯ → A (+1), B → C (+1)
   Dm7 | V → iv7 | in i7–iv7–i7–V7–iv7–i7 | blues | Minor blues with V7–iv7. The 12-bar form in minor: V7 steps back down to iv7 on the way home. | E → F (+1), G♯ → A (+1), B → C (+1)
-  A | V → I | Authentic cadence | The strongest close in tonal music: the root falls a 5th to home, the 3rd (the leading tone) rises to it. | keeps E · G♯ → A (+1), B → C♯ (+2)
+  A | V → I | Authentic cadence (V, no 7th) | The root falls a 5th to home and the 3rd, the leading tone, rises to it. Without the 7th there is no tritone, so the pull is plainer than V7’s. | keeps E · G♯ → A (+1), B → C♯ (+2)
 What leads here
 Chords that come before it in A minor: the key’s own first, then those from outside.
   Dm | iv → V | Predominant to dominant | iv–V: a standard approach to the minor key’s dominant, V, which takes the raised 7th. | D → B (−3), F → E (−1), A → G♯ (−1)
@@ -5705,7 +5705,7 @@ G7 dominant 7th
 G 1 · B 3 · D 5 · F ♭7
 Its tritone (3 and ♭7) wants to resolve: it leads to the chord a fifth below. The blues’ I, IV and V.
 ♭VII7 in A minor · dominant
-No leading tone: a weak, modal pull home. It is also V of ♭III (G → C).
+It is V7 of ♭III (G7 → C) and points there first. Home it only steps up, with no leading tone.
 Where it goes
 Common chords to play next.
   C | ♭VII7 → ♭III | Secondary dominant | Its 3rd rises a half step to C: for a moment C is treated as home. | keeps G · B → C (+1), D → C (−2), F → E (−1)
@@ -5801,7 +5801,7 @@ Where it can go next.
 What leads here
 Chords that come before it in A minor: the key’s own first, then those from outside.
   E7 | V7 → I | Authentic cadence | The dominant fits either mode: its leading tone rises to the root and its 7th falls to the 3rd, a half step into major, a whole step into minor. | keeps E · G♯ → A (+1), B → A (−2), D → C♯ (−1) | tritone: 6 half steps | +1 | −1 | G♯ | D | A | C♯
-  E | V → I | Authentic cadence | The strongest close in tonal music: the root falls a 5th to home, the 3rd (the leading tone) rises to it. | keeps E · G♯ → A (+1), B → C♯ (+2)
+  E | V → I | Authentic cadence (V, no 7th) | The leading tone rises to the root and the bass falls a fifth: the dominant triad closes into either mode. | keeps E · G♯ → A (+1), B → C♯ (+2)
   Dm | iv → I | Minor plagal cadence | The minor iv: its ♭3 (the key’s ♭6) sinks a half step to the 5th of home. A wistful “Amen”. | keeps A · D → C♯ (−1), F → E (−1)
   Em | v → I | Down a 5th | The root falls a 5th (up a 4th): the strongest root motion, one step around the circle of 5ths. | keeps E · G → A (+2), B → C♯ (+2)
   G | ♭VII → I | Mixolydian cadence | The rock close: up a whole step to home, as in ♭VI → ♭VII → I. | G → A (+2), B → C♯ (+2), D → E (+2)

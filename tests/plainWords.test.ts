@@ -6,7 +6,8 @@ import { readFileSync } from 'node:fs';
 import { readChord, type TypedChord } from '../src/view/chordText';
 import { readIn, type ChordCtx } from '../src/view/chordRead';
 import { CHORD_TYPES } from '../src/view/notes';
-import { PLAIN_FN, PLAIN_NAME, PLAIN_TERM, PLAIN_USE, plainHead, plainTerm } from '../src/view/plainWords';
+import { PLAIN_FN, PLAIN_NAME, PLAIN_USE, plainHead, plainTerm } from '../src/view/plainWords';
+import { MOVES } from '../src/view/moves';
 import { halfSteps } from '../src/view/halfSteps';
 import { pcOf, spellUp } from '../src/view/theory';
 import { borrowsLine } from '../src/view/transitions';
@@ -29,7 +30,7 @@ describe('Beginner’s chord panel in plain, true words (RR5.1, K35)', () => {
       expect(jargon(PLAIN_USE[t.sym] + ' ' + (PLAIN_NAME[t.sym] ?? t.name)), t.name).toEqual([]);
     }
     for (const l of Object.values(PLAIN_FN)) expect(jargon(l)).toEqual([]);
-    for (const [, home, away] of PLAIN_TERM) expect(jargon(home + ' ' + away)).toEqual([]);
+    for (const { plain: [home, away] } of Object.values(MOVES) as { plain: string[] }[]) expect(jargon(`${home} ${away ?? ''}`)).toEqual([]);
   });
 
   it('the plain lines are true of their types: the sus4’s 4th is a half step over the major 3rd, m7♭5 is ø7’s other name, the + has a raised note', () => {

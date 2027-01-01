@@ -13,11 +13,13 @@ import { info } from './info';
 import { lineDiagram, type LineMove } from './lineDiagram';
 import type { Preview } from './panel';
 import { changeLine } from './hear';
+import { actsAsDominant, isDominant } from './facts';
+import { byUse as byUseOf, is, named } from './moves';
 import { plainMove } from './plainWords';
 import { songsSaid, songsWith } from './songs';
 import { H } from './svg';
 import { pcOf, pretty } from './theory';
-import { inKey, ofNumeral, voiceMoves, type Key } from './transitions';
+import { ofNumeral, outsideNotes, voiceMoves, type Key } from './transitions';
 
 const pid = (o: { name: string; root: string }) => `${pcOf(o.root)}|${o.name.slice(o.root.length).replace(/^m7♭5$/, 'ø7')}`;
 const pcsOf = (c: TypedChord) => [...new Set(c.notes.map(pcOf))];
@@ -40,9 +42,9 @@ export function readWay(a: TypedChord, b: TypedChord, ctx0: ChordCtx, lv: Level)
   if (saysLess(from) || saysLess(to)) return { from, to, row: null, nums: '', head: '', why: '' };
   const r = readIn(from, ctx, lv), out = [...r.goes, ...r.smooth, ...r.steps, ...r.chroma, ...r.rare].find(m => pid(m.other) === pid(to));
   const row = out ?? readIn(to, ctx, lv).leads.find(m => pid(m.other) === pid(from)) ?? null;
-  const ja = jobIn(from, ctx, lv), jb = jobIn(to, ctx, lv), nums = beginner ? '' : row?.nums ? of(row.nums) : ja?.num && jb?.num ? `${of(ja.num)} → ${of(jb.num)}` : '';
+  const ja = jobIn(from, ctx, lv), jb = jobIn(to, ctx, lv), nums = beginner ? '' : row?.nums && !row.badge ? of(row.nums) : ja?.num && jb?.num ? `${of(ja.num)} → ${of(jb.num)}` : '';
   if (!row) return { from, to, row, nums, head: rootLine(from, to, key, lv).replace(/^.* · /, ''), why: '' };
-  const styles = [...new Set((row.used ?? []).flatMap(u => u.styles))], byUse = /^in /.test(row.term), home = !!(row.landsHome ?? row.home);
+  const styles = [...new Set((row.used ?? []).flatMap(u => u.styles))], byUse = byUseOf(row.term), home = !!(row.landsHome ?? row.home);
   const head = beginner ? byUse ? `Used in ${styles.slice(0, 2).join(' and ')}` : plainMove(row.term, home, { dir: 'out', from: from.name, to: to.name, fromNotes: from.notes, toNotes: to.notes, tonic: key.tonic })
     : byUse ? `Used ${of(row.term)}${styles.length ? ` (${styles.slice(0, 3).join(', ')})` : ''}` : of(row.term);
   return { from, to, row, nums, head: head[0].toUpperCase() + head.slice(1), why: beginner ? '' : of(row.why ?? '') };
@@ -58,14 +60,11 @@ export function wayNotes(from: TypedChord, to: TypedChord): LineMove {
 }
 const ivIn = (c: TypedChord, n: string) => c.formula[c.notes.findIndex(x => pcOf(x) === pcOf(n))] ?? '';
 const rise = (a: TypedChord, b: TypedChord) => mod(pcOf(b.root) - pcOf(a.root), 12);
-/** the first chord acts as the second's dominant: a major chord a 5th over it, with its ♭7, or onto home, or from outside the key
- *  (C → F in C is home to the subdominant, and no dominant of F) */
-const asDominant = (a: TypedChord, b: TypedChord, key: Key) => rise(a, b) === 5 && has(a, '3') && !has(a, '7') && (has(a, '♭7') || pcOf(b.root) === pcOf(key.tonic) || !inKey(key, a.notes));
 /** why a voice goes where it goes, only where theory gives the reason: down a 5th the 3rd is the leading tone of the chord it
  *  lands on, and the 7th falls to its 3rd; a suspended note falls or rises to the 3rd */
 export function voiceReason(from: TypedChord, to: TypedChord, v: { from: string; to: string; frets: number }, key: Key): string {
   const a = ivIn(from, v.from), b = ivIn(to, v.to), third = b === '3' || b === '♭3';
-  if (asDominant(from, to, key) && a === '3' && b === '1' && v.frets === 1) return `the leading tone of ${pretty(to.root)} rises to it`;
+  if (actsAsDominant(key, from, to) && a === '3' && b === '1' && v.frets === 1) return `the leading tone of ${pretty(to.root)} rises to it`;
   if (rise(from, to) === 5 && a === '♭7' && third && v.frets < 0) return 'the 7th falls to the 3rd';
   if (rise(from, to) === 0 && !from.formula.some(f => f === '3' || f === '♭3') && (a === '4' || a === '2') && third) return 'the suspended note resolves to the 3rd';
   return '';
@@ -93,8 +92,8 @@ export function guideTones(from: TypedChord, to: TypedChord): string[] {
  *  tritone substitute and leading-tone 7th; only those the second chord's own list knows as a way in */
 export function standIns(w: Way, ctx: ChordCtx, lv: Level): MoveData[] {
   if (!w.row || rise(w.from, w.to) === 0) return [];
-  const c = bare(ctx), leads = readIn(w.to, c, lv).leads, dom = asDominant(w.from, w.to, ctx.key);
-  const subs = [...readIn(w.from, c, lv).subs.flatMap(s => leads.find(l => pid(l.other) === pid(s.other)) ?? []), ...(dom ? leads.filter(l => /^(Tritone substitute|Leading-tone 7th)/.test(l.term)) : [])];
+  const c = bare(ctx), leads = readIn(w.to, c, lv).leads, dom = actsAsDominant(ctx.key, w.from, w.to);
+  const subs = [...readIn(w.from, c, lv).subs.flatMap(s => leads.find(l => pid(l.other) === pid(s.other)) ?? []), ...(dom ? leads.filter(l => is(l.term, 'sub') && isDominant(w.from) || has(w.from, '5') && named(l.term, 'Leading-tone 7th')) : [])];
   const seen = new Set([pid(w.from), pid(w.to)]);
   return subs.filter(s => !seen.has(pid(s.other)) && !!seen.add(pid(s.other))).map(s => ({ ...s, dir: 'in' as const, home: false, also: undefined, ...voiceMoves(s.other.notes, w.to.notes) }));
 }
@@ -123,7 +122,7 @@ export function renderWay(box: HTMLElement, a: TypedChord, b: TypedChord, ctx: C
   { const said = songsSaid(songsWith(from, to, ctx.key, lv)); if (said) box.append(H('p', { class: 'plain insong' }, said)); }
   if (mid && !less) {
     const place = (c: TypedChord, cls: string) => { const j = jobIn(c, bare(ctx), lv); if (!j) return null; const word = j.inside || j.isHome ? '' : outsideWord(c, j, ctx.key);
-      const said = j.isHome ? ['home', ...(j.inside ? [] : [`with ${c.notes.filter(x => !inKey(ctx.key, [x])).map(pretty).join(' and ')} from outside ${ctx.keyName}`])] : j.inside ? [j.num ? `${j.num} in ${ctx.keyName}` : `in ${ctx.keyName}`, ...(j.fn ? [j.fn] : [])] : [`outside ${ctx.keyName}`, ...(j.num ? [j.num] : []), ...(word && word !== 'outside' ? [word] : [])];
+      const said = j.isHome ? ['home', ...(j.inside ? [] : [`with ${outsideNotes(ctx.key, c.notes).map(pretty).join(' and ')} from outside ${ctx.keyName}`])] : j.inside ? [j.num ? `${j.num} in ${ctx.keyName}` : `in ${ctx.keyName}`, ...(j.fn ? [j.fn] : [])] : [`outside ${ctx.keyName}`, ...(j.num ? [j.num] : []), ...(word && word !== 'outside' ? [word] : [])];
       return H('p', { class: 'way-row' }, S1(c, cls), `: ${said.join(' · ')}`); };
     const rows = [place(from, 'mv-from'), place(to, 'mv-to')].filter((x): x is HTMLParagraphElement => !!x);
     if (rows.length) box.append(H('div', { class: 'way-rows' }, ...rows));

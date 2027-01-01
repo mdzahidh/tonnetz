@@ -15,7 +15,8 @@ import { triadQ } from './chordRead';
 import type { TypedChord } from './chordText';
 import { type Home, drawn, keyDegree, keyNameIn, noteLines, oneNoteName, ordered, standardDegree } from './homeMap';
 import { pureHover } from './notes';
-import { functionOf, pcOf, type Mark } from './theory';
+import { functionAt, stepOf } from './facts';
+import { pcOf, type Mark } from './theory';
 /** a map note a figure names itself (the book): drawn by the names it carries */
 export type NamedNote = MapNote & { asNamed?: boolean };
 
@@ -53,7 +54,7 @@ export interface Layers {
 /** function in the key, Riemann's three: home (and its stand-ins) at rest, away, the tension that pulls home */
 export const FN_FILL: Record<string, string> = { tonic: '#d7efe2', subdominant: '#fcebc8', dominant: '#f9d4d4', softer: '#fdeaea' };
 /** a minor key's v and VII: dominants with no leading tone, a softer tint of the dominant's (decision 22) */
-export const fnFill = (numeral: string, minor: boolean) => minor && (numeral === 'v' || numeral === 'VII') ? FN_FILL.softer : FN_FILL[functionOf(numeral)];
+export const fnFill = (numeral: string, minor: boolean) => minor && (numeral === 'v' || numeral === 'VII') ? FN_FILL.softer : FN_FILL[functionAt(minor ? 'm' : '', stepOf(minor ? 'm' : '', numeral))];
 // (one colon a row, after the function's name: "tonic: home, at rest", RR2E16)
 export const FN_WORD: Record<string, string> = { tonic: 'home, at rest', subdominant: 'away from home', dominant: 'tension, pulls home' };
 export const BARE_FILL = '#f1f3f6';

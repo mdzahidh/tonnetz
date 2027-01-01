@@ -44,6 +44,18 @@ saying so.
   student home with.
 - **Musicians, mostly guitarists, at every level**, from a beginner to a highly professional player.
 
+**What is at its center: the harmonic map in its torus form, read together with the instrument.** On a fretted instrument a note is its fret, one
+of twelve, so the Tonnetz closes on itself: twelve notes and twenty-four triads, each once, on a torus with no edge. That form is what
+makes it a concrete map for harmony in the context a guitarist already knows, the fretboard: which chords are near, what each move keeps and what it
+changes, and where each lies under the hand. A search that was guess, trial and error gets a map to go by; the ear still chooses (G12). (Zahid,
+feedback F336, 2026-12-31.)
+
+**Why it cannot afford to be wrong, anywhere.** That framing is mathematical, it is powerful, and it is not familiar, even among professional
+musicians, largely because the torus form of the map, and what it can do, has not been clearly shown to them. Closing that gap is this app's work, and it
+asks a skeptical expert to trust an unfamiliar map. They can test the map only on what they already know: the chord, the cadence, the shape they have played
+for years. One wrong statement there, and the map is dismissed with it. So there is **zero tolerance for a technical mistake or an
+inconsistency** in anything the app says, draws, names or plays. It is a condition of every release and comes before any feature (G1, SAY-9; F336).
+
 **Why it is needed.** Many tools suggest chords, and many write them down. Tonnetz joins four things that are usually
 apart: a map on which near chords are near, the reason a chord works, the shape of it under the hand, and the user's own
 ear as the judge. (Others do parts of this, so the app never claims to be the only one.)
@@ -70,7 +82,7 @@ way. This is the app's premise (Zahid, feedback F14, 2026-12-14).
 
 | ID | Goal | In one line |
 |---|---|---|
-| **G1** | **Correct and sound** | Every statement about theory, the instrument and what musicians do holds against established theory and playing practice. Correctness is paramount: it is better to say less than to be wrong, to mislead or to confuse. A user may explore past what the knowledge base covers, and the app still never says something false or senseless about what they built. |
+| **G1** | **Correct and sound** | Every statement about theory, the instrument and what musicians do holds against established theory and playing practice. Correctness is paramount, **with zero tolerance for a technical mistake or an inconsistency**: the app asks even professionals to trust a map they do not know, and they judge it by what they do know (§1). It is better to say less than to be wrong, to mislead or to confuse. A user may explore past what the knowledge base covers, and the app still never says something false or senseless about what they built. |
 | **G2** | **Learning by doing, at every level** | A beginner, an intermediate player and a professional each get an app that is complete and in their own words, and each learns by acting and seeing the answer. A teacher can teach with it. |
 | **G3** | **True to the guitar** | Guitar is the first instrument the app plays. What the neck shows is how the guitar is played and taught: shapes a hand can hold, the names guitarists use, the blues as it is played. |
 | **G4** | **Doorways to depth** | Whoever wants to learn about a thing can do so inside the app, in the context of what is on screen, through doorways that are easy to find and never in the way. What they find is one account, concise and coherent from end to end: a term means the same in the book, the panels and the map, and each part knows its place in the whole (F292). |

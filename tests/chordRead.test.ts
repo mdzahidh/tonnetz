@@ -568,15 +568,14 @@ describe('one spelling on a row (R7C10, R7D12, R7D4)', () => {
   }, 240000);
 });
 
-import { readingHolds } from '../src/view/transitions';
+import { sourcesOf } from '../src/view/facts';
 import { plainJob } from '../src/view/plainWords';
 describe('borrowed, outside and home, said only where true (RR6.10)', () => {
   it('R7C6: a reading holds only where its scale holds the chord: B♭maj7 in C is no C minor chord, D7 in A minor no A major one', () => {
     const C = { tonic: 'C', kind: '' as const }, Am = { tonic: 'A', kind: 'm' as const };
-    expect(readingHolds(C, 'Borrowed ♭VI', read('Abmaj7').notes)).toBe(true);
-    expect(readingHolds(C, 'Minor iv', read('FmMaj7').notes)).toBe(false);                // E: not in C minor
-    expect(readingHolds(C, 'Borrowed ♭VII', read('Bbmaj7').notes)).toBe(true);           // C Mixolydian
-    expect(readingHolds(Am, 'Dorian IV', read('D7').notes)).toBe(true);                   // A Dorian
+    const is = (k: typeof C | typeof Am, n: string) => sourcesOf(k, read(n)).map(s => s.is).join(' ');
+    expect(is(C, 'Abmaj7')).toBe('borrowed'); expect(is(C, 'FmMaj7')).toBe('');      // E: not in C minor
+    expect(is(C, 'Bbmaj7')).toBe('borrowed'); expect(is(Am, 'D7')).toBe('borrowed dominant');      // C Mixolydian; A Dorian's IV7, and V7 of ♭VII
     expect(plainJob(jobIn(read('D7'), ctx('A', 'm'), 'beginner')!, read('D7'), Am)).not.toMatch(/A major/);
   });
   it('R7C5: the home chord with a color note from outside is still home (Am6 in A minor)', () => {

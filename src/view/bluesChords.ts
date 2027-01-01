@@ -1,6 +1,7 @@
 // Any chord in the Blues view (F213): what is said of the chord in the Chord box, and of the way from it to the one in "To". Read in
 // the blues, never in the minor key whose map it is drawn on: A7 in a blues in A is I7, home, and no dominant of D. Only what the blues' own
 // lists name is given a name (bluesMoves.ts, bluesContext.ts); of anything else its notes, and how the root goes.
+import { isDominant } from './facts';
 import { bluesMoves } from './bluesMoves';
 import { chordInBlues } from './bluesContext';
 import { rootLine } from './chordBuild';
@@ -19,7 +20,7 @@ const same = (a: { root: string; notes: string[] }, b: { root: string; notes: st
 const isName = (n: string, c: TypedChord) => { const x = chordOf(n); return !!x && same(x, c); };
 /** a capital first, but not on a numeral: "ii–V home" */
 const cap = (t: string) => (/^[iv]+(?![a-z])/.test(t) ? t : t[0].toUpperCase() + t.slice(1));
-const dom7 = (c: TypedChord) => has(c, '3') && has(c, '♭7');
+const dom7 = (c: TypedChord) => isDominant(c);
 /** bars as a player says them: 1–4, 7, 8 and 11 */
 export function barsSaid(bars: number[]): string {
   const runs: number[][] = []; for (const b of bars) { const r = runs[runs.length - 1]; if (r && b === r[r.length - 1] + 1) r.push(b); else runs.push([b]); }
