@@ -45,6 +45,7 @@ these tables, so keep the format exactly.
 |---|---|---|
 | spelling | Notes and chords spelled by letter and interval, and shown as typed or clicked (`theory.ts`, `chordText.ts`) | SPELL-1 |
 | players-spelling | Chord names as players write them, one name per chord (`transitions.ts`, `halfSteps.ts`) | SPELL-2 |
+| how-to-spell | How to spell a triad: the letters, then the frets (Chapter 10, `#spelling`) | SPELL-3 |
 
 ### MODEL — The app's own model, locked and labeled
 

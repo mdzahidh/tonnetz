@@ -11,6 +11,7 @@ after:
   - find a key's relative minor
   - say why ii and V want two different Ds
   - say where the key's one tritone is, and which chord holds it
+  - spell a major or minor chord on any root
 terms: [minor-chord, diminished-chord, tritone, relative-minor, parallel-minor, natural-minor]
 next: brA
 absorbs: [keyChords@minor-chords, keyRelative@relative-minor, scale@scale-boundary, kingdoms@relative-minor]
@@ -123,6 +124,39 @@ Major, minor, minor, major, major, minor, diminished. Every major key has that p
 ::figure chord-grids chords=C,Dm,Em,F,G,Am,B°
   > The seven chords of C as the app's chord shapes, each with its numeral.
 
+## How to spell a triad {#spelling}
+
+Look at the table's row of notes again, and read only the letters. Each chord takes one, skips one, takes one, skips one, takes one: C E G, D F A, E G B.
+
+{practice} Every major, minor and diminished chord is spelled that way, on any root, with sharps and flats or without. So there are only seven sets of letters, and they are the seven in the table. The root picks the set. The frets then say which letters need a ♯ or a ♭.
+
+Take D major.
+
+1. Every other letter, starting on D, gives D F A.
+2. A major chord's 3 is four frets above its root, and its 5 is seven. F is only three frets above D, so it goes up one: F♯. A is seven frets above D, so it stays.
+3. D major is D F♯ A.
+
+The same fret is also called G♭, but G is not in D's set, so here the note is F♯. And D minor wants its ♭3 three frets up, where F already is: D F A.
+
+:::intermediate G♯ minor or A♭ minor? | The two chords are the same three frets. Are they spelled with the same notes?
+
+The same three frets, and not one name in common: the root picks the letters.
+
+| Chord | Letters | Spelled |
+|---|---|---|
+| G♯m | G B D | G♯ B D♯ |
+| A♭m | A C E | A♭ C♭ E♭ |
+
+So A♭m has a C♭, though on the neck it is the fret you know as B. Write B there and the chord has an A and a B but no C: on paper its 3rd has gone.
+
+An augmented triad keeps to the same letters (C+ is C E G♯), and a 7th chord takes the next one in the row: G7 is G B D F, and C7 is C E G B♭.
+
+Two kinds of chord leave the pattern, and their names say so. A sus chord puts a neighbor in the 3rd's place: Dsus4 is D G A. An added note brings its own letter: C6 is C E G A.
+
+{practice} Players bend the rule where it gives a double flat. C°7 is C E♭ G♭ B𝄫 by its letters, and many charts write the last note as A.
+
+:::
+
 ## The key's chord family {#chord-family}
 
 Guitar teachers often call these seven the key's **chord family**: the chords made from the key's own notes. Textbooks call them the key's **diatonic chords**.
@@ -192,6 +226,7 @@ The key's row of the map runs F, C, G, D, a 5th at each step. Keep going and som
 
 - **Neck** Play C, Dm, Em, F, G, Am, one strum each, and say the numerals as you go. For B°, play only the top three strings: xxx431.
 - **Neck** Do the same in G: G, Am, Bm, C, D, Em, and the notes of F♯° on the top three strings (xxx212). *(Intermediate)*
+- **Neck** Spell E major: letters first, then count the frets. Play the open E chord and check each string's note against it. (E G♯ B.)
 - **Ear** Play C, F, G, C, then Am, Dm, Em, Am, and let each last chord ring. The same seven notes: where does each phrase rest?
 - **Ear** In the stepped figure, click the six triangles in any order and listen before you look. Point up or point down?
 - **Map** Find the six triangles of the key on screen. Which two minor chords share an edge with home?
@@ -205,7 +240,7 @@ The key's row of the map runs F, C, G, D, a 5th at each step. Keep going and som
 
 {hearing research} A minor chord is smooth and less firmly one note than a major chord ([[ch03]]).
 
-{practice} Which of the two homes a piece takes is the music's choice; small numerals for minor chords and ° for diminished are conventions.
+{practice} Which of the two homes a piece takes is the music's choice; small numerals for minor chords and ° for diminished are conventions. So is the spelling: a triad takes every other letter from its root.
 
 <!-- checked 2026-12-15 (review RR3C): the outline's hearing-research line "the diminished chord has the least certain root of the seven" is not printed: no source was opened for it. The chapter says only what is derived (its series; that it has no perfect 5th is implied by the tritone) and the textbook reading as practice. -->
 <!-- checked 2026-12-15 (review RR3C): "Reading vii° as V7 without its root is a standard textbook reading" is stated as practice. It is one standard reading (Riemann's dominant 7th with its root omitted; Piston's incomplete dominant 7th); other textbooks treat vii°6 as its own chord, so the chapter says "a", not "the". -->
