@@ -12,7 +12,7 @@ export function whatsNew(usedBefore: boolean, quiet: boolean): HTMLElement {
   let open = false, all = false, late: typeof import('./releases') | null = null, seen: string | null = VERSION;
   try { seen = localStorage.getItem(SEEN); } catch { /* no storage: never by itself */ }
   const see = () => { try { localStorage.setItem(SEEN, VERSION); } catch { /* no storage */ } }, get = () => import('./releases').then(m => { late = m; });
-  const btn = H('button', { type: 'button', class: 'ver', title: 'What is new in this version', 'aria-haspopup': 'dialog' }, SHOWN), el = H('span', { class: 'ver-host' }, btn);
+  const btn = H('button', { type: 'button', class: 'ver', title: 'What is new, and known issues', 'aria-haspopup': 'dialog' }, SHOWN), el = H('span', { class: 'ver-host' }, btn);
   function draw() {
     btn.setAttribute('aria-expanded', String(open)); el.querySelector('.ver-card')?.remove(); if (!open) return;
     if (late) el.append(late.releaseCard(all, () => set(false), () => { all = true; draw(); })); else void get().then(draw);

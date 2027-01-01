@@ -115,7 +115,7 @@ these tables, so keep the format exactly.
 | dock-stack | The Composer over the neck, each folding by itself (`main.ts`) | DO-16 |
 | space-plays | Space plays and pauses the Composer from anywhere (`spaceKey.ts`, `main.ts`) | DO-19 |
 | add-anywhere | A + on the map's picked chord and on the neck's shape; the chord chosen on the timeline chosen everywhere | DO-15 |
-| whats-new | The release log, and what is new shown once to someone coming back (`RELEASES.md`, `releases.ts`) | DO-22 |
+| whats-new | The release log, what is new shown once to someone coming back, and the known issues (`RELEASES.md`, `releases.ts`) | DO-22 |
 | share-link | An address that opens exactly this state | DO-7 |
 
 ### NECK — The neck and its boxes

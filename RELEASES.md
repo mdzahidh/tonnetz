@@ -13,6 +13,13 @@ someone coming back.
 
 **Coming next:** arpeggios and picking patterns, melodies and leads over your chords, lessons a teacher can send as a file, a left-handed neck, and a piano.
 
+### Known issues
+
+- **Sound in Safari.** It sometimes stops. Quit Safari and open it again.
+- **Songs kept in Safari.** Safari may clear them after seven days of use without a visit here. Save them in a file, from Your songs.
+- **Phones and small screens.** Tonnetz is made for a laptop or desktop screen. On a phone it is hard to use.
+- **Keyboard only.** The map cannot be reached with the keyboard. Type chords and notes in the Chord box instead.
+
 ### In detail
 
 - **Compose.** New to the map? Build your first progression in a minute, or press Try a song to hear one. Put chords in a row in the Composer, or type them as a chart is written, in beats and bars of any length, and hear them strummed on a guitar, straight or as a shuffle; a chord can come in half a beat early. Make a strum of your own, muted strokes too, and give a verse or a chorus its own. Repeat a passage, move it to another key, or start from a 12-bar blues. Give a song a name and start another: your songs are kept in this browser, each with its key, tempo and capo, and all of them can be saved in one file, to keep safe or to open in another browser.

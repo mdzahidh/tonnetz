@@ -51,6 +51,13 @@ Tonnetz is young, and today it speaks in chords. Next come single notes, and mor
 These are plans, not promises, and the order can change. Which would you use first? Tell us with **Send feedback** in the app,
 or in an [issue](https://github.com/mdzahidh/tonnetz/issues).
 
+## Known issues
+
+- **Sound in Safari.** It sometimes stops. Quit Safari and open it again.
+- **Songs kept in Safari.** Safari may clear them after seven days of use without a visit here. Save them in a file, from Your songs.
+- **Phones and small screens.** Tonnetz is made for a laptop or desktop screen. On a phone it is hard to use.
+- **Keyboard only.** The map cannot be reached with the keyboard. Type chords and notes in the Chord box instead.
+
 ## What you can do with it
 
 The *Tonnetz* ("tone network") is a lattice of notes first drawn by Leonhard Euler in 1739. Perfect fifths run to
