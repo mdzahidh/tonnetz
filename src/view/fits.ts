@@ -2,7 +2,7 @@
 // own: a chord is offered where the app already names a move into it from the chord before, and a move from it into the
 // chord after, and those two names are its reasons (reviewed with Fable, 2026-12-27). It offers, in the key's own order; it says nothing of which is best (G12). Pure.
 import { mod } from '../core/cd';
-import { bluesMoves } from './bluesMoves';
+import { bluesMoves } from '../models/bluesMoves';
 import { chordOf, type TypedChord } from '../models/chordText';
 import { keyChords, readIn, type Level, type MoveData } from './chordRead';
 import { isDominant, sourcesOf } from '../models/facts';

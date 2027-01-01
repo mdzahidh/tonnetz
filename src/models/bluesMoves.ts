@@ -2,9 +2,9 @@
 // between its 3 and ♭7, the guide tones; the 12-bar form changes chord five ways, and each change moves those
 // two notes by half steps (or, V → IV, by whole steps together). The voices are computed from the chords, the
 // names and the why are the standard ones. Then the common substitutes, each still a pull into one of the three.
-import { blues, type BluesChord } from './theory';
-import { pcOf, plainName, pretty, spellUp, halfStepsUp } from '../models/note';
-import type { Quality } from '../models/numerals';
+import { blues, type BluesChord } from './blues';
+import { pcOf, plainName, pretty, spellUp, halfStepsUp } from './note';
+import type { Quality } from './numerals';
 
 export interface Voice { from: string; to: string; frets: number }
 export interface BluesMove {
@@ -41,7 +41,7 @@ export function bluesMoves(root: string) {
     mk(I, IV, `${I.name} as the V7 of ${P(IV.root)}`,
       `${I.name} is the dominant 7th of ${P(IV.root)}: its guide tones each fall a half step onto ${IV.name}’s. A quick-change blues makes this move in bar 1 → 2 too.`,
       ['to the IV: the first change', `The first chord change of the 12 bars: ${I.name} leans toward ${IV.name}.`]),
-    mk(IV, I, 'the plagal return (IV → I)',
+    mk(IV, I, 'the plagal motion (IV → I)',
       `Home again: the guide tones each rise a half step, and ${P(IV.root)} falls to ${P(I.tones[1])}, the 4 → 3 of an amen cadence.`,
       ['back home', `Home again, a soft landing: two notes of ${IV.name} each rise one fret.`]),
     mk(I, V, 'up to V (I → V)',

@@ -183,7 +183,7 @@ td: The chord with the lowest TD₁₂ from C is Am (vi), at 3.17. C → C♯m m
 scale: The tritone here is B–F; put G under it and you get G7, the dominant 7th that resolves to C. Slide the outline one step right and you are in G major: only one note changes, F becomes F♯. Neighboring keys on the circle of fifths are neighbors on the map.
 circle: C major is the arc F C G D A E B: a fifth below the tonic to five above. One step clockwise, G major, keeps six of them and sharpens F.
 color: 8 of the 23 other triads are near C (TD₁₂ < 5.5), and 3 of those are outside the key: Cm, E and A♭. By the app’s own measure, they are the outside chords nearest home.
-moves: Alternate P and L from C and after six chords you are back where you started: C → Cm → A♭ → A♭m → E → Em → C. This hexatonic cycle is a favorite of film composers.
+moves: Alternate P and L from C and after six chords you are back where you started: C → Cm → A♭ → A♭m → E → Em → C. This is the hexatonic cycle; film scores use its steps, two or three chords at a time.
 v7: Any major or minor chord can be approached from its own V7.
 toAny: Click a chord to see the moves that lead to it in any key.
 readings: Click a chord to see which of its moves the key gives a meaning to.
@@ -209,7 +209,7 @@ td: The chord with the lowest TD₁₂ from C is Am (vi), at 3.17. C → C♯m m
 scale: The tritone here is B–F; put G under it and you get G7, the dominant 7th that resolves to C. Slide the outline one step right and you are in G major: only one note changes, F becomes F♯. Neighboring keys on the circle of fifths are neighbors on the map.
 circle: C major is the arc F C G D A E B: a fifth below the tonic to five above. One step clockwise, G major, keeps six of them and sharpens F.
 color: 8 of the 23 other triads are near C (TD₁₂ < 5.5), and 3 of those are outside the key: Cm, E and A♭. By the app’s own measure, they are the outside chords nearest home.
-moves: Alternate P and L from C and after six chords you are back where you started: C → Cm → A♭ → A♭m → E → Em → C. This hexatonic cycle is a favorite of film composers.
+moves: Alternate P and L from C and after six chords you are back where you started: C → Cm → A♭ → A♭m → E → Em → C. This is the hexatonic cycle; film scores use its steps, two or three chords at a time.
 v7: G7 → C works from anywhere: whatever came before, G7 announces that C is coming.
 toAny: G7 and D♭7 lead to C in every key, and Cm, Am, Em lead back by one flip. Below them, the home key decides which of these matter most, and adds its own.
 readings: All three of C’s moves read differently in C major.
@@ -237,7 +237,7 @@ td: The chord with the lowest TD₁₂ from C is Am (vi), at 3.17. C → C♯m m
 scale: The tritone here is B–F; put G under it and you get G7, the dominant 7th that resolves to C. Slide the outline one step right and you are in G major: only one note changes, F becomes F♯. Neighboring keys on the circle of fifths are neighbors on the map.
 circle: C major is the arc F C G D A E B: a fifth below the tonic to five above. One step clockwise, G major, keeps six of them and sharpens F.
 color: 8 of the 23 other triads are near C (TD₁₂ < 5.5), and 3 of those are outside the key: Cm, E and A♭. By the app’s own measure, they are the outside chords nearest home.
-moves: Alternate P and L from C and after six chords you are back where you started: C → Cm → A♭ → A♭m → E → Em → C. This hexatonic cycle is a favorite of film composers.
+moves: Alternate P and L from C and after six chords you are back where you started: C → Cm → A♭ → A♭m → E → Em → C. This is the hexatonic cycle; film scores use its steps, two or three chords at a time.
 v7: Any major or minor chord can be approached from its own V7.
 toAny: Click a chord to see the moves that lead to it in any key.
 readings: Click a chord to see which of its moves the key gives a meaning to.
@@ -263,7 +263,7 @@ td: The chord with the lowest TD₁₂ from C is Am (vi), at 3.17. C → C♯m m
 scale: The tritone here is B–F; put G under it and you get G7, the dominant 7th that resolves to C. Slide the outline one step right and you are in G major: only one note changes, F becomes F♯. Neighboring keys on the circle of fifths are neighbors on the map.
 circle: C major is the arc F C G D A E B: a fifth below the tonic to five above. One step clockwise, G major, keeps six of them and sharpens F.
 color: 8 of the 23 other triads are near C (TD₁₂ < 5.5), and 3 of those are outside the key: Cm, E and A♭. By the app’s own measure, they are the outside chords nearest home.
-moves: Alternate P and L from C and after six chords you are back where you started: C → Cm → A♭ → A♭m → E → Em → C. This hexatonic cycle is a favorite of film composers.
+moves: Alternate P and L from C and after six chords you are back where you started: C → Cm → A♭ → A♭m → E → Em → C. This is the hexatonic cycle; film scores use its steps, two or three chords at a time.
 v7: G7 → C works from anywhere: whatever came before, G7 announces that C is coming.
 toAny: G7 and D♭7 lead to C in every key, and Cm, Am, Em lead back by one flip. Below them, the home key decides which of these matter most, and adds its own.
 readings: All three of C’s moves read differently in C major.
@@ -343,7 +343,7 @@ td: The chord with the lowest TD₁₂ from Cm is E♭ (♭III), at 3.17. Cm →
 scale: C minor (natural minor) has its relative major’s tritone, D–A♭, in ii°; for a real pull home, minor keys raise the 7th: G7 → Cm. Slide the outline one step right and you are in G minor: only one note changes, A♭ becomes A. Neighboring keys on the circle of fifths are neighbors on the map.
 circle: C minor is the arc A♭ E♭ B♭ F C G D: four fifths below the tonic to two above. One step clockwise is G minor, one step back F minor: each keeps six of these notes.
 color: 8 of the 23 other triads are near Cm (TD₁₂ < 5.5), and 3 of those are outside the key: C, A♭m and Em. By the app’s own measure, they are the outside chords nearest home.
-moves: Alternate P and L from Cm and after six chords you are back where you started: Cm → C → Em → E → A♭m → A♭ → Cm. This hexatonic cycle is a favorite of film composers.
+moves: Alternate P and L from Cm and after six chords you are back where you started: Cm → C → Em → E → A♭m → A♭ → Cm. This is the hexatonic cycle; film scores use its steps, two or three chords at a time.
 v7: Any major or minor chord can be approached from its own V7.
 toAny: Click a chord to see the moves that lead to it in any key.
 readings: Click a chord to see which of its moves the key gives a meaning to.
@@ -369,7 +369,7 @@ td: The chord with the lowest TD₁₂ from Cm is E♭ (♭III), at 3.17. Cm →
 scale: C minor (natural minor) has its relative major’s tritone, D–A♭, in ii°; for a real pull home, minor keys raise the 7th: G7 → Cm. Slide the outline one step right and you are in G minor: only one note changes, A♭ becomes A. Neighboring keys on the circle of fifths are neighbors on the map.
 circle: C minor is the arc A♭ E♭ B♭ F C G D: four fifths below the tonic to two above. One step clockwise is G minor, one step back F minor: each keeps six of these notes.
 color: 8 of the 23 other triads are near Cm (TD₁₂ < 5.5), and 3 of those are outside the key: C, A♭m and Em. By the app’s own measure, they are the outside chords nearest home.
-moves: Alternate P and L from Cm and after six chords you are back where you started: Cm → C → Em → E → A♭m → A♭ → Cm. This hexatonic cycle is a favorite of film composers.
+moves: Alternate P and L from Cm and after six chords you are back where you started: Cm → C → Em → E → A♭m → A♭ → Cm. This is the hexatonic cycle; film scores use its steps, two or three chords at a time.
 v7: G7 → Cm works from anywhere: whatever came before, G7 announces that Cm is coming.
 toAny: G7 and D♭7 lead to Cm in every key, and C, E♭, A♭ lead back by one flip. Below them, the home key decides which of these matter most, and adds its own.
 readings: Two of Cm’s three moves read differently in C minor.
@@ -397,7 +397,7 @@ td: The chord with the lowest TD₁₂ from Cm is E♭ (♭III), at 3.17. Cm →
 scale: C minor (natural minor) has its relative major’s tritone, D–A♭, in ii°; for a real pull home, minor keys raise the 7th: G7 → Cm. Slide the outline one step right and you are in G minor: only one note changes, A♭ becomes A. Neighboring keys on the circle of fifths are neighbors on the map.
 circle: C minor is the arc A♭ E♭ B♭ F C G D: four fifths below the tonic to two above. One step clockwise is G minor, one step back F minor: each keeps six of these notes.
 color: 8 of the 23 other triads are near Cm (TD₁₂ < 5.5), and 3 of those are outside the key: C, A♭m and Em. By the app’s own measure, they are the outside chords nearest home.
-moves: Alternate P and L from Cm and after six chords you are back where you started: Cm → C → Em → E → A♭m → A♭ → Cm. This hexatonic cycle is a favorite of film composers.
+moves: Alternate P and L from Cm and after six chords you are back where you started: Cm → C → Em → E → A♭m → A♭ → Cm. This is the hexatonic cycle; film scores use its steps, two or three chords at a time.
 v7: Any major or minor chord can be approached from its own V7.
 toAny: Click a chord to see the moves that lead to it in any key.
 readings: Click a chord to see which of its moves the key gives a meaning to.
@@ -423,7 +423,7 @@ td: The chord with the lowest TD₁₂ from Cm is E♭ (♭III), at 3.17. Cm →
 scale: C minor (natural minor) has its relative major’s tritone, D–A♭, in ii°; for a real pull home, minor keys raise the 7th: G7 → Cm. Slide the outline one step right and you are in G minor: only one note changes, A♭ becomes A. Neighboring keys on the circle of fifths are neighbors on the map.
 circle: C minor is the arc A♭ E♭ B♭ F C G D: four fifths below the tonic to two above. One step clockwise is G minor, one step back F minor: each keeps six of these notes.
 color: 8 of the 23 other triads are near Cm (TD₁₂ < 5.5), and 3 of those are outside the key: C, A♭m and Em. By the app’s own measure, they are the outside chords nearest home.
-moves: Alternate P and L from Cm and after six chords you are back where you started: Cm → C → Em → E → A♭m → A♭ → Cm. This hexatonic cycle is a favorite of film composers.
+moves: Alternate P and L from Cm and after six chords you are back where you started: Cm → C → Em → E → A♭m → A♭ → Cm. This is the hexatonic cycle; film scores use its steps, two or three chords at a time.
 v7: G7 → Cm works from anywhere: whatever came before, G7 announces that Cm is coming.
 toAny: G7 and D♭7 lead to Cm in every key, and C, E♭, A♭ lead back by one flip. Below them, the home key decides which of these matter most, and adds its own.
 readings: Two of Cm’s three moves read differently in C minor.
@@ -461,7 +461,7 @@ fit: Take E in a blues in C♯: over C♯7 it is the blue note (~), the chord’
 bends: The ♭3 curl over the I chord is the signature sound of the blues: it lives in the half step between the ♭3 and the chord’s 3rd.
 blue3: In C♯ it lives between E and E♯: curl E over C♯7, and leave it alone over F♯7, where E is the chord’s own ♭7.
 harmonic7: Bend the 6th (A♯ over C♯7) up about 69¢, two thirds of a half step, and it reaches C♯’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (B).
-keyFundamentals: In D♭ major: G♭ → D♭ → A♭. They are the IV, I and V of a 12-bar blues in D♭.
+keyFundamentals: In D♭ major: G♭ → D♭ → A♭.
 keyTriads: G♭ B♭ D♭, D♭ F A♭ and A♭ C E♭: every note of D♭ major, each once (only D♭ and A♭ twice).
 keyScale: The two whole-tone sizes differ by the syntonic comma, 81/80 (21.5¢): the reason no fixed tuning gets every chord of a key pure.
 keyChords: In D♭ major, the E♭ of E♭m is up and to the left of G♭ on the map, not the E♭ to the right of A♭.
@@ -488,7 +488,7 @@ fit: Take E in a blues in C♯: over C♯7 it is the blue note (~), the chord’
 bends: The ♭3 curl over the I chord is the signature sound of the blues: it lives in the half step between the ♭3 and the chord’s 3rd.
 blue3: In C♯ it lives between E and E♯: curl E over C♯7, and leave it alone over F♯7, where E is the chord’s own ♭7.
 harmonic7: Bend the 6th (A♯ over C♯7) up about 69¢, two thirds of a half step, and it reaches C♯’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (B).
-keyFundamentals: In D♭ major: G♭ → D♭ → A♭. They are the IV, I and V of a 12-bar blues in D♭.
+keyFundamentals: In D♭ major: G♭ → D♭ → A♭.
 keyTriads: G♭ B♭ D♭, D♭ F A♭ and A♭ C E♭: every note of D♭ major, each once (only D♭ and A♭ twice).
 keyScale: The two whole-tone sizes differ by the syntonic comma, 81/80 (21.5¢): the reason no fixed tuning gets every chord of a key pure.
 keyChords: In D♭ major, the E♭ of E♭m is up and to the left of G♭ on the map, not the E♭ to the right of A♭.
@@ -503,7 +503,7 @@ td: The chord with the lowest TD₁₂ from D♭ is B♭m (vi), at 3.17. D♭ �
 scale: The tritone here is C–G♭; put A♭ under it and you get A♭7, the dominant 7th that resolves to D♭. Slide the outline one step right and you are in A♭ major: only one note changes, G♭ becomes G. Neighboring keys on the circle of fifths are neighbors on the map.
 circle: D♭ major is the arc G♭ D♭ A♭ E♭ B♭ F C: a fifth below the tonic to five above. One step clockwise, A♭ major, keeps six of them and sharpens G♭.
 color: 8 of the 23 other triads are near D♭ (TD₁₂ < 5.5), and 3 of those are outside the key: D♭m, F and A. By the app’s own measure, they are the outside chords nearest home.
-moves: Alternate P and L from D♭ and after six chords you are back where you started: D♭ → D♭m → A → Am → F → Fm → D♭. This hexatonic cycle is a favorite of film composers.
+moves: Alternate P and L from D♭ and after six chords you are back where you started: D♭ → D♭m → A → Am → F → Fm → D♭. This is the hexatonic cycle; film scores use its steps, two or three chords at a time.
 v7: Any major or minor chord can be approached from its own V7.
 toAny: Click a chord to see the moves that lead to it in any key.
 readings: Click a chord to see which of its moves the key gives a meaning to.
@@ -514,7 +514,7 @@ fit: Take E in a blues in C♯: over C♯7 it is the blue note (~), the chord’
 bends: The ♭3 curl over the I chord is the signature sound of the blues: it lives in the half step between the ♭3 and the chord’s 3rd.
 blue3: In C♯ it lives between E and E♯: curl E over C♯7, and leave it alone over F♯7, where E is the chord’s own ♭7.
 harmonic7: Bend the 6th (A♯ over C♯7) up about 69¢, two thirds of a half step, and it reaches C♯’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (B).
-keyFundamentals: In D♭ major: G♭ → D♭ → A♭. They are the IV, I and V of a 12-bar blues in D♭.
+keyFundamentals: In D♭ major: G♭ → D♭ → A♭.
 keyTriads: G♭ B♭ D♭, D♭ F A♭ and A♭ C E♭: every note of D♭ major, each once (only D♭ and A♭ twice).
 keyScale: The two whole-tone sizes differ by the syntonic comma, 81/80 (21.5¢): the reason no fixed tuning gets every chord of a key pure.
 keyChords: In D♭ major, ii is E♭m: on the map its E♭ is up and to the left of G♭, not the E♭ to the right of A♭.
@@ -529,7 +529,7 @@ td: The chord with the lowest TD₁₂ from D♭ is B♭m (vi), at 3.17. D♭ �
 scale: The tritone here is C–G♭; put A♭ under it and you get A♭7, the dominant 7th that resolves to D♭. Slide the outline one step right and you are in A♭ major: only one note changes, G♭ becomes G. Neighboring keys on the circle of fifths are neighbors on the map.
 circle: D♭ major is the arc G♭ D♭ A♭ E♭ B♭ F C: a fifth below the tonic to five above. One step clockwise, A♭ major, keeps six of them and sharpens G♭.
 color: 8 of the 23 other triads are near D♭ (TD₁₂ < 5.5), and 3 of those are outside the key: D♭m, F and A. By the app’s own measure, they are the outside chords nearest home.
-moves: Alternate P and L from D♭ and after six chords you are back where you started: D♭ → D♭m → A → Am → F → Fm → D♭. This hexatonic cycle is a favorite of film composers.
+moves: Alternate P and L from D♭ and after six chords you are back where you started: D♭ → D♭m → A → Am → F → Fm → D♭. This is the hexatonic cycle; film scores use its steps, two or three chords at a time.
 v7: A♭7 → D♭ works from anywhere: whatever came before, A♭7 announces that D♭ is coming.
 toAny: A♭7 and D7 lead to D♭ in every key, and D♭m, B♭m, Fm lead back by one flip. Below them, the home key decides which of these matter most, and adds its own.
 readings: All three of D♭’s moves read differently in D♭ major.
@@ -542,7 +542,7 @@ fit: Take E in a blues in C♯: over C♯7 it is the blue note (~), the chord’
 bends: The ♭3 curl over the I chord is the signature sound of the blues: it lives in the half step between the ♭3 and the chord’s 3rd.
 blue3: In C♯ it lives between E and E♯: curl E over C♯7, and leave it alone over F♯7, where E is the chord’s own ♭7.
 harmonic7: Bend the 6th (A♯ over C♯7) up about 69¢, two thirds of a half step, and it reaches C♯’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (B).
-keyFundamentals: In D♭ major: G♭ → D♭ → A♭. They are the IV, I and V of a 12-bar blues in D♭.
+keyFundamentals: In D♭ major: G♭ → D♭ → A♭.
 keyTriads: G♭ B♭ D♭, D♭ F A♭ and A♭ C E♭: every note of D♭ major, each once (only D♭ and A♭ twice).
 keyScale: The two whole-tone sizes differ by the syntonic comma, 81/80 (21.5¢): the reason no fixed tuning gets every chord of a key pure.
 keyChords: In D♭ major, ii is E♭m: on the map its E♭ is up and to the left of G♭, not the E♭ to the right of A♭.
@@ -557,7 +557,7 @@ td: The chord with the lowest TD₁₂ from D♭ is B♭m (vi), at 3.17. D♭ �
 scale: The tritone here is C–G♭; put A♭ under it and you get A♭7, the dominant 7th that resolves to D♭. Slide the outline one step right and you are in A♭ major: only one note changes, G♭ becomes G. Neighboring keys on the circle of fifths are neighbors on the map.
 circle: D♭ major is the arc G♭ D♭ A♭ E♭ B♭ F C: a fifth below the tonic to five above. One step clockwise, A♭ major, keeps six of them and sharpens G♭.
 color: 8 of the 23 other triads are near D♭ (TD₁₂ < 5.5), and 3 of those are outside the key: D♭m, F and A. By the app’s own measure, they are the outside chords nearest home.
-moves: Alternate P and L from D♭ and after six chords you are back where you started: D♭ → D♭m → A → Am → F → Fm → D♭. This hexatonic cycle is a favorite of film composers.
+moves: Alternate P and L from D♭ and after six chords you are back where you started: D♭ → D♭m → A → Am → F → Fm → D♭. This is the hexatonic cycle; film scores use its steps, two or three chords at a time.
 v7: Any major or minor chord can be approached from its own V7.
 toAny: Click a chord to see the moves that lead to it in any key.
 readings: Click a chord to see which of its moves the key gives a meaning to.
@@ -568,7 +568,7 @@ fit: Take E in a blues in C♯: over C♯7 it is the blue note (~), the chord’
 bends: The ♭3 curl over the I chord is the signature sound of the blues: it lives in the half step between the ♭3 and the chord’s 3rd.
 blue3: In C♯ it lives between E and E♯: curl E over C♯7, and leave it alone over F♯7, where E is the chord’s own ♭7.
 harmonic7: Bend the 6th (A♯ over C♯7) up about 69¢, two thirds of a half step, and it reaches C♯’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (B).
-keyFundamentals: In D♭ major: G♭ → D♭ → A♭. They are the IV, I and V of a 12-bar blues in D♭.
+keyFundamentals: In D♭ major: G♭ → D♭ → A♭.
 keyTriads: G♭ B♭ D♭, D♭ F A♭ and A♭ C E♭: every note of D♭ major, each once (only D♭ and A♭ twice).
 keyScale: The two whole-tone sizes differ by the syntonic comma, 81/80 (21.5¢): the reason no fixed tuning gets every chord of a key pure.
 keyChords: In D♭ major, ii is E♭m: on the map its E♭ is up and to the left of G♭, not the E♭ to the right of A♭.
@@ -583,7 +583,7 @@ td: The chord with the lowest TD₁₂ from D♭ is B♭m (vi), at 3.17. D♭ �
 scale: The tritone here is C–G♭; put A♭ under it and you get A♭7, the dominant 7th that resolves to D♭. Slide the outline one step right and you are in A♭ major: only one note changes, G♭ becomes G. Neighboring keys on the circle of fifths are neighbors on the map.
 circle: D♭ major is the arc G♭ D♭ A♭ E♭ B♭ F C: a fifth below the tonic to five above. One step clockwise, A♭ major, keeps six of them and sharpens G♭.
 color: 8 of the 23 other triads are near D♭ (TD₁₂ < 5.5), and 3 of those are outside the key: D♭m, F and A. By the app’s own measure, they are the outside chords nearest home.
-moves: Alternate P and L from D♭ and after six chords you are back where you started: D♭ → D♭m → A → Am → F → Fm → D♭. This hexatonic cycle is a favorite of film composers.
+moves: Alternate P and L from D♭ and after six chords you are back where you started: D♭ → D♭m → A → Am → F → Fm → D♭. This is the hexatonic cycle; film scores use its steps, two or three chords at a time.
 v7: A♭7 → D♭ works from anywhere: whatever came before, A♭7 announces that D♭ is coming.
 toAny: A♭7 and D7 lead to D♭ in every key, and D♭m, B♭m, Fm lead back by one flip. Below them, the home key decides which of these matter most, and adds its own.
 readings: All three of D♭’s moves read differently in D♭ major.
@@ -596,7 +596,7 @@ fit: Take E in a blues in C♯: over C♯7 it is the blue note (~), the chord’
 bends: The ♭3 curl over the I chord is the signature sound of the blues: it lives in the half step between the ♭3 and the chord’s 3rd.
 blue3: In C♯ it lives between E and E♯: curl E over C♯7, and leave it alone over F♯7, where E is the chord’s own ♭7.
 harmonic7: Bend the 6th (A♯ over C♯7) up about 69¢, two thirds of a half step, and it reaches C♯’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (B).
-keyFundamentals: In D♭ major: G♭ → D♭ → A♭. They are the IV, I and V of a 12-bar blues in D♭.
+keyFundamentals: In D♭ major: G♭ → D♭ → A♭.
 keyTriads: G♭ B♭ D♭, D♭ F A♭ and A♭ C E♭: every note of D♭ major, each once (only D♭ and A♭ twice).
 keyScale: The two whole-tone sizes differ by the syntonic comma, 81/80 (21.5¢): the reason no fixed tuning gets every chord of a key pure.
 keyChords: In D♭ major, ii is E♭m: on the map its E♭ is up and to the left of G♭, not the E♭ to the right of A♭.
@@ -663,7 +663,7 @@ td: The chord with the lowest TD₁₂ from C♯m is E (♭III), at 3.17. C♯m 
 scale: C♯ minor (natural minor) has its relative major’s tritone, D♯–A, in ii°; for a real pull home, minor keys raise the 7th: G♯7 → C♯m. Slide the outline one step right and you are in G♯ minor: only one note changes, A becomes A♯. Neighboring keys on the circle of fifths are neighbors on the map.
 circle: C♯ minor is the arc A E B F♯ C♯ G♯ D♯: four fifths below the tonic to two above. One step clockwise is G♯ minor, one step back F♯ minor: each keeps six of these notes.
 color: 8 of the 23 other triads are near C♯m (TD₁₂ < 5.5), and 3 of those are outside the key: C♯, Am and Fm. By the app’s own measure, they are the outside chords nearest home.
-moves: Alternate P and L from C♯m and after six chords you are back where you started: C♯m → C♯ → Fm → F → Am → A → C♯m. This hexatonic cycle is a favorite of film composers.
+moves: Alternate P and L from C♯m and after six chords you are back where you started: C♯m → C♯ → Fm → F → Am → A → C♯m. This is the hexatonic cycle; film scores use its steps, two or three chords at a time.
 v7: Any major or minor chord can be approached from its own V7.
 toAny: Click a chord to see the moves that lead to it in any key.
 readings: Click a chord to see which of its moves the key gives a meaning to.
@@ -689,7 +689,7 @@ td: The chord with the lowest TD₁₂ from C♯m is E (♭III), at 3.17. C♯m 
 scale: C♯ minor (natural minor) has its relative major’s tritone, D♯–A, in ii°; for a real pull home, minor keys raise the 7th: G♯7 → C♯m. Slide the outline one step right and you are in G♯ minor: only one note changes, A becomes A♯. Neighboring keys on the circle of fifths are neighbors on the map.
 circle: C♯ minor is the arc A E B F♯ C♯ G♯ D♯: four fifths below the tonic to two above. One step clockwise is G♯ minor, one step back F♯ minor: each keeps six of these notes.
 color: 8 of the 23 other triads are near C♯m (TD₁₂ < 5.5), and 3 of those are outside the key: C♯, Am and Fm. By the app’s own measure, they are the outside chords nearest home.
-moves: Alternate P and L from C♯m and after six chords you are back where you started: C♯m → C♯ → Fm → F → Am → A → C♯m. This hexatonic cycle is a favorite of film composers.
+moves: Alternate P and L from C♯m and after six chords you are back where you started: C♯m → C♯ → Fm → F → Am → A → C♯m. This is the hexatonic cycle; film scores use its steps, two or three chords at a time.
 v7: G♯7 → C♯m works from anywhere: whatever came before, G♯7 announces that C♯m is coming.
 toAny: G♯7 and D7 lead to C♯m in every key, and C♯, E, A lead back by one flip. Below them, the home key decides which of these matter most, and adds its own.
 readings: Two of C♯m’s three moves read differently in C♯ minor.
@@ -717,7 +717,7 @@ td: The chord with the lowest TD₁₂ from C♯m is E (♭III), at 3.17. C♯m 
 scale: C♯ minor (natural minor) has its relative major’s tritone, D♯–A, in ii°; for a real pull home, minor keys raise the 7th: G♯7 → C♯m. Slide the outline one step right and you are in G♯ minor: only one note changes, A becomes A♯. Neighboring keys on the circle of fifths are neighbors on the map.
 circle: C♯ minor is the arc A E B F♯ C♯ G♯ D♯: four fifths below the tonic to two above. One step clockwise is G♯ minor, one step back F♯ minor: each keeps six of these notes.
 color: 8 of the 23 other triads are near C♯m (TD₁₂ < 5.5), and 3 of those are outside the key: C♯, Am and Fm. By the app’s own measure, they are the outside chords nearest home.
-moves: Alternate P and L from C♯m and after six chords you are back where you started: C♯m → C♯ → Fm → F → Am → A → C♯m. This hexatonic cycle is a favorite of film composers.
+moves: Alternate P and L from C♯m and after six chords you are back where you started: C♯m → C♯ → Fm → F → Am → A → C♯m. This is the hexatonic cycle; film scores use its steps, two or three chords at a time.
 v7: Any major or minor chord can be approached from its own V7.
 toAny: Click a chord to see the moves that lead to it in any key.
 readings: Click a chord to see which of its moves the key gives a meaning to.
@@ -743,7 +743,7 @@ td: The chord with the lowest TD₁₂ from C♯m is E (♭III), at 3.17. C♯m 
 scale: C♯ minor (natural minor) has its relative major’s tritone, D♯–A, in ii°; for a real pull home, minor keys raise the 7th: G♯7 → C♯m. Slide the outline one step right and you are in G♯ minor: only one note changes, A becomes A♯. Neighboring keys on the circle of fifths are neighbors on the map.
 circle: C♯ minor is the arc A E B F♯ C♯ G♯ D♯: four fifths below the tonic to two above. One step clockwise is G♯ minor, one step back F♯ minor: each keeps six of these notes.
 color: 8 of the 23 other triads are near C♯m (TD₁₂ < 5.5), and 3 of those are outside the key: C♯, Am and Fm. By the app’s own measure, they are the outside chords nearest home.
-moves: Alternate P and L from C♯m and after six chords you are back where you started: C♯m → C♯ → Fm → F → Am → A → C♯m. This hexatonic cycle is a favorite of film composers.
+moves: Alternate P and L from C♯m and after six chords you are back where you started: C♯m → C♯ → Fm → F → Am → A → C♯m. This is the hexatonic cycle; film scores use its steps, two or three chords at a time.
 v7: G♯7 → C♯m works from anywhere: whatever came before, G♯7 announces that C♯m is coming.
 toAny: G♯7 and D7 lead to C♯m in every key, and C♯, E, A lead back by one flip. Below them, the home key decides which of these matter most, and adds its own.
 readings: Two of C♯m’s three moves read differently in C♯ minor.
@@ -825,7 +825,7 @@ td: The chord with the lowest TD₁₂ from D is Bm (vi), at 3.17. D → D♯m m
 scale: The tritone here is C♯–G; put A under it and you get A7, the dominant 7th that resolves to D. Slide the outline one step right and you are in A major: only one note changes, G becomes G♯. Neighboring keys on the circle of fifths are neighbors on the map.
 circle: D major is the arc G D A E B F♯ C♯: a fifth below the tonic to five above. One step clockwise, A major, keeps six of them and sharpens G.
 color: 8 of the 23 other triads are near D (TD₁₂ < 5.5), and 3 of those are outside the key: Dm, F♯ and B♭. By the app’s own measure, they are the outside chords nearest home.
-moves: Alternate P and L from D and after six chords you are back where you started: D → Dm → B♭ → B♭m → F♯ → F♯m → D. This hexatonic cycle is a favorite of film composers.
+moves: Alternate P and L from D and after six chords you are back where you started: D → Dm → B♭ → B♭m → F♯ → F♯m → D. This is the hexatonic cycle; film scores use its steps, two or three chords at a time.
 v7: Any major or minor chord can be approached from its own V7.
 toAny: Click a chord to see the moves that lead to it in any key.
 readings: Click a chord to see which of its moves the key gives a meaning to.
@@ -852,7 +852,7 @@ td: The chord with the lowest TD₁₂ from D is Bm (vi), at 3.17. D → D♯m m
 scale: The tritone here is C♯–G; put A under it and you get A7, the dominant 7th that resolves to D. Slide the outline one step right and you are in A major: only one note changes, G becomes G♯. Neighboring keys on the circle of fifths are neighbors on the map.
 circle: D major is the arc G D A E B F♯ C♯: a fifth below the tonic to five above. One step clockwise, A major, keeps six of them and sharpens G.
 color: 8 of the 23 other triads are near D (TD₁₂ < 5.5), and 3 of those are outside the key: Dm, F♯ and B♭. By the app’s own measure, they are the outside chords nearest home.
-moves: Alternate P and L from D and after six chords you are back where you started: D → Dm → B♭ → B♭m → F♯ → F♯m → D. This hexatonic cycle is a favorite of film composers.
+moves: Alternate P and L from D and after six chords you are back where you started: D → Dm → B♭ → B♭m → F♯ → F♯m → D. This is the hexatonic cycle; film scores use its steps, two or three chords at a time.
 v7: A7 → D works from anywhere: whatever came before, A7 announces that D is coming.
 toAny: A7 and E♭7 lead to D in every key, and Dm, Bm, F♯m lead back by one flip. Below them, the home key decides which of these matter most, and adds its own.
 readings: All three of D’s moves read differently in D major.
@@ -881,7 +881,7 @@ td: The chord with the lowest TD₁₂ from D is Bm (vi), at 3.17. D → D♯m m
 scale: The tritone here is C♯–G; put A under it and you get A7, the dominant 7th that resolves to D. Slide the outline one step right and you are in A major: only one note changes, G becomes G♯. Neighboring keys on the circle of fifths are neighbors on the map.
 circle: D major is the arc G D A E B F♯ C♯: a fifth below the tonic to five above. One step clockwise, A major, keeps six of them and sharpens G.
 color: 8 of the 23 other triads are near D (TD₁₂ < 5.5), and 3 of those are outside the key: Dm, F♯ and B♭. By the app’s own measure, they are the outside chords nearest home.
-moves: Alternate P and L from D and after six chords you are back where you started: D → Dm → B♭ → B♭m → F♯ → F♯m → D. This hexatonic cycle is a favorite of film composers.
+moves: Alternate P and L from D and after six chords you are back where you started: D → Dm → B♭ → B♭m → F♯ → F♯m → D. This is the hexatonic cycle; film scores use its steps, two or three chords at a time.
 v7: Any major or minor chord can be approached from its own V7.
 toAny: Click a chord to see the moves that lead to it in any key.
 readings: Click a chord to see which of its moves the key gives a meaning to.
@@ -908,7 +908,7 @@ td: The chord with the lowest TD₁₂ from D is Bm (vi), at 3.17. D → D♯m m
 scale: The tritone here is C♯–G; put A under it and you get A7, the dominant 7th that resolves to D. Slide the outline one step right and you are in A major: only one note changes, G becomes G♯. Neighboring keys on the circle of fifths are neighbors on the map.
 circle: D major is the arc G D A E B F♯ C♯: a fifth below the tonic to five above. One step clockwise, A major, keeps six of them and sharpens G.
 color: 8 of the 23 other triads are near D (TD₁₂ < 5.5), and 3 of those are outside the key: Dm, F♯ and B♭. By the app’s own measure, they are the outside chords nearest home.
-moves: Alternate P and L from D and after six chords you are back where you started: D → Dm → B♭ → B♭m → F♯ → F♯m → D. This hexatonic cycle is a favorite of film composers.
+moves: Alternate P and L from D and after six chords you are back where you started: D → Dm → B♭ → B♭m → F♯ → F♯m → D. This is the hexatonic cycle; film scores use its steps, two or three chords at a time.
 v7: A7 → D works from anywhere: whatever came before, A7 announces that D is coming.
 toAny: A7 and E♭7 lead to D in every key, and Dm, Bm, F♯m lead back by one flip. Below them, the home key decides which of these matter most, and adds its own.
 readings: All three of D’s moves read differently in D major.
@@ -991,7 +991,7 @@ td: The chord with the lowest TD₁₂ from Dm is F (♭III), at 3.17. Dm → D�
 scale: D minor (natural minor) has its relative major’s tritone, E–B♭, in ii°; for a real pull home, minor keys raise the 7th: A7 → Dm. Slide the outline one step right and you are in A minor: only one note changes, B♭ becomes B. Neighboring keys on the circle of fifths are neighbors on the map.
 circle: D minor is the arc B♭ F C G D A E: four fifths below the tonic to two above. One step clockwise is A minor, one step back G minor: each keeps six of these notes.
 color: 8 of the 23 other triads are near Dm (TD₁₂ < 5.5), and 3 of those are outside the key: D, B♭m and F♯m. By the app’s own measure, they are the outside chords nearest home.
-moves: Alternate P and L from Dm and after six chords you are back where you started: Dm → D → F♯m → F♯ → B♭m → B♭ → Dm. This hexatonic cycle is a favorite of film composers.
+moves: Alternate P and L from Dm and after six chords you are back where you started: Dm → D → F♯m → F♯ → B♭m → B♭ → Dm. This is the hexatonic cycle; film scores use its steps, two or three chords at a time.
 v7: Any major or minor chord can be approached from its own V7.
 toAny: Click a chord to see the moves that lead to it in any key.
 readings: Click a chord to see which of its moves the key gives a meaning to.
@@ -1018,7 +1018,7 @@ td: The chord with the lowest TD₁₂ from Dm is F (♭III), at 3.17. Dm → D�
 scale: D minor (natural minor) has its relative major’s tritone, E–B♭, in ii°; for a real pull home, minor keys raise the 7th: A7 → Dm. Slide the outline one step right and you are in A minor: only one note changes, B♭ becomes B. Neighboring keys on the circle of fifths are neighbors on the map.
 circle: D minor is the arc B♭ F C G D A E: four fifths below the tonic to two above. One step clockwise is A minor, one step back G minor: each keeps six of these notes.
 color: 8 of the 23 other triads are near Dm (TD₁₂ < 5.5), and 3 of those are outside the key: D, B♭m and F♯m. By the app’s own measure, they are the outside chords nearest home.
-moves: Alternate P and L from Dm and after six chords you are back where you started: Dm → D → F♯m → F♯ → B♭m → B♭ → Dm. This hexatonic cycle is a favorite of film composers.
+moves: Alternate P and L from Dm and after six chords you are back where you started: Dm → D → F♯m → F♯ → B♭m → B♭ → Dm. This is the hexatonic cycle; film scores use its steps, two or three chords at a time.
 v7: A7 → Dm works from anywhere: whatever came before, A7 announces that Dm is coming.
 toAny: A7 and E♭7 lead to Dm in every key, and D, F, B♭ lead back by one flip. Below them, the home key decides which of these matter most, and adds its own.
 readings: Two of Dm’s three moves read differently in D minor.
@@ -1047,7 +1047,7 @@ td: The chord with the lowest TD₁₂ from Dm is F (♭III), at 3.17. Dm → D�
 scale: D minor (natural minor) has its relative major’s tritone, E–B♭, in ii°; for a real pull home, minor keys raise the 7th: A7 → Dm. Slide the outline one step right and you are in A minor: only one note changes, B♭ becomes B. Neighboring keys on the circle of fifths are neighbors on the map.
 circle: D minor is the arc B♭ F C G D A E: four fifths below the tonic to two above. One step clockwise is A minor, one step back G minor: each keeps six of these notes.
 color: 8 of the 23 other triads are near Dm (TD₁₂ < 5.5), and 3 of those are outside the key: D, B♭m and F♯m. By the app’s own measure, they are the outside chords nearest home.
-moves: Alternate P and L from Dm and after six chords you are back where you started: Dm → D → F♯m → F♯ → B♭m → B♭ → Dm. This hexatonic cycle is a favorite of film composers.
+moves: Alternate P and L from Dm and after six chords you are back where you started: Dm → D → F♯m → F♯ → B♭m → B♭ → Dm. This is the hexatonic cycle; film scores use its steps, two or three chords at a time.
 v7: Any major or minor chord can be approached from its own V7.
 toAny: Click a chord to see the moves that lead to it in any key.
 readings: Click a chord to see which of its moves the key gives a meaning to.
@@ -1074,7 +1074,7 @@ td: The chord with the lowest TD₁₂ from Dm is F (♭III), at 3.17. Dm → D�
 scale: D minor (natural minor) has its relative major’s tritone, E–B♭, in ii°; for a real pull home, minor keys raise the 7th: A7 → Dm. Slide the outline one step right and you are in A minor: only one note changes, B♭ becomes B. Neighboring keys on the circle of fifths are neighbors on the map.
 circle: D minor is the arc B♭ F C G D A E: four fifths below the tonic to two above. One step clockwise is A minor, one step back G minor: each keeps six of these notes.
 color: 8 of the 23 other triads are near Dm (TD₁₂ < 5.5), and 3 of those are outside the key: D, B♭m and F♯m. By the app’s own measure, they are the outside chords nearest home.
-moves: Alternate P and L from Dm and after six chords you are back where you started: Dm → D → F♯m → F♯ → B♭m → B♭ → Dm. This hexatonic cycle is a favorite of film composers.
+moves: Alternate P and L from Dm and after six chords you are back where you started: Dm → D → F♯m → F♯ → B♭m → B♭ → Dm. This is the hexatonic cycle; film scores use its steps, two or three chords at a time.
 v7: A7 → Dm works from anywhere: whatever came before, A7 announces that Dm is coming.
 toAny: A7 and E♭7 lead to Dm in every key, and D, F, B♭ lead back by one flip. Below them, the home key decides which of these matter most, and adds its own.
 readings: Two of Dm’s three moves read differently in D minor.
@@ -1155,7 +1155,7 @@ td: The chord with the lowest TD₁₂ from E♭ is Cm (vi), at 3.17. E♭ → E
 scale: The tritone here is D–A♭; put B♭ under it and you get B♭7, the dominant 7th that resolves to E♭. Slide the outline one step right and you are in B♭ major: only one note changes, A♭ becomes A. Neighboring keys on the circle of fifths are neighbors on the map.
 circle: E♭ major is the arc A♭ E♭ B♭ F C G D: a fifth below the tonic to five above. One step clockwise, B♭ major, keeps six of them and sharpens A♭.
 color: 8 of the 23 other triads are near E♭ (TD₁₂ < 5.5), and 3 of those are outside the key: E♭m, G and B. By the app’s own measure, they are the outside chords nearest home.
-moves: Alternate P and L from E♭ and after six chords you are back where you started: E♭ → E♭m → B → Bm → G → Gm → E♭. This hexatonic cycle is a favorite of film composers.
+moves: Alternate P and L from E♭ and after six chords you are back where you started: E♭ → E♭m → B → Bm → G → Gm → E♭. This is the hexatonic cycle; film scores use its steps, two or three chords at a time.
 v7: Any major or minor chord can be approached from its own V7.
 toAny: Click a chord to see the moves that lead to it in any key.
 readings: Click a chord to see which of its moves the key gives a meaning to.
@@ -1181,7 +1181,7 @@ td: The chord with the lowest TD₁₂ from E♭ is Cm (vi), at 3.17. E♭ → E
 scale: The tritone here is D–A♭; put B♭ under it and you get B♭7, the dominant 7th that resolves to E♭. Slide the outline one step right and you are in B♭ major: only one note changes, A♭ becomes A. Neighboring keys on the circle of fifths are neighbors on the map.
 circle: E♭ major is the arc A♭ E♭ B♭ F C G D: a fifth below the tonic to five above. One step clockwise, B♭ major, keeps six of them and sharpens A♭.
 color: 8 of the 23 other triads are near E♭ (TD₁₂ < 5.5), and 3 of those are outside the key: E♭m, G and B. By the app’s own measure, they are the outside chords nearest home.
-moves: Alternate P and L from E♭ and after six chords you are back where you started: E♭ → E♭m → B → Bm → G → Gm → E♭. This hexatonic cycle is a favorite of film composers.
+moves: Alternate P and L from E♭ and after six chords you are back where you started: E♭ → E♭m → B → Bm → G → Gm → E♭. This is the hexatonic cycle; film scores use its steps, two or three chords at a time.
 v7: B♭7 → E♭ works from anywhere: whatever came before, B♭7 announces that E♭ is coming.
 toAny: B♭7 and E7 lead to E♭ in every key, and E♭m, Cm, Gm lead back by one flip. Below them, the home key decides which of these matter most, and adds its own.
 readings: All three of E♭’s moves read differently in E♭ major.
@@ -1209,7 +1209,7 @@ td: The chord with the lowest TD₁₂ from E♭ is Cm (vi), at 3.17. E♭ → E
 scale: The tritone here is D–A♭; put B♭ under it and you get B♭7, the dominant 7th that resolves to E♭. Slide the outline one step right and you are in B♭ major: only one note changes, A♭ becomes A. Neighboring keys on the circle of fifths are neighbors on the map.
 circle: E♭ major is the arc A♭ E♭ B♭ F C G D: a fifth below the tonic to five above. One step clockwise, B♭ major, keeps six of them and sharpens A♭.
 color: 8 of the 23 other triads are near E♭ (TD₁₂ < 5.5), and 3 of those are outside the key: E♭m, G and B. By the app’s own measure, they are the outside chords nearest home.
-moves: Alternate P and L from E♭ and after six chords you are back where you started: E♭ → E♭m → B → Bm → G → Gm → E♭. This hexatonic cycle is a favorite of film composers.
+moves: Alternate P and L from E♭ and after six chords you are back where you started: E♭ → E♭m → B → Bm → G → Gm → E♭. This is the hexatonic cycle; film scores use its steps, two or three chords at a time.
 v7: Any major or minor chord can be approached from its own V7.
 toAny: Click a chord to see the moves that lead to it in any key.
 readings: Click a chord to see which of its moves the key gives a meaning to.
@@ -1235,7 +1235,7 @@ td: The chord with the lowest TD₁₂ from E♭ is Cm (vi), at 3.17. E♭ → E
 scale: The tritone here is D–A♭; put B♭ under it and you get B♭7, the dominant 7th that resolves to E♭. Slide the outline one step right and you are in B♭ major: only one note changes, A♭ becomes A. Neighboring keys on the circle of fifths are neighbors on the map.
 circle: E♭ major is the arc A♭ E♭ B♭ F C G D: a fifth below the tonic to five above. One step clockwise, B♭ major, keeps six of them and sharpens A♭.
 color: 8 of the 23 other triads are near E♭ (TD₁₂ < 5.5), and 3 of those are outside the key: E♭m, G and B. By the app’s own measure, they are the outside chords nearest home.
-moves: Alternate P and L from E♭ and after six chords you are back where you started: E♭ → E♭m → B → Bm → G → Gm → E♭. This hexatonic cycle is a favorite of film composers.
+moves: Alternate P and L from E♭ and after six chords you are back where you started: E♭ → E♭m → B → Bm → G → Gm → E♭. This is the hexatonic cycle; film scores use its steps, two or three chords at a time.
 v7: B♭7 → E♭ works from anywhere: whatever came before, B♭7 announces that E♭ is coming.
 toAny: B♭7 and E7 lead to E♭ in every key, and E♭m, Cm, Gm lead back by one flip. Below them, the home key decides which of these matter most, and adds its own.
 readings: All three of E♭’s moves read differently in E♭ major.
@@ -1315,7 +1315,7 @@ td: The chord with the lowest TD₁₂ from D♯m is F♯ (♭III), at 3.17. D�
 scale: D♯ minor (natural minor) has its relative major’s tritone, E♯–B, in ii°; for a real pull home, minor keys raise the 7th: A♯7 → D♯m. Slide the outline one step right and you are in A♯ minor (listed here as B♭ minor): only one note changes, B becomes B♯. Neighboring keys on the circle of fifths are neighbors on the map.
 circle: D♯ minor is the arc B F♯ C♯ G♯ D♯ A♯ E♯: four fifths below the tonic to two above. One step clockwise is A♯ minor (listed here as B♭ minor), one step back G♯ minor: each keeps six of these notes.
 color: 8 of the 23 other triads are near D♯m (TD₁₂ < 5.5), and 3 of those are outside the key: D♯, Bm and Gm. By the app’s own measure, they are the outside chords nearest home.
-moves: Alternate P and L from D♯m and after six chords you are back where you started: D♯m → D♯ → Gm → G → Bm → B → D♯m. This hexatonic cycle is a favorite of film composers.
+moves: Alternate P and L from D♯m and after six chords you are back where you started: D♯m → D♯ → Gm → G → Bm → B → D♯m. This is the hexatonic cycle; film scores use its steps, two or three chords at a time.
 v7: Any major or minor chord can be approached from its own V7.
 toAny: Click a chord to see the moves that lead to it in any key.
 readings: Click a chord to see which of its moves the key gives a meaning to.
@@ -1341,7 +1341,7 @@ td: The chord with the lowest TD₁₂ from D♯m is F♯ (♭III), at 3.17. D�
 scale: D♯ minor (natural minor) has its relative major’s tritone, E♯–B, in ii°; for a real pull home, minor keys raise the 7th: A♯7 → D♯m. Slide the outline one step right and you are in A♯ minor (listed here as B♭ minor): only one note changes, B becomes B♯. Neighboring keys on the circle of fifths are neighbors on the map.
 circle: D♯ minor is the arc B F♯ C♯ G♯ D♯ A♯ E♯: four fifths below the tonic to two above. One step clockwise is A♯ minor (listed here as B♭ minor), one step back G♯ minor: each keeps six of these notes.
 color: 8 of the 23 other triads are near D♯m (TD₁₂ < 5.5), and 3 of those are outside the key: D♯, Bm and Gm. By the app’s own measure, they are the outside chords nearest home.
-moves: Alternate P and L from D♯m and after six chords you are back where you started: D♯m → D♯ → Gm → G → Bm → B → D♯m. This hexatonic cycle is a favorite of film composers.
+moves: Alternate P and L from D♯m and after six chords you are back where you started: D♯m → D♯ → Gm → G → Bm → B → D♯m. This is the hexatonic cycle; film scores use its steps, two or three chords at a time.
 v7: A♯7 → D♯m works from anywhere: whatever came before, A♯7 announces that D♯m is coming.
 toAny: A♯7 and E7 lead to D♯m in every key, and D♯, F♯, B lead back by one flip. Below them, the home key decides which of these matter most, and adds its own.
 readings: Two of D♯m’s three moves read differently in D♯ minor.
@@ -1369,7 +1369,7 @@ td: The chord with the lowest TD₁₂ from D♯m is F♯ (♭III), at 3.17. D�
 scale: D♯ minor (natural minor) has its relative major’s tritone, E♯–B, in ii°; for a real pull home, minor keys raise the 7th: A♯7 → D♯m. Slide the outline one step right and you are in A♯ minor (listed here as B♭ minor): only one note changes, B becomes B♯. Neighboring keys on the circle of fifths are neighbors on the map.
 circle: D♯ minor is the arc B F♯ C♯ G♯ D♯ A♯ E♯: four fifths below the tonic to two above. One step clockwise is A♯ minor (listed here as B♭ minor), one step back G♯ minor: each keeps six of these notes.
 color: 8 of the 23 other triads are near D♯m (TD₁₂ < 5.5), and 3 of those are outside the key: D♯, Bm and Gm. By the app’s own measure, they are the outside chords nearest home.
-moves: Alternate P and L from D♯m and after six chords you are back where you started: D♯m → D♯ → Gm → G → Bm → B → D♯m. This hexatonic cycle is a favorite of film composers.
+moves: Alternate P and L from D♯m and after six chords you are back where you started: D♯m → D♯ → Gm → G → Bm → B → D♯m. This is the hexatonic cycle; film scores use its steps, two or three chords at a time.
 v7: Any major or minor chord can be approached from its own V7.
 toAny: Click a chord to see the moves that lead to it in any key.
 readings: Click a chord to see which of its moves the key gives a meaning to.
@@ -1395,7 +1395,7 @@ td: The chord with the lowest TD₁₂ from D♯m is F♯ (♭III), at 3.17. D�
 scale: D♯ minor (natural minor) has its relative major’s tritone, E♯–B, in ii°; for a real pull home, minor keys raise the 7th: A♯7 → D♯m. Slide the outline one step right and you are in A♯ minor (listed here as B♭ minor): only one note changes, B becomes B♯. Neighboring keys on the circle of fifths are neighbors on the map.
 circle: D♯ minor is the arc B F♯ C♯ G♯ D♯ A♯ E♯: four fifths below the tonic to two above. One step clockwise is A♯ minor (listed here as B♭ minor), one step back G♯ minor: each keeps six of these notes.
 color: 8 of the 23 other triads are near D♯m (TD₁₂ < 5.5), and 3 of those are outside the key: D♯, Bm and Gm. By the app’s own measure, they are the outside chords nearest home.
-moves: Alternate P and L from D♯m and after six chords you are back where you started: D♯m → D♯ → Gm → G → Bm → B → D♯m. This hexatonic cycle is a favorite of film composers.
+moves: Alternate P and L from D♯m and after six chords you are back where you started: D♯m → D♯ → Gm → G → Bm → B → D♯m. This is the hexatonic cycle; film scores use its steps, two or three chords at a time.
 v7: A♯7 → D♯m works from anywhere: whatever came before, A♯7 announces that D♯m is coming.
 toAny: A♯7 and E7 lead to D♯m in every key, and D♯, F♯, B lead back by one flip. Below them, the home key decides which of these matter most, and adds its own.
 readings: Two of D♯m’s three moves read differently in D♯ minor.
@@ -1477,7 +1477,7 @@ td: The chord with the lowest TD₁₂ from E is C♯m (vi), at 3.17. E → Fm m
 scale: The tritone here is D♯–A; put B under it and you get B7, the dominant 7th that resolves to E. Slide the outline one step right and you are in B major: only one note changes, A becomes A♯. Neighboring keys on the circle of fifths are neighbors on the map.
 circle: E major is the arc A E B F♯ C♯ G♯ D♯: a fifth below the tonic to five above. One step clockwise, B major, keeps six of them and sharpens A.
 color: 8 of the 23 other triads are near E (TD₁₂ < 5.5), and 3 of those are outside the key: Em, G♯ and C. By the app’s own measure, they are the outside chords nearest home.
-moves: Alternate P and L from E and after six chords you are back where you started: E → Em → C → Cm → G♯ → G♯m → E. This hexatonic cycle is a favorite of film composers.
+moves: Alternate P and L from E and after six chords you are back where you started: E → Em → C → Cm → G♯ → G♯m → E. This is the hexatonic cycle; film scores use its steps, two or three chords at a time.
 v7: Any major or minor chord can be approached from its own V7.
 toAny: Click a chord to see the moves that lead to it in any key.
 readings: Click a chord to see which of its moves the key gives a meaning to.
@@ -1504,7 +1504,7 @@ td: The chord with the lowest TD₁₂ from E is C♯m (vi), at 3.17. E → Fm m
 scale: The tritone here is D♯–A; put B under it and you get B7, the dominant 7th that resolves to E. Slide the outline one step right and you are in B major: only one note changes, A becomes A♯. Neighboring keys on the circle of fifths are neighbors on the map.
 circle: E major is the arc A E B F♯ C♯ G♯ D♯: a fifth below the tonic to five above. One step clockwise, B major, keeps six of them and sharpens A.
 color: 8 of the 23 other triads are near E (TD₁₂ < 5.5), and 3 of those are outside the key: Em, G♯ and C. By the app’s own measure, they are the outside chords nearest home.
-moves: Alternate P and L from E and after six chords you are back where you started: E → Em → C → Cm → G♯ → G♯m → E. This hexatonic cycle is a favorite of film composers.
+moves: Alternate P and L from E and after six chords you are back where you started: E → Em → C → Cm → G♯ → G♯m → E. This is the hexatonic cycle; film scores use its steps, two or three chords at a time.
 v7: B7 → E works from anywhere: whatever came before, B7 announces that E is coming.
 toAny: B7 and F7 lead to E in every key, and Em, C♯m, G♯m lead back by one flip. Below them, the home key decides which of these matter most, and adds its own.
 readings: All three of E’s moves read differently in E major.
@@ -1533,7 +1533,7 @@ td: The chord with the lowest TD₁₂ from E is C♯m (vi), at 3.17. E → Fm m
 scale: The tritone here is D♯–A; put B under it and you get B7, the dominant 7th that resolves to E. Slide the outline one step right and you are in B major: only one note changes, A becomes A♯. Neighboring keys on the circle of fifths are neighbors on the map.
 circle: E major is the arc A E B F♯ C♯ G♯ D♯: a fifth below the tonic to five above. One step clockwise, B major, keeps six of them and sharpens A.
 color: 8 of the 23 other triads are near E (TD₁₂ < 5.5), and 3 of those are outside the key: Em, G♯ and C. By the app’s own measure, they are the outside chords nearest home.
-moves: Alternate P and L from E and after six chords you are back where you started: E → Em → C → Cm → G♯ → G♯m → E. This hexatonic cycle is a favorite of film composers.
+moves: Alternate P and L from E and after six chords you are back where you started: E → Em → C → Cm → G♯ → G♯m → E. This is the hexatonic cycle; film scores use its steps, two or three chords at a time.
 v7: Any major or minor chord can be approached from its own V7.
 toAny: Click a chord to see the moves that lead to it in any key.
 readings: Click a chord to see which of its moves the key gives a meaning to.
@@ -1560,7 +1560,7 @@ td: The chord with the lowest TD₁₂ from E is C♯m (vi), at 3.17. E → Fm m
 scale: The tritone here is D♯–A; put B under it and you get B7, the dominant 7th that resolves to E. Slide the outline one step right and you are in B major: only one note changes, A becomes A♯. Neighboring keys on the circle of fifths are neighbors on the map.
 circle: E major is the arc A E B F♯ C♯ G♯ D♯: a fifth below the tonic to five above. One step clockwise, B major, keeps six of them and sharpens A.
 color: 8 of the 23 other triads are near E (TD₁₂ < 5.5), and 3 of those are outside the key: Em, G♯ and C. By the app’s own measure, they are the outside chords nearest home.
-moves: Alternate P and L from E and after six chords you are back where you started: E → Em → C → Cm → G♯ → G♯m → E. This hexatonic cycle is a favorite of film composers.
+moves: Alternate P and L from E and after six chords you are back where you started: E → Em → C → Cm → G♯ → G♯m → E. This is the hexatonic cycle; film scores use its steps, two or three chords at a time.
 v7: B7 → E works from anywhere: whatever came before, B7 announces that E is coming.
 toAny: B7 and F7 lead to E in every key, and Em, C♯m, G♯m lead back by one flip. Below them, the home key decides which of these matter most, and adds its own.
 readings: All three of E’s moves read differently in E major.
@@ -1643,7 +1643,7 @@ td: The chord with the lowest TD₁₂ from Em is G (♭III), at 3.17. Em → E�
 scale: E minor (natural minor) has its relative major’s tritone, F♯–C, in ii°; for a real pull home, minor keys raise the 7th: B7 → Em. Slide the outline one step right and you are in B minor: only one note changes, C becomes C♯. Neighboring keys on the circle of fifths are neighbors on the map.
 circle: E minor is the arc C G D A E B F♯: four fifths below the tonic to two above. One step clockwise is B minor, one step back A minor: each keeps six of these notes.
 color: 8 of the 23 other triads are near Em (TD₁₂ < 5.5), and 3 of those are outside the key: E, Cm and G♯m. By the app’s own measure, they are the outside chords nearest home.
-moves: Alternate P and L from Em and after six chords you are back where you started: Em → E → G♯m → G♯ → Cm → C → Em. This hexatonic cycle is a favorite of film composers.
+moves: Alternate P and L from Em and after six chords you are back where you started: Em → E → G♯m → G♯ → Cm → C → Em. This is the hexatonic cycle; film scores use its steps, two or three chords at a time.
 v7: Any major or minor chord can be approached from its own V7.
 toAny: Click a chord to see the moves that lead to it in any key.
 readings: Click a chord to see which of its moves the key gives a meaning to.
@@ -1670,7 +1670,7 @@ td: The chord with the lowest TD₁₂ from Em is G (♭III), at 3.17. Em → E�
 scale: E minor (natural minor) has its relative major’s tritone, F♯–C, in ii°; for a real pull home, minor keys raise the 7th: B7 → Em. Slide the outline one step right and you are in B minor: only one note changes, C becomes C♯. Neighboring keys on the circle of fifths are neighbors on the map.
 circle: E minor is the arc C G D A E B F♯: four fifths below the tonic to two above. One step clockwise is B minor, one step back A minor: each keeps six of these notes.
 color: 8 of the 23 other triads are near Em (TD₁₂ < 5.5), and 3 of those are outside the key: E, Cm and G♯m. By the app’s own measure, they are the outside chords nearest home.
-moves: Alternate P and L from Em and after six chords you are back where you started: Em → E → G♯m → G♯ → Cm → C → Em. This hexatonic cycle is a favorite of film composers.
+moves: Alternate P and L from Em and after six chords you are back where you started: Em → E → G♯m → G♯ → Cm → C → Em. This is the hexatonic cycle; film scores use its steps, two or three chords at a time.
 v7: B7 → Em works from anywhere: whatever came before, B7 announces that Em is coming.
 toAny: B7 and F7 lead to Em in every key, and E, G, C lead back by one flip. Below them, the home key decides which of these matter most, and adds its own.
 readings: Two of Em’s three moves read differently in E minor.
@@ -1699,7 +1699,7 @@ td: The chord with the lowest TD₁₂ from Em is G (♭III), at 3.17. Em → E�
 scale: E minor (natural minor) has its relative major’s tritone, F♯–C, in ii°; for a real pull home, minor keys raise the 7th: B7 → Em. Slide the outline one step right and you are in B minor: only one note changes, C becomes C♯. Neighboring keys on the circle of fifths are neighbors on the map.
 circle: E minor is the arc C G D A E B F♯: four fifths below the tonic to two above. One step clockwise is B minor, one step back A minor: each keeps six of these notes.
 color: 8 of the 23 other triads are near Em (TD₁₂ < 5.5), and 3 of those are outside the key: E, Cm and G♯m. By the app’s own measure, they are the outside chords nearest home.
-moves: Alternate P and L from Em and after six chords you are back where you started: Em → E → G♯m → G♯ → Cm → C → Em. This hexatonic cycle is a favorite of film composers.
+moves: Alternate P and L from Em and after six chords you are back where you started: Em → E → G♯m → G♯ → Cm → C → Em. This is the hexatonic cycle; film scores use its steps, two or three chords at a time.
 v7: Any major or minor chord can be approached from its own V7.
 toAny: Click a chord to see the moves that lead to it in any key.
 readings: Click a chord to see which of its moves the key gives a meaning to.
@@ -1726,7 +1726,7 @@ td: The chord with the lowest TD₁₂ from Em is G (♭III), at 3.17. Em → E�
 scale: E minor (natural minor) has its relative major’s tritone, F♯–C, in ii°; for a real pull home, minor keys raise the 7th: B7 → Em. Slide the outline one step right and you are in B minor: only one note changes, C becomes C♯. Neighboring keys on the circle of fifths are neighbors on the map.
 circle: E minor is the arc C G D A E B F♯: four fifths below the tonic to two above. One step clockwise is B minor, one step back A minor: each keeps six of these notes.
 color: 8 of the 23 other triads are near Em (TD₁₂ < 5.5), and 3 of those are outside the key: E, Cm and G♯m. By the app’s own measure, they are the outside chords nearest home.
-moves: Alternate P and L from Em and after six chords you are back where you started: Em → E → G♯m → G♯ → Cm → C → Em. This hexatonic cycle is a favorite of film composers.
+moves: Alternate P and L from Em and after six chords you are back where you started: Em → E → G♯m → G♯ → Cm → C → Em. This is the hexatonic cycle; film scores use its steps, two or three chords at a time.
 v7: B7 → Em works from anywhere: whatever came before, B7 announces that Em is coming.
 toAny: B7 and F7 lead to Em in every key, and E, G, C lead back by one flip. Below them, the home key decides which of these matter most, and adds its own.
 readings: Two of Em’s three moves read differently in E minor.
@@ -1807,7 +1807,7 @@ td: The chord with the lowest TD₁₂ from F is Dm (vi), at 3.17. F → F♯m m
 scale: The tritone here is E–B♭; put C under it and you get C7, the dominant 7th that resolves to F. Slide the outline one step right and you are in C major: only one note changes, B♭ becomes B. Neighboring keys on the circle of fifths are neighbors on the map.
 circle: F major is the arc B♭ F C G D A E: a fifth below the tonic to five above. One step clockwise, C major, keeps six of them and sharpens B♭.
 color: 8 of the 23 other triads are near F (TD₁₂ < 5.5), and 3 of those are outside the key: Fm, A and D♭. By the app’s own measure, they are the outside chords nearest home.
-moves: Alternate P and L from F and after six chords you are back where you started: F → Fm → D♭ → D♭m → A → Am → F. This hexatonic cycle is a favorite of film composers.
+moves: Alternate P and L from F and after six chords you are back where you started: F → Fm → D♭ → D♭m → A → Am → F. This is the hexatonic cycle; film scores use its steps, two or three chords at a time.
 v7: Any major or minor chord can be approached from its own V7.
 toAny: Click a chord to see the moves that lead to it in any key.
 readings: Click a chord to see which of its moves the key gives a meaning to.
@@ -1833,7 +1833,7 @@ td: The chord with the lowest TD₁₂ from F is Dm (vi), at 3.17. F → F♯m m
 scale: The tritone here is E–B♭; put C under it and you get C7, the dominant 7th that resolves to F. Slide the outline one step right and you are in C major: only one note changes, B♭ becomes B. Neighboring keys on the circle of fifths are neighbors on the map.
 circle: F major is the arc B♭ F C G D A E: a fifth below the tonic to five above. One step clockwise, C major, keeps six of them and sharpens B♭.
 color: 8 of the 23 other triads are near F (TD₁₂ < 5.5), and 3 of those are outside the key: Fm, A and D♭. By the app’s own measure, they are the outside chords nearest home.
-moves: Alternate P and L from F and after six chords you are back where you started: F → Fm → D♭ → D♭m → A → Am → F. This hexatonic cycle is a favorite of film composers.
+moves: Alternate P and L from F and after six chords you are back where you started: F → Fm → D♭ → D♭m → A → Am → F. This is the hexatonic cycle; film scores use its steps, two or three chords at a time.
 v7: C7 → F works from anywhere: whatever came before, C7 announces that F is coming.
 toAny: C7 and G♭7 lead to F in every key, and Fm, Dm, Am lead back by one flip. Below them, the home key decides which of these matter most, and adds its own.
 readings: All three of F’s moves read differently in F major.
@@ -1861,7 +1861,7 @@ td: The chord with the lowest TD₁₂ from F is Dm (vi), at 3.17. F → F♯m m
 scale: The tritone here is E–B♭; put C under it and you get C7, the dominant 7th that resolves to F. Slide the outline one step right and you are in C major: only one note changes, B♭ becomes B. Neighboring keys on the circle of fifths are neighbors on the map.
 circle: F major is the arc B♭ F C G D A E: a fifth below the tonic to five above. One step clockwise, C major, keeps six of them and sharpens B♭.
 color: 8 of the 23 other triads are near F (TD₁₂ < 5.5), and 3 of those are outside the key: Fm, A and D♭. By the app’s own measure, they are the outside chords nearest home.
-moves: Alternate P and L from F and after six chords you are back where you started: F → Fm → D♭ → D♭m → A → Am → F. This hexatonic cycle is a favorite of film composers.
+moves: Alternate P and L from F and after six chords you are back where you started: F → Fm → D♭ → D♭m → A → Am → F. This is the hexatonic cycle; film scores use its steps, two or three chords at a time.
 v7: Any major or minor chord can be approached from its own V7.
 toAny: Click a chord to see the moves that lead to it in any key.
 readings: Click a chord to see which of its moves the key gives a meaning to.
@@ -1887,7 +1887,7 @@ td: The chord with the lowest TD₁₂ from F is Dm (vi), at 3.17. F → F♯m m
 scale: The tritone here is E–B♭; put C under it and you get C7, the dominant 7th that resolves to F. Slide the outline one step right and you are in C major: only one note changes, B♭ becomes B. Neighboring keys on the circle of fifths are neighbors on the map.
 circle: F major is the arc B♭ F C G D A E: a fifth below the tonic to five above. One step clockwise, C major, keeps six of them and sharpens B♭.
 color: 8 of the 23 other triads are near F (TD₁₂ < 5.5), and 3 of those are outside the key: Fm, A and D♭. By the app’s own measure, they are the outside chords nearest home.
-moves: Alternate P and L from F and after six chords you are back where you started: F → Fm → D♭ → D♭m → A → Am → F. This hexatonic cycle is a favorite of film composers.
+moves: Alternate P and L from F and after six chords you are back where you started: F → Fm → D♭ → D♭m → A → Am → F. This is the hexatonic cycle; film scores use its steps, two or three chords at a time.
 v7: C7 → F works from anywhere: whatever came before, C7 announces that F is coming.
 toAny: C7 and G♭7 lead to F in every key, and Fm, Dm, Am lead back by one flip. Below them, the home key decides which of these matter most, and adds its own.
 readings: All three of F’s moves read differently in F major.
@@ -1967,7 +1967,7 @@ td: The chord with the lowest TD₁₂ from Fm is A♭ (♭III), at 3.17. Fm →
 scale: F minor (natural minor) has its relative major’s tritone, G–D♭, in ii°; for a real pull home, minor keys raise the 7th: C7 → Fm. Slide the outline one step right and you are in C minor: only one note changes, D♭ becomes D. Neighboring keys on the circle of fifths are neighbors on the map.
 circle: F minor is the arc D♭ A♭ E♭ B♭ F C G: four fifths below the tonic to two above. One step clockwise is C minor, one step back B♭ minor: each keeps six of these notes.
 color: 8 of the 23 other triads are near Fm (TD₁₂ < 5.5), and 3 of those are outside the key: F, D♭m and Am. By the app’s own measure, they are the outside chords nearest home.
-moves: Alternate P and L from Fm and after six chords you are back where you started: Fm → F → Am → A → D♭m → D♭ → Fm. This hexatonic cycle is a favorite of film composers.
+moves: Alternate P and L from Fm and after six chords you are back where you started: Fm → F → Am → A → D♭m → D♭ → Fm. This is the hexatonic cycle; film scores use its steps, two or three chords at a time.
 v7: Any major or minor chord can be approached from its own V7.
 toAny: Click a chord to see the moves that lead to it in any key.
 readings: Click a chord to see which of its moves the key gives a meaning to.
@@ -1993,7 +1993,7 @@ td: The chord with the lowest TD₁₂ from Fm is A♭ (♭III), at 3.17. Fm →
 scale: F minor (natural minor) has its relative major’s tritone, G–D♭, in ii°; for a real pull home, minor keys raise the 7th: C7 → Fm. Slide the outline one step right and you are in C minor: only one note changes, D♭ becomes D. Neighboring keys on the circle of fifths are neighbors on the map.
 circle: F minor is the arc D♭ A♭ E♭ B♭ F C G: four fifths below the tonic to two above. One step clockwise is C minor, one step back B♭ minor: each keeps six of these notes.
 color: 8 of the 23 other triads are near Fm (TD₁₂ < 5.5), and 3 of those are outside the key: F, D♭m and Am. By the app’s own measure, they are the outside chords nearest home.
-moves: Alternate P and L from Fm and after six chords you are back where you started: Fm → F → Am → A → D♭m → D♭ → Fm. This hexatonic cycle is a favorite of film composers.
+moves: Alternate P and L from Fm and after six chords you are back where you started: Fm → F → Am → A → D♭m → D♭ → Fm. This is the hexatonic cycle; film scores use its steps, two or three chords at a time.
 v7: C7 → Fm works from anywhere: whatever came before, C7 announces that Fm is coming.
 toAny: C7 and G♭7 lead to Fm in every key, and F, A♭, D♭ lead back by one flip. Below them, the home key decides which of these matter most, and adds its own.
 readings: Two of Fm’s three moves read differently in F minor.
@@ -2021,7 +2021,7 @@ td: The chord with the lowest TD₁₂ from Fm is A♭ (♭III), at 3.17. Fm →
 scale: F minor (natural minor) has its relative major’s tritone, G–D♭, in ii°; for a real pull home, minor keys raise the 7th: C7 → Fm. Slide the outline one step right and you are in C minor: only one note changes, D♭ becomes D. Neighboring keys on the circle of fifths are neighbors on the map.
 circle: F minor is the arc D♭ A♭ E♭ B♭ F C G: four fifths below the tonic to two above. One step clockwise is C minor, one step back B♭ minor: each keeps six of these notes.
 color: 8 of the 23 other triads are near Fm (TD₁₂ < 5.5), and 3 of those are outside the key: F, D♭m and Am. By the app’s own measure, they are the outside chords nearest home.
-moves: Alternate P and L from Fm and after six chords you are back where you started: Fm → F → Am → A → D♭m → D♭ → Fm. This hexatonic cycle is a favorite of film composers.
+moves: Alternate P and L from Fm and after six chords you are back where you started: Fm → F → Am → A → D♭m → D♭ → Fm. This is the hexatonic cycle; film scores use its steps, two or three chords at a time.
 v7: Any major or minor chord can be approached from its own V7.
 toAny: Click a chord to see the moves that lead to it in any key.
 readings: Click a chord to see which of its moves the key gives a meaning to.
@@ -2047,7 +2047,7 @@ td: The chord with the lowest TD₁₂ from Fm is A♭ (♭III), at 3.17. Fm →
 scale: F minor (natural minor) has its relative major’s tritone, G–D♭, in ii°; for a real pull home, minor keys raise the 7th: C7 → Fm. Slide the outline one step right and you are in C minor: only one note changes, D♭ becomes D. Neighboring keys on the circle of fifths are neighbors on the map.
 circle: F minor is the arc D♭ A♭ E♭ B♭ F C G: four fifths below the tonic to two above. One step clockwise is C minor, one step back B♭ minor: each keeps six of these notes.
 color: 8 of the 23 other triads are near Fm (TD₁₂ < 5.5), and 3 of those are outside the key: F, D♭m and Am. By the app’s own measure, they are the outside chords nearest home.
-moves: Alternate P and L from Fm and after six chords you are back where you started: Fm → F → Am → A → D♭m → D♭ → Fm. This hexatonic cycle is a favorite of film composers.
+moves: Alternate P and L from Fm and after six chords you are back where you started: Fm → F → Am → A → D♭m → D♭ → Fm. This is the hexatonic cycle; film scores use its steps, two or three chords at a time.
 v7: C7 → Fm works from anywhere: whatever came before, C7 announces that Fm is coming.
 toAny: C7 and G♭7 lead to Fm in every key, and F, A♭, D♭ lead back by one flip. Below them, the home key decides which of these matter most, and adds its own.
 readings: Two of Fm’s three moves read differently in F minor.
@@ -2127,7 +2127,7 @@ td: The chord with the lowest TD₁₂ from F♯ is D♯m (vi), at 3.17. F♯ �
 scale: The tritone here is E♯–B; put C♯ under it and you get C♯7, the dominant 7th that resolves to F♯. Slide the outline one step right and you are in C♯ major (listed here as D♭ major): only one note changes, B becomes B♯. Neighboring keys on the circle of fifths are neighbors on the map.
 circle: F♯ major is the arc B F♯ C♯ G♯ D♯ A♯ E♯: a fifth below the tonic to five above. One step clockwise, C♯ major (listed here as D♭ major), keeps six of them and sharpens B.
 color: 8 of the 23 other triads are near F♯ (TD₁₂ < 5.5), and 3 of those are outside the key: F♯m, A♯ and D. By the app’s own measure, they are the outside chords nearest home.
-moves: Alternate P and L from F♯ and after six chords you are back where you started: F♯ → F♯m → D → Dm → A♯ → A♯m → F♯. This hexatonic cycle is a favorite of film composers.
+moves: Alternate P and L from F♯ and after six chords you are back where you started: F♯ → F♯m → D → Dm → A♯ → A♯m → F♯. This is the hexatonic cycle; film scores use its steps, two or three chords at a time.
 v7: Any major or minor chord can be approached from its own V7.
 toAny: Click a chord to see the moves that lead to it in any key.
 readings: Click a chord to see which of its moves the key gives a meaning to.
@@ -2153,7 +2153,7 @@ td: The chord with the lowest TD₁₂ from F♯ is D♯m (vi), at 3.17. F♯ �
 scale: The tritone here is E♯–B; put C♯ under it and you get C♯7, the dominant 7th that resolves to F♯. Slide the outline one step right and you are in C♯ major (listed here as D♭ major): only one note changes, B becomes B♯. Neighboring keys on the circle of fifths are neighbors on the map.
 circle: F♯ major is the arc B F♯ C♯ G♯ D♯ A♯ E♯: a fifth below the tonic to five above. One step clockwise, C♯ major (listed here as D♭ major), keeps six of them and sharpens B.
 color: 8 of the 23 other triads are near F♯ (TD₁₂ < 5.5), and 3 of those are outside the key: F♯m, A♯ and D. By the app’s own measure, they are the outside chords nearest home.
-moves: Alternate P and L from F♯ and after six chords you are back where you started: F♯ → F♯m → D → Dm → A♯ → A♯m → F♯. This hexatonic cycle is a favorite of film composers.
+moves: Alternate P and L from F♯ and after six chords you are back where you started: F♯ → F♯m → D → Dm → A♯ → A♯m → F♯. This is the hexatonic cycle; film scores use its steps, two or three chords at a time.
 v7: C♯7 → F♯ works from anywhere: whatever came before, C♯7 announces that F♯ is coming.
 toAny: C♯7 and G7 lead to F♯ in every key, and F♯m, D♯m, A♯m lead back by one flip. Below them, the home key decides which of these matter most, and adds its own.
 readings: All three of F♯’s moves read differently in F♯ major.
@@ -2181,7 +2181,7 @@ td: The chord with the lowest TD₁₂ from F♯ is D♯m (vi), at 3.17. F♯ �
 scale: The tritone here is E♯–B; put C♯ under it and you get C♯7, the dominant 7th that resolves to F♯. Slide the outline one step right and you are in C♯ major (listed here as D♭ major): only one note changes, B becomes B♯. Neighboring keys on the circle of fifths are neighbors on the map.
 circle: F♯ major is the arc B F♯ C♯ G♯ D♯ A♯ E♯: a fifth below the tonic to five above. One step clockwise, C♯ major (listed here as D♭ major), keeps six of them and sharpens B.
 color: 8 of the 23 other triads are near F♯ (TD₁₂ < 5.5), and 3 of those are outside the key: F♯m, A♯ and D. By the app’s own measure, they are the outside chords nearest home.
-moves: Alternate P and L from F♯ and after six chords you are back where you started: F♯ → F♯m → D → Dm → A♯ → A♯m → F♯. This hexatonic cycle is a favorite of film composers.
+moves: Alternate P and L from F♯ and after six chords you are back where you started: F♯ → F♯m → D → Dm → A♯ → A♯m → F♯. This is the hexatonic cycle; film scores use its steps, two or three chords at a time.
 v7: Any major or minor chord can be approached from its own V7.
 toAny: Click a chord to see the moves that lead to it in any key.
 readings: Click a chord to see which of its moves the key gives a meaning to.
@@ -2207,7 +2207,7 @@ td: The chord with the lowest TD₁₂ from F♯ is D♯m (vi), at 3.17. F♯ �
 scale: The tritone here is E♯–B; put C♯ under it and you get C♯7, the dominant 7th that resolves to F♯. Slide the outline one step right and you are in C♯ major (listed here as D♭ major): only one note changes, B becomes B♯. Neighboring keys on the circle of fifths are neighbors on the map.
 circle: F♯ major is the arc B F♯ C♯ G♯ D♯ A♯ E♯: a fifth below the tonic to five above. One step clockwise, C♯ major (listed here as D♭ major), keeps six of them and sharpens B.
 color: 8 of the 23 other triads are near F♯ (TD₁₂ < 5.5), and 3 of those are outside the key: F♯m, A♯ and D. By the app’s own measure, they are the outside chords nearest home.
-moves: Alternate P and L from F♯ and after six chords you are back where you started: F♯ → F♯m → D → Dm → A♯ → A♯m → F♯. This hexatonic cycle is a favorite of film composers.
+moves: Alternate P and L from F♯ and after six chords you are back where you started: F♯ → F♯m → D → Dm → A♯ → A♯m → F♯. This is the hexatonic cycle; film scores use its steps, two or three chords at a time.
 v7: C♯7 → F♯ works from anywhere: whatever came before, C♯7 announces that F♯ is coming.
 toAny: C♯7 and G7 lead to F♯ in every key, and F♯m, D♯m, A♯m lead back by one flip. Below them, the home key decides which of these matter most, and adds its own.
 readings: All three of F♯’s moves read differently in F♯ major.
@@ -2287,7 +2287,7 @@ td: The chord with the lowest TD₁₂ from F♯m is A (♭III), at 3.17. F♯m 
 scale: F♯ minor (natural minor) has its relative major’s tritone, G♯–D, in ii°; for a real pull home, minor keys raise the 7th: C♯7 → F♯m. Slide the outline one step right and you are in C♯ minor: only one note changes, D becomes D♯. Neighboring keys on the circle of fifths are neighbors on the map.
 circle: F♯ minor is the arc D A E B F♯ C♯ G♯: four fifths below the tonic to two above. One step clockwise is C♯ minor, one step back B minor: each keeps six of these notes.
 color: 8 of the 23 other triads are near F♯m (TD₁₂ < 5.5), and 3 of those are outside the key: F♯, Dm and A♯m. By the app’s own measure, they are the outside chords nearest home.
-moves: Alternate P and L from F♯m and after six chords you are back where you started: F♯m → F♯ → B♭m → B♭ → Dm → D → F♯m. This hexatonic cycle is a favorite of film composers.
+moves: Alternate P and L from F♯m and after six chords you are back where you started: F♯m → F♯ → B♭m → B♭ → Dm → D → F♯m. This is the hexatonic cycle; film scores use its steps, two or three chords at a time.
 v7: Any major or minor chord can be approached from its own V7.
 toAny: Click a chord to see the moves that lead to it in any key.
 readings: Click a chord to see which of its moves the key gives a meaning to.
@@ -2313,7 +2313,7 @@ td: The chord with the lowest TD₁₂ from F♯m is A (♭III), at 3.17. F♯m 
 scale: F♯ minor (natural minor) has its relative major’s tritone, G♯–D, in ii°; for a real pull home, minor keys raise the 7th: C♯7 → F♯m. Slide the outline one step right and you are in C♯ minor: only one note changes, D becomes D♯. Neighboring keys on the circle of fifths are neighbors on the map.
 circle: F♯ minor is the arc D A E B F♯ C♯ G♯: four fifths below the tonic to two above. One step clockwise is C♯ minor, one step back B minor: each keeps six of these notes.
 color: 8 of the 23 other triads are near F♯m (TD₁₂ < 5.5), and 3 of those are outside the key: F♯, Dm and A♯m. By the app’s own measure, they are the outside chords nearest home.
-moves: Alternate P and L from F♯m and after six chords you are back where you started: F♯m → F♯ → B♭m → B♭ → Dm → D → F♯m. This hexatonic cycle is a favorite of film composers.
+moves: Alternate P and L from F♯m and after six chords you are back where you started: F♯m → F♯ → B♭m → B♭ → Dm → D → F♯m. This is the hexatonic cycle; film scores use its steps, two or three chords at a time.
 v7: C♯7 → F♯m works from anywhere: whatever came before, C♯7 announces that F♯m is coming.
 toAny: C♯7 and G7 lead to F♯m in every key, and F♯, A, D lead back by one flip. Below them, the home key decides which of these matter most, and adds its own.
 readings: Two of F♯m’s three moves read differently in F♯ minor.
@@ -2341,7 +2341,7 @@ td: The chord with the lowest TD₁₂ from F♯m is A (♭III), at 3.17. F♯m 
 scale: F♯ minor (natural minor) has its relative major’s tritone, G♯–D, in ii°; for a real pull home, minor keys raise the 7th: C♯7 → F♯m. Slide the outline one step right and you are in C♯ minor: only one note changes, D becomes D♯. Neighboring keys on the circle of fifths are neighbors on the map.
 circle: F♯ minor is the arc D A E B F♯ C♯ G♯: four fifths below the tonic to two above. One step clockwise is C♯ minor, one step back B minor: each keeps six of these notes.
 color: 8 of the 23 other triads are near F♯m (TD₁₂ < 5.5), and 3 of those are outside the key: F♯, Dm and A♯m. By the app’s own measure, they are the outside chords nearest home.
-moves: Alternate P and L from F♯m and after six chords you are back where you started: F♯m → F♯ → B♭m → B♭ → Dm → D → F♯m. This hexatonic cycle is a favorite of film composers.
+moves: Alternate P and L from F♯m and after six chords you are back where you started: F♯m → F♯ → B♭m → B♭ → Dm → D → F♯m. This is the hexatonic cycle; film scores use its steps, two or three chords at a time.
 v7: Any major or minor chord can be approached from its own V7.
 toAny: Click a chord to see the moves that lead to it in any key.
 readings: Click a chord to see which of its moves the key gives a meaning to.
@@ -2367,7 +2367,7 @@ td: The chord with the lowest TD₁₂ from F♯m is A (♭III), at 3.17. F♯m 
 scale: F♯ minor (natural minor) has its relative major’s tritone, G♯–D, in ii°; for a real pull home, minor keys raise the 7th: C♯7 → F♯m. Slide the outline one step right and you are in C♯ minor: only one note changes, D becomes D♯. Neighboring keys on the circle of fifths are neighbors on the map.
 circle: F♯ minor is the arc D A E B F♯ C♯ G♯: four fifths below the tonic to two above. One step clockwise is C♯ minor, one step back B minor: each keeps six of these notes.
 color: 8 of the 23 other triads are near F♯m (TD₁₂ < 5.5), and 3 of those are outside the key: F♯, Dm and A♯m. By the app’s own measure, they are the outside chords nearest home.
-moves: Alternate P and L from F♯m and after six chords you are back where you started: F♯m → F♯ → B♭m → B♭ → Dm → D → F♯m. This hexatonic cycle is a favorite of film composers.
+moves: Alternate P and L from F♯m and after six chords you are back where you started: F♯m → F♯ → B♭m → B♭ → Dm → D → F♯m. This is the hexatonic cycle; film scores use its steps, two or three chords at a time.
 v7: C♯7 → F♯m works from anywhere: whatever came before, C♯7 announces that F♯m is coming.
 toAny: C♯7 and G7 lead to F♯m in every key, and F♯, A, D lead back by one flip. Below them, the home key decides which of these matter most, and adds its own.
 readings: Two of F♯m’s three moves read differently in F♯ minor.
@@ -2449,7 +2449,7 @@ td: The chord with the lowest TD₁₂ from G is Em (vi), at 3.17. G → G♯m m
 scale: The tritone here is F♯–C; put D under it and you get D7, the dominant 7th that resolves to G. Slide the outline one step right and you are in D major: only one note changes, C becomes C♯. Neighboring keys on the circle of fifths are neighbors on the map.
 circle: G major is the arc C G D A E B F♯: a fifth below the tonic to five above. One step clockwise, D major, keeps six of them and sharpens C.
 color: 8 of the 23 other triads are near G (TD₁₂ < 5.5), and 3 of those are outside the key: Gm, B and E♭. By the app’s own measure, they are the outside chords nearest home.
-moves: Alternate P and L from G and after six chords you are back where you started: G → Gm → E♭ → E♭m → B → Bm → G. This hexatonic cycle is a favorite of film composers.
+moves: Alternate P and L from G and after six chords you are back where you started: G → Gm → E♭ → E♭m → B → Bm → G. This is the hexatonic cycle; film scores use its steps, two or three chords at a time.
 v7: Any major or minor chord can be approached from its own V7.
 toAny: Click a chord to see the moves that lead to it in any key.
 readings: Click a chord to see which of its moves the key gives a meaning to.
@@ -2476,7 +2476,7 @@ td: The chord with the lowest TD₁₂ from G is Em (vi), at 3.17. G → G♯m m
 scale: The tritone here is F♯–C; put D under it and you get D7, the dominant 7th that resolves to G. Slide the outline one step right and you are in D major: only one note changes, C becomes C♯. Neighboring keys on the circle of fifths are neighbors on the map.
 circle: G major is the arc C G D A E B F♯: a fifth below the tonic to five above. One step clockwise, D major, keeps six of them and sharpens C.
 color: 8 of the 23 other triads are near G (TD₁₂ < 5.5), and 3 of those are outside the key: Gm, B and E♭. By the app’s own measure, they are the outside chords nearest home.
-moves: Alternate P and L from G and after six chords you are back where you started: G → Gm → E♭ → E♭m → B → Bm → G. This hexatonic cycle is a favorite of film composers.
+moves: Alternate P and L from G and after six chords you are back where you started: G → Gm → E♭ → E♭m → B → Bm → G. This is the hexatonic cycle; film scores use its steps, two or three chords at a time.
 v7: D7 → G works from anywhere: whatever came before, D7 announces that G is coming.
 toAny: D7 and A♭7 lead to G in every key, and Gm, Em, Bm lead back by one flip. Below them, the home key decides which of these matter most, and adds its own.
 readings: All three of G’s moves read differently in G major.
@@ -2505,7 +2505,7 @@ td: The chord with the lowest TD₁₂ from G is Em (vi), at 3.17. G → G♯m m
 scale: The tritone here is F♯–C; put D under it and you get D7, the dominant 7th that resolves to G. Slide the outline one step right and you are in D major: only one note changes, C becomes C♯. Neighboring keys on the circle of fifths are neighbors on the map.
 circle: G major is the arc C G D A E B F♯: a fifth below the tonic to five above. One step clockwise, D major, keeps six of them and sharpens C.
 color: 8 of the 23 other triads are near G (TD₁₂ < 5.5), and 3 of those are outside the key: Gm, B and E♭. By the app’s own measure, they are the outside chords nearest home.
-moves: Alternate P and L from G and after six chords you are back where you started: G → Gm → E♭ → E♭m → B → Bm → G. This hexatonic cycle is a favorite of film composers.
+moves: Alternate P and L from G and after six chords you are back where you started: G → Gm → E♭ → E♭m → B → Bm → G. This is the hexatonic cycle; film scores use its steps, two or three chords at a time.
 v7: Any major or minor chord can be approached from its own V7.
 toAny: Click a chord to see the moves that lead to it in any key.
 readings: Click a chord to see which of its moves the key gives a meaning to.
@@ -2532,7 +2532,7 @@ td: The chord with the lowest TD₁₂ from G is Em (vi), at 3.17. G → G♯m m
 scale: The tritone here is F♯–C; put D under it and you get D7, the dominant 7th that resolves to G. Slide the outline one step right and you are in D major: only one note changes, C becomes C♯. Neighboring keys on the circle of fifths are neighbors on the map.
 circle: G major is the arc C G D A E B F♯: a fifth below the tonic to five above. One step clockwise, D major, keeps six of them and sharpens C.
 color: 8 of the 23 other triads are near G (TD₁₂ < 5.5), and 3 of those are outside the key: Gm, B and E♭. By the app’s own measure, they are the outside chords nearest home.
-moves: Alternate P and L from G and after six chords you are back where you started: G → Gm → E♭ → E♭m → B → Bm → G. This hexatonic cycle is a favorite of film composers.
+moves: Alternate P and L from G and after six chords you are back where you started: G → Gm → E♭ → E♭m → B → Bm → G. This is the hexatonic cycle; film scores use its steps, two or three chords at a time.
 v7: D7 → G works from anywhere: whatever came before, D7 announces that G is coming.
 toAny: D7 and A♭7 lead to G in every key, and Gm, Em, Bm lead back by one flip. Below them, the home key decides which of these matter most, and adds its own.
 readings: All three of G’s moves read differently in G major.
@@ -2615,7 +2615,7 @@ td: The chord with the lowest TD₁₂ from Gm is B♭ (♭III), at 3.17. Gm →
 scale: G minor (natural minor) has its relative major’s tritone, A–E♭, in ii°; for a real pull home, minor keys raise the 7th: D7 → Gm. Slide the outline one step right and you are in D minor: only one note changes, E♭ becomes E. Neighboring keys on the circle of fifths are neighbors on the map.
 circle: G minor is the arc E♭ B♭ F C G D A: four fifths below the tonic to two above. One step clockwise is D minor, one step back C minor: each keeps six of these notes.
 color: 8 of the 23 other triads are near Gm (TD₁₂ < 5.5), and 3 of those are outside the key: G, E♭m and Bm. By the app’s own measure, they are the outside chords nearest home.
-moves: Alternate P and L from Gm and after six chords you are back where you started: Gm → G → Bm → B → E♭m → E♭ → Gm. This hexatonic cycle is a favorite of film composers.
+moves: Alternate P and L from Gm and after six chords you are back where you started: Gm → G → Bm → B → E♭m → E♭ → Gm. This is the hexatonic cycle; film scores use its steps, two or three chords at a time.
 v7: Any major or minor chord can be approached from its own V7.
 toAny: Click a chord to see the moves that lead to it in any key.
 readings: Click a chord to see which of its moves the key gives a meaning to.
@@ -2642,7 +2642,7 @@ td: The chord with the lowest TD₁₂ from Gm is B♭ (♭III), at 3.17. Gm →
 scale: G minor (natural minor) has its relative major’s tritone, A–E♭, in ii°; for a real pull home, minor keys raise the 7th: D7 → Gm. Slide the outline one step right and you are in D minor: only one note changes, E♭ becomes E. Neighboring keys on the circle of fifths are neighbors on the map.
 circle: G minor is the arc E♭ B♭ F C G D A: four fifths below the tonic to two above. One step clockwise is D minor, one step back C minor: each keeps six of these notes.
 color: 8 of the 23 other triads are near Gm (TD₁₂ < 5.5), and 3 of those are outside the key: G, E♭m and Bm. By the app’s own measure, they are the outside chords nearest home.
-moves: Alternate P and L from Gm and after six chords you are back where you started: Gm → G → Bm → B → E♭m → E♭ → Gm. This hexatonic cycle is a favorite of film composers.
+moves: Alternate P and L from Gm and after six chords you are back where you started: Gm → G → Bm → B → E♭m → E♭ → Gm. This is the hexatonic cycle; film scores use its steps, two or three chords at a time.
 v7: D7 → Gm works from anywhere: whatever came before, D7 announces that Gm is coming.
 toAny: D7 and A♭7 lead to Gm in every key, and G, B♭, E♭ lead back by one flip. Below them, the home key decides which of these matter most, and adds its own.
 readings: Two of Gm’s three moves read differently in G minor.
@@ -2671,7 +2671,7 @@ td: The chord with the lowest TD₁₂ from Gm is B♭ (♭III), at 3.17. Gm →
 scale: G minor (natural minor) has its relative major’s tritone, A–E♭, in ii°; for a real pull home, minor keys raise the 7th: D7 → Gm. Slide the outline one step right and you are in D minor: only one note changes, E♭ becomes E. Neighboring keys on the circle of fifths are neighbors on the map.
 circle: G minor is the arc E♭ B♭ F C G D A: four fifths below the tonic to two above. One step clockwise is D minor, one step back C minor: each keeps six of these notes.
 color: 8 of the 23 other triads are near Gm (TD₁₂ < 5.5), and 3 of those are outside the key: G, E♭m and Bm. By the app’s own measure, they are the outside chords nearest home.
-moves: Alternate P and L from Gm and after six chords you are back where you started: Gm → G → Bm → B → E♭m → E♭ → Gm. This hexatonic cycle is a favorite of film composers.
+moves: Alternate P and L from Gm and after six chords you are back where you started: Gm → G → Bm → B → E♭m → E♭ → Gm. This is the hexatonic cycle; film scores use its steps, two or three chords at a time.
 v7: Any major or minor chord can be approached from its own V7.
 toAny: Click a chord to see the moves that lead to it in any key.
 readings: Click a chord to see which of its moves the key gives a meaning to.
@@ -2698,7 +2698,7 @@ td: The chord with the lowest TD₁₂ from Gm is B♭ (♭III), at 3.17. Gm →
 scale: G minor (natural minor) has its relative major’s tritone, A–E♭, in ii°; for a real pull home, minor keys raise the 7th: D7 → Gm. Slide the outline one step right and you are in D minor: only one note changes, E♭ becomes E. Neighboring keys on the circle of fifths are neighbors on the map.
 circle: G minor is the arc E♭ B♭ F C G D A: four fifths below the tonic to two above. One step clockwise is D minor, one step back C minor: each keeps six of these notes.
 color: 8 of the 23 other triads are near Gm (TD₁₂ < 5.5), and 3 of those are outside the key: G, E♭m and Bm. By the app’s own measure, they are the outside chords nearest home.
-moves: Alternate P and L from Gm and after six chords you are back where you started: Gm → G → Bm → B → E♭m → E♭ → Gm. This hexatonic cycle is a favorite of film composers.
+moves: Alternate P and L from Gm and after six chords you are back where you started: Gm → G → Bm → B → E♭m → E♭ → Gm. This is the hexatonic cycle; film scores use its steps, two or three chords at a time.
 v7: D7 → Gm works from anywhere: whatever came before, D7 announces that Gm is coming.
 toAny: D7 and A♭7 lead to Gm in every key, and G, B♭, E♭ lead back by one flip. Below them, the home key decides which of these matter most, and adds its own.
 readings: Two of Gm’s three moves read differently in G minor.
@@ -2779,7 +2779,7 @@ td: The chord with the lowest TD₁₂ from A♭ is Fm (vi), at 3.17. A♭ → A
 scale: The tritone here is G–D♭; put E♭ under it and you get E♭7, the dominant 7th that resolves to A♭. Slide the outline one step right and you are in E♭ major: only one note changes, D♭ becomes D. Neighboring keys on the circle of fifths are neighbors on the map.
 circle: A♭ major is the arc D♭ A♭ E♭ B♭ F C G: a fifth below the tonic to five above. One step clockwise, E♭ major, keeps six of them and sharpens D♭.
 color: 8 of the 23 other triads are near A♭ (TD₁₂ < 5.5), and 3 of those are outside the key: A♭m, C and E. By the app’s own measure, they are the outside chords nearest home.
-moves: Alternate P and L from A♭ and after six chords you are back where you started: A♭ → A♭m → E → Em → C → Cm → A♭. This hexatonic cycle is a favorite of film composers.
+moves: Alternate P and L from A♭ and after six chords you are back where you started: A♭ → A♭m → E → Em → C → Cm → A♭. This is the hexatonic cycle; film scores use its steps, two or three chords at a time.
 v7: Any major or minor chord can be approached from its own V7.
 toAny: Click a chord to see the moves that lead to it in any key.
 readings: Click a chord to see which of its moves the key gives a meaning to.
@@ -2805,7 +2805,7 @@ td: The chord with the lowest TD₁₂ from A♭ is Fm (vi), at 3.17. A♭ → A
 scale: The tritone here is G–D♭; put E♭ under it and you get E♭7, the dominant 7th that resolves to A♭. Slide the outline one step right and you are in E♭ major: only one note changes, D♭ becomes D. Neighboring keys on the circle of fifths are neighbors on the map.
 circle: A♭ major is the arc D♭ A♭ E♭ B♭ F C G: a fifth below the tonic to five above. One step clockwise, E♭ major, keeps six of them and sharpens D♭.
 color: 8 of the 23 other triads are near A♭ (TD₁₂ < 5.5), and 3 of those are outside the key: A♭m, C and E. By the app’s own measure, they are the outside chords nearest home.
-moves: Alternate P and L from A♭ and after six chords you are back where you started: A♭ → A♭m → E → Em → C → Cm → A♭. This hexatonic cycle is a favorite of film composers.
+moves: Alternate P and L from A♭ and after six chords you are back where you started: A♭ → A♭m → E → Em → C → Cm → A♭. This is the hexatonic cycle; film scores use its steps, two or three chords at a time.
 v7: E♭7 → A♭ works from anywhere: whatever came before, E♭7 announces that A♭ is coming.
 toAny: E♭7 and A7 lead to A♭ in every key, and A♭m, Fm, Cm lead back by one flip. Below them, the home key decides which of these matter most, and adds its own.
 readings: All three of A♭’s moves read differently in A♭ major.
@@ -2833,7 +2833,7 @@ td: The chord with the lowest TD₁₂ from A♭ is Fm (vi), at 3.17. A♭ → A
 scale: The tritone here is G–D♭; put E♭ under it and you get E♭7, the dominant 7th that resolves to A♭. Slide the outline one step right and you are in E♭ major: only one note changes, D♭ becomes D. Neighboring keys on the circle of fifths are neighbors on the map.
 circle: A♭ major is the arc D♭ A♭ E♭ B♭ F C G: a fifth below the tonic to five above. One step clockwise, E♭ major, keeps six of them and sharpens D♭.
 color: 8 of the 23 other triads are near A♭ (TD₁₂ < 5.5), and 3 of those are outside the key: A♭m, C and E. By the app’s own measure, they are the outside chords nearest home.
-moves: Alternate P and L from A♭ and after six chords you are back where you started: A♭ → A♭m → E → Em → C → Cm → A♭. This hexatonic cycle is a favorite of film composers.
+moves: Alternate P and L from A♭ and after six chords you are back where you started: A♭ → A♭m → E → Em → C → Cm → A♭. This is the hexatonic cycle; film scores use its steps, two or three chords at a time.
 v7: Any major or minor chord can be approached from its own V7.
 toAny: Click a chord to see the moves that lead to it in any key.
 readings: Click a chord to see which of its moves the key gives a meaning to.
@@ -2859,7 +2859,7 @@ td: The chord with the lowest TD₁₂ from A♭ is Fm (vi), at 3.17. A♭ → A
 scale: The tritone here is G–D♭; put E♭ under it and you get E♭7, the dominant 7th that resolves to A♭. Slide the outline one step right and you are in E♭ major: only one note changes, D♭ becomes D. Neighboring keys on the circle of fifths are neighbors on the map.
 circle: A♭ major is the arc D♭ A♭ E♭ B♭ F C G: a fifth below the tonic to five above. One step clockwise, E♭ major, keeps six of them and sharpens D♭.
 color: 8 of the 23 other triads are near A♭ (TD₁₂ < 5.5), and 3 of those are outside the key: A♭m, C and E. By the app’s own measure, they are the outside chords nearest home.
-moves: Alternate P and L from A♭ and after six chords you are back where you started: A♭ → A♭m → E → Em → C → Cm → A♭. This hexatonic cycle is a favorite of film composers.
+moves: Alternate P and L from A♭ and after six chords you are back where you started: A♭ → A♭m → E → Em → C → Cm → A♭. This is the hexatonic cycle; film scores use its steps, two or three chords at a time.
 v7: E♭7 → A♭ works from anywhere: whatever came before, E♭7 announces that A♭ is coming.
 toAny: E♭7 and A7 lead to A♭ in every key, and A♭m, Fm, Cm lead back by one flip. Below them, the home key decides which of these matter most, and adds its own.
 readings: All three of A♭’s moves read differently in A♭ major.
@@ -2939,7 +2939,7 @@ td: The chord with the lowest TD₁₂ from G♯m is B (♭III), at 3.17. G♯m 
 scale: G♯ minor (natural minor) has its relative major’s tritone, A♯–E, in ii°; for a real pull home, minor keys raise the 7th: D♯7 → G♯m. Slide the outline one step right and you are in D♯ minor: only one note changes, E becomes E♯. Neighboring keys on the circle of fifths are neighbors on the map.
 circle: G♯ minor is the arc E B F♯ C♯ G♯ D♯ A♯: four fifths below the tonic to two above. One step clockwise is D♯ minor, one step back C♯ minor: each keeps six of these notes.
 color: 8 of the 23 other triads are near G♯m (TD₁₂ < 5.5), and 3 of those are outside the key: G♯, Em and Cm. By the app’s own measure, they are the outside chords nearest home.
-moves: Alternate P and L from G♯m and after six chords you are back where you started: G♯m → G♯ → Cm → C → Em → E → G♯m. This hexatonic cycle is a favorite of film composers.
+moves: Alternate P and L from G♯m and after six chords you are back where you started: G♯m → G♯ → Cm → C → Em → E → G♯m. This is the hexatonic cycle; film scores use its steps, two or three chords at a time.
 v7: Any major or minor chord can be approached from its own V7.
 toAny: Click a chord to see the moves that lead to it in any key.
 readings: Click a chord to see which of its moves the key gives a meaning to.
@@ -2965,7 +2965,7 @@ td: The chord with the lowest TD₁₂ from G♯m is B (♭III), at 3.17. G♯m 
 scale: G♯ minor (natural minor) has its relative major’s tritone, A♯–E, in ii°; for a real pull home, minor keys raise the 7th: D♯7 → G♯m. Slide the outline one step right and you are in D♯ minor: only one note changes, E becomes E♯. Neighboring keys on the circle of fifths are neighbors on the map.
 circle: G♯ minor is the arc E B F♯ C♯ G♯ D♯ A♯: four fifths below the tonic to two above. One step clockwise is D♯ minor, one step back C♯ minor: each keeps six of these notes.
 color: 8 of the 23 other triads are near G♯m (TD₁₂ < 5.5), and 3 of those are outside the key: G♯, Em and Cm. By the app’s own measure, they are the outside chords nearest home.
-moves: Alternate P and L from G♯m and after six chords you are back where you started: G♯m → G♯ → Cm → C → Em → E → G♯m. This hexatonic cycle is a favorite of film composers.
+moves: Alternate P and L from G♯m and after six chords you are back where you started: G♯m → G♯ → Cm → C → Em → E → G♯m. This is the hexatonic cycle; film scores use its steps, two or three chords at a time.
 v7: D♯7 → G♯m works from anywhere: whatever came before, D♯7 announces that G♯m is coming.
 toAny: D♯7 and A7 lead to G♯m in every key, and G♯, B, E lead back by one flip. Below them, the home key decides which of these matter most, and adds its own.
 readings: Two of G♯m’s three moves read differently in G♯ minor.
@@ -2993,7 +2993,7 @@ td: The chord with the lowest TD₁₂ from G♯m is B (♭III), at 3.17. G♯m 
 scale: G♯ minor (natural minor) has its relative major’s tritone, A♯–E, in ii°; for a real pull home, minor keys raise the 7th: D♯7 → G♯m. Slide the outline one step right and you are in D♯ minor: only one note changes, E becomes E♯. Neighboring keys on the circle of fifths are neighbors on the map.
 circle: G♯ minor is the arc E B F♯ C♯ G♯ D♯ A♯: four fifths below the tonic to two above. One step clockwise is D♯ minor, one step back C♯ minor: each keeps six of these notes.
 color: 8 of the 23 other triads are near G♯m (TD₁₂ < 5.5), and 3 of those are outside the key: G♯, Em and Cm. By the app’s own measure, they are the outside chords nearest home.
-moves: Alternate P and L from G♯m and after six chords you are back where you started: G♯m → G♯ → Cm → C → Em → E → G♯m. This hexatonic cycle is a favorite of film composers.
+moves: Alternate P and L from G♯m and after six chords you are back where you started: G♯m → G♯ → Cm → C → Em → E → G♯m. This is the hexatonic cycle; film scores use its steps, two or three chords at a time.
 v7: Any major or minor chord can be approached from its own V7.
 toAny: Click a chord to see the moves that lead to it in any key.
 readings: Click a chord to see which of its moves the key gives a meaning to.
@@ -3019,7 +3019,7 @@ td: The chord with the lowest TD₁₂ from G♯m is B (♭III), at 3.17. G♯m 
 scale: G♯ minor (natural minor) has its relative major’s tritone, A♯–E, in ii°; for a real pull home, minor keys raise the 7th: D♯7 → G♯m. Slide the outline one step right and you are in D♯ minor: only one note changes, E becomes E♯. Neighboring keys on the circle of fifths are neighbors on the map.
 circle: G♯ minor is the arc E B F♯ C♯ G♯ D♯ A♯: four fifths below the tonic to two above. One step clockwise is D♯ minor, one step back C♯ minor: each keeps six of these notes.
 color: 8 of the 23 other triads are near G♯m (TD₁₂ < 5.5), and 3 of those are outside the key: G♯, Em and Cm. By the app’s own measure, they are the outside chords nearest home.
-moves: Alternate P and L from G♯m and after six chords you are back where you started: G♯m → G♯ → Cm → C → Em → E → G♯m. This hexatonic cycle is a favorite of film composers.
+moves: Alternate P and L from G♯m and after six chords you are back where you started: G♯m → G♯ → Cm → C → Em → E → G♯m. This is the hexatonic cycle; film scores use its steps, two or three chords at a time.
 v7: D♯7 → G♯m works from anywhere: whatever came before, D♯7 announces that G♯m is coming.
 toAny: D♯7 and A7 lead to G♯m in every key, and G♯, B, E lead back by one flip. Below them, the home key decides which of these matter most, and adds its own.
 readings: Two of G♯m’s three moves read differently in G♯ minor.
@@ -3101,7 +3101,7 @@ td: The chord with the lowest TD₁₂ from A is F♯m (vi), at 3.17. A → A♯
 scale: The tritone here is G♯–D; put E under it and you get E7, the dominant 7th that resolves to A. Slide the outline one step right and you are in E major: only one note changes, D becomes D♯. Neighboring keys on the circle of fifths are neighbors on the map.
 circle: A major is the arc D A E B F♯ C♯ G♯: a fifth below the tonic to five above. One step clockwise, E major, keeps six of them and sharpens D.
 color: 8 of the 23 other triads are near A (TD₁₂ < 5.5), and 3 of those are outside the key: Am, C♯ and F. By the app’s own measure, they are the outside chords nearest home.
-moves: Alternate P and L from A and after six chords you are back where you started: A → Am → F → Fm → C♯ → C♯m → A. This hexatonic cycle is a favorite of film composers.
+moves: Alternate P and L from A and after six chords you are back where you started: A → Am → F → Fm → C♯ → C♯m → A. This is the hexatonic cycle; film scores use its steps, two or three chords at a time.
 v7: Any major or minor chord can be approached from its own V7.
 toAny: Click a chord to see the moves that lead to it in any key.
 readings: Click a chord to see which of its moves the key gives a meaning to.
@@ -3128,7 +3128,7 @@ td: The chord with the lowest TD₁₂ from A is F♯m (vi), at 3.17. A → A♯
 scale: The tritone here is G♯–D; put E under it and you get E7, the dominant 7th that resolves to A. Slide the outline one step right and you are in E major: only one note changes, D becomes D♯. Neighboring keys on the circle of fifths are neighbors on the map.
 circle: A major is the arc D A E B F♯ C♯ G♯: a fifth below the tonic to five above. One step clockwise, E major, keeps six of them and sharpens D.
 color: 8 of the 23 other triads are near A (TD₁₂ < 5.5), and 3 of those are outside the key: Am, C♯ and F. By the app’s own measure, they are the outside chords nearest home.
-moves: Alternate P and L from A and after six chords you are back where you started: A → Am → F → Fm → C♯ → C♯m → A. This hexatonic cycle is a favorite of film composers.
+moves: Alternate P and L from A and after six chords you are back where you started: A → Am → F → Fm → C♯ → C♯m → A. This is the hexatonic cycle; film scores use its steps, two or three chords at a time.
 v7: E7 → A works from anywhere: whatever came before, E7 announces that A is coming.
 toAny: E7 and B♭7 lead to A in every key, and Am, F♯m, C♯m lead back by one flip. Below them, the home key decides which of these matter most, and adds its own.
 readings: All three of A’s moves read differently in A major.
@@ -3157,7 +3157,7 @@ td: The chord with the lowest TD₁₂ from A is F♯m (vi), at 3.17. A → A♯
 scale: The tritone here is G♯–D; put E under it and you get E7, the dominant 7th that resolves to A. Slide the outline one step right and you are in E major: only one note changes, D becomes D♯. Neighboring keys on the circle of fifths are neighbors on the map.
 circle: A major is the arc D A E B F♯ C♯ G♯: a fifth below the tonic to five above. One step clockwise, E major, keeps six of them and sharpens D.
 color: 8 of the 23 other triads are near A (TD₁₂ < 5.5), and 3 of those are outside the key: Am, C♯ and F. By the app’s own measure, they are the outside chords nearest home.
-moves: Alternate P and L from A and after six chords you are back where you started: A → Am → F → Fm → C♯ → C♯m → A. This hexatonic cycle is a favorite of film composers.
+moves: Alternate P and L from A and after six chords you are back where you started: A → Am → F → Fm → C♯ → C♯m → A. This is the hexatonic cycle; film scores use its steps, two or three chords at a time.
 v7: Any major or minor chord can be approached from its own V7.
 toAny: Click a chord to see the moves that lead to it in any key.
 readings: Click a chord to see which of its moves the key gives a meaning to.
@@ -3184,7 +3184,7 @@ td: The chord with the lowest TD₁₂ from A is F♯m (vi), at 3.17. A → A♯
 scale: The tritone here is G♯–D; put E under it and you get E7, the dominant 7th that resolves to A. Slide the outline one step right and you are in E major: only one note changes, D becomes D♯. Neighboring keys on the circle of fifths are neighbors on the map.
 circle: A major is the arc D A E B F♯ C♯ G♯: a fifth below the tonic to five above. One step clockwise, E major, keeps six of them and sharpens D.
 color: 8 of the 23 other triads are near A (TD₁₂ < 5.5), and 3 of those are outside the key: Am, C♯ and F. By the app’s own measure, they are the outside chords nearest home.
-moves: Alternate P and L from A and after six chords you are back where you started: A → Am → F → Fm → C♯ → C♯m → A. This hexatonic cycle is a favorite of film composers.
+moves: Alternate P and L from A and after six chords you are back where you started: A → Am → F → Fm → C♯ → C♯m → A. This is the hexatonic cycle; film scores use its steps, two or three chords at a time.
 v7: E7 → A works from anywhere: whatever came before, E7 announces that A is coming.
 toAny: E7 and B♭7 lead to A in every key, and Am, F♯m, C♯m lead back by one flip. Below them, the home key decides which of these matter most, and adds its own.
 readings: All three of A’s moves read differently in A major.
@@ -3267,7 +3267,7 @@ td: The chord with the lowest TD₁₂ from Am is C (♭III), at 3.17. Am → A�
 scale: A minor (natural minor) has its relative major’s tritone, B–F, in ii°; for a real pull home, minor keys raise the 7th: E7 → Am. Slide the outline one step right and you are in E minor: only one note changes, F becomes F♯. Neighboring keys on the circle of fifths are neighbors on the map.
 circle: A minor is the arc F C G D A E B: four fifths below the tonic to two above. One step clockwise is E minor, one step back D minor: each keeps six of these notes.
 color: 8 of the 23 other triads are near Am (TD₁₂ < 5.5), and 3 of those are outside the key: A, Fm and C♯m. By the app’s own measure, they are the outside chords nearest home.
-moves: Alternate P and L from Am and after six chords you are back where you started: Am → A → C♯m → C♯ → Fm → F → Am. This hexatonic cycle is a favorite of film composers.
+moves: Alternate P and L from Am and after six chords you are back where you started: Am → A → C♯m → C♯ → Fm → F → Am. This is the hexatonic cycle; film scores use its steps, two or three chords at a time.
 v7: Any major or minor chord can be approached from its own V7.
 toAny: Click a chord to see the moves that lead to it in any key.
 readings: Click a chord to see which of its moves the key gives a meaning to.
@@ -3294,7 +3294,7 @@ td: The chord with the lowest TD₁₂ from Am is C (♭III), at 3.17. Am → A�
 scale: A minor (natural minor) has its relative major’s tritone, B–F, in ii°; for a real pull home, minor keys raise the 7th: E7 → Am. Slide the outline one step right and you are in E minor: only one note changes, F becomes F♯. Neighboring keys on the circle of fifths are neighbors on the map.
 circle: A minor is the arc F C G D A E B: four fifths below the tonic to two above. One step clockwise is E minor, one step back D minor: each keeps six of these notes.
 color: 8 of the 23 other triads are near Am (TD₁₂ < 5.5), and 3 of those are outside the key: A, Fm and C♯m. By the app’s own measure, they are the outside chords nearest home.
-moves: Alternate P and L from Am and after six chords you are back where you started: Am → A → C♯m → C♯ → Fm → F → Am. This hexatonic cycle is a favorite of film composers.
+moves: Alternate P and L from Am and after six chords you are back where you started: Am → A → C♯m → C♯ → Fm → F → Am. This is the hexatonic cycle; film scores use its steps, two or three chords at a time.
 v7: E7 → Am works from anywhere: whatever came before, E7 announces that Am is coming.
 toAny: E7 and B♭7 lead to Am in every key, and A, C, F lead back by one flip. Below them, the home key decides which of these matter most, and adds its own.
 readings: Two of Am’s three moves read differently in A minor.
@@ -3323,7 +3323,7 @@ td: The chord with the lowest TD₁₂ from Am is C (♭III), at 3.17. Am → A�
 scale: A minor (natural minor) has its relative major’s tritone, B–F, in ii°; for a real pull home, minor keys raise the 7th: E7 → Am. Slide the outline one step right and you are in E minor: only one note changes, F becomes F♯. Neighboring keys on the circle of fifths are neighbors on the map.
 circle: A minor is the arc F C G D A E B: four fifths below the tonic to two above. One step clockwise is E minor, one step back D minor: each keeps six of these notes.
 color: 8 of the 23 other triads are near Am (TD₁₂ < 5.5), and 3 of those are outside the key: A, Fm and C♯m. By the app’s own measure, they are the outside chords nearest home.
-moves: Alternate P and L from Am and after six chords you are back where you started: Am → A → C♯m → C♯ → Fm → F → Am. This hexatonic cycle is a favorite of film composers.
+moves: Alternate P and L from Am and after six chords you are back where you started: Am → A → C♯m → C♯ → Fm → F → Am. This is the hexatonic cycle; film scores use its steps, two or three chords at a time.
 v7: Any major or minor chord can be approached from its own V7.
 toAny: Click a chord to see the moves that lead to it in any key.
 readings: Click a chord to see which of its moves the key gives a meaning to.
@@ -3350,7 +3350,7 @@ td: The chord with the lowest TD₁₂ from Am is C (♭III), at 3.17. Am → A�
 scale: A minor (natural minor) has its relative major’s tritone, B–F, in ii°; for a real pull home, minor keys raise the 7th: E7 → Am. Slide the outline one step right and you are in E minor: only one note changes, F becomes F♯. Neighboring keys on the circle of fifths are neighbors on the map.
 circle: A minor is the arc F C G D A E B: four fifths below the tonic to two above. One step clockwise is E minor, one step back D minor: each keeps six of these notes.
 color: 8 of the 23 other triads are near Am (TD₁₂ < 5.5), and 3 of those are outside the key: A, Fm and C♯m. By the app’s own measure, they are the outside chords nearest home.
-moves: Alternate P and L from Am and after six chords you are back where you started: Am → A → C♯m → C♯ → Fm → F → Am. This hexatonic cycle is a favorite of film composers.
+moves: Alternate P and L from Am and after six chords you are back where you started: Am → A → C♯m → C♯ → Fm → F → Am. This is the hexatonic cycle; film scores use its steps, two or three chords at a time.
 v7: E7 → Am works from anywhere: whatever came before, E7 announces that Am is coming.
 toAny: E7 and B♭7 lead to Am in every key, and A, C, F lead back by one flip. Below them, the home key decides which of these matter most, and adds its own.
 readings: Two of Am’s three moves read differently in A minor.
@@ -3431,7 +3431,7 @@ td: The chord with the lowest TD₁₂ from B♭ is Gm (vi), at 3.17. B♭ → B
 scale: The tritone here is A–E♭; put F under it and you get F7, the dominant 7th that resolves to B♭. Slide the outline one step right and you are in F major: only one note changes, E♭ becomes E. Neighboring keys on the circle of fifths are neighbors on the map.
 circle: B♭ major is the arc E♭ B♭ F C G D A: a fifth below the tonic to five above. One step clockwise, F major, keeps six of them and sharpens E♭.
 color: 8 of the 23 other triads are near B♭ (TD₁₂ < 5.5), and 3 of those are outside the key: B♭m, D and G♭. By the app’s own measure, they are the outside chords nearest home.
-moves: Alternate P and L from B♭ and after six chords you are back where you started: B♭ → B♭m → F♯ → F♯m → D → Dm → B♭. This hexatonic cycle is a favorite of film composers.
+moves: Alternate P and L from B♭ and after six chords you are back where you started: B♭ → B♭m → F♯ → F♯m → D → Dm → B♭. This is the hexatonic cycle; film scores use its steps, two or three chords at a time.
 v7: Any major or minor chord can be approached from its own V7.
 toAny: Click a chord to see the moves that lead to it in any key.
 readings: Click a chord to see which of its moves the key gives a meaning to.
@@ -3457,7 +3457,7 @@ td: The chord with the lowest TD₁₂ from B♭ is Gm (vi), at 3.17. B♭ → B
 scale: The tritone here is A–E♭; put F under it and you get F7, the dominant 7th that resolves to B♭. Slide the outline one step right and you are in F major: only one note changes, E♭ becomes E. Neighboring keys on the circle of fifths are neighbors on the map.
 circle: B♭ major is the arc E♭ B♭ F C G D A: a fifth below the tonic to five above. One step clockwise, F major, keeps six of them and sharpens E♭.
 color: 8 of the 23 other triads are near B♭ (TD₁₂ < 5.5), and 3 of those are outside the key: B♭m, D and G♭. By the app’s own measure, they are the outside chords nearest home.
-moves: Alternate P and L from B♭ and after six chords you are back where you started: B♭ → B♭m → F♯ → F♯m → D → Dm → B♭. This hexatonic cycle is a favorite of film composers.
+moves: Alternate P and L from B♭ and after six chords you are back where you started: B♭ → B♭m → F♯ → F♯m → D → Dm → B♭. This is the hexatonic cycle; film scores use its steps, two or three chords at a time.
 v7: F7 → B♭ works from anywhere: whatever came before, F7 announces that B♭ is coming.
 toAny: F7 and B7 lead to B♭ in every key, and B♭m, Gm, Dm lead back by one flip. Below them, the home key decides which of these matter most, and adds its own.
 readings: All three of B♭’s moves read differently in B♭ major.
@@ -3485,7 +3485,7 @@ td: The chord with the lowest TD₁₂ from B♭ is Gm (vi), at 3.17. B♭ → B
 scale: The tritone here is A–E♭; put F under it and you get F7, the dominant 7th that resolves to B♭. Slide the outline one step right and you are in F major: only one note changes, E♭ becomes E. Neighboring keys on the circle of fifths are neighbors on the map.
 circle: B♭ major is the arc E♭ B♭ F C G D A: a fifth below the tonic to five above. One step clockwise, F major, keeps six of them and sharpens E♭.
 color: 8 of the 23 other triads are near B♭ (TD₁₂ < 5.5), and 3 of those are outside the key: B♭m, D and G♭. By the app’s own measure, they are the outside chords nearest home.
-moves: Alternate P and L from B♭ and after six chords you are back where you started: B♭ → B♭m → F♯ → F♯m → D → Dm → B♭. This hexatonic cycle is a favorite of film composers.
+moves: Alternate P and L from B♭ and after six chords you are back where you started: B♭ → B♭m → F♯ → F♯m → D → Dm → B♭. This is the hexatonic cycle; film scores use its steps, two or three chords at a time.
 v7: Any major or minor chord can be approached from its own V7.
 toAny: Click a chord to see the moves that lead to it in any key.
 readings: Click a chord to see which of its moves the key gives a meaning to.
@@ -3511,7 +3511,7 @@ td: The chord with the lowest TD₁₂ from B♭ is Gm (vi), at 3.17. B♭ → B
 scale: The tritone here is A–E♭; put F under it and you get F7, the dominant 7th that resolves to B♭. Slide the outline one step right and you are in F major: only one note changes, E♭ becomes E. Neighboring keys on the circle of fifths are neighbors on the map.
 circle: B♭ major is the arc E♭ B♭ F C G D A: a fifth below the tonic to five above. One step clockwise, F major, keeps six of them and sharpens E♭.
 color: 8 of the 23 other triads are near B♭ (TD₁₂ < 5.5), and 3 of those are outside the key: B♭m, D and G♭. By the app’s own measure, they are the outside chords nearest home.
-moves: Alternate P and L from B♭ and after six chords you are back where you started: B♭ → B♭m → F♯ → F♯m → D → Dm → B♭. This hexatonic cycle is a favorite of film composers.
+moves: Alternate P and L from B♭ and after six chords you are back where you started: B♭ → B♭m → F♯ → F♯m → D → Dm → B♭. This is the hexatonic cycle; film scores use its steps, two or three chords at a time.
 v7: F7 → B♭ works from anywhere: whatever came before, F7 announces that B♭ is coming.
 toAny: F7 and B7 lead to B♭ in every key, and B♭m, Gm, Dm lead back by one flip. Below them, the home key decides which of these matter most, and adds its own.
 readings: All three of B♭’s moves read differently in B♭ major.
@@ -3591,7 +3591,7 @@ td: The chord with the lowest TD₁₂ from B♭m is D♭ (♭III), at 3.17. B�
 scale: B♭ minor (natural minor) has its relative major’s tritone, C–G♭, in ii°; for a real pull home, minor keys raise the 7th: F7 → B♭m. Slide the outline one step right and you are in F minor: only one note changes, G♭ becomes G. Neighboring keys on the circle of fifths are neighbors on the map.
 circle: B♭ minor is the arc G♭ D♭ A♭ E♭ B♭ F C: four fifths below the tonic to two above. One step clockwise is F minor, one step back E♭ minor (listed here as D♯ minor): each keeps six of these notes.
 color: 8 of the 23 other triads are near B♭m (TD₁₂ < 5.5), and 3 of those are outside the key: B♭, G♭m and Dm. By the app’s own measure, they are the outside chords nearest home.
-moves: Alternate P and L from B♭m and after six chords you are back where you started: B♭m → B♭ → Dm → D → G♭m → G♭ → B♭m. This hexatonic cycle is a favorite of film composers.
+moves: Alternate P and L from B♭m and after six chords you are back where you started: B♭m → B♭ → Dm → D → G♭m → G♭ → B♭m. This is the hexatonic cycle; film scores use its steps, two or three chords at a time.
 v7: Any major or minor chord can be approached from its own V7.
 toAny: Click a chord to see the moves that lead to it in any key.
 readings: Click a chord to see which of its moves the key gives a meaning to.
@@ -3617,7 +3617,7 @@ td: The chord with the lowest TD₁₂ from B♭m is D♭ (♭III), at 3.17. B�
 scale: B♭ minor (natural minor) has its relative major’s tritone, C–G♭, in ii°; for a real pull home, minor keys raise the 7th: F7 → B♭m. Slide the outline one step right and you are in F minor: only one note changes, G♭ becomes G. Neighboring keys on the circle of fifths are neighbors on the map.
 circle: B♭ minor is the arc G♭ D♭ A♭ E♭ B♭ F C: four fifths below the tonic to two above. One step clockwise is F minor, one step back E♭ minor (listed here as D♯ minor): each keeps six of these notes.
 color: 8 of the 23 other triads are near B♭m (TD₁₂ < 5.5), and 3 of those are outside the key: B♭, G♭m and Dm. By the app’s own measure, they are the outside chords nearest home.
-moves: Alternate P and L from B♭m and after six chords you are back where you started: B♭m → B♭ → Dm → D → G♭m → G♭ → B♭m. This hexatonic cycle is a favorite of film composers.
+moves: Alternate P and L from B♭m and after six chords you are back where you started: B♭m → B♭ → Dm → D → G♭m → G♭ → B♭m. This is the hexatonic cycle; film scores use its steps, two or three chords at a time.
 v7: F7 → B♭m works from anywhere: whatever came before, F7 announces that B♭m is coming.
 toAny: F7 and B7 lead to B♭m in every key, and B♭, D♭, G♭ lead back by one flip. Below them, the home key decides which of these matter most, and adds its own.
 readings: Two of B♭m’s three moves read differently in B♭ minor.
@@ -3645,7 +3645,7 @@ td: The chord with the lowest TD₁₂ from B♭m is D♭ (♭III), at 3.17. B�
 scale: B♭ minor (natural minor) has its relative major’s tritone, C–G♭, in ii°; for a real pull home, minor keys raise the 7th: F7 → B♭m. Slide the outline one step right and you are in F minor: only one note changes, G♭ becomes G. Neighboring keys on the circle of fifths are neighbors on the map.
 circle: B♭ minor is the arc G♭ D♭ A♭ E♭ B♭ F C: four fifths below the tonic to two above. One step clockwise is F minor, one step back E♭ minor (listed here as D♯ minor): each keeps six of these notes.
 color: 8 of the 23 other triads are near B♭m (TD₁₂ < 5.5), and 3 of those are outside the key: B♭, G♭m and Dm. By the app’s own measure, they are the outside chords nearest home.
-moves: Alternate P and L from B♭m and after six chords you are back where you started: B♭m → B♭ → Dm → D → G♭m → G♭ → B♭m. This hexatonic cycle is a favorite of film composers.
+moves: Alternate P and L from B♭m and after six chords you are back where you started: B♭m → B♭ → Dm → D → G♭m → G♭ → B♭m. This is the hexatonic cycle; film scores use its steps, two or three chords at a time.
 v7: Any major or minor chord can be approached from its own V7.
 toAny: Click a chord to see the moves that lead to it in any key.
 readings: Click a chord to see which of its moves the key gives a meaning to.
@@ -3671,7 +3671,7 @@ td: The chord with the lowest TD₁₂ from B♭m is D♭ (♭III), at 3.17. B�
 scale: B♭ minor (natural minor) has its relative major’s tritone, C–G♭, in ii°; for a real pull home, minor keys raise the 7th: F7 → B♭m. Slide the outline one step right and you are in F minor: only one note changes, G♭ becomes G. Neighboring keys on the circle of fifths are neighbors on the map.
 circle: B♭ minor is the arc G♭ D♭ A♭ E♭ B♭ F C: four fifths below the tonic to two above. One step clockwise is F minor, one step back E♭ minor (listed here as D♯ minor): each keeps six of these notes.
 color: 8 of the 23 other triads are near B♭m (TD₁₂ < 5.5), and 3 of those are outside the key: B♭, G♭m and Dm. By the app’s own measure, they are the outside chords nearest home.
-moves: Alternate P and L from B♭m and after six chords you are back where you started: B♭m → B♭ → Dm → D → G♭m → G♭ → B♭m. This hexatonic cycle is a favorite of film composers.
+moves: Alternate P and L from B♭m and after six chords you are back where you started: B♭m → B♭ → Dm → D → G♭m → G♭ → B♭m. This is the hexatonic cycle; film scores use its steps, two or three chords at a time.
 v7: F7 → B♭m works from anywhere: whatever came before, F7 announces that B♭m is coming.
 toAny: F7 and B7 lead to B♭m in every key, and B♭, D♭, G♭ lead back by one flip. Below them, the home key decides which of these matter most, and adds its own.
 readings: Two of B♭m’s three moves read differently in B♭ minor.
@@ -3753,7 +3753,7 @@ td: The chord with the lowest TD₁₂ from B is G♯m (vi), at 3.17. B → Cm m
 scale: The tritone here is A♯–E; put F♯ under it and you get F♯7, the dominant 7th that resolves to B. Slide the outline one step right and you are in F♯ major: only one note changes, E becomes E♯. Neighboring keys on the circle of fifths are neighbors on the map.
 circle: B major is the arc E B F♯ C♯ G♯ D♯ A♯: a fifth below the tonic to five above. One step clockwise, F♯ major, keeps six of them and sharpens E.
 color: 8 of the 23 other triads are near B (TD₁₂ < 5.5), and 3 of those are outside the key: Bm, D♯ and G. By the app’s own measure, they are the outside chords nearest home.
-moves: Alternate P and L from B and after six chords you are back where you started: B → Bm → G → Gm → D♯ → D♯m → B. This hexatonic cycle is a favorite of film composers.
+moves: Alternate P and L from B and after six chords you are back where you started: B → Bm → G → Gm → D♯ → D♯m → B. This is the hexatonic cycle; film scores use its steps, two or three chords at a time.
 v7: Any major or minor chord can be approached from its own V7.
 toAny: Click a chord to see the moves that lead to it in any key.
 readings: Click a chord to see which of its moves the key gives a meaning to.
@@ -3780,7 +3780,7 @@ td: The chord with the lowest TD₁₂ from B is G♯m (vi), at 3.17. B → Cm m
 scale: The tritone here is A♯–E; put F♯ under it and you get F♯7, the dominant 7th that resolves to B. Slide the outline one step right and you are in F♯ major: only one note changes, E becomes E♯. Neighboring keys on the circle of fifths are neighbors on the map.
 circle: B major is the arc E B F♯ C♯ G♯ D♯ A♯: a fifth below the tonic to five above. One step clockwise, F♯ major, keeps six of them and sharpens E.
 color: 8 of the 23 other triads are near B (TD₁₂ < 5.5), and 3 of those are outside the key: Bm, D♯ and G. By the app’s own measure, they are the outside chords nearest home.
-moves: Alternate P and L from B and after six chords you are back where you started: B → Bm → G → Gm → D♯ → D♯m → B. This hexatonic cycle is a favorite of film composers.
+moves: Alternate P and L from B and after six chords you are back where you started: B → Bm → G → Gm → D♯ → D♯m → B. This is the hexatonic cycle; film scores use its steps, two or three chords at a time.
 v7: F♯7 → B works from anywhere: whatever came before, F♯7 announces that B is coming.
 toAny: F♯7 and C7 lead to B in every key, and Bm, G♯m, D♯m lead back by one flip. Below them, the home key decides which of these matter most, and adds its own.
 readings: All three of B’s moves read differently in B major.
@@ -3809,7 +3809,7 @@ td: The chord with the lowest TD₁₂ from B is G♯m (vi), at 3.17. B → Cm m
 scale: The tritone here is A♯–E; put F♯ under it and you get F♯7, the dominant 7th that resolves to B. Slide the outline one step right and you are in F♯ major: only one note changes, E becomes E♯. Neighboring keys on the circle of fifths are neighbors on the map.
 circle: B major is the arc E B F♯ C♯ G♯ D♯ A♯: a fifth below the tonic to five above. One step clockwise, F♯ major, keeps six of them and sharpens E.
 color: 8 of the 23 other triads are near B (TD₁₂ < 5.5), and 3 of those are outside the key: Bm, D♯ and G. By the app’s own measure, they are the outside chords nearest home.
-moves: Alternate P and L from B and after six chords you are back where you started: B → Bm → G → Gm → D♯ → D♯m → B. This hexatonic cycle is a favorite of film composers.
+moves: Alternate P and L from B and after six chords you are back where you started: B → Bm → G → Gm → D♯ → D♯m → B. This is the hexatonic cycle; film scores use its steps, two or three chords at a time.
 v7: Any major or minor chord can be approached from its own V7.
 toAny: Click a chord to see the moves that lead to it in any key.
 readings: Click a chord to see which of its moves the key gives a meaning to.
@@ -3836,7 +3836,7 @@ td: The chord with the lowest TD₁₂ from B is G♯m (vi), at 3.17. B → Cm m
 scale: The tritone here is A♯–E; put F♯ under it and you get F♯7, the dominant 7th that resolves to B. Slide the outline one step right and you are in F♯ major: only one note changes, E becomes E♯. Neighboring keys on the circle of fifths are neighbors on the map.
 circle: B major is the arc E B F♯ C♯ G♯ D♯ A♯: a fifth below the tonic to five above. One step clockwise, F♯ major, keeps six of them and sharpens E.
 color: 8 of the 23 other triads are near B (TD₁₂ < 5.5), and 3 of those are outside the key: Bm, D♯ and G. By the app’s own measure, they are the outside chords nearest home.
-moves: Alternate P and L from B and after six chords you are back where you started: B → Bm → G → Gm → D♯ → D♯m → B. This hexatonic cycle is a favorite of film composers.
+moves: Alternate P and L from B and after six chords you are back where you started: B → Bm → G → Gm → D♯ → D♯m → B. This is the hexatonic cycle; film scores use its steps, two or three chords at a time.
 v7: F♯7 → B works from anywhere: whatever came before, F♯7 announces that B is coming.
 toAny: F♯7 and C7 lead to B in every key, and Bm, G♯m, D♯m lead back by one flip. Below them, the home key decides which of these matter most, and adds its own.
 readings: All three of B’s moves read differently in B major.
@@ -3919,7 +3919,7 @@ td: The chord with the lowest TD₁₂ from Bm is D (♭III), at 3.17. Bm → B�
 scale: B minor (natural minor) has its relative major’s tritone, C♯–G, in ii°; for a real pull home, minor keys raise the 7th: F♯7 → Bm. Slide the outline one step right and you are in F♯ minor: only one note changes, G becomes G♯. Neighboring keys on the circle of fifths are neighbors on the map.
 circle: B minor is the arc G D A E B F♯ C♯: four fifths below the tonic to two above. One step clockwise is F♯ minor, one step back E minor: each keeps six of these notes.
 color: 8 of the 23 other triads are near Bm (TD₁₂ < 5.5), and 3 of those are outside the key: B, Gm and D♯m. By the app’s own measure, they are the outside chords nearest home.
-moves: Alternate P and L from Bm and after six chords you are back where you started: Bm → B → E♭m → E♭ → Gm → G → Bm. This hexatonic cycle is a favorite of film composers.
+moves: Alternate P and L from Bm and after six chords you are back where you started: Bm → B → E♭m → E♭ → Gm → G → Bm. This is the hexatonic cycle; film scores use its steps, two or three chords at a time.
 v7: Any major or minor chord can be approached from its own V7.
 toAny: Click a chord to see the moves that lead to it in any key.
 readings: Click a chord to see which of its moves the key gives a meaning to.
@@ -3946,7 +3946,7 @@ td: The chord with the lowest TD₁₂ from Bm is D (♭III), at 3.17. Bm → B�
 scale: B minor (natural minor) has its relative major’s tritone, C♯–G, in ii°; for a real pull home, minor keys raise the 7th: F♯7 → Bm. Slide the outline one step right and you are in F♯ minor: only one note changes, G becomes G♯. Neighboring keys on the circle of fifths are neighbors on the map.
 circle: B minor is the arc G D A E B F♯ C♯: four fifths below the tonic to two above. One step clockwise is F♯ minor, one step back E minor: each keeps six of these notes.
 color: 8 of the 23 other triads are near Bm (TD₁₂ < 5.5), and 3 of those are outside the key: B, Gm and D♯m. By the app’s own measure, they are the outside chords nearest home.
-moves: Alternate P and L from Bm and after six chords you are back where you started: Bm → B → E♭m → E♭ → Gm → G → Bm. This hexatonic cycle is a favorite of film composers.
+moves: Alternate P and L from Bm and after six chords you are back where you started: Bm → B → E♭m → E♭ → Gm → G → Bm. This is the hexatonic cycle; film scores use its steps, two or three chords at a time.
 v7: F♯7 → Bm works from anywhere: whatever came before, F♯7 announces that Bm is coming.
 toAny: F♯7 and C7 lead to Bm in every key, and B, D, G lead back by one flip. Below them, the home key decides which of these matter most, and adds its own.
 readings: Two of Bm’s three moves read differently in B minor.
@@ -3975,7 +3975,7 @@ td: The chord with the lowest TD₁₂ from Bm is D (♭III), at 3.17. Bm → B�
 scale: B minor (natural minor) has its relative major’s tritone, C♯–G, in ii°; for a real pull home, minor keys raise the 7th: F♯7 → Bm. Slide the outline one step right and you are in F♯ minor: only one note changes, G becomes G♯. Neighboring keys on the circle of fifths are neighbors on the map.
 circle: B minor is the arc G D A E B F♯ C♯: four fifths below the tonic to two above. One step clockwise is F♯ minor, one step back E minor: each keeps six of these notes.
 color: 8 of the 23 other triads are near Bm (TD₁₂ < 5.5), and 3 of those are outside the key: B, Gm and D♯m. By the app’s own measure, they are the outside chords nearest home.
-moves: Alternate P and L from Bm and after six chords you are back where you started: Bm → B → E♭m → E♭ → Gm → G → Bm. This hexatonic cycle is a favorite of film composers.
+moves: Alternate P and L from Bm and after six chords you are back where you started: Bm → B → E♭m → E♭ → Gm → G → Bm. This is the hexatonic cycle; film scores use its steps, two or three chords at a time.
 v7: Any major or minor chord can be approached from its own V7.
 toAny: Click a chord to see the moves that lead to it in any key.
 readings: Click a chord to see which of its moves the key gives a meaning to.
@@ -4002,7 +4002,7 @@ td: The chord with the lowest TD₁₂ from Bm is D (♭III), at 3.17. Bm → B�
 scale: B minor (natural minor) has its relative major’s tritone, C♯–G, in ii°; for a real pull home, minor keys raise the 7th: F♯7 → Bm. Slide the outline one step right and you are in F♯ minor: only one note changes, G becomes G♯. Neighboring keys on the circle of fifths are neighbors on the map.
 circle: B minor is the arc G D A E B F♯ C♯: four fifths below the tonic to two above. One step clockwise is F♯ minor, one step back E minor: each keeps six of these notes.
 color: 8 of the 23 other triads are near Bm (TD₁₂ < 5.5), and 3 of those are outside the key: B, Gm and D♯m. By the app’s own measure, they are the outside chords nearest home.
-moves: Alternate P and L from Bm and after six chords you are back where you started: Bm → B → E♭m → E♭ → Gm → G → Bm. This hexatonic cycle is a favorite of film composers.
+moves: Alternate P and L from Bm and after six chords you are back where you started: Bm → B → E♭m → E♭ → Gm → G → Bm. This is the hexatonic cycle; film scores use its steps, two or three chords at a time.
 v7: F♯7 → Bm works from anywhere: whatever came before, F♯7 announces that Bm is coming.
 toAny: F♯7 and C7 lead to Bm in every key, and B, D, G lead back by one flip. Below them, the home key decides which of these matter most, and adds its own.
 readings: Two of Bm’s three moves read differently in B minor.

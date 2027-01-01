@@ -11,7 +11,7 @@
   "never_in_app_text": {
     "\\bthe book('s|’s) (rule|map|own|numbers?|terms?|table)\\b|\\b(matches|per|as in) the book\\b|\\bthe book (says|calls|gives)\\b|Harmonic Grid": "cites Zahid's Harmonic Grid book, which is not a source (CLAUDE.md, What counts as correct); the app's own book (F30, src/book/) is named freely",
     "\\bZahid\\b": "names the author's private notes as a source",
-    "\\bsrc/|\\breference/|\\.ts\\b|\\.json\\b": "a developer path in text a user reads",
+    "\\bsrc/|\\breference/|\\.ts\\b|(?<!\\})\\.json\\b": "a developer path in text a user reads",
     "(?-i:\\bHarmonica\\b)": "the app's old name (it is Tonnetz since 2026-12-13, decision 14); harmonica the instrument is fine",
     "\\bby ear\\b|\\bto the ear\\b|\\bfor the ear\\b|what the ear hears": "tonal distance (TD) is this app's own model, not a measure of what listeners hear (decision 6, S2); TD is introduced with decision 6's sentence",
     "(?<!\\[\\[)\\bfundamentals\\b|\\bon each fundamental\\b": "decision 7 (S3): the roots of I, IV and V are 'the three roots (I, IV, V)'; 'fundamental' only for harmonic 1 of a tone",

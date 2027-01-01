@@ -315,7 +315,7 @@ describe('THEORY-8: a dominant 7sus4 keeps the key’s Mixolydian (the fresh rea
 });
 
 // RR3.4 (G7, G14): the Blues view's scales
-import { blues } from '../src/view/theory';
+import { blues } from '../src/models/blues';
 const BLUES_ROOTS = ['C', 'D♭', 'D', 'E♭', 'E', 'F', 'F♯', 'G', 'A♭', 'A', 'B♭', 'B'];
 describe('G7, G14: the Blues view’s scales', () => {
   it('12 blues keys × I7, IV7, V7: the chord’s own scale is its root’s Mixolydian, never one read from a minor key', () => {

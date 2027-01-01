@@ -54,7 +54,7 @@ describe('one set of models for everything that is said (SAY-10)', () => {
   const outside = [...rel('view'), ...rel('book'), ...rel('book/figures')], all = [...outside, ...rel('models')], who = (re: RegExp, l = all) => l.filter(([, s]) => re.test(s)).map(([f]) => f);
   it('the models lean on the core and on each other only, from the written note up, and on no page', () => {
     for (const [f, s] of rel('models')) { expect([...s.matchAll(/from '([^']+)'/g)].map(m => m[1]).filter(x => !/^\.\/\w+$|^\.\.\/core\/cd$/.test(x)), f).toEqual([]); expect(s, f).not.toMatch(/\bdocument\b|\bwindow\.|localStorage/); }
-    const ORDER = ['note', 'scales', 'numerals', 'pitch', 'chordTypes', 'chordText', 'facts', 'moves', 'naming', 'grips', 'voicings', 'instrument', 'chordScale'];
+    const ORDER = ['note', 'scales', 'numerals', 'pitch', 'chordTypes', 'chordText', 'facts', 'moves', 'naming', 'grips', 'voicings', 'instrument', 'chordScale', 'blues', 'bluesContext', 'bluesMoves'];
     expect(MODELS.map(f => f.replace('.ts', '')).sort()).toEqual([...ORDER].sort());
     for (const f of ORDER) for (const on of imports(`${f}.ts`).filter(x => x !== 'cd' && x !== 'core')) expect(ORDER.indexOf(on), `${f} leans on ${on}`).toBeLessThan(ORDER.indexOf(f));
   });
@@ -63,13 +63,16 @@ describe('one set of models for everything that is said (SAY-10)', () => {
     expect(who(/'C', ?'(C♯|D♭)', ?'D'|'A', ?'(A♯|B♭)', ?'B'/)).toEqual(['models/note.ts', 'models/scales.ts'].filter(f => who(/'C', ?'(C♯|D♭)'/).includes(f)));
     expect(who(/\[0, ?2, ?4, ?5, ?7, ?9, ?11\]/)).toEqual(['models/note.ts']);
     expect(who(/\[0, ?2, ?3, ?5, ?7, ?8, ?1[01]\]/)).toEqual(['models/scales.ts']);
-    expect(who(/'I', ?'II', ?'III'/)).toEqual(['models/numerals.ts']);
+    expect(who(/'I', ?'(♭II', ?')?II', ?'(♭III', ?')?III'/)).toEqual(['models/numerals.ts']);
+    // (the blues' scale, its pentatonics and its form: F339)
+    expect(who(/\[0, ?3, ?5, ?(6, ?)?7, ?10\]|\[0, ?2, ?4, ?7, ?9\]/)).toEqual(['models/scales.ts']); expect(who(/0, 0, 0, 0, 1, 1, 0, 0/)).toEqual(['models/blues.ts']);
+    expect(who(/'1', ?'♭3', ?'4', ?('♭5', ?)?'5', ?'♭7'/)).toEqual(['models/blues.ts']);
     expect(who(/40, ?45, ?50|'E', ?'A', ?'D', ?'G'/)).toEqual(['models/pitch.ts']);
     expect(who(/\b440 \* 2|\/ 440\)|\b261\.6|A4 = 440/)).toEqual(['models/pitch.ts']);
   });
   it('no one outside reads a letter, a sharp or an octave by hand', () => {
     expect(who(/\|♯♯\|♭♭|♯♯\|♭♭\||E♯\|B♯|\[EB\]♯/, outside)).toEqual([]);
     expect(who(/\/ ?12\) ?- ?1\b/)).toEqual(['models/pitch.ts']);
-    for (const f of ['pcOf', 'spellUp', 'plainName', 'pretty', 'midiHz', 'pitchName', 'tonicName', 'keyNotes', 'scaleOf', 'numeralOf', 'calledIn', 'nameIn', 'noteIn', 'degreeOver']) expect(who(new RegExp(`(?:function|const) ${f}\\b|, ${f} = (?!\\[)`), outside).filter(x => !(f === 'scaleOf' && x.startsWith('book/'))), f).toEqual([]);
+    for (const f of ['pcOf', 'spellUp', 'plainName', 'pretty', 'midiHz', 'pitchName', 'tonicName', 'keyNotes', 'scaleOf', 'numeralOf', 'calledIn', 'nameIn', 'noteIn', 'degreeOver', 'bluesRoot', 'harmonicOf', 'markOf', 'noteInBlues', 'chordInBlues', 'bluesMoves']) expect(who(new RegExp(`(?:function|const) ${f}\\b|, ${f} = (?!\\[)`), outside).filter(x => !(f === 'scaleOf' && x.startsWith('book/'))), f).toEqual([]);
   });
 });

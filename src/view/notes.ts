@@ -23,14 +23,14 @@ const cents = ([n, d]: [number, number]) => Math.round(1200 * Math.log2(n / d));
 const OFF: Record<'' | 'm', Record<number, [string, string][]>> = {
   '': {
     1: [['♭2', 'the Neapolitan’s root and the Phrygian color'], ['♯1', 'it leads up to 2: the 3rd of V7/ii']],
-    3: [['♭3', 'the blue note, and the 3rd of the parallel minor (modal mixture: i, ♭III, ♭VI)']],
+    3: [['♭3', 'the blue note, and the 3rd of the parallel minor (modal mixture: i, ♭III, ♭VI)'], ['♯2', 'it leads up to 3: the 3rd of V7/iii']],
     6: [['♯4', 'the Lydian 4th, and the leading tone of V: the 3rd of V7/V'], ['♭5', 'the blues’ passing note']],
     8: [['♭6', 'borrowed from the parallel minor (iv, ♭VI)'], ['♯5', 'it leads up to 6: the 3rd of V7/vi']],
     10: [['♭7', 'the Mixolydian 7th and the blues’ ♭7; the root of the borrowed ♭VII (♭VII → I, sometimes called the Mixolydian cadence), and the 7th of I7 (V7/IV)']],
   },
   m: {
     1: [['♭2', 'the Neapolitan’s root (♭II) and the Phrygian color']],
-    4: [['3', 'the Picardy third: the parallel major’s 3rd']],
+    4: [['3', 'the Picardy third, the parallel major’s 3rd; and the 3rd of V7/iv, where it leads up to 4']],
     6: [['♭5', 'the blue note'], ['♯4', 'it leads up to 5: the 3rd of V7/V']],
     9: [['6', 'the raised 6th of melodic minor and Dorian: it makes iv major (IV)']],
     11: [['7', 'the raised 7th of harmonic minor: the leading tone, a half step below home. It makes V and V7, the real pull home']],

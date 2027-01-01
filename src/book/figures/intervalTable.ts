@@ -50,7 +50,7 @@ export function reading(f: number, ratio: Ratio): Reading {
 /** the harmonic mark of fret f, one per row, as players read it: the note as the root's harmonic first (from the
  *  ratio, note/root with odd parts n and 1, n ≤ 9; the octave is harmonic 2), then harmonic 7 near its fret (12-TET:
  *  round(1200·log₂7) mod 12 = 10; no 5-limit ratio holds it), then the root as the note's harmonic (odd parts 1 and n).
- *  So the ♭7 reads as near harmonic 7, the dominant 7th's and the blues', not as "the root is its harmonic 9" (16/9),
+ *  So the ♭7 reads as near harmonic 7, where a dominant 7th fits one series, not as "the root is its harmonic 9" (16/9),
  *  which is true but no player says (F55). */
 export function marksOf(f: number, [n, d]: Ratio): Mark[] {
   if (f === 12) return [{ kind: 'up', n: 2 }];
@@ -89,7 +89,7 @@ export const NOTES: [string, string, string, string][] = [
   ['From 3s and 5s alone, as on the map: the ', '5-limit lattice', 'fiveLimit', '. The simplest such ratio near the fret.'],
   ['The larger odd number left once the 2s are struck out (6/5 → 5). Smaller is simpler. ', 'TD₁₂', 'td', ' prices by it.'],
   ['Harmonics 1 to 9, as in the ', 'fit rule', 'fit', '. A parent: a note the root is a harmonic of (over C: F and A♭). Siblings share a parent: C and A under F, C and E♭ under A♭.'],
-  ['Two pure notes lie near this fret: 16/9 (3.9¢ below) and harmonic 7, 7/4 (31.2¢ below). The ', 'blues', 'harmonic7', '’ 7th, and a dominant 7th’s, are commonly heard leaning to harmonic 7.'],
+  ['Two pure notes lie near this fret: 16/9 (3.9¢ below) and harmonic 7, 7/4 (31.2¢ below). The ', 'blues', 'harmonic7', '’ 7th is no one pitch; barbershop singers tune theirs to harmonic 7.'],
   ['No harmonic tie to the root. In a dominant 7th it ', 'pulls', 'tritone', '.'],
 ];
 

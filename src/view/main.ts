@@ -43,9 +43,10 @@ import { scaleTip } from './scaleTip';
 import { askOther, askShape, neckAsks, bluesScale, modeScale, placeNeckLegend, renderDock, shapeDrawn, type NeckMarks } from './neckDock';
 import type { Quality } from '../models/numerals';
 import type { BluesPreview } from './bluesPanel';
-import { bluesNumeral, bluesTriadNames, chordInBlues, inThree } from './bluesContext';
+import { bluesNumeral, bluesTriadNames, chordInBlues, inThree } from '../models/bluesContext';
 import { INTERVALS, spellUp, intervalNote, pcOf, pretty } from '../models/note';
-import { TD_IS, blues, fitOver, markOver, moves, moveTip, qualityName, triadAt, triadName, spelledAs, type Move, type Triad } from './theory';
+import { TD_IS, moves, moveTip, qualityName, triadAt, triadName, spelledAs, type Move, type Triad } from './theory';
+import { blues, bluesRoot, fitOver, markOver } from '../models/blues';
 import { panZoom, slideMs, type Limit } from './panzoom';
 import { fadeOver } from './fadeOver';
 import { around, aroundNote, aroundRun, homeNear, keyWindow, rowAt, seam, seamRows, torusModel, turnOf, type Window as TorusWindow } from './torus';
@@ -227,7 +228,7 @@ const pickPane = H('div', { class: 'pane pane-pick' }), homePane = H('div', { cl
 const panel = H('aside', { class: 'panel', 'aria-live': 'polite' }, pickPane, homePane);
 // the Key and Blues basics: articles in the knowledge base, drawn live for the home on screen
 setWidget('keyBasics', el => { const of = [el, tonicName(mapRoot(...home), ''), { name: tonicName(...home), minor: home[1] === 'm' }] as const; void import('./keyBasics').then(m => m.renderKeyBasics(...of)); });
-setWidget('bluesBasics', el => { const of = { root: bluesRoot(), chord: bluesChord }; void import('./bluesPanel').then(m => m.renderBluesBasics(el, of)); });
+setWidget('bluesBasics', el => { const of = { root: bluesHome(), chord: bluesChord }; void import('./bluesPanel').then(m => m.renderBluesBasics(el, of)); });
 // the intervals at a glance: the book's own table (Chapter 5, F37), the same component in the lookup
 
 // ---------------------------------------------------------------- the dock
@@ -290,7 +291,7 @@ function sizeBy(grip: HTMLElement, height: () => number, set: (h: number | null)
 }
 sizeBy(dockGrip, () => dockBody.getBoundingClientRect().height, h => { settings.dockH = h === null ? null : Math.round(h); fitPanels(); });
 sizeBy(compGrip, () => compRows, h => { settings.compH = h === null ? null : Math.max(60, Math.round(h)); composer.fit(); fitPanels(); });
-const tonicSounding = (up: number) => settings.mode === 'blues' ? NAMES[mod(home[0] + up, 12)] : tonicName(mod(home[0] + up, 12), home[1], home[2]) + (home[2] ? '' : home[1]);
+const tonicSounding = (up: number) => settings.mode === 'blues' ? bluesRoot(home[0] + up) : tonicName(mod(home[0] + up, 12), home[1], home[2]) + (home[2] ? '' : home[1]);
 /** the Composer's rows in sight, in px, and what they are by default */
 let compRows = 0, compUsual = 0;
 /** how tall the Composer's rows stand: by default three at most, then they scroll, and fewer where the map would lose the key's
@@ -436,7 +437,7 @@ const drawScale = () => renderDock(scaleBox, {
 // or V7); the lead over it is in the right panel
 const drawBluesNeck = () => {
   // the chord: the one on display (a move or a row picked, a chord clicked), else the one of the three picked out
-  const root = bluesRoot(), b = blues(root), r = bluesChord === null ? null : readChord(b.chords[bluesChord].name);
+  const root = bluesHome(), b = blues(root), r = bluesChord === null ? null : readChord(b.chords[bluesChord].name);
   renderDock(scaleBox, {
     T: spellUp(root, 2, 3), home: { name: root, minor: true }, key: { tonic: root, kind: 'm' },
     keyName: `${root} blues`, chord: cardChord ?? (r?.ok ? r.chord : null),
@@ -470,7 +471,7 @@ let fitting: typeof import('./fits') | null = null; { const get = () => void imp
 let tour: import('./tour').Tour | null = null, composerPicks = false, /** the chord chosen in the song, as the song writes it: its letters are the user's, C♭ and not B (SPELL-1, F332) */ asSong: TypedChord | null = null;
 const showShape = (c: TypedChord, grip: import('../models/grips').Frets | null) => { askShape(c, grip); composerPicks = true; asSong = c; chooseChord(c); composerPicks = false; };
 const composer = makeComposer({
-  read: () => ({ key: settings.mode === 'blues' ? { tonic: bluesRoot(), kind: 'm' } : keyOf(), lv: settings.level, open: settings.composerOpen, blues: settings.mode === 'blues' }),
+  read: () => ({ key: settings.mode === 'blues' ? { tonic: bluesHome(), kind: 'm' } : keyOf(), lv: settings.level, open: settings.composerOpen, blues: settings.mode === 'blues' }),
   offers: () => {
     const all: Offer[] = [], add = (c: TypedChord | null, what: string) => { if (c && !all.some(o => o.c.name === c.name)) all.push({ c, what }); };
     const own = sourceChord(), look = shownAlone ?? (shownPv && !isOwn(shownPv) ? readName(shownPv.name) : null);
@@ -485,7 +486,7 @@ const composer = makeComposer({
   sound: (c, grip) => { if (c) askShape(c, grip ?? null); if (settings.mode === 'key') soundChord(c); else bluesSound(c); },
   // (a chord wears the color its triangle has on the map; in the blues, its three chords do)
   fill: c => { const f = settings.mode !== 'blues' ? model && chordFill(c, model, layersNow(), enc(), keyPcs(keyOf()))
-    : triadQ(c) === '' && blues(bluesRoot()).chords.some(x => pcOf(x.root) === pcOf(c.root)) ? MAJOR_FILL : null; return f ? [f, inkOver(f)] : null; },
+    : triadQ(c) === '' && blues(bluesHome()).chords.some(x => pcOf(x.root) === pcOf(c.root)) ? MAJOR_FILL : null; return f ? [f, inkOver(f)] : null; },
   // (moved to another key, home goes with it: the same kind of key, the same mode)
   move: tonic => { const r = pcOf(tonic); setHome(settings.mode === 'blues' ? [r, 'm'] : [home[2] ? mod(r - pcOf(keyOf().tonic) + place.key[0], 12) : r, place.key[1]], place.mode); },
   about: () => tellOf(() => {}),
@@ -493,20 +494,20 @@ const composer = makeComposer({
   isHome: k => settings.mode === 'blues' || !keyOf().mode && keyOf().kind === k.kind && pcOf(keyOf().tonic) === pcOf(k.tonic),
   unfold: () => { if (!settings.composerOpen) openComposer(true); },
   // (a blues by the names its own view has, E♭ and A♭, F312)
-  tonicAt: r => { const k = keyOf(); return settings.mode === 'blues' ? NAMES[r] : tonicName(r, k.kind, k.mode); },
+  tonicAt: r => { const k = keyOf(); return settings.mode === 'blues' ? bluesRoot(r) : tonicName(r, k.kind, k.mode); },
   called: t => { const k = keyOf(); return settings.mode === 'blues' ? `Blues in ${t}` : homeCalled(pcOf(t), k.kind, k.mode); },
   height: rowsHeight,
   capoed: () => { capoSaid(); draw(); },
   // (a song kept comes back in the home and the view it was written in: DO-40)
-  where: () => (settings.mode === 'blues' ? `blues-${pcOf(bluesRoot())}` : placeId(place)),
+  where: () => (settings.mode === 'blues' ? `blues-${pcOf(bluesHome())}` : placeId(place)),
   goTo: w => { const b = /^blues-(\d{1,2})$/.exec(w), p = b ? null : placeOf(w);
-    if (b && +b[1] < 12) { if (settings.mode === 'blues') setHome([+b[1], 'm']); else showIn('blues', NAMES[+b[1]], ''); }
+    if (b && +b[1] < 12) { if (settings.mode === 'blues') setHome([+b[1], 'm']); else showIn('blues', bluesRoot(+b[1]), ''); }
     else if (p) { if (settings.mode !== 'key') showIn('map', tonicName(...p.key), ''); if (placeId(place) !== placeId(p)) setHome(p.key, p.mode); } },
-  whereSaid: w => { const b = /^blues-(\d{1,2})$/.exec(w), p = b ? null : placeOf(w); return b ? `Blues in ${NAMES[+b[1] % 12]}` : p ? homeCalled(p.key[0], p.key[1], p.mode) : ''; },
+  whereSaid: w => { const b = /^blues-(\d{1,2})$/.exec(w), p = b ? null : placeOf(w); return b ? `Blues in ${bluesRoot(+b[1])}` : p ? homeCalled(p.key[0], p.key[1], p.mode) : ''; },
   drawn: c => shapeDrawn(c),
   // (in the Blues: its own moves and substitutes round its three chords; round any other, the blues' key as its panel reads it)
   fits: (c, before, after, then) => { const lv = settings.level; if (!fitting) return []; if (settings.mode === 'key') return fitting.fitsIn(keyOf(), lv, c, before, after);
-    return fitting.fitsInBlues(bluesRoot(), lv, c, before, after, then); },
+    return fitting.fitsInBlues(bluesHome(), lv, c, before, after, then); },
   changed: () => { const n = composer?.count() ?? 0; compName.num.textContent = n ? String(n) : ''; tryB.hidden = n > 0 || settings.mode === 'blues'; requestAnimationFrame(fitPanels); },
 });
 compSec.append(compGrip, composer.el);
@@ -587,7 +588,7 @@ const ghIcon = S('svg', { viewBox: '0 0 16 16', width: 16, height: 16, 'aria-hid
 ghIcon.append(S('path', { fill: 'currentColor', d: 'M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z' }));
 const ghLink = H('a', { class: 'fb-link gh-link', target: '_blank', rel: 'noopener', href: REPO, title: 'Help build Tonnetz: its code is on GitHub (opens in a new tab)' }, ghIcon, 'Contribute');
 const where = () => settings.mode === 'blues'
-  ? { view: 'blues' as const, level: settings.level, place: `blues in ${bluesRoot()}`, picked: bluesChord === null ? '' : blues(bluesRoot()).chords[bluesChord].name, address: composer.link() }
+  ? { view: 'blues' as const, level: settings.level, place: `blues in ${bluesHome()}`, picked: bluesChord === null ? '' : blues(bluesHome()).chords[bluesChord].name, address: composer.link() }
   : { view: 'key' as const, level: settings.level, place: keyName(), picked: (s => s.kind === 'none' ? '' : stopName(s))(current()), address: composer.link() };
 const fillFeedback = () => { fbLink.href = feedbackUrl(where(), navigator.userAgent); };
 for (const ev of ['pointerdown', 'focus', 'click'] as const) fbLink.addEventListener(ev, fillFeedback);
@@ -832,7 +833,7 @@ function draw() {
   // (the key's name opens the key's own view, PANEL-6)
   const named = isBlues ? null : H('button', { type: 'button', class: 'keyname', title: `See ${homeCalled(...home)}: its chords, progressions and ways to other keys` }, homeCalled(...home), H('i', { class: 'turn', 'aria-hidden': 'true' }));
   named?.addEventListener('click', () => { setFront('home'); choosePanel(true); });
-  mapTitle.replaceChildren(named ?? `Blues in ${bluesRoot()}`, ...(!isBlues && home[2] ? [H('span', { class: 'of' }, `the notes of ${homeCalled(...place.key)}`)] : []));
+  mapTitle.replaceChildren(named ?? `Blues in ${bluesHome()}`, ...(!isBlues && home[2] ? [H('span', { class: 'of' }, `the notes of ${homeCalled(...place.key)}`)] : []));
   if (isBlues) { drawBlues(); drawBluesNeck(); dockChrome(); composer.paint(); return; }
   drawScale();
   dockChrome();
@@ -1051,7 +1052,7 @@ let lastLayers: MapLayers | null = null;
 // ---------------------------------------------------------------- the blues view
 // Home is the blues' minor key, drawn on its relative major's map (A minor: C major's). On it: the three
 // fundamentals' dominant 7ths, and as a layer the minor pentatonic, the fundamentals plus their 7th harmonics.
-const bluesRoot = () => NAMES[home[0]];
+const bluesHome = () => bluesRoot(home[0]);
 /** the blues' layers at this level: Beginner has the minor pentatonic only (no major one, no lead's fit) */
 const bluesMajor = () => settings.major && settings.level !== 'beginner', bluesLead = () => settings.lead && settings.level !== 'beginner';
 /** the ♭7 of a chord standing at p: a fifth and a minor 3rd on */
@@ -1065,13 +1066,13 @@ function drawBluesMap() {
   // one name per note, spelled from the root as the panel spells it, with its interval number (1 ♭3 4 5 ♭7 …)
   const m = model = { ...base, notes: base.notes.map(n => {
     const k = mod(fret([n.a, n.b]) - home[0], 12);
-    return { ...n, names: [`${intervalNote(NAMES[home[0]], k)} (${INTERVALS[k]})`] };
+    return { ...n, names: [`${intervalNote(bluesRoot(home[0]), k)} (${INTERVALS[k]})`] };
   }),
   // (each chord by one name, spelled from the root as its notes and its panel are: F♯ is the VI in A, E♭m the i in
   // E♭, not D♯m: R7F1)
-  triangles: base.triangles.map(t => ({ ...t, names: [bluesTriadNames(NAMES[home[0]], t.row.root, t.row.kind === 'm' ? 'm' : '')[0] + (t.row.kind === 'm' ? 'm' : '')] })) };
-  svg.setAttribute('aria-label', `Blues in ${bluesRoot()} on the map`);
-  const b = blues(bluesRoot()), n = flat.notes.find(x => x.root)!, [ta, tb] = turnOf(flat, w), R: Pt = [n.a + ta, n.b + tb];
+  triangles: base.triangles.map(t => ({ ...t, names: [bluesTriadNames(bluesRoot(home[0]), t.row.root, t.row.kind === 'm' ? 'm' : '')[0] + (t.row.kind === 'm' ? 'm' : '')] })) };
+  svg.setAttribute('aria-label', `Blues in ${bluesHome()} on the map`);
+  const b = blues(bluesHome()), n = flat.notes.find(x => x.root)!, [ta, tb] = turnOf(flat, w), R: Pt = [n.a + ta, n.b + tb];
   const at = (step: number): Pt => [R[0] + step, R[1]], on = (p: Pt) => aroundNote(w, p), runs = (rs: Pt[][]) => rs.flatMap(r => aroundRun(w, r));
   // a click on one of the three chords picks it out (its panel: the form, its moves); any other chord or a note
   // gets the Key view's panel, read in the blues' minor key, with what it is in the blues on top
@@ -1111,7 +1112,7 @@ function paintBlues() {
   else if (selNote) handle.selectNote(selNote);
   else if (selected) handle.select({ place: selected.place, name: triName(selected), edges: [] });
   // the chord picked is drawn as the Key view draws one, whole: its ♭7 ringed and joined too (F216)
-  else if (bluesChord !== null) { const [x, y] = bluesAt[bluesChord], c = readName(blues(bluesRoot()).chords[bluesChord].name)!; handle.select(null); handle.chord(typedShape(c), 'pick', c.shape.map(([da, db]): Pt => [x + da, y + db])); }
+  else if (bluesChord !== null) { const [x, y] = bluesAt[bluesChord], c = readName(blues(bluesHome()).chords[bluesChord].name)!; handle.select(null); handle.chord(typedShape(c), 'pick', c.shape.map(([da, db]): Pt => [x + da, y + db])); }
   if (shownPv) paintMove(shownPv);
 }
 let homeChord: number | null = null;
@@ -1120,7 +1121,7 @@ function drawBlues() {
   drawBluesMap();
   reseat(t => model.triangles.find(x => samePlace(x.place, t.place)));
   // (the chord chosen, and with one in "To" the way there: the panel's parts are the Key view's, what they say the blues')
-  const src = sourceChord(), to = pairTo(src), root = bluesRoot();
+  const src = sourceChord(), to = pairTo(src), root = bluesHome();
   if (src && (to || bluesChord === null)) renderPick(src, { one: c => {
     const own = selected && c === src ? triangleOf(selected) : null, bn = selected && own ? bluesTriadNames(root, selected.row.root, own.kind) : null;
     if (own && bn && chordInBlues(root, bn[0], own.kind, bn).role) bluesTexts?.renderBluesTriad(pickPane, root, bn[0] + own.kind, qualityName(own), bn[0], own.kind, bn, () => select(null)); else bluesTexts?.renderBluesChord(pickPane, root, c, settings.level);
@@ -1143,8 +1144,8 @@ function drawBlues() {
 /** home's own view, in its tab: the key's (or the mode's), or the blues' */
 function drawHomePane() {
   if (settings.mode !== 'blues') { renderKeyPanel(homePane, keyOf(), keyName(), settings.level, keyEv); return; }
-  const b = blues(bluesRoot());
-  bluesTexts?.renderBlues(homePane, { root: bluesRoot(), relMajor: spellUp(bluesRoot(), 2, 3), chord: bluesChord, bar: bluesBarIdx, lead: bluesLead(), level: settings.level }, {
+  const b = blues(bluesHome());
+  bluesTexts?.renderBlues(homePane, { root: bluesHome(), relMajor: spellUp(bluesHome(), 2, 3), chord: bluesChord, bar: bluesBarIdx, lead: bluesLead(), level: settings.level }, {
     bar: i => { const c = b.chords.indexOf(b.form[i]); if (bluesBarIdx === i) pickThree(null); else pickThree(c, i); },
     preview: p => { if (p) showMove(p); else endLook(); }, take: takeChords, form: xs => { composer.takeBars(xs); flashComposer(); }, sound: bluesSound,
   });
@@ -1164,14 +1165,14 @@ function syncBluesBar() {
   chordSeg.hidden = !bluesLead();
   // Beginner: the minor pentatonic alone; the major one and the lead's fit come later
   for (const b of [majorBtn, leadBtn]) (b.closest('.tg') as HTMLElement).hidden = settings.level === 'beginner';
-  chordSeg.replaceChildren(...blues(bluesRoot()).chords.map((x, i) => {
+  chordSeg.replaceChildren(...blues(bluesHome()).chords.map((x, i) => {
     const btn = H('button', { type: 'button', 'aria-pressed': String(i === (bluesChord ?? 0)) }, H('b', {}, x.name), ` ${x.numeral}`);
     btn.addEventListener('click', () => pickThree(i));
     return btn;
   }));
 }
 function showBluesLegend() {
-  const r = bluesRoot(), b = blues(r), items: Node[] = [
+  const r = bluesHome(), b = blues(r), items: Node[] = [
     // (a blues in A is not in A minor: its home is A, drawn on A minor's map; B11)
     item(swatch(homeStar(14, 13, 15)), `home: ${r}, drawn on ${r} minor’s map`),
     // (the ♭7's line as the map draws it: dotted, the minor 3rd's mark, except at Beginner, where every line is solid)
@@ -1209,7 +1210,7 @@ function setHome(h: KeyHome, mode?: ModeName) {
   if (settings.mode === 'blues' && h[0] !== settings.bluesRoot) { settings.bluesRoot = h[0]; save(); }
   try { history.replaceState(null, '', `#${placeId(place)}`); } catch { /* the browser limits how often */ }
   syncPicker(); draw();
-  if (was && settings.mode === 'blues' && (was.notes.length > 3 || blues(bluesRoot()).chords.some(x => x.name === was.name))) { chooseChord(was); if (way) setTo(way); }
+  if (was && settings.mode === 'blues' && (was.notes.length > 3 || blues(bluesHome()).chords.some(x => x.name === was.name))) { chooseChord(was); if (way) setTo(way); }
   else if (!stays && !typed && (was || note !== null)) {
     const [, x, y] = model.triangles.find(t => t.home)?.place ?? ['up', 0, 0], t = was && nearest(was.root, was.formula[1] === '♭3' ? 'm' : '', x, y);
     if (t) { select(t); if (way) setTo(way); }
@@ -1231,7 +1232,7 @@ function chooseMode(i: number) {
   if (i === own || m) setHome(place.key, i === own ? undefined : m);
   else setHome([mod(mapRoot(...place.key) + (i ? 9 : 0), 12), i ? 'm' : '']);   // (C Ionian from A minor: C major)
 }
-const homeTonic = () => settings.mode === 'blues' ? NAMES[home[0]] : tonicName(...home);
+const homeTonic = () => settings.mode === 'blues' ? bluesRoot(home[0]) : tonicName(...home);
 const keyName = () => home[2] ? homeCalled(...home) : `${homeTonic()} ${home[1] ? 'minor' : 'major'}`;
 const keyOf = (): Key => ({ tonic: homeTonic(), kind: home[1], ...(home[2] ? { mode: home[2] } : {}) });
 const homeName = () => homeTonic() + home[1];
@@ -1244,7 +1245,7 @@ const triangleOf = (t: MapTriangle): Triad => triadAt(...ownPlace(t));
  *  is kept as typed (SPELL-1) */
 const triName = (t: MapTriangle): string => {
   // (in the blues spelled from its root, as its panel is: F♯ is the VI in A, R7F1)
-  if (settings.mode === 'blues') { const k = triangleOf(t).kind as '' | 'm'; return bluesTriadNames(bluesRoot(), t.row.root, k)[0] + k; }
+  if (settings.mode === 'blues') { const k = triangleOf(t).kind as '' | 'm'; return bluesTriadNames(bluesHome(), t.row.root, k)[0] + k; }
   const own = triadName(triangleOf(t));
   if (asSong && own !== asSong.name && asSong.notes.length === 3 && !asSong.bass && pcOf(asSong.root) === t.row.root && triadQ(asSong) === t.row.kind || asSong?.name === own) return asSong!.name;
   return wrote && readName(chordIn.value)?.name === own ? own : calledIn(own, keyOf());
@@ -1284,7 +1285,7 @@ const stopName = (s: Stop) => s.kind === 'tri' || s.kind === 'three' ? s.name : 
 function current(): Stop {
   const h = placeId(place);
   if (typed) return { home: h, kind: 'typed', text: typed.name, at: pinAt };
-  if (settings.mode === 'blues' && bluesChord !== null) return { home: h, kind: 'three', i: bluesChord, name: blues(bluesRoot()).chords[bluesChord].name };
+  if (settings.mode === 'blues' && bluesChord !== null) return { home: h, kind: 'three', i: bluesChord, name: blues(bluesHome()).chords[bluesChord].name };
   if (selected) return { home: h, kind: 'tri', place: selected.place.join(), name: triName(selected) };
   if (selNote) return { home: h, kind: 'note', p: selNote, name: noteNames(selNote).name };
   return { home: h, kind: 'none' };
@@ -1467,7 +1468,7 @@ function showMove(p: BluesPreview | null) {
     outOf = new Set([...p.held, ...p.moves.map(v => v.from)].map(pcOf));
   const added = pcs(dst.name).filter(n => !into.has(pcOf(n))), dropped = pcs(src.name).filter(n => !outOf.has(pcOf(n)));
   // (its line is the first of what the panel's part would say)
-  const [s, d] = [src, dst].map(x => readName(x.name)), say = !s || !d ? '' : settings.mode === 'key' ? wayLine(s, d, chordCtx(null, null), settings.level) : (w => [w?.nums, w?.head].filter(Boolean).join(' · '))(bluesTexts?.bluesWay(bluesRoot(), s, d, settings.level));
+  const [s, d] = [src, dst].map(x => readName(x.name)), say = !s || !d ? '' : settings.mode === 'key' ? wayLine(s, d, chordCtx(null, null), settings.level) : (w => [w?.nums, w?.head].filter(Boolean).join(' · '))(bluesTexts?.bluesWay(bluesHome(), s, d, settings.level));
   const card = lineCard({ src, dst, held: p.held, moves: p.moves, added, dropped }, closeMove, !p.away ? { name: p.name, act: () => { const c = neckPair?.other; if (c && c.name !== p.name) goNamed(c.name, handle.moveAt()?.[0]); else goTo(p); } } : undefined, say, neckPair ? keepPair : undefined);
   // Intermediate up: how far the move goes, by both measures (F148)
   if (settings.level !== 'beginner') {
@@ -1653,7 +1654,7 @@ new ResizeObserver(() => requestAnimationFrame(() => { if (settings.mode === 'ke
 const typedShape = (c: TypedChord) => ({ name: c.name, root: pcOf(c.root), shape: c.shape, notes: c.notes });
 const readName = (n: string) => { const r = readChord(n); return r.ok ? r.chord : null; };
 /** the chord the selection itself shows, when no row is picked */
-const baseChord = (): TypedChord | string | null => typed ?? (settings.mode === 'blues' && bluesChord !== null ? readName(blues(bluesRoot()).chords[bluesChord].name) : selected ? triName(selected) : null);
+const baseChord = (): TypedChord | string | null => typed ?? (settings.mode === 'blues' && bluesChord !== null ? readName(blues(bluesHome()).chords[bluesChord].name) : selected ? triName(selected) : null);
 let cardChord: TypedChord | null = null;
 function showCard(c: TypedChord | string | null) {
   const chord = typeof c === 'string' ? readName(c) : c;
@@ -1699,7 +1700,7 @@ const syncMode = () => {
 NAMES.forEach((n, r) => {
   const b = H('button', { type: 'button', class: 'root', 'data-r': r }, n);
   b.addEventListener('click', () => setHome([r, settings.mode === 'blues' ? 'm' : place.key[1]]));
-  scaleTip(b, () => bluesScale(NAMES[r], 0, settings.level));
+  scaleTip(b, () => bluesScale(bluesRoot(r), 0, settings.level));
   rootBtns.append(b);
 });
 for (let i = 0; i < 12; i++) {
@@ -1814,7 +1815,7 @@ function readTyped() {
   if (r.ok) {
     // a plain major or minor triad (no other bass) is a triangle of the map: picked as a click picks it, with its
     // moves and its place in the key; the copy nearest home
-    const c = r.chord, f = c.formula.join(' '), three = settings.mode === 'blues' ? inThree(bluesRoot(), c) : -1;
+    const c = r.chord, f = c.formula.join(' '), three = settings.mode === 'blues' ? inThree(bluesHome(), c) : -1;
     if (three >= 0) { fromTyping = true; pickThree(three, three === bluesChord ? bluesBarIdx : null); fromTyping = false; return; }
     if ((f === '1 3 5' || f === '1 ♭3 5') && (!c.bass || pcOf(c.bass) === pcOf(c.root))) {
       const [, a, b] = model.triangles.find(t => t.home)?.place ?? ['up', 0, 0];
@@ -1846,7 +1847,7 @@ const toChord = () => toNote ? null : readName(toIn.value);
 /** the first box says what is chosen, unless its text is the user's own */
 function fillBox() {
   if (wrote) return;
-  chordIn.value = typed ? typed.name : bluesChord !== null ? blues(bluesRoot()).chords[bluesChord].name : selected ? triName(selected) : selNote && building === 'from' ? `${noteNames(selNote).name} …` : '';
+  chordIn.value = typed ? typed.name : bluesChord !== null ? blues(bluesHome()).chords[bluesChord].name : selected ? triName(selected) : selNote && building === 'from' ? `${noteNames(selNote).name} …` : '';
 }
 function syncTo() {
   fillBox();
@@ -1983,7 +1984,7 @@ const hearOnce = (c: TypedChord) => { const g = usualGrip(c); if (g) playShape(p
 /** the home a chord can be made (F245): a major or minor triad its own key, in the Blues any chord the blues on its root; none: it is that already */
 function homeOf(c: TypedChord): { name: string; key: KeyHome } | null {
   const r = pcOf(c.root), f = c.formula.join(' ');
-  if (settings.mode === 'blues') return r === home[0] ? null : { name: `Blues in ${NAMES[r]}`, key: [r, 'm'] };
+  if (settings.mode === 'blues') return r === home[0] ? null : { name: `Blues in ${bluesRoot(r)}`, key: [r, 'm'] };
   const kind = f === '1 3 5' ? '' : f === '1 ♭3 5' ? 'm' : null; if (kind === null || !home[2] && r === home[0] && kind === home[1]) return null;
   return { name: homeCalled(r, kind), key: [r, kind] };
 }

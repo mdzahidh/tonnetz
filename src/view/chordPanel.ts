@@ -184,7 +184,8 @@ export function renderChordPanel(box: HTMLElement, typed: TypedChord, ctx: Chord
   // ---- 6. the cadences it is part of (progressions belong to the key: the Key tab, F142)
   // (a chord no phrase rests on has none: with a note off the key's, C7 in C, it is in a cadence only as itself, B♭7 on its way home, or as home's own color, Am6; over another
   // bass, or with no 3rd, it closes nothing fully: F332, M1)
-  if (!less && !c.bass && (c.formula.includes('3') || c.formula.includes('♭3'))) {
+  // (nor is i(maj7), home with its raised 7th held: the cadences land on i: V2T33)
+  if (!less && !c.bass && (c.formula.includes('3') || c.formula.includes('♭3')) && !(c.formula.includes('♭3') && c.formula.includes('7'))) {
     const has7th = pcOf(c.root) === mod(pcOf(ctx.key.tonic) + 7, 12) && c.notes.length > 3;
     const mode = modeOf(ctx.key), mine = { root: c.root, notes: c.notes }, row = (x: Parameters<typeof progRow>[0]) => progRow(x, ctx.key, lv, events, mine);
     // (a half cadence rests on the plain V: V7 is not at rest)

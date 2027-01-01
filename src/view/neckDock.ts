@@ -5,7 +5,8 @@
 // own root (D Dorian counts from D: 1 2 ♭3 4 5 6 ♭7) or the chord's root (G7: 1 3 5 ♭7, the other notes as
 // tensions 9 11 13). With a chord shown, the key's home is marked by a red star at each of its dots. Beside the neck, the scale's
 // table and its modes. The chord's scale and its avoid notes are here too, on the chord.
-import { MINOR, type Key } from '../models/scales';
+import { MAJOR_PENTA, MINOR, MINOR_PENTA, type Key } from '../models/scales';
+import { BLUES_STEPS } from '../models/blues';
 import { saysLess } from './chordRead';
 import { withBass } from './chordBuild';
 import { type Frets, isStandard } from '../models/grips';
@@ -232,9 +233,9 @@ export interface DockInput {
 
 // the Blues view's scales, as frets above its root: what the header offers in place of the modes
 const BLUES_SCALES: [string, number[], string, Parameters<typeof info>[0]][] = [
-  ['minor pentatonic', [0, 3, 5, 7, 10], 'the three roots and their ♭7s', 'pentatonic'],
-  ['blues scale', [0, 3, 5, 6, 7, 10], 'the minor pentatonic and the ♭5', 'bluesScale'],
-  ['major pentatonic', [0, 2, 4, 7, 9], 'the 3rds of the I and the IV, no ♭7s', 'majorPentatonic'],
+  ['minor pentatonic', MINOR_PENTA, 'the three roots and their ♭7s', 'pentatonic'],
+  ['blues scale', BLUES_STEPS, 'the minor pentatonic and the ♭5', 'bluesScale'],
+  ['major pentatonic', MAJOR_PENTA, 'the 3rds of the I and the IV, no ♭7s', 'majorPentatonic'],
 ];
 const BLUES_BACK = [0, 2, 3, 4, 5, 6, 7, 9, 10];     // the backdrop: both pentatonics and the ♭5
 let bluesPick = 0;

@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import { expect, test } from 'vitest';
 import { barsSaid, bluesWay, inThree, numeralInBlues, renderBluesChord, renderBluesWay, roleInBlues } from '../src/view/bluesChords';
 import { chordOf } from '../src/models/chordText';
-import { blues } from '../src/view/theory';
+import { blues } from '../src/models/blues';
 
 const c = (n: string) => chordOf(n)!, ROOTS = ['A', 'B♭', 'B', 'C', 'C♯', 'D', 'E♭', 'E', 'F', 'F♯', 'G', 'A♭'];
 test('any chord in the blues is counted from its root and told only what is sure (F213)', () => {

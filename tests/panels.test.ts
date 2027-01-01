@@ -105,7 +105,7 @@ describe('the panel sweep, all 24 keys at the three levels (in-process)', () => 
     for (const t of ['V back to IV', 'Down a 3rd', 'Up a whole step', 'Authentic cadence', 'Mixolydian cadence'])
       expect(panels.some(p => p.lv !== 'beginner' && p.text.split('\n').includes(t)), t).toBe(true);
     const fn = readFileSync('src/kb/function.md', 'utf8');
-    expect(fn).toMatch(/"Mixolydian cadence" \(♭VII → I\), "subtonic cadence" \(♭VII → i\) and "Aeolian cadence" \(♭VI → ♭VII → I\) come from rock and pop analysis, not from the common-practice textbooks/);
+    expect(fn).toMatch(/"Mixolydian cadence" \(♭VII → I\), "subtonic cadence" \(♭VII → i\) and "Aeolian cadence" \(♭VI → ♭VII → i, or I\) come from rock and pop analysis, not from the common-practice textbooks/);
   });
   it('sweep-beginner-words (K35): no Beginner panel uses a listed term', () => {
     const j = jargonIn(panels, JSON.parse(readFileSync('audit.json', 'utf8')).beginner_jargon.words);

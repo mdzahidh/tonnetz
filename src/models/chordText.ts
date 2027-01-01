@@ -99,10 +99,10 @@ export const has = (c: { formula: string[] }, d: string) => c.formula.includes(d
 export const ADDED = ['add11', 'madd11', 'add9add11', 'madd9add11'];
 /** how oddly a chord's notes are spelled: a double sharp or flat counts most, then E♯, B♯, C♭ and F♭ */
 export const oddly = (notes: string[]) => notes.reduce((n, x) => n + (isDouble(x) ? 3 : isOdd(x) ? 1 : 0), 0);
-const STACKED = ['m(maj7)', 'maj7♯5'];
+const STACKED = ['mMaj7', 'maj7♯5'];
 /** the ♯9 is mostly written as the ♭3 it sounds like: E G♯ B D G is E7♯9 (F312) */
 const SHARP9 = ['7♯9', '7♯5♯9'];
-export const SYMBOLS = ['7sus4', '7♯9', '7♯5♯9', '6/9', 'm(maj7)', 'maj7♯5', 'maj7♯11', '7♯5', '7♯11', '7♭13', 'madd9', 'm6/9', '9sus4', 'm11', '11', '13sus4', 'maj13', 'm13', '13♭9', ...ADDED];
+export const SYMBOLS = ['7sus4', '7♯9', '7♯5♯9', '6/9', 'mMaj7', 'maj7♯5', 'maj7♯11', '7♯5', '7♯11', '7♭13', 'madd9', 'm6/9', '9sus4', 'm11', '11', '13sus4', 'maj13', 'm13', '13♭9', ...ADDED];
 let known: { sym: string; tones: [string, number, number][] }[] | null = null;
 const more = () => known ??= SYMBOLS.flatMap(sym => { const r = fromSymbol('C' + sym.replace(/♯/g, '#').replace(/♭/g, 'b')); return r.ok ? [{ sym, tones: r.chord.notes.map((n, i) => [r.chord.formula[i], ...interval('C', n)] as [string, number, number]) }] : []; });
 
@@ -128,6 +128,8 @@ function fromNotes(ns: string[]): ReadResult {
     return [{ root, type, tones, byLetter }];
   });
   const fit = fits.find(x => x.byLetter) ?? fits[0];
+  // (a minor 9th on its ♭3 is the major 7th chord there with a 6 on top, as C E G A over C is C6 and not Am7: C E G B A is Cmaj7add13, and Am9/C its other name: V2T39)
+  if (fit?.byLetter && fit.type.sym === 'm9' && halfStepsUp(fit.root, uniq[0]) === 3) return fromSymbol(`${uniq[0].replace(/♯/g, '#').replace(/♭/g, 'b')}maj7add13`);
   if (fit) {
     const { root, type, tones } = fit, low = uniq[0] === root ? undefined : uniq[0];
     return { ok: true, chord: build(pretty(root) + type.sym + (low ? '/' + pretty(low) : ''), root, tones, low) };

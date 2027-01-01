@@ -6,7 +6,7 @@ import { midiHz } from '../src/models/pitch';
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { mod } from '../src/core/cd';
-import { blues } from '../src/view/theory';
+import { blues } from '../src/models/blues';
 import { pcOf } from '../src/models/note';
 import { bluesInBox, fretString, scaleInBox } from '../src/models/voicings';
 import type { Step } from '../src/book/listen';

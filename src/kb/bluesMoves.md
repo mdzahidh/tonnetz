@@ -10,7 +10,7 @@ All three blues chords are dominant 7ths, so each holds a [[tritone|tritone]] be
 | Move | Bars | Guide tones | Name |
 |---|---|---|---|
 | A7 → D7 | 4 → 5 | G → F♯, C♯ → C | I7 as the V7 of IV |
-| D7 → A7 | 6 → 7, 10 → 11 | F♯ → G, C → C♯ | the plagal return |
+| D7 → A7 | 6 → 7, 10 → 11 | F♯ → G, C → C♯ | the plagal motion |
 | A7 → E7 | 8 → 9, 11 → 12 | G → G♯, C♯ → D | up to V; in bar 11 → 12, the turnaround |
 | E7 → D7 | 9 → 10 | G♯ → F♯, D → C | the blues retrogression |
 | E7 → A7 | 12 → 1 | G♯ → G, D → C♯ | the dominant resolution |

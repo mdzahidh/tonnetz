@@ -21,6 +21,30 @@ reference/     source material, read-only, never read at run time (bundled where
 golden/        the locked numbers, read-only
 ```
 
+```mermaid
+flowchart BT
+  core["The harmonic map, a torus (locked)<br/>src/core"]
+  subgraph models["The models: src/models (the only place a name, a spelling or a fact is worked out)"]
+    names["Names<br/>note, scale, key, numeral, chord"]
+    facts["Facts<br/>in the key, its job, home, why it is there"]
+    shapes["Register and shapes<br/>pitch, strings, fingerings, chord scale"]
+    door["One door for the name of a move<br/>each with the condition that makes it true"]
+    bl["The blues<br/>its chords, scale, 12 bars, what fits, its moves"]
+    names --> facts --> door
+    names --> shapes
+    names --> bl
+  end
+  subgraph seen["What is seen and heard: src/view, src/book"]
+    map["Map"] --> instrument["Instrument"] --> composer["Composer"]
+    panel["Panel"]
+    blues["Blues"]
+    book["Book"]
+  end
+  core --> models --> seen
+  check["Independent check: tests/truth*, tests/models<br/>arithmetic of its own, every chord, key and mode"] -.-> models
+  check -.-> seen
+```
+
 **The bedrock: a note is its fret, one of twelve, so the map is a torus** (decision D4, §7). Every module that compares,
 picks, places or measures notes and chords does it by fret; spelling is only how they are written.
 
@@ -68,6 +92,7 @@ table of notes, a scale, a numeral or a tuning of its own (`tests/layers.test.ts
 | `voicings.ts` | Guitar voicings in standard tuning: the boxes, the shapes, the fingerings, the rules of voicing (an added note off the bass, a tension above the 3rd and 7th; a suspended note is neither), the CAGED name of a grip from where its roots lie and the open form it lies nearest, and a scale's notes in a box (the blues scale's boxes as players learn them); the lowest box carries its copy (`again`), the box at the nut moved 12 frets; the neck's last fret, 17 (`LAST_FRET`) |
 | `instrument.ts` | The guitar between a chord and the song (D8), pure: the shape a chord gets when none is asked for (`usualGrip`, `shapeFor`), whether a shape plays a chord (`plays`), the notes a shape gives (`pitches`), a shape as text, and how far a hand slides |
 | `chordScale.ts` | A chord's scale, tensions, avoid notes and upper triads; in a minor key a chord whose only note off natural minor is the raised 7th (V, V7, vii°7) takes harmonic minor's scale and is the key's own |
+| `blues.ts`, `bluesContext.ts`, `bluesMoves.ts` | The blues, which is no key of the 24 (F339): its home's name, its three dominant 7ths, its scale, the 12 bars, which note fits, is the blue note or rubs over which chord, the bends and slides; a note or any chord in it; the changes of the form with their guide tones, and the substitutes. `tests/bluesTruth.test.ts` works it out a second time in all 12 keys |
 
 **What is said, built on them (pure, in `src/view/`)**
 
@@ -111,7 +136,6 @@ table of notes, a scale, a numeral or a tuning of its own (`tests/layers.test.ts
 | `keys.ts` | The keys held with a click or another key, on every system: ⌘ or Ctrl, and what each is called on the user's keyboard. The only file that asks which system it is on for a shortcut |
 | `spaceKey.ts` | Space for the whole page: plays and pauses the Composer, except in a text box and on a control reached with the keyboard |
 | `notes.ts` | A note on its own: the chords built on it, what it is in the key (a note of the key: its scale-degree name and tendency, `DEGREE`, standard terms, decision 3); a note off the scale is described by its own reading first (♯1 or ♭2), as its heading numbers it; its pure pitch (`purePitch`, Advanced only) is read from the lattice point clicked, never from the pitch class |
-| `bluesContext.ts`, `bluesMoves.ts` | A note or chord in the blues; the guide tones' moves |
 | `homeMap.ts` | A minor key drawn on its relative major's map; its major V, which core (natural minor) leaves unnumbered, numbered V there (decision 4). A note's degree (`keyDegree`), numbered against the major scale in either mode with no caret (decision 2); a label as drawn (`drawn`: core's locked labels lose their caret only on screen) and a note's names in the order the map draws them (`shownNames`). A point's names carry the key's spelling where its fret is one of the key's notes, and a name with a degree players use where the lattice's has none (`keyNamed`, RR6.19); what the map draws for a note at a level (`noteLines`) and the note panel's title (`noteTitle`, which main.ts calls) come from here, so the two agree |
 | `infoFacts.ts` | The ⓘ popups' facts: a sentence about the key or the chord on screen, for each term |
 

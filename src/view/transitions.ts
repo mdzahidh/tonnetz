@@ -232,7 +232,7 @@ const IN: Record<string, Rule[]> = {
     DOM, SUB,
   ],
   ':♭III': [
-    r(0, 0, '', 'Borrowed ♭III', 'Home to the parallel minor’s ♭III: rock’s bright jump, as in I–♭III–IV.'),
+    r(0, 0, '', 'Borrowed ♭III', 'Home to the parallel minor’s ♭III: a move of rock, as in I–♭III–IV.'),
     r(6, 10, '', 'Descending fifth', '♭VII–♭III: the circle of fifths in the parallel minor.'),
     DOM, SUB,
   ],
@@ -326,8 +326,8 @@ export interface Everyday { from: [number, number, string]; to: [number, number,
 export const EVERYDAY: Record<'' | 'm', Everyday[]> = {
   '': [
     { from: [5, 9, 'm'], to: [4, 7, ''], term: 'To the dominant', why: 'vi–V: the bass steps down to the dominant, and no note is shared.', rank: 1.5 },
-    { from: [3, 5, '7'], to: [0, 0, ''], term: 'plagal return (blues)', why: 'IV7–I: home again from the blues’ IV7, whose ♭7 is the key’s ♭3.', rank: -3 },
-    { from: [3, 5, '7'], to: [0, 0, '7'], term: 'plagal return (blues)', why: 'IV7–I7: in a 12-bar blues, bars 6–7.', rank: -2.5 },
+    { from: [3, 5, '7'], to: [0, 0, ''], term: 'plagal motion (blues)', why: 'IV7–I: home again from the blues’ IV7, whose ♭7 is the key’s ♭3.', rank: -3 },
+    { from: [3, 5, '7'], to: [0, 0, '7'], term: 'plagal motion (blues)', why: 'IV7–I7: in a 12-bar blues, bars 6–7.', rank: -2.5 },
     { from: [4, 7, '7'], to: [3, 5, '7'], term: 'V7 back to IV7 (blues)', why: 'V7–IV7: bars 9–10 of a 12-bar blues, stepping back to IV7 on the way home.', rank: 2.5 },
     { from: [4, 7, '7'], to: [0, 0, '7'], term: 'dominant resolution (blues)', why: 'V7–I7: home in a blues, where the I is a dominant 7th itself.', rank: 0.5 },
     { from: [0, 0, '7'], to: [3, 5, '7'], term: 'to the IV7 (blues)', why: 'I7–IV7: the first change of a 12-bar blues.', rank: 0.5 },

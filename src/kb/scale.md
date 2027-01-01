@@ -8,4 +8,4 @@ Inside the outline are the key’s six major and minor chords: I ii iii IV V vi 
 
 ## The math
 
-The seven notes of a diatonic scale are one strip of the lattice: four notes on the line of fifths (F C G D in C) and three a major third above (A E B). Every major key has the same shape, slid along the line of fifths. The outline continues along the minor thirds B–D–F, which with D make the diminished triad vii° (ii° in the relative minor): the scale’s tritone, half an octave (600¢ in 12-TET), the only interval that is its own inversion.
+The seven notes of a diatonic scale are one strip of the lattice: four notes on the line of fifths (F C G D in C) and three a major third above (A E B). Every major key has the same shape, slid along the line of fifths. The outline continues along two minor thirds, B–D and D–F, which together make the diminished triad vii° (ii° in the relative minor): the scale’s tritone, half an octave (600¢ in 12-TET), the only interval that is its own inversion.

@@ -5,7 +5,7 @@
 // app's own: a note fits when it is harmonic 1, 3, 5, 7 or 9 of the chord's root, on the frets.
 import { midiHz } from '../../models/pitch';
 import { S } from '../../view/svg';
-import { blues, markOf, type Mark } from '../../view/theory';
+import { PENTA_DEGREES, blues, markOf, type Mark } from '../../models/blues';
 import { pcOf } from '../../models/note';
 import type { Level } from '../book';
 import { tone } from '../listen';
@@ -18,7 +18,7 @@ import type { BookState } from './state';
 /** each of the five notes over a chord: its mark */
 export function fitsOver(root: string, chordRoot: string) {
   const b = blues(root);
-  return (['1', '♭3', '4', '5', '♭7'] as const).map(d => { const n = b.note(d); return { name: n.name, mark: markOf(n.pc - pcOf(chordRoot)) }; });
+  return PENTA_DEGREES.map(d => { const n = b.note(d); return { name: n.name, mark: markOf(n.pc - pcOf(chordRoot)) }; });
 }
 const GLYPH: Record<Mark, string> = { fit: 'M-4.5 0l3 3.2 6-7', blue: 'M-5 1.5c1.6-3 3.4-3 5 0s3.4 3 5 0', rub: 'M-4 -4l8 8M4 -4l-8 8', color: 'M-4 0h8' };
 const SAY: Record<Mark, string> = { fit: 'fits', blue: 'blue', rub: 'rubs', color: 'a color note' };

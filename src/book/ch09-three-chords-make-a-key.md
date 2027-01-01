@@ -17,7 +17,7 @@ absorbs: [keyBasics@three-chords, keyFundamentals@three-roots, keyTriads@three-t
 
 ## Three chords, a thousand songs {#three-chords}
 
-Play C, F, G, C, four slow strums each. Folk songs, hymns and most of early rock and roll get by on those three chords and never need a fourth.
+Play C, F, G, C, four slow strums each. Countless folk songs, hymns and early rock and roll songs get by on those three chords and never need a fourth.
 
 Why those three, and why are three enough? It is not laziness. Those three chords hold every note of the key. This chapter builds them, and the scale falls out on the way.
 

@@ -17,6 +17,8 @@ export const MODE: Record<ModeName, { at: number; kind: '' | 'm'; scale: number[
   mixolydian: { at: 4, kind: '', scale: [0, 2, 4, 5, 7, 9, 10], own: [6, 10, '♭7'] },
 };
 export const modeLabel = (m: ModeName) => m[0].toUpperCase() + m.slice(1);
+/** the two pentatonics, in half steps above the root */
+export const MINOR_PENTA = [0, 3, 5, 7, 10], MAJOR_PENTA = [0, 2, 4, 7, 9];
 /** the minor scales, in half steps above the tonic: natural, with its 7th raised, with its 6th and 7th raised */
 export const MINOR = [0, 2, 3, 5, 7, 8, 10], HARMONIC = [0, 2, 3, 5, 7, 8, 11], MELODIC = [0, 2, 3, 5, 7, 9, 11];
 /** half steps from the parent major's tonic up to the mode's home */

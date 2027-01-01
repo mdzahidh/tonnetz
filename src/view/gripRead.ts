@@ -8,7 +8,7 @@ import type { Frets } from '../models/grips';
 import { pitches } from '../models/pitch';
 import { nameIn } from '../models/naming';
 import { CHORD_TYPES } from '../models/chordTypes';
-import { pcOf, pretty, TWIN, USUAL } from '../models/note';
+import { pcOf, pretty, spellUp, TWIN, USUAL } from '../models/note';
 import type { Key } from '../models/scales';
 import { LAST_FRET, partsOf } from '../models/voicings';
 
@@ -63,6 +63,7 @@ export function nameGrip(g: Frets, key: Key, now?: TypedChord | null): GripName 
   const named = read && !read.unnamed ? read : null, out: TypedChord[] = [];
   if (now && !now.unnamed && !now.foreignBass && gripPlays(g, now)) out.push(now);
   if (named && !named.bass) out.push(named);
+  if (named?.name.endsWith('maj7add13')) out.push(...[chordOf(`${spellUp(named.root, 5, 9)}m9/${named.root}`)].filter((c): c is TypedChord => !!c));
   if (!named?.bass || !['6', 'm6'].includes(named.type?.sym ?? '')) out.push(...byBass(true));
   if (named?.bass) {
     // (a 7th chord's inversion before a 6th chord's: C F A D is Dm7/C, also F6/C. A convention: 3rds stacked come first)

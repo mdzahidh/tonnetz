@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { cycle, dominantOf, keysOf, moves, triadAt, triadName, BLUES_SCALE, COMPOSITE_EXTRA, blues, bendsOver, fitOver, markOf, practiceMoves, stepInterval, stepRatio } from '../src/view/theory';
+import { cycle, dominantOf, keysOf, moves, triadAt, triadName, stepInterval, stepRatio } from '../src/view/theory';
+import { BLUES_SCALE, COMPOSITE_EXTRA, blues, bendsOver, fitOver, markOf, practiceMoves } from '../src/models/blues';
 import { spellUp, pcOf } from '../src/models/note';
 
 const C = triadAt('up', 0, 0), Am = triadAt('dn', -1, 0);

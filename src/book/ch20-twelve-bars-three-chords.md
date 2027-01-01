@@ -4,7 +4,7 @@ title: Twelve bars, three chords
 part: "V · The blues"
 order: 20
 question: Why does the blues sound settled on a chord that should want to resolve?
-summary: A blues uses a key's three roots, a 5th apart, and puts a dominant 7th chord on each, home included. Harmonics 4, 5, 6 and 7 of a root are a dominant 7th chord, so tuned there it fuses like a major chord with one more plank filled. The fretted ♭7 is 31.2¢ above harmonic 7, and that this chord is home is the blues' own choice. The form is twelve bars.
+summary: A blues uses a key's three roots, a 5th apart, and puts a dominant 7th chord on each, home included. Harmonics 4, 5, 6 and 7 of a root are a dominant 7th chord, so tuned there it fits one series, like a major chord with one more plank filled. The fretted ♭7 is 31.2¢ above harmonic 7, and that this chord is home is the blues' own choice. The form is twelve bars.
 needs: [ch03, ch09, ch11, ch12]
 after:
   - play a twelve-bar blues in A, and say where each change falls
@@ -60,7 +60,7 @@ Look at the next plank. Plank 7 is a note a little under the ♭7. So harmonics 
 ::figure platform preset=dominant-7th
   > A low A's platform, with four notes on planks 4, 5, 6 and 7: A, C♯, E and a low G. Every harmonic of every note lands on a plank. Press "find the platform". Then switch to "on the frets" and watch the top note step up off its plank.
 
-Tuned there, a dominant 7th chord is a major chord with one more plank filled. Nothing stands between the planks. It is one rich note, and nothing in it is asking to move.
+Tuned there, a dominant 7th chord is a major chord with one more plank filled. Nothing stands between the planks. It can sound like one rich note, and nothing in it has to move.
 
 {hearing research} That is Chapter 3's fusion: tones that fit one harmonic series tend to be heard as one sound. A dominant 7th tuned to planks 4, 5, 6 and 7 fits its own root's series, as a major chord does.
 
@@ -75,7 +75,7 @@ A7 on the open A string, 110 Hz: an octave above the figure's low A, with the sa
 2. The fretted A and E sit on their planks, as good as. The fretted C♯ is a little high: the 3rd's small miss, the bargain of [[ch06]].
 3. The fretted G is 784 Hz. Plank 7 is 770 Hz. The fret is about a third of a fret too high.
 
-## The fret misses, and the blues reaches {#harmonic-7}
+## The fret misses harmonic 7 {#harmonic-7}
 
 That last line is the catch. Harmonic 7 is the one low harmonic with no fret of its own ([[ch05]]) and no place on the map ([[ch08]]), which draws each blues chord's ♭7 one step out from the chord's 5th: a stand-in.
 
@@ -98,7 +98,7 @@ Three things are true at once, and each is a different kind of fact.
 
 {worked out} A dominant 7th chord is close to planks 4, 5, 6 and 7 of its root. On the frets its ♭7 is a third of a fret above plank 7.
 
-{hearing research} Tuned to those planks, the chord fuses.
+{hearing research} Tones that fit one series tend to fuse ([[ch03]]). That four strings tuned to those planks do so as a chord is this book's extension.
 
 {practice} That this chord is *home* is the blues' own choice. The notes allow it. The style makes it so.
 
@@ -146,7 +146,7 @@ Above A, the ♭7s near it:
 
 {hearing research} Chapter 3 gave the ear's tolerance for one mistuned harmonic as between 1 % and 3 %, and said that applying it to chords is this book's extension. At 1.8 % the fretted ♭7 falls among those thresholds: by this extension it is a borderline case, neither clearly absorbed nor clearly apart.
 
-{practice} Where blues musicians actually place the note varies. One analysis of early blues recordings (Cutting, 2019) found the ♭7 at two common places: near harmonic 7, and higher, near 9/5. The higher was the more common, and both were used. Barbershop singers, by contrast, are expected to tune their dominant 7th chords down to harmonic 7.
+{practice} Where blues musicians actually place the note varies. One analysis of fifteen early blues recordings (Cutting, 2019) gives the main place of the low 7th as about 1038¢, higher than the fret and far above harmonic 7, and found it in other places too, some of them one player's own. Barbershop singers, by contrast, are expected to tune their dominant 7th chords down to harmonic 7.
 
 So the low 7th is a place the blues can go. It is not the only place it goes.
 
@@ -175,7 +175,7 @@ The chime: harmonic 7 has a node a seventh of the way along the string. In frets
 
 ## What this changes
 
-The blues stops looking like a set of "wrong" chords. Its home chord is the most natural extension of a major chord there is: one more plank.
+The blues stops looking like a set of "wrong" chords. Its home chord is a major chord with one more plank, nearly filled.
 
 And you know one reason blues guitar bends and slides: one of the notes the style can reach for lies a third of a fret under its fret. Chapter 24 has the rest.
 
@@ -199,16 +199,16 @@ Over those three chords, blues players solo with five notes, and do not change t
 
 {worked out} Harmonics 4, 5, 6 and 7 of a root are a dominant 7th chord; the fretted ♭7 is about a third of a fret above harmonic 7.
 
-{hearing research} Tuned to those four harmonics the chord fits one series and fuses, like a major chord with one more plank filled.
+{worked out} Tuned to those four harmonics the chord fits one series, like a major chord with one more plank filled. {hearing research} Tones that fit one series tend to fuse; applying that to a chord is this book's extension.
 
 {practice} That this chord is home, in a twelve-bar form, is the blues' own choice, and where players pitch its ♭7 varies.
 
 <!-- sources (checked 2026-12-15):
 - The twelve-bar form (I I I I / IV IV I I / V IV I V in its simplest form; "The common quick-change, quick to four, or quick four variation uses the subdominant or IV chord in the second bar"; "Dominant 7th chords are generally used throughout a blues progression"; "the V–IV–I–I 'shuffle blues' pattern became standard in the third set of four bars"): https://en.wikipedia.org/wiki/Twelve-bar_blues
 - The harmonic seventh, 7:4, "about 31.2 cents narrower" than the 12-TET minor seventh; "The harmonic seventh is also expected from barbershop quartet singers, when they tune dominant seventh chords": https://en.wikipedia.org/wiki/Harmonic_seventh
-- Cutting, Court B. (2019), "Microtonal Analysis of 'Blue Notes' and the Blues Scale", Empirical Musicology Review 13 (1–2), 84–99, doi:10.18061/emr.v13i1-2.6316, as reported at https://en.wikipedia.org/wiki/Blue_note : the lowered seventh "appears to have two common locations at 7⁄4 (969 cents) and 9⁄5 (1018 cents)"; "It was a surprising finding that 9⁄5 was a much more common tonal location", "although both were used in the blues"; Kubik and Curry are named there as having proposed 7/4.
+- Cutting, Court B. (2019), "Microtonal Analysis of 'Blue Notes' and the Blues Scale", Empirical Musicology Review 13 (1–2), 84–99, doi:10.18061/emr.v13i1-2.6316. Its abstract (the DOAJ record, https://doaj.org/article/b9ef58bc2a0d43c882c2ce57d5980da5, read in search results 2026-12-31): fifteen recorded classic blues performances; three principal blue-note clusters with means 319.1, 582.8 and 1037.9 cents; the flat seventh in three separate clusters, some clusters specific to individual performers. (https://en.wikipedia.org/wiki/Blue_note gives two places for it, near 7/4 and 9/5, the higher "much more common"; the abstract's own figure is printed, not that paraphrase.)
 - Moore, Glasberg and Peters (1986), 1 % to 3 %: checked for Chapter 3.
 -->
-<!-- verify: Cutting (2019) itself was not opened (the journal's page refused the fetch): what was measured (voice or guitar, how many recordings, which years) and the exact wording of the two "locations". The chapter says only what the Wikipedia summary quotes. -->
+<!-- verify: Cutting (2019) itself was not opened (the journal and CORE refused the fetch), only its abstract: voice or guitar, and the years, are not said in the chapter. -->
 <!-- checked 2026-12-15 (review RR3G): "The song starts on A7, keeps coming back to A7 and ends on A7", and "the last time through, players stay on I7 and end there": the usual practice and how the app's `twelveBar` article describes the loop; no source opened for the ending. "Seven of the twelve bars" is counted from the form above (bars 1–4, 7, 8 and 11). -->
 <!-- checked 2026-12-15 (review RR3G), by derivation, not on an instrument: the slide exercise (the low 7th found by ear against the open A string: 385 Hz, harmonic 7 of 55 Hz, against the fretted G of 392.00 Hz) has not been tried on an instrument by the writer. -->

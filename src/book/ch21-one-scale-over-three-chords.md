@@ -155,7 +155,7 @@ No single one. It is an area between the ♭3's fret and the 3's, and it has no 
 
 The note is treated differently over each chord. Over I7 it is curled. Over IV7 the same C is the chord's own ♭7, and it is left where it is.
 
-The rub can also be built into a chord. Put the ♭3 on top of a dominant 7th that already has its major 3rd lower down, and you have both at once. The chord is written **7♯9**, "seven sharp nine": the ♭3's fret, named as a raised 9 because it sits above the 7th. E7♯9 is 07678x: E, E, G♯, D, and G on top.
+The rub can also be built into a chord. Put the ♭3 on top of a dominant 7th that already has its major 3rd lower down, and you have both at once. The chord is written **7♯9**, "seven sharp nine": the ♭3's fret, named a raised 9 and not a ♭3 because the chord already has its 3. E7♯9 is 07678x: E, E, G♯, D, and on top F𝄪, which is G's fret, and G is how most players say it.
 
 :::
 

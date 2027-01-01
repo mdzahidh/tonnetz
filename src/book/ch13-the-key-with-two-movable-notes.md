@@ -157,7 +157,7 @@ It is the historical witness that a minor chord was felt to be a less final plac
 
 ## Worked example
 
-Put the leading tone into the home chord itself: A C E G♯. A minor chord below, a 7 on top: a **minor-major 7th chord**, written **AmMaj7** here and in the app, and Am(maj7) elsewhere.
+Put the leading tone into the home chord itself: A C E G♯. A minor chord below, a 7 on top: a **minor-major 7th chord**, written **AmMaj7** here and in the app, and often Am(maj7) elsewhere.
 
 Now hold A minor and let one voice walk down from A, a fret at a time: A, G♯, G, F♯, F. That is the 1, the 7, the ♭7, the 6 and the ♭6, and the chords are Am, AmMaj7, Am7, Am6 and Fmaj7.
 

@@ -2315,6 +2315,7 @@ Common chords to play after C♯7.
   F♯m | Home: the strongest ending | home | As in Minor Swing (Django Reinhardt). | keeps C♯ · E♯ → F♯ (+1), G♯ → A (+1), B → A (−2)
   D | Surprise: D instead of home | C♯ → D (+1), E♯ → F♯ (+1), G♯ → A (+1), B → A (−2)
   F♯7 | Falls a 5th: a strong, natural move | keeps C♯ · E♯ → E (−1), G♯ → F♯ (−2), B → A♯ (−1)
+  F♯mMaj7 | A strong pull: the tension resolves | keeps C♯–E♯ · G♯ → F♯ (−2), B → A (−2)
 What leads here
 Chords that lead nicely into C♯7.
   Bm | The run-up to the tension chord | As in Minor Swing (Django Reinhardt). | keeps B · D → C♯ (−1), F♯ → E♯ (−1)
@@ -2413,10 +2414,6 @@ A tension chord too: like the major chord on the 5th, it pulls you home.
 Where it goes
 Common chords to play after E♯°.
   F♯m | Steps up into home | home | E♯ → F♯ (+1), G♯ → A (+1), B → C♯ (+2)
-E♯° on its own, in any key
-Smoothest moves
-One note moves; the others stay.
-  E♯m | One note moves a half step | keeps E♯–G♯ · B → B♯ (C) (+1)
 
 ### F♯ in F♯m
 F♯ major
@@ -2623,23 +2620,9 @@ Common chords to play after F♯mMaj7.
   Bm | Falls a 5th: a strong, natural move | keeps F♯ · A → B (+2), C♯ → D (+1), E♯ → F♯ (+1)
   C♯ | Up a 5th, to the tension chord | keeps C♯–E♯ · F♯ → E♯ (−1), A → G♯ (−1)
   C♯m | Rises a 5th: a soft, light move | keeps C♯ · F♯ → E (−2), A → G♯ (−1), E♯ → E (−1)
-  + D | Used in pop and rock
-  + E | Used in flamenco and rock
-  + A | Used in pop and rock
-3 more
 What leads here
 Chords that lead nicely into F♯mMaj7.
-  C♯7 | Used in folk and classical | keeps C♯–E♯ · G♯ → F♯ (−2), B → A (−2)
-  Bm | Used in folk and soul | keeps F♯ · B → A (−2), D → C♯ (−1)
-  C♯m | Used in folk and pop | keeps C♯ · E → E♯ (+1), G♯ → A (+1)
-  + E | Used in pop and rock
-  + D | Used in pop and rock
-  + A | Used in rock and blues
-3 more
-Cadences
-Ways to end a phrase with F♯mMaj7.
-  The full stop: C♯7 F♯m
-  The “amen” ending: Bm F♯m
+  C♯7 | Home: the strongest ending | keeps C♯–E♯ · G♯ → F♯ (−2), B → A (−2)
 F♯mMaj7 on its own, in any key
 Smoothest moves
 One note moves; the others stay.
@@ -3035,6 +3018,7 @@ Common chords to play after E7.
   Am | Home: the strongest ending | home | As in Minor Swing (Django Reinhardt). | keeps E · G♯ → A (+1), B → C (+1), D → C (−2)
   F | Surprise: F instead of home | E → F (+1), G♯ → A (+1), B → C (+1), D → C (−2)
   A7 | Falls a 5th: a strong, natural move | keeps E · G♯ → G (−1), B → A (−2), D → C♯ (−1)
+  AmMaj7 | A strong pull: the tension resolves | keeps E–G♯ · B → A (−2), D → C (−2)
 What leads here
 Chords that lead nicely into E7.
   Dm | The run-up to the tension chord | As in Minor Swing (Django Reinhardt). | keeps D · F → E (−1), A → G♯ (−1)
@@ -3343,23 +3327,9 @@ Common chords to play after AmMaj7.
   Dm | Falls a 5th: a strong, natural move | keeps A · C → D (+2), E → F (+1), G♯ → A (+1)
   E | Up a 5th, to the tension chord | keeps E–G♯ · A → G♯ (−1), C → B (−1)
   Em | Rises a 5th: a soft, light move | keeps E · A → G (−2), C → B (−1), G♯ → G (−1)
-  + F | Used in pop and rock
-  + G | Used in flamenco and rock
-  + C | Used in pop and rock
-3 more
 What leads here
 Chords that lead nicely into AmMaj7.
-  E7 | Used in folk and classical | keeps E–G♯ · B → A (−2), D → C (−2)
-  Dm | Used in folk and soul | keeps A · D → C (−2), F → E (−1)
-  Em | Used in folk and pop | keeps E · G → G♯ (+1), B → C (+1)
-  + G | Used in pop and rock
-  + F | Used in pop and rock
-  + C | Used in rock and blues
-3 more
-Cadences
-Ways to end a phrase with AmMaj7.
-  The full stop: E7 Am
-  The “amen” ending: Dm Am
+  E7 | Home: the strongest ending | keeps E–G♯ · B → A (−2), D → C (−2)
 AmMaj7 on its own, in any key
 Smoothest moves
 One note moves; the others stay.

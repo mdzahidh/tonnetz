@@ -87,7 +87,7 @@ Put the root back under them and you have Chapter 13's three-note grips: A7 5x56
 | Change | Bars | The guide tones | Its usual name |
 |---|---|---|---|
 | A7 to D7 | 4 to 5 | G to F♯, C♯ to C: down one fret each | I7 as the V7 of IV |
-| D7 to A7 | 6 to 7, 10 to 11 | F♯ to G, C to C♯: up one fret each | the plagal return |
+| D7 to A7 | 6 to 7, 10 to 11 | F♯ to G, C to C♯: up one fret each | the plagal motion |
 | A7 to E7 | 8 to 9, 11 to 12 | G to G♯, C♯ to D: up one fret each | up to V; in bar 12, the turnaround |
 | E7 to D7 | 9 to 10 | G♯ to F♯, D to C: down two frets each | V to IV |
 | E7 to A7 | 12 to 1 | G♯ to G, D to C♯: down one fret each | the dominant resolution |

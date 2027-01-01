@@ -25,7 +25,7 @@ key app: Click a box’s name over the neck to see the key, and the chord, under
 key app: Where a box holds more than one shape of the chord, the numbers beside Shape switch between them.
 key app: Fingers shows how players finger the shape: 1 is the index, 4 the little finger; a bar is one finger across strings, most often the index.
 key lore: The strings are tuned a 4th apart, except G to B, a major 3rd: that is why every shape bends out of line on the B string.
-key lore: Every movable major chord shape on the guitar is one of five open chords, C A G E D, slid up the neck.
+key lore: The movable major chord shapes players learn are five open chords, C A G E D, slid up the neck.
 key lore: Soul and funk rhythm players comp with small triads on the top strings: they cut through a band where a full barre chord would muddy it.
 key lore: In an inversion the lowest note is not the root but the 3rd or the 5th (in a 7th chord, the 7th too): the same chord, lighter on its feet.
 blues app: Pick a chord of the twelve bars, and the neck shows its shape in the box.
@@ -73,7 +73,7 @@ key app: Fingers shows how players finger the shape: 1 is the index, 4 the littl
 key app: The chord’s scale, written beside the neck, is a button: it puts that scale beside the home’s, to compare.
 key app: Pick another mode beside the key’s button: the same seven notes, counted from a new home, on the map and in the panel too. The key’s button brings the key back.
 key lore: The strings are tuned a 4th apart, except G to B, a major 3rd: that is why every shape bends out of line on the B string.
-key lore: Every movable major chord shape on the guitar is one of five open chords, C A G E D, slid up the neck.
+key lore: The movable major chord shapes players learn are five open chords, C A G E D, slid up the neck.
 key lore: Santana’s “Oye Como Va” vamps Am7 to D9: A Dorian, the minor mode with a major 6th.
 key lore: “Scarborough Fair” is a classic Dorian tune: minor, with a major 6th that brightens it.
 key lore: “Sweet Home Alabama” circles D, C and G: it is usually heard as D Mixolydian, the major mode with a ♭7; some hear it in G major.
@@ -126,7 +126,7 @@ key app: Fingers shows how players finger the shape: 1 is the index, 4 the littl
 key app: The chord’s scale, written beside the neck, is a button: it puts that scale beside the home’s, to compare.
 key app: Pick another mode beside the key’s button: the same seven notes, counted from a new home, on the map and in the panel too. The key’s button brings the key back.
 key lore: The strings are tuned a 4th apart, except G to B, a major 3rd: that is why every shape bends out of line on the B string.
-key lore: Every movable major chord shape on the guitar is one of five open chords, C A G E D, slid up the neck.
+key lore: The movable major chord shapes players learn are five open chords, C A G E D, slid up the neck.
 key lore: Santana’s “Oye Como Va” vamps Am7 to D9: A Dorian, the minor mode with a major 6th.
 key lore: “Scarborough Fair” is a classic Dorian tune: minor, with a major 6th that brightens it.
 key lore: “Sweet Home Alabama” circles D, C and G: it is usually heard as D Mixolydian, the major mode with a ♭7; some hear it in G major.

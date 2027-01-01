@@ -134,7 +134,7 @@ How deep a dip is depends on the mix of harmonics. Where it is does not, so long
 
 {worked out} On middle C, on the frets, the model scores the half step 0.42, the whole step 0.32, the major 7th 0.16 and the minor 7th 0.12. Set beside Persichetti's sorting into sharp and mild dissonances, it agrees within the 2nds and within the 7ths, but not between them: the whole step comes out twice as rough as the major 7th.
 
-{worked out} Down the neck the ridge widens. From the open high E string's pitch up, the half step is the model's roughest interval; on the two lowest strings the whole step scores as high: 0.49 against the half step's 0.44 over the open A. These are this model's scores, not measurements, and they lean on how it weighs a strong harmonic against a weak one (by the weaker); weigh by the product, as other versions do, and the whole step leads by more.
+{worked out} Down the neck the ridge widens. From about the D string's 1st fret up, the half step is the model's roughest interval; on the two lowest strings the whole step scores as high: 0.49 against the half step's 0.44 over the open A. These are this model's scores, not measurements, and they lean on how it weighs a strong harmonic against a weak one (by the weaker); weigh by the product, as other versions do, and the whole step leads by more.
 
 {practice} Arrangers reach the same caution by ear: their "low interval limits" keep 2nds and 3rds out of the bottom of the range.
 
@@ -151,7 +151,7 @@ Not rubbing is half of what it means for notes to agree. The other half is stran
 
 ## Try it
 
-- **Neck** Sound the A string's chime over the 7th fret, an E, and while it rings pluck the open high E string. Listen for a slow swell, and turn the high E's peg until it stops: you have tuned by ear.
+- **Neck** Sound the A string's chime over the 7th fret, an E, and while it rings pluck the open high E string. Listen for a slow swell, and turn the high E's peg until it stops: you have tuned by ear, to the pure 5th, a hair above where a tuner puts the string ([[ch06]]).
 - **Neck** Sound the A string's chime just short of the 4th fret, a C♯, and while it rings play the high E string at the 9th fret, the same C♯. The pair wobbles four or five times a second: the string's own major 3rd against the fret's.
 - **Ear** Play the two halves of "Hear a pure major 3rd, then the same 3rd on the frets" with your eyes shut. Which one beats?
 - **Ear** Count the fretted 3rd's beats for ten seconds and divide by ten: how many hertz apart are the two harmonics? (About 10.) *(Intermediate)*

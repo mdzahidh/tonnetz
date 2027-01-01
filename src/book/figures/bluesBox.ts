@@ -4,11 +4,12 @@
 // every dot is lit. marks=bends: the three staple bends over I7 (the app's bendsOver), each an arc from its note to
 // the pitch it reaches, the end green where it fits the chord; the ♭3's is drawn as the curl, a bend that stops about
 // a quarter tone up (a teaching convention: no ratio is printed). A click sounds a dot, or a bend over the chord.
+import { MINOR_PENTA } from '../../models/scales';
 import { midiHz } from '../../models/pitch';
 import { H, S } from '../../view/svg';
 import { mod } from '../../core/cd';
 import { INTERVALS, pcOf } from '../../models/note';
-import { bendsOver, blues, harmonicOf, type BluesChord } from '../../view/theory';
+import { PENTA_DEGREES, bendsOver, blues, harmonicOf, type BluesChord } from '../../models/blues';
 import { boxes, scaleInBox } from '../../models/voicings';
 import type { Level } from '../book';
 import { tone } from '../listen';
@@ -21,7 +22,7 @@ import type { BookState } from './state';
  *  pentatonic's notes in it, [string, fret] */
 export function boxOne(root: string) {
   const r = pcOf(root), b = boxes(r, true).find(x => x.shape === 'E')!;
-  return { box: b, notes: scaleInBox([0, 3, 5, 7, 10].map(i => mod(r + i, 12)), b) };
+  return { box: b, notes: scaleInBox(MINOR_PENTA.map(i => mod(r + i, 12)), b) };
 }
 /** the box on a neck a fret wider each side (room for the bends' ends), the dots drawn; each dot's degree from the
  *  root under it from Intermediate */
@@ -52,7 +53,7 @@ export function bendPlace(notes: [number, number][], pc: number) {
 }
 /** the bends drawn over I7: [string, fret, frets up (½ for the curl), the note reached, fits] */
 export function bendsDrawn(root: string) {
-  const b = blues(root), I = b.chords[0], pent = (['1', '♭3', '4', '5', '♭7'] as const).map(d => b.note(d)), { notes } = boxOne(root);
+  const b = blues(root), I = b.chords[0], pent = PENTA_DEGREES.map(d => b.note(d)), { notes } = boxOne(root);
   return bendsOver(I, pent).map(x => {
     const [s, f] = bendPlace(notes, x.from.pc), curl = x.from.degree === '♭3';
     return { s, f, up: curl ? 0.5 : x.frets, from: x.from.name, to: x.to, curl, fits: !curl && harmonicOf(x.toPc - pcOf(I.root)) !== null };

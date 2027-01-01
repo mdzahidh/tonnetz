@@ -6,7 +6,7 @@
 import { midiHz } from '../../models/pitch';
 import { H, S } from '../../view/svg';
 import { POS, fret, mod, type Pt } from '../../core/cd';
-import { blues, type BluesChord } from '../../view/theory';
+import { blues, type BluesChord } from '../../models/blues';
 import { pcOf } from '../../models/note';
 import { voicings, fretString, type Voicing } from '../../models/voicings';
 import type { Level } from '../book';

@@ -81,6 +81,8 @@ export function tritones(from: TypedChord, m: LineMove): string[] {
 }
 const guide = (c: TypedChord) => { const at = (...ds: string[]) => { const i = c.formula.findIndex(f => ds.includes(f)); return i < 0 ? null : c.notes[i]; };
   return { third: at('3', '♭3'), seventh: at('7', '♭7') }; };
+/** (two notes led by themselves: in the four voices above each may go elsewhere, E♭ for D♭, G7 → F7; so the line says so: V2T48) */
+export const guideSaid = (a: TypedChord, b: TypedChord) => `The 3rd and 7th say what chord it is. Led by themselves, without the other notes, from ${a.name} to ${b.name}:`;
 /** the first chord's 3rd and 7th, and where they go: to the next chord's own two, or, where it has no 7th, to its 3rd and root */
 export function guideTones(from: TypedChord, to: TypedChord): string[] {
   const a = guide(from), b = guide(to);
@@ -141,7 +143,7 @@ export function renderWay(box: HTMLElement, a: TypedChord, b: TypedChord, ctx: C
   // ---- what pulls, the guide tones, what can stand in
   const tt = tritones(from, m), g = guideTones(from, to);
   if (tt.length) box.append(section(tt.length > 1 ? 'The tritones' : 'The tritone', 'tritone', ...tt.map(t => H('p', { class: 'plain' }, t))));
-  if (g.length) box.append(section('Guide tones', null, H('p', { class: 'about' }, `The 3rd and 7th of ${from.name}, the notes that say what chord it is.`), ...g.map(t => H('p', { class: 'way-row' }, t))));
+  if (g.length) box.append(section('Guide tones', null, H('p', { class: 'about' }, guideSaid(from, to)), ...g.map(t => H('p', { class: 'way-row' }, t))));
   const subs = standIns(w, ctx, lv);
   if (subs.length) {
     const here = { name: to.name, root: to.root, quality: '' as const };

@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { INFO, openRoots, type InfoContext, keyAs, loopPL } from '../src/view/infoFacts';
 import { keySpelled, tonicName } from '../src/models/scales';
-import { blues, triadAt, triadName, type Triad, markOver, moves, moveTip } from '../src/view/theory';
+import { triadAt, triadName, type Triad, moves, moveTip } from '../src/view/theory';
+import { blues, bluesRoot, markOver } from '../src/models/blues';
 import { pcOf, plainName, spellUp } from '../src/models/note';
 
 const ctx = (home: [number, '' | 'm'], sel: Triad | null = null): InfoContext => ({
@@ -120,6 +121,9 @@ describe('ⓘ facts and tips: the small errors are gone', () => {
     // in C major, A7 → Dm still brings C♯ from outside
     expect(INFO.v7.fact({ ...ctx([0, ''], triadAt('dn', -2, 0)), selRow: { key: 'ii' } as Row })).toMatch(/A7 → Dm borrows a dominant from outside the key/);
   });
+  it('the blues on home has one name in every ⓘ of a key: in D♭ major none says a blues in D♭, which the Blues view calls C♯ (V2T43)', () => {
+    for (let r = 0; r < 12; r++) for (const k of ['', 'm'] as const) for (const [id, e] of Object.entries(INFO)) { let t = ''; try { t = e.fact(ctx([r, k])); } catch { continue; } for (const m of t.matchAll(/blues in ([A-G][♯♭]?)/g)) expect(m[1], `${id} in ${tonicName(r, k)}: ${t}`).toBe(bluesRoot(r)); }
+  });
   it('the blue note’s fact names the three marks the panel draws, in every blues key', () => {
     for (let r = 0; r < 12; r++) {
       const f = INFO.fit.fact(ctx([r, 'm'])), b = blues(tonicName(r, 'm')), n = b.note('♭3');
@@ -141,7 +145,7 @@ describe('ⓘ facts and tips: the small errors are gone', () => {
     const src = ['infoFacts', 'guide', 'tips', 'main'].map(f => readFileSync(`src/view/${f}.ts`, 'utf8')).join('\n');
     expect(src).not.toMatch(/\b22¢/);
     expect(src).not.toMatch(/Simpsons|Every movable chord shape|green fits the chord|where players look first|how far the fingers move/);
-    expect(src).toContain('Every movable major chord shape');
+    expect(src).toContain('The movable major chord shapes players learn');
     expect(src).toContain('usually heard as D Mixolydian');
     expect(src).toContain('✓ fits the chord (at Advanced, its harmonic number), ~ is the blue note, X rubs');   // (R7B6)
     expect(src).not.toMatch(/how many frets the hand moves|before the usual four bars of I|how far it sounds from home/);   // (R7B13, R7B2, R7B4)

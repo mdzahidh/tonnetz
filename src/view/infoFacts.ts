@@ -7,7 +7,8 @@ import { calledIn } from '../models/naming';
 import { chordOf } from '../models/chordText';
 import { readIn } from './chordRead';
 import { plainMove } from './plainWords';
-import { blues, dominantOf, keysOf, markOver, triadName, type Triad } from './theory';
+import { dominantOf, keysOf, triadName, type Triad } from './theory';
+import { blues, bluesRoot, markOver } from '../models/blues';
 import { pcOf, plainName, spellUp, isDouble, isOdd, FLATS, SHARPS, pretty, rootIn } from '../models/note';
 import { countMinor } from '../models/numerals';
 import { interpretation, movesOut, movesToAnyKey } from './transitions';
@@ -42,7 +43,7 @@ const rowName = (c: InfoContext, r: Row) => {
 /** a chord named in a sentence without a double sharp or flat: B𝄫 is written A, as the map draws it (R7E8) */
 const drawnChord = (n: string) => isDouble(rootIn(n)) ? plainName(rootIn(n)) + n.slice(rootIn(n).length) : n;
 /** the blues root as the Blues tab names it (C♯ in D♭ major, E♭ in D♯ minor), so a fact and the tab agree */
-const bluesRoot = (c: InfoContext) => NAMES[c.home[0]];
+const rootOn = (c: InfoContext) => bluesRoot(c.home[0]);
 /** a term in mid-sentence: lower case, but a mode's or a nation's name keeps its capital (Neapolitan) */
 const lowerTerm = (t: string) => /^(Aeolian|Dorian|Phrygian|Lydian|Mixolydian|Ionian|Locrian|Neapolitan|Picardy|German|French|Italian)\b/.test(t) ? t : t[0].toLowerCase() + t.slice(1);
 /** the home chord, as the map names it: what a fact about a chord is about while none is picked */
@@ -178,7 +179,7 @@ const RAW: Record<string, Entry> = {
       // (no chord picked: the home chord, so the example is the key on screen: R7E13)
       const t = c.sel ?? homeTriad(c);
       const hex = loopPL(c, t);
-      return `Alternate P and L from ${hex[0]} and after six chords you are back where you started: ${hex.join(' → ')} → ${hex[0]}. This hexatonic cycle is a favorite of film composers.`;
+      return `Alternate P and L from ${hex[0]} and after six chords you are back where you started: ${hex.join(' → ')} → ${hex[0]}. This is the hexatonic cycle; film scores use its steps, two or three chords at a time.`;
     },
     plain: { fact: c => {
       const hex = loopPL(c, c.sel ?? homeTriad(c));
@@ -271,15 +272,15 @@ const RAW: Record<string, Entry> = {
     },
   },
   bluesScale: {
-    fact: c => `The "minor" notes of the blues are not foreign to its major-sounding chords: in a blues in ${bluesRoot(c)}, the ♭3 and ♭7 are the frets nearest the 7th harmonics of the IV and the I (31¢ above them).`,
+    fact: c => `The "minor" notes of the blues are not foreign to its major-sounding chords: in a blues in ${rootOn(c)}, the ♭3 and ♭7 are the frets nearest the 7th harmonics of the IV and the I (31¢ above them).`,
   },
   twelveBar: {
-    fact: c => openRoots(bluesRoot(c)),
+    fact: c => openRoots(rootOn(c)),
   },
   fit: {
     // the root's ♭3 over the three chords: the I's ♭3 (the blue note), the IV's ♭7 (harmonic 7), the V's ♭6 (rubs)
     fact: c => {
-      const b = blues(bluesRoot(c)), n = b.note('♭3'), [I, IV, V] = b.chords;
+      const b = blues(rootOn(c)), n = b.note('♭3'), [I, IV, V] = b.chords;
       const mark = (ch: typeof I) => ({ fit: 'fits (✓)', blue: 'is the blue note (~)', color: 'fits (✓)', rub: 'rubs (X)' })[markOver(n, ch)];
       return `Take ${n.name} in a blues in ${I.root}: over ${I.name} it ${mark(I)}, the chord’s ♭3 against its 3; over ${IV.name} it ${mark(IV)}, the chord’s ♭7; over ${V.name} it ${mark(V)}. Same note, three marks.`;
     },
@@ -291,21 +292,21 @@ const RAW: Record<string, Entry> = {
   },
   blue3: {
     fact: c => {
-      const b = blues(bluesRoot(c));
-      return `In ${bluesRoot(c)} it lives between ${b.note('♭3').name} and ${b.note('3').name}: curl ${b.note('♭3').name} over ${b.chords[0].name}, and leave it alone over ${b.chords[1].name}, where ${b.note('♭3').name} is the chord’s own ♭7.`;
+      const b = blues(rootOn(c));
+      return `In ${rootOn(c)} it lives between ${b.note('♭3').name} and ${b.note('3').name}: curl ${b.note('♭3').name} over ${b.chords[0].name}, and leave it alone over ${b.chords[1].name}, where ${b.note('♭3').name} is the chord’s own ♭7.`;
     },
   },
   harmonic7: {
     // the 6th is 900¢ above the root; 7/4 is 968.8¢: 69¢ up, and 31¢ under the fretted ♭7 (1000¢). Named in the blues
     // on screen, as blue3 and fit are (RR3H6): in A, F♯ over A7 and G
-    fact: c => { const r = bluesRoot(c); return `Bend the 6th (${spellUp(r, 5, 9)} over ${r}7) up about 69¢, two thirds of a half step, and it reaches ${r}’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (${spellUp(r, 6, 10)}).`; },
+    fact: c => { const r = rootOn(c); return `Bend the 6th (${spellUp(r, 5, 9)} over ${r}7) up about 69¢, two thirds of a half step, and it reaches ${r}’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (${spellUp(r, 6, 10)}).`; },
   },
   keyFundamentals: {
     fact: c => {
       const t = tonicName(mapRoot(...c.home), '');
       // (all three are a blues' roots, I, IV and V; said in a major home only, where the Blues view's blues is in that
       // key: a minor home's map is its relative major's, and its blues is on its own tonic: RR2E13)
-      return `In ${t} major: ${spellUp(t, 3, 5)} → ${t} → ${spellUp(t, 4, 7)}.` + (c.home[1] ? '' : ` They are the IV, I and V of a 12-bar blues in ${t}.`);
+      return `In ${t} major: ${spellUp(t, 3, 5)} → ${t} → ${spellUp(t, 4, 7)}.` + (c.home[1] || rootOn(c) !== t ? '' : ` They are the IV, I and V of a 12-bar blues in ${t}.`);
     },
   },
   keyTriads: {
@@ -338,7 +339,7 @@ const RAW: Record<string, Entry> = {
   },
   fundamentals: {
     fact: c => {
-      const r = bluesRoot(c), [I, IV, V] = blues(r).chords;
+      const r = rootOn(c), [I, IV, V] = blues(r).chords;
       return `In ${r} the three roots are ${IV.root} ← ${I.root} → ${V.root}. ${openRoots(r)}`.trim();
     },
   },
@@ -359,11 +360,11 @@ const RAW: Record<string, Entry> = {
   },
   pentatonic: {
     fact: c => {
-      const r = bluesRoot(c);
+      const r = rootOn(c);
       return `Drop the ${r} minor key’s tritone and the pentatonic is what is left: five notes with no half step and no tritone between any two of them.`;
     },
     plain: { fact: c => {
-      const r = bluesRoot(c);
+      const r = rootOn(c);
       return `Leave out two notes of the ${r} minor scale, ${spellUp(r, 1, 2)} and ${spellUp(r, 5, 8)}, and the pentatonic is what is left: five notes with no half step between any two of them.`;
     } },
   },

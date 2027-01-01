@@ -140,7 +140,7 @@ Zhu Zaiyu described the twelve equal steps, calculated with the twelfth root of 
 
 ## Players put some back
 
-{practice} The bargain is struck in the instrument, not in the player. Singers and players of unfretted instruments tend to move toward pure intervals on a held chord. Guitarists do it with a slide, with a bend, and with a little extra pressure on one note of a chord. A bend or extra pressure can only raise a note, so they help a note the frets leave low, such as a minor chord's ♭3; a major chord's 3 wants to come down, which takes a slide, or the string tuned a touch flat.
+{practice} The bargain is struck in the instrument, not in the player. Singers and players of unfretted instruments are free to shade a held chord toward pure intervals, and many aim to. Guitarists do it with a slide, with a bend, and with a little extra pressure on one note of a chord. A bend or extra pressure can only raise a note, so they help a note the frets leave low, such as a minor chord's ♭3; a major chord's 3 wants to come down, which takes a slide, or the string tuned a touch flat.
 
 ## Worked example
 
@@ -186,4 +186,4 @@ You have found a crack inside a single key: one 5th that will not come out pure.
 -->
 <!-- verify: the date of Stevin's manuscript (Vande Spiegheling der singconst): sources give about 1585 and about 1605, so no date is printed. -->
 <!-- verify: that lutes and viols were commonly fretted in or near equal temperament from the 16th century, before keyboards (the outline's history note): sources disagree on how general it was, so it is not printed. -->
-<!-- verify: "singers and players of unfretted instruments tend to move toward pure intervals on a held chord" is stated as practice; no measurement is cited or printed. -->
+<!-- verify: that singers and players of unfretted instruments are free to shade a held chord toward pure intervals, and that many aim to, is stated as practice; measurements are mixed, and none is cited or printed. -->

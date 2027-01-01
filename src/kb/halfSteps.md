@@ -27,7 +27,7 @@ Most half-step moves are moves players know by name. The app lists those first:
 
 - **Major ↔ minor:** the 3rd moves (C ↔ Cm, G7 ↔ Gm7, Cmaj7 ↔ CmMaj7): P on the map.
 - **Suspension:** a 4th settles onto the 3rd, or a 2nd onto the minor 3rd (Csus4 → C, G7sus4 → G7), and back.
-- **Line cliché:** one voice walks by half steps through a held chord: 5 ♯5 6 ♭7 over major (C C+ C6 C7), 1 7 ♭7 6 over minor (Am AmMaj7 Am7 Am6), as in “My Funny Valentine” and “Stairway to Heaven”.
+- **Line cliché:** one voice walks by half steps through a held chord: 5 ♯5 6 ♭7 over major (C C+ C6 C7), 1 7 ♭7 6 over minor (Am AmMaj7 Am7 Am6), as in “My Funny Valentine”.
 - **Major 7th ↔ dominant:** the 7th drops (Cmaj7 → C7): I turns into V7 of IV.
 - **Altered 5th:** a dominant's 5th bends up or down toward the next chord (G7 → G+7 → C): jazz.
 - **Half-diminished ↔ minor 7th, half- ↔ fully diminished, diminished ↔ minor:** the 5th or the 7th moves, as ii and vii change between the minor scales.

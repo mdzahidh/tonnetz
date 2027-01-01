@@ -1,6 +1,7 @@
 // The blues panel, first layer: the three roots (I IV V) and their dominant 7ths, and the minor pentatonic
 // read as those roots plus their 7ths (decision 5: one explanation, said as one). Home is the blues' minor key,
 // whose map is its relative major's.
+import { MAJOR_PENTA, MINOR_PENTA } from '../models/scales';
 import { MAJOR_FILL } from './mapView';
 import { FORMS, formChords, type BluesForm } from './bluesForms';
 import { atLeast } from './chordRead';
@@ -10,10 +11,10 @@ import { addButton, playButton, type PlayEvents } from './progRow';
 import { info } from './info';
 import { term } from './kbLink';
 import { INTERVALS, intervalNote, pcOf, pretty } from '../models/note';
-import { blues, fitOver, markOver, practiceMoves, type BluesChord, type PracticeMove, type Reason } from './theory';
+import { PENTA_DEGREES, blues, fitOver, markOver, practiceMoves, type BluesChord, type PracticeMove, type Reason } from '../models/blues';
 export { bluesWay, renderBluesChord, renderBluesWay } from './bluesChords';
-import { bluesMoves, type BluesMove, type BluesSub } from './bluesMoves';
-import { noteInBlues, chordInBlues, type Over } from './bluesContext';
+import { bluesMoves, type BluesMove, type BluesSub } from '../models/bluesMoves';
+import { noteInBlues, chordInBlues, type Over } from '../models/bluesContext';
 import { H, S } from './svg';
 import type { Preview } from './panel';
 import { chordNotes, voiceMoves } from './transitions';
@@ -141,14 +142,14 @@ export function renderBluesBasics(side: HTMLElement, st: Pick<BluesState, 'root'
         H('tr', { class: 'cents' }, H('td', {}, 'harmonic vs fret'), ...CENTS.map((c, i) => H('td', { class: i === 3 ? 'h7' : '' }, cents(c)))))),
     H('p', { class: 'psub ex' }, 'The dotted line is the map’s minor 3rd, as everywhere: it reaches the grid’s ♭7, 9/5. The 7th harmonic, 7/4, has no grid point. The fretted ♭7 is 31¢ above harmonic 7, the widest gap of any chord tone. Singers, slides and bends can reach the lower pitch. ', info('harmonic7'))));
 
-  const pent = ['1', '♭3', '4', '5', '♭7'] as const;
+  const pent = PENTA_DEGREES;
   side.append(sec(`The ${st.root} minor pentatonic`, 'pentatonic',
     miniMap(st.root, st.chord === null ? null : b.chords[st.chord], 'minor'),
     H('p', {}, H('b', {}, pent.map(d => b.note(d).name).join(' ')), ` (ringed blue): the three roots and their three ♭7s. It holds the 5ths of ${I.name} and ${IV.name}, which are roots too.`),
     H('p', { class: 'psub ex' }, `It has none of the 3rds, ${order.map(c => c.tones[1]).join(' ')}, nor ${V.name}’s 5th, ${V.tones[2]}. The missing 3rds are one reason the blues bends.`)));
 
   // the major pentatonic: the 3rds the minor lacks (two of them), none of its ♭7s; borrowed over the I
-  const n = (k: number) => intervalNote(st.root, k), maj = [0, 2, 4, 7, 9].map(n);
+  const n = (k: number) => intervalNote(st.root, k), maj = MAJOR_PENTA.map(n);
   side.append(sec(`The ${st.root} major pentatonic`, 'majorPentatonic',
     miniMap(st.root, st.chord === null ? null : b.chords[st.chord], 'major'),
     H('p', {}, H('b', {}, maj.join(' ')), ` (ringed pink): the 3rds of ${I.name} and ${IV.name} and every chord’s 5th, but none of the ♭7s.`),
@@ -188,7 +189,7 @@ function miniMap(root: string, cur: BluesChord | null, ring: 'minor' | 'major' |
     const cx = (tri[0][0] + tri[1][0] + tri[2][0]) / 3, cy = (tri[0][1] + tri[1][1] + tri[2][1]) / 3 + 4;
     s.append(S('text', { x: cx, y: cy, 'font-size': 11, 'font-weight': 700, 'text-anchor': 'middle', fill: 'var(--map-ink)' }, num));
   }
-  const seen = new Set<string>(), SET = new Set(ring === 'major' ? [0, 2, 4, 7, 9] : [0, 3, 5, 7, 10]);
+  const seen = new Set<string>(), SET = new Set(ring === 'major' ? MAJOR_PENTA : MINOR_PENTA);
   for (const [a, b] of pts) {
     if (seen.has(`${a},${b}`)) continue; seen.add(`${a},${b}`);
     const [x, y] = at(a, b), f = fret([a, b]);
@@ -248,7 +249,7 @@ function betweenFrets(root: string, I: BluesChord) {
     H('ul', { class: 'reasons' },
       li('blue 3rd', 'The scale has the ♭3, the chord the 3: curl, bend or slide ♭3 → 3, or hover between ', info('blue3')),
       li('blue 5th', 'The ♭5 fret and the pitches around it. Mostly passed: slide 4 → ♭5 → 5; sometimes bent up from the 4 and held for the tension'),
-      li('blue 7th', 'The ♭7 is often placed low. One explanation: the 7th harmonic, 31¢ under the fret (the ring). Play the ♭7, which the band plays, or bend up from the 6 ', info('harmonic7')),
+      li('blue 7th', 'The ♭7 is not one pitch: singers and players place it above the fret and below it, some as low as the 7th harmonic, 31¢ under (the ring). Play the ♭7, which the band plays, or bend up from the 6 ', info('harmonic7')),
       li('resolve', 'A note that rubs glides onto a chord tone: 4 → 5 over the I, ♭7 → 1 over the IV'),
       li('tension', 'The reverse: bend onto a note that rubs, then let go')));
 }
@@ -256,7 +257,7 @@ function betweenFrets(root: string, I: BluesChord) {
 /** the lead over one chord: which pentatonic notes fit, then each bend on its own short pitch ruler */
 function leadSection(root: string, c: BluesChord, b: ReturnType<typeof blues>, lv: Lv = 'intermediate') {
   const adv = lv === 'advanced';
-  const penta = (['1', '♭3', '4', '5', '♭7'] as const).map(b.note);
+  const penta = PENTA_DEGREES.map(b.note);
   const fits = penta.filter(n => fitOver(n, c) !== null).length, blue = penta.find(n => markOver(n, c) === 'blue');
   const chips = H('p', { class: 'chips' }, ...penta.map(n => {
     const h = fitOver(n, c), mk = markOver(n, c);

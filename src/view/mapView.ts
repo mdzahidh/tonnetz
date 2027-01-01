@@ -18,7 +18,7 @@ import { drawn, keyDegree, keyNameIn, oneNoteName, ordered } from '../models/nam
 import { standardDegree, pcOf, isTheoretical, rootIn } from '../models/note';
 import { pureHover } from './notes';
 import { functionAt, stepOf } from '../models/facts';
-import type { Mark } from './theory';
+import type { Mark } from '../models/blues';
 /** a map note a figure names itself (the book): drawn by the names it carries */
 export type NamedNote = MapNote & { asNamed?: boolean };
 

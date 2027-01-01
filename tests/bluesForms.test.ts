@@ -1,7 +1,7 @@
 // The 12-bar forms (F213, BLUES-6): twelve bars each, in every root, the first as the Blues view draws it.
 import { describe, expect, it } from 'vitest';
 import { FORMS, formChords } from '../src/view/bluesForms';
-import { blues } from '../src/view/theory';
+import { blues } from '../src/models/blues';
 
 const ROOTS = ['A', 'B♭', 'B', 'C', 'C♯', 'D', 'E♭', 'E', 'F', 'F♯', 'G', 'A♭'], named = (id: string, r: string) => formChords(FORMS.find(f => f.id === id)!, r).map(x => x.c.name).join(' ');
 describe('the 12-bar forms (F213, BLUES-6)', () => {

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { bluesNumeral, bluesTriadNames, chordInBlues, noteInBlues } from '../src/view/bluesContext';
+import { bluesNumeral, bluesTriadNames, chordInBlues, noteInBlues } from '../src/models/bluesContext';
 import { NAMES } from '../src/core/cd';
 import { pcOf, spellUp } from '../src/models/note';
 
@@ -67,7 +67,7 @@ describe('the Blues map counts as its panel does', () => {
   });
 });
 
-import { blues, markOf } from '../src/view/theory';
+import { blues, markOf } from '../src/models/blues';
 describe('the blues note panel agrees with its table (R7F5, R7F6)', () => {
   it('in all 12 roots, "fits in N of the 12 bars" counts the bars whose chord the table marks as fitting', () => {
     for (const root of NAMES) for (let k = 0; k < 12; k++) {

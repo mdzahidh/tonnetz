@@ -108,7 +108,7 @@ Tuned to G's harmonics 4 : 5 : 6 : 7, G7 is harmonics 12 : 15 : 18 : 21 of C, si
 
 <!-- sources (checked 2026-12-15; moved here from Breakout B on 2026-12-17, F60):
 - "The term [limit] was devised by Harry Partch": https://en.wikipedia.org/wiki/Limit_(music) (reached as Odd_limit). The year 1949 for Genesis of a Music is the td article's, checked there.
-- Persichetti, *Twentieth-Century Harmony* (1961), chapter 1: perfect and imperfect consonances, mild dissonances (major 2nd, minor 7th) and sharp ones (minor 2nd, major 7th), the tritone set apart. Cited from memory and from Fable's; not yet checked against the book's text.
-- verify: Persichetti's terms (mild/sharp dissonance, and his word for the tritone) against Twentieth-Century Harmony, ch. 1, before the professional review.
+- Persichetti, *Twentieth-Century Harmony* (1961), chapter 1: perfect and imperfect consonances, mild dissonances (major 2nd, minor 7th) and sharp ones (minor 2nd, major 7th), the tritone set apart. Checked 2026-12-31 by a reviewer against a scanned copy's machine-read text (archive.org): “mild” and “sharp” dissonances, and the tritone apart as “ambiguous”.
+- verify: the same against a printed copy of Twentieth-Century Harmony, ch. 1, before the professional review.
 - Every number: computed from src/core/cd.ts (vl, td, td12, etdFret). tests/bookReviewD.test.ts holds this page's numbers to the core.
 -->

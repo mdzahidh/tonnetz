@@ -18,5 +18,12 @@ describe('asking the models (F337, SAY-10)', () => {
     expect(said('F# in Bb')).toContain('G♭ in B♭ major'); expect(said('F# in G')).toContain('the key’s own'); expect(said('x32010 in G')).toContain('x32010 plays C');
     expect([keyFrom('Bb minor'), keyFrom('D#'), keyFrom('H')]).toEqual([{ tonic: 'B♭', kind: 'm' }, { tonic: 'E♭', kind: '' }, null]);
   });
+  it('the blues: the whole, a chord, a note and a change in it (F339)', () => {
+    const a = said('blues in A'); for (const x of ['I7 A7: A C♯ E G', 'V7 E7: E G♯ B D', 'A 1 C ♭3 D 4 E♭ ♭5 E 5 G ♭7', '12 bars A7 A7 A7 A7 D7 D7 A7 A7 E7 D7 A7 E7', 'B♭7: tritone substitute for V7, to A7']) expect(a).toContain(x);
+    expect(said('F#7 in A blues')).toContain('numeral VI7'); expect(said('Db7 in C blues')).toContain('tritone substitute for V7');
+    const c = said('C in A blues'); for (const x of ['♭3, the blue third', 'over A7 ♭3: blue', 'over D7 ♭7: fit', 'fits in 3, the blue note in 7']) expect(c).toContain(x);
+    expect(said('E7 D7 in A blues')).toContain('the blues retrogression'); expect(said('Db7 in Db')).toContain('D♭7 in D♭ major');
+  });
+  it('a chord given by its notes, and a chord with no numeral of its own', () => { expect(said('C E G B A in C')).toContain('Cmaj7add13 in C major'); expect(said('G#m in C')).toContain('numeral none'); });
   it('what it cannot read, it says so', () => { expect(said('Hm in C')).toContain('not a chord'); expect(said('C in Q')).toContain('not a key'); });
 });

@@ -2,12 +2,12 @@
 // blues' root: a note by its interval (1 ♭3 4 …), a chord by its numeral (♭III, ii …). A note's fit over each of
 // the three chords is computed (its harmonic number in that root's series, as in the lead layer); the roles are
 // the standard ones of blues and jazz-blues practice.
-import { chordOf, type TypedChord } from '../models/chordText';
+import { chordOf, type TypedChord } from './chordText';
 import { mod } from '../core/cd';
-import { INTERVALS, intervalNote, pcOf, plainName, pretty, spellUp, type Interval, halfStepsUp, isDouble, lettersUp, degreeOver, standardDegree } from '../models/note';
-import { blues, harmonicOf, markOf, type BluesChord, type Mark } from './theory';
-
-const MINOR_PENTA = [0, 3, 5, 7, 10], BLUES_SCALE = [0, 3, 5, 6, 7, 10], MAJOR_PENTA = [0, 2, 4, 7, 9];
+import { INTERVALS, INTERVAL_LETTER, intervalNote, pcOf, plainName, pretty, spellUp, type Interval, halfStepsUp, isDouble, lettersUp, degreeOver, standardDegree } from './note';
+import { BLUES_STEPS, blues, harmonicOf, markOf, type BluesChord, type Mark } from './blues';
+import { numeralAt } from './numerals';
+import { MAJOR_PENTA, MINOR_PENTA } from './scales';
 
 /** each interval's name and job in the blues, the same in every blues key */
 const NOTE_ROLE: Record<Interval, [string, string]> = {
@@ -35,7 +35,7 @@ export interface NoteInBlues { interval: Interval; name: string; role: string; s
 /** a note (any spelling) in the blues on `root` */
 export function noteInBlues(root: string, note: string): NoteInBlues {
   const b = blues(root), pc = pcOf(note), k = mod(pc - pcOf(root), 12), interval = INTERVALS[k];
-  const scales = [[MINOR_PENTA, 'minor pentatonic'], [BLUES_SCALE, 'blues scale'], [MAJOR_PENTA, 'major pentatonic']]
+  const scales = [[MINOR_PENTA, 'minor pentatonic'], [BLUES_STEPS, 'blues scale'], [MAJOR_PENTA, 'major pentatonic']]
     .filter(([s]) => (s as number[]).includes(k)).map(([, n]) => n as string);
   const over = b.chords.map((c): Over => {
     const h = harmonicOf(pc - pcOf(c.root));
@@ -53,7 +53,6 @@ export function noteInBlues(root: string, note: string): NoteInBlues {
   return { interval, name: NOTE_ROLE[interval][0], role: NOTE_ROLE[interval][1], scales, over, bars, blueBars };
 }
 
-const ROMAN = ['I', '♭II', 'II', '♭III', 'III', 'IV', '♭V', 'V', '♭VI', 'VI', '♭VII', 'VII'];
 /** a triad's job in the blues, by its numeral (lower case: minor); the three dominant 7ths have their own panel */
 const CHORD_ROLE: Record<string, string> = {
   i: 'The minor blues’ home, as i7: its ♭3 is a chord tone there, so the whole minor pentatonic sits on it.',
@@ -73,9 +72,8 @@ export interface ChordInBlues { numeral: string; role: string; tones: { name: st
 /** a triad of the Blues map spelled from the blues' root, as its numeral counts it (R7F1): in A the VI is F♯, the
  *  ♭VI F, the ♭III C; in E♭ the i is E♭m and the ♭VI C♭. A root that would be E♯, B♯, F♭ or C♭ off the key's letters
  *  or need a double sharp or flat takes its plain name */
-const LETTER = [0, 1, 1, 2, 2, 3, 4, 4, 5, 5, 6, 6];
 export function bluesTriadNames(root: string, pc: number, kind: '' | 'm'): [string, string, string] {
-  const k = mod(pc - pcOf(root), 12), at = pretty(spellUp(root, LETTER[k], k));
+  const k = mod(pc - pcOf(root), 12), at = pretty(spellUp(root, INTERVAL_LETTER[k], k));
   const r = isDouble(at) ? plainName(at) : at;
   return [r, pretty(spellUp(r, 2, kind ? 3 : 4)), pretty(spellUp(r, 4, 7))];
 }
@@ -84,9 +82,9 @@ export function bluesTriadNames(root: string, pc: number, kind: '' | 'm'): [stri
 const byLetter = (root: string, n: string) => { const d = degreeOver(root, n); return standardDegree(d) ? d : INTERVALS[halfStepsUp(root, n)]; };
 /** a triad (root, kind, its three notes) in the blues on `root` */
 export function chordInBlues(root: string, chordRoot: string, kind: '' | 'm', notes: string[]): ChordInBlues {
-  const k = halfStepsUp(root, chordRoot), numeral = kind ? ROMAN[k].replace(/[IV]+/, s => s.toLowerCase()) : ROMAN[k];
+  const k = halfStepsUp(root, chordRoot), numeral = numeralAt(INTERVAL_LETTER[k], k, kind);
   // (a chord whose root took its plain name, A for A♭'s ♭II B𝄫, is counted by sound, as its numeral is: A ♭2, not ♯1)
-  const plain = lettersUp(root, chordRoot) !== LETTER[k];
+  const plain = lettersUp(root, chordRoot) !== INTERVAL_LETTER[k];
   return {
     numeral, role: CHORD_ROLE[numeral] ?? '',
     tones: notes.map(n => { const i = halfStepsUp(root, n); return { name: n, interval: plain ? INTERVALS[i] : byLetter(root, n), minor: MINOR_PENTA.includes(i), major: MAJOR_PENTA.includes(i) }; }),
@@ -95,7 +93,7 @@ export function chordInBlues(root: string, chordRoot: string, kind: '' | 'm', no
 
 /** the Blues view counts degrees against the major scale (1 ♭3 4 5 ♭7), so its map writes the minor key's III, VI and
  *  VII as ♭III, ♭VI and ♭VII, as its panel does (R7F7) */
-export { countMinor as bluesNumeral } from '../models/numerals';
+export { countMinor as bluesNumeral } from './numerals';
 
 /** which of the three chords it is, exactly and over its root; -1: none */
 export const inThree = (root: string, c: TypedChord): number => blues(root).chords.findIndex(x => { const y = chordOf(x.name)!; return !c.bass && pcOf(y.root) === pcOf(c.root) && y.notes.length === c.notes.length && y.notes.every(n => c.notes.some(m => pcOf(m) === pcOf(n))); });

@@ -4,7 +4,7 @@ title: The grid that never comes home
 part: "I · Why notes agree"
 order: 7
 question: Go up by pure 5ths, or by pure 3rds, far enough. Don't you get back to the note you started on?
-summary: A breakout. On the grid of pure 5ths and major 3rds no walk ever returns to an octave of home, because products of 3s and 5s are odd and octaves are powers of 2. The near-misses are the commas, and twelve equal frets are the decision to treat some of them as hits.
+summary: On the grid of pure 5ths and major 3rds no walk ever returns to an octave of home, because products of 3s and 5s are odd and octaves are powers of 2. The near-misses are the commas, and twelve equal frets are the decision to treat some of them as hits.
 needs: [ch05, ch06]
 after:
   - say why no walk on the pure grid comes home, and prove it in one line

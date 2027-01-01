@@ -2,10 +2,10 @@
 // The Blues view's note and chord panels and the Blues basics (src/view/bluesPanel.ts), rendered in-process.
 import { describe, expect, it } from 'vitest';
 import { renderBlues, renderBluesBasics, renderBluesNote, renderBluesTriad } from '../src/view/bluesPanel';
-import { bluesTriadNames, chordInBlues, noteInBlues } from '../src/view/bluesContext';
+import { bluesTriadNames, chordInBlues, noteInBlues } from '../src/models/bluesContext';
 import { NAMES } from '../src/core/cd';
 import { INTERVALS, pcOf, spellUp } from '../src/models/note';
-import { blues } from '../src/view/theory';
+import { blues } from '../src/models/blues';
 
 const text = (el: HTMLElement) => el.textContent!.replace(/\s+/g, ' ');
 const LETTER = [0, 1, 1, 2, 2, 3, 4, 4, 5, 5, 6, 6];

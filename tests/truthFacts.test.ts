@@ -1,12 +1,12 @@
 // The truth sweep, second part (F335, SAY-7): the chord's place in the key. Its job, its numeral, whether it is home, why it is there from outside, each
 // worked out again here from the notes; the same said of a chord in every key; and every sentence read by a second reader (claims.ts).
 import { describe, expect, it } from 'vitest';
-import { bluesMoves } from '../src/view/bluesMoves';
+import { bluesMoves } from '../src/models/bluesMoves';
 import { chordOf, SYMBOLS, type TypedChord } from '../src/models/chordText';
 import { jobIn, outsideWord, readIn, type ChordReading, type MoveData } from '../src/view/chordRead';
 import { nameIn } from '../src/models/naming';
 import { CHORD_TYPES } from '../src/models/chordTypes';
-import { CADENCES, PROGRESSIONS } from '../src/view/progressions';
+import { CADENCES, PROGRESSIONS, chordsOf, titleOf } from '../src/view/progressions';
 import { tonicName, type Key } from '../src/models/scales';
 import { claims, mod, pc } from './claims';
 
@@ -68,6 +68,14 @@ describe('the truth sweep: a chord’s place in its key (F335, SAY-7)', { timeou
         for (const m of rows(r)) if (/strongest (close|pull)/i.test(m.why ?? '')) { const o = chordOf(m.other.name)!, [a, b] = m.dir === 'out' ? [c, o] : [o, c]; if (mod(pc(a.root) - p) !== 7 || pc(b.root) !== p || !has(a, '3', '♭7')) bad.push(`${a.name} → ${b.name} in ${said(key)}: the strongest`); } } }
     expect(few(bad)).toBe(''); expect(read0).toBeGreaterThan(ALL ? 9000 : 500);
   });
+  it('a chord is said to be in a progression in use only where the progression has room for it: no note of it a half step over one the progression has in its place (V2T33)', () => {
+    const bad: string[] = [], by = new Map(PROGRESSIONS.map(p => [`${p.mode} ${titleOf(p)}`, p])); let n = 0;
+    for (const [kind, mode] of HOMES) for (let p = 0; p < 12; p++) { const key = keyAt(p, kind, mode); for (const r0 of SH) for (const q of ['', 'm', '7', 'maj7', 'm7', 'mMaj7', 'ø7', 'maj9', 'm9']) { const c = nameIn(chordOf(r0 + q)!, key), r = read(c, key, 'advanced');
+      for (const m of [...r.goes, ...r.leads]) for (const pr of m.used ?? []) { n++; const cs = chordsOf(pr, key.tonic), ns = cs.flatMap(x => x.notes), exact = cs.some(x => x.name.slice(x.root.length) === q && pc(x.root) === pc(c.root)); if (exact || c.notes.length < 4) continue;
+        if (q === 'mMaj7') bad.push(`${c.name} in ${said(key)}, ${m.other.name}: in ${titleOf(pr)}`);
+        for (const x of c.notes.slice(3)) if (!ns.some(y => pc(y) === pc(x)) && ns.some(y => y[0] === x[0] && mod(pc(x) - pc(y)) === 1)) bad.push(`${c.name} in ${said(key)}, ${m.other.name}: in ${titleOf(pr)}, which has no ${x}`); } } }
+    expect(by.size).toBeGreaterThan(50); expect(n).toBeGreaterThan(5000); expect(few(bad)).toBe('');
+  });
   it('the progressions, the cadences and the blues say of their chords what the chords do', () => {
     const t = [...PROGRESSIONS.map(p => p.about), ...CADENCES.map(c => c.about), ...SH.flatMap(r => { const b = bluesMoves(nameIn(chordOf(r)!, { tonic: 'C', kind: '' }).root); return [...b.moves.flatMap(m => [m.why, m.plain.why, ...m.voices.map(v => `${v.from} → ${v.to} (${v.frets > 0 ? '+' : '−'}${Math.abs(v.frets)})`)]), ...b.subs.map(s => s.why)]; })].map(claims);
     expect(t.flatMap(x => x.wrong)).toEqual([]); expect(t.reduce((s, x) => s + x.read, 0)).toBeGreaterThan(100);
@@ -75,5 +83,12 @@ describe('the truth sweep: a chord’s place in its key (F335, SAY-7)', { timeou
     const at = (n: string) => { const m = n.match(/^([♭♯]?)([IViv]+)/)!; return mod(SCALE[''][['I', 'II', 'III', 'IV', 'V', 'VI', 'VII'].indexOf(m[2].toUpperCase())] + (m[1] === '♭' ? -1 : m[1] ? 1 : 0)); }, bad: string[] = [];
     for (const p of PROGRESSIONS) { const ns = p.nums.split(' ').map(at), up = ns.slice(1).map((x, i) => mod(x - ns[i])); if (/^Every root falls a 5th/.test(p.about) && !up.every(u => u === 5 || u === 6)) bad.push(p.nums); if (/^Every root falls a 4th/.test(p.about) && !up.every(u => u === 7)) bad.push(p.nums); if (/^Two falls of a 5th/.test(p.about) && up.filter(u => u === 5).length !== 2) bad.push(p.nums); if (/^Two falls of a 4th/.test(p.about) && up.filter(u => u === 7).length < 2) bad.push(p.nums); }
     expect(bad).toEqual([]);
+  });
+});
+describe('home with its raised 7th, i(maj7) (V2T33)', () => {
+  it('V7 leads to it with the leading tone held, and no loop or cadence of natural minor is claimed for it', () => {
+    for (let p = 0; p < 12; p++) { const key = keyAt(p, 'm'), c = nameIn(chordOf(SH[p] + 'mMaj7')!, key);
+      for (const lv of ['beginner', 'intermediate', 'advanced'] as const) { const r = read(c, key, lv), v = r.leads.find(m => pc(m.other.root) === mod(p + 7) && m.other.name.endsWith('7'))!; expect(v.term, c.name).toBe('Authentic cadence'); expect(v.held.map(pc)).toContain(mod(p + 11));
+        for (const m of [...r.goes, ...r.leads]) for (const pr of m.used ?? []) expect(pr.nums, `${c.name}: ${m.other.name}`).toMatch(/i\(maj7\)/); } }
   });
 });

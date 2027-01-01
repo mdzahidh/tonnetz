@@ -18,7 +18,7 @@ absorbs: [td@td, color@color]
 
 Play C, then G. Then play C, then F minor.
 
-F minor was the easier change: two fingers slide one fret each. Yet G is the closer relative, a 5th away and in the key, while F minor brings a note from outside. Which one is nearer?
+F minor was the smaller change: two notes move one fret each, and the third stays. Yet G is the closer relative, a 5th away and in the key, while F minor brings a note from outside. Which one is nearer?
 
 Both, by different rulers. The app keeps two, one standard and one of its own making, and this page says what each one counts, so that you can read the colors on the map and know what they are, and are not, telling you.
 
@@ -106,7 +106,7 @@ The accounts that deal in keys say the opposite. On the circle of fifths G is on
 
 What is the model's own is its reason. To get from C to E, it sends C to G♯ and G to B, each a cheap 3rd. A hand would move C down one fret to B. So putting E as near as G is the model's doing: TD₁₂ asks only how simple the intervals between two chords' notes are, at best. It does not know about keys, and it does not listen.
 
-By this ruler G7 to C is as near as G to C, and no nearer. What makes V7 to I the stronger cadence is something this ruler does not measure: the tension of the tritone B–F and its release by two half steps onto C–E ([[ch11]]).
+By this ruler G7 to C, at 4.81, is no nearer than G to C, at 4.77. What makes V7 to I the stronger cadence is something this ruler does not measure: the tension of the tritone B–F and its release by two half steps onto C–E ([[ch11]]).
 
 :::
 
@@ -134,7 +134,7 @@ That is the map. The next part goes back to the instrument. The key has seven no
 
 VL adds up frets moved. TD₁₂ holds the shared notes and links the rest at the least price: low for 5ths and 3rds, high for half steps and the tritone. From C, G is 3 by VL and near by TD₁₂; F minor is 2 by VL and far.
 
-{practice} VL is the usual measure of voice leading in music theory, one of several. TD₁₂ is this app's own; ranking ratios by their odd numbers is Harry Partch's idea. The standard accounts of chord relations (shared notes, the circle of fifths, function) are in Chapters 9 to 17, and they do not always agree with TD₁₂.
+{practice} VL is the usual measure of voice leading in music theory, one of several. TD₁₂ is this app's own; ranking ratios by their odd numbers is Harry Partch's idea. The standard accounts of chord relations (shared notes, the circle of fifths, function) are in Chapters 9 to 18, and they do not always agree with TD₁₂.
 
 <!-- sources (checked 2026-12-15):
 - "The term [limit] was devised by Harry Partch": https://en.wikipedia.org/wiki/Limit_(music) (reached as Odd_limit).

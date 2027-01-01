@@ -18,4 +18,4 @@ A **move** is any change from one chord to the next. A **progression** is a chai
 
 **In a minor key** V takes the raised 7th, so the authentic cadence in A minor is E7 → Am, and the deceptive one is E7 → F.
 
-**From rock, pop and jazz:** ♭VII → I (the Mixolydian cadence), ♭VI → ♭VII → I (the Aeolian cadence) and iv7 → ♭VII7 → I (the backdoor). These names come from the analysis of that music, not from the classical textbooks.
+**From rock, pop and jazz:** ♭VII → I (the Mixolydian cadence), ♭VI → ♭VII → i, or I (the Aeolian cadence) and iv7 → ♭VII7 → I (the backdoor). These names come from the analysis of that music, not from the classical textbooks.

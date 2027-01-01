@@ -93,7 +93,7 @@ export const MOVES = {
   'Relative major': { when: e => e.up === 3, plain: BOTH('Its relative: most notes shared, other mood') }, 'Relative minor': { when: e => e.up === 9, plain: BOTH('Its relative: most notes shared, other mood') },
   'Parallel major': { when: go(0), plain: BOTH('Same root, other mood') }, 'Parallel minor': { when: go(0), plain: BOTH('Same root, other mood') }, 'Leading-tone exchange': { when: go(4, 8), plain: BOTH('Swap one note: a close neighbor') },
   // ---- the blues
-  'plagal return (blues)': { when: at([5], [0]), plain: ['Back home from the 4 chord, blues style', 'Back to the home chord, blues style'] }, 'V7 back to IV7 (blues)': { when: at([7], [5]), plain: BOTH('Down to the 4 chord, blues style') },
+  'plagal motion (blues)': { when: at([5], [0]), plain: ['Back home from the 4 chord, blues style', 'Back to the home chord, blues style'] }, 'V7 back to IV7 (blues)': { when: at([7], [5]), plain: BOTH('Down to the 4 chord, blues style') },
   'dominant resolution (blues)': { when: at([7], [0]), plain: BOTH('Home, blues style') }, 'to the IV7 (blues)': { when: at([0], [5]), plain: BOTH('To the 4 chord, blues style') }, 'to the V7 (blues)': { when: at([0], [7]), plain: BOTH('To the tension chord, blues style') },
   // ---- the root's motion, which is true of any two chords so placed
   'Descending fifth': { when: e => e.up === 5 || e.up === 6, plain: BOTH(FALL), is: ['moves'] }, 'Down a 5th': { when: go(5), plain: BOTH(FALL), is: ['moves'] }, 'Up a 5th': { when: go(7), plain: BOTH('Rises a 5th: a soft, light move'), is: ['moves'] }, 'Up a 4th': { when: go(5), plain: ['Up a 4th, onto home', 'Up a 4th'], is: ['moves'] },
@@ -104,7 +104,7 @@ export const MOVES = {
   'Line cliché': { when: () => true, plain: BOTH(ORN) }, 'Altered 5th': { when: () => true, plain: BOTH(ORN) }, 'Diminished 7th ↔ dominant 7th': { when: () => true, plain: BOTH(ORN) }, 'Diminished ↔ minor': { when: () => true, plain: BOTH(ORN) }, 'Half- ↔ fully diminished': { when: () => true, plain: BOTH(ORN) },
   'Half-diminished ↔ minor 7th': { when: () => true, plain: BOTH(ORN) }, 'Major 7th ↔ dominant': { when: () => true, plain: BOTH(ORN) }, 'Major ↔ minor': { when: () => true, plain: BOTH(ORN) }, 'L (leading-tone exchange)': { when: () => true, plain: BOTH('Swap one note: a close neighbor') },
   // ---- two triads far apart
-  'Chromatic mediant (major 3rd up)': { when: go(4), plain: BOTH('A bright jump'), is: ['shift'] }, 'Chromatic mediant (major 3rd down)': { when: go(8), plain: BOTH('A bright jump'), is: ['shift'] }, 'Chromatic mediant (minor 3rd up)': { when: go(3), plain: BOTH('A bright jump'), is: ['shift'] }, 'Chromatic mediant (minor 3rd down)': { when: go(9), plain: BOTH('A bright jump'), is: ['shift'] },
+  'Chromatic mediant (major 3rd up)': { when: go(4), plain: BOTH('A change of color'), is: ['shift'] }, 'Chromatic mediant (major 3rd down)': { when: go(8), plain: BOTH('A change of color'), is: ['shift'] }, 'Chromatic mediant (minor 3rd up)': { when: go(3), plain: BOTH('A change of color'), is: ['shift'] }, 'Chromatic mediant (minor 3rd down)': { when: go(9), plain: BOTH('A change of color'), is: ['shift'] },
   Slide: { when: go(1, 11), plain: BOTH('Two notes slide a half step'), is: ['shift'] }, 'Hexatonic pole': { when: go(4, 8), plain: BOTH('Every note moves a half step'), is: ['shift'] },
 } satisfies Record<string, Move>;
 export type Name = keyof typeof MOVES;
@@ -125,7 +125,7 @@ export const is = (term: string, what: NonNullable<Move['is']>[number]) => { con
 /** the move by its root's motion alone: true of any two chords */
 export const MOTION: Record<number, [Name, string]> = {
   0: ['Same root', 'The root stays and the chord over it changes.'],
-  1: ['Up a half step', 'The root rises a half step.'], 2: ['Up a whole step', 'The root rises a whole step: no note is shared, every voice moves.'],
+  1: ['Up a half step', 'The root rises a half step.'], 2: ['Up a whole step', 'The root rises a whole step.'],
   3: ['Up a 3rd', 'The root rises a minor 3rd.'], 4: ['Up a 3rd', 'The root rises a major 3rd.'],
   5: ['Down a 5th', 'The root falls a 5th (up a 4th): the strongest root motion, one step around the circle of 5ths.'],
   6: ['Across the tritone', 'The root moves six half steps, half the octave.'],

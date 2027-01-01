@@ -112,7 +112,7 @@ Your open E chord, written **022100**: the six strings from low to high, each nu
 | 2 | 0 | B | 6 |
 | 1 (highest) | 0 | E | 8 |
 
-Six strings on planks 2, 3, 4, 5, 6 and 8: a platform with two holes, at 1 and 7, and nothing between the planks. One huge note.
+Six strings on planks 2, 3, 4, 5, 6 and 8: a platform with two holes, at 1 and 7, and nothing between the planks. That is as near to one huge note as a chord comes.
 
 ## Lift one finger
 
@@ -125,7 +125,7 @@ Nothing rubs; [[ch02]] has no complaint. But the open G is not on E's platform. 
 
 A platform that holds E, G and B does exist. It belongs to a very low C, a note that is not in the chord, and the chord's notes are its planks 10, 12 and 15, or their doubles: a platform that is nearly all holes.
 
-The chord is as good as ever. But it is no longer one note. It is three notes that get on well. Your ear still takes E as its root, only less firmly.
+The chord is as good as ever. But it comes less close to one note. It is three notes that get on well. Your ear still takes E as its root, only less firmly.
 
 ::listen chord-with-root "Hear each chord with its platform's note underneath"
   > E major, then E major with a low E added underneath: heavier, and nothing else changes. Then E minor, and E minor with a low C underneath: the chord changes its name.

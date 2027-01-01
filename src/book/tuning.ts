@@ -143,7 +143,7 @@ export interface Tie { fret: number; degree: string; note: string; ratio: Ratio;
   /** another reading, shown on request */ alt?: Ratio }
 export const C4 = fretHz(-9);
 export const TIES: Tie[] = [
-  { fret: 1, degree: '♭2', note: 'D♭', ratio: [16, 15], kinds: ['remote'], tie: 'C is D♭’s harmonic 15' },
+  { fret: 1, degree: '♭2', note: 'D♭', ratio: [16, 15], kinds: ['upside down', 'two steps'], tie: 'C is D♭’s harmonic 15' },
   { fret: 2, degree: '2', note: 'D', ratio: [9, 8], kinds: ['two steps'], tie: 'D is G’s harmonic 3; C’s harmonic 9', alt: [10, 9] },
   { fret: 3, degree: '♭3', note: 'E♭', ratio: [6, 5], kinds: ['siblings'], tie: 'harmonics 5 and 6 of A♭' },
   { fret: 4, degree: '3', note: 'E', ratio: [5, 4], kinds: ['child'], tie: 'C’s harmonic 5' },

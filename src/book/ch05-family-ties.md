@@ -109,7 +109,7 @@ The ♭5 is less rough, and more lost. It sits six frets up, exactly half way to
 ::listen two-tensions "Hear the half step, then the tritone"
   > C with D♭: a grind. Then C with G♭: less harsh, and oddly unsettled.
 
-One harmonic is left without a fret. Harmonic 7 falls about a third of a fret under the ♭7, between two wires. The blues will want it back.
+One harmonic is left without a fret. Harmonic 7 falls about a third of a fret under the ♭7, between two wires. It comes back with the blues' chords ([[ch20]]).
 
 :::advanced The middle fret | Is the tritone the roughest interval?
 
@@ -141,7 +141,7 @@ A small grid has appeared around the root. You have just drawn the middle of the
 
 One step right is a 5th (3/2), one step up the slant a major 3rd (5/4). Every point is 3ᵃ·5ᵇ, with octaves folded away: 2s are free. Tuning theory calls the intervals built from the primes 2, 3 and 5 alone **5-limit**, and this grid the **5-limit lattice**. It is the just intonation of common-practice harmony: the major chord is 4 : 5 : 6. Euler drew it in 1739; Oettingen and Riemann built on it, and the modern Tonnetz descends from it.
 
-**What it leaves out.** Harmonic 7 and above. 7/4, the blues 7th ([[kb:harmonic7]]), and 7/5, a tritone, would need a third direction.
+**What it leaves out.** Harmonic 7 and above. 7/4, harmonic 7 folded down ([[kb:harmonic7]]), and 7/5, a tritone, would need a third direction.
 
 **Two counts not to confuse.** The 5-limit says which primes may appear in a ratio; the odd limit says how complex one ratio is. 45/32 is 5-limit (45 = 3² × 5) with odd limit 45.
 
@@ -216,7 +216,7 @@ One thing has been left hanging since Chapter 1. The pure intervals are the ones
 
 ## Try it
 
-- **Neck** Let the low E string ring and walk up the high E string one fret at a time against it, saying each degree aloud (two octaves up, so fret 3 is the ♭3 and fret 7 the 5). Sort them: which are calm, which sweet, which grind? (Calm: frets 5, 7 and 12. Sweet: 3, 4, 8 and 9. Grinding: fret 1 most of all; 6 and 11.)
+- **Neck** Let the low E string ring and walk up the high E string one fret at a time against it, saying each degree aloud (two octaves up, so fret 3 is the ♭3 and fret 7 the 5). Sort them: which are calm, which sweet, which grind? (Calm: frets 5, 7 and 12. Sweet: 3, 4, 8 and 9. Mild, between sweet and grinding: 2 and 10. Grinding: fret 1 most of all; 6 and 11.)
 - **Ear** In the twelve-ties figure, play each interval with your eyes shut and call it calm, sweet or grinding.
 - **Ear** Name the interval by its degree before you look. *(Intermediate)*
 - **Ear** In the twelve-ties figure, play harmonic 7 and then the ♭7's fret. Which is lower? (Harmonic 7.) *(Advanced)*

@@ -2,8 +2,8 @@
 // the blues, never in the minor key whose map it is drawn on: A7 in a blues in A is I7, home, and no dominant of D. Only what the blues' own
 // lists name is given a name (bluesMoves.ts, bluesContext.ts); of anything else its notes, and how the root goes.
 import { isDominant } from '../models/facts';
-import { bluesMoves } from './bluesMoves';
-import { chordInBlues } from './bluesContext';
+import { bluesMoves } from '../models/bluesMoves';
+import { chordInBlues } from '../models/bluesContext';
 import { rootLine } from './chordBuild';
 import { atLeast, triadQ, type Level } from './chordRead';
 import { has, chordOf, type TypedChord } from '../models/chordText';
@@ -11,11 +11,11 @@ import { changeLine } from './hear';
 import { info } from './info';
 import type { PlayEvents } from './progRow';
 import { H } from './svg';
-import { blues } from './theory';
+import { blues } from '../models/blues';
 import { pcOf, pretty } from '../models/note';
 import { numeralFor, shownNumeral } from '../models/numerals';
 import type { Key } from '../models/scales';
-import { guideTones, notesSection, tritones, wayNotes } from './wayPanel';
+import { guideSaid, guideTones, notesSection, tritones, wayNotes } from './wayPanel';
 
 const keyOn = (root: string): Key => ({ tonic: root, kind: 'm' });
 const same = (a: { root: string; notes: string[] }, b: { root: string; notes: string[] }) => pcOf(a.root) === pcOf(b.root) && a.notes.length === b.notes.length && a.notes.every(n => b.notes.some(m => pcOf(m) === pcOf(n)));
@@ -89,6 +89,6 @@ export function renderBluesWay(box: HTMLElement, root: string, a: TypedChord, b:
   if (!atLeast(lv, 'advanced') || a.unnamed || b.unnamed) return;
   const tt = tritones(a, m), g = guideTones(a, b);
   if (tt.length) box.append(H('section', { class: 'psec' }, H('h3', {}, tt.length > 1 ? 'The tritones' : 'The tritone', info('tritone')), ...tt.map(t => H('p', { class: 'plain' }, t))));
-  if (g.length) box.append(H('section', { class: 'psec' }, H('h3', {}, 'Guide tones'), H('p', { class: 'about' }, `The 3rd and 7th of ${a.name}, the notes that say what chord it is.`), ...g.map(t => H('p', { class: 'way-row' }, t))));
+  if (g.length) box.append(H('section', { class: 'psec' }, H('h3', {}, 'Guide tones'), H('p', { class: 'about' }, guideSaid(a, b)), ...g.map(t => H('p', { class: 'way-row' }, t))));
 }
-export { inThree } from './bluesContext';
+export { inThree } from '../models/bluesContext';

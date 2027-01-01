@@ -76,7 +76,7 @@ export const NECK_TIPS: Tip[] = [
   ]),
   ...pool('key', 'lore', [
     { text: 'The strings are tuned a 4th apart, except G to B, a major 3rd: that is why every shape bends out of line on the B string.', kb: 'boxes' },
-    { text: 'Every movable major chord shape on the guitar is one of five open chords, C A G E D, slid up the neck.', kb: 'boxes' },
+    { text: 'The movable major chord shapes players learn are five open chords, C A G E D, slid up the neck.', kb: 'boxes' },
     { text: 'Santana’s “Oye Como Va” vamps Am7 to D9: A Dorian, the minor mode with a major 6th.', kb: 'modes', min: 'intermediate' },
     { text: '“Scarborough Fair” is a classic Dorian tune: minor, with a major 6th that brightens it.', kb: 'modes', min: 'intermediate' },
     { text: '“Sweet Home Alabama” circles D, C and G: it is usually heard as D Mixolydian, the major mode with a ♭7; some hear it in G major.', kb: 'modes', min: 'intermediate' },
