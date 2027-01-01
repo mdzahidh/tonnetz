@@ -1,61 +1,67 @@
-// map-on-neck (The map is a window, ch08; F390): the strip of the map that a guitar neck is, lifted off the sheet, turned over, turned to lie along the
-// strings, leaned and squeezed onto the frets of a maple neck; then, past the G string, moved on one fret, as the tuning is. Each spot then is one
-// point of the map (models/mapNeck.ts). The neck is drawn as a real one is: frets closer as they go up, strings wider apart.
-// High E on top, as in tab and as the app draws it.
+// map-on-neck (The map is a window, ch08; F390, F392): the neck, one fret at a time. Over it the app's map, flat; each fret is a strip of five neighbors in one of
+// its rows of 5ths, which is picked up, turned a quarter and laid across the strings: four notes from the G string down, then its end round to the
+// top two (models/mapNeck.ts). With all of them laid, a chord's triangle is lit on the map and on the neck. The neck is drawn as a real one is:
+// frets closer as they go up, strings wider apart. High E on top, as in tab and as the app draws it.
 import { S, H } from '../../view/svg';
 import { fret, tri, xy, type Pt, type TriKind } from '../../core/cd';
 import { USUAL } from '../../models/note';
 import { nameOn, ownTriads } from '../../models/keyChords';
 import { STRING_NAMES, TUNING, midiHz } from '../../models/pitch';
-import { inFourths, pointAt, stepAt, triSpots, type Spot } from '../../models/mapNeck';
+import { STRIP, pointAt, stripAt, stripNames, triSpots, type Spot } from '../../models/mapNeck';
 import { tone } from '../listen';
 import { bar, button, choice, frame, icon, ICON, readout, still, svgBox } from './kit';
 import type { BookState } from './state';
 
-const W = 560, HT = 310, LAST = 12, K = 24, CUT = 0.12, OVER = 0.42, TURNED = 0.64, LAID = 0.88, SECS = 9, R = 11;
-const PAUSE = 'M5.5 3.2v9.6M10.5 3.2v9.6';
+const W = 560, HT = 436, LAST = 12, FRETS = LAST + 1, R = 10.5, MAP_TOP = 20, TURN = 0.6;
+const PAUSE = 'M5.5 3.2v9.6M10.5 3.2v9.6', NEXT = 'M3.5 3.2L9.5 8L3.5 12.8M12.2 3.2v9.6';
 const smooth = (x: number) => { const t = Math.min(1, Math.max(0, x)); return t * t * (3 - 2 * t); }, mix = (a: number, b: number, t: number) => a + (b - a) * t;
-/** how far each step has gone at t: lifted off the sheet, turned over, turned along the strings, laid on the frets, moved on at the B string */
-const stages = (t: number) => ({ cut: smooth(t / CUT), over: smooth((t - CUT) / (OVER - CUT)), turn: smooth((t - OVER) / (TURNED - OVER)), lay: smooth((t - TURNED) / (LAID - TURNED)), step: smooth((t - LAID) / (1 - LAID)) });
+/** how long fret f's strip takes, in seconds: the first ones slowly, then quicker */
+const secs = (f: number) => [3.2, 2.8, 2.2, 1.6][f] ?? 0.9;
+
+// ---- the map: its four rows, wide enough for every strip
+const [A0, B0] = stripAt(0), STEP = 31.6, K = STEP / xy([1, 0])[0], TOP_ROW = B0 + 1, ROWS = [0, 1, 2, 3].map(i => TOP_ROW - i);
+/** where a point of the map is drawn */
+export const onMap = ([a, b]: Pt): Pt => { const [x] = xy([a - A0, b - B0]), [, y] = xy([0, TOP_ROW - b]); return [W - 5.15 * STEP + x * K, MAP_TOP + y * K]; };
 
 // ---- the neck
-const NUT = 54, SCALE = 952, wire = (f: number) => NUT + SCALE * (1 - 2 ** (-f / 12)), spX = (f: number) => (f <= 0 ? NUT - 21 + f * 42 : (wire(f - 1) + wire(f)) / 2);
-const gap = (x: number) => 31 + (4 * (x - NUT)) / 476, spY = (s: number, x: number) => HT / 2 - (s - 2.5) * gap(x);
-const inNeck = (s: number, f: number): Pt => { const x = spX(f), g = f - Math.floor(f); const at = g ? mix(spX(Math.floor(f)), spX(Math.ceil(f)), g) : x; return [at, spY(s, at)]; };
+const MID = 322, NUT = 52, SCALE = 956, wire = (f: number) => NUT + SCALE * (1 - 2 ** (-f / 12)), spX = (f: number) => (f === 0 ? NUT - 21 : (wire(f - 1) + wire(f)) / 2);
+const gap = (x: number) => 30 + (4 * (x - NUT)) / 478, spY = (s: number, x: number) => MID - (s - 2.5) * gap(x);
+/** the spot of a string (one past the low E: where the strip's end hangs before it goes round) at a fret */
+const spot = (s: number, f: number): Pt => [spX(f), spY(s, spX(f))];
 
-// ---- the sheet: as the map lies, C in the middle
-const MID: Spot = { s: 3, f: 5 }, TILT = (() => { const [x, y] = xy([1, 1]); return Math.atan2(y, x); })();
-/** where the point p of the map is drawn, t of the way from the map to the neck */
-export function placed(p: Pt, t: number): Pt {
-  const g = stages(t), o = pointAt(MID), [x, y] = xy([p[0] - o[0], p[1] - o[1]]), u = x * K * Math.cos(Math.PI * g.over), v = -y * K, c = Math.cos(TILT * g.turn), n = Math.sin(TILT * g.turn);
-  const sheet: Pt = [W / 2 + u * c + v * n, HT / 2 + v * c - u * n]; if (!g.lay) return sheet;
-  const at = inFourths(p), to = inNeck(at.s, at.f + stepAt(at.s) * g.step); return [mix(sheet[0], to[0], g.lay), mix(sheet[1], to[1], g.lay)];
+/** fret f's strip, u of the way down: its five notes, the last two's other place, and the turn so far. First it turns as one piece onto the strings from the G
+ *  down, its fifth note past the low E; then its end goes round to the top two strings, the E left there too */
+export function strip(f: number, u: number): { four: Pt[]; end: Pt[]; turn: number; round: number } {
+  const e = smooth(u / TURN), round = smooth((u - TURN) / (1 - TURN)), at = stripAt(f), from = onMap([at[0] + 2, at[1]]), to = spot(STRIP[2][0], f), wide = mix(STEP, gap(spX(f)), e), th = (Math.PI / 2) * e;
+  const place = (i: number): Pt => [mix(from[0], to[0], e) + (i - 2) * wide * Math.cos(th), mix(from[1], to[1], e) + (i - 2) * wide * Math.sin(th)];
+  const up = (TUNING.length - 1) * gap(spX(f)) * round, aside = 31 * Math.sqrt(Math.max(0, Math.sin(Math.PI * round)));
+  return { four: [0, 1, 2, 3].map(place), end: [3, 4].map(place).map(([x, y]): Pt => [x + aside, y - up]), turn: 90 * e, round };
 }
 
-const SPOTS: Spot[] = TUNING.flatMap((_, s) => Array.from({ length: LAST + 1 }, (_, f) => ({ s, f }))), POINTS = SPOTS.map(pointAt), ON = new Set(POINTS.map(p => p.join()));
 interface Tri { kind: TriKind; a: number; b: number; q: Pt[]; name: string }
 const named = (kind: TriKind, a: number, b: number): Tri => { const q = tri(kind, a, b); return { kind, a, b, q, name: USUAL[fret(q[0])] + (kind === 'dn' ? 'm' : '') }; };
-const NEAR = POINTS.flatMap(([a, b]) => [[a, b], [a - 1, b], [a, b - 1], [a - 1, b - 1]] as Pt[]), KINDS: TriKind[] = ['up', 'dn'];
-const TRIS = [...new Map(NEAR.flatMap(([a, b]) => KINDS.map(k => named(k, a, b))).filter(t => t.q.every(p => ON.has(p.join()))).map(t => [`${t.kind}${t.a},${t.b}`, t])).values()];
-type Edge = { u: Pt; w: Pt; way: string; of: number };
-const edgesOf = (ts: Tri[]) => { const all = new Map<string, Edge>(); for (const { q } of ts) for (const [i, j] of [[0, 1], [0, 2], [1, 2]]) { const [u, w] = [q[i], q[j]].sort((x, y) => x[0] - y[0] || x[1] - y[1]), k = `${u}|${w}`, e = all.get(k);
-  if (e) e.of++; else all.set(k, { u, w, way: u[1] === w[1] ? 'fifth' : u[0] === w[0] ? 'maj3' : 'min3', of: 1 }); } return [...all.values()]; };
+const KINDS: TriKind[] = ['up', 'dn'];
+/** the map's points and triangles in sight, and the triangles the neck has whole, each once */
+const SEEN = ROWS.flatMap(b => Array.from({ length: 30 }, (_, i): Pt => [A0 - 18 + i, b])).filter(p => { const [x] = onMap(p); return x > -STEP && x < W + STEP; }), HELD = new Set(SEEN.map(String));
+const MAP_TRIS = SEEN.flatMap(([a, b]) => KINDS.map(k => named(k, a, b - (k === 'dn' ? 1 : 0)))).filter(t => t.q.every(p => HELD.has(String(p))));
+const SHAPES = [...new Map(TUNING.flatMap((_, s) => Array.from({ length: FRETS }, (_, f) => pointAt({ s, f }))).flatMap(([a, b]) => KINDS.flatMap(k => [[a, b], [a - 1, b], [a, b - 1]].map(([i, j]) => named(k, i, j))))
+  .flatMap(t => { const q = triSpots(t.kind, t.a, t.b, LAST); return q ? [[`${t.kind}${t.a},${t.b}`, { name: t.name, q }] as const] : []; })).values()];
 
 /** a maple neck from the nut to past the 12th fret: the wood and its grain, the nut, the frets, the dots, the strings */
 function maple(): SVGElement {
-  const g = S('g', { class: 'book-maple' }), edge = (x: number, k: number) => HT / 2 + k * (2.5 * gap(x) + 16), defs = S('defs'), stops = (id: string, across: boolean, cs: [number, string][]) => { const d = S('linearGradient', { id, x1: 0, y1: 0, x2: across ? 1 : 0, y2: across ? 0 : 1 }); d.append(...cs.map(([o, c]) => S('stop', { offset: o, 'stop-color': c }))); defs.append(d); };
+  const g = S('g', { class: 'book-maple' }), edge = (x: number, k: number) => MID + k * (2.5 * gap(x) + 15), defs = S('defs'), stops = (id: string, across: boolean, cs: [number, string][]) => { const d = S('linearGradient', { id, x1: 0, y1: 0, x2: across ? 1 : 0, y2: across ? 0 : 1 }); d.append(...cs.map(([o, c]) => S('stop', { offset: o, 'stop-color': c }))); defs.append(d); };
   stops('maple-wood', false, [[0, '#c9995a'], [0.07, '#e6c48c'], [0.3, '#f2d9a8'], [0.65, '#eed19b'], [0.93, '#dfb87c'], [1, '#b98647']]); stops('maple-fret', true, [[0, '#7d7b76'], [0.35, '#fbfbf8'], [0.6, '#d3d1ca'], [1, '#6d6b66']]);
   const clip = S('clipPath', { id: 'maple-edge' }), body = `M0 ${edge(0, -1)}L${W} ${edge(W, -1)}V${edge(W, 1)}L0 ${edge(0, 1)}Z`; clip.append(S('path', { d: body })); defs.append(clip);
   const grain = S('g', { 'clip-path': 'url(#maple-edge)' });
-  for (let i = 0; i < 34; i++) { const y = HT / 2 - 105 + i * 6.2 + 2 * Math.sin(i * 2.4), sway = 1.5 + 2.5 * Math.abs(Math.sin(i * 1.7)), ph = i * 0.9;
+  for (let i = 0; i < 34; i++) { const y = MID - 102 + i * 6.1 + 2 * Math.sin(i * 2.4), sway = 1.5 + 2.5 * Math.abs(Math.sin(i * 1.7)), ph = i * 0.9;
     grain.append(S('path', { d: Array.from({ length: 18 }, (_, k) => `${k ? 'L' : 'M'}${k * 33} ${(y + sway * Math.sin(k * 0.55 + ph) + sway * 0.5 * Math.sin(k * 1.3 + ph * 2)).toFixed(1)}`).join(''), fill: 'none', stroke: '#b9823f', 'stroke-opacity': (0.1 + 0.16 * Math.abs(Math.sin(i * 3.1))).toFixed(2), 'stroke-width': (0.6 + 1.1 * Math.abs(Math.sin(i * 5.3))).toFixed(1) })); }
   g.append(defs, S('path', { d: body, fill: 'url(#maple-wood)', stroke: '#8a5f2c', 'stroke-width': 1 }), grain);
   const dot = (x: number, y: number) => g.append(S('circle', { cx: x, cy: y, r: 5, fill: '#2b2118' }));
-  for (const f of [3, 5, 7, 9]) dot(spX(f), HT / 2); for (const k of [-1, 1]) dot(spX(LAST), HT / 2 + k * gap(spX(LAST)));
+  for (const f of [3, 5, 7, 9]) dot(spX(f), MID); for (const k of [-1, 1]) dot(spX(LAST), MID + k * gap(spX(LAST)));
   for (let f = 1; f <= LAST; f++) { const x = wire(f); g.append(S('rect', { x: x - 2, y: edge(x, -1) + 1, width: 4, height: edge(x, 1) - edge(x, -1) - 2, rx: 1.5, fill: 'url(#maple-fret)' })); }
   g.append(S('rect', { x: NUT - 7, y: edge(NUT, -1), width: 8, height: edge(NUT, 1) - edge(NUT, -1), rx: 1.5, fill: '#fbf6e6', stroke: '#a08a62', 'stroke-width': 0.8 }));
   TUNING.forEach((_, s) => g.append(S('line', { x1: 0, y1: spY(s, 0), x2: W, y2: spY(s, W), stroke: '#6f6a60', 'stroke-width': (3.2 - s * 0.42).toFixed(2) }), S('line', { x1: 0, y1: spY(s, 0) - 0.5, x2: W, y2: spY(s, W) - 0.5, stroke: '#f4f1e8', 'stroke-width': (1 - s * 0.1).toFixed(2), 'stroke-opacity': 0.8 })));
-  for (const f of [3, 5, 7, 9, 12]) g.append(S('text', { x: spX(f), y: edge(spX(f), 1) + 19, class: 'book-maple-n' }, String(f)));
+  for (const f of [3, 5, 7, 9, 12]) g.append(S('text', { x: spX(f), y: edge(spX(f), -1) - 8, class: 'book-maple-n' }, String(f)));
   TUNING.forEach((_, s) => g.append(S('text', { x: 9, y: spY(s, 9) + 4, class: 'book-maple-s' }, STRING_NAMES[s])));
   return g;
 }
@@ -64,42 +70,49 @@ function maple(): SVGElement {
 const CHORDS = ownTriads({ tonic: USUAL[0], kind: '' }).filter(c => c.q === '' || c.q === 'm').map(nameOn);
 export function mapOnNeck(st: BookState, p: Record<string, string>): HTMLElement {
   let t = 0, goal: number | null = null, lit = p.chord ?? CHORDS[0], raf = 0, then = 0, onScreen = typeof IntersectionObserver !== 'function';
-  const svg = svgBox(W, HT, 'A strip of the map, lifted off it, turned over and laid on a maple guitar neck, where each of its notes falls on its own string and fret.', 'book-mapneck'), out = readout();
-  const line = (e: Edge, cls = '') => S('line', { class: `mn-e ${e.way}${cls}` }), disc = (q: Pt) => { const g = S('g', { class: 'mn-n', 'data-n': USUAL[fret(q)] }); g.append(S('circle', { r: R }), S('text', { y: 4.1 }, USUAL[fret(q)])); return g; };
-  const face = (x: Tri) => { const g = S('g', { class: `mn-t ${x.kind}`, 'data-chord': x.name }); g.append(S('polygon', { class: 'paper' }), S('polygon', { class: 'tint' })); return g; }, word = (x: Tri) => S('text', { class: 'mn-c' }, x.name);
-  const at = (q: Pt, k = t) => placed(q, k), setLine = (l: SVGElement, a: Pt, b: Pt) => { l.setAttribute('x1', a[0].toFixed(1)); l.setAttribute('y1', a[1].toFixed(1)); l.setAttribute('x2', b[0].toFixed(1)); l.setAttribute('y2', b[1].toFixed(1)); };
-  const put = (parts: { tris: [Tri, SVGElement, SVGElement][]; edges: [Edge, SVGElement][]; notes: [Pt, SVGElement][] }) => {
-    for (const [x, g, w] of parts.tris) { const c = x.q.map(q => at(q)), d = c.map(q => q.map(v => v.toFixed(1)).join()).join(' '); for (const e of g.children) e.setAttribute('points', d); w.setAttribute('x', ((c[0][0] + c[1][0] + c[2][0]) / 3).toFixed(1)); w.setAttribute('y', ((c[0][1] + c[1][1] + c[2][1]) / 3 + 4).toFixed(1)); }
-    for (const [e, l] of parts.edges) setLine(l, at(e.u), at(e.w)); for (const [q, g] of parts.notes) { const [x, y] = at(q); g.setAttribute('transform', `translate(${x.toFixed(1)} ${y.toFixed(1)})`); } };
-  const layer = (g: SVGElement, ts: Tri[], ps: Pt[], rim: boolean) => { const tris = ts.map((x): [Tri, SVGElement, SVGElement] => [x, face(x), word(x)]), es = edgesOf(ts), edges = es.map((e): [Edge, SVGElement] => [e, line(e)]), notes = ps.map((q): [Pt, SVGElement] => [q, disc(q)]), rims = rim ? es.filter(e => e.of === 1).map((e): [Edge, SVGElement] => [e, line(e, ' rim')]) : [];
-    g.append(...tris.map(x => x[1]), ...rims.map(x => x[1]), ...edges.map(x => x[1]), ...tris.map(x => x[2]), ...notes.map(x => x[1])); return { tris, edges: [...rims, ...edges], notes }; };
-  // the rest of the sheet, round the strip: as much of it as the frame shows
-  const near: Pt[] = []; for (let a = -22; a <= 22; a++) for (let b = -12; b <= 12; b++) { const [x, y] = placed([a, b], 0); if (x > -60 && x < W + 60 && y > -60 && y < HT + 60) near.push([a, b]); }
-  const inFrame = new Set(near.map(String)), rest = S('g', { class: 'mn-rest' }), strip = S('g', { class: 'mn-strip' }), neck = maple(), T0 = new Set(TRIS.map(x => `${x.kind}${x.a},${x.b}`));
-  const others = near.flatMap(([a, b]) => KINDS.map(k => named(k, a, b))).filter(x => x.q.every(q => inFrame.has(String(q))) && !T0.has(`${x.kind}${x.a},${x.b}`));
-  put(layer(rest, others, near.filter(q => !ON.has(String(q))), false)); const parts = layer(strip, TRIS, POINTS, true); svg.append(neck, rest, strip);
+  const svg = svgBox(W, HT, 'The map, and under it a maple guitar neck. Each fret is five neighbors in one row of 5ths, turned and laid across the strings.', 'book-mapneck'), out = readout(), T = (q: Pt) => `translate(${q[0].toFixed(1)} ${q[1].toFixed(1)})`, pts = (q: Pt[]) => q.map(v => v.map(n => n.toFixed(1)).join()).join(' ');
+  const disc = (name: string, cls = '') => { const g = S('g', { class: `mn-n${cls}`, 'data-n': name }); g.append(S('circle', { r: R }), S('text', { y: 4 }, name)); return g; };
+  // the map, once
+  const sheet = S('g', { class: 'mn-map' }), faces = MAP_TRIS.map((x): [Tri, SVGElement] => { const c = x.q.map(onMap), g = S('g', { class: `mn-t ${x.kind}`, 'data-chord': x.name });
+    g.append(S('polygon', { class: 'tint', points: pts(c) }), S('text', { class: 'mn-c', x: ((c[0][0] + c[1][0] + c[2][0]) / 3).toFixed(1), y: ((c[0][1] + c[1][1] + c[2][1]) / 3 + 4).toFixed(1) }, x.name)); return [x, g]; });
+  const lines = [...new Map(MAP_TRIS.flatMap(({ q }) => [[0, 1], [0, 2], [1, 2]].map(([i, j]) => { const [u, w] = [q[i], q[j]].sort((m, n) => m[0] - n[0] || m[1] - n[1]), [a, b] = [onMap(u), onMap(w)];
+    return [`${u}|${w}`, S('line', { class: `mn-e ${u[1] === w[1] ? 'fifth' : u[0] === w[0] ? 'maj3' : 'min3'}`, x1: a[0].toFixed(1), y1: a[1].toFixed(1), x2: b[0].toFixed(1), y2: b[1].toFixed(1) })] as const; }))).values()];
+  const spots = new Map(SEEN.map(q => { const g = disc(USUAL[fret(q)]); g.setAttribute('transform', T(onMap(q))); return [String(q), g]; }));
+  sheet.append(...faces.map(x => x[1]), ...lines, ...spots.values());
+  const ring = (n: number, cls: string) => S('rect', { class: `mn-ring ${cls}`, rx: R + 4, x: (-(n - 1) * STEP) / 2 - R - 4, y: -R - 4, width: (n - 1) * STEP + 2 * R + 8, height: 2 * R + 8 }), setRing = (r: SVGElement, q: Pt[], turn: number) => { const a = q[0], b = q[q.length - 1], l = Math.hypot(b[0] - a[0], b[1] - a[1]); r.setAttribute('x', (-l / 2 - R - 4).toFixed(1)); r.setAttribute('width', (l + 2 * R + 8).toFixed(1)); r.setAttribute('transform', `${T([(a[0] + b[0]) / 2, (a[1] + b[1]) / 2])} rotate(${turn.toFixed(1)})`); };
+  const here = ring(5, 'here'), four = ring(4, 'four'), end = ring(2, 'end'), shapes = S('g', { class: 'mn-shapes' });
+  // each strip: its four notes, and the two of its end
+  const strips = Array.from({ length: FRETS }, (_, f) => { const ns = stripNames(f), g = S('g', { class: 'mn-strip', 'data-fret': f }), a = ns.slice(0, 4).map(n => disc(n)), b = ns.slice(3).map(n => disc(n)), ties = [0, 1].map(() => S('line', { class: 'mn-tie' })); g.append(...ties, ...a, ...b); return { f, ns, g, a, b, ties }; });   // (its 5ths stay joined: between its two pieces, from B to G, no line)
+  svg.append(maple(), sheet, here, shapes, ...strips.map(x => x.g), four, end);
 
-  const places = () => TRIS.filter(x => x.name === lit), low = (x: Tri) => triSpots(x.kind, x.a, x.b, LAST)!;
-  const light = () => { const on = new Map<string, string>(); for (const x of places()) x.q.forEach((q, i) => { if (i === 0 || !on.has(String(q))) on.set(String(q), i === 0 ? 'root' : 'tone'); });
-    for (const [x, g] of parts.tris) { g.classList.toggle('lit', x.name === lit); } for (const [q, g] of parts.notes) { g.classList.toggle('root', on.get(String(q)) === 'root'); g.classList.toggle('tone', on.get(String(q)) === 'tone'); } };
-  const say = () => {
-    const ps = places(), notes = low(ps[0]).map(({ s, f }) => USUAL[fret(pointAt({ s, f }))]), s = t < 0.01 ? 'Flat, as the app draws it. The strip framed in green is your fretboard.'
-      : t < CUT ? 'The strip comes off the sheet.' : t < OVER - 0.01 ? 'It turns over, like a page: on the neck the map is seen in a mirror.' : t < TURNED - 0.01 ? 'It turns till it lies along the strings.' : t < LAID - 0.01 ? 'It leans a little, and is squeezed onto the frets.'
-      : t < 0.995 ? 'From G to B the tuning is a major 3rd, not a 4th, so there the map moves on one fret.' : `Every spot is one note of the map. ${lit} is ${notes.slice(0, 2).join(', ')} and ${notes[2]} on three strings side by side, here in ${ps.length} places.`;
-    if (out.textContent !== s) out.textContent = s; };
-  const draw = () => { const g = stages(t); put(parts); rest.style.opacity = (0.55 * (1 - g.cut)).toFixed(2); rest.toggleAttribute('hidden', g.cut === 1); neck.toggleAttribute('hidden', !g.cut); neck.setAttribute('opacity', g.cut.toFixed(2));
-    strip.style.setProperty('--paper', (1 - 0.72 * g.lay).toFixed(2)); strip.style.setProperty('--tint', (1 - 0.25 * g.lay).toFixed(2)); strip.style.setProperty('--word', Math.max(0, Math.abs(Math.cos(Math.PI * g.over)) * 1.6 - 0.6 - g.lay * 2).toFixed(2)); strip.style.setProperty('--rim', (1 - g.lay).toFixed(2));
-    say(); const v = String(Math.round(t * 1000)); if (slide.value !== v) slide.value = v; };
-  const step = (now: number) => { raf = 0; const dt = Math.min(0.05, (now - then) / 1000); then = now; if (goal === null) return; const d = goal - t, m = dt / SECS; t = Math.abs(d) <= m ? goal : t + Math.sign(d) * m; if (t === goal) { goal = null; label(); } draw(); kick(false); };
+  const done = () => t >= FRETS, now = () => Math.min(FRETS - 1, Math.floor(t)), places = () => SHAPES.filter(x => x.name === lit), nameAt = ({ s, f }: Spot) => strips[f].ns[STRIP.findIndex(l => l.includes(s))];
+  const light = () => { const on = done(), root = lit.replace('m', ''), ps = on ? places() : [], spotsOn = new Set(ps.flatMap(x => x.q.map(({ s, f }) => `${s}|${f}`))), mapOn = new Map<string, boolean>();
+    for (const [x, g] of faces) { const yes = on && x.name === lit; g.classList.toggle('lit', yes); if (yes) x.q.forEach((q, i) => mapOn.set(String(q), i === 0)); } for (const [k, g] of spots) { g.classList.toggle('root', mapOn.get(k) === true); g.classList.toggle('tone', mapOn.get(k) === false); }
+    for (const { f, a, b, ns } of strips) [...a, ...b].forEach((g, i) => { const s = i < 4 ? STRIP[i][0] : i === 4 ? STRIP[3][1] : STRIP[4][0], yes = spotsOn.has(`${s}|${f}`), n = ns[i < 4 ? i : i - 1]; g.classList.toggle('root', yes && n === root); g.classList.toggle('tone', yes && n !== root); });
+    shapes.replaceChildren(...ps.map(x => { const e = S('polygon', { class: 'mn-shape', points: pts(x.q.map(({ s, f }) => spot(s, f))) }); e.addEventListener('click', () => hear(x.q)); return e; })); };
+  const hear = (q: Spot[]) => st.voice([{ amps: [], dur: 2.2, voices: q.map(({ s, f }) => tone(midiHz(TUNING[s] + f))) }]);
+  const say = () => { const f = now(), ns = strips[f].ns, u = t - f, at = f ? `Fret ${f}` : 'Open strings', ps = places(), s = done() ? `Every fret is a strip of the map. ${lit} is ${ps[0].q.map(nameAt).join(' ').replace(/ (\S+)$/, ' and $1')}, low to high, on three strings side by side, here in ${ps.length} places.`
+    : t === 0 ? `Open strings: ${ns.join(' ')}, five neighbors in one row of 5ths.` : u < TURN ? `${at}: ${ns.slice(0, 4).join(' ')}, a 5th each time, from the G string down.` : `${at}: the end of the strip, ${ns.slice(3).join(' ')}, goes on the top two strings.`; if (out.textContent !== s) out.textContent = s; };
+  let was = -1;
+  const draw = () => { const f = now(), fin = done();
+    strips.forEach(x => { const u = Math.min(1, t - x.f); x.g.toggleAttribute('hidden', u <= 0); if (u <= 0 || (u === 1 && x.g.dataset.laid)) return; const q = strip(x.f, u); x.a.forEach((g, i) => g.setAttribute('transform', T(q.four[i]))); x.b.forEach((g, i) => g.setAttribute('transform', T(q.end[i]))); [[q.four[0], q.round ? q.four[3] : q.end[1]], q.end].forEach(([a, b], i) => Object.entries({ x1: a[0], y1: a[1], x2: b[0], y2: b[1] }).forEach(([k, v]) => x.ties[i].setAttribute(k, v.toFixed(1)))); if (u === 1) x.g.dataset.laid = '1'; else delete x.g.dataset.laid; });
+    const q = strip(f, t - f), at = stripAt(f), row = Array.from({ length: 5 }, (_, i): Pt => [at[0] + i, at[1]]); for (const e of [here, four, end]) e.toggleAttribute('hidden', fin); end.toggleAttribute('hidden', fin || !q.round); setRing(here, row.map(onMap), 0);
+    setRing(four, q.round ? q.four : [...q.four, q.end[1]], q.turn); setRing(end, q.end, 90); four.toggleAttribute('hidden', fin || t === 0);
+    // (on the map the strip picked up wears its own spelling, as a chord picked does)
+    if (was !== (fin ? -2 : f)) { was = fin ? -2 : f; for (const [k, g] of spots) { const i = fin ? -1 : row.findIndex(r => String(r) === k); g.classList.toggle('in', i >= 0); g.querySelector('text')!.textContent = i < 0 ? g.dataset.n! : strips[f].ns[i]; } }
+    sheet.classList.toggle('busy', !fin); light(); say(); const v = String(Math.round(t * 100)); if (slide.value !== v) slide.value = v; };
+  const step = (ms: number) => { raf = 0; const dt = Math.min(0.05, (ms - then) / 1000); then = ms; if (goal === null) return; const back = goal < t; t = back ? Math.max(goal, t - dt * 6) : Math.min(goal, t + dt / secs(now())); if (t === goal) { goal = null; label(); } draw(); kick(false); };
   const kick = (fresh = true) => { if (raf || goal === null || !onScreen) return; if (fresh) then = performance.now(); raf = requestAnimationFrame(step); };
-  const play = button('Lay it on the neck', ICON.play, () => { if (goal !== null) goal = null; else if (still()) t = t >= 1 ? 0 : [CUT, OVER, TURNED, LAID, 1].find(x => x > t + 1e-6)!; else goal = t >= 1 ? 0 : 1; label(); draw(); kick(); }, { cls: 'book-btn-play' });
-  const label = () => { const on = goal !== null; play.querySelector('span')!.textContent = on ? 'Pause' : t >= 1 ? 'Back to the map' : t > 0 ? 'Go on' : 'Lay it on the neck'; play.querySelector('svg')!.replaceWith(icon(on ? PAUSE : ICON.play)); };
-  const slide = H('input', { type: 'range', min: 0, max: 1000, value: 0, 'aria-label': 'From the map to the neck' }) as HTMLInputElement;
-  slide.addEventListener('input', () => { goal = null; t = Number(slide.value) / 1000; label(); draw(); });
-  const chords = choice('Chord', CHORDS.map((c): [string, string] => [c, c]), lit, c => { lit = c; light(); say(); });
-  // a triangle clicked: its chord is lit wherever the neck has it, and heard as it lies there
-  strip.addEventListener('click', ev => { const g = (ev.target as Element).closest('.mn-t'), x = parts.tris.find(y => y[1] === g)?.[0]; if (!x) return; lit = x.name; chords.set(lit); light(); say(); st.voice([{ amps: [], dur: 2.2, voices: low(x).map(({ s, f }) => tone(midiHz(TUNING[s] + f))) }]); });
+  const go = (to: number) => { if (still()) { t = to; goal = null; } else goal = to; label(); draw(); kick(); };
+  const play = button('Lay the frets', ICON.play, () => { if (goal !== null) { goal = null; label(); } else go(done() ? 0 : still() ? now() + 1 : FRETS); }, { cls: 'book-btn-play' });
+  const next = button('Next fret', NEXT, () => go(Math.min(FRETS, Math.floor(goal ?? t) + 1)));
+  const label = () => { const on = goal !== null; play.querySelector('span')!.textContent = on ? 'Pause' : done() ? 'Start again' : t > 0 ? 'Go on' : 'Lay the frets'; play.querySelector('svg')!.replaceWith(icon(on ? PAUSE : ICON.play)); (next as HTMLButtonElement).disabled = done(); };
+  const slide = H('input', { type: 'range', min: 0, max: FRETS * 100, value: 0, 'aria-label': 'The frets laid, from the open strings to the 12th' }) as HTMLInputElement;
+  slide.addEventListener('input', () => { goal = null; t = Number(slide.value) / 100; label(); draw(); });
+  const pick = (c: string) => { lit = c; goal = null; t = FRETS; chords.set(c); label(); draw(); };
+  const chords = choice('Chord', CHORDS.map((c): [string, string] => [c, c]), lit, pick);
+  sheet.addEventListener('click', ev => { const n = (ev.target as Element).closest<SVGElement>('.mn-t')?.dataset.chord; if (!n) return; pick(n); hear(places()[0].q); });
   if (typeof IntersectionObserver === 'function') new IntersectionObserver(es => { onScreen = es.at(-1)!.isIntersecting; kick(); }).observe(svg);
-  light(); draw();
-  return frame('book-fig-mapneck', svg, bar(play, H('label', { class: 'book-torus-way' }, H('span', {}, 'Map'), slide, H('span', {}, 'Neck'))), bar(chords.el), out);
+  draw();
+  return frame('book-fig-mapneck', svg, bar(play, next, H('label', { class: 'book-torus-way' }, H('span', {}, 'Open'), slide, H('span', {}, '12'))), bar(chords.el), out);
 }

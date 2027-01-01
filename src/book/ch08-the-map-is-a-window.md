@@ -4,13 +4,13 @@ title: The map is a window
 part: "I · Why notes agree"
 order: 8
 question: So what am I looking at when I open this app?
-summary: The map is the grid of pure 5ths and major 3rds; a triangle is a chord (point up major, point down minor). The screen is a window on the endless grid, and the twelve frets fold it, so some notes and chords appear twice. Your fretboard is a strip of it, turned over. The map draws the pure ties and counts by the frets.
+summary: The map is the grid of pure 5ths and major 3rds; a triangle is a chord (point up major, point down minor). The screen is a window on the endless grid, and the twelve frets fold it, so some notes and chords appear twice. Each fret of your guitar is a strip of it. The map draws the pure ties and counts by the frets.
 needs: [ch03, ch05, ch06, ch07]
 after:
   - read a note, an edge and a triangle on the map
   - find a faded chord's twin, and say why there are two
   - say what the map draws (the pure grid) and what it counts by (the frets)
-  - find a triangle of the map under your hand, and say what changes between the G and B strings
+  - name a fret's notes as a row of 5ths, and say what changes between the G and B strings
 terms: [tonnetz, edge, triangle, twin, syntonic-comma, lesser-diesis, torus]
 next: ch09
 absorbs: [readingMap@grid]
@@ -104,29 +104,26 @@ and below it where that is negative. Check: (4, −1) → 7.82 + 13.69 = 21.51, 
 
 :::
 
-## Your fretboard is a strip of the map {#neck}
+## Your fretboard, one fret at a time {#neck}
 
-A fretboard is a grid of the same twelve notes. So how does the map lie on it? Put a finger on C, the A string's 3rd fret, and take the map's two steps from there.
+Name your open strings from the G string down: G, D, A, E. On the map that is a walk to the right, a 5th each time. (On the strings each one sounds a 4th lower: the same notes, an octave down.) One step more is B, and the top two strings are E and B. So the six open strings are five neighbors in one row of 5ths, G D A E B, with the E used twice.
 
-- **A 5th up, to G:** the next lower string, same fret. (It is the G below your C, the same note an octave down.)
-- **A major 3rd up, to E:** the next higher string, one fret back.
-
-C, G and E are the corners of C's triangle, and now they are a shape under your hand: 3rd fret, 3rd fret, 2nd fret on the three lowest strings. Those two steps reach every spot on the neck, and no two spots are the same point of the map.
+Every fret is such a strip. The 1st fret is the one a half step up, A♭ E♭ B♭ F C, and on the map it lies one row down. Three frets up you are back on the row you began on, three 5ths to the left.
 
 ::figure map-on-neck
-  > The strip of the map that is your fretboard, and a maple neck drawn as a real one is, its frets closer together as they go up. Press "Lay it on the neck", or move the slider. Pick a chord to light it wherever it lies, or click a triangle to hear it.
+  > The map, and under it a maple neck. Press "Next fret": a strip of five neighbors is picked up, turned a quarter and laid across the strings, four notes from the G string down and its end on the top two. "Lay the frets" does all of them, up to the 12th. Then pick a chord, or click a triangle, to see it on the map and on the neck, and click a shape on the neck to hear it.
 
-The strip has to be turned over first: on a right-handed neck the map is seen in a mirror. Then it turns to lie along the strings, leans a little, and is squeezed onto the frets.
+There is one kink. Down the strings every step is a 5th on the map, E to B and then G to D to A to E, but from B to G it is not: those two strings are a major 3rd apart, where all the others are a 4th. That is where the strip is cut.
 
-It fits but for one seam. Every string is a 4th above the last, except B, which is a major 3rd above G. So between those two strings the map moves on one fret, and a chord shape that crosses them changes by a fret. Away from the seam, a triangle slid along the strings or across them keeps its shape.
+**A chord is two neighbors from one strip and one note from the strip beside it.** Take C. C and G are a 5th apart, so they lie on one fret: the 3rd, on the A string and the low E. E is a major 3rd up from C, and it is on the next higher string, one fret back. That is a C chord on your three lowest strings: 3rd fret, 3rd fret, 2nd fret. Slide it along the strings, or across them, and it keeps its shape, until it crosses from the G string to the B: there it changes by a fret.
 
-:::math The step from the map to the neck | Why does every spot get one point, and why the mirror?
+:::math From the map to the neck | Is every spot on the neck exactly one point of the map?
 
-Number the strings upward from the low E. The point (a, b), a 5ths and b major 3rds from a note, lies b − a strings higher and b frets lower. Check it in half steps, with the strings a 4th (5 half steps) apart: 5·(b − a) − b = 4b − 5a, and −5 and 7 are the same note, so that is 7a + 4b.
+Number the strings upward from the low E, and take the strings a 4th (5 half steps) apart. The point (a, b), a 5ths and b major 3rds from a note, lies b − a strings higher and b frets lower. Check it in half steps: 5·(b − a) − b = 4b − 5a, and −5 and 7 are the same note, so that is 7a + 4b.
 
-From strings and frets you can go back: b is the frets down, and a is b less the strings up. Whole numbers give whole numbers both ways, so every spot is one point and every point one spot, on a neck with strings and frets enough.
+From strings and frets you can go back: b is the frets down, and a is b less the strings up. Whole numbers give whole numbers both ways. So on a neck tuned all in 4ths, every spot is one point and no two spots share one. On yours the top two strings sit one fret further along, and it is still so.
 
-The mirror is the sign. On the map, the turn from the 5th to the major 3rd is counterclockwise. On the neck, drawn with the nut at the left and the high E on top, the 5th points down and the major 3rd up and to the left: clockwise. No turning or leaning changes that; only turning the sheet over does. On a left-handed neck, its nut at the right, it needs no turning over.
+Lay the strips side by side and you have a piece of the map again, leaned, and turned over: going up the neck you go down the rows. On a left-handed neck, its nut at the right, it is not turned over.
 
 :::
 
@@ -155,7 +152,7 @@ You have notes, intervals, chords, frets and a map. Now put a song on it. Why do
 
 ## In short
 
-{worked out} The map is the endless grid of pure 5ths and major 3rds, seen through a window; on the frets two walks return to the start, which folds the grid onto twelve notes and draws some notes twice, as twins. A fretboard is a strip of the same map, turned over and leaned, with a step of one fret between the G and B strings.
+{worked out} The map is the endless grid of pure 5ths and major 3rds, seen through a window; on the frets two walks return to the start, which folds the grid onto twelve notes and draws some notes twice, as twins. Each fret is five neighbors in one of its rows of 5ths, laid across the strings in two pieces, cut between the G and B strings.
 
 {practice} Drawing the pure grid while naming and counting by the frets is the app's choice, and so are the lengths and the angle of the drawing.
 

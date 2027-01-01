@@ -135,24 +135,27 @@
 .book-two-line { fill: none; stroke: var(--mv-to); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .book-two-n { font-size: 12.5px; font-weight: 700; fill: var(--mv-to); stroke: var(--card); stroke-width: 4px; paint-order: stroke; }
 
-/* map-on-neck: a strip of the map laid on a maple neck. The wood keeps its own colors in both themes; the notes and the triangles are the page's */
+/* map-on-neck: the map over a maple neck, its rows of 5ths laid on it fret by fret. The wood keeps its own colors in both themes; the notes and the triangles are the page's */
 .book-mapneck { overflow: hidden; border-radius: var(--radius-sm); background: var(--map-bg); }
 .book-maple-n, .book-maple-s { font-size: 11px; font-weight: 600; text-anchor: middle; fill: var(--ink-2); }
 .book-maple-s { fill: #4a351b; }
 .mn-t { cursor: pointer; }
-.mn-t .paper { fill: var(--map-bg); fill-opacity: var(--paper, 1); }
-.mn-t .tint { fill: var(--min-soft); fill-opacity: var(--tint, 1); }
+.mn-t .tint { fill: var(--min-soft); }
 .mn-t.up .tint { fill: var(--maj-soft); }
-.mn-t.lit .tint { fill: var(--mv-from); fill-opacity: .5; stroke: var(--mv-from); stroke-width: 4; stroke-linejoin: round; }   /* (three notes at one fret are a line) */
+.mn-t.lit .tint { fill: var(--mv-from); fill-opacity: .5; stroke: var(--mv-from); stroke-width: 4; stroke-linejoin: round; }
 .mn-e { stroke: var(--map-ink); stroke-width: 1.3; stroke-linecap: round; opacity: .75; pointer-events: none; }
 .mn-e.min3 { stroke-dasharray: .1 4; stroke-width: 1.8; }
-.mn-e.rim { stroke: var(--accent); stroke-width: 6; stroke-dasharray: none; opacity: var(--rim, 1); }
-.mn-c { font-size: 11px; font-weight: 700; text-anchor: middle; fill: var(--map-ink); opacity: var(--word, 1); pointer-events: none; }
+.mn-c { font-size: 10.5px; font-weight: 700; text-anchor: middle; fill: var(--map-ink); pointer-events: none; }
+/* (while frets are laid the row of 5ths is what to look at: the triangles wait) */
+.mn-map.busy :is(.mn-t, .mn-e:not(.fifth)) { opacity: .4; }
+.mn-map.busy :is(.mn-n:not(.in), .mn-e.fifth) { opacity: .5; }
+.mn-tie { stroke: var(--map-ink); stroke-width: 2.2; }
 .mn-n { pointer-events: none; }
 .mn-n circle { fill: var(--map-bg); stroke: var(--map-ink); stroke-width: 1.2; }
 .mn-n text { font-size: 11.5px; font-weight: 700; text-anchor: middle; fill: var(--map-ink); }
 .mn-n.tone circle { stroke: var(--mv-from); stroke-width: 2.6; }
 .mn-n.root circle { fill: var(--mv-from); stroke: var(--mv-from); }
 .mn-n.root text { fill: var(--on-ink); }
-.mn-rest { pointer-events: none; }
-.book-fig-mapneck .book-btn-play { min-width: 168px; }
+.mn-ring { fill: none; stroke: var(--accent); stroke-width: 2.6; pointer-events: none; }
+.mn-shape { fill: var(--mv-from); fill-opacity: .45; stroke: var(--mv-from); stroke-width: 5; stroke-linejoin: round; cursor: pointer; }
+.book-fig-mapneck .book-btn-play { min-width: 128px; }
