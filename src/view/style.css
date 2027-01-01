@@ -896,6 +896,7 @@ table.harm.over .rub { color: #c2410c; }
 .gd-next:hover { background: var(--soft); }
 .gd-text { margin: 4px 0 4px; line-height: 1.45; color: var(--ink); transition: opacity .2s; }
 .gd-text.fade { opacity: 0; }
+.gd-sound { margin: 9px 0 0; padding-top: 8px; border-top: 1px solid var(--line); line-height: 1.45; color: var(--ink); }
 .gd-more { font: inherit; font-size: var(--fs-small); font-weight: 600; color: var(--accent); background: none; border: 0; padding: 0; cursor: pointer; }
 .gd-more::after { content: ' →'; }
 .gd-more:hover { text-decoration: underline; }

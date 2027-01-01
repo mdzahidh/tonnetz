@@ -1622,6 +1622,14 @@ export const SCENARIOS = [
         const n = await pg.locator('button.info:visible, .info:visible').count(); for (let i = 0; i < n; i++) { const b = pg.locator('button.info:visible, .info:visible').nth(i), box = await b.boundingBox().catch(() => null); if (!box || box.y < 0 || box.y > h - 10) continue; await see(`ⓘ ${i + 1}`, () => b.click({ timeout: 2500 }), '.info-pop'); }
         await pg.close(); }
       check(!bad.length, bad.join(' | ')); } },
+  { name: 'safari-sound', finding: 'F373, F275', does: 'In Safari the map\'s help card ends with one line: no sound? quit Safari and open it again. In another browser the line is not there, nor is it in the neck\'s card.',
+    async run(t) { const pg = await t.open('/#0', { viewport: { width: 1440, height: 900 } }); await pg.waitForTimeout(400); const bad = [];
+      await pg.click('.mapwrap > .guide .gd-head'); await pg.waitForTimeout(200);
+      const on = await pg.evaluate(() => { const e = document.querySelector('.mapwrap > .guide .gd-sound'), r = e?.getBoundingClientRect(), b = document.querySelector('.mapwrap > .guide .gd-body').getBoundingClientRect(); return { said: e?.textContent ?? '', seen: !!r && r.height > 0 && r.bottom <= b.bottom + 1, neck: !!document.querySelector('.ds-marks .gd-sound') }; });
+      const safari = t.target === 'webkit';
+      if (safari ? !(on.seen && on.said === 'No sound in Safari? Quit Safari and open it again.') : on.said) bad.push(`${t.target}: the map's help card says "${on.said}"${on.seen ? '' : ', out of sight'}`);
+      if (on.neck) bad.push('the line is in the neck\'s card too');
+      check(!bad.length, bad.join(' · ')); } },
   { name: 'popups', finding: 'F66, F78, F83', does: 'A move\'s card on the map is in the same color as every other card. The map\'s help mark (?), the neck\'s, the map\'s legend and the neck\'s legend each open a card from their button, closed at first: the button closes it again, and so do a click elsewhere and Esc. With the book open and a legend open, Esc closes the legend first and then folds the panel with the book. A help card\'s topic and an ⓘ\'s "More in the book" open the book in the panel\'s Book tab, as the tab does (F78, F225). A help card closes once its link has opened the book, so one Esc then folds the book away.',
     async run(t) { const pg = await t.open('/?chord=G#0', { viewport: { width: 1440, height: 900 } }); await pg.waitForTimeout(500); const bad = [];
       const kinds = [['the map\'s help', '.mapwrap > .guide .gd-head', '.mapwrap > .guide .gd-body'], ['the neck\'s help', '.ds-marks .guide .gd-head', '.ds-marks .guide .gd-body'],

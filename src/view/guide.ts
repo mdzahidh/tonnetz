@@ -1,6 +1,7 @@
 // Help cards: a help mark that opens a card of articles and a tip, one thing worth trying with its article in
 // the knowledge base. A new tip each visit, and another every 45 seconds while the card is not in use. The map
 // has one (floating by its top-left corner) and the neck has one (in its bar): each about itself only.
+import { briefBrowser } from './feedback';
 import { ARTICLES, bookIcon, open as openKB, term } from './kbLink';
 import { popup } from './popup';
 import { H, S } from './svg';
@@ -80,7 +81,9 @@ function help(spec: Spec, inBar = false): Guide {
   links.addEventListener('click', () => requestAnimationFrame(fold), true); more.addEventListener('click', () => requestAnimationFrame(fold), true);
   head.addEventListener('pointerdown', e => e.stopPropagation());     // in a bar: the bar's own click (fold) is not this
   addEventListener('resize', () => { if (open) fold(); });
-  const body = H('div', { class: 'gd-body', role: 'dialog', 'aria-label': spec.label }, H('p', { class: 'gd-title' }, bookIcon(16), spec.name), links, tip);
+  const body = H('div', { class: 'gd-body', role: 'dialog', 'aria-label': spec.label }, H('p', { class: 'gd-title' }, bookIcon(16), spec.name), links, tip,
+    // (F373: a Safari that has lost its sound gets it back only when it is started again, and no page can tell: F275)
+    ...(!inBar && briefBrowser(navigator.userAgent).startsWith('Safari') ? [H('p', { class: 'gd-sound' }, 'No sound in Safari? Quit Safari and open it again.')] : []));
   const el = H('div', { class: 'guide' + (inBar ? ' in-bar' : '') }, head, body);
 
   // the tips for this view: the two kinds in turn (how to use the app, then a fact), each kind in its order,
