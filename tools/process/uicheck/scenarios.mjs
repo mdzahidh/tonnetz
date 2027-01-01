@@ -3040,7 +3040,7 @@ export const SCENARIOS = [
       await pg.click('header button[data-r="9"][data-k="m"]'); await slid(pg);
       if (Math.abs(await w() - w0) > w0 * 0.01) bad.push(`A minor: the view is ${(await w()).toFixed(2)} wide, it was ${w0.toFixed(2)}`);
       check(!bad.length, bad.join(' · ')); } },
-  { name: 'reset-zoom', finding: 'F26, F27', does: 'In C major, turn the circle of fifths on and off, then pick G major: the zoom the way left stays (the view is as wide as before) and G (I) sits where C (I) was. Press ⤢: the top three rows of chords and their notes are whole on screen (on a screen too short for that at a readable size, the names are at the readable size, the key\'s seven notes are whole and the outer rows\' edges go, the view sliding off the middle only as far as that needs), G (I) and Em (vi) meeting in the middle of the map\'s free space; pick E minor, then press ⤢ again: the map does not move. Turn the circle on, zoom in twice with +, press ⤢: the whole circle is on screen, clear of the legend and the neck, in the middle of the map\'s free space.',
+  { name: 'reset-zoom', finding: 'F26, F27', does: 'In C major, turn the circle of fifths on and off, then pick G major: the zoom the way left stays (the view is as wide as before) and G (I) sits where C (I) was. Press ⤢: the top three rows of chords and their notes are whole on screen (on a screen too short for that at a readable size, the names are at the readable size, the key\'s seven notes are whole and the outer rows\' edges go, the view sliding off the middle only as far as that needs), G (I) and Em (vi) meeting in the middle of the map\'s free space; pick E minor, then press ⤢ again: the map does not move. Turn the circle on, zoom in twice with +, press the whole-map button: the whole circle is on screen, clear of the legend and the neck, in the middle of the map\'s free space. Press ⤢: its upper half fills that space, half as large again at least, the key\'s chords all on screen; with a chord at the bottom of the circle picked, ⤢ shows it whole, as large (F389).',
     async run(t) { const pg = await t.open('/'), btn = 'button.toggle[data-circle]', bad = [];
       const w = () => pg.evaluate(() => +(document.querySelector('.mapwrap svg').getAttribute('viewBox') ?? '0 0 0').split(' ')[2]);
       const at = (name) => pg.evaluate(name => { const g = [...document.querySelectorAll('.mapwrap svg g.tri')].find(x => x.textContent.replace('★', '').trim().startsWith(name));
@@ -3085,13 +3085,19 @@ export const SCENARIOS = [
       if (off(v1) > 0.001 || off(v2) > 0.001) bad.push(`E minor (G's relative) moved the map: ${off(v1) > 0.001 ? 'on picking it' : 'on ⤢ after it'}`);
       await pg.click(btn); if (!(await settle('Circle'))) bad.push('the circle never settles');
       await plus.click(); await pg.waitForTimeout(350); await plus.click(); await pg.waitForTimeout(350);
-      await fit.click(); await pg.waitForTimeout(450);
+      await pg.click('.zoom button[data-z="all"]'); await pg.waitForTimeout(450);
       const ring = await pg.evaluate(fr => { const rs = [...document.querySelectorAll('svg.map g.note circle')].map(c => c.getBoundingClientRect());
         const l = Math.min(...rs.map(r => r.left)), r = Math.max(...rs.map(r => r.right)), t = Math.min(...rs.map(r => r.top)), b = Math.max(...rs.map(r => r.bottom));
         return { l, r, t, b, inside: l >= fr.l - 0.5 && r <= fr.r + 0.5 && t >= fr.t - 0.5 && b <= fr.b + 0.5 }; }, await free());
       const f2 = await free(), dx = (ring.l + ring.r) / 2 - (f2.l + f2.r) / 2, dy = (ring.t + ring.b) / 2 - (f2.t + f2.b) / 2;
-      if (!ring.inside) bad.push(`⤢ on the circle: the circle (${[ring.l, ring.t, ring.r, ring.b].map(Math.round)}) is not whole in the free space (${[f2.l, f2.t, f2.r, f2.b].map(Math.round)})`);
-      if (Math.hypot(dx, dy) > 0.04 * (f2.r - f2.l)) bad.push(`⤢ on the circle: its center is ${Math.round(dx)}, ${Math.round(dy)} px from the middle of the free space`);
+      if (!ring.inside) bad.push(`the whole map on the circle: the circle (${[ring.l, ring.t, ring.r, ring.b].map(Math.round)}) is not whole in the free space (${[f2.l, f2.t, f2.r, f2.b].map(Math.round)})`);
+      if (Math.hypot(dx, dy) > 0.04 * (f2.r - f2.l)) bad.push(`the whole map on the circle: its center is ${Math.round(dx)}, ${Math.round(dy)} px from the middle of the free space`);
+      // its upper half (F389): larger, the key's own chords and the top ring's notes in sight; a pick below it, in sight too
+      const size = () => pg.evaluate(() => Math.max(...[...document.querySelectorAll('svg.map g.note circle')].map(c => c.getBoundingClientRect().width))), out = sel => pg.evaluate(([sel, fr]) => [...document.querySelectorAll(sel)].filter(g => sel !== 'svg.map g.tri' || /\((i|ii|iii|iv|v|vi|I|IV|V|♭III|♭VI|♭VII)\)/.test(g.textContent)).filter(g => { const r = g.getBoundingClientRect(); return r.width && !(r.left >= fr.l - 1 && r.right <= fr.r + 1 && r.top >= fr.t - 1 && r.bottom <= fr.b + 1); }).map(g => g.textContent), [sel, f2]);
+      const s0 = await size(); await fit.click(); await pg.waitForTimeout(450); const s1 = await size(), lost = await out('svg.map g.tri'); if (s1 < s0 * 1.5) bad.push(`⤢ on the circle: ${(s1 / s0).toFixed(2)} times as large as the whole`); if (lost.length) bad.push(`⤢ on the circle: not in sight: ${lost.join(' ')}`);
+      await pg.screenshot({ path: `.ui-check/shots/circle-half-${t.target}.png` });
+      await pg.click('.zoom button[data-z="all"]'); await pg.waitForTimeout(450); const low = await pg.evaluate(() => { const g = [...document.querySelectorAll('svg.map g.tri')].map(g => [g, g.querySelector('polygon').getBoundingClientRect()]).sort((a, b) => b[1].bottom - a[1].bottom)[0]; return [g[1].left + g[1].width / 2, g[1].top + g[1].height / 2]; });
+      await pg.mouse.click(...low); await pg.waitForTimeout(500); await fit.click(); await pg.waitForTimeout(450); const gone = await out('svg.map g.sel circle'); if (gone.length) bad.push(`⤢ on the circle, a chord at its bottom picked: ${gone.length} of its notes out of sight`); if (await size() < s0 * 1.4) bad.push('⤢ on the circle with a pick: no larger than the whole');
       check(!bad.length, bad.join(' · ')); } },
   { name: 'map-no-size', finding: 'F227', does: 'In C the map loses its size for a moment (its pane hidden, as while a page is laid out on a busy computer), while the window changes, a key is pressed or the view is switched, and comes back: nothing errors, and home is in view.',
     async run(t) { const pg = await t.open('/#0', { viewport: { width: 1440, height: 790 } }), bad = [], errs = []; pg.on('pageerror', e => errs.push(String(e.message).split('\n')[0])); await pg.waitForTimeout(500);
@@ -3099,19 +3105,19 @@ export const SCENARIOS = [
       for (const act of [() => pg.setViewportSize({ width: 1400, height: 780 }), () => pg.click('header button[data-r="7"][data-k=""]'), () => pg.click('button[data-m="blues"]'), () => pg.click('button[data-m="key"]')]) { await hide(true); await act(); await pg.waitForTimeout(400); if ((await vb()).some(x => !Number.isFinite(x))) bad.push('the map\'s view is not a number'); await hide(false); await pg.waitForTimeout(400); }
       const at = await pg.evaluate(() => { const m = document.querySelector('svg.map').getBoundingClientRect(), n = [...document.querySelectorAll('svg.map g.note:not(.rep)')].find(g => /\(1\)/.test(g.textContent))?.querySelector('circle').getBoundingClientRect(); return !!n && n.left > m.left && n.right < m.right && n.top > m.top && n.bottom < m.bottom; }); if (!at) bad.push('back in sight, the map does not show home');
       if (errs.length) bad.push(`errors: ${[...new Set(errs)].join('; ')}`); check(!bad.length, [...new Set(bad)].join(' · ')); } },
-  { name: 'view-switch-reset', finding: 'F28', does: 'In C major, zoom in twice with +, then switch to the Blues view: it opens as its ⤢ shows it (pressing ⤢ does not move it). Zoom in twice, switch back to the Key view: it opens as its ⤢ shows it, on the map and, with the circle of fifths on, on the circle.',
+  { name: 'view-switch-reset', finding: 'F28', does: 'In C major, zoom in twice with +, then switch to the Blues view: it opens as its ⤢ shows it (pressing ⤢ does not move it). Zoom in twice, switch back to the Key view: it opens as its ⤢ shows it; with the circle of fifths on, it opens on the whole circle, as the whole-map button shows it (F389).',
     async run(t) { const pg = await t.open('/'), bad = [];
       const vb = () => pg.evaluate(() => document.querySelector('.mapwrap svg').getAttribute('viewBox').split(' ').map(Number));
       const plus = pg.locator('.zoom button[data-z="1.4"]').first(), fit = pg.locator('.zoom button[data-z="0"]').first();
       const zoomIn = async () => { await plus.click(); await pg.waitForTimeout(350); await plus.click(); await pg.waitForTimeout(350); };
-      const same = async (label) => { const v0 = await vb(); await fit.click(); await pg.waitForTimeout(450); const v1 = await vb();
+      const same = async (label, btn = fit) => { const v0 = await vb(); await btn.click(); await pg.waitForTimeout(450); const v1 = await vb();
         const off = Math.max(...v1.map((x, i) => Math.abs(x - v0[i]))) / v0[2]; if (off > 0.002) bad.push(`${label}: ⤢ moves the view (by ${(off * 100).toFixed(1)}% of its width), so the switch did not open on it`); };
       await zoomIn(); await pg.click('button[data-m="blues"]'); await pg.waitForTimeout(400); await same('Key → Blues');
       await zoomIn(); await pg.click('button[data-m="key"]'); await pg.waitForTimeout(400); await same('Blues → Key (map)');
       await pg.click('button.toggle[data-circle]');
       await pg.waitForFunction(() => !document.querySelector('.mapwrap svg.circling') && /^Circle/.test(document.querySelector('.mapwrap svg')?.getAttribute('aria-label') ?? ''), null, { timeout: 9000 }).catch(() => bad.push('the circle never settles'));
       await pg.click('button[data-m="blues"]'); await pg.waitForTimeout(400); await zoomIn();
-      await pg.click('button[data-m="key"]'); await pg.waitForTimeout(400); await same('Blues → Key (circle)');
+      await pg.click('button[data-m="key"]'); await pg.waitForTimeout(400); await same('Blues → Key (circle)', pg.locator('.zoom button[data-z="all"]'));
       check(!bad.length, bad.join(' · ')); } },
   { name: 'blues-scales-steady', finding: 'F74, F165', does: 'At 1440 × 900 and 1920 × 1080, press each of the Blues\' three scales, then each mode in the Key view: no button moves (but the 1px a pressed one goes down), nor the neck, however long the words beside it are. With the blues scale shown, which scale to use over which chords is said beside the neck, and stays with a bar picked; in the Chord tab it is not.',
     async run(t) { const bad = [];

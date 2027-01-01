@@ -72,10 +72,16 @@ export function bentGeometry(w: Window, tk: number, bend: number): RingGeo {
 }
 /** the circle: bent all the way */
 export function ringGeometry(w: Window, tk: number): RingGeo { const { bend: _, ...g } = bentGeometry(w, tk, 1); return g; }
-/** the whole circle, its outer notes whole, centered on the rings' center: what ⤢ shows on the circle of fifths */
+/** the whole circle, its outer notes whole, centered on the rings' center: what the circle of fifths opens on */
 export function ringBox(g: RingGeo): [number, number, number, number] {
   const r = g.Ro + NR * 2.2;      // (some room round it)
   return [g.ccx - r, g.ccy - r, 2 * r, 2 * r];
+}
+/** its upper half, where the key's notes and chords always are (F389): what ⤢ shows. With something picked that lies lower, the same window, moved down just
+ *  as far as holds it */
+export function ringHalf(g: RingGeo, pick: [number, number, number, number] | null = null): [number, number, number, number] {
+  const [x, y, w, h] = ringBox(g), tall = h / 2 + NR * 1.6, low = pick ? pick[1] + pick[3] + NR - (y + tall) : 0;
+  return [x, y + Math.max(0, Math.min(h - tall, low)), w, tall];
 }
 const roomy = (b: { x: number; y: number; w: number; h: number }): [number, number, number, number] => { const pad = NR * 2.2; return [b.x - pad, b.y - pad, b.w + 2 * pad, b.h + 2 * pad]; };
 /** the view on the way: one still frame with room for the flat torus, the circle and every shape between */

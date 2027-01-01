@@ -51,7 +51,7 @@ import { blues, bluesRoot, fitOver, markOver } from '../models/blues';
 import { panZoom, slideMs, type Limit } from './panzoom';
 import { fadeOver } from './fadeOver';
 import { around, aroundNote, aroundRun, homeNear, keyWindow, rowAt, seam, seamRows, torusModel, turnOf, type Window as TorusWindow } from './torus';
-import { bentGeometry, flatBox, mapBox, ringBox, ringGeometry, ringModel, ringTurnDeg, tonicK, turnedRings, wayBox, type RingGeo } from './rings';
+import { bentGeometry, flatBox, mapBox, ringBox, ringGeometry, ringHalf, ringModel, ringTurnDeg, tonicK, turnedRings, wayBox, type RingGeo } from './rings';
 import { H, S, closeButton, homeStar } from './svg';
 import './style.css';
 import { tellLateParts } from './lateParts';
@@ -187,8 +187,8 @@ const LENS = 'M7 1.8a5.2 5.2 0 1 0 0 10.4a5.2 5.2 0 1 0 0-10.4M10.8 10.8L14.4 14
 const zoomBar = H('div', { class: 'zoom' },
   H('button', { class: 'btn icon', type: 'button', 'data-z': '1.4', 'aria-label': 'Zoom in', title: `Zoom in (or ${keys('cmd')} + scroll, or pinch; scroll to move)` }, zoomIcon(LENS + 'M7 4.8v4.4M4.8 7h4.4')),
   H('button', { class: 'btn icon', type: 'button', 'data-z': '0.714', 'aria-label': 'Zoom out', title: 'Zoom out' }, zoomIcon(LENS + 'M4.8 7h4.4')),
-  H('button', { class: 'btn icon', type: 'button', 'data-z': '0', 'aria-label': 'Center the view', title: 'Center the view on the key, or on what is picked or shown (on the circle, the whole circle)' }, zoomIcon('M2.5 5.5V2.5H5.5M10.5 2.5h3v3M13.5 10.5v3h-3M5.5 13.5h-3v-3M8 6.2v3.6M6.2 8h3.6')),
-  H('button', { class: 'btn icon', type: 'button', 'data-z': 'all', 'aria-label': 'The whole map', title: 'The whole map, every chord once, with the same in its middle' }, zoomIcon('M4.6 3.5H15l-3.6 9H1zM8 6.7v2.6M6.7 8h2.6')));
+  H('button', { class: 'btn icon', type: 'button', 'data-z': '0', 'aria-label': 'Center the view', title: 'Center the view on the key, or on what is picked or shown' }, zoomIcon('M2.5 5.5V2.5H5.5M10.5 2.5h3v3M13.5 10.5v3h-3M5.5 13.5h-3v-3M8 6.2v3.6M6.2 8h3.6')),
+  H('button', { class: 'btn icon', type: 'button', 'data-z': 'all', 'aria-label': 'The whole map', title: 'The whole map, every chord once, with the same in its middle; on the circle of 5ths, the whole circle' }, zoomIcon('M4.6 3.5H15l-3.6 9H1zM8 6.7v2.6M6.7 8h2.6')));
 // back and forward through the chords picked (the trail: see remember())
 const navIcon = (back: boolean) => {
   const g = S('svg', { viewBox: '0 0 16 16', width: 16, height: 16, 'aria-hidden': 'true' });
@@ -735,7 +735,7 @@ function placeHelp() {
   requestAnimationFrame(fitLegend);
 }
 new ResizeObserver(() => requestAnimationFrame(placeHelp)).observe(mapwrap);
-// ⤢ (Zahid, F26, F27): on the map, the top three rows, centered between the key and its relative; on the circle of fifths, the whole circle
+// ⤢ (Zahid, F26, F27, F389): on the map, the top three rows, centered between the key and its relative; on the circle of fifths, its upper half, where the key is
 zoomBar.addEventListener('click', e => {
   const z = (e.target as Element).closest<HTMLElement>('button[data-z]')?.dataset.z;   // (the click may land on the icon)
   if (!z) return;
@@ -743,13 +743,15 @@ zoomBar.addEventListener('click', e => {
   if (pz.busy()) return;                                        // on the way to or from the circle: its own camera
   centerView(z === 'all');
 });
+/** on the circle of fifths, at rest on it */
+const onRings = () => settings.mode === 'key' && ringMode && !!ringGeo && wayT === 1;
 /** the torus drawn round what the view was centered on (F128), kept while the user leaves the view as it is */
 let seatedAt: TorusWindow | null = null;
 type Box = [number, number, number, number];
 /** what is picked, with the move shown, in map units; null with nothing picked */
-function focusBox(): Box | null {
+function focusBox(whole = false): Box | null {
   const f = selected || selNote || typed || shownAlone ? handle.focus() : null; if (!f) return null;
-  const bs = shownPv ? handle.moveBoxes() : [];
+  const bs = shownPv || whole ? handle.moveBoxes() : [];
   if (!bs.length) return [f[0] - 0.9, f[1] - 0.8, 1.8, 1.6];
   const x = Math.min(...bs.map(b => b.x)), y = Math.min(...bs.map(b => b.y));
   return [x, y, Math.max(...bs.map(b => b.x + b.width)) - x, Math.max(...bs.map(b => b.y + b.height)) - y];
@@ -758,6 +760,7 @@ function focusBox(): Box | null {
  *  that the same stands in its middle (F128) */
 function centerView(whole: boolean) {
   clearRight = panelOver();
+  if (onRings()) { pz.reset(ringBox(ringGeo!), whole ? undefined : ringHalf(ringGeo!, focusBox(true))); return; }
   if (!onTorus()) { pz.reset(...resetView()); return; }
   const f = focusBox();
   const w = f ? { center: Math.round((f[0] + f[2] / 2) / xy([1, 0])[0] * 2) / 2, bottom: Math.round(rowAt(-(f[1] + f[3] / 2)) - 1.5) } : homeNear(keyMap().flat, torusAt!);
@@ -770,8 +773,8 @@ function centerView(whole: boolean) {
     pz.reset(handle.box, [f[0] + f[2] / 2 - W / 2, f[1] + f[3] / 2 - H2 / 2, W, H2], { most: readableMost, keep: () => f });
   } else pz.reset(...resetView());
 }
-/** what ⤢ shows, and what switching between the Key and Blues views opens on (F28): in the Blues, its chords and
- *  leads; on the circle, the whole circle; on the map, its top three rows (F27) */
+/** what switching between the Key and Blues views opens on (F28), and ⤢ shows: in the Blues, its chords and
+ *  leads; on the circle, the whole circle (⤢ goes in to its upper half, F389); on the map, its top three rows (F27) */
 function resetView(): [[number, number, number, number], [number, number, number, number]?, Limit?] {
   // (the Blues at the Key view's zoom, F72: a view the size of the Key view's three rows, centered on the blues
   // chords and leads, kept whole; so a triangle is as large in both views and the switch does not zoom)
@@ -780,7 +783,7 @@ function resetView(): [[number, number, number, number], [number, number, number
     const b = bluesFit, k = mapHomeView(), w = Math.max(k[2], b[2]), h = Math.max(k[3], b[3]);
     return [handle.box, [b[0] + b[2] / 2 - w / 2, b[1] + b[3] / 2 - h / 2, w, h], { most: readableMost, keep: () => b }];
   }
-  if (ringMode && ringGeo && wayT === 1) return [ringBox(ringGeo)];
+  if (onRings()) return [ringBox(ringGeo!)];
   return [handle.box, mapHomeView(), { most: readableMost, keep: () => handle.keyBox }];
 }
 /** the most map units a screen pixel may hold with every chord name and note name on the map still readable
@@ -1725,7 +1728,7 @@ for (let i = 0; i < 12; i++) {
     // (F♯ major's pair reads G♭ and E♭m while home is there: one column, one map, under the name in use, F371)
     const now = () => (+b.dataset.r! < 0 ? homeUp(root, 0) - 12 : root);
     b.addEventListener('click', e => { if (withCmd(e) && settings.mode === 'key' && settings.level !== 'beginner') { const t = tonicName(now(), k); putBeside(t, k ? 5 : 0, keyNotes({ tonic: t, kind: k })); openNeck(); save(); draw(); return; }
-      if (!home[2] && home[0] === now() && home[1] === k && settings.mode === 'key') { if (!pz.busy()) { seatedAt = null; clearRight = panelOver(); pz.reset(...resetView()); } } else setHome([now(), k]); });
+      if (!home[2] && home[0] === now() && home[1] === k && settings.mode === 'key') { if (!pz.busy()) { seatedAt = null; clearRight = panelOver(); if (onRings()) pz.reset(ringBox(ringGeo!), ringHalf(ringGeo!)); else pz.reset(...resetView()); } } else setHome([now(), k]); });
     scaleTip(b, () => ({ ...modeScale(tonicName(mapRoot(now(), k), ''), k ? 5 : 0, settings.level), name: homeCalled(now(), k), more: '' }));
     return b;
   };
