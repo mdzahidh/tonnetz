@@ -19,7 +19,7 @@ import { MODE, MODE_NAMES, isMode, modeStep, type ModeName } from './modes';
 import { beginnerChordName, jobIn, keyPcs, keySpelling, outsideWord, triadQ } from './chordRead';
 import { PALETTE } from '../core/palette';
 import { info, infoOpen, setInfoContext } from './info';
-import { capo } from './capo';
+import { capo, capoSays, stepsOf, tunedTo } from './capo';
 import { soundPicker } from './guitars';
 import { mapHelp, neckHelp, setGuideLevel } from './guide';
 import { bookIcon, closedBookIcon, open as openKB, preloadBook, setBook, setPanelBox, setWidget, term } from './kbLink';
@@ -251,7 +251,7 @@ const compName = foldName('Composer', 'composer', () => openComposer(!settings.c
 // (what is played on stands with the guitar's name, F222: it is for the Composer and the panel's progressions as well)
 /** the capo (F314): on the guitar, beside what it sounds like; says where it is and what the home on show sounds in over it */
 const capoB = H('button', { type: 'button', class: 'capo-b', 'aria-haspopup': 'menu' }); capoB.addEventListener('click', () => { const r = capoB.getBoundingClientRect(); composer.capoMenu({ clientX: r.left - 2, clientY: r.bottom + 2, above: r.top - 2, target: capoB }, 'capo'); });
-function capoSaid() { const n = capo(), t = n ? tonicSounding(n) : ''; capoB.classList.toggle('on', n > 0); capoB.replaceChildren(n ? `Capo ${n}: sounds in ${t}` : 'No capo', chevronV(false)); capoB.title = n ? `The capo is at fret ${n}: frets are counted from it, chords are called by their shapes, and all sounds ${n} half step${n > 1 ? 's' : ''} higher` : 'Put a capo on: the same shapes sound higher, or the same sound comes from easier shapes'; }
+function capoSaid() { const n = capo(), t = n ? tonicSounding(n) : ''; capoB.classList.toggle('on', !!n); capoB.replaceChildren(n ? `${capoSays(n)}: sounds in ${t}` : 'No capo', chevronV(false)); capoB.title = n < 0 ? `Every string is tuned down ${stepsOf(-n)} (${tunedTo(n)}): chords are called by their shapes, and all sounds that much lower` : n ? `The capo is at fret ${n}: frets are counted from it, chords are called by their shapes, and all sounds ${n} half step${n > 1 ? 's' : ''} higher` : 'Put a capo on, or tune the guitar down: the same shapes sound higher or lower, or the same sound comes from easier shapes'; }
 const dockBar = H('div', { class: 'dock-bar' }, neckName.b, soundPicker(), capoB);
 // (a song to try, while the Composer is folded and empty: F288)
 const tryB = H('button', { type: 'button', class: 'btn try', title: 'Hear a song you may know, and see its chords, its bass and its change of key' }, playIcon(false), 'Try a song'); tryB.addEventListener('click', () => void composer.tryOne());

@@ -19,7 +19,7 @@ import { isMeter, METERS, onBar, type Bars, inRows } from './bars';
 import { landsOn, openUp, shapesLost, barsOf, beatsSaid, BPM, canPush, change, clear, heardAs, clearSpan, cutLoose, gripOf, HALF, holdsOn, isTriad, lengthOf, LONGEST, meterRun, meterSpan, moveInto, moveSong, moveSpan, heardAt, passAt, passes, passesOf, playedLength, push, put, putAt, putPassage, readSong, remove, removeRest, removeSpan, repeatAt, repeatBar, repeatPassage, repeatSpan, repeatTimes, setLength, setStart, keyIn, keyRuns, keySpan, unkeyed, slidBy, slotAt, split, startOf, strumSpan, TIMES, writeSong, type Repeat, type Slot, type Song } from './song';
 import { gripText, pitches, plays } from './instrument';
 import { barIn, isOwn as isOwnStrum, isSilent, nameOf, patternOf, STRUM, strokes, strokeAt } from './strum';
-import { capo, capoFrom, CAPO_MOST, setCapo } from './capo';
+import { capo, capoFrom, CAPO_MOST, capoSays, DOWN_MOST, setCapo, stepsOf } from './capo';
 import type { FileKind } from './files';
 import { isMacRight, keys, withCmd } from './keys';
 import type { Opened } from './openFile';
@@ -233,8 +233,9 @@ export function makeComposer(host: Host) {
   function openKeys(): { t: string; at: number }[] { const { key, blues } = host.read(), now = pcOf(key.tonic), sounds = now + capo(); return (key.kind && !blues ? 'AED' : 'CAGED').split('').map(t => ({ t: host.tonicAt(pcOf(t)), at: mod(sounds - pcOf(t), 12) })).concat(capo() ? [{ t: host.tonicAt(mod(sounds, 12)), at: 0 }] : []).filter((x, i, xs) => pcOf(x.t) !== now && x.at <= 7 && xs.findIndex(y => pcOf(y.t) === pcOf(x.t)) === i).sort((a, b) => a.at - b.at); }
   function capoMenu(e: At, button = '') {
     const { key } = host.read(), sounds = () => host.called(host.tonicAt(mod(pcOf(key.tonic) + capo(), 12))), keys1 = song.slots.some(s => s.name) ? openKeys() : [];
-    openMenu('Capo', [{ name: 'At fret', icons: ['minus', 'plus'], labels: ['One fret lower', 'One fret higher'], read: () => ({ text: capo() ? String(capo()) : 'none', less: capo() > 0, more: capo() < CAPO_MOST }), step: by => putCapo(capo() + by) },
-      ...(keys1.length ? [null, { name: 'The same sound, other shapes', more: true, note: 'The song in a key of open strings, over the capo that keeps it where it sounds', go: () => openMenu(`Sounding in ${sounds()}`, openKeys().map(({ t, at }) => does(`Played in ${host.called(t)}, ${at ? `capo ${at}` : 'no capo'}`, () => { feels.set(song, { capo: capo() }); setCapo(at); intoKey(t, openUp); host.capoed(); })), e) }] : [])], e, button);
+    openMenu('Capo or tuning', [{ name: 'Capo at fret', icons: ['minus', 'plus'], labels: ['One fret lower', 'One fret higher'], read: () => ({ text: capo() > 0 ? String(capo()) : 'none', less: capo() > 0, more: capo() < CAPO_MOST }), step: by => putCapo(Math.max(0, capo()) + by) },
+      { name: 'Tuned down', icons: ['minus', 'plus'], labels: ['Half a step less', 'Half a step more'], read: () => ({ text: capo() < 0 ? stepsOf(-capo()) : 'no', less: capo() < 0, more: capo() > -DOWN_MOST }), step: by => putCapo(Math.min(0, capo()) - by) },
+      ...(keys1.length ? [null, { name: 'The same sound, other shapes', more: true, note: 'The song in a key of open strings, over the capo that keeps it where it sounds', go: () => openMenu(`Sounding in ${sounds()}`, openKeys().map(({ t, at }) => does(`Played in ${host.called(t)}, ${at ? `capo ${at}` : 'no capo'}${capo() < 0 ? ', in standard tuning' : ''}`, () => { feels.set(song, { capo: capo() }); setCapo(at); intoKey(t, openUp); host.capoed(); })), e) }] : [])], e, button);
   }
   // ---- the strum (F212)
   /** a bar of it as print shows it: ⊓ a downstroke, V an up, where they fall; struck once, the one that starts the bar */
@@ -283,7 +284,7 @@ export function makeComposer(host: Host) {
     return [H('div', { class: 'csaves', role: 'group', 'aria-label': 'Save as a file' }, H('span', {}, 'Save as a file'), as('gp', 'Guitar Pro', 'Tab, for Guitar Pro 7 and 8'), as('musicxml', 'MusicXML', 'Notation, for MuseScore, Sibelius, Dorico'), as('mid', 'MIDI', 'The notes in time, for any music program'))];
   }
   /** the song as a page to print or read (F315) */
-  const pageLine = () => line(() => { menu = null; halt(); drawBar(); const { key, blues } = host.read(), first = blues ? null : keyIn(song.slots[0]?.key ?? ''), up = (n: number) => (first ? keyName(tonicName(mod(pcOf(first.tonic) + n, 12), first.kind) + first.kind) : host.called(host.tonicAt(mod(pcOf(key.tonic) + n, 12)))), sounds = capo() ? `Capo ${capo()}, sounds in ${up(capo())}` : '';      // (home goes with the chord chosen: the page starts in the song's first key)
+  const pageLine = () => line(() => { menu = null; halt(); drawBar(); const { key, blues } = host.read(), first = blues ? null : keyIn(song.slots[0]?.key ?? ''), up = (n: number) => (first ? keyName(tonicName(mod(pcOf(first.tonic) + n, 12), first.kind) + first.kind) : host.called(host.tonicAt(mod(pcOf(key.tonic) + n, 12)))), sounds = capo() ? `${capoSays(capo())}, sounds in ${up(capo())}` : '';      // (home goes with the chord chosen: the page starts in the song's first key)
     void import('./chartPage').then(m => m.openChart({ slots: song.slots, feel: { meter, strum, flat, shuffle }, bpm, title, named: t => { title = t; keep(); }, key: first ? keyName(song.slots[0].key!) : host.called(key.tonic), capo: sounds, called, keyName, strokes: (id, n) => strokesOf(id, '', n), strumName: (id, n) => nameOf(patternOf(id), n) }, () => el.focus({ preventScroll: true })), () => tellFile('The page could not be fetched. Check the connection and try again.')); }, H('b', {}, 'A page to print …'), H('span', {}, 'A chord chart, to play from'));
   // ---- the songs kept in this browser, by name (DO-40)
   const keptSongs = (): Kept[] => { try { return shelf(localStorage); } catch { return []; } }, songName = () => calledBy(title, []);
@@ -346,13 +347,21 @@ export function makeComposer(host: Host) {
   const tryLine = () => line(() => { menu = null; drawBar(); void tryOne(); }, 'A song to try');
   /** the song another takes the place of is kept, for Undo and for a later visit */
   function aside() { feels.set(song, feel()); }
-  /** the keys a file came with, as long as its chords stand as they came */
-  let offered: { slots: Slot[]; runs: Stretch[]; stated: boolean } | null = null;
-  const setKeys = (runs: Stretch[]) => edit(x => ({ ...x, slots: x.slots.map((s, i) => ({ ...s, key: runs.find(r => i >= r.from && i <= r.to)!.key })) }));
+  /** the keys its chords are heard in, where it has none of its own and they change: read once for the same chords */
+  let heard: { slots: Slot[]; runs: Stretch[] | null } | null = null;
+  function keysHeard(): Stretch[] | null {
+    if (host.read().blues || song.slots.some(s => s.key)) return null; if (heard?.slots !== song.slots) heard = { slots: song.slots, runs: keysOf(song.slots) };
+    return heard.runs && heard.runs.length > 1 ? heard.runs : null;
+  }
+  /** they stand in the strip in outline, for a file's song or one of sixteen bars (a few chords being tried are not yet in keys), unless they were left out (F333) */
+  const ONE = `${STORE}-one-key`, leftOut = (): string[] => { try { const x = JSON.parse(localStorage.getItem(ONE) ?? '[]'); return Array.isArray(x) ? x : []; } catch { return []; } };
+  const leaveOut = (out: boolean) => { try { localStorage.setItem(ONE, JSON.stringify([...leftOut().filter(x => x !== id), ...(out ? [id] : [])].slice(-200))); } catch { /* no storage */ } };
+  const found = () => { const runs = keysHeard(); return runs && (song.slots === asCame || song.slots.reduce((n, s) => n + s.beats, 0) >= 16 * meter) && !leftOut().includes(id) ? runs : null; };
+  const withKeys = (slots: Slot[], runs: Stretch[]): Slot[] => slots.map((s, i) => ({ ...s, key: runs.find(r => i >= r.from && i <= r.to)!.key })), setKeys = (runs: Stretch[]) => { home1(); edit(x => ({ ...x, slots: withKeys(x.slots, runs) })); };
   /** the same offer, at hand for as long as the song has none of its own: the file's line closed, or the page loaded again (F325) */
   function keysLine(): Node[] {
-    if (host.read().blues || song.slots.some(s => s.key)) return []; const own = offered?.slots === song.slots ? offered : null, runs = own?.runs ?? keysOf(song.slots); if (!runs || runs.length < 2) return [];
-    return [line(() => { menu = null; home1(); setKeys(runs); }, H('b', {}, `Set its keys: ${runs.slice(0, 4).map(r => pretty(r.key)).join(', ')}${runs.length > 4 ? ' …' : ''}`), H('span', {}, own?.stated ? 'As the file has them' : 'As its chords are heard'))];
+    const runs = keysHeard(); if (!runs) return [];
+    return [line(() => { menu = null; setKeys(runs); }, H('b', {}, `Set its keys: ${runs.slice(0, 4).map(r => pretty(r.key)).join(', ')}${runs.length > 4 ? ' …' : ''}`), H('span', {}, 'As its chords are heard'))];
   }
   /** the offer in the file's line, taken elsewhere */
   const home1 = () => file.querySelector('.ckeys')?.remove();
@@ -361,14 +370,15 @@ export function makeComposer(host: Host) {
     const t = o.parts[k].take(), again = brought?.o === o && song.slots === brought.slots && past.length > 0; halt();
     if (!t.slots.length) { tellFile(`${o.name}: ${o.parts[k].name} has no chord as long as half a beat, so nothing was taken.`); return; }
     const had = (again ? past[past.length - 1] : song).slots.length > 0; if (!again) aside();
+    // (the keys the file itself says are its own, and set; those read from its chords are offered, in outline and by a button: F333)
+    const runs = !host.read().blues && t.keys && t.keys.length > 1 ? t.keys : null; if (runs && t.stated) t.slots = withKeys(t.slots, runs);
     asCame = t.slots;
     meter = t.meter; if (t.bpm) bpm = t.bpm; shuffle = t.shuffle; if (t.strum) { strum = t.strum; flat = true; } title = o.name; if (!again) id = newId(); mine = true; setCapo(t.capo); host.capoed(); if (again) song = past.pop()!; edit(() => ({ slots: t.slots, at: 0 })); brought = { o, slots: song.slots };
     const pick = H('select', { 'aria-label': 'The track of the file its chords are from', title: 'One track of the file at a time: choose which' }, ...o.parts.map((p, i) => H('option', { value: i, ...(i === k ? { selected: '' } : {}) }, `${p.name}, ${p.chords} chord${p.chords === 1 ? '' : 's'}`))) as HTMLSelectElement;
     pick.addEventListener('change', () => { bring(o, Number(pick.value)); file.querySelector('select')?.focus(); });
-    // (its keys, said by the file or read from its chords: offered, and set by a press)
-    const runs = !host.read().blues && t.keys && t.keys.length > 1 ? t.keys : null, one = t.key ?? (t.keys?.length === 1 ? keyIn(t.keys[0].key) : null), read = runs ? !t.stated ? ' Read from its chords, which can be heard another way.' : ' As the file has them.' : !t.key && !!one ? ' Read from its chords, which can be heard another way.' : '', all = barsOf(t.slots, meter), bar1 = (i: number) => all.at(startOf(t.slots, i) + 1e-6).i + 1;
-    const home = runs ? H('button', { type: 'button', class: 'ckeys', title: `${runs.map((r, i) => keyName(r.key) + (i ? ` from bar ${bar1(r.from)}` : '')).join(', ')}.${read}` }, `Set its keys: ${runs.map(r => pretty(r.key)).join(', ')}`) : one && !host.isHome(one) ? H('button', { type: 'button', ...(read ? { title: read.trim() } : {}) }, `Make ${one.tonic} ${one.kind ? 'minor' : 'major'} home`) : null;
-    if (runs) offered = { slots: song.slots, runs, stated: t.stated };
+    // (its keys read from its chords: offered, and set by a press)
+    const one = t.key ?? (t.keys?.length === 1 ? keyIn(t.keys[0].key) : null), read = runs || !t.key && !!one ? ' Read from its chords, which can be heard another way.' : '', all = barsOf(t.slots, meter), bar1 = (i: number) => all.at(startOf(t.slots, i) + 1e-6).i + 1;
+    const home = runs ? t.stated ? null : H('button', { type: 'button', class: 'ckeys', title: `${runs.map((r, i) => keyName(r.key) + (i ? ` from bar ${bar1(r.from)}` : '')).join(', ')}.${read}` }, `Set its keys: ${runs.map(r => pretty(r.key)).join(', ')}`) : one && !host.isHome(one) ? H('button', { type: 'button', ...(read ? { title: read.trim() } : {}) }, `Make ${one.tonic} ${one.kind ? 'minor' : 'major'} home`) : null;
     home?.addEventListener('click', () => { home.remove(); if (!runs) { host.home(one!); return; } setKeys(runs); brought = { o, slots: song.slots }; asCame = song.slots; keep(); });
     again1 = () => tellFile(H('b', {}, o.name), ' · ', o.parts.length > 1 ? pick : o.parts[k].chords ? `${o.parts[k].name}, ${o.parts[k].chords} chord${o.parts[k].chords === 1 ? '' : 's'}` : o.parts[k].name, ...(home ? [' ', home] : []),
       H('p', {}, t.said(had))); again1();
@@ -418,7 +428,7 @@ export function makeComposer(host: Host) {
       ...[...Array(11).keys()].map(i => host.tonicAt(mod(pcOf(key.tonic) + i + 1, 12))).map(t => H('option', { value: t }, host.called(t)))) as HTMLSelectElement;
     move.addEventListener('change', () => { const t = move.value; if (!t) return; menu = null; const was = song.slots; intoKey(t); const lost = shapesLost(was, song.slots), at = capo() + mod(pcOf(t) - pcOf(key.tonic), 12); if (!lost) return;
       // (shapes with an open string stay at the nut: said, with the way to keep them: F314)
-      const keep1 = H('button', { type: 'button' }, `Keep the shapes: capo ${at}`); keep1.addEventListener('click', () => { step(past, next); putCapo(at); file.hidden = true; host.changed(); el.focus({ preventScroll: true }); });
+      const keep1 = H('button', { type: 'button' }, `Keep the shapes: ${at > 0 ? 'c' + capoSays(at).slice(1) : at ? capoSays(at) : 'no capo'}`); keep1.addEventListener('click', () => { step(past, next); putCapo(at); file.hidden = true; host.changed(); el.focus({ preventScroll: true }); });
       tellFile(`${lost === 1 ? 'A shape' : `${lost} shapes`} you chose ${lost === 1 ? 'has' : 'have'} open strings and cannot move along the neck, so ${lost === 1 ? 'that chord has its' : 'those chords have their'} usual shape${lost === 1 ? '' : 's'} in ${host.called(t)}.`, ...(at <= CAPO_MOST ? [' ', keep1] : [])); });
     const link = line(() => { const to = address(true), p = navigator.clipboard?.writeText(to), say = (t: string) => { link.textContent = t; }, no = () => { try { history.replaceState(history.state, '', to); } catch { /* */ } say('Copy it from the address bar'); }; if (p) p.then(() => say('Link copied'), no); else no(); }, 'Copy a link to it');
     // in groups by what they act on (F158): playing, the count, putting in, the chord chosen, history; the view at the right
@@ -442,7 +452,7 @@ export function makeComposer(host: Host) {
   /** beats as time at the tempo, as a player's transport shows it (F155): 0:05 */
   const clock = (beats: number) => { const s = Math.floor(beats * 60 / bpm + 1e-6); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; };
   const at = () => paused ?? (song.slots.length ? startOf(song.slots, Math.max(0, song.at)) : 0);
-  const TOP = 19, TALL = 22, bassH = () => (rows ? 20 : 24), keyed = () => song.slots.some(s => s.key) && !host.read().blues, rowH = () => TOP + TALL + 4 + bassH() + (keyed() ? 18 : 0);      // (as low as its names can be read in: the map and the neck need the height, F220)
+  const TOP = 19, TALL = 22, bassH = () => (rows ? 20 : 24), keyed = () => song.slots.some(s => s.key) && !host.read().blues, rowH = () => TOP + TALL + 4 + bassH() + (keyed() || found() ? 18 : 0);      // (as low as its names can be read in: the map and the neck need the height, F220)
   function draw() {
     if (!homeKept) homeKept = host.where(); else if (homeKept !== host.where()) try { onShelf(false); } catch { /* no storage */ }
     if (!host.read().open) { host.changed(); return; }
@@ -502,9 +512,11 @@ export function makeComposer(host: Host) {
       const said = `Its own strum: ${nameOf(patternOf(s.strum), s.meter ?? meter)}`, g = H('button', { type: 'button', class: 'cownb', title: said, 'aria-label': said, style: `left:${x1 - 26}px;top:${l0 * ROW + TOP + TALL + 1}px` }, icon('strum'));
       g.addEventListener('pointerdown', e => e.stopPropagation()); g.addEventListener('click', e => { e.stopPropagation(); halt(); song = { ...song, at: i }; far = k > i ? k : null; draw(); openStrum([i, k]); }); inside.push(g); });
     // the keys, under the bass, in a song that has more than one (F286): each over its own passage, its name in sight as the timeline runs on
-    if (keyed()) keyRuns(slots).forEach(r => { const a = startOf(slots, r.from), z = startOf(slots, r.to) + slots[r.to].beats, name = keyName(r.key);
-      for (let b = a; b < z;) { const l = lineOf(b), e = Math.min(z, lineEnd(l)), k = H('button', { type: 'button', class: `ckey ${r.key.endsWith('m') ? 'minor' : 'major'}${b === a ? ' new' : ''}`, title: `The key here: ${name}. Press it to choose or change`, style: `left:${X(b) + 3}px;top:${(l + 1) * ROW - 18}px;width:${X(e - 1e-9) - X(b) - 5}px` }, H('span', {}, name)); b = e;
-        k.addEventListener('pointerdown', ev => ev.stopPropagation()); k.addEventListener('click', ev => { ev.stopPropagation(); halt(); openMenu(name, [does('Choose its chords', () => { song = { ...song, at: r.from }; far = r.to > r.from ? r.to : null; draw(); tell(); }), does('One key for the whole song', () => edit(unkeyed, false))], ev); }); inside.push(k); } });
+    // (found in its chords and not set: in outline, in the same place)
+    const heardIn = found(), keyMenu = (r: Stretch): Item[] => [does('Choose its chords', () => { song = { ...song, at: r.from }; far = r.to > r.from ? r.to : null; draw(); tell(); }), does('One key for the whole song', () => { leaveOut(true); if (keyed()) edit(unkeyed, false); else { home1(); draw(); } })];
+    (heardIn ?? (keyed() ? keyRuns(slots) : [])).forEach(r => { const a = startOf(slots, r.from), z = startOf(slots, r.to) + slots[r.to].beats, name = keyName(r.key);
+      for (let b = a; b < z;) { const l = lineOf(b), e = Math.min(z, lineEnd(l)), k = H('button', { type: 'button', class: `ckey ${r.key.endsWith('m') ? 'minor' : 'major'}${b === a ? ' new' : ''}${heardIn ? ' found' : ''}`, title: heardIn ? `${name}, as its chords are heard. Press it to set the keys or leave them out` : `The key here: ${name}. Press it to choose or change`, style: `left:${X(b) + 3}px;top:${(l + 1) * ROW - 18}px;width:${X(e - 1e-9) - X(b) - 5}px` }, H('span', {}, name)); b = e;
+        k.addEventListener('pointerdown', ev => ev.stopPropagation()); k.addEventListener('click', ev => { ev.stopPropagation(); halt(); openMenu(name, [...(heardIn ? [does('Set these keys', () => setKeys(heardIn))] : []), ...keyMenu(r)], ev); }); inside.push(k); } });
     if (!slots.length) inside.push(emptyLine());
     inside.push(joins, H('div', { class: 'cghost', hidden: '' }), H('div', { class: 'chead', ...(slots.length ? {} : { hidden: '' }) }));
     track.replaceChildren(...inside); paint(); head(paused ?? (slots.length ? startOf(slots, Math.max(0, at)) : 0));

@@ -58,7 +58,7 @@ export function sheetOfXml(source: string): Sheet {
           const r = kid(e, 'repeat'), en = kid(e, 'ending'); if (r?.getAttribute('direction') === 'forward') open = true; if (r?.getAttribute('direction') === 'backward') times = Math.max(2, Number(r.getAttribute('times')) || 2);
           if (en?.getAttribute('type') === 'start') ending = (en.getAttribute('number') ?? '').split(/[,\s]+/).map(Number).filter(Boolean); else if (en) closes = true; break; }
         case 'direction': case 'sound': {
-          for (const w of all(e, 'words')) worded ||= Number(/^\s*capo\s*(\d+)\s*$/i.exec(w.textContent ?? '')?.[1] ?? 0);
+          for (const w of all(e, 'words')) { const d = /^\s*tuned? down\s+([12]?)(½?)\s+steps?\s*$/i.exec(w.textContent ?? ''); worded ||= d ? -(2 * Number(d[1]) + (d[2] ? 1 : 0)) : Number(/^\s*capo\s*(\d+)\s*$/i.exec(w.textContent ?? '')?.[1] ?? 0); }
           const s = e.localName === 'sound' ? e : kid(e, 'sound'), tempo = Number(s?.getAttribute('tempo')); if (!bpm && tempo) bpm = tempo;
           const me = all(e, 'metronome')[0]; if (!bpm && me && num(me, 'per-minute')) bpm = num(me, 'per-minute') * ({ whole: 4, half: 2, quarter: 1, eighth: 0.5 }[text(me, 'beat-unit')] ?? 1) * (kid(me, 'beat-unit-dot') ? 1.5 : 1);
           if (s && ['dacapo', 'dalsegno', 'tocoda'].some(a => s.hasAttribute(a))) jumps = true;
@@ -72,7 +72,7 @@ export function sheetOfXml(source: string): Sheet {
     });
     // (a string is counted from the highest in the file, from the lowest here)
     for (const h of mine.flat()) for (const n of h.notes) if (n.s !== undefined) n.s += strings.length;
-    // (a part that sounds as much higher than written as its capo is up: written by its shapes, as this app writes it)
+    // (a part that sounds as much higher than written as its capo is up, or lower as it is tuned down: written by its shapes, as this app writes it)
     const by = worded && worded === up && !capo;
     if (!drums) parts.push({ name: names.get(part.getAttribute('id')) || `Part ${pi + 1}`, strings: tab ? strings.map(s => s + capo + up) : [], capo: by ? up : capo, up, bars: slides(mine) });
   });

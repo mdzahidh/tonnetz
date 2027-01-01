@@ -4,7 +4,7 @@
 // Key basics (the scale in the box). One box is picked for the key at a time, everywhere: picking it in either
 // place moves both.
 import { mod } from '../core/cd';
-import { capo } from './capo';
+import { capo, capoSays, stepsOf, tunedTo } from './capo';
 import { S } from './svg';
 import { LAST_FRET, TUNING, type Box } from './voicings';
 
@@ -102,14 +102,21 @@ export function neckFrame(bx: Box, all: Box[], keyName: string, minor: boolean, 
     S('line', { x1: X0, y1: y(s) - GAUGE[s] * 0.2, x2: END, y2: y(s) - GAUGE[s] * 0.2, class: 'fd-sheen' + (s < 3 ? ' wound' : ''), style: `--g: ${GAUGE[s] * (s < 3 ? 0.55 : 0.35)}` }));
   svg.append(S('line', { x1: X0, y1: y(5) - EDGE, x2: X0, y2: y(0) + EDGE, class: 'fd-nut' }));
   // (the capo stands where the nut is, since every fret is counted from it: F314)
-  if (capo()) { const g = S('g', { class: 'fd-capo' }); g.append(S('title', {}, `Capo at fret ${capo()}: the frets here are counted from it, and everything sounds ${capo()} half step${capo() > 1 ? 's' : ''} higher than its name`),
-    S('line', { x1: X0, y1: y(5) - EDGE - 2, x2: X0, y2: y(0) + EDGE + 2 })); svg.append(g); }
+  // (drawn as one, its pad across the strings and its handle standing off, and named under the board, so that one left on by accident is seen: F334. The
+  // strings tuned down are no capo: the nut stays, with an arrow down at each string's name)
+  const up = capo();
+  if (up) { const g = S('g', { class: up > 0 ? 'fd-capo' : 'fd-down' }), a = y(5) - EDGE - 6, z = y(0) + EDGE + 6;
+    g.append(S('title', {}, up > 0 ? `Capo at fret ${up}: the frets here are counted from it, and everything sounds ${up} half step${up > 1 ? 's' : ''} higher than its name` : `Every string is tuned down ${stepsOf(-up)} (${tunedTo(up)}): everything sounds that much lower than its name`),
+      ...(up > 0 ? [S('path', { class: 'lever', d: `M${X0} ${a + 3}h22` }), S('rect', { class: 'body', x: X0 - 6, y: a, width: 12, height: z - a, rx: 5 }), S('line', { class: 'pad', x1: X0 + 2.5, y1: a + 7, x2: X0 + 2.5, y2: z - 7 })]
+        : [0, 1, 2, 3, 4, 5].map(s => S('path', { d: `M17 ${y(s) - 4.5}v9m-3.500 -3.500l3.500 3.500l3.500 -3.500` }))),
+      S('text', { x: X0, y: NUM, 'text-anchor': 'middle' }, capoSays(up))); svg.append(g); }
   // (the frame over the board and its strings, under the notes)
   if (shade) for (const b of [bx, ...(copy ? [copy] : [])]) { const r = band(b, y(5), y(0)); if (o.up !== undefined && copy && o.up !== (b === copy)) r.classList.add('away'); svg.append(r); }
-  // the fret numbers under the board; along its top edge the position markers, as on the side of a guitar's neck: one
+  // the fret numbers under the board, counted from the capo; along its top edge the position markers, as on the side of a guitar's neck: one
   // dot at 3, 5, 7, 9, 15, 17, 19 and 21, two at the 12th (the octave)
-  for (const f of [3, 5, 7, 9, 12, 15, 17, 19, 21]) svg.append(S('text', { x: x(f), y: NUM, class: 'fd-num', 'text-anchor': 'middle' }, `${f}`),
-    ...(f % 12 ? [0] : [-4, 4]).map(dx => S('circle', { cx: x(f) + dx, cy: y(5) - 21.5, r: 2.4, class: 'fd-inlay' })));
+  for (const f of [3, 5, 7, 9, 12, 15, 17, 19, 21]) svg.append(S('text', { x: x(f), y: NUM, class: 'fd-num', 'text-anchor': 'middle' }, `${f}`));
+  // (the markers are in the wood: over a capo the numbers start from it, and the dots stay where the hand finds them)
+  for (const f of [3, 5, 7, 9, 12, 15, 17, 19, 21]) { const at = f - Math.max(0, capo()); if (at > 0) svg.append(...(f % 12 ? [0] : [-4, 4]).map(dx => S('circle', { cx: x(at) + dx, cy: y(5) - 21.5, r: 2.4, class: 'fd-inlay' }))); }
   svg.addEventListener('click', e => {
     const r = svg.getBoundingClientRect(), at = (e.clientX - r.left) * (W / r.width);
     // (a box or a copy, whichever has its middle nearest)

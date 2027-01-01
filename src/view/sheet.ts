@@ -3,7 +3,7 @@
 // says; where a part has no symbols, the one its notes struck together spell, read as the neck reads a shape (gripRead.ts).
 // Notes one at a time are never guessed into a chord, and a cluster that spells none is a rest; what is left out is said. Pure.
 import { mod } from '../core/cd';
-import { CAPO_MOST } from './capo';
+import { CAPO_MOST, DOWN_MOST, stepsOf } from './capo';
 import { chordOf } from './chordRead';
 import type { TypedChord } from './chordText';
 import { nameGrip } from './gripRead';
@@ -31,7 +31,7 @@ export function slides(bars: Hit[][]): Hit[][] {
   return bars;
 }
 export interface SheetBar { /** in quarter notes */ len: number; time: [number, number]; open: boolean; /** played so many times, back to the last open one */ times: number; /** a first or second ending: the times round it is played */ on: number[]; /** the key its signature says, where the file says one */ key?: Sheet['key'] }
-export interface Part { name: string; /** its open strings as they sound, the lowest first, a capo counted in; none: not a fretted part */ strings: number[]; capo: number; /** written for a transposing instrument: how much higher it sounds than written */ up: number; bars: Hit[][] }
+export interface Part { name: string; /** its open strings as they sound, the lowest first, a capo counted in; none: not a fretted part */ strings: number[]; /** below 0: written as tuned down (F334) */ capo: number; /** written for a transposing instrument: how much higher it sounds than written */ up: number; bars: Hit[][] }
 export interface Sheet { title: string; /** quarter notes a minute; 0: not said */ bpm: number; shuffle: boolean; key: { tonic: string; kind: '' | 'm' } | null; /** jumps by D.C., D.S. or a coda */ jumps: boolean; /** its tempo changes on the way */ paces?: boolean; bars: SheetBar[]; parts: Part[] }
 export interface Taken { slots: Slot[]; /** the keys the file's signatures go through, by its chords; null: it stays in one, or says none (V2C14) */ written: Stretch[] | null; /** the beats of its bars; a passage counted otherwise has its own on its slots */ meter: number; bpm: number; shuffle: boolean; /** the song's strum; null: it is not strummed */ strum: string | null; /** the fret of the capo its shapes are played over; 0: none */ capo: number; /** the key it is written in is that of the shapes, not of what sounds: so far above them */ keyUp: number; /** what a reader must know of how it differs from the file */ told: string[] }
 
@@ -180,9 +180,9 @@ export function songFrom(sheet: Sheet, i: number): Taken {
   const st = strumsOf(slots, new Map(Array.from({ length: t ? bs.at(t - 1e-6).i + 1 : 0 }, (_, k): [number, Strum | 'none' | null] => [k, readBar(struck[k] ?? [], dotted, bs.nth(k).len)])), bs, new Map([...held].map(([i, id]) => [slots[i], id])));
   // ---- what is not as in the file
   if (st.strum && st.left) told.push(`${said(st.left, 'bar')} not strummed, or in triplets, ${st.left === 1 ? 'has' : 'have'} the song’s main strum`);
-  if (off) { for (const s of st.slots) { delete s.grip; delete s.slid; } told.push('the chords are named as they sound, not by the shapes over the capo'); }
-  // (a capo comes along; what is left is a guitar tuned higher or lower)
-  const capo = !off && p.capo > 0 && p.capo <= CAPO_MOST ? p.capo : 0, away = off ? 0 : shift - capo; if (capo) told.push(`it has a capo at fret ${capo}, and so has the guitar here`);
+  if (off) { for (const s of st.slots) { delete s.grip; delete s.slid; } told.push('the chords are named as they sound, not by the shapes'); }
+  // (a capo comes along, and so does a guitar tuned down: F334; what is left is one tuned higher, or a capo on one tuned down)
+  const down = (p.capo < 0 ? p.capo : !p.capo && !p.up && p.strings.length > 5 && shift < 0 ? shift : 0), capo = off ? 0 : p.capo > 0 && p.capo <= CAPO_MOST ? p.capo : down >= -DOWN_MOST ? down : 0, away = off ? 0 : shift - capo; if (capo > 0) told.push(`it has a capo at fret ${capo}, and so has the guitar here`); else if (capo) told.push(`its guitar is tuned down ${stepsOf(-capo)}, and so is the guitar here`);
   if (away) { const n = Math.abs(away), by = n === 1 ? 'a half step' : n === 2 ? 'a whole step' : `${n} half steps`;      // (the shapes are what is read, so the app sounds them in standard tuning)
     told.push(`${p.capo > capo ? `it has a capo at fret ${p.capo}` : p.up && p.strings.length < 6 ? 'it is written for a transposing instrument' : p.strings.every((m, k) => m - TUNING[k - (p.strings.length - 6)] === shift) ? `its guitar is tuned ${by} ${away > 0 ? 'up' : 'down'}` : 'its guitar is tuned away from standard'}: the shapes are the same here, and sound ${by} ${away > 0 ? 'lower' : 'higher'}`); }
   if (silent) told.push(`${said(silent, 'bar')} picked, not strummed, ${silent === 1 ? 'is a rest' : 'are rests'} here`);

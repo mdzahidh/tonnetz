@@ -24,7 +24,7 @@ them.
 
 Version 0.1 showed you the harmony. With 0.2 you make music with it.
 
-- **A Composer** under the map: chords in beats and bars, typed or picked, strummed on a recorded guitar, with a capo, a page
+- **A Composer** under the map: chords in beats and bars, typed or picked, strummed on a recorded guitar, with a capo or a lower tuning, a page
   to print, and your songs kept by name in your browser.
 - **Open a song you have**, from Guitar Pro or a notation program (MusicXML): its chords, on the map and the neck.
 - **Your song goes with you**, as a link or as a file for Guitar Pro, notation programs or MIDI.

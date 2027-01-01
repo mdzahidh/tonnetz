@@ -96,7 +96,7 @@ these tables, so keep the format exactly.
 | composer-passage | Several chords in a row chosen and worked on as one (`song.ts`, `composer.ts`) | DO-24 |
 | hear-change | The change from one chord to another, heard (`hear.ts`) | DO-26 |
 | chord-stays-key | The chord chosen heard from another home; any chord made home (`main.ts`) | DO-27 |
-| capo | A capo on the guitar: the same shapes sounding higher, or the same sound from easier shapes (`capo.ts`, `composer.ts`, `play.ts`, `neck.ts`) | DO-38 |
+| capo | A capo on the guitar, or its strings tuned down: the same shapes sounding higher or lower, or the same sound from easier shapes (`capo.ts`, `composer.ts`, `play.ts`, `neck.ts`) | DO-38 |
 | chart-page | The song as a chord chart, to print or read (`chart.ts`, `chartPage.ts`) | DO-39 |
 | songs-kept | The user's songs kept by name in this browser: a title, a new song, the others to open again (`shelf.ts`, `composer.ts`) | DO-40 |
 | songs-file | All the songs in one file of the user’s own, and back from it in any browser (`shelf.ts`, `download.ts`) | DO-41 |

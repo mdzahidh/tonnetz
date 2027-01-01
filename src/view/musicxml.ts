@@ -1,5 +1,6 @@
 // A song of the Composer as MusicXML 4.0 (F122), the open format notation and tab programs read: one guitar staff in
 // standard notation (tab is the Guitar Pro file's), every note marked with its string and fret, the chord's name and its shape above, the strokes, ties, repeats, tempo and feel. Pure: gives the text.
+import { stepsOf } from './capo';
 import { chordOf } from './chordRead';
 import { PROGRAM } from './midi';
 import { alterOf, keysIn, scoreOf, signature, swung, UNIT, xml, type Beat, type Song4 } from './score';
@@ -44,7 +45,7 @@ export function musicXmlOf(song: Song4): string {
     return `<measure number="${i + 1}">` + (b.open ? '<barline location="left"><bar-style>heavy-light</bar-style><repeat direction="forward"/></barline>' : '')
       + (i ? change || turn ? `<attributes>${turn ? signed : ''}${change ? beats : ''}</attributes>` : '' : `<attributes><divisions>${UNIT}</divisions>${signed}${beats}<clef><sign>G</sign><line>2</line><clef-octave-change>-1</clef-octave-change></clef>${capo ? `<transpose><chromatic>${capo}</chromatic></transpose>` : ''}</attributes>`
         // (written as the hand plays it, and sounding higher: a part that transposes; the words say why)
-        + (capo ? `<direction placement="above"><direction-type><words>Capo ${capo}</words></direction-type></direction>` : '')
+        + (capo ? `<direction placement="above"><direction-type><words>${capo > 0 ? `Capo ${capo}` : `Tuned down ${stepsOf(-capo)}`}</words></direction-type></direction>` : '')
         + `<direction placement="above"><direction-type><metronome><beat-unit>quarter</beat-unit><per-minute>${bpm}</per-minute></metronome></direction-type><sound tempo="${bpm}"/></direction>`)
       + (feels[i] && feels[i] !== feels[i - 1] ? `<direction placement="above"><direction-type><words>${feels[i] === 'eighths' ? 'Shuffle' : 'Shuffled sixteenths'}</words></direction-type></direction><sound><swing><first>2</first><second>1</second><swing-type>${feels[i] === 'eighths' ? 'eighth' : '16th'}</swing-type></swing></sound>` : '')
       + b.beats.map(x => (x.none ? NONE : x.chord === undefined ? '' : harmony(slots[x.chord])) + beat(x, [x0 = x1, x1 = x.slides][0])).join('')

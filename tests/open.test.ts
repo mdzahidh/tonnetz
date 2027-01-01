@@ -121,7 +121,7 @@ describe('a file from another program (F272, COMP-10)', () => {
     const two = tex(`\\track "One" ${G}.1 | ${D}.1 | ${G}.1 | r.1 | r.1 | r.1 | ${G}.1 \\track "Two" r.1 | ${D}.1 | r.1 | r.1 | (3.5 2.4 0.3 1.2 0.1).1 | r.1 | r.1`), o = await best('a.gp', two);
     expect(o.parts.map(p => p.name)).toEqual(['One', 'Two']); expect(row(o.t)).toBe('G_Dadd9add11_G_r_r_r_G'); expect(row(o.parts[1].take())).toBe('r_Dadd9add11_r_r_C');
     expect(o.t.said(false)).toBe('Its chords and strumming are here, not its melody.'); expect(o.t.said(true)).toBe('Its chords and strumming are here, not its melody. Undo brings your earlier song back.');
-    const low = await best('a.gp', tex('\\tuning Eb4 Bb3 Gb3 Db3 Ab2 Eb2 . (0.6 2.5 2.4 1.3 0.2 0.1).1 | 3.5.4 2.4 0.3 1.2')); expect(low.t.said(false)).toBe('Its chords and strumming are here, not its melody. Its guitar is tuned a half step down: the shapes are the same here, and sound a half step higher. 1 bar picked, not strummed, is a rest here.');
+    const low = await best('a.gp', tex('\\tuning Eb4 Bb3 Gb3 Db3 Ab2 Eb2 . (0.6 2.5 2.4 1.3 0.2 0.1).1 | 3.5.4 2.4 0.3 1.2')); expect(low.t.said(false)).toBe('Its chords and strumming are here, not its melody. Its guitar is tuned down ½ step, and so is the guitar here. 1 bar picked, not strummed, is a rest here.');
   });
   it('a silence inside a bar is the chord’s own; a bar of nothing in a strummed part is a rest, and the chord comes back after it', async () => {
     const { t } = await best('a.gp', tex('(3.5{ch "C"} 2.4 0.3 1.2 0.1).4 r (3.5 2.4 0.3 1.2 0.1) r | r.1 | (3.5 2.4 0.3 1.2 0.1).1').slice()); expect(row(t)).toBe('C_r_C');
@@ -136,7 +136,7 @@ describe('a file from another program (F272, COMP-10)', () => {
   });
   it('a capo and a lower tuning: chords by their shapes, and how much they sound away', async () => {
     const capo = await best('a.gp', tex('\\capo 2 . (3.5 2.4 0.3 1.2 0.1).1 | (3.6 2.5 0.4 0.3 0.2 3.1).1')); expect(row(capo.t)).toBe('C_G'); expect(gripText(capo.t.slots[0].grip!)).toBe('x32010'); expect(capo.t.told).toEqual(['it has a capo at fret 2, and so has the guitar here']); expect(capo.t.capo).toBe(2);
-    const low = await best('a.gp', tex('\\tuning Eb4 Bb3 Gb3 Db3 Ab2 Eb2 . (0.6 2.5 2.4 1.3 0.2 0.1).1')); expect(row(low.t)).toBe('E'); expect(low.t.told[0]).toMatch(/^its guitar is tuned a half step down: the shapes are the same here, and sound a half step higher$/);
+    const low = await best('a.gp', tex('\\tuning Eb4 Bb3 Gb3 Db3 Ab2 Eb2 . (0.6 2.5 2.4 1.3 0.2 0.1).1')); expect(row(low.t)).toBe('E'); expect(low.t.capo).toBe(-1); expect(low.t.told[0]).toBe('its guitar is tuned down ½ step, and so is the guitar here');
     const drop = await best('a.gp', tex('\\tuning E4 B3 G3 D3 A2 D2 . (0.6 0.5 0.4).2 (2.6 3.5 2.4 0.3 1.2 0.1).2')); expect(row(drop.t)).toBe('D5.2_C/E.2'); expect(drop.t.told).toEqual([]);
   });
   it('6/8 is two beats in a shuffle, a bar for a bar; 5/4 is 5/4; 7/8, no whole number of beats, keeps every length and says so', async () => {
