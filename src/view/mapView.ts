@@ -306,7 +306,10 @@ export function renderMap(svg: SVGSVGElement, m: MapModel, enc: Encoding, L: Lay
   // (a minor key's V, on the raised 7th, is the key's own dominant (decision 4): outside the outline, which is the natural
   // minor's, but never dimmed as outside the key, nor its notes)
   const ownV = L.home?.[1] === 'm' ? m.triangles.filter(t => t.numeral === 'V' && !t.faded).map(t => t.place.join()) : [];
-  const scaleNotes = new Set([...m.keyPlaces.flatMap(p => tri(...p).map(id)), ...m.tritone.chain.map(id),
+  // on the circle of fifths, the key's tritone as every circle of fifths shows it (F391): six 5ths are half the way round, so on the key's own ring of 5ths its
+  // 4 and its 7 face each other through the center. (The band along vii° joins other places of the same two.) From Intermediate: "tritone" is a later word
+  const [c0] = m.tritone.chain, across: Pt[] = geo && !rolling && L.scale && L.level !== 'beginner' ? [[c0[0] - 2, c0[1] - 1], [c0[0] + 4, c0[1] - 1]] : [], facing = new Set(across.map(id));
+  const scaleNotes = new Set([...facing, ...m.keyPlaces.flatMap(p => tri(...p).map(id)), ...m.tritone.chain.map(id),
     ...m.triangles.filter(t => ownV.includes(t.place.join())).flatMap(t => tri(...t.place).map(id))]);
   const dimTri = new Map<string, SVGElement>(), dimNote = new Map<string, SVGElement>(), dimEdge: [SVGElement, string, string][] = [];
   let litSel: string[] = [], litMove: string[] = [];
@@ -584,6 +587,7 @@ export function renderMap(svg: SVGSVGElement, m: MapModel, enc: Encoding, L: Lay
   if (L.scale) {
   gTt.append(S('polyline', { points: cp.map(p => p.join(',')).join(' '), fill: 'none', stroke: '#e53e3e', 'stroke-opacity': 0.32,
     'stroke-width': FS * 1.6, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }));
+  if (across.length) { const [[x1, y1], [x2, y2]] = across.map(P); gTt.append(S('line', { class: 'tt-across', x1, y1, x2, y2, stroke: '#e53e3e', 'stroke-opacity': 0.75, 'stroke-width': FS * 0.22 })); }
   const [lx, ly] = dimAt(cp);   // beside the ring at the outer end, where the map has width to spare
   // the label is the chord's handle: it has no triangle of its own, so the name takes the click (M6). Beginner
   // reads the chord's name only: "tritone" is a term for later, and the legend says what the band is
@@ -660,7 +664,7 @@ export function renderMap(svg: SVGSVGElement, m: MapModel, enc: Encoding, L: Lay
     if (first !== spelled && (swapped || n.used && !beginner)) tips.unshift(`${first} on the guitar. On the lattice this point is ${spelled}, reached by another chain of 5ths and 3rds than ${first}`);
     if (tips.length) g.querySelector('circle')?.append(S('title', {}, tips.join('. ')));
     if (L.scale && !scaleNotes.has(id([n.a, n.b]))) { g.style.opacity = '0.4'; dimNote.set(id([n.a, n.b]), g); }
-    if (L.scale && n.tritoneEnd) g.append(ring([n.a, n.b], 0, '#e53e3e', 0.16, '', NR));
+    if (L.scale && (n.tritoneEnd || facing.has(id([n.a, n.b])))) g.append(ring([n.a, n.b], 0, '#e53e3e', 0.16, '', NR));
     if (geo) { const k = geo.noteScale([n.a, n.b]); g.setAttribute('transform', `translate(${x} ${y}) scale(${k}) translate(${-x} ${-y})`); }
     // home: a star on the top of its circle, whatever is picked, over the rings, under a move's arrows and numbers (F388). It goes with its note, and never as small as the smallest notes
     if (n.root) { const star = rimStar(0, 0, 0, FS * HOME_STAR); gHome.append(star); homeTo = ([u, v], k) => star.setAttribute('transform', `translate(${u} ${v - NR * k * (k < 1 ? 1 : 1.08)}) scale(${k < 1 ? Math.max(k * 0.85, 0.7) : 1})`); homeTo([x, y], geo ? geo.noteScale([n.a, n.b]) : 1); }

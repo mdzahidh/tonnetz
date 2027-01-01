@@ -2133,6 +2133,7 @@ function showLegend(ends: [string, string]) {
   if (L.scale && L.level !== 'beginner') items.push(item(swatch(S('line', { x1: 5, y1: 8, x2: 23, y2: 8, stroke: '#e53e3e', 'stroke-opacity': 0.32, 'stroke-width': 9, 'stroke-linecap': 'round' }),
     S('circle', { cx: 5, cy: 8, r: 4, fill: 'var(--map-note)', stroke: '#e53e3e', 'stroke-width': 1.6 }), S('circle', { cx: 23, cy: 8, r: 4, fill: 'var(--map-note)', stroke: '#e53e3e', 'stroke-width': 1.6 })),
     `the scale’s tritone ${ends[0]}–${ends[1]} and its diminished chord`));
+  if (L.scale && L.level !== 'beginner' && onRings()) items.push(item(swatch(S('line', { x1: 4, y1: 8, x2: 24, y2: 8, stroke: '#e53e3e', 'stroke-opacity': 0.75, 'stroke-width': 2 })), 'the same tritone across the circle: six 5ths, half the way round'));
   // (a minor key: V full dominant, v and ♭VII a softer tint, worded per level: decision 22)
   const minorKey = home[1] === 'm', lvl = L.level ?? 'intermediate';
   const DOM: Record<string, [string, string]> = {

@@ -4,7 +4,7 @@ summary: The whole map bent into the circle of fifths: twelve fifths from end to
 group: The map
 ---
 
-Each ring is a row of the map, and each step clockwise on it is a fifth up (C → G → D …), one more sharp in the key signature. The second ring from the inside is the key’s row of fifths, with the tonic of the major key at the top. A key’s seven notes are seven neighbors on the line of fifths, and its two ends (F and B in C) are six steps apart, half way round: the key’s tritone.
+Each ring is a row of the map, and each step clockwise on it is a fifth up (C → G → D …), one more sharp in the key signature. The second ring from the inside is the key’s row of fifths, with the tonic of the major key at the top. A key’s seven notes are seven neighbors on the line of fifths, and its two ends (F and B in C) are six steps apart, half way round: the key’s tritone. With **Scale boundary** on, a red line joins them through the center, from Intermediate up. It leans because home is not in the middle of its key: F is one fifth to its left, B five to its right.
 
 The chords lie between the rings as they lie between the rows. The key’s six are together at the top of the middle band (outlined with **Scale boundary**, with numerals); under them, nearer the center, are the parallel minor’s chords (in C: Cm, Fm, A♭, E♭ …). Crossing the key’s ring flips a chord between major and minor (G ↔ Gm). Each of the 24 major and minor chords is there three times, once in each band, as on the flat map: the bright one is the map’s own, the others repeat it. The key’s diminished chord (vii°, B D F) is the red band at the right of the key’s chords, running in to the innermost ring.
 
