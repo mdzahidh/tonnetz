@@ -1,7 +1,7 @@
 // The tour in a minute (F290, USER-4): what its cards say is true of the chords it plays, and in few words
 import { describe, expect, it } from 'vitest';
 import { chordOf } from '../src/view/chordRead';
-import { gripText, plays, pitches, readGrip } from '../src/view/song';
+import { gripText, plays, pitches, readGrip } from '../src/view/instrument';
 import { pcOf } from '../src/view/theory';
 import { ON, PLAY, STEPS, TRY, YOURS } from '../src/view/tour';
 

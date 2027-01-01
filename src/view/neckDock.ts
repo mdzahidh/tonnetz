@@ -15,6 +15,7 @@ import { fingerName, heldBy } from './myFingers';
 import { addButton, buildIcon, drawn } from './progRow';
 import { mod } from '../core/cd';
 import { isStandard } from './grips';
+import { pitches } from './instrument';
 import { bluesChordScale, chordScale, triadsIn, triadsOver, type ChordScale } from './chordScale';
 import { partsOf as parts } from './voicings';
 import { readChord, type TypedChord } from './chordText';
@@ -521,13 +522,13 @@ export function renderDock(el: HTMLElement, o: DockInput) {
     // (a shape lying in a copy that its box does not offer: offered there, 12 frets down)
     if (!inBox(fr, bx) && holds < 0) {
       const k = [at0, ...all.keys()].find(i => all[i].again && inBox(fr, all[i].again!) && !(i === 0 && ownUp())), down = fr.map(f => (f === null ? null : f - 12));
-      if (k !== undefined && upIn(k) < 0 && down.every(f => f === null || f >= 0)) shapesIn[k].push({ frets: down, midi: down.flatMap((f, s) => (f === null ? [] : [TUNING[s] + f])), pos: low - 12, fingers: 0, barre: null });
+      if (k !== undefined && upIn(k) < 0 && down.every(f => f === null || f >= 0)) shapesIn[k].push({ frets: down, midi: pitches(down), pos: low - 12, fingers: 0, barre: null });
     }
     const upBox = upIn(at0) >= 0 ? at0 : inBox(fr, bx) || holds >= 0 ? -1 : all.findIndex((_, i) => upIn(i) >= 0), k12 = upBox < 0 ? -1 : upIn(upBox);
     if (ask.fresh && (k12 >= 0 ? upBox : to) !== boxNow()) { toBox(k12 >= 0 ? upBox : to); return; }
     if (k12 >= 0) { if (ask.fresh) { setPick(c!, `${all[upBox].lo}`, !upBox && ownUp() ? 0 : k12); high = true; ask.fresh = false; } }
     else {
-      if (!shapesIn[to].some(w => w.frets.join() === key)) shapesIn[to].push({ frets: fr, midi: fr.flatMap((f, s) => (f === null ? [] : [TUNING[s] + f])), pos: low, fingers: 0, barre: null });
+      if (!shapesIn[to].some(w => w.frets.join() === key)) shapesIn[to].push({ frets: fr, midi: pitches(fr), pos: low, fingers: 0, barre: null });
       if (ask.fresh) { setPick(c!, `${bx.lo}`, shapesIn[to].findIndex(w => w.frets.join() === key)); high = false; ask.fresh = false; }
     }
   }

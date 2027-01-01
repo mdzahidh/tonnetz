@@ -6,14 +6,17 @@ import { mod } from '../core/cd';
 import { CAPO_MOST } from './capo';
 import { chordOf } from './chordRead';
 import type { TypedChord } from './chordText';
-import { nameGrip, type Spell } from './gripRead';
+import { nameGrip } from './gripRead';
+import { notesIn } from './naming';
 import type { Frets } from './grips';
 import { inReach } from './myFingers';
-import { BPM, LONGEST, MOST, plays, slideOf, usualGrip, TIMES, type Repeat, type Slot } from './song';
+import { BPM, LONGEST, MOST, TIMES, type Repeat, type Slot } from './song';
+import { plays, slideOf, usualGrip } from './instrument';
 import { barsBy, evenly, isMeter, onBar } from './bars';
 import { barFor, readBar, strumsOf, type Read as Strum } from './sheetStrum';
 import { ownId } from './strum';
 import { pcOf } from './theory';
+import type { Key } from './transitions';
 import { fingersFor, LAST_FRET, threeOn, TUNING } from './voicings';
 
 /** a note struck: its pitch as it sounds, and its string (0 the lowest) and fret where the file gives them */
@@ -35,10 +38,6 @@ const MAJORS = ['G♭', 'D♭', 'A♭', 'E♭', 'B♭', 'F', 'C', 'G', 'D', 'A',
 /** the key a signature of so many sharps (or flats, below 0) is */
 export const keyOfSignature = (fifths: number, minor: boolean): Sheet['key'] => { const i = (fifths < -6 ? fifths + 12 : fifths) + 6, tonic = (minor ? MINORS : MAJORS)[i]; return tonic ? { tonic, kind: minor ? 'm' : '' } : null; };
 
-const FLATS = ['C', 'D♭', 'D', 'E♭', 'E', 'F', 'G♭', 'G', 'A♭', 'A', 'B♭', 'B'], SHARPS = ['C', 'C♯', 'D', 'D♯', 'E', 'F', 'F♯', 'G', 'G♯', 'A', 'A♯', 'B'], PLAIN = ['C', 'C♯', 'D', 'E♭', 'E', 'F', 'F♯', 'G', 'A♭', 'A', 'B♭', 'B'];
-const speller = (key: Sheet['key']): Spell => { const own = !key ? PLAIN : /♭/.test(key.tonic) || (key.kind ? 'DGCF' : 'F').includes(key.tonic) ? FLATS : key.tonic === (key.kind ? 'A' : 'C') ? PLAIN : SHARPS;
-  return pc => { const name = own[pc], alt = [FLATS[pc], SHARPS[pc]].find(n => n !== name); return { name, ...(alt ? { alt } : {}) }; }; };
-
 type Chord = { c: TypedChord; grip: Frets | null; /** how many strings it was struck on */ n: number; slid?: boolean };
 /** no chord: a rest, a symbol that says so, or something that cannot be read */
 type Read = Chord | null;
@@ -52,13 +51,13 @@ export function readSymbol(s: string): TypedChord | null {
 }
 /** the chord notes struck together spell: three different notes at least, or a root and its 5th (a power chord). Three or more the app has no name
  *  for are a chord all the same, called by its notes, the lowest first (D F♯ G E: a D shape with open strings ringing) */
-export function readStruck(ms: number[], spell: Spell): TypedChord | null {
+export function readStruck(ms: number[], key: Key): TypedChord | null {
   const low = [...ms].sort((a, b) => a - b), pcs = [...new Set(low.map(m => mod(m, 12)))]; if (pcs.length < 2 || pcs.length > 6 || ms.length < 2) return null;
   if (pcs.length === 2 && ![5, 7].includes(mod(pcs[1] - pcs[0], 12))) return null;
   // (each note once, the lowest first, put on the strings by pitch alone: only which notes, and which is lowest, says the chord)
   let last = -Infinity; const g: Frets = Array(6).fill(null); pcs.forEach((p, i) => { let m = low.find(x => mod(x, 12) === p)!; while (m <= last) m += 12; last = m; g[i] = m - TUNING[i]; });
-  const c = nameGrip(g, spell).chord; if (c && !c.unnamed && !c.foreignBass) return c;
-  const own = pcs.length > 2 ? chordOf(pcs.map(p => spell(p).name).join(' ')) : null; return own && (!own.bass || pcOf(own.bass) === pcs[0]) ? own : null;
+  const c = nameGrip(g, key).chord; if (c && !c.unnamed) return c;
+  const own = pcs.length > 2 ? chordOf(notesIn(pcs, key).join(' ')) : null; return own && (!own.bass || pcOf(own.bass) === pcs[0]) ? own : null;
 }
 
 /** how far a part's strings stand above a guitar's, a capo counted in: the shift most of its strings share */
@@ -88,8 +87,8 @@ function chordsIn(sheet: Sheet, p: Part): ReturnType<typeof readChords> { let r 
 const readParts = new WeakMap<Part, ReturnType<typeof readChords>>();
 function readChords(sheet: Sheet, p: Part) {
   // (what is struck again and again is named once: a song has hundreds of strokes and a few dozen shapes)
-  const known = new Map<string, TypedChord | null>(), struck = (ms: number[]) => { const k = [...ms].sort((a, b) => a - b).join(); let c = known.get(k); if (c === undefined) known.set(k, c = readStruck(ms, spell)); return c; };
-  const shift = shiftOf(p), spell = speller(shift ? null : sheet.key), odd = new Set<string>(); let clusters = 0, silent = 0, marks = 0, loud = 0, off = false;
+  const known = new Map<string, TypedChord | null>(), struck = (ms: number[]) => { const k = [...ms].sort((a, b) => a - b).join(); let c = known.get(k); if (c === undefined) known.set(k, c = readStruck(ms, key)); return c; };
+  const shift = shiftOf(p), key: Key = shift || !sheet.key ? { tonic: 'C', kind: '' } : sheet.key, odd = new Set<string>(); let clusters = 0, silent = 0, marks = 0, loud = 0, off = false;
   for (const b of p.bars) { if (b.some(h => h.notes.length || h.symbol)) loud++; marks += b.filter(h => h.symbol && readSymbol(h.symbol)).length; }
   /** the part is written in chord symbols: each holds till the next. `strummed`: over chords that are played, where a bar of nothing is a
    *  rest; a silence inside a bar is the chord's own, as in a chopped rhythm */

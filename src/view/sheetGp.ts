@@ -1,6 +1,7 @@
 // A Guitar Pro file, versions 3 to 8, read into a sheet (F272) by alphaTab (open source, MPL-2.0; its reader only, nothing of its page or its
 // sound). Large, so it is loaded when such a file is opened.
 import { importer, Logger, LogLevel, model } from '@coderline/alphatab/core';
+import { fromPlain } from './naming';
 import { keyOfSignature, slides, type Hit, type Sheet } from './sheet';
 
 Logger.logLevel = LogLevel.None;
@@ -18,7 +19,7 @@ export function sheetOfGp(bytes: Uint8Array): Sheet {
     parts: score.tracks.flatMap(t => t.staves.filter(s => !s.isPercussion).map((s, i) => { const strings = [...s.tuning].reverse().map(m => m + s.capo);
       return { name: t.name.trim() + (i ? ` (${i + 1})` : '') || 'Track', strings, capo: s.capo, up: 0, bars: slides(s.bars.map(bar => { const hits = new Map<number, Hit>();
         for (const v of bar.voices) for (const x of v.beats) {
-          if (x.isEmpty || x.graceType !== model.GraceType.None) continue; const at = x.playbackStart / TICKS, h = hits.get(at) ?? { at, notes: [] }, symbol = x.chord?.name.trim();
+          if (x.isEmpty || x.graceType !== model.GraceType.None) continue; const at = x.playbackStart / TICKS, h = hits.get(at) ?? { at, notes: [] }, symbol = fromPlain(x.chord?.name.trim() ?? '');
           if (symbol && !h.symbol) h.symbol = symbol;
           // (a muted string and a harmonic are not the chord's notes)
           for (const n of x.notes) if (!n.isDead && n.harmonicType === model.HarmonicType.None) h.notes.push({ m: n.realValue, ...(n.isStringed ? { s: n.string - 1, f: n.fret } : {}) });

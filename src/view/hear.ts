@@ -7,7 +7,8 @@ import { onMenu } from './menu';
 import { playChords, playShape, playSong, stopPlaying } from './play';
 import { addButton, playIcon } from './progRow';
 import { H } from './svg';
-import { fretString, TUNING, type Voicing } from './voicings';
+import { pitches } from './instrument';
+import { fretString, type Voicing } from './voicings';
 
 /** the chord and the shape that sound */
 let ringing = '';
@@ -19,20 +20,19 @@ export function hearButton(name: string, frets: Frets | null, tip = 'Several sha
   lit(b, name, g === ringing);
   b.addEventListener('click', () => {
     if (ringing === g) { stopPlaying(); return; }
-    if (!playShape(frets.flatMap((f, s) => (f === null ? [] : [TUNING[s] + f])), () => { if (ringing === g) { ringing = ''; relight(); } })) return;
+    if (!playShape(pitches(frets), () => { if (ringing === g) { ringing = ''; relight(); } })) return;
     ringing = g; relight();
   });
   return b;
 }
 
-const midi = (g: Frets) => g.flatMap((f, s) => (f === null ? [] : [TUNING[s] + f]));
 /** the one shape a chord is drawn in on the neck now, if it is */
 let drawnIn: (c: TypedChord) => Frets | null = () => null;
 export const hearsBy = (f: typeof drawnIn) => { drawnIn = f; };
 /** one chord into the next (F242): in the two shapes on the neck where both are drawn; else voice by voice, as the panel says they move */
 export function hearChange(a: TypedChord, b: TypedChord, done: () => void = () => {}, shapes: [Frets | null, Frets | null] = [drawnIn(a), drawnIn(b)]) {
   const [x, y] = shapes;
-  if (x && y) return !!playSong([{ notes: midi(x), beats: 2 }, { notes: midi(y), beats: 4 }], { bpm: 96, meter: 4, from: 0, click: () => false, again: () => false, tick: () => false, done });
+  if (x && y) return !!playSong([{ notes: pitches(x), beats: 2 }, { notes: pitches(y), beats: 4 }], { bpm: 96, meter: 4, from: 0, click: () => false, again: () => false, tick: () => false, done });
   return playChords([a, b], i => { if (i === null) done(); });
 }
 /** the button for it, on the arrow between the two chords on the neck */

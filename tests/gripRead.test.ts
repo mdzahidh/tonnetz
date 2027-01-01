@@ -2,17 +2,18 @@
 // A grip put on the neck by hand, read as a chord (F229; NECK-17).
 import { describe, expect, it } from 'vitest';
 import { chordOf } from '../src/view/chordRead';
-import { gripPlays, nameGrip, typedGrip, type Spell } from '../src/view/gripRead';
+import { gripPlays, nameGrip, typedGrip } from '../src/view/gripRead';
 import { everyGrip } from '../src/view/grips';
 import { CHORD_TYPES } from '../src/view/notes';
 import { heldBy, holds, inReach, keepFingers, putFinger, THUMB } from '../src/view/myFingers';
 import { fingerMoves } from '../src/view/shapeMoves';
-import { gripText, readGrip, readSong, writeSong } from '../src/view/song';
+import { readSong, writeSong } from '../src/view/song';
+import { gripText, readGrip } from '../src/view/instrument';
 import { pcOf } from '../src/view/theory';
+import type { Key } from '../src/view/transitions';
 import { boxes, boxShapes, partsOf } from '../src/view/voicings';
 
-const SHARP = ['C', 'C♯', 'D', 'D♯', 'E', 'F', 'F♯', 'G', 'G♯', 'A', 'A♯', 'B'], FLAT = ['C', 'D♭', 'D', 'E♭', 'E', 'F', 'G♭', 'G', 'A♭', 'A', 'B♭', 'B'];
-const spell: Spell = pc => (SHARP[pc] === FLAT[pc] ? { name: SHARP[pc] } : [6, 1, 8].includes(pc) ? { name: SHARP[pc], alt: FLAT[pc] } : { name: FLAT[pc], alt: SHARP[pc] });
+const spell: Key = { tonic: 'C', kind: '' };
 const read = (g: string, now?: string) => nameGrip(readGrip(g)!, spell, now ? chordOf(now) : null);
 
 describe('F232: a shape as it is typed (NECK-17)', () => {

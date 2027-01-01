@@ -12,7 +12,8 @@ import { musicXmlOf } from '../src/view/musicxml';
 import { CHORD_TYPES } from '../src/view/notes';
 import { openFile } from '../src/view/openFile';
 import { notesOf, overCapo, signature, type Song4 } from '../src/view/score';
-import { gripOf, gripText, moveSong, openUp, pitches, readSong, shapesLost, writeSong, writtenOn } from '../src/view/song';
+import { gripOf, moveSong, openUp, readSong, shapesLost, writeSong, writtenOn } from '../src/view/song';
+import { gripText, pitches } from '../src/view/instrument';
 import { pcOf } from '../src/view/theory';
 
 Logger.logLevel = LogLevel.Error;

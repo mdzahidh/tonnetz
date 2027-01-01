@@ -63,8 +63,10 @@ Three rules hold the structure together:
 | `chordRead.ts` | Everything the chord panel claims about a chord in the home key, as data: its job (numeral, function, role, why it is outside), where it goes, what leads here, its smoothest and chromatic moves, what it stands in for, its colors. Swept by the unit tests; `chordPanel.ts` only draws it. Notes the app cannot name get nothing (`saysLess`), and the neck gives them no scale. A role needs its premises (`jobIn`): the chord is a kind the panel knows (`knownKind`) and holds the triad the role is read from (`triadQ`); a bass outside the chord (`foreignBass`, G7/C♯) gets no numeral, role or key move. One spelling rule (SPELL-2) on every row: a chord from outside the key is spelled from what it does, and a root players do not write (a double flat or sharp; F♭ C♭ E♯ B♯ the key lacks) takes the player's name, its notes respelled from it (`asPlayed`); a section lists a chord once, matched by pitch (`byPitch`); a root on a pitch of the key's scale takes the scale's letter, and the row's numeral is read again. A major key's borrowed ♭VI goes to V, ♭VII and I, and ♭II to V, from Intermediate. A row whose shortest motion moves a voice by an augmented 2nd says so, from Intermediate (`augSecond`, decision 1) |
 | `modes.ts` | Pure: the four modes that can be home besides major and minor: degree, home chord, scale, the note that makes each |
 | `changeKey.ts` | Pure: the notes two keys differ by, the chords they share, and the ways from one to the other (a pivot chord, a borrowed one, the new dominant) |
-| `song.ts` | Pure: the Composer's timeline, its edits (each gives a new one, so undo is the one before), its repeats (the slots of one share an object; `passes` writes them out as they are played), its form in an address, another key, and the shape a chord gets when none was chosen (`usualGrip`: from the chord alone, never the key or the box on show; the taught grips of `grips.ts` first, then what the neck itself can draw), and `writtenOn`, where its notes lie on the strings, the one thing the sound and every file are made from |
+| `song.ts` | Pure: the Composer's timeline, its edits (each gives a new one, so undo is the one before), its repeats (the slots of one share an object; `passes` writes them out as they are played), its form in an address, another key; the shapes are the instrument's (`instrument.ts`: a chord's usual one hangs on the chord alone, never the key or the box on show; the taught grips of `grips.ts` first, then what the neck itself can draw), and `writtenOn`, where its notes lie on the strings, the one thing the sound and every file are made from |
 | `typed.ts` | Pure: chords typed in a row, as a chart is written, read into the Composer's slots or refused with the reason (F313) |
+| `naming.ts` | The one namer (D8): a chord's name in a key (`nameIn`, by the map's rule), a note's (`noteIn`), names moved to another key (`moveNames`), and Guitar Pro's plain letters read back (`fromPlain`). A chord built on the map, put on the strings by hand or read from a file gets its name here |
+| `instrument.ts` | The guitar between a chord and the song (D8), pure: the shape a chord gets when none is asked for (`usualGrip`, `shapeFor`), whether a shape plays a chord (`plays`), the notes a shape gives (`pitches`), a shape as text, and how far a hand slides |
 | `capo.ts` | The one capo (F314): its fret, read by the player, the neck and the files. The song keeps it; names and frets are the shapes' everywhere, and what sounds is worked out in one place each: `play.ts` for the ear, `overCapo` in `score.ts` for the files |
 | `chart.ts`, `chartPage.ts` | The song as a chord chart (F315): what stands in each bar, pure; and the page it is drawn on, over the app and alone on paper. Loaded when it is asked for |
 | `composer.ts` | The Composer, over the neck in the dock in both views, each folding by itself: tools, timeline, keys, drag. A chord’s shape is kept with it and drawn by the neck. It tells `main.ts` which chord is chosen and is told nothing back but what to add. The neck shows a chosen chord's own shape by `askShape` (`neckDock.ts`) |
@@ -434,3 +436,35 @@ book, written by hand (no library), fetched with the book.
 **What would reopen it:** a map of thousands of shapes, or a movement of it that cannot keep even frames.
 
 **Held by:** requirements MAP-5, MAP-11, KB-22.
+
+### D8. One owner for each thing, and one way down: map, instrument, Composer (2026-12-31, Zahid, feedback F319)
+
+**Why:** most of the serious faults found in the Composer had one cause: two parts of the app each decided the same thing, and
+then differed. The song went on calling a chord chosen after another was chosen on the map; a C chord put on the strings by
+hand in F♯ major was B♯; a file and the neck named one shape two ways. Mending each case left the next one open.
+
+**Decided:** music's own order. What a chord is, then how it is held, then when it is played.
+
+| Layer | It alone decides | It takes from above |
+|---|---|---|
+| **Home** (D6) | the key or mode every view counts from | nothing |
+| **The map** | what a chord is: its notes and its one name in the key (`chordText.ts`, `naming.ts`); which chord is at hand (`hold` in `main.ts`), and which it goes to | home |
+| **The instrument** (the guitar, `instrument.ts`, `capo.ts`, the neck) | the shape a chord is held in, and with the capo what sounds | the chord |
+| **The Composer** (`song.ts`, `composer.ts`) | order, bars, beats, repeats, strum, tempo | the chord by its name, and its shape |
+
+**Rules:**
+1. A change goes down: first the chord, then its shape, then the song. The song takes a chord; it never makes one.
+2. A change that begins lower is asked of the layer above and comes back down. A finger moved on the neck gives other notes: the
+   map names them, and the neck draws the chord so named. A file's notes are named by the same reader.
+3. A view keeps no copy of what another owns. The mark on the song's chord is read off the chord at hand at each change; while
+   another chord is at hand the song marks its place quietly and claims nothing.
+4. A song has many chords, some in keys of their own. What it keeps of each is a record, name, shape and key, as the layers above
+   gave it. Chosen or played, it goes back up: home to its key, the map to its chord, the neck to its shape.
+5. What the user types keeps its letters (SPELL-1): the name is theirs.
+
+A second instrument (a keyboard, D14 in the roadmap) takes the guitar's place in the third row, and nothing else changes.
+
+**What would reopen it:** several parts at once (D11 in the roadmap), where more than one instrument holds the chord.
+
+**Held by:** UXC-9; `tests/layers.test.ts` (on the code: who may lean on whom, one setter, one namer), `tests/naming.test.ts`, and the
+agreement check in every ui-check scenario.

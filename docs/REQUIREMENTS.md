@@ -27,6 +27,7 @@ Aliases (files in `tests/`):
 | chord-build | tests/chordBuild.test.ts | tag-place | tests/tagPlace.test.ts |
 | color | tests/chordFill.test.ts |  |  |
 | repeats | tests/repeats.test.ts | typed | tests/typed.test.ts |
+| naming | tests/naming.test.ts | layers | tests/layers.test.ts |
 | capo | tests/capo.test.ts | chart | tests/chart.test.ts |
 | guitars | tests/guitars.test.ts | space | tests/spaceKey.test.ts |
 | way | tests/wayPanel.test.ts | | |
@@ -414,7 +415,7 @@ When room runs short, what gives way first is fixed: LAYOUT-17.
 | UXC-6 | One result from every way in: whatever opens a thing opens it the same way, in the same place, and in front, never behind another pane or in an older form of itself. The book opens in its tab, in front, from a help card's topic, an ⓘ's More, a link in a panel or an address with ?kb=; a chord picked from the map, the Chord box, a panel's row or a Show me puts it on the neck, from the box, a row or a Show me even the one already picked (on the map a click on that one lets it go, DO-29) (F69, F77, F78, F84). | G9, G4 | M | 🟡 | `ui-check: popups`, `ui-check: book-tab`, `ui-check: neck-subject` |
 | UXC-7 | A control does its whole job: a button named for a result produces it, with no step left to the reader (a Show me sets what its caption names: KB-21); a control that cannot act in the present state is dimmed and says why, or is not shown, never live and inert (F62, F71, F85). | G9, G2 | M | 🟡 | `ui-check: book-show-does`, `ui-check: ui-rules` |
 | UXC-8 | One control for each choice, and few words on the working surface: two controls that set one thing become one (the book's one way in, its tab: F225; VL and TD₁₂, one Distances: F79); the main screen says what a thing is and does in a word or a line, and anything longer is one click away, in a card, an ⓘ or the book (F66, F67, F75, F86). | G5, G9 | S | ⬜ |  |
-| UXC-9 | One chord, one shape, one home, the same in every view (F318, F319): the chord the map shows as chosen is the one in the Chord box, on the neck, in the panel and marked in the song; what sounds is shown by all of them; the song's shape is the neck's while the song has the lead, and a passage's key is home. Where the user looks at another chord, the song marks its place quietly and claims nothing. Checked in the page after every press and key of every scenario (`agree.mjs`), so a feature cannot be added that lets two views part. | G9, G1 | M | ✅ | `ui-check: composer-restless`, `ui-check: right-click`, `ui-check: neck-to-composer`, `ui-check: blues` |
+| UXC-9 | One chord, one shape, one home, the same in every view (F318, F319): the chord the map shows as chosen is the one in the Chord box, on the neck, in the panel and marked in the song; what sounds is shown by all of them; the song's shape is the neck's while the song has the lead, and a passage's key is home. Where the user looks at another chord, the song marks its place quietly and claims nothing. Checked in the page after every press and key of every scenario (`agree.mjs`), so a feature cannot be added that lets two views part. | G9, G1 | M | ✅ | `ui-check: composer-restless`, `ui-check: right-click`, `ui-check: neck-to-composer`, `ui-check: blues`, `layers: one owner for each thing (UXC-9)`, `naming: one name for a chord in a key` |
 
 ### FAM — Familiar
 

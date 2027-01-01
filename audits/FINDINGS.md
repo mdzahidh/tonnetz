@@ -40,11 +40,8 @@ caught it.
 | V2M12 | Low | ♯iv°7 has two spellings in the Blues in F♯ and B: B♯°7 in the jazz blues, C°7 in the list of substitutes | BLUES-6 | v02-music | open |
 | V2M13 | Low | "What else fits here": a triad's reason said of its 7th chord ("Leading-tone exchange" of Fmaj7); F and F7 with the same words at Beginner; in a blues, V7 offered for bar 4 before IV7 | COMP-8 | v02-music | open |
 | V2C11 | Medium | A song in G♭ shows G♭ on the timeline and F♯ on the neck: there is no G♭ major or E♭ minor home | UXC-3 | v02-composer | open |
-| V2C13 | Low | E°7 comes back from the app’s own Guitar Pro file as Edim7, F♯ø7 as F♯m7♭5 (the same chords, written another way; MusicXML keeps the name since F312) | COMP-10 | v02-composer | open |
 | V2C14 | Low | A saved file holds neither a passage’s key nor a rest after a chord in its bar (the chord is read as held) | COMP-9 | v02-composer | open |
-| V2C15 | Low | C G B D put on the strings by hand has no name, read from a MusicXML file it is Cmaj7sus2 (E G♯ B D G as E7♯9 fixed with F312) | DO-3 | v02-composer | open |
 | V2C16 | Low | A line cliché typed Am, Am/G♯, Am/G is rewritten by its 7th chords, so the held chord is not seen in the names; Am(maj7) stands beside AmMaj7/G♯ | DO-3 | v02-composer | open |
-| V2C17 | Low | A song moved to another key drops the user’s shapes with open strings, and nothing says so | DO-36 | v02-composer | open |
 | V2C18 | Low | A click on another chord, or an edit, stops the playing; the tempo, the strum and the loop do not | DO-15 | v02-composer | open |
 | V2C20 | Low | A projector of 1024×768 gets the notice for a small screen (it works after “Continue anyway”) | LAYOUT-1 | v02-composer | open |
 
@@ -52,6 +49,9 @@ caught it.
 
 | ID | Sev | Finding | Requirement | Report | Status |
 |---|---|---|---|---|---|
+| V2C13 | Low | E°7 comes back from the app’s own Guitar Pro file as Edim7, F♯ø7 as F♯m7♭5 (the same chords, written another way; MusicXML keeps the name since F312) | COMP-10 | v02-composer | fixed 2026-12-31 F319 |
+| V2C15 | Low | C G B D put on the strings by hand has no name, read from a MusicXML file it is Cmaj7sus2 (E G♯ B D G as E7♯9 fixed with F312) | DO-3 | v02-composer | fixed 2026-12-31 F319: G/C |
+| V2C17 | Low | A song moved to another key drops the user’s shapes with open strings, and nothing says so | DO-36 | v02-composer | fixed 2026-12-31 F314 |
 | V2C12 | Medium | Typing a chart took many presses: Enter did not add, no key set a length, a chord made shorter left a rest behind it | DO-14 | v02-composer | fixed 2026-12-31 F313 |
 | V2C1 | High | A chord with no shape went into Guitar Pro and MusicXML files as a rest with no name | COMP-9 | v02-composer | fixed 2026-12-31 F312 |
 | V2C2 | High | A blues moved to E♭ or A♭ was written in D♯ and G♯, with B♯7 and E♯m7 | DO-36 | v02-composer | fixed 2026-12-31 F312 |

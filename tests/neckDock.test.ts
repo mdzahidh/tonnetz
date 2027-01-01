@@ -426,7 +426,7 @@ describe('two of a kind to compare (F182, F183, F184; NECK-12, NECK-13)', () => 
     d.draw({ mode: 0, chord: chordOf('C') }); showOnNeck('chord'); d.draw(); d.press('.chord-card .mode-chip'); expect(d.chips()).toBe('C Ionian*');       // (the home's own: nothing to set beside it)
   });
   it('a triad goes into the Composer as drawn, under the name of its lowest note, and comes back from the address and onto the neck the same', async () => {
-    const { plays, readSong, writeSong } = await import('../src/view/song'), names = new Set<string>(); let n = 0;
+    const { plays } = await import('../src/view/instrument'), { readSong, writeSong } = await import('../src/view/song'), names = new Set<string>(); let n = 0;
     for (const name of ['C', 'Am', 'Bdim', 'G7', 'Dm7']) for (let b = 0; b < 5; b++) {
       const got: [NonNullable<ReturnType<typeof chordOf>>, (number | null)[]][] = []; pickBox(b); showOnNeck('chord'); const d = make({ chord: chordOf(name), take: (c, g) => got.push([c, g!]) });
       d.press('[aria-label="How much of the chord"] button', 'Triads');

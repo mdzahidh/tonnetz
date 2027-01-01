@@ -8,7 +8,7 @@ import type { Composer } from './composer';
 import { soonPlayed } from './guitars';
 import type { Frets } from './grips';
 import { playShape } from './play';
-import { pitches, readGrip, usualGrip } from './song';
+import { pitches, readGrip, usualGrip } from './instrument';
 import { closeButton, H, S } from './svg';
 
 export interface TourHost { wrap: HTMLElement; svg: SVGElement; /** the corners of a chord's triangle by home, as the map draws it now */ corners(name: string): string | null;

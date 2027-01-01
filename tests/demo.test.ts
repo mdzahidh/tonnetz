@@ -2,7 +2,8 @@
 import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { demo, DEMO } from '../src/view/demo';
-import { gripOf, gripText, keyRuns, startOf } from '../src/view/song';
+import { gripOf, keyRuns, startOf } from '../src/view/song';
+import { gripText } from '../src/view/instrument';
 import { chordOf } from '../src/view/chordRead';
 import { keysOf } from '../src/view/songKeys';
 import { TOO_NARROW, TOO_SHORT } from '../src/view/smallScreen';

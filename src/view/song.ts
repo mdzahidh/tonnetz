@@ -3,13 +3,15 @@
 // another key. An edit takes the timeline and gives a new one, so undo is the one before.
 import { mod } from '../core/cd';
 import { chordOf } from './chordRead';
-import { TWIN, type TypedChord } from './chordText';
-import { everyGrip, type Frets } from './grips';
+import type { TypedChord } from './chordText';
+import { moveNames } from './naming';
+import type { Frets } from './grips';
 import { pcOf, plainName, pretty, spellUp } from './theory';
 import { inReach } from './myFingers';
 import { barsBy, evenly, isMeter, onBar, type Bars } from './bars';
 import { isSilent, isStrum, patternOf, swings } from './strum';
-import { boxes, boxShapes, fingersFor, LAST_FRET, openShape, partsOf, threeOn, TUNING, voicings, type Box, type Voicing } from './voicings';
+import { gripText, pitches, plays, readGrip, shapeFor, slideOf, usualGrip, writtenFor } from './instrument';
+import { LAST_FRET, threeOn } from './voicings';
 
 /** a passage played `n` times before what follows (F162); its slots share this very object */
 export interface Repeat { n: number }
@@ -25,57 +27,12 @@ export const beatsSaid = (n: number) => `${Math.floor(n) || ''}${n % 1 ? '½' : 
  *  is played, and the tempos a player counts at */
 export const MOST = 480, LONGEST = 16, TIMES = 32, BPM: [number, number] = [30, 300];
 
-// ---------------------------------------------------------------- shapes
-export const gripText = (g: Frets) => { const xs = g.map(f => (f === null ? 'x' : String(f))); return xs.some(x => x.length > 1) ? xs.join('-') : xs.join(''); };
-export const readGrip = (s: string): Frets | null => {
-  const xs = s.includes('-') ? s.split('-') : [...s];
-  return xs.length === 6 && xs.every(x => x === 'x' || /^\d{1,2}$/.test(x) && Number(x) <= LAST_FRET) ? xs.map(x => (x === 'x' ? null : Number(x))) : null;
-};
-export const pitches = (g: Frets) => g.flatMap((f, s) => (f === null ? [] : [TUNING[s] + f]));
-/** does the shape play the chord: only its notes, three strings or more (a power chord: two), its lowest note in the bass */
-export function plays(g: Frets, c: TypedChord): boolean {
-  const ps = pitches(g), pcs = c.notes.map(pcOf);
-  return ps.length > (new Set(pcs).size > 2 ? 2 : 1) && ps.every(p => pcs.includes(mod(p, 12))) && mod(ps[0], 12) === pcOf(c.bass ?? c.root);
-}
-const usual = new Map<string, Frets | null>();
-let taughtOnes: Frets[] | null = null, windows: Box[] | null = null;
-/** every box of every key, once: wherever the neck can draw a shape of a chord, whatever the key on show */
-const everyBox = () => windows ??= [...new Map([...Array(12).keys()].flatMap(k => boxes(k, false)).flatMap(b => [b, ...(b.again ? [b.again] : [])]).map(b => [`${b.lo} ${b.hi}`, { shape: '', lo: b.lo, hi: b.hi }])).values()].sort((x, y) => x.lo - y.lo);
-/** the shape a chord gets when none was chosen: the taught grip nearest the nut that holds every note it needs, the fuller of two; else the
- *  lowest a hand can hold on four strings or more, so that its bass is a bass (E7/G♯ is not xxx130); where that is far up the neck, or there
- *  is none, one with open strings, or any the neck offers in any key's boxes: a chord the neck can draw is one the Composer has a shape for
- *  (F312). It hangs on the chord alone, never on the key or the box on show, so a progression sounds the same wherever it is opened */
-export function usualGrip(c: TypedChord): Frets | null {
-  if (!usual.has(c.name)) {
-    const p = partsOf(c), need = p.pcs.filter(x => !p.optional.includes(x)), whole = (g: Frets) => { const ps = pitches(g).map(x => mod(x, 12)); return need.every(x => ps.includes(x)); };
-    const at = (g: Frets) => Math.min(...g.map(f => (f === null ? 99 : f))), strings = (g: Frets) => g.filter(f => f !== null).length;
-    const known = (taughtOnes ??= everyGrip()).filter(g => plays(g, c) && whole(g)).sort((a, b) => at(a) - at(b) || strings(b) - strings(a));
-    const other = () => {
-      const can = (v: Voicing) => plays(v.frets, c) && !!fingersFor(v.frets), full = (v: Voicing) => v.midi.length > 3, low = (a: Voicing, b: Voicing) => a.pos - b.pos || b.midi.length - a.midi.length || a.fingers - b.fingers;
-      const any = voicings(p.pcs, p.bass, p.optional).filter(can).sort((a, b) => a.pos - b.pos), first = any.find(full); if (first && first.pos < 8) return first.frets;
-      const seventh = c.formula.some(f => /^[♭𝄫]?7$/.test(f)), open = everyBox().flatMap(b => openShape(p, b, seventh) ?? []).filter(can).sort(low)[0], shapes = everyBox().flatMap(b => boxShapes(p.pcs, p.bass, p.optional, b, p.voice, true)).filter(can).sort(low);
-      return (open ?? first ?? shapes.find(full) ?? any[0] ?? shapes[0])?.frets;
-    };
-    usual.set(c.name, known[0] ?? other() ?? null);
-  }
-  return usual.get(c.name)!;
-}
-export const gripOf = (s: Slot): Frets | null => { const c = s.name ? chordOf(s.name) : null; return c && (s.grip && plays(s.grip, c) ? s.grip : usualGrip(c)); };
+// ---------------------------------------------------------------- shapes (the instrument's, instrument.ts, for a slot)
+/** the shape a slot is played in, as the instrument has it */
+export const gripOf = (s: Slot): Frets | null => { const c = s.name ? chordOf(s.name) : null; return c && shapeFor(c, s.grip); };
 
-/** a chord no hand holds whole (Cm11/G, all six notes) laid on the strings all the same: its bass lowest, every other note once, each string
- *  above the last, in as few frets as there are; of seven notes the 5th is left out */
-const laid = new Map<string, Frets | null>();
-function laidOn(c: TypedChord): Frets | null {
-  if (!laid.has(c.name)) laid.set(c.name, (() => {
-    const bass = pcOf(c.bass ?? c.root), fifth = c.formula.indexOf('5'), all = [...new Set(c.notes.map(pcOf))], pcs = all.length > 6 ? all.filter(p => p === bass || p !== pcOf(c.notes[fifth] ?? '')).slice(0, 6) : all, out: Frets = Array(6).fill(null);
-    const lay = (s: number, left: number[], last: number, lo: number, hi: number): boolean => { if (!left.length) return true; if (6 - s < left.length) return false;
-      for (let f = lo; f <= hi; f++) { const m = TUNING[s] + f, p = mod(m, 12); if (m <= last || !left.includes(p) || last < 0 && p !== bass) continue; out[s] = f; if (lay(s + 1, left.filter(x => x !== p), m, lo, hi)) return true; out[s] = null; } return false; };
-    for (let w = 3; w <= 12; w++) for (let lo = 0; lo <= 9; lo++) for (let s = 0; s <= 6 - pcs.length; s++) if (lay(s, pcs, -1, lo, lo + w)) return out;
-    return null; })());
-  return laid.get(c.name)!;
-}
-/** where a page writes its notes: its shape; for a chord that has none, as it is laid on the strings (F312) */
-export const writtenOn = (s: Slot): Frets | null => { const c = s.name ? chordOf(s.name) : null; return gripOf(s) ?? (c && laidOn(c)); };
+/** where a page writes its notes: its shape, or how it is laid on the strings */
+export const writtenOn = (s: Slot): Frets | null => { const c = s.name ? chordOf(s.name) : null; return c && writtenFor(c, s.grip); };
 /** what a slot sounds: the notes a page of it has. So no chord stands in a song and is not heard (F311), and a file of it is what was heard */
 export const heardAs = (s: Slot): number[] | null => { const g = writtenOn(s); return g && pitches(g); };
 
@@ -83,12 +40,6 @@ export const heardAs = (s: Slot): number[] | null => { const g = writtenOn(s); r
  *  one the user chose: a chord whose usual shape is on three strings is strummed like its neighbors (F312, G12) */
 export const isTriad = (s: Slot): boolean => { const g = s.grip ? gripOf(s) : null; return !!g && threeOn(g) >= 0 && new Set(pitches(g).map(m => mod(m, 12))).size === 3 && chordOf(s.name!)?.notes.length === 3; };
 
-/** how many frets the hand slides from one shape to another: every fretted string by as many, the open ones ringing on; 0: no slide. `some`: the
- *  first may be on fewer strings, as an upstroke has it */
-export function slideOf(a: (number | null)[], b: (number | null)[], some = false): number {
-  let by = 0, n = 0; for (let i = 0; i < Math.max(a.length, b.length); i++) { const x = a[i] ?? null, y = b[i] ?? null; if (x === null && (y === null || some)) continue; if (x === null || y === null) return 0; if (x === y && !x) continue; if (!x || !y || by && y - x !== by) return 0; by = y - x; if (!by) return 0; n++; }
-  return n > 1 ? by : 0;
-}
 /** is this chord slid into, where it stands: the chord before is one its shape can be slid from; else it is struck like any other */
 export const slidBy = (slots: Slot[], i: number): number => { const s = slots[i], p = slots[i - 1]; if (!s?.slid || !p?.name) return 0; const a = gripOf(p), b = gripOf(s); return a && b ? slideOf(a, b) : 0; };
 
@@ -314,20 +265,6 @@ export function repeatSpan({ slots, at }: Song, rep: Repeat, from: number, to: n
 }
 
 // ---------------------------------------------------------------- another key
-const DOUBLE = /𝄪|𝄫|♯♯|♭♭/, LET = 'CDEFGAB', ROOT = /^[A-G][♯♭]?/, OVER = /\/([A-G][♯♭]?)$/;
-/** names in another key: each root keeps its place above home, letter and fret, but no chord stands on a double sharp or flat, nor on F♭, C♭, E♯
- *  or B♯: ♭II7 in E♭ is E7, as charts write it (F312). A bass that is a note of its chord is spelled as the chord spells it, and
- *  where that is a double sharp or flat the two are respelled together: B♭/D, not A♯/D */
-export function moveNames(names: string[], from: string, to: string): string[] {
-  const near = (n: string) => pretty(spellUp(to, mod(LET.indexOf(n[0]) - LET.indexOf(from[0]), 7), mod(pcOf(n) - pcOf(from), 12))), note = (n: string) => { const r = near(n); return DOUBLE.test(r) ? pretty(plainName(r)) : r; }, root = (n: string) => pretty(plainName(near(n)));
-  return names.map(n => {
-    // (a chord the app has no name for is called by its notes, D F♯ G E: every one of them moves)
-    if (n.includes(' ')) return n.split(' ').map(x => x.replace(ROOT, note)).join(' ');
-    const low = OVER.exec(n)?.[1], over = n.replace(ROOT, root); if (!low) return over;
-    const own = (x: string) => chordOf(x.replace(OVER, ''))?.notes.find(y => pcOf(y) === pcOf(note(low))), put = (x: string, b: string) => x.replace(OVER, `/${b}`), is = own(over); if (!is) return put(over, note(low)); if (!DOUBLE.test(is)) return put(over, is);
-    const twin = over.replace(ROOT, x => TWIN[x] ?? x), its = own(twin); return its && !DOUBLE.test(its) ? put(twin, its) : put(over, note(low));
-  });
-}
 /** the timeline in another key. A shape chosen moves along the neck where a hand can move it: with no open string, and
  *  still on the frets; else the chord takes its usual shape there */
 export function moveSong(slots: Slot[], from: string, to: string): Slot[] {

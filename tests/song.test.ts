@@ -1,12 +1,15 @@
 // The Composer's timeline (DO-6, DO-14, COMP-4): what each edit does, kept in an address, moved to another key, given its
 // shapes, and laid out in time.
-import { change, cutLoose, heardAs, holdsOn, readGrip, writtenOn, type Slot } from '../src/view/song';
+import { change, cutLoose, heardAs, holdsOn, writtenOn, type Slot } from '../src/view/song';
+import { readGrip } from '../src/view/instrument';
 import { describe, expect, it } from 'vitest';
 import { chordOf } from '../src/view/chordRead';
+import { moveNames } from '../src/view/naming';
 import { tonicName } from '../src/view/homeMap';
 import { broken, heard, schedule } from '../src/view/play';
 import { chordsOf, modeOf, progressionsOf } from '../src/view/progressions';
-import { barsOf, beatsSaid, canPush, clear, clearSpan, gripOf, gripText, isTriad, lengthOf, LONGEST, meterRun, meterSpan, MOST, moveInto, moveNames, moveSong, moveSpan, moveTo, passes, passesOf, plays, push, put, putAt, putPassage, readSong, remove, removeRest, removeSpan, repeatPassage, setLength, setStart, slidBy, slideOf, slotAt, split, startOf, strumSpan, swungSlots, usualGrip, writeSong, type Song } from '../src/view/song';
+import { barsOf, beatsSaid, canPush, clear, clearSpan, gripOf, isTriad, lengthOf, LONGEST, meterRun, meterSpan, MOST, moveInto, moveSong, moveSpan, moveTo, passes, passesOf, push, put, putAt, putPassage, readSong, remove, removeRest, removeSpan, repeatPassage, setLength, setStart, slidBy, slotAt, split, startOf, strumSpan, swungSlots, writeSong, type Song } from '../src/view/song';
+import { gripText, plays, slideOf, usualGrip } from '../src/view/instrument';
 import { nameOf, patternOf, PATTERNS, STRUM, strokes, strummed, inMeter, isOwn, barIn, ownId, readOwn } from '../src/view/strum';
 import { inRows } from '../src/view/bars';
 import { barOf, counted, pressed } from '../src/view/strumMenu';

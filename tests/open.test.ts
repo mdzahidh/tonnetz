@@ -11,7 +11,8 @@ import { openFile, Unread } from '../src/view/openFile';
 import type { Song4 } from '../src/view/score';
 import { readStruck } from '../src/view/sheet';
 import { schedule } from '../src/view/play';
-import { barsOf, gripOf, gripText, heardAs, isTriad, passes, readSong, writeSong } from '../src/view/song';
+import { barsOf, gripOf, heardAs, isTriad, passes, readSong, writeSong } from '../src/view/song';
+import { gripText } from '../src/view/instrument';
 import { timed } from '../src/view/timed';
 import { PATTERNS } from '../src/view/strum';
 import { pcOf } from '../src/view/theory';
@@ -26,7 +27,7 @@ const tex = (s: string) => new exporter.Gp7Exporter().export(importer.ScoreLoade
 
 describe('a file from another program (F272, COMP-10)', () => {
   it('our own files come back the same: chords, shapes, lengths, repeats, tempo, meter and shuffle, in every strum', async () => {
-    for (const r of ['C_Am_F_G7', 'C.4.x32010_G.4.355433_Am.2.577555_F.2.133211', 'C.3h_F.4h_G.2_Am.2', 'Dm7_r_G13_C6', 'x3_C_G_end_x2_Am.2_F.2_end_C', 'C/E_G/B_Am7/G_D/F#', 'G5_C5_D5', 'E7#9_A7b9_Dm7b5_Bdim7_Caug_Fsus4_Fsus2_Gadd9'])
+    for (const r of ['C_Am_F_G7', 'C.4.x32010_G.4.355433_Am.2.577555_F.2.133211', 'C.3h_F.4h_G.2_Am.2', 'Dm7_r_G13_C6', 'x3_C_G_end_x2_Am.2_F.2_end_C', 'C/E_G/B_Am7/G_D/F#', 'G5_C5_D5', 'E7#9_A7b9_Dø7_Bdim7_Caug_Fsus4_Fsus2_Gadd9'])
       for (const p of PATTERNS) for (const shuffle of [false, true]) { const s = song(r, { strum: p.id, shuffle, key: { tonic: 'G', kind: '' } }), want = writeSong(s.slots, 4), shapes = (x: Song4['slots']) => x.map(y => gripOf(y)?.join()).join(' ');
         for (const [n, f] of [['a.gp', guitarProOf(s)], ['a.musicxml', musicXmlOf(s)]] as const) { const { t, key } = await best(n, f); expect(row(t), `${n} ${p.id}`).toBe(row({ slots: readSong(want, 4), meter: 4 })); expect(shapes(t.slots), `${n} ${p.id} ${r}`).toBe(shapes(s.slots)); expect([t.bpm, t.meter, t.shuffle, key, t.told]).toEqual([92, 4, shuffle, { tonic: 'G', kind: '' }, []]); } }
     const three = await best('a.gp', guitarProOf(song('C_F_G7_C', { meter: 3 }))); expect([three.t.meter, row(three.t)]).toEqual([3, 'C_F_G7_C']);
@@ -96,7 +97,7 @@ describe('a file from another program (F272, COMP-10)', () => {
   it('a part without symbols is read from its strums, never from single notes', async () => {
     // a riff bar, an open G and C, an upstroke of the top strings, a chord with no plain name, dead strings
     const o = await best('a.gp', tex('\\title "T" \\tempo 100 . \\track "Lead" 3.1.4 5.1 7.1 8.1 | r.1 | r.1 | r.1 | r.1 \\track "Rhythm" 3.6.4 5.6 3.5 5.5 | (3.6 2.5 0.4 0.3 0.2 3.1).2 (0.3 0.2 3.1).2 | (3.5 2.4 0.3 1.2 0.1).2 (0.5 2.4 2.3 1.2 0.1).2 | (3.5 5.4).1 | (0.6 1.5 1.4).2 (x.6 x.5 x.4).2'));
-    expect(o.parts.map(p => p.name)).toEqual(['Rhythm']); expect(row(o.t)).toBe('r_G_C.2_Am.2_C5_E Bb Eb'); expect(o.t.slots.map(s => (s.grip ? gripText(s.grip) : ''))).toEqual(['', '320003', 'x32010', 'x02210', 'x35xxx', '011xxx']); expect(o.t.bpm).toBe(100); expect(o.key).toBe(null);
+    expect(o.parts.map(p => p.name)).toEqual(['Rhythm']); expect(row(o.t)).toBe('r_G_C.2_Am.2_C5_E Bb D#'); expect(o.t.slots.map(s => (s.grip ? gripText(s.grip) : ''))).toEqual(['', '320003', 'x32010', 'x02210', 'x35xxx', '011xxx']); expect(o.t.bpm).toBe(100); expect(o.key).toBe(null);
     expect(o.t.told.join('; ')).toMatch(/^1 bar picked, not strummed, is a rest here$/);
     await expect(openFile(file('riff.gp', tex('3.6.4 5.6 3.5 5.5 | 3.1.1')))).rejects.toThrow(/No chords in riff\.gp/);
   });
@@ -114,8 +115,8 @@ describe('a file from another program (F272, COMP-10)', () => {
     const { t } = await best('a.gp', tex('(3.5{ch "C"} 2.4 0.3 1.2 0.1).4 r (3.5 2.4 0.3 1.2 0.1) r | r.1 | (3.5 2.4 0.3 1.2 0.1).1').slice()); expect(row(t)).toBe('C_r_C');
   });
   it('the notes of a strum: a power chord, an inversion; two notes a third apart name nothing; three with no plain name are their notes (F285)', () => {
-    const spell = (pc: number) => ({ name: ['C', 'C♯', 'D', 'E♭', 'E', 'F', 'F♯', 'G', 'A♭', 'A', 'B♭', 'B'][pc] }), n = (...ms: number[]) => readStruck(ms, spell)?.name ?? null;
-    expect([n(40, 47), n(40, 47, 52), n(52, 55, 60), n(48, 52), n(48, 49, 50), n(40, 47, 50, 56, 59, 64), n(45), n(50, 54, 55, 64, 69)]).toEqual(['E5', 'E5', 'C/E', null, 'C C♯ D', 'E7', null, 'Dadd9add11']);
+    const spell = { tonic: 'C', kind: '' as const }, n = (...ms: number[]) => readStruck(ms, spell)?.name ?? null;
+    expect([n(40, 47), n(40, 47, 52), n(52, 55, 60), n(48, 52), n(48, 49, 50), n(40, 47, 50, 56, 59, 64), n(45), n(50, 54, 55, 64, 69)]).toEqual(['E5', 'E5', 'C/E', null, 'C D♭ D', 'E7', null, 'Dadd9add11']);
   });
   it('endings are written out, a plain repeat stays one', async () => {
     const { t } = await best('a.gp', tex('\\ro (3.5 2.4 0.3 1.2 0.1).1 | \\ae 1 (0.5 2.4 2.3 1.2 0.1).1 | \\ae 2 \\rc 2 (3.6 2.5 0.4 0.3 0.2 3.1).1 | \\ro (0.4 2.3 3.2 2.1).1 | \\rc 3 (0.6 2.5 2.4 1.3 0.2 0.1).1'));

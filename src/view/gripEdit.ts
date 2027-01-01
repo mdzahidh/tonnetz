@@ -3,7 +3,7 @@
 // the map's own Build reads its notes (gripRead.ts), and named as it changes. The map looks along; nothing is chosen until Done.
 import { withCmd } from './keys';
 import type { TypedChord } from './chordText';
-import { nameGrip, typedGrip, type GripName, type Spell } from './gripRead';
+import { nameGrip, typedGrip, type GripName } from './gripRead';
 import type { Frets } from './grips';
 import { hearButton } from './hear';
 import { onMenu } from './menu';
@@ -11,15 +11,17 @@ import { fingerName, heldBy, holds, inReach, keepFingers, ownFingers, putFinger,
 import { neckFrame, pcAt, wire } from './neck';
 import { popup } from './popup';
 import { drawn } from './progRow';
-import { gripText } from './song';
+import { gripText } from './instrument';
 import { H, S } from './svg';
 import './gripEdit.css';
 import { ordinal, pcOf, pretty } from './theory';
 import { boxes, LAST_FRET } from './voicings';
+import { noteIn } from './naming';
+import type { Key } from './transitions';
 
 export interface GripHost {
-  /** a note's names, as the map gives them */
-  spell: Spell;
+  /** the key on the map: chords are named in it (naming.ts) */
+  key(): Key;
   /** what it makes so far, drawn on the map as a look; null: the map as it was */
   look(c: TypedChord | null): void;
   /** the shape is chosen, for the chord it was opened on (`at`: which of the two; none: the first box) */
@@ -56,7 +58,7 @@ const DOT = 12.5, DIM = 7;
 export function setAside(o: GripHost) { if (!ed || !keys) return; keys = null; ed.fresh = true; shutMenu(); o.look(null); }
 /** `tabs`: the neck's own, over it: this is its Chord tab */
 export function drawGrip(el: HTMLElement, o: GripHost & { tabs: HTMLElement; level: string; back: string[]; home: number; redraw(): void }) {
-  const e = ed!, { g, f } = e.now, beginner = o.level === 'beginner', read: GripName = nameGrip(g, o.spell, e.was), c = read.chord;
+  const e = ed!, { g, f } = e.now, beginner = o.level === 'beginner', read: GripName = nameGrip(g, o.key(), e.was), c = read.chord;
   const again = () => drawGrip(el, o);
   const step = (n: Step) => { e.back.push(e.now); e.now = n; e.text = undefined; e.typed = false; again(); };
   const put = (s: number, x: number | null) => { const n = [...g]; n[s] = x; step({ g: n, f: fingersOf(n) }); };
@@ -74,7 +76,7 @@ export function drawGrip(el: HTMLElement, o: GripHost & { tabs: HTMLElement; lev
   // ---- the neck: the key's notes behind, the shape over them, and a place to click on every fret
   const any = boxes(0, false)[0], { svg, x, y } = neckFrame(any, [], '', false, `The neck, a shape put on it by hand: ${gripText(g)}${c ? `, ${c.name}` : ''}`, { sp: 30, shade: false });
   svg.classList.add('gripping');
-  const noteAt = (s: number, fr: number) => { const pc = pcAt(s, fr), i = c?.notes.findIndex(n => pcOf(n) === pc) ?? -1; return { name: pretty(i >= 0 ? c!.notes[i] : o.back.find(n => pcOf(n) === pc) ?? o.spell(pc).name), iv: i >= 0 ? c!.formula[i] : '' }; };
+  const noteAt = (s: number, fr: number) => { const pc = pcAt(s, fr), i = c?.notes.findIndex(n => pcOf(n) === pc) ?? -1; return { name: pretty(i >= 0 ? c!.notes[i] : o.back.find(n => pcOf(n) === pc) ?? noteIn(pc, o.key())), iv: i >= 0 ? c!.formula[i] : '' }; };
   for (let s = 0; s < 6; s++) for (let fr = 0; fr <= LAST_FRET; fr++) { const n = o.back.find(k => pcOf(k) === pcAt(s, fr)); if (!n || g[s] === fr || fr === 0 && g[s] === null) continue;
     svg.append(S('circle', { cx: x(fr), cy: y(s), r: DIM, class: 'sc-dot dim' }), S('text', { x: x(fr), y: y(s) + 3, class: 'sc-lab dim', 'text-anchor': 'middle' }, pretty(n))); }
   // (a finger laid across several strings)
@@ -115,7 +117,7 @@ export function drawGrip(el: HTMLElement, o: GripHost & { tabs: HTMLElement; lev
   const fretted = g.filter(v => v), reach = inReach(g), can = !!c && reach && !off, some = g.some(v => v !== null);
   const why = off ? off.said : !c ? 'Two different notes at least' : !reach ? `No hand reaches from fret ${Math.min(...fretted as number[])} to fret ${Math.max(...fretted as number[])}` : '';
   const say = (...k: (Node | string)[]) => H('span', { class: 'said' }, ...k), notes = c ? c.notes.filter((_, i) => !read.without.includes(c.formula[i])) : [];
-  const offer = (n: Frets) => { const m = nameGrip(n, o.spell).chord, b = H('button', { type: 'button', class: 'gr-btn offer', title: `Take it as ${gripText(n)}` }, H('span', {}, gripText(n)), ...(!m ? [] : m.unnamed ? [H('span', {}, m.name)] : [H('b', {}, m.name)])); b.addEventListener('click', () => step({ g: n, f: fingersOf(n) })); return b; };
+  const offer = (n: Frets) => { const m = nameGrip(n, o.key()).chord, b = H('button', { type: 'button', class: 'gr-btn offer', title: `Take it as ${gripText(n)}` }, H('span', {}, gripText(n)), ...(!m ? [] : m.unnamed ? [H('span', {}, m.name)] : [H('b', {}, m.name)])); b.addEventListener('click', () => step({ g: n, f: fingersOf(n) })); return b; };
   const lines = off ? [say(off.said), ...(off.offers.length ? [H('span', { class: 'gr-row' }, ...off.offers.map(offer))] : [])] : !some ? [say('Type its shape, the low E string first, or click the frets. Click a string’s × to let it ring open.')] : [
     ...(c ? [say(`Notes: ${notes.map(pretty).join(' ')}`)] : []), ...(c?.unnamed ? [say('No chord the app can name')] : []),
     ...(read.without.length && !beginner ? [say(`Without its ${read.without.map(ordinal).join(' and ')}`)] : []),

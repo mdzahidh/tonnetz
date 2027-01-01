@@ -3,14 +3,16 @@
 // chord (C7 x32310). It is never named for a root that does not sound. Pure: no DOM.
 import { mod } from '../core/cd';
 import { readNotes, sameNotes, toggleNote } from './chordBuild';
+import { chordOf } from './chordRead';
 import { ADDED, oddly, readChord, SYMBOLS, type TypedChord } from './chordText';
 import type { Frets } from './grips';
+import { pitches } from './instrument';
+import { nameIn } from './naming';
 import { CHORD_TYPES } from './notes';
 import { pcOf, pretty } from './theory';
-import { LAST_FRET, partsOf, TUNING } from './voicings';
+import type { Key } from './transitions';
+import { LAST_FRET, partsOf } from './voicings';
 
-/** a note's names where the map draws it: the key's, and its other one */
-export type Spell = (pc: number) => { name: string; alt?: string };
 export interface GripName {
   /** the chord, or where none is named its notes; null: fewer than two different notes */
   chord: TypedChord | null;
@@ -33,7 +35,7 @@ export function typedGrip(text: string): { grip: Frets } | { said: string; offer
   const g = xs.map(x => (x === 'x' ? null : Number(x))), rest: Frets = Array(6 - n).fill(null);
   return n === 6 ? { grip: g } : no(`${n} of 6 strings: write x for one not played`, n > 3 ? [[...rest, ...g], [...g, ...rest]] : []);
 }
-const midi = (g: Frets) => g.flatMap((f, s) => (f === null ? [] : [TUNING[s] + f])).sort((a, b) => a - b);
+const midi = (g: Frets) => pitches(g).sort((a, b) => a - b);
 /** does the grip play this chord: only its notes, its own bass at the bottom, and none left out but what players leave out */
 export function gripPlays(g: Frets, c: TypedChord): boolean {
   const ps = midi(g), has = new Set(ps.map(p => mod(p, 12))), own = c.notes.map(pcOf), q = partsOf(c);
@@ -43,10 +45,15 @@ export function gripPlays(g: Frets, c: TypedChord): boolean {
  *  the ones it does not (a power chord, the suspended and altered dominants, the 6/9 and the longer stacks) */
 const ON_BASS = [...new Set(['5', ...CHORD_TYPES.map(t => t.sym), ...SYMBOLS])];
 const spelled = (c: TypedChord) => oddly(c.notes);
-const on = (root: string, sym: string) => { const r = readChord(root.replace(/♯/g, '#').replace(/♭/g, 'b') + sym.replace(/♯/g, '#').replace(/♭/g, 'b')); return r.ok ? r.chord : null; };
+const read1 = new Map<string, TypedChord | null>();
+const on = (root: string, sym: string): TypedChord | null => { const k = `${root} ${sym}`, was = read1.get(k); if (was !== undefined) return was; const r = readChord(root.replace(/♯/g, '#').replace(/♭/g, 'b') + sym.replace(/♯/g, '#').replace(/♭/g, 'b')), c = r.ok ? r.chord : null; read1.set(k, c); return c; };
 
-/** `now`: the chord whose shape is being changed. While the grip still plays it, it keeps its name */
-export function nameGrip(g: Frets, spell: Spell, now?: TypedChord | null): GripName {
+const PLAIN = ['C', 'C♯', 'D', 'E♭', 'E', 'F', 'F♯', 'G', 'A♭', 'A', 'B♭', 'B'], OTHER = ['', 'D♭', '', 'D♯', '', '', 'G♭', '', 'G♯', '', 'A♯', ''];
+const spell = (pc: number) => ({ name: PLAIN[pc], ...(OTHER[pc] ? { alt: OTHER[pc] } : {}) });
+/** The chord a shape plays: which chord it is by its notes alone, and its name by the one rule for names in a key (naming.ts), so a shape has the
+ *  same name put on the strings by hand, read from a file, or picked on the map (F319). `now`: the chord whose shape is being changed: while the
+ *  grip still plays it, it keeps its name */
+export function nameGrip(g: Frets, key: Key, now?: TypedChord | null): GripName {
   const pcs = [...new Set(midi(g).map(m => mod(m, 12)))];
   if (pcs.length < 2) return { chord: null, others: [], without: [] };
   const built = pcs.reduce<string[]>((ns, p) => { const n = spell(p); return toggleNote(ns, n.name, n.alt); }, []), read = readNotes(built);
@@ -68,7 +75,9 @@ export function nameGrip(g: Frets, spell: Spell, now?: TypedChord | null): GripN
   // (not the added 11ths, nor the 6/9 or the 9sus4, whose five notes are a pentatonic's and lean on no root but the one in the bass: the open strings stay notes)
   if (!out.length) out.push(...ON_BASS.filter(s => !/6\/9|9sus4|add11/.test(s)).flatMap(sym => pcs.slice(1).flatMap(p => { const n = spell(p); return [n.name, ...(n.alt ? [n.alt] : [])].flatMap(r => { const c = on(r, `${sym}/${names.name}`); return c && !c.foreignBass && !c.unnamed && new Set(c.notes.map(pcOf)).size === pcs.length && gripPlays(g, c) ? [c] : []; }).sort((a, b) => spelled(a) - spelled(b)).slice(0, 1); })).slice(0, 1));
   out.push(...byBass(false));
-  const chord = out[0] ?? read, others = chord && !chord.unnamed ? [...new Set([...sameNotes(chord), ...out.slice(1).map(c => c.name)])].filter(n => n !== chord.name) : [];
+  // (else a major or minor triad over another bass note, as charts write it: C G B D is G/C, V2C15)
+  if (!out.length && pcs.length === 4 && read?.unnamed) { const up = readNotes(built.slice(1)), c = up && !up.unnamed && ['', 'm'].includes(up.type?.sym ?? '-') ? chordOf(`${up.name.replace(/\/.*$/, '')}/${built[0]}`) : null; if (c && !c.unnamed) out.push(c); }
+  const first = out[0] ?? read, chord = first && (first === now ? first : nameIn(first, key)), others = chord && !chord.unnamed ? [...new Set([...sameNotes(chord), ...out.slice(1).map(c => nameIn(c, key).name)])].filter(n => n !== chord.name) : [];
   const has = new Set(pcs);
   return { chord, others: others.slice(0, 2), without: chord ? chord.formula.filter((_, i) => !has.has(pcOf(chord.notes[i]))) : [] };
 }
