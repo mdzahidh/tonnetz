@@ -159,3 +159,15 @@
 .mn-ring { fill: none; stroke: var(--accent); stroke-width: 2.6; pointer-events: none; }
 .mn-shape { fill: var(--mv-from); fill-opacity: .45; stroke: var(--mv-from); stroke-width: 5; stroke-linejoin: round; cursor: pointer; }
 .book-fig-mapneck .book-btn-play { min-width: 128px; }
+/* tape-on-neck: a band of the map wound round the neck, clear as tape */
+.mn-tape { fill: var(--maj-soft); fill-opacity: .62; stroke: none; }
+.mn-tape.dn { fill: #a9c8fb; }
+.mn-tape.up { fill: #fbb9b1; }
+.mn-side { fill: #c08f4f; stroke: #8a5f2c; stroke-width: 1; }
+.mn-post { font-size: 13px; font-weight: 800; text-anchor: middle; fill: #2b2118; }
+.mn-post.other { fill: #b3261e; }
+.mn-fretno { font-size: 15px; font-weight: 600; text-anchor: middle; fill: var(--ink-2); }
+.mn-before .mn-e, .mn-behind .mn-e { stroke: #1f2a24; }
+.mn-e.fifth.next { opacity: .5; }
+.book-fig-tape .mn-before .mn-n text, .book-fig-tape .mn-behind .mn-n text { font-size: 10.8px; }
+.book-fig-tape .book-btn-play { min-width: 128px; }

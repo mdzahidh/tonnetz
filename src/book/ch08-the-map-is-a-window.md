@@ -11,6 +11,7 @@ after:
   - find a faded chord's twin, and say why there are two
   - say what the map draws (the pure grid) and what it counts by (the frets)
   - name a fret's notes as a row of 5ths, and say what changes between the G and B strings
+  - say which inversion a triangle of the map is on three neighboring strings
 terms: [tonnetz, edge, triangle, twin, syntonic-comma, lesser-diesis, torus]
 next: ch09
 absorbs: [readingMap@grid]
@@ -115,7 +116,20 @@ Every fret is such a strip. The 1st fret is the one a half step up, A♭ E♭ B�
 
 There is one kink. Down the strings every step is a 5th on the map, E to B and then G to D to A to E, but from B to G it is not: those two strings are a major 3rd apart, where all the others are a 4th. That is where the strip is cut.
 
+**Without the kink, the neck is one long tape.** Imagine for a moment every string a 4th from the next. The top two would be C and F. Now go down across the 3rd fret from the top string: A♭ E♭ B♭ F C G. That G on the low string is also the note the top string has one fret back, so the walk goes on there: G D A E B F♯. Fret by fret it never breaks. So you could take the map's band of triangles along one row of 5ths, like clear tape, and wind it round the neck from the higher frets to the lower, one turn to a fret.
+
+::figure tape-on-neck
+  > The map, one band of its triangles as clear tape, and a maple neck. While the tape goes on, every string is a 4th from the next. Press "Wind it on", or "Next fret" for one turn at a time: it lies down across the strings, goes round the back with the last note, and comes over the top one fret lower. At the end the top two strings are tuned as they are, and their notes move one fret. Then pick a chord, or click a triangle, to see it on the map and on the neck, and click a shape on the neck to hear it.
+
+On your guitar the top two strings are a half step lower than that, B and E. So their notes lie one fret higher up the neck, and each turn closes on itself: across any fret, the low string and the top string have the same note. The triangles that cross from the G string to the B pay for it. Some bend, and some fall into a straight line: C at the 5th fret, 5 5 5 on the D, G and B strings.
+
+{practice} Why tune it so? The usual reasons given are that full chords lie easier under the hand, and that both outer strings are E.
+
+The turns fit edge to edge on the frets only. Each note on the tape's upper edge is a major 3rd above one on its lower edge, and it lands on a note of the next turn that is four 5ths further along from there. Those two are twins again: one note on the frets, a syntonic comma apart on the pure grid.
+
 **A chord is two neighbors from one strip and one note from the strip beside it.** Take C. C and G are a 5th apart, so they lie on one fret: the 3rd, on the A string and the low E. E is a major 3rd up from C, and it is on the next higher string, one fret back. That is a C chord on your three lowest strings: 3rd fret, 3rd fret, 2nd fret. Slide it along the strings, or across them, and it keeps its shape, until it crosses from the G string to the B: there it changes by a fret.
+
+**Point up is a second inversion, point down a first.** From one string to the next higher one, a triangle has only two steps: on the same fret, a 4th, and one fret back, a major 3rd. Major is the 4th and then the major 3rd: 5 1 3, low to high, as in G C E. That is the second inversion ([[ch03]]). Minor is the major 3rd and then the 4th: ♭3 5 1, as in C E A for A minor. That is the first inversion. Where a shape crosses from the G string to the B it bends or goes flat, and the order of its notes stays. A chord's other close forms have a minor 3rd between two of their strings. There the neck gives you a twin of the triangle's note, and not the one next to it on the map.
 
 :::math From the map to the neck | Is every spot on the neck exactly one point of the map?
 

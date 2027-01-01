@@ -26,10 +26,27 @@ export const triSpots = (kind: TriKind, a: number, b: number, last: number): Spo
 export const STRIP: readonly (readonly number[])[] = [[3], [2], [1], [0, 5], [4]];
 /** where fret f's strip starts on the map: each fret one row down and one 5th back; three rows down is the row it began on, so it is kept in rows 0, −1, −2 */
 export const stripAt = (f: number): Pt => { const [a, b] = pointAt({ s: STRIP[0][0], f: 0 }); return [a - f, b - (f % 3)]; };
-/** its five notes, spelled as the 5ths they are, with the fewest sharps or flats */
-export function stripNames(f: number): string[] {
-  const pc = mod(TUNING[STRIP[0][0]] + f, 12), run = (from: string) => STRIP.slice(1).reduce<string[]>(l => [...l, spellUp(l[l.length - 1], 4, mod(-FOURTH, 12))], [from]), marks = (l: string[]) => l.join('').replace(/[A-G]/g, '').length;
+/** a run of 5ths from a fret's note on, spelled as the 5ths they are, with the fewest sharps or flats */
+function fifths(midi: number, n: number): string[] {
+  const pc = mod(midi, 12), run = (from: string) => Array.from({ length: n - 1 }).reduce<string[]>(l => [...l, spellUp(l[l.length - 1], 4, mod(-FOURTH, 12))], [from]), marks = (l: string[]) => l.join('').replace(/[A-G]/g, '').length;
   return [SHARPS[pc], FLATS[pc]].map(run).sort((x, y) => marks(x) - marks(y))[0];
 }
+/** its five notes */
+export const stripNames = (f: number): string[] => fifths(TUNING[STRIP[0][0]] + f, STRIP.length);
 
-fixed({ STRIP });
+/** the chain (F393): with every string a 4th from the next, one row of 5ths goes on without a break: across fret f from the top string down, then from the top
+ *  string of fret f − 1, which has the note the low string ended on. So the band of triangles along that row winds round the neck like tape, one fret wide.
+ *  Turn n is fret `LAST − n`; its notes, from the top string down */
+export const LAST = 12, TURN = TUNING.length - 1;
+export const turnNames = (f: number): string[] => fifths(TUNING[0] + FOURTH * TURN + f, TURN + 1);
+/** what the open strings would be, top to low, were each a 4th from the next */
+export const allFourths = (): string[] => turnNames(0);
+/** the spot of the chain's note i of turn n (i from 0, the top string): in 4ths, and as the guitar is tuned */
+export const turnSpot = (n: number, i: number, tuned: boolean): Spot => { const s = TURN - i; return { s, f: LAST - n + (tuned ? stepAt(s) : 0) }; };
+/** the chain's first and last note, counted along it: it starts on the top string of the last fret and goes on until every spot down to the nut, as tuned, has a note.
+ *  (Tuned, its first two notes are a fret further on, at the 13th) */
+export const CHAIN = [0, Array.from({ length: (LAST + 2) * TURN + 1 }, (_, t) => t).filter(t => { const { s, f } = turnSpot(Math.floor(t / TURN), t % TURN, true); return s >= 0 && f >= 0; }).pop()!];
+/** which of its notes a triangle has on its lowest string, 0 the root, 1 the 3rd, 2 the 5th: the inversion the neck plays it in */
+export const inversionOf = (kind: TriKind): number => { const s = tri(kind, 0, 0).map(p => inFourths(p).s); return s.indexOf(Math.min(...s)); };
+
+fixed({ STRIP, CHAIN });
