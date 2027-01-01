@@ -21,7 +21,7 @@ A key's seven notes can take any of them as home. Each choice is a mode, named b
 
 **Key, home, scale, mode.** A **key** is a home and its major or minor: C major. The **home** (the tonic) is the note the music rests on. A **scale** is the notes written from the home. A **mode** is the scale the same seven notes make when another of them is the home. Starting on a note is not enough: C major's scale played from D to D is still C major while the music rests on C; it is D Dorian when it rests on D.
 
-**A mode as home.** The modes stand beside the key's button, in the order of the key's notes, colored by the same three groups. Pick one: home, its red note and its star, moves there, and the map, the neck and the panel all count from there. In G Mixolydian the notes are C major's, G is 1 and F is ♭7; I is G, ♭VII is F, v is Dm. The key's button brings its own major or minor back. What you had picked stays picked.
+**A mode as home.** The modes stand beside the key's button, in the order of the key's notes, colored by the same three groups. Pick one: the stars move to its home, and the map, the neck and the panel all count from there. In G Mixolydian the notes are C major's, G is 1 and F is ♭7; I is G, ♭VII is F, v is Dm. The key's button brings its own major or minor back. What you had picked stays picked.
 
 **The modes of one home** (parallel modes) keep the 1 and change the notes. From G Ionian, G Mixolydian lowers the 7, F♯ to F; G Dorian lowers the 3 as well, B to B♭. Under *On guitar*, on the Scale tab, *Compare* puts another mode of your home beside it, and *Transition* shows only the notes that change.
 

@@ -8,7 +8,7 @@ import { S, H } from '../../view/svg';
 import { plainName } from '../../models/note';
 import type { Level } from '../book';
 import { bar, button, choice, frame, icon, ICON, readout, still, svgBox } from './kit';
-import { camera, covered, glPainter, HOME_PC, holding, NOTES, onSheet, project, rimOf, seen, surface, TRIS, type Painter, type Shot, type V3, type View, type Way } from './sheet3d';
+import { camera, covered, glPainter, holding, NOTES, onSheet, project, rimOf, seen, surface, TRIS, type Painter, type Shot, type V3, type View, type Way } from './sheet3d';
 import type { BookState } from './state';
 
 const PAUSE = 'M5.5 3.2v9.6M10.5 3.2v9.6', LABEL = 'The map of the app, twelve 5ths across and three major 3rds up, rolling up into a tube and then a ring. Arrow keys turn it.';
@@ -39,7 +39,7 @@ const SAID: Record<Exclude<Way, 'all'>, (closed: boolean) => string> = {
 };
 
 export function torus3d(_st: BookState | null, p: Record<string, string>, _level: Level): HTMLElement {
-  let t = 0, goal: number | null = null, yaw = 0, pitch = 0, vy = 0, vp = 0, lit = HOME_PC, way: Way = WAYS.some(([w]) => w === p.way) ? (p.way as Way) : 'all', raf = 0, then = 0, onScreen = typeof IntersectionObserver !== 'function';
+  let t = 0, goal: number | null = null, yaw = 0, pitch = 0, vy = 0, vp = 0, lit = 0, way: Way = WAYS.some(([w]) => w === p.way) ? (p.way as Way) : 'all', raf = 0, then = 0, onScreen = typeof IntersectionObserver !== 'function';
   const paint: Painter = glPainter(LABEL) ?? plainPainter(), el = paint.el, out = readout();
   const now = (): View => { const at = rest(t); return { ...stage(t), yaw: at.yaw + yaw, pitch: Math.max(-1.5, Math.min(1.5, at.pitch + pitch)), lit, way }; };
   const say = () => {
@@ -96,7 +96,7 @@ function plainPainter(): Painter {
       const d = ps.map((q, i) => `${i ? 'L' : 'M'}${q.x.toFixed(1)} ${q.y.toFixed(1)}`).join(''), line = (cls: string, under: number) => items.push({ z: z - under, el: S('path', { d, class: `book-torus-e ${cls}`, opacity: fade(z) }) });
       if (rim) line('rim', 0.021); if (!rim || v.way === way) line(`${way}${v.way === way ? ' on' : ''}`, 0.02); }
     for (const q of seen(v, c, aspect).sort((a, b) => b.z - a.z)) { const x = (W * (q.x + 1)) / 2, y = (HT * (1 - q.y)) / 2, clear = q.front && !taken.some(([i, j]) => Math.hypot(i - x, j - y) < 24); if (clear) taken.push([x, y]);
-      const g = S('g', { class: `book-torus-n${q.n.pc === v.lit ? ` lit${v.lit === HOME_PC ? ' home' : ''}` : ''}`, opacity: fade(q.z), 'data-n': plainName(q.n.name), transform: `translate(${x.toFixed(1)} ${y.toFixed(1)})` });
+      const g = S('g', { class: `book-torus-n${q.n.pc === v.lit ? ' lit' : ''}`, opacity: fade(q.z), 'data-n': plainName(q.n.name), transform: `translate(${x.toFixed(1)} ${y.toFixed(1)})` });
       g.append(S('circle', { r: clear ? 12 : 3 }), ...(clear ? [S('text', { y: 4 }, q.n.name)] : [])); items.push({ z: q.z, el: g }); }
     svg.replaceChildren(...items.sort((a, b) => a.z - b.z).map(i => i.el)); } };
 }

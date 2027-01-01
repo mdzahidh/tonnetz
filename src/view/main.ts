@@ -52,7 +52,7 @@ import { panZoom, slideMs, type Limit } from './panzoom';
 import { fadeOver } from './fadeOver';
 import { around, aroundNote, aroundRun, homeNear, keyWindow, rowAt, seam, seamRows, torusModel, turnOf, type Window as TorusWindow } from './torus';
 import { bentGeometry, flatBox, mapBox, ringBox, ringGeometry, ringModel, ringTurnDeg, tonicK, turnedRings, wayBox, type RingGeo } from './rings';
-import { H, S, closeButton, homeDisc, homeStar } from './svg';
+import { H, S, closeButton, homeStar } from './svg';
 import './style.css';
 import { tellLateParts } from './lateParts';
 
@@ -1191,7 +1191,7 @@ function syncBluesBar() {
 function showBluesLegend() {
   const r = bluesHome(), b = blues(r), items: Node[] = [
     // (a blues in A is not in A minor: its home is A, drawn on A minor's map; B11)
-    item(homeSwatch(), `home: ${r}, drawn on ${r} minor’s map`),
+    item(swatch(homeStar(14, 13, 15)), `home: ${r}, drawn on ${r} minor’s map`),
     // (the ♭7's line as the map draws it: dotted, the minor 3rd's mark, except at Beginner, where every line is solid)
     item(swatch(S('polygon', { points: '3,14 10,2 17,14', fill: MAJOR_FILL, stroke: 'var(--map-ink)', 'stroke-width': 1.8, 'stroke-linejoin': 'round' }),
       S('line', { x1: 17, y1: 14, x2: 25, y2: 4, stroke: 'var(--map-ink)', 'stroke-width': 2.6, 'stroke-linecap': 'round', ...(settings.level === 'beginner' ? {} : { 'stroke-dasharray': '0 4.5' }) })),
@@ -2109,8 +2109,6 @@ function majorMinorKeys(filled: boolean) {
   return ([['6,14 14,2 22,14', MAJOR_FILL, 'major'], ['6,2 22,2 14,14', MINOR_FILL, 'minor']] as const).map(([points, fill, word]) =>
     item(swatch(S('polygon', { points, fill: filled ? fill : 'none', stroke: 'var(--ink-2)', 'stroke-width': 1.2, 'stroke-linejoin': 'round' })), word));
 }
-/** the home note as the map has it (F387) */
-const homeSwatch = () => { const c = S('circle', { cx: 14, cy: 8, r: 6.5 }); homeDisc(c, []); return swatch(c); };
 /** the map's edges, in every legend of the flat map */
 function edgeKey() {
   const sw = swatch(S('line', { x1: 3, y1: 8, x2: 25, y2: 8 }), S('path', { d: 'M19 8 l-8 -4.5 v9 Z' })); sw.classList.add('seam-key');
@@ -2119,7 +2117,7 @@ function edgeKey() {
 function showLegend(ends: [string, string]) {
   const L = layersNow();
   const items: Node[] = [
-    item(homeSwatch(), 'home note'), item(swatch(homeStar(14, 13, 15)), 'home chord'),
+    item(swatch(homeStar(14, 13, 15)), 'home: its note and its chord'),
     // (Beginner: the edges' intervals are for later)
     ...(L.level === 'beginner' ? [] : EDGES.map(e => item(edgeSwatch(e), e[5]))),
     item(H('b', { class: 'eg faded' }, 'Gm'), 'faded: a repeat of a chord shown elsewhere'),

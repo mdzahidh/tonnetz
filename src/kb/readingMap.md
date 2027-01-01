@@ -5,7 +5,7 @@ group: The map
 see: intervals, harmonics, tuning, vl, td, color
 ---
 
-Every circle is a note and every triangle is a chord. Home is red: its note is the red circle, and its chord has the red star.
+Every circle is a note and every triangle is a chord. The red star is home: the home note has one, and the home chord.
 
 - **One step right** is a perfect 5th up: C → G.
 - **One step up the slant** ↗ is a major 3rd: C → E.

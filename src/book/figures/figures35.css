@@ -72,7 +72,6 @@
 .book-torus-n circle { fill: var(--card); stroke: var(--ink-2); stroke-width: 1.3; }
 .book-torus-n text { font-size: 11.5px; font-weight: 600; text-anchor: middle; fill: var(--ink); }
 .book-torus-n.lit circle { fill: var(--mv-from); stroke: var(--mv-from); }
-.book-torus-n.lit.home circle { fill: var(--home); stroke: var(--home); }
 .book-torus-n.lit text { fill: var(--on-ink); }
 .book-tt-dot { fill: var(--card); stroke: var(--ink-2); stroke-width: 1.5; }
 .book-tt-dot.lit { fill: var(--accent); stroke: var(--accent-strong); }

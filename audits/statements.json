@@ -5,5 +5,6 @@
  "F363: what a button of the app does, held by tests/neckDock.test.ts": "187b8c7e",
  "F372: Persichetti 1961 p. 14, and Moore, Glasberg and Peters 1986 pp. 479-480, both opened 2027-01-01": "439ca5b2 6d6d1a7c b90faed6 c38143d1",
  "F378: derived from the map's own geometry (a step right = a 5th, 3/2; a step up the slant = a major 3rd, 5/4; 3 thirds up = an octave, drawn 1½ fifths along; 36 points for 12 notes) and the notes of C, G, E, E♭, Am with bin/ask": "06a2c3c1 08aebdd6 0a923700 0d3c6e14 0eed9243 105377dc 1a248568 288675d4 2f5cdb60 345014e1 37e6a07f 3afc344c 46fd4b3a 48be6cb0 4a8df86b 4e0a2d32 5b6d7517 665fcfe5 6df07706 74d6640c 75a67884 774abf50 78b581ae 7f6b7521 82e5dbfd 86d1860b 883277cb 9686f276 ad6f68a6 ae97fc28 c48030bb ca76d65c d8cc432e dd3a0ec2 e4cb9536 e5470ca2 f1fbdaed f60c2bad ff42fa62",
- "F387: what the map shows of home, read off the map itself, in the Key view, its circle and the Blues": "0313078d 24f9a0e0 4299336b 597b7b14 740b42d2 8a48efd1 a6c52a73 b730bdb7 d10dca72 d2895594"
+ "F387: what the map shows of home, read off the map itself, in the Key view, its circle and the Blues": "8a48efd1",
+ "F388: what the map shows of home, a star on its note and one on its chord, read off the drawing (ui-check home-note); the relative keys share one map": "05863fc1 197583ae 44599434 637bd0e4 75a70277 84bb9d9d 9cf45de6"
 }

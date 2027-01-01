@@ -1,5 +1,5 @@
 export const NS = 'http://www.w3.org/2000/svg';
-/** home's color, one red everywhere: the map's home note and the star on its home chord, the neck's 1 and home (CSS --home) */
+/** home's color, one red everywhere: the star on the map's home note and home chord, the neck's 1 and home (CSS --home) */
 export const HOME = '#c53030';
 type Attrs = Record<string, string | number>;
 
@@ -53,12 +53,15 @@ export const starPath = (cx: number, cy: number, r: number) => Array.from({ leng
   const a = -Math.PI / 2 + i * Math.PI / 5, k = i % 2 ? r * 0.45 : r;
   return `${i ? 'L' : 'M'}${(cx + k * Math.cos(a)).toFixed(2)} ${(cy + k * Math.sin(a)).toFixed(2)}`;
 }).join('') + 'Z';
-/** home's red, as the neck's 1 has it, and what is written on it (F387): on the drawing itself, so that a copy of it, or a map fading out, which
- *  keeps no class, has it too */
-export const HOME_INK = 'var(--card)';
-export const homeDisc = (disc: Element | null | undefined, texts: Iterable<Element>) => { disc?.setAttribute('fill', HOME); disc?.setAttribute('stroke', HOME); for (const t of texts) t.setAttribute('fill', HOME_INK); };
-/** the home star, drawn (not the ★ glyph, which each font draws its own way): where a ★ of type size `fs` would sit
- *  with its baseline at y */
-export const homeStar = (x: number, y: number, fs: number) => S('path', { d: starPath(x, y - fs * 0.36, fs * 0.44), fill: HOME, 'pointer-events': 'none', class: 'map-star' });
+/** home's star on a map, `size` its outer radius: red, a fine line of the page's color round it, so that it stands off a fill, an edge or a ring (F388) */
+export const starMark = (x: number, y: number, size: number, cls = '') => S('path', { d: starPath(x, y, size), fill: HOME, stroke: 'var(--map-bg)', 'stroke-width': size * 0.36, 'paint-order': 'stroke',
+  'stroke-linejoin': 'round', 'pointer-events': 'none', class: `map-star${cls}` });
+/** its size on a map, in the map's type size: the same for the home note and the home chord */
+export const HOME_STAR = 0.9;
+/** the home note's: on the top of its circle, over whatever rings it has; the name keeps the circle. The same on the map, its circle of 5ths and every
+ *  small map. `r`: the circle's radius */
+export const rimStar = (x: number, y: number, r: number, size: number) => starMark(x, y - r * 1.08, size, ' home-rim');
+/** home's star in a line of a legend, where a ★ of type size `fs` would sit with its baseline at y (drawn: each font draws that glyph its own way) */
+export const homeStar = (x: number, y: number, fs: number) => starMark(x, y - fs * 0.36, fs * 0.44);
 /** the one mark for "add to the Composer", wherever it stands (F147): a note, and a plus */
 export const ADD_HEAD = { cx: 4.4, cy: 12.3, rx: 2.5, ry: 2 }, ADD_LINES = 'M6.7 12V2.6c.5 1.9 3.300 2 3 4.900M12 8.700v5.200M9.400 11.300h5.200';

@@ -174,7 +174,7 @@ So G7 is in the family of C major by its notes, with G and B° by its job, and w
 
 So far home has been C, the middle of the three major chords. Now rest somewhere else.
 
-Take the same seven notes and treat A as home. Nothing on the map moves except home: its red note and its star. The notes are the same. The chords are the same. But the music now rests on a minor chord.
+Take the same seven notes and treat A as home. Nothing on the map moves except the stars that mark home. The notes are the same. The chords are the same. But the music now rests on a minor chord.
 
 ::figure two-homes key=C
   > The key's seven chords with their numerals. One switch moves the star from C to A minor and back. Nothing else moves; the numerals count again from the new home.
