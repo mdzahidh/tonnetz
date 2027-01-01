@@ -20,8 +20,8 @@ const prodR = (k: number, f: number, n = 6) => { let s = 0; for (let i = 1; i <=
 describe('Chapter 8: what the text says of the map’s lines holds at every level (RR3B1, High)', () => {
   it('no sentence about "every solid line"; the three lines are told apart by direction', () => {
     expect(CH8).not.toMatch(/every solid line/i);
-    expect(CH8).toContain('a level line on the map joins a note to its harmonic 3, and a line up the slant joins it to its harmonic 5');
-    expect(CH8).toContain('A third line, slanting down, joins those two relatives to each other');
+    expect(CH8).toContain('A level line joins a note to its harmonic 3, and a line up the slant joins it to its harmonic 5');
+    expect(CH8).toContain('The third line joins those two relatives to each other');
     // the story (outside the marked sections) never says "solid" or "dotted": which lines are dotted depends on the level
     const story = CH8.replace(/^:::(intermediate|advanced|math)[\s\S]*?^:::\s*$/gm, '');
     expect(story).not.toMatch(/\bsolid\b|\bdotted\b/i);

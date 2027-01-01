@@ -441,7 +441,8 @@ describe('SAY-3: lines written for a triad only where the chord is that triad (t
   it('RA19: the P, R, L lines are said of the triad, not of its 7th chord', () => {
     const tri = { ...Am, triad: triadAt('dn', -1, 0) };
     expect(readIn(read('Am'), tri, 'intermediate').smooth.every(m => !!m.why)).toBe(true);
-    expect(readIn(read('Am7'), tri, 'intermediate').smooth.some(m => !!m.why)).toBe(false);
+    // (what is said of the 7th chord is its root's motion, true of it too; and swapping one note is a triad's: Am7 → F moves two, F376)
+    for (const m of readIn(read('Am7'), tri, 'intermediate').smooth) { expect(m.why ?? '').toMatch(/^$|^The root (falls|rises) a (major|minor) 3rd\.$/); expect(m.term).not.toBe('Leading-tone exchange'); }
   });
 });
 
