@@ -40,7 +40,7 @@ export function renderBlues(box: HTMLElement, st: BluesState, ev: BluesEvents) {
   const b = blues(st.root);
   box.replaceChildren(
     H('div', { class: 'phead' }, H('h2', {}, `Blues in ${st.root}`, H('span', { class: 'sub' }, b.chords.map(x => x.name).join(' · ')))),
-    H('p', { class: 'pkey ex' }, `Home is ${st.root}. The lead plays the ${st.root} minor pentatonic, notes of ${st.relMajor} major, so the map is ${st.relMajor} major’s with the star on ${st.root}; the three chords are dominant 7ths, and their 3rds (${blues(st.root).chords.map(x => x.tones[1]).join(', ')}) lie outside it: the rub the blues lives on.`));
+    H('p', { class: 'pkey ex' }, `Home is ${st.root}. The lead plays the ${st.root} minor pentatonic, notes of ${st.relMajor} major, so the map is ${st.relMajor} major’s with home on ${st.root}; the three chords are dominant 7ths, and their 3rds (${blues(st.root).chords.map(x => x.tones[1]).join(', ')}) lie outside it: the rub the blues lives on.`));
 
   // the 12-bar form: click a bar to pick out its chord; a move picked below rings the bars where it happens
   const bars = b.form.map((x, i) => {

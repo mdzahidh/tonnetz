@@ -1,5 +1,5 @@
 export const NS = 'http://www.w3.org/2000/svg';
-/** home's color, one red everywhere: the star on the map's home chord and note, the neck's 1 and home (CSS --home) */
+/** home's color, one red everywhere: the map's home note and the star on its home chord, the neck's 1 and home (CSS --home) */
 export const HOME = '#c53030';
 type Attrs = Record<string, string | number>;
 
@@ -53,6 +53,10 @@ export const starPath = (cx: number, cy: number, r: number) => Array.from({ leng
   const a = -Math.PI / 2 + i * Math.PI / 5, k = i % 2 ? r * 0.45 : r;
   return `${i ? 'L' : 'M'}${(cx + k * Math.cos(a)).toFixed(2)} ${(cy + k * Math.sin(a)).toFixed(2)}`;
 }).join('') + 'Z';
+/** home's red, as the neck's 1 has it, and what is written on it (F387): on the drawing itself, so that a copy of it, or a map fading out, which
+ *  keeps no class, has it too */
+export const HOME_INK = 'var(--card)';
+export const homeDisc = (disc: Element | null | undefined, texts: Iterable<Element>) => { disc?.setAttribute('fill', HOME); disc?.setAttribute('stroke', HOME); for (const t of texts) t.setAttribute('fill', HOME_INK); };
 /** the home star, drawn (not the ★ glyph, which each font draws its own way): where a ★ of type size `fs` would sit
  *  with its baseline at y */
 export const homeStar = (x: number, y: number, fs: number) => S('path', { d: starPath(x, y - fs * 0.36, fs * 0.44), fill: HOME, 'pointer-events': 'none', class: 'map-star' });

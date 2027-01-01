@@ -7,7 +7,7 @@
 import { fret, xy, type Pt } from '../core/cd';
 import { info } from './info';
 import { term } from './kbLink';
-import { H, S, homeStar } from './svg';
+import { H, S, homeDisc } from './svg';
 import { INTERVAL_LETTER, spellUp, lettersUp } from '../models/note';
 import { stepInterval, stepRatio } from './theory';
 
@@ -33,7 +33,7 @@ const NOTES: N[] = [
 const D_LOW: Pt = [-2, 1];          // 10/9: the D of ii (D F A), a syntonic comma (81/80, 21.5¢) under 9/8
 const F_HIGH: Pt = [3, -1];         // 27/20: the F of vii° (B D F, two minor 3rds up from B), a comma above IV's 4/3
 
-/** a piece of the map: the given notes (the step's new ones drawn bold), its ▲ / ▼ triangles, home's star */
+/** a piece of the map: the given notes (the step's new ones drawn bold), its ▲ / ▼ triangles, home red */
 function miniLattice(T: string, o: { notes: Pt[]; fresh?: Pt[]; up?: Pt[]; dn?: Pt[]; home?: Pt; dim?: { at: Pt[]; label: string } }) {
   const P = (p: Pt): Pt => { const [x, y] = xy(p); return [x, -y]; };
   const all = o.notes, k = 44, R = 12, pad = R + 8;
@@ -67,9 +67,9 @@ function miniLattice(T: string, o: { notes: Pt[]; fresh?: Pt[]; up?: Pt[]; dn?: 
   const fresh = new Set((o.fresh ?? []).map(id));
   for (const p of all) {
     const [x, y] = at(p), f = fret(p), nm = spellUp(T, ...STEP[f]);
-    s.append(S('circle', { cx: x, cy: y, r: R, fill: 'var(--map-note)', stroke: fresh.has(id(p)) ? 'var(--map-ink)' : 'var(--mute)', 'stroke-width': fresh.has(id(p)) ? 2.8 : 1.4 }),
-      S('text', { x, y: y + 4, 'font-size': 11, 'font-weight': 600, 'text-anchor': 'middle', fill: 'var(--map-ink)' }, nm));
-    if (o.home && id(o.home) === id(p)) s.append(homeStar(x, y - R - 3, 13));
+    const disc = S('circle', { cx: x, cy: y, r: R, fill: 'var(--map-note)', stroke: fresh.has(id(p)) ? 'var(--map-ink)' : 'var(--mute)', 'stroke-width': fresh.has(id(p)) ? 2.8 : 1.4 }),
+      text = S('text', { x, y: y + 4, 'font-size': 11, 'font-weight': 600, 'text-anchor': 'middle', fill: 'var(--map-ink)' }, nm);
+    if (o.home && id(o.home) === id(p)) homeDisc(disc, [text]); s.append(disc, text);
   }
   return s;
 }

@@ -29,7 +29,7 @@ Play an open C chord, then open the map in the key of C. Your chord is the trian
 ::figure map-piece key=C chords=C,Am
   > Two triangles. C major points up: C, E, G. A minor points down: A, C, E. They share the edge from C to E, so they share those two notes. Click a triangle to hear its chord.
 
-**The star is home.** The triangles around it with a Roman numeral are the chords of your key.
+**Red is home.** The red circle is the home note, and the triangle with the star is the home chord. The triangles around it with a Roman numeral are the chords of your key.
 
 That is all you need to use the map. The rest of this chapter is why it looks as it does.
 

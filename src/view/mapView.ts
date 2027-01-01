@@ -10,7 +10,7 @@ import { dimLabel, noteLines } from './homeMap';
 import { bender, placeOf } from './bendWith';
 import { mapBox, type RingGeo } from './rings';
 import { copiesOf, nearestCopy, onTritone, travel } from './copies';
-import { ADD_HEAD, ADD_LINES, S, homeStar } from './svg';
+import { ADD_HEAD, ADD_LINES, S, HOME_INK, homeDisc, homeStar } from './svg';
 import { triadQ } from './chordRead';
 import type { TypedChord } from '../models/chordText';
 import type { Home } from '../models/scales';
@@ -390,8 +390,8 @@ export function renderMap(svg: SVGSVGElement, m: MapModel, enc: Encoding, L: Lay
       const at = own(e.g)[0]?.firstChild?.textContent ?? '', name = drawn(nm);
       if (e.used && at === name && !told!.written) continue;
       const { num, other } = noteWorn(nm, n, at, own(e.g)[1]?.textContent ?? '', told!.written), [x, y] = P(p);
-      put(e.g, into => nameLines(into, x, y + (n.root ? FS * 0.6 : 0), name, num, other, FS * (other ? 1.25 : 1.5), NR * 1.8,
-        { fill: 'var(--map-ink)', 'text-anchor': 'middle' }, { fill: 'var(--mute)', 'text-anchor': 'middle' }));
+      put(e.g, into => nameLines(into, x, y, name, num, other, FS * (other ? 1.25 : 1.5), NR * 1.8,
+        { fill: n.root ? HOME_INK : 'var(--map-ink)', 'text-anchor': 'middle' }, { fill: n.root ? HOME_INK : 'var(--mute)', 'text-anchor': 'middle' }));
     } }
   }
 
@@ -469,7 +469,7 @@ export function renderMap(svg: SVGSVGElement, m: MapModel, enc: Encoding, L: Lay
     // larger than its glyphs, so on the circle a neighbor's name, drawn later, caught a click on this one: finding M2)
     const lab = { fill: inkOver(fill), 'text-anchor': 'middle', 'pointer-events': 'none' };
     // (on the circle the rows are low: a smaller star, close over the name)
-    if (t.star) g.append(geo && !rolling ? homeStar(cx, cy - FS * 0.72 * ts, FS * 0.95 * ts) : homeStar(cx, cy - FS * (L.torus ? 1.9 : 1.1) * ts, FS * 1.4 * ts));
+    if (t.star && !(L.torus && !L.tell)) g.append(geo && !rolling ? homeStar(cx, cy - FS * 0.72 * ts, FS * 0.95 * ts) : homeStar(cx, cy - FS * (L.torus ? 1.9 : 1.1) * ts, FS * 1.4 * ts));
     // (a root spelled with a double sharp or flat, or as E♯, B♯, F♭ or C♭, comes second, after the fret's plain name, as the notes' do: RB8)
     // (a key's own chord: the key's spelling alone, at every level: decision 21, R7E7)
     const ownName = L.home && t.numeral && !t.faded ? keyNameIn(t.names, ...L.home) : null;
@@ -617,9 +617,7 @@ export function renderMap(svg: SVGSVGElement, m: MapModel, enc: Encoding, L: Lay
     const mute = paint ? ink : on ? 'var(--mute)' : 'var(--line-strong)';
     // a repeat (a note no chord of the map's own uses) shows only its name
     const one = n.names.length === 1 || beginner || !!(L.home && n.used && keyNameIn(n.names, ...L.home));
-    // the tonic: a star in home's red inside its circle, just above the name, which steps down to make room
-    const sh = n.root ? 0.15 : 0, y0 = (one ? 0.08 : -0.16) + sh;
-    if (n.root) g.append(L.torus ? homeStar(x, y - FS * 0.72, FS * 1.3) : homeStar(x, y + NR * (y0 - 0.36), FS * 0.95));   // (midway between the circle's top and the name, as large as the room lets it be, F163)
+    const y0 = one ? 0.08 : -0.16;
     // (the names drawn, a level's: homeMap's noteLines, which the note panel's title follows)
     // (a note a figure names itself, asNamed: its names as given, no level's or key's renaming; the book's flips)
     const f = fret([n.a, n.b]), { lines, swapped } = (n as NamedNote).asNamed ? { lines: n.names, swapped: false } : noteLines(n.names, f, n.used, L.level ?? 'intermediate', L.home);
@@ -630,7 +628,7 @@ export function renderMap(svg: SVGSVGElement, m: MapModel, enc: Encoding, L: Lay
       const own = L.home ? keyNameIn(n.names, ...L.home) : null, single = L.home && (own || beginner || !n.used) ? split(drawn(oneNoteName(n.names, f, ...L.home))) : null;
       const [top, num] = single ?? split(lines[0] ?? all[0][0]);
       const other = beginner || own ? '' : all.map(a => a[0]).find(x => x !== top && !/𝄪|𝄫/.test(x)) ?? '';
-      nameLines(g, x, y + (n.root ? FS * 0.6 : 0), top, n.used ? num : '', other, FS * (other ? 1.25 : 1.5), NR * 1.8,
+      nameLines(g, x, y, top, n.used ? num : '', other, FS * (other ? 1.25 : 1.5), NR * 1.8,
         { fill: n.used ? ink : 'var(--mute)', 'text-anchor': 'middle' }, { fill: mute, 'text-anchor': 'middle' });
     } else lines.forEach((txt, i) => {
       const lattice = swapped && i === 1 && !beginner;
@@ -647,6 +645,8 @@ export function renderMap(svg: SVGSVGElement, m: MapModel, enc: Encoding, L: Lay
     if (L.scale && !scaleNotes.has(id([n.a, n.b]))) { g.style.opacity = '0.4'; dimNote.set(id([n.a, n.b]), g); }
     if (L.scale && n.tritoneEnd) g.append(S('circle', { cx: x, cy: y, r: NR * 1.14, fill: 'none', stroke: '#e53e3e', 'stroke-width': NR * 0.16 }));
     if (geo) { const k = geo.noteScale([n.a, n.b]); g.setAttribute('transform', `translate(${x} ${y}) scale(${k}) translate(${-x} ${-y})`); }
+    // the home note: a red disc, as the neck's 1, whatever is picked (F387); the star is the home chord's
+    if (n.root) homeDisc(g.querySelector('circle:not([fill="transparent"])'), g.querySelectorAll('text'));
     gNotes.append(g); noteEls.push({ g, a: n.a, b: n.b, used: n.used, tritoneEnd: !!n.tritoneEnd });
   }
 
@@ -763,7 +763,7 @@ export function renderMap(svg: SVGSVGElement, m: MapModel, enc: Encoding, L: Lay
     litSel = all.map(id); relight(); wornSel = null; dress();
     for (const u of all) {
       const [x, y] = P(u);
-      gSel.append(S('circle', { cx: x, cy: y, r: nr(u) * 1.12, fill: 'none', stroke: PICK, 'stroke-width': FS * 0.3 }));
+      gSel.append(S('circle', { cx: x, cy: y, r: nr(u) * 1.16, fill: 'none', stroke: PICK, 'stroke-width': NR * 0.16 }));
     }
   }
   /** the chord drawn as the one chosen, said on the map itself: each view says what it drew, and the checks compare (UXC-9) */

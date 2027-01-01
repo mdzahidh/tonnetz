@@ -8,7 +8,7 @@
 // the rows above it spread and those under it close up, as on any strip bent round.
 import { mod, spell, xy, type Pt } from '../core/cd';
 import type { MapModel } from '../core/map';
-import { S, homeStar } from './svg';
+import { S, homeDisc } from './svg';
 import type { ModeName } from '../models/scales';
 import { across, torusModel, type Window } from './torus';
 
@@ -114,10 +114,9 @@ export function plainCircle(g: { ccx: number; ccy: number; R: number; tk: number
     const inKey = o >= -1 && o <= 5, both = Math.abs(n) === 6 && !inKey;
     const nm = inKey ? [spell(tk + o, 0)] : both ? [spell(6, 0), spell(-6, 0)] : [spell(n, 0)];
     const [x, y] = at(o), home = mod(tk + o - homeK, 12) === 0;
-    grp.append(S('circle', { cx: x, cy: y, r: NC, fill: 'var(--map-note)', stroke: inKey ? 'var(--map-ink)' : 'var(--faint)', 'stroke-width': NC * (inKey ? 0.09 : 0.06) }));
-    nm.forEach((t, i) => grp.append(S('text', { x, y: y + FS * (nm.length > 1 ? (i ? 0.75 : -0.08) : home ? 0.6 : 0.38), 'font-size': FS * (nm.length > 1 ? 0.75 : 1.05),
-      'font-weight': 700, fill: inKey ? 'var(--map-ink)' : 'var(--mute)', 'text-anchor': 'middle' }, t)));
-    if (home) grp.append(homeStar(x, y - NC * 0.25, FS * 0.9));
+    const disc = S('circle', { cx: x, cy: y, r: NC, fill: 'var(--map-note)', stroke: inKey ? 'var(--map-ink)' : 'var(--faint)', 'stroke-width': NC * (inKey ? 0.09 : 0.06) }), texts = nm.map((t, i) => S('text', { x, y: y + FS * (nm.length > 1 ? (i ? 0.75 : -0.08) : 0.38), 'font-size': FS * (nm.length > 1 ? 0.75 : 1.05),
+      'font-weight': 700, fill: inKey ? 'var(--map-ink)' : 'var(--mute)', 'text-anchor': 'middle' }, t));
+    if (home) homeDisc(disc, texts); grp.append(disc, ...texts);
   }
   return grp;
 }
