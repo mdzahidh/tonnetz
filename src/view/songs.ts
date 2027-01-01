@@ -1,6 +1,7 @@
 // The Key tab's songs (F142): progressions a player knows by ear, by genre, each with the guitarist it is known by. Titles
 // and names only; the chords are the song's main ones, checked against published sources (2026-12-27; the order of the chords again, song by song, 2026-12-31: audits/review-v02-book.md), without the voicings
 // of the record. Each song's progression is a row of the library (progressions.ts), shown in the home key. Pure: no DOM.
+import { fixed } from '../models/fixed';
 import { calledKey, type KeyId } from './changeKey';
 import type { Level } from './chordRead';
 import { pcOf } from '../models/note';
@@ -78,3 +79,5 @@ export function songSet(mode: Mode, lv: Level): { genre: string; songs: Song[] }
   const all = SONGS.filter(x => x.mode === mode && upTo(lv)(progressionOf(x)) && !(x.nums === 'ii V I' && lv !== 'beginner'));
   return [...new Set(all.map(x => x.genre))].map(genre => ({ genre, songs: all.filter(x => x.genre === genre) }));
 }
+
+fixed({ SONGS });

@@ -1,5 +1,6 @@
 // Register (ARCH D9): a note at its octave. A pitch is its MIDI number (C4, middle C, is 60; A4, 440 Hz, is 69), and its name is its letter's: C♭4 is B3's
 // fret, and it is still a 4. The guitar's strings and every frequency in the app and the book come from here. Pure: no DOM.
+import { fixed } from './fixed';
 import { mod } from '../core/cd';
 import { LETTERS, MAJOR, USUAL, pcOf } from './note';
 
@@ -28,3 +29,5 @@ export function midiOf(n: string): number {
 }
 /** the pitches a shape sounds, low to high (`null`: a string not played) */
 export const pitches = (g: readonly (number | null)[]) => g.flatMap((f, s) => (f === null ? [] : [TUNING[s] + f]));
+
+fixed({ TUNING, STRING_NAMES });

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tonnetz: the architecture</title>
+<style>:root{--font-sans:system-ui;--foreground:#1d1d1d;--background:#fff;--card:#f7f7f7;--border:#d5d5d5;--muted-foreground:#666;--radius:10px;--chart-1:#2f6fd6;--chart-2:#2b9a63;--chart-4:#c9822a}@media(prefers-color-scheme:dark){:root{--foreground:#eee;--background:#161616;--card:#1f1f1f;--border:#444;--muted-foreground:#aaa}}html{background:var(--background)}body{padding:8px!important}
+*{box-sizing:border-box}
+body{margin:0;font-family:var(--font-sans);font-size:14px;line-height:1.4;color:var(--foreground)}
+.wrap{display:grid;grid-template-columns:minmax(0,1fr) 172px;gap:0 22px}
+.main{min-width:0}
+.layer{border:1px solid var(--border);border-radius:var(--radius);padding:12px 14px 14px;background:var(--card)}
+.layer.core{border-color:var(--chart-2);border-width:2px}
+.layer.models{border-color:var(--chart-1);border-width:2px}
+h3{margin:0;font-size:15px;font-weight:650}
+.sub{margin:2px 0 10px;color:var(--muted-foreground);font-size:13px}
+.row{display:grid;gap:8px}
+.r2{grid-template-columns:1fr 1fr}.r3{grid-template-columns:repeat(3,1fr)}
+.b{border:1px solid var(--border);border-radius:calc(var(--radius) - 2px);padding:8px 10px;background:var(--background);min-width:0}
+.b b{display:block;font-weight:600}
+.b span{color:var(--muted-foreground);font-size:12.5px;display:block}
+.door{margin-top:8px;border:1.5px dashed var(--chart-1);border-radius:calc(var(--radius) - 2px);padding:7px 10px;text-align:center}
+.door b{font-weight:650}.door span{color:var(--muted-foreground);font-size:12.5px}
+.ar{display:flex;align-items:center;justify-content:center;gap:10px;height:44px;color:var(--muted-foreground);font-size:12.5px}
+.ar svg{flex:none}
+.chain{display:grid;grid-template-columns:minmax(0,1fr) 22px minmax(0,1fr) 22px minmax(0,1fr);align-items:center}
+.chain svg{justify-self:center;color:var(--muted-foreground)}
+.check{border:1px solid var(--chart-4);border-width:2px;border-radius:var(--radius);padding:12px;background:var(--card);display:flex;flex-direction:column;gap:10px;position:relative}
+.check .b{background:var(--background)}
+.check .sub{margin:2px 0 0}
+.foot{margin:10px 0 0;color:var(--muted-foreground);font-size:12.5px}
+@media(max-width:600px){.wrap{grid-template-columns:1fr;gap:14px}.r3{grid-template-columns:1fr}.chain{grid-template-columns:1fr}.chain svg{transform:rotate(90deg);margin:4px 0}}
+</style></head><body>
+<div class="wrap">
+<div class="main">
+  <section class="layer">
+    <h3>What you see and hear</h3>
+    <p class="sub">Each part puts the answers into a drawing, a sound or a sentence. None decides a fact.</p>
+    <div class="chain">
+      <div class="b"><b>Map</b><span>what a chord is, and what is near it</span></div>
+      <svg class="map" width="16" height="12" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 6h13M10 2l4 4-4 4"/></svg>
+      <div class="b"><b>Instrument</b><span>how it is held, what then sounds</span></div>
+      <svg width="16" height="12" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 6h13M10 2l4 4-4 4"/></svg>
+      <div class="b"><b>Composer</b><span>when it is played, and the song’s files</span></div>
+    </div>
+    <div class="row r3" style="margin-top:8px">
+      <div class="b"><b>Panel</b><span>a chord, a note, two chords, the key</span></div>
+      <div class="b"><b>Blues</b><span>the 12 bars, the lead, the bends</span></div>
+      <div class="b"><b>Book</b><span>chapters, articles, figures, sounds</span></div>
+    </div>
+  </section>
+  <div class="ar"><svg width="14" height="30" viewBox="0 0 14 30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 29V2M2 7l5-5 5 5"/></svg><span>one answer, whoever asks</span></div>
+  <section class="layer models">
+    <h3>The models</h3>
+    <p class="sub">The only place a name, a spelling or a fact is worked out. It does not change while the app runs</p>
+    <div class="row r2">
+      <div class="b"><b>Names</b><span>note, scale, key, numeral, chord, and how each is spelled here</span></div>
+      <div class="b"><b>Facts</b><span>in the key or not, its job, home, why it is there. Counted from home, never read from letters</span></div>
+      <div class="b"><b>Register and shapes</b><span>octave, pitch, strings, fingerings, scale over a chord</span></div>
+      <div class="b"><b>The blues</b><span>its three chords, scale, 12 bars, what fits and what rubs, its bends and substitutes</span></div>
+    </div>
+    <div class="door"><b>One door for what a move is called</b><br><span>each name stands once, with the condition that makes it true; if that fails, the name is not shown</span></div>
+  </section>
+  <div class="ar"><svg width="14" height="30" viewBox="0 0 14 30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 29V2M2 7l5-5 5 5"/></svg><span>built on</span></div>
+  <section class="layer core">
+    <h3>The harmonic map, a torus (locked)</h3>
+    <p class="sub" style="margin-bottom:0">A note is its fret, one of twelve. Twelve notes and 24 triads, each once, with the distances between them.</p>
+  </section>
+</div>
+<aside class="check">
+  <div><h3>Independent check</h3><p class="sub">Shares no code with what it checks</p></div>
+  <div class="b"><b>Every chord, key, mode and blues</b><span>each claim worked out a second time by other arithmetic</span></div>
+  <div class="b"><b>Every key alike</b><span>the same music gets the same answer in all of them</span></div>
+  <div class="b"><b>The book, read back</b><span>what can be computed is; a new or changed sentence needs its basis on record</span></div>
+  <div class="b"><b>A person’s read</b><span>for what no machine can judge</span></div>
+</aside>
+</div>
+</body></html>

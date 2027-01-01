@@ -1,6 +1,7 @@
 // The blues (ARCH D9, F337, F339): its home's name, its three chords, its scale and the two pentatonics, its 12-bar form, which note fits over which chord, and the
 // moves played over each. It is no key of the 24: home is a dominant 7th, and everything counts from its root against the major scale (1 ♭3 4 ♭5 5 ♭7).
 // Every view that speaks of the blues, and the book, asks here. Pure.
+import { fixed } from './fixed';
 import { NAMES, mod } from '../core/cd';
 import { INTERVALS, flatFive, intervalNote, pcOf, spellUp, type Interval } from './note';
 
@@ -140,3 +141,5 @@ export function practiceMoves(root: string, c: BluesChord): PracticeMove[] {
       reason, why: why.replace(/\{c\}/g, c.name) };
   });
 }
+
+fixed({ BLUES_SCALE, PENTA_DEGREES, BLUES_STEPS, COMPOSITE_EXTRA, REASONS });

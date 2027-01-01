@@ -3,6 +3,7 @@
 // in any key; the moves inside one are read off it, link by link (chordRead.ts). To add one, add a row. Pure: no DOM.
 //
 // What it claims: that the progression is in common use, in the styles named. No order of popularity, no count; the songs known by some of them are in songs.ts.
+import { fixed } from '../models/fixed';
 import { partsOfNumeral } from '../models/numerals';
 import { MAJOR_TONICS, type ModeName } from '../models/scales';
 import type { Level } from './chordRead';
@@ -206,3 +207,5 @@ export function links(x: Progression): [string, string][] {
   if (x.loop) out.push([n[n.length - 1], n[0]]);
   return out.filter(([a, b], i) => a !== b && out.findIndex(o => o[0] === a && o[1] === b) === i);
 }
+
+fixed({ PROGRESSIONS, CADENCES });

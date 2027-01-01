@@ -154,7 +154,7 @@ The policy and the log are `AUDIT.md`. In short:
 - `src/core/`: pure TypeScript, no DOM. A port of `CD` from `reference/book_widgets.js`.
 - `src/models/`: what a note, a scale, a key, a numeral, a chord, a move, a pitch and a shape are (ARCH D9). Everything else asks it: no view and no figure of the book keeps its own table of notes,
   scale, numeral or tuning, or decides a fact about a chord. **Before writing any statement about music** (app text, an article, a chapter, a tip), ask the models:
-  `bash bin/ask Fm6 in C`, `bash bin/ask G7 C in Am`, `bash bin/ask x32010 in G`, `bash bin/ask key D Dorian`.
+  `bash bin/ask Fm6 in C`, `bash bin/ask G7 C in Am`, `bash bin/ask x32010 in G`, `bash bin/ask key D Dorian`. A new or changed sentence of the book or an article fails `tests/statements.test.ts` until it is derived or its source opened, and that basis recorded (the head of that file says how); never record one only to make the test pass.
 - Key Story material (rules: `reference/key-story/RULES.md`; its SPEC describes a separate tool, which Zahid replaced on 2026-11-30 by transitions in the Key view): `src/core/physics.ts` (port of `physics.mjs`; `npm run check:story` must pass 100 % after every change to it), `src/core/keyStory.ts` (data shapes, spelling), `src/view/transitions.ts` (moves out of and into a chord, named and ranked in the home key; quotes the notes' key-free lines, bundled at build time). Its colour code (`theme.json`) is not used in the Key view.
 - `src/view/`: SVG rendering and UI. It reads only what the core returns.
 - `src/kb/`: the knowledge base, one Markdown article per term or idea, bundled at build time.

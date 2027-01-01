@@ -1,7 +1,7 @@
 // The chord panel's Beginner wording (no DOM): a chord type, a chord's job, a move's name and an outside chord's
 // heading, each in words a first-year student has, and each still true (requirement LVL-3, finding K35). A term the
 // level has not got (audit.json, beginner_jargon) appears in none of them; tests/plainWords.test.ts holds that.
-import { isDominant } from '../models/facts';
+import { isDominant, within } from '../models/facts';
 import type { Fit } from './fits';
 import { AUTHENTIC, DECEPTIVE, MOVES, nameOf, named, type Move } from '../models/moves';
 import { calledIn } from '../models/naming';
@@ -83,8 +83,7 @@ export function plainMove(term: string, home: boolean, e: MoveEnds): string {
   if (named(term, 'Leading-tone exchange', 'L (leading-tone exchange)') && !(gone === 1 && come === 1)) return `A close neighbor: ${WORD[shared]} notes shared`;
   if (named(term, 'Relative major', 'Relative minor') && !(shared * 2 > Math.max(fp.size, tp.size))) return `Other mood: ${WORD[shared]} notes shared`;
   if (named(term, 'Borrowed subdominant', 'Borrowed ♭III', 'Borrowed ♭VI')) {
-    const minor = MINOR.map(s => (pcOf(e.tonic) + s) % 12);
-    return [...tp].every(x => minor.includes(x)) ? p : 'To a chord from outside the key';
+    return within({ tonic: e.tonic, kind: 'm' }, e.toNotes, true) ? p : 'To a chord from outside the key';
   }
   // (beside the chord it pulls into, the name says whose pull chord it is)
   if (named(term, 'Secondary dominant', 'Dominant 7th') && e.dir === 'out') return `${e.from} is ${e.to}’s own pull chord`;
@@ -117,12 +116,10 @@ export function plainJob(j: Job, c: TypedChord, key: Key): string {
   // whose is E♯ G𝄪 B♯; said less, RR2C4)
   if (tgt && tgt[0] !== spellUp(c.root, 3, 5)[0]) return 'It uses notes from outside the key.';
   // ("borrowed from C minor" only where C minor holds every note: B♭maj7 in C has A, C major's own, RR2C9)
-  const minor = MINOR.map(x => (pcOf(key.tonic) + x) % 12);
-  if (src?.is === 'borrowed' && !key.kind && !c.notes.every(n => minor.includes(pcOf(n)))) return `${bl[0].toUpperCase()}${bl.slice(1)}.`;
+  if (src?.is === 'borrowed' && !key.kind && !within({ tonic: key.tonic, kind: 'm' }, c.notes, true)) return `${bl[0].toUpperCase()}${bl.slice(1)}.`;
   // ("borrowed from A major" only where A major holds every note: D7 in A minor has C, so it is the major 4 chord of
   // folk and soul, not a borrowing: R7C6)
-  const major = MAJOR.map(x => (pcOf(key.tonic) + x) % 12);
-  if (w0 === 'Dorian IV' && !c.notes.every(n => major.includes(pcOf(n)))) return `The major 4 chord of folk and soul: ${bl}.`;
+  if (w0 === 'Dorian IV' && !within({ tonic: key.tonic, kind: '' }, c.notes)) return `The major 4 chord of folk and soul: ${bl}.`;
   return `${plainHead(w0, key.tonic, tgt)}: ${bl}.`;
 }
 

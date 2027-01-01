@@ -2,6 +2,7 @@
 // bottom (C E G Bb). Pure: no DOM. Each tone is placed on the lattice by its interval from the root as
 // spelled (letter steps and frets), which picks one just ratio 3ᵃ·5ᵇ: the same ratios the note panel's
 // chords use, so a typed C7 and the panel's C7 have the same shape.
+import { fixed } from './fixed';
 import { mod, type Pt } from '../core/cd';
 import { CHORD_TYPES, type ChordType } from './chordTypes';
 import { MAJOR, TWIN, halfStepsUp, isDouble, isOdd, lettersUp, pcOf, pretty, spellUp } from './note';
@@ -91,6 +92,8 @@ export function readChord(text: string): ReadResult {
 
 /** the chord a name or its notes spell, or null */
 export const chordOf = (name: string) => { const r = readChord(name); return r.ok ? r.chord : null; };
+/** a chord's half steps above its root, in the order of its formula, by its symbol (“maj7”: 0 4 7 11) */
+export const stepsOf = (sym: string) => { const c = chordOf('C' + sym); if (!c) throw new Error(`no chord type: ${sym}`); return c.notes.map(pcOf); };
 /** the chord has this degree */
 export const has = (c: { formula: string[] }, d: string) => c.formula.includes(d);
 
@@ -275,3 +278,5 @@ export const NOTATION_TIP = [
   'C E G Bb: notes from the bottom',
   '# is sharp, b is flat (F#m, Bb7).',
 ].join('\n');
+
+fixed({ ADDED, SYMBOLS, NOTATION_TIP });

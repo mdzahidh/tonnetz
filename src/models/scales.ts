@@ -1,6 +1,7 @@
 // The modes as homes (ARCH D6): the major scale's seven notes with home on another of them. What a mode is, in numbers;
 // every view that counts from a home reads it here; and the key itself: its tonic's name, its scale, the letters its notes are written on.
 // Pure: no DOM.
+import { fixed } from './fixed';
 import { mod } from '../core/cd';
 import { MAJOR, halfStepsUp, lettersUp, pretty, spellUp, writtenOut, pcOf } from './note';
 
@@ -62,3 +63,5 @@ export function writtenIn(key: Key, names: string[], strict = false) {
     return acc === 0 || (!strict && key.kind === 'm' && !key.mode && deg === 6 && acc === 1);
   });
 }
+
+fixed({ MODE_NAMES, MODE, MINOR_PENTA, MAJOR_PENTA, MINOR, HARMONIC, MELODIC, MAJOR_TONICS, MINOR_TONICS, WRITTEN_MAJOR, WRITTEN_MINOR });

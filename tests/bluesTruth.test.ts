@@ -67,6 +67,10 @@ describe('the blues, a second time (F339)', () => {
     for (const r of ROOTS) for (const fm of FORMS) { const ns = fm.bars.flatMap(b => b.split(' ')); formChords(fm, r).forEach((x, i) => { const m = ns[i].match(/^([♭♯]?[IViv]+)(°?7)$/)!, k = ROM.indexOf(m[1].toUpperCase()), q = m[2] === '°7' ? Q['°7'] : m[1].replace(/[♭♯]/, '') === m[1].replace(/[♭♯]/, '').toUpperCase() ? Q.I7 : Q.i7;
       expect(x.c.notes.map(pc).sort((a, b) => a - b), `${ns[i]} in ${r}: ${x.c.name}`).toEqual(q.map(t => mod(pc(r) + k + t)).sort((a, b) => a - b)); }); }
   });
+  it('a chord has one name in a blues: the jazz blues and the list of substitutes call the ♯iv°7 alike, on no B♯ or E♯ (V2M12)', () => {
+    for (const r of ROOTS) { const names = new Set(FORMS.flatMap(fm => formChords(fm, r)).map(x => x.c.name)), dim = [...names].filter(n => n.endsWith('°7')); expect([...names].filter(n => /^[BE]♯|^[CF]♭/.test(n)), r).toEqual([]);
+      expect(dim, r).toEqual([bluesMoves(r).subs.find(s => s.numeral === '♯iv°7')!.chord]); }
+  });
   it('a chord in the blues: its numeral stands on its root, and its notes are counted and sorted into the two pentatonics from the blues’ root', () => {
     const MAJ = [0, 2, 4, 5, 7, 9, 11], ROM = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII'];
     for (const r of ROOTS) for (let k = 0; k < 12; k++) for (const kind of ['', 'm'] as const) { const c = chordOf(bluesRoot(pc(r) + k) + kind)!, x = chordInBlues(r, c.root, kind, c.notes), m = x.numeral.match(/^([♭♯]?)([IViv]+)$/)!;

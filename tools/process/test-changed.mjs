@@ -17,9 +17,9 @@ ok.push(run('types', 'npx', ['tsc', '--noEmit']));
 const src = [...k.pure, ...k.wiring, ...k.drawing].filter(f => /\.ts$/.test(f));
 // (text is not traced by vitest related: an article or a chapter runs the tests that read the book; a style change the
 // type scale's: UX.9, after 2026-12-18's deploy met three stale lines the per-change run had not)
-const bookTests = readdirSync(`${ROOT}/tests`).filter(n => /^(book|kbBook).*\.test\.ts$/.test(n)).map(n => `tests/${n}`);
+const bookTests = readdirSync(`${ROOT}/tests`).filter(n => /^(book|kbBook|truthBook|statements).*\.test\.ts$/.test(n)).map(n => `tests/${n}`);
 const tests = [...k.tests.filter(f => /\.test\.ts$/.test(f)), ...(k.kb.length ? ['tests/kb.test.ts', 'tests/textsnap.test.ts', ...bookTests] : []),
-  ...(k.drawing.some(f => f.endsWith('.css')) ? ['tests/typeScale.test.ts'] : []), ...(k.process.length ? ['tests/process.test.ts'] : [])];
+  ...(k.drawing.some(f => f.endsWith('.css')) ? ['tests/typeScale.test.ts'] : []), ...(k.process.length || k.tests.length || files.some(f => /^(docs|audits)\//.test(f)) ? ['tests/process.test.ts'] : [])];
 if (src.length || tests.length) {
   // (vitest related: every test that imports one of the files, directly or not; the named tests besides)
   ok.push(src.length ? run('unit tests (related)', 'npx', ['vitest', 'related', '--run', ...src, ...tests]) : run('unit tests', 'npx', ['vitest', 'run', ...tests]));

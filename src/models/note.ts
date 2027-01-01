@@ -1,7 +1,8 @@
 // The written note (ARCH D9), the ground every other model stands on: a letter with its sharps or flats, which fret it is, and the arithmetic
 // between two of them. An interval is two counts, letters and half steps, so C to D♯ and C to E♭ are never confused. Here, and nowhere else,
 // letters are counted, a note is turned into a fret, and the tables of the twelve names stand. Pure: no DOM.
-import { NAMES, mod } from '../core/cd';
+import { fixed } from './fixed';
+import { NAMES, POS, STEPS, etdFret, mod } from '../core/cd';
 
 export const LETTERS = 'CDEFGAB';
 /** the seven letters in half steps above C: the major scale */
@@ -74,3 +75,7 @@ export const degreeOver = (root: string, n: string) => { const d = lettersUp(roo
 export const standardDegree = (d: string) => /^(1|♭2|♯1|2|♭3|♯2|3|4|♯4|♭5|5|♯5|♭6|6|♯6|♭7|7)$/.test(d);
 /** an interval as a word: 5 is "5th" */
 export const ordinal = (l: string) => l === '1' ? 'root' : l.replace(/\d+$/, n => n + (/1\d$/.test(n) ? 'th' : n.endsWith('1') ? 'st' : n.endsWith('2') ? 'nd' : n.endsWith('3') ? 'rd' : 'th'));
+
+// (the map's own tables with them: the core is locked, and says nothing of this)
+fixed({ NAMES, POS, STEPS, etdFret });
+fixed({ MAJOR, SHARPS, FLATS, USUAL, TWIN, INTERVALS, INTERVAL_LETTER });

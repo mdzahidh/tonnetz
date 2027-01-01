@@ -1,5 +1,6 @@
 // Roman numerals (ARCH D9): a chord's place in a key, written and read in one place. One count on the screen and in the book, against the major
 // scale (decision 26). Pure: no DOM.
+import { fixed } from './fixed';
 import { mod } from '../core/cd';
 import { MAJOR, accidentals, degreeOver, halfStepsUp } from './note';
 import type { Key, ModeName } from './scales';
@@ -69,3 +70,5 @@ export function numeralFor(key: Key, c: { root: string; formula: string[]; type?
 }
 /** a note's degree in the key, against the tonic's major scale: 1 … 7, ♭3, ♯4 */
 export const degreeIn = (key: Key, note: string) => degreeOver(key.tonic, note);
+
+fixed({ ROMAN });

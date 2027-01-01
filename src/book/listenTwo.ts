@@ -1,6 +1,7 @@
 // The play buttons of Part II (Chapters 9 to 13, Breakout A; docs/BOOK_FIGURES.md, "The sounds of Part II"): string
 // tones on the frets, chords strummed low to high over 0.15 s in the grips the chapters name (keyTheory.ts). Pure:
 // listen.ts adds these to the book's programs, and the strip under each button draws the same steps.
+import { stepsOf } from '../models/chordText';
 import { midiHz } from '../models/pitch';
 import type { ListenTwoId } from './book';
 import type { Step } from './listen';
@@ -39,8 +40,8 @@ export const PART_TWO: Record<ListenTwoId, () => Step[]> = {
   'three-jobs': () => [...phrase(['C', 'F', 'G'], 1.5, 1.5), rest(2), strumGrip('C', 3)],
   'three-endings': () => phrases([['C', 'F', 'G7', 'C'], ['C', 'Am', 'F', 'C'], ['C', 'F', 'G7', 'Am']]),
   // ---- Chapter 12: four 7th chords on C3, close position
-  'four-sevenths': () => ([['Cmaj7', [0, 4, 7, 11], 'C3 E3 G3 B3'], ['C7', [0, 4, 7, 10], 'C3 E3 G3 B♭3'], ['Cm7', [0, 3, 7, 10], 'C3 E♭3 G3 B♭3'],
-    ['Cø7', [0, 3, 6, 10], 'C3 E♭3 G♭3 B♭3']] as const).map(([n, fs, said]) => strum(fs.map(f => 48 + f), 2, `${n}: ${said}`)),
+  'four-sevenths': () => ([['Cmaj7', 'maj7', 'C3 E3 G3 B3'], ['C7', '7', 'C3 E3 G3 B♭3'], ['Cm7', 'm7', 'C3 E♭3 G3 B♭3'],
+    ['Cø7', 'ø7', 'C3 E♭3 G♭3 B♭3']] as const).map(([n, sym, said]) => strum(stepsOf(sym).map(f => 48 + f), 2, `${n}: ${said}`)),
   'sus-and-six': () => [...phrase(['C', 'Csus4', 'C'], 1.5, 1.5), strumGrip('C6', 2), strumGrip('Am7', 2)],
   // ---- Chapter 13
   'three-endings-minor': () => phrases([['Am', 'Dm', 'Em', 'Am'], ['Am', 'Dm', 'E', 'Am'], ['Am', 'Dm', 'E7', 'Am']]),

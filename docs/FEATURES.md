@@ -64,7 +64,7 @@ these tables, so keep the format exactly.
 | unnamed-chords | Notes that spell no named chord: shown, and nothing claimed (`chordText.ts`, `chordPanel.ts`) | SAY-1 |
 | unreadable-input | Text that is not a chord: refused with the reason (`chordText.ts`) | SAY-2 |
 | statements-in-scope | Each line shown only for the chords it is true of: worked out from the notes in one place (`facts.ts`), each name of a move with its condition (`moves.ts`), and held against a second reckoning for every chord, key and mode | SAY-3, SAY-7, SAY-8, SAY-9 |
-| one-set-of-models | The same name, spelling, numeral, scale and pitch for a thing wherever it appears, in the keys, in the blues and in the book (`src/models/`, `bin/ask`) | SAY-10 |
+| one-set-of-models | The same name, spelling, numeral, scale and pitch for a thing wherever it appears, in the keys, in the blues and in the book (`src/models/`, `bin/ask`) | SAY-10, SAY-11 |
 | convention-said | Conventions and competing explanations marked as such | SAY-4 |
 | clean-sources | No book, private notes or developer path in the app's text; quoted notes checked first; no claims about hearing or frequency | SAY-5, SAY-6 |
 

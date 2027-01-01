@@ -21,29 +21,13 @@ reference/     source material, read-only, never read at run time (bundled where
 golden/        the locked numbers, read-only
 ```
 
-```mermaid
-flowchart BT
-  core["The harmonic map, a torus (locked)<br/>src/core"]
-  subgraph models["The models: src/models (the only place a name, a spelling or a fact is worked out)"]
-    names["Names<br/>note, scale, key, numeral, chord"]
-    facts["Facts<br/>in the key, its job, home, why it is there"]
-    shapes["Register and shapes<br/>pitch, strings, fingerings, chord scale"]
-    door["One door for the name of a move<br/>each with the condition that makes it true"]
-    bl["The blues<br/>its chords, scale, 12 bars, what fits, its moves"]
-    names --> facts --> door
-    names --> shapes
-    names --> bl
-  end
-  subgraph seen["What is seen and heard: src/view, src/book"]
-    map["Map"] --> instrument["Instrument"] --> composer["Composer"]
-    panel["Panel"]
-    blues["Blues"]
-    book["Book"]
-  end
-  core --> models --> seen
-  check["Independent check: tests/truth*, tests/models<br/>arithmetic of its own, every chord, key and mode"] -.-> models
-  check -.-> seen
-```
+### The architecture at a glance
+
+Read it from the bottom up: each layer leans only on those below it.
+
+![The architecture: the harmonic map at the bottom, locked; the models on it, the only place a name, a spelling or a fact is worked out; what you see and hear on top, which asks the models and decides no fact; and beside all three an independent check](images/architecture.png)
+
+(Its source is [architecture.html](images/architecture.html); `bash bin/shot "/docs/images/architecture.html" --name architecture --size 980x730` draws it again.)
 
 **The bedrock: a note is its fret, one of twelve, so the map is a torus** (decision D4, §7). Every module that compares,
 picks, places or measures notes and chords does it by fret; spelling is only how they are written.
@@ -54,9 +38,8 @@ worked out from the chords' notes with no key in hand, and the key then names, e
 Three rules hold the structure together:
 1. **`src/core/` is locked** (CLAUDE.md, *Locked*). `npm run check` compares its output with `golden/` value
    by value; `npm run check:story` runs the reference's own check on the physics port.
-2. **The view reads only what the core returns.** Theory that the core does not hold (numerals, functions,
-   resolutions, voicings) lives in pure view modules with no DOM, so it can be unit-tested and audited by
-   script.
+2. **Theory lives in the core and the models, and nowhere else** (D9, SAY-10, SAY-11). A view, the book and its figures ask; what they add
+   is words, drawing and sound, in pure modules where they can be, so that they can be unit-tested and audited by script.
 3. **Text is data.** A statement the app shows is either computed from the notes or written in one place
    (a module's strings, an article), where the audit can read it.
 
@@ -79,6 +62,7 @@ table of notes, a scale, a numeral or a tuning of its own (`tests/layers.test.ts
 
 | File | What it holds |
 |---|---|
+| `fixed.ts` | Makes a table, or an answer kept for next time, unchangeable (SAY-11) |
 | `note.ts` | The written note: a letter and its accidentals, the fret it is, and the two counts between notes, letters and half steps. The tables of the twelve names, a plain name for an odd one, a note's degree above a root |
 | `scales.ts` | The scales and the key: its name, its notes each on its letter, its signature, its pitches; the minor scales; the four modes that can be home besides major and minor: degree, home chord, scale, the note that makes each |
 | `numerals.ts` | Roman numerals in the one count, written (`numeralFor`, `numeralAt`) and read (`partsOfNumeral`) |
@@ -89,7 +73,7 @@ table of notes, a scale, a numeral or a tuning of its own (`tests/layers.test.ts
 | `moves.ts` | The register of moves' names (D9): each once, with the condition that makes it true, its Beginner wording and its kind; and `shown`, the one door a row's name passes |
 | `naming.ts` | The one namer (D8), of notes too (`noteIn`, `calledIn`, a degree by letter): a chord's name in a key (`nameIn`, by the map's rule), a note's (`noteIn`), names moved to another key (`moveNames`), and Guitar Pro's plain letters read back (`fromPlain`). A chord built on the map, put on the strings by hand or read from a file gets its name here |
 | `grips.ts` | The grips guitar methods teach: the open chords and the movable E, A and D forms, offered first where they fit, and the fingerings taught for open and movable grips where they differ from the rule (a barre by the ring finger included) |
-| `voicings.ts` | Guitar voicings in standard tuning: the boxes, the shapes, the fingerings, the rules of voicing (an added note off the bass, a tension above the 3rd and 7th; a suspended note is neither), the CAGED name of a grip from where its roots lie and the open form it lies nearest, and a scale's notes in a box (the blues scale's boxes as players learn them); the lowest box carries its copy (`again`), the box at the nut moved 12 frets; the neck's last fret, 17 (`LAST_FRET`) |
+| `voicings.ts` | Guitar voicings in standard tuning: the boxes, the shapes, the fingerings, the rules of voicing (an added note off the bass, a tension above the 3rd and 7th; a suspended note is neither), the CAGED name of a grip from where its roots lie and the open form it lies nearest, and a scale's notes in a box (the blues scale's boxes as players learn them); the lowest box carries its copy (`again`), the box at the nut moved 12 frets; the neck's last fret, 22 (`LAST_FRET`) |
 | `instrument.ts` | The guitar between a chord and the song (D8), pure: the shape a chord gets when none is asked for (`usualGrip`, `shapeFor`), whether a shape plays a chord (`plays`), the notes a shape gives (`pitches`), a shape as text, and how far a hand slides |
 | `chordScale.ts` | A chord's scale, tensions, avoid notes and upper triads; in a minor key a chord whose only note off natural minor is the raised 7th (V, V7, vii°7) takes harmonic minor's scale and is the key's own |
 | `blues.ts`, `bluesContext.ts`, `bluesMoves.ts` | The blues, which is no key of the 24 (F339): its home's name, its three dominant 7ths, its scale, the 12 bars, which note fits, is the blue note or rubs over which chord, the bends and slides; a note or any chord in it; the changes of the form with their guide tones, and the substitutes. `tests/bluesTruth.test.ts` works it out a second time in all 12 keys |
@@ -541,4 +525,18 @@ the minor scale; 11 listed the numerals; the book had its own tuning, octaves an
 **Held by:** SAY-10 (`tests/layers.test.ts`, `tests/models.test.ts`, `tests/truthBook.test.ts`), SAY-8 (`tests/layers.test.ts`: each fact in one place, no view that matches the words of a name, one door) and SAY-7 (`tests/truth.test.ts`, `truthFacts.test.ts`,
 `truthWay.test.ts`), which work out each claim a second time by arithmetic of their own, whoever decided it. A short sample runs each time; `TRUTH=full` walks everything.
 
-**Not covered by a check, and so read by a person:** sentences with no claim a machine can read (what a move is used for, in which style), and the articles' prose.
+**Nothing in the models changes while the app runs** (SAY-11): every table and every kept answer is frozen (`fixed.ts`), and a caller that tried to change one would stop with an error. What is
+kept is only an answer already worked out (a chord's usual shape), which hangs on the question alone. So any number of views can ask, in any order, and there is no lock and no queue: a model is a
+function in the page, not a service. Measured 2026-12-31: a chord read in 13 µs, named in a key in 36, its job in 2, its scale in 37; its usual shape in 0.7 ms the first time (2.5 at worst), then
+at once. An action has 100 ms (PERF-2).
+
+**What this guarantees for what is added later, and what it does not** (F342, 2026-12-31):
+
+| | Held how |
+|---|---|
+| A name, a spelling, a numeral, a fact, a pitch or a shape asked of the models is the same wherever it appears | By construction: one function answers |
+| New code does not keep a copy of its own (a table of notes, a chord's or a scale's half steps, its own count of what lies in a key), in any folder of the app | By `tests/layers.test.ts`, which reads the code and fails. It knows a copy by its form, so one written in a form it does not know can pass: a net, not a proof |
+| What the models say is true | By the second reckoning (`tests/truth*`, `models`, `bluesTruth`), for every chord type, root, key, mode and blues they walk. A new kind of chord or fact needs its own check added |
+| A hand-written sentence, in the book or an article, was checked when it was written | By `tests/statements.test.ts`: every chord and scale it spells has the models' letters; a sentence new or changed, by a person or a model, fails until its basis is recorded (`audits/statements.json`), and one the models contradict cannot be recorded |
+| A hand-written sentence is true | By machine, only its claims in a form the reader knows (notes of a chord, a numeral, a ratio, a grip). The figures' numbers have tests of their own. Of the book's and the articles' sentences most have no such claim, and stand on derivation, a looked-up source and a person's read |
+| The progressions, the songs, what a style uses | Data and practice, looked up; each listed once |

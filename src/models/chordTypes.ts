@@ -1,5 +1,6 @@
 // The chord types the app knows by name: each with its symbol, its formula, its notes by letter and half steps, and its place on the lattice.
 // Pure: no DOM.
+import { fixed } from './fixed';
 import type { Pt } from '../core/cd';
 import { pretty, spellUp } from './note';
 
@@ -44,3 +45,5 @@ export const CHORD_TYPES: ChordType[] = [
 export function chordOn(root: string, c: ChordType) {
   return { name: root + c.sym, notes: c.tones.map(([, s, f]) => pretty(spellUp(root, s, f))), formula: c.tones.map(t => t[0]), shape: c.tones.map(t => t[3]) };
 }
+
+fixed({ CHORD_TYPES, T });

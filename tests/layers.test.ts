@@ -2,6 +2,11 @@
 // what then sounds, the Composer when. Held here on the code itself, so that a second owner cannot come in unseen.
 import { readdirSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
+import { CHORD_TYPES } from '../src/models/chordTypes';
+import { stepsOf, SYMBOLS } from '../src/models/chordText';
+import * as SCALES from '../src/models/scales';
+import * as NOTE from '../src/models/note';
+import * as BLUES from '../src/models/blues';
 
 const SRC = `${process.cwd()}/src/`, here = (d: string) => readdirSync(SRC + d).filter(f => f.endsWith('.ts')), MODELS = here('models'), files = [...here('view'), ...MODELS];
 const text = (f: string) => readFileSync(`${SRC}${MODELS.includes(f) ? 'models' : 'view'}/${f}`, 'utf8'), code = (f: string) => text(f).replace(/\/\*[\s\S]*?\*\/|\/\/.*$/gm, '');
@@ -32,7 +37,7 @@ describe('one owner for each thing (UXC-9)', () => {
 // let go in one place; and no view reads a name or a sentence back to learn a fact.
 describe('one owner for what is said of a chord (SAY-8)', () => {
   it('the facts lean on nothing that names, words or draws, and never on how the key is written', () => {
-    expect(imports('facts.ts').sort()).toEqual(['note', 'numerals', 'scales']); expect(imports('moves.ts')).toEqual(['facts']);
+    expect(imports('facts.ts').sort()).toEqual(['note', 'numerals', 'scales']); expect(imports('moves.ts').filter(x => x !== 'fixed' /* (it only freezes) */)).toEqual(['facts']);
     // (a note's letter is read only against the chord's own root)
     expect([...code('facts.ts').matchAll(/lettersUp\(([^)]*)\)/g)].map(m => m[1])).toEqual(['notes[0], n']); expect(code('facts.ts')).not.toMatch(/spellUp|pretty|keyNotes/);
   });
@@ -54,7 +59,7 @@ describe('one set of models for everything that is said (SAY-10)', () => {
   const outside = [...rel('view'), ...rel('book'), ...rel('book/figures')], all = [...outside, ...rel('models')], who = (re: RegExp, l = all) => l.filter(([, s]) => re.test(s)).map(([f]) => f);
   it('the models lean on the core and on each other only, from the written note up, and on no page', () => {
     for (const [f, s] of rel('models')) { expect([...s.matchAll(/from '([^']+)'/g)].map(m => m[1]).filter(x => !/^\.\/\w+$|^\.\.\/core\/cd$/.test(x)), f).toEqual([]); expect(s, f).not.toMatch(/\bdocument\b|\bwindow\.|localStorage/); }
-    const ORDER = ['note', 'scales', 'numerals', 'pitch', 'chordTypes', 'chordText', 'facts', 'moves', 'naming', 'grips', 'voicings', 'instrument', 'chordScale', 'blues', 'bluesContext', 'bluesMoves'];
+    const ORDER = ['fixed', 'note', 'scales', 'numerals', 'pitch', 'chordTypes', 'chordText', 'facts', 'moves', 'naming', 'grips', 'voicings', 'instrument', 'chordScale', 'blues', 'bluesContext', 'bluesMoves'];
     expect(MODELS.map(f => f.replace('.ts', '')).sort()).toEqual([...ORDER].sort());
     for (const f of ORDER) for (const on of imports(`${f}.ts`).filter(x => x !== 'cd' && x !== 'core')) expect(ORDER.indexOf(on), `${f} leans on ${on}`).toBeLessThan(ORDER.indexOf(f));
   });
@@ -69,6 +74,20 @@ describe('one set of models for everything that is said (SAY-10)', () => {
     expect(who(/'1', ?'♭3', ?'4', ?('♭5', ?)?'5', ?'♭7'/)).toEqual(['models/blues.ts']);
     expect(who(/40, ?45, ?50|'E', ?'A', ?'D', ?'G'/)).toEqual(['models/pitch.ts']);
     expect(who(/\b440 \* 2|\/ 440\)|\b261\.6|A4 = 440/)).toEqual(['models/pitch.ts']);
+  });
+  it('whatever the chord or the scale: no list of half steps that the models hold is written out again, in any folder, and there is no folder but these (F342)', () => {
+    const walk = (d: string): string[] => readdirSync(SRC + d, { withFileTypes: true }).flatMap(e => e.name.startsWith('.') ? [] : e.isDirectory() ? walk(`${d}${e.name}/`) : e.name.endsWith('.ts') ? [d + e.name] : []);
+    const every = walk('').filter(f => !/^(core|models)\//.test(f)); expect([...new Set(every.map(f => f.replace(/[^/]*$/, '')))].sort()).toEqual(['', 'book/', 'book/figures/', 'view/']);
+    const held = new Map<string, string>(); for (const c of CHORD_TYPES) held.set(stepsOf(c.sym).join(), c.name); for (const s of [...SYMBOLS, '7♭5', '+maj7']) held.set(stepsOf(s).join(), s);
+    for (const [n, x] of [...Object.entries(SCALES), ...Object.entries(NOTE), ...Object.entries(BLUES)]) if (Array.isArray(x) && x.length > 4 && x.every(k => typeof k === 'number')) held.set(x.join(), n);
+    for (const [n, m] of Object.entries(SCALES.MODE)) held.set(m.scale.join(), n);
+    expect(held.size).toBeGreaterThan(40);
+    const lists = (s: string) => [...s.replace(/\/\*[\s\S]*?\*\/|\/\/.*$/gm, '').matchAll(/\[((?:\s*\d+\s*,){2,}\s*\d+)\s*\]/g)].map(m => m[1].replace(/\s/g, '').replace(/,12$/, ''));
+    expect(lists('x = [0, 4, 7]; y = [0,3,5,6,7,10,12]').map(l => held.get(l))).toEqual(['major', 'BLUES_STEPS']);
+    expect(every.flatMap(f => lists(readFileSync(SRC + f, 'utf8')).filter(l => held.has(l)).map(l => `${f}: [${l}] is ${held.get(l)}`))).toEqual([]);
+  });
+  it('whether notes lie in a key is asked of the facts, not counted again (F342)', () => {
+    expect(outside.flatMap(([f, s]) => [...s.matchAll(/every\([^;\n]{0,60}?\b(?:scale|minor|major|nat|MINOR|MAJOR)\.includes/g)].map(m => `${f}: ${m[0]}`))).toEqual([]);
   });
   it('no one outside reads a letter, a sharp or an octave by hand', () => {
     expect(who(/\|♯♯\|♭♭|♯♯\|♭♭\||E♯\|B♯|\[EB\]♯/, outside)).toEqual([]);

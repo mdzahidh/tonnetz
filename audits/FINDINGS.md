@@ -40,7 +40,6 @@ caught it.
 | RSA18 | Low | Legend and panel in minor keys: "the key’s one diminished chord" against the panel’s vii°; red for v and VII is "pulls home" in the legend and "leans" in the panel; the band’s two red rings are not in Beginner’s legend. **Theory done (decisions 22 and 26, RR6.15):** the band is "the scale’s diminished chord"; v and ♭VII are a gentler pull in the legend and the panel. **Left (UI):** the band’s two rings in Beginner’s legend | UXC-1 | fresh read of RR5 (audits/review-rr5-a.md) | open |
 | F120-a | Low | At Beginner a note named G♭ lists "G♭m: G♭ · B𝄫 · D♭" (right, but a double flat on a Beginner's screen; players write F♯m) | LVL-3 | F120, Fable's read 2026-12-23 | open |
 | V2M11 | Low | A higher level shows less in two places: "What else fits here" between Bm7♭5 and Am offers more at Intermediate than at Advanced, and Am → D in A minor loses "Dorian vamp" at Advanced | LVL-2 | v02-music | open |
-| V2M12 | Low | ♯iv°7 has two spellings in the Blues in F♯ and B: B♯°7 in the jazz blues, C°7 in the list of substitutes | BLUES-6 | v02-music | open |
 | V2M13 | Low | "What else fits here": a triad's reason said of its 7th chord ("Leading-tone exchange" of Fmaj7); F and F7 with the same words at Beginner; in a blues, V7 offered for bar 4 before IV7 | COMP-8 | v02-music | open |
 | V2C11 | Medium | A song in G♭ shows G♭ on the timeline and F♯ on the neck: there is no G♭ major or E♭ minor home | UXC-3 | v02-composer | open |
 | V2C20 | Low | A projector of 1024×768 gets the notice for a small screen (it works after “Continue anyway”) | LAYOUT-1 | v02-composer | open |
@@ -49,6 +48,7 @@ caught it.
 
 | ID | Sev | Finding | Requirement | Report | Status |
 |---|---|---|---|---|---|
+| V2M12 | Low | ♯iv°7 has two spellings in the Blues in F♯ and B: B♯°7 in the jazz blues, C°7 in the list of substitutes | BLUES-6 | v02-music | fixed 2026-12-31 F342. Cause: two owners |
 | V2T15 | Low | Open-string shapes with no name are spelled with flats beside A, B and E (244200 as G♭ D♭ A B E) | SPELL-1 | v02-truth | fixed 2026-12-31 F335 |
 | V2T16 | Low | A MIDI file has the first key signature only, where a song changes key | COMP-9 | v02-truth | fixed 2026-12-31 F335 |
 | V2T33 | High | Home with its raised 7th, i(maj7), was given the names, the styles and the reasons of natural-minor loops (“All natural minor: v has no leading tone”) and “ways to end a phrase” that land on i; and Cmaj7 stood in for C in loops that hold B♭ | SAY-7 | v02-book | fixed 2026-12-31 F337. Cause: said of the family |

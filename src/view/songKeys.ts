@@ -9,7 +9,7 @@
 import { mod } from '../core/cd';
 import { chordOf } from '../models/chordText';
 import { isDominant } from '../models/facts';
-import { tonicName } from '../models/scales';
+import { HARMONIC, MELODIC, MINOR, tonicName } from '../models/scales';
 import type { Slot } from './song';
 import { pcOf, halfStepsUp, MAJOR } from '../models/note';
 
@@ -46,7 +46,7 @@ export function keysOf(slots: Slot[]): Stretch[] | null {
     for (let pc = 0; pc < 12; pc++) for (const minor of [false, true]) {
       const is = (x?: (typeof own)[number]) => !!x && !ii.has(x) && pcOf(x.c.root) === pc && x.c.formula.includes(minor ? '♭3' : '3') && !x.c.formula.includes('♭5'), rests = sum(x => Number(is(x))); if (!rests) continue;
       // (a major key's ♭7 and a minor key's raised 6 and 7 are too common to count as outside)
-      const inside = (minor ? [0, 2, 3, 5, 7, 8, 9, 10, 11] : [...MAJOR, 10]).map(n => mod(n + pc, 12)), outside = sum(x => x.pcs.filter(n => !inside.includes(n)).length / x.pcs.length);
+      const inside = (minor ? [...new Set([...MINOR, ...HARMONIC, ...MELODIC])] : [...MAJOR, 10]).map(n => mod(n + pc, 12)), outside = sum(x => x.pcs.filter(n => !inside.includes(n)).length / x.pcs.length);
       const times = own.filter((x, i) => is(x) && !is(own[i - 1])).length, led = own.reduce((n, x, i) => { const v = own[i - 1]?.c; return n + (is(x) && v && pcOf(v.root) === mod(pc + 7, 12) && v.formula.includes('3') ? (v.formula.includes('♭7') ? 0.2 : 0.1) : 0); }, 0);
       const score = 0.7 * rests + (is(own[0]) ? 0.2 : 0) + 0.25 * heads.filter(x => is(x)).length / heads.length + (is(own[own.length - 1]) ? 0.1 : 0) + led / times + (been.has(pc) ? 0.3 : 0) - outside; if (!top || score > top.score + 1e-9) top = { key: minor ? tonicName(pc, 'm') + 'm' : tonicName(pc, ''), pc, score };
     }

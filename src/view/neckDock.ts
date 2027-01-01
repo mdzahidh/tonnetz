@@ -19,7 +19,7 @@ import { mod } from '../core/cd';
 import { pitches, TUNING } from '../models/pitch';
 import { bluesChordScale, chordScale, triadsIn, type ChordScale } from '../models/chordScale';
 import { partsOf as parts, alteredInBox, bluesInBox, boxes, boxShapes, chordShapeIn, closeTriads, fingersFor, fretString, inBox, LAST_FRET, scaleInBox, shapeOf, shapesInBoxes, threeOn, type Box, type Voicing } from '../models/voicings';
-import { readChord, type TypedChord } from '../models/chordText';
+import { readChord, stepsOf, type TypedChord } from '../models/chordText';
 import { info } from './info';
 import { popup } from './popup';
 import { onMenu } from './menu';
@@ -237,7 +237,7 @@ const BLUES_SCALES: [string, number[], string, Parameters<typeof info>[0]][] = [
   ['blues scale', BLUES_STEPS, 'the minor pentatonic and the ♭5', 'bluesScale'],
   ['major pentatonic', MAJOR_PENTA, 'the 3rds of the I and the IV, no ♭7s', 'majorPentatonic'],
 ];
-const BLUES_BACK = [0, 2, 3, 4, 5, 6, 7, 9, 10];     // the backdrop: both pentatonics and the ♭5
+const BLUES_BACK = [...new Set([...MAJOR_PENTA, ...BLUES_STEPS])];     // the backdrop: both pentatonics and the ♭5
 let bluesPick = 0;
 /** what was picked for each chord on show (F182): its shape in each box, its triad on each string set. Kept while the chord is
  *  one of the two (or of the user's own two, while another is looked at), so turning from one to the other shows two voicings side by side; a new chord starts from its first */
@@ -873,7 +873,7 @@ export function renderDock(el: HTMLElement, o: DockInput) {
         ...segs.map(sg => segDist(mx + dx, my + dy, sg))) - R;
       const [dx, dy] = OFFS.reduce((b, o) => (clear(o) > clear(b) + 0.5 ? o : b), OFFS[0]);
       // (a sus triad has no 3rd to invert on: its tag names the note in the bass, the 4th or the 2nd, R7F10)
-      const [tag, long] = invTag(triT?.pcs ?? [0, 4, 7], tr.inv);
+      const [tag, long] = invTag(triT?.pcs ?? stepsOf(''), tr.inv);
       const t = S('text', { x: mx + dx, y: my + dy + 4, class: 'inv-tag', 'text-anchor': 'middle' }, tag);
       t.append(S('title', {}, `${long}: ${tr.frets.map((f, i) => pretty(nameOf(pcAt(tr.set + i, f)))).join(' ')} from the bass`));
       invTags.push(t); obst.push([mx + dx, my + dy, R]);

@@ -1,6 +1,7 @@
 // The instrument (ARCH D8): the guitar, between the chord and the song. The map says what a chord is; here is how it is held and what then
 // sounds: the open strings, the shape a chord gets when none is asked for, whether a shape plays a chord, and the notes a shape gives. It
 // names nothing (that is the map's), and knows nothing of time (that is the Composer's). The capo is in capo.ts. Pure: no DOM.
+import { fixed } from './fixed';
 import { mod } from '../core/cd';
 import type { TypedChord } from './chordText';
 import { everyGrip, type Frets } from './grips';
@@ -37,7 +38,7 @@ export function usualGrip(c: TypedChord): Frets | null {
       const seventh = c.formula.some(f => /^[♭𝄫]?7$/.test(f)), open = everyBox().flatMap(b => openShape(p, b, seventh) ?? []).filter(can).sort(low)[0], shapes = everyBox().flatMap(b => boxShapes(p.pcs, p.bass, p.optional, b, p.voice, true)).filter(can).sort(low);
       return (open ?? first ?? shapes.find(full) ?? any[0] ?? shapes[0])?.frets;
     };
-    usual.set(c.name, known[0] ?? other() ?? null);
+    usual.set(c.name, fixed(known[0] ?? other() ?? null));
   }
   return usual.get(c.name)!;
 }
@@ -45,12 +46,12 @@ export function usualGrip(c: TypedChord): Frets | null {
  *  above the last, in as few frets as there are; of seven notes the 5th is left out */
 const laid = new Map<string, Frets | null>();
 function laidOn(c: TypedChord): Frets | null {
-  if (!laid.has(c.name)) laid.set(c.name, (() => {
+  if (!laid.has(c.name)) laid.set(c.name, fixed((() => {
     const bass = pcOf(c.bass ?? c.root), fifth = c.formula.indexOf('5'), all = [...new Set(c.notes.map(pcOf))], pcs = all.length > 6 ? all.filter(p => p === bass || p !== pcOf(c.notes[fifth] ?? '')).slice(0, 6) : all, out: Frets = Array(6).fill(null);
     const lay = (s: number, left: number[], last: number, lo: number, hi: number): boolean => { if (!left.length) return true; if (6 - s < left.length) return false;
       for (let f = lo; f <= hi; f++) { const m = TUNING[s] + f, p = mod(m, 12); if (m <= last || !left.includes(p) || last < 0 && p !== bass) continue; out[s] = f; if (lay(s + 1, left.filter(x => x !== p), m, lo, hi)) return true; out[s] = null; } return false; };
     for (let w = 3; w <= 12; w++) for (let lo = 0; lo <= 9; lo++) for (let s = 0; s <= 6 - pcs.length; s++) if (lay(s, pcs, -1, lo, lo + w)) return out;
-    return null; })());
+    return null; })()));
   return laid.get(c.name)!;
 }
 /** how many frets the hand slides from one shape to another: every fretted string by as many, the open ones ringing on; 0: no slide. `some`: the

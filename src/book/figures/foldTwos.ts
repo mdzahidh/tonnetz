@@ -5,6 +5,7 @@
 // that does, and which note is which note's harmonic; the note that holds the 1 sounds. Worked on exact ratios
 // (tuning.ts, foldTwos), never on fretted frequencies. The reader runs the steps, picks a preset or the notes, flips a degree's pure reading, hears a note,
 // and hears the hidden note under the chord.
+import { stepsOf } from '../../models/chordText';
 import { H, S } from '../../view/svg';
 import { latticeName } from '../../view/notes';
 import { foldTwos as fold, nearA2, reduce, val, type Ratio } from '../tuning';
@@ -23,7 +24,7 @@ export const READINGS: { r: Ratio; p: [number, number] | null; deg: string }[][]
   [{ r: [3, 2], p: [1, 0], deg: '5' }], [{ r: [8, 5], p: [0, -1], deg: '♭6' }], [{ r: [5, 3], p: [-1, 1], deg: '6' }],
   [{ r: [16, 9], p: [-2, 0], deg: '♭7' }, { r: [9, 5], p: [2, -1], deg: '♭7' }], [{ r: [15, 8], p: [1, 1], deg: '7' }],
 ];
-export const FOLD: Record<string, number[]> = { major: [0, 4, 7], minor: [0, 3, 7], fifth: [0, 7], inverted: [4, 7, 12], major7: [-4, 0, 3, 7], 'root-5-7': [0, 7, 11] };
+export const FOLD: Record<string, number[]> = { major: stepsOf(''), minor: stepsOf('m'), fifth: [0, 7], inverted: [4, 7, 12], major7: [-4, 0, 3, 7], 'root-5-7': [0, 7, 11] };
 export interface FoldNote { d: number; alt: number }
 /** a note's reading: its exact ratio to the root (octaves included), its name and degree */
 export function reading(n: FoldNote) {

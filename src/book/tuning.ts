@@ -4,6 +4,7 @@
 // numbers, the sound plays them, and tests/bookFigures.test.ts checks them against docs/BOOK_FIGURES.md.
 
 import { A4, STRING_NAMES, TUNING, midiHz, octaveOf } from '../models/pitch';
+import { stepsOf } from '../models/chordText';
 export { A4 };
 
 /** a fretted (12-TET) pitch, n half steps from A4 */
@@ -109,17 +110,17 @@ export interface Preset { id: string; name: string; low: number; frets: number[]
 /** low: the lowest note, half steps from A4 */
 export const PRESETS: Record<string, Preset> = {
   'no-fundamental': { id: 'no-fundamental', name: 'A without its fundamental', low: -24, frets: [0], noFundamental: true },
-  major: { id: 'major', name: 'A major', low: -12, frets: [0, 4, 7] },
-  minor: { id: 'minor', name: 'A minor', low: -12, frets: [0, 3, 7] },
+  major: { id: 'major', name: 'A major', low: -12, frets: stepsOf('') },
+  minor: { id: 'minor', name: 'A minor', low: -12, frets: stepsOf('m') },
   'open-e': { id: 'open-e', name: 'open E', low: -29, frets: [0, 7, 12, 16, 19, 24] },
   'open-em': { id: 'open-em', name: 'open E minor', low: -29, frets: [0, 7, 12, 15, 19, 24] },
   // (Chapter 18) the C chord's three forms on the top three strings, on one platform, C2 = C4 / 4: G3 C4 E4 on planks
   // 3, 4, 5; C4 E4 G4 on 4, 5, 6; E4 G4 C5 on 5, 6, 8
-  inversions: { id: 'inversions', name: 'the forms of C', low: -9, frets: [0, 4, 7], base: fretHz(-9) / 4, planks: [4, 5, 6], forms: [
-    { name: '0 1 0', low: -14, frets: [0, 5, 9], planks: [3, 4, 5] }, { name: '5 5 3', low: -9, frets: [0, 4, 7], planks: [4, 5, 6] },
+  inversions: { id: 'inversions', name: 'the forms of C', low: -9, frets: stepsOf(''), base: fretHz(-9) / 4, planks: [4, 5, 6], forms: [
+    { name: '0 1 0', low: -14, frets: [0, 5, 9], planks: [3, 4, 5] }, { name: '5 5 3', low: -9, frets: stepsOf(''), planks: [4, 5, 6] },
     { name: '9 8 8', low: -5, frets: [0, 3, 8], planks: [5, 6, 8] }] },
   // (Chapter 20) A7 as harmonics 4, 5, 6, 7 of A1 = 55 Hz; on the frets A3 C♯4 E4 G4
-  'dominant-7th': { id: 'dominant-7th', name: 'A7', low: -12, frets: [0, 4, 7, 10], base: 55, planks: [4, 5, 6, 7] },
+  'dominant-7th': { id: 'dominant-7th', name: 'A7', low: -12, frets: stepsOf('7'), base: 55, planks: [4, 5, 6, 7] },
 };
 /** the octave of f nearest 110 Hz (on a log scale): where the bottom note is played */
 export const nearA2 = (f: number) => f * 2 ** Math.round(Math.log2(110 / f));
@@ -205,7 +206,7 @@ export const LOOP: { chord: string; notes: Ratio[]; points: [number, number][] }
   { chord: 'C', notes: [[80, 81], [100, 81], [40, 27]], points: [[-4, 1], [-4, 2], [-3, 1]] },
 ];
 /** the same chords on the frets, half steps above C4 */
-export const LOOP_FRETS = [[0, 4, 7], [-3, 0, 4], [-3, 2, 5], [2, 7, 11], [0, 4, 7]];
+export const LOOP_FRETS = [stepsOf(''), [-3, 0, 4], [-3, 2, 5], [2, 7, 11], stepsOf('')];
 export const COMMA = 81 / 80, LAPS = 5;
 /** home after n laps, and where the needle points */
 export const homeAfter = (n: number, home = C4) => home * (80 / 81) ** n;
@@ -241,10 +242,10 @@ export function foldTwos(ratios: Ratio[]) {
 export const hzGcd = (fs: number[]) => fs.map(f => Math.round(f * 1000)).reduce((a, b) => gcd(a, b)) / 1000;
 /** the fold-twos presets: the notes as frets above the lowest, from a lowest note (half steps from A4) */
 export const FOLD_PRESETS: Record<string, { low: number; frets: number[]; names: string[] }> = {
-  major: { low: -12, frets: [0, 4, 7], names: ['A', 'C♯', 'E'] },
-  minor: { low: -12, frets: [0, 3, 7], names: ['A', 'C', 'E'] },
+  major: { low: -12, frets: stepsOf(''), names: ['A', 'C♯', 'E'] },
+  minor: { low: -12, frets: stepsOf('m'), names: ['A', 'C', 'E'] },
   fifth: { low: -12, frets: [0, 7], names: ['A', 'E'] },
   inverted: { low: -8, frets: [0, 3, 8], names: ['C♯', 'E', 'A'] },
-  major7: { low: -16, frets: [0, 4, 7, 11], names: ['F', 'A', 'C', 'E'] },
+  major7: { low: -16, frets: stepsOf('maj7'), names: ['F', 'A', 'C', 'E'] },
   'root-5-7': { low: -12, frets: [0, 7, 11], names: ['A', 'E', 'G♯'] },
 };

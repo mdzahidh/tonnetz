@@ -1,6 +1,7 @@
 // The grips guitar methods teach: the open chords, and the movable shapes (the E, A and D forms and their 7th, 6th,
 // sus and diminished kinds). A grip on this list is offered first in a box where it fits; any other playable shape
 // is still shown, with no claim that it is "the" shape (VOIC-2, RR3.5). Pure: no DOM.
+import { fixed } from './fixed';
 
 export type Frets = (number | null)[];
 const x = null;
@@ -109,3 +110,5 @@ export function taught(fr: Frets): (number | null)[] | null {
   const r = fr[first]!, m = MOVABLE_FINGERS.find(([t]) => t.every((o, s) => (o === null ? fr[s] === null : fr[s] === r + o && r + o > 0)));
   return m ? parse(m[1]) : null;
 }
+
+fixed({ MOVABLE_GRIPS, OPEN });

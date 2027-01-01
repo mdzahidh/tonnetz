@@ -3,6 +3,7 @@
 import { NAMES, pcTD, type Row } from '../core/cd';
 import { homeMap, shownTriad } from './homeMap';
 import { keySpelled, mapRoot, tonicName, WRITTEN_MAJOR, scaleOf } from '../models/scales';
+import { within } from '../models/facts';
 import { calledIn } from '../models/naming';
 import { chordOf } from '../models/chordText';
 import { readIn } from './chordRead';
@@ -97,8 +98,7 @@ const slideLine = (c: InfoContext) => {
  *  an L, never across a P and never on the key's own chord (R7E4: A → Am → F → Fm → C♯ → C♯m in A major) */
 export function loopPL(c: InfoContext, t: Triad): string[] {
   const [r, mk] = c.home, own = keySpelled(r, mk);
-  const nat = scaleOf({ kind: mk }).map(x => (r + x) % 12);
-  const isKey = (pc: number, q: '' | 'm') => [0, q ? 3 : 4, 7].every(x => nat.includes((pc + x) % 12)) || (!!mk && !q && pc === (r + 7) % 12);
+  const isKey = (pc: number, q: '' | 'm') => within({ tonic: tonicName(r, mk), kind: mk }, [FLATS[pc], spellUp(FLATS[pc], 2, q ? 3 : 4), spellUp(FLATS[pc], 4, 7)]);
   const keyName = (pc: number) => own.find(n => pcOf(n) === pc);
   const clean = (n: string) => !isOdd(n) && [3, 4].every(f => !isDouble(spellUp(n, 2, f)) && !isDouble(spellUp(n, 4, 7)));
   // (each L leaves from the pair's second chord, the one P made: up a major 3rd from a major chord, down from a minor)
@@ -192,9 +192,7 @@ const RAW: Record<string, Entry> = {
       if (!t) return 'Any major or minor chord can be approached from its own V7.';
       const d = dominantOf(t), rn = c.selRow?.key;
       // the V7's notes against the key's own (natural minor in a minor key): G7 (G B D F) is in A minor, as its VII7
-      const r5 = spellUp(t.names[0], 4, 7), v7pcs = [r5, spellUp(r5, 2, 4), spellUp(r5, 4, 7), spellUp(r5, 6, 10)].map(pcOf);
-      const scale = scaleOf({ kind: c.home[1] }).map(s => (c.home[0] + s) % 12);
-      const own = v7pcs.every(p => scale.includes(p));
+      const r5 = spellUp(t.names[0], 4, 7), own = within({ tonic: tonicName(c.home[0], c.home[1]), kind: c.home[1] }, [r5, spellUp(r5, 2, 4), spellUp(r5, 4, 7), spellUp(r5, 6, 10)], true);
       return rn && rn !== 'I' && rn !== 'i'
         ? own ? `${triadName(t)} is ${rn} in ${c.keyName}, and ${d.v7} is the key’s own chord: ${d.v7} → ${triadName(t)} treats ${triadName(t)} as home for a moment. Musicians call ${d.v7} the dominant of ${rn}, written V7/${rn}.`
           : `${triadName(t)} is ${rn} in ${c.keyName}, so ${d.v7} → ${triadName(t)} borrows a dominant from outside the key. Musicians call ${d.v7} a secondary dominant, written V7/${rn}.`

@@ -1,6 +1,7 @@
 // The names a move between two chords can have, each once (ARCH D9): the standard name, what makes it true of two chords in a key, worked out on
 // their notes (facts.ts), its wording for a beginner, and what the views need to know of it. A table may propose a name; it is shown only where its
 // condition holds, else the move is called by its root's motion, which is always true. Nothing else in the app reads a name to learn a fact: it asks here.
+import { fixed } from './fixed';
 import type { Key } from './scales';
 import { mod } from '../core/cd';
 import { isDim7, isDominant, isSixFour, isTonic, keyTriad, over, triadOf, type Notes } from './facts';
@@ -145,3 +146,5 @@ export function shown<T extends { term: string; why?: string; story?: string }>(
 }
 /** the name is true of the two chords */
 export const holds = (term: string, e: Ends) => { const n = nameOf(term); return !n || (MOVES[n] as Move).when(e); };
+
+fixed({ MOVES, AUTHENTIC, DECEPTIVE, MOTION });

@@ -11,7 +11,7 @@ import { addButton, playButton, type PlayEvents } from './progRow';
 import { info } from './info';
 import { term } from './kbLink';
 import { INTERVALS, intervalNote, pcOf, pretty } from '../models/note';
-import { PENTA_DEGREES, blues, fitOver, markOver, practiceMoves, type BluesChord, type PracticeMove, type Reason } from '../models/blues';
+import { BLUES_STEPS, PENTA_DEGREES, blues, fitOver, markOver, practiceMoves, type BluesChord, type PracticeMove, type Reason } from '../models/blues';
 export { bluesWay, renderBluesChord, renderBluesWay } from './bluesChords';
 import { bluesMoves, type BluesMove, type BluesSub } from '../models/bluesMoves';
 import { noteInBlues, chordInBlues, type Over } from '../models/bluesContext';
@@ -223,7 +223,7 @@ function betweenFrets(root: string, I: BluesChord) {
       S('text', { x: (x(lo) + x(hi)) / 2, y: Y - 18, 'font-size': 10.5, 'font-weight': 700, 'text-anchor': 'middle', fill: BEND }, l));
   });
   s.append(S('line', { x1: x(0) - 6, y1: Y, x2: x(1200) + 6, y2: Y, stroke: 'var(--faint)', 'stroke-width': 1.2 }));
-  const scale = new Set([0, 3, 5, 6, 7, 10, 12]);
+  const scale = new Set([...BLUES_STEPS, 12]);
   for (let k = 0; k <= 12; k++) {
     const on = scale.has(k);
     s.append(S('line', { x1: x(k * 100), y1: Y - 5, x2: x(k * 100), y2: Y + 5, stroke: 'var(--mute)', 'stroke-width': 1.2 }),
