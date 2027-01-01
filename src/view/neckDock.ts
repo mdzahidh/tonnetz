@@ -251,7 +251,7 @@ const setPick = (c: TypedChord, what: string, n: number) => { if (!picks.has(c.n
 /** where each of the two chords was last seen: its box, and whether 12 frets up (F192). Turning back to a chord turns the neck back
  *  there; a chord not seen yet starts in the box on show. As the picks, kept for the two and in one key */
 const places = new Map<string, { box: number; up: boolean }>();
-let placedIn = '', seen = '';
+let placedIn = '', seen = '', seenFirst = false;   // (seenFirst: at Beginner, which has fewer shapes: another level looks again for a box with one, F382)
 
 // the neck's legend: a card from its button, as the help mark's (F66): closed at first; a click outside or Esc closes it
 /** the open legend card's placing, kept for the one observer below (the neck is drawn afresh on every change) */
@@ -472,11 +472,11 @@ export function renderDock(el: HTMLElement, o: DockInput) {
       if (!lies(now)) { const to = all.map((b, i) => ({ i, far: Math.abs(b.lo - now.lo) })).filter(x => lies(all[x.i])).sort((x, y) => x.far - y.far)[0]; if (to) { turnBox(to.i); high = false; } }
     }
     // (nor on an empty neck where another box has a shape of it: a box with none cannot be picked, F310)
-    if (on && on !== seen && !triadsOn && !allOn && !ask?.fresh) {
+    if (on && (on !== seen || beginner !== seenFirst) && !triadsOn && !allOn && !ask?.fresh) {
       const l = shapesInBoxes(c!, all, beginner), p = parts(c!), has = (i: number) => l[i].length > 0 || !!all[i].again && boxShapes(p.pcs, p.bass, p.optional, all[i].again!, p.voice, !beginner).length > 0, now = boxIndex();
       if (!has(now)) { const to = all.map((b, i) => ({ i, far: Math.abs(b.lo - all[now].lo) })).filter(x => has(x.i)).sort((x, y) => x.far - y.far)[0]; if (to) { turnBox(to.i); high = false; } }
     }
-    seen = on;
+    seen = on; seenFirst = beginner;
   }
   const bx = all[boxNow()];
   // a box comes again 12 frets up where the neck holds it whole (F35, F157; for the lowest, the 12th fret is its new nut):

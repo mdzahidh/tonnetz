@@ -453,8 +453,14 @@ describe('F310: open strings among notes up the neck, only where a box has no ot
           say(now.flat().filter(w => fs_(w) === fs_(v)).length === 1, 'twice'); } }); } }
     expect(bad.slice(0, 10)).toEqual([]); expect(n).toBeGreaterThan(300);
   }, 60000);
-  it('a chord with no open string in it has none, nor is one offered at the nut or past the 12th fret; at Beginner only a chord with no shape at all has one', () => {
+  it('a chord with no open string in it has none, nor is one offered at the nut or past the 12th fret; at Beginner only an open chord as charts write it, or a chord with no shape at all, has one (F382)', () => {
     const p = partsOf(get('F#')); for (const b of G) expect(openShape(p, b, false)).toBe(null); expect(openShape(partsOf(get('E')), { shape: '', lo: 11, hi: 14 }, false)).toBe(null); expect(openShape(partsOf(get('E')), { shape: '', lo: 0, hi: 4 }, false)).toBe(null);
-    for (let k = 0; k < 12; k++) { const bs = boxes(k, false), q = partsOf(get('Em')); expect(at('Em', bs, true)).toEqual(bs.map(b => boxShapes(q.pcs, q.bass, q.optional, b, q.voice, false).map(fs_))); }
+    for (let k = 0; k < 12; k++) for (const m of [false, true]) for (const n of ['C', 'A', 'G', 'E', 'D', 'Am', 'Em', 'Dm', 'E7', 'A7', 'Em7', 'Cmaj7']) { const bs = boxes(k, m), q = partsOf(get(n)), was = bs.map(b => boxShapes(q.pcs, q.bass, q.optional, b, q.voice, false).map(fs_)), now = shapesInBoxes(get(n), bs, true);
+      now.forEach((l, i) => { if (was[i].length) expect(l.map(fs_), `${n} in ${k}`).toEqual(was[i]); else for (const v of l) expect(standardness(v.frets), `${n} in ${k}: ${fs_(v)}`).toBe(2); }); }
+  });
+  it('a Beginner has the open chord wherever the other levels have it: E in G♭ is 022100, never only x76454 (F382)', () => {
+    for (let k = 0; k < 12; k++) for (const m of [false, true]) for (const [n, grip] of [['C', 'x32010'], ['A', 'x02220'], ['G', '320003'], ['E', '022100'], ['D', 'xx0232'], ['Am', 'x02210'], ['Em', '022000'], ['Dm', 'xx0231']]) {
+      const has = (b: boolean) => at(n, boxes(k, m), b).flat().includes(grip); expect(has(true), `${n} in ${k}${m ? 'm' : ''}`).toBe(has(false)); }
+    expect(at('E', boxes(6, false), true)[0]).toEqual(['022100']);
   });
 });

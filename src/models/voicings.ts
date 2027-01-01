@@ -336,11 +336,12 @@ export function openShape(p: ReturnType<typeof partsOf>, b: Box, seventh: boolea
   return best && (best as [number, Voicing])[1];
 }
 /** a chord's shapes in each of the key's boxes, as the neck offers them; a box that has none, here or 12 frets up, takes the practical one
- *  with open strings, where there is one that no other box shows. At Beginner only a chord with no shape anywhere has it */
+ *  with open strings, where there is one that no other box shows. At Beginner only an open chord as charts write it (E 022100 in G♭, not x76454 up the neck: F382),
+ *  or the one shape of a chord that has no other anywhere */
 export function shapesInBoxes(c: TypedChord, bs: Box[], beginner: boolean): Voicing[][] {
   const p = partsOf(c), of = (b: Box) => boxShapes(p.pcs, p.bass, p.optional, b, p.voice, !beginner), out = bs.map(of), seventh = c.formula.some(f => /^[♭𝄫]?7$/.test(f));
-  if (beginner && out.some(l => l.length)) return out;
-  bs.forEach((b, i) => { if (out[i].length || b.again && of(b.again).length) return; const v = openShape(p, b, seventh); if (v && !out.some(l => l.some(w => fretString(w) === fretString(v)))) out[i] = [v]; });
+  const known = beginner && out.some(l => l.length);
+  bs.forEach((b, i) => { if (out[i].length || b.again && of(b.again).length) return; const v = openShape(p, b, seventh); if (v && (!known || standardness(v.frets) === 2) && !out.some(l => l.some(w => fretString(w) === fretString(v)))) out[i] = [v]; });
   return out;
 }
 
