@@ -262,6 +262,18 @@ export function renderMap(svg: SVGSVGElement, m: MapModel, enc: Encoding, L: Lay
   const P = geo ? geo.P : Pmap, id = geo ? (p: Pt) => idf(geo.wrap(p)) : idf;
   const pts = (q: Pt[]) => q.map(p => P(p).join(',')).join(' ');
   const nr = (p: Pt) => NR * (geo ? geo.noteScale(geo.wrap(p)) : 1);
+  // the rings round a note (F388): each stands outside the circle on a track of its own, whatever put it there, a light gap between one and the next;
+  // from the note out: the scale's own (0), the minor pentatonic (1), the major (2), a move's second chord (3), what is picked (4). Two of one color
+  // are one ring. So a pick stands outside what was there, and moves none of it
+  const RING_IN = 1.08, RING_GAP = 0.07; let stacking = false;
+  const restack = () => { if (!stacking) { stacking = true; queueMicrotask(stack); } };      // (before the page is drawn, once all that changed has)
+  const ring = (p: Pt, track: number, stroke: string, w = 0.16, cls = '', size = nr(p)) => { const [x, y] = P(p); restack();
+    return S('circle', { cx: x, cy: y, r: size * (RING_IN + w / 2), fill: 'none', stroke, 'stroke-width': size * w, 'data-ring': track, 'data-of': id(p), 'data-size': size, 'data-w': w, ...(cls ? { class: cls } : {}) }); };
+  function stack() {
+    stacking = false; const by = new Map<string, SVGElement[]>(); for (const e of root.querySelectorAll<SVGElement>('[data-ring]')) by.set(e.dataset.of!, [...(by.get(e.dataset.of!) ?? []), e]);
+    for (const es of by.values()) { let out = RING_IN; const at = new Map<string, number>();
+      for (const e of es.sort((a, b) => Number(a.dataset.ring) - Number(b.dataset.ring))) { const w = Number(e.dataset.w), c = getComputedStyle(e).stroke || e.getAttribute('stroke')!; if (!at.has(c)) { at.set(c, out + w / 2); out += w + RING_GAP; } e.setAttribute('r', String(Number(e.dataset.size) * at.get(c)!)); } }
+  }
   // (on the way to the rings, F23: nothing takes a click till they are in place)
   const rolling = !!geo && geo.bend !== undefined;
   svg.classList.toggle('circling', rolling);
@@ -297,7 +309,7 @@ export function renderMap(svg: SVGSVGElement, m: MapModel, enc: Encoding, L: Lay
   const dimTri = new Map<string, SVGElement>(), dimNote = new Map<string, SVGElement>(), dimEdge: [SVGElement, string, string][] = [];
   let litSel: string[] = [], litMove: string[] = [];
   function relight() {
-    const lit = new Set([...litSel, ...litMove]), sel = new Set(litSel), mv = new Set(litMove);
+    restack(); const lit = new Set([...litSel, ...litMove]), sel = new Set(litSel), mv = new Set(litMove);
     dimTri.forEach((o, k) => { o.style.display = lit.has(k) ? 'none' : ''; });
     dimNote.forEach((g, k) => { g.style.opacity = lit.has(k) ? '' : '0.4'; });
     // a line comes forward with the chord it belongs to: both its notes in the same lit chord
@@ -643,7 +655,7 @@ export function renderMap(svg: SVGSVGElement, m: MapModel, enc: Encoding, L: Lay
     if (first !== spelled && (swapped || n.used && !beginner)) tips.unshift(`${first} on the guitar. On the lattice this point is ${spelled}, reached by another chain of 5ths and 3rds than ${first}`);
     if (tips.length) g.querySelector('circle')?.append(S('title', {}, tips.join('. ')));
     if (L.scale && !scaleNotes.has(id([n.a, n.b]))) { g.style.opacity = '0.4'; dimNote.set(id([n.a, n.b]), g); }
-    if (L.scale && n.tritoneEnd) g.append(S('circle', { cx: x, cy: y, r: NR * 1.14, fill: 'none', stroke: '#e53e3e', 'stroke-width': NR * 0.16 }));
+    if (L.scale && n.tritoneEnd) g.append(ring([n.a, n.b], 0, '#e53e3e', 0.16, '', NR));
     if (geo) { const k = geo.noteScale([n.a, n.b]); g.setAttribute('transform', `translate(${x} ${y}) scale(${k}) translate(${-x} ${-y})`); }
     // the home note: a red disc, as the neck's 1, whatever is picked (F387); the star is the home chord's
     if (n.root) homeDisc(g.querySelector('circle:not([fill="transparent"])'), g.querySelectorAll('text'));
@@ -707,7 +719,7 @@ export function renderMap(svg: SVGSVGElement, m: MapModel, enc: Encoding, L: Lay
     const g = S('g', { class: 'body', 'pointer-events': 'none' }), by = (u: Pt, w: Pt) => { const da = w[0] - u[0], db = w[1] - u[1]; return Math.abs(da) + Math.abs(db) === 1 || da * db === -1 && Math.abs(da) === 1; };
     q.forEach((u, i) => q.slice(i + 1).forEach((w, j) => q.slice(i + j + 2).forEach(z => { if (by(u, w) && by(w, z) && by(u, z))
       g.append(S('polygon', { points: [u, w, z].map(p => P(p).join(',')).join(' '), fill: PICK, 'fill-opacity': 0.14 })); })));
-    for (const p of q.filter(p => has.has(id(p)))) { const [x, y] = P(p); g.append(S('circle', { cx: x, cy: y, r: nr(p) * 1.16, fill: 'none', stroke: PICK, 'stroke-width': NR * 0.16 })); }
+    for (const p of q.filter(p => has.has(id(p)))) g.append(ring(p, 4, PICK));
     layer.append(g);
   }
   /** the name of a chord with no triangle, on a plate of its color halfway along its line, between the two rows of names
@@ -761,10 +773,7 @@ export function renderMap(svg: SVGSVGElement, m: MapModel, enc: Encoding, L: Lay
     svg.classList.toggle('selecting', !!p);
     const all = p ? [[p], ...twins([p])].flat() : [];
     litSel = all.map(id); relight(); wornSel = null; dress();
-    for (const u of all) {
-      const [x, y] = P(u);
-      gSel.append(S('circle', { cx: x, cy: y, r: nr(u) * 1.16, fill: 'none', stroke: PICK, 'stroke-width': NR * 0.16 }));
-    }
+    for (const u of all) gSel.append(ring(u, 4, PICK));
   }
   /** the chord drawn as the one chosen, said on the map itself: each view says what it drew, and the checks compare (UXC-9) */
   const says = (name = '') => { svg.dataset.on = name; };
@@ -861,7 +870,7 @@ export function renderMap(svg: SVGSVGElement, m: MapModel, enc: Encoding, L: Lay
     }
     for (const p of q.filter(on)) {
       const [x, y] = P(p);
-      gMove.append(S('circle', { cx: x, cy: y, r: nr(p) * 1.16, fill: 'none', stroke: ink, 'stroke-width': NR * 0.16 }));
+      gMove.append(ring(p, 3, ink));
     }
   }
   function transition(t: TransitionView | null) {
@@ -895,8 +904,7 @@ export function renderMap(svg: SVGSVGElement, m: MapModel, enc: Encoding, L: Lay
     here.forEach((u, i) => here.slice(i + 1).forEach((w, j) => here.slice(i + j + 2).forEach(z => { if (near1(u, w) && near1(w, z) && near1(u, z))
       gMoveBase.append(S('polygon', { points: [u, w, z].map(p => P(p).join(',')).join(' '), fill: mine, 'fill-opacity': 0.14 })); })));
     for (const p of here.filter(p => has.has(id(p)))) {
-      const [x, y] = P(p), both = other.some(u => id(u) === id(p));
-      gMove.append(S('circle', { cx: x, cy: y, r: nr(p) * (both ? 1.33 : 1.16), fill: 'none', stroke: mine, 'stroke-width': NR * 0.16 }));
+      gMove.append(ring(p, 4, mine));
     }
     const dim = t.shape.length >= 3 && t.shape[2][0] === 2 && t.shape[2][1] === -2;
     // its name, where the map's own label would not say it (a 7th or diminished chord)
@@ -1029,12 +1037,11 @@ export function renderMap(svg: SVGSVGElement, m: MapModel, enc: Encoding, L: Lay
   function scale(s: { five: number[]; major: boolean; raised: number | null }) {
     gBluesBase.replaceChildren(); gBlues.replaceChildren();
     const region = new Map(m.keyPlaces.flatMap(p => tri(...p)).map(p => [id(p), p] as [string, Pt])), five = [...region.values()].filter(p => s.five.includes(fret(p)));
-    const mark = (p: Pt, cls: string, r: number, look: Record<string, string | number>) => { const [x, y] = P(p); gBlues.append(S('circle', { class: cls, cx: x, cy: y, r: nr(p) * r, fill: 'none', ...look })); };
     // (bands along its runs of fifths on the flat map; on the circle its rings alone)
     if (!geo) for (const b of new Set(five.map(p => p[1]))) { const row = five.filter(p => p[1] === b).sort((u, w) => u[0] - w[0]);
       let run: Pt[] = []; for (const p of [...row, null]) { if (p && (!run.length || p[0] === run[run.length - 1][0] + 1)) { run.push(p); continue; } if (run.length > 1) gBluesBase.append(runBand(run, s.major)); run = p ? [p] : []; } }
-    for (const p of five) mark(p, 'five', s.major ? 1.36 : 1.2, { stroke: s.major ? MAJ : PENT, 'stroke-width': nr(p) * 0.11 });
-    if (s.raised !== null) for (const t of m.triangles.filter(t => ownV.includes(t.place.join()))) for (const p of tri(...t.place)) if (fret(p) === s.raised) mark(p, 'raised', 1.04, { stroke: 'var(--accent)', 'stroke-width': nr(p) * 0.13 });
+    for (const p of five) gBlues.append(ring(p, s.major ? 2 : 1, s.major ? MAJ : PENT, 0.11, 'five'));
+    if (s.raised !== null) for (const t of m.triangles.filter(t => ownV.includes(t.place.join()))) for (const p of tri(...t.place)) if (fret(p) === s.raised) gBlues.append(ring(p, 0, 'var(--accent)', 0.13, 'raised'));
     asked = new Set(five.map(id)); relight();
   }
   function blues(b: BluesOverlay | null): [number, number, number, number] | null {
@@ -1075,16 +1082,10 @@ export function renderMap(svg: SVGSVGElement, m: MapModel, enc: Encoding, L: Lay
     // the pentatonic: a broad blue band along each run of fifths, over the chords' fills
     if (b.pentatonic) for (const run of b.pentatonic) gBluesBase.append(runBand(run, false));
     // the pentatonic's notes: a blue ring on each, over the note circle
-    if (b.pentatonic) for (const p of new Set(b.pentatonic.flat().map(id))) {
-      const [x, y] = P(p.split(',').map(Number) as Pt);
-      gBlues.append(S('circle', { cx: x, cy: y, r: NR * 1.2, fill: 'none', stroke: PENT, 'stroke-width': NR * 0.11 }));
-    }
+    if (b.pentatonic) for (const p of new Set(b.pentatonic.flat().map(id))) gBlues.append(ring(p.split(',').map(Number) as Pt, 1, PENT, 0.11));
     // the major pentatonic: the same, in pink, its ring just outside the blue one (A and E are in both)
     if (b.major) for (const run of b.major) gBluesBase.append(runBand(run, true));
-    if (b.major) for (const p of new Set(b.major.flat().map(id))) {
-      const [x, y] = P(p.split(',').map(Number) as Pt);
-      gBlues.append(S('circle', { cx: x, cy: y, r: NR * 1.36, fill: 'none', stroke: MAJ, 'stroke-width': NR * 0.11 }));
-    }
+    if (b.major) for (const p of new Set(b.major.flat().map(id))) gBlues.append(ring(p.split(',').map(Number) as Pt, 2, MAJ, 0.11));
     // the lead: a badge on each pentatonic note, its harmonic number over the current chord (green) or X (orange)
     if (b.lead) for (const n of b.lead) {
       const [x, y] = P(n.pt), bx = x + NR * 0.8, by = y - NR * 0.8, col = n.mark === 'fit' ? '#15803d' : n.mark === 'blue' ? '#1d4ed8' : '#c2410c';

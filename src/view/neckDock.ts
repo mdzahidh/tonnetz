@@ -802,7 +802,8 @@ export function renderDock(el: HTMLElement, o: DockInput) {
   if (both) {
     const as = (ch: TypedChord, pc: number) => { const i = ch.notes.findIndex(n => pcOf(n) === pc); return i < 0 ? ['', ''] : [pretty(ch.notes[i]), ch.formula[i]]; };
     const dot = (s: number, f: number, cls: string, name: string, iv: string, tip: string) => { const g = S('g', { class: `sc-note tr ${cls}` });
-      g.append(S('title', {}, `${tip} (string ${6 - s}, fret ${f})`), S('circle', { cx: x(f), cy: y(s), r: DOT, class: 'sc-dot tr-dot' }), ...(cls === 'held' ? [S('circle', { cx: x(f), cy: y(s), r: DOT - 2.6, class: 'tr-in' })] : []),
+      g.append(S('title', {}, `${tip} (string ${6 - s}, fret ${f})`), S('circle', { cx: x(f), cy: y(s), r: cls === 'held' ? DOT + 1.1 : DOT, class: 'sc-dot tr-dot' }), ...(cls === 'held' ? [S('circle', { cx: x(f), cy: y(s), r: DOT - 2.3, class: 'tr-in' })] : []),   // (a light gap between the two, as on the map: F388)
+       
         S('text', { x: x(f), y: y(s) + (iv ? 1 : 4.5), class: 'sc-lab', 'text-anchor': 'middle' }, name), S('text', { x: x(f), y: y(s) + 8.2, class: 'sc-iv', 'text-anchor': 'middle' }, iv)); svg.append(g);
       if (pcAt(s, f) === homePc) homeStar(x(f), y(s), DOT); };
     for (const { s, from, to } of both.moves) {
@@ -920,7 +921,7 @@ export function renderDock(el: HTMLElement, o: DockInput) {
     if (!homeSeen && !rootSeen && !extra.length && !avoidSeen && !invTags.length && !both) return null;
     const sw = (...k: SVGElement[]) => { const g = S('svg', { class: 'sw', viewBox: '0 0 28 16', width: 28, height: 16, 'aria-hidden': 'true' }); g.append(...k); return g; };
     const item = (k: SVGElement, t: string) => H('span', { class: 'item' }, k, H('span', {}, t));
-    const ring = (cls: string) => sw(S('circle', { cx: 14, cy: 8, r: 6.5, class: `tr-key ${cls}` }), ...(cls === 'held' ? [S('circle', { cx: 14, cy: 8, r: 4, class: 'tr-in' })] : []));
+    const ring = (cls: string) => sw(S('circle', { cx: 14, cy: 8, r: 6.5, class: `tr-key ${cls}` }), ...(cls === 'held' ? [S('circle', { cx: 14, cy: 8, r: 3.3, class: 'tr-in' })] : []));
     const items = [
       ...(both ? [item(ring('from'), both.ca.name), item(ring('to'), both.cb.name), ...(both.moves.some(m => m.from === m.to) ? [item(ring('held'), 'the same note on the same string: it stays')] : []),
         ...(hand ? [item(sw(S('circle', { cx: 14, cy: 8, r: 6.6, class: 'fd-finger' }), S('text', { x: 14, y: 11.4, class: 'fd-finger-n', 'text-anchor': 'middle' }, '1')), 'the finger, in a usual fingering: 1 index, 2 middle, 3 ring, 4 little')] : []),

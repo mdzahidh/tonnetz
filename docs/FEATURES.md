@@ -204,7 +204,7 @@ these tables, so keep the format exactly.
 | move-card | A move's card: floats, drags, folds to its name (`lineDiagram.ts`, `main.ts`); its two ends in their colors, here and everywhere a move is drawn | MAP-21, MAP-27, MAP-24, MAP-25 |
 | key-panel | With nothing picked, the key itself: its chords by job, a short set of progressions by genre and ways to end a phrase to play, chords from outside, and the way to another key and back (`keyPanel.ts`, `changeKey.ts`) | PANEL-6, COMP-3 |
 | mode-home | A mode as home: the star, the numbers, the numerals, the progressions and the title all count from it (`modes.ts`) | THEORY-16, MAP-19 |
-| map-title | The map's top row: the home it counts from, named, and what acts on the map | MAP-19, MAP-20, MAP-22, MAP-30 |
+| map-title | The map's top row: the home it counts from, named, and what acts on the map | MAP-19, MAP-20, MAP-22, MAP-30, MAP-31 |
 | outside-labels | Numbers and numerals on what is lit outside the key (not yet built) | MAP-20 |
 | circle-of-fifths | The whole map bent into the circle of fifths, all of it as one piece, till its two ends meet, what is chosen going along (`rings.ts`, `bendWith.ts`) | MAP-2, MAP-5 |
 | map-halo | The lattice going on past the map's window, fading out: the window is a view on an endless plane (`mapView.ts`, F32) | MAP-10 |
