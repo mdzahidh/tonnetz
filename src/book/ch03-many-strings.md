@@ -187,9 +187,9 @@ The ear's plank-finding is forgiving. The chord still fuses, and the small miss 
 
 Against a platform on E1 = 41.20 Hz, the open E chord's three E strings are exact, its two B strings are 2.0¢ flat of planks 3 and 6, and its G♯ (207.65 Hz) is 13.7¢ sharp of plank 5 (206.02 Hz): 0.8 % in frequency. For comparison, the fret's ♭7 is 31.2¢ above harmonic 7: 1.8 %.
 
-{hearing research} Moore, Glasberg and Peters (1986) mistuned a single harmonic of a tone and asked when listeners heard it as a separate note: for most conditions, at between 1 % and 3 %. Below that it was absorbed into the one note.
+{hearing research} Moore, Glasberg and Peters (1986) mistuned one of the first six harmonics of a tone and asked when listeners heard it as a separate note: for most conditions, at between 1 % and 3 %. Below that it was absorbed into the one note.
 
-That was measured on one harmonic of one tone. Applying it to the notes of a chord is our extension. On it, the fretted major 3rd is inside the tolerance, and the fretted ♭7 against harmonic 7 is at its edge.
+That was measured on one harmonic of one tone, and never on the 7th. Applying it to the notes of a chord, and to harmonic 7, is our extension. On it, the fretted major 3rd is inside the tolerance, and the fretted ♭7 against harmonic 7 is at its edge.
 
 :::
 

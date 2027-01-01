@@ -108,7 +108,8 @@ Tuned to G's harmonics 4 : 5 : 6 : 7, G7 is harmonics 12 : 15 : 18 : 21 of C, si
 
 <!-- sources (checked 2026-12-15; moved here from Breakout B on 2026-12-17, F60):
 - "The term [limit] was devised by Harry Partch": https://en.wikipedia.org/wiki/Limit_(music) (reached as Odd_limit). The year 1949 for Genesis of a Music is the td article's, checked there.
-- Persichetti, *Twentieth-Century Harmony* (1961), chapter 1: perfect and imperfect consonances, mild dissonances (major 2nd, minor 7th) and sharp ones (minor 2nd, major 7th), the tritone set apart. Checked 2026-12-31 by a reviewer against a scanned copy's machine-read text (archive.org): “mild” and “sharp” dissonances, and the tritone apart as “ambiguous”.
+- Persichetti, *Twentieth-Century Harmony* (1961), chapter 1, p. 14, read 2027-01-01 in a scanned copy's text (https://archive.org/stream/943204/92491743-Vincent-Persichetti-Twentieth-Century-Harmony_djvu.txt): “minor seconds and major sevenths—sharp dissonances”, “major seconds and minor sevenths—mild dissonances”, “tritone … —ambiguous, can be either neutral or restless”. His consonances are “open” (5th, octave) and “soft” (3rds, 6ths): “perfect” and “imperfect” consonance are the textbooks' words, not his.
+- The rule for chords of different sizes: that every note of each chord is used is the usual definition of a voice leading, “each pitch of each chord appears in at least one pair” (Tymoczko, “Scale Theory, Serial Theory and Voice Leading”, Music Analysis 27/1, 2008, p. 4, read 2027-01-01). That only the smaller chord's notes double, and the prices, are this model's.
 - verify: the same against a printed copy of Twentieth-Century Harmony, ch. 1, before the professional review.
 - Every number: computed from src/core/cd.ts (vl, td, td12, etdFret). tests/bookReviewD.test.ts holds this page's numbers to the core.
 -->
