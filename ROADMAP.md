@@ -34,7 +34,7 @@ the app coherent. Nothing is deployed until all of them are built (Zahid, 2026-1
 D1 to D3, D5 and D7 are v0.2, with the Blues view's own way to pick, build and compare chords, and chords that come in half a
 beat early: finished on the branch `next`. v0.2 is the next public release, on Zahid's word (2026-12-27); the published
 version is tagged v0.1. v0.2 also has chords typed in a row, a
-capo, a page to print and songs kept by name (Zahid, 2026-12-31). v0.3 is, in this order (Zahid, 2026-12-31): D6, pasting chords, then D8 and D9, then D4, then notes one at a time (D17), a file's plucked parts and leads among them,
+capo, a page to print and songs kept by name (Zahid, 2026-12-31). Proposed as the first of v0.3, before anything is added: one owner for what is said of a chord ([ARCH](docs/ARCH.md) D9). v0.3 is, in this order (Zahid, 2026-12-31): D6, pasting chords, then D8 and D9, then D4, then notes one at a time (D17), a file's plucked parts and leads among them,
 and with them D11, since most second tracks are a lead or a bass, which are plucked; and D10, its place in the order to be settled when it is designed. D12 stands on its own and can come at any point among them. D13 goes with D4; D14 waits for its design. D15 is a decision to take early, before more is built on where songs are kept, and D16 with it. (Zahid, 2026-12-31: no server, neither for a teacher or a student to set up nor for us to keep, so D15 is now only whether the app is also installed. D17 and D18 make v0.3 a teacher's release; an order that puts them first is proposed, not yet agreed.)
 
 | | Milestone | What you can do then | How you judge it | Requirements |
