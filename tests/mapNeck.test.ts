@@ -4,7 +4,9 @@ import { fret, mod, tri } from '../src/core/cd';
 import { TUNING } from '../src/models/pitch';
 import { pcOf } from '../src/models/note';
 import { CHAIN, LAST, STRIP, TURN, allFourths, inversionOf, pointAt, spotAt, stepAt, stripAt, stripNames, triSpots, turnNames, turnSpot } from '../src/models/mapNeck';
-import { TAPE, laidAt, looseAt, stageAt } from '../src/book/figures/tapeNeck';
+import { END, TAPE, TURNS, flight, laidAt, placesOf, sceneAt } from '../src/book/figures/tapeNeck';
+import { HT, W, seen, toScene } from '../src/book/figures/neckPaint';
+import { OUTLINE, lane, neckMesh, pastTuner, postOf, wire } from '../src/book/figures/neckShape';
 import { strip } from '../src/book/figures/mapNeck';
 
 const SPOTS = TUNING.flatMap((_, s) => Array.from({ length: 25 }, (_, f) => ({ s, f })));
@@ -42,14 +44,31 @@ describe('the map on the neck', () => {
     for (let f = LAST; f >= 0; f--) { const ns = turnNames(f), open = allFourths().map(pcOf); expect(pcOf(ns[TURN])).toBe(pcOf(turnNames(f - 1)[0])); ns.forEach((n, i) => { expect(pcOf(n)).toBe(mod(open[i] + f, 12)); if (i) expect(mod(pcOf(n) - pcOf(ns[i - 1]), 12)).toBe(7); });
       for (let i = 1; i <= TURN; i++) expect(mod(pcOf(turnNames(f - 1)[i - 1]) - pcOf(ns[i]), 12)).toBe(4); }       // (the band's upper edge, a major 3rd up, is the next turn's row)
   });
-  it('tuned as it is, the tape has every spot from the nut to the 12th fret once, each with its own note, and across a fret it ends on the note it began with', () => {
+  it('tuned as it is, the tape has every spot from the nut to the 3rd fret once, each with its own note, and across a fret it ends on the note it began with', () => {
     const seen = new Map<string, number>(); for (let t = CHAIN[0]; t <= CHAIN[1] + 1; t++) for (const [n, i] of [[Math.floor(t / TURN), t % TURN], ...(t % TURN ? [] : [[t / TURN - 1, TURN]])]) { if (n < 0 || (t > CHAIN[1])) continue; const q = turnSpot(n, i, true); expect(mod(TUNING[q.s] + q.f, 12)).toBe(pcOf(turnNames(LAST - n)[i])); seen.set(`${q.s}|${q.f}`, (seen.get(`${q.s}|${q.f}`) ?? 0) + 1); }
     for (let s = 0; s <= TURN; s++) for (let f = 0; f <= LAST; f++) expect(seen.get(`${s}|${f}`), `string ${s}, fret ${f}`).toBe(1); expect(seen.size).toBe(6 * (LAST + 1) + 2);
   });
-  it('the picture of the tape: each turn starts where its last note comes round to, its edge lies on the next turn, and at the end the top two strings have moved one fret and no other', () => {
-    expect(TAPE.length).toBe(LAST + 2); const near = (a: number[], b: number[]) => a.forEach((x, i) => expect(x).toBeCloseTo(b[i], 4));
-    for (let n = 0; n < LAST; n++) { for (let i = 1; i <= TURN; i++) near(laidAt(n, n * TURN + i - 1, 1, 0), laidAt(n + 1, (n + 1) * TURN + i - 1, 0, 0));
-      for (let i = 0; i <= TURN; i++) { near(laidAt(n + 1, (n + 1) * TURN + i, 0, 1), i < 2 ? laidAt(n, n * TURN + i, 0, 0) : laidAt(n + 1, (n + 1) * TURN + i, 0, 0)); }
-      for (const h of [1, 3]) near(looseAt((n + 1) * TURN + h, 0, { ...stageAt(n + 1.5), laid: n, round: 1 }), laidAt(n + 1, (n + 1) * TURN + h, 0, 0)); }
+  const REST = { yaw: 0, pitch: 0 };
+  it('the strips in space: one to a fret; each is laid edge to edge on the next, which starts on the note it ends on; on its way it leaves the map and ends where it is laid; at the end strings 1 and 2 have moved one fret and no other', () => {
+    expect(TAPE.length).toBe(LAST + 1); const near = (a: number[], b: number[], d = 4) => a.forEach((x, i) => expect(x).toBeCloseTo(b[i], d)), gap = (a: number[], b: number[]) => Math.hypot(...a.map((x, i) => x - b[i]));
+    for (let n = 0; n <= LAST; n++) { const { notes } = TAPE[n], row = notes.filter(y => !y.b).map(y => y.name), fly = flight(n, 1, 0), off = flight(n, 0, 0); expect(row).toEqual(turnNames(LAST - n)); if (n < LAST) { expect(pcOf(TAPE[n + 1].notes.find(y => !y.b && !y.i)!.name)).toBe(pcOf(row[TURN])); expect(notes.filter(y => y.b).map(y => y.name)).toEqual(turnNames(LAST - n - 1)); }
+      for (let i = 0; i <= TURN; i++) { near(fly(i, 0), laidAt(n, i, 0, 0)); if (n < LAST) near(laidAt(n, i, 1, 0), laidAt(n + 1, i, 0, 0)); if (n) near(laidAt(n, i, 0, 1), i < 2 ? laidAt(n - 1, i, 0, 0) : laidAt(n, i, 0, 0)); if (i) expect(gap(off(i, 0), off(i - 1, 0))).toBeCloseTo(gap(off(1, 1), off(0, 1)), 4); }
+      for (let q = 0; q < 1; q += 0.02) { const a = flight(n, q, 0), b = flight(n, q + 0.02, 0); for (const i of [0, 5]) for (const c of [0, 1]) expect(gap(a(i, c), b(i, c)), `strip ${n}, ${q.toFixed(2)}`).toBeLessThan(26); } }      // (it never jumps)
+  });
+  it('the strip on its way starts exactly where the map had it, and the map has a hole there; while it flies and after, no note of the neck is missing; at the end the map is whole, and each spot of the neck has its own note and no other', () => {
+    const start = sceneAt(0.021, 'C').faces.filter(f => f.kind === 1), home = sceneAt(0, 'C').faces.filter(f => f.kind === 0); expect(start.length).toBeGreaterThan(0); const corner = flight(0, 0, 0)(1, 0); expect(home.some(f => f.p.some(q => Math.hypot(q[0] - corner[0], q[1] - corner[1], q[2] - corner[2]) < 0.05))).toBe(true);
+    expect(sceneAt(0, 'C').faces.some(f => f.tear)).toBe(false); expect(sceneAt(1, 'C').faces.filter(f => f.kind === 0 && f.tear).every(f => f.tear!.lo > 4)).toBe(true);
+    for (let k = 1; k <= TURNS; k++) { const on = sceneAt(k, 'C').marks.filter(m => m.pull === 5); expect(new Set(on.map(m => m.p.map(x => x.toFixed(2)).join())).size).toBe(on.length); }
+    const s = sceneAt(END, 'C'), on = s.marks.filter(m => m.pull === 5), at = on.map(m => { const hits = TUNING.flatMap((_, g) => Array.from({ length: LAST + 2 }, (_, f) => ({ s: g, f }))).filter(({ s: g, f }) => { const x = f ? (wire(f - 1) + wire(f)) / 2 + 1 : -10, q = toScene([x, lane(5 - g, x), 2.7]); return Math.hypot(...q.map((v, i) => v - m.p[i])) < 0.01; }); expect(hits.length, m.name).toBe(1); expect(mod(TUNING[hits[0].s] + hits[0].f, 12)).toBe(pcOf(m.name)); return `${hits[0].s}|${hits[0].f}`; });
+    expect(new Set(at).size).toBe(26); expect(at.length).toBe(26); expect(s.faces.some(f => f.tear && !f.kind)).toBe(false); expect(s.bars.length).toBe(3 * placesOf('C').length); expect(placesOf('C').length).toBe(2);
+    const px = on.map(m => seen(m.p, REST)); px.forEach((a, i) => px.slice(0, i).forEach(b => expect(Math.hypot(a.x - b.x, a.y - b.y)).toBeGreaterThan(2 * 3.45 * Math.min(a.mm, b.mm) * 0.97)));
+  });
+  it('the neck is in true proportion: an inch between the tuners in a line about 15° off the strings, each string straight to its post; the picture at rest holds all of the headstock, the strings’ letters and every note', () => {
+    for (let i = 0; i < 5; i++) { const [a, b] = [postOf(i), postOf(i + 1)]; expect(Math.hypot(a[0] - b[0], a[1] - b[1])).toBeGreaterThan(25); expect(Math.hypot(a[0] - b[0], a[1] - b[1])).toBeLessThan(27); } const [p, q] = [postOf(0), postOf(5)], slope = (Math.atan2(p[1] - q[1], q[0] - p[0]) * 180) / Math.PI; expect(slope).toBeGreaterThan(14); expect(slope).toBeLessThan(17); for (let i = 0; i < 6; i++) expect(postOf(i)[1]).toBeCloseTo(lane(i, 0), 6);
+    const inside = (x: [number, number, number]) => { const { x: u, y: v } = seen(toScene(x), REST); expect(u).toBeGreaterThan(4); expect(u).toBeLessThan(W - 4); expect(v).toBeGreaterThan(150); expect(v).toBeLessThan(HT - 4); }; for (const [x, y] of OUTLINE) inside([x, y, -8]); for (let i = 0; i < 6; i++) inside(pastTuner(i, 42)); inside([wire(4) - 15, lane(0, 130), 3]);
+    const m = neckMesh(); expect(m.corners / 3).toBeLessThan(30000); expect(m.data.every(Number.isFinite)).toBe(true);
+    // (the headstock's face has no gap: its flat triangles cover the outline, less the rolled edge)
+    let face = 0; for (let i = 0; i < m.data.length; i += 24) { const d = m.data.subarray(i, i + 24); if ([2, 10, 18].every(j => Math.abs(d[j] + 8) < 1e-4) && d[5] > 0.999 && d[6] === 0) face += Math.abs((d[8] - d[0]) * (d[17] - d[1]) - (d[9] - d[1]) * (d[16] - d[0])) / 2; }
+    const head = OUTLINE.filter(q => q[0] < -26), area = Math.abs(head.reduce((t, q, i) => { const r = head[(i + 1) % head.length]; return t + q[0] * r[1] - r[0] * q[1]; }, 0)) / 2, round = head.reduce((t, q, i) => { const r = head[(i + 1) % head.length]; return t + Math.hypot(q[0] - r[0], q[1] - r[1]); }, 0); expect(Math.abs(face - (area - round * 1.6))).toBeLessThan(area * 0.02);
   });
 });

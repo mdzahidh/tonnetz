@@ -159,15 +159,18 @@
 .mn-ring { fill: none; stroke: var(--accent); stroke-width: 2.6; pointer-events: none; }
 .mn-shape { fill: var(--mv-from); fill-opacity: .45; stroke: var(--mv-from); stroke-width: 5; stroke-linejoin: round; cursor: pointer; }
 .book-fig-mapneck .book-btn-play { min-width: 128px; }
-/* tape-on-neck: a band of the map wound round the neck, clear as tape */
-.mn-tape { fill: var(--maj-soft); fill-opacity: .62; stroke: none; }
-.mn-tape.dn { fill: #a9c8fb; }
-.mn-tape.up { fill: #fbb9b1; }
-.mn-side { fill: #c08f4f; stroke: #8a5f2c; stroke-width: 1; }
-.mn-post { font-size: 13px; font-weight: 800; text-anchor: middle; fill: #2b2118; }
-.mn-post.other { fill: #b3261e; }
-.mn-fretno { font-size: 15px; font-weight: 600; text-anchor: middle; fill: var(--ink-2); }
-.mn-before .mn-e, .mn-behind .mn-e { stroke: #1f2a24; }
-.mn-e.fifth.next { opacity: .5; }
-.book-fig-tape .mn-before .mn-n text, .book-fig-tape .mn-behind .mn-n text { font-size: 10.8px; }
+/* tape-on-neck: the map, its strips and the neck in space (a canvas), or in plain lines where there is no WebGL */
+.book-fig-tape > :is(canvas, svg) { display: block; width: 100%; height: auto; aspect-ratio: 560 / 446; cursor: grab; touch-action: pan-y; border-radius: 8px; }
+.book-fig-tape > .turning { cursor: grabbing; }
 .book-fig-tape .book-btn-play { min-width: 128px; }
+.book-neck-front { margin-left: auto; }
+.book-neck-front[hidden] { display: none; }
+.mn-wood polygon { fill: #eccb93; stroke: #8a5f2c; }
+.mn-wood line { stroke: #6f6a60; }
+.mn-tape { fill-opacity: .8; }
+.mn-t:is(polygon) { fill: var(--min-soft); stroke: var(--map-ink); stroke-width: .8; }
+.mn-t.up:is(polygon) { fill: var(--maj-soft); }
+.mn-t.lit:is(polygon) { fill: var(--mv-from); fill-opacity: .5; }
+.mn-bar { stroke: var(--mv-from); stroke-width: 5; stroke-linecap: round; }
+.mn-post { font-weight: 800; text-anchor: middle; fill: var(--map-ink); }
+.mn-post.other { fill: #b3261e; }

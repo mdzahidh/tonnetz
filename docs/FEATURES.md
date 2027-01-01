@@ -177,7 +177,7 @@ these tables, so keep the format exactly.
 | book-figures-3 | The figures and sounds of Parts III to V and the breakouts (Chapters 14 to 22, A, B): the flip of a chord's triangle, the move diagram, the triads on a string set, the dominant of each chord, the shared tritone, the chords by notes kept, the two rulers, the five boxes and one box, the chord in each box, the chord scale, the added note, the upper triads, the 12 bars, the blues box (built, bends), the fit of each note, the guide tones; the platform's forms of C and its A7; fifteen play buttons, a held note ringing while another moves and the curl's late glide (`figures/partThree.ts`, `partFive.ts`, `listen35.ts`) | KB-15 |
 | book-torus | The whole map rolling up into a tube and then a torus, in 3D, turned by hand (`figures/torus3d.ts`, `sheet3d.ts`), offered by the ⓘ of the circle of fifths | KB-22 |
 | book-map-on-neck | The map's rows of 5ths laid on a maple neck, one fret at a time (`figures/mapNeck.ts`, `models/mapNeck.ts`) | KB-23 |
-| book-tape-on-neck | A band of the map wound round the neck like clear tape, in 3D, one turn to a fret, and each triangle's inversion (`figures/tapeNeck.ts`, `models/mapNeck.ts`) | KB-24 |
+| book-tape-on-neck | A strip of the map torn out and taped onto a maple neck in 3D, one fret at a time, then the two top strings tuned, and each triangle's inversion (`figures/tapeNeck.ts`, `neckShape.ts`, `neckPaint.ts`, `turning.ts`, `models/mapNeck.ts`) | KB-24 |
 
 ### PANEL — The chord look-up
 

@@ -9,6 +9,7 @@ import { plainName } from '../../models/note';
 import type { Level } from '../book';
 import { bar, button, choice, frame, icon, ICON, readout, still, svgBox } from './kit';
 import { camera, covered, glPainter, holding, NOTES, onSheet, project, rimOf, seen, surface, TRIS, type Painter, type Shot, type V3, type View, type Way } from './sheet3d';
+import { turnable } from './turning';
 import type { BookState } from './state';
 
 const PAUSE = 'M5.5 3.2v9.6M10.5 3.2v9.6', LABEL = 'The map of the app, twelve 5ths across and three major 3rds up, rolling up into a tube and then a ring. Arrow keys turn it.';
@@ -39,9 +40,9 @@ const SAID: Record<Exclude<Way, 'all'>, (closed: boolean) => string> = {
 };
 
 export function torus3d(_st: BookState | null, p: Record<string, string>, _level: Level): HTMLElement {
-  let t = 0, goal: number | null = null, yaw = 0, pitch = 0, vy = 0, vp = 0, lit = 0, way: Way = WAYS.some(([w]) => w === p.way) ? (p.way as Way) : 'all', raf = 0, then = 0, onScreen = typeof IntersectionObserver !== 'function';
+  let t = 0, goal: number | null = null, lit = 0, way: Way = WAYS.some(([w]) => w === p.way) ? (p.way as Way) : 'all', raf = 0, then = 0, onScreen = typeof IntersectionObserver !== 'function';
   const paint: Painter = glPainter(LABEL) ?? plainPainter(), el = paint.el, out = readout();
-  const now = (): View => { const at = rest(t); return { ...stage(t), yaw: at.yaw + yaw, pitch: Math.max(-1.5, Math.min(1.5, at.pitch + pitch)), lit, way }; };
+  const now = (): View => { const at = rest(t); return { ...stage(t), yaw: at.yaw + hand.yaw, pitch: Math.max(-1.5, Math.min(1.5, at.pitch + hand.pitch)), lit, way }; };
   const say = () => {
     const home = plainName(NOTES.find(n => n.pc === lit)!.name), closed = t > JOINED - 0.01;
     const s = `${t < 0.015 ? 'Flat, as the app draws it.' : t < ROLLED - 0.01 ? 'The top and bottom rows come round to meet: they are the same notes.' : t < RISEN + 0.02 ? 'A tube: three major 3rds up is an octave, the same note.' : !closed ? 'The tube’s ends come round to meet: they are the same notes, twelve 5ths apart.' : 'A torus: no edge anywhere.'} ${way === 'all' ? `${home} is lit in its three places.` : SAID[way](closed)}`;
@@ -52,11 +53,10 @@ export function torus3d(_st: BookState | null, p: Record<string, string>, _level
   const step = (at: number) => {
     raf = 0; const dt = Math.min(0.05, (at - then) / 1000); then = at;
     if (goal !== null) { const d = goal - t, m = dt / (2 * SECS); t = Math.abs(d) <= m ? goal : t + Math.sign(d) * m; if (t === goal) { goal = null; label(); } }
-    if (!from && (vy || vp)) { yaw += vy * dt; pitch += vp * dt; const k = Math.exp(-dt * 4); vy *= k; vp *= k; if (Math.hypot(vy, vp) < 0.02) vy = vp = 0; settle(); }
-    draw(); if (goal !== null || vy || vp) kick(false);
+    hand.run(dt);
+    draw(); if (goal !== null || hand.moving()) kick(false);
   };
   const kick = (fresh = true) => { if (raf || !onScreen) return; if (fresh) then = performance.now(); raf = requestAnimationFrame(step); };
-  const settle = () => { const r = rest(t).pitch; pitch = Math.max(-1.5 - r, Math.min(1.5 - r, pitch)); };
   const play = button('Roll it up', ICON.play, () => {
     if (goal !== null) goal = null;
     else if (still()) t = t >= 1 ? 0 : t < RISEN ? RISEN : 1;        // (less motion asked for: from one shape to the next, at once)
@@ -66,17 +66,11 @@ export function torus3d(_st: BookState | null, p: Record<string, string>, _level
   const slide = H('input', { type: 'range', min: 0, max: 1000, value: 0, 'aria-label': 'Roll the map up: flat, then a tube, then a ring' }) as HTMLInputElement;
   slide.addEventListener('input', () => { goal = null; t = Number(slide.value) / 1000; label(); draw(); });
   const lines = choice('Lines', WAYS, way, w => { way = w; draw(); });
-  // a drag turns it, and it runs on a little; a click lights a note. (Up and down on a touch screen scrolls the page)
-  let from: { x: number; y: number; yaw: number; pitch: number; moved: boolean; at: number } | null = null;
-  el.addEventListener('pointerdown', ev => { const e = ev as PointerEvent; from = { x: e.clientX, y: e.clientY, yaw, pitch, moved: false, at: e.timeStamp }; vy = vp = 0; try { el.setPointerCapture(e.pointerId); } catch { /* a synthetic pointer */ } });
-  el.addEventListener('pointermove', ev => { const e = ev as PointerEvent; if (!from) return; const dx = e.clientX - from.x, dy = e.clientY - from.y; if (Math.hypot(dx, dy) > 4) from.moved = true; if (!from.moved) return;
-    const s = Math.max(0.008, (e.timeStamp - from.at) / 1000), y0 = yaw, p0 = pitch; from.at = e.timeStamp; yaw = from.yaw + dx * 0.009; pitch = from.pitch + dy * 0.009; settle(); vy = mix(vy, (yaw - y0) / s, 0.5); vp = mix(vp, (pitch - p0) / s, 0.5); el.classList.add('turning'); kick(); });
-  const end = (e: PointerEvent, take: boolean) => { const f = from; from = null; el.classList.remove('turning'); if (!f) return; if (still() || e.timeStamp - f.at > 80) vy = vp = 0; if (take && !f.moved) pick(e); kick(); };
-  el.addEventListener('pointerup', e => end(e as PointerEvent, true)); el.addEventListener('pointercancel', e => end(e as PointerEvent, false));
+  // a drag turns it; a click lights a note
   const pick = (e: PointerEvent) => { const r = el.getBoundingClientRect(), aspect = r.width / r.height, v = now(), c = camera(v, shot(t, aspect));
     const near = seen(v, c, aspect).map(q => ({ q, d: Math.hypot(((q.x + 1) / 2) * r.width - (e.clientX - r.left), ((1 - q.y) / 2) * r.height - (e.clientY - r.top)) })).filter(q => q.d < Math.max(14, r.width * 0.03)).sort((a, b) => a.d - b.d).find(({ q }) => !covered(v, c, aspect, [q.x, q.y, q.z]));
     if (near) { lit = near.q.n.pc; way = 'all'; lines.set('all'); } };
-  el.addEventListener('keydown', ev => { const e = ev as KeyboardEvent, d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key]; if (!d) return; e.preventDefault(); e.stopPropagation(); yaw += d[0] * 0.15; pitch += d[1] * 0.15; settle(); kick(); });
+  const hand = turnable(el, { limit: () => { const r = rest(t).pitch; return [-1.5 - r, 1.5 - r]; }, kick: () => kick(), click: pick });
   if (typeof IntersectionObserver === 'function') new IntersectionObserver(es => { onScreen = es.at(-1)!.isIntersecting; if (onScreen) { paint.stale(); kick(); } else setTimeout(() => { if (!el.isConnected) paint.free(); }, 1000); }).observe(el);
   if (typeof ResizeObserver === 'function') new ResizeObserver(() => kick()).observe(el);
   matchMedia?.('(prefers-color-scheme: dark)').addEventListener?.('change', () => { paint.stale(); kick(); });
