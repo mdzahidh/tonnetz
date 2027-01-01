@@ -51,8 +51,8 @@ programs, MIDI for the rest.
 ### Open a song you have
 
 Drop a Guitar Pro file (versions 3 to 8) or a MusicXML file on the page. Its chords come into the Composer with their
-lengths and repeats, in the shapes the tab uses. The melody, the solos and the strumming stay behind, and one line tells you anything that
-differs from the file. The file is read in your browser and sent nowhere.
+lengths, repeats and strumming, in the shapes the tab uses. The melody and the solos stay behind, and one line tells you
+anything that differs from the file. The file is read in your browser and sent nowhere.
 
 ### See where a chord goes
 
