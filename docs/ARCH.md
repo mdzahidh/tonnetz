@@ -261,7 +261,8 @@ time, and no server stands behind it. GitHub Pages hosts it as it is.
 alone, as a small service beside the static page, and the app must still work in full without it.
 
 **To be looked at again for v0.3 (Zahid, 2026-12-31):** whether the app is also installed, as an app of its own, and whether
-songs are kept on a server as well as in the browser (D15 in the roadmap). Until that is decided, D1 stands as written.
+songs are kept on a server as well as in the browser (D15 in the roadmap). His leaning is none: songs are small, and a
+lesson at a distance (D16) can go from one browser to the other. Until that is decided, D1 stands as written.
 
 **What keeps the door open at no cost today:** state stays serializable (a key, a view, a chord, a level and,
 later, a progression can be written as an address or a file), and the theory stays in pure modules with no
