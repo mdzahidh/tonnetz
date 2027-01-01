@@ -3,7 +3,7 @@
 // Without a barline each chord has a bar, or what is left of the one the marker stands in; a number after a chord is its beats
 // ("Dm7 2 G7 2"), a slash one beat more ("Dm7 / G7 /"). Between barlines the chords of a bar share it: two in 4/4 are two beats
 // each, of three the first has two. % is the bar before once more, N.C. or - a rest.
-import { readChord } from './chordText';
+import { readChord } from '../models/chordText';
 import { HALF, LONGEST, type Slot } from './song';
 
 export interface Where { /** the beats of a bar here, and what is left of the one the marker stands in */ meter: number; left: number; /** the chord before the marker, for a % at the start */ before?: Slot }

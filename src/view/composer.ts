@@ -4,12 +4,13 @@
 // and the panel gives it to whoever asks (G12). The chord chosen here is the chord chosen everywhere (F136): the map, the
 // neck and the panel follow. Kept in the address, so a link holds it, and in the browser.
 import { mod } from '../core/cd';
-import { beginnerChordName, chordOf, type Level } from './chordRead';
-import type { TypedChord } from './chordText';
+import { calledIn } from '../models/naming';
+import { chordOf, type TypedChord } from '../models/chordText';
+import type { Level } from './chordRead';
 import type { Fit } from './fits';
 import { fitSaid } from './plainWords';
-import type { Frets } from './grips';
-import { tonicName } from './homeMap';
+import type { Frets } from '../models/grips';
+import { tonicName, type Key } from '../models/scales';
 import { openMenu, type Item, type Steps } from './ctxMenu';
 import { onMenu, type At } from './menu';
 import { playShape, playSong } from './play';
@@ -17,7 +18,8 @@ import { popup } from './popup';
 import { addIcon, playIcon, sameChord } from './progRow';
 import { isMeter, METERS, onBar, type Bars, inRows } from './bars';
 import { landsOn, openUp, shapesLost, barsOf, beatsSaid, BPM, canPush, change, clear, heardAs, clearSpan, cutLoose, gripOf, HALF, holdsOn, isTriad, lengthOf, LONGEST, meterRun, meterSpan, moveInto, moveSong, moveSpan, heardAt, passAt, passes, passesOf, playedLength, push, put, putAt, putPassage, readSong, remove, removeRest, removeSpan, repeatAt, repeatBar, repeatPassage, repeatSpan, repeatTimes, setLength, setStart, keyIn, keyRuns, keySpan, unkeyed, slidBy, slotAt, split, startOf, strumSpan, TIMES, writeSong, type Repeat, type Slot, type Song } from './song';
-import { gripText, pitches, plays } from './instrument';
+import { gripText, plays } from '../models/instrument';
+import { pitches } from '../models/pitch';
 import { barIn, isOwn as isOwnStrum, isSilent, nameOf, patternOf, STRUM, strokes, strokeAt } from './strum';
 import { capo, capoFrom, CAPO_MOST, capoSays, DOWN_MOST, setCapo, stepsOf } from './capo';
 import type { FileKind } from './files';
@@ -25,13 +27,12 @@ import { isMacRight, keys, withCmd } from './keys';
 import type { Opened } from './openFile';
 import { soundNow } from './guitars';
 import { H, S } from './svg';
-import { pcOf, pretty } from './theory';
+import { pcOf, pretty, halfStepsUp } from '../models/note';
 import { laidOut, soundOf, timed } from './timed';
 import { readRow, roomIn } from './typed';
 import { gather, packed, unpacked, agoSaid, calledBy, newId, shelf, shelve, unshelve, type Kept } from './shelf';
 import { download } from './download';
 import { keysOf, type Stretch } from './songKeys';
-import type { Key } from './transitions';
 
 export interface Offer { c: TypedChord; what: string }
 interface Host {
@@ -182,7 +183,7 @@ export function makeComposer(host: Host) {
   const unlap = () => { if (lap) { song = { ...song, at: lap.at }; far = lap.far; lap = null; } };
   const span = (): [number, number] => (lap ? [lap.a, lap.z] : far === null ? [song.at, song.at] : [Math.min(song.at, far), Math.max(song.at, far)]);
   const passage = () => { const [a, z] = span(); return song.slots.slice(a, z + 1); };
-  const called = (n: string) => { const { key, lv } = host.read(); return lv === 'beginner' ? beginnerChordName(n, key) : n; };
+  const called = (n: string) => { const { key, lv } = host.read(); return lv === 'beginner' ? calledIn(n, key) : n; };
   // where each beat stands: a bar is as wide as its shortest chord needs, so every name can be read
   const BEAT = 22, EDGE = 10;   // room at the left for the marker on the first beat
   let perBeat: number[] = [], barX: number[] = [EDGE], barL: number[] = [0];
@@ -426,7 +427,7 @@ export function makeComposer(host: Host) {
     m.addEventListener('change', () => { halt(); const n = Number(m.value); if (song.slots.some(s => s.meter)) { edit(x => meterSpan(x, ...meterRun(x.slots, Math.max(0, x.at)), n, meter), false); return; } meter = n; keep(); draw(); });
     const move = H('select', { class: 'cmove', 'aria-label': 'Move it to another key' }, H('option', { value: '' }, 'Move to another key …'),
       ...[...Array(11).keys()].map(i => host.tonicAt(mod(pcOf(key.tonic) + i + 1, 12))).map(t => H('option', { value: t }, host.called(t)))) as HTMLSelectElement;
-    move.addEventListener('change', () => { const t = move.value; if (!t) return; menu = null; const was = song.slots; intoKey(t); const lost = shapesLost(was, song.slots), at = capo() + mod(pcOf(t) - pcOf(key.tonic), 12); if (!lost) return;
+    move.addEventListener('change', () => { const t = move.value; if (!t) return; menu = null; const was = song.slots; intoKey(t); const lost = shapesLost(was, song.slots), at = capo() + halfStepsUp(key.tonic, t); if (!lost) return;
       // (shapes with an open string stay at the nut: said, with the way to keep them: F314)
       const keep1 = H('button', { type: 'button' }, `Keep the shapes: ${at > 0 ? 'c' + capoSays(at).slice(1) : at ? capoSays(at) : 'no capo'}`); keep1.addEventListener('click', () => { step(past, next); putCapo(at); file.hidden = true; host.changed(); el.focus({ preventScroll: true }); });
       tellFile(`${lost === 1 ? 'A shape' : `${lost} shapes`} you chose ${lost === 1 ? 'has' : 'have'} open strings and cannot move along the neck, so ${lost === 1 ? 'that chord has its' : 'those chords have their'} usual shape${lost === 1 ? '' : 's'} in ${host.called(t)}.`, ...(at <= CAPO_MOST ? [' ', keep1] : [])); });

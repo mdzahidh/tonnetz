@@ -3,13 +3,14 @@
 // whose map is its relative major's.
 import { MAJOR_FILL } from './mapView';
 import { FORMS, formChords, type BluesForm } from './bluesForms';
-import { atLeast, chordOf } from './chordRead';
-import type { TypedChord } from './chordText';
+import { atLeast } from './chordRead';
+import { chordOf, type TypedChord } from '../models/chordText';
 import { changeLine } from './hear';
 import { addButton, playButton, type PlayEvents } from './progRow';
 import { info } from './info';
 import { term } from './kbLink';
-import { INTERVALS, blues, fitOver, intervalNote, markOver, pcOf, pretty, practiceMoves, type BluesChord, type PracticeMove, type Reason } from './theory';
+import { INTERVALS, intervalNote, pcOf, pretty } from '../models/note';
+import { blues, fitOver, markOver, practiceMoves, type BluesChord, type PracticeMove, type Reason } from './theory';
 export { bluesWay, renderBluesChord, renderBluesWay } from './bluesChords';
 import { bluesMoves, type BluesMove, type BluesSub } from './bluesMoves';
 import { noteInBlues, chordInBlues, type Over } from './bluesContext';

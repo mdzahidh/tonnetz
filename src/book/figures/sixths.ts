@@ -1,9 +1,9 @@
 // The key's scale in 6ths on the G string and the top string (Chapter 18, neck-sixths and the sound sixths-walk):
 // pure, from the key's scale (spellUp) and the app's TUNING. tests/bookFigures3.test.ts checks it against the spec.
 import { mod } from '../../core/cd';
-import { TUNING } from '../../view/voicings';
-import { pcOf } from '../../view/theory';
-import { noteName, scaleOf } from '../keyTheory';
+import { TUNING, pitchName } from '../../models/pitch';
+import { pcOf } from '../../models/note';
+import { scaleOf } from '../keyTheory';
 
 /** the strings of the walk: the G string (3rd) under the high E (1st); the B string between is muted */
 export const LOW = 3, HIGH = 5, MUTED = 4;
@@ -31,7 +31,7 @@ export function sixthsOf(key: string, maxFret = 12): Sixth[] {
     const semis = mod(top - pcOf(lower), 12), low = top - semis, fl = low - TUNING[LOW];
     if (fl < 0) continue;
     const third = mod(pcOf(lower) - pcOf(upper), 12), dim = mod(pcOf(fifth) - pcOf(upper), 12) === 6;
-    out.push({ frets: [fl, f], midi: [low, top], names: [lower, upper], octaves: [noteName(low, sc), noteName(top, sc)], semis,
+    out.push({ frets: [fl, f], midi: [low, top], names: [lower, upper], octaves: [pitchName(low, sc), pitchName(top, sc)], semis,
       quality: semis === 9 ? 'major' : 'minor', chord: upper + (dim ? '°' : third === 3 ? 'm' : ''), third: third === 4 ? '3' : '♭3' });
   }
   return out;

@@ -2,12 +2,11 @@
 // The truth sweep, third part (F335, SAY-7): the page that compares two chords. What each note does, why a voice goes where it goes, the tritone, the
 // guide tones and the chords that can stand in for the first are worked out again here, for pairs of chords all over the key.
 import { describe, expect, it } from 'vitest';
-import { chordOf, type ChordCtx } from '../src/view/chordRead';
-import type { TypedChord } from '../src/view/chordText';
-import { nameIn } from '../src/view/naming';
-import { tonicName } from '../src/view/homeMap';
+import { chordOf, type TypedChord } from '../src/models/chordText';
+import type { ChordCtx } from '../src/view/chordRead';
+import { nameIn } from '../src/models/naming';
+import { tonicName, type Key } from '../src/models/scales';
 import { guideTones, readWay, renderWay, standIns, tritones, voiceReason, wayNotes } from '../src/view/wayPanel';
-import type { Key } from '../src/view/transitions';
 import { claims, mod, pc } from './claims';
 
 const ALL = process.env.TRUTH === 'full', SH = ['C', 'C♯', 'D', 'D♯', 'E', 'F', 'F♯', 'G', 'G♯', 'A', 'A♯', 'B'], SYMS = ['', 'm', '7', 'maj7', 'm7', 'ø7', '°7', 'sus4', '7♭9', '9', '+'];

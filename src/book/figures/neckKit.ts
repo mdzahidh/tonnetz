@@ -2,10 +2,8 @@
 // app draws it), its strings named, the nut, the frets numbered as the app numbers them, and layers for the figure's
 // own bands, lines and dots. Its own drawing, so a figure never moves the app's picked box.
 import { S } from '../../view/svg';
-import { STRING_NAMES } from '../../view/neck';
-import { TUNING } from '../../view/voicings';
-import { mod } from '../../core/cd';
-import { NAMES } from '../../core/cd';
+import { TUNING, STRING_NAMES } from '../../models/pitch';
+import { mod, NAMES } from '../../core/cd';
 
 export interface BookNeck {
   svg: SVGSVGElement;

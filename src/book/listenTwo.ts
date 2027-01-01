@@ -1,10 +1,11 @@
 // The play buttons of Part II (Chapters 9 to 13, Breakout A; docs/BOOK_FIGURES.md, "The sounds of Part II"): string
 // tones on the frets, chords strummed low to high over 0.15 s in the grips the chapters name (keyTheory.ts). Pure:
 // listen.ts adds these to the book's programs, and the strip under each button draws the same steps.
+import { midiHz } from '../models/pitch';
 import type { ListenTwoId } from './book';
 import type { Step } from './listen';
-import { gripOf, midiHz, rest, scaleOf, strum, strumGrip } from './keyTheory';
-import { pcOf } from '../view/theory';
+import { gripOf, rest, scaleOf, strum, strumGrip } from './keyTheory';
+import { pcOf } from '../models/note';
 import { spell } from '../core/cd';
 
 const C4 = 60;

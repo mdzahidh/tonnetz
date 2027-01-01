@@ -2,10 +2,10 @@
 // blues' root: a note by its interval (1 ♭3 4 …), a chord by its numeral (♭III, ii …). A note's fit over each of
 // the three chords is computed (its harmonic number in that root's series, as in the lead layer); the roles are
 // the standard ones of blues and jazz-blues practice.
-import { chordOf } from './chordRead';
-import type { TypedChord } from './chordText';
+import { chordOf, type TypedChord } from '../models/chordText';
 import { mod } from '../core/cd';
-import { INTERVALS, blues, harmonicOf, intervalNote, markOf, pcOf, plainName, pretty, spellUp, type BluesChord, type Interval, type Mark } from './theory';
+import { INTERVALS, intervalNote, pcOf, plainName, pretty, spellUp, type Interval, halfStepsUp, isDouble, lettersUp, degreeOver, standardDegree } from '../models/note';
+import { blues, harmonicOf, markOf, type BluesChord, type Mark } from './theory';
 
 const MINOR_PENTA = [0, 3, 5, 7, 10], BLUES_SCALE = [0, 3, 5, 6, 7, 10], MAJOR_PENTA = [0, 2, 4, 7, 9];
 
@@ -76,27 +76,26 @@ export interface ChordInBlues { numeral: string; role: string; tones: { name: st
 const LETTER = [0, 1, 1, 2, 2, 3, 4, 4, 5, 5, 6, 6];
 export function bluesTriadNames(root: string, pc: number, kind: '' | 'm'): [string, string, string] {
   const k = mod(pc - pcOf(root), 12), at = pretty(spellUp(root, LETTER[k], k));
-  const r = /𝄪|𝄫|♯♯|♭♭/.test(at) ? plainName(at) : at;
+  const r = isDouble(at) ? plainName(at) : at;
   return [r, pretty(spellUp(r, 2, kind ? 3 : 4)), pretty(spellUp(r, 4, 7))];
 }
 /** a note's interval above the root, named by its letter: D♯ over A is ♯4 (the 3rd of B), E♭ is ♭5, A♯ ♯1 (the 3rd
  *  of F♯, RR2F13) */
-const BY_LETTER: Record<string, string> = { '0,0': '1', '0,1': '♯1', '1,1': '♭2', '1,2': '2', '1,3': '♯2', '2,3': '♭3', '2,4': '3', '3,5': '4', '3,6': '♯4', '4,6': '♭5', '4,7': '5', '4,8': '♯5', '5,8': '♭6', '5,9': '6', '6,10': '♭7', '6,11': '7' };
-const byLetter = (root: string, n: string) => BY_LETTER[`${mod('CDEFGAB'.indexOf(n[0]) - 'CDEFGAB'.indexOf(root[0]), 7)},${mod(pcOf(n) - pcOf(root), 12)}`] ?? INTERVALS[mod(pcOf(n) - pcOf(root), 12)];
+const byLetter = (root: string, n: string) => { const d = degreeOver(root, n); return standardDegree(d) ? d : INTERVALS[halfStepsUp(root, n)]; };
 /** a triad (root, kind, its three notes) in the blues on `root` */
 export function chordInBlues(root: string, chordRoot: string, kind: '' | 'm', notes: string[]): ChordInBlues {
-  const k = mod(pcOf(chordRoot) - pcOf(root), 12), numeral = kind ? ROMAN[k].replace(/[IV]+/, s => s.toLowerCase()) : ROMAN[k];
+  const k = halfStepsUp(root, chordRoot), numeral = kind ? ROMAN[k].replace(/[IV]+/, s => s.toLowerCase()) : ROMAN[k];
   // (a chord whose root took its plain name, A for A♭'s ♭II B𝄫, is counted by sound, as its numeral is: A ♭2, not ♯1)
-  const plain = mod('CDEFGAB'.indexOf(chordRoot[0]) - 'CDEFGAB'.indexOf(root[0]), 7) !== LETTER[k];
+  const plain = lettersUp(root, chordRoot) !== LETTER[k];
   return {
     numeral, role: CHORD_ROLE[numeral] ?? '',
-    tones: notes.map(n => { const i = mod(pcOf(n) - pcOf(root), 12); return { name: n, interval: plain ? INTERVALS[i] : byLetter(root, n), minor: MINOR_PENTA.includes(i), major: MAJOR_PENTA.includes(i) }; }),
+    tones: notes.map(n => { const i = halfStepsUp(root, n); return { name: n, interval: plain ? INTERVALS[i] : byLetter(root, n), minor: MINOR_PENTA.includes(i), major: MAJOR_PENTA.includes(i) }; }),
   };
 }
 
 /** the Blues view counts degrees against the major scale (1 ♭3 4 5 ♭7), so its map writes the minor key's III, VI and
  *  VII as ♭III, ♭VI and ♭VII, as its panel does (R7F7) */
-export { countMinor as bluesNumeral } from './transitions';
+export { countMinor as bluesNumeral } from '../models/numerals';
 
 /** which of the three chords it is, exactly and over its root; -1: none */
 export const inThree = (root: string, c: TypedChord): number => blues(root).chords.findIndex(x => { const y = chordOf(x.name)!; return !c.bass && pcOf(y.root) === pcOf(c.root) && y.notes.length === c.notes.length && y.notes.every(n => c.notes.some(m => pcOf(m) === pcOf(n))); });

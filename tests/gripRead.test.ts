@@ -1,17 +1,17 @@
 // @vitest-environment happy-dom
 // A grip put on the neck by hand, read as a chord (F229; NECK-17).
 import { describe, expect, it } from 'vitest';
-import { chordOf } from '../src/view/chordRead';
+import { chordOf } from '../src/models/chordText';
 import { gripPlays, nameGrip, typedGrip } from '../src/view/gripRead';
-import { everyGrip } from '../src/view/grips';
-import { CHORD_TYPES } from '../src/view/notes';
+import { everyGrip } from '../src/models/grips';
+import { CHORD_TYPES } from '../src/models/chordTypes';
 import { heldBy, holds, inReach, keepFingers, putFinger, THUMB } from '../src/view/myFingers';
 import { fingerMoves } from '../src/view/shapeMoves';
 import { readSong, writeSong } from '../src/view/song';
-import { gripText, readGrip } from '../src/view/instrument';
-import { pcOf } from '../src/view/theory';
-import type { Key } from '../src/view/transitions';
-import { boxes, boxShapes, partsOf } from '../src/view/voicings';
+import { gripText, readGrip } from '../src/models/instrument';
+import { pcOf } from '../src/models/note';
+import type { Key } from '../src/models/scales';
+import { boxes, boxShapes, partsOf } from '../src/models/voicings';
 
 const spell: Key = { tonic: 'C', kind: '' };
 const read = (g: string, now?: string) => nameGrip(readGrip(g)!, spell, now ? chordOf(now) : null);

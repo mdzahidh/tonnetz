@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { boxes, chordShapeIn } from '../src/view/voicings';
+import { boxes, chordShapeIn, fingersFor, boxShapes, fretString as fs_, shapeOf, partsOf, misvoiced as mis_, playedTwice, shapeOf as shapeOfV, oddSplit, scaleInBox as sib35, LAST_FRET, openShape, shapesInBoxes } from '../src/models/voicings';
 
 // C major's boxes, nut first: C 0–3, A 2–6, G 4–8, E 7–10, D 9–13
 const C = boxes(0, false);
@@ -20,7 +20,6 @@ describe('the shape a chord takes in a box', () => {
   it('B♭ in C, off the key: the A shape at the nut (x13331)', () => expect(shapes(10, false)[0]).toBe('A'));
 });
 
-import { fingersFor } from '../src/view/voicings';
 // a chart as written, low E first ('x' muted), and the fingers guitar methods teach for it ('-' none)
 const chart = (s: string) => (s.includes('-') ? s.split('-') : [...s]).map(c => (c === 'x' ? null : Number(c)));
 const fingers = (s: string) => (fingersFor(chart(s)) ?? []).map(g => g ?? '-').join('');
@@ -46,7 +45,7 @@ describe('shapes no hand holds', () => {
     expect(fingersFor(chart('13-12-10-10-10-13'))).toBeNull();
   });
   it('so F, in the box at frets 9–13 (C major’s D box, F’s G shape), leads with 13-12-10-10-10-x (4 3 1 1 1)', async () => {
-    const { boxes, boxVoicings, fretString } = await import('../src/view/voicings');
+    const { boxes, boxVoicings, fretString } = await import('../src/models/voicings');
     const g = boxes(0, false).find(b => b.lo === 9)!;
     const vs = boxVoicings([5, 9, 0], 5, [], g).sort((a, z) => z.midi.length - a.midi.length || a.fingers - z.fingers);
     expect(vs.map(fretString)).not.toContain('13-12-10-10-10-13');
@@ -56,7 +55,6 @@ describe('shapes no hand holds', () => {
 
 // RR3.1 (G4): the standard open grips, the eight the playability test refused and those that led before, at the nut.
 // [name, pitch classes, bass, may leave out, added notes, the grip]
-import { boxShapes, fretString as fs_ } from '../src/view/voicings';
 const OPEN: [string, number[], number, number[], number[], string][] = [
   ['A7', [9, 1, 4, 7], 9, [4], [], 'x02020'], ['Gmaj7', [7, 11, 2, 6], 7, [2], [], '320002'], ['D6', [2, 6, 9, 11], 2, [], [11], 'xx0202'],
   ['Em6', [4, 7, 11, 1], 4, [], [1], '022020'], ['E7sus4', [4, 9, 11, 2], 4, [11], [9], '020200'], ['Bm7', [11, 2, 6, 9], 11, [6], [], 'x20202'],
@@ -86,7 +84,7 @@ describe('G4: the standard open grips lead at the nut', () => {
 });
 
 // RR3.2 (G5): no barre with notes two frets past it on both of its sides (Cmaj7 875557, A♭maj7 431113)
-import { CHORD_TYPES } from '../src/view/notes';
+import { CHORD_TYPES } from '../src/models/chordTypes';
 describe('G5: no fingering a hand cannot hold', () => {
   it('875557 and 431113 have no fingering; the dominant form 875556 has one (4 3 1 1 1 2)', () => {
     expect(fingersFor(chart('875557'))).toBeNull();
@@ -115,7 +113,6 @@ describe('G5: no fingering a hand cannot hold', () => {
 });
 
 // RR3.3 (G6): a shape is named from where its roots lie (CAGED: E 6 4 1, D 4 2, C 5 2, A 5 3, G 6 3 1)
-import { shapeOf } from '../src/view/voicings';
 const shapeOfChart = (s: string, root: number, minor = false) => {
   const fr = chart(s), midi = fr.flatMap((f, i) => (f === null ? [] : [[40, 45, 50, 55, 59, 64][i] + f]));
   return shapeOf({ frets: fr, midi, pos: 0, fingers: 0, barre: null }, root, minor);
@@ -135,8 +132,7 @@ describe('G6: a shape is named from where its roots lie', () => {
 });
 
 // RR3.5 (G8, G9, G10, G13): the grips and fingerings players use, from chords as typed
-import { partsOf } from '../src/view/voicings';
-import { readChord } from '../src/view/chordText';
+import { readChord, readChord as rc11, SYMBOLS } from '../src/models/chordText';
 const firstIn = (name: string, lo: number, hi: number) => {
   const r = readChord(name); if (!r.ok) throw new Error(name);
   const p = partsOf(r.chord), v = boxShapes(p.pcs, p.bass, p.optional, { shape: '', lo, hi }, p.voice)[0];
@@ -176,8 +172,7 @@ describe('G11: the shell grips are offered from Intermediate', () => {
 });
 
 // the fresh read of RR3 (RNA2, RNA3): a shape that breaks the rules of voicing is offered only if players are taught it
-import { misvoiced as mis_ } from '../src/view/voicings';
-import { standardness } from '../src/view/grips';
+import { standardness, isStandard, MOVABLE_GRIPS } from '../src/models/grips';
 describe('RNA2, RNA3: no badly voiced shape is offered unless it is a taught grip', () => {
   it('C13 in C major’s box at frets 4–8: 857556 (its 9 on the bass, its 13 under the 3rd and 7th) is not offered', () => {
     const r = readChord('C13'); if (!r.ok) throw new Error('C13');
@@ -218,10 +213,7 @@ describe('RNA5, RNA6, RNA8: grips and fingerings, as methods teach them', () => 
   });
 });
 
-import { playedTwice } from '../src/view/voicings';
-import { readChord as rc11 } from '../src/view/chordText';
-import { chordScale as cs11, triadsIn } from '../src/view/chordScale';
-import { isStandard } from '../src/view/grips';
+import { chordScale as cs11, triadsIn } from '../src/models/chordScale';
 import { NAMES as N11 } from '../src/core/cd';
 describe('the neck: triads, the box at the nut, grips (RR6.11)', () => {
   const get = (s: string) => { const r = rc11(s); if (!r.ok) throw new Error(s); return r.chord; };
@@ -284,8 +276,7 @@ const formOf = (fr: (number | null)[]) => {
   }
   return null;
 };
-import { shapeOf as shapeOfV } from '../src/view/voicings';
-import { pcOf } from '../src/view/theory';
+import { pcOf } from '../src/models/note';
 describe('RR2F1: a grip is named by its form, never by the box it sits in', () => {
   const named = (name: string, k: number, minor: boolean) => {
     const r = readChord(name); if (!r.ok) throw new Error(name);
@@ -319,8 +310,6 @@ describe('RR2F1: a grip is named by its form, never by the box it sits in', () =
   });
 });
 
-import { MOVABLE_GRIPS } from '../src/view/grips';
-import { oddSplit } from '../src/view/voicings';
 describe('RR2F2, RR2F3, RR2F5–RR2F8, RR2F15: the chart grips are offered, and fingered as charts finger them', () => {
   /** the shapes offered for a chord in a key's box (by its shape name), from Intermediate (shells on) or at Beginner */
   const inBox = (name: string, k: number, minor: boolean, box: string, shells = true) => {
@@ -417,7 +406,6 @@ describe('RR2F2, RR2F3, RR2F5–RR2F8, RR2F15: the chart grips are offered, and 
   });
 });
 
-import { scaleInBox as sib35, LAST_FRET } from '../src/view/voicings';
 describe('F35, F157: every box that is whole within 22 frets again, 12 frets up (NECK-4)', () => {
   const MAJ35 = [0, 2, 4, 5, 7, 9, 11], KEY35 = ['C', 'D♭', 'D', 'E♭', 'E', 'F', 'F♯', 'G', 'A♭', 'A', 'B♭', 'B'];
   it('in all 24 keys: the copy is the box moved exactly 12 frets, never cut; the lowest always has one, at the 12th or 13th; none is left out that would fit', () => {
@@ -446,8 +434,6 @@ describe('F35, F157: every box that is whole within 22 frets again, 12 frets up 
   });
 });
 
-import { openShape, shapesInBoxes } from '../src/view/voicings';
-import { SYMBOLS } from '../src/view/chordText';
 describe('F310: open strings among notes up the neck, only where a box has no other shape and a player would use it (VOIC-5)', () => {
   const get = (n: string) => { const r = readChord(n); if (!r.ok) throw new Error(n); return r.chord; }, G = boxes(7, false);
   const at = (n: string, bs = G, beginner = false) => shapesInBoxes(get(n), bs, beginner).map(l => l.map(fs_));

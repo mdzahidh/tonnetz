@@ -1,13 +1,15 @@
 // The chord panel's Beginner wording (no DOM): a chord type, a chord's job, a move's name and an outside chord's
 // heading, each in words a first-year student has, and each still true (requirement LVL-3, finding K35). A term the
 // level has not got (audit.json, beginner_jargon) appears in none of them; tests/plainWords.test.ts holds that.
-import { isDominant } from './facts';
+import { isDominant } from '../models/facts';
 import type { Fit } from './fits';
-import { AUTHENTIC, DECEPTIVE, MOVES, nameOf, named, type Move } from './moves';
-import { beginnerChordName, has, type Job } from './chordRead';
-import type { TypedChord } from './chordText';
-import { pcOf, spellUp } from './theory';
-import { borrowsLine, type Key } from './transitions';
+import { AUTHENTIC, DECEPTIVE, MOVES, nameOf, named, type Move } from '../models/moves';
+import { calledIn } from '../models/naming';
+import { has, type TypedChord } from '../models/chordText';
+import type { Job } from './chordRead';
+import { pcOf, spellUp, MAJOR, degreeOver, rootIn } from '../models/note';
+import { borrowsLine } from './transitions';
+import { type Key, MINOR } from '../models/scales';
 
 export const PLAIN_FN: Record<string, string> = {
   tonic: 'Restful: it shares notes with home and can stand in for it.', subdominant: 'Moves away from home.',
@@ -51,7 +53,7 @@ export const plainTerm = (t: string, home = false) => { const n = nameOf(t), p =
 /** the two ends of a row: the chord it starts on and the chord it lands on, with their notes, and the key's tonic */
 export interface MoveEnds { dir: 'in' | 'out'; from: string; to: string; fromNotes: string[]; toNotes: string[]; tonic: string }
 const WORD = ['no', 'one', 'two', 'three', 'four', 'five'];
-const rootOf = (name: string) => name.match(/^[A-G](?:𝄪|𝄫|♯♯|♭♭|[♯♭])?/)?.[0] ?? name;
+const rootOf = (name: string) => rootIn(name) || name;
 /** A row's Beginner name, true of the two chords as the row shows them (RR5.11). The table's name is written for two
  *  plain triads; a chord with more notes, or a move the other way, can make it false. Here every name that counts
  *  notes is counted again (RSA7), a sus is named by which way it moves (RSA5), a fall that is not a 5th is not called
@@ -81,7 +83,7 @@ export function plainMove(term: string, home: boolean, e: MoveEnds): string {
   if (named(term, 'Leading-tone exchange', 'L (leading-tone exchange)') && !(gone === 1 && come === 1)) return `A close neighbor: ${WORD[shared]} notes shared`;
   if (named(term, 'Relative major', 'Relative minor') && !(shared * 2 > Math.max(fp.size, tp.size))) return `Other mood: ${WORD[shared]} notes shared`;
   if (named(term, 'Borrowed subdominant', 'Borrowed ♭III', 'Borrowed ♭VI')) {
-    const minor = [0, 2, 3, 5, 7, 8, 10].map(s => (pcOf(e.tonic) + s) % 12);
+    const minor = MINOR.map(s => (pcOf(e.tonic) + s) % 12);
     return [...tp].every(x => minor.includes(x)) ? p : 'To a chord from outside the key';
   }
   // (beside the chord it pulls into, the name says whose pull chord it is)
@@ -110,16 +112,16 @@ export function plainJob(j: Job, c: TypedChord, key: Key): string {
   const w0 = j.why[0]?.head, src = j.why[0]?.src, bl = borrowsLine(key, c.notes);
   if (!w0) return 'It uses notes from outside the key.';
   if (w0 === 'Close by') return `${bl[0].toUpperCase()}${bl.slice(1)}.`;
-  const tgt = src?.is === 'dominant' ? beginnerChordName(spellUp(c.root, 3, 5) + src.q, key) : undefined;
+  const tgt = src?.is === 'dominant' ? calledIn(spellUp(c.root, 3, 5) + src.q, key) : undefined;
   // (the pull chord of a chord named on another letter than the chord's own 5th below: F A C is no pull chord of A♯,
   // whose is E♯ G𝄪 B♯; said less, RR2C4)
   if (tgt && tgt[0] !== spellUp(c.root, 3, 5)[0]) return 'It uses notes from outside the key.';
   // ("borrowed from C minor" only where C minor holds every note: B♭maj7 in C has A, C major's own, RR2C9)
-  const minor = [0, 2, 3, 5, 7, 8, 10].map(x => (pcOf(key.tonic) + x) % 12);
+  const minor = MINOR.map(x => (pcOf(key.tonic) + x) % 12);
   if (src?.is === 'borrowed' && !key.kind && !c.notes.every(n => minor.includes(pcOf(n)))) return `${bl[0].toUpperCase()}${bl.slice(1)}.`;
   // ("borrowed from A major" only where A major holds every note: D7 in A minor has C, so it is the major 4 chord of
   // folk and soul, not a borrowing: R7C6)
-  const major = [0, 2, 4, 5, 7, 9, 11].map(x => (pcOf(key.tonic) + x) % 12);
+  const major = MAJOR.map(x => (pcOf(key.tonic) + x) % 12);
   if (w0 === 'Dorian IV' && !c.notes.every(n => major.includes(pcOf(n)))) return `The major 4 chord of folk and soul: ${bl}.`;
   return `${plainHead(w0, key.tonic, tgt)}: ${bl}.`;
 }
@@ -130,10 +132,8 @@ export function plainJob(j: Job, c: TypedChord, key: Key): string {
  *  said in words, and a minor key's leading-tone chord is "on the raised 7th" */
 export function plainDegree(num: string, root: string, key: Key): string {
   if (!/^[♭♯]*(VII|VI|V|IV|III|II|I|vii|vi|v|iv|iii|ii|i)/.test(num)) return num;
-  const L = 'CDEFGAB', deg = (L.indexOf(root[0]) - L.indexOf(key.tonic[0]) + 7) % 7;
-  const acc = ((pcOf(root) - pcOf(key.tonic) - [0, 2, 4, 5, 7, 9, 11][deg]) % 12 + 18) % 12 - 6;
-  const n = (acc < 0 ? '♭'.repeat(-acc) : '♯'.repeat(acc)) + (deg + 1);
-  if (deg < 6) return `the ${n} chord`;
+  const n = degreeOver(key.tonic, root);
+  if (!n.endsWith('7')) return `the ${n} chord`;
   return n !== '7' ? `the chord on the ${n}` : key.kind ? 'the chord on the raised 7th' : 'the chord on the 7th degree';
 }
 /** its reasons, in one line: from the chord before, into the chord after; once where one progression in use holds both */

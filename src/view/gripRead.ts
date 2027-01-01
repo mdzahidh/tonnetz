@@ -3,15 +3,14 @@
 // chord (C7 x32310). It is never named for a root that does not sound. Pure: no DOM.
 import { mod } from '../core/cd';
 import { readNotes, sameNotes, toggleNote } from './chordBuild';
-import { chordOf } from './chordRead';
-import { ADDED, oddly, readChord, SYMBOLS, type TypedChord } from './chordText';
-import type { Frets } from './grips';
-import { pitches } from './instrument';
-import { nameIn } from './naming';
-import { CHORD_TYPES } from './notes';
-import { pcOf, pretty } from './theory';
-import type { Key } from './transitions';
-import { LAST_FRET, partsOf } from './voicings';
+import { chordOf, ADDED, oddly, readChord, SYMBOLS, type TypedChord } from '../models/chordText';
+import type { Frets } from '../models/grips';
+import { pitches } from '../models/pitch';
+import { nameIn } from '../models/naming';
+import { CHORD_TYPES } from '../models/chordTypes';
+import { pcOf, pretty, TWIN, USUAL } from '../models/note';
+import type { Key } from '../models/scales';
+import { LAST_FRET, partsOf } from '../models/voicings';
 
 export interface GripName {
   /** the chord, or where none is named its notes; null: fewer than two different notes */
@@ -48,8 +47,7 @@ const spelled = (c: TypedChord) => oddly(c.notes);
 const read1 = new Map<string, TypedChord | null>();
 const on = (root: string, sym: string): TypedChord | null => { const k = `${root} ${sym}`, was = read1.get(k); if (was !== undefined) return was; const r = readChord(root.replace(/♯/g, '#').replace(/♭/g, 'b') + sym.replace(/♯/g, '#').replace(/♭/g, 'b')), c = r.ok ? r.chord : null; read1.set(k, c); return c; };
 
-const PLAIN = ['C', 'C♯', 'D', 'E♭', 'E', 'F', 'F♯', 'G', 'A♭', 'A', 'B♭', 'B'], OTHER = ['', 'D♭', '', 'D♯', '', '', 'G♭', '', 'G♯', '', 'A♯', ''];
-const spell = (pc: number) => ({ name: PLAIN[pc], ...(OTHER[pc] ? { alt: OTHER[pc] } : {}) });
+const spell = (pc: number) => { const name = USUAL[pc], alt = TWIN[name]; return { name, ...(alt ? { alt } : {}) }; };
 /** The chord a shape plays: which chord it is by its notes alone, and its name by the one rule for names in a key (naming.ts), so a shape has the
  *  same name put on the strings by hand, read from a file, or picked on the map (F319). `now`: the chord whose shape is being changed: while the
  *  grip still plays it, it keeps its name */

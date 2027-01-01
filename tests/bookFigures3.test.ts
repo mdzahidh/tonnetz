@@ -5,7 +5,7 @@
 // main control answering.
 import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
-import { ALL_CHAPTERS, unbuilt } from '../src/book/book';
+import { ALL_CHAPTERS, unbuilt, CHAPTERS } from '../src/book/book';
 
 const hooks = (level: 'beginner' | 'intermediate' | 'advanced' = 'beginner') => ({ markdown: (t: string) => { const p = document.createElement('p'); p.textContent = t; return [p]; }, level, show() {}, go() {} });
 const PARTS = ['brA', 'ch14', 'ch15', 'ch24', 'ch16', 'brB', 'ch17', 'ch18', 'ch23', 'ch19', 'ch20', 'ch21', 'ch22'];
@@ -27,7 +27,7 @@ describe('Parts III to V in a page', () => {
 });
 
 import { PROGRAMS, voicesOf } from '../src/book/listen';
-import { PROGRAMS_35, CIRCLE, gripHz, midiHz } from '../src/book/listen35';
+import { PROGRAMS_35, CIRCLE, gripHz } from '../src/book/listen35';
 import { LISTENS_35 } from '../src/book/ids35';
 import { shares } from '../src/book/sound';
 import * as T from '../src/book/tuning';
@@ -37,7 +37,7 @@ import { triadIn } from '../src/book/figures/flip';
 import { formsOn, walkOn, SETS } from '../src/book/figures/neckTriads';
 import { dominantFor, sixOf, writtenFor } from '../src/book/figures/dominantOf';
 import { inKey } from '../src/view/transitions';
-import { pcOf } from '../src/view/theory';
+import { pcOf } from '../src/models/note';
 import { resolveOf, tritoneSides } from '../src/book/figures/sharedTritone';
 import { pullOf } from '../src/book/figures/tritonePull';
 import { rest, shot, place, stage } from '../src/book/figures/torus3d';
@@ -50,8 +50,7 @@ import { scaleOf, sevenths } from '../src/book/figures/chordScaleFig';
 import { ADDED, addedPairs, addedRoughness } from '../src/book/figures/addedNote';
 import { notesHz } from '../src/book/figures/platform';
 import { sixthsOf } from '../src/book/figures/sixths';
-import { TUNING } from '../src/view/voicings';
-import { CHAPTERS } from '../src/book/book';
+import { TUNING, midiHz } from '../src/models/pitch';
 
 const near = (a: number, b: number, d = 0.01) => expect(Math.abs(a - b), `${a} vs ${b}`).toBeLessThanOrEqual(d);
 const hz = (fs: number[]) => fs.map(f => +f.toFixed(2));

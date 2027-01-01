@@ -3,6 +3,7 @@
 // first six harmonics; here every note is given as an exact ratio (never found from fretted pitches), and a switch
 // picks among the chord's tunings: harmonic 7 or the key's F, the four kinds of 7th chord, the floor or the leading
 // tone added. "Pure / on the frets" shows each fretted note against its plank, its distance said in words.
+import { A4 } from '../../models/pitch';
 import { S } from '../../view/svg';
 import { ct, fretHz, nearA2, oddPart, platform, reduce, val, type Ratio, centsWords } from '../tuning';
 import { tone } from '../listen';
@@ -78,7 +79,7 @@ export function platformTwo(st: BookState, params: Record<string, string>): HTML
     playing = true; pb.sync(); const t = window.setTimeout(() => { playing = false; pb.sync(); }, 3000); st.onDispose(() => clearTimeout(t));
   }, () => playing);
   const find = button('Find the platform', null, () => {
-    const pl = ratioPlatform(pre, v), b = nearA2(pl.base), f = pure ? b : fretHz(Math.round(12 * Math.log2(b / 440)));
+    const pl = ratioPlatform(pre, v), b = nearA2(pl.base), f = pure ? b : fretHz(Math.round(12 * Math.log2(b / A4)));
     st.voice([{ amps: [], dur: 2.5, voices: [tone(f)] }]);
     draw(`The bottom note: ${pl.base.toFixed(2)} Hz (plank 1), played ${f.toFixed(2)} Hz. The notes stand on planks ${pl.planks.join(' : ')}.`, true);
   }, { cls: 'book-btn-main' });

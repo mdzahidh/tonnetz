@@ -3,12 +3,11 @@
 // arrow for each note that moves, labeled in frets; VL's pairing (transitions.ts voiceMoves). With key=, the two
 // numerals, from Intermediate. A click, or the play button, sounds the two chords close above the first one's root,
 // the held notes ringing through.
+import { midiHz } from '../../models/pitch';
 import { H } from '../../view/svg';
 import { lineDiagram, type LineMove } from '../../view/lineDiagram';
 import type { Level } from '../book';
-import type { Step } from '../listen';
-import { midiHz } from '../listen35';
-import { tone } from '../listen';
+import { type Step, tone } from '../listen';
 import { moveOf, movedMidi, numeralIn } from './chords35';
 import { frame, playButton, readout, bar } from './kit';
 import type { BookState } from './state';

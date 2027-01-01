@@ -2,22 +2,22 @@
 // string; a click on a note takes it off; a string is open or muted by its mark at the nut. What it makes is read as
 // the map's own Build reads its notes (gripRead.ts), and named as it changes. The map looks along; nothing is chosen until Done.
 import { withCmd } from './keys';
-import type { TypedChord } from './chordText';
+import type { TypedChord } from '../models/chordText';
 import { nameGrip, typedGrip, type GripName } from './gripRead';
-import type { Frets } from './grips';
+import type { Frets } from '../models/grips';
 import { hearButton } from './hear';
 import { onMenu } from './menu';
 import { fingerName, heldBy, holds, inReach, keepFingers, ownFingers, putFinger, THUMB, type Fingers } from './myFingers';
 import { neckFrame, pcAt, wire } from './neck';
 import { popup } from './popup';
 import { drawn } from './progRow';
-import { gripText } from './instrument';
+import { gripText } from '../models/instrument';
 import { H, S } from './svg';
 import './gripEdit.css';
-import { ordinal, pcOf, pretty } from './theory';
-import { boxes, LAST_FRET } from './voicings';
-import { noteIn } from './naming';
-import type { Key } from './transitions';
+import { ordinal, pcOf, pretty } from '../models/note';
+import { boxes, LAST_FRET } from '../models/voicings';
+import { noteIn } from '../models/naming';
+import type { Key } from '../models/scales';
 
 export interface GripHost {
   /** the key on the map: chords are named in it (naming.ts) */

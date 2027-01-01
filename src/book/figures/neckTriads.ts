@@ -3,13 +3,13 @@
 // through them: the notes two neighbors share stay lit, the note that moves carries its arrow and its frets. With one
 // chord only, the steps are that chord's forms up the neck, each named by its lowest note and, from Intermediate, its
 // inversion. A click on a shape sounds it.
+import { midiHz } from '../../models/pitch';
 import { H, S } from '../../view/svg';
 import { mod } from '../../core/cd';
-import { closeTriads, type NeckTriad } from '../../view/voicings';
+import { closeTriads, type NeckTriad } from '../../models/voicings';
 import { moves, triadName } from '../../view/theory';
-import { pcOf } from '../../view/theory';
+import { pcOf } from '../../models/note';
 import type { Level } from '../book';
-import { midiHz } from '../listen35';
 import { tone } from '../listen';
 import { ICON, bar, button, frame, pressable, readout } from './kit';
 import { bookNeck, midiAt, nameAt, neckDot } from './neckKit';

@@ -3,13 +3,12 @@
 // from the previous bar's two notes show how far each moved, in frets. Play runs the form in guide tones alone over a
 // quiet bass on the root (a plain tone); a switch puts B♭7 (the tritone substitute, ♭II7) in bar 12: the two notes
 // stay, the bass changes. The notes are found on the two strings, not typed in.
+import { midiHz } from '../../models/pitch';
 import { S } from '../../view/svg';
 import { mod } from '../../core/cd';
-import { pcOf, spellUp } from '../../view/theory';
+import { pcOf, spellUp } from '../../models/note';
 import type { Level } from '../book';
-import type { Step } from '../listen';
-import { tone } from '../listen';
-import { midiHz } from '../listen35';
+import { type Step, tone } from '../listen';
 import { bar, choice, frame, readout } from './kit';
 import { bookNeck, midiAt, neckDot } from './neckKit';
 import { BAR_S, bluesForm, bluesStrip, type BarChord } from './twelveBars';

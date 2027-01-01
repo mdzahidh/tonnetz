@@ -5,7 +5,7 @@
 // drawing of what joins what: the distances are the flat map's (SPEC §3) and no ring in space keeps them.
 // WebGL draws it (sheet3d.ts); a browser without it gets the same shape in plain lines (`plainPainter`).
 import { S, H } from '../../view/svg';
-import { plainName } from '../../view/theory';
+import { plainName } from '../../models/note';
 import type { Level } from '../book';
 import { bar, button, choice, frame, icon, ICON, readout, still, svgBox } from './kit';
 import { camera, covered, glPainter, holding, NOTES, onSheet, project, rimOf, seen, surface, TRIS, type Painter, type Shot, type V3, type View, type Way } from './sheet3d';

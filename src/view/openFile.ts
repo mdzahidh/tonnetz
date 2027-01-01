@@ -1,9 +1,9 @@
 // A file from another program opened in the Composer (F272, COMP-10): read in the browser, sent nowhere. Loaded when the user opens one.
 import { mod } from '../core/cd';
-import { tonicName } from './homeMap';
+import { tonicName } from '../models/scales';
 import { chordCount, songFrom, type Sheet, type Taken } from './sheet';
 import { keysOf, type Stretch } from './songKeys';
-import { pcOf } from './theory';
+import { pcOf } from '../models/note';
 import { sheetOfXml, textOf, unpack } from './sheetXml';
 
 export interface Opened { name: string; key: Sheet['key']; /** the parts that give chords, the one with most first */ parts: { name: string; chords: number; take: () => Taken & { /** the key the file says, by the shapes: over a capo a song that sounds in A is played in G (F314) */ key: Sheet['key']; /** the keys it is in, as the file writes them (`stated`) or else read from its chords; null: none stands out (F286) */ keys: Stretch[] | null; stated: boolean; /** the note on it, for the reader; `had`: a song stood there before */ said: (had: boolean) => string } }[] }

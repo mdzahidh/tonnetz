@@ -2,17 +2,13 @@
 // on the frets as guitarists grip them (each string's note from the grip, standard tuning, A4 = 440 Hz), a few pure
 // ones, each step labeled for the strip drawn under its button. Pure: listen.ts plays these and the strip draws them.
 // (No runtime import from listen.ts, which spreads these programs into its own: the string tone is made here too.)
+import { pitchName, midiHz, midiOf, pitches } from '../models/pitch';
 import type { Step, Voice } from './listen';
 import type { Listen35 } from './ids35';
 import { BRIDGE, N, pluck } from './modes';
-import { fretHz } from './tuning';
-import { STRUM, chordOf, noteName } from './keyTheory';
+import { STRUM, chordOf } from './keyTheory';
 import { sixthsOf, walkPair } from './figures/sixths';
 
-/** a fretted pitch by its MIDI number (A4 = 69 = 440 Hz) */
-export const midiHz = (m: number) => fretHz(m - 69);
-/** the open strings, low E first (MIDI): E2 A2 D3 G3 B3 E4 */
-export const OPEN_MIDI = [40, 45, 50, 55, 59, 64];
 /** a grip as a chart writes it ("x32010", "8-10-10-9-8-8") read into frets, low E first; null: not played */
 export function gripFrets(g: string): (number | null)[] {
   const xs = g.includes('-') ? g.split('-') : [...g];
@@ -20,7 +16,7 @@ export function gripFrets(g: string): (number | null)[] {
   return xs.map(x => (x === 'x' ? null : +x));
 }
 /** a grip's notes, low to high, as MIDI numbers */
-export const gripMidi = (g: string) => gripFrets(g).flatMap((f, s) => (f === null ? [] : [OPEN_MIDI[s] + f]));
+export const gripMidi = (g: string) => pitches(gripFrets(g));
 /** a grip's notes in hertz, low to high */
 export const gripHz = (g: string) => gripMidi(g).map(midiHz);
 
@@ -35,18 +31,12 @@ const shown = (g: string) => g.split('-').join(' ');
 const grip = (name: string, g: string, dur: number) => step(dur, gripHz(g).map(string), `${name} (${shown(g)}): ${notes(gripHz(g))}`);
 /** a grip strummed low to high over STRUM seconds (Part II's strum), its lowest note named */
 const strummed = (name: string, g: string, dur: number) => {
-  const fs = gripHz(g), low = noteName(gripMidi(g)[0], chordOf(name).notes);
+  const fs = gripHz(g), low = pitchName(gripMidi(g)[0], chordOf(name).notes);
   return step(dur, fs.map((f, i) => ({ ...string(f), at: fs.length > 1 ? (i * STRUM) / (fs.length - 1) : 0 })), `${name} (${g}), ${low} lowest: ${notes(fs)}`);
 };
 /** a grip as one step, its lowest note named */
-const gripLow = (name: string, g: string, dur: number) => ({ ...grip(name, g, dur), label: `${name} (${g}), ${noteName(gripMidi(g)[0], chordOf(name).notes)} lowest: ${notes(gripHz(g))}` });
+const gripLow = (name: string, g: string, dur: number) => ({ ...grip(name, g, dur), label: `${name} (${g}), ${pitchName(gripMidi(g)[0], chordOf(name).notes)} lowest: ${notes(gripHz(g))}` });
 const pause = (dur = 0.6): Step => ({ amps: Array(N).fill(0), dur, voices: [], label: '' });
-/** MIDI by name, octave included: "C4" = 60, "G♯3" = 56 */
-export function midiOf(n: string): number {
-  const m = n.match(/^([A-G])([♯♭]?)(-?\d)$/);
-  if (!m) throw new Error(`a note with its octave: ${n}`);
-  return 12 * (+m[3] + 1) + [0, 2, 4, 5, 7, 9, 11]['CDEFGAB'.indexOf(m[1])] + (m[2] === '♯' ? 1 : m[2] === '♭' ? -1 : 0);
-}
 const hzOf = (n: string) => midiHz(midiOf(n));
 
 /** one pair of chords, 1.5 s each, as one step: the two held notes ring through, unstruck; one note moves */

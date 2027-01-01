@@ -9,7 +9,7 @@
 import { mod, spell, xy, type Pt } from '../core/cd';
 import type { MapModel } from '../core/map';
 import { S, homeStar } from './svg';
-import type { ModeName } from './modes';
+import type { ModeName } from '../models/scales';
 import { across, torusModel, type Window } from './torus';
 
 const NR = 0.4, FS = 0.2, [L3] = xy([1, 0]), H = xy([0, 1])[1];

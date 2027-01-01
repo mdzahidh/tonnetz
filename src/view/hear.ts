@@ -1,14 +1,14 @@
 // One shape of the guitar, heard as it is held (F230), and the change from one chord to another (F242): their buttons, lit while
 // they sound, also through a redraw.
-import type { TypedChord } from './chordText';
+import type { TypedChord } from '../models/chordText';
 import { openMenu } from './ctxMenu';
-import type { Frets } from './grips';
+import type { Frets } from '../models/grips';
 import { onMenu } from './menu';
 import { playChords, playShape, playSong, stopPlaying } from './play';
 import { addButton, playIcon } from './progRow';
 import { H } from './svg';
-import { pitches } from './instrument';
-import { fretString, type Voicing } from './voicings';
+import { pitches } from '../models/pitch';
+import { fretString, type Voicing } from '../models/voicings';
 
 /** the chord and the shape that sound */
 let ringing = '';

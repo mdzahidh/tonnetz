@@ -3,7 +3,7 @@
 // string to hear it, and a pair to hear the lower string fretted against the upper one open (the same note).
 import { S } from '../../view/svg';
 import { neckFrame } from '../../view/neck';
-import type { Box } from '../../view/voicings';
+import type { Box } from '../../models/voicings';
 import { OPEN, OPEN_GAPS, fretHz } from '../tuning';
 import { tone } from '../listen';
 import { frame, pressable, readout } from './kit';

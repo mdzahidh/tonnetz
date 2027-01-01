@@ -1,18 +1,20 @@
 // Any chord in the Blues view (F213): what is said of the chord in the Chord box, and of the way from it to the one in "To". Read in
 // the blues, never in the minor key whose map it is drawn on: A7 in a blues in A is I7, home, and no dominant of D. Only what the blues' own
 // lists name is given a name (bluesMoves.ts, bluesContext.ts); of anything else its notes, and how the root goes.
-import { isDominant } from './facts';
+import { isDominant } from '../models/facts';
 import { bluesMoves } from './bluesMoves';
 import { chordInBlues } from './bluesContext';
 import { rootLine } from './chordBuild';
-import { atLeast, chordOf, has, triadQ, type Level } from './chordRead';
-import type { TypedChord } from './chordText';
+import { atLeast, triadQ, type Level } from './chordRead';
+import { has, chordOf, type TypedChord } from '../models/chordText';
 import { changeLine } from './hear';
 import { info } from './info';
 import type { PlayEvents } from './progRow';
 import { H } from './svg';
-import { blues, pcOf, pretty } from './theory';
-import { numeralFor, shownNumeral, type Key } from './transitions';
+import { blues } from './theory';
+import { pcOf, pretty } from '../models/note';
+import { numeralFor, shownNumeral } from '../models/numerals';
+import type { Key } from '../models/scales';
 import { guideTones, notesSection, tritones, wayNotes } from './wayPanel';
 
 const keyOn = (root: string): Key => ({ tonic: root, kind: 'm' });

@@ -1,12 +1,12 @@
 // @vitest-environment happy-dom
 // what two shapes do that the map cannot show: which finger goes where, what the voices do (NECK-14, F201)
 import { describe, expect, it } from 'vitest';
-import { readChord, type TypedChord } from '../src/view/chordText';
-import type { Frets } from '../src/view/grips';
+import { readChord, type TypedChord } from '../src/models/chordText';
+import type { Frets } from '../src/models/grips';
 import { fingerMoves, fingerTravel, leastParts, leastTravel, pulls, carriesAll, leastMove, steps, vlOf, voiceSaid, voicesOf } from '../src/view/shapeMoves';
-import { boxes, boxShapes, partsOf } from '../src/view/voicings';
+import { boxes, boxShapes, partsOf } from '../src/models/voicings';
 import { distances } from '../src/core/cd';
-import { pcOf } from '../src/view/theory';
+import { pcOf } from '../src/models/note';
 
 const X = null, chord = (n: string): TypedChord => { const r = readChord(n); if (!r.ok) throw new Error(n); return r.chord; };
 const C = { tonic: 'C', kind: '' } as const, says = (a: string, x: Frets, b: string, y: Frets) => { const { rows, least, ...q } = voiceSaid(chord(a), x, chord(b), y, C); void least; return { moves: rows.filter(r => r.by).map(r => `${r.from} → ${r.to} (${steps(r.by)})`), ...q }; };

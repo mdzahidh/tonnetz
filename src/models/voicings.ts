@@ -5,14 +5,14 @@
 // left out of a chord of four notes or more (and the 9 of a 13th chord), as guitarists do. It needs at most four
 // fingers, where one finger can barre the lowest fret across the strings above it. Each position up the neck
 // keeps its fullest, easiest voicing.
+import { TUNING } from './pitch';
 import { mod } from '../core/cd';
 import { standardness, taught } from './grips';
 import type { TypedChord } from './chordText';
-import { pcOf } from './theory';
+import { pcOf } from './note';
 
 /** the string set of a grip on three strings side by side, as a triad is played (0: the three low ones); −1 for any other */
 export const threeOn = (g: (number | null)[]) => { const on = g.flatMap((f, s) => (f === null ? [] : [s])); return on.length === 3 && on[2] - on[0] === 2 ? on[0] : -1; };
-export const TUNING = [40, 45, 50, 55, 59, 64];       // E2 A2 D3 G3 B3 E4 (MIDI), low string first
 export interface Voicing {
   frets: (number | null)[];       // per string, low E first; null is muted
   midi: number[];                 // the notes sounded, low to high

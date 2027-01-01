@@ -6,13 +6,13 @@
 // (the app's reading); a triad holding the avoid note is marked; from Advanced the slash name. A click strums a grid.
 import { H } from '../../view/svg';
 import { mod } from '../../core/cd';
-import { boxShapes, boxes, chordShapeIn, triadOver, TUNING, type Voicing } from '../../view/voicings';
-import { readChord } from '../../view/chordText';
-import { chordScale, triadsOver } from '../../view/chordScale';
-import { pcOf } from '../../view/theory';
+import { boxShapes, boxes, chordShapeIn, triadOver, type Voicing } from '../../models/voicings';
+import { TUNING, midiHz } from '../../models/pitch';
+import { readChord } from '../../models/chordText';
+import { chordScale, triadsOver } from '../../models/chordScale';
+import { pcOf } from '../../models/note';
 import type { Level } from '../book';
 import { tone } from '../listen';
-import { midiHz } from '../listen35';
 import { frame, readout } from './kit';
 import { chordOf } from './chords35';
 import { gripGrid } from './gripGrid';

@@ -5,30 +5,28 @@
 // own root (D Dorian counts from D: 1 2 ♭3 4 5 6 ♭7) or the chord's root (G7: 1 3 5 ♭7, the other notes as
 // tensions 9 11 13). With a chord shown, the key's home is marked by a red star at each of its dots. Beside the neck, the scale's
 // table and its modes. The chord's scale and its avoid notes are here too, on the chord.
+import { MINOR, type Key } from '../models/scales';
 import { saysLess } from './chordRead';
 import { withBass } from './chordBuild';
-import type { Frets } from './grips';
-import { alsoPlain } from './homeMap';
+import { type Frets, isStandard } from '../models/grips';
+import { alsoPlain } from '../models/naming';
 import type { GripHost } from './gripEdit';
 import { changeButton, hearButton } from './hear';
 import { fingerName, heldBy } from './myFingers';
 import { addButton, buildIcon, drawn } from './progRow';
 import { mod } from '../core/cd';
-import { isStandard } from './grips';
-import { pitches } from './instrument';
-import { bluesChordScale, chordScale, triadsIn, triadsOver, type ChordScale } from './chordScale';
-import { partsOf as parts } from './voicings';
-import { readChord, type TypedChord } from './chordText';
+import { pitches, TUNING } from '../models/pitch';
+import { bluesChordScale, chordScale, triadsIn, type ChordScale } from '../models/chordScale';
+import { partsOf as parts, alteredInBox, bluesInBox, boxes, boxShapes, chordShapeIn, closeTriads, fingersFor, fretString, inBox, LAST_FRET, scaleInBox, shapeOf, shapesInBoxes, threeOn, type Box, type Voicing } from '../models/voicings';
+import { readChord, type TypedChord } from '../models/chordText';
 import { info } from './info';
 import { popup } from './popup';
 import { onMenu } from './menu';
 import { scaleTip, type ScaleSaid } from './scaleTip';
 import { boxIndex, copyOf, frameOf, neckFrame, pcAt, pickBox, shapeNo, turnBox, wire, X0 } from './neck';
 import { closeButton, H, S, starPath } from './svg';
-import { INTERVALS, intervalNote, ordinal, pcOf, pretty, spellUp } from './theory';
+import { INTERVALS, intervalNote, ordinal, pcOf, pretty, spellUp, halfStepsUp, MAJOR, degreeOver } from '../models/note';
 import { carriesAll, fingerMoves, fingerTravel, leastMove, leastTravel, steps, voiceSaid, voicesOf } from './shapeMoves';
-import type { Key } from './transitions';
-import { alteredInBox, bluesInBox, boxes, boxShapes, chordShapeIn, closeTriads, fingersFor, fretString, inBox, LAST_FRET, scaleInBox, shapeOf, shapesInBoxes, threeOn, TUNING, type Box, type Voicing } from './voicings';
 
 
 
@@ -89,7 +87,6 @@ let high = false;
 const sameNotes = (a: TypedChord, b: TypedChord) => pcOf(a.root) === pcOf(b.root) && pcOf(a.bass ?? a.root) === pcOf(b.bass ?? b.root) && a.notes.map(pcOf).join() === b.notes.map(pcOf).join();
 
 // ---------------------------------------------------------------- the scale and its modes
-const MAJ = [0, 2, 4, 5, 7, 9, 11];
 // the seven modes: the major scale's notes with home on each of its degrees in turn (the standard names, and the degrees
 // that set each apart from the major or natural minor scale on the same root)
 const MODES: [string, number[], string][] = [
@@ -118,7 +115,7 @@ let homeKept = '';
  *  the key's (E7 in A minor: G♯ for G, A harmonic minor), counted from home while home is in it, else from the chord's root
  *  (D♭7 in C). null: the chord's notes are the key's, or no seven-note scale holds them */
 export interface Follow { name: string; root: string; notes: string[]; out: string[]; gone: string[] }
-const FROM_HOME: Record<string, string> = { ...Object.fromEntries(MODES.slice(0, LOCRIAN).map((m, i) => [MAJ.map(f => mod(f - MAJ[i], 12)).sort((a, b) => a - b).join(), m[0]])), '0,2,3,5,7,8,11': 'harmonic minor', '0,2,3,5,7,9,11': 'melodic minor' };
+const FROM_HOME: Record<string, string> = { ...Object.fromEntries(MODES.slice(0, LOCRIAN).map((m, i) => [MAJOR.map(f => mod(f - MAJOR[i], 12)).sort((a, b) => a - b).join(), m[0]])), '0,2,3,5,7,8,11': 'harmonic minor', '0,2,3,5,7,9,11': 'melodic minor' };
 export function scaleOver(names: string[], homeMode: number, c: TypedChord, sc: ChordScale): Follow | null {
   const own = names.map(pcOf), tones = c.notes.map(pcOf), holds = (ns: string[]) => new Set(ns.map(pcOf)).size === 7 && tones.every(p => ns.some(n => pcOf(n) === p));
   if (tones.every(p => own.includes(p))) return null;
@@ -126,8 +123,8 @@ export function scaleOver(names: string[], homeMode: number, c: TypedChord, sc: 
   const named = sc.notes.length === 7, notes = named ? sc.notes.map(n => pretty(n.name)) : names.map(n => pretty(c.notes.find(x => x[0] === n[0]) ?? n));
   // (E7♯9 in A minor: its F𝄪 is the key's G by another letter, beside its G♯; no scale by letter holds both and the F)
   if (!holds(notes) || !named && notes.some((n, i) => n !== names[i] && own.includes(pcOf(n)))) return null;
-  const home = names[homeMode], pcs = notes.map(pcOf), out = notes.filter(n => !own.includes(pcOf(n))), gone = names.filter(n => !pcs.includes(pcOf(n))), from = (r: string, xs: string[]) => [...xs].sort((a, b) => mod(pcOf(a) - pcOf(r), 12) - mod(pcOf(b) - pcOf(r), 12));
-  if (pcs.includes(pcOf(home))) { const kind = FROM_HOME[from(home, notes).map(n => mod(pcOf(n) - pcOf(home), 12)).join()];
+  const home = names[homeMode], pcs = notes.map(pcOf), out = notes.filter(n => !own.includes(pcOf(n))), gone = names.filter(n => !pcs.includes(pcOf(n))), from = (r: string, xs: string[]) => [...xs].sort((a, b) => halfStepsUp(r, a) - halfStepsUp(r, b));
+  if (pcs.includes(pcOf(home))) { const kind = FROM_HOME[from(home, notes).map(n => halfStepsUp(home, n)).join()];
     return { name: kind ? `${home} ${kind}` : `${home} ${MODES[homeMode][0]} with ${from(home, out).join(' ')}`, root: home, notes, out: from(home, out), gone: from(home, gone) }; }
   return named ? { name: sc.name.replace(/ \(.*\)$/, ''), root: pretty(c.root), notes, out: from(c.root, out), gone: from(c.root, gone) } : null;
 }
@@ -139,17 +136,17 @@ let lineT = '', lineKey = 0, lineFrom = 0, lineHeld = false;
 /** a mode by the major or minor scale on its own root (T, the key it is spelled in): "F major, but with a ♯4: B, not B♭". The
  *  notes are left out where the other scale would need a double sharp or flat */
 export function modeBeside(T: string, i: number): string {
-  const at = spellUp(T, i, MAJ[i]), minor = MODE_GROUPS[0][1].indexOf(i) < 0, [, off, what] = MODES[i];
+  const at = spellUp(T, i, MAJOR[i]), minor = MODE_GROUPS[0][1].indexOf(i) < 0, [, off, what] = MODES[i];
   if (!off.length) return `The ${pretty(at)} ${minor ? 'natural minor' : 'major'} scale`;
-  const own = off.map(k => pretty(spellUp(T, (i + k) % 7, MAJ[(i + k) % 7]))), plain = off.map(k => pretty(spellUp(at, k, minor ? [0, 2, 3, 5, 7, 8, 10][k] : MAJ[k])));
+  const own = off.map(k => pretty(spellUp(T, (i + k) % 7, MAJOR[(i + k) % 7]))), plain = off.map(k => pretty(spellUp(at, k, minor ? MINOR[k] : MAJOR[k])));
   return `${pretty(at)} ${minor ? 'minor' : 'major'}, but with ${what}${[...own, ...plain].some(n => n.length > 2 || /𝄪|𝄫/.test(n)) ? '' : `: ${own.join(' and ')}, not ${plain.join(' and ')}`}`;
 }
 /** a mode of a major key's seven notes (T, the key they spell; i, the note that is home: 0 the major key itself, 5 its
  *  relative minor): its notes from home, each with its interval */
 export function modeScale(T: string, i: number, level?: string): ScaleSaid {
-  const root = pretty(spellUp(T, i, MAJ[i]));
+  const root = pretty(spellUp(T, i, MAJOR[i]));
   return { name: `${root} ${MODES[i][0]}`, more: modeBeside(T, i),
-    notes: MAJ.map((_, k): [string, string] => { const j = (i + k) % 7, acc = mod(MAJ[j] - MAJ[i], 12) - MAJ[k]; return [pretty(spellUp(T, j, MAJ[j])), level === 'beginner' ? '' : (acc < 0 ? '♭' : acc > 0 ? '♯' : '') + (k + 1)]; }) };
+    notes: MAJOR.map((_, k): [string, string] => { const j = (i + k) % 7, acc = mod(MAJOR[j] - MAJOR[i], 12) - MAJOR[k]; return [pretty(spellUp(T, j, MAJOR[j])), level === 'beginner' ? '' : (acc < 0 ? '♭' : acc > 0 ? '♯' : '') + (k + 1)]; }) };
 }
 /** a scale of the blues on a root, said the same way */
 export const bluesScale = (root: string, i: number, level?: string): ScaleSaid => ({ name: `${root} ${BLUES_SCALES[i][0]}`, more: `${BLUES_SCALES[i][2][0].toUpperCase()}${BLUES_SCALES[i][2].slice(1)}`,
@@ -165,9 +162,8 @@ function interval(k: number, acc: number, semis: number) {
 /** a note as a degree above a root, by letter and half steps against the major scale on the root: ♭3, ♯4.
  *  As a tension (over a chord), the 2nd, 4th and 6th are named an octave up: 9, 11, 13 */
 export function degree(root: string, n: string, tension = false) {
-  const s = mod('CDEFGAB'.indexOf(n[0]) - 'CDEFGAB'.indexOf(root[0]), 7), f = mod(pcOf(n) - pcOf(root), 12);
-  const acc = mod(f - MAJ[s] + 6, 12) - 6;
-  return (acc <= -2 ? '𝄫' : acc < 0 ? '♭' : acc >= 2 ? '𝄪' : acc > 0 ? '♯' : '') + (tension ? [1, 9, 3, 11, 5, 13, 7][s] : s + 1);
+  const d = pretty(degreeOver(root, n));
+  return tension ? d.replace(/[246]$/, k => String(+k + 7)) : d;
 }
 
 /** the triads' string sets by index (0: the three low strings), named from the low E, 6, as players count them */
@@ -342,7 +338,7 @@ export function renderDock(el: HTMLElement, o: DockInput) {
       tab('Scale', v === 'scale', o.blues ? 'The scale on the neck' : 'The scale of the key or the mode', show('scale')),
       tab('Chord', v === 'chord', c ? `${c.name}: its shapes${beginner ? '' : ' and its triads'}` : o.grip ? 'Build a chord on the strings, or type its shape' : 'Pick a chord to see its shapes', c || making ? show('chord') : () => open1(null, null, 'sel'), !c && !o.grip));
   };
-  if (!probing && hand1?.gripStands(o.grip ? where : '')) { if (view === 'chord') { cardOf = ''; cardHost.remove(); hand1.drawGrip(el, { ...o.grip!, tabs: tabsOn('chord'), level: o.level ?? 'intermediate', back: MAJ.map((f, i) => pretty(spellUp(T, i, f))), home: pcOf(home.name), redraw: () => renderDock(el, o) }); return; } hand1.setAside(o.grip!); }
+  if (!probing && hand1?.gripStands(o.grip ? where : '')) { if (view === 'chord') { cardOf = ''; cardHost.remove(); hand1.drawGrip(el, { ...o.grip!, tabs: tabsOn('chord'), level: o.level ?? 'intermediate', back: MAJOR.map((f, i) => pretty(spellUp(T, i, f))), home: pcOf(home.name), redraw: () => renderDock(el, o) }); return; } hand1.setAside(o.grip!); }
   const byHand = (ch: TypedChord | null, fr: Frets | null, at: 'sel' | 'other', tip: string, off = false) => { const b = H('button', { type: 'button', class: `ricon build${off ? ' off' : ''}`, title: tip, 'aria-label': tip, ...(off ? { 'aria-disabled': 'true' } : {}) }, buildIcon());
     b.addEventListener('click', () => { if (!off) open1(ch, fr, at); }); return b; };
   let fromSong: number[] | null = null;
@@ -351,7 +347,7 @@ export function renderDock(el: HTMLElement, o: DockInput) {
   const triadsOn = (ask ? ask.triads ?? st.triads : st.triads) && !beginner, shapeOn = !triadsOn, allOn = st.all && !beginner;
   const redraw = () => renderDock(el, o);
   const set = (f: () => void) => () => { f(); save(); redraw(); };
-  const names = MAJ.map((f, i) => pretty(spellUp(T, i, f)));        // T major, from T: the key's seven notes
+  const names = MAJOR.map((f, i) => pretty(spellUp(T, i, f)));        // T major, from T: the key's seven notes
   // (the strip's scale is the home's; Locrian alone is looked at without being home, its own chord diminished)
   const homeMode = o.mode ?? (home.minor ? 5 : 0), keyId = `${T}|${home.minor}|${homeMode}`;
   if (modeFor !== keyId) { modeFor = keyId; modePick = homeMode; }
@@ -365,7 +361,7 @@ export function renderDock(el: HTMLElement, o: DockInput) {
   // the chord's scale as one of the key's modes (Em in C: E Phrygian), or -1 (E7 in A minor: E Phrygian dominant).
   // The strip never follows the chord by itself: the reader turns it, from the chips or the caption
   // (the chord scale's name may carry a gloss, "C Ionian (major)": the mode is the name before it)
-  const chordModeIx = sc && !o.blues ? MAJ.findIndex((_, i) => sc.name.replace(/ \(.*\)$/, '') === `${names[i]} ${MODES[i][0]}`) : -1;
+  const chordModeIx = sc && !o.blues ? MAJOR.findIndex((_, i) => sc.name.replace(/ \(.*\)$/, '') === `${names[i]} ${MODES[i][0]}`) : -1;
   const keyMode = home.minor ? 5 : 0;
   const v: View = c ? view : 'scale';
   const bl = o.blues;

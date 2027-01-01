@@ -2,11 +2,11 @@
 // settings files. The format is Guitar Pro's and is not published; this is written after what alphaTab (open source, MPL-2.0)
 // reads and writes, and is read back by it in the tests. Pure: gives the bytes.
 import { stepsOf } from './capo';
-import { chordOf } from './chordRead';
+import { chordOf } from '../models/chordText';
 import { PROGRAM } from './midi';
 import { alterOf, ascii, keysIn, overCapo, scoreOf, signature, swung, xml, type Beat, type Bar, type Song4 } from './score';
 import { gripOf, type Slot } from './song';
-import { TUNING } from './voicings';
+import { TUNING } from '../models/pitch';
 
 // ---------------------------------------------------------------- a zip, its files stored as they are
 const CRC = Array.from({ length: 256 }, (_, n) => { for (let k = 0; k < 8; k++) n = n & 1 ? 0xedb88320 ^ n >>> 1 : n >>> 1; return n >>> 0; });

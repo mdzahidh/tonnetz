@@ -7,7 +7,7 @@ import { H } from '../../view/svg';
 import { chord as corePts, etdFret, mod, td12, tri, vl, type Kind } from '../../core/cd';
 import { DEFAULT_ENCODING, band, colourOf } from '../../core/colour';
 import type { LineMove } from '../../view/lineDiagram';
-import { pcOf } from '../../view/theory';
+import { pcOf } from '../../models/note';
 import type { Level } from '../book';
 import { choice, frame, readout } from './kit';
 import { keyTriangles, lattice } from './lattice';

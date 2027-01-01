@@ -2,7 +2,8 @@
 import { describe, expect, it } from 'vitest';
 import index from '../src/assets/sound/sounds.json';
 import { nearest, struck } from '../src/view/guitars';
-import { LAST_FRET, TUNING } from '../src/view/voicings';
+import { LAST_FRET } from '../src/models/voicings';
+import { TUNING } from '../src/models/pitch';
 
 describe('the recorded guitars (DO-8, F132)', () => {
   it('every note of the neck is within three frets of a recorded one, and the slots follow one another', () => {

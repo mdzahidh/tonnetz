@@ -37,7 +37,8 @@ describe('the knowledge base', () => {
   });
 });
 
-import { boxes, boxVoicings, shapeOf, TUNING } from '../src/view/voicings';
+import { boxes, boxVoicings, shapeOf } from '../src/models/voicings';
+import { TUNING } from '../src/models/pitch';
 // RR1.5: every grip an article names (chord, frets, CAGED shape) is the app's, and the wrong phrases are gone.
 // Frets low E first; the shape is read by the app's own shapeOf.
 describe('the guitar facts in the articles agree with the voicing code', () => {
@@ -104,7 +105,8 @@ describe('the guitar facts in the articles agree with the voicing code', () => {
 
 import { chord, td, td12, vl } from '../src/core/cd';
 import { homeMap } from '../src/view/homeMap';
-import { pcOf, stepInterval } from '../src/view/theory';
+import { pcOf } from '../src/models/note';
+import { stepInterval } from '../src/view/theory';
 // RR1.6 (requirement KB-3): every number an article prints that the app can compute agrees with it, to the precision
 // printed. Nothing is typed from memory: the ratios by 1200·log₂(p/q), the TD and VL figures by the core.
 describe('every number in an article that the app can compute agrees with it', () => {
@@ -340,7 +342,7 @@ describe('RR6.21: the articles and tips, second fresh read', () => {
     expect(readFileSync('src/view/tips.ts', 'utf8')).not.toMatch(/most relaxed stretch/);
   });
   it('RR2A4, decision 29: a root-position diminished triad on the low sets is drawn, marked as a five-fret stretch, and nothing else is', async () => {
-    const { closeTriads } = await import('../src/view/voicings');
+    const { closeTriads } = await import('../src/models/voicings');
     const roots = closeTriads([11, 2, 5]).filter(t => t.inv === 0);
     // every inversion on every set (VOIC-4): B–D–F at 7–5–3 on strings 6–4, and 14–12–10 on strings 5–3
     for (const set of [0, 1, 2, 3]) expect(roots.some(t => t.set === set), `set ${set}`).toBe(true);
@@ -359,7 +361,7 @@ describe('RR6.21: the articles and tips, second fresh read', () => {
     expect(body('closeTriads')).toContain('spans five frets (B–D–F at 7–5–3 on strings 6–4)');
   });
   it('RR2A5: a triad’s half-step moves are the five the app lists, P and L among them', async () => {
-    const { readChord } = await import('../src/view/chordText');
+    const { readChord } = await import('../src/models/chordText');
     const { halfSteps } = await import('../src/view/halfSteps');
     const r = readChord('C'); if (!r.ok) throw new Error('C');
     const names = halfSteps(r.chord).map(m => m.chord.name);

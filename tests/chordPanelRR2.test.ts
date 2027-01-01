@@ -4,15 +4,17 @@
 // key writes it on another letter (keySpelling), then read in the key (readIn). The chords: the panel sweep's, and
 // every common type on every root, as typed.
 import { describe, expect, it } from 'vitest';
-import { readChord, type TypedChord } from '../src/view/chordText';
+import { readChord, type TypedChord } from '../src/models/chordText';
 import { LEVELS, keySpelling, onLetter, readIn, type ChordCtx, type Level, type MoveData } from '../src/view/chordRead';
 import { renderChordPanel } from '../src/view/chordPanel';
-import { chordScale } from '../src/view/chordScale';
-import { homeMap, tonicName } from '../src/view/homeMap';
+import { chordScale } from '../src/models/chordScale';
+import { homeMap } from '../src/view/homeMap';
+import { tonicName } from '../src/models/scales';
 import { plainJob, plainMove } from '../src/view/plainWords';
 import { resolutions } from '../src/view/resolutions';
-import { keysOf, pcOf, pretty, spellUp, triadAt, triadName } from '../src/view/theory';
-import { numeralOf } from '../src/view/transitions';
+import { keysOf, triadAt, triadName } from '../src/view/theory';
+import { pcOf, pretty, spellUp } from '../src/models/note';
+import { numeralOf } from '../src/models/numerals';
 import { sweptChords } from '../tools/process/sweepList.mjs';
 
 const read = (s: string): TypedChord => { const r = readChord(s); if (!r.ok) throw new Error(`${s}: ${r.error}`); return r.chord; };

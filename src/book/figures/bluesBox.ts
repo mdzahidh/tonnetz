@@ -4,13 +4,14 @@
 // every dot is lit. marks=bends: the three staple bends over I7 (the app's bendsOver), each an arc from its note to
 // the pitch it reaches, the end green where it fits the chord; the ♭3's is drawn as the curl, a bend that stops about
 // a quarter tone up (a teaching convention: no ratio is printed). A click sounds a dot, or a bend over the chord.
+import { midiHz } from '../../models/pitch';
 import { H, S } from '../../view/svg';
 import { mod } from '../../core/cd';
-import { INTERVALS, bendsOver, blues, harmonicOf, pcOf, type BluesChord } from '../../view/theory';
-import { boxes, scaleInBox } from '../../view/voicings';
+import { INTERVALS, pcOf } from '../../models/note';
+import { bendsOver, blues, harmonicOf, type BluesChord } from '../../view/theory';
+import { boxes, scaleInBox } from '../../models/voicings';
 import type { Level } from '../book';
 import { tone } from '../listen';
-import { midiHz } from '../listen35';
 import { ICON, bar, button, frame, pressable, readout } from './kit';
 import { bookNeck, midiAt, nameAt, neckDot, type BookNeck } from './neckKit';
 import { openGrip, strum } from './twelveBars';

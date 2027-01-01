@@ -2,23 +2,23 @@
 // and what the Composer takes of it: its chords, each with its shape, its length and its repeats. A chord is the one its symbol
 // says; where a part has no symbols, the one its notes struck together spell, read as the neck reads a shape (gripRead.ts).
 // Notes one at a time are never guessed into a chord, and a cluster that spells none is a rest; what is left out is said. Pure.
+import { keyBySignature, type Key } from '../models/scales';
 import { mod } from '../core/cd';
 import { CAPO_MOST, DOWN_MOST, stepsOf } from './capo';
-import { chordOf } from './chordRead';
-import type { TypedChord } from './chordText';
+import { chordOf, type TypedChord } from '../models/chordText';
 import { nameGrip } from './gripRead';
-import { notesIn } from './naming';
-import type { Frets } from './grips';
+import { notesIn } from '../models/naming';
+import type { Frets } from '../models/grips';
 import { inReach } from './myFingers';
 import { BPM, LONGEST, MOST, TIMES, type Repeat, type Slot } from './song';
-import { plays, slideOf, usualGrip } from './instrument';
+import { plays, slideOf, usualGrip } from '../models/instrument';
 import { barsBy, evenly, isMeter, onBar } from './bars';
 import { barFor, readBar, strumsOf, type Read as Strum } from './sheetStrum';
 import { ownId } from './strum';
-import { pcOf } from './theory';
-import type { Key } from './transitions';
+import { pcOf } from '../models/note';
 import type { Stretch } from './songKeys';
-import { fingersFor, LAST_FRET, threeOn, TUNING } from './voicings';
+import { fingersFor, LAST_FRET, threeOn } from '../models/voicings';
+import { TUNING } from '../models/pitch';
 
 /** a note struck: its pitch as it sounds, and its string (0 the lowest) and fret where the file gives them */
 export interface Struck { m: number; s?: number; f?: number }
@@ -35,9 +35,8 @@ export interface Part { name: string; /** its open strings as they sound, the lo
 export interface Sheet { title: string; /** quarter notes a minute; 0: not said */ bpm: number; shuffle: boolean; key: { tonic: string; kind: '' | 'm' } | null; /** jumps by D.C., D.S. or a coda */ jumps: boolean; /** its tempo changes on the way */ paces?: boolean; bars: SheetBar[]; parts: Part[] }
 export interface Taken { slots: Slot[]; /** the keys the file's signatures go through, by its chords; null: it stays in one, or says none (V2C14) */ written: Stretch[] | null; /** the beats of its bars; a passage counted otherwise has its own on its slots */ meter: number; bpm: number; shuffle: boolean; /** the song's strum; null: it is not strummed */ strum: string | null; /** the fret of the capo its shapes are played over; 0: none */ capo: number; /** the key it is written in is that of the shapes, not of what sounds: so far above them */ keyUp: number; /** what a reader must know of how it differs from the file */ told: string[] }
 
-const MAJORS = ['G♭', 'D♭', 'A♭', 'E♭', 'B♭', 'F', 'C', 'G', 'D', 'A', 'E', 'B', 'F♯', 'C♯'], MINORS = ['E♭', 'B♭', 'F', 'C', 'G', 'D', 'A', 'E', 'B', 'F♯', 'C♯', 'G♯', 'D♯', 'A♯'];
 /** the key a signature of so many sharps (or flats, below 0) is */
-export const keyOfSignature = (fifths: number, minor: boolean): Sheet['key'] => { const i = (fifths < -6 ? fifths + 12 : fifths) + 6, tonic = (minor ? MINORS : MAJORS)[i]; return tonic ? { tonic, kind: minor ? 'm' : '' } : null; };
+export const keyOfSignature = (fifths: number, minor: boolean): Sheet['key'] => { const n = fifths < -6 ? fifths + 12 : fifths; return n >= -6 && n <= 7 ? { tonic: keyBySignature(n, minor ? 'A' : 'C'), kind: minor ? 'm' : '' } : null; };
 
 type Chord = { c: TypedChord; grip: Frets | null; /** how many strings it was struck on */ n: number; slid?: boolean };
 /** no chord: a rest, a symbol that says so, or something that cannot be read */

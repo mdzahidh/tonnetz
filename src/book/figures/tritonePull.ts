@@ -1,12 +1,12 @@
 // tritone-pull (The tritone, ch24; F106): the drawing the app shows with a dominant 7th's move, the very same function,
 // for a chord the reader picks: the tritone's two notes on a line of half steps and where each goes. Play sounds the pair,
 // then the two notes it lands on.
+import { midiHz } from '../../models/pitch';
 import { mod } from '../../core/cd';
 import { tritoneDiagram } from '../../view/panel';
-import { pcOf, spellUp } from '../../view/theory';
+import { pcOf, spellUp } from '../../models/note';
 import type { Level } from '../book';
 import { tone } from '../listen';
-import { midiHz } from '../listen35';
 import { bar, button, choice, frame, readout } from './kit';
 import type { BookState } from './state';
 

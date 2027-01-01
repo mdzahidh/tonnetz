@@ -3,11 +3,9 @@
 import { describe, expect, it } from 'vitest';
 import { calledKey, nearKeys, noteChange, notesOf, routes, sharedChords, type KeyId } from '../src/view/changeKey';
 import type { Level } from '../src/view/chordRead';
-import { homeCalled, tonicName, type Home } from '../src/view/homeMap';
+import { homeCalled, tonicName, type Home, MODE, MODE_NAMES, modeStep, type Key } from '../src/models/scales';
 import { changeLine, chordsByJob, chordsFromOutside, renderKeyPanel } from '../src/view/keyPanel';
-import { MODE, MODE_NAMES, modeStep } from '../src/view/modes';
-import { pcOf, spellUp } from '../src/view/theory';
-import type { Key } from '../src/view/transitions';
+import { pcOf, spellUp } from '../src/models/note';
 
 const LV: Level[] = ['beginner', 'intermediate', 'advanced'];
 const KEYS: KeyId[] = [...Array(12).keys()].flatMap(r => (['', 'm'] as const).map(kind => ({ tonic: tonicName(r, kind), kind })));

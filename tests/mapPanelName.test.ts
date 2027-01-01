@@ -2,9 +2,10 @@
 // F254: a chord has one name on the screen: its panel is headed by the name the map draws large, in every key, at every level.
 import { describe, expect, it } from 'vitest';
 import { renderChordPanel } from '../src/view/chordPanel';
-import { beginnerChordName } from '../src/view/chordRead';
-import { readChord, type TypedChord } from '../src/view/chordText';
-import { homeMap, keyNameIn, tonicName } from '../src/view/homeMap';
+import { calledIn, keyNameIn } from '../src/models/naming';
+import { readChord, type TypedChord } from '../src/models/chordText';
+import { homeMap } from '../src/view/homeMap';
+import { tonicName } from '../src/models/scales';
 import { spelledAs, triadAt, triadName } from '../src/view/theory';
 
 const read = (n: string): TypedChord => { const r = readChord(n); if (!r.ok) throw new Error(n); return r.chord; };
@@ -16,7 +17,7 @@ describe('one name for a chord, on the map and in its panel (F254)', () => {
   for (const k of ['', 'm'] as const) for (let r = 0; r < 12; r++) {
     const m = homeMap(r, k), tonic = tonicName(r, k), key = { tonic, kind: k };
     for (const t of m.triangles) {
-      const lattice = triadAt(...t.place), name = beginnerChordName(triadName(lattice), key), own = t.numeral && !t.faded ? keyNameIn(t.names, r, k) : null;
+      const lattice = triadAt(...t.place), name = calledIn(triadName(lattice), key), own = t.numeral && !t.faded ? keyNameIn(t.names, r, k) : null;
       if (own && own !== name) leads.push(`${tonic}${k}: ${own} / ${name}`);
       if (name === triadName(lattice)) continue;
       n++;
@@ -37,7 +38,7 @@ describe('one name for a chord, on the map and in its panel (F254)', () => {
   });
   it('A in C minor is A C♯ E, not B𝄫 D♭ F♭', () => {
     const t = homeMap(0, 'm').triangles.find(t => triadName(triadAt(...t.place)) === 'B𝄫')!;
-    expect(beginnerChordName('B𝄫', { tonic: 'C', kind: 'm' })).toBe('A');
+    expect(calledIn('B𝄫', { tonic: 'C', kind: 'm' })).toBe('A');
     expect(spelledAs(triadAt(...t.place), 'A').names).toEqual(['A', 'C♯', 'E']);
   });
 });

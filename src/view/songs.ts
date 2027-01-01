@@ -3,7 +3,7 @@
 // of the record. Each song's progression is a row of the library (progressions.ts), shown in the home key. Pure: no DOM.
 import { calledKey, type KeyId } from './changeKey';
 import type { Level } from './chordRead';
-import { pcOf } from './theory';
+import { pcOf } from '../models/note';
 import { chordsOf, modeOf, PROGRESSIONS, upTo, type Mode, type Progression } from './progressions';
 
 type Heard = { root: string; notes: string[] };

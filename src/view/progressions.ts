@@ -3,11 +3,11 @@
 // in any key; the moves inside one are read off it, link by link (chordRead.ts). To add one, add a row. Pure: no DOM.
 //
 // What it claims: that the progression is in common use, in the styles named. No order of popularity, no count; the songs known by some of them are in songs.ts.
-import { mod } from '../core/cd';
+import { partsOfNumeral } from '../models/numerals';
+import { MAJOR_TONICS, type ModeName } from '../models/scales';
 import type { Level } from './chordRead';
-import type { ModeName } from './modes';
-import { readChord, type TypedChord } from './chordText';
-import { pcOf, pretty, spellUp } from './theory';
+import { readChord, type TypedChord } from '../models/chordText';
+import { pcOf, pretty, spellUp, isDouble } from '../models/note';
 
 /** a home's mode: major and minor (which takes the raised 7th for its dominant), and the church modes as homes (D6) */
 export type Mode = 'major' | 'minor' | ModeName;
@@ -173,24 +173,21 @@ export const CADENCES: Cadence[] = [
 ];
 
 // ---------------------------------------------------------------- in a key
-const ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII'], STEPS = [0, 2, 4, 5, 7, 9, 11];
 /** a numeral read: letter steps and half steps above home, and the chord's symbol: "♭VII7" → [6, 10, "7"] */
 export function readNumeral(n: string): [number, number, string] {
-  const m = n.match(/^([♭♯]?)(VII|VI|V|IV|III|II|I|vii|vi|v|iv|iii|ii|i)(.*)$/);
-  if (!m) throw new Error(`no numeral: ${n}`);
-  const deg = ROMAN.indexOf(m[2].toUpperCase()), minor = m[2] === m[2].toLowerCase(), rest = m[3];
-  const sym = rest === '(maj7)' ? 'mMaj7' : /^[°ø+]/.test(rest) || !minor ? rest : 'm' + rest;
-  return [deg, mod(STEPS[deg] + (m[1] === '♭' ? -1 : m[1] === '♯' ? 1 : 0), 12), sym];
+  const p = partsOfNumeral(n);
+  if (!p) throw new Error(`no numeral: ${n}`);
+  const { rest } = p, sym = rest === '(maj7)' ? 'mMaj7' : /^[°ø+]/.test(rest) || !p.lower ? rest : 'm' + rest;
+  return [p.letter, p.at, sym];
 }
-const DOUBLE = /𝄪|𝄫|♯♯|♭♭/, PLAIN = ['C', 'D♭', 'D', 'E♭', 'E', 'F', 'F♯', 'G', 'A♭', 'A', 'B♭', 'B'];
 /** a numeral's chord from a home note, spelled on its degree; as players write it where that takes a double sharp or flat. A sharp root stays
  *  on its degree though the chord's 3rd is then a double sharp: D♯7 goes to G♯m, E♭7 would hide the fall of a 5th */
 export function chordAt(tonic: string, numeral: string): TypedChord {
   const [d, f, sym] = readNumeral(numeral), read = (root: string) => { const r = readChord(root + sym); return r.ok ? r.chord : null; };
-  const root = pretty(spellUp(tonic, d, f)), k = DOUBLE.test(root) ? null : read(root);
-  if (k && (/^[DGA]♯$/.test(root) || !k.notes.some(n => DOUBLE.test(n)))) return k;
-  const plain = read(PLAIN[pcOf(root)]);
-  if (plain && (!k || !plain.notes.some(n => DOUBLE.test(n)))) return plain;
+  const root = pretty(spellUp(tonic, d, f)), k = isDouble(root) ? null : read(root);
+  if (k && (/^[DGA]♯$/.test(root) || !k.notes.some(n => isDouble(n)))) return k;
+  const plain = read(MAJOR_TONICS[pcOf(root)]);
+  if (plain && (!k || !plain.notes.some(n => isDouble(n)))) return plain;
   if (k) return k;
   throw new Error(`no chord: ${numeral} from ${tonic}`);
 }

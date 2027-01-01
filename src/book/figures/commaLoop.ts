@@ -41,7 +41,7 @@ export function commaLoop(st: BookState, level: Level): HTMLElement {
     ndl.setAttribute('data-c', sink().toFixed(1));
     pb.el.disabled = lap >= LAPS && pure;
     cmp.disabled = !pure || lap === 0;
-    out.textContent = `Lap ${lap} of ${LAPS}. ` + (pure ? (lap ? `Home is ${homeAfter(lap).toFixed(2)} Hz, ${centsWords(needle(lap), 2)} where it began.` : `Home is ${C4.toFixed(2)} Hz.`) : 'On the frets, home stays at 261.63 Hz.');
+    out.textContent = `Lap ${lap} of ${LAPS}. ` + (pure ? (lap ? `Home is ${homeAfter(lap).toFixed(2)} Hz, ${centsWords(needle(lap), 2)} where it began.` : `Home is ${C4.toFixed(2)} Hz.`) : `On the frets, home stays at ${C4.toFixed(2)} Hz.`);
     pb.sync();
   }
   const pb = playButton('Play a lap', () => {

@@ -3,8 +3,9 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 
-const DIR = `${process.cwd()}/src/view/`, files = readdirSync(DIR).filter(f => f.endsWith('.ts')), text = (f: string) => readFileSync(DIR + f, 'utf8'), code = (f: string) => text(f).replace(/\/\*[\s\S]*?\*\/|\/\/.*$/gm, '');
-const imports = (f: string) => [...code(f).matchAll(/^import (?!type)[^;]*? from '\.\/([\w]+)';/gm)].map(m => m[1]), users = (word: RegExp) => files.filter(f => word.test(code(f))).sort();
+const SRC = `${process.cwd()}/src/`, here = (d: string) => readdirSync(SRC + d).filter(f => f.endsWith('.ts')), MODELS = here('models'), files = [...here('view'), ...MODELS];
+const text = (f: string) => readFileSync(`${SRC}${MODELS.includes(f) ? 'models' : 'view'}/${f}`, 'utf8'), code = (f: string) => text(f).replace(/\/\*[\s\S]*?\*\/|\/\/.*$/gm, '');
+const imports = (f: string) => [...code(f).matchAll(/^import (?!type)[^;]*? from '\.{1,2}\/(?:models\/|view\/)?([\w]+)';/gm)].map(m => m[1]), users = (word: RegExp) => files.filter(f => word.test(code(f))).sort();
 /** all a module leans on, near and far */
 const all = (f: string, seen = new Set<string>()): Set<string> => { for (const m of imports(f)) if (!seen.has(m) && files.includes(`${m}.ts`)) { seen.add(m); all(`${m}.ts`, seen); } return seen; };
 
@@ -16,7 +17,7 @@ describe('one owner for each thing (UXC-9)', () => {
   });
   it('a shape is given its chord by one reader, for the hand and for a file; its notes come from one place', () => {
     expect(users(/\bnameGrip\(/)).toEqual(['gripEdit.ts', 'gripRead.ts', 'sheet.ts']);
-    expect(files.filter(f => /\[TUNING\[\w+\] \+ f\]/.test(code(f))).sort()).toEqual(['instrument.ts', 'voicings.ts']);
+    expect(files.filter(f => /\[TUNING\[\w+\] \+ f\]/.test(code(f))).sort()).toEqual(['pitch.ts', 'voicings.ts']);
   });
   it('a chord’s own shape, where none is asked for, is the instrument’s to give', () => { expect(users(/(export )?function usualGrip\b|const usualGrip\b/)).toEqual(['instrument.ts']); expect(code('composer.ts')).not.toMatch(/usualGrip|voicings\(/); });
   it('the chord at hand is set in one place, whole', () => {
@@ -31,9 +32,9 @@ describe('one owner for each thing (UXC-9)', () => {
 // let go in one place; and no view reads a name or a sentence back to learn a fact.
 describe('one owner for what is said of a chord (SAY-8)', () => {
   it('the facts lean on nothing that names, words or draws, and never on how the key is written', () => {
-    expect(imports('facts.ts').sort()).toEqual(['modes', 'theory']); expect(imports('moves.ts')).toEqual(['facts']);
+    expect(imports('facts.ts').sort()).toEqual(['note', 'numerals', 'scales']); expect(imports('moves.ts')).toEqual(['facts']);
     // (a note's letter is read only against the chord's own root)
-    expect([...code('facts.ts').matchAll(/letter\((?!n\)|notes\[0\]\))[^)]*\)/g)].map(m => m[0]).filter(x => !/^letter\(n/.test(x))).toEqual([]); expect(code('facts.ts')).not.toMatch(/key\.tonic\[|spellUp|pretty/);
+    expect([...code('facts.ts').matchAll(/lettersUp\(([^)]*)\)/g)].map(m => m[1])).toEqual(['notes[0], n']); expect(code('facts.ts')).not.toMatch(/spellUp|pretty|keyNotes/);
   });
   it('the job, home, a dominant 7th, a diminished 7th and why an outside chord is there are each decided in one place', () => {
     for (const f of ['functionIn', 'functionAt', 'isHome', 'isTonic', 'isDim7', 'triadOf', 'sourcesOf', 'within', 'actsAsDominant', 'isSixFour']) expect(users(new RegExp(`(function|const) ${f}\\b`)).filter(x => x !== 'facts.ts'), f).toEqual([]);
@@ -44,4 +45,31 @@ describe('one owner for what is said of a chord (SAY-8)', () => {
     expect(bad).toEqual([]);
   });
   it('a row’s name goes through the one door', () => { expect(users(/\bdoor\(m,/)).toEqual(['chordRead.ts']); expect(code('chordRead.ts').match(/\bdoor\(m,/g)).toHaveLength(1); });
+});
+
+// ARCH D9 (F337): names, spelling, scales, numerals, chords, registers and shapes come from one set of models, which the views and the book ask. Held on
+// the code: the models lean on the locked core and on each other and on nothing else, and nobody outside keeps a table or an arithmetic of their own.
+describe('one set of models for everything that is said (SAY-10)', () => {
+  const rel = (d: string) => here(d).map((f): [string, string] => [`${d}/${f}`, readFileSync(`${SRC}${d}/${f}`, 'utf8').replace(/\/\*[\s\S]*?\*\/|\/\/.*$/gm, '')]);
+  const outside = [...rel('view'), ...rel('book'), ...rel('book/figures')], all = [...outside, ...rel('models')], who = (re: RegExp, l = all) => l.filter(([, s]) => re.test(s)).map(([f]) => f);
+  it('the models lean on the core and on each other only, from the written note up, and on no page', () => {
+    for (const [f, s] of rel('models')) { expect([...s.matchAll(/from '([^']+)'/g)].map(m => m[1]).filter(x => !/^\.\/\w+$|^\.\.\/core\/cd$/.test(x)), f).toEqual([]); expect(s, f).not.toMatch(/\bdocument\b|\bwindow\.|localStorage/); }
+    const ORDER = ['note', 'scales', 'numerals', 'pitch', 'chordTypes', 'chordText', 'facts', 'moves', 'naming', 'grips', 'voicings', 'instrument', 'chordScale'];
+    expect(MODELS.map(f => f.replace('.ts', '')).sort()).toEqual([...ORDER].sort());
+    for (const f of ORDER) for (const on of imports(`${f}.ts`).filter(x => x !== 'cd' && x !== 'core')) expect(ORDER.indexOf(on), `${f} leans on ${on}`).toBeLessThan(ORDER.indexOf(f));
+  });
+  it('no table of the twelve notes, no scale, no list of numerals and no tuning is kept anywhere else, the book included', () => {
+    expect(who(/CDEFGAB|'C', ?'D', ?'E', ?'F'/)).toEqual(['models/note.ts']);
+    expect(who(/'C', ?'(C♯|D♭)', ?'D'|'A', ?'(A♯|B♭)', ?'B'/)).toEqual(['models/note.ts', 'models/scales.ts'].filter(f => who(/'C', ?'(C♯|D♭)'/).includes(f)));
+    expect(who(/\[0, ?2, ?4, ?5, ?7, ?9, ?11\]/)).toEqual(['models/note.ts']);
+    expect(who(/\[0, ?2, ?3, ?5, ?7, ?8, ?1[01]\]/)).toEqual(['models/scales.ts']);
+    expect(who(/'I', ?'II', ?'III'/)).toEqual(['models/numerals.ts']);
+    expect(who(/40, ?45, ?50|'E', ?'A', ?'D', ?'G'/)).toEqual(['models/pitch.ts']);
+    expect(who(/\b440 \* 2|\/ 440\)|\b261\.6|A4 = 440/)).toEqual(['models/pitch.ts']);
+  });
+  it('no one outside reads a letter, a sharp or an octave by hand', () => {
+    expect(who(/\|♯♯\|♭♭|♯♯\|♭♭\||E♯\|B♯|\[EB\]♯/, outside)).toEqual([]);
+    expect(who(/\/ ?12\) ?- ?1\b/)).toEqual(['models/pitch.ts']);
+    for (const f of ['pcOf', 'spellUp', 'plainName', 'pretty', 'midiHz', 'pitchName', 'tonicName', 'keyNotes', 'scaleOf', 'numeralOf', 'calledIn', 'nameIn', 'noteIn', 'degreeOver']) expect(who(new RegExp(`(?:function|const) ${f}\\b|, ${f} = (?!\\[)`), outside).filter(x => !(f === 'scaleOf' && x.startsWith('book/'))), f).toEqual([]);
+  });
 });

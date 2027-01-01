@@ -1,16 +1,16 @@
 // The song as a page to print, or to read from the screen (F315, DO-39): a chord chart (chart.ts) on white paper over the app, with its title to
 // type and the shapes to leave out. What is printed is this page and nothing else of the app. Loaded when it is asked for.
 import { mod } from '../core/cd';
-import { chordOf } from './chordRead';
+import { chordOf } from '../models/chordText';
 import { chartOf, type ChartBar, type Mark } from './chart';
 import { diagram } from './chordChart';
-import type { Frets } from './grips';
-import { type Slot } from './song';
-import { pitches } from './instrument';
+import type { Frets } from '../models/grips';
+import type { Slot } from './song';
+import { pitches } from '../models/pitch';
 import { H, S } from './svg';
-import { pcOf } from './theory';
+import { pcOf } from '../models/note';
 import type { Feel } from './timed';
-import { fingersFor } from './voicings';
+import { fingersFor } from '../models/voicings';
 import './chartPage.css';
 
 export interface Page { slots: Slot[]; feel: Feel; bpm: number; title: string; /** the title typed on the page is the song's */ named(title: string): void; /** the home it is in, as the app calls it */ key: string; /** where the capo is and what the song sounds in; '': none */ capo: string; called(name: string): string; keyName(key: string): string;

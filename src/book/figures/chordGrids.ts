@@ -5,8 +5,9 @@
 import { H, S } from '../../view/svg';
 import { mod } from '../../core/cd';
 import { diagram } from '../../view/chordChart';
-import { pcOf } from '../../view/theory';
-import { TUNING, type Voicing } from '../../view/voicings';
+import { pcOf } from '../../models/note';
+import { TUNING } from '../../models/pitch';
+import type { Voicing } from '../../models/voicings';
 import { gripOf, numeralIn, strum, strumGrip, type Grip } from '../keyTheory';
 import { bar, frame, playButton, readout } from './kit';
 import type { BookState } from './state';

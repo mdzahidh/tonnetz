@@ -1,9 +1,10 @@
 // A note on its own: chords built on it, and what it is in a key (src/view/notes.ts).
 import { describe, expect, it } from 'vitest';
 import { fret } from '../src/core/cd';
-import { CHORD_TYPES, chordOn, noteInKey, purePitch } from '../src/view/notes';
-import { pcOf, spellUp } from '../src/view/theory';
-import type { Key } from '../src/view/transitions';
+import { CHORD_TYPES, chordOn } from '../src/models/chordTypes';
+import { noteInKey, purePitch } from '../src/view/notes';
+import { pcOf, spellUp } from '../src/models/note';
+import type { Key } from '../src/models/scales';
 
 const C: Key = { tonic: 'C', kind: '' }, Am: Key = { tonic: 'A', kind: 'm' };
 const on = (root: string, sym: string) => chordOn(root, CHORD_TYPES.find(c => c.sym === sym)!);

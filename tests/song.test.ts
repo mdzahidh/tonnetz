@@ -1,24 +1,21 @@
 // The Composer's timeline (DO-6, DO-14, COMP-4): what each edit does, kept in an address, moved to another key, given its
 // shapes, and laid out in time.
-import { change, cutLoose, heardAs, holdsOn, writtenOn, type Slot } from '../src/view/song';
-import { readGrip } from '../src/view/instrument';
+import { change, cutLoose, heardAs, holdsOn, writtenOn, type Slot, barsOf, beatsSaid, canPush, clear, clearSpan, gripOf, isTriad, lengthOf, LONGEST, meterRun, meterSpan, MOST, moveInto, moveSong, moveSpan, moveTo, passes, passesOf, push, put, putAt, putPassage, readSong, remove, removeRest, removeSpan, repeatPassage, setLength, setStart, slidBy, slotAt, split, startOf, strumSpan, swungSlots, writeSong, type Song } from '../src/view/song';
+import { readGrip, gripText, plays, slideOf, usualGrip } from '../src/models/instrument';
 import { describe, expect, it } from 'vitest';
-import { chordOf } from '../src/view/chordRead';
-import { moveNames } from '../src/view/naming';
-import { tonicName } from '../src/view/homeMap';
+import { chordOf, SYMBOLS } from '../src/models/chordText';
+import { moveNames } from '../src/models/naming';
+import { tonicName, type Key } from '../src/models/scales';
 import { broken, heard, schedule } from '../src/view/play';
 import { chordsOf, modeOf, progressionsOf } from '../src/view/progressions';
-import { barsOf, beatsSaid, canPush, clear, clearSpan, gripOf, isTriad, lengthOf, LONGEST, meterRun, meterSpan, MOST, moveInto, moveSong, moveSpan, moveTo, passes, passesOf, push, put, putAt, putPassage, readSong, remove, removeRest, removeSpan, repeatPassage, setLength, setStart, slidBy, slotAt, split, startOf, strumSpan, swungSlots, writeSong, type Song } from '../src/view/song';
-import { gripText, plays, slideOf, usualGrip } from '../src/view/instrument';
 import { nameOf, patternOf, PATTERNS, STRUM, strokes, strummed, inMeter, isOwn, barIn, ownId, readOwn } from '../src/view/strum';
 import { inRows } from '../src/view/bars';
 import { barOf, counted, pressed } from '../src/view/strumMenu';
-import { pcOf } from '../src/view/theory';
-import { CHORD_TYPES } from '../src/view/notes';
-import { SYMBOLS } from '../src/view/chordText';
+import { pcOf } from '../src/models/note';
+import { CHORD_TYPES } from '../src/models/chordTypes';
 import { timed } from '../src/view/timed';
-import { numeralFor, type Key } from '../src/view/transitions';
-import { boxes, boxShapes, fingersFor, partsOf, shapesInBoxes } from '../src/view/voicings';
+import { numeralFor } from '../src/models/numerals';
+import { boxes, boxShapes, fingersFor, partsOf, shapesInBoxes } from '../src/models/voicings';
 
 const KEYS: Key[] = [...Array(12).keys()].flatMap(r => (['', 'm'] as const).map((kind): Key => ({ tonic: tonicName(r, kind), kind })));
 const names = (key: Key) => progressionsOf(modeOf(key), 'advanced').map(p => chordsOf(p, key.tonic).map(c => c.name));

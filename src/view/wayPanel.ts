@@ -2,24 +2,26 @@
 // the scale over each chord, and at Advanced the tritone, the guide tones and the chords that can stand in for the first.
 // It reads what the chord panel's own rows say of the move (chordRead.ts), so the two never differ; the card on the map says
 // its first line (wayLine). What no row says it derives from the two chords' notes, or leaves out.
-import { distances, mod } from '../core/cd';
+import { distances } from '../core/cd';
 import { rootLine } from './chordBuild';
 import { moveRow, section, type ChordEvents } from './chordPanel';
-import { atLeast, has, jobIn, keySpelling, otherOf, outsideWord, readIn, saysLess, type ChordCtx, type Level, type MoveData } from './chordRead';
-import { chordScale } from './chordScale';
-import type { TypedChord } from './chordText';
-import { alsoPlain } from './homeMap';
+import { atLeast, jobIn, keySpelling, outsideWord, readIn, saysLess, type ChordCtx, type Level, type MoveData } from './chordRead';
+import { has, type TypedChord } from '../models/chordText';
+import { chordScale } from '../models/chordScale';
+import { alsoPlain } from '../models/naming';
 import { info } from './info';
 import { lineDiagram, type LineMove } from './lineDiagram';
 import type { Preview } from './panel';
 import { changeLine } from './hear';
-import { actsAsDominant, isDominant } from './facts';
-import { byUse as byUseOf, is, named } from './moves';
+import { actsAsDominant, isDominant } from '../models/facts';
+import { byUse as byUseOf, is, named } from '../models/moves';
 import { plainMove } from './plainWords';
 import { songsSaid, songsWith } from './songs';
 import { H } from './svg';
-import { pcOf, pretty } from './theory';
-import { ofNumeral, outsideNotes, voiceMoves, type Key } from './transitions';
+import { pcOf, pretty, halfStepsUp } from '../models/note';
+import { ofNumeral } from '../models/numerals';
+import { outsideNotes, voiceMoves } from './transitions';
+import type { Key } from '../models/scales';
 
 const pid = (o: { name: string; root: string }) => `${pcOf(o.root)}|${o.name.slice(o.root.length).replace(/^m7♭5$/, 'ø7')}`;
 const pcsOf = (c: TypedChord) => [...new Set(c.notes.map(pcOf))];
@@ -59,7 +61,7 @@ export function wayNotes(from: TypedChord, to: TypedChord): LineMove {
     added: to.notes.filter(n => !into.has(pcOf(n))), dropped: from.notes.filter(n => !outOf.has(pcOf(n))) };
 }
 const ivIn = (c: TypedChord, n: string) => c.formula[c.notes.findIndex(x => pcOf(x) === pcOf(n))] ?? '';
-const rise = (a: TypedChord, b: TypedChord) => mod(pcOf(b.root) - pcOf(a.root), 12);
+const rise = (a: TypedChord, b: TypedChord) => halfStepsUp(a.root, b.root);
 /** why a voice goes where it goes, only where theory gives the reason: down a 5th the 3rd is the leading tone of the chord it
  *  lands on, and the 7th falls to its 3rd; a suspended note falls or rises to the 3rd */
 export function voiceReason(from: TypedChord, to: TypedChord, v: { from: string; to: string; frets: number }, key: Key): string {
@@ -74,7 +76,7 @@ export function tritones(from: TypedChord, m: LineMove): string[] {
   const goes = new Map<number, { from: string; to: string; frets: number }>();
   for (const v of m.moves) if (!goes.has(pcOf(v.from))) goes.set(pcOf(v.from), v);
   const say = (n: string) => { const v = goes.get(pcOf(n)); return v ? `${pretty(n)} ${v.frets > 0 ? 'rises' : 'falls'} to ${pretty(v.to)}` : `${pretty(n)} stays`; };
-  return from.notes.flatMap((n, i) => from.notes.slice(i + 1).filter(x => mod(pcOf(x) - pcOf(n), 12) === 6).filter(x => goes.has(pcOf(n)) || goes.has(pcOf(x)))
+  return from.notes.flatMap((n, i) => from.notes.slice(i + 1).filter(x => halfStepsUp(n, x) === 6).filter(x => goes.has(pcOf(n)) || goes.has(pcOf(x)))
     .filter(x => [n, x].every(y => Math.abs(goes.get(pcOf(y))?.frets ?? 0) <= 2)).map(x => `${pretty(n)}–${pretty(x)}: ${say(n)}, ${say(x)}.`));
 }
 const guide = (c: TypedChord) => { const at = (...ds: string[]) => { const i = c.formula.findIndex(f => ds.includes(f)); return i < 0 ? null : c.notes[i]; };

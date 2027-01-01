@@ -6,9 +6,9 @@
 import { mod } from '../core/cd';
 import { capo, capoSays, stepsOf, tunedTo } from './capo';
 import { S } from './svg';
-import { LAST_FRET, TUNING, type Box } from './voicings';
+import { LAST_FRET, type Box } from '../models/voicings';
+import { TUNING, STRING_NAMES } from '../models/pitch';
 
-export const STRING_NAMES = ['E', 'A', 'D', 'G', 'B', 'E'];
 /** the strings' drawn thickness, low E to high E: in step with a light set's gauges (.046 to .010), squeezed so the
  *  high E still reads */
 const GAUGE = [3.0, 2.5, 2.05, 1.65, 1.35, 1.15];

@@ -5,13 +5,13 @@
 // reader picks another seventh chord of the key.
 import { H } from '../../view/svg';
 import { mod } from '../../core/cd';
-import { readChord } from '../../view/chordText';
-import { chordScale, type ScaleNote } from '../../view/chordScale';
-import { boxShapes, boxes, scaleInBox, TUNING, type Voicing } from '../../view/voicings';
-import { pcOf, spellUp } from '../../view/theory';
+import { readChord } from '../../models/chordText';
+import { chordScale, type ScaleNote } from '../../models/chordScale';
+import { boxShapes, boxes, scaleInBox } from '../../models/voicings';
+import { TUNING, midiHz } from '../../models/pitch';
+import { pcOf, spellUp, MAJOR } from '../../models/note';
 import type { Level } from '../book';
 import { tone } from '../listen';
-import { midiHz } from '../listen35';
 import { choice, frame, pressable, readout } from './kit';
 import { bookNeck, neckDot } from './neckKit';
 import { fretText } from './boxesFig';
@@ -19,7 +19,7 @@ import type { BookState } from './state';
 
 /** the key's seven seventh chords, I to vii */
 export function sevenths(key: string) {
-  const q = ['maj7', 'm7', 'm7', 'maj7', '7', 'm7', 'ø7'], f = [0, 2, 4, 5, 7, 9, 11];
+  const q = ['maj7', 'm7', 'm7', 'maj7', '7', 'm7', 'ø7'], f = MAJOR;
   return f.map((x, s) => spellUp(key, s, x) + q[s]);
 }
 export function scaleOf(key: string, chord: string) {
@@ -30,7 +30,7 @@ export function scaleOf(key: string, chord: string) {
 }
 /** the chord's shape in the lowest box of the key that holds one, and the key's notes in that box */
 export function shapeInBox(key: string, chord: string) {
-  const { chord: c } = scaleOf(key, chord), tones = c.notes.map(pcOf), r = pcOf(c.root), pcs = [0, 2, 4, 5, 7, 9, 11].map(x => mod(pcOf(key) + x, 12));
+  const { chord: c } = scaleOf(key, chord), tones = c.notes.map(pcOf), r = pcOf(c.root), pcs = MAJOR.map(x => mod(pcOf(key) + x, 12));
   for (const b of boxes(pcOf(key), false)) {
     const v = boxShapes(tones, r, [], b).find(x => x.frets[0] !== null || x.frets[1] !== null);
     if (v) return { box: b, v, notes: scaleInBox(pcs, b) };

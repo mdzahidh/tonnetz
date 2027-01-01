@@ -2,10 +2,10 @@
 // chord above and the chord it lands on below, an arrow from each voice to its new note, labeled in frets
 // as in the panel. The scale is to scale, so a +1 is visibly half a −2. Shown on the map, next to the move
 // it draws there, when a row in the panel is picked.
-import { mod } from '../core/cd';
 import { H, S, closeButton } from './svg';
-import { pcOf } from './theory';
-import type { Quality, VoiceMove } from './transitions';
+import { halfStepsUp } from '../models/note';
+import type { Quality } from '../models/numerals';
+import type { VoiceMove } from './transitions';
 
 export interface LineMove {
   src: { name: string; root: string; quality?: Quality };
@@ -27,7 +27,7 @@ export function lineDiagram(m: LineMove, small = false) {
   const PADL = Math.max(pad, (small ? 8 : 16) + 8.4 * Math.max(m.src.name.length, m.dst.name.length));
   // the target chord in close position from its root (0 … 11 half steps); each source voice sits where its
   // move starts, the target note minus the move (a held note on the target note itself)
-  const at = (n: string) => mod(pcOf(n) - pcOf(m.dst.root), 12);
+  const at = (n: string) => halfStepsUp(m.dst.root, n);
   const voices = [...m.held.map(n => ({ from: n, to: n, a: at(n), b: at(n), frets: 0 })),
     ...m.moves.map(v => ({ from: v.from, to: v.to, a: at(v.to) - v.frets, b: at(v.to), frets: v.frets }))];
   // an added or dropped note: in close position over the target's root, as the others
@@ -36,7 +36,7 @@ export function lineDiagram(m: LineMove, small = false) {
   // every tritone in the moving chord (a dominant 7th has one, its 3rd and 7th; a diminished 7th two), each
   // bracketed over the top line in its own color, its two notes' names in that color: these are what pull
   const tts: [typeof voices[number], typeof voices[number]][] = [];
-  voices.forEach((u, i) => voices.slice(i + 1).forEach(w => { if (mod(pcOf(u.from) - pcOf(w.from), 12) === 6) tts.push(u.a < w.a ? [u, w] : [w, u]); }));
+  voices.forEach((u, i) => voices.slice(i + 1).forEach(w => { if (halfStepsUp(w.from, u.from) === 6) tts.push(u.a < w.a ? [u, w] : [w, u]); }));
   const Y1 = TOP + 16 * tts.length, Y2 = Y1 + GAP, H_ = Y2 + FOOT;
   const ttOf = (v: typeof voices[number]) => tts.findIndex(p => p.includes(v));
   const x = (st: number) => PADL + (st - lo) * U, W = x(hi) + PADR;

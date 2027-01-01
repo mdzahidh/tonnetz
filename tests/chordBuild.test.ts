@@ -1,9 +1,9 @@
 // A chord built note by note, given a bass, set beside another (src/view/chordBuild.ts): F126, F129, F130.
 import { describe, expect, it } from 'vitest';
-import { CHORD_TYPES, chordOn } from '../src/view/notes';
+import { CHORD_TYPES, chordOn } from '../src/models/chordTypes';
 import { fromBass, inversionOf, moveBetween, readNotes, rootLine, sameNotes, toggleNote, withBass } from '../src/view/chordBuild';
-import { readChord, type TypedChord } from '../src/view/chordText';
-import { pcOf } from '../src/view/theory';
+import { readChord, type TypedChord } from '../src/models/chordText';
+import { pcOf } from '../src/models/note';
 
 const read = (s: string): TypedChord => { const r = readChord(s); if (!r.ok) throw new Error(`${s}: ${r.error}`); return r.chord; };
 const build = (...ns: string[]) => ns.reduce((a, n) => toggleNote(a, n), [] as string[]);

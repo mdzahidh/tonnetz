@@ -7,8 +7,9 @@
 import { fret, xy, type Pt } from '../core/cd';
 import { info } from './info';
 import { term } from './kbLink';
-import { H, S, HOME, homeStar } from './svg';
-import { spellUp, stepInterval, stepRatio } from './theory';
+import { H, S, homeStar } from './svg';
+import { spellUp, lettersUp } from '../models/note';
+import { stepInterval, stepRatio } from './theory';
 
 const sec = (title: string, key: Parameters<typeof info>[0], ...body: Node[]) =>
   H('section', { class: 'psec' }, H('h3', {}, title, info(key)), ...body);
@@ -168,4 +169,4 @@ function iiLine(nm: (p: Pt) => string, D: string): (string | Node)[] {
     ` (${comma.ratio.join('/')}, ${comma.cents.toFixed(1)}¢) under the ${r(D_HIGH)} ${D} that V needs (${c(D_HIGH)}¢). The map draws ${D} twice, one for V and one for ii; on a fretboard they are the same fret.`];
 }
 /** a note's place in the scale from the tonic, for sorting */
-const order = (T: string, n: string) => ('CDEFGAB'.indexOf(n[0]) - 'CDEFGAB'.indexOf(T[0]) + 7) % 7;
+const order = (T: string, n: string) => lettersUp(T, n);

@@ -1,8 +1,9 @@
 // The tour in a minute (F290, USER-4): what its cards say is true of the chords it plays, and in few words
 import { describe, expect, it } from 'vitest';
-import { chordOf } from '../src/view/chordRead';
-import { gripText, plays, pitches, readGrip } from '../src/view/instrument';
-import { pcOf } from '../src/view/theory';
+import { chordOf } from '../src/models/chordText';
+import { gripText, plays, readGrip } from '../src/models/instrument';
+import { pitches } from '../src/models/pitch';
+import { pcOf } from '../src/models/note';
 import { ON, PLAY, STEPS, TRY, YOURS } from '../src/view/tour';
 
 const pcs = (n: string) => chordOf(n)!.notes.map(pcOf), key = [7, 9, 11, 0, 2, 4, 6], grip = (i: number) => readGrip(STEPS[i].grip)!;

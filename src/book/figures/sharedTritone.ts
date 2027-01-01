@@ -3,14 +3,13 @@
 // C (arrows with their frets, VL's pairing) and sounds it. A switch shows the tritone's size: 600¢ on the frets;
 // pure, B to F is 7/5 (582.5¢) read in G7 as 4 : 5 : 6 : 7, and 10/7 (617.5¢) read in D♭7, where F is harmonic 5 and
 // C♭ harmonic 7: 7/5 × 10/7 = 2, so the two are 17.5¢ either side of 600¢.
+import { midiHz } from '../../models/pitch';
 import { S } from '../../view/svg';
 import { ct } from '../tuning';
 import { voiceMoves } from '../../view/transitions';
-import { pcOf, spellUp, plainName } from '../../view/theory';
+import { pcOf, spellUp, plainName } from '../../models/note';
 import type { Level } from '../book';
-import { midiHz } from '../listen35';
-import { tone } from '../listen';
-import type { Step } from '../listen';
+import { tone, type Step } from '../listen';
 import { above } from './chords35';
 import { button, choice, frame, readout, svgBox, bar } from './kit';
 import type { BookState } from './state';

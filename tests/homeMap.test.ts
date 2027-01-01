@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { NAMES, fret, tri } from '../src/core/cd';
-import { bentGeometry } from '../src/view/rings';
+import { bentGeometry, ringGeometry, ringModel, tonicK } from '../src/view/rings';
 import { buildMap } from '../src/core/map';
-import { homeMap } from '../src/view/homeMap';
+import { homeMap, dimLabel, shownNames as sn, noteLines } from '../src/view/homeMap';
 
 const pic = (m: ReturnType<typeof homeMap>) => JSON.stringify({ w: m.window, r: m.rows, t: m.triangles.map(t => [t.chord, t.place, t.faded]), n: m.notes.map(n => [n.a, n.b, n.used]) });
 
@@ -26,7 +26,7 @@ describe('a key and its relative minor share one map', () => {
   }
 });
 
-import { dimLabel, tonicName } from '../src/view/homeMap';
+import { tonicName, keySpelled } from '../src/models/scales';
 // RR1.4 (M1): the key's diminished chord is built on the key's own scale note: vii° of E major is D♯ F♯ A (D♯°;
 // E♭° would be E♭ G♭ B𝄫), ii° of C♯ minor is D♯ F♯ A. The label's root is the tritone's first note, spelled from
 // the key, the 7th letter of a major key and the 2nd of a minor one.
@@ -49,7 +49,7 @@ describe('the key’s diminished chord, spelled from the key', () => {
 
 describe('K37: a minor key’s V on the map (decision 4)', () => {
   it('the major triad on the 5th has the numeral V and the dominant color, in all 12 minor keys; v keeps its own', async () => {
-    const { functionAt, stepOf } = await import('../src/view/facts');
+    const { functionAt, stepOf } = await import('../src/models/facts');
     for (let r = 0; r < 12; r++) {
       const m = homeMap(r, 'm'), five = (r + 7) % 12;
       const V = m.triangles.filter(t => t.row.root === five && t.row.kind === '' && !t.faded);
@@ -63,7 +63,7 @@ describe('K37: a minor key’s V on the map (decision 4)', () => {
 
 describe('N3, N4, N2: a note is named as it was clicked, and numbered one way (decision 2)', () => {
   it('in all 24 keys, every note drawn: the panel’s name is the map’s first line, and its heading and description give one degree', async () => {
-    const { shownNames, ordered, keyDegree, tonicName, drawn } = await import('../src/view/homeMap');
+    const { shownNames } = await import('../src/view/homeMap'), { ordered, keyDegree, drawn } = await import('../src/models/naming'), { tonicName } = await import('../src/models/scales');
     const { noteInKey } = await import('../src/view/notes');
     const bad: string[] = [];
     for (let r = 0; r < 12; r++) for (const k of ['', 'm'] as const) {
@@ -71,7 +71,7 @@ describe('N3, N4, N2: a note is named as it was clicked, and numbered one way (d
       for (const n of m.notes.filter(x => x.used)) {
         const shown = shownNames(n.names), first = drawn(ordered(n.names)[0]).replace(/ \(.*\)$/, '');
         if (shown.name !== first) bad.push(`${key.tonic}${k}: the map shows ${first}, the panel ${shown.name}`);
-        const d = keyDegree(shown.name, fret([n.a, n.b]), r, k), nk = noteInKey(key, shown.name);
+        const d = keyDegree(shown.name, r, k), nk = noteInKey(key, shown.name);
         if (/̂/.test(d) || nk.degree !== d) bad.push(`${key.tonic}${k} ${shown.name}: heading ${d}, panel ${nk.degree}`);
         if (nk.off && !nk.off.startsWith(`${d}:`) && !nk.off.startsWith(`${d}, the same pitch as `)) bad.push(`${key.tonic}${k} ${shown.name} (${d}): "${nk.off.slice(0, 40)}"`);
         // the label drawn carries the same degree, with no caret
@@ -88,19 +88,19 @@ describe('N3, N4, N2: a note is named as it was clicked, and numbered one way (d
     expect(shownNames(['C♯ (3)'])).toEqual({ name: 'C♯' });
   });
   it('a minor key’s notes are numbered against the major scale: A minor is 1 2 ♭3 4 5 ♭6 ♭7, its raised 7th 7', async () => {
-    const { keyDegree } = await import('../src/view/homeMap');
-    expect(['A', 'B', 'C', 'D', 'E', 'F', 'G', 'G♯'].map(n => keyDegree(n, ({ A: 9, B: 11, C: 0, D: 2, E: 4, F: 5, G: 7, 'G♯': 8 } as Record<string, number>)[n], 9, 'm')))
+    const { keyDegree } = await import('../src/models/naming');
+    expect(['A', 'B', 'C', 'D', 'E', 'F', 'G', 'G♯'].map(n => keyDegree(n, 9, 'm')))
       .toEqual(['1', '2', '♭3', '4', '5', '♭6', '♭7', '7']);
   });
 });
 
-import { keyDegree as kd, shownNames as sn } from '../src/view/homeMap';
+import { keyDegree as kd, calledIn, keyNameIn, oneNoteName } from '../src/models/naming';
 describe('SPELL-1: a double sharp the key spells is its first name (the fresh read of RR2, RB1)', () => {
   // the leading tone is 15/8 above the tonic (3·5: one fifth and one major 3rd up), the Picardy 3rd 5/4 (one major 3rd up).
   // D♯ minor's are C𝄪 (A♯ major, its V, is A♯ C𝄪 E♯) and F𝄪; "D (♭1)" would name 48/25 and "G (♭4)" 32/25
   const at = (r: number, da: number, db: number) => {
     const m = homeMap(r, 'm', 1), t = m.notes.find(n => n.root)!, n = m.notes.find(x => x.a === t.a + da && x.b === t.b + db)!;
-    const s = sn(n.names); return `${s.name} ${kd(s.name, fret([n.a, n.b]), r, 'm')}`;
+    const s = sn(n.names); return `${s.name} ${kd(s.name, r, 'm')}`;
   };
   it('D♯ minor and G♯ minor: the leading tone is C𝄪 and F𝄪, degree 7; D♯ minor’s Picardy 3rd is F𝄪, degree 3', () => {
     expect([at(3, 1, 1), at(3, 0, 1), at(8, 1, 1)]).toEqual(['C𝄪 7', 'F𝄪 3', 'F𝄪 7']);
@@ -113,7 +113,6 @@ describe('SPELL-1: a double sharp the key spells is its first name (the fresh re
   });
 });
 
-import { ringGeometry, ringModel, tonicK } from '../src/view/rings';
 import { keyWindow, seam, torusModel } from '../src/view/torus';
 describe('THEORY-1, SPELL-1: the circle of fifths in minor keys (the fresh read of RR2, RR2.25)', () => {
   const ring = (r: number) => { const flat = homeMap(r, 'm', 1), w = keyWindow(flat); return ringModel(flat, r, 'm', w); };
@@ -137,9 +136,9 @@ describe('THEORY-1, SPELL-1: the circle of fifths in minor keys (the fresh read 
 
 // RR5.3, RR5.5, RR5.9 (M3, RSB1, RSA3, RSA4, RSA17): at Beginner a chord has one name, the same on the map, in the panel's
 // head and in every row
-import { beginnerChordName, readIn as readIn5 } from '../src/view/chordRead';
-import { readChord as readChord5 } from '../src/view/chordText';
-import { pcOf as pc5, spellUp as up5 } from '../src/view/theory';
+import { readIn as readIn5 } from '../src/view/chordRead';
+import { readChord as readChord5, chordOf as chordOf6 } from '../src/models/chordText';
+import { pcOf as pc5, spellUp as up5 } from '../src/models/note';
 describe('LVL-3, SPELL-1: one name per chord at Beginner', () => {
   const rootOf = (n: string) => n.match(/^[A-G][♯♭]*/)![0];
   const keyOf = (r: number, k: '' | 'm') => ({ tonic: tonicName(r, k), kind: k });
@@ -149,23 +148,23 @@ describe('LVL-3, SPELL-1: one name per chord at Beginner', () => {
     for (let r = 0; r < 12; r++) for (const k of ['', 'm'] as const) {
       const key = keyOf(r, k), scale = scaleOf(key.tonic, k);
       for (const t of homeMap(r, k, 1).triangles) {
-        const n = beginnerChordName(t.names[0], key);
+        const n = calledIn(t.names[0], key);
         expect(n).not.toMatch(/ \/ /);
         expect(pc5(rootOf(n)), `${key.tonic}${k}: ${t.names.join(' / ')} → ${n}`).toBe(pc5(rootOf(t.names[0])));     // the same chord
         if (t.numeral && !t.faded) expect(scale, `${key.tonic}${k}: ${t.names.join(' / ')} (${t.numeral}) → ${n}`).toContain(rootOf(n));
         // the rule reads the pitch, not the spelling it was handed: either name of the triangle gives the same answer
-        for (const other of t.names) expect(beginnerChordName(other, key)).toBe(n);
+        for (const other of t.names) expect(calledIn(other, key)).toBe(n);
       }
     }
-    expect(beginnerChordName('D♯', { tonic: 'E♭', kind: '' })).toBe('E♭');
-    expect(beginnerChordName('G♯', { tonic: 'E♭', kind: '' })).toBe('A♭');
+    expect(calledIn('D♯', { tonic: 'E♭', kind: '' })).toBe('E♭');
+    expect(calledIn('G♯', { tonic: 'E♭', kind: '' })).toBe('A♭');
   });
   it('a chord from outside the key gets the name players write: the spelling whose notes are plain (G not A𝄫, C♯m not D♭m, B♭m not A♯m)', () => {
     const notes = (n: string) => { const c = readChord5(n); if (!c.ok) throw new Error(n); return c.chord.notes; };
     for (let r = 0; r < 12; r++) for (const k of ['', 'm'] as const) {
       const key = keyOf(r, k), scale = scaleOf(key.tonic, k);
       for (const t of homeMap(r, k, 1).triangles) {
-        const n = beginnerChordName(t.names[0], key);
+        const n = calledIn(t.names[0], key);
         if (scale.includes(rootOf(n))) continue;
         // no other spelling of this chord has fewer oddly spelled notes
         const mine = notes(n).filter(x => ODD.test(x)).length;
@@ -174,12 +173,12 @@ describe('LVL-3, SPELL-1: one name per chord at Beginner', () => {
       }
     }
     const C = { tonic: 'C', kind: '' as const }, Db = { tonic: 'D♭', kind: '' as const }, D = { tonic: 'D', kind: '' as const };
-    expect(beginnerChordName('A𝄫', Db)).toBe('G');                 // RSA4: the triangle the map draws as G
-    expect(beginnerChordName('D♭m', C)).toBe('C♯m');               // D♭m would need F♭
-    expect(beginnerChordName('A♯m', D)).toBe('B♭m');               // A♯m would need E♯ (RSA17)
-    expect(beginnerChordName('F♭', { tonic: 'E♭', kind: '' })).toBe('E');
-    expect(beginnerChordName('F♯', C)).toBe('G♭');                 // both clean: flats, where the key has no sharps
-    expect(beginnerChordName('G♭', D)).toBe('F♯');                 // both clean: sharps in a sharp key
+    expect(calledIn('A𝄫', Db)).toBe('G');                 // RSA4: the triangle the map draws as G
+    expect(calledIn('D♭m', C)).toBe('C♯m');               // D♭m would need F♭
+    expect(calledIn('A♯m', D)).toBe('B♭m');               // A♯m would need E♯ (RSA17)
+    expect(calledIn('F♭', { tonic: 'E♭', kind: '' })).toBe('E');
+    expect(calledIn('F♯', C)).toBe('G♭');                 // both clean: flats, where the key has no sharps
+    expect(calledIn('G♭', D)).toBe('F♯');                 // both clean: sharps in a sharp key
   });
   it('RSA4: for every triangle in all 24 keys, the panel opened under the map’s name names its rows as the map names them', () => {
     const bad: string[] = [];
@@ -187,7 +186,7 @@ describe('LVL-3, SPELL-1: one name per chord at Beginner', () => {
       const key = keyOf(r, k), ctx = { key, keyName: `${key.tonic} ${k ? 'minor' : 'major'}`, homeName: key.tonic + k, triad: null, row: null };
       const seen = new Set<string>();
       for (const t of homeMap(r, k, 1).triangles) {
-        const label = beginnerChordName(t.names[0], key);
+        const label = calledIn(t.names[0], key);
         if (seen.has(label)) continue; seen.add(label);
         const c = readChord5(label); if (!c.ok) { bad.push(`${key.tonic}${k}: cannot read ${label}`); continue; }
         expect(c.chord.name).toBe(label);                                         // the head is the map's label
@@ -197,19 +196,19 @@ describe('LVL-3, SPELL-1: one name per chord at Beginner', () => {
         // its root keeps the root's name, and a chord that shares notes with it may name them as it does (B → D♯m))
         const ownV7 = up5(c.chord.root, 4, 7) + '7', notes = c.chord.notes;
         const clash = (name: string) => { const x = readChord5(name); return x.ok ? x.chord.notes.filter(n => notes.some(y => pc5(y) === pc5(n) && y !== n)).length : 99; };
-        const fair = (name: string) => name === ownV7 || rootOf(name) === c.chord.root || clash(name) < clash(beginnerChordName(name, key));
-        for (const m of [...rd.goes, ...rd.leads, ...rd.smooth, ...rd.steps]) if (m.other.name !== beginnerChordName(m.other.name, key) && !fair(m.other.name)) bad.push(`${key.tonic}${k}, ${label}: row ${m.other.name}, the map says ${beginnerChordName(m.other.name, key)}`);
+        const fair = (name: string) => name === ownV7 || rootOf(name) === c.chord.root || clash(name) < clash(calledIn(name, key));
+        for (const m of [...rd.goes, ...rd.leads, ...rd.smooth, ...rd.steps]) if (m.other.name !== calledIn(m.other.name, key) && !fair(m.other.name)) bad.push(`${key.tonic}${k}, ${label}: row ${m.other.name}, the map says ${calledIn(m.other.name, key)}`);
       }
     }
     expect(bad).toEqual([]);
   }, 240000);
   it('RSB1, RSA3: the Blues view names its root itself (E♭, A♭), and its map is spelled from that name in all 12 roots', () => {
     for (let r = 0; r < 12; r++) {
-      const root = NAMES[r], key = { tonic: root, kind: 'm' as const }, names = homeMap(r, 'm').triangles.map(t => ({ t, n: beginnerChordName(t.names[0], key) }));
+      const root = NAMES[r], key = { tonic: root, kind: 'm' as const }, names = homeMap(r, 'm').triangles.map(t => ({ t, n: calledIn(t.names[0], key) }));
       expect(names.find(x => x.t.numeral === 'i' && !x.t.faded)!.n, root).toBe(`${root}m`);
       if (root.includes('♭')) for (const x of names) if (x.t.numeral) expect(x.n, `${root}: ${x.t.names.join(' / ')}`).not.toMatch(/♯/);
     }
-    const eb = homeMap(3, 'm').triangles.map(t => beginnerChordName(t.names[0], { tonic: 'E♭', kind: 'm' }));
+    const eb = homeMap(3, 'm').triangles.map(t => calledIn(t.names[0], { tonic: 'E♭', kind: 'm' }));
     expect(eb).toEqual(expect.arrayContaining(['E♭m', 'A♭m', 'B♭m', 'G♭', 'D♭', 'F']));
     expect(eb.filter(n => /^(D♯|G♯|A♯|E♯)/.test(n))).toEqual([]);
   });
@@ -230,7 +229,6 @@ describe('only the key\'s chords carry a numeral on the map', () => {
 });
 
 // RR6.6 (R7E5, R7E6, R7E7, decision 21): one name for a note in a key, and the key's own spelling for its own
-import { keyNameIn, keySpelled, oneNoteName } from '../src/view/homeMap';
 describe('one name for a note in a key (RR6.6)', () => {
   it('Beginner: no theoretical name unless it is the key\'s own; the degree counted from the name kept', () => {
     const bad: string[] = [];
@@ -314,14 +312,13 @@ describe('F25: the lowest row continues the map from bottom to top', () => {
 
 // RR6.19, RR2E4: Beginner's one name for a chord takes the key's letter on an E♯, B♯, F♭ or C♭ root only for the key's
 // own chords: F major in F♯ major is F, not E♯ (E♯ G𝄪 B♯); Fm in D♯ minor, not E♯m. E♯° (vii°) keeps E♯
-import { chordOf as chordOf6 } from '../src/view/chordRead';
 describe('RR2E4: Beginner never names a chord from outside the key on E♯, B♯, F♭ or C♭', () => {
   it('all 24 keys, every chord the map draws', () => {
     const bad: string[] = [];
     for (let r = 0; r < 12; r++) for (const k of ['', 'm'] as const) {
       const key = { tonic: tonicName(r, k), kind: k }, scale = keySpelled(r, k);
       for (const t of homeMap(r, k).triangles.filter(x => !x.faded)) {
-        const nm = beginnerChordName(t.chord.replace(/ \(.*\)$/, '').replace(/♯♯/g, '𝄪').replace(/♭♭/g, '𝄫'), key), c = chordOf6(nm);
+        const nm = calledIn(t.chord.replace(/ \(.*\)$/, '').replace(/♯♯/g, '𝄪').replace(/♭♭/g, '𝄫'), key), c = chordOf6(nm);
         const own = !!c && c.notes.every(n => scale.includes(n.replace(/𝄪/g, '♯♯').replace(/𝄫/g, '♭♭')));
         if (c && /^(E♯|B♯|F♭|C♭)$/.test(c.root) && !own) bad.push(`${nm} in ${key.tonic}${k}`);
       }
@@ -330,19 +327,18 @@ describe('RR2E4: Beginner never names a chord from outside the key on E♯, B♯
   });
   it('F and Fm in F♯ major and D♯ minor; E♯° stays the key’s vii° and ii°', () => {
     for (const key of [{ tonic: 'F♯', kind: '' as const }, { tonic: 'D♯', kind: 'm' as const }]) {
-      expect(beginnerChordName('E♯', key)).toBe('F');
-      expect(beginnerChordName('E♯m', key)).toBe('Fm');
-      expect(beginnerChordName('E♯°', key)).toBe('E♯°');
+      expect(calledIn('E♯', key)).toBe('F');
+      expect(calledIn('E♯m', key)).toBe('Fm');
+      expect(calledIn('E♯°', key)).toBe('E♯°');
     }
     // a root players write keeps the key's letter, as charts do: A♯ (V of vi) in F♯ major, G♭m (the borrowed iv) in D♭
-    expect(beginnerChordName('A♯', { tonic: 'F♯', kind: '' })).toBe('A♯');
-    expect(beginnerChordName('G♭m', { tonic: 'D♭', kind: '' })).toBe('G♭m');
+    expect(calledIn('A♯', { tonic: 'F♯', kind: '' })).toBe('A♯');
+    expect(calledIn('G♭m', { tonic: 'D♭', kind: '' })).toBe('G♭m');
   });
 });
 
 // RR6.19, RR2E9 (and RR2E2 for the faded repeats): a fret of the key's own notes is named by the key, a faded repeat too:
 // D♭ major's and B♭ minor's faded C𝄫 is drawn "B♭ / C𝄫", never "A♯ / C𝄫"
-import { noteLines } from '../src/view/homeMap';
 describe('RR2E9: every point on a fret of the key’s notes, faded or not, is drawn first by the key’s name', () => {
   it('all 24 keys, both levels that draw repeats', () => {
     const bad: string[] = [];

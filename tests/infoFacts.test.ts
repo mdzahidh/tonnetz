@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest';
-import { INFO, openRoots, type InfoContext } from '../src/view/infoFacts';
-import { keySpelled, tonicName } from '../src/view/homeMap';
-import { blues, pcOf, plainName, spellUp, triadAt, triadName, type Triad } from '../src/view/theory';
+import { INFO, openRoots, type InfoContext, keyAs, loopPL } from '../src/view/infoFacts';
+import { keySpelled, tonicName } from '../src/models/scales';
+import { blues, triadAt, triadName, type Triad, markOver, moves, moveTip } from '../src/view/theory';
+import { pcOf, plainName, spellUp } from '../src/models/note';
 
 const ctx = (home: [number, '' | 'm'], sel: Triad | null = null): InfoContext => ({
   home, homeName: tonicName(...home) + home[1], keyName: `${tonicName(...home)} ${home[1] ? 'minor' : 'major'}`, rows: [], sel, selRow: null,
@@ -92,7 +93,6 @@ describe('ⓘ facts: the circle of fifths in a minor key', () => {
 });
 
 import { readFileSync } from 'node:fs';
-import { markOver, moves, moveTip } from '../src/view/theory';
 import type { Row } from '../src/core/cd';
 // RR1.8 (H7, H8, H9, B10): tooltips, facts and tips
 describe('the P, R and L badges say what each move is, from the move itself', () => {
@@ -157,8 +157,7 @@ const INFO_KEY_CHORDS = ([r, k]: [number, '' | 'm']) => {
   return out;
 };
 // RR5.6 (RSB2, RSB3, RSB8): the popups name chords and keys as the screen does
-import { beginnerChordName } from '../src/view/chordRead';
-import { keyAs, loopPL } from '../src/view/infoFacts';
+import { calledIn } from '../src/models/naming';
 describe('ⓘ facts: popups name chords and keys as the screen does (RR5.6)', () => {
   const JARGON: string[] = JSON.parse(readFileSync('audit.json', 'utf8')).beginner_jargon.words;
   const KEYS: [number, '' | 'm'][] = [];
@@ -176,12 +175,12 @@ describe('ⓘ facts: popups name chords and keys as the screen does (RR5.6)', ()
       expect(f, f).not.toMatch(/\/|\b[♭♯]?(?:[IV]+|[iv]+)7?\)|pulls toward|𝄫|𝄪|♭♭|♯♯/);
       const m = f.match(/leads into (\S+) is (\S+)\. /)!;
       expect(m, f).not.toBeNull();
-      expect(m[1]).toBe(beginnerChordName(triadName(t), keyOf(home)));
+      expect(m[1]).toBe(calledIn(triadName(t), keyOf(home)));
       // (a chord's own pull chord is spelled from it, C♯7 → F♯m in C major, R7E8; any other by the map's name)
       // (its root one players write; its 3rd may take a double sharp, D♯7's F𝄪 into G♯: RR2C4)
       const v7 = spellUp(m[1].replace(/m$/, ''), 4, 7), plain = !/^(E♯|B♯|F♭|C♭)$|♯♯|♭♭|𝄪|𝄫/.test(v7);
       if (/Its own pull chord/.test(f) && plain) expect(m[2]).toBe(v7 + '7');
-      else expect(m[2]).toBe(beginnerChordName(m[2], keyOf(home)));
+      else expect(m[2]).toBe(calledIn(m[2], keyOf(home)));
     }
     expect(n).toBeGreaterThan(500);
     // C major: the key's own chords lead into Am first, in the panel's words (ARCH D5, rule 7)
@@ -306,9 +305,10 @@ describe('RRA7: a minor key’s V is its own in the ⓘ facts (decision 22)', ()
 });
 
 // RR6.19: the ⓘ facts of the second fresh read (audits/review-rr7r2-e.md), over every chord the map draws in all 24 keys
-import { chordOf as chordOf6, readIn as readIn6 } from '../src/view/chordRead';
+import { chordOf as chordOf6 } from '../src/models/chordText';
+import { readIn as readIn6 } from '../src/view/chordRead';
 import { FN_WORD } from '../src/view/mapView';
-import { numeralOf as numeralOf6 } from '../src/view/transitions';
+import { numeralOf as numeralOf6 } from '../src/models/numerals';
 describe('ⓘ facts, RR6.19', () => {
   const picks = function* () {
     for (let r = 0; r < 12; r++) for (const k of ['', 'm'] as const) {

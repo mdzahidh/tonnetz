@@ -4,9 +4,9 @@
 // chapter's "sixths-walk" plays, the pair sounding is the one lit. Under the neck: the pair's notes and its shape and,
 // from Intermediate, major or minor 6th and the chord whose 3rd and root it is.
 // Every note comes from the key's scale (spellUp) and the app's TUNING; nothing is typed in.
+import { midiHz } from '../../models/pitch';
 import { H, S } from '../../view/svg';
 import type { Level } from '../book';
-import { midiHz } from '../listen35';
 import { tone } from '../listen';
 import { HIGH, LOW, MUTED, sixthsOf, walkPair, type Sixth } from './sixths';
 import { ICON, bar, button, frame, pressable, readout } from './kit';

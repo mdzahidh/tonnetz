@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { bluesNumeral, bluesTriadNames, chordInBlues, noteInBlues } from '../src/view/bluesContext';
 import { NAMES } from '../src/core/cd';
-import { pcOf, spellUp } from '../src/view/theory';
+import { pcOf, spellUp } from '../src/models/note';
 
 describe('a note in the blues', () => {
   it('C in A: the blue third, fits only over D7 as its ♭7', () => {

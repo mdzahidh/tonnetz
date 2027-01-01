@@ -2,13 +2,12 @@
 // worked out again here from the notes; the same said of a chord in every key; and every sentence read by a second reader (claims.ts).
 import { describe, expect, it } from 'vitest';
 import { bluesMoves } from '../src/view/bluesMoves';
-import { chordOf, jobIn, outsideWord, readIn, type ChordReading, type MoveData } from '../src/view/chordRead';
-import { SYMBOLS, type TypedChord } from '../src/view/chordText';
-import { nameIn } from '../src/view/naming';
-import { CHORD_TYPES } from '../src/view/notes';
+import { chordOf, SYMBOLS, type TypedChord } from '../src/models/chordText';
+import { jobIn, outsideWord, readIn, type ChordReading, type MoveData } from '../src/view/chordRead';
+import { nameIn } from '../src/models/naming';
+import { CHORD_TYPES } from '../src/models/chordTypes';
 import { CADENCES, PROGRESSIONS } from '../src/view/progressions';
-import { tonicName } from '../src/view/homeMap';
-import type { Key } from '../src/view/transitions';
+import { tonicName, type Key } from '../src/models/scales';
 import { claims, mod, pc } from './claims';
 
 const ALL = process.env.TRUTH === 'full', HOMES = [['', undefined], ['m', undefined], ['m', 'dorian'], ['m', 'phrygian'], ['', 'lydian'], ['', 'mixolydian']] as const;

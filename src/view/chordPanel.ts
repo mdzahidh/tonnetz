@@ -6,10 +6,10 @@
 // (what the hand does cheaply). Each move is listed once, in the section of the question it answers, with its
 // numerals in the home key. A row shows its move on the map and the neck; the card's Go goes there.
 import { inversionOf, sameNotes } from './chordBuild';
-import { atLeast, chordOf, keySpelling, outsideWord, asLeadingTone7, readIn, saysLess, type ChordCtx, type Level, type MoveData } from './chordRead';
-import { type TypedChord } from './chordText';
-import { isTonic } from './facts';
-import { byUse as byUseOf } from './moves';
+import { atLeast, keySpelling, outsideWord, asLeadingTone7, readIn, saysLess, type ChordCtx, type Level, type MoveData } from './chordRead';
+import { chordOf, type TypedChord } from '../models/chordText';
+import { isTonic } from '../models/facts';
+import { byUse as byUseOf } from '../models/moves';
 import { info } from './info';
 import { cadencesOf, chordsOf, modeOf } from './progressions';
 import { changeLine } from './hear';
@@ -18,11 +18,14 @@ import { holds, progRow, type PlayEvents } from './progRow';
 import { glyph } from './glyph';
 import { previews, resolveSection, tritoneDiagram, type PanelEvents, type Preview } from './panel';
 import { H, warnIcon } from './svg';
-import { alsoPlain } from './homeMap';
-import { keysOf, pcOf, pretty, spellUp } from './theory';
+import { alsoPlain } from '../models/naming';
+import { keysOf } from './theory';
+import { pcOf, pretty, spellUp, isTheoretical } from '../models/note';
 import { mod } from '../core/cd';
 import { PLAIN_NAME, PLAIN_USE, plainDegree, plainJob, plainMove } from './plainWords';
-import { countMinor, inKey, numeralFor, ofNumeral, outsideNotes, voiceMoves, type Key, type VoiceMove } from './transitions';
+import { countMinor, numeralFor, ofNumeral } from '../models/numerals';
+import { inKey, outsideNotes, voiceMoves, type VoiceMove } from './transitions';
+import type { Key } from '../models/scales';
 
 export { LEVELS, type ChordCtx, type Level } from './chordRead';
 /** how many rows a list shows at first at each level; the rest open on a click (ARCH D5, rule 10) */
@@ -231,7 +234,7 @@ export function renderChordPanel(box: HTMLElement, typed: TypedChord, ctx: Chord
 export function nearbyJob(c: TypedChord, key: Key): string {
   if (key.mode || !inKey(key, c.notes, true) || c.notes.length !== 3) return '';
   const want = key.kind ? ['iv', 'ii°', 'i', 'VI', 'III', 'VII', 'v'] : ['ii', 'IV', 'vi', 'I', 'V', 'iii', 'vii°'];
-  const near = [[4, 7], [3, 5]].map(([d, f]) => ({ tonic: spellUp(key.tonic, d, f), kind: key.kind })).filter(k => !/𝄪|𝄫|♯♯|♭♭|^[EB]♯|^[CF]♭/.test(k.tonic) && inKey(k, c.notes, true));
+  const near = [[4, 7], [3, 5]].map(([d, f]) => ({ tonic: spellUp(key.tonic, d, f), kind: key.kind })).filter(k => !isTheoretical(k.tonic) && inKey(k, c.notes, true));
   const found = near.map(k => ({ k, n: numeralFor(k, c) })).filter(x => want.includes(x.n)).sort((a, b) => want.indexOf(a.n) - want.indexOf(b.n))[0];
   if (!found) return '';
   const { k, n } = found, home = k.tonic + k.kind, v7 = `${spellUp(k.tonic, 4, 7)}7`, num = k.kind ? countMinor(n) : n;

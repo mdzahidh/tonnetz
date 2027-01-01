@@ -6,24 +6,26 @@ import { placeTag, type Block } from './tagPlace';
 import { distances, fret, spell, tri, xy, type Pt, type TriKind } from '../core/cd';
 import { colourOf, inkOf, level, relLum, type Encoding } from '../core/colour';
 import type { MapModel, MapNote, MapTriangle } from '../core/map';
-import { dimLabel } from './homeMap';
+import { dimLabel, noteLines } from './homeMap';
 import { bender, placeOf } from './bendWith';
 import { mapBox, type RingGeo } from './rings';
 import { copiesOf, nearestCopy, onTritone, travel } from './copies';
-import { ADD_HEAD, ADD_LINES, S, HOME, homeStar } from './svg';
+import { ADD_HEAD, ADD_LINES, S, homeStar } from './svg';
 import { triadQ } from './chordRead';
-import type { TypedChord } from './chordText';
-import { type Home, drawn, keyDegree, keyNameIn, noteLines, oneNoteName, ordered, standardDegree } from './homeMap';
+import type { TypedChord } from '../models/chordText';
+import type { Home } from '../models/scales';
+import { drawn, keyDegree, keyNameIn, oneNoteName, ordered } from '../models/naming';
+import { standardDegree, pcOf, isTheoretical, rootIn } from '../models/note';
 import { pureHover } from './notes';
-import { functionAt, stepOf } from './facts';
-import { pcOf, type Mark } from './theory';
+import { functionAt, stepOf } from '../models/facts';
+import type { Mark } from './theory';
 /** a map note a figure names itself (the book): drawn by the names it carries */
 export type NamedNote = MapNote & { asNamed?: boolean };
 
 /** A triangle's two names, the fret's plain one first: a root spelled with a double sharp or flat, or as E♯, B♯,
  *  F♭ or C♭, comes second, as the notes' do (RB8). */
 export const plainFirst = (names: string[]): string[] =>
-  names.length === 2 && /♯♯|♭♭|^(E♯|B♯|F♭|C♭)m?$/.test(names[0]) && !/♯♯|♭♭|^(E♯|B♯|F♭|C♭)m?$/.test(names[1]) ? [names[1], names[0]] : names;
+  names.length === 2 && isTheoretical(rootIn(names[0])) && !isTheoretical(rootIn(names[1])) ? [names[1], names[0]] : names;
 
 /** what is drawn on top of the bare lattice; each is a show/hide layer */
 export interface Layers {
@@ -338,7 +340,7 @@ export function renderMap(svg: SVGSVGElement, m: MapModel, enc: Encoding, L: Lay
   /** a note as a chord names it: its number in the key beside that name where players count it so (D♭, the ♭2), else
    *  beside the map's own name under it (C♭ over B (7)) */
   function noteWorn(nm: string, n: MapNote, at: string, alt: string) {
-    const f = fret([n.a, n.b]), deg = keyDegree(nm.replace(/𝄪/g, '♯♯').replace(/𝄫/g, '♭♭'), f, ...L.home!), one = drawn(oneNoteName(n.names, f, ...L.home!)).match(/\((.*)\)$/)?.[1] ?? '', same = at === drawn(nm);
+    const f = fret([n.a, n.b]), deg = keyDegree(nm, ...L.home!), one = drawn(oneNoteName(n.names, f, ...L.home!)).match(/\((.*)\)$/)?.[1] ?? '', same = at === drawn(nm);
     const std = standardDegree(deg);
     return { num: std ? deg : same ? one : '', other: same ? alt : at + (std || !one ? '' : ` (${one})`) };
   }

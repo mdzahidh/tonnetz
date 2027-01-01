@@ -2,9 +2,9 @@
 // the map's P and L (R moves a whole step); for a 7th chord or any other, they are the smoothest changes there are
 // (VL 1). A move is kept when the notes it gives make a chord with a name. Pure: no DOM.
 import { mod } from '../core/cd';
-import { CHORD_TYPES } from './notes';
-import { readChord, type TypedChord } from './chordText';
-import { pcOf, pretty } from './theory';
+import { CHORD_TYPES } from '../models/chordTypes';
+import { readChord, type TypedChord } from '../models/chordText';
+import { pcOf, pretty, isDouble, FLATS, SHARPS } from '../models/note';
 
 export interface HalfStep {
   /** the note that moves, as spelled in the chord, and where it goes (♯ up, ♭ down) */
@@ -18,8 +18,6 @@ export interface HalfStep {
  *  for it, as Dm7 → F7 is F6 → F7) those names */
 export interface Use { name: string; about: string; as?: string }
 
-const SHARP = ['C', 'C♯', 'D', 'D♯', 'E', 'F', 'F♯', 'G', 'G♯', 'A', 'A♯', 'B'];
-const FLAT = ['C', 'D♭', 'D', 'E♭', 'E', 'F', 'G♭', 'G', 'A♭', 'A', 'B♭', 'B'];
 /** the chord types a move can land on: the app's own, then common 7ths it has no card for (named here only) */
 const TYPES: { sym: string; name: string; frets: number[] }[] = [
   ...CHORD_TYPES.map(t => ({ sym: t.sym, name: t.name, frets: t.tones.map(x => x[2]) })),
@@ -40,14 +38,14 @@ function nameOf(pcs: number[], spelled: Map<number, string>, oldRoot: number): {
   const [r, i] = fits.sort((a, b) => (+(b[0] === oldRoot) - +(a[0] === oldRoot)) || a[1] - b[1])[0];
   // its root spelled as the chord has it, or as a sharp or a flat: whichever spells the chord with the fewest
   // accidentals (F♯m6, not G♭m6; B♭add9, not A♯add9)
-  const tries = [...new Set([spelled.get(r)!, SHARP[r], FLAT[r]])].map(n => readChord(n + TYPES[i].sym))
+  const tries = [...new Set([spelled.get(r)!, SHARPS[r], FLATS[r]])].map(n => readChord(n + TYPES[i].sym))
     .flatMap(x => (x.ok ? [x.chord] : []));
   const best = tries.sort((a, b) => accidentals(a) - accidentals(b))[0];
   return best ? { chord: best, kind: TYPES[i].name } : null;
 }
 const accidentals = (c: TypedChord) => c.notes.join('').replace(/[^♯♭𝄪𝄫]/g, '').length + (/[𝄪𝄫]/.test(c.notes.join('')) ? 2 : 0);
 /** a note without a double sharp or flat (B𝄫 is A) */
-const plain = (n: string) => (/[𝄪𝄫]|♯♯|♭♭/.test(n) ? FLAT[pcOf(n)] : n);
+const plain = (n: string) => (isDouble(n) ? FLATS[pcOf(n)] : n);
 
 // ---- which moves are in common use: standard teaching, as patterns over chord types. Same root unless said;
 // either direction. A chord is read under every name it has (Dm7 is also F6), so a move counts where any
@@ -98,7 +96,7 @@ export function halfSteps(c: TypedChord): HalfStep[] {
       if (pcs.includes(to)) continue;                  // it would double a note: a smaller chord, not a move
       const next = pcs.map((p, j) => (j === i ? to : p));
       const spelled = new Map(notes.map((m, j) => [pcs[j], m] as const));
-      spelled.delete(pcs[i]); spelled.set(to, (dir > 0 ? SHARP : FLAT)[to]);
+      spelled.delete(pcs[i]); spelled.set(to, (dir > 0 ? SHARPS : FLATS)[to]);
       const named = nameOf(next, spelled, root);
       if (!named?.chord) continue;
       let chord: TypedChord = named.chord;
@@ -112,11 +110,11 @@ export function halfSteps(c: TypedChord): HalfStep[] {
         use = rest;
         if (x && y && (x.r !== root || y.r !== pcOf(chord.root))) {
           // one root, one spelling: the chord's before the move
-          const nm = (rd: Reading) => pretty(notes.find(m => pcOf(m) === rd.r) ?? chord.notes.find(m => pcOf(m) === rd.r) ?? FLAT[rd.r]) + rd.sym;
+          const nm = (rd: Reading) => pretty(notes.find(m => pcOf(m) === rd.r) ?? chord.notes.find(m => pcOf(m) === rd.r) ?? FLATS[rd.r]) + rd.sym;
           use.as = `${nm(x)} → ${nm(y)}`;
           // (the row is named as its term reads it: D°7 → Fø7, not → A♭m6, the same notes under another name)
           const asY = readChord(nm(y));
-          if (asY.ok && asY.chord.notes.length === chord.notes.length && asY.chord.notes.every(m => next.includes(pcOf(m)) && !/𝄪|𝄫|♯♯|♭♭/.test(m))) chord = asY.chord;
+          if (asY.ok && asY.chord.notes.length === chord.notes.length && asY.chord.notes.every(m => next.includes(pcOf(m)) && !isDouble(m))) chord = asY.chord;
         }
       }
       out.push({ from: pretty(n), to: pretty(chord.notes.find(m => pcOf(m) === to) ?? spelled.get(to)!), dir, chord, kind: named.kind, use });

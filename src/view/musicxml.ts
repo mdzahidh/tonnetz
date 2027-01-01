@@ -1,7 +1,7 @@
 // A song of the Composer as MusicXML 4.0 (F122), the open format notation and tab programs read: one guitar staff in
 // standard notation (tab is the Guitar Pro file's), every note marked with its string and fret, the chord's name and its shape above, the strokes, ties, repeats, tempo and feel. Pure: gives the text.
 import { stepsOf } from './capo';
-import { chordOf } from './chordRead';
+import { chordOf } from '../models/chordText';
 import { PROGRAM } from './midi';
 import { alterOf, keysIn, scoreOf, signature, swung, UNIT, xml, type Beat, type Song4 } from './score';
 import { gripOf, type Slot } from './song';

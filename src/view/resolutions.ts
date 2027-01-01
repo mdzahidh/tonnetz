@@ -1,10 +1,13 @@
 // Resolutions: where a chord goes when it resolves, by what it is (a dominant 7th, a ii, a leading-tone chord …),
 // as the standard cadences and progressions teach them, the commonest first. Named from the chord's own root:
 // G7 reads as V7, so G7 → C is V7 → I. Pure: no DOM.
+import { partsOfNumeral } from '../models/numerals';
+import { MAJOR_TONICS } from '../models/scales';
 import { mod } from '../core/cd';
-import { readChord, type TypedChord } from './chordText';
-import { MOTION } from './moves';
-import { pcOf, spellUp, tritoneLine } from './theory';
+import { readChord, type TypedChord } from '../models/chordText';
+import { MOTION } from '../models/moves';
+import { pcOf, spellUp, halfStepsUp, isDouble, FLATS, isOdd, isTheoretical } from '../models/note';
+import { tritoneLine } from './theory';
 
 export interface Resolution {
   /** the chord it resolves to */
@@ -95,16 +98,13 @@ function family(c: TypedChord): Family | null {
   if (h('♭3')) return 'min';
   return null;
 }
-const FLAT = ['C', 'D♭', 'D', 'E♭', 'E', 'F', 'G♭', 'G', 'A♭', 'A', 'B♭', 'B'];
-const SIMPLE: Record<string, string> = { 'F♭': 'E', 'C♭': 'B', 'E♯': 'F', 'B♯': 'C' };
 /** a dominant 7th's root as players write it: where its root is E♯, B♯, F♭ or C♭, or any of its notes would take a
  *  double sharp or flat, the flat name (the V7 of A♯ is F7, not E♯7; of D♯, B♭7, not A♯7 with its C𝄪) */
-const plainDom = (v: string) => /𝄪|𝄫|♯♯|♭♭/.test([v, spellUp(v, 2, 4), spellUp(v, 4, 7), spellUp(v, 6, 10)].join()) || SIMPLE[v] ? FLAT[pcOf(v)] : v;
+const plainDom = (v: string) => isDouble([v, spellUp(v, 2, 4), spellUp(v, 4, 7), spellUp(v, 6, 10)].join()) || isOdd(v) ? FLATS[pcOf(v)] : v;
 
 /** the chord a tritone substitute resolves to, as players write it: E7, read as ♭II7, stands for B♭7 and goes to E♭,
  *  A7 to A♭, B7 to B♭, D7 to D♭; not to the D♯, G♯, A♯ or C♯ the letter below would give, major chords read as
- *  keys of 9, 8, 10 and 7 sharps (RR3H2). The row beside it writes ♭VI with flats too */
-const SUB_TARGET = ['C', 'D♭', 'D', 'E♭', 'E', 'F', 'F♯', 'G', 'A♭', 'A', 'B♭', 'B'];
+ *  keys of 9, 8, 10 and 7 sharps (RR3H2): the major keys' own names. The row beside it writes ♭VI with flats too */
 
 /** the chord's resolutions, the commonest first. `own`: in a key, whether the key writes a major chord on this root
  *  itself (C♯ minor's V is G♯, so there A7 slides to G♯, not A♭) */
@@ -120,9 +120,8 @@ export function resolutions(c: TypedChord, own?: (root: string) => boolean): Res
     const sym = fam === 'min' && sym0 === '7' && !s7 ? '' : fam === 'sus' && steps === 0 && s7 ? susTo
       : fam === 'majColor' && !c.formula.includes('7') ? sym0.replace(/maj7|7/, '') : sym0;
     let root = spellUp(c.root, mod(steps, 7), mod(semis, 12));
-    if (/♯♯|♭♭|𝄪|𝄫/.test(root)) root = FLAT[pcOf(root)];
-    root = SIMPLE[root] ?? root;
-    if (numerals === '♭II7 → I' && !own?.(root)) root = SUB_TARGET[pcOf(root)];
+    if (isTheoretical(root)) root = FLATS[pcOf(root)];
+    if (numerals === '♭II7 → I' && !own?.(root)) root = MAJOR_TONICS[pcOf(root)];
     const r = readChord(root + sym);
     const [n0, n1] = numerals.split(' → ').map(x => x.replace(/maj7|7/, ''));
     const nums = fam === 'majColor' ? `${n0}${c.name.slice(c.root.length).replace(/\/.*$/, '')} → ${n1}${sym === 'maj7' ? 'maj7' : sym === 'm7' ? '7' : ''}`
@@ -190,12 +189,7 @@ export function noteByNote(a: TypedChord, b: TypedChord) {
 
 /** the half steps above home of the degree a numeral names, as the table writes them (from the major scale, with
  *  its accidental): "♭VI" → 8, "vi" → 9, "I" → 0 */
-const halfStepsOf = (num: string) => {
-  const m = num.match(/^([♭♯]?)(VII|VI|V|IV|III|II|I|vii|vi|v|iv|iii|ii|i)/);
-  if (!m) return null;
-  const deg = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII'].indexOf(m[2].toUpperCase());
-  return mod([0, 2, 4, 5, 7, 9, 11][deg] + (m[1] === '♭' ? -1 : m[1] === '♯' ? 1 : 0), 12);
-};
+const halfStepsOf = (num: string) => partsOfNumeral(num)?.at ?? null;
 /** whether the move is what the table names it in this key: its target stands where the table's numeral puts it
  *  above home (the source follows, a fixed step from it). Compared in half steps, as a minor key writes its 7th
  *  degree VII where the table writes ♭VII: G → A in A minor is ♭VII → I, the Mixolydian close onto a Picardy A */
@@ -203,12 +197,12 @@ export function holdsInKey(r: Resolution, tonic: string, minor = false) {
   const t = r.numerals.split(' → ')[1] ?? '', to = halfStepsOf(t);
   // a major key's own diatonic minors (V → vi, vi → ii) are not a minor key's: there the deceptive cadence is V → VI
   if (minor && /^(ii|iii|vi)\b/.test(t)) return false;
-  return to !== null && to === mod(pcOf(r.chord.root) - pcOf(tonic), 12);
+  return to !== null && to === halfStepsUp(tonic, r.chord.root);
 }
 /** an authentic cadence with either chord over another of its notes than its root: the bass does not fall a 5th, so it is no full close (an imperfect
  *  authentic cadence, as the textbooks have it). What the bass does is read from the two chords (F332, H6) */
 export function imperfect(from: TypedChord, to: TypedChord): string {
-  const low = from.bass ?? from.root, over = (c: TypedChord) => memberName(c.formula[c.notes.findIndex(n => pcOf(n) === pcOf(c.bass!))] ?? ''), up = (b: string) => { const d = mod(pcOf(b) - pcOf(low), 12); return d > 6 ? d - 12 : d; };
+  const low = from.bass ?? from.root, over = (c: TypedChord) => memberName(c.formula[c.notes.findIndex(n => pcOf(n) === pcOf(c.bass!))] ?? ''), up = (b: string) => { const d = halfStepsUp(low, b); return d > 6 ? d - 12 : d; };
   const lead = `Not the full close, in which both chords stand on their roots: ${[from, to].filter(c => c.bass).map(c => `${c.name} is over its ${over(c)}`).join(' and ')}`;
   // (V7 over its 7th: the 7th falls to home's 3rd, so home comes over its 3rd)
   const iii = to.notes[1], at = from.formula[from.notes.findIndex(n => pcOf(n) === pcOf(low))], land = to.bass ?? (at === '♭7' ? iii : to.root), d = up(land);
@@ -217,7 +211,7 @@ export function imperfect(from: TypedChord, to: TypedChord): string {
 /** the move named as it holds in a key where its numerals do not: what the chord itself does, or its root motion */
 /** `rests`: the chord is home itself, a dominant 7th that stays home (G7 in G Mixolydian): it pulls nowhere, and its moves are its root's */
 export function asMotion(c: TypedChord, r: Resolution, numbered = true, rests = false): { term: string; about: string } {
-  const fam = rests ? null : family(c), t = r.chord.name, iv = mod(pcOf(r.chord.root) - pcOf(c.root), 12);
+  const fam = rests ? null : family(c), t = r.chord.name, iv = halfStepsUp(c.root, r.chord.root);
   // (a secondary dominant is the dominant of a chord the key numbers; into any other chord, D♭7 → G♭ in C, it is that
   // chord's own dominant 7th: RR2E6. An augmented triad into one is named by its root motion)
   if (fam === 'dom' || fam === 'aug') {
@@ -273,10 +267,9 @@ export function chromaticMoves(c: TypedChord): Chromatic[] {
   return CHROMATIC[kind].flatMap(([steps, semis, minor, term, about, level]) => {
     const by = spellUp(c.root, mod(steps, 7), mod(semis, 12)), s = readChord(by + (minor ? 'm' : ''));
     let root = by;
-    if (/♯♯|♭♭|𝄪|𝄫/.test(root)) root = FLAT[pcOf(root)];
-    root = SIMPLE[root] ?? root;
+    if (isTheoretical(root)) root = FLATS[pcOf(root)];
     const r = readChord(root + (minor ? 'm' : ''));
-    const spelled = s.ok && root !== by && !s.chord.notes.some(n => /♯♯|♭♭|𝄪|𝄫/.test(n)) ? { spelled: s.chord } : {};
+    const spelled = s.ok && root !== by && !s.chord.notes.some(n => isDouble(n)) ? { spelled: s.chord } : {};
     return r.ok ? [{ chord: r.chord, term, about, level, ...spelled }] : [];
   });
 }

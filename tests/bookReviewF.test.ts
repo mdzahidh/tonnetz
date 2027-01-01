@@ -2,10 +2,10 @@
 // held to the code that computes them (chordScale, readChord, boxShapes, the grips' notes) and to the arithmetic.
 import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
-import { readChord } from '../src/view/chordText';
-import { chordScale } from '../src/view/chordScale';
-import { boxes, boxShapes, fretString, partsOf } from '../src/view/voicings';
-import { pcOf } from '../src/view/theory';
+import { readChord } from '../src/models/chordText';
+import { chordScale } from '../src/models/chordScale';
+import { boxes, boxShapes, fretString, partsOf } from '../src/models/voicings';
+import { pcOf } from '../src/models/note';
 import { gripMidi } from '../src/book/listen35';
 import { upperTriadsOf } from '../src/book/figures/gripsFig';
 

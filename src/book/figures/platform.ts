@@ -2,6 +2,8 @@
 // each lighting its first six harmonics, green on a plank, amber between two. The reader moves a note by a fret, adds
 // or removes one, and presses "Find the platform": the planks are redrawn for the series that holds every note (found
 // on exact ratios, tuning.ts platform) and its bottom note sounds, in the octave nearest 110 Hz. Pure or on the frets.
+import { intervalNote } from '../../models/note';
+import { A4 } from '../../models/pitch';
 import { H, S } from '../../view/svg';
 import { PRESETS, ct, fretHz, nearA2, platform, pureOfFrets, val } from '../tuning';
 import { tone } from '../listen';
@@ -9,8 +11,8 @@ import { button, choice, frame, lanes, logX, playButton, readout, svgBox, textW,
 import type { BookState } from './state';
 
 const W = 640, X0 = 64, X1 = 624, SIX = 6;
-/** a pitch's name, A4 = 440 (sharps, as the chapter spells E major and A major) */
-export const pcName = (f: number) => ['A', 'B♭', 'B', 'C', 'C♯', 'D', 'E♭', 'E', 'F', 'F♯', 'G', 'G♯'][((Math.round(12 * Math.log2(f / 440)) % 12) + 12) % 12];
+/** a pitch's name as its interval over the open A spells it: C♯ and G♯, the 3rd and 7th, and E♭, the ♭5 */
+export const pcName = (f: number) => intervalNote('A', Math.round(12 * Math.log2(f / A4)));
 
 /** the notes of a chord, as frets above a low note (half steps from A4): their pitches, pure (each note's exact ratio
  *  to the lowest) or on the frets */
@@ -53,7 +55,7 @@ export function platformFigure(st: BookState, params: Record<string, string>): H
   const find = button('Find the platform', null, () => {
     plat = platOf(pre.low, frets);
     // its bottom note, in the octave nearest 110 Hz: pure, or the fret nearest it
-    const b = nearA2(plat.base), f = pure ? b : fretHz(Math.round(12 * Math.log2(b / 440)));
+    const b = nearA2(plat.base), f = pure ? b : fretHz(Math.round(12 * Math.log2(b / A4)));
     st.voice([{ amps: [], dur: 2.5, voices: [tone(f)] }]);
     draw(`The bottom note: ${pcName(f)}, ${plat.base.toFixed(2)} Hz, played ${f.toFixed(2)} Hz.`);
   }, { cls: 'book-btn-main' });

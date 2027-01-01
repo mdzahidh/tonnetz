@@ -1,10 +1,11 @@
 import { describe, expect, it } from 'vitest';
-import { chordOf, keyChords, type Level } from '../src/view/chordRead';
+import { chordOf } from '../src/models/chordText';
+import { keyChords, type Level } from '../src/view/chordRead';
 import { fitsIn, fitsInBlues } from '../src/view/fits';
 import { fitSaid } from '../src/view/plainWords';
-import type { Key } from '../src/view/transitions';
+import type { Key } from '../src/models/scales';
 import { chordsOf } from '../src/view/progressions';
-import { pcOf } from '../src/view/theory';
+import { pcOf } from '../src/models/note';
 
 const c = (n: string) => chordOf(n)!, C: Key = { tonic: 'C', kind: '' }, names = (key: Key, lv: Level, a: string | null, h: string, b: string | null) => fitsIn(key, lv, c(h), a ? c(a) : null, b ? c(b) : null).map(f => f.chord.name);
 const LV: Level[] = ['beginner', 'intermediate', 'advanced'];

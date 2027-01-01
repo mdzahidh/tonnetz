@@ -3,9 +3,11 @@
 // frets and still points, the twelve ties, the pure grid and its dial, the comma loop. The figures draw these
 // numbers, the sound plays them, and tests/bookFigures.test.ts checks them against docs/BOOK_FIGURES.md.
 
-export const A4 = 440;
+import { A4, STRING_NAMES, TUNING, midiHz, octaveOf } from '../models/pitch';
+export { A4 };
+
 /** a fretted (12-TET) pitch, n half steps from A4 */
-export const fretHz = (n: number) => A4 * 2 ** (n / 12);
+export const fretHz = (n: number) => midiHz(n + 69);
 /** a ratio in cents */
 export const ct = (r: number) => 1200 * Math.log2(r);
 /** a frequency ratio p/q as a pair, in lowest terms */
@@ -25,10 +27,7 @@ export const centsWords = (c: number, d = 1) => (Math.abs(c) < 0.5 * 10 ** -d ? 
 export const fretGapWords = (c: number) => (Math.abs(c) < 0.05 ? 'exactly on' : `${(Math.abs(c) / 100).toFixed(2)} of a fret (${Math.abs(c).toFixed(1)}¢) ${c > 0 ? 'above' : 'below'}`);
 
 /** the open strings, low to high (A4 = 440): E2 A2 D3 G3 B3 E4 */
-export const OPEN = [
-  { name: 'E', oct: 2, n: -29 }, { name: 'A', oct: 2, n: -24 }, { name: 'D', oct: 3, n: -19 },
-  { name: 'G', oct: 3, n: -14 }, { name: 'B', oct: 3, n: -10 }, { name: 'E', oct: 4, n: -5 },
-].map(s => ({ ...s, hz: fretHz(s.n) }));
+export const OPEN = TUNING.map((m, i) => ({ name: STRING_NAMES[i], oct: octaveOf(m, STRING_NAMES[i]), n: m - 69, hz: midiHz(m) }));
 /** frets from one open string to the next: 5 5 5 4 5 */
 export const OPEN_GAPS = OPEN.slice(1).map((s, i) => s.n - OPEN[i].n);
 

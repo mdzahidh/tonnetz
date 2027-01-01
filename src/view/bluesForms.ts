@@ -1,7 +1,7 @@
 // The 12-bar blues in its usual forms (BLUES-6, F213): each bar's chords by numeral, in any root. The first is the form the
 // Blues view draws; the others are the changes players make to it, a convention of practice. Pure.
 import type { Level } from './chordRead';
-import type { TypedChord } from './chordText';
+import type { TypedChord } from '../models/chordText';
 import { chordsOf } from './progressions';
 
 export interface BluesForm { id: string; name: string; level: Level; about: string; /** twelve bars, two chords in one a half bar each */ bars: string[]; /** songs in it (F142; songs.ts) */ songs?: string }

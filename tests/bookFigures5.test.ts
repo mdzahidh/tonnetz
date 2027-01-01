@@ -2,13 +2,14 @@
 // Part V's figures (Chapters 20 to 22, docs/BOOK_FIGURES-III-V.md): the twelve bars, the blues box (its build and its
 // bends), what fits over each chord, the guide tones. Every number against its derivation and the spec's tables; each
 // figure drawn in a page, its main control answering, and what it plays the numbers it draws.
+import { midiHz } from '../src/models/pitch';
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { mod } from '../src/core/cd';
-import { blues, pcOf } from '../src/view/theory';
-import { boxes, bluesInBox, fretString, scaleInBox } from '../src/view/voicings';
+import { blues } from '../src/view/theory';
+import { pcOf } from '../src/models/note';
+import { bluesInBox, fretString, scaleInBox } from '../src/models/voicings';
 import type { Step } from '../src/book/listen';
-import { midiHz } from '../src/book/listen35';
 import { BAR_S, bluesForm, openGrip } from '../src/book/figures/twelveBars';
 import { bendsDrawn, boxFret, boxOne, degreeOf } from '../src/book/figures/bluesBox';
 import { fitsOver } from '../src/book/figures/bluesFit';

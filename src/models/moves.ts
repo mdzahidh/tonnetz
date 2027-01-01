@@ -1,12 +1,13 @@
 // The names a move between two chords can have, each once (ARCH D9): the standard name, what makes it true of two chords in a key, worked out on
 // their notes (facts.ts), its wording for a beginner, and what the views need to know of it. A table may propose a name; it is shown only where its
 // condition holds, else the move is called by its root's motion, which is always true. Nothing else in the app reads a name to learn a fact: it asks here.
+import type { Key } from './scales';
 import { mod } from '../core/cd';
-import { isDim7, isDominant, isSixFour, isTonic, keyTriad, over, triadOf, type HomeKey, type Notes } from './facts';
+import { isDim7, isDominant, isSixFour, isTonic, keyTriad, over, triadOf, type Notes } from './facts';
 
 /** the two chords, in numbers: each root over home, and how far up the root goes from one to the other */
-export interface Ends { key: HomeKey; a: Notes; b: Notes; from: number; to: number; up: number; home: boolean }
-export const endsOf = (key: HomeKey, a: Notes, b: Notes): Ends => { const from = over(key, a.root), to = over(key, b.root);
+export interface Ends { key: Key; a: Notes; b: Notes; from: number; to: number; up: number; home: boolean }
+export const endsOf = (key: Key, a: Notes, b: Notes): Ends => { const from = over(key, a.root), to = over(key, b.root);
   // (home: the tonic's own root with a triad on it. G7 → Cm in C lands on the other mode's home, and closes there)
   return { key, a, b, from, to, up: mod(to - from, 12), home: to === 0 && (triadOf(b) === '' || triadOf(b) === 'm') && !b.foreignBass && (!isDominant(b) || isTonic(key, b)) }; };
 type When = (e: Ends) => boolean;

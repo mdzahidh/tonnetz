@@ -10,25 +10,25 @@ import type { At } from './menu';
 import { hearChange, hearsBy } from './hear';
 import { playShape } from './play';
 import { keys, withCmd } from './keys';
-import { pitches, readGrip, usualGrip } from './instrument';
+import { pitches } from '../models/pitch';
+import { readGrip, usualGrip } from '../models/instrument';
 import { distances, NAMES, fret, mod, name, names, tri, xy, type Pt, type Row } from '../core/cd';
 import { DEFAULT_ENCODING, cmapAt, levelText, levelsShown, type Encoding } from '../core/colour';
-import { type MapModel, type MapTriangle } from '../core/map';
-import { homeCalled, homeMap, keyDegree, mapRoot, noteTitle, shownNames, shownTriad, tonicName, type Home } from './homeMap';
-import { MODE, MODE_NAMES, isMode, modeStep, type ModeName } from './modes';
-import { beginnerChordName, jobIn, keyPcs, keySpelling, outsideWord, triadQ } from './chordRead';
+import type { MapModel, MapTriangle } from '../core/map';
+import { homeCalled, mapRoot, tonicName, type Home, MODE, MODE_NAMES, isMode, modeStep, type ModeName, keyPcs, type Key } from '../models/scales';
+import { homeMap, noteTitle, shownNames, shownTriad } from './homeMap';
+import { keyDegree, calledIn, nameIn } from '../models/naming';
+import { jobIn, keySpelling, outsideWord, triadQ } from './chordRead';
 import { PALETTE } from '../core/palette';
 import { info, infoOpen, setInfoContext } from './info';
 import { capo, capoSays, stepsOf, tunedTo } from './capo';
-import { soundPicker } from './guitars';
+import { soundPicker, playedLater, soonPlayed } from './guitars';
 import { mapHelp, neckHelp, setGuideLevel } from './guide';
-import { bookIcon, closedBookIcon, open as openKB, preloadBook, setBook, setPanelBox, setWidget, term } from './kbLink';
+import { bookIcon, closedBookIcon, open as openKB, preloadBook, setBook, setPanelBox, setWidget } from './kbLink';
 import { chordFill, FN_FILL, FN_WORD, inkOver, MAJOR_FILL, MINOR_FILL, Pflat, SCALE_INK, renderMap, type Layers, type MapHandle, type MapLayers, type TransitionView } from './mapView';
 import { SHOWN, type Preview } from './panel';
 import { fromBass, lookOf, moveBetween, readNotes, toggleNote } from './chordBuild';
 import { makeComposer, type Offer } from './composer';
-import { nameIn } from './naming';
-import { playedLater, soonPlayed } from './guitars';
 import { onSpace } from './spaceKey';
 import type { GripHost } from './gripEdit';
 import { buildIcon, drawn, playIcon } from './progRow';
@@ -38,18 +38,19 @@ import { lineCard } from './lineDiagram';
 import { renderWay, wayLine } from './wayPanel';
 import { purePitch } from './notes';
 import { onBox } from './neck';
-import { NOTATION_TIP, readChord, type TypedChord } from './chordText';
+import { NOTATION_TIP, readChord, type TypedChord } from '../models/chordText';
 import { scaleTip } from './scaleTip';
 import { askOther, askShape, neckAsks, bluesScale, modeScale, placeNeckLegend, renderDock, shapeDrawn, type NeckMarks } from './neckDock';
-import type { Key, Quality } from './transitions';
+import type { Quality } from '../models/numerals';
 import type { BluesPreview } from './bluesPanel';
 import { bluesNumeral, bluesTriadNames, chordInBlues, inThree } from './bluesContext';
-import { INTERVALS, TD_IS, plainName, spellUp, blues, fitOver, intervalNote, markOver, moves, moveTip, pcOf, pretty, qualityName, triadAt, triadName, spelledAs, type Move, type Triad } from './theory';
+import { INTERVALS, spellUp, intervalNote, pcOf, pretty } from '../models/note';
+import { TD_IS, blues, fitOver, markOver, moves, moveTip, qualityName, triadAt, triadName, spelledAs, type Move, type Triad } from './theory';
 import { panZoom, slideMs, type Limit } from './panzoom';
-import { fadeOver, inert } from './fadeOver';
+import { fadeOver } from './fadeOver';
 import { around, aroundNote, aroundRun, homeNear, keyWindow, rowAt, seam, seamRows, torusModel, turnOf, type Window as TorusWindow } from './torus';
 import { bentGeometry, flatBox, mapBox, ringBox, ringGeometry, ringModel, ringTurnDeg, tonicK, turnedRings, wayBox, type RingGeo } from './rings';
-import { H, S, HOME, closeButton, homeStar } from './svg';
+import { H, S, closeButton, homeStar } from './svg';
 import './style.css';
 import { tellLateParts } from './lateParts';
 
@@ -123,7 +124,7 @@ const enc = (): Encoding => ({ ...DEFAULT_ENCODING, colour_by: layersNow().color
 function layersNow(): Layers {
   const L = settings.layers, b = settings.level === 'beginner';
   return { ...L, color: b ? settings.colorB : L.color, level: settings.level,
-    oneName: ns => beginnerChordName(ns[0], keyOf()), tell: tellChord, over: overMap,
+    oneName: ns => calledIn(ns[0], keyOf()), tell: tellChord, over: overMap,
     // a minor home's chords in the one count, ♭III ♭VI ♭VII (decision 26)
     ...(home[1] ? { numeralAs: bluesNumeral } : {}),
     home: [...home] as Home,
@@ -467,7 +468,7 @@ const toolbar = H('div', { class: 'toolbar' }, layerBar, bluesBar);
 let fitting: typeof import('./fits') | null = null; { const get = () => void import('./fits').then(m => { fitting = m; }); if (document.readyState === 'complete') get(); else addEventListener('load', get, { once: true }); }
 /** the tour in a minute (F290), once it is fetched; and whether a chord is being picked by the Composer, not by the user */
 let tour: import('./tour').Tour | null = null, composerPicks = false, /** the chord chosen in the song, as the song writes it: its letters are the user's, C♭ and not B (SPELL-1, F332) */ asSong: TypedChord | null = null;
-const showShape = (c: TypedChord, grip: import('./grips').Frets | null) => { askShape(c, grip); composerPicks = true; asSong = c; chooseChord(c); composerPicks = false; };
+const showShape = (c: TypedChord, grip: import('../models/grips').Frets | null) => { askShape(c, grip); composerPicks = true; asSong = c; chooseChord(c); composerPicks = false; };
 const composer = makeComposer({
   read: () => ({ key: settings.mode === 'blues' ? { tonic: bluesRoot(), kind: 'm' } : keyOf(), lv: settings.level, open: settings.composerOpen, blues: settings.mode === 'blues' }),
   offers: () => {
@@ -1246,7 +1247,7 @@ const triName = (t: MapTriangle): string => {
   if (settings.mode === 'blues') { const k = triangleOf(t).kind as '' | 'm'; return bluesTriadNames(bluesRoot(), t.row.root, k)[0] + k; }
   const own = triadName(triangleOf(t));
   if (asSong && own !== asSong.name && asSong.notes.length === 3 && !asSong.bass && pcOf(asSong.root) === t.row.root && triadQ(asSong) === t.row.kind || asSong?.name === own) return asSong!.name;
-  return wrote && readName(chordIn.value)?.name === own ? own : beginnerChordName(own, keyOf());
+  return wrote && readName(chordIn.value)?.name === own ? own : calledIn(own, keyOf());
 };
 // in the blues a chord or a note replaces the one of the three picked out, and the whole view redraws
 // a pick on the map (or in the panel) puts its name in the chord box (fillBox, F143). Typing a plain triad picks its
@@ -1337,7 +1338,7 @@ function nearest(name: string, kind: '' | 'm', a: number, b: number, spelled = f
   // spelled: only a copy whose root is written as the name is (a C♭ typed is not the map's B)
   // (or as the map draws it large: A, over the lattice's B𝄫)
   const ok = (t: (typeof model.triangles)[number]) => { if (t.row.root !== pcOf(name) || t.row.kind !== kind) return false;
-    const own = triangleOf(t).names[0]; return !spelled || own === pretty(name) || beginnerChordName(own + kind, keyOf()) === pretty(name) + kind; };
+    const own = triangleOf(t).names[0]; return !spelled || own === pretty(name) || calledIn(own + kind, keyOf()) === pretty(name) + kind; };
   const same = model.triangles.filter(t => ok(t) && !t.faded);
   const all = same.length ? same : model.triangles.filter(ok);
   return all.sort((u, w) => Math.hypot(u.place[1] - a, u.place[2] - b) - Math.hypot(w.place[1] - a, w.place[2] - b))[0] ?? null;
@@ -1563,7 +1564,7 @@ function paintSelection() {
     handle.selectNote(selNote);
     if (noteChord) handle.chord({ ...noteChord, notes: readName(noteChord.name)?.notes });
   } else if (selected) {
-    const tr = triangleOf(selected), off = torusOff(selected), said = spelledAs(tr, readName(triName(selected))!.root), as = (x: Triad) => spelledAs(x, readName(beginnerChordName(triadName(x), keyOf()))!.root);
+    const tr = triangleOf(selected), off = torusOff(selected), said = spelledAs(tr, readName(triName(selected))!.root), as = (x: Triad) => spelledAs(x, readName(calledIn(triadName(x), keyOf()))!.root);
     handle.select({
       place: selected.place, name: triName(selected),
       edges: moves(tr).map(m => ({ edge: m.edge.map(([a, b]) => [a + off[0], b + off[1]]) as [Pt, Pt], label: m.key, tip: moveTip(said, { ...m, target: as(m.target) }), show: () => { if (pairOn && part !== 'from' || !showRow(`out|${triadName(as(m.target))}`)) { const x = readName(triadName(as(m.target))), src = sourceChord(); if (pairOn && x && src) { unpress(); showMove(moveBetween(src, x, 'out')); } else follow(m); } }, go: () => follow(m) })),
@@ -1616,7 +1617,7 @@ function showSelection() {
   }
   if (selNote) {   // a note: its own panel; a chord row draws the chord on the map from it
     const { name: nm, alt } = noteNames(selNote);
-    notePart?.renderNotePanel(pickPane, nm, alt, keyDegree(nm, fret(selNote), ...home), keyOf(), keyName(),
+    notePart?.renderNotePanel(pickPane, nm, alt, keyDegree(nm, ...home), keyOf(), keyName(),
       { chord: c => { noteChord = c; handle.chord(c && { ...c, notes: readName(c.name)?.notes }); showCard(c?.name ?? null); }, close: () => selectNote(null) }, settings.level, pureLines(selNote, nm)); follow();
     paintSelection();
     showCard(null); syncTo();
@@ -1922,7 +1923,7 @@ function pickTri(t: MapTriangle, click?: MouseEvent) {
 }
 /** ⌘ (Ctrl) and a click on a chord, anywhere: it is the chord to go to, from the one chosen (F303), in the very shape it has where it was clicked, if it has one
  *  there. That chord itself is nowhere to go; with none chosen, the click is a plain one */
-function toThis(c: TypedChord, grip: import('./grips').Frets | null = null): boolean {
+function toThis(c: TypedChord, grip: import('../models/grips').Frets | null = null): boolean {
   const src = sourceChord(); if (!src || src.name === c.name) return false;
   if (grip) askOther(src, c, grip, true); if (building) { building = null; syncBuild(); } setTo(c.name); return true;
 }
@@ -1997,7 +1998,7 @@ function tellOf(choose: () => void, isTo = false) {
   if (blue) homePane.querySelector('.pgroup')?.scrollIntoView({ block: 'nearest' }); if (!wide.matches) rightCol.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
 }
 function mapMenu(at: At, what: MapTriangle | Pt | 'dim', pick: () => void) {
-  const key = settings.mode === 'key', src = sourceChord(), called = (n: string) => settings.level === 'beginner' && key ? beginnerChordName(n, keyOf()) : n;
+  const key = settings.mode === 'key', src = sourceChord(), called = (n: string) => settings.level === 'beginner' && key ? calledIn(n, keyOf()) : n;
   if (Array.isArray(what)) {
     const { name } = noteNames(what), n = pretty(name), items: Item[] = [{ name: 'Hear it', go: () => { playShape([NOTE_LOW + mod(pcOf(name) - NOTE_LOW, 12)], () => {}); } }];
     if (!selNote || fret(selNote) !== fret(what)) items.push({ name: 'Show the note', go: pick });

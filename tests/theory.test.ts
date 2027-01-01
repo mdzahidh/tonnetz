@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { cycle, dominantOf, keysOf, moves, spellUp, triadAt, triadName } from '../src/view/theory';
+import { cycle, dominantOf, keysOf, moves, triadAt, triadName, BLUES_SCALE, COMPOSITE_EXTRA, blues, bendsOver, fitOver, markOf, practiceMoves, stepInterval, stepRatio } from '../src/view/theory';
+import { spellUp, pcOf } from '../src/models/note';
 
 const C = triadAt('up', 0, 0), Am = triadAt('dn', -1, 0);
 
@@ -102,7 +103,6 @@ describe('V7 → I and V7 → i: each voice of the dominant 7th, by step', () =>
   });
 });
 
-import { BLUES_SCALE, COMPOSITE_EXTRA, blues, bendsOver, fitOver } from '../src/view/theory';
 // The 12-bar blues in A, as it is played and taught: three dominant 7ths, I7 IV7 V7 (A7 D7 E7), in the standard
 // form with the turnaround on V7 in bar 12; the lead's blues scale is 1 ♭3 4 ♭5 5 ♭7 (A C D E♭ E G).
 describe('the 12-bar blues in A: its chords, form and scale', () => {
@@ -136,7 +136,6 @@ describe('the 12-bar blues in A: its chords, form and scale', () => {
   });
 });
 
-import { markOf, practiceMoves } from '../src/view/theory';
 // The moves players use over each chord, in the app's order. The moves themselves come from the bends above plus
 // holds and slides; not every bend lands on a chord tone (C → D, ♭3 → 4, over A7 and G → A over E7 are marked X,
 // RB10); the order is a convention drawn from common blues teaching, not a
@@ -190,16 +189,15 @@ describe('practiceMoves: the main reason for each move', () => {
 
 describe('key tonics as the map spells them', () => {
   it('D♭ major, D♯ minor, G♯ minor', async () => {
-    const { tonicName, keyDegree } = await import('../src/view/homeMap');
+    const { tonicName } = await import('../src/models/scales'), { keyDegree } = await import('../src/models/naming');
     expect([tonicName(1, ''), tonicName(3, 'm'), tonicName(8, 'm'), tonicName(10, 'm'), tonicName(6, '')]).toEqual(['D♭', 'D♯', 'G♯', 'B♭', 'F♯']);
     // numbered against the major scale (decision 2): in D♯ minor B is ♭6 and C♯ ♭7 (D♯ major has B♯ and C𝄪), not ♯♯5, ♯♯6
-    expect(keyDegree('B', 11, 3, 'm')).toBe('♭6'); expect(keyDegree('C♯', 1, 3, 'm')).toBe('♭7');
-    expect(keyDegree('D♭', 1, 1, '')).toBe('1');
+    expect(keyDegree('B', 3, 'm')).toBe('♭6'); expect(keyDegree('C♯', 3, 'm')).toBe('♭7');
+    expect(keyDegree('D♭', 1, '')).toBe('1');
   });
 });
 
 import { readFileSync } from 'node:fs';
-import { pcOf, stepInterval, stepRatio } from '../src/view/theory';
 // RR1.3 (KB5): ii's root in a major key is a 5th under vi's root: 5/3 ÷ 3/2 = 10/9 (182¢), a syntonic comma
 // (9/8 ÷ 10/9 = 81/80, 21.5¢) under the 9/8 that V needs. (A major 3rd under A would be 5/3 ÷ 5/4 = 4/3, F.)
 describe('an interval on the lattice: its name agrees with its ratio', () => {

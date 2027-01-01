@@ -2,9 +2,9 @@
 // that computes it. Breakout B's numbers come from src/core/cd.ts (vl, td, td12, etdFret); the grips from the tuning.
 import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
-import { chord, etdFret, fret, group, kees, mod, td, td12, vl, type Kind, type Pt } from '../src/core/cd';
+import { chord, etdFret, fret, kees, mod, td, td12, vl, type Kind, type Pt } from '../src/core/cd';
 import { GRIPS, gripOf, holdable, parseGrip } from '../src/book/keyTheory';
-import { TUNING } from '../src/view/voicings';
+import { TUNING } from '../src/models/pitch';
 import { gridsOf } from '../src/book/figures/chordGrids';
 
 const read = (f: string) => readFileSync(`src/book/${f}`, 'utf8');

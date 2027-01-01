@@ -3,8 +3,8 @@
 // MusicXML as other programs write it.
 import { exporter, importer, Settings } from '@coderline/alphatab';
 import { describe, expect, it } from 'vitest';
-import { CHORD_TYPES } from '../src/view/notes';
-import { chordOf } from '../src/view/chordRead';
+import { CHORD_TYPES } from '../src/models/chordTypes';
+import { chordOf } from '../src/models/chordText';
 import { guitarProOf, zip } from '../src/view/guitarpro';
 import { musicXmlOf } from '../src/view/musicxml';
 import { openFile, Unread } from '../src/view/openFile';
@@ -12,10 +12,10 @@ import type { Song4 } from '../src/view/score';
 import { readStruck } from '../src/view/sheet';
 import { schedule } from '../src/view/play';
 import { barsOf, gripOf, heardAs, isTriad, keyIn, passes, readSong, writeSong } from '../src/view/song';
-import { gripText } from '../src/view/instrument';
+import { gripText } from '../src/models/instrument';
 import { timed } from '../src/view/timed';
 import { PATTERNS } from '../src/view/strum';
-import { pcOf } from '../src/view/theory';
+import { pcOf } from '../src/models/note';
 
 const bytes = (s: string | Uint8Array) => (typeof s === 'string' ? new TextEncoder().encode(s) : s);
 const file = (name: string, s: string | Uint8Array) => { const b = bytes(s); return { name, arrayBuffer: async () => b.slice().buffer as ArrayBuffer }; };

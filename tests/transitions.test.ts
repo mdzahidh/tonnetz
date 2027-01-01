@@ -1,8 +1,10 @@
 // Moves out of and into a chord, named and ranked in the home key (src/view/transitions.ts).
 import { describe, expect, it } from 'vitest';
 import { NAMES, POS } from '../src/core/cd';
-import { triadAt, type Triad } from '../src/view/theory';
-import { METAPHOR, NONSTANDARD, standardLine, degreeIn, inKey, interpretation, movesIn, outsideReadings, movesOut, movesToAnyKey, numeralOf, sameAsAnyKey, voiceMoves, type Key } from '../src/view/transitions';
+import { triadAt, type Triad, tritoneLine } from '../src/view/theory';
+import { METAPHOR, NONSTANDARD, standardLine, inKey, interpretation, movesIn, outsideReadings, movesOut, movesToAnyKey, sameAsAnyKey, voiceMoves, borrowsLine, outsideNotes } from '../src/view/transitions';
+import { degreeIn, numeralOf } from '../src/models/numerals';
+import type { Key } from '../src/models/scales';
 import notes from '../reference/key-story/data/transitions.json';
 
 /** a triad with its root on row 0 at the root's line-of-fifths place: a major chord is the up-triangle there;
@@ -190,10 +192,9 @@ describe('the dominant 7th: its tritone', () => {
   });
 });
 
-import { borrowsLine, outsideNotes } from '../src/view/transitions';
 import { resolutions } from '../src/view/resolutions';
-import { readChord } from '../src/view/chordText';
-import { pcOf, spellUp, tritoneLine } from '../src/view/theory';
+import { readChord } from '../src/models/chordText';
+import { pcOf, spellUp } from '../src/models/note';
 import { readFileSync } from 'node:fs';
 // RR1.9 (K31): the move tables' wording. A dominant 7th's tritone is its 3rd and 7th; the substitute a tritone away
 // holds the same two pitches with the roles swapped. F7 (F A C E♭) and B7 (B D♯ F♯ A) share A and E♭ (= D♯).

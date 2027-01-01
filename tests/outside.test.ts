@@ -4,9 +4,9 @@
 // leading-tone chord: a °7 or ø7 whose root rises a half step, to the next letter, onto a chord of the key.
 import { describe, expect, it } from 'vitest';
 import { jobIn, outsideWord } from '../src/view/chordRead';
-import { readChord } from '../src/view/chordText';
-import { spellUp } from '../src/view/theory';
-import { tonicName } from '../src/view/homeMap';
+import { readChord } from '../src/models/chordText';
+import { spellUp } from '../src/models/note';
+import { tonicName } from '../src/models/scales';
 
 const word = (name: string, tonic: string, kind: '' | 'm') => {
   const r = readChord(name); if (!r.ok) return `cannot read ${name}`;

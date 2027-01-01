@@ -2,8 +2,10 @@
 // app spells them), the move from one chord to another as the app pairs it (VL's pairing, transitions.ts voiceMoves),
 // a chord's numeral in a key, and a chord voiced close above its root for the sound. Pure: no DOM.
 import { mod } from '../../core/cd';
-import { pcOf, spellUp } from '../../view/theory';
-import { numeralOf, voiceMoves, type Key, type Quality } from '../../view/transitions';
+import { pcOf, spellUp } from '../../models/note';
+import { numeralOf, type Quality } from '../../models/numerals';
+import { voiceMoves } from '../../view/transitions';
+import type { Key } from '../../models/scales';
 import type { LineMove } from '../../view/lineDiagram';
 
 export type Kind35 = '' | 'm' | '7' | 'maj7' | 'm7' | 'ø7' | '°';

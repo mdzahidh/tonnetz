@@ -2,7 +2,7 @@
 // draw (src/book/figures/chordGrids.ts). Its own module, so the book can draw it without the panel's modules.
 import { mod } from '../core/cd';
 import { S } from './svg';
-import type { Voicing } from './voicings';
+import type { Voicing } from '../models/voicings';
 
 // ---------------------------------------------------------------- a chord diagram
 /** a small window of the neck, drawn as the neck under the map is: strings across, high E on top, frets left to

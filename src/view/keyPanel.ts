@@ -4,17 +4,18 @@
 import { mod } from '../core/cd';
 import { calledKey, idOf, nearKeys, noteChange, routes, sharedChords, type KeyId, type Route } from './changeKey';
 import { list, section } from './chordPanel';
-import { atLeast, beginnerChordName, chordOf, keyChords, type Level } from './chordRead';
-import type { TypedChord } from './chordText';
-import { tonicName } from './homeMap';
-import { MODE, scaleOf } from './modes';
+import { atLeast, keyChords, type Level } from './chordRead';
+import { calledIn } from '../models/naming';
+import { chordOf, type TypedChord } from '../models/chordText';
+import { tonicName, MODE, scaleOf, type Key } from '../models/scales';
 import { cadencesOf, chordAt, modeOf, progressionsOf } from './progressions';
 import { progressionOf, songSet, type Song } from './songs';
 import { chordsRow, progRow, songRow, showChip, type PlayEvents } from './progRow';
 import { H } from './svg';
-import { functionIn } from './facts';
-import { pcOf, pretty, spellUp } from './theory';
-import { countMinor, inKey, numeralOf, type Key } from './transitions';
+import { functionIn } from '../models/facts';
+import { pcOf, pretty, spellUp, isDouble } from '../models/note';
+import { countMinor, numeralOf } from '../models/numerals';
+import { inKey } from './transitions';
 
 export interface KeyEvents extends PlayEvents { home(k: KeyId): void }
 type Q = '' | 'm' | '°';
@@ -56,7 +57,7 @@ export function chordsFromOutside(key: Key, lv: Level): KeyRow[] {
   if (adv) out.push({ label: 'Leading-tone 7ths', plain: '', about: 'Diminished 7ths a half step below a chord of the key.', chords: keyChords(key).filter(y => y.q !== '°' && pcOf(y.root) !== pcOf(key.tonic)).flatMap(y => {
     // (nor the key's own leading-tone 7th under another name: B°7 in A minor is G♯°7)
     const c = chordOf(spellUp(y.root, 6, 11) + '°7'), has = [...scaleOf(key), ...(key.kind ? [11] : [])].map(s => mod(pcOf(key.tonic) + s, 12));
-    return c && !/𝄪|𝄫|♯♯|♭♭/.test(c.root) && !c.notes.every(n => has.includes(pcOf(n))) && !(key.kind && y.q === 'm' && pcOf(y.root) === mod(pcOf(key.tonic) + 7, 12)) ? [{ c, under: `→ ${y.root}${y.q}` }] : []; }) });
+    return c && !isDouble(c.root) && !c.notes.every(n => has.includes(pcOf(n))) && !(key.kind && y.q === 'm' && pcOf(y.root) === mod(pcOf(key.tonic) + 7, 12)) ? [{ c, under: `→ ${y.root}${y.q}` }] : []; }) });
   return out;
 }
 
@@ -77,7 +78,7 @@ let genre: string | null | undefined;
 export function renderKeyPanel(box: HTMLElement, key: Key, keyName: string, lv: Level, ev: KeyEvents, to?: KeyId | null) {
   const beginner = lv === 'beginner', mode = modeOf(key), steps = scaleOf(key);
   if (to !== undefined) going = to;
-  const nums = ['1', '♭2', '2', '♭3', '3', '4', '♯4', '5', '♭6', '6', '♭7', '7'], nameOf = (c: TypedChord) => beginner ? beginnerChordName(c.name, key) : c.name;
+  const nums = ['1', '♭2', '2', '♭3', '3', '4', '♯4', '5', '♭6', '6', '♭7', '7'], nameOf = (c: TypedChord) => beginner ? calledIn(c.name, key) : c.name;
   box.replaceChildren(H('div', { class: 'phead' }, H('h2', {}, keyName, H('span', { class: 'sub' }, key.mode ? 'mode' : 'key'))),
     H('p', { class: 'pnotes' }, ...steps.flatMap((s, d) => [...(d ? [' · '] : []), H('b', {}, pretty(spellUp(key.tonic, d, s))), ...(beginner ? [] : [` ${nums[s]}`])])),
     H('p', { class: 'hint' }, 'Click on a chord or a note and find out more about them.'));

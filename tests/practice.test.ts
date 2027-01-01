@@ -1,11 +1,12 @@
 // C0 (PRAC1): what the chord panel lists as next and before, against what the notes do and what players play. The lists
 // are read as the panel reads them (readIn), in all 24 keys at every level.
 import { describe, expect, it } from 'vitest';
-import { LEVELS, chordOf, readIn } from '../src/view/chordRead';
-import { tonicName } from '../src/view/homeMap';
+import { LEVELS, readIn } from '../src/view/chordRead';
+import { chordOf } from '../src/models/chordText';
+import { tonicName } from '../src/models/scales';
 import { mod } from '../src/core/cd';
 import { plainMove } from '../src/view/plainWords';
-import { pcOf, spellUp } from '../src/view/theory';
+import { pcOf, spellUp } from '../src/models/note';
 
 const KEYS = [...Array(12).keys()].flatMap(r => (['', 'm'] as const).map(kind => ({ tonic: tonicName(r, kind), kind })));
 const id = (o: { name: string; root: string }) => `${pcOf(o.root)}${o.name.slice(o.root.length)}`;

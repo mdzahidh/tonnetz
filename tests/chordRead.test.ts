@@ -1,9 +1,10 @@
 // What the chord panel claims about a chord in the home key (src/view/chordRead.ts): swept over every chord,
 // key and level, so a statement is checked wherever it can be shown.
 import { describe, expect, it } from 'vitest';
-import { readChord, type TypedChord } from '../src/view/chordText';
+import { readChord, type TypedChord } from '../src/models/chordText';
 import { LEVELS, degreeName, jobIn, keySpelling, readIn, saysLess, type ChordCtx } from '../src/view/chordRead';
-import { pcOf, plainName, spellUp, triadAt } from '../src/view/theory';
+import { pcOf, plainName, spellUp } from '../src/models/note';
+import { triadAt } from '../src/view/theory';
 import { inKey } from '../src/view/transitions';
 import { homeMap } from '../src/view/homeMap';
 
@@ -568,7 +569,7 @@ describe('one spelling on a row (R7C10, R7D12, R7D4)', () => {
   }, 240000);
 });
 
-import { sourcesOf } from '../src/view/facts';
+import { sourcesOf } from '../src/models/facts';
 import { plainJob } from '../src/view/plainWords';
 describe('borrowed, outside and home, said only where true (RR6.10)', () => {
   it('R7C6: a reading holds only where its scale holds the chord: B♭maj7 in C is no C minor chord, D7 in A minor no A major one', () => {

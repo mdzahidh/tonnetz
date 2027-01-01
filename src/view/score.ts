@@ -4,20 +4,18 @@
 //
 // Time is counted in twelfths of a beat, which holds sixteenths (3), eighth triplets (4) and sixteenth triplets (2) whole. A
 // shuffle is written as print writes it: even eighths, or sixteenths, and the word at the top.
-import { chordOf } from './chordRead';
-import { MODE, type ModeName } from './modes';
+import { chordOf } from '../models/chordText';
+import { MODE, type ModeName, tonicName } from '../models/scales';
 import { broken } from './play';
 import { groups } from './bars';
-import { tonicName } from './homeMap';
-import { moveNames } from './naming';
+import { moveNames } from '../models/naming';
 import { barsOf, keyIn, repeatAt, slidBy, startOf, writtenOn, type Slot } from './song';
-import { pitches } from './instrument';
+import { pitches, TUNING } from '../models/pitch';
 import { patternOf, strummed, strumOf, swings } from './strum';
-import { pcOf } from './theory';
+import { pcOf } from '../models/note';
 import { oneByOne, type Feel } from './timed';
 import { mod } from '../core/cd';
-import type { Frets } from './grips';
-import { TUNING } from './voicings';
+import type { Frets } from '../models/grips';
 
 export const UNIT = 12;
 export interface Song4 { slots: Slot[]; feel: Feel; bpm: number; title: string; key: { tonic: string; kind: '' | 'm'; mode?: ModeName }; sound: string; /** the shapes are played over a capo at this fret (F314) */ capo?: number }

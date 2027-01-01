@@ -4,15 +4,15 @@
 import { mod } from '../core/cd';
 import type { TypedChord } from './chordText';
 import { everyGrip, type Frets } from './grips';
-import { boxes, boxShapes, fingersFor, LAST_FRET, openShape, partsOf, TUNING, voicings, type Box, type Voicing } from './voicings';
-import { pcOf } from './theory';
+import { boxes, boxShapes, fingersFor, LAST_FRET, openShape, partsOf, voicings, type Box, type Voicing } from './voicings';
+import { TUNING, pitches } from './pitch';
+import { pcOf } from './note';
 
 export const gripText = (g: Frets) => { const xs = g.map(f => (f === null ? 'x' : String(f))); return xs.some(x => x.length > 1) ? xs.join('-') : xs.join(''); };
 export const readGrip = (s: string): Frets | null => {
   const xs = s.includes('-') ? s.split('-') : [...s];
   return xs.length === 6 && xs.every(x => x === 'x' || /^\d{1,2}$/.test(x) && Number(x) <= LAST_FRET) ? xs.map(x => (x === 'x' ? null : Number(x))) : null;
 };
-export const pitches = (g: Frets) => g.flatMap((f, s) => (f === null ? [] : [TUNING[s] + f]));
 /** does the shape play the chord: only its notes, three strings or more (a power chord: two), its lowest note in the bass */
 export function plays(g: Frets, c: TypedChord): boolean {
   const ps = pitches(g), pcs = c.notes.map(pcOf);

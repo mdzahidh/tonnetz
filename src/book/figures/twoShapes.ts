@@ -3,12 +3,11 @@
 // steps. One neck for each pair of shapes, one under the other, so the same change can be compared as it is played in several places.
 import { H, S } from '../../view/svg';
 import { mod } from '../../core/cd';
-import { pcOf, pretty } from '../../view/theory';
-import { TUNING } from '../../view/voicings';
+import { pcOf, pretty } from '../../models/note';
+import { TUNING, midiHz } from '../../models/pitch';
 import { voicesOf } from '../../view/shapeMoves';
-import type { Frets } from '../../view/grips';
+import type { Frets } from '../../models/grips';
 import { tone } from '../listen';
-import { midiHz } from '../listen35';
 import { frame, readout } from './kit';
 import { bookNeck } from './neckKit';
 import { chordOf } from './chords35';

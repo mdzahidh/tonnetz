@@ -3,9 +3,10 @@
 // paired as the app's voice leading pairs them (transitions.ts, voiceMoves). The reader plays the two chords on the
 // frets, then only the notes that pull (the tritone, or the notes a half step from their landing), and picks another
 // move. A minor key's three endings stand side by side.
+import { pitchName } from '../../models/pitch';
 import { H } from '../../view/svg';
 import { lineDiagram } from '../../view/lineDiagram';
-import { featured, moveOf, noteName, strum, strumGrip } from '../keyTheory';
+import { featured, moveOf, strum, strumGrip } from '../keyTheory';
 import { bar, choice, frame, playButton, readout } from './kit';
 import type { BookState } from './state';
 
@@ -34,7 +35,7 @@ function column(st: BookState, from: string, to: string, out: HTMLElement, busy:
   };
   const both = `${from}>${to}`, two = `${from}>${to}:notes`;
   const pb = playButton(`${from} → ${to}`, () => run(both, [strumGrip(from, 1.6), strumGrip(to, 2.4)], moveWords(from, to), 4), () => busy.on === both, `Play ${from} then ${to}`);
-  const nm = (ms: number[], spell: string[]) => ms.map(x => noteName(x, spell));
+  const nm = (ms: number[], spell: string[]) => ms.map(x => pitchName(x, spell));
   const word = f.from.length === 2 ? 'The two notes' : f.from.length === 1 ? 'The moving note' : '';
   const nb = word ? playButton(word, () => run(two, [strum(f.from, 1.6, nm(f.from, m.from.notes).join(' + ')), strum(f.to, 2.4, nm(f.to, m.to.notes).join(' + '))],
     `${nm(f.from, m.from.notes).join(' and ')}, then ${nm(f.to, m.to.notes).join(' and ')}` + (m.tritone && f.names.every(([a]) => m.tritone!.includes(a)) ? ': the tritone closes.' : '.'), 4),

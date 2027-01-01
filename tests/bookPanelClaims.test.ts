@@ -5,7 +5,7 @@
 import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { renderChordPanel } from '../src/view/chordPanel';
-import { readChord } from '../src/view/chordText';
+import { readChord } from '../src/models/chordText';
 import { homeMap } from '../src/view/homeMap';
 import { triadAt, triadName } from '../src/view/theory';
 

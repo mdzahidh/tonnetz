@@ -5,10 +5,10 @@
 // chord.
 import { H, S } from '../../view/svg';
 import { mod } from '../../core/cd';
-import { STRING_NAMES } from '../../view/neck';
-import { TUNING, boxes, scaleInBox } from '../../view/voicings';
-import { pcOf } from '../../view/theory';
-import { GRIPS, minorSetting, noteName, strum, strumGrip, type Setting } from '../keyTheory';
+import { STRING_NAMES, TUNING, pitchName } from '../../models/pitch';
+import { boxes, scaleInBox } from '../../models/voicings';
+import { pcOf } from '../../models/note';
+import { GRIPS, minorSetting, strum, strumGrip, type Setting } from '../keyTheory';
 import { bar, choice, frame, playButton, readout, svgBox } from './kit';
 import type { BookState } from './state';
 
@@ -16,7 +16,7 @@ import type { BookState } from './state';
 export function chordStep(name: string, notes: string[], dur: number) {
   if (GRIPS[name]) return strumGrip(name, dur);
   const r = 48 + pcOf(notes[0]), ms = notes.map(n => r + mod(pcOf(n) - pcOf(notes[0]), 12));
-  return strum(ms, dur, `${name}: ${ms.map(m => noteName(m, notes)).join(' ')}`);
+  return strum(ms, dur, `${name}: ${ms.map(m => pitchName(m, notes)).join(' ')}`);
 }
 /** the scale of a setting up an octave from the tonic below middle C, and back down by the same notes */
 export function scaleRun(s: Setting) {
@@ -68,7 +68,7 @@ export function twoSwitches(st: BookState, params: Record<string, string>): HTML
     st.voice(steps); playing = tag; sync();
     const t = window.setTimeout(() => { if (playing === tag) { playing = null; sync(); } }, secs * 1000); st.onDispose(() => clearTimeout(t));
   };
-  const scaleB = playButton('Scale, up and down', () => { const ms = scaleRun(now); run('scale', ms.map((m, i) => strum([m], i === ms.length - 1 ? 1.2 : 0.4, noteName(m, now.notes))), 0.4 * (ms.length - 1) + 1.2); }, () => playing === 'scale');
+  const scaleB = playButton('Scale, up and down', () => { const ms = scaleRun(now); run('scale', ms.map((m, i) => strum([m], i === ms.length - 1 ? 1.2 : 0.4, pitchName(m, now.notes))), 0.4 * (ms.length - 1) + 1.2); }, () => playing === 'scale');
   const cadB = playButton('Cadence', () => {
     const v = now.chords[4], i = now.chords[0];
     run('cad', [chordStep(v.name, v.notes, 1.6), chordStep(i.name, i.notes, 2.4)], 4);

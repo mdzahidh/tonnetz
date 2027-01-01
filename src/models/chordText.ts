@@ -3,8 +3,8 @@
 // spelled (letter steps and frets), which picks one just ratio 3ᵃ·5ᵇ: the same ratios the note panel's
 // chords use, so a typed C7 and the panel's C7 have the same shape.
 import { mod, type Pt } from '../core/cd';
-import { CHORD_TYPES, type ChordType } from './notes';
-import { pcOf, pretty, spellUp } from './theory';
+import { CHORD_TYPES, type ChordType } from './chordTypes';
+import { MAJOR, TWIN, halfStepsUp, isDouble, isOdd, lettersUp, pcOf, pretty, spellUp } from './note';
 
 /** an interval by [letter steps, frets] → its lattice step (a, b) = 3ᵃ·5ᵇ */
 const LATTICE: Record<string, Pt> = {
@@ -30,7 +30,6 @@ export function latticeOf(steps: number, frets: number): Pt {
   return [0, 0];
 }
 
-const LETTERS = 'CDEFGAB';
 const ACC: Record<string, string> = { '': '', '#': '♯', '♯': '♯', b: '♭', '♭': '♭', '##': '♯♯', '♯♯': '♯♯', '𝄪': '♯♯', bb: '♭♭', '♭♭': '♭♭', '𝄫': '♭♭' };
 const NOTE = /^([A-Ga-g])(𝄪|𝄫|##|bb|♯♯|♭♭|#|b|♯|♭)?/;
 /** a note at the start of s, as [its name (C, B♭, F♯♯), the characters read] */
@@ -40,8 +39,7 @@ function readNote(s: string): [string, number] | null {
 }
 const isNote = (s: string) => { const r = readNote(s); return !!r && r[1] === s.length; };
 /** the interval from a root up to a note, as [letter steps, frets] */
-const interval = (root: string, n: string): [number, number] =>
-  [mod(LETTERS.indexOf(n[0]) - LETTERS.indexOf(root[0]), 7), mod(pcOf(n) - pcOf(root), 12)];
+const interval = (root: string, n: string): [number, number] => [lettersUp(root, n), halfStepsUp(root, n)];
 
 // the degrees a symbol can name: [letter steps, frets] above the root
 const DEG: Record<string, [number, number]> = {
@@ -91,13 +89,16 @@ export function readChord(text: string): ReadResult {
   return fromSymbol(toks.join(''));
 }
 
+/** the chord a name or its notes spell, or null */
+export const chordOf = (name: string) => { const r = readChord(name); return r.ok ? r.chord : null; };
+/** the chord has this degree */
+export const has = (c: { formula: string[] }, d: string) => c.formula.includes(d);
+
 /** the chords with a standard symbol that the panel has no type for, the plainest first; `ADDED`: the added 4ths, which are the
  *  chord only with every note there and on their root (F308: with a 3rd it is an added 11th, never a sus4) */
 export const ADDED = ['add11', 'madd11', 'add9add11', 'madd9add11'];
-/** a black key's other name */
-export const TWIN: Record<string, string> = Object.fromEntries([['C♯', 'D♭'], ['D♯', 'E♭'], ['F♯', 'G♭'], ['G♯', 'A♭'], ['A♯', 'B♭']].flatMap(([a, b]) => [[a, b], [b, a]]));
 /** how oddly a chord's notes are spelled: a double sharp or flat counts most, then E♯, B♯, C♭ and F♭ */
-export const oddly = (notes: string[]) => notes.reduce((n, x) => n + (/𝄪|𝄫|♯♯|♭♭/.test(x) ? 3 : /^(E♯|B♯|C♭|F♭)/.test(x) ? 1 : 0), 0);
+export const oddly = (notes: string[]) => notes.reduce((n, x) => n + (isDouble(x) ? 3 : isOdd(x) ? 1 : 0), 0);
 const STACKED = ['m(maj7)', 'maj7♯5'];
 /** the ♯9 is mostly written as the ♭3 it sounds like: E G♯ B D G is E7♯9 (F312) */
 const SHARP9 = ['7♯9', '7♯5♯9'];
@@ -119,7 +120,7 @@ function fromNotes(ns: string[]): ReadResult {
     // its tones in the type's order and labels, each spelled as typed
     let byLetter = true;
     const tones = type.tones.map(([lab, s, f]) => {
-      const n = uniq.find(x => mod(pcOf(x) - pcOf(root), 12) === f)!;
+      const n = uniq.find(x => halfStepsUp(root, x) === f)!;
       const [s2, f2] = interval(root, n);
       if (s2 !== s) byLetter = false;
       return [s2 === s ? lab : DEGREE[`${s2},${f2}`] ?? lab, s2, f2] as [string, number, number];
@@ -135,7 +136,7 @@ function fromNotes(ns: string[]): ReadResult {
   // first note (D F♯ A E G is Dadd9add11), and the 7th chords among them in any inversion (E♭ F♯ G B is Gmaj7♯5/E♭)
   for (const root of uniq.length > 2 ? uniq : []) for (const x of more()) {
     if (root !== uniq[0] && !STACKED.includes(x.sym) || new Set(x.tones.map(t => mod(t[2], 12))).size !== uniq.length) continue;
-    const at = x.tones.map(([, , f]) => uniq.find(u => mod(pcOf(u) - pcOf(root), 12) === mod(f, 12))), right = at.every((n, i) => n && interval(root, n)[0] === x.tones[i][1]);
+    const at = x.tones.map(([, , f]) => uniq.find(u => halfStepsUp(root, u) === mod(f, 12))), right = at.every((n, i) => n && interval(root, n)[0] === x.tones[i][1]);
     if (at.some(n => !n) || !right && !STACKED.includes(x.sym) && !SHARP9.includes(x.sym)) continue;
     // (a 7th chord typed by other letters is spelled as its name says, E♭ in Gmaj7♯5 as D♯, on the simpler of its root's two names)
     const as = (r: string) => { const ns = x.tones.map(([, s, f]) => pretty(spellUp(r, s, f))), low = ns.find(n => pcOf(n) === pcOf(uniq[0]))!; return { ns, c: build(pretty(r) + x.sym + (low === pretty(r) ? '' : '/' + low), r, x.tones, low === pretty(r) ? undefined : low) }; };
@@ -223,13 +224,13 @@ function fromSymbol(s: string): ReadResult {
   if (foreign) {
     const [bs, bf] = interval(root, bass!);
     // (a degree the chord tables lack is named by letter against the major scale: C♯ under C7 is ♯1, A♯ under C ♯6)
-    const acc = mod(bf - [0, 2, 4, 5, 7, 9, 11][bs] + 6, 12) - 6;
+    const acc = mod(bf - MAJOR[bs] + 6, 12) - 6;
     tones.push([DEGREE[`${bs},${bf}`] ?? (acc < 0 ? '♭'.repeat(-acc) : '♯'.repeat(acc)) + (bs + 1), bs, bf]);
   }
   // a bass that is one of the chord's notes has that note's letter, however it was typed: the 3rd of D is F♯, so D/F♯, never D/G♭ (F326). Kept
   // as typed where its letter would be one no chart writes: D♭m/E, G♭m/A
   const own = bass && !foreign ? tones.find(t => mod(t[2], 12) === mod(pcOf(bass!) - pcOf(root), 12)) : undefined, right = own ? pretty(spellUp(root, own[1], own[2])) : '';
-  if (right && !/𝄪|𝄫|♯♯|♭♭|^[FC]♭|^[EB]♯/.test(right)) bass = right;
+  if (right && !isDouble(right) && !isOdd(right)) bass = right;
   const shown = (pretty(root) + typed.replace(/b(?=\d)/g, '♭').replace(/#/g, '♯')) + (bass ? '/' + pretty(bass) : '');
   const chord = build(shown, root, tones, bass);
   if (!foreign) return { ok: true, chord };
@@ -254,7 +255,7 @@ function fromSymbol(s: string): ReadResult {
  *  13 besides: the dominant with its 3rd held up by a 4th, no leading tone. Named by the sus chord's type, the 5th
  *  left out where the notes leave it out (the 5th is the note a voicing drops first); null for any other set */
 function susOnBass(notes: string[], bass: string): TypedChord | null {
-  const fr = new Set(notes.map(n => mod(pcOf(n) - pcOf(bass), 12)));
+  const fr = new Set(notes.map(n => halfStepsUp(bass, n)));
   if (![0, 2, 5, 10].every(f => fr.has(f)) || ![...fr].every(f => [0, 2, 5, 7, 9, 10].includes(f))) return null;
   const r = fromSymbol(`${bass.replace(/♯/g, '#').replace(/♭/g, 'b')}${fr.has(9) ? '13' : '9'}sus4`);
   if (!r.ok) return null;

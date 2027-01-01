@@ -12,7 +12,7 @@ import { ringMarks } from '../src/book/figures/circleStrip';
 import { partTwo } from '../src/book/figures/partTwo';
 import { BookState } from '../src/book/figures/state';
 import { scaleOf } from '../src/book/keyTheory';
-import { pcOf } from '../src/view/theory';
+import { pcOf } from '../src/models/note';
 
 const text = (file: string) => readFileSync(`src/book/${file}`, 'utf8').replace(/<!--[\s\S]*?-->/g, '');
 const CH10 = text('ch10-the-chords-between.md'), CH11 = text('ch11-home-away-and-the-pull-back.md'), BRA = text('brA-the-circle-of-fifths.md');

@@ -1,14 +1,14 @@
 // One namer (ARCH D8, UXC-9, F319): a chord has one name in a key, whichever way it comes in.
 import { describe, expect, it } from 'vitest';
-import { chordOf, beginnerChordName } from '../src/view/chordRead';
+import { chordOf } from '../src/models/chordText';
+import { calledIn, fromPlain, nameIn, noteIn } from '../src/models/naming';
 import { nameGrip } from '../src/view/gripRead';
-import { everyGrip } from '../src/view/grips';
-import { tonicName } from '../src/view/homeMap';
-import { pitches, readGrip } from '../src/view/instrument';
-import { fromPlain, nameIn, noteIn } from '../src/view/naming';
+import { everyGrip } from '../src/models/grips';
+import { tonicName, type Key } from '../src/models/scales';
+import { pitches } from '../src/models/pitch';
+import { readGrip } from '../src/models/instrument';
 import { readStruck } from '../src/view/sheet';
-import { pcOf } from '../src/view/theory';
-import type { Key } from '../src/view/transitions';
+import { pcOf } from '../src/models/note';
 
 const KEYS: Key[] = (['', 'm'] as const).flatMap(kind => [...Array(12).keys()].map(r => ({ tonic: tonicName(r, kind), kind })));
 const by = (g: string, tonic: string, kind: '' | 'm' = '') => nameGrip(readGrip(g)!, { tonic, kind }).chord?.name;
@@ -23,7 +23,7 @@ describe('one name for a chord in a key', () => {
     for (const k of KEYS) for (const g of everyGrip().filter((_, i) => i % 7 === 0)) {
       const hand = nameGrip(g, k).chord, file = readStruck(pitches(g), k); if (!hand || !file) continue;
       expect(file.name, `${g} in ${k.tonic}${k.kind}`).toBe(hand.name);
-      if (['', 'm'].includes(hand.type?.sym ?? '-') && !hand.bass) expect(hand.name).toBe(beginnerChordName(hand.name, k));
+      if (['', 'm'].includes(hand.type?.sym ?? '-') && !hand.bass) expect(hand.name).toBe(calledIn(hand.name, k));
     }
   }, 60_000);
   it('the name changes, never the chord: its notes and its bass sound the same', () => {

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { readChord } from '../src/view/chordText';
+import { readChord } from '../src/models/chordText';
 import { halfSteps } from '../src/view/halfSteps';
 
 const moves = (s: string) => { const r = readChord(s); if (!r.ok) throw new Error(s); return halfSteps(r.chord).map(m => `${m.from}→${m.to} ${m.chord.name}`); };
@@ -24,7 +24,7 @@ describe('half-step moves', () => {
     expect(moves('Csus4')).toContain('F→E C');
   });
   it('every move changes one note by a half step and keeps the size', async () => {
-    const { pcOf } = await import('../src/view/theory');
+    const { pcOf } = await import('../src/models/note');
     for (const s of ['C7', 'Dm7', 'Bø7', 'C°7', 'Cmaj9', 'Csus2', 'C6', 'C+']) {
       const r = readChord(s); if (!r.ok) throw new Error(s);
       const a = new Set(r.chord.notes.map(pcOf));

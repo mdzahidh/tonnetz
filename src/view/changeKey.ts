@@ -3,25 +3,23 @@
 // IV, ♭VI or vi); else a chord borrowed in one of the two (iv, ♭VI, ii° of the new key's other mode; iv, ♭VI, ♭III, ♭VII,
 // i of the old one's); else the new key's ♭II; and always the new dominant straight away. What follows the pivot is a
 // cadence in the new key, its own V7 and home.
-import { mod } from '../core/cd';
+import { keyNotes, type Key } from '../models/scales';
 import type { Level } from './chordRead';
 import { chordAt } from './progressions';
-import type { TypedChord } from './chordText';
-import { pcOf, pretty, spellUp } from './theory';
-import type { Key } from './transitions';
+import type { TypedChord } from '../models/chordText';
+import { pcOf, pretty, spellUp, halfStepsUp } from '../models/note';
 
 export interface KeyId { tonic: string; kind: '' | 'm' }
 export const calledKey = (k: KeyId) => `${k.tonic} ${k.kind ? 'minor' : 'major'}`;
 const OWN: Record<'' | 'm', string[]> = { '': ['I', 'ii', 'iii', 'IV', 'V', 'vi'], m: ['i', '♭III', 'iv', 'v', '♭VI', '♭VII'] };
 const LENT: Record<'' | 'm', string[]> = { '': ['iv', '♭VI', '♭VII', '♭III', 'i', 'v'], m: ['IV'] };
-const STEPS: Record<'' | 'm', number[]> = { '': [0, 2, 4, 5, 7, 9, 11], m: [0, 2, 3, 5, 7, 8, 10] };
 /** the roles a chord can take on the way to the new dominant, the strongest first */
 const ROLES: Record<'' | 'm', string[]> = { '': ['ii', 'IV', 'vi'], m: ['iv', '♭VI'] };
 const LENT_ROLES: Record<'' | 'm', string[]> = { '': ['iv', '♭VI'], m: ['♭II'] };
 const same = (a: TypedChord, b: TypedChord) => pcOf(a.root) === pcOf(b.root) && a.name.slice(a.root.length) === b.name.slice(b.root.length);
 const find = (nums: string[], k: KeyId, c: TypedChord) => nums.find(n => same(chordAt(k.tonic, n), c));
 /** a key's seven notes, spelled */
-export const notesOf = (k: KeyId) => STEPS[k.kind].map((f, d) => pretty(spellUp(k.tonic, d, f)));
+export const notesOf = (k: KeyId) => keyNotes(k);
 
 /** the notes that come in and go out, by pitch, each as its key spells it */
 export function noteChange(from: KeyId, to: KeyId): { out: string[]; in: string[] } {
@@ -57,7 +55,7 @@ export function routes(from: KeyId, to: KeyId, lv: Level): Route[] {
   // the new dominant, straight away: home's own root under it where home is the new key's V (C → C7 → F)
   const asV = pcOf(home.root) === pcOf(v7.root), role = find([...OWN[to.kind], ...(to.kind ? [] : ['i'])], to, home);
   put([], [], 'dominant', asV ? `${home.name} turns into ${v7.name}` : `Straight to ${v7.name}`,
-    mod(pcOf(from.tonic) - pcOf(to.tonic), 12) === 0 ? `${v7.name} is the dominant of ${home.name} and of ${end.name}: one home, major or minor.`
+    halfStepsUp(to.tonic, from.tonic) === 0 ? `${v7.name} is the dominant of ${home.name} and of ${end.name}: one home, major or minor.`
       : asV ? (from.kind ? `${home.name}’s root is ${nk}’s 5th: with a major 3rd and a ♭7 it is the new dominant.` : `Add the ♭7, ${v7.notes[3]}, and home is ${nk}’s dominant.`)
         : `${role ? `${home.name} is ${role} in ${nk} already. ` : ''}${lt}`,
     `${v7.name} is the tension chord of ${end.name}.`);

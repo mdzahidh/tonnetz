@@ -4,12 +4,14 @@
 // name and numeral comes from the app's own code (src/view/chordText, transitions, voicings); every pitch from a grip's
 // frets or an exact ratio. tests/bookFigures.test.ts checks them against docs/BOOK_FIGURES.md (Part II).
 import { mod } from '../core/cd';
-import { readChord, type TypedChord } from '../view/chordText';
-import { TUNING, fingersFor } from '../view/voicings';
-import { numeralFor, shownNumeral, voiceMoves, type Key } from '../view/transitions';
-import { pcOf, spellUp } from '../view/theory';
+import { chordOf as read, type TypedChord } from '../models/chordText';
+import { midiHz, pitchName, pitches } from '../models/pitch';
+import { fingersFor } from '../models/voicings';
+import { numeralFor, shownNumeral, numeralAt } from '../models/numerals';
+import { voiceMoves } from '../view/transitions';
+import { type Key, keyNotes } from '../models/scales';
+import { pcOf, spellUp } from '../models/note';
 import { BRIDGE, pluck } from './modes';
-import { fretHz } from './tuning';
 import type { Step, Voice } from './listen';
 
 // ---------------------------------------------------------------- grips
@@ -26,27 +28,20 @@ export const GRIPS: Record<string, string> = {
 };
 export type Frets = (number | null)[];
 export const parseGrip = (g: string): Frets => [...g].map(c => (c === 'x' ? null : Number(c)));
-/** the chord a name reads as (the app's reader) */
+/** the chord a name reads as (the app's reader); a name in the book is always one */
 export function chordOf(name: string): TypedChord {
-  const r = readChord(name);
-  if (!r.ok) throw new Error(`not a chord: ${name}`);
-  return r.chord;
+  const c = read(name);
+  if (!c) throw new Error(`not a chord: ${name}`);
+  return c;
 }
-/** a note's name from its MIDI number, spelled as the chord (or key) spells its pitch class, with its octave: G♯3 */
-export function noteName(midi: number, spelled: string[]): string {
-  const n = spelled.find(x => pcOf(x) === mod(midi, 12)) ?? ['C', 'C♯', 'D', 'E♭', 'E', 'F', 'F♯', 'G', 'G♯', 'A', 'B♭', 'B'][mod(midi, 12)];
-  // (the octave is the letter's: B♯3 sounds as C4, C♭4 as B3; no such spelling arises in Part II)
-  return n + (Math.floor(midi / 12) - 1);
-}
-export const midiHz = (m: number) => fretHz(m - 69);
 export interface Grip { name: string; frets: Frets; midi: number[]; chord: TypedChord; names: string[] }
 /** a grip: its frets, the notes it sounds low to high, and their names */
 export function gripOf(name: string): Grip {
   const g = GRIPS[name];
   if (!g) throw new Error(`no grip for ${name}`);
   const frets = parseGrip(g), chord = chordOf(name);
-  const midi = frets.flatMap((f, s) => (f === null ? [] : [TUNING[s] + f]));
-  return { name, frets, midi, chord, names: midi.map(m => noteName(m, chord.notes)) };
+  const midi = pitches(frets);
+  return { name, frets, midi, chord, names: midi.map(m => pitchName(m, chord.notes)) };
 }
 /** a grip a hand can hold: the app's fingering finds four fingers or fewer for it */
 export const holdable = (fr: Frets) => fingersFor(fr) !== null;
@@ -72,10 +67,7 @@ export const rest = (dur: number): Step => ({ amps: [], dur, voices: [], label: 
 
 // ---------------------------------------------------------------- the key, built (Chapters 9, 10)
 /** a key's scale, spelled from its tonic: the major scale, or the natural minor */
-export function scaleOf(key: string): string[] {
-  const k = keyOf(key), steps = k.kind ? [0, 2, 3, 5, 7, 8, 10] : [0, 2, 4, 5, 7, 9, 11];
-  return steps.map((f, i) => spellUp(k.tonic, i, f));
-}
+export const scaleOf = (key: string): string[] => keyNotes(keyOf(key));
 /** steps between neighbors of a scale, in frets, the octave closing it */
 export const stepsOf = (frets: number[]) => frets.map((f, i) => (i + 1 < frets.length ? frets[i + 1] : 12 + frets[0]) - f);
 
@@ -106,17 +98,10 @@ export function featured(from: string, to: string): { from: number[]; to: number
 }
 
 // ---------------------------------------------------------------- the minor key's two movable notes (Chapter 13)
-const ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII'], MAJOR = [0, 2, 4, 5, 7, 9, 11];
 export type Quality = '' | 'm' | '°' | '+';
 /** a triad's quality from its 3rd and 5th, in frets above the root */
 export const qualityOf = (third: number, fifth: number): Quality | null =>
   third === 4 && fifth === 7 ? '' : third === 3 && fifth === 7 ? 'm' : third === 3 && fifth === 6 ? '°' : third === 4 && fifth === 8 ? '+' : null;
-/** a numeral in the one count: the degree against the major scale (♭ or ♯ where the root is off it), upper case for a
- *  major or augmented triad, lower for minor or diminished, ° or + after it */
-export function oneCount(deg: number, rootFret: number, q: Quality) {
-  const off = rootFret - MAJOR[deg], acc = off < 0 ? '♭' : off > 0 ? '♯' : '', r = ROMAN[deg];
-  return acc + (q === 'm' || q === '°' ? r.toLowerCase() : r) + (q === '°' ? '°' : q === '+' ? '+' : '');
-}
 export interface Setting { six: boolean; seven: boolean; id: string; name: string; notes: string[]; frets: number[]; steps: number[];
   chords: { name: string; numeral: string; notes: string[] }[] }
 /** A minor (or any minor tonic) with its 6th and 7th raised or not: the scale, its steps, and its seven triads */
@@ -125,7 +110,7 @@ export function minorSetting(tonic: string, six: boolean, seven: boolean): Setti
   const chords = frets.map((f, i) => {
     const j = [i, (i + 2) % 7, (i + 4) % 7], q = qualityOf(mod(frets[j[1]] - f, 12), mod(frets[j[2]] - f, 12));
     if (q === null) throw new Error(`no triad on ${notes[i]}`);
-    return { name: notes[i] + q, numeral: oneCount(i, f, q), notes: j.map(k => notes[k]) };
+    return { name: notes[i] + q, numeral: numeralAt(i, f, q), notes: j.map(k => notes[k]) };
   });
   const id = six ? (seven ? 'melodic' : 'dorian') : seven ? 'harmonic' : 'natural';
   const name = { natural: 'natural minor', harmonic: 'harmonic minor', melodic: 'melodic minor (the jazz form)', dorian: 'Dorian' }[id];

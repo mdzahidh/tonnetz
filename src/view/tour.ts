@@ -2,13 +2,13 @@
 // itself, one click a chord, hear it, and change it to their own. The app does all of it as it always does; this only says what to press,
 // lights it, and stays out of the way. Fetched after the page. No term of theory or of the map is needed to follow it.
 import './tour.css';
-import { chordOf } from './chordRead';
-import type { TypedChord } from './chordText';
+import { chordOf, type TypedChord } from '../models/chordText';
 import type { Composer } from './composer';
 import { soonPlayed } from './guitars';
-import type { Frets } from './grips';
+import type { Frets } from '../models/grips';
 import { playShape } from './play';
-import { pitches, readGrip, usualGrip } from './instrument';
+import { pitches } from '../models/pitch';
+import { readGrip, usualGrip } from '../models/instrument';
 import { closeButton, H, S } from './svg';
 
 export interface TourHost { wrap: HTMLElement; svg: SVGElement; /** the corners of a chord's triangle by home, as the map draws it now */ corners(name: string): string | null;

@@ -3,13 +3,14 @@
 // their functions (functions), and a chord with its 7th added (add-seventh). All drawn by the map's own renderer on the
 // key's patch (lattice.ts), at the locked geometry; names, numerals, the scale boundary, the diminished chain and the
 // function colors are the app's. A click on a chord strums it on the frets, in the grips the chapters name.
+import { midiHz } from '../../models/pitch';
 import { H, S } from '../../view/svg';
 import { chord as chordPts, fret, names, tri, type Pt } from '../../core/cd';
 import { buildMap, type MapTriangle } from '../../core/map';
 import { FN_FILL, FN_WORD } from '../../view/mapView';
-import { functionAt, stepOf } from '../../view/facts';
-import { readChord } from '../../view/chordText';
-import { pcOf } from '../../view/theory';
+import { functionAt, stepOf } from '../../models/facts';
+import { readChord } from '../../models/chordText';
+import { pcOf } from '../../models/note';
 import { GRIPS, chordOf, keyOf, numeralIn, scaleOf, strumGrip } from '../keyTheory';
 import { ct, gridRatio, val } from '../tuning';
 import { ICON, bar, button, choice, frame, playButton, readout } from './kit';
@@ -49,7 +50,7 @@ const keyChordName = (t: MapTriangle, p: Patch) => {
 export function sound(st: BookState, name: string, dur = 2.2) {
   if (GRIPS[name]) { st.voice([strumGrip(name, dur)]); return; }
   const c = chordOf(name), r = pcOf(c.notes[0]);
-  st.voice([{ amps: [], dur, voices: c.notes.map(n => ({ f: 261.63 * 2 ** ((r + ((pcOf(n) - r + 12) % 12)) / 12), amps: [1, 0.5, 0.33, 0.25] })) }]);
+  st.voice([{ amps: [], dur, voices: c.notes.map(n => ({ f: midiHz(60 + r + ((pcOf(n) - r + 12) % 12)), amps: [1, 0.5, 0.33, 0.25] })) }]);
 }
 
 /** overlay marks, in the map's units: a ring round a note, a lit edge, the diminished chain's band */
@@ -83,7 +84,7 @@ export function keyBuild(st: BookState, params: Record<string, string>, level: L
   const key = params.key ?? 'C', b = buildSteps(key), p = b.p, out = readout();
   const lat = lattice(`The key of ${key} built from its three major chords, in three steps`, p.r0, p.home, level, p.k.kind);
   const onTri = (t: MapTriangle) => { const c = b.majors.find(x => x.tri === t || x.tri!.place.join() === t.place.join()); if (c) { sound(st, c.name); out.textContent = `${c.name} (${c.numeral}): ${chordOf(c.name).notes.join(' ')}.`; } };
-  const onNote = (q: Pt) => { const n = b.nameOf(q); st.voice([{ amps: [], dur: 1.6, voices: [{ f: 261.63 * 2 ** (pcOf(n) / 12), amps: [1, 0.5, 0.33, 0.25] }] }]); out.textContent = `${n}: in ${b.holds(q).map(c => `${c.name} (${c.numeral})`).join(' and ') || 'no chord yet'}.`; };
+  const onNote = (q: Pt) => { const n = b.nameOf(q); st.voice([{ amps: [], dur: 1.6, voices: [{ f: midiHz(60 + pcOf(n)), amps: [1, 0.5, 0.33, 0.25] }] }]); out.textContent = `${n}: in ${b.holds(q).map(c => `${c.name} (${c.numeral})`).join(' and ') || 'no chord yet'}.`; };
   const sayRoots = b.majors.map(c => chordOf(c.name).notes[0]).join(', ');
   const show = (k: number) => {
     if (k === 0) { lat.draw(b.roots, { onNote }); out.textContent = `${sayRoots}: three roots a 5th apart, on the key’s row.`; }
@@ -263,7 +264,7 @@ export function addSeventh(st: BookState, params: Record<string, string>, level:
   const draw = () => {
     const s = seventhOf(key, name), tris = [...(s.base.tri ? [s.base.tri] : []), ...(on && s.upperTri ? [s.upperTri] : [])];
     const pts = uniq([...p.corners, ...(on ? s.upperPts : [])]);
-    lat.draw(pts, { tris, scale: false, onTri: () => sound(st, on ? s.name : name), onNote: q => { const n = scaleOf(key).find(x => pcOf(x) === fret(q)); if (n) st.voice([{ amps: [], dur: 1.6, voices: [{ f: 261.63 * 2 ** (pcOf(n) / 12), amps: [1, 0.5, 0.33, 0.25] }] }]); } });
+    lat.draw(pts, { tris, scale: false, onTri: () => sound(st, on ? s.name : name), onNote: q => { const n = scaleOf(key).find(x => pcOf(x) === fret(q)); if (n) st.voice([{ amps: [], dur: 1.6, voices: [{ f: midiHz(60 + pcOf(n)), amps: [1, 0.5, 0.33, 0.25] }] }]); } });
     lat.fit(p.corners, 0.8, 3.2);
     const chains = [...(!s.base.tri ? [s.basePts] : []), ...(on && !s.upperTri ? [s.upperPts] : [])];
     lat.over.replaceChildren(...chains.map(c => S('polyline', { points: c.map(at).map(q => q.join(',')).join(' '), class: 'book-chain' })),

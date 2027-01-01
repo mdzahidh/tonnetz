@@ -1,11 +1,11 @@
 // Between two shapes on the neck (no DOM), what the map cannot show (NECK-14, F201): which finger goes where, and what the voices do.
 import { distances, mod } from '../core/cd';
-import type { Frets } from './grips';
-import { pcOf, pretty } from './theory';
-import type { Key } from './transitions';
-import type { TypedChord } from './chordText';
+import type { Frets } from '../models/grips';
+import { pcOf, pretty } from '../models/note';
+import type { Key } from '../models/scales';
+import type { TypedChord } from '../models/chordText';
 import { heldBy } from './myFingers';
-import { pitches } from './instrument';
+import { pitches } from '../models/pitch';
 import { voiceReason, wayNotes } from './wayPanel';
 
 export interface Place { s: number; f: number }

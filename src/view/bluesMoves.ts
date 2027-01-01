@@ -2,9 +2,9 @@
 // between its 3 and ♭7, the guide tones; the 12-bar form changes chord five ways, and each change moves those
 // two notes by half steps (or, V → IV, by whole steps together). The voices are computed from the chords, the
 // names and the why are the standard ones. Then the common substitutes, each still a pull into one of the three.
-import { mod } from '../core/cd';
-import { blues, pcOf, plainName, pretty, spellUp, type BluesChord } from './theory';
-import type { Quality } from './transitions';
+import { blues, type BluesChord } from './theory';
+import { pcOf, plainName, pretty, spellUp, halfStepsUp } from '../models/note';
+import type { Quality } from '../models/numerals';
 
 export interface Voice { from: string; to: string; frets: number }
 export interface BluesMove {
@@ -21,7 +21,7 @@ export interface BluesSub { chord: string; numeral: string; to: BluesChord; term
   /** the substitute itself, and the chord it moves into next (the target, or for a ii–V the V before it) */
   src: { name: string; root: string; quality: Quality }; next: BluesChord }
 
-const step = (a: string, b: string) => { const d = mod(pcOf(b) - pcOf(a), 12); return d > 6 ? d - 12 : d; };
+const step = (a: string, b: string) => { const d = halfStepsUp(a, b); return d > 6 ? d - 12 : d; };
 /** the source's 3 and ♭7, each to one of the targets: the pairing that moves least */
 function guide(from: BluesChord, targets: [string, string]): Voice[] {
   const src = [from.tones[1], from.tones[3]];

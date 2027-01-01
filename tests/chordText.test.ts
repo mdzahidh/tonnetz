@@ -1,9 +1,9 @@
 // A chord typed as plain text (src/view/chordText.ts).
 import { describe, expect, it } from 'vitest';
 import { fret } from '../src/core/cd';
-import { CHORD_TYPES, chordOn } from '../src/view/notes';
-import { readChord, SYMBOLS, type TypedChord } from '../src/view/chordText';
-import { pcOf } from '../src/view/theory';
+import { CHORD_TYPES, chordOn } from '../src/models/chordTypes';
+import { readChord, SYMBOLS, type TypedChord } from '../src/models/chordText';
+import { pcOf, pcOf as pcR7, spellUp } from '../src/models/note';
 
 const read = (s: string): TypedChord => { const r = readChord(s); if (!r.ok) throw new Error(`${s}: ${r.error}`); return r.chord; };
 const bad = (s: string) => { const r = readChord(s); return r.ok ? '' : r.error; };
@@ -139,7 +139,6 @@ describe('K41: the spelling typed is the spelling shown', () => {
   });
 });
 
-import { pcOf as pcR7 } from '../src/view/theory';
 describe('a bass that is one of the chord’s notes (F326)', () => {
   it('has the letter the chord gives it, however it was typed; kept as typed where no chart writes that letter', () => {
     const name = (n: string) => { const r = readChord(n); return r.ok ? r.chord.name : ''; };
@@ -171,7 +170,6 @@ describe('a slash chord over a bass that is no chord tone (R7C3)', () => {
   });
 });
 
-import { spellUp } from '../src/view/theory';
 describe('decision 32 (RR2D11): a chord over the note that makes it the sus dominant on the bass is read as that sus chord', () => {
   const get = (s: string) => { const r = readChord(s); if (!r.ok) throw new Error(s); return r.chord; };
   it('in C: F/G is G9sus4 without its 5th, Dm7/G G9sus4, Fmaj7/G G13sus4 without its 5th, each written as typed', () => {

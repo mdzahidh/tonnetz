@@ -1,26 +1,23 @@
 // What is so of a chord in a key, worked out from its sound (ARCH D9). A chord here is its notes in half steps over home and each note's place over
 // the chord's own root (its 3rd, its 7th); what home is called, and how the key writes a note, is never asked, so that a fact is the same in every
 // key. The views ask here and put the answer in words (the names are naming.ts's, the sentences their own); none decides one itself. No DOM.
+import { ROMAN } from './numerals';
 import { mod } from '../core/cd';
-import { scaleOf, type ModeName } from './modes';
-import { pcOf } from './theory';
+import { scaleOf, type Key, HARMONIC, MELODIC, MINOR, MODE } from './scales';
+import { lettersUp, halfStepsUp, MAJOR } from './note';
 
-export interface HomeKey { tonic: string; kind: '' | 'm'; mode?: ModeName }
-const LETTERS = 'CDEFGAB', letter = (n: string) => LETTERS.indexOf(n[0]);
 /** half steps over home */
-export const over = (key: HomeKey, note: string) => mod(pcOf(note) - pcOf(key.tonic), 12);
-/** the notes of home, in half steps over it; a minor key's raised 7th with them unless `strict` */
-export const homeSteps = (key: HomeKey, strict = false) => [...scaleOf(key), ...(!strict && key.kind === 'm' && !key.mode ? [11] : [])];
+export const over = (key: Key, note: string) => halfStepsUp(key.tonic, note);
 
 /** Every note of the chord (its root first) is the key's own. A minor key's raised 7th is its own only where the chord has it as the 7th degree:
  *  the 3rd of V, the root of vii°, the ♯5 of ♭III+; not the 3rd of ♭vi, which is the 1st degree lowered (F A♭ C in A minor), nor ii°'s 7th.
  *  Which degree a note is, is counted from the chord's root and the root's place in the scale, never from the letters the key is written with */
-export const within = (key: HomeKey, notes: string[], strict = false): boolean => !foreign(key, notes, strict).length;
+export const within = (key: Key, notes: string[], strict = false): boolean => !foreign(key, notes, strict).length;
 /** the notes of the chord (its root first) that are not the key's own, by the same rule */
-export function foreign(key: HomeKey, notes: string[], strict = false): string[] {
+export function foreign(key: Key, notes: string[], strict = false): string[] {
   const scale = scaleOf(key), root = over(key, notes[0]), at = root === 11 && key.kind && !key.mode ? 6 : scale.indexOf(root);
   return notes.filter(n => { const s = over(key, n); if (scale.includes(s)) return false;
-    return !(!strict && key.kind === 'm' && !key.mode && s === 11 && at >= 0 && mod(at + letter(n) - letter(notes[0]), 7) === 6); });
+    return !(!strict && key.kind === 'm' && !key.mode && s === 11 && at >= 0 && (at + lettersUp(notes[0], n)) % 7 === 6); });
 }
 
 // ---------------------------------------------------------------- what a chord is, from its own notes
@@ -37,14 +34,14 @@ const altered = (c: Notes) => ['♯5', '♭9', '♯9', '♭13'].some(f => c.form
 export const isDim7 = (c: Notes) => has(c, '♭3', '♭5') && (has(c, '𝄫7') || has(c, '6')) && c.formula.length === 4;
 
 // ---------------------------------------------------------------- its place in the key
-const MAJ = [0, 2, 4, 5, 7, 9, 11], MIN = [0, 2, 3, 5, 7, 8, 10], HAR = [0, 2, 3, 5, 7, 8, 11], MEL = [0, 2, 3, 5, 7, 9, 11], DOR = [0, 2, 3, 5, 7, 9, 10], PHR = [0, 1, 3, 5, 7, 8, 10], MIX = [0, 2, 4, 5, 7, 9, 10];
+const MAJ = MAJOR, MIN = MINOR, HAR = HARMONIC, MEL = MELODIC, DOR = MODE.dorian.scale, PHR = MODE.phrygian.scale, MIX = MODE.mixolydian.scale;
 /** every note of the chord is in one of these scales over home */
-const inOne = (key: HomeKey, c: Notes, ...scales: number[][]) => scales.some(x => c.notes.every(n => x.includes(over(key, n))));
+const inOne = (key: Key, c: Notes, ...scales: number[][]) => scales.some(x => c.notes.every(n => x.includes(over(key, n))));
 /** the root the chord does its job from: its own, but for a diminished 7th that is the key's leading-tone 7th by another of its names (B°7 is G♯°7 in
  *  A minor, the same four frets), whose job is vii°7's */
-export const jobRoot = (key: HomeKey, c: Notes) => (!key.mode && isDim7(c) && !c.foreignBass && c.notes.every(n => [11, 2, 5, 8].includes(over(key, n))) ? 11 : over(key, c.root));
+export const jobRoot = (key: Key, c: Notes) => (!key.mode && isDim7(c) && !c.foreignBass && c.notes.every(n => [11, 2, 5, 8].includes(over(key, n))) ? 11 : over(key, c.root));
 /** the major or minor triad the key itself has on a root, half steps over home (a minor key's V, which takes the raised 7th, is major); none where it has neither */
-export function keyTriad(key: HomeKey, at: number): '' | 'm' | undefined {
+export function keyTriad(key: Key, at: number): '' | 'm' | undefined {
   if (key.kind === 'm' && !key.mode && at === 7) return '';
   const own = scaleOf(key), all = (...st: number[]) => st.every(x => own.includes(mod(at + x, 12)));
   return all(0, 4, 7) ? '' : all(0, 3, 7) ? 'm' : undefined;
@@ -52,7 +49,7 @@ export function keyTriad(key: HomeKey, at: number): '' | 'm' | undefined {
 export type Fn = 'tonic' | 'subdominant' | 'dominant';
 /** tonic, subdominant or dominant: only of a chord of a major or a minor key that holds the triad on its degree. Three functions, as Riemann's theory has
  *  them: vi and iii share two notes with I, ii with IV, vii° with V; in minor ♭VI goes with iv and ♭VII, which leads to ♭III, with v. A mode's chords have none */
-export function functionIn(key: HomeKey, c: Notes): Fn | '' {
+export function functionIn(key: Key, c: Notes): Fn | '' {
   if (key.mode || c.unnamed || c.foreignBass || triadOf(c) === null || !(within(key, c.notes) || key.kind && isDim7(c) && jobRoot(key, c) === 11)) return '';
   return functionAt(key.kind, jobRoot(key, c));
 }
@@ -62,22 +59,22 @@ export function functionAt(kind: '' | 'm', at: number): Fn | '' {
   return T.includes(at) ? 'tonic' : S.includes(at) ? 'subdominant' : D.includes(at) ? 'dominant' : '';
 }
 /** the degree a key's own numeral stands on, half steps over home, as the map's triangles carry it (ii, vii°; a minor key's VI on its ♭6, V on its 5) */
-export const stepOf = (kind: '' | 'm', numeral: string) => { const d = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII'].indexOf(numeral.replace(/[^IViv]/g, '').toUpperCase()); return d < 0 ? -1 : d === 6 && numeral.includes('°') ? 11 : scaleOf({ kind })[d]; };
+export const stepOf = (kind: '' | 'm', numeral: string) => { const d = ROMAN.indexOf(numeral.replace(/[^IViv]/g, '').toUpperCase()); return d < 0 ? -1 : d === 6 && numeral.includes('°') ? 11 : scaleOf({ kind })[d]; };
 /** the key's home chord, in any inversion: the tonic triad, with or without color. In a major or a minor key a color may come from outside (Am6, A7 may
  *  not: with its ♭7 it points on, to IV). A mode's home is its own chord, built on its own seven notes: G7 in G Mixolydian, whose ♭7 makes the mode, and
  *  not Gmaj7, which is G major's (F335); Dm7 and Dm6 in D Dorian, and not Dm(maj7) */
-export const isTonic = (key: HomeKey, c: Notes) => over(key, c.root) === 0 && !c.foreignBass && triadOf(c) === key.kind && (key.mode ? within(key, c.notes) : !isDominant(c));
+export const isTonic = (key: Key, c: Notes) => over(key, c.root) === 0 && !c.foreignBass && triadOf(c) === key.kind && (key.mode ? within(key, c.notes) : !isDominant(c));
 /** home at rest: the same, on its root */
-export const isHome = (key: HomeKey, c: Notes) => isTonic(key, c) && !c.bass;
+export const isHome = (key: Key, c: Notes) => isTonic(key, c) && !c.bass;
 /** home over its 5th: a six-four chord. The bass and home's root make a 4th, which the ear hears lean on: no phrase closes on it */
-export const isSixFour = (key: HomeKey, c: Notes) => isTonic(key, c) && !!c.bass && over(key, c.bass) === 7;
+export const isSixFour = (key: Key, c: Notes) => isTonic(key, c) && !!c.bass && over(key, c.bass) === 7;
 
 /** a minor key's own dominant: a major chord on its 5th whose notes are all in the harmonic or the melodic minor, the raised 7th among them */
-export const minorV = (key: HomeKey, c: Notes) => key.kind === 'm' && !key.mode && !c.foreignBass && over(key, c.root) === 7 && triadOf(c) === '' && inOne(key, c, HAR, MEL);
+export const minorV = (key: Key, c: Notes) => key.kind === 'm' && !key.mode && !c.foreignBass && over(key, c.root) === 7 && triadOf(c) === '' && inOne(key, c, HAR, MEL);
 
 /** The first chord acts as the second's dominant: a major chord a 5th over it, with its ♭7, or onto home, or from outside the key. C → F in C is home to the
  *  subdominant, and no dominant of F; nor is G7, home in G Mixolydian, a dominant of C */
-export const actsAsDominant = (key: HomeKey, a: Notes, b: Notes) => mod(over(key, b.root) - over(key, a.root), 12) === 5 && has(a, '3') && !has(a, '7') && !isTonic(key, a) && (has(a, '♭7') || over(key, b.root) === 0 || !within(key, a.notes));
+export const actsAsDominant = (key: Key, a: Notes, b: Notes) => mod(over(key, b.root) - over(key, a.root), 12) === 5 && has(a, '3') && !has(a, '7') && !isTonic(key, a) && (has(a, '♭7') || over(key, b.root) === 0 || !within(key, a.notes));
 
 // ---------------------------------------------------------------- why a chord from outside the key is there
 /** one reason a chord from outside the key is there. `to`: the chord it leads to, by its root over home, and that chord's triad */
@@ -90,7 +87,7 @@ export type Source = { is: 'borrowed' | 'neapolitan' | 'blues' | 'own' } | { is:
  *  - two: a half-diminished 7th a whole step above a minor chord of the key: the ii of that chord's own ii–V
  *  - borrowed: every note is in a scale on the same home: a major key's minor and its modes, a minor key's major and its modes
  *  - own: the key's V, or its home, with a note of it raised or added: its own chord still, which its numeral says */
-export function sourcesOf(key: HomeKey, c: Notes): Source[] {
+export function sourcesOf(key: Key, c: Notes): Source[] {
   if (c.unnamed || c.foreignBass || within(key, c.notes) || isTonic(key, c)) return [];
   const at = over(key, c.root), tri = triadOf(c), dom = isDominant(c), maj7 = has(c, '7'), plain = !altered(c), out: Source[] = [], minor = !!key.kind;
   const to = (is: 'dominant' | 'leading' | 'tritone' | 'two', root: number) => { const q = keyTriad(key, mod(root, 12)); if (q !== undefined && mod(root, 12) !== 0) out.push({ is, to: mod(root, 12), q }); };

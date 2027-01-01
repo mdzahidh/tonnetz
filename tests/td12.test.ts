@@ -4,8 +4,8 @@
 // minor, diminished), and on every respelling of a chord on the map (comma twins, other names, octaves).
 import { describe, expect, it } from 'vitest';
 import { chord, distances, etdFret, fret, NAMES, td12, vl, type Kind, type Pt } from '../src/core/cd';
-import { chordOf } from '../src/view/chordRead';
-import { pcOf } from '../src/view/theory';
+import { chordOf } from '../src/models/chordText';
+import { pcOf } from '../src/models/note';
 import { voiceMoves } from '../src/view/transitions';
 
 const KINDS: Kind[] = ['', 'm', '°'];

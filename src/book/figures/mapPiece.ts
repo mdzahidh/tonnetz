@@ -1,7 +1,8 @@
 // Figure 8b, a piece of the map: a small still piece of the app's own map for a key, only the notes and triangles
 // asked for (notes=C,G,E, or chords=F,C,G), with their edges, names and ▲ ▼ colors, drawn by the map's renderer. A
 // click on a note sounds it, on a triangle its chord (on the frets).
-import { NAMES, POS, fret, names, tri, type Pt } from '../../core/cd';
+import { pcOf } from '../../models/note';
+import { POS, fret, names, tri, type Pt } from '../../core/cd';
 import { C4 } from '../tuning';
 import { tone } from '../listen';
 import { frame, readout } from './kit';
@@ -10,7 +11,7 @@ import type { BookState } from './state';
 import type { Level } from '../book';
 
 /** a key's letter (C, B♭, F♯) as a pitch class */
-export const pcOfKey = (k: string) => { const i = NAMES.indexOf(k.replace('b', '♭').replace('#', '♯')); return i >= 0 ? i : ['C', 'D♭', 'D', 'E♭', 'E', 'F', 'G♭', 'G', 'A♭', 'A', 'B♭', 'B'].indexOf(k); };
+export const pcOfKey = (k: string) => pcOf(k.replace('b', '♭').replace('#', '♯'));
 /** what a piece shows: the triangles asked for, and the points (theirs, or the notes asked for, found on the key's own triangles) */
 export function piece(key: string, notes: string[], chords: string[]) {
   const r0 = pcOfKey(key), own = keyTriangles(r0);

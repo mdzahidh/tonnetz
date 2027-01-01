@@ -1,7 +1,7 @@
 // The fingers a shape is held with: the user's own for that shape, where they set them (F229), else a usual fingering
 // (voicings.ts). Kept in the browser, by the shape: the same shape has them wherever it is met. 5 is the thumb. No DOM.
-import type { Frets } from './grips';
-import { fingersFor } from './voicings';
+import type { Frets } from '../models/grips';
+import { fingersFor } from '../models/voicings';
 
 export type Fingers = (number | null)[];
 export const THUMB = 5, fingerName = (k: number) => (k === THUMB ? 'T' : String(k));

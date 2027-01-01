@@ -3,14 +3,15 @@
 // chord after, and those two names are its reasons (reviewed with Fable, 2026-12-27). It offers, in the key's own order; it says nothing of which is best (G12). Pure.
 import { mod } from '../core/cd';
 import { bluesMoves } from './bluesMoves';
-import { chordOf, keyChords, readIn, type Level, type MoveData } from './chordRead';
-import type { TypedChord } from './chordText';
-import { isDominant, sourcesOf } from './facts';
-import { DECEPTIVE, byUse, is, named } from './moves';
+import { chordOf, type TypedChord } from '../models/chordText';
+import { keyChords, readIn, type Level, type MoveData } from './chordRead';
+import { isDominant, sourcesOf } from '../models/facts';
+import { DECEPTIVE, byUse, is, named } from '../models/moves';
 import { plainMove } from './plainWords';
 import { chordsOf, modeOf, progressionsOf, titleOf } from './progressions';
-import { pcOf } from './theory';
-import { inKey, type Key } from './transitions';
+import { pcOf, halfStepsUp } from '../models/note';
+import { inKey } from './transitions';
+import type { Key } from '../models/scales';
 
 export interface Fit { chord: TypedChord; /** the move from the chord before, by name; the move into the chord after */ from: string | null; into: string | null }
 const MOST: Record<Level, number> = { beginner: 4, intermediate: 6, advanced: 8 };
@@ -23,7 +24,7 @@ const cap = (t: string) => (/^in |^[iv]+(?![a-z])/.test(t) ? t : t[0].toUpperCas
 const third = (c: { formula: string[] }) => c.formula.includes('3') || c.formula.includes('♭3');
 /** the root's way from one chord to the next, by its interval: true of any two chords, said where no better name is */
 function rootWay(a: TypedChord, b: TypedChord, lv: Level): string {
-  const up = mod(pcOf(b.root) - pcOf(a.root), 12);
+  const up = halfStepsUp(a.root, b.root);
   return ['', 'Up a half step', 'Up a whole step', 'Up a 3rd', 'Up a 3rd', 'Down a 5th', lv === 'beginner' ? 'Six frets away' : 'A tritone away', 'Up a 5th', 'Down a 3rd', 'Down a 3rd', 'Down a whole step', 'Down a half step'][up];
 }
 /** the same chord with or without its 7th: G and G7 */

@@ -3,15 +3,15 @@
 // three roots on a piece of the map (IV ← I → V, one row of 5ths) and as a chord grid. A click on a bar sounds its
 // chord; play runs one chorus, one strum a bar, the bar sounding lit; a switch offers the quick change (IV7 in bar 2).
 // The strip itself (bluesStrip) is shared by blues-fit and guide-tones. The form and the chords are blues() (theory.ts).
+import { midiHz } from '../../models/pitch';
 import { H, S } from '../../view/svg';
 import { POS, fret, mod, type Pt } from '../../core/cd';
-import { blues, pcOf, type BluesChord } from '../../view/theory';
-import { voicings, fretString, type Voicing } from '../../view/voicings';
+import { blues, type BluesChord } from '../../view/theory';
+import { pcOf } from '../../models/note';
+import { voicings, fretString, type Voicing } from '../../models/voicings';
 import type { Level } from '../book';
-import type { Step, Voice } from '../listen';
-import { tone } from '../listen';
-import { midiHz } from '../listen35';
-import { bar, choice, frame, playButton, readout, svgBox } from './kit';
+import { type Step, type Voice, tone } from '../listen';
+import { bar, choice, frame, playButton, readout } from './kit';
 import { at, lattice } from './lattice';
 import { gripGrid } from './gripGrid';
 import type { BookState } from './state';

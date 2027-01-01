@@ -1,12 +1,13 @@
 // Chords in a row, heard (COMP-2, DO-5): synthesized in the browser or on a recorded guitar (guitars.ts, F132), started only by a click (DO-8). What
 // is heard is what is said: from chord to chord each voice moves as the app's voice line says (voiceMoves), over the
 // chord's bass. `voicing` is pure; the rest is Web Audio, one source a note.
+import { midiHz } from '../models/pitch';
 import { audioOut } from './audioOut';
 import { arriving, guitar, nearest } from './guitars';
 import { capo } from './capo';
 import { onBar, ruled, type Count } from './bars';
 import { strummed, swung, type Strum } from './strum';
-import { pcOf } from './theory';
+import { pcOf } from '../models/note';
 import { voiceMoves } from './transitions';
 
 export interface Sounding { notes: string[]; root: string; bass?: string | null }
@@ -97,7 +98,7 @@ export function playChords(chords: Sounding[], step: (i: number | null) => void,
       const t = t0 + k * 0.014;      // a light strum, the bass first
       if (pluck(c, bus, live, m, t, dur, k ? 1 : 1.2)) return;
       const o = c.createOscillator(), g = c.createGain();
-      o.setPeriodicWave(wave!); o.frequency.value = 440 * 2 ** ((m - 69) / 12);
+      o.setPeriodicWave(wave!); o.frequency.value = midiHz(m);
       g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(k ? 0.6 : 0.9, t + 0.012); g.gain.exponentialRampToValueAtTime(0.2, t + dur * 0.9); g.gain.linearRampToValueAtTime(0, t + dur + 0.05);
       o.connect(g); g.connect(bus); o.start(t); o.stop(t + dur + 0.1); live.add(o); o.onended = () => live.delete(o);
     });
@@ -183,7 +184,7 @@ function runSong(a: { c: AudioContext; bus: GainNode }, slots: Timed[], o: Timed
       x.connect(g); g.connect(bus); x.start(t); x.stop(to); live.add(x); x.onended = () => { live.delete(x); g.disconnect(); };
     };
     for (let n = plan.notes[r.note]; n && t0 + n.at * beat < far; n = plan.notes[++r.note]) { const { ms, at, beats, rings, up, loud = 1, dead } = n; if (dead) { if (t0 + at * beat > c.currentTime - 0.05) chuck(c, bus, live, ms, t0 + at * beat, !!up, loud); } else if (t0 + (at + beats) * beat > c.currentTime) ms.forEach((m, k) => { const t = t0 + at * beat + (up ? ms.length - 1 - k : k) * 0.012, dur = (rings?.[k] ?? beats) * beat, l = loud * (k || up ? 1 : 1.2), bends = (n.bends?.[k] ?? []).map(([b, to]): [number, number] => [t0 + (at + b) * beat, to]); if (pluck(c, bus, live, m, t, dur, l, bends)) return;
-      osc(440 * 2 ** ((m - 69) / 12), t, t + dur + 0.1, g => { g.setValueAtTime(0, t); g.linearRampToValueAtTime(loud * (k || up ? 0.6 : 0.95), t + 0.01); g.exponentialRampToValueAtTime(Math.max(0.02, loud * 0.6 * 0.5 ** dur), t + Math.max(0.02, dur * 0.94)); g.linearRampToValueAtTime(0, t + dur + 0.04); }, wave!, bends); }); }
+      osc(midiHz(m), t, t + dur + 0.1, g => { g.setValueAtTime(0, t); g.linearRampToValueAtTime(loud * (k || up ? 0.6 : 0.95), t + 0.01); g.exponentialRampToValueAtTime(Math.max(0.02, loud * 0.6 * 0.5 ** dur), t + Math.max(0.02, dur * 0.94)); g.linearRampToValueAtTime(0, t + dur + 0.04); }, wave!, bends); }); }
     for (let q = plan.clicks[r.tick]; q && t0 + q.at * beat < far; q = plan.clicks[++r.tick]) { const t = t0 + q.at * beat; if (!o.click() || t < c.currentTime - 0.05) continue; osc(q.first ? 1760 : 1175, t, t + 0.06, g => { g.setValueAtTime(q.first ? 0.8 : 0.5, t); g.exponentialRampToValueAtTime(0.001, t + 0.05); }); }
   };
   /** the time round being heard, and those laid after it */

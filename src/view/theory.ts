@@ -2,40 +2,16 @@
 // (neo-Riemannian P, R, L) as reflections on the lattice, the dominant seventh that resolves to a
 // chord and its tritone substitute, the keys that contain a triad, and a chord's function in a key.
 // Pure: no DOM. Spellings follow standard practice: an interval is a letter step plus a size in frets.
+import { WRITTEN_MAJOR, WRITTEN_MINOR } from '../models/scales';
+import { INTERVALS, type Interval, flatFive, intervalNote, pcOf, plainName, pretty, spellUp } from '../models/note';
 import { NAMES, fret, mod, spell, tri, type Pt, type TriKind } from '../core/cd';
 
-const LETTERS = 'CDEFGAB', LETTER_PC = [0, 2, 4, 5, 7, 9, 11];
-const ACC: Record<number, string> = { [-2]: '𝄫', [-1]: '♭', 0: '', 1: '♯', 2: '𝄪' };
-
-export const pcOf = (n: string) => {
-  const acc = [...n.slice(1)].reduce((s, c) => s + (c === '♯' ? 1 : c === '♭' ? -1 : c === '𝄪' ? 2 : c === '𝄫' ? -2 : 0), 0);
-  return mod(LETTER_PC[LETTERS.indexOf(n[0])] + acc, 12);
-};
-/** the note `steps` letters and `semis` frets above n, spelled by letter (C + (4, 7) = G, C + (1, 1) = D♭) */
-export function spellUp(n: string, steps: number, semis: number) {
-  const li = mod(LETTERS.indexOf(n[0]) + steps, 7), acc = mod(pcOf(n) + semis - LETTER_PC[li] + 6, 12) - 6;
-  return LETTERS[li] + (ACC[acc] ?? (acc > 0 ? '♯'.repeat(acc) : '♭'.repeat(-acc)));
-}
-/** a chord root as players write it: no double accidentals, no E♯ B♯ F♭ C♭ (E7, not F♭7; G°7, not F𝄪°7) */
-export function plainName(n: string) {
-  if (!/[𝄫𝄪]|♯♯|♭♭/.test(n) && !['E♯', 'B♯', 'F♭', 'C♭'].includes(n)) return n;
-  const pc = pcOf(n), nat = LETTER_PC.indexOf(pc), sharp = /[♯𝄪]/.test(n);
-  return nat >= 0 ? LETTERS[nat] : sharp ? LETTERS[LETTER_PC.indexOf(pc - 1)] + '♯' : LETTERS[LETTER_PC.indexOf((pc + 1) % 12)] + '♭';
-}
-/** the blues' ♭5 above a root: spelled ♭5 unless that takes a double flat or an F♭/C♭, then as the ♯4, the name
- *  players write (in A it is E♭, the usual spelling of the blues scale; in E♭ the blue 5th is A, not B𝄫). Strictly a
- *  passing note is spelled by its direction (E♭ falling to D, D♯ rising to E): a convention the app does not follow */
-export function flatFive(root: string) {
-  const n = spellUp(root, 4, 6);
-  return /𝄫|♭♭/.test(n) || n === 'F♭' || n === 'C♭' ? spellUp(root, 3, 6) : n;
-}
 /** core spellings use repeated ♯/♭; show doubles with their proper signs */
 /** Decision 6: how TD is introduced, word for word, wherever the app introduces it. */
 /** What the screen says of the figure it shows (decision 17): its name, that it is the app's own, and no more. The definition is the `td` article's. */
 export const TD_IS = "TD₁₂ is tonal distance on the frets: this app's own measure, a model and not a standard unit.";
 /** The definition, as the `td` article gives it (decision 6; the odd limit credited as a notion, RRA6). */
 export const TD_DEF = "TD is this app's own measure. For two notes it is log₂ of the interval's odd limit, a notion from Harry Partch; for two chords it adds that up over the voices. It is a model, not a standard unit.";
-export const pretty = (n: string) => n.replace('♯♯', '𝄪').replace('♭♭', '𝄫');
 
 // ---------------------------------------------------------------- a triangle and its parts
 export interface Triad { kind: '' | 'm'; place: [TriKind, number, number]; root: Pt; third: Pt; fifth: Pt; names: [string, string, string] }
@@ -131,8 +107,6 @@ export function dominantOf(t: Triad): Dominant {
 }
 
 // ---------------------------------------------------------------- keys that contain it
-const MAJOR_KEYS = ['C', 'G', 'D', 'A', 'E', 'B', 'F♯', 'C♯', 'F', 'B♭', 'E♭', 'A♭', 'D♭', 'G♭', 'C♭'];
-const MINOR_KEYS = ['A', 'E', 'B', 'F♯', 'C♯', 'G♯', 'D♯', 'A♯', 'D', 'G', 'C', 'F', 'B♭', 'E♭', 'A♭'];
 /** a key as written on sheet music: a theoretical key (G♯ major) becomes its enharmonic twin (A♭ major) */
 const practical = (n: string, list: string[]) => list.includes(n) ? n
   : list.filter(k => pcOf(k) === pcOf(n)).sort((x, y) => x.length - y.length)[0];
@@ -147,7 +121,7 @@ export function keysOf(t: Triad) {
     const key = practical(spellUp(R, s, f), list), there = pretty(spellUp(key, mod(7 - s, 7), mod(12 - f, 12)));
     return { key, numeral: rn, ...(there !== pretty(R) ? { written: there + t.kind } : {}) };
   });
-  return { major: fmt(MAJOR_KEYS, maj), minor: fmt(MINOR_KEYS, min) };
+  return { major: fmt(WRITTEN_MAJOR, maj), minor: fmt(WRITTEN_MINOR, min) };
 }
 
 // ---------------------------------------------------------------- the blues
@@ -205,16 +179,6 @@ export function bendsOver(c: BluesChord, notes: BluesNote[]): Bend[] {
   return out;
 }
 
-/** intervals from a root against its major scale, the guitarist's numbers, one per fret: 1 ♭2 2 ♭3 … 7 */
-export const INTERVALS = ['1', '♭2', '2', '♭3', '3', '4', '♭5', '5', '♭6', '6', '♭7', '7'] as const;
-const STEPS = [0, 1, 1, 2, 2, 3, 4, 4, 5, 5, 6, 6];
-export type Interval = typeof INTERVALS[number];
-/** the note k frets above a root, spelled as that interval (♭3 above A is C, 3 is C♯) */
-export const intervalNote = (root: string, k: number) => {
-  if (mod(k, 12) === 6) return flatFive(root);
-  const n = spellUp(root, STEPS[mod(k, 12)], mod(k, 12));
-  return /[𝄫𝄪]/.test(n) ? plainName(n) : n;        // ♭2 of A♭: A, not B𝄫
-};
 const fretOf = (i: Interval) => INTERVALS.indexOf(i);
 
 /** the tritone a substitute shares with a dominant 7th, named from the dominant (its 3rd and 7th) and then as the
@@ -319,5 +283,3 @@ export function practiceMoves(root: string, c: BluesChord): PracticeMove[] {
       reason, why: why.replace(/\{c\}/g, c.name) };
   });
 }
-/** an interval as a word: 5 is "5th" */
-export const ordinal = (l: string) => l === '1' ? 'root' : l.replace(/\d+$/, n => n + (/1\d$/.test(n) ? 'th' : n.endsWith('1') ? 'st' : n.endsWith('2') ? 'nd' : n.endsWith('3') ? 'rd' : 'th'));

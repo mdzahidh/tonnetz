@@ -3,12 +3,12 @@
 import { fingerMoves } from '../src/view/shapeMoves';
 import { describe, expect, it, vi } from 'vitest';
 import { askOther, askShape, shapeDrawn, stringMoves, bluesScale, DOT, modeBeside, modeScale, pentatonicOf, renderDock, scaleOver, showOnNeck, type NeckMarks } from '../src/view/neckDock';
-import { chordScale } from '../src/view/chordScale';
+import { chordScale } from '../src/models/chordScale';
 import { boxIndex, fx, pickBox, wire } from '../src/view/neck';
-import { chordOf } from '../src/view/chordRead';
-import { readChord } from '../src/view/chordText';
-import { boxes, fingersFor, TUNING } from '../src/view/voicings';
-import { pcOf } from '../src/view/theory';
+import { chordOf, readChord } from '../src/models/chordText';
+import { boxes } from '../src/models/voicings';
+import { TUNING } from '../src/models/pitch';
+import { pcOf } from '../src/models/note';
 
 const ROOTS = ['C', 'D♭', 'D', 'E♭', 'E', 'F', 'F♯', 'G', 'A♭', 'A', 'B♭', 'B'];
 /** the bold dots drawn, as [string (0 the low E), fret], from each note's title "… (string 6, fret 5)"; in the box at
@@ -113,7 +113,7 @@ describe('decision 29 (RR2A4): the root-position diminished triad on the low set
   it('B° in C major, all four sets along the whole neck: drawn at 7–5–3, 19–17–15 and 14–12–10, the caption and the line’s title say it is a stretch', async () => {
     localStorage.setItem('harmonica-neck', JSON.stringify({ shape: false, triads: true, triadSet: -1, all: true }));
     vi.resetModules();
-    const dock = await import('../src/view/neckDock'), text = await import('../src/view/chordText');
+    const dock = await import('../src/view/neckDock'), text = await import('../src/models/chordText');
     const r = text.readChord('B°'); if (!r.ok) throw new Error('B°');
     const el = document.createElement('div');
     dock.showOnNeck('chord');
@@ -241,7 +241,7 @@ describe('a string a triad shown plays is never marked muted (Zahid, 2026-12-15)
       // (the neck reads its settings once, as it loads)
       localStorage.setItem('harmonica-neck', JSON.stringify({ triads: true, triadSet: set, all: false }));
       vi.resetModules();
-      const dock = await import('../src/view/neckDock'), nk = await import('../src/view/neck'), text = await import('../src/view/chordText');
+      const dock = await import('../src/view/neckDock'), nk = await import('../src/view/neck'), text = await import('../src/models/chordText');
       for (const [tonic, minor] of [['A', true], ['C', false], ['E♭', false], ['F♯', true], ['B♭', false], ['E', true]] as const) for (const name of ['D♯m', 'C', 'G7']) {
         const r = text.readChord(name); if (!r.ok) throw new Error(name);
         for (let box = 0; box < 5; box++) {
@@ -426,7 +426,7 @@ describe('two of a kind to compare (F182, F183, F184; NECK-12, NECK-13)', () => 
     d.draw({ mode: 0, chord: chordOf('C') }); showOnNeck('chord'); d.draw(); d.press('.chord-card .mode-chip'); expect(d.chips()).toBe('C Ionian*');       // (the home's own: nothing to set beside it)
   });
   it('a triad goes into the Composer as drawn, under the name of its lowest note, and comes back from the address and onto the neck the same', async () => {
-    const { plays } = await import('../src/view/instrument'), { readSong, writeSong } = await import('../src/view/song'), names = new Set<string>(); let n = 0;
+    const { plays } = await import('../src/models/instrument'), { readSong, writeSong } = await import('../src/view/song'), names = new Set<string>(); let n = 0;
     for (const name of ['C', 'Am', 'Bdim', 'G7', 'Dm7']) for (let b = 0; b < 5; b++) {
       const got: [NonNullable<ReturnType<typeof chordOf>>, (number | null)[]][] = []; pickBox(b); showOnNeck('chord'); const d = make({ chord: chordOf(name), take: (c, g) => got.push([c, g!]) });
       d.press('[aria-label="How much of the chord"] button', 'Triads');

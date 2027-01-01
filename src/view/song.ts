@@ -2,16 +2,16 @@
 // shape it is played in. Pure: what an edit does, how it is written into an address and read back, and how it moves to
 // another key. An edit takes the timeline and gives a new one, so undo is the one before.
 import { mod } from '../core/cd';
-import { chordOf } from './chordRead';
-import type { TypedChord } from './chordText';
-import { moveNames } from './naming';
-import type { Frets } from './grips';
-import { pcOf, plainName, pretty, spellUp } from './theory';
+import { chordOf } from '../models/chordText';
+import { moveNames } from '../models/naming';
+import type { Frets } from '../models/grips';
+import { halfStepsUp } from '../models/note';
 import { inReach } from './myFingers';
 import { barsBy, evenly, isMeter, onBar, type Bars } from './bars';
 import { isSilent, isStrum, patternOf, swings } from './strum';
-import { gripText, pitches, plays, readGrip, shapeFor, slideOf, usualGrip, writtenFor } from './instrument';
-import { LAST_FRET, threeOn } from './voicings';
+import { gripText, plays, readGrip, shapeFor, slideOf, usualGrip, writtenFor } from '../models/instrument';
+import { pitches } from '../models/pitch';
+import { LAST_FRET, threeOn } from '../models/voicings';
 
 /** a passage played `n` times before what follows (F162); its slots share this very object */
 export interface Repeat { n: number }
@@ -268,7 +268,7 @@ export function repeatSpan({ slots, at }: Song, rep: Repeat, from: number, to: n
 /** the timeline in another key. A shape chosen moves along the neck where a hand can move it: with no open string, and
  *  still on the frets; else the chord takes its usual shape there */
 export function moveSong(slots: Slot[], from: string, to: string, kind?: '' | 'm'): Slot[] {
-  const up = mod(pcOf(to) - pcOf(from), 12);
+  const up = halfStepsUp(from, to);
   return slots.map(s0 => {
     const s = s0.key ? { ...s0, key: moveNames([s0.key], from, to)[0] } : s0; if (!s.name) return s;
     const name = moveNames([s.name], from, to, kind)[0], fretted = s.grip?.filter((f): f is number => f !== null) ?? [], low = Math.min(...fretted), high = Math.max(...fretted);

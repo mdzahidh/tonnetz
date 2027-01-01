@@ -3,10 +3,9 @@
 // "half" (one). A click on a note sounds it; the play button runs the scale up.
 import { S } from '../../view/svg';
 import { mod } from '../../core/cd';
-import { STRING_NAMES } from '../../view/neck';
-import { TUNING } from '../../view/voicings';
-import { pcOf } from '../../view/theory';
-import { midiHz, noteName, scaleOf, strum } from '../keyTheory';
+import { STRING_NAMES, TUNING, midiHz, pitchName } from '../../models/pitch';
+import { pcOf } from '../../models/note';
+import { scaleOf, strum } from '../keyTheory';
 import { bar, frame, playButton, pressable, readout, svgBox } from './kit';
 import type { BookState } from './state';
 
@@ -17,7 +16,7 @@ export function scaleOnString(key: string, string: string) {
   const scale = scaleOf(key), tonic = pcOf(scale[0]);
   const first = [...Array(12).keys()].find(f => f > 0 && mod(open + f, 12) === tonic)!;
   const notes = [...Array(LAST + 1).keys()].filter(f => f >= first && f <= first + 12 && scale.some(n => pcOf(n) === mod(open + f, 12)))
-    .map(f => ({ fret: f, midi: open + f, name: noteName(open + f, scale) }));
+    .map(f => ({ fret: f, midi: open + f, name: pitchName(open + f, scale) }));
   const steps = notes.slice(1).map((n, i) => n.fret - notes[i].fret);
   return { s, notes, steps };
 }

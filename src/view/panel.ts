@@ -3,11 +3,12 @@
 // dominant 7th's tritone diagram. The chord panel itself is chordPanel.ts.
 import type { Pt } from '../core/cd';
 import { info } from './info';
-import { is } from './moves';
+import { is } from '../models/moves';
 import { resolutions, type Resolution } from './resolutions';
-import { pcOf } from './theory';
-import { type TypedChord } from './chordText';
-import { voiceMoves, type AnyIn, type Quality, type VoiceMove } from './transitions';
+import { pcOf } from '../models/note';
+import type { TypedChord } from '../models/chordText';
+import { voiceMoves, type AnyIn, type VoiceMove } from './transitions';
+import type { Quality } from '../models/numerals';
 import { H, S } from './svg';
 /** a move to show on the map: the other chord, which way it goes, and its voices (note names) */
 export interface Preview {

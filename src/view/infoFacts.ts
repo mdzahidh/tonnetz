@@ -1,11 +1,16 @@
 // The ⓘ popups' facts: for each term, a sentence about what is on screen (the home key or the chord selected).
 // Pure: no DOM, so each fact can be tested in every key (info.ts draws the popup).
 import { NAMES, pcTD, type Row } from '../core/cd';
-import { homeMap, keySpelled, mapRoot, shownTriad, tonicName } from './homeMap';
-import { beginnerChordName, chordOf, readIn } from './chordRead';
+import { homeMap, shownTriad } from './homeMap';
+import { keySpelled, mapRoot, tonicName, WRITTEN_MAJOR, scaleOf } from '../models/scales';
+import { calledIn } from '../models/naming';
+import { chordOf } from '../models/chordText';
+import { readIn } from './chordRead';
 import { plainMove } from './plainWords';
-import { blues, dominantOf, keysOf, markOver, pcOf, plainName, spellUp, triadName, type Triad } from './theory';
-import { countMinor, interpretation, movesIn, movesOut, movesToAnyKey } from './transitions';
+import { blues, dominantOf, keysOf, markOver, triadName, type Triad } from './theory';
+import { pcOf, plainName, spellUp, isDouble, isOdd, FLATS, SHARPS, pretty, rootIn } from '../models/note';
+import { countMinor } from '../models/numerals';
+import { interpretation, movesOut, movesToAnyKey } from './transitions';
 
 export interface InfoContext {
   home: [number, '' | 'm'];
@@ -35,7 +40,7 @@ const rowName = (c: InfoContext, r: Row) => {
   return (spelt ?? plainName(r.chord.replace(/m$/, ''))) + (r.kind === 'm' ? 'm' : '');
 };
 /** a chord named in a sentence without a double sharp or flat: B𝄫 is written A, as the map draws it (R7E8) */
-const drawnChord = (n: string) => n.replace(/^([A-G](?:𝄪|𝄫|♯♯|♭♭))/, (_, r: string) => plainName(r.replace(/𝄪/g, '♯♯').replace(/𝄫/g, '♭♭')));
+const drawnChord = (n: string) => isDouble(rootIn(n)) ? plainName(rootIn(n)) + n.slice(rootIn(n).length) : n;
 /** the blues root as the Blues tab names it (C♯ in D♭ major, E♭ in D♯ minor), so a fact and the tab agree */
 const bluesRoot = (c: InfoContext) => NAMES[c.home[0]];
 /** a term in mid-sentence: lower case, but a mode's or a nation's name keeps its capital (Neapolitan) */
@@ -91,10 +96,10 @@ const slideLine = (c: InfoContext) => {
  *  an L, never across a P and never on the key's own chord (R7E4: A → Am → F → Fm → C♯ → C♯m in A major) */
 export function loopPL(c: InfoContext, t: Triad): string[] {
   const [r, mk] = c.home, own = keySpelled(r, mk);
-  const nat = (mk ? [0, 2, 3, 5, 7, 8, 10] : [0, 2, 4, 5, 7, 9, 11]).map(x => (r + x) % 12);
+  const nat = scaleOf({ kind: mk }).map(x => (r + x) % 12);
   const isKey = (pc: number, q: '' | 'm') => [0, q ? 3 : 4, 7].every(x => nat.includes((pc + x) % 12)) || (!!mk && !q && pc === (r + 7) % 12);
   const keyName = (pc: number) => own.find(n => pcOf(n) === pc);
-  const clean = (n: string) => !/^(E♯|B♯|F♭|C♭)$/.test(n) && [3, 4].every(f => !/♯♯|♭♭|𝄪|𝄫/.test(spellUp(n, 2, f)) && !/♯♯|♭♭|𝄪|𝄫/.test(spellUp(n, 4, 7)));
+  const clean = (n: string) => !isOdd(n) && [3, 4].every(f => !isDouble(spellUp(n, 2, f)) && !isDouble(spellUp(n, 4, 7)));
   // (each L leaves from the pair's second chord, the one P made: up a major 3rd from a major chord, down from a minor)
   const q0 = t.kind, q1: '' | 'm' = q0 ? '' : 'm', roots: string[] = [];
   let root = t.names[0];
@@ -108,11 +113,8 @@ export function loopPL(c: InfoContext, t: Triad): string[] {
     roots.push(root);
   }
   const out = [roots[0] + q0, roots[0] + q1, roots[1] + q0, roots[1] + q1, roots[2] + q0, roots[2] + q1];
-  return out.map(n => n.replace(/♯♯/g, '𝄪').replace(/♭♭/g, '𝄫'));
+  return out.map(pretty);
 }
-/** the major keys written on sheet music (up to seven sharps or flats) */
-const WRITTEN_KEYS = ['C', 'G', 'D', 'A', 'E', 'B', 'F♯', 'C♯', 'F', 'B♭', 'E♭', 'A♭', 'D♭', 'G♭', 'C♭'];
-const SHARPS = ['C', 'C♯', 'D', 'D♯', 'E', 'F', 'F♯', 'G', 'G♯', 'A', 'A♯', 'B'], FLATS = ['C', 'D♭', 'D', 'E♭', 'E', 'F', 'G♭', 'G', 'A♭', 'A', 'B♭', 'B'];
 const none = { fact: () => '' };
 const RAW: Record<string, Entry> = {
   intervals: none, modes: none, boxes: none, voicings: none, closeTriads: none, upperTriads: none, cadence: none, progressions: none,
@@ -190,7 +192,7 @@ const RAW: Record<string, Entry> = {
       const d = dominantOf(t), rn = c.selRow?.key;
       // the V7's notes against the key's own (natural minor in a minor key): G7 (G B D F) is in A minor, as its VII7
       const r5 = spellUp(t.names[0], 4, 7), v7pcs = [r5, spellUp(r5, 2, 4), spellUp(r5, 4, 7), spellUp(r5, 6, 10)].map(pcOf);
-      const scale = (c.home[1] ? [0, 2, 3, 5, 7, 8, 10] : [0, 2, 4, 5, 7, 9, 11]).map(s => (c.home[0] + s) % 12);
+      const scale = scaleOf({ kind: c.home[1] }).map(s => (c.home[0] + s) % 12);
       const own = v7pcs.every(p => scale.includes(p));
       return rn && rn !== 'I' && rn !== 'i'
         ? own ? `${triadName(t)} is ${rn} in ${c.keyName}, and ${d.v7} is the key’s own chord: ${d.v7} → ${triadName(t)} treats ${triadName(t)} as home for a moment. Musicians call ${d.v7} the dominant of ${rn}, written V7/${rn}.`
@@ -229,7 +231,7 @@ const RAW: Record<string, Entry> = {
     plain: { fact: c => {
       const t = c.sel;
       if (!t) return '';
-      const key = { tonic: tonicName(...c.home), kind: c.home[1] }, name = beginnerChordName(triadName(t), key), ch = chordOf(name);
+      const key = { tonic: tonicName(...c.home), kind: c.home[1] }, name = calledIn(triadName(t), key), ch = chordOf(name);
       const m = ch && readIn(ch, { key, keyName: c.keyName, homeName: c.homeName, triad: t, row: c.selRow }, 'beginner').leads[0];
       return m ? `In ${c.keyName}, the first chord that leads into ${name} is ${m.other.name}. ${plainMove(m.term, !!(m.landsHome ?? m.home), { dir: 'in', from: m.other.name, to: name, fromNotes: m.other.notes, toNotes: ch.notes, tonic: key.tonic })}.` : '';
     } },
@@ -254,7 +256,7 @@ const RAW: Record<string, Entry> = {
       // major, not "G♭ (written F♯ there) … F♯ major and C♯ major (listed here as D♭ major)": RR2E11)
       const mine = t.kind ? spellUp(t.names[0], 2, 3) : t.names[0], mineNext = spellUp(mine, 4, 7);
       const listed = (n: string) => tonicName(pcOf(n), '') === n;
-      if (nm !== triadName(t) && WRITTEN_KEYS.includes(mine) && WRITTEN_KEYS.includes(mineNext) && (listed(mine) || listed(mineNext)))
+      if (nm !== triadName(t) && WRITTEN_MAJOR.includes(mine) && WRITTEN_MAJOR.includes(mineNext) && (listed(mine) || listed(mineNext)))
         return `${triadName(t)} is in ${keyAs(mine, '')} and ${keyAs(mineNext, '')}, two of its keys that are neighbors on the circle of fifths: they differ by one note, so ${triadName(t)} can be the pivot of a move from one key to the other.`;
       const as = nm === triadName(t) ? nm : `${triadName(t)} (written ${nm} there)`;
       return `${as} is in ${own} major and ${keyAs(next, '')}, two of its keys that are neighbors on the circle of fifths: they differ by one note, so ${nm} can be the pivot of a move from one key to the other.`;

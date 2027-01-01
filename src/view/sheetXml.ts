@@ -1,8 +1,8 @@
 // MusicXML read into a sheet (F272): .musicxml or .xml, or packed as .mxl. The chord symbols are read by their parts (root, kind, degrees,
 // bass), not by the letters printed over them, so that an altered or a slash chord loses nothing.
-import { chordOf } from './chordRead';
-import type { TypedChord } from './chordText';
-import { pcOf } from './theory';
+import { TUNING, midiOf } from '../models/pitch';
+import { chordOf, type TypedChord } from '../models/chordText';
+import { pcOf } from '../models/note';
 import { keyOfSignature, slides, type Hit, type Part, type Sheet, type SheetBar } from './sheet';
 
 const kids = (e: Element, tag: string) => [...e.children].filter(x => x.localName === tag), kid = (e: Element | undefined, tag: string) => (e ? [...e.children].find(x => x.localName === tag) : undefined);
@@ -36,7 +36,7 @@ export function sheetOfXml(source: string): Sheet {
   const doc = new DOMParser().parseFromString(source, 'application/xml'), top = doc.documentElement; if (all(top, 'parsererror').length) throw new Error('cut short'); if (top.localName !== 'score-partwise') throw new Error('not a score by parts');
   const bars: SheetBar[] = [], parts: Part[] = [], names = new Map(all(top, 'score-part').map(p => [p.getAttribute('id'), text(p, 'part-name')])); let bpm = 0, shuffle = false, key: Sheet['key'] = null, jumps = false;
   kids(top, 'part').forEach((part, pi) => {
-    let div = 1, signed: Sheet['key'] = null, time: [number, number] = [4, 4], ending: number[] = [], up = 0, capo = 0, worded = 0, drums = false; const strings = [40, 45, 50, 55, 59, 64], mine: Hit[][] = []; let tab = false;
+    let div = 1, signed: Sheet['key'] = null, time: [number, number] = [4, 4], ending: number[] = [], up = 0, capo = 0, worded = 0, drums = false; const strings = [...TUNING], mine: Hit[][] = []; let tab = false;
     kids(part, 'measure').forEach((m, mi) => {
       let t = 0, far = 0, on = 0, open = false, times = 1, closes = false; const hits = new Map<number, Hit>(), at = (x: number): Hit => { const k = Math.round(x * 48) / 48; if (!hits.has(k)) hits.set(k, { at: k, notes: [] }); return hits.get(k)!; };
       for (const e of m.children) switch (e.localName) {
@@ -80,7 +80,7 @@ export function sheetOfXml(source: string): Sheet {
   });
   return { title: text(kid(top, 'work'), 'work-title') || text(top, 'movement-title'), bpm, shuffle, key, jumps, bars, parts };
 }
-const PC: Record<string, number> = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 }, pitch = (step: string, alter: number, octave: number) => (octave + 1) * 12 + PC[step] + alter;
+const pitch = (step: string, alter: number, octave: number) => midiOf(step + octave) + alter;
 
 /** the text of a file, by the mark it starts with */
 export const textOf = (b: Uint8Array) => new TextDecoder(b[0] === 0xff && b[1] === 0xfe ? 'utf-16le' : b[0] === 0xfe && b[1] === 0xff ? 'utf-16be' : 'utf-8').decode(b);

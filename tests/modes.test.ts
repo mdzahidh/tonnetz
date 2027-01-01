@@ -3,13 +3,15 @@
 import { describe, expect, it } from 'vitest';
 import { fret } from '../src/core/cd';
 import { renderChordPanel } from '../src/view/chordPanel';
-import { chordOf, keyChords, readIn } from '../src/view/chordRead';
-import { homeCalled, homeMap, keySpelled, mapRoot, tonicName, type Home } from '../src/view/homeMap';
-import { MODE, MODE_NAMES, modeStep, scaleOf } from '../src/view/modes';
+import { chordOf } from '../src/models/chordText';
+import { keyChords, readIn } from '../src/view/chordRead';
+import { homeCalled, keySpelled, mapRoot, tonicName, type Home, MODE, MODE_NAMES, modeStep, scaleOf, type Key } from '../src/models/scales';
+import { homeMap } from '../src/view/homeMap';
 import { noteInKey } from '../src/view/notes';
-import { pcOf } from '../src/view/theory';
+import { pcOf } from '../src/models/note';
 import { torusModel } from '../src/view/torus';
-import { countMinor, inKey, numeralOf, type Key } from '../src/view/transitions';
+import { countMinor, numeralOf } from '../src/models/numerals';
+import { inKey } from '../src/view/transitions';
 
 const HOMES: Home[] = [...Array(12).keys()].flatMap(r => MODE_NAMES.map((m): Home => [(r + modeStep(m)) % 12, MODE[m].kind, m]));
 const keyOf = ([r, k, m]: Home): Key => ({ tonic: tonicName(r, k, m), kind: k, mode: m });

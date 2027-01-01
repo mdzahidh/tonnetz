@@ -10,8 +10,8 @@ import { scoreOf, signature, UNIT, type Song4 } from '../src/view/score';
 import { gripOf, passes, playedLength, readSong, writeSong } from '../src/view/song';
 import { PATTERNS } from '../src/view/strum';
 import { laidOut, timed } from '../src/view/timed';
-import { chordOf } from '../src/view/chordRead';
-import { CHORD_TYPES } from '../src/view/notes';
+import { chordOf } from '../src/models/chordText';
+import { CHORD_TYPES } from '../src/models/chordTypes';
 
 Logger.logLevel = LogLevel.Error;      // (it says of each MusicXML note that a staff in standard notation shows no fret)
 const song = (row: string, o: Partial<Song4['feel']> & { bpm?: number; sound?: string; key?: Song4['key'] } = {}): Song4 => { const { bpm = 92, sound = 'nylon', key = { tonic: 'C', kind: '' }, ...f } = o, feel = { meter: 4, strum: 'usual', flat: false, shuffle: false, ...f }; return { slots: readSong(row, feel.meter), feel, bpm, sound, key, title: 'Progression in C major' }; };

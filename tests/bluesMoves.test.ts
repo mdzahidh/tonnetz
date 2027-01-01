@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { bluesMoves } from '../src/view/bluesMoves';
-import { blues, pcOf, practiceMoves } from '../src/view/theory';
+import { blues, practiceMoves } from '../src/view/theory';
+import { pcOf } from '../src/models/note';
 
 // the guide tones (3 and ♭7) of each change in the 12-bar form, in A: computed from the chords, checked by hand
 describe('the blues moves', () => {

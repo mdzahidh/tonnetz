@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { readChord } from '../src/view/chordText';
-import { numeralFor, ofNumeral } from '../src/view/transitions';
+import { readChord } from '../src/models/chordText';
+import { numeralFor, ofNumeral } from '../src/models/numerals';
 
 const C = { tonic: 'C', kind: '' as const }, Am = { tonic: 'A', kind: 'm' as const };
 const num = (k: typeof C | typeof Am, n: string) => { const r = readChord(n); if (!r.ok) throw new Error(n); return numeralFor(k, r.chord); };
@@ -34,8 +34,8 @@ describe('ofNumeral: applied numerals by level', () => {
 
 describe('numerals of chords with no type of their own', () => {
   it('keep their case and their symbol', async () => {
-    const { readChord } = await import('../src/view/chordText');
-    const { numeralFor, ofNumeral } = await import('../src/view/transitions');
+    const { readChord } = await import('../src/models/chordText');
+    const { numeralFor, ofNumeral } = await import('../src/models/numerals');
     const C = { tonic: 'C', kind: '' as const };
     const n = (s: string) => { const r = readChord(s); if (!r.ok) throw new Error(s); return numeralFor(C, r.chord); };
     expect(['Dm11', 'CmMaj7', 'G7sus4', 'G7♯9', 'C6/9'].map(n)).toEqual(['ii11', 'i(maj7)', 'V7sus4', 'V7♯9', 'I6/9']);

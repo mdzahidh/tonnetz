@@ -4,19 +4,19 @@
 // stood for weeks in chords no test had looked at: a dominant with altered notes, an inversion, a mode as home.
 import { Window } from 'happy-dom';
 import { describe, expect, it } from 'vitest';
-import { chordOf, readIn, type MoveData } from '../src/view/chordRead';
-import { chordScale } from '../src/view/chordScale';
-import { SYMBOLS, type TypedChord } from '../src/view/chordText';
+import { chordOf, SYMBOLS, type TypedChord } from '../src/models/chordText';
+import { readIn, type MoveData } from '../src/view/chordRead';
+import { chordScale } from '../src/models/chordScale';
 import { nameGrip } from '../src/view/gripRead';
-import { pitches, usualGrip } from '../src/view/instrument';
+import { pitches } from '../src/models/pitch';
+import { usualGrip } from '../src/models/instrument';
 import { musicXmlOf } from '../src/view/musicxml';
-import { nameIn } from '../src/view/naming';
-import { CHORD_TYPES } from '../src/view/notes';
-import { tonicName } from '../src/view/homeMap';
+import { nameIn } from '../src/models/naming';
+import { CHORD_TYPES } from '../src/models/chordTypes';
+import { tonicName, type Key } from '../src/models/scales';
 import { sheetOfXml, symbolOf } from '../src/view/sheetXml';
 import { readSong } from '../src/view/song';
 import { keysOf } from '../src/view/songKeys';
-import type { Key } from '../src/view/transitions';
 
 if (typeof DOMParser === 'undefined') (globalThis as { DOMParser?: unknown }).DOMParser = new Window().DOMParser;
 

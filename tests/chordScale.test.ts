@@ -2,11 +2,12 @@
 // guitar voicings (src/view/voicings.ts).
 import { describe, expect, it } from 'vitest';
 import { mod } from '../src/core/cd';
-import { chordScale, triadsOver } from '../src/view/chordScale';
-import { readChord, type TypedChord } from '../src/view/chordText';
-import { pcOf, spellUp } from '../src/view/theory';
-import type { Key } from '../src/view/transitions';
-import { boxes, boxVoicings, closeTriads, fretString, inBox, triadOver, handMove, homePosition, spread, TUNING, voicings } from '../src/view/voicings';
+import { chordScale, triadsOver, bluesChordScale } from '../src/models/chordScale';
+import { readChord, type TypedChord } from '../src/models/chordText';
+import { pcOf, spellUp, pretty as pretty_ } from '../src/models/note';
+import type { Key } from '../src/models/scales';
+import { boxes, boxVoicings, closeTriads, fretString, inBox, triadOver, handMove, homePosition, spread, voicings } from '../src/models/voicings';
+import { TUNING } from '../src/models/pitch';
 
 const read = (s: string): TypedChord => { const r = readChord(s); if (!r.ok) throw new Error(r.error); return r.chord; };
 const K = (tonic: string, kind: '' | 'm' = ''): Key => ({ tonic, kind });
@@ -314,8 +315,7 @@ describe('THEORY-8: a dominant 7sus4 keeps the key’s Mixolydian (the fresh rea
 });
 
 // RR3.4 (G7, G14): the Blues view's scales
-import { bluesChordScale } from '../src/view/chordScale';
-import { blues, pretty as pretty_ } from '../src/view/theory';
+import { blues } from '../src/view/theory';
 const BLUES_ROOTS = ['C', 'D♭', 'D', 'E♭', 'E', 'F', 'F♯', 'G', 'A♭', 'A', 'B♭', 'B'];
 describe('G7, G14: the Blues view’s scales', () => {
   it('12 blues keys × I7, IV7, V7: the chord’s own scale is its root’s Mixolydian, never one read from a minor key', () => {

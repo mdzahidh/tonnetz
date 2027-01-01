@@ -2,6 +2,7 @@
 // Part I's figures and sounds (Chapters 2 to 8, docs/BOOK_FIGURES.md): every number a figure shows or a sound plays,
 // against its derivation and the spec's tables; each figure drawn in a page, its main control answering, and what it
 // plays the numbers it draws.
+import { midiHz, pitchName } from '../src/models/pitch';
 import { describe, expect, it } from 'vitest';
 import * as T from '../src/book/tuning';
 import { PROGRAMS, folded, program, voicesOf, type Step } from '../src/book/listen';
@@ -408,7 +409,7 @@ describe('Chapter 5: the intervals at a glance (F37)', () => {
 describe('Part II: grips, keys, moves, sevenths, the two switches', async () => {
   const K = await import('../src/book/keyTheory');
   const M = await import('../src/book/figures/keyMaps');
-  const { pcOf } = await import('../src/view/theory');
+  const { pcOf } = await import('../src/models/note');
   const { names } = await import('../src/core/cd');
   const nm = (p: [number, number]) => names(p)[0];
   const { tri, degreeOf } = await import('../src/core/cd');
@@ -489,7 +490,7 @@ describe('Part II: grips, keys, moves, sevenths, the two switches', async () => 
     expect(moveWords('Em', 'Am')).toBe('E stays. G rises 2 frets to A. B rises 1 fret to C.');
     expect(moveWords('E', 'Am')).toBe('E stays. G♯ rises 1 fret to A. B rises 1 fret to C.');
     expect(moveWords('E7', 'Am')).toBe('E stays. G♯ rises 1 fret to A. B rises 1 fret to C. D falls 2 frets to C.');
-    const hz = (ms: number[]) => ms.map(m => +K.midiHz(m).toFixed(2));
+    const hz = (ms: number[]) => ms.map(m => +midiHz(m).toFixed(2));
     const g = K.featured('G7', 'C'), e = K.featured('E7', 'Am');
     expect([hz(g.from), hz(g.to)]).toEqual([[246.94, 349.23], [261.63, 329.63]]);
     expect([hz(e.from), hz(e.to)]).toEqual([[207.65, 293.66], [220, 261.63]]);
@@ -509,13 +510,13 @@ describe('Part II: grips, keys, moves, sevenths, the two switches', async () => 
     // raising the 7 changes the chords on ♭3, 5 and 7; raising the 6, those on 2, 4 and 6
     const changed = (x: typeof rows[0], y: typeof rows[0]) => x.chords.flatMap((c, i) => (c.name !== y.chords[i].name ? [i + 1] : []));
     expect(changed(rows[0], rows[1])).toEqual([3, 5, 7]); expect(changed(rows[0], rows[3])).toEqual([2, 4, 6]);
-    expect(scaleRun(rows[2]).map((m: number) => K.noteName(m, rows[2].notes)).join(' ')).toBe('A3 B3 C4 D4 E4 F♯4 G♯4 A4 G♯4 F♯4 E4 D4 C4 B3 A3');
+    expect(scaleRun(rows[2]).map((m: number) => pitchName(m, rows[2].notes)).join(' ')).toBe('A3 B3 C4 D4 E4 F♯4 G♯4 A4 G♯4 F♯4 E4 D4 C4 B3 A3');
   });
   it('scale-string: C on the B string, its frets and steps, its pitches', () => {
     const s = scaleOnString('C', 'B');
     expect(s.notes.map((n: { name: string; fret: number }) => `${n.name.replace(/\d/, '')} ${n.fret}`)).toEqual(['C 1', 'D 3', 'E 5', 'F 6', 'G 8', 'A 10', 'B 12', 'C 13']);
     expect(s.steps).toEqual([2, 2, 1, 2, 2, 2, 1]);
-    expect(s.notes.map((n: { midi: number }) => +K.midiHz(n.midi).toFixed(2))).toEqual([261.63, 293.66, 329.63, 349.23, 392, 440, 493.88, 523.25]);
+    expect(s.notes.map((n: { midi: number }) => +midiHz(n.midi).toFixed(2))).toEqual([261.63, 293.66, 329.63, 349.23, 392, 440, 493.88, 523.25]);
   });
   it('chord-grids: names, numerals in the chapter’s key, the marked notes', () => {
     const row = (cs: string, key: string, marks?: string) => gridsOf(cs.split(','), parseMarks(marks), key).map((r: { g: { name: string; names: string[]; midi: number[] }; numeral: string; rings: number[] }) => [r.g.name, r.numeral, r.rings.map(m => r.g.names[r.g.midi.indexOf(m)]).join('+')]);
@@ -549,7 +550,7 @@ describe('Part II: grips, keys, moves, sevenths, the two switches', async () => 
   });
   it('every “Show me” of Part II opens a key and a chord the app reads', async () => {
     const { CHAPTERS, allBlocks } = await import('../src/book/book');
-    const { readChord } = await import('../src/view/chordText');
+    const { readChord } = await import('../src/models/chordText');
     const shows = CHAPTERS.filter(c => c.part.startsWith('II ')).flatMap(c => allBlocks(c.blocks).flatMap(b => (b.kind === 'show' ? [b] : b.kind === 'try' ? b.items.flatMap(i => (i.show ? [i.show] : [])) : [])));
     expect(shows.length).toBeGreaterThanOrEqual(6);
     for (const s of shows) { expect(s.key).toMatch(/^[A-G][♯♭]?m?$/); if (s.chord) expect(readChord(s.chord).ok, s.chord).toBe(true); }

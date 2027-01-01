@@ -7,13 +7,12 @@
 // ends on it, whether its own dominant leads to it, a dominant 7th more surely than a plain chord (G → C is V–I, or I–IV), and how few notes are outside its key. (Not simply the scale's first note: rock rests on others, as
 // D C G D does on D.) Where none stands out, no key is named.
 import { mod } from '../core/cd';
-import { chordOf } from './chordRead';
-import { isDominant } from './facts';
-import { tonicName } from './homeMap';
+import { chordOf } from '../models/chordText';
+import { isDominant } from '../models/facts';
+import { tonicName } from '../models/scales';
 import type { Slot } from './song';
-import { pcOf } from './theory';
+import { pcOf, halfStepsUp, MAJOR } from '../models/note';
 
-const MAJOR = [0, 2, 4, 5, 7, 9, 11];
 /** what a change costs, in notes outside the key times beats: four bars of one such note are a color, not a key */
 const CHANGE = 10;
 /** a stretch in one key: from which slot, to which, and the key: "G", "Gm" */
@@ -42,7 +41,7 @@ export function keysOf(slots: Slot[]): Stretch[] | null {
     // (the chord each phrase of sixteen beats begins on)
     const heads: (typeof own)[number][] = []; { let b = 0; for (const x of own) { if (Math.floor((b - 1e-6) / 16) < Math.floor((b + x.beats - 1e-6) / 16) || !b) heads.push(x); b += x.beats; } }
     // (the ii of a ii–V–I is on its way and is no home, however long it sounds: Dm7 G7 Cmaj7 is in C: F332, M2)
-    const ii = new Set(own.filter((x, i) => { const [v, t] = [own[i + 1]?.c, own[i + 2]?.c], up = (c?: { root: string }) => (c ? mod(pcOf(c.root) - pcOf(x.c.root), 12) : -1); return x.c.formula.includes('♭3') && up(v) === 5 && isDominant(v!) && up(t) === 10 && !(t!.formula.includes('♭7') && t!.formula.includes('3')); }));
+    const ii = new Set(own.filter((x, i) => { const [v, t] = [own[i + 1]?.c, own[i + 2]?.c], up = (c?: { root: string }) => (c ? halfStepsUp(x.c.root, c.root) : -1); return x.c.formula.includes('♭3') && up(v) === 5 && isDominant(v!) && up(t) === 10 && !(t!.formula.includes('♭7') && t!.formula.includes('3')); }));
     let top: { key: string; pc: number; score: number } | null = null;
     for (let pc = 0; pc < 12; pc++) for (const minor of [false, true]) {
       const is = (x?: (typeof own)[number]) => !!x && !ii.has(x) && pcOf(x.c.root) === pc && x.c.formula.includes(minor ? '♭3' : '3') && !x.c.formula.includes('♭5'), rests = sum(x => Number(is(x))); if (!rests) continue;

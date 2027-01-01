@@ -2,7 +2,7 @@
 import { readFileSync } from 'node:fs';
 import { expect, test } from 'vitest';
 import { barsSaid, bluesWay, inThree, numeralInBlues, renderBluesChord, renderBluesWay, roleInBlues } from '../src/view/bluesChords';
-import { chordOf } from '../src/view/chordRead';
+import { chordOf } from '../src/models/chordText';
 import { blues } from '../src/view/theory';
 
 const c = (n: string) => chordOf(n)!, ROOTS = ['A', 'B♭', 'B', 'C', 'C♯', 'D', 'E♭', 'E', 'F', 'F♯', 'G', 'A♭'];

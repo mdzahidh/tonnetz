@@ -3,8 +3,9 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { distances } from '../src/core/cd';
-import { LEVELS, chordOf, readIn, type ChordCtx, type Level } from '../src/view/chordRead';
-import { pcOf } from '../src/view/theory';
+import { LEVELS, readIn, type ChordCtx, type Level } from '../src/view/chordRead';
+import { chordOf } from '../src/models/chordText';
+import { pcOf } from '../src/models/note';
 import { guideTones, readWay, renderWay, standIns, tritones, voiceReason, wayLine, wayNotes } from '../src/view/wayPanel';
 import { sweptChords } from '../tools/process/sweepList.mjs';
 

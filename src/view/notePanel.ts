@@ -4,10 +4,12 @@ import { mod, pcTD, type Pt } from '../core/cd';
 import { glyph } from './glyph';
 import { hearButton } from './hear';
 import { info } from './info';
-import { CHORD_TYPES, chordOn, noteInKey, type ChordType } from './notes';
-import { H, S, warnIcon } from './svg';
-import { pcOf, plainName, pretty } from './theory';
-import { shownNumeral, type Key } from './transitions';
+import { CHORD_TYPES, chordOn, type ChordType } from '../models/chordTypes';
+import { noteInKey } from './notes';
+import { H, warnIcon } from './svg';
+import { pcOf, plainName, pretty } from '../models/note';
+import { shownNumeral } from '../models/numerals';
+import type { Key } from '../models/scales';
 
 export interface ChordShape { name: string; root: number; shape: Pt[] }
 export interface NotePanelEvents { chord(c: ChordShape | null): void; close(): void }

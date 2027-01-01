@@ -4,7 +4,8 @@ import { describe, expect, it } from 'vitest';
 import { renderBlues, renderBluesBasics, renderBluesNote, renderBluesTriad } from '../src/view/bluesPanel';
 import { bluesTriadNames, chordInBlues, noteInBlues } from '../src/view/bluesContext';
 import { NAMES } from '../src/core/cd';
-import { INTERVALS, blues, pcOf, spellUp } from '../src/view/theory';
+import { INTERVALS, pcOf, spellUp } from '../src/models/note';
+import { blues } from '../src/view/theory';
 
 const text = (el: HTMLElement) => el.textContent!.replace(/\s+/g, ' ');
 const LETTER = [0, 1, 1, 2, 2, 3, 4, 4, 5, 5, 6, 6];

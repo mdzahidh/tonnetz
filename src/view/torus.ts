@@ -9,8 +9,8 @@
 // three rows comes back to the same notes one and a half fifths further right: the top edge is the bottom one, slid.
 import { fret, mod, names, pcTD, tri, xy, type Pt, type TriKind } from '../core/cd';
 import type { MapModel, MapNote, MapTriangle } from '../core/map';
-import { keyDegree } from './homeMap';
-import type { ModeName } from './modes';
+import { keyDegree } from '../models/naming';
+import type { ModeName } from '../models/scales';
 
 /** how far across a point lies, in fifths: a row up is half a fifth to the right */
 export const across = (p: Pt) => p[0] + p[1] / 2;
@@ -80,7 +80,7 @@ export function torusModel(flat: MapModel, r0: number, k0: '' | 'm', { center, b
   for (const b of [bottom + 3, bottom + 2, bottom + 1, bottom]) for (let i = 0; i <= 12; i++) {
     const a = first(center, b) + i, p: Pt = [a, b], mine = exact.get(`${a}|${b}`) ?? usedNotes.get(nk(a, b)), t = mine ?? byFret.get(fret(p)), f = mod(fret(p) - fret([home.a, home.b]), 12);
     // (named as the key's own part of the map names that fret: one name a note, whichever copy)
-    notes.push({ a, b, xy: xy(p), names: t?.names ?? names(p).map(s => `${s} (${keyDegree(s, fret(p), r0, k0, mode)})`), vl: Math.min(f, 12 - f), td12: pcTD(f),
+    notes.push({ a, b, xy: xy(p), names: t?.names ?? names(p).map(s => `${s} (${keyDegree(s, r0, k0, mode)})`), vl: Math.min(f, 12 - f), td12: pcTD(f),
       used: !!mine, root: !!mine?.root, tritoneEnd: !!mine?.tritoneEnd });
   }
   // the scale boundary and its red band move as one piece, to the window's turn that holds the most of them

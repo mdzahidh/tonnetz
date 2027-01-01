@@ -2,11 +2,11 @@
 // A line is written for its relation between two triads; the relation also matches 7ths and added notes, where a
 // count in it can turn false. Swept over every chord of all 24 keys (the panel sweep's list) at the three levels.
 import { describe, expect, it } from 'vitest';
-import { readChord, type TypedChord } from '../src/view/chordText';
+import { readChord, type TypedChord } from '../src/models/chordText';
 import { LEVELS, heldClaimsHold, readIn, type ChordCtx, type MoveData } from '../src/view/chordRead';
 import { plainMove } from '../src/view/plainWords';
-import { tonicName } from '../src/view/homeMap';
-import { pcOf } from '../src/view/theory';
+import { tonicName } from '../src/models/scales';
+import { pcOf } from '../src/models/note';
 import { sweptChords } from '../tools/process/sweepList.mjs';
 
 const read = (s: string): TypedChord => { const r = readChord(s); if (!r.ok) throw new Error(`${s}: ${r.error}`); return r.chord; };

@@ -1,7 +1,7 @@
 // A song of the Composer as a chord chart (F315, DO-39): its bars in rows, in each the chords where they come in, repeats and what
 // changes on the way, and the shapes it is played in. It says when a chord comes in wherever the bar does not show it by itself. Pure:
 // drawn by chartPage.ts.
-import type { Frets } from './grips';
+import type { Frets } from '../models/grips';
 import { scoreOf, UNIT } from './score';
 import { barsOf, gripOf, holdsOn, isTriad, startOf, type Slot } from './song';
 import { isSilent } from './strum';

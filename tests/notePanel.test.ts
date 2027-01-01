@@ -5,11 +5,13 @@
 // it says run here; its words are held by a text snapshot (snapshots/notes-<level>.txt), like the chord panels'.
 import { describe, expect, it } from 'vitest';
 import { Window } from 'happy-dom';
-import { fret } from '../src/core/cd';
-import { drawn, homeMap, keyDegree, keySpelled, noteLines, noteTitle, standardDegree, tonicName } from '../src/view/homeMap';
+import { fret, tri } from '../src/core/cd';
+import { drawn, keyDegree } from '../src/models/naming';
+import { homeMap, noteLines, noteTitle } from '../src/view/homeMap';
+import { keySpelled, tonicName } from '../src/models/scales';
+import { standardDegree, pcOf } from '../src/models/note';
 import { renderNotePanel } from '../src/view/notePanel';
 import { latticeName, pureHover, purePitch } from '../src/view/notes';
-import { pcOf } from '../src/view/theory';
 
 const LEVELS = ['beginner', 'intermediate', 'advanced'] as const;
 type Lv = (typeof LEVELS)[number];
@@ -25,7 +27,7 @@ async function sweep(): Promise<Shown[]> {
     for (const n of m.notes.filter(x => x.used)) for (const lv of LEVELS) {
       const f = fret([n.a, n.b]), { name, alt } = noteTitle(n.names, f, true, lv, [r, k]), da = n.a - root.a, db = n.b - root.b;
       const pure = lv === 'advanced' ? purePitch(da, db, tonic, name) : [];
-      renderNotePanel(box, name, alt, keyDegree(name, f, r, k), key, `${tonic} ${k ? 'minor' : 'major'}`, { chord() {}, close() {} }, lv, pure);
+      renderNotePanel(box, name, alt, keyDegree(name, r, k), key, `${tonic} ${k ? 'minor' : 'major'}`, { chord() {}, close() {} }, lv, pure);
       const lines: string[] = [], walk = (x: Node) => { if (x.nodeType === 3) { const s = x.textContent!.trim(); if (s) lines.push(s); } else x.childNodes.forEach(walk); };
       walk(box);
       out.push({ key: tonic + k, minor: !!k, lv, at: `${n.a},${n.b}`, f, lines: noteLines(n.names, f, true, lv, [r, k]).lines, title: name, alt,
@@ -143,7 +145,6 @@ describe('the text snapshot: what the note panel says', () => {
 // with the chords outside the key, nor its notes; the outline stays the natural minor's (RR2B2)
 import { renderMap } from '../src/view/mapView';
 import { DEFAULT_ENCODING } from '../src/core/colour';
-import { tri } from '../src/core/cd';
 describe('Scale boundary: a minor key’s V is not dimmed as outside (RR6.19)', () => {
   for (let r = 0; r < 12; r++) it(`${tonicName(r, 'm')} minor`, async () => {
     const win = new Window(), page = globalThis.document;

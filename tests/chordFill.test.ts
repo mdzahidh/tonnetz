@@ -3,9 +3,10 @@
 import { describe, expect, it } from 'vitest';
 import { distances } from '../src/core/cd';
 import { colourOf, DEFAULT_ENCODING } from '../src/core/colour';
-import { chordOf, keyPcs } from '../src/view/chordRead';
-import { homeMap, tonicName } from '../src/view/homeMap';
-import { pcOf } from '../src/view/theory';
+import { chordOf } from '../src/models/chordText';
+import { keyPcs, tonicName } from '../src/models/scales';
+import { homeMap } from '../src/view/homeMap';
+import { pcOf } from '../src/models/note';
 import { chordFill, FN_FILL, MAJOR_FILL, MINOR_FILL, triFill } from '../src/view/mapView';
 
 type Code = 'fn' | 'mm' | 'td' | 'vl';

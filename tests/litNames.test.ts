@@ -6,9 +6,9 @@ import { DEFAULT_ENCODING } from '../src/core/colour';
 
 import { homeMap } from '../src/view/homeMap';
 import { renderMap } from '../src/view/mapView';
-import { readChord } from '../src/view/chordText';
-import { CHORD_TYPES } from '../src/view/notes';
-import { pcOf } from '../src/view/theory';
+import { readChord } from '../src/models/chordText';
+import { CHORD_TYPES } from '../src/models/chordTypes';
+import { pcOf } from '../src/models/note';
 
 const NS = 'http://www.w3.org/2000/svg', ROOTS = ['C', 'D♭', 'D', 'E♭', 'E', 'F', 'F♯', 'G', 'A♭', 'A', 'B♭', 'B'];
 const draw = (r: number, k: '' | 'm', level: 'beginner' | 'intermediate') => {

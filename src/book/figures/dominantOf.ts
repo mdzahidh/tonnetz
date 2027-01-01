@@ -5,8 +5,9 @@
 // 5th is not tonicized); a click on the dominant sounds the two chords. From Intermediate, the written form (V7/ii).
 import { H, S } from '../../view/svg';
 import { mod, tri, type Pt } from '../../core/cd';
-import { inKey, numeralOf } from '../../view/transitions';
-import { spellUp } from '../../view/theory';
+import { inKey } from '../../view/transitions';
+import { numeralOf } from '../../models/numerals';
+import { spellUp } from '../../models/note';
 import type { Level } from '../book';
 import { choice, frame, pressable, readout } from './kit';
 import { at, keyTriangles, lattice } from './lattice';

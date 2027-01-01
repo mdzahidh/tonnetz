@@ -9,7 +9,8 @@
 // reader, its middle line keeping its length, till its ends, twelve 5ths apart, meet in front too. Seen from above, the
 // 5ths then run clockwise with home at the far side, as on the app's circle of fifths.
 import { fret, xy, type TriKind } from '../../core/cd';
-import { homeMap, ordered } from '../../view/homeMap';
+import { homeMap } from '../../view/homeMap';
+import { ordered } from '../../models/naming';
 import { keyWindow, torusModel } from '../../view/torus';
 
 export type V3 = [number, number, number];

@@ -1,7 +1,7 @@
 // A Guitar Pro file, versions 3 to 8, read into a sheet (F272) by alphaTab (open source, MPL-2.0; its reader only, nothing of its page or its
 // sound). Large, so it is loaded when such a file is opened.
 import { importer, Logger, LogLevel, model } from '@coderline/alphatab/core';
-import { fromPlain } from './naming';
+import { fromPlain } from '../models/naming';
 import { keyOfSignature, slides, type Hit, type Sheet } from './sheet';
 
 Logger.logLevel = LogLevel.None;

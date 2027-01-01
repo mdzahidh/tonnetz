@@ -7,9 +7,11 @@ import { describe, expect, it } from 'vitest';
 import { Window } from 'happy-dom';
 import { readFileSync } from 'node:fs';
 import { renderChordPanel } from '../src/view/chordPanel';
-import { readChord } from '../src/view/chordText';
-import { homeMap, tonicName } from '../src/view/homeMap';
-import { pcOf, pretty, triadAt, triadName } from '../src/view/theory';
+import { readChord } from '../src/models/chordText';
+import { homeMap } from '../src/view/homeMap';
+import { tonicName } from '../src/models/scales';
+import { pcOf, pretty } from '../src/models/note';
+import { triadAt, triadName } from '../src/view/theory';
 import { LEVELS, duplicates, jargonIn, lostAtHigher, notHome, oddSpellings, sweptChords, type SweptPanel } from '../tools/process/sweepList.mjs';
 
 const ev = { preview() {}, close() {} };

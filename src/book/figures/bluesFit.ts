@@ -3,11 +3,12 @@
 // check), blue (the chord's ♭3, a blue tilde), rubs (an orange X); and the line "3 of 5 fit". From Intermediate each
 // dot also shows its number from the chord's root. A click on a note holds it over the bar's chord. The rule is the
 // app's own: a note fits when it is harmonic 1, 3, 5, 7 or 9 of the chord's root, on the frets.
+import { midiHz } from '../../models/pitch';
 import { S } from '../../view/svg';
-import { blues, markOf, pcOf, type Mark } from '../../view/theory';
+import { blues, markOf, type Mark } from '../../view/theory';
+import { pcOf } from '../../models/note';
 import type { Level } from '../book';
 import { tone } from '../listen';
-import { midiHz } from '../listen35';
 import { frame, readout } from './kit';
 import { midiAt } from './neckKit';
 import { boxNeck } from './bluesBox';

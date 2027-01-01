@@ -3,17 +3,17 @@
 // and each plain line is true of what it stands for.
 import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
-import { readChord, type TypedChord } from '../src/view/chordText';
+import { readChord, type TypedChord } from '../src/models/chordText';
 import { readIn, type ChordCtx } from '../src/view/chordRead';
-import { CHORD_TYPES } from '../src/view/notes';
-import { PLAIN_FN, PLAIN_NAME, PLAIN_USE, plainHead, plainTerm } from '../src/view/plainWords';
-import { MOVES } from '../src/view/moves';
+import { CHORD_TYPES } from '../src/models/chordTypes';
+import { PLAIN_FN, PLAIN_NAME, PLAIN_USE, plainHead, plainTerm, plainJob, plainMove, plainDegree } from '../src/view/plainWords';
+import { MOVES } from '../src/models/moves';
 import { halfSteps } from '../src/view/halfSteps';
-import { pcOf, spellUp } from '../src/view/theory';
-import { borrowsLine } from '../src/view/transitions';
+import { pcOf, spellUp } from '../src/models/note';
+import { borrowsLine, chordNotes } from '../src/view/transitions';
 import { MAP_TIPS, NECK_TIPS, tipFits, tipText } from '../src/view/tips';
 import { INFO, type InfoContext } from '../src/view/infoFacts';
-import { tonicName } from '../src/view/homeMap';
+import { tonicName } from '../src/models/scales';
 import { triadAt } from '../src/view/theory';
 
 const JARGON: string[] = JSON.parse(readFileSync('audit.json', 'utf8')).beginner_jargon.words;
@@ -221,7 +221,6 @@ describe('only the key’s V is "the tension chord" (RR5.10)', () => {
 });
 
 // RR5.11 (RSA5–RSA10, RSA12–RSA15, RSA19): each Beginner name is true of the row it is on, checked by the notes
-import { plainJob, plainMove } from '../src/view/plainWords';
 describe('Beginner’s move names, each true of its row (RR5.11)', () => {
   const pc = (ns: string[]) => new Set(ns.map(pcOf));
   const rootOf = (n: string) => n.match(/^[A-G](?:𝄪|𝄫|♯♯|♭♭|[♯♭])?/)![0];
@@ -298,9 +297,8 @@ describe('Beginner’s move names, each true of its row (RR5.11)', () => {
 });
 
 // Decision 19 (RSA11): Beginner's degree words count the root as the map counts its notes, against the major scale
-import { plainDegree } from '../src/view/plainWords';
-import { keyDegree } from '../src/view/homeMap';
-import { chordNotes, numeralOf } from '../src/view/transitions';
+import { keyDegree } from '../src/models/naming';
+import { numeralOf } from '../src/models/numerals';
 describe('Beginner’s degree words match the map’s note numbers (decision 19, RSA11)', () => {
   it('in all 24 keys, for each of the key’s chords: the number in the words is the map’s number for its root', () => {
     for (const k of KEYS) {
@@ -309,7 +307,7 @@ describe('Beginner’s degree words match the map’s note numbers (decision 19,
         ? [[t, 'm'], [spellUp(t, 1, 2), '°'], [spellUp(t, 2, 3), ''], [spellUp(t, 3, 5), 'm'], [spellUp(t, 4, 7), 'm'], [spellUp(t, 4, 7), ''], [spellUp(t, 5, 8), ''], [spellUp(t, 6, 10), ''], [spellUp(t, 6, 11), '°']]
         : [[t, ''], [spellUp(t, 1, 2), 'm'], [spellUp(t, 2, 4), 'm'], [spellUp(t, 3, 5), ''], [spellUp(t, 4, 7), ''], [spellUp(t, 5, 9), 'm'], [spellUp(t, 6, 11), '°'], [spellUp(t, 6, 10), '']];
       for (const [root, q] of chords) {
-        const num = numeralOf(k.key, root, q), w = plainDegree(num, root, k.key), map = keyDegree(root, pcOf(root), r, k.key.kind);
+        const num = numeralOf(k.key, root, q), w = plainDegree(num, root, k.key), map = keyDegree(root, r, k.key.kind);
         const said = w.match(/^the (\S+) chord$/)?.[1] ?? w.match(/^the chord on the (\S+)$/)?.[1];
         if (map === '7') expect(w, `${k.keyName} ${root}${q}`).toBe(k.key.kind ? 'the chord on the raised 7th' : 'the chord on the 7th degree');
         else expect(said, `${k.keyName} ${root}${q} (${num}): "${w}", the map says ${map}`).toBe(map);

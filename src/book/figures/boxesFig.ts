@@ -5,19 +5,18 @@
 // neck-box: one box picked; the key's notes in it as dots (dim elsewhere), the home chord's shape lit, the red star on
 // home; from Intermediate a switch puts the degree on every dot. A click on a dot sounds it; "Play the box" runs it
 // from the lowest note to the highest and back down to the nearest home.
+import { midiHz } from '../../models/pitch';
 import { mod } from '../../core/cd';
-import { boxShapes, boxes, scaleInBox, type Box, type Voicing } from '../../view/voicings';
+import { boxShapes, boxes, scaleInBox, type Box, type Voicing } from '../../models/voicings';
 import { shapeNo } from '../../view/neck';
-import { pcOf, spellUp } from '../../view/theory';
+import { pcOf, spellUp, MAJOR } from '../../models/note';
 import type { Level } from '../book';
-import type { Step } from '../listen';
-import { tone } from '../listen';
-import { midiHz } from '../listen35';
+import { type Step, tone } from '../listen';
 import { bar, choice, frame, playButton, pressable, readout } from './kit';
 import { bookNeck, boxBand, midiAt, neckDot, star } from './neckKit';
 import type { BookState } from './state';
 
-const MAJOR = [0, 2, 4, 5, 7, 9, 11], LAST = 15;
+const LAST = 15;
 /** the key's notes spelled from its tonic, by pitch class */
 export const keyNames = (key: string) => new Map(MAJOR.map((f, s) => [mod(pcOf(key) + f, 12), spellUp(key, s, f)]));
 /** the degree of a pitch class in the major key: 1 … 7 */

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { readChord } from '../src/view/chordText';
-import { asMotion, holdsInKey, resolutions } from '../src/view/resolutions';
+import { readChord } from '../src/models/chordText';
+import { asMotion, holdsInKey, resolutions, chromaticMoves, memberName } from '../src/view/resolutions';
 
 const res = (n: string) => { const r = readChord(n); if (!r.ok) throw new Error(n); return resolutions(r.chord).map(x => `${x.numerals}: ${x.chord.name}`); };
 
@@ -42,7 +42,6 @@ describe('resolutions', () => {
   });
 });
 
-import { chromaticMoves } from '../src/view/resolutions';
 describe('chromatic moves', () => {
   const ch = (n: string) => { const r = readChord(n); if (!r.ok) throw new Error(n); return chromaticMoves(r.chord).map(x => `${x.term}: ${x.chord.name}`); };
   it('from C: the four mediants, the slide, the hexatonic pole', () =>
@@ -77,9 +76,8 @@ describe('resolutions read in a home key', () => {
   });
 });
 
-import { CHORD_TYPES } from '../src/view/notes';
-import { memberName } from '../src/view/resolutions';
-import { pcOf } from '../src/view/theory';
+import { CHORD_TYPES } from '../src/models/chordTypes';
+import { pcOf } from '../src/models/note';
 // RR1.1 (K27, K28): a resting major chord's lines (I → IV, IV → I, I → vi) are built from the two chords' notes.
 // Cmaj7 = C E G B, Am7 = A C E G: C, E, G stay; B falls a whole step to A, Am7's root (not its 5th, which is E).
 // C6 = C E G A has no 7th, Cadd9 = C E G D no 6th: no line may name a member the chord lacks.

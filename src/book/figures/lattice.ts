@@ -7,7 +7,7 @@ import { buildMap, type MapModel, type MapNote, type MapTriangle } from '../../c
 import { DEFAULT_ENCODING } from '../../core/colour';
 import { Pflat, renderMap, type MapHandle } from '../../view/mapView';
 import type { Level } from '../book';
-import { countMinor } from '../../view/transitions';
+import { countMinor } from '../../models/numerals';
 
 /** a lattice point as the map holds it, named and numbered from home (r0, major) */
 export function mapNote([a, b]: Pt, r0: number, home: Pt, ownSpelling = false): MapNote {
