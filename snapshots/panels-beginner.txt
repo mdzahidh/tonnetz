@@ -24,7 +24,8 @@ Chords that lead nicely into C.
   + Fm | The “amen” ending: a soft way home
   + B♭ | The rock way home: from a step below
   + F7 | Back home from the 4 chord, blues style
-4 more
+  + D♭maj7 | Home from a half step above
+5 more
 Cadences
 Ways to end a phrase with C.
   The full stop: G7 C
@@ -997,7 +998,8 @@ Chords that lead nicely into E♭.
   + A♭m | The “amen” ending: a soft way home
   + D♭ | The rock way home: from a step below
   + A♭7 | Back home from the 4 chord, blues style
-4 more
+  + Emaj7 | Home from a half step above
+5 more
 Cadences
 Ways to end a phrase with E♭.
   The full stop: B♭7 E♭
@@ -1974,7 +1976,8 @@ Chords that lead nicely into F♯m.
   + C♯m | Back home, gently
   + D | Used in pop and rock
   + A | Used in blues and pop
-5 more
+  + Gmaj7 | Home from a half step above
+6 more
 Cadences
 Ways to end a phrase with F♯m.
   The full stop: C♯7 F♯m
@@ -2677,7 +2680,8 @@ Chords that lead nicely into Am.
   + Em | Back home, gently
   + F | Used in pop and rock
   + C | Used in blues and pop
-5 more
+  + B♭maj7 | Home from a half step above
+6 more
 Cadences
 Ways to end a phrase with Am.
   The full stop: E7 Am

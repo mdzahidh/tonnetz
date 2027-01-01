@@ -292,6 +292,10 @@ export function readIn(c: TypedChord, ctx: ChordCtx, lv: Level): ChordReading {
   for (const m of leads) { const u = lib.get(`${pid(m.other)}>${me}`); if (u) m.used = u; }
   const smooth = own.finish([], []);
   for (const m of [...goes, ...leads]) if (m.dir === 'out') { const s = [...smooth.smooth, ...smooth.steps].find(x => pid(x.other) === pid(m.other)); if (s?.badge) { m.also = s.badge; if (/^[PRL]$/.test(s.badge)) m.alsoIs = s.term; } }
+  // (a level adds and never takes away: a move this one knows by its root's motion alone keeps the name the level before had for it, C → Fm, the
+  //  borrowed subdominant; Am → D in A minor, the Dorian vamp: V2M11)
+  if (lv === 'advanced') { const bare = [...goes, ...leads].filter(m => is(m.term, 'moves'));
+    if (bare.length) { const had = readIn(c, ctx, 'intermediate'); for (const m of bare) { const h = (m.dir === 'out' ? had.goes : had.leads).find(x => pid(x.other) === pid(m.other)); if (h && !is(h.term, 'moves')) Object.assign(m, { term: h.term, why: h.why ?? m.why, story: h.story }); } } }
   const tier = (m: Raw, i: number) => ({ m, i, t: tierOf(m, c, ctx.key, own.job!.inside || own.job!.isHome) });
   const order = (l: Raw[]) => l.map(tier).sort((a, b) => a.t - b.t || a.i - b.i).map(x => x.m);
   // (Beginner's lists leave out, from both ends, what only surprises from outside the key, and altered triads: they come with
@@ -527,9 +531,9 @@ function readRaw(c: TypedChord, ctx: ChordCtx, lv: Level): RawReading {
       ...voiceMoves(c.notes, i.notes), home: true, rank: -1 });
   // the everyday moves out of just this chord that the tables do not hold (F7 → C in C, Dm7 → E7 in A minor: PRAC1)
   const spelled = (x: [number, number, string]) => degreeChord(key, x);
-  // (a dominant 7th with tensions, or over one of its own notes, is that dominant 7th: F9, C13, C7/E)
+  // (a dominant 7th with tensions, or over one of its own notes, is that dominant 7th: F9, C13, C7/E; so is a major 7th over one of its own, D♭/C)
   const isChord = (x: TypedChord | null) => !!x && !foreign && pcOf(x.root) === pcOf(c.root)
-    && (x.type?.sym === '7' ? fq === '7' && x.notes.every(n => c.notes.some(y => pcOf(y) === pcOf(n))) : !c.bass && x.type?.sym === c.type?.sym && x.notes.length === c.notes.length);
+    && (x.type?.sym === '7' ? fq === '7' && x.notes.every(n => c.notes.some(y => pcOf(y) === pcOf(n))) : (!c.bass || c.type?.sym === 'maj7') && x.type?.sym === c.type?.sym && x.notes.length === c.notes.length);
   const sameRow = (u: { name: string; root: string }, w: { name: string; root: string }) => pcOf(u.root) === pcOf(w.root) && u.name.slice(u.root.length) === w.name.slice(w.root.length);
   const everyday = known && !key.mode ? EVERYDAY[key.kind].filter(e => mid || !e.mid) : [];
   for (const e of everyday) if (isChord(spelled(e.from))) {
@@ -586,7 +590,7 @@ function readRaw(c: TypedChord, ctx: ChordCtx, lv: Level): RawReading {
     // 7ths already: G7 into C, the blues); the rest keep the key's order (Zahid, 2026-12-16)
     .map((m, k) => ({ m, k })).sort((a, b) => +!!b.m.tritone - +!!a.m.tritone || a.k - b.k).map(({ m }) => m);
   // the everyday moves into just this chord, after its own dominant 7th; not a m7 whose triad's row is there already
-  const more = everyday.flatMap(e => {
+  const more = everyday.filter(e => !e.late).flatMap(e => {
     const from = spelled(e.from);
     return from && isChord(spelled(e.to)) && !leads.some(l => sameRow(l.other, from) || (from.type?.sym === 'm7' && pcOf(l.other.root) === pcOf(from.root))) ? [{ dir: 'in' as const, other: otherOf(from), nums: numeralFor(key, from) ? `${numeralFor(key, from)} → ${num}` : '',
       term: e.term, why: e.why, ...voiceMoves(from.notes, c.notes), landsHome: isHome }] : [];

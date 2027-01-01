@@ -13,7 +13,7 @@ Common chords to play next.
   G7 | I → V7 | To the dominant | Home straight to the dominant; a phrase that stops on V is a half cadence. | keeps G · C → B (−1), E → F (+1)
   B° | I → vii° | Passing chord | A passing chord between two positions of home: under I, vii° and I again the bass walks up by step, 1–2–3. | C → B (−1), E → D (−2), G → F (−2)
   C7 | I → I7 | I becomes V7 of IV | I–I7: the added ♭7 makes home the dominant 7th of IV, and leads on to it. | keeps C–E–G
-  + Fm | I → iv | Down a 5th
+  + Fm | I → iv | Borrowed subdominant
   + F7 | I → IV7 | Tonic to subdominant
   + A♭ | I → ♭VI | Borrowed ♭VI
   + E♭ | I → ♭III | Borrowed ♭III
@@ -40,12 +40,13 @@ Chords that come before it in C major: the key’s own first, then those from ou
   F7 | IV7 → I | plagal motion (blues) | IV7–I: home again from the blues’ IV7, whose ♭7 is the key’s ♭3. | keeps C · F → E (−1), A → G (−2), E♭ → E (+1)
   + B°7 | vii°7 → I | Leading-tone diminished 7th
   + B7 | Deceptive resolution
+  + D♭maj7 | ♭IImaj7 → I | Down a half step, home
   + A♭ | ♭VI → I | Borrowed ♭VI home (chromatic mediant)
   + B♭7 | ♭VII7 → I | Backdoor cadence
   + D | II → I | in I–III–IV–II | soul
   + F♯°7 | ♯iv°7 → I | in I–I7–IV7–♯iv°7–I–V7 | blues, gospel
   + D♭7 | ♭II7 → I | Tritone substitute
-7 more
+8 more
 Stands in for
 Chords that can do the same job: swap one in for variety.
   Em | iii | Also tonic, 2 notes shared | keeps E–G · C → B (−1)
@@ -1104,7 +1105,7 @@ What leads here
 Chords that come before it in C major: the key’s own first, then those from outside.
   C7 | V7/iv → iv | Secondary dominant | Its 3rd rises a half step to F: for a moment Fm is treated as home. | keeps C · E → F (+1), G → A♭ (+1), B♭ → A♭ (−2) | tritone: 6 half steps | +1 | −2 | E | B♭ | F | A♭
   F | IV → iv | Modal mixture | IV–iv: the 3rd falls a half step (the key’s 6 to ♭6): the subdominant darkens on its way home. | As in Creep (Jonny Greenwood). | keeps F–C · A → A♭ (−1)
-  C | I → iv | Down a 5th | The root falls a 5th (up a 4th): the strongest root motion, one step around the circle of 5ths. | keeps C · E → F (+1), G → A♭ (+1)
+  C | I → iv | Borrowed subdominant | Home to the minor iv of the parallel key. | keeps C · E → F (+1), G → A♭ (+1)
   E♭ | ♭III → iv | Up a whole step | The root rises a whole step. | E♭ → F (+2), G → A♭ (+1), B♭ → C (+2)
   C+ | I+ → iv | Secondary dominant | Its 3rd rises a half step to F: for a moment Fm is treated as home. | E → F (+1)
   E♭7 | ♭III7 → iv | Deceptive resolution | It points at the chord a 5th below, but the bass steps up to Fm instead. | E♭ → F (+2), G → A♭ (+1), B♭ → A♭ (−2), D♭ → C (−1)
@@ -1168,7 +1169,7 @@ Where it can go next.
   G | ♭VI → V | Borrowed ♭VI to the dominant | Every voice falls a half step: A♭ to G, C to B (the leading tone), E♭ to D. A predominant borrowed from the parallel minor. | A♭ → G (−1), C → B (−1), E♭ → D (−1)
   B♭ | ♭VI → ♭VII | Aeolian cadence (♭VI–♭VII–I) | Both chords are borrowed from the parallel minor; ♭VII then steps up to I. The cadence of rock and film scores. | As in Crazy Little Thing Called Love (Freddie Mercury and Brian May). | A♭ → B♭ (+2), C → D (+2), E♭ → F (+2)
   C | ♭VI → I | Borrowed ♭VI home (chromatic mediant) | home | Two major chords a major 3rd apart share one note, C, the tonic. A♭ falls to G and E♭ rises to E: the minor key’s colors turn back into the major’s. | keeps C · A♭ → G (−1), E♭ → E (+1)
-  E♭ | ♭VI → ♭III | Up a 5th | The root rises a 5th: the circle of 5ths run backward, a softer, lighter move. | As in Hey Joe (Jimi Hendrix). | keeps E♭ · A♭ → G (−1), C → B♭ (−2)
+  E♭ | ♭VI → ♭III | in ♭VI–♭III–♭VII–IV–I | rock | Every root falls a 4th: four plagal moves in a row, the last one home. | As in Hey Joe (Jimi Hendrix). | keeps E♭ · A♭ → G (−1), C → B♭ (−2)
   B7 | in Imaj7–♭III7–♭VImaj7–VII7–IIImaj7–V7 | jazz | Major-3rds cycle. Three homes a major 3rd apart, each reached by its own dominant 7th: the cycle associated with John Coltrane. | A♭ → A (+1), C → B (−1)
 What leads here
 Chords that come before it in C major: the key’s own first, then those from outside.
@@ -1259,7 +1260,7 @@ Chords that come before it in C major: the key’s own first, then those from ou
   A♭ | ♭VI → ♭VII | Aeolian cadence (♭VI–♭VII–I) | Both chords are borrowed from the parallel minor; ♭VII then steps up to I. The cadence of rock and film scores. | As in Crazy Little Thing Called Love (Freddie Mercury and Brian May). | A♭ → B♭ (+2), C → D (+2), E♭ → F (+2)
   Fm | iv → ♭VII | Down a 5th | The root falls a 5th (up a 4th): the strongest root motion, one step around the circle of 5ths. | keeps F · A♭ → B♭ (+2), C → D (+2)
   A7 | VI7 → ♭VII | Deceptive resolution | It points at the chord a 5th below, but the bass steps up to B♭ instead. | A → B♭ (+1), C♯ → D (+1), E → F (+1), G → F (−2)
-  E♭ | ♭III → ♭VII | Up a 5th | The root rises a 5th: the circle of 5ths run backward, a softer, lighter move. | As in Hey Joe (Jimi Hendrix). | keeps B♭ · E♭ → D (−1), G → F (−2)
+  E♭ | ♭III → ♭VII | in ♭VI–♭III–♭VII–IV–I | rock | Every root falls a 4th: four plagal moves in a row, the last one home. | As in Hey Joe (Jimi Hendrix). | keeps B♭ · E♭ → D (−1), G → F (−2)
   B7 | subV7/♭VII → ♭VII | Tritone substitute | The same tritone as the dominant 7th, with the bass a half step above the target. | B → B♭ (−1), D♯ → D (−1), F♯ → F (−1), A → B♭ (+1)
 Cadences
 Ways to end a phrase with B♭.
@@ -1328,7 +1329,7 @@ Where it goes
 Where it can go next.
   F | ♭III → IV | Up a whole step | The root rises a whole step. | E♭ → F (+2), G → A (+2), B♭ → C (+2)
   A♭ | ♭III → ♭VI | Down a 5th | The root falls a 5th (up a 4th): the strongest root motion, one step around the circle of 5ths. | keeps E♭ · G → A♭ (+1), B♭ → C (+2)
-  B♭ | ♭III → ♭VII | Up a 5th | The root rises a 5th: the circle of 5ths run backward, a softer, lighter move. | As in Hey Joe (Jimi Hendrix). | keeps B♭ · E♭ → D (−1), G → F (−2)
+  B♭ | ♭III → ♭VII | in ♭VI–♭III–♭VII–IV–I | rock | Every root falls a 4th: four plagal moves in a row, the last one home. | As in Hey Joe (Jimi Hendrix). | keeps B♭ · E♭ → D (−1), G → F (−2)
   Fm | ♭III → iv | Up a whole step | The root rises a whole step. | E♭ → F (+2), G → A♭ (+1), B♭ → C (+2)
 What leads here
 Chords that come before it in C major: the key’s own first, then those from outside.
@@ -1337,7 +1338,7 @@ Chords that come before it in C major: the key’s own first, then those from ou
   B♭ | ♭VII → ♭III | Down a 5th | The root falls a 5th (up a 4th): the strongest root motion, one step around the circle of 5ths. | keeps B♭ · D → E♭ (+1), F → G (+2)
   D7 | II7 → ♭III | Deceptive resolution | It points at the chord a 5th below, but the bass steps up to E♭ instead. | D → E♭ (+1), F♯ → G (+1), A → B♭ (+1), C → B♭ (−2)
   D♭ | ♭II → ♭III | Up a whole step | The root rises a whole step. | D♭ → E♭ (+2), F → G (+2), A♭ → B♭ (+2)
-  A♭ | ♭VI → ♭III | Up a 5th | The root rises a 5th: the circle of 5ths run backward, a softer, lighter move. | As in Hey Joe (Jimi Hendrix). | keeps E♭ · A♭ → G (−1), C → B♭ (−2)
+  A♭ | ♭VI → ♭III | in ♭VI–♭III–♭VII–IV–I | rock | Every root falls a 4th: four plagal moves in a row, the last one home. | As in Hey Joe (Jimi Hendrix). | keeps E♭ · A♭ → G (−1), C → B♭ (−2)
   D | II → ♭III | Up a half step | The root rises a half step. | D → E♭ (+1), F♯ → G (+1), A → B♭ (+1)
   Dø7 | iiø7 → ♭III | Leading-tone 7th | A dominant 9th without its root: every note steps into the major chord a half step up. | D → E♭ (+1), F → E♭ (−2), A♭ → G (−1), C → B♭ (−2)
   E7 | subV7/♭III → ♭III | Tritone substitute | The same tritone as the dominant 7th, with the bass a half step above the target. | E → E♭ (−1), G♯ → G (−1), B → B♭ (−1), D → E♭ (+1)
@@ -2491,7 +2492,7 @@ Common chords to play next.
   B♭7 | I → V7 | To the dominant | Home straight to the dominant; a phrase that stops on V is a half cadence. | keeps B♭ · E♭ → D (−1), G → A♭ (+1)
   D° | I → vii° | Passing chord | A passing chord between two positions of home: under I, vii° and I again the bass walks up by step, 1–2–3. | E♭ → D (−1), G → F (−2), B♭ → A♭ (−2)
   E♭7 | I → I7 | I becomes V7 of IV | I–I7: the added ♭7 makes home the dominant 7th of IV, and leads on to it. | keeps E♭–G–B♭
-  + A♭m | I → iv | Down a 5th
+  + A♭m | I → iv | Borrowed subdominant
   + A♭7 | I → IV7 | Tonic to subdominant
   + C♭ | I → ♭VI | Borrowed ♭VI
   + G♭ | I → ♭III | Borrowed ♭III
@@ -2518,12 +2519,13 @@ Chords that come before it in E♭ major: the key’s own first, then those from
   A♭7 | IV7 → I | plagal motion (blues) | IV7–I: home again from the blues’ IV7, whose ♭7 is the key’s ♭3. | keeps E♭ · A♭ → G (−1), C → B♭ (−2), G♭ → G (+1)
   + D°7 | vii°7 → I | Leading-tone diminished 7th
   + D7 | Deceptive resolution
+  + F♭maj7 | ♭IImaj7 → I | Down a half step, home
   + C♭ | ♭VI → I | Borrowed ♭VI home (chromatic mediant)
   + D♭7 | ♭VII7 → I | Backdoor cadence
   + F | II → I | in I–III–IV–II | soul
   + A°7 | ♯iv°7 → I | in I–I7–IV7–♯iv°7–I–V7 | blues, gospel
   + E7 | ♭II7 → I | Tritone substitute
-7 more
+8 more
 Stands in for
 Chords that can do the same job: swap one in for variety.
   Gm | iii | Also tonic, 2 notes shared | keeps G–B♭ · E♭ → D (−1)
@@ -3582,7 +3584,7 @@ What leads here
 Chords that come before it in E♭ major: the key’s own first, then those from outside.
   E♭7 | V7/iv → iv | Secondary dominant | Its 3rd rises a half step to A♭: for a moment A♭m is treated as home. | keeps E♭ · G → A♭ (+1), B♭ → C♭ (B) (+1), D♭ → C♭ (B) (−2) | tritone: 6 half steps | +1 | −2 | G | D♭ | A♭ | C♭
   A♭ | IV → iv | Modal mixture | IV–iv: the 3rd falls a half step (the key’s 6 to ♭6): the subdominant darkens on its way home. | As in Creep (Jonny Greenwood). | keeps A♭–E♭ · C → C♭ (B) (−1)
-  E♭ | I → iv | Down a 5th | The root falls a 5th (up a 4th): the strongest root motion, one step around the circle of 5ths. | keeps E♭ · G → A♭ (+1), B♭ → C♭ (B) (+1)
+  E♭ | I → iv | Borrowed subdominant | Home to the minor iv of the parallel key. | keeps E♭ · G → A♭ (+1), B♭ → C♭ (B) (+1)
   G♭ | ♭III → iv | Up a whole step | The root rises a whole step. | G♭ → A♭ (+2), B♭ → C♭ (B) (+1), D♭ → E♭ (+2)
   E♭+ | I+ → iv | Secondary dominant | Its 3rd rises a half step to A♭: for a moment A♭m is treated as home. | G → A♭ (+1)
   G♭7 | ♭III7 → iv | Deceptive resolution | It points at the chord a 5th below, but the bass steps up to A♭m instead. | G♭ → A♭ (+2), B♭ → C♭ (B) (+1), D♭ → C♭ (B) (−2), F♭ (E) → E♭ (−1)
@@ -3645,7 +3647,7 @@ Where it can go next.
   B♭ | ♭VI → V | Borrowed ♭VI to the dominant | Every voice falls a half step: C♭ to B♭, E♭ to D (the leading tone), G♭ to F. A predominant borrowed from the parallel minor. | C♭ (B) → B♭ (−1), E♭ → D (−1), G♭ → F (−1)
   D♭ | ♭VI → ♭VII | Aeolian cadence (♭VI–♭VII–I) | Both chords are borrowed from the parallel minor; ♭VII then steps up to I. The cadence of rock and film scores. | As in Crazy Little Thing Called Love (Freddie Mercury and Brian May). | C♭ (B) → D♭ (+2), E♭ → F (+2), G♭ → A♭ (+2)
   E♭ | ♭VI → I | Borrowed ♭VI home (chromatic mediant) | home | Two major chords a major 3rd apart share one note, E♭, the tonic. C♭ falls to B♭ and G♭ rises to G: the minor key’s colors turn back into the major’s. | keeps E♭ · C♭ (B) → B♭ (−1), G♭ → G (+1)
-  G♭ | ♭VI → ♭III | Up a 5th | The root rises a 5th: the circle of 5ths run backward, a softer, lighter move. | As in Hey Joe (Jimi Hendrix). | keeps G♭ · C♭ (B) → B♭ (−1), E♭ → D♭ (−2)
+  G♭ | ♭VI → ♭III | in ♭VI–♭III–♭VII–IV–I | rock | Every root falls a 4th: four plagal moves in a row, the last one home. | As in Hey Joe (Jimi Hendrix). | keeps G♭ · C♭ (B) → B♭ (−1), E♭ → D♭ (−2)
   D7 | in Imaj7–♭III7–♭VImaj7–VII7–IIImaj7–V7 | jazz | Major-3rds cycle. Three homes a major 3rd apart, each reached by its own dominant 7th: the cycle associated with John Coltrane. | C♭ (B) → C (+1), E♭ → D (−1)
 What leads here
 Chords that come before it in E♭ major: the key’s own first, then those from outside.
@@ -3732,7 +3734,7 @@ Chords that come before it in E♭ major: the key’s own first, then those from
   C♭ | ♭VI → ♭VII | Aeolian cadence (♭VI–♭VII–I) | Both chords are borrowed from the parallel minor; ♭VII then steps up to I. The cadence of rock and film scores. | As in Crazy Little Thing Called Love (Freddie Mercury and Brian May). | C♭ (B) → D♭ (+2), E♭ → F (+2), G♭ → A♭ (+2)
   A♭m | iv → ♭VII | Down a 5th | The root falls a 5th (up a 4th): the strongest root motion, one step around the circle of 5ths. | keeps A♭ · C♭ (B) → D♭ (+2), E♭ → F (+2)
   C7 | VI7 → ♭VII | Deceptive resolution | It points at the chord a 5th below, but the bass steps up to D♭ instead. | C → D♭ (+1), E → F (+1), G → A♭ (+1), B♭ → A♭ (−2)
-  G♭ | ♭III → ♭VII | Up a 5th | The root rises a 5th: the circle of 5ths run backward, a softer, lighter move. | As in Hey Joe (Jimi Hendrix). | keeps D♭ · G♭ → F (−1), B♭ → A♭ (−2)
+  G♭ | ♭III → ♭VII | in ♭VI–♭III–♭VII–IV–I | rock | Every root falls a 4th: four plagal moves in a row, the last one home. | As in Hey Joe (Jimi Hendrix). | keeps D♭ · G♭ → F (−1), B♭ → A♭ (−2)
   D7 | subV7/♭VII → ♭VII | Tritone substitute | The same tritone as the dominant 7th, with the bass a half step above the target. | D → D♭ (−1), F♯ → F (−1), A → A♭ (−1), C → D♭ (+1)
 Cadences
 Ways to end a phrase with D♭.
@@ -3801,7 +3803,7 @@ Where it goes
 Where it can go next.
   A♭ | ♭III → IV | Up a whole step | The root rises a whole step. | G♭ → A♭ (+2), B♭ → C (+2), D♭ → E♭ (+2)
   C♭ | ♭III → ♭VI | Down a 5th | The root falls a 5th (up a 4th): the strongest root motion, one step around the circle of 5ths. | keeps G♭ · B♭ → C♭ (B) (+1), D♭ → E♭ (+2)
-  D♭ | ♭III → ♭VII | Up a 5th | The root rises a 5th: the circle of 5ths run backward, a softer, lighter move. | As in Hey Joe (Jimi Hendrix). | keeps D♭ · G♭ → F (−1), B♭ → A♭ (−2)
+  D♭ | ♭III → ♭VII | in ♭VI–♭III–♭VII–IV–I | rock | Every root falls a 4th: four plagal moves in a row, the last one home. | As in Hey Joe (Jimi Hendrix). | keeps D♭ · G♭ → F (−1), B♭ → A♭ (−2)
   A♭m | ♭III → iv | Up a whole step | The root rises a whole step. | G♭ → A♭ (+2), B♭ → C♭ (B) (+1), D♭ → E♭ (+2)
 What leads here
 Chords that come before it in E♭ major: the key’s own first, then those from outside.
@@ -3810,7 +3812,7 @@ Chords that come before it in E♭ major: the key’s own first, then those from
   D♭ | ♭VII → ♭III | Down a 5th | The root falls a 5th (up a 4th): the strongest root motion, one step around the circle of 5ths. | keeps D♭ · F → G♭ (+1), A♭ → B♭ (+2)
   F7 | II7 → ♭III | Deceptive resolution | It points at the chord a 5th below, but the bass steps up to G♭ instead. | F → G♭ (+1), A → B♭ (+1), C → D♭ (+1), E♭ → D♭ (−2)
   F♭ | ♭II → ♭III | Up a whole step | The root rises a whole step. | F♭ (E) → G♭ (+2), A♭ → B♭ (+2), C♭ (B) → D♭ (+2)
-  C♭ | ♭VI → ♭III | Up a 5th | The root rises a 5th: the circle of 5ths run backward, a softer, lighter move. | As in Hey Joe (Jimi Hendrix). | keeps G♭ · C♭ (B) → B♭ (−1), E♭ → D♭ (−2)
+  C♭ | ♭VI → ♭III | in ♭VI–♭III–♭VII–IV–I | rock | Every root falls a 4th: four plagal moves in a row, the last one home. | As in Hey Joe (Jimi Hendrix). | keeps G♭ · C♭ (B) → B♭ (−1), E♭ → D♭ (−2)
   F | II → ♭III | Up a half step | The root rises a half step. | F → G♭ (+1), A → B♭ (+1), C → D♭ (+1)
   Fø7 | iiø7 → ♭III | Leading-tone 7th | A dominant 9th without its root: every note steps into the major chord a half step up. | F → G♭ (+1), A♭ → G♭ (−2), C♭ (B) → B♭ (−1), E♭ → D♭ (−2)
   G7 | subV7/♭III → ♭III | Tritone substitute | The same tritone as the dominant 7th, with the bass a half step above the target. | G → G♭ (−1), B → B♭ (−1), D → D♭ (−1), F → G♭ (+1)
@@ -4963,7 +4965,7 @@ Common chords to play next.
   + E♯°7 | i → vii°7 | in i–vii°7–i | classical
   + G♯° | i → ii° | Tonic to predominant
   + F♯7 | i → I7 | i becomes V7 of iv
-  + B | i → IV | Down a 5th
+  + B | i → IV | in i–IV | rock, soul, folk
   + A7 | i → ♭III7 | on the way to D
   + F♯mMaj7 | i → i(maj7) | in i–i(maj7)–i7–i6 | jazz, pop, film
   + D7 | i → ♭VI7 | in i7–iv7–i7–♭VI7–V7–i7 | blues, jazz
@@ -4981,10 +4983,11 @@ Chords that come before it in F♯ minor: the key’s own first, then those from
   D | ♭VI → i | in i–♭III–♭VII–♭VI | pop, rock, folk | Three major chords of the key around a minor home. | As in Crazy on You (Nancy Wilson). | keeps F♯–A · D → C♯ (−1)
   A | ♭III → i | in i–♭VI–♭III | blues, pop, rock | With ♭III heard as home, the same three chords are vi–IV–I: which one is home is the player’s to hear. | keeps A–C♯ · E → F♯ (+2)
   + B7 | IV7 → i | Dorian IV back to i
+  + Gmaj7 | ♭IImaj7 → i | Down a half step, home
   + B | IV → i | Dorian IV back to i
   + F♯m6 | i6 → i | in i–i(maj7)–i7–i6 | jazz, pop, film
   + G7 | ♭II7 → i | Tritone substitute
-4 more
+5 more
 Stands in for
 Chords that can do the same job: swap one in for variety.
   A | ♭III | Also tonic, 2 notes shared | keeps A–C♯ · F♯ → E (−2)
@@ -5090,7 +5093,7 @@ Common chords to play next.
   E | ♭III → ♭VII | Up a 5th | The root rises a 5th: the circle of 5ths run backward, a softer, lighter move. | As in Cemetery Gates (Dimebag Darrell). | keeps E · A → G♯ (−1), C♯ → B (−2)
   C♯7 | ♭III → V7 | Up a 3rd | Back from the relative major: V7’s raised 7th turns the music to its minor home again. | keeps C♯ · A → G♯ (−1), E → E♯ (+1)
   F♯m | ♭III → i | in i–♭VI–♭III | home | blues, pop, rock | R | Relative minor | With ♭III heard as home, the same three chords are vi–IV–I: which one is home is the player’s to hear. | keeps A–C♯ · E → F♯ (+2)
-  B | ♭III → IV | Up a whole step | The root rises a whole step. | A → B (+2), C♯ → D♯ (+2), E → F♯ (+2)
+  B | ♭III → IV | in i–♭III–IV–♭VI | folk, rock | IV has the raised 6th, which ♭VI takes back. | A → B (+2), C♯ → D♯ (+2), E → F♯ (+2)
   D7 | ♭III → ♭VI7 | Descending fifth | ♭III–♭VI in the circle of fifths. | keeps A · C♯ → D (+1), E → D (−2)
 What leads here
 Chords that come before it in F♯ minor: the key’s own first, then those from outside.
@@ -5509,7 +5512,7 @@ Common chords to play next.
   Bm | ♭VII → iv | in i–♭VII–iv | rock, pop | Down a whole step, then a fall of a 4th to iv: natural minor throughout. | keeps B · E → D (−2), G♯ → F♯ (−2)
   Bsus4 | ♭VII → IVsus4 | in i–♭VII–IVsus4–♭II–♭III | rock | IVsus4 has no 3rd, so it is neither major nor minor; ♭II has the lowered 2nd, from outside natural minor. | keeps E–B · G♯ → F♯ (−2)
   F♯ | ♭VII → I | Mixolydian cadence | The rock close: up a whole step to home, as in ♭VI → ♭VII → I. | E → F♯ (+2), G♯ → A♯ (+2), B → C♯ (+2)
-  B | ♭VII → IV | Up a 5th | The root rises a 5th: the circle of 5ths run backward, a softer, lighter move. | keeps B · E → D♯ (−1), G♯ → F♯ (−2)
+  B | ♭VII → IV | in i–♭III–♭VII–IV | rock, pop | IV has the raised 6th, Dorian’s own note. | keeps B · E → D♯ (−1), G♯ → F♯ (−2)
   A7 | ♭VII → ♭III7 | on the way to D | A7 is the dominant 7th of D. | keeps E · G♯ → A (+1), B → A (−2)
 What leads here
 Chords that come before it in F♯ minor: the key’s own first, then those from outside.
@@ -6164,11 +6167,11 @@ Where it can go next.
 What leads here
 Chords that come before it in F♯ minor: the key’s own first, then those from outside.
   F♯7 | V7/IV → IV | Secondary dominant | Its 3rd rises a half step to B: for a moment B is treated as home. | keeps F♯ · A♯ → B (+1), C♯ → B (−2), E → D♯ (−1) | tritone: 6 half steps | +1 | −1 | A♯ | E | B | D♯
-  F♯m | i → IV | Down a 5th | The root falls a 5th (up a 4th): the strongest root motion, one step around the circle of 5ths. | keeps F♯ · A → B (+2), C♯ → D♯ (+2)
-  A | ♭III → IV | Up a whole step | The root rises a whole step. | A → B (+2), C♯ → D♯ (+2), E → F♯ (+2)
-  E | ♭VII → IV | Up a 5th | The root rises a 5th: the circle of 5ths run backward, a softer, lighter move. | keeps B · E → D♯ (−1), G♯ → F♯ (−2)
   F♯mMaj7 | i(maj7) → IV | Down a 5th | The root falls a 5th (up a 4th): the strongest root motion, one step around the circle of 5ths. | keeps F♯ · A → B (+2), C♯ → D♯ (+2), E♯ → F♯ (+1)
   Bsus4 | IVsus4 → IV | Suspension | The 4th falls a half step to the 3rd: the suspension resolves. | keeps B–F♯ · E → D♯ (−1)
+  F♯m | i → IV | in i–IV | rock, soul, folk | Dorian vamp. IV has the raised 6th, Dorian’s own note, over a minor home. | keeps F♯ · A → B (+2), C♯ → D♯ (+2)
+  A | ♭III → IV | in i–♭III–IV–♭VI | folk, rock | IV has the raised 6th, which ♭VI takes back. | A → B (+2), C♯ → D♯ (+2), E → F♯ (+2)
+  E | ♭VII → IV | in i–♭III–♭VII–IV | rock, pop | IV has the raised 6th, Dorian’s own note. | keeps B · E → D♯ (−1), G♯ → F♯ (−2)
   C7 | subV7/IV → IV | Tritone substitute | The same tritone as the dominant 7th, with the bass a half step above the target. | C → B (−1), E → D♯ (−1), G → F♯ (−1), B♭ → B (+1)
 Keys with this chord
 B major (I) · F♯ major (IV) · E major (V)
@@ -6528,7 +6531,7 @@ Where it goes
 Common chords to play next.
   C♯ | i6 → V | To the dominant | Home straight to the dominant; a phrase that stops on V is a half cadence. | keeps C♯ · F♯ → E♯ (−1), A → G♯ (−1), D♯ → C♯ (−2)
   Bm | i6 → iv | Tonic to subdominant | Home to the subdominant. | keeps F♯ · A → B (+2), C♯ → D (+1), D♯ → D (−1)
-  D | i6 → ♭VI | Leading-tone exchange | The 5th rises a half step and two notes stay. | keeps F♯–A · C♯ → D (+1), D♯ → D (−1)
+  D | i6 → ♭VI | Down a 3rd | The root falls a major 3rd. | keeps F♯–A · C♯ → D (+1), D♯ → D (−1)
   E | i6 → ♭VII | Down a whole step | The bass steps down a whole step: the first step of the Andalusian cadence i–♭VII–♭VI–V. | the Andalusian descent begins: home steps down a whole step | F♯ → E (−2), A → G♯ (−1), C♯ → B (−2), D♯ → E (+1)
   A | i6 → ♭III | Relative major | The same seven notes, re-rooted on the brighter chord. | brightening: same seven notes, re-rooted | keeps A–C♯ · F♯ → E (−2), D♯ → E (+1)
   C♯m | i6 → v | Tonic to minor dominant | Home to v; without a leading tone v will not pull back strongly. | keeps C♯ · F♯ → E (−2), A → G♯ (−1), D♯ → E (+1)
@@ -6694,7 +6697,7 @@ Common chords to play next.
   + G♯°7 | i → vii°7 | in i–vii°7–i | classical
   + B° | i → ii° | Tonic to predominant
   + A7 | i → I7 | i becomes V7 of iv
-  + D | i → IV | Down a 5th
+  + D | i → IV | in i–IV | rock, soul, folk
   + C7 | i → ♭III7 | on the way to F
   + AmMaj7 | i → i(maj7) | in i–i(maj7)–i7–i6 | jazz, pop, film
   + F7 | i → ♭VI7 | in i7–iv7–i7–♭VI7–V7–i7 | blues, jazz
@@ -6712,10 +6715,11 @@ Chords that come before it in A minor: the key’s own first, then those from ou
   F | ♭VI → i | in i–♭III–♭VII–♭VI | pop, rock, folk | Three major chords of the key around a minor home. | As in Crazy on You (Nancy Wilson). | keeps A–C · F → E (−1)
   C | ♭III → i | in i–♭VI–♭III | blues, pop, rock | With ♭III heard as home, the same three chords are vi–IV–I: which one is home is the player’s to hear. | keeps C–E · G → A (+2)
   + D7 | IV7 → i | Dorian IV back to i
+  + B♭maj7 | ♭IImaj7 → i | Down a half step, home
   + D | IV → i | Dorian IV back to i
   + Am6 | i6 → i | in i–i(maj7)–i7–i6 | jazz, pop, film
   + B♭7 | ♭II7 → i | Tritone substitute
-4 more
+5 more
 Stands in for
 Chords that can do the same job: swap one in for variety.
   C | ♭III | Also tonic, 2 notes shared | keeps C–E · A → G (−2)
@@ -6821,7 +6825,7 @@ Common chords to play next.
   G | ♭III → ♭VII | Up a 5th | The root rises a 5th: the circle of 5ths run backward, a softer, lighter move. | As in Cemetery Gates (Dimebag Darrell). | keeps G · C → B (−1), E → D (−2)
   E7 | ♭III → V7 | Up a 3rd | Back from the relative major: V7’s raised 7th turns the music to its minor home again. | keeps E · C → B (−1), G → G♯ (+1)
   Am | ♭III → i | in i–♭VI–♭III | home | blues, pop, rock | R | Relative minor | With ♭III heard as home, the same three chords are vi–IV–I: which one is home is the player’s to hear. | keeps C–E · G → A (+2)
-  D | ♭III → IV | Up a whole step | The root rises a whole step. | C → D (+2), E → F♯ (+2), G → A (+2)
+  D | ♭III → IV | in i–♭III–IV–♭VI | folk, rock | IV has the raised 6th, which ♭VI takes back. | C → D (+2), E → F♯ (+2), G → A (+2)
   F7 | ♭III → ♭VI7 | Descending fifth | ♭III–♭VI in the circle of fifths. | keeps C · E → F (+1), G → F (−2)
 What leads here
 Chords that come before it in A minor: the key’s own first, then those from outside.
@@ -7240,7 +7244,7 @@ Common chords to play next.
   Dm | ♭VII → iv | in i–♭VII–iv | rock, pop | Down a whole step, then a fall of a 4th to iv: natural minor throughout. | keeps D · G → F (−2), B → A (−2)
   Dsus4 | ♭VII → IVsus4 | in i–♭VII–IVsus4–♭II–♭III | rock | IVsus4 has no 3rd, so it is neither major nor minor; ♭II has the lowered 2nd, from outside natural minor. | keeps G–D · B → A (−2)
   A | ♭VII → I | Mixolydian cadence | The rock close: up a whole step to home, as in ♭VI → ♭VII → I. | G → A (+2), B → C♯ (+2), D → E (+2)
-  D | ♭VII → IV | Up a 5th | The root rises a 5th: the circle of 5ths run backward, a softer, lighter move. | keeps D · G → F♯ (−1), B → A (−2)
+  D | ♭VII → IV | in i–♭III–♭VII–IV | rock, pop | IV has the raised 6th, Dorian’s own note. | keeps D · G → F♯ (−1), B → A (−2)
   C7 | ♭VII → ♭III7 | on the way to F | C7 is the dominant 7th of F. | keeps G · B → C (+1), D → C (−2)
 What leads here
 Chords that come before it in A minor: the key’s own first, then those from outside.
@@ -7895,11 +7899,11 @@ Where it can go next.
 What leads here
 Chords that come before it in A minor: the key’s own first, then those from outside.
   A7 | V7/IV → IV | Secondary dominant | Its 3rd rises a half step to D: for a moment D is treated as home. | keeps A · C♯ → D (+1), E → D (−2), G → F♯ (−1) | tritone: 6 half steps | +1 | −1 | C♯ | G | D | F♯
-  Am | i → IV | Down a 5th | The root falls a 5th (up a 4th): the strongest root motion, one step around the circle of 5ths. | keeps A · C → D (+2), E → F♯ (+2)
-  C | ♭III → IV | Up a whole step | The root rises a whole step. | C → D (+2), E → F♯ (+2), G → A (+2)
-  G | ♭VII → IV | Up a 5th | The root rises a 5th: the circle of 5ths run backward, a softer, lighter move. | keeps D · G → F♯ (−1), B → A (−2)
   AmMaj7 | i(maj7) → IV | Down a 5th | The root falls a 5th (up a 4th): the strongest root motion, one step around the circle of 5ths. | keeps A · C → D (+2), E → F♯ (+2), G♯ → A (+1)
   Dsus4 | IVsus4 → IV | Suspension | The 4th falls a half step to the 3rd: the suspension resolves. | keeps D–A · G → F♯ (−1)
+  Am | i → IV | in i–IV | rock, soul, folk | Dorian vamp. IV has the raised 6th, Dorian’s own note, over a minor home. | keeps A · C → D (+2), E → F♯ (+2)
+  C | ♭III → IV | in i–♭III–IV–♭VI | folk, rock | IV has the raised 6th, which ♭VI takes back. | C → D (+2), E → F♯ (+2), G → A (+2)
+  G | ♭VII → IV | in i–♭III–♭VII–IV | rock, pop | IV has the raised 6th, Dorian’s own note. | keeps D · G → F♯ (−1), B → A (−2)
   E♭7 | subV7/IV → IV | Tritone substitute | The same tritone as the dominant 7th, with the bass a half step above the target. | E♭ → D (−1), G → F♯ (−1), B♭ → A (−1), D♭ → D (+1)
 Keys with this chord
 D major (I) · A major (IV) · G major (V)
@@ -8259,7 +8263,7 @@ Where it goes
 Common chords to play next.
   E | i6 → V | To the dominant | Home straight to the dominant; a phrase that stops on V is a half cadence. | keeps E · A → G♯ (−1), C → B (−1), F♯ → E (−2)
   Dm | i6 → iv | Tonic to subdominant | Home to the subdominant. | keeps A · C → D (+2), E → F (+1), F♯ → F (−1)
-  F | i6 → ♭VI | Leading-tone exchange | The 5th rises a half step and two notes stay. | keeps A–C · E → F (+1), F♯ → F (−1)
+  F | i6 → ♭VI | Down a 3rd | The root falls a major 3rd. | keeps A–C · E → F (+1), F♯ → F (−1)
   G | i6 → ♭VII | Down a whole step | The bass steps down a whole step: the first step of the Andalusian cadence i–♭VII–♭VI–V. | the Andalusian descent begins: home steps down a whole step | A → G (−2), C → B (−1), E → D (−2), F♯ → G (+1)
   C | i6 → ♭III | Relative major | The same seven notes, re-rooted on the brighter chord. | brightening: same seven notes, re-rooted | keeps C–E · A → G (−2), F♯ → G (+1)
   Em | i6 → v | Tonic to minor dominant | Home to v; without a leading tone v will not pull back strongly. | keeps E · A → G (−2), C → B (−1), F♯ → G (+1)

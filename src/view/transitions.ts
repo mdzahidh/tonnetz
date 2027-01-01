@@ -320,7 +320,7 @@ export function voiceMoves(src: string[], dst: string[]) {
 /** Moves in everyday use that the tables above do not hold, by the exact chords (F93, PRAC1; the library of ARCH D5 takes
  *  them over). [the chord moved from, the one moved to: letter steps, half steps, symbol; the term; why; at which level;
  *  its place among the moves out of the first chord]. Read from either end by readIn */
-export interface Everyday { from: [number, number, string]; to: [number, number, string]; term: string; why: string; mid?: true; rank: number }
+export interface Everyday { from: [number, number, string]; to: [number, number, string]; term: string; why: string; mid?: true; /** among the chords that lead in, it comes after the commoner ones */ late?: true; rank: number }
 export const EVERYDAY: Record<'' | 'm', Everyday[]> = {
   '': [
     { from: [5, 9, 'm'], to: [4, 7, ''], term: 'To the dominant', why: 'vi–V: the bass steps down to the dominant, and no note is shared.', rank: 1.5 },
@@ -335,6 +335,8 @@ export const EVERYDAY: Record<'' | 'm', Everyday[]> = {
     { from: [6, 11, 'm7♭5'], to: [2, 4, '7'], term: 'Minor ii–V, applied', why: 'III7 gets its own iiø7: with vi after it, the ii–V–i of the relative minor.', mid: true, rank: 1 },
     { from: [6, 10, ''], to: [4, 7, ''], term: 'Down a 3rd', why: 'From ♭VII to V: the leading tone comes back where ♭VII had the ♭7.', mid: true, rank: 8 },
     { from: [1, 1, ''], to: [4, 7, '7'], term: 'Neapolitan to dominant', why: 'A predominant a half step above home, on its way to V7. Mostly in minor keys.', mid: true, rank: 0 },
+    // (V2T14: the last chord of Tadd Dameron's turnaround, Imaj7–♭IIImaj7–♭VImaj7–♭IImaj7, and the D♭/C over a bass that stays on home)
+    { from: [1, 1, 'maj7'], to: [0, 0, ''], term: 'Down a half step, home', why: '♭IImaj7–I: its root, 3rd and 5th each fall a half step, and its 7th is home’s root already. A jazz turnaround can end this way.', late: true, rank: 0 },
   ],
   m: [
     { from: [3, 5, 'm7'], to: [4, 7, '7'], term: 'Predominant to dominant', why: 'iv7–V7: iv to the dominant, with 7ths.', rank: -1 },
@@ -344,6 +346,7 @@ export const EVERYDAY: Record<'' | 'm', Everyday[]> = {
     { from: [2, 3, ''], to: [4, 7, '7'], term: 'Up a 3rd', why: 'Back from the relative major: V7’s raised 7th turns the music to its minor home again.', mid: true, rank: 8 },
     { from: [6, 10, ''], to: [4, 7, ''], term: 'Down a 3rd', why: 'From ♭VII to V: the ♭7 rises to the leading tone.', mid: true, rank: 8 },
     { from: [1, 1, ''], to: [4, 7, '7'], term: 'Neapolitan to dominant', why: 'A predominant a half step above home, on its way to V7. Dark and dramatic.', mid: true, rank: 0 },
+    { from: [1, 1, 'maj7'], to: [0, 0, 'm'], term: 'Down a half step, home', why: '♭IImaj7–i: its root and 5th each fall a half step, and its 7th is home’s root already.', late: true, rank: 0 },
   ],
 };
 /** a root as players write it: no double accidentals, no F♭ C♭ E♯ B♯ (the tritone sub of B♭7 is E7, not F♭7) */

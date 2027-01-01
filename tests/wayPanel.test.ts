@@ -53,6 +53,19 @@ describe('the way from one chord to the other (F189; PANEL-10)', () => {
     let got: { name: string; dir: string; here?: { name: string } } | null = null; const box = page('G7', 'C', C, 'advanced', { preview: (p: never) => { got = p; } }); box.className = 'panel';
     (box.querySelector('[data-move="in|D♭7"]') as HTMLElement).click(); expect(got).toMatchObject({ name: 'D♭7', dir: 'in', here: { name: 'C' } });
   });
+  it('V2M11: a move with a name at one level keeps it at the next: Am → D in A minor is the Dorian vamp at Advanced too', () => {
+    for (const lv of ['intermediate', 'advanced'] as const) { const w = readWay(ch('Am'), ch('D'), Am, lv); expect(w.head).toContain('i–IV'); expect(w.why).toContain('Dorian vamp'); }
+    const MOTION = /^(Up|Down) a |^Across the tritone/, bad: string[] = [];
+    for (const [t, k] of KEYS) { const c = ctx(t, k), xs = sweptChords(t, k === 'm').map(x => chordOf(x.chord)).filter(x => !!x).slice(0, 12);
+      for (const a of xs) for (const b of xs) { if (a === b) continue; const mid = readWay(a, b, c, 'intermediate').head, adv = readWay(a, b, c, 'advanced').head; if (mid && !MOTION.test(mid) && MOTION.test(adv)) bad.push(`${a.name} → ${b.name} in ${t}${k}: ${mid}, then ${adv}`); } }
+    expect(bad.slice(0, 5)).toEqual([]);
+  });
+  it('V2T14: the major 7th chord a half step above home has its way home, at every level, over its own 7th too', () => {
+    for (const [a, b, c] of [['Dbmaj7', 'C', C], ['Db/C', 'C', C], ['Bbmaj7', 'Am', Am]] as const) for (const lv of ['beginner', 'intermediate', 'advanced'] as const) {
+      const w = readWay(ch(a), ch(b), c, lv); expect(w.head, `${a} ${lv}`).toBe(lv === 'beginner' ? 'Home from a half step above' : 'Down a half step, home'); }
+    // (its reason, from the notes: D♭, F and A♭ each fall a half step, and C is there already)
+    const m = wayNotes(ch('Dbmaj7'), ch('C')); expect(m.held).toEqual(['C']); expect(m.moves.map(v => v.frets)).toEqual([-1, -1, -1]);
+  });
   it('notes the app cannot name get their notes alone', () => {
     const c = chordOf('C C# D'); if (!c) return; const box = document.createElement('div'); renderWay(box, c, ch('C'), C, 'advanced', { preview() {}, close() {} }); expect(said(box).join('\n')).not.toMatch(/root|scale|Guide|In place/);
   });

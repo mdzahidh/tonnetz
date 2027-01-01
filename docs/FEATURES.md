@@ -157,7 +157,7 @@ these tables, so keep the format exactly.
 | Feature | What you can use | Requirements |
 |---|---|---|
 | info-popup | The ⓘ beside a term: answer, fact, "More" (`info.ts`) | INFO-1, INFO-2, INFO-3 |
-| help-cards | The help mark on the map and on the neck: articles and a tip (`guide.ts`) | INFO-4 |
+| help-cards | The help mark on the map and on the neck: articles and a tip, and in Safari what to do when it loses its sound (`guide.ts`) | INFO-4, DO-8 |
 | tooltips | What a hover says before a click | INFO-5 |
 
 ### KB — The knowledge base

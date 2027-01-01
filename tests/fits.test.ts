@@ -40,5 +40,22 @@ describe('what else fits here', () => {
     expect(at('A', 'D7', 'D7', 'A7')).toEqual(['B♭7', 'D♯°7']); expect(at('A', 'A7', 'A7', 'A7', 'D7')).toContain('Em7'); expect(at('A', 'A7', 'A7', 'A7', 'A7')).not.toContain('Em7'); expect(at('A', 'A7', 'A7', 'E7', 'A7')).toEqual(['F7', 'Bm7']); expect(at('A', 'A7', 'A7', 'E7', 'D7')).toEqual(['F7']);
     expect(at('A', 'E7', 'E7', 'A7')).not.toContain('D♯°7'); expect(at('A', 'D7', 'D7', 'A7', null, 'beginner')).toEqual([]);
   });
+  it('V2M11: a level offers everything the one before it does, in every key, and no more than a screen holds', () => {
+    for (const key of [KEYS[1], KEYS[4], KEYS[7]]) { const ks = keyChords(key).filter(x => x.q !== '°').map((x, i) => c(x.root + (i % 2 ? x.q : x.q === 'm' ? 'm7' : '7')));
+      for (const a of [null, ...ks]) for (const b of [null, ...ks]) for (const h of [ks[2]]) { let less: string[] = [];
+        for (const lv of LV) { const now = fitsIn(key, lv, h, a, b).map(f => f.chord.name); for (const n of less) expect(now, `${key.tonic}${key.kind} ${a?.name} ? ${b?.name} at ${lv}`).toContain(n); expect(now.length, `${a?.name} ? ${b?.name}: ${now}`).toBeLessThanOrEqual(10); expect(new Set(now).size).toBe(now.length); less = now; } } }
+    const Am: Key = { tonic: 'A', kind: 'm' }, n = (lv: Level) => names(Am, lv, 'Bm7♭5', 'E7', 'Am').length; expect(n('advanced')).toBeGreaterThanOrEqual(n('intermediate'));
+  });
+  it('V2M13: a reason is true of the chord it stands by, and a Beginner gets no chord twice with the same words', () => {
+    for (const key of [C, KEYS[4]]) for (const lv of LV) { const ks = keyChords(key).filter(x => x.q !== '°').map(x => c(x.root + x.q));
+      for (const a of ks) for (const b of [null, ...ks]) { const fs = fitsIn(key, lv, c('D♭7'), a, b);
+        for (const f of fs) if (f.chord.notes.length > 3) for (const w of [f.from, f.into]) expect(w ?? '', `${a.name} ${f.chord.name}`).not.toMatch(/^(Leading-tone exchange|Swap one note)/);
+        if (lv === 'beginner') for (const f of fs) expect(fs.filter(g => pcOf(g.chord.root) === pcOf(f.chord.root) && g.from === f.from && g.into === f.into).length, `${a.name} ${f.chord.name} ${b?.name}`).toBe(1); } }
+    expect(fitsIn(C, 'beginner', c('C'), c('G'), null).map(f => f.chord.name).filter(n => n.startsWith('F') && !n.startsWith('F♯'))).toEqual(['F']);
+  });
+  it('V2M13: in a blues, V7 goes before IV7 only on the way home, bar 9, not in bar 4', () => {
+    const at = (t: string, lv: Level) => fitsInBlues('A', lv, c('A7'), c('A7'), c('D7'), c(t)).map(f => f.chord.name);
+    for (const lv of LV) { expect(at('D7', lv)).not.toContain('E7'); expect(at('A7', lv)).toContain('E7'); }
+  });
   it('says its reasons in one line, once where one progression holds both', () => { expect(fitSaid({ from: 'X', into: 'Y' }, 'C', 'F')).toBe('From C: X · To F: Y'); expect(fitSaid({ from: 'in i–ii', into: 'in i–ii' }, 'Dm', 'G')).toBe('in i–ii'); });
 });

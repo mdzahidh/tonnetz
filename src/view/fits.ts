@@ -6,7 +6,7 @@ import { bluesMoves } from '../models/bluesMoves';
 import { chordOf, type TypedChord } from '../models/chordText';
 import { keyChords, readIn, type Level, type MoveData } from './chordRead';
 import { isDominant, sourcesOf } from '../models/facts';
-import { DECEPTIVE, byUse, is, named } from '../models/moves';
+import { DECEPTIVE, endsOf, holds, is, named } from '../models/moves';
 import { plainMove } from './plainWords';
 import { chordsOf, modeOf, progressionsOf, titleOf } from './progressions';
 import { pcOf, halfStepsUp } from '../models/note';
@@ -30,11 +30,17 @@ function rootWay(a: TypedChord, b: TypedChord, lv: Level): string {
 /** the same chord with or without its 7th: G and G7 */
 const kin = (a: { root: string; notes: string[] }, b: { root: string; notes: string[] }) => pcOf(a.root) === pcOf(b.root) && (a.notes.every(n => b.notes.some(m => pcOf(m) === pcOf(n))) || b.notes.every(n => a.notes.some(m => pcOf(m) === pcOf(n))));
 
-/** in a key: `before` and `after`, null where the song begins or ends there */
+const BELOW: Record<Level, Level | null> = { beginner: null, intermediate: 'beginner', advanced: 'intermediate' };
+/** in a key: `before` and `after`, null where the song begins or ends there. A level offers everything the one before it does, and adds (LVL-2, V2M11) */
 export function fitsIn(key: Key, lv: Level, here: TypedChord, before: TypedChord | null, after: TypedChord | null): Fit[] {
+  const all = fitsAt(key, lv, here, before, after), less = BELOW[lv] ? fitsIn(key, BELOW[lv], here, before, after) : [], had = (f: Fit) => less.some(x => same(x.chord, f.chord));
+  return [...all.filter((f, i) => i < MOST[lv] || had(f)), ...less.filter(f => !all.some(x => same(x.chord, f.chord))).map(({ chord }) => ({ chord, from: before && rootWay(before, chord, lv), into: after && rootWay(chord, after, lv) }))];
+}
+/** what one level finds of itself, all of it */
+function fitsAt(key: Key, lv: Level, here: TypedChord, before: TypedChord | null, after: TypedChord | null): Fit[] {
   if (!before && !after) return [];
-  const ctx = { key, keyName: '', homeName: '', triad: null, row: null }, read = (c: TypedChord | null, dir: 'goes' | 'leads', l: Level = lv) => (c ? readIn(c, ctx, l)[dir] : []);
-  const out = read(before, 'goes'), into = read(after, 'leads'), mild = lv === 'advanced' ? [...read(before, 'goes', 'intermediate'), ...read(after, 'leads', 'intermediate')] : [];
+  const ctx = { key, keyName: '', homeName: '', triad: null, row: null }, read = (c: TypedChord | null, dir: 'goes' | 'leads') => (c ? readIn(c, ctx, lv)[dir] : []);
+  const out = read(before, 'goes'), into = read(after, 'leads');
   const home = !!after && pcOf(after.root) === pcOf(key.tonic) && third(after), fifth = (c: TypedChord) => mod(pcOf(c.root) - pcOf(after!.root), 12) === 7;
   // a progression in use is a reason only where it holds these very chords in a row
   const inRow = (x: TypedChord) => progressionsOf(modeOf(key), lv).find(pr => { const cs = chordsOf(pr, key.tonic), row = [before, x, after].filter((c): c is TypedChord => !!c), ends = Math.max(0, cs.length - row.length + 1);
@@ -45,10 +51,11 @@ export function fitsIn(key: Key, lv: Level, here: TypedChord, before: TypedChord
   const toV = out.some(m => named(m.term, 'Predominant to dominant'));
   const say = (m: MoveData, a: TypedChord, b: TypedChord): string => {
     if (lv === 'beginner') { const w = m.term, plain = plainMove(w, !!(m.landsHome ?? m.home), { dir: m.dir, from: a.name, to: b.name, fromNotes: a.notes, toNotes: b.notes, tonic: key.tonic });
+      if (!holds(w, endsOf(key, a, b))) return rootWay(a, b, lv);
       return cap(/^Its own pull chord/.test(plain) ? `The chord that pulls to ${b.name}` : /^Same job/.test(plain) ? 'A close neighbor' : plain); }
-    // (a level adds and never takes away: where the plain root motion is all this one says, a name the level before had)
-    const by = m.dir === 'out' ? b : a, had = is(m.term, 'moves') ? mild.find(x => x.dir === m.dir && same(x.other, by))?.term : undefined;
-    const t0 = had && !byUse(had) ? had : m.term, t = named(t0, 'Descending fifth') ? 'Down a 5th' : t0;
+    const t = named(m.term, 'Descending fifth') ? 'Down a 5th' : m.term;
+    // (a name matched by the triad, of the chord with its 7th: said only where it is true of these notes: Am → Fmaj7 swaps no one note, V2M13)
+    if (!holds(t, endsOf(key, a, b))) return rootWay(a, b, lv);
     // (a major triad from outside the key falling a 5th is a dominant without its 7th: D before G in C)
     return cap(m.dir === 'in' && named(t, 'Down a 5th') && a.notes.length === 3 && sourcesOf(key, a).some(s => s.is === 'dominant') ? 'Secondary dominant (no 7th)' : t);
   };
@@ -70,16 +77,18 @@ export function fitsIn(key: Key, lv: Level, here: TypedChord, before: TypedChord
   if (after) into.forEach((m, i) => add(chordOf(m.other.name), i + (before ? place(out, m) : 0)));
   // (of a dominant and the same without its 7th, the dominant: one line for one idea)
   let list = found.sort((a, b) => a.at - b.at).filter(f => !found.some(g => g !== f && kin(g.chord, f.chord) && g.chord.notes.length > f.chord.notes.length && /cadence|dominant/i.test(g.into ?? '')));
+  // (a Beginner's F and F7 with the same words: the plain one. V2M13)
+  if (lv === 'beginner') list = list.filter(f => !list.some(g => g !== f && kin(g.chord, f.chord) && g.chord.notes.length < f.chord.notes.length && g.from === f.from && g.into === f.into));
   // where the named moves are few, the key's own chords, by the way their roots go. Not after a dominant 7th, which has somewhere to be
   if (list.length < 3 && before && after && !isDominant(before)) for (const y of keyChords(key)) { const c = y.q === '°' ? null : chordOf(y.root + y.q); if (!c || isPartOf(c, here) || [before, after, ...list.map(f => f.chord)].some(x => pcOf(x.root) === pcOf(c.root))) continue; list.push({ chord: c, from: rootWay(before, c, lv), into: rootWay(c, after, lv), at: 99 }); }
-  list = list.slice(0, MOST[lv]);
   return list.map(({ at: _, ...f }) => f);
 }
 /** in a blues: before one of its three chords, the substitutes players use there; and those of the three that go between. `then`: the
  *  chord after the one after (the ii of I7 is there for the IV7 that follows it, the ii of V7 for the I7) */
 export function fitsInBlues(root: string, lv: Level, here: TypedChord, before: TypedChord | null, after: TypedChord | null, then: TypedChord | null = null): Fit[] {
   const { moves, subs } = bluesMoves(root), named = (n: string) => chordOf(n)!, is = (n: string, c: TypedChord | null) => !!c && same(named(n), c);
-  const own = moves.filter(m => is(m.to.name, after)).flatMap((m): Fit[] => { const way = before && moves.find(x => is(x.from.name, before) && x.to.name === m.from.name); if (before && !way) return [];
+  // (V7 before IV7 is bar 9, on the way home: between I7 and a IV7 that stays, as in bar 4, it is no place for it. V2M13)
+  const own = moves.filter(m => is(m.to.name, after) && (m !== moves[3] || is(moves[0].from.name, then))).flatMap((m): Fit[] => { const way = before && moves.find(x => is(x.from.name, before) && x.to.name === m.from.name); if (before && !way) return [];
     const t = (x: typeof m) => cap(lv === 'beginner' ? x.plain.term : x.term); return [{ chord: named(m.from.name), from: way ? t(way) : null, into: t(m) }]; });
   const others = lv === 'beginner' ? [] : subs.filter(s => is(s.next.name, after) && (s.to === s.next && s.numeral !== 'ii7' || is(s.numeral === 'ii7' ? moves[1].to.name : s.to.name, then)) && (s.numeral !== '♯iv°7' || is(moves[1].from.name, before))).map((s): Fit => ({ chord: named(s.src.name), from: null, into: cap(s.term) }));
   return [...own, ...others].filter(f => ![here, before, after].some(x => x && same(x, f.chord)));

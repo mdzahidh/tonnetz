@@ -49,6 +49,7 @@ export const MOVES = {
   'Subtonic cadence': { when: e => e.home && e.from === 10 && third3(e.a) && minor(e.b), plain: ['The rock way home: from a step below', 'Up a whole step, rock style'], is: ['closes'] },
   'Backdoor cadence': { when: e => e.home && e.from === 10 && isDominant(e.a) && triadOf(e.b) === '', plain: BOTH('The back way home, from a step below'), is: ['closes'] },
   'Phrygian close': { when: e => e.home && e.from === 1 && third3(e.a), plain: BOTH('Home from a half step above'), is: ['closes'] },
+  'Down a half step, home': { when: e => e.home && e.from === 1 && third3(e.a), plain: BOTH('Home from a half step above') },
   'Lydian close': { when: e => e.home && e.from === 2 && third3(e.a), plain: BOTH('Home from a whole step above'), is: ['closes'] },
   'Natural-minor v': { when: e => e.home && e.from === 7 && minor(e.a), plain: BOTH('Back home, gently') },
   'Leading-tone chord': { when: e => e.home && e.from === 11 && low(e.a), plain: ['Steps up into home', 'Steps up into the next chord'], is: ['pulls', 'leads'] },
@@ -92,7 +93,7 @@ export const MOVES = {
   'Aeolian cadence (♭VI–♭VII–I)': { when: at([8], [10]), plain: BOTH('Up a whole step, rock style') }, 'Up a whole step to ♭VII': { when: at([8], [10]), plain: BOTH('Up a whole step, rock style'), is: ['moves'] },
   'Plagal motion': { when: go(7), plain: BOTH('The “amen” move: a soft landing') }, 'V back to IV': { when: at([7], [5]), plain: BOTH('Down to the 4 chord, the rock way') }, 'Modal mixture': { when: e => e.up === 0 && third3(e.a) && minor(e.b), plain: BOTH('Turns minor: a darker shade') },
   'Relative major': { when: e => e.up === 3, plain: BOTH('Its relative: most notes shared, other mood') }, 'Relative minor': { when: e => e.up === 9, plain: BOTH('Its relative: most notes shared, other mood') },
-  'Parallel major': { when: go(0), plain: BOTH('Same root, other mood') }, 'Parallel minor': { when: go(0), plain: BOTH('Same root, other mood') }, 'Leading-tone exchange': { when: go(4, 8), plain: BOTH('Swap one note: a close neighbor') },
+  'Parallel major': { when: go(0), plain: BOTH('Same root, other mood') }, 'Parallel minor': { when: go(0), plain: BOTH('Same root, other mood') }, 'Leading-tone exchange': { when: e => go(4, 8)(e) && e.a.notes.length === 3 && e.b.notes.length === 3, plain: BOTH('Swap one note: a close neighbor') },
   // ---- the blues
   'plagal motion (blues)': { when: at([5], [0]), plain: ['Back home from the 4 chord, blues style', 'Back to the home chord, blues style'] }, 'V7 back to IV7 (blues)': { when: at([7], [5]), plain: BOTH('Down to the 4 chord, blues style') },
   'dominant resolution (blues)': { when: at([7], [0]), plain: BOTH('Home, blues style') }, 'to the IV7 (blues)': { when: at([0], [5]), plain: BOTH('To the 4 chord, blues style') }, 'to the V7 (blues)': { when: at([0], [7]), plain: BOTH('To the tension chord, blues style') },

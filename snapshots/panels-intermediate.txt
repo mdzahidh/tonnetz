@@ -38,11 +38,12 @@ Chords that come before it in C major: the key’s own first, then those from ou
   + F7 | IV7 → I | plagal motion (blues)
   + B°7 | vii°7 → I | Leading-tone diminished 7th
   + B7 | Deceptive resolution
+  + D♭maj7 | ♭IImaj7 → I | Down a half step, home
   + A♭ | ♭VI → I | Borrowed ♭VI home (chromatic mediant)
   + B♭7 | ♭VII7 → I | Backdoor cadence
   + D | II → I | in I–III–IV–II | soul
   + F♯°7 | ♯iv°7 → I | in I–I7–IV7–♯iv°7–I–V7 | blues, gospel
-9 more
+10 more
 Stands in for
 Chords that can do the same job: swap one in for variety.
   Em | iii | Also tonic, 2 notes shared | keeps E–G · C → B (−1)
@@ -1857,11 +1858,12 @@ Chords that come before it in E♭ major: the key’s own first, then those from
   + A♭7 | IV7 → I | plagal motion (blues)
   + D°7 | vii°7 → I | Leading-tone diminished 7th
   + D7 | Deceptive resolution
+  + F♭maj7 | ♭IImaj7 → I | Down a half step, home
   + C♭ | ♭VI → I | Borrowed ♭VI home (chromatic mediant)
   + D♭7 | ♭VII7 → I | Backdoor cadence
   + F | II → I | in I–III–IV–II | soul
   + A°7 | ♯iv°7 → I | in I–I7–IV7–♯iv°7–I–V7 | blues, gospel
-9 more
+10 more
 Stands in for
 Chords that can do the same job: swap one in for variety.
   Gm | iii | Also tonic, 2 notes shared | keeps G–B♭ · E♭ → D (−1)
@@ -3663,9 +3665,10 @@ Chords that come before it in F♯ minor: the key’s own first, then those from
   + D | ♭VI → i | in i–♭III–♭VII–♭VI | pop, rock, folk
   + A | ♭III → i | in i–♭VI–♭III | blues, pop, rock
   + B7 | IV7 → i | Dorian IV back to i
+  + Gmaj7 | ♭IImaj7 → i | Down a half step, home
   + B | IV → i | Dorian IV back to i
   + F♯m6 | i6 → i | in i–i(maj7)–i7–i6 | jazz, pop, film
-6 more
+7 more
 Stands in for
 Chords that can do the same job: swap one in for variety.
   A | ♭III | Also tonic, 2 notes shared | keeps A–C♯ · F♯ → E (−2)
@@ -4809,7 +4812,7 @@ Where it goes
 Common chords to play next.
   C♯ | i6 → V | To the dominant | Home straight to the dominant; a phrase that stops on V is a half cadence. | keeps C♯ · F♯ → E♯ (−1), A → G♯ (−1), D♯ → C♯ (−2)
   Bm | i6 → iv | Tonic to subdominant | Home to the subdominant. | keeps F♯ · A → B (+2), C♯ → D (+1), D♯ → D (−1)
-  D | i6 → ♭VI | Leading-tone exchange | The 5th rises a half step and two notes stay. | keeps F♯–A · C♯ → D (+1), D♯ → D (−1)
+  D | i6 → ♭VI | Down a 3rd | The root falls a major 3rd. | keeps F♯–A · C♯ → D (+1), D♯ → D (−1)
   E | i6 → ♭VII | Down a whole step | The bass steps down a whole step: the first step of the Andalusian cadence i–♭VII–♭VI–V. | the Andalusian descent begins: home steps down a whole step | F♯ → E (−2), A → G♯ (−1), C♯ → B (−2), D♯ → E (+1)
   A | i6 → ♭III | Relative major | The same seven notes, re-rooted on the brighter chord. | brightening: same seven notes, re-rooted | keeps A–C♯ · F♯ → E (−2), D♯ → E (+1)
   + C♯m | i6 → v | Tonic to minor dominant
@@ -4947,9 +4950,10 @@ Chords that come before it in A minor: the key’s own first, then those from ou
   + F | ♭VI → i | in i–♭III–♭VII–♭VI | pop, rock, folk
   + C | ♭III → i | in i–♭VI–♭III | blues, pop, rock
   + D7 | IV7 → i | Dorian IV back to i
+  + B♭maj7 | ♭IImaj7 → i | Down a half step, home
   + D | IV → i | Dorian IV back to i
   + Am6 | i6 → i | in i–i(maj7)–i7–i6 | jazz, pop, film
-6 more
+7 more
 Stands in for
 Chords that can do the same job: swap one in for variety.
   C | ♭III | Also tonic, 2 notes shared | keeps C–E · A → G (−2)
@@ -6093,7 +6097,7 @@ Where it goes
 Common chords to play next.
   E | i6 → V | To the dominant | Home straight to the dominant; a phrase that stops on V is a half cadence. | keeps E · A → G♯ (−1), C → B (−1), F♯ → E (−2)
   Dm | i6 → iv | Tonic to subdominant | Home to the subdominant. | keeps A · C → D (+2), E → F (+1), F♯ → F (−1)
-  F | i6 → ♭VI | Leading-tone exchange | The 5th rises a half step and two notes stay. | keeps A–C · E → F (+1), F♯ → F (−1)
+  F | i6 → ♭VI | Down a 3rd | The root falls a major 3rd. | keeps A–C · E → F (+1), F♯ → F (−1)
   G | i6 → ♭VII | Down a whole step | The bass steps down a whole step: the first step of the Andalusian cadence i–♭VII–♭VI–V. | the Andalusian descent begins: home steps down a whole step | A → G (−2), C → B (−1), E → D (−2), F♯ → G (+1)
   C | i6 → ♭III | Relative major | The same seven notes, re-rooted on the brighter chord. | brightening: same seven notes, re-rooted | keeps C–E · A → G (−2), F♯ → G (+1)
   + Em | i6 → v | Tonic to minor dominant

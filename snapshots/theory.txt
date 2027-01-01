@@ -47,7 +47,7 @@ the ⓘ popups | bluesMoves, key C | 7c370d95
 the ⓘ popups | chordScale, key C | 7c370d95
 the ⓘ popups | avoidNote, key C | 7c370d95
 the ⓘ popups | pentatonic, key C | 5a2b1a25
-the chord panel | C in C | c5a56ab9
+the chord panel | C in C | ee291f83
 the two-chord page | C in C | 9c2ae922
 what else fits here | C in C | 85deef07
 the neck | C in C | 67849c49
@@ -99,7 +99,7 @@ the chord panel | Csus4 in C | 1d624031
 the two-chord page | Csus4 in C | f78c5cf5
 what else fits here | Csus4 in C | 85deef07
 the neck | Csus4 in C | 8a887cb2
-the chord panel | A♭ in C | c260c31d
+the chord panel | A♭ in C | 7a7b4727
 the two-chord page | A♭ in C | 6aeae9f7
 what else fits here | A♭ in C | 85deef07
 the neck | A♭ in C | 201d5d8c
@@ -240,13 +240,13 @@ the ⓘ popups | bluesMoves, key Am | 7c370d95
 the ⓘ popups | chordScale, key Am | 7c370d95
 the ⓘ popups | avoidNote, key Am | 7c370d95
 the ⓘ popups | pentatonic, key Am | 00a6f088
-the chord panel | C in Am | 544e5ae9
+the chord panel | C in Am | b690840d
 the two-chord page | C in Am | c4aa8658
-what else fits here | C in Am | 7044b6bc
+what else fits here | C in Am | e3621e0c
 the neck | C in Am | b84d2ac8
 the chord panel | Dm in Am | 795f28f7
 the two-chord page | Dm in Am | 29bcfbe9
-what else fits here | Dm in Am | c8e39d61
+what else fits here | Dm in Am | a6d3603e
 the neck | Dm in Am | aae70d5e
 the chord panel | Em in Am | cd746ddf
 the two-chord page | Em in Am | 883fe9da
@@ -254,13 +254,13 @@ what else fits here | Em in Am | 93504c4f
 the neck | Em in Am | 676da0a8
 the chord panel | F in Am | 6b919b4a
 the two-chord page | F in Am | fa948031
-what else fits here | F in Am | d87dacef
+what else fits here | F in Am | b410c831
 the neck | F in Am | e67576f9
-the chord panel | G in Am | 95aacf91
+the chord panel | G in Am | 0f358be0
 the two-chord page | G in Am | f11dde82
 what else fits here | G in Am | 93504c4f
 the neck | G in Am | 59d6fb7b
-the chord panel | Am in Am | 8e9de7e1
+the chord panel | Am in Am | 235062af
 the two-chord page | Am in Am | c04e1f6e
 what else fits here | Am in Am | 93504c4f
 the neck | Am in Am | 167b21d5
@@ -270,11 +270,11 @@ what else fits here | G7 in Am | 93504c4f
 the neck | G7 in Am | 4ea1b97e
 the chord panel | Cmaj7 in Am | d5b5cd24
 the two-chord page | Cmaj7 in Am | 1cd87f66
-what else fits here | Cmaj7 in Am | 7044b6bc
+what else fits here | Cmaj7 in Am | e3621e0c
 the neck | Cmaj7 in Am | aabff2f3
 the chord panel | Fmaj7 in Am | a9a74cd8
 the two-chord page | Fmaj7 in Am | 344a0cdc
-what else fits here | Fmaj7 in Am | d87dacef
+what else fits here | Fmaj7 in Am | b410c831
 the neck | Fmaj7 in Am | 20adb44e
 the chord panel | Dm7 in Am | fdfaaea1
 the two-chord page | Dm7 in Am | d6a06c04
@@ -428,7 +428,7 @@ the chord panel | Em in F | f1a0dd63
 the two-chord page | Em in F | 90be65e7
 what else fits here | Em in F | 8aded2a3
 the neck | Em in F | 48f9a7ea
-the chord panel | F in F | 0f73f73e
+the chord panel | F in F | 786a04f8
 the two-chord page | F in F | 665f0d34
 what else fits here | F in F | 8aded2a3
 the neck | F in F | a2dd1927
@@ -468,7 +468,7 @@ the chord panel | Csus4 in F | bd659b1c
 the two-chord page | Csus4 in F | 81b1f74f
 what else fits here | Csus4 in F | 8aded2a3
 the neck | Csus4 in F | f27b155e
-the chord panel | A♭ in F | 18d46809
+the chord panel | A♭ in F | 8e7b8151
 the two-chord page | A♭ in F | 62d729cc
 what else fits here | A♭ in F | 8aded2a3
 the neck | A♭ in F | 0d91e341
@@ -611,59 +611,59 @@ the ⓘ popups | avoidNote, key Em | 7c370d95
 the ⓘ popups | pentatonic, key Em | f0dd9a01
 the chord panel | C in Em | 41292807
 the two-chord page | C in Em | 8398763a
-what else fits here | C in Em | 1ff09fb7
+what else fits here | C in Em | 62b5b922
 the neck | C in Em | 785d6366
 the chord panel | Dm in Em | 4b5dd3c3
 the two-chord page | Dm in Em | a272642a
-what else fits here | Dm in Em | 6c0ea6a7
+what else fits here | Dm in Em | c1563d1a
 the neck | Dm in Em | 3893e749
-the chord panel | Em in Em | a6b0f001
+the chord panel | Em in Em | b0c66691
 the two-chord page | Em in Em | 5a0b2845
-what else fits here | Em in Em | 6c0ea6a7
+what else fits here | Em in Em | c1563d1a
 the neck | Em in Em | 9463b90e
 the chord panel | F in Em | 6ace596f
 the two-chord page | F in Em | ed8d2b41
-what else fits here | F in Em | 6c0ea6a7
+what else fits here | F in Em | c1563d1a
 the neck | F in Em | 0e013da8
-the chord panel | G in Em | 46e53b93
+the chord panel | G in Em | 08cead4e
 the two-chord page | G in Em | 01b2588f
-what else fits here | G in Em | 6c0ea6a7
+what else fits here | G in Em | c1563d1a
 the neck | G in Em | 40df405a
 the chord panel | Am in Em | d99b0984
 the two-chord page | Am in Em | febb7639
-what else fits here | Am in Em | f1828af3
+what else fits here | Am in Em | 9e67d2bc
 the neck | Am in Em | 38ba6cbb
 the chord panel | G7 in Em | a6153b34
 the two-chord page | G7 in Em | 1481f9e2
-what else fits here | G7 in Em | 6c0ea6a7
+what else fits here | G7 in Em | c1563d1a
 the neck | G7 in Em | f49050af
 the chord panel | Cmaj7 in Em | cfa9d958
 the two-chord page | Cmaj7 in Em | 494b2c9d
-what else fits here | Cmaj7 in Em | 1ff09fb7
+what else fits here | Cmaj7 in Em | 62b5b922
 the neck | Cmaj7 in Em | 382d9d9a
-the chord panel | Fmaj7 in Em | 5a33857f
-the two-chord page | Fmaj7 in Em | 502787bc
-what else fits here | Fmaj7 in Em | 6c0ea6a7
+the chord panel | Fmaj7 in Em | e70ab061
+the two-chord page | Fmaj7 in Em | ec42d33b
+what else fits here | Fmaj7 in Em | c1563d1a
 the neck | Fmaj7 in Em | 0a19a158
 the chord panel | Dm7 in Em | 2ae43852
 the two-chord page | Dm7 in Em | 6115bd22
-what else fits here | Dm7 in Em | 6c0ea6a7
+what else fits here | Dm7 in Em | c1563d1a
 the neck | Dm7 in Em | 4e547da7
 the chord panel | Bø7 in Em | 6496be9a
 the two-chord page | Bø7 in Em | d13f04ce
-what else fits here | Bø7 in Em | 6c0ea6a7
+what else fits here | Bø7 in Em | c1563d1a
 the neck | Bø7 in Em | 2979b9ae
 the chord panel | E7 in Em | 236955ce
 the two-chord page | E7 in Em | 7a1f9226
-what else fits here | E7 in Em | 6c0ea6a7
+what else fits here | E7 in Em | c1563d1a
 the neck | E7 in Em | 67a9ed52
 the chord panel | Csus4 in Em | 0ca99152
 the two-chord page | Csus4 in Em | b4c3df82
-what else fits here | Csus4 in Em | 6c0ea6a7
+what else fits here | Csus4 in Em | c1563d1a
 the neck | Csus4 in Em | d923ec9f
 the chord panel | A♭ in Em | 2a8f28e1
 the two-chord page | A♭ in Em | 9b627a64
-what else fits here | A♭ in Em | 6c0ea6a7
+what else fits here | A♭ in Em | c1563d1a
 the neck | A♭ in Em | bb605f65
 the chord panel | D7 in Em | 8076fbc4
 the two-chord page | D7 in Em | 34cdc3f4
@@ -671,7 +671,7 @@ what else fits here | D7 in Em | ef2743a2
 the neck | D7 in Em | a7b1f905
 the chord panel | A♭maj7 in Em | 16b54198
 the two-chord page | A♭maj7 in Em | 37e23cde
-what else fits here | A♭maj7 in Em | 6c0ea6a7
+what else fits here | A♭maj7 in Em | c1563d1a
 the neck | A♭maj7 in Em | c50bee84
 the note panel | C in Em | f5fb86ce
 the note panel | D in Em | 6091a4c9
@@ -787,55 +787,55 @@ the ⓘ popups | avoidNote, key D♭ | 7c370d95
 the ⓘ popups | pentatonic, key D♭ | 46d89da2
 the chord panel | C in D♭ | 99b852a3
 the two-chord page | C in D♭ | 9c58f8eb
-what else fits here | C in D♭ | a125e8ac
+what else fits here | C in D♭ | 13ec7a31
 the neck | C in D♭ | 05d23d91
 the chord panel | Dm in D♭ | 11421933
 the two-chord page | Dm in D♭ | 2db76f8e
-what else fits here | Dm in D♭ | a125e8ac
+what else fits here | Dm in D♭ | 13ec7a31
 the neck | Dm in D♭ | 7f405bd8
 the chord panel | Em in D♭ | afca58c5
 the two-chord page | Em in D♭ | 199eb895
-what else fits here | Em in D♭ | a125e8ac
+what else fits here | Em in D♭ | 13ec7a31
 the neck | Em in D♭ | d0131597
 the chord panel | F in D♭ | 37dc98f6
 the two-chord page | F in D♭ | a68226a4
-what else fits here | F in D♭ | a125e8ac
+what else fits here | F in D♭ | 13ec7a31
 the neck | F in D♭ | 653e53cb
 the chord panel | G in D♭ | 84fcce6e
 the two-chord page | G in D♭ | c4724713
-what else fits here | G in D♭ | a125e8ac
+what else fits here | G in D♭ | 13ec7a31
 the neck | G in D♭ | 9db3d4a1
 the chord panel | Am in D♭ | 46f7d514
 the two-chord page | Am in D♭ | d468e43a
-what else fits here | Am in D♭ | a125e8ac
+what else fits here | Am in D♭ | 13ec7a31
 the neck | Am in D♭ | bc561649
 the chord panel | G7 in D♭ | 0ddf30a9
 the two-chord page | G7 in D♭ | 3b54815f
-what else fits here | G7 in D♭ | a125e8ac
+what else fits here | G7 in D♭ | 13ec7a31
 the neck | G7 in D♭ | 20863552
 the chord panel | Cmaj7 in D♭ | 4a0de776
 the two-chord page | Cmaj7 in D♭ | 863015ba
-what else fits here | Cmaj7 in D♭ | a125e8ac
+what else fits here | Cmaj7 in D♭ | 13ec7a31
 the neck | Cmaj7 in D♭ | e0b4a892
 the chord panel | Fmaj7 in D♭ | 110fa542
 the two-chord page | Fmaj7 in D♭ | d75fb005
-what else fits here | Fmaj7 in D♭ | a125e8ac
+what else fits here | Fmaj7 in D♭ | 13ec7a31
 the neck | Fmaj7 in D♭ | c7380834
 the chord panel | Dm7 in D♭ | 8184e6ca
 the two-chord page | Dm7 in D♭ | 263cb759
-what else fits here | Dm7 in D♭ | a125e8ac
+what else fits here | Dm7 in D♭ | 13ec7a31
 the neck | Dm7 in D♭ | 01e729e2
 the chord panel | Bø7 in D♭ | 5c677f11
 the two-chord page | Bø7 in D♭ | 50f75ccb
-what else fits here | Bø7 in D♭ | a125e8ac
+what else fits here | Bø7 in D♭ | 13ec7a31
 the neck | Bø7 in D♭ | 7050d206
 the chord panel | E7 in D♭ | 43e6db46
 the two-chord page | E7 in D♭ | ed0f398a
-what else fits here | E7 in D♭ | a125e8ac
+what else fits here | E7 in D♭ | 13ec7a31
 the neck | E7 in D♭ | 6a1a4c0c
 the chord panel | Csus4 in D♭ | 89acf0ac
 the two-chord page | Csus4 in D♭ | f15550ba
-what else fits here | Csus4 in D♭ | a125e8ac
+what else fits here | Csus4 in D♭ | 13ec7a31
 the neck | Csus4 in D♭ | cbe46515
 the chord panel | A♭ in D♭ | e2dda3dc
 the two-chord page | A♭ in D♭ | a1753620
@@ -843,7 +843,7 @@ what else fits here | A♭ in D♭ | b537b0e0
 the neck | A♭ in D♭ | 572ef59d
 the chord panel | D7 in D♭ | b18aa5ce
 the two-chord page | D7 in D♭ | de6ffc09
-what else fits here | D7 in D♭ | a125e8ac
+what else fits here | D7 in D♭ | 13ec7a31
 the neck | D7 in D♭ | 40910641
 the chord panel | A♭maj7 in D♭ | 2af07bcd
 the two-chord page | A♭maj7 in D♭ | aedbf5f6
