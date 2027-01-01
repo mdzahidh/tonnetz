@@ -100,6 +100,9 @@ const MOVABLE_FINGERS: [Frets, string][] = [
   // x35545: 1 3 3 2 4), so that every grip on the list can be held
   // (F312: the little finger across the top two, C7♯5♯9 x32344)
   [[x, 0, -1, 0, 1, 1], '-21344'],
+  // (V2T17: the three-finger E-form 7th and m7 with their 5th on top, G7 3x3433 and Gm7 3x3333: the index
+  // laid over the top two strings, 2 x 3 4 1 1, and the ring over the top four, 2 x 3 3 3 3. Worked out from the hand: no method's own numbers found)
+  [[0, x, 0, 1, 0, 0], '2-3411'], [[0, x, 0, 0, 0, 0], '2-3333'],
   [[x, 0, 2, 2, 2, 2], '-13333'], [[0, 2, 2, 1, 2, 0], '133241'], [[x, 0, 2, 2, 1, 2], '-13324'],
 ];
 /** the fingers taught for a grip, where the list gives them ('---134'), else null */

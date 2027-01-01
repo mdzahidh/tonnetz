@@ -201,6 +201,8 @@ describe('RNA5, RNA6, RNA8: grips and fingerings, as methods teach them', () => 
   });
   // (320202, Gmaj9: as the G family is held, middle, index, then ring and little on the treble side, RR2F8)
   const F: [string, string][] = [['3x333x', '2-333-'], ['x32333', '-21333'], ['8-10-8-9-8-9', '131214'], ['320202', '21-3-4'],
+    // V2T17: the three-finger forms with the 5th on top
+    ['3x3433', '2-3411'], ['5x5655', '2-3411'], ['3x3333', '2-3333'],
     // RNA11: as the charts give them
     ['xxx557', '---113'], ['x-x-10-12-10-12', '--1314'], ['022200', '-234--'], ['xx0230', '---13-'], ['x32033', '-21-34']];
   for (const [fr, want] of F) it(`${fr} is fingered ${want}`, () => expect(fingers(fr)).toBe(want));
