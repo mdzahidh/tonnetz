@@ -19,7 +19,7 @@ const num = (v: string) => { const [a = 0, b = 0] = v.split('.').map(Number); re
 export const unseen = (log: Release[], seen: string | null, usedBefore: boolean): Release[] => (seen === null && !usedBefore ? [] : log.filter(r => num(r.version) > num(seen ?? '0.1')));
 
 /** where the app runs and the one thing it sends (PLAT-5, PLAT-6, F381), in the README's words */
-export const PRIVACY = { where: 'Tonnetz runs only in your browser, on your own computer.', rest: 'Your songs and files stay there, unless you share them. The only thing it sends on its own is an anonymous count of visits, and of how often the book, a view or a level is opened, by Umami, without cookies.' };
+export const PRIVACY = { where: 'Tonnetz has no server: it runs fully locally, in your browser.', rest: 'Your songs and settings are stored there too. The only thing it sends is an anonymous usage count (Umami, no cookies), never your music.' };
 /** the card: the newest entry, or `all`; `close` and `more`: its ✕ and "Earlier versions" */
 export function releaseCard(all: boolean, close: () => void, more: () => void): HTMLElement {
   const x = closeButton('Close what is new'), b = H('button', { type: 'button', class: 'linklike' }, 'Earlier versions'); x.addEventListener('click', close); b.addEventListener('click', more);

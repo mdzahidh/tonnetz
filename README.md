@@ -16,7 +16,7 @@ Safari or Chrome. Nothing to install, no account.
 **This is version 0.2 (beta).** It is ready to use, and still growing: some things will change, and what you tell us will shape
 them.
 
-**It runs in your browser, on your own computer.** No server behind it, no account, no cookies. [Your privacy](#your-privacy)
+**No server: it runs fully locally, in your browser.** No account, no cookies. [Your privacy](#your-privacy)
 
 ![The Key view in C major: a song in the Composer with G7 chosen, its move to C drawn note by note on the map, told in the panel, and finger by finger on the neck](docs/images/key-view.png)
 
@@ -133,9 +133,9 @@ Found something wrong, or have an idea? Use **Send feedback** in the app.
 
 ## Your privacy
 
-**Tonnetz runs only in your browser, on your own computer.** Your songs and files stay there, unless you share them. The only thing it sends on its own is an anonymous count of visits, and of how often the book, a view or a level is opened, by Umami, without cookies.
+**Tonnetz has no server: it runs fully locally, in your browser.** Your songs and settings are stored there too. The only thing it sends is an anonymous usage count (Umami, no cookies), never your music.
 
-- **Never counted:** your music, or anything you type, pick or play.
+- **Counted:** visits, and how often the book, a view or a level is opened. Nothing you type, pick or play.
 - **Shared only by you:** a link you copy holds its song. **Send feedback** opens a form at Google with a link to what you were
   looking at already filled in; nothing reaches us until you press Submit.
 - **Keep a copy:** a browser may clear what it keeps, so save all your songs in one file now and then, from **Your songs**.
