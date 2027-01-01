@@ -188,7 +188,7 @@ A search on the fretted frequencies with a tolerance gives **wrong answers** and
   as chord-with-root has it. Built so. -->
 
 **Reuse.** `figures/harmonicRows.ts` for the rows and the pitch line; the chord's notes can be shown beside the
-figure with the app's chord grid (`src/view/grips.ts`); the sound with several voices.
+figure with the app's chord grid (`src/models/grips.ts`); the sound with several voices.
 **Later chapters** (12, 13, 20) will ask for presets with harmonic 7 (4 : 5 : 6 : 7); those are given as ratios,
 like the rest.
 
@@ -833,7 +833,7 @@ a major 3rd, one finger changing strings); from C, x32000 changes C4 to B3 and x
 x02010 changes A3 to G3 and leaves G3 C4 E4 on the top three strings; the walking line is A3, G♯3, G3 on the G
 string (frets 2, 1, 0), then F♯3, F3 on the D string (frets 4, 3).
 
-**Reuse.** `src/view/grips.ts` and the chord-grid drawing.
+**Reuse.** `src/models/grips.ts` and the chord-grid drawing.
 
 ### `key-chords` (10a) · stepped; the map's own drawing
 

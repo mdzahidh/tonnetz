@@ -36,7 +36,7 @@ export function claims(text: string): { read: number; wrong: string[] } {
   say(`${T} and ${X} share (one|two|three) notes?`, m => shared(any(m[1]), any(m[2])) === COUNT[m[3]]);
   say(`${T} shares (one|two|three) notes? with ${X}`, m => shared(any(m[1]), any(m[3])) === COUNT[m[2]]);
   // the notes of a named chord: "G7 (G B D F)", "Am is A C E", "B°7 = B D F A♭"
-  say(`(?<![A-Za-z♯♭/])(${N}${SYM})(?: \\(| is | = |: )(${N}(?:[ –·]{1,3}${N}){2,4})(?![A-Za-z♯♭]| ?[–·] ?[A-G])`, m => { const c = chord(m[1]), ns = m[2].match(new RegExp(N, 'gu'))!.map(pc); return ns.length !== c.tones.length ? null : c.tones.every(t => ns.includes(mod(c.at + t))); });
+  say(`(?<![A-Za-z♯♭/]|the )(${N}${SYM})(?: \\(| is | = |: )(${N}(?:[ –·]{1,3}${N}){2,4})(?![A-Za-z♯♭]| ?[–·] ?[A-G])`, m => { const c = chord(m[1]), ns = m[2].match(new RegExp(N, 'gu'))!.map(pc); return ns.length !== c.tones.length ? null : c.tones.every(t => ns.includes(mod(c.at + t))); });
   // "G7’s 3rd, B", "B, G7’s 3rd", "B is the 3rd of G7"
   say(`(?<![A-Za-z♯♭/])(${N}${SYM})’s (root|3rd|5th|7th|♭7|♭3|♭5), (${N})${END}`, m => MEMBER[m[2]].some(t => chord(m[1]).tones.includes(t) && mod(chord(m[1]).at + t) === pc(m[3])));
   say(`(?<![A-Za-z♯♭/])(${N}) is the (root|3rd|5th|7th|♭7|♭3|♭5) of (${N}${SYM})${END}`, m => MEMBER[m[2]].some(t => mod(chord(m[3]).at + t) === pc(m[1])));
@@ -45,5 +45,32 @@ export function claims(text: string): { read: number; wrong: string[] } {
   // "3/2 (702¢)", "7/4 = 968.8¢": within the last figure written, an octave or so as it stands
   say(`(?<![\\d/])(\\d{1,4})/(\\d{1,4})(?: is| lies at| =| \\(|,) ?(\\d+(?:\\.\\d+)?)¢`, m => { const c = 1200 * Math.log2(+m[1] / +m[2]), dp = m[3].split('.')[1]?.length ?? 0, at = 12 * Math.log2(+m[1] / +m[2]), off = Math.abs(at - Math.round(at)) * 100;
     return [c, off].some(x => Math.abs(x - +m[3]) <= 0.5 * 10 ** -dp + 0.05); });
+  // ---- what the book and the articles say (F337)
+  const LIST = `${N}(?:,? and |, | |–|-| · )`, list = (x: string) => x.match(new RegExp(N, 'gu'))!.map(pc), IVAL: Record<string, number> = { 'half step': 1, 'whole step': 2, 'minor 2nd': 1, 'major 2nd': 2, 'minor 3rd': 3, 'major 3rd': 4, '4th': 5, 'perfect 4th': 5, tritone: 6, '5th': 7, 'perfect 5th': 7, 'minor 6th': 8, 'major 6th': 9, 'minor 7th': 10, 'major 7th': 11, octave: 0 }, IV = `(${Object.keys(IVAL).sort((a, b) => b.length - a.length).join('|')})`;
+  // "C7 is C, E, G and B♭", "C7 has C E G B♭", "AmMaj7 is A C E G♯"
+  // (a bare letter with a comma after it begins a list of chords or notes, not a chord's spelling)
+  say(`(?<![A-Za-z♯♭/–] ?|[A-G][♯♭]?,? (?:and )?)(${N}${SYM}|${N}mMaj7)( is| has| holds|,| \\()(?: the notes)? ((?:${LIST}){2,4}${N})(?![A-Za-z♯♭’/]|[–-]| ?→|:|,? (?:and )?[A-G][♯♭]?(?:m|7|${'°'})?[ ,.])`, m => { if (m[2] === ',' && m[1].length < 3) return null; const c = chord(m[1]), ns = list(m[3]); return ns.length !== c.tones.length ? null : c.tones.every(t => ns.includes(mod(c.at + t))); });
+  // a grip beside its chord: "C (x32010)", "G7 320001", "(x46664) is C♯": it sounds only the chord's notes, a shell leaving some out
+  const OPEN = [4, 9, 2, 7, 11, 4], GRIP = '([x0-9]{6})(?![0-9a-zA-Z.])', grip = (g: string) => [...g].flatMap((f, i) => (f === 'x' ? [] : [mod(OPEN[i] + +f)])), plays = (name: string, g: string) => { const c = chord(name), own = c.tones.map(t => mod(c.at + t)); return g.replace(/x/g, '').length < 2 ? null : grip(g).every(x => own.includes(x)); };
+  say(`(?<![A-Za-z♯♭/–→] ?|[A-G][♯♭]? )(${N}${SYM})(?:,| is| at| as| \\()? ?\`?${GRIP}`, m => plays(m[1], m[2]));
+  // "I–IV–V–I is C–F–G–C in C", "ii–V–I in C: Dm–G–C"
+  const SEQ = `(${ROM}(?:–${ROM}){1,7})`, CHS = `(${N}${SYM}(?:–${N}${SYM}){1,7})`, same = (r: string, c: string, k: string) => { const rs = r.split('–'), cs = c.split('–'); return rs.length !== cs.length ? null : rs.every((x, i) => mod(chord(cs[i]).at - pc(k)) === roman(x).at); };
+  say(`${SEQ} (?:is|are) ${CHS} in (${N})(?: major| minor|m)?(?![a-z])`, m => same(m[1], m[2], m[3])); say(`${SEQ} in (${N})(?: major| minor|m)?(?: is|:|,| \\() ?${CHS}`, m => same(m[1], m[3], m[2]));
+  // "E is a major 3rd above C", "a 5th above C is G", "G, a 5th above C", "from C up to E is a major 3rd", "C to E, a major 3rd"
+  const gap = (lo: string, hi: string, i: string, over = true) => (over ? mod(pc(hi) - pc(lo)) : mod(pc(lo) - pc(hi))) === IVAL[i];
+  say(`(?<![A-Za-z♯♭/–]|is )(${N})(?: is|,| lies| sits) an? ${IV} (above|over|up from|under|below) (${N})${END}`, m => gap(m[4], m[1], m[2], /above|over|up/.test(m[3])));
+  say(`an? ${IV} (above|over|up from|under|below|down from) (${N})(?: is|, | \\()(${N})${END}`, m => gap(m[3], m[4], m[1], /above|over|up/.test(m[2])));
+  say(`(?<![A-Za-z♯♭/–])[Ff]rom (${N}) (up|down) to (${N})(?: is|,) an? ${IV}`, m => gap(m[1], m[3], m[4], m[2] === 'up'));
+  say(`(?<![A-Za-z♯♭/–→] ?)(${N}) to (${N})(?: is|,) an? ${IV}(?! (?:up|down|below|under))`, m => gap(m[1], m[2], m[3]) || gap(m[2], m[1], m[3]));
+  // a pitch and its hertz: "E2, 82.41 Hz", "A4 (440 Hz)": within the last figure written
+  const HZ = (n: string, o: number) => 440 * 2 ** ((12 * (o + 1) + PC[n[0]] + [...n.slice(1)].reduce((a, c) => a + (ACC[c] ?? 0), 0) - 69) / 12);
+  say(`(?<![A-Za-z♯♭])(${N})([1-6])(?:,| is| at| =| \\()(?: at)? ?(\\d+(?:\\.\\d+)?) Hz`, m => Math.abs(HZ(m[1], +m[2]) - +m[3]) <= 0.5 * 10 ** -(m[3].split('.')[1]?.length ?? 0) + 0.005 || null);
+  // "D major has two sharps", "F minor, four flats"
+  const WORD: Record<string, number> = { no: 0, one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7 };
+  say(`(?<![A-Za-z♯♭])(${N}) (major|minor)(?: has|,|:| is written with| \\() (one|two|three|four|five|six|seven|[1-7]) ?(sharps?|flats?|♯|♭)`, m => { const line = 'FCGDAEB'.indexOf(m[1][0]) - 1 + 7 * [...m[1].slice(1)].reduce((a, c) => a + (c === '♯' ? 1 : -1), 0) - (m[2] === 'minor' ? 3 : 0), n = WORD[m[3]] ?? +m[3]; return line === (/sharp|♯/.test(m[4]) ? n : -n); });
+  // "A minor is the relative minor of C", "its relative minor"
+  say(`(?<![A-Za-z♯♭])(${N})(?: minor|m) is (?:the )?relative minor of (${N})${END}`, m => mod(pc(m[2]) - pc(m[1])) === 3);
+  // "C major: C D E F G A B", "A minor has A B C D E F G"
+  say(`(?<![A-Za-z♯♭])(${N}) (major|minor|Dorian|Phrygian|Lydian|Mixolydian|Aeolian|Locrian|Ionian)(?: scale)?(?: is| has|:|,| \\()? ((?:${LIST}){6,7}${N})(?![A-Za-z♯♭])`, m => { const at: Record<string, number> = { major: 0, Ionian: 0, Dorian: 1, Phrygian: 2, Lydian: 3, Mixolydian: 4, minor: 5, Aeolian: 5, Locrian: 6 }, k = at[m[2]], own = MAJ.map((_, i) => mod(MAJ[(i + k) % 7] - MAJ[k] + pc(m[1]))), ns = [...new Set(list(m[3]))]; return ns.length === 7 && ns.every((x, i) => x === own[i]); });
   return { read, wrong };
 }

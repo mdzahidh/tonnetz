@@ -1,5 +1,5 @@
-// A chord in a key: its chord scale, avoid notes and triads over the root (src/view/chordScale.ts), and its
-// guitar voicings (src/view/voicings.ts).
+// A chord in a key: its chord scale, avoid notes and triads over the root (src/models/chordScale.ts), and its
+// guitar voicings (src/models/voicings.ts).
 import { describe, expect, it } from 'vitest';
 import { mod } from '../src/core/cd';
 import { chordScale, triadsOver, bluesChordScale } from '../src/models/chordScale';

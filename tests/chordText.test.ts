@@ -1,4 +1,4 @@
-// A chord typed as plain text (src/view/chordText.ts).
+// A chord typed as plain text (src/models/chordText.ts).
 import { describe, expect, it } from 'vitest';
 import { fret } from '../src/core/cd';
 import { CHORD_TYPES, chordOn } from '../src/models/chordTypes';

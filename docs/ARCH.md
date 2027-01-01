@@ -13,6 +13,7 @@ shows is computed in the browser from the modules below and from data bundled at
 ```
 index.html → src/view/main.ts
                ├── src/core/      the locked model: pure TypeScript, no DOM
+               ├── src/models/    what a note, a key, a chord, a move, a pitch and a shape are: pure, asked by all
                ├── src/view/*.ts  theory read in a home key (pure), and the SVG UI
                ├── src/kb/*.md    the knowledge base, bundled as text
                └── src/book/      the book's chapters (Markdown, bundled), their figures and sound
@@ -47,28 +48,43 @@ Three rules hold the structure together:
 | `physics.ts` | The key-story maths, a port of `reference/key-story/physics.mjs` |
 | `keyStory.ts` | The key-story data's shapes and helpers |
 
-**Theory read in a home key (pure, in `src/view/`)**
+**The models (`src/models/`, D9): what everything else asks**
+
+Pure, each leaning only on the core and on those above it in this table. The views, the Composer, the book and its figures, and whoever writes a sentence (`bin/ask`) go by them; none keeps a
+table of notes, a scale, a numeral or a tuning of its own (`tests/layers.test.ts`), and `tests/models.test.ts` works each out a second time on the line of 5ths.
+
+| File | What it holds |
+|---|---|
+| `note.ts` | The written note: a letter and its accidentals, the fret it is, and the two counts between notes, letters and half steps. The tables of the twelve names, a plain name for an odd one, a note's degree above a root |
+| `scales.ts` | The scales and the key: its name, its notes each on its letter, its signature, its pitches; the minor scales; the four modes that can be home besides major and minor: degree, home chord, scale, the note that makes each |
+| `numerals.ts` | Roman numerals in the one count, written (`numeralFor`, `numeralAt`) and read (`partsOfNumeral`) |
+| `pitch.ts` | Register: a note at its octave, by its MIDI number, its name (C♭4 and B3 are one fret), its hertz; the strings of the guitar |
+| `chordTypes.ts` | The chord types by name: symbol, formula, notes by letter and half steps, place on the lattice |
+| `chordText.ts` | A typed chord symbol or note list, read and placed on the lattice; notes that spell no named chord are marked `unnamed`, a slash bass that is not a chord tone `foreignBass` |
+| `facts.ts` | What is true of a chord in a home, worked out from the notes alone, counted from home (D9): in the key or not, its job, home, a dominant, why it is there. The only place any of it is decided |
+| `moves.ts` | The register of moves' names (D9): each once, with the condition that makes it true, its Beginner wording and its kind; and `shown`, the one door a row's name passes |
+| `naming.ts` | The one namer (D8), of notes too (`noteIn`, `calledIn`, a degree by letter): a chord's name in a key (`nameIn`, by the map's rule), a note's (`noteIn`), names moved to another key (`moveNames`), and Guitar Pro's plain letters read back (`fromPlain`). A chord built on the map, put on the strings by hand or read from a file gets its name here |
+| `grips.ts` | The grips guitar methods teach: the open chords and the movable E, A and D forms, offered first where they fit, and the fingerings taught for open and movable grips where they differ from the rule (a barre by the ring finger included) |
+| `voicings.ts` | Guitar voicings in standard tuning: the boxes, the shapes, the fingerings, the rules of voicing (an added note off the bass, a tension above the 3rd and 7th; a suspended note is neither), the CAGED name of a grip from where its roots lie and the open form it lies nearest, and a scale's notes in a box (the blues scale's boxes as players learn them); the lowest box carries its copy (`again`), the box at the nut moved 12 frets; the neck's last fret, 17 (`LAST_FRET`) |
+| `instrument.ts` | The guitar between a chord and the song (D8), pure: the shape a chord gets when none is asked for (`usualGrip`, `shapeFor`), whether a shape plays a chord (`plays`), the notes a shape gives (`pitches`), a shape as text, and how far a hand slides |
+| `chordScale.ts` | A chord's scale, tensions, avoid notes and upper triads; in a minor key a chord whose only note off natural minor is the raised 7th (V, V7, vii°7) takes harmonic minor's scale and is the key's own |
+
+**What is said, built on them (pure, in `src/view/`)**
 
 | File | What it holds |
 |---|---|
 | `theory.ts` | Spelling by letter and interval; the one-step moves; the dominant 7th and its tritone substitute; keys that hold a triad; a chord's function |
-| `facts.ts` | What is true of a chord in a home, worked out from the notes alone, counted from home (D9): in the key or not, its job, home, a dominant, why it is there. The only place any of it is decided |
-| `moves.ts` | The register of moves' names (D9): each once, with the condition that makes it true, its Beginner wording and its kind; and `shown`, the one door a row's name passes |
 | `transitions.ts` | Moves out of and into a chord, named and ranked in the home key; numerals (by letter; a root that is the player's name for a borrowed degree, A in D♭ for B𝄫, is numbered as that degree, ♭VI); the lines from the bundled key-story data, shown only when free of the notes' metaphors and said in the app's words (`METAPHOR`, `standardLine`; decision 3, ERRATA E19); the roles of the key's chords ("Key role") are not shown |
 | `resolutions.ts` | Where a chord goes: cadences and resolutions, the commonest first; how the notes of two chords move, note by note |
 | `lateParts.ts` | Says it when a part loaded after the first view did not arrive (Vite's `vite:preloadError`, for every one of them) |
 | `smallScreen.ts` | The small-screen notice (F86): over the app on a screen or window clearly too small for this version, with what it needs (a tablet turned, a bigger window or a bigger screen) and "Continue anyway" for the visit |
 | `halfSteps.ts` | Moves that change one note by a half step |
-| `chordText.ts` | A typed chord symbol or note list, read and placed on the lattice; notes that spell no named chord are marked `unnamed`, a slash bass that is not a chord tone `foreignBass` |
 | `chordBuild.ts` | Pure: a chord built note by note, its bass and inversion, the same notes under another name, and the move between any two chords |
 | `tagPlace.ts` | Pure: where the tag that says why a chord is there stands, outside its triangle, covering least |
 | `chordRead.ts` | Everything the chord panel claims about a chord in the home key, as data: its job (numeral, function, role, why it is outside), where it goes, what leads here, its smoothest and chromatic moves, what it stands in for, its colors. Swept by the unit tests; `chordPanel.ts` only draws it. Notes the app cannot name get nothing (`saysLess`), and the neck gives them no scale. A role needs its premises (`jobIn`): the chord is a kind the panel knows (`knownKind`) and holds the triad the role is read from (`triadQ`); a bass outside the chord (`foreignBass`, G7/C♯) gets no numeral, role or key move. One spelling rule (SPELL-2) on every row: a chord from outside the key is spelled from what it does, and a root players do not write (a double flat or sharp; F♭ C♭ E♯ B♯ the key lacks) takes the player's name, its notes respelled from it (`asPlayed`); a section lists a chord once, matched by pitch (`byPitch`); a root on a pitch of the key's scale takes the scale's letter, and the row's numeral is read again. A major key's borrowed ♭VI goes to V, ♭VII and I, and ♭II to V, from Intermediate. A row whose shortest motion moves a voice by an augmented 2nd says so, from Intermediate (`augSecond`, decision 1) |
-| `modes.ts` | Pure: the four modes that can be home besides major and minor: degree, home chord, scale, the note that makes each |
 | `changeKey.ts` | Pure: the notes two keys differ by, the chords they share, and the ways from one to the other (a pivot chord, a borrowed one, the new dominant) |
 | `song.ts` | Pure: the Composer's timeline, its edits (each gives a new one, so undo is the one before), its repeats (the slots of one share an object; `passes` writes them out as they are played), its form in an address, another key; the shapes are the instrument's (`instrument.ts`: a chord's usual one hangs on the chord alone, never the key or the box on show; the taught grips of `grips.ts` first, then what the neck itself can draw), and `writtenOn`, where its notes lie on the strings, the one thing the sound and every file are made from |
 | `typed.ts` | Pure: chords typed in a row, as a chart is written, read into the Composer's slots or refused with the reason (F313) |
-| `naming.ts` | The one namer (D8): a chord's name in a key (`nameIn`, by the map's rule), a note's (`noteIn`), names moved to another key (`moveNames`), and Guitar Pro's plain letters read back (`fromPlain`). A chord built on the map, put on the strings by hand or read from a file gets its name here |
-| `instrument.ts` | The guitar between a chord and the song (D8), pure: the shape a chord gets when none is asked for (`usualGrip`, `shapeFor`), whether a shape plays a chord (`plays`), the notes a shape gives (`pitches`), a shape as text, and how far a hand slides |
 | `capo.ts` | The one capo (F314): its fret, read by the player, the neck and the files. The song keeps it; names and frets are the shapes' everywhere, and what sounds is worked out in one place each: `play.ts` for the ear, `overCapo` in `score.ts` for the files |
 | `shelf.ts` | The songs kept by name (DO-40): the list in the browser's storage (`tonnetz-songs`: each song's row, count, tempo, strum, capo, title, the home it is read from as the address writes one, and when it was last worked on), a song put on it and taken off, what an untitled song is called; all of them as one file's text and back, each value checked, the later of two versions kept (DO-41; `download.ts` hands any file to the browser). Pure but for the storage handed in. The Composer's one stored song (`tonnetz-row`) is still the song open in this tab, and now says which of the list it is; the one song once kept "from before" is moved onto the list on a first visit |
 | `chart.ts`, `chartPage.ts` | The song as a chord chart (F315): what stands in each bar, pure; and the page it is drawn on, over the app and alone on paper. Loaded when it is asked for |
@@ -95,9 +111,6 @@ Three rules hold the structure together:
 | `keys.ts` | The keys held with a click or another key, on every system: ⌘ or Ctrl, and what each is called on the user's keyboard. The only file that asks which system it is on for a shortcut |
 | `spaceKey.ts` | Space for the whole page: plays and pauses the Composer, except in a text box and on a control reached with the keyboard |
 | `notes.ts` | A note on its own: the chords built on it, what it is in the key (a note of the key: its scale-degree name and tendency, `DEGREE`, standard terms, decision 3); a note off the scale is described by its own reading first (♯1 or ♭2), as its heading numbers it; its pure pitch (`purePitch`, Advanced only) is read from the lattice point clicked, never from the pitch class |
-| `chordScale.ts` | A chord's scale, tensions, avoid notes and upper triads; in a minor key a chord whose only note off natural minor is the raised 7th (V, V7, vii°7) takes harmonic minor's scale and is the key's own |
-| `voicings.ts` | Guitar voicings in standard tuning: the boxes, the shapes, the fingerings, the rules of voicing (an added note off the bass, a tension above the 3rd and 7th; a suspended note is neither), the CAGED name of a grip from where its roots lie and the open form it lies nearest, and a scale's notes in a box (the blues scale's boxes as players learn them); the lowest box carries its copy (`again`), the box at the nut moved 12 frets; the neck's last fret, 17 (`LAST_FRET`) |
-| `grips.ts` | The grips guitar methods teach: the open chords and the movable E, A and D forms, offered first where they fit, and the fingerings taught for open and movable grips where they differ from the rule (a barre by the ring finger included) |
 | `bluesContext.ts`, `bluesMoves.ts` | A note or chord in the blues; the guide tones' moves |
 | `homeMap.ts` | A minor key drawn on its relative major's map; its major V, which core (natural minor) leaves unnumbered, numbered V there (decision 4). A note's degree (`keyDegree`), numbered against the major scale in either mode with no caret (decision 2); a label as drawn (`drawn`: core's locked labels lose their caret only on screen) and a note's names in the order the map draws them (`shownNames`). A point's names carry the key's spelling where its fret is one of the key's notes, and a name with a degree players use where the lattice's has none (`keyNamed`, RR6.19); what the map draws for a note at a level (`noteLines`) and the note panel's title (`noteTitle`, which main.ts calls) come from here, so the two agree |
 | `infoFacts.ts` | The ⓘ popups' facts: a sentence about the key or the chord on screen, for each term |
@@ -477,14 +490,19 @@ A second instrument (a keyboard, D14 in the roadmap) takes the guitar's place in
 **Held by:** UXC-9; `tests/layers.test.ts` (on the code: who may lean on whom, one setter, one namer), `tests/naming.test.ts`, and the
 agreement check in every ui-check scenario.
 
-### D9. One owner for what is said of a chord (2026-12-31, Zahid, feedback F335; before v0.2)
+### D9. One set of models, and one owner for what is said of a chord (2026-12-31, Zahid, feedback F335, F337; before v0.2)
 
 **Why:** five tables each knew a part of what a chord does in a key (its job, its cadence, its scale, its way home), each written for kinds of chord, and a
 new home, a mode, or a new kind of chord had to be taught to every one. Measured before the change: whether a chord is in the key was decided by the
 letters it is written with, so what was said changed with the key's spelling. Of 5,184 lists of moves compared between keys, 1,551 differed
 (D♭ major, D♯ minor and G♯ minor lost real moves). After it, none does.
 
+The layer under it had the same fault in small: about twenty files held a table of the twelve note names, and the tables disagreed (G♯ here, A♭ there); 24 wrote out the major or
+the minor scale; 11 listed the numerals; the book had its own tuning, octaves and numerals.
+
 **How it works,** pure, and each step leans only on the one before:
+0. **The models under it** (`note.ts`, `scales.ts`, `numerals.ts`, `pitch.ts`, `chordTypes.ts`, `chordText.ts`): a name, a spelling in a key, a scale, a register, a chord. With `naming.ts`, `voicings.ts`,
+   `grips.ts` and `instrument.ts` they answer: what is this called here, how is it written, where does it lie, what does it sound.
 1. **Facts** (`facts.ts`): every note is counted in half steps from home. From that alone: whether a chord lies in the key, its job, whether it is home, whether it
    acts as a dominant, and why an outside chord is there (borrowed, a dominant of something, a tritone substitute …). No fact asks how a key is spelled.
 2. **Names of moves** (`moves.ts`): a register. Each name stands once, with the condition on the two chords that makes it true, its plain wording for a Beginner, and what kind
@@ -493,7 +511,10 @@ letters it is written with, so what was said changed with the key's spelling. Of
    roots.
 4. **Words:** the panel, the map's tags, the neck, the two-chord page, the Composer and the Blues put the facts in sentences at the reader's level, and decide nothing.
 
-**Held by:** SAY-8 (`tests/layers.test.ts`: each fact in one place, no view that matches the words of a name, one door) and SAY-7 (`tests/truth.test.ts`, `truthFacts.test.ts`,
+**Asked by writers too:** `bin/ask Fm6 in C` (a chord, a move, a note, a shape, a key) prints what the models say, and an article, a chapter or a tip is written from that, not from memory.
+`tests/truthBook.test.ts` then reads the book and the articles back: each claim a machine can settle is worked out again.
+
+**Held by:** SAY-10 (`tests/layers.test.ts`, `tests/models.test.ts`, `tests/truthBook.test.ts`), SAY-8 (`tests/layers.test.ts`: each fact in one place, no view that matches the words of a name, one door) and SAY-7 (`tests/truth.test.ts`, `truthFacts.test.ts`,
 `truthWay.test.ts`), which work out each claim a second time by arithmetic of their own, whoever decided it. A short sample runs each time; `TRUTH=full` walks everything.
 
 **Not covered by a check, and so read by a person:** sentences with no claim a machine can read (what a move is used for, in which style), and the articles' prose.

@@ -93,7 +93,7 @@ inversion", "2nd inversion". A click sounds the shape.
   3rd lowest); 12 13 12 (the first again, an octave up).
 - Chapter 18, I, IV and V within four frets: C 5 5 3 (C E G); F 5 6 5 (C F A); G 4 3 3 (B D G). Frets 3 to 6.
 
-**Reuse.** `closeTriads` (`src/view/voicings.ts`) and the neck's Triads layer (`src/view/neckDock.ts`).
+**Reuse.** `closeTriads` (`src/models/voicings.ts`) and the neck's Triads layer (`src/view/neckDock.ts`).
 
 ---
 
@@ -238,7 +238,7 @@ roots are ringed, and a root two neighboring shapes share is joined across them.
 
 **Parameters.** `key=C`.
 
-**Numbers** (`boxes(0, false)` and `boxVoicings` in `src/view/voicings.ts`, computed 2026-12-15). In C: C box
+**Numbers** (`boxes(0, false)` and `boxVoicings` in `src/models/voicings.ts`, computed 2026-12-15). In C: C box
 frets 0–3 (again 12–15), A box 2–6, G box 4–8, E box 7–10, D box 9–13. The C chord in each: x32010; x35553;
 87555x; 8-10-10-9-8-8; x-x-10-12-13-12. The roots (C) on the neck: 6th string fret 8; 5th string 3 and 15; 4th
 string 10; 3rd string 5; 2nd string 1 and 13; 1st string 8. Shared between neighboring shapes: C and A, the 5th
@@ -265,7 +265,7 @@ lowest note to the highest and back to the nearest home.
 2nd string at 1. The same box with home on A is A minor: the open Am, x02210; home at the open 5th string and
 the 3rd string at fret 2.
 
-**Reuse.** The neck with a box picked and a chord shape shown; `scaleInBox` (`src/view/voicings.ts`).
+**Reuse.** The neck with a box picked and a chord shape shown; `scaleInBox` (`src/models/voicings.ts`).
 
 ---
 
@@ -308,7 +308,7 @@ neck does, F203) and doubled notes marked by their degree (1, 3, 5) at each stri
 x-10-12-12-12-10. Doubling: 320003 = G B D G B G (root 3, 3rd 2, 5th 1); 355433 = G D G B D G (root 3, 3rd 1,
 5th 2).
 
-**Reuse.** The app's chord grids (`src/view/grips.ts`), `boxVoicings`, `fingersFor`.
+**Reuse.** The app's chord grids (`src/models/grips.ts`), `boxVoicings`, `fingersFor`.
 
 ### `neck-sixths` (18c, F43) · interactive, the app's neck
 
@@ -374,7 +374,7 @@ The key's two half steps are E–F and B–C, so only F and C can be a half step
 dashes the 13 over ii as one school's avoid note; the figure follows the app and the caption of that chip says
 "by some schools".)
 
-**Reuse.** `src/view/chordScale.ts` (the strip, the tensions, the avoid notes); the neck with Avoid notes on.
+**Reuse.** `src/models/chordScale.ts` (the strip, the tensions, the avoid notes); the neck with Avoid notes on.
 
 ### `added-note` (19b) · interactive, small, built on Part I's harmonic rows
 
@@ -417,7 +417,7 @@ holds an avoid note is marked.
 avoid note F; Am (A C E: 13 1 3) = C6. Over G in the bass: B°/G (3 5 ♭7) = G7; Dm/G (5 ♭7 9) = G9 without its
 3rd; F/G (♭7 9 11) = G9sus4 without its 5th.
 
-**Reuse.** The app's upper-triads chart (`src/view/chordPanel.ts`, `triadOver` in `src/view/voicings.ts`).
+**Reuse.** The app's upper-triads chart (`src/view/chordPanel.ts`, `triadOver` in `src/models/voicings.ts`).
 
 ---
 
@@ -483,7 +483,7 @@ a whole step, the ♭7 to the root; 3rd string, fret 5, C → toward C♯, the c
 The blues scale's ♭5 (E♭): the 5th string at fret 6 and the 3rd string at fret 8. The major pentatonic (A B C♯ E
 F♯) lies in the same shape three frets lower (frets 2 to 5).
 
-**Reuse.** `bluesInBox` (`src/view/voicings.ts`), the Blues view's neck and its bend arcs
+**Reuse.** `bluesInBox` (`src/models/voicings.ts`), the Blues view's neck and its bend arcs
 (`src/view/bluesPanel.ts`).
 
 ### `blues-fit` (21a) · interactive, the Blues view's own marks

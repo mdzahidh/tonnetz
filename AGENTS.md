@@ -46,7 +46,9 @@ by **guitarists at every level** to understand, compose and experiment. They lea
 
 One thing matters more than everything else: **what the app says must be true.** It is better to say less than
 to be wrong, to mislead or to confuse. A wrong chord name, a shape no hand can hold or a made-up role costs
-the app the trust of the people it is for.
+the app the trust of the people it is for. There is **zero tolerance for a technical mistake or an inconsistency** (SAY-9). The reason: the harmonic map in its
+torus form, read together with the fretboard, is powerful and mathematically sound, and it is unfamiliar even to professionals. They will judge it by
+what they already know, so one wrong statement there costs the whole map its standing (docs/GOALS.md §1).
 
 The app was called Harmonica until 2026-12-13. The folder, the repository and the names of the browser's
 stored settings still say `harmonica` (so a user's settings survive); the screen says Tonnetz since task RR1.11.
@@ -155,6 +157,9 @@ paperwork in step 6 is closed. "It should work" is not done.
 Most of the open findings are statements an earlier session wrote with confidence and got wrong. Assume the
 same can happen to you.
 
+- **Ask the models first.** `bash bin/ask Fm6 in C` (also a move, `G7 C in Am`; a note, `F# in Bb`; a shape, `x32010 in G`; a key, `key D Dorian`) prints the
+  names, spelling, numeral, place, scale, shape and moves the app goes by. Write from that. Never add a table of notes, a scale, a numeral or a
+  tuning, nor a rule of spelling, outside `src/models/` (ARCH D9): the tests refuse it. If you think a model is wrong, derive it, and fix it there.
 - **Derive, do not recall.** Spell the chord, count the half steps, name the interval, and only then write
   the sentence. Put the derivation in the test's comment or the commit message.
 - **Compute every number.** A ratio, a cents value, a fret, a TD or VL figure comes from running the app's

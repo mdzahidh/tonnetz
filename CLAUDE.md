@@ -2,7 +2,8 @@
 
 A web app of the Key's neighbourhood map from Zahid's Harmonic Grid book. The spec is `SPEC.md` and the visual target is `demo/index.html`. The book is where the map came from; it is not a music-theory reference (see **What counts as correct**).
 
-**Who it is for, and what for** (`docs/GOALS.md`, the top of the design): professional music teachers, to teach with, and musicians, mostly guitarists, at every level from beginner to highly professional, who come back to it regularly to understand, compose and experiment. They learn by doing. Correctness is paramount: **it is better to say less than to be wrong, to mislead or to confuse**, and whatever a user builds, the app never says something senseless about it.
+**Who it is for, and what for** (`docs/GOALS.md`, the top of the design): professional music teachers, to teach with, and musicians, mostly guitarists, at every level from beginner to highly professional, who come back to it regularly to understand, compose and experiment. They learn by doing. Correctness is paramount: **it is better to say less than to be wrong, to mislead or to confuse**, and whatever a user builds, the app never says something senseless about it. **Zero tolerance for a technical mistake or an inconsistency, anywhere:** the map in its torus form is
+powerful and unfamiliar, even to professionals, and they will judge it by what they already know; one wrong statement there and the map is dismissed with it (`docs/GOALS.md` §1, SAY-9).
 
 **New to the project, whatever model you are:** start with `AGENTS.md` (the reading order, how one task is taken from start to finish, how not to add a new theory mistake, when to stop). The work in hand is the top of `ROADMAP.md`; its tasks and the decisions they wait on are `docs/TASKS.md`.
 
@@ -151,6 +152,9 @@ The policy and the log are `AUDIT.md`. In short:
 ## Structure
 
 - `src/core/`: pure TypeScript, no DOM. A port of `CD` from `reference/book_widgets.js`.
+- `src/models/`: what a note, a scale, a key, a numeral, a chord, a move, a pitch and a shape are (ARCH D9). Everything else asks it: no view and no figure of the book keeps its own table of notes,
+  scale, numeral or tuning, or decides a fact about a chord. **Before writing any statement about music** (app text, an article, a chapter, a tip), ask the models:
+  `bash bin/ask Fm6 in C`, `bash bin/ask G7 C in Am`, `bash bin/ask x32010 in G`, `bash bin/ask key D Dorian`.
 - Key Story material (rules: `reference/key-story/RULES.md`; its SPEC describes a separate tool, which Zahid replaced on 2026-11-30 by transitions in the Key view): `src/core/physics.ts` (port of `physics.mjs`; `npm run check:story` must pass 100 % after every change to it), `src/core/keyStory.ts` (data shapes, spelling), `src/view/transitions.ts` (moves out of and into a chord, named and ranked in the home key; quotes the notes' key-free lines, bundled at build time). Its colour code (`theme.json`) is not used in the Key view.
 - `src/view/`: SVG rendering and UI. It reads only what the core returns.
 - `src/kb/`: the knowledge base, one Markdown article per term or idea, bundled at build time.

@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+# What the models say of a chord, a move, a note, a shape or a key, before anything is written about it:
+#   bin/ask Fm6 in C · bin/ask G7 C in Am · bin/ask F# in Bb · bin/ask x32010 in G · bin/ask key D Dorian
+set -uo pipefail
+cd "$(dirname "$0")/.."
+exec npx tsx scripts/ask.ts "$@"

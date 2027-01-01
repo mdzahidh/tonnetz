@@ -1,0 +1,22 @@
+// Asking the models (scripts/ask.ts, bin/ask; F337): what whoever writes a statement is told. The answers here are standard theory, written by hand.
+import { describe, expect, it } from 'vitest';
+import { ask, keyFrom } from '../scripts/ask';
+
+const said = (q: string) => ask(q).join('\n').replace(/ {2,}/g, ' ');
+describe('asking the models (F337, SAY-10)', () => {
+  it('a chord: its notes, its numeral, its place, its scale and a shape with its pitches', () => {
+    const a = said('Fm6 in C'); for (const x of ['notes F (1) A♭ (♭3) C (5) D (6)', 'numeral iv6', 'outside: A♭', 'why borrowed', 'scale F Dorian', 'C (Minor plagal cadence)']) expect(a).toContain(x);
+    const b = said('Db7 in C'); for (const x of ['C♭ 7', 'numeral ♭II7', 'why tritone, toward C', 'D♭ Lydian dominant']) expect(b).toContain(x);
+    expect(said('G#dim7 in Am')).toContain('numeral vii°7'); expect(said('G7 in G mixolydian')).toContain('place home');
+  });
+  it('a move: what stays, what moves, and its name only where it is true', () => {
+    const a = said('G7 C in C'); for (const x of ['V7 → I', 'keeps G', 'B → C (+1), D → C (−2), F → E (−1)', 'called Authentic cadence']) expect(a).toContain(x);
+    expect(said('Dm7b5 G7 in Cm')).toContain('called Minor ii–V'); expect(said('C F#7 in C')).toContain('called no name');
+  });
+  it('a key, a mode, a note and a shape', () => {
+    expect(said('key D Dorian')).toContain('notes D 1 E 2 F ♭3 G 4 A 5 B 6 C ♭7'); expect(said('key D Dorian')).toContain('G IV');
+    expect(said('F# in Bb')).toContain('G♭ in B♭ major'); expect(said('F# in G')).toContain('the key’s own'); expect(said('x32010 in G')).toContain('x32010 plays C');
+    expect([keyFrom('Bb minor'), keyFrom('D#'), keyFrom('H')]).toEqual([{ tonic: 'B♭', kind: 'm' }, { tonic: 'E♭', kind: '' }, null]);
+  });
+  it('what it cannot read, it says so', () => { expect(said('Hm in C')).toContain('not a chord'); expect(said('C in Q')).toContain('not a key'); });
+});

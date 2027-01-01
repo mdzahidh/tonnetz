@@ -4,6 +4,7 @@
   ],
   "text_dirs": [
     "src/kb",
+    "src/models",
     "src/view"
   ],
   "kb_dir": "src/kb",

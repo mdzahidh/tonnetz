@@ -1,7 +1,7 @@
 // What a change touches, and so which checks it needs (bin/test --changed, bin/ui-check --changed). Plain code: it
 // costs no model tokens to decide, and runs only what can fail.
 //
-//   pure      a module with no page in it (src/core, the pure view modules): its unit tests; the locked checks too
+//   pure      a module with no page in it (src/core, src/models, the pure view modules): its unit tests; the locked checks too
 //             when it is in src/core
 //   wiring    a module that builds the page (it touches document, or draws with H/S): the UI smoke scenarios
 //   drawing   styles and SVG drawing: the smoke scenarios in Safari's engine as well (WebKit draws differently)
