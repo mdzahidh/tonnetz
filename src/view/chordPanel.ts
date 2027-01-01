@@ -9,7 +9,7 @@ import { inversionOf, sameNotes } from './chordBuild';
 import { atLeast, chordOf, keySpelling, outsideWord, asLeadingTone7, readIn, saysLess, type ChordCtx, type Level, type MoveData } from './chordRead';
 import { type TypedChord } from './chordText';
 import { info } from './info';
-import { cadencesOf, modeOf } from './progressions';
+import { cadencesOf, chordsOf, modeOf } from './progressions';
 import { changeLine } from './hear';
 import { songsSaid, songsWith } from './songs';
 import { holds, progRow, type PlayEvents } from './progRow';
@@ -177,11 +177,13 @@ export function renderChordPanel(box: HTMLElement, typed: TypedChord, ctx: Chord
     H('div', { class: 'mrows' }, ...rd.subs.map(s => moveRow(s, lv, ev, near)))));
 
   // ---- 6. the cadences it is part of (progressions belong to the key: the Key tab, F142)
-  if (!less && !c.foreignBass) {
+  // (a chord no phrase rests on has none: with a note off the key's, C7 in C, it is in a cadence only as itself, B♭7 on its way home, or as home's own color, Am6; over another
+  // bass, or with no 3rd, it closes nothing fully: F332, M1)
+  if (!less && !c.bass && (c.formula.includes('3') || c.formula.includes('♭3'))) {
     const has7th = pcOf(c.root) === mod(pcOf(ctx.key.tonic) + 7, 12) && c.notes.length > 3;
     const mode = modeOf(ctx.key), mine = { root: c.root, notes: c.notes }, row = (x: Parameters<typeof progRow>[0]) => progRow(x, ctx.key, lv, events, mine);
     // (a half cadence rests on the plain V: V7 is not at rest)
-    const cads = cadencesOf(mode, lv).filter(x => holds(x, ctx.key, mine) && !(x.name === 'Half cadence' && has7th));
+    const cads = cadencesOf(mode, lv).filter(x => holds(x, ctx.key, mine) && (inKey(ctx.key, c.notes) || pcOf(c.root) === pcOf(ctx.key.tonic) && !c.formula.includes('♭7') || chordsOf(x, ctx.key.tonic).some(k => k.name.slice(k.root.length) === c.name.slice(c.root.length) && pcOf(k.root) === pcOf(c.root))) && !(x.name === 'Half cadence' && has7th));
     if (cads.length) box.append(section('Cadences', 'cadence', H('p', { class: 'about' }, `Ways to end a phrase with ${c.name}.`), list(cads.map(row), beginner ? 2 : 3, 'prows')));
   }
 

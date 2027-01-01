@@ -466,8 +466,8 @@ const toolbar = H('div', { class: 'toolbar' }, layerBar, bluesBar);
 // (what else fits a chord's place, F246: asked for from a menu, so it comes once the page has been drawn, F6's budget)
 let fitting: typeof import('./fits') | null = null; { const get = () => void import('./fits').then(m => { fitting = m; }); if (document.readyState === 'complete') get(); else addEventListener('load', get, { once: true }); }
 /** the tour in a minute (F290), once it is fetched; and whether a chord is being picked by the Composer, not by the user */
-let tour: import('./tour').Tour | null = null, composerPicks = false;
-const showShape = (c: TypedChord, grip: import('./grips').Frets | null) => { askShape(c, grip); composerPicks = true; chooseChord(c); composerPicks = false; };
+let tour: import('./tour').Tour | null = null, composerPicks = false, /** the chord chosen in the song, as the song writes it: its letters are the user's, C♭ and not B (SPELL-1, F332) */ asSong: TypedChord | null = null;
+const showShape = (c: TypedChord, grip: import('./grips').Frets | null) => { askShape(c, grip); composerPicks = true; asSong = c; chooseChord(c); composerPicks = false; };
 const composer = makeComposer({
   read: () => ({ key: settings.mode === 'blues' ? { tonic: bluesRoot(), kind: 'm' } : keyOf(), lv: settings.level, open: settings.composerOpen, blues: settings.mode === 'blues' }),
   offers: () => {
@@ -1245,6 +1245,7 @@ const triName = (t: MapTriangle): string => {
   // (in the blues spelled from its root, as its panel is: F♯ is the VI in A, R7F1)
   if (settings.mode === 'blues') { const k = triadOf(t).kind as '' | 'm'; return bluesTriadNames(bluesRoot(), t.row.root, k)[0] + k; }
   const own = triadName(triadOf(t));
+  if (asSong && own !== asSong.name && asSong.notes.length === 3 && !asSong.bass && pcOf(asSong.root) === t.row.root && triadQ(asSong) === t.row.kind || asSong?.name === own) return asSong!.name;
   return wrote && readName(chordIn.value)?.name === own ? own : beginnerChordName(own, keyOf());
 };
 // in the blues a chord or a note replaces the one of the three picked out, and the whole view redraws
@@ -1253,7 +1254,7 @@ const triName = (t: MapTriangle): string => {
 let fromTyping = false, wrote = false;
 // a chord gone to from a move: drawn where the move showed it, until the box is typed in again
 let pinAt: Pt[] | null = null;
-const clearTyped = () => { if (!fromTyping) { pinAt = null; wrote = false; chordIn.value = ''; chordIn.classList.remove('bad'); chordErr.replaceChildren(); } };
+const clearTyped = () => { if (!composerPicks) asSong = null; if (!fromTyping) { pinAt = null; wrote = false; chordIn.value = ''; chordIn.classList.remove('bad'); chordErr.replaceChildren(); } };
 // (in the blues a new pick also clears a move's two chords from under the neck; B11)
 // (a chord picked, from the panel or the box even the one already picked, is what the user wants to see: the neck turns to it, F77)
 /** one of the blues' three chords (none: let go) */

@@ -259,7 +259,7 @@ describe('THEORY-8: "harmonic minor" only for the harmonic minor scale (the fres
     for (const t of MINORS) {
       for (const r of ROOTS) for (const sym of SYMS) {
         const c = read(r + sym), sc = chordScale(c, K(t, 'm'));
-        if (!sc.how.includes('harmonic minor')) continue;
+        if (!sc.how.includes('harmonic minor') || / has its notes, as /.test(sc.how)) continue;      // (held by sound alone, and said so: A♭° in A minor, as G♯ B D)
         // (the home minor-major 7th takes melodic minor first and names harmonic minor second: decision 31; its notes
         // are then melodic minor's, from the key's tonic)
         if (/ melodic minor$/.test(sc.name)) {
@@ -301,7 +301,7 @@ describe('THEORY-8: no scale with two names on one fret (the fresh read of RR2, 
   });
   it('C°7 in C: its notes alone, and the diminished scale named as what fits', () => {
     const sc = scaleOf('C°7', K('C'));
-    expect([sc.name, sc.how]).toEqual(['C E♭ G♭ B𝄫', 'not a scale of C major: its notes alone (the diminished scale, whole–half, fits any °7)']);
+    expect([sc.name, sc.how]).toEqual(['C E♭ G♭ B𝄫', 'no scale of C major fits it: its notes alone (the diminished scale, whole–half, does)']);
   });
 });
 
@@ -401,12 +401,12 @@ describe('upper triads and scales name what they are (R7D10, R7D11, R7D5)', () =
   it('notes that make no scale players name are no chord scale: G7♯9 in C has its notes alone, no tensions', () => {
     const sc = chordScale(get('G7#9'), C);
     expect(sc.notes.every(n => n.tone)).toBe(true);
-    expect(sc.how).toMatch(/^no scale players name/);
+    expect(sc.how).toMatch(/^no scale of C major fits it/);
   });
   it('G18: a 7♭9 with no mode in the key names the half-whole diminished scale that fits it', () => {
     const sc = chordScale(get('G7b9'), C);
-    expect(sc.how).toBe('no scale players name: its notes alone (the half-whole diminished scale fits a 7♭9)');
-    expect(chordScale(get('G7#9'), C).how).toBe('no scale players name: its notes alone');
+    expect(sc.how).toBe('no scale of C major fits it: its notes alone (the diminished scale, half–whole, does)');
+    expect(chordScale(get('G7#9'), C).how).toBe('no scale of C major fits it: its notes alone (the diminished scale, half–whole, does)');
   });
   it('two chord notes on one letter fit no scale: C7/C♯ keeps C and C♯, and offers nothing more', () => {
     const sc = chordScale(get('C7/C#'), C);

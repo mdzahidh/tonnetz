@@ -62,7 +62,7 @@ these tables, so keep the format exactly.
 |---|---|---|
 | unnamed-chords | Notes that spell no named chord: shown, and nothing claimed (`chordText.ts`, `chordPanel.ts`) | SAY-1 |
 | unreadable-input | Text that is not a chord: refused with the reason (`chordText.ts`) | SAY-2 |
-| statements-in-scope | Each line shown only for the chords it is true of (`chordPanel.ts`, `transitions.ts`) | SAY-3 |
+| statements-in-scope | Each line shown only for the chords it is true of (`chordPanel.ts`, `transitions.ts`), and held against a second reckoning for every chord, key and mode | SAY-3, SAY-7 |
 | convention-said | Conventions and competing explanations marked as such | SAY-4 |
 | clean-sources | No book, private notes or developer path in the app's text; quoted notes checked first; no claims about hearing or frequency | SAY-5, SAY-6 |
 

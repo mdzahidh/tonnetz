@@ -740,11 +740,6 @@ Chords that lead nicely into C7.
   G7 | Home, blues style | keeps G · B → B♭ (−1), D → C (−2), F → E (−1)
   C | Home leans toward the 4 chord | keeps C–E–G
   F7 | Back to the home chord, blues style | keeps C · F → G (+2), A → B♭ (+1), E♭ → E (+1)
-Cadences
-Ways to end a phrase with C7.
-  The full stop: G7 C
-  The “amen” ending: F C
-  Left open, like a question: C G
 C7 on its own, in any key
 Smoothest moves
 One note moves; the others stay.
@@ -776,7 +771,7 @@ One note moves; the others stay.
   D♭7sus4 | The 3rd lifts: a note left hanging | keeps D♭–A♭–C♭ (B) · F → G♭ (+1)
   D♭m7 | One note moves a half step | keeps D♭–A♭–C♭ (B) · F → F♭ (E) (−1)
   + D♭+7 | One note moves a half step
-  + C♯7♭5 | One note moves a half step
+  + D♭7♭5 | One note moves a half step
   + D♭maj7 | One note moves a half step
   + D♭6 | One note moves a half step
 4 more
@@ -1720,11 +1715,6 @@ Chords that lead nicely into E♭7.
   B♭7 | Home, blues style | keeps B♭ · D → D♭ (−1), F → E♭ (−2), A♭ → G (−1)
   E♭ | Home leans toward the 4 chord | keeps E♭–G–B♭
   A♭7 | Back to the home chord, blues style | keeps E♭ · A♭ → B♭ (+2), C → D♭ (+1), G♭ → G (+1)
-Cadences
-Ways to end a phrase with E♭7.
-  The full stop: B♭7 E♭
-  The “amen” ending: A♭ E♭
-  Left open, like a question: E♭ B♭
 E♭7 on its own, in any key
 Smoothest moves
 One note moves; the others stay.
@@ -1980,7 +1970,7 @@ Chords that lead nicely into F♯m.
   C♯ | Home: the strongest ending | keeps C♯ · E♯ → F♯ (+1), G♯ → A (+1)
   Bm | The “amen” ending: a soft way home | As in Comfortably Numb (David Gilmour). | keeps F♯ · B → A (−2), D → C♯ (−1)
   + E | The rock way home: from a step below
-  + F°7 | Every note moves a step: it leads into home
+  + E♯°7 | Every note moves a step: it leads into home
   + C♯m | Back home, gently
   + D | Used in pop and rock
   + A | Used in rock and blues
@@ -2034,7 +2024,7 @@ Chords that lead nicely into A.
   E | Falls a 5th: a strong, natural move | keeps E · G♯ → A (+1), B → C♯ (+2)
   F♯m | Its relative: most notes shared, other mood | As in Cemetery Gates (Dimebag Darrell). | keeps A–C♯ · F♯ → E (−2)
   + D | The “amen” move: a soft landing
-  + F°7 | Every note moves a step: it leads into the next chord
+  + E♯°7 | Every note moves a step: it leads into the next chord
   + Bm | Used in rock
   + G♯° | Steps up into the next chord
   + G | Up a whole step
@@ -2213,7 +2203,7 @@ Chords that lead nicely into F♯m7.
   C♯ | Home: the strongest ending | keeps C♯ · E♯ → F♯ (+1), G♯ → A (+1)
   Bm | The “amen” ending: a soft way home | keeps F♯ · B → A (−2), D → C♯ (−1)
   + E | The rock way home: from a step below
-  + F°7 | Steps up into home
+  + E♯°7 | Steps up into home
   + C♯m | Back home, gently
   + Amaj7 | Its relative: most notes shared, other mood
   + D | Used in pop and rock
@@ -2405,7 +2395,7 @@ Chords that lead nicely into E7.
 E7 on its own, in any key
 Smoothest moves
 One note moves; the others stay.
-  G♯°7 | One note moves a half step | keeps G♯–B–D · E → F (+1)
+  E♯°7 | One note moves a half step | keeps G♯–B–D · E → E♯ (+1)
   E7sus4 | The 3rd lifts: a note left hanging | keeps E–B–D · G♯ → A (+1)
   Em7 | One note moves a half step | keeps E–B–D · G♯ → G (−1)
   + E+7 | One note moves a half step
@@ -2551,9 +2541,6 @@ What leads here
 Chords that lead nicely into D7.
   A7 | Its own pull chord | keeps A · C♯ → C (−1), E → D (−2), G → F♯ (−1)
   A | Falls a 5th: a strong, natural move | keeps A · C♯ → D (+1), E → D (−2)
-Cadences
-Ways to end a phrase with D7.
-  The surprise ending: C♯7 D
 D7 on its own, in any key
 Smoothest moves
 One note moves; the others stay.
@@ -2612,7 +2599,7 @@ Chords that lead nicely into F♯m6.
   C♯ | Home: the strongest ending | keeps C♯ · E♯ → F♯ (+1), G♯ → A (+1)
   Bm | The “amen” ending: a soft way home | keeps F♯ · B → A (−2), D → C♯ (−1)
   + E | The rock way home: from a step below
-  + F°7 | Steps up into home
+  + E♯°7 | Steps up into home
   + C♯m | Back home, gently
 3 more
 Cadences
@@ -3274,9 +3261,6 @@ What leads here
 Chords that lead nicely into F7.
   C7 | Its own pull chord | keeps C · E → E♭ (−1), G → F (−2), B♭ → A (−1)
   C | Falls a 5th: a strong, natural move | keeps C · E → F (+1), G → F (−2)
-Cadences
-Ways to end a phrase with F7.
-  The surprise ending: E7 F
 F7 on its own, in any key
 Smoothest moves
 One note moves; the others stay.

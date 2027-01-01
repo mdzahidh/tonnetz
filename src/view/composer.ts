@@ -226,7 +226,7 @@ export function makeComposer(host: Host) {
   }
   const line = (go: () => void, ...kids: (Node | string)[]) => { const b = H('button', { type: 'button', role: 'menuitem' }, ...kids); b.addEventListener('click', go); return b; };
   // ---- another key, and the capo (F314)
-  function intoKey(t: string, shape = (s: Slot[]) => s) { const from = host.read().key.tonic; homes.set(song, from); edit(x => ({ slots: shape(moveSong(x.slots, from, t)), at: x.at }), false); host.move(t); tell(); }
+  function intoKey(t: string, shape = (s: Slot[]) => s) { const { key, blues } = host.read(), from = key.tonic; homes.set(song, from); edit(x => ({ slots: shape(moveSong(x.slots, from, t, blues ? undefined : key.kind)), at: x.at }), false); host.move(t); tell(); }
   /** put on, moved or taken off: the shapes stay, and all sounds higher or lower */
   function putCapo(n: number) { setCapo(n); keep(); host.capoed(); if (stop) { pause(); play(); } }
   /** the song in the keys whose main chords are open shapes, over the capo that keeps its sound; nearest the nut first */

@@ -121,7 +121,7 @@ remove a temporary `tests/zz-*` file by name with `bash bin/tidy <file>`; never 
      check if you touched `src/core/`, the story check if `physics.ts`. It ends by saying whether a browser
      walk is needed; if so, `bash bin/ui-check --changed`. A scenario you added or changed: `--only <name>`.
    - a change to what the app says fails the text snapshot (`snapshots/`): read the diff, and accept only
-     what the task meant (`npx vitest run -u tests/panels.test.ts tests/textsnap.test.ts`);
+     what the task meant (`npx vitest run tests/panels.test.ts tests/textsnap.test.ts -u`);
    - never the complete walk for one task: it runs once at the end of a batch, nightly and before a deploy
      (CLAUDE.md, *Running the checks*);
    - for anything on screen, **look at it**: `bash bin/shot '/?chord=G7#9m' --level beginner` saves four

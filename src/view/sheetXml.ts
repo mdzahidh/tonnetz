@@ -22,10 +22,12 @@ export function symbolOf(h: Element): string {
     if (t === 'subtract') tail += `no${v}`; else if (t === 'alter') tail += (a ? sign(a) : 'add') + v;
     else if (v === 7) { if (a === 0) sus = '7'; else if (a === 1) sus = 'maj7'; else whole = false; } else tail += a ? sign(a) + v : `add${v}`; }
   // (an added 7th stands before the suspension: 7sus4)
-  const parts = whole ? root + (sus && KIND[kind].startsWith('m') ? `m${sus === 'maj7' ? '(maj7)' : sus}${KIND[kind].slice(1)}` : sus + KIND[kind]) + tail + bass : '';
+  // (right on the root, the sign of a changed degree would be the root's own: C(♭5), not C♭5: F332, H2)
+  const on = (rest: string) => (/^[#b♯♭]/.test(rest) ? `(${rest})` : rest), body = sus + KIND[kind];
+  const parts = whole ? root + (sus && KIND[kind].startsWith('m') ? `m${sus === 'maj7' ? '(maj7)' : sus}${KIND[kind].slice(1)}${tail}` : body ? body + tail : on(tail)) + bass : '';
   // (by its printed name where that says the same notes: A♭13sus4, not A♭13no3add4, F312)
-  const by = parts ? chordOf(parts) : null, as = printed ? chordOf(root + printed + bass) : null, own = (c: TypedChord) => [...new Set(c.notes.map(pcOf))].sort((x, y) => x - y).join();
-  return by && !(as && !as.unnamed && pcOf(as.root) === pcOf(by.root) && own(as) === own(by)) ? parts : root + printed + bass;
+  const by = parts ? chordOf(parts) : null, as = printed ? chordOf(root + on(printed) + bass) : null, own = (c: TypedChord) => [...new Set(c.notes.map(pcOf))].sort((x, y) => x - y).join();
+  return by && !(as && !as.unnamed && pcOf(as.root) === pcOf(by.root) && own(as) === own(by)) ? parts : root + on(printed) + bass;
 }
 
 /** the longest bar read, in quarter notes, and the most a packed file may hold (bytes) */

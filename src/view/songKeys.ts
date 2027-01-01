@@ -40,9 +40,11 @@ export function keysOf(slots: Slot[]): Stretch[] | null {
     const own = cs.slice(from, to + 1).flatMap((c, i) => (c ? [{ c, pcs: sets[from + i], beats: slots[from + i].beats }] : [])), all = own.reduce((n, x) => n + x.beats, 0), sum = (f: (x: (typeof own)[number]) => number) => own.reduce((n, x) => n + x.beats * f(x), 0) / all;
     // (the chord each phrase of sixteen beats begins on)
     const heads: (typeof own)[number][] = []; { let b = 0; for (const x of own) { if (Math.floor((b - 1e-6) / 16) < Math.floor((b + x.beats - 1e-6) / 16) || !b) heads.push(x); b += x.beats; } }
+    // (the ii of a ii–V–I is on its way and is no home, however long it sounds: Dm7 G7 Cmaj7 is in C: F332, M2)
+    const ii = new Set(own.filter((x, i) => { const [v, t] = [own[i + 1]?.c, own[i + 2]?.c], up = (c?: { root: string }) => (c ? mod(pcOf(c.root) - pcOf(x.c.root), 12) : -1); return x.c.formula.includes('♭3') && up(v) === 5 && v!.formula.includes('3') && v!.formula.includes('♭7') && up(t) === 10 && !(t!.formula.includes('♭7') && t!.formula.includes('3')); }));
     let top: { key: string; pc: number; score: number } | null = null;
     for (let pc = 0; pc < 12; pc++) for (const minor of [false, true]) {
-      const is = (x?: { c: { root: string; formula: string[] } }) => !!x && pcOf(x.c.root) === pc && x.c.formula.includes(minor ? '♭3' : '3') && !x.c.formula.includes('♭5'), rests = sum(x => Number(is(x))); if (!rests) continue;
+      const is = (x?: (typeof own)[number]) => !!x && !ii.has(x) && pcOf(x.c.root) === pc && x.c.formula.includes(minor ? '♭3' : '3') && !x.c.formula.includes('♭5'), rests = sum(x => Number(is(x))); if (!rests) continue;
       // (a major key's ♭7 and a minor key's raised 6 and 7 are too common to count as outside)
       const inside = (minor ? [0, 2, 3, 5, 7, 8, 9, 10, 11] : [...MAJOR, 10]).map(n => mod(n + pc, 12)), outside = sum(x => x.pcs.filter(n => !inside.includes(n)).length / x.pcs.length);
       const times = own.filter((x, i) => is(x) && !is(own[i - 1])).length, led = own.reduce((n, x, i) => { const v = own[i - 1]?.c; return n + (is(x) && v && pcOf(v.root) === mod(pc + 7, 12) && v.formula.includes('3') ? (v.formula.includes('♭7') ? 0.2 : 0.1) : 0); }, 0);

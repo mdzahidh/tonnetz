@@ -1115,7 +1115,6 @@ Chords that come before it in C major: the key’s own first, then those from ou
 Cadences
 Ways to end a phrase with Fm.
   Minor plagal cadence: Fm C
-  Backdoor cadence: Fm7 B♭7 Cmaj7
 Keys with this chord
 E♭ major (ii) · D♭ major (iii) · A♭ major (vi)
 F minor (i) · C minor (iv) · B♭ minor (v)
@@ -1269,7 +1268,6 @@ Cadences
 Ways to end a phrase with B♭.
   Mixolydian cadence: B♭ C
   Aeolian cadence: A♭ B♭ C
-  Backdoor cadence: Fm7 B♭7 Cmaj7
 Keys with this chord
 B♭ major (I) · F major (IV) · E♭ major (V)
 G minor (♭III) · D minor (♭VI) · C minor (♭VII) · E♭ minor (V)
@@ -1416,9 +1414,6 @@ Chords that come before it in C major: the key’s own first, then those from ou
   A♭7 | V7/♭II → ♭II | Secondary dominant | Its 3rd rises a half step to D♭: for a moment D♭ is treated as home. | keeps A♭ · C → D♭ (+1), E♭ → D♭ (−2), G♭ → F (−1) | tritone: 6 half steps | +1 | −1 | C | G♭ | D♭ | F
   C | I → ♭II | in I–♭II–V–I | classical, film | ♭II, the Neapolitan, is a predominant a half step above home, at home in minor keys and used in major ones too. | C → D♭ (+1), E → F (+1), G → A♭ (+1)
   D7 | subV7/♭II → ♭II | Tritone substitute | The same tritone as the dominant 7th, with the bass a half step above the target. | D → D♭ (−1), F♯ → F (−1), A → A♭ (−1), C → D♭ (+1)
-Cadences
-Ways to end a phrase with D♭.
-  Tritone substitute: D♭7 C
 Keys with this chord
 D♭ major (I) · A♭ major (IV) · G♭ major (V)
 B♭ minor (♭III) · F minor (♭VI) · E♭ minor (♭VII) · F♯ minor (V, written C♯)
@@ -1997,16 +1992,6 @@ Chords that come before it in C major: the key’s own first, then those from ou
   F7 | IV7 → I7 | plagal return (blues) | IV7–I7: in a 12-bar blues, bars 6–7. | As in Johnny B. Goode (Chuck Berry) and Pride and Joy (Stevie Ray Vaughan). | keeps C · F → G (+2), A → B♭ (+1), E♭ → E (+1)
   Gm7 | v7 → I7 | a ii–V into IV | I7 gets its own ii: with IV after it, the ii–V–I of IV. | keeps G–B♭ · D → C (−2), F → E (−1)
   D♭7 | ♭II7 → I7 | Tritone substitute | The dominant’s tritone over a bass a half step above the tonic: the jazz alternative to V7. | D♭ → C (−1), F → E (−1), A♭ → G (−1), C♭ (B) → B♭ (−1)
-Cadences
-Ways to end a phrase with C7.
-  Authentic cadence: G7 C
-  Plagal cadence: F C
-  Half cadence: C G
-  + Minor plagal cadence: Fm C
-  + Mixolydian cadence: B♭ C
-  + Aeolian cadence: A♭ B♭ C
-  + Tritone substitute: D♭7 C
-4 more
 C7 on its own, in any key
 Color it
 The same root, other colors: add a 6th, a 7th, a 9th, or suspend the 3rd.
@@ -2109,10 +2094,6 @@ What leads here
 Chords that come before it in C major: the key’s own first, then those from outside.
   E♭7 | V7/♭VI → ♭VI7 | Secondary dominant | Its 3rd, G, falls a half step to the new 7th, G♭: the guide-tone line of jazz. | keeps E♭ · G → G♭ (−1), B♭ → A♭ (−2), D♭ → C (−1)
   A7 | subV7/♭VI → ♭VI7 | Tritone substitute | The same tritone as the dominant 7th, with the bass a half step above the target. | A → A♭ (−1), C♯ → C (−1), E → E♭ (−1), G → G♭ (−1)
-Cadences
-Ways to end a phrase with A♭7.
-  Aeolian cadence: A♭ B♭ C
-  Deceptive cadence to ♭VI: G7 A♭
 A♭7 on its own, in any key
 Color it
 The same root, other colors: add a 6th, a 7th, a 9th, or suspend the 3rd.
@@ -2424,6 +2405,7 @@ Where it goes
 Common chords to play next.
   G | Vsus4 → V | Suspension | ↓ | The 4th falls a half step to the 3rd: the suspension resolves. | keeps G–D · C → B (−1)
   C | Vsus4 → I | Sus dominant | home | In pop and modern jazz a sus chord does the dominant’s job on its own: its root falls a 5th to home. | keeps G–C · D → E (+2)
+  Cm | Vsus4 → i | Sus dominant, minor | ↑ | The dominant’s job with no leading tone: its root falls a 5th to the minor home, and its 4th is home’s own root. | keeps G–C · D → E♭ (+1)
 Gsus4 on its own, in any key
 Where it can resolve
 Its cadences and strong steps, each in the key that gives it.
@@ -2433,9 +2415,9 @@ Suspension
 Vsus4 → I
 C
 Sus dominant
-Smoothest moves
-Voice leading: one note moves, the rest stay.
-  ↑ | Cm | D → E♭ | Suspension (Csus2 → Cm) | A suspended note settles onto the 3rd, or the 3rd moves off to a suspension (up to the 4th, down to the 2nd). | keeps G–C · D → E♭ (+1)
+Vsus4 → i
+Cm
+Sus dominant, minor
 
 ### G7sus4 in C
 G7sus4 dominant 7th sus4
@@ -2446,6 +2428,7 @@ Where it goes
 Common chords to play next.
   G7 | V7sus4 → V7 | Suspension | ↓ | The 4th falls a half step to the 3rd: the suspension resolves. | keeps G–D–F · C → B (−1)
   C | V7sus4 → I | Sus dominant | home | In pop and modern jazz a sus chord does the dominant’s job on its own: its root falls a 5th to home. | keeps G–C · D → C (−2), F → E (−1)
+  Cm | V7sus4 → i | Sus dominant, minor | The dominant’s job with no leading tone: its root falls a 5th to the minor home, and its 4th is home’s own root. | keeps G–C · D → E♭ (+1), F → E♭ (−2)
 G7sus4 on its own, in any key
 Where it pulls
 Where its own notes lead, read from its own root.
@@ -2455,6 +2438,9 @@ Suspension
 Vsus4 → I
 C
 Sus dominant
+Vsus4 → i
+Cm
+Sus dominant, minor
 
 ### G+ in C
 G+ augmented
@@ -3611,7 +3597,6 @@ Chords that come before it in E♭ major: the key’s own first, then those from
 Cadences
 Ways to end a phrase with A♭m.
   Minor plagal cadence: A♭m E♭
-  Backdoor cadence: A♭m7 D♭7 E♭maj7
 Keys with this chord
 G♭ major (ii) · E major (iii, written G♯m) · C♭ major (vi)
 A♭ minor (i) · E♭ minor (iv) · C♯ minor (v, written G♯m)
@@ -3760,7 +3745,6 @@ Cadences
 Ways to end a phrase with D♭.
   Mixolydian cadence: D♭ E♭
   Aeolian cadence: C♭ D♭ E♭
-  Backdoor cadence: A♭m7 D♭7 E♭maj7
 Keys with this chord
 D♭ major (I) · A♭ major (IV) · G♭ major (V)
 B♭ minor (♭III) · F minor (♭VI) · E♭ minor (♭VII) · F♯ minor (V, written C♯)
@@ -3907,9 +3891,6 @@ Chords that come before it in E♭ major: the key’s own first, then those from
   B7 | V7/♭II → ♭II | Secondary dominant | Its 3rd rises a half step to F♭: for a moment F♭ is treated as home. | tritone: 6 half steps | +1 | −1 | E♭ | B𝄫 | F♭ | A♭
   E♭ | I → ♭II | in I–♭II–V–I | classical, film | ♭II, the Neapolitan, is a predominant a half step above home, at home in minor keys and used in major ones too. | E♭ → F♭ (E) (+1), G → A♭ (+1), B♭ → C♭ (B) (+1)
   F7 | subV7/♭II → ♭II | Tritone substitute | The same tritone as the dominant 7th, with the bass a half step above the target. | F → F♭ (E) (−1), A → A♭ (−1), C → C♭ (B) (−1), E♭ → F♭ (E) (+1)
-Cadences
-Ways to end a phrase with F♭.
-  Tritone substitute: E7 E♭
 F♭ on its own, in any key
 Color it
 The same root, other colors: add a 6th, a 7th, a 9th, or suspend the 3rd.
@@ -4484,16 +4465,6 @@ Chords that come before it in E♭ major: the key’s own first, then those from
   A♭7 | IV7 → I7 | plagal return (blues) | IV7–I7: in a 12-bar blues, bars 6–7. | As in Johnny B. Goode (Chuck Berry) and Pride and Joy (Stevie Ray Vaughan). | keeps E♭ · A♭ → B♭ (+2), C → D♭ (+1), G♭ → G (+1)
   B♭m7 | v7 → I7 | a ii–V into IV | I7 gets its own ii: with IV after it, the ii–V–I of IV. | keeps B♭–D♭ · F → E♭ (−2), A♭ → G (−1)
   E7 | ♭II7 → I7 | Tritone substitute | The dominant’s tritone over a bass a half step above the tonic: the jazz alternative to V7. | E → E♭ (−1), G♯ → G (−1), B → B♭ (−1), D → D♭ (−1)
-Cadences
-Ways to end a phrase with E♭7.
-  Authentic cadence: B♭7 E♭
-  Plagal cadence: A♭ E♭
-  Half cadence: E♭ B♭
-  + Minor plagal cadence: A♭m E♭
-  + Mixolydian cadence: D♭ E♭
-  + Aeolian cadence: C♭ D♭ E♭
-  + Tritone substitute: E7 E♭
-4 more
 E♭7 on its own, in any key
 Color it
 The same root, other colors: add a 6th, a 7th, a 9th, or suspend the 3rd.
@@ -4596,10 +4567,6 @@ What leads here
 Chords that come before it in E♭ major: the key’s own first, then those from outside.
   F♯7 | V7/♭VI → ♭VI7 | Secondary dominant | Its 3rd, A♯, falls a half step to the new 7th, A: the guide-tone line of jazz. | keeps F♯ · A♯ → A (−1), C♯ → B (−2), E → D♯ (−1)
   C7 | subV7/♭VI → ♭VI7 | Tritone substitute | The same tritone as the dominant 7th, with the bass a half step above the target. | C → B (−1), E → D♯ (−1), G → F♯ (−1), B♭ → A (−1)
-Cadences
-Ways to end a phrase with B7.
-  Aeolian cadence: C♭ D♭ E♭
-  Deceptive cadence to ♭VI: B♭7 C♭
 B7 on its own, in any key
 Color it
 The same root, other colors: add a 6th, a 7th, a 9th, or suspend the 3rd.
@@ -4911,6 +4878,7 @@ Where it goes
 Common chords to play next.
   B♭ | Vsus4 → V | Suspension | ↓ | The 4th falls a half step to the 3rd: the suspension resolves. | keeps B♭–F · E♭ → D (−1)
   E♭ | Vsus4 → I | Sus dominant | home | In pop and modern jazz a sus chord does the dominant’s job on its own: its root falls a 5th to home. | keeps B♭–E♭ · F → G (+2)
+  E♭m | Vsus4 → i | Sus dominant, minor | ↑ | The dominant’s job with no leading tone: its root falls a 5th to the minor home, and its 4th is home’s own root. | keeps B♭–E♭ · F → G♭ (+1)
 B♭sus4 on its own, in any key
 Where it can resolve
 Its cadences and strong steps, each in the key that gives it.
@@ -4920,9 +4888,9 @@ Suspension
 Vsus4 → I
 E♭
 Sus dominant
-Smoothest moves
-Voice leading: one note moves, the rest stay.
-  ↑ | E♭m | F → G♭ | Suspension (E♭sus2 → E♭m) | A suspended note settles onto the 3rd, or the 3rd moves off to a suspension (up to the 4th, down to the 2nd). | keeps B♭–E♭ · F → G♭ (+1)
+Vsus4 → i
+E♭m
+Sus dominant, minor
 
 ### B♭7sus4 in E♭
 B♭7sus4 dominant 7th sus4
@@ -4933,6 +4901,7 @@ Where it goes
 Common chords to play next.
   B♭7 | V7sus4 → V7 | Suspension | ↓ | The 4th falls a half step to the 3rd: the suspension resolves. | keeps B♭–F–A♭ · E♭ → D (−1)
   E♭ | V7sus4 → I | Sus dominant | home | In pop and modern jazz a sus chord does the dominant’s job on its own: its root falls a 5th to home. | keeps B♭–E♭ · F → E♭ (−2), A♭ → G (−1)
+  E♭m | V7sus4 → i | Sus dominant, minor | The dominant’s job with no leading tone: its root falls a 5th to the minor home, and its 4th is home’s own root. | keeps B♭–E♭ · F → G♭ (+1), A♭ → G♭ (−2)
 B♭7sus4 on its own, in any key
 Where it pulls
 Where its own notes lead, read from its own root.
@@ -4942,6 +4911,9 @@ Suspension
 Vsus4 → I
 E♭
 Sus dominant
+Vsus4 → i
+E♭m
+Sus dominant, minor
 
 ### B♭+ in E♭
 B♭+ augmented
@@ -6271,9 +6243,6 @@ Chords that come before it in F♯ minor: the key’s own first, then those from
   Bm | iv → ♭II | in iv–♭II–V–i | classical, film | ♭II, the Neapolitan, is a predominant a half step above home. | keeps B–D · F♯ → G (+1)
   Bsus4 | IVsus4 → ♭II | in i–♭VII–IVsus4–♭II–♭III | rock | IVsus4 has no 3rd, so it is neither major nor minor; ♭II has the lowered 2nd, from outside natural minor. | As in A Tout le Monde (Marty Friedman). | keeps B · E → D (−2), F♯ → G (+1)
   G♯7 | subV7/♭II → ♭II | Tritone substitute | The same tritone as the dominant 7th, with the bass a half step above the target. | G♯ → G (−1), B♯ (C) → B (−1), D♯ → D (−1), F♯ → G (+1)
-Cadences
-Ways to end a phrase with G.
-  Tritone substitute: G7 F♯m
 Keys with this chord
 G major (I) · D major (IV) · C major (V)
 E minor (♭III) · B minor (♭VI) · A minor (♭VII) · C minor (V)
@@ -6465,10 +6434,6 @@ Chords that come before it in F♯ minor: the key’s own first, then those from
   A | ♭III → ♭VI7 | Descending fifth | ♭III–♭VI in the circle of fifths. | keeps A · C♯ → D (+1), E → D (−2)
   F♯m7 | i7 → ♭VI7 | in i7–iv7–i7–♭VI7–V7–i7 | blues, jazz | Minor blues, in brief. ♭VI7 falls a half step to V7: every voice slides down one fret. | keeps F♯–A · C♯ → C (−1), E → D (−2)
   E♭7 | subV7/♭VI → ♭VI7 | Tritone substitute | The same tritone as the dominant 7th, with the bass a half step above the target. | E♭ → D (−1), G → F♯ (−1), B♭ → A (−1), D♭ → C (−1)
-Cadences
-Ways to end a phrase with D7.
-  Deceptive cadence: C♯7 D
-  Aeolian cadence: D E F♯m
 D7 on its own, in any key
 Color it
 The same root, other colors: add a 6th, a 7th, a 9th, or suspend the 3rd.
@@ -8027,9 +7992,6 @@ Chords that come before it in A minor: the key’s own first, then those from ou
   Dm | iv → ♭II | in iv–♭II–V–i | classical, film | ♭II, the Neapolitan, is a predominant a half step above home. | keeps D–F · A → B♭ (+1)
   Dsus4 | IVsus4 → ♭II | in i–♭VII–IVsus4–♭II–♭III | rock | IVsus4 has no 3rd, so it is neither major nor minor; ♭II has the lowered 2nd, from outside natural minor. | As in A Tout le Monde (Marty Friedman). | keeps D · G → F (−2), A → B♭ (+1)
   B7 | subV7/♭II → ♭II | Tritone substitute | The same tritone as the dominant 7th, with the bass a half step above the target. | B → B♭ (−1), D♯ → D (−1), F♯ → F (−1), A → B♭ (+1)
-Cadences
-Ways to end a phrase with B♭.
-  Tritone substitute: B♭7 Am
 Keys with this chord
 B♭ major (I) · F major (IV) · E♭ major (V)
 G minor (♭III) · D minor (♭VI) · C minor (♭VII) · E♭ minor (V)
@@ -8221,10 +8183,6 @@ Chords that come before it in A minor: the key’s own first, then those from ou
   C | ♭III → ♭VI7 | Descending fifth | ♭III–♭VI in the circle of fifths. | keeps C · E → F (+1), G → F (−2)
   Am7 | i7 → ♭VI7 | in i7–iv7–i7–♭VI7–V7–i7 | blues, jazz | Minor blues, in brief. ♭VI7 falls a half step to V7: every voice slides down one fret. | keeps A–C · E → E♭ (−1), G → F (−2)
   G♭7 | subV7/♭VI → ♭VI7 | Tritone substitute | The same tritone as the dominant 7th, with the bass a half step above the target. | G♭ → F (−1), B♭ → A (−1), D♭ → C (−1), F♭ (E) → E♭ (−1)
-Cadences
-Ways to end a phrase with F7.
-  Deceptive cadence: E7 F
-  Aeolian cadence: F G Am
 F7 on its own, in any key
 Color it
 The same root, other colors: add a 6th, a 7th, a 9th, or suspend the 3rd.

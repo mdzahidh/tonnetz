@@ -299,6 +299,7 @@ export function renderMap(svg: SVGSVGElement, m: MapModel, enc: Encoding, L: Lay
     // whatever is lit has its name (F88): a faded copy's comes forward, and Beginner's blank ones show theirs
     for (const t of triEls) if (t.faded) t.g.classList.toggle('lit', lit.has(vkey(tri(...t.place))));
     for (const n of noteEls) if (!n.used) n.g.classList.toggle('lit', lit.has(id([n.a, n.b])));
+    for (const n of noteEls) n.g.toggleAttribute('data-sel', sel.has(id([n.a, n.b])));      // (said on the view itself, for the check that its names are the other views': F332)
     for (const [e, a, b] of dimEdge) e.style.opacity = (sel.has(a) && sel.has(b)) || (mv.has(a) && mv.has(b)) ? '' : '0.3';
     stepBack(sel, mv);
   }

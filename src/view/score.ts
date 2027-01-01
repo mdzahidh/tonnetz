@@ -45,7 +45,7 @@ export function signature(k: Song4['key']): number { const f = FIFTHS[k.tonic[0]
 const PC: Record<string, number> = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 };
 /** a song as it sounds over its capo (F314): the key, and each chord's name there; none on: as it is played */
 export interface Over { up: number; key: Song4['key']; name(n: string): string }
-export function overCapo({ capo: up = 0, key }: Pick<Song4, 'capo' | 'key'>): Over { if (!up) return { up, key, name: n => n }; const tonic = tonicName(mod(pcOf(key.tonic) + up, 12), key.kind, key.mode); return { up, key: { ...key, tonic }, name: n => moveNames([n], key.tonic, tonic)[0] }; }
+export function overCapo({ capo: up = 0, key }: Pick<Song4, 'capo' | 'key'>): Over { if (!up) return { up, key, name: n => n }; const tonic = tonicName(mod(pcOf(key.tonic) + up, 12), key.kind, key.mode); return { up, key: { ...key, tonic }, name: n => moveNames([n], key.tonic, tonic, key.kind)[0] }; }
 /** the notes of a shape, from the low string, each called what it is in its chord: E♯ is not F. `up`: over a capo, `name` what it sounds */
 export function notesOf(name: string, g: Frets, up = 0): Note[] {
   const own = chordOf(name)!.notes; return g.flatMap((f, s) => { if (f === null) return []; const m = TUNING[s] + f + up, n = own.find(x => pcOf(x) === mod(m, 12))!, alter = alterOf(n); return [{ s, f, m, step: n[0], alter, octave: (m - alter - PC[n[0]]) / 12 - 1 }]; });

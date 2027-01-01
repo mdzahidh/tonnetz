@@ -22,6 +22,11 @@ caught it.
 
 | ID | Sev | Finding | Requirement | Report | Status |
 |---|---|---|---|---|---|
+| V2T14 | Low | Moves missing or thinly named: Fm6 → C is “Up a 5th” where it is the minor plagal; D9 in A minor has no way back to Am; D♭/C in C lists no way home | THEORY-4 | v02-truth | open |
+| V2T15 | Low | Open-string shapes with no name are spelled with flats beside A, B and E (244200 as G♭ D♭ A B E) | SPELL-1 | v02-truth | open |
+| V2T16 | Low | A MIDI file has the first key signature only, where a song changes key | COMP-9 | v02-truth | open |
+| V2T17 | Low | Symbols: Cm(♭6), CMI7 and C7M are not read, Cmsus4 is taken for Csus4; 3x3433, a common G7, gets no fingering | SAY-2 | v02-truth | open |
+| V2T18 | Low | Over a capo the neck goes on past a real guitar’s last fret: 22 frets are counted from the capo | DO-38 | v02-truth | open |
 | CIT1 | Low | Three attributions stated from memory, to check against the source before more text leans on them: Persichetti's "mild" and "sharp" dissonance and his word for the tritone (*Twentieth-Century Harmony*, 1961, ch. 1; `src/kb/measures.md`, Chapter 2); "about 31¢ is at the edge of fusion" with Moore et al. (the mistuned-harmonic studies; Chapter 3 and the intervals table's fit rule); the covering rule for chords of different sizes credited to Tymoczko (decision 41). Found by the feedback-log review, 2026-12-18 | DEEP-3, DEEP-2 | feedback-log review (Fable and Claude, 2026-12-18) | open |
 | U3 | Medium | On a phone (390×844) a tap on a chord looks as if it did nothing: its panel opens far below the screen, and the page scrolls sideways (421px wide); the knowledge base's index shows 7 of its titles (from U7). (High until 2026-12-15: Zahid took the phone out of this version, desktop first; back to High when phone work starts) | LAYOUT-2 | b §12 | open |
 | U5 | Medium | Keyboard: the map's chords and notes cannot be reached by Tab; some controls take focus with no visible mark | FAM-2 | b §12 | open |
@@ -46,6 +51,19 @@ caught it.
 
 | ID | Sev | Finding | Requirement | Report | Status |
 |---|---|---|---|---|---|
+| V2T1 | High | With a mode as home, the scale over each of two chords was the plain minor or major’s (Dm in D Dorian: Aeolian) | THEORY-8 | v02-truth | fixed 2026-12-31 F332. Cause: two owners |
+| V2T2 | High | A MusicXML file’s plain triad with a changed degree opened on the wrong root (C with a ♭5 as C♭5) | COMP-10 | v02-truth | fixed 2026-12-31 F332. Cause: checked against itself |
+| V2T3 | High | The whole-tone scale was said to fit 7♯5♯9, 7♯5♭9 and maj7♯5, which it does not hold; “no scale players name” where they name one | THEORY-8 | v02-truth | fixed 2026-12-31 F332. Cause: said of the family |
+| V2T4 | High | The key’s own V7 with altered notes, or inverted with a 9th, was a “secondary dominant” on its way home | THEORY-4 | v02-truth | fixed 2026-12-31 F332. Cause: checked on what we thought of |
+| V2T5 | High | In a minor key a sus dominant was sent to the major chord, never home | THEORY-4 | v02-truth | fixed 2026-12-31 F332. Cause: said of the family |
+| V2T6 | High | An inverted V7 was called the strongest close; lines on the bass were said of chords over another bass | THEORY-4 | v02-truth | fixed 2026-12-31 F332. Cause: said of the family |
+| V2T7 | High | E+ and E7♯5 in A minor were “not a scale of A minor”, whose harmonic minor holds them | THEORY-8 | v02-truth | fixed 2026-12-31 F332. Cause: checked on what we thought of |
+| V2T8 | Medium | “Ways to end a phrase with C7” listed the full close; so for C/E and C5 | SAY-3 | v02-truth | fixed 2026-12-31 F332 |
+| V2T9 | Medium | A song’s key read as the ii of its ii–V–I | COMP-11 | v02-truth | fixed 2026-12-31 F332 |
+| V2T10 | Medium | x3333x was B♭add9/C, not C9sus4 | THEORY-4 | v02-truth | fixed 2026-12-31 F332 |
+| V2T11 | Medium | The usual shape of Cm6, C♯m6 and Dm6 had no 5th, and so was A°, A♯° or B° | DO-20 | v02-truth | fixed 2026-12-31 F332 |
+| V2T12 | Medium | G7♯9 and G7♭5: “no scale players name” | THEORY-8 | v02-truth | fixed 2026-12-31 F332 |
+| V2T13 | Medium | One root on two letters by what was added to it (♭II7 of F: G♭ but F♯7); a song’s own C♭ was B on the map | UXC-9 | v02-truth | fixed 2026-12-31 F332 |
 | V2C14 | Low | A saved file holds neither a passage’s key nor a rest after a chord in its bar (the chord is read as held) | COMP-9 | v02-composer | fixed 2026-12-31 V2C14 |
 | V2C18 | Low | A click on another chord, or an edit, stops the playing; the tempo, the strum and the loop do not | DO-15 | v02-composer | fixed 2026-12-31 V2C18 (a click or an arrow key plays on from that chord; an edit still stops it, by choice) |
 | V2C16 | Low | A line cliché typed Am, Am/G♯, Am/G is rewritten by its 7th chords, so the held chord is not seen in the names; Am(maj7) stands beside AmMaj7/G♯ | DO-3 | v02-composer | decided 2026-12-31 F319: the map names, so one chord has one name everywhere, the one the app uses (Am7/G), however it was typed |

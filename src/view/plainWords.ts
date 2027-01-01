@@ -14,6 +14,7 @@ export const PLAIN_FN: Record<string, string> = {
 /** a move's standard name in a beginner's words: [the term, said when it lands on home, said when it lands elsewhere];
  *  each pattern anchored to its exact term, and "home" said only of the key's home chord */
 export const PLAIN_TERM: [RegExp, string, string][] = [
+  [/^Authentic cadence, imperfect/, 'Pulls home', 'A strong pull: the tension resolves'],
   [/^Authentic cadence/, 'Home: the strongest ending', 'A strong pull: the tension resolves'],
   [/^Deceptive resolution/, 'Surprise: it steps up instead', 'Surprise: it steps up instead'],
   [/^Deceptive/, 'Surprise: it turns away from home', 'Surprise: it turns away from home'],

@@ -31,6 +31,7 @@ const RULES: Record<Family, Rule[]> = {
   sus: [
     [0, 0, '', 'Vsus4 → V', 'Suspension', 'The 4th falls a half step to the 3rd: the suspension resolves.'],
     [3, 5, '', 'Vsus4 → I', 'Sus dominant', 'In pop and modern jazz a sus chord does the dominant’s job on its own: its root falls a 5th to home.'],
+    [3, 5, 'm', 'Vsus4 → i', 'Sus dominant, minor', 'The dominant’s job with no leading tone: its root falls a 5th to the minor home, and its 4th is home’s own root.'],
   ],
   maj: [
     [3, 5, '', 'V → I', 'Authentic cadence', 'The strongest close in tonal music: the root falls a 5th to home, the 3rd (the leading tone) rises to it.'],
@@ -143,7 +144,7 @@ export function memberName(label: string) {
   return [3, 5, 7].includes(n) || !m[1] ? `${n}${th}` : `${m[1]}${n}`;
 }
 const WORDS = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven'];
-const list = (xs: string[]) => xs.length < 2 ? xs.join('') : `${xs.slice(0, -1).join(', ')} and ${xs[xs.length - 1]}`;
+export const list = (xs: string[]) => xs.length < 2 ? xs.join('') : `${xs.slice(0, -1).join(', ')} and ${xs[xs.length - 1]}`;
 export interface NoteMove { from: string; to: string; by: number }
 /** the move from one chord to another, note by note: the notes both hold stay; each other note goes to a note of
  *  the new chord by the shortest way, every note of the new chord reached where there are enough notes to do it.
@@ -210,6 +211,15 @@ const MOTION: Record<number, [string, string]> = {
   10: ['Down a whole step', 'The root falls a whole step.'],
   11: ['Down a half step', 'The root slides down a half step.'],
 };
+/** an authentic cadence with either chord over another of its notes than its root: the bass does not fall a 5th, so it is no full close (an imperfect
+ *  authentic cadence, as the textbooks have it). What the bass does is read from the two chords (F332, H6) */
+export function imperfect(from: TypedChord, to: TypedChord): string {
+  const low = from.bass ?? from.root, over = (c: TypedChord) => memberName(c.formula[c.notes.findIndex(n => pcOf(n) === pcOf(c.bass!))] ?? ''), up = (b: string) => { const d = mod(pcOf(b) - pcOf(low), 12); return d > 6 ? d - 12 : d; };
+  const lead = `Not the full close, in which both chords stand on their roots: ${[from, to].filter(c => c.bass).map(c => `${c.name} is over its ${over(c)}`).join(' and ')}`;
+  // (V7 over its 7th: the 7th falls to home's 3rd, so home comes over its 3rd)
+  const iii = to.notes[1], at = from.formula[from.notes.findIndex(n => pcOf(n) === pcOf(low))], land = to.bass ?? (at === '♭7' ? iii : to.root), d = up(land);
+  return `${lead}, and the bass ${d === 0 ? 'stays' : `${Math.abs(d) < 3 ? (d > 0 ? 'steps up' : 'steps down') : (d > 0 ? 'rises' : 'falls')} to ${land}`}${!to.bass && land !== to.root ? `, home over its 3rd (${to.name}/${land})` : ''}. Softer, and good inside a phrase.`;
+}
 /** the move named as it holds in a key where its numerals do not: what the chord itself does, or its root motion */
 export function asMotion(c: TypedChord, r: Resolution, numbered = true): { term: string; about: string } {
   const fam = family(c), t = r.chord.name, iv = mod(pcOf(r.chord.root) - pcOf(c.root), 12);

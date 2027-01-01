@@ -10,7 +10,7 @@ import { readChord, type TypedChord } from './chordText';
 import { cadencesOf, numerals, chordAt, links, modeOf, progressionsOf, titleOf, type Progression } from './progressions';
 import { MODE, modeLabel, scaleOf } from './modes';
 import { halfSteps } from './halfSteps';
-import { asMotion, chromaticMoves, holdsInKey, resolutions } from './resolutions';
+import { asMotion, chromaticMoves, holdsInKey, imperfect, list, resolutions } from './resolutions';
 import { functionOf, pcOf, plainName, pretty, spellUp, triadName, type Triad } from './theory';
 import { EVERYDAY, chordNotes, numeralFor, inKey, readingHolds, modeChords, modeNote, movesIn, movesOut, numeralOf, outsideReadings, roleIn, voiceMoves,
   applied, countMinor, shownNumeral, type Key, type Quality, type Reading, type VoiceMove } from './transitions';
@@ -503,12 +503,17 @@ function readRaw(c: TypedChord, ctx: ChordCtx, lv: Level): RawReading {
     if (goes.some(g => pcOf(g.other.root) === pcOf(r.chord.root) && g.other.name.slice(g.other.root.length) === r.chord.name.slice(r.chord.root.length))) continue;
     // its name where the numerals hold in the key (G7 → C in C: V7 → I); else what holds in any key (C → G in
     // A minor is III → VII: up a 5th, no plagal cadence)
-    const holds = asFamily && !key.mode && holdsInKey(r, key.tonic, key.kind === 'm');   // (DmMaj7 → G is a root motion, not "the ii–V": R7D15)
+    // (a dominant 7th in any dress, G7♯5♯9, G7♭9/B, or a sus dominant, is the key's own where its root is: its way home is no secondary dominant's: F332, H4)
+    const pulls = !foreign && (has(c, '♭7') && has(c, '3') || has(c, '4') && !has(c, '♭3'));
+    const fromV = has(c, '3') && (has(c, '♭7') || has(c, '♯5')) && mod(pcOf(c.root) - pcOf(key.tonic), 12) === 7 && !inKey(key, c.notes);
+    const holds = (asFamily || pulls) && !key.mode && holdsInKey(r, key.tonic, key.kind === 'm');   // (DmMaj7 → G is a root motion, not "the ii–V": R7D15)
     // a move out of the key is worth a row when it lands in the parallel key (C → Fm, E → A in A minor) or its
     // cadence holds; one named only by its root motion (C → D♭: up a half step) is not where the chord goes
     if (leaves && !ownPull && !holds && (key.mode || !inKey({ tonic: key.tonic, kind: key.kind ? '' : 'm' }, r.chord.notes))) continue;
     const to = numeralFor(key, r.chord), named = holds
-      ? { term: key.kind === 'm' ? r.term.replace(' to ♭VI', '') : r.term, about: r.about } : asMotion(c, r, !!to);
+      ? { term: key.kind === 'm' ? r.term.replace(' to ♭VI', '') : r.term, about: r.about }
+      // (into a mode's home it is no secondary dominant either: home's own V7, which the mode has not got)
+      : key.mode && fromV && pcOf(r.chord.root) === pcOf(key.tonic) ? { term: 'V7, from outside the mode', about: `${list(c.notes.filter(n => !inKey(key, [n])).map(pretty))} ${c.notes.filter(n => !inKey(key, [n])).length > 1 ? 'are' : 'is'} not in the mode: for a moment the music is in plain major or minor.` } : asMotion(c, r, !!to);
     const at = GOES[key.kind][core]?.indexOf(to.replace(/7$/, '')) ?? -1;
     goes.push({ dir: 'out', other: otherOf(r.chord), nums: `${num} → ${to}`, term: named.term, why: named.about,
       ...voiceMoves(c.notes, r.chord.notes), home: same(r.chord, familyQ(r.chord), tonic, key.kind),
@@ -569,6 +574,8 @@ function readRaw(c: TypedChord, ctx: ChordCtx, lv: Level): RawReading {
   // the key's own tonic before its parallel-mode one (G♯° in A minor: Am, then A; RA18)
   const hm = goes.findIndex(g => g.home), pm = goes.findIndex(g => !g.home && pcOf(g.other.root) === pcOf(key.tonic));
   if (hm > pm && pm >= 0) goes.splice(pm, 0, ...goes.splice(hm, 1));
+  // an inverted V is no full close (F332, H6)
+  if (c.bass && !foreign) for (const g of goes) if (/^Authentic cadence/.test(g.term)) { const to = chordOf(g.other.name); if (to) Object.assign(g, { term: 'Authentic cadence, imperfect', why: imperfect(c, to), story: undefined }); }
   // a diminished 7th: read by where its notes lead, in place of the rows above (which read it from its root alone)
   if (isDim7(c) && !foreign) goes.splice(0, goes.length, ...dim7Targets(c, key).map(m => ({ ...m, rank: 0 })));
 
@@ -612,6 +619,7 @@ function readRaw(c: TypedChord, ctx: ChordCtx, lv: Level): RawReading {
     return from && isChord(spelled(e.to)) && !leads.some(l => sameRow(l.other, from) || (from.type?.sym === 'm7' && pcOf(l.other.root) === pcOf(from.root))) ? [{ dir: 'in' as const, other: otherOf(from), nums: numeralFor(key, from) ? `${numeralFor(key, from)} → ${num}` : '',
       term: e.term, why: e.why, ...voiceMoves(from.notes, c.notes), landsHome: isHome }] : [];
   });
+  if (c.bass && !foreign) for (const l of leads) if (/^Authentic cadence/.test(l.term)) { const from = chordOf(l.other.name); if (from) Object.assign(l, { term: 'Authentic cadence, imperfect', why: imperfect(from, c), story: undefined }); }
   // (after the key's own rows, which a level's short list must not lose, F → C; first where the chord is from outside)
   leads.splice(inside ? leads.length : leads.filter(l => l.tritone).length, 0, ...more);
 
@@ -695,25 +703,33 @@ function readRaw(c: TypedChord, ctx: ChordCtx, lv: Level): RawReading {
  *  name players write (A7, not B𝄫7). Its notes are spelled from the new root, and its numeral read again from it
  *  (the reader numbers A in D♭ as ♭VI, as it numbers B𝄫). */
 /** The one name a chord has on the map, large, and in the head of its panel, at every level (F254); at Beginner in a row
- *  too (findings RSA4, RSA17). A root that is a note of the key takes the key's spelling (E♭ in E♭ major, A♯ in D♯ minor).
- *  Any other root takes the name players write: of the fret's two names, the one whose chord has fewer notes spelled
- *  with a double sharp or flat or as E♯, B♯, F♭, C♭ (C♯m, not D♭m with its F♭; B♭m, not A♯m with its E♯; G, not A𝄫);
- *  where both are clean (F♯ and G♭), the key's side: sharps in a sharp key, else flats. The rule reads the pitch and
- *  the chord type only, so the same chord has the same name everywhere on the screen. */
+ *  too (findings RSA4, RSA17). The root's letter is decided by the key and by the chord's family, major, minor or diminished, never by a
+ *  note added to it, so that a chord and its 7th are never on two letters (F332). A root that is a note of the key takes the key's spelling
+ *  (E♭ in E♭ major, A♯ in D♯ minor). Any other root takes the name players write: of the fret's two names, the one whose family triad has
+ *  fewer notes spelled with a double sharp or flat or as E♯, B♯, F♭, C♭ (C♯m, not D♭m with its F♭; B♭m, not A♯m with its E♯; G, not A𝄫);
+ *  where both are clean (F♯ and G♭), the key's side: sharps in a sharp key, else flats. The rule reads the pitch and the family only, so
+ *  the same chord has the same name everywhere on the screen. */
 export function beginnerChordName(name: string, key: ChordCtx['key']): string {
   const c = chordOf(name);
   if (!c) return name;
   const sym = name.slice(c.root.length), pc = pcOf(c.root);
-  const scale = scaleOf(key).map((f, d) => spellUp(key.tonic, d, f));
-  const own = scale.find(n => pcOf(n) === pc);
+  // (a root has one letter for each of its three families, so that a note added never changes it: F♯°7 and F♯ø7 as F♯°; G♭7 and G♭sus4 as G♭, the
+  //  ♭II7 of F and the ♭VII7 of A♭, though its ♭7 is an F♭: F332)
+  const minor3 = has(c, '♭3') && !has(c, '3'), fam = minor3 ? (has(c, '♭5') && !has(c, '5') ? '°' : 'm') : '';
+  const scale = scaleOf(key).map((f, d) => spellUp(key.tonic, d, f)), raised = key.kind && !key.mode ? [spellUp(key.tonic, 5, 9), spellUp(key.tonic, 6, 11)] : [];
+  /** the notes of the family's triad that no player writes so */
+  const odd = (root: string) => { const x = chordOf(root + fam); return x ? x.notes.filter(n => /^(E♯|B♯|F♭|C♭)$|♯♯|♭♭|𝄪|𝄫/.test(n)).length : 99; };
+  // (a minor key's leading-tone chord is its own, E♯°7 in F♯ minor; so is a major chord on its raised 6th, F♯7 on the way to B7 in A minor, where its
+  //  notes are plain: E♭ in F♯ minor, not D♯ with its F𝄪)
+  const own = scale.find(n => pcOf(n) === pc) ?? (fam === '°' ? raised.find(n => pcOf(n) === pc) : fam === '' ? raised.slice(0, 1).find(n => pcOf(n) === pc && !odd(n)) : undefined);
   // (the key's letter on an E♯, B♯, F♭ or C♭ root only for the key's own chords: E♯° (vii°) in F♯ major, but F major
   // there is F, not E♯ (E♯ G𝄪 B♯), and Fm in D♯ minor, not E♯m: RR2E4. A root players write keeps the key's letter, the
-  // double sharp or flat inside included, as charts write it: A♯ (V of vi) in F♯ major, G♭m (the borrowed iv) in D♭)
-  const ownNotes = [...scale, ...(key.kind ? [spellUp(key.tonic, 6, 11)] : [])].map(pretty);
-  const clean = (r: string) => !/^(E♯|B♯|F♭|C♭)$/.test(pretty(r)) || !!chordOf(pretty(r) + sym)?.notes.every(n => ownNotes.includes(n));
+  // double sharp or flat inside included, as charts write it: A♯ (V of vi) in F♯ major, G♭m (the borrowed iv) in D♭.
+  // None stands on a double sharp: G°7 in G♯ minor, as players write it)
+  const ownNotes = [...scale, ...raised.slice(1)].map(pretty);
+  const clean = (r: string) => !/♯♯|♭♭|𝄪|𝄫/.test(pretty(r)) && (!/^(E♯|B♯|F♭|C♭)$/.test(pretty(r)) || !!chordOf(pretty(r) + fam)?.notes.every(n => ownNotes.includes(n)));
   if (own && clean(own)) return pretty(own) + sym;
   const SHARP = ['C', 'C♯', 'D', 'D♯', 'E', 'F', 'F♯', 'G', 'G♯', 'A', 'A♯', 'B'], FLAT = ['C', 'D♭', 'D', 'E♭', 'E', 'F', 'G♭', 'G', 'A♭', 'A', 'B♭', 'B'];
-  const odd = (root: string) => { const x = chordOf(root + sym); return x ? x.notes.filter(n => /^(E♯|B♯|F♭|C♭)$|♯♯|♭♭|𝄪|𝄫/.test(n)).length : 99; };
   const sharpKey = scale.some(n => n.includes('♯')), side = (n: string) => (n.includes(sharpKey ? '♯' : '♭') ? 0 : 1);
   return [...new Set([SHARP[pc], FLAT[pc]])].sort((a, b) => odd(a) - odd(b) || side(a) - side(b))[0] + sym;
 }
@@ -847,7 +863,9 @@ function motionClaims(m: MoveData, c: TypedChord, key: Key): MoveData {
   const sevOk = m.moves.some(v => v.frets < 0 && v.frets >= -2 && pcOf(v.to) === pcOf(tgt.notes[1] ?? ''));
   const bad = (x: string) => (/leading tone[ ,)]*(\([^)]*\) )?rises|its 3rd rises a half step|its own leading tone rises/i.test(x) && !ltOk)
     || (/\b(the|its) (♭?7th|♭7) falls (a (half|whole) step )?(to|onto)/i.test(x) && !sevOk) || (/closing inward/.test(x) && tgt.notes.length !== 3);
-  const keep = (t?: string) => t === undefined ? t : t.split(/(?<=[.!?])\s+/).filter(x => !bad(x)).join(' ');
+  // (a line on the bass, or on the strongest close, is written for chords on their roots: G7/B → Am does not step up to vi, B falls to A: F332)
+  const low = !!c.bass && !/, imperfect$/.test(m.term);
+  const keep = (t?: string) => t === undefined ? t : t.split(/(?<=[.!?])\s+/).filter(x => !bad(x) && !(low && /\bbass\b|\bstrongest (close|pull)\b/i.test(x))).join(' ');
   let why = keep(m.why);
   const story = keep(m.story), dropTt = m.tritone && !(rises(tgt.root) && sevOk);
   if (why === m.why && story === m.story && !dropTt) return m;

@@ -32,14 +32,16 @@ export function nameIn(c: TypedChord, key: Key): TypedChord {
 export const fromPlain = (symbol: string) => symbol.replace(/^([A-G][#b]?)dim(?=7?(\/|$))/, '$1°').replace(/^([A-G][#b]?)m7b5(?=\/|$)/, '$1ø7');
 const ROOT1 = /^[A-G][♯♭]?/, OVER1 = /\/([A-G][♯♭]?)$/;
 /** names in another key: each root keeps its place above home, letter and fret, but no chord stands on a double sharp or flat, nor on F♭, C♭, E♯
- *  or B♯: ♭II7 in E♭ is E7, as charts write it (F312). A bass that is a note of its chord is spelled as the chord spells it, and
+ *  or B♯ but the key's own (`kind`: the key it goes to is major or minor): ♭II7 in E♭ is E7, as charts write it (F312). A bass that is a note of its chord is spelled as the chord spells it, and
  *  where that is a double sharp or flat the two are respelled together: B♭/D, not A♯/D */
-export function moveNames(names: string[], from: string, to: string): string[] {
+export function moveNames(names: string[], from: string, to: string, kind?: '' | 'm'): string[] {
   const near = (n: string) => pretty(spellUp(to, mod(LET.indexOf(n[0]) - LET.indexOf(from[0]), 7), mod(pcOf(n) - pcOf(from), 12))), note = (n: string) => { const r = near(n); return DOUBLE.test(r) ? pretty(plainName(r)) : r; }, root = (n: string) => pretty(plainName(near(n)));
+  // (the key's own chord on such a letter keeps it, as the one rule has it: E♯°7, the leading-tone chord of F♯ minor; C♭, the IV of G♭: F332)
+  const own1 = (n: string) => { const was = ROOT1.exec(n)?.[0] ?? '', r = was ? near(was) : '', x = n.replace(OVER1, '').replace(ROOT1, r); return kind !== undefined && /^[EBCF][♯♭]$/.test(r) && beginnerChordName(x, { tonic: to, kind }) === x ? r : root(was); };
   return names.map(n => {
     // (a chord the app has no name for is called by its notes, D F♯ G E: every one of them moves)
     if (n.includes(' ')) return n.split(' ').map(x => x.replace(ROOT1, note)).join(' ');
-    const low = OVER1.exec(n)?.[1], over = n.replace(ROOT1, root); if (!low) return over;
+    const low = OVER1.exec(n)?.[1], over = (ROOT1.test(n) ? n.replace(ROOT1, () => own1(n)) : n); if (!low) return over;
     const own = (x: string) => chordOf(x.replace(OVER1, ''))?.notes.find(y => pcOf(y) === pcOf(note(low))), put = (x: string, b: string) => x.replace(OVER1, `/${b}`), is = own(over); if (!is) return put(over, note(low)); if (!DOUBLE.test(is)) return put(over, is);
     const twin = over.replace(ROOT1, x => TWIN[x] ?? x), its = own(twin); return its && !DOUBLE.test(its) ? put(twin, its) : put(over, note(low));
   });

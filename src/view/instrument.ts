@@ -28,11 +28,11 @@ const everyBox = () => windows ??= [...new Map([...Array(12).keys()].flatMap(k =
  *  (F312). It hangs on the chord alone, never on the key or the box on show, so a progression sounds the same wherever it is opened */
 export function usualGrip(c: TypedChord): Frets | null {
   if (!usual.has(c.name)) {
-    const p = partsOf(c), need = p.pcs.filter(x => !p.optional.includes(x)), whole = (g: Frets) => { const ps = pitches(g).map(x => mod(x, 12)); return need.every(x => ps.includes(x)); };
+    const p = partsOf(c), /* (a minor 6th without its 5th is the diminished triad on its 6th, A°/C for Cm6: F332, M4) */ need = p.pcs.filter(x => !p.optional.includes(x) || c.type?.sym === 'm6'), whole = (g: Frets) => { const ps = pitches(g).map(x => mod(x, 12)); return need.every(x => ps.includes(x)); };
     const at = (g: Frets) => Math.min(...g.map(f => (f === null ? 99 : f))), strings = (g: Frets) => g.filter(f => f !== null).length;
     const known = (taughtOnes ??= everyGrip()).filter(g => plays(g, c) && whole(g)).sort((a, b) => at(a) - at(b) || strings(b) - strings(a));
     const other = () => {
-      const can = (v: Voicing) => plays(v.frets, c) && !!fingersFor(v.frets), full = (v: Voicing) => v.midi.length > 3, low = (a: Voicing, b: Voicing) => a.pos - b.pos || b.midi.length - a.midi.length || a.fingers - b.fingers;
+      const can = (v: Voicing) => plays(v.frets, c) && !!fingersFor(v.frets) && (c.type?.sym !== 'm6' || whole(v.frets)), full = (v: Voicing) => v.midi.length > 3, low = (a: Voicing, b: Voicing) => a.pos - b.pos || b.midi.length - a.midi.length || a.fingers - b.fingers;
       const any = voicings(p.pcs, p.bass, p.optional).filter(can).sort((a, b) => a.pos - b.pos), first = any.find(full); if (first && first.pos < 8) return first.frets;
       const seventh = c.formula.some(f => /^[♭𝄫]?7$/.test(f)), open = everyBox().flatMap(b => openShape(p, b, seventh) ?? []).filter(can).sort(low)[0], shapes = everyBox().flatMap(b => boxShapes(p.pcs, p.bass, p.optional, b, p.voice, true)).filter(can).sort(low);
       return (open ?? first ?? shapes.find(full) ?? any[0] ?? shapes[0])?.frets;

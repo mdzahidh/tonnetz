@@ -474,3 +474,17 @@ A second instrument (a keyboard, D14 in the roadmap) takes the guitar's place in
 
 **Held by:** UXC-9; `tests/layers.test.ts` (on the code: who may lean on whom, one setter, one namer), `tests/naming.test.ts`, and the
 agreement check in every ui-check scenario.
+
+### D9. One owner for what is said of a chord (proposed 2026-12-31, for v0.3; Zahid to decide)
+
+**Why:** five tables each know a part of what a chord does in a key (its job, its cadence, its scale, its way home), each written for kinds of chord, and a
+new home, a mode, or a new kind of chord has to be taught to every one. The names had the same trouble, and it ended with one namer (D8).
+
+**Proposed:** one module of facts, pure: for a chord, or two, in a key or a mode, it gives facts worked out from the notes, not sentences: the degree, the
+function, whether the move is V to home and on which bass, which scales hold it. The panel, the neck, the map's tags and the
+Composer put them into words, and decide nothing. A new feature asks; it cannot have an opinion of its own.
+
+**Order:** first of v0.3, before notes one at a time (D17), which will ask the same questions of every note. Moved over one table at a time, the truth sweep and the text
+snapshot saying at each step that no word changed but those meant.
+
+**Held by, already:** SAY-7 (`tests/truth.test.ts`), which checks the outcome whoever decides it.

@@ -24,6 +24,11 @@ export function watchAgreement() {
     if (sel && !sounding && !looks && !hand && !heard) { differ('the timeline', 'the map', sel.dataset.name, on); if (!on) out.push(`the timeline has ${sel.dataset.name} chosen, the map nothing`); }
     if (sel && (sounding || by === 'song') && !hand && !looks && key(sel.dataset.name) === key(at) && neck.dataset.grip && sel.dataset.grip && neck.dataset.grip !== sel.dataset.grip) out.push(`${at} is ${sel.dataset.grip} in the song, ${neck.dataset.grip} on the neck`);
     if (sel && (sounding || by === 'song') && sel.dataset.key && !q('.maptop .of') && key(sel.dataset.key) !== key(neck.dataset.home)) out.push(`the song is in ${sel.dataset.key} here, the neck in ${neck.dataset.home}`);
+    // and its notes, each by one name (F332): the panel's, the neck's in the chord's view, the map's as the chord stands on it. By pitch, so only the spelling can part
+    if (!looks && !hand && !heard && !sounding && pane && seen(pane) && key(pane.dataset.chord) === key(on)) { const bare = s => s.replace(/ ?\(.*$/, '').trim(), name = /^[A-G][♯♭𝄪𝄫]*$/, notes = [...pane.querySelectorAll('.pnotes b')].map(e => bare(e.textContent)).filter(n => name.test(n));
+      const part = (where, labels) => { for (const n of notes) { const same = labels.filter(x => pc(x) === pc(n)); if (same.length && !same.includes(n)) out.push(`${on}: the panel writes ${n}, ${where} ${same[0]}`); } };
+      if (neck.dataset.view === 'chord' && key(at) === key(on)) part('the neck', [...document.querySelectorAll('.ds-neck .sc-note:not(.again) .sc-lab:not(.dim)')].map(e => bare(e.textContent)).filter(n => name.test(n)));
+      part('the map', [...document.querySelectorAll('svg.map g.note[data-sel] text')].filter(seen).map(e => bare(e.textContent)).filter(n => name.test(n))); }
     return out;
   }
   const look = () => { if (!last || performance.now() - last < 120) return; for (const x of apart()) if (!found.some(f => f.x === x)) { found.push({ x, after: what }); try { sessionStorage.setItem('__apart', JSON.stringify(found)); } catch { /* a page whose storage is blocked */ } } };

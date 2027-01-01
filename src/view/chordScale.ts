@@ -12,10 +12,11 @@
 import { mod } from '../core/cd';
 import { readChord, typeOf, type TypedChord } from './chordText';
 import { pcOf, pretty, spellUp } from './theory';
+import { scaleOf } from './modes';
 import type { Key } from './transitions';
 
 const LETTERS = 'CDEFGAB';
-const MAJOR = [0, 2, 4, 5, 7, 9, 11], MINOR = [0, 2, 3, 5, 7, 8, 10];
+const MAJOR = [0, 2, 4, 5, 7, 9, 11];
 const steps = (root: string, n: string) => mod(LETTERS.indexOf(n[0]) - LETTERS.indexOf(root[0]), 7);
 const frets = (root: string, n: string) => mod(pcOf(n) - pcOf(root), 12);
 /** an interval named as a chord tone or a tension: [1, 9, 3, 11, 5, 13, 7] by letter steps, with ♭ ♯ against major */
@@ -24,8 +25,8 @@ function tensionName(s: number, f: number, asTone = false) {
   return (acc === -2 ? '𝄫' : acc < 0 ? '♭' : acc > 0 ? '♯' : '') + num;
 }
 
-/** the key's scale, spelled from its tonic (natural minor for a minor key) */
-export const keyScale = (key: Key) => (key.kind ? MINOR : MAJOR).map((f, s) => pretty(spellUp(key.tonic, s, f)));
+/** the key's scale, spelled from its tonic (natural minor for a minor key; a mode's own where a mode is home) */
+export const keyScale = (key: Key) => scaleOf(key).map((f, s) => pretty(spellUp(key.tonic, s, f)));
 
 // the names of the seven-note scales, by their frets above the root
 const MODES: Record<string, string> = {
@@ -70,7 +71,7 @@ function otherName(t: string): string | undefined {
 }
 /** a major triad outside the key that is the V of one of the key's major or minor chords: its dominant 7th */
 function readSeven(c: TypedChord, key: Key): TypedChord | null {
-  const target = mod(pcOf(c.root) + 5, 12), own = key.kind ? [0, 3, 5, 7, 8, 10] : [0, 2, 4, 5, 7, 9];
+  const target = mod(pcOf(c.root) + 5, 12), own = key.mode ? scaleOf(key).filter((f, _, s) => s.includes(mod(f + 7, 12))) : key.kind ? [0, 3, 5, 7, 8, 10] : [0, 2, 4, 5, 7, 9];
   const t = own.map(x => spellUp(key.tonic, DEGREE_LETTER[x], x)).find(n => pcOf(n) === target);
   // (spelled as the V of that chord: E is V of Am in C; F♭, the same fret, is no V of anything A: RR2D20)
   if (!t || steps(t, c.root) !== 4) return null;
@@ -88,7 +89,7 @@ export function chordScale(c: TypedChord, key: Key, again = false): ChordScale {
   if (!again && alt && odd && steps(key.tonic, c.root) !== DEGREE_LETTER[deg] && steps(alt, c.root) === DEGREE_LETTER[deg]) {
     const weak = (x: ChordScale) => /no scale|not a scale|the usual one/.test(x.how), here = chordScale(c, key, true);
     if (!weak(here)) return here;
-    const r = chordScale(c, { tonic: alt, kind: key.kind }, true);
+    const r = chordScale(c, { ...key, tonic: alt }, true);
     if (r.notes.every(n => !/𝄪|𝄫|♯♯|♭♭/.test(pretty(n.name))) && !/𝄪|𝄫|♯♯|♭♭/.test(r.how) && !weak(r)) return r;
     return here;
   }
@@ -123,7 +124,7 @@ export function chordScale(c: TypedChord, key: Key, again = false): ChordScale {
   // minor scale from their root and are not "outside" (decision 4)
   // (the raised 7th as spelled, G♯ in A minor: an A♭ is the same fret and another note, and B D F A♭ is no chord of A
   // harmonic minor; finding RA4)
-  const lt = pretty(spellUp(key.tonic, 6, 11)), harmonic = key.kind === 'm' && changed.length > 0 && changed.every(n => pretty(n) === lt);
+  const lt = pretty(spellUp(key.tonic, 6, 11)), harmonic = key.kind === 'm' && !key.mode && changed.length > 0 && changed.every(n => pretty(n) === lt);
   const dominant = toneFrets.includes(4) && toneFrets.includes(10);
   const sus = !toneFrets.includes(3) && !toneFrets.includes(4) && (toneFrets.includes(5) || toneFrets.includes(2));
   const labelOf = (n: string) => c.formula[c.notes.findIndex(x => pcOf(x) === pcOf(n))];
@@ -137,7 +138,7 @@ export function chordScale(c: TypedChord, key: Key, again = false): ChordScale {
     return out;
   });
   const modeOf = (ns: ScaleNote[]) => ns.length === 7 ? MODES[ns.map(n => n.frets).sort((a, b) => a - b).join()] : undefined;
-  const keyName = `${pretty(key.tonic)} ${key.kind ? 'minor' : 'major'}`;
+  const keyName = `${pretty(key.tonic)} ${key.mode ? key.mode[0].toUpperCase() + key.mode.slice(1) : key.kind ? 'minor' : 'major'}`;
   let notes = build(byLetter), mode = modeOf(notes);
   if (harmonic) {
     const hm = `${pretty(key.tonic)} harmonic minor`;
@@ -184,7 +185,7 @@ export function chordScale(c: TypedChord, key: Key, again = false): ChordScale {
     if (lm) return { name: `${pretty(root)} ${lm}`, notes: ln, outside: true,
       how: `the usual scale over a dominant 7th off the key, such as a tritone substitute (as one, it stands for ${pretty(spellUp(onto, 4, 7))}7 and resolves a half step down to ${pretty(onto)})` };
   }
-  if (changed.length && !flatSeven) {
+  if (changed.length && !flatSeven && !key.mode) {
     const par: Key = { tonic: key.tonic, kind: key.kind ? '' : 'm' }, pl = new Map<number, string>();
     for (const n of keyScale(par)) pl.set(steps(root, n), n);
     const pch = c.notes.filter(n => pcOf(pl.get(steps(root, n))!) !== pcOf(n));
@@ -216,23 +217,29 @@ export function chordScale(c: TypedChord, key: Key, again = false): ChordScale {
       how = `the usual one over a ${d[2]} (no scale of ${keyName} fits it)`;
     }
   }
+  // (a minor key has its 6th and 7th both ways: a chord its harmonic or melodic minor holds by sound is the key's, however it is spelled. E+ and E7♯5 in
+  // A minor are E G♯ C, harmonic minor's, the ♯5 heard as its ♭13: F332, H7)
+  if (key.kind && !key.mode && !mode && changed.length) for (const [kind, fs] of [['harmonic', [0, 2, 3, 5, 7, 8, 11]], ['melodic', [0, 2, 3, 5, 7, 9, 11]]] as const) {
+    const ns = fs.map((f, d) => spellUp(key.tonic, d, f)), heard = c.notes.map(n => [n, ns.find(x => pcOf(x) === pcOf(n))] as const); if (heard.some(([, x]) => !x) || !ns.includes(root)) continue;
+    const all = build(new Map(ns.map(n => [steps(root, n), n] as [number, string]))).map(n => (n.tone ? { ...n, label: n.name === c.notes.find(x => pcOf(x) === pcOf(n.name)) ? n.label : tensionName(n.steps, n.frets) } : n)), m = modeOf(all); if (!m) continue;
+    const other = heard.filter(([n, x]) => pretty(n) !== pretty(x!)).map(([n, x]) => `${pretty(n)} is its ${pretty(x!)}`);
+    return { name: `${pretty(root)} ${m}`, notes: all, outside: false, how: `the ${pretty(key.tonic)} ${kind} minor scale from ${pretty(root)}${other.length ? `: ${other.join(' and ')}` : ''}` };
+  }
+  // (held by the sound, on a letter the key does not have for it: D♭+ in D minor is C♯ F A, and no seven letters run from D♭ there)
+  const sounds = key.kind && !key.mode ? ([['', [0, 2, 3, 5, 7, 8, 10]], ['harmonic ', [0, 2, 3, 5, 7, 8, 11]], ['melodic ', [0, 2, 3, 5, 7, 9, 11]]] as const).find(([, fs]) => c.notes.every(n => fs.some(f => f === mod(pcOf(n) - pcOf(key.tonic), 12)))) : undefined;
+  const fit = fitting(toneFrets), alone = sounds ? `the ${pretty(key.tonic)} ${sounds[0]}minor scale has its notes, as ${c.notes.map(n => pretty(spellUp(key.tonic, sounds[1].findIndex(f => f === mod(pcOf(n) - pcOf(key.tonic), 12)), mod(pcOf(n) - pcOf(key.tonic), 12)))).join(' ')}` : `no scale of ${keyName} fits it: its notes alone${fit ? ` (${fit} does)` : ''}`;
   const dim7 = c.formula.includes('𝄫7') ? '; the diminished scale (whole–half) fits any °7 too' : '';
   // a "scale" with two names on one fret (C°7 in C: C D E♭ F G♭ A B𝄫, A and B𝄫) is no scale: say less, the chord's
   // notes alone, and the symmetric scale players use where there is one (finding RA5)
   if (new Set(notes.map(n => pcOf(n.name))).size < notes.length) {
-    const sym = c.formula.includes('𝄫7') ? ' (the diminished scale, whole–half, fits any °7)' : c.formula.includes('♯5') && c.formula.includes('3') ? ' (the whole-tone scale fits an augmented chord)' : '';
     const only = build(new Map(c.notes.map(n => [steps(root, n), n] as [number, string])));
-    return { name: only.map(n => pretty(n.name)).join(' '), how: `not a scale of ${keyName}: its notes alone${sym}`, notes: only, outside: changed.length > 0 };
+    return { name: only.map(n => pretty(n.name)).join(' '), how: alone, notes: only, outside: changed.length > 0 };
   }
   // the key's notes with the chord's that make no scale players name (G7♯9 in C: G A♯ B C D E F) are no chord scale:
   // the chord's notes alone, with no tensions offered (R7D11)
   if (!mode && changed.length) {
     const only = build(new Map(c.notes.map(n => [steps(root, n), n] as [number, string])));
-    // the symmetric scale players use where there is one; a 7♭9 takes the half-whole diminished scale (G18)
-    const dom = c.formula.includes('3') && !c.formula.includes('♭3') && c.formula.includes('♭7')
-    const fit = c.formula.includes('𝄫7') ? ' (the diminished scale, whole–half, fits any °7)' : c.formula.includes('♯5') && c.formula.includes('3') ? ' (the whole-tone scale fits an augmented chord)'
-      : dom && c.formula.includes('♭9') ? ' (the half-whole diminished scale fits a 7♭9)' : '';
-    return { name: only.map(n => pretty(n.name)).join(' '), how: `no scale players name: its notes alone${fit}`, notes: only, outside: true };
+    return { name: only.map(n => pretty(n.name)).join(' '), how: alone, notes: only, outside: true };
   }
   return { name: mode ? `${pretty(root)} ${mode}` : notes.map(n => pretty(n.name)).join(' '), how: how + dim7, notes, outside: changed.length > 0 };
 }
@@ -256,6 +263,16 @@ function suits(mode: string | undefined, tones: number[], changed: number) {
 // the scale players reach for over a chord with no context, by its kind (the common chord-scale defaults):
 // [its kind, by the chord's frets above the root; the scale's frets; the chord named for the line]
 const has = (fs: number[], ...want: number[]) => want.every(w => fs.includes(w));
+/** the scale players take over a chord no key's scale fits, one that holds every note of it; none where no such scale is in use (F332, H3) */
+const FITTING: [(fs: number[]) => boolean, number[], string][] = [
+  [fs => has(fs, 3, 6, 9), [0, 2, 3, 5, 6, 8, 9, 11], 'the diminished scale, whole–half,'],
+  [fs => has(fs, 4, 10, 7), [0, 1, 3, 4, 6, 7, 9, 10], 'the diminished scale, half–whole,'],
+  [fs => has(fs, 4, 10), [0, 2, 4, 6, 8, 10], 'the whole-tone scale'],
+  [fs => has(fs, 4, 10), [0, 1, 3, 4, 6, 8, 10], 'the altered scale'],
+  [fs => has(fs, 4, 8, 11), [0, 2, 4, 6, 8, 9, 11], 'the Lydian augmented scale'],
+  [fs => has(fs, 4, 8) && fs.length === 3, [0, 2, 4, 6, 8, 10], 'the whole-tone scale'],
+];
+export const fitting = (fs: number[]) => FITTING.find(([is, scale]) => is(fs) && fs.every(f => scale.includes(f)))?.[2] ?? '';
 const DEFAULT_SCALE: [(fs: number[]) => boolean, number[], string][] = [
   [fs => has(fs, 3, 6, 10), [0, 1, 3, 5, 6, 8, 10], 'half-diminished chord'],
   [fs => has(fs, 3, 11), [0, 2, 3, 5, 7, 9, 11], 'minor-major 7th chord'],

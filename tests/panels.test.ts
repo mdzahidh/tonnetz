@@ -113,7 +113,7 @@ describe('the panel sweep, all 24 keys at the three levels (in-process)', () => 
 
 // The text snapshot: what the panels say, in four keys that cover major and minor, sharps and flats (C, A minor,
 // E♭, F♯ minor), at each level, one file a level under snapshots/. Any change to the words fails here until it is
-// accepted on purpose (npx vitest run -u tests/panels.test.ts): the diff of the file is the change in what users
+// accepted on purpose (npx vitest run tests/panels.test.ts -u): the diff of the file is the change in what users
 // read, reviewed in the commit, so a fix that changes other text by accident is seen at once.
 describe('R7D4: a chord typed under the other name of the key’s notes is the key’s chord', () => {
   const panel = (name: string, tonic: string, k: '' | 'm', lv: (typeof LEVELS)[number]) => {

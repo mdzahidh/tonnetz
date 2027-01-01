@@ -267,11 +267,11 @@ export function repeatSpan({ slots, at }: Song, rep: Repeat, from: number, to: n
 // ---------------------------------------------------------------- another key
 /** the timeline in another key. A shape chosen moves along the neck where a hand can move it: with no open string, and
  *  still on the frets; else the chord takes its usual shape there */
-export function moveSong(slots: Slot[], from: string, to: string): Slot[] {
+export function moveSong(slots: Slot[], from: string, to: string, kind?: '' | 'm'): Slot[] {
   const up = mod(pcOf(to) - pcOf(from), 12);
   return slots.map(s0 => {
     const s = s0.key ? { ...s0, key: moveNames([s0.key], from, to)[0] } : s0; if (!s.name) return s;
-    const name = moveNames([s.name], from, to)[0], fretted = s.grip?.filter((f): f is number => f !== null) ?? [], low = Math.min(...fretted), high = Math.max(...fretted);
+    const name = moveNames([s.name], from, to, kind)[0], fretted = s.grip?.filter((f): f is number => f !== null) ?? [], low = Math.min(...fretted), high = Math.max(...fretted);
     // (a triad stays one: three strings go anywhere on the neck, F211)
     const tri = isTriad(s) && !!s.grip, by = tri ? [up, up - 12].filter(d => low + d >= 0 && high + d <= LAST_FRET).sort((a, b) => Math.abs(a) - Math.abs(b))[0] : !fretted.length || low === 0 ? null : [up, up - 12].filter(d => low + d >= 1 && high + d <= 15).sort((a, b) => Math.abs(a) - Math.abs(b))[0];
     return { name, beats: s.beats, ...(s.rep ? { rep: s.rep } : {}), ...(s.strum ? { strum: s.strum } : {}), ...(s.key ? { key: s.key } : {}), ...(s.meter ? { meter: s.meter } : {}), ...(by !== null && by !== undefined ? { grip: s.grip!.map(f => (f === null ? null : f + by)), ...(s.slid ? { slid: s.slid } : {}) } : {}) };

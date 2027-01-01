@@ -16,6 +16,17 @@ checked. Each has a name here, and a High finding, or a serious fault he finds, 
 | **checked against itself** | Our own files read back by our own reader, our own sound compared with our own plan: both halves share the mistake. A chord with no shape left a saved file as a rest (V2C1); strokes of a real file were lost (F285) | The other half comes from elsewhere: another program's reader, the sound as it is rendered, a file another program wrote |
 | **checked on what we thought of** | Each feature was tried in the cases it was made for. What a musician does next was not: an odd chord, a long song, a file with two guitars, sound that the browser took away (F275, F285, F299, F309) | The review as a working musician, with whole songs and real tasks, before each release and not only after a feature |
 
+**The same question, a day later** (Zahid, F332: every thorough look finds serious faults, so something in the architecture is not yet solid). Measured
+on the seven High findings of [review-v02-truth.md](review-v02-truth.md): five were two weeks old, older than v0.1, and two came with a new feature. So two things:
+
+1. **Mostly not drift, but chords nobody had looked at.** Each look went somewhere new and found what had always been there. A list of
+   chords to check is a guess at where faults are; the whole space is small enough to walk. `tests/truth.test.ts` now walks it, every chord type on every root,
+   inverted, in every key and mode, and reckons each claim a second time by arithmetic of its own. Its first run found faults the
+   review had not.
+2. **The architecture's own part.** Naming has one owner (D8), and its faults have nearly stopped. What is *said* of a chord, its job, its cadence, its
+   scale, its way home, is still decided in several places (`chordRead`, `transitions`, `resolutions`, `chordScale`, `progressions`), by tables
+   written for a kind of chord. That is where the seven stood. The cure is the same as for names, one owner: ARCH D9, proposed.
+
 **What is still open.** The first cause can come back wherever a new view is added, so a second instrument (D14) takes the
 guitar's place in the same row and gets no naming of its own. The last one has no automatic check: it needs someone who
 plays, and it is the one by which Zahid has found most of what the checks did not.

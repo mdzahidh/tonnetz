@@ -69,7 +69,8 @@ export function nameGrip(g: Frets, key: Key, now?: TypedChord | null): GripName 
   if (named?.bass) {
     // (a 7th chord's inversion before a 6th chord's: C F A D is Dm7/C, also F6/C. A convention: 3rds stacked come first)
     const twin = ['6', 'm6'].includes(named.type?.sym ?? '') ? sameNotes(named).map(n => readChord(n)).flatMap(r => (r.ok && /^(m7|ø7)$/.test(r.chord.type?.sym ?? '') ? [r.chord] : [])) : [];
-    out.push(...twin, ...byBass(true), named);
+    // (and a 9sus4 without its 5th, x3333x, before the triad with an added 9th over that 9th: C9sus4, or C11, not B♭add9/C: F332, M3)
+    out.push(...twin, ...byBass(true), ...(named.type?.sym === 'add9' ? byBass(false).filter(c => c.name.endsWith('9sus4')) : []), named);
   }
   // (then whole over another of its notes: C7sus4/F, and two notes a 4th apart, the power chord with its 5th at the bottom)
   // (not the added 11ths, nor the 6/9 or the 9sus4, whose five notes are a pentatonic's and lean on no root but the one in the bass: the open strings stay notes)

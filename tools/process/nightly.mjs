@@ -151,6 +151,7 @@ const before = readJson(OUT.health);
 function runCi() {
   const fails = [];
   ci('audit', 'bash', ['bin/audit']);
+  process.env.TRUTH = 'full';      // (the truth sweep whole: every mode on every root, every inversion, at three levels)
   if (!ci('test', 'bash', ['bin/test']).ok) fails.push('bin/test fails (type check, unit tests, golden or story check): run it for the detail');
   for (const t of ['webkit', 'chromium']) ci(`ui-${t}`, 'bash', ['bin/ui-check', '--full', `--${t}`]);
   const ui = readJson(OUT.ui, { targets: {} }), au = readJson(OUT.audit, { findings: [] });
