@@ -222,6 +222,10 @@ function fromSymbol(s: string): ReadResult {
     const acc = mod(bf - [0, 2, 4, 5, 7, 9, 11][bs] + 6, 12) - 6;
     tones.push([DEGREE[`${bs},${bf}`] ?? (acc < 0 ? '♭'.repeat(-acc) : '♯'.repeat(acc)) + (bs + 1), bs, bf]);
   }
+  // a bass that is one of the chord's notes has that note's letter, however it was typed: the 3rd of D is F♯, so D/F♯, never D/G♭ (F326). Kept
+  // as typed where its letter would be one no chart writes: D♭m/E, G♭m/A
+  const own = bass && !foreign ? tones.find(t => mod(t[2], 12) === mod(pcOf(bass!) - pcOf(root), 12)) : undefined, right = own ? pretty(spellUp(root, own[1], own[2])) : '';
+  if (right && !/𝄪|𝄫|♯♯|♭♭|^[FC]♭|^[EB]♯/.test(right)) bass = right;
   const shown = (pretty(root) + typed.replace(/b(?=\d)/g, '♭').replace(/#/g, '♯')) + (bass ? '/' + pretty(bass) : '');
   const chord = build(shown, root, tones, bass);
   if (!foreign) return { ok: true, chord };

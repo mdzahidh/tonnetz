@@ -1427,7 +1427,7 @@ svg.map .seam path, .seam-key path { fill: var(--accent); }
 .cslot.tight .clen::after { top: 1px; height: 5px; right: 2px; } .cslot.tight .clen.a::after { right: auto; left: 2px; }
 .cslot:hover .clen::after, .cslot.sel .clen::after { opacity: 1; }
 .cdrop { position: absolute; width: 6px; margin-left: -1px; border-radius: 3px; background: var(--mv-from); box-shadow: 0 0 0 2px var(--card); z-index: 7; pointer-events: none; }
-.cbassn { position: absolute; height: 16px; border-radius: 4px; background: var(--bass-soft); color: var(--ink); font-size: var(--fs-caption); font-weight: 700; line-height: 16px; padding: 0 6px; overflow: hidden; }
+.cbassn { position: absolute; height: 14px; display: flex; align-items: center; gap: 4px; color: var(--ink); font-size: var(--fs-caption); line-height: 14px; overflow: hidden; } .cbassn b { font-weight: 700; padding-left: 4px; } .cbassn::after { content: ''; flex: 1; height: 2px; background: var(--bass); }
 .cjoins { position: absolute; left: 0; top: 0; pointer-events: none; } .cjoins line { stroke: var(--bass); stroke-width: 2; }
 /* the marker: where play starts, and what sounds now (F152); a faint one under the pointer shows the beat a press goes to */
 .chead, .cghost { position: absolute; width: 3px; margin-left: -1px; background: var(--accent); z-index: 3; pointer-events: none; } .chead { z-index: 6; }

@@ -140,6 +140,13 @@ describe('K41: the spelling typed is the spelling shown', () => {
 });
 
 import { pcOf as pcR7 } from '../src/view/theory';
+describe('a bass that is one of the chord’s notes (F326)', () => {
+  it('has the letter the chord gives it, however it was typed; kept as typed where no chart writes that letter', () => {
+    const name = (n: string) => { const r = readChord(n); return r.ok ? r.chord.name : ''; };
+    expect(['D/Gb', 'E/Ab', 'Cm/D#', 'D7/Gb', 'A/Db', 'Am/Ab', 'Bb/D', 'D/F#'].map(name)).toEqual(['D/F♯', 'E/G♯', 'Cm/E♭', 'D7/F♯', 'A/C♯', 'AmMaj7/G♯', 'B♭/D', 'D/F♯']);
+    expect(['Dbm/E', 'Gbm/A'].map(name)).toEqual(['D♭m/E', 'G♭m/A']);
+  });
+});
 describe('a slash chord over a bass that is no chord tone (R7C3)', () => {
   const get = (s: string) => { const r = readChord(s); if (!r.ok) throw new Error(s); return r.chord; };
   it('is read as the chord its notes make on the bass, written as typed: C/A is Am7, Cm/A Aø7, Am/F♯ F♯ø7', () => {
