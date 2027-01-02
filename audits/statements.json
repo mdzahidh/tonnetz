@@ -15,5 +15,6 @@
  "F397: the tape's own walk, each fret's notes from turnNames and its rip on string 6 (tests/mapNeck)": "062627a4 67f4bc3e",
  "F398: A and F♯m from PAIRED, flat at fret 2 as tuned; Dm Gm C F are vi ii V I of F (bin/ask), roots +5 −7 +5 half steps (tests/mapNeck)": "5ad81643 71aa22b6 73f4c4b9 84c92412 ff26b80e",
  "F401: no music in it; how the drawing is moved (ui-check: space-view)": "dcca9a3f",
- "F402: 5×5=25, 4×5+4=24; F 133211 by bin/ask, and the same notes in 4ths 1 3 3 2 0 0 (tests/mapNeck, why one major 3rd); all-4ths tuning is an established practice": "0915ca6d 093e2415 1a71fb8e 22ba25c3 36ec7f83 3fa4304d 458f95ed 48a04c57 492d67c6 544dc3bc 602ac25d 673f7f46 8c9f0616 93af8ab7 99ec9521 dfb8e95d fe5a6e3a"
+ "F402: 5×5=25, 4×5+4=24; F 133211 by bin/ask, and the same notes in 4ths 1 3 3 2 0 0 (tests/mapNeck, why one major 3rd); all-4ths tuning is an established practice": "0915ca6d 093e2415 1a71fb8e 22ba25c3 36ec7f83 3fa4304d 458f95ed 48a04c57 492d67c6 544dc3bc 602ac25d 673f7f46 8c9f0616 93af8ab7 99ec9521 dfb8e95d fe5a6e3a",
+ "F399: a section's title, no claim of its own": "2f68a586"
 }

@@ -10,7 +10,7 @@ import type { Lv, Tip } from './tips';
 const EVERY = 45_000;
 
 /** what a help card holds: its name, its articles (in order, for one view each), its tips */
-interface Spec { name: string; label: string; store: string; links: [string, Tip['view'], Lv?][]; tips: 'MAP_TIPS' | 'NECK_TIPS' }
+interface Spec { name: string; label: string; store: string; links: [string, Tip['view'], Lv?][]; /** a place in the book of its own, and what it is called there */ place?: [at: string, name: string, says: string]; tips: 'MAP_TIPS' | 'NECK_TIPS' }
 const RANK: Record<Lv, number> = { beginner: 0, intermediate: 1, advanced: 2 };
 /** the tips' words, a moment after the page: no first view shows them */
 const words = new Promise<typeof import('./tips')>(ok => { const get = () => void import('./tips').then(ok); if (document.readyState === 'complete') get(); else addEventListener('load', get, { once: true }); });
@@ -36,10 +36,13 @@ const NECK: Spec = {
     ['modes', 'key', 'intermediate'],
     ['pentatonic', 'blues'], ['bluesScale', 'blues', 'intermediate'], ['majorPentatonic', 'blues', 'intermediate'],
     ['blue3', 'blues']],
+  place: ['book:ch08#tape', 'The map on your fretboard, in 3D', 'a strip of the map peels off and is taped across the strings, fret by fret'],
   tips: 'NECK_TIPS',
 };
 /** every article the help cards link to (the book's tests check each lands in the book, decision 39) */
 export const GUIDE_LINKS = [...MAP.links, ...NECK.links].map(([id]) => id);
+/** and the places in it they open */
+export const GUIDE_PLACES = [MAP.place, NECK.place].filter(p => !!p);
 export const mapHelp = () => help(MAP);
 export const neckHelp = () => help(NECK, true);
 
@@ -68,7 +71,8 @@ function help(spec: Spec, inBar = false): Guide {
   // only finished articles: a draft is not on a learner's path (decision 13)
   // (each link reads as its article's own title: the card and the drawer name it alike, U7)
   const linkEls = spec.links.filter(([id]) => ARTICLES.has(id)).map(([id, v, min]) => [term(id), v, min ?? 'beginner'] as const);
-  const links = H('div', { class: 'gd-links' }, ...linkEls.map(([b]) => b));
+  const place = spec.place && H('button', { type: 'button', class: 'kb-term', title: `${spec.place[1]}: ${spec.place[2]}` }, spec.place[1]); place?.addEventListener('click', () => openKB(spec.place![0]));
+  const links = H('div', { class: 'gd-links' }, ...(place ? [place] : []), ...linkEls.map(([b]) => b));
   const text = H('p', { class: 'gd-text' });
   const more = H('button', { type: 'button', class: 'gd-more' }, 'More');
   const next = H('button', { type: 'button', class: 'gd-next', title: 'Another tip', 'aria-label': 'Another tip' }, nextIcon());

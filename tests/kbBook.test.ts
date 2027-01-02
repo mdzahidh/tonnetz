@@ -10,7 +10,7 @@ import { ARTICLES } from '../src/view/kbData';
 import '../src/view/kbBodies';
 import { INFO } from '../src/view/infoFacts';
 import { MAP_TIPS, NECK_TIPS } from '../src/view/tips';
-import { GUIDE_LINKS } from '../src/view/guide';
+import { GUIDE_LINKS, GUIDE_PLACES } from '../src/view/guide';
 import { renderBluesBasics, renderBluesNote } from '../src/view/bluesPanel';
 import { renderKeyBasics } from '../src/view/keyBasics';
 import { close, find, kbAt, open, resolve, setBook } from '../src/view/kb';
@@ -51,6 +51,9 @@ describe('the knowledge base is the book: every link lands', () => {
     }
     expect(dead).toEqual([]);
     if (homeless.length) console.info(`kb-is-book: ${homeless.length} linked articles no chapter absorbs yet (they open as their entry): ${homeless.sort().join(', ')}`);
+  });
+  it('every place a help card opens is a section every level shows (F399)', () => {
+    expect(GUIDE_PLACES.length).toBeGreaterThan(0); for (const [at] of GUIDE_PLACES) { const r = readAddress(at)!, c = CHAPTERS.find(x => x.id === r.page)!; expect(sectionsOf(c).map(s => s.id)).toContain(r.section); for (const lv of LEVELS) expect(landAt(c, r.section!, lv)).toBe(r.section); }
   });
   it('every article a chapter absorbs names a section that is in that chapter', () => {
     for (const c of CHAPTERS) for (const [a, sec] of Object.entries(c.absorbAt))
