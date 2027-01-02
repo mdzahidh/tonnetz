@@ -19,7 +19,7 @@
   --font-display: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, "Noto Serif", "DejaVu Serif", Inter, system-ui, serif;
   --display-weight: 600; --display-track: .005em; --display-style: normal; --display-case: none;
   --radius: 14px; --radius-sm: 10px; --shadow: 0 1px 3px rgba(90, 70, 20, 0.10);
-  --maj-soft: #fbd5ce; --min-soft: #c5d9f8; --dim-soft: #cfcfcc;   /* major and minor, in the map’s two hues, clear at a small size; diminished, a plain gray (F193) */
+  --maj-soft: #fbd5ce; --min-soft: #c5d9f8; --dim-soft: #cfcfcc; --maj-lit: #c03a2b; --min-lit: #2459b8;   /* major and minor, in the map’s two hues, clear at a small size; diminished, a plain gray (F193); -lit: one that is picked out, in its own hue (F403) */
   --bass: #5d7c9c; --bass-soft: #d3dce6;   /* the Composer's bass line */
   --add: #7b3fa0; --add-soft: #f3e9f9; --add-line: #cfaee0;   /* adding to the Composer, the same everywhere (F169) */
   --selected: #3d6457; --card-border: var(--line);

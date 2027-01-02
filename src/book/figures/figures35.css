@@ -153,8 +153,8 @@
 .mn-n { pointer-events: none; }
 .mn-n circle { fill: var(--map-bg); stroke: var(--map-ink); stroke-width: 1.2; }
 .mn-n text { font-size: 11.5px; font-weight: 700; text-anchor: middle; fill: var(--map-ink); }
-.mn-n.tone circle { stroke: var(--mv-from); stroke-width: 2.6; }
-.mn-n.root circle { fill: var(--mv-from); stroke: var(--mv-from); }
+.mn-n.tone circle { stroke: var(--maj-lit); stroke-width: 2.6; }
+.mn-n.root circle { fill: var(--maj-lit); stroke: var(--maj-lit); }
 .mn-n.root text { fill: var(--on-ink); }
 .mn-ring { fill: none; stroke: var(--accent); stroke-width: 2.6; pointer-events: none; }
 .mn-shape { fill: var(--mv-from); fill-opacity: .45; stroke: var(--mv-from); stroke-width: 5; stroke-linejoin: round; cursor: pointer; }
@@ -169,10 +169,16 @@
 .book-space-ctl [hidden] { display: none; }
 .mn-wood polygon { fill: #eccb93; stroke: #8a5f2c; }
 .mn-wood line { stroke: #6f6a60; }
-.mn-tape { fill-opacity: .8; }
+.mn-tape { fill-opacity: .55; }
 .mn-t:is(polygon) { fill: var(--min-soft); stroke: var(--map-ink); stroke-width: .8; }
 .mn-t.up:is(polygon) { fill: var(--maj-soft); }
-.mn-t.lit:is(polygon) { fill: var(--mv-from); fill-opacity: .5; }
+.mn-t.lit:is(polygon) { fill: var(--min-lit); fill-opacity: .5; }
+.mn-t.up.lit:is(polygon) { fill: var(--maj-lit); }
+.mn-bar { stroke: var(--maj-lit); stroke-width: 2.5; stroke-linecap: round; }
+.mn-c.over text { fill: var(--on-ink); }
+.mn-bar.dn { stroke: var(--min-lit); }
+.book-mapneck .mn-n.tone.dn circle, .book-mapneck .mn-n.root.dn circle { stroke: var(--min-lit); }
+.book-mapneck .mn-n.root.dn circle { fill: var(--min-lit); }
 .mn-t.pale:is(polygon) { fill-opacity: .42; }
 .mn-bar { stroke: var(--mv-from); stroke-width: 5; stroke-linecap: round; }
 .mn-post { font-weight: 800; text-anchor: middle; fill: var(--map-ink); }
