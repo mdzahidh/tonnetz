@@ -10,15 +10,17 @@ export const W = 560, HT = 476;                            // (the picture's own
 const dot = (a: readonly number[], b: readonly number[]) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
 export const cross = (a: V3, b: V3): V3 => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]], unit = (a: V3): V3 => { const l = Math.hypot(a[0], a[1], a[2]); return [a[0] / l, a[1] / l, a[2] / l]; };
 /** the resting view: over the fretboard, nearly straight on, a third of a right angle from the body's side, so that the headstock is all seen and the strings run across (F397) */
-const FOCAL = 665, CX = 272, CY = 334, AWAY = 300, PIVOT: V3 = [0, 0, -8], NEAR = 60, FAR = 1600, rad = (d: number) => (d * Math.PI) / 180;
+const FOCAL = 665, CX = 272, CY = 112, AWAY = 300, PIVOT: V3 = [0, 0, -8], NEAR = 60, FAR = 1600, rad = (d: number) => (d * Math.PI) / 180;
 const REST = (() => { const yaw = rad(32), tilt = rad(12), roll = rad(-65.2), back: V3 = [Math.sin(yaw), -Math.cos(yaw) * Math.sin(tilt), Math.cos(yaw) * Math.cos(tilt)], r = unit(cross(back.map(x => -x) as V3, [0, 0, 1])), u = cross(r, back.map(x => -x) as V3), c = Math.cos(roll), s = Math.sin(roll), eye = [20 + AWAY * back[0], AWAY * back[1], AWAY * back[2]];
   const rows = [r.map((x, k) => x * c + u[k] * s), u.map((x, k) => x * c - r[k] * s), back] as V3[]; return { rows, off: rows.map(q => dot(q, PIVOT.map((x, k) => x - eye[k]))) as V3 }; })();
-/** a point of the neck, in the scene; a direction of it */
+/** where on the neck a point of the scene is, in the neck's own millimeters */
+export const onNeckAt = (p: V3): V3 => [0, 1, 2].map(k => REST.rows[0][k] * p[0] + REST.rows[1][k] * p[1] + REST.rows[2][k] * p[2] + PIVOT[k]) as V3;
+/** a point of the neck, in the scene */
 export const toScene = (p: V3): V3 => { const d = [p[0] - PIVOT[0], p[1] - PIVOT[1], p[2] - PIVOT[2]]; return [dot(REST.rows[0], d), dot(REST.rows[1], d), dot(REST.rows[2], d)]; };
 /** what stands straight up from the fretboard, and what points across it to string 1, in the scene */
 export const OUT = REST.rows.map(r => r[2]) as V3, ACROSS = REST.rows.map(r => r[1]) as V3;
 /** a point of the picture at rest, `deep` millimeters from the eye, in the scene; and how many millimeters one unit is there */
-export const MAP_DEEP = 335, MM = MAP_DEEP / FOCAL;
+export const MAP_DEEP = 300, MM = MAP_DEEP / FOCAL;
 export const onPage = (x: number, y: number): V3 => [(x - CX) * MM - REST.off[0], (CY - y) * MM - REST.off[1], -MAP_DEEP - REST.off[2]];
 
 export interface View { yaw: number; pitch: number; near?: Near }
@@ -36,7 +38,7 @@ export function laid(m: Mark, v: View): [number, number, number, number] { const
 export interface Face { p: [V3, V3, V3]; k?: [V3, V3, V3]; up: boolean; /** 0 the map, 1 a strip of tape, 2 a chord's shape lit on the neck */ kind: 0 | 1 | 2; lit?: boolean; name?: string; /** pale, 0 to 1: outside the key's own part, as on the app's map; of a strip that is down, 1 and more: how clear it has become; rim: its 5th is the map's own top or bottom edge, drawn in green as the torus has it */ pale?: number; rim?: boolean;
   /** how far along the strip each corner is, and up it; the strip is torn off at lo and hi */ tear?: { i: V3; b: V3; lo: number; hi: number }; fade?: number;
   /** how far each corner has become tape, from the map's own paper (0) to clear film (1, as a strip has if nothing is said); fly: it is off the neck, and throws a shadow on it */ film?: V3; fly?: boolean }
-export interface Mark { p: V3; name: string; /** a note's disc, a chord's name, a string's letter */ kind: 'note' | 'chord' | 'string'; size: number; state?: 'tone' | 'root' | 'other' | 'over'; /** the note of a chord that points down: in the minor's color */ down?: boolean; alpha?: number; pull: number; /** it lies in the surface it is written on (F397): what stands straight out of that, and which way in it is the letters' up; the map's own, if nothing is said */ out?: V3; up?: V3 }
+export interface Mark { p: V3; name: string; /** a note's disc, a chord's name, a string's letter */ kind: 'note' | 'chord' | 'string'; size: number; state?: 'tone' | 'root' | 'other' | 'over'; /** the note of a chord that points down: in the minor's color */ down?: boolean; alpha?: number; /** how far it is lifted toward the eye, in mm: no more than its own surface needs, so that what hangs in front of it hides it (F404) */ pull: number; /** it lies in the surface it is written on (F397): what stands straight out of that, and which way in it is the letters' up; the map's own, if nothing is said */ out?: V3; up?: V3 }
 export interface Scene { faces: Face[]; marks: Mark[]; /** the sides of a chord's shape, point up or down */ bars: { a: V3; b: V3; up: boolean }[]; /** how far the buttons of strings 1 and 2 are turned */ peg: number; /** how dark the shadow of the strip on its way is */ shade: number }
 export interface Painter { el: HTMLElement | SVGElement; /** whether it can show a strip bent, and torn */ fine: boolean; draw(s: Scene, v: View): void; stale(): void; free(): void }
 
@@ -162,7 +164,7 @@ function glPainter(label: string): Painter | null {
     g.useProgram(k.solid.p); g.uniform1i(k.solid.u('dark'), 0); g.uniform1f(k.solid.u('shade'), s.shade); [k.grain, k.cast.t, k.cast2.t].forEach((t, i) => { g.activeTexture(g.TEXTURE0 + i); g.bindTexture(g.TEXTURE_2D, t); }); g.bindVertexArray(k.neck.v); g.drawArrays(g.TRIANGLES, 0, mesh!.corners);
     g.useProgram(k.face.p); g.uniform1i(k.face.u('dark'), 0); g.uniform1f(k.face.u('thick'), 0.62 * ratio); g.bindVertexArray(k.faces.v); g.drawArrays(g.TRIANGLES, 0, split[1]); g.depthMask(false); g.drawArrays(g.TRIANGLES, split[1], split[2] - split[1]);
     // the lines of a chord's shape, flat on the neck
-    const look = (p: V3, n: V3, j: number): V3 => { const a = [0, 1, 2].map(i => p[i] + n[i] * j) as V3, q: V3 = [dot(m[0], a), dot(m[1], a), dot(m[2], a)], e = unit([-q[0] - o[0], -q[1] - o[1], -q[2] - o[2]]); return [q[0] + e[0] * 4, q[1] + e[1] * 4, q[2] + e[2] * 4]; }, ribbon = s.bars.flatMap(({ a, b, up }) => { const n = unit(cross([b[0] - a[0], b[1] - a[1], b[2] - a[2]], OUT)), w = 0.6; return [look(a, n, w), look(a, n, -w), look(b, n, w), look(a, n, -w), look(b, n, -w), look(b, n, w)].flatMap(q => [...q, up ? 1 : 0]); });
+    const look = (p: V3, n: V3, j: number): V3 => { const a = [0, 1, 2].map(i => p[i] + n[i] * j) as V3, q: V3 = [dot(m[0], a), dot(m[1], a), dot(m[2], a)], e = unit([-q[0] - o[0], -q[1] - o[1], -q[2] - o[2]]); return [q[0] + e[0], q[1] + e[1], q[2] + e[2]]; }, ribbon = s.bars.flatMap(({ a, b, up }) => { const n = unit(cross([b[0] - a[0], b[1] - a[1], b[2] - a[2]], OUT)), w = 0.6; return [look(a, n, w), look(a, n, -w), look(b, n, w), look(a, n, -w), look(b, n, -w), look(b, n, w)].flatMap(q => [...q, up ? 1 : 0]); });
     if (ribbon.length) { all(k.bar); g.bindVertexArray(k.bars.v); g.bindBuffer(g.ARRAY_BUFFER, k.bars.b); g.bufferData(g.ARRAY_BUFFER, new Float32Array(ribbon), g.DYNAMIC_DRAW); g.drawArrays(g.TRIANGLES, 0, ribbon.length / 4); }
     // the names, the farthest first
     g.activeTexture(g.TEXTURE3); g.bindTexture(g.TEXTURE_2D, k.page); if (k.names.take(s.marks)) { g.texImage2D(g.TEXTURE_2D, 0, g.RGBA, g.RGBA, g.UNSIGNED_BYTE, k.names.pic); k.sharp(); }

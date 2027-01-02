@@ -150,7 +150,7 @@
 .book-fig-tape .book-wait { visibility: hidden; }
 /* a drawing in space, and its own controls in its corner (F401) */
 .book-space { position: relative; }
-.book-space-ctl { position: absolute; right: 8px; bottom: 8px; display: flex; gap: 6px; }
+.book-space-ctl { position: absolute; right: 8px; top: 8px; display: flex; gap: 6px; }
 .book-space-ctl [hidden] { display: none; }
 .mn-wood polygon { fill: #eccb93; stroke: #8a5f2c; }
 .mn-wood line { stroke: #6f6a60; }
