@@ -59,7 +59,7 @@ describe('one set of models for everything that is said (SAY-10)', () => {
   const outside = [...rel('view'), ...rel('book'), ...rel('book/figures')], all = [...outside, ...rel('models')], who = (re: RegExp, l = all) => l.filter(([, s]) => re.test(s)).map(([f]) => f);
   it('the models lean on the core and on each other only, from the written note up, and on no page', () => {
     for (const [f, s] of rel('models')) { expect([...s.matchAll(/from '([^']+)'/g)].map(m => m[1]).filter(x => !/^\.\/\w+$|^\.\.\/core\/cd$/.test(x)), f).toEqual([]); expect(s, f).not.toMatch(/\bdocument\b|\bwindow\.|localStorage/); }
-    const ORDER = ['fixed', 'note', 'scales', 'numerals', 'pitch', 'chordTypes', 'chordText', 'keyChords', 'facts', 'moves', 'naming', 'grips', 'voicings', 'instrument', 'chordScale', 'blues', 'bluesContext', 'bluesMoves'];
+    const ORDER = ['fixed', 'note', 'scales', 'numerals', 'pitch', 'mapNeck', 'chordTypes', 'chordText', 'keyChords', 'facts', 'moves', 'naming', 'grips', 'voicings', 'instrument', 'chordScale', 'blues', 'bluesContext', 'bluesMoves'];
     expect(MODELS.map(f => f.replace('.ts', '')).sort()).toEqual([...ORDER].sort());
     for (const f of ORDER) for (const on of imports(`${f}.ts`).filter(x => x !== 'cd' && x !== 'core')) expect(ORDER.indexOf(on), `${f} leans on ${on}`).toBeLessThan(ORDER.indexOf(f));
   });
