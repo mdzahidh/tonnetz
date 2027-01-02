@@ -145,10 +145,12 @@
 .mn-n.root circle { fill: var(--maj-lit); stroke: var(--maj-lit); }
 .mn-n.root text { fill: var(--on-ink); }
 /* tape-on-neck: the map, its strips and the neck in space */
-.book-fig-tape .book-space > :is(canvas, svg) { display: block; width: 100%; height: auto; aspect-ratio: 560 / 440; cursor: grab; touch-action: pan-y; border-radius: 8px; }
-.book-fig-tape .book-btn-play { min-width: 128px; }
-.book-fig-tape .book-figbar:has(> .book-wait) { display: none; }
-.kb-page.book-page .book-fig-tape .book-more { margin: 0; font-size: var(--fs-ui); }
+.book-fig-neck3d .book-space > :is(canvas, svg) { display: block; width: 100%; height: auto; aspect-ratio: 560 / 440; cursor: grab; touch-action: pan-y; border-radius: 8px; }
+.book-fig-neck3d .book-btn-play { min-width: 128px; }
+.book-fig-neck3d .book-figbar:has(> .book-wait) { display: none; }
+.kb-page.book-page .book-fig-neck3d .book-more { margin: 0; font-size: var(--fs-ui); }
+/* a figure as a short film, in the Demo (F413): the drawing, and one button */
+.book-film { gap: 8px; } .book-film .book-figbar { justify-content: center; } .book-film .book-space-ctl { display: none; }
 /* a drawing in space, and its own controls in its corner (F401) */
 .book-space { position: relative; }
 .book-space-ctl { position: absolute; right: 8px; top: 8px; display: flex; gap: 6px; }

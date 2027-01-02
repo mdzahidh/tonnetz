@@ -3,7 +3,7 @@
 What is new in each version of Tonnetz, newest first. The app shows the first lines of the newest entry once to
 someone coming back.
 
-## 0.2 (beta) · 2027-01-01
+## 0.2 (beta) · 2027-01-02
 
 - **Write a song.** Put chords in bars, give them a strum, and hear them on a recorded guitar.
 - **Bring one you know.** Open a Guitar Pro or MusicXML file: its chords come up on the map and the neck.

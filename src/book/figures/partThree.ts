@@ -13,7 +13,7 @@ import { dominantOfFigure } from './dominantOf';
 import { sharedTritone } from './sharedTritone';
 import { tritonePull } from './tritonePull';
 import { torus3d } from './torus3d';
-import { tapeOnNeck } from './tapeNeck';
+import { neckMoves, tapeOnNeck } from './tapeNeck';
 import { ringsFigure } from './rings';
 import { twoRulers } from './twoRulers';
 import { fiveBoxes, neckBox } from './boxesFig';
@@ -31,6 +31,7 @@ export function partThree(id: string, st: BookState, p: Record<string, string>, 
     case 'tritone-pull': return tritonePull(st, p, level);
     case 'torus-3d': return torus3d(st, p, level);
     case 'tape-on-neck': return tapeOnNeck(st, p);
+    case 'neck-moves': return neckMoves(st);
     case 'shared-tritone': return sharedTritone(st, p, level);
     case 'rings': return ringsFigure(st, p, level);
     case 'two-rulers': return twoRulers(st, p, level);

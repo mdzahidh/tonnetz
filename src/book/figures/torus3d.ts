@@ -39,7 +39,8 @@ const SAID: Record<Exclude<Way, 'all'>, (closed: boolean) => string> = {
   min3: c => (c ? 'The minor 3rds coil round it: every four steps, the same note in another of its places.' : 'The minor 3rds fall across the rows: every four steps, the same note again.'),
 };
 
-export function torus3d(_st: BookState | null, p: Record<string, string>, _level: Level): HTMLElement {
+/** `quick`: as a short film that plays by itself, with one button (F413) */
+export function torus3d(_st: BookState | null, p: Record<string, string>, _level: Level, quick = false): HTMLElement {
   let t = 0, goal: number | null = null, lit = 0, way: Way = WAYS.some(([w]) => w === p.way) ? (p.way as Way) : 'all', raf = 0, then = 0, onScreen = typeof IntersectionObserver !== 'function';
   const paint: Painter = glPainter(LABEL) ?? plainPainter(), el = paint.el, out = readout();
   const now = (): View => { const at = rest(t); return { ...stage(t), yaw: at.yaw + hand.yaw, pitch: Math.max(-1.5, Math.min(1.5, at.pitch + hand.pitch)), lit, way, near: hand.near }; };
@@ -74,7 +75,7 @@ export function torus3d(_st: BookState | null, p: Record<string, string>, _level
   if (typeof IntersectionObserver === 'function') new IntersectionObserver(es => { onScreen = es.at(-1)!.isIntersecting; if (onScreen) { paint.stale(); kick(); } else setTimeout(() => { if (!el.isConnected) paint.free(); }, 1000); }).observe(el);
   if (typeof ResizeObserver === 'function') new ResizeObserver(() => kick()).observe(el);
   matchMedia?.('(prefers-color-scheme: dark)').addEventListener?.('change', () => { paint.stale(); kick(); });
-  draw();
+  draw(); if (quick) { setTimeout(() => { if (el.isConnected && !t && goal === null) play.click(); }, 900); return frame('book-fig-torus book-film', space.el, bar(play)); }
   return frame('book-fig-torus', space.el, bar(play, H('label', { class: 'book-torus-way' }, H('span', {}, 'Flat'), slide, H('span', {}, 'Torus'))), bar(lines.el), out);
 }
 

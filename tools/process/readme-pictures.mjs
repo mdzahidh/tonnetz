@@ -35,14 +35,12 @@ const LOOPS = [
     ['Tuned all in 4ths, it goes on the neck like tape', 200, 3.4, 0.2],
     ['Tuned all in 4ths, it goes on the neck like tape', 700, 5.6, 0.2],
     ['The map turns back: 5ths to the right, major 3rds up', 800, 3.4, 0.6],
-    ['Up a 4th at each string: the same fret', 900, 1.8, 0.8],
-    ['Up a major 3rd: one fret back', 1000, 1.8, 0.8],
-    ['Up a 5th: two frets on', 1100, 1.5, 0.8],
-    ['Two triangles of the map: A and F♯m', 1200, 0.8, 0.7],
-    ['Strings 1 and 2, tuned as a guitar has them: E and B', 1300, 2.2, 0.8],
-    ['Now one fret further, from string 3 to string 2: by 4ths', 1400, 1.8, 0.8],
-    ['… by major 3rds', 1500, 1.8, 0.8],
-    ['… and by 5ths. One rule for the whole neck', 1600, 1.6, 1.8]] },
+    ['Two triangles of the map: A and F♯m', 900, 0.8, 0.9],
+    ['Tune strings 1 and 2 to E and B, and both fall flat', 1000, 2.2, 1.2],
+    ['On the map and on the neck: Am', 1100, 0.3, 0.9],
+    ['On the map and on the neck: Am, Dm', 1200, 0.3, 0.9],
+    ['On the map and on the neck: Am, Dm, G', 1300, 0.3, 0.9],
+    ['On the map and on the neck: Am, Dm, G, C', 1400, 0.3, 1.8]] },
 ];
 const WIDE = 760, FPS = 15;
 /** the frames, each with its time in milliseconds, as one moving picture that begins again */

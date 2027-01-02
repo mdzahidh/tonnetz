@@ -1,5 +1,7 @@
 // The demo (F290, F357, USER-4): what its cards say is true of the chords it plays, by the models, and in few words
+import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
+import { fret, tri, type Pt } from '../src/core/cd';
 import { chordOf } from '../src/models/chordText';
 import { gripText, plays, usualGrip } from '../src/models/instrument';
 import type { Frets } from '../src/models/grips';
@@ -25,5 +27,10 @@ describe('the demo (F290, F357, USER-4)', () => {
     const to = pcs(HOME), by = (n: string) => to.map(p => ((p - pcOf(n) + 18) % 12) - 6); expect(SAY.move[0]).toBe('E stays. G♯ and B rise one fret, D falls two. Nothing jumps: that’s why it’s so smooth.');
     expect(by('E')).toContain(0); expect(by('G♯')).toContain(1); expect(by('B')).toContain(1); expect(by('D')).toContain(-2); });
   it('the strum goes the way the hand swings', () => { for (const s of strokes(patternOf(TIME.strum), 4)!) expect(s.up).toBe(s.at % 1 !== 0); });
+  it('what its last cards say of the map is so (F413): chords that touch share a note, at a side two; past any edge the same notes come again; each film’s place in the book is there', () => {
+    const tris = [-2, -1, 0, 1, 2].flatMap(a => [-1, 0, 1].flatMap(b => (['up', 'dn'] as const).map(k => tri(k, a, b)))), common = (x: Pt[], y: Pt[]) => x.filter(p => y.some(q => String(p) === String(q))).length, pcsOf = (x: Pt[]) => x.map(fret); let n = 0;
+    for (const x of tris) for (const y of tris) { const c = common(x, y); if (!c || x === y) continue; n++; expect(pcsOf(x).filter(p => pcsOf(y).includes(p)).length).toBeGreaterThanOrEqual(c); } expect(n).toBeGreaterThan(50);
+    for (let a = 0; a < 12; a++) for (let b = 0; b < 3; b++) { expect(fret([a + 12, b])).toBe(fret([a, b])); expect(fret([a, b + 3])).toBe(fret([a, b])); }
+    const src = readFileSync('src/view/tour.ts', 'utf8'), at = [...src.matchAll(/film: \['(\w+)', 'book:ch08#(\w+)'\]/g)], page = readFileSync('src/book/ch08-the-map-is-a-window.md', 'utf8'); expect(at.map(m => m[1])).toEqual(['round', 'neck']); for (const [, , id] of at) expect(page).toContain(`{#${id}}`); });
   it('no card has more than 30 words, nor a term the reader may not know', () => { for (const s of Object.values(SAY)) { const c = s.join(' '); expect(c.split(/\s+/).length, c).toBeLessThanOrEqual(30); expect(c).not.toMatch(/tonnetz|triad|tonic|dominant|diatonic|borrowed|interval|cadence|numeral|V7/i); } });
 });

@@ -62,7 +62,7 @@ Leonhard Euler drew it in 1739. Give it twelve frets, and it has no edge.
 **And the map is already on your guitar.** Turn it over, and it goes on the neck like tape. Only one thing bends, between strings
 3 and 2, and that is why your chord shapes change there.
 
-<p align="center"><a href="https://mdzahidh.github.io/tonnetz/?kb=book:ch08"><img src="docs/images/map-on-neck.webp" width="640" alt="The map turns over and a strip of it is taped onto a guitar neck tuned in 4ths, fret by fret; the map turns back, and arrows go up the strings by 4ths, by major 3rds and by 5ths; strings 1 and 2 are tuned to E and B, and the arrows go again, each one fret further between strings 3 and 2"></a></p>
+<p align="center"><a href="https://mdzahidh.github.io/tonnetz/?kb=book:ch08"><img src="docs/images/map-on-neck.webp" width="640" alt="The map turns over and a strip of it is taped onto a guitar neck tuned in 4ths, fret by fret; the map turns back; two chords are lit, strings 1 and 2 are tuned to E and B, and both fall flat; then Am, Dm, G and C light up, on the map and on the neck"></a></p>
 
 All of it is in a short book that opens beside the map, with figures you can move and sounds you can hear.
 

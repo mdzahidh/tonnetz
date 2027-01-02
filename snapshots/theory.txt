@@ -1081,6 +1081,9 @@ the book’s figures | ch08 torus-3d 11 | 58d0a7aa
 the book’s figures | ch08 tape-on-neck 12 | 7fea1f60
 the book’s figures | ch08 tape-on-neck 13 | 7fea1f60
 the book’s figures | ch08 tape-on-neck 14 | 7fea1f60
+the book’s figures | ch08 neck-moves 15 | 5ce3ec36
+the book’s figures | ch08 neck-moves 16 | 5ce3ec36
+the book’s figures | ch08 neck-moves 17 | 5ce3ec36
 the book’s figures | ch09 key-build 0 | b9a8a291
 the book’s figures | ch09 key-build 1 | b9a8a291
 the book’s figures | ch09 key-build 2 | 6cbcbfa8

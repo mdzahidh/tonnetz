@@ -8,13 +8,18 @@
 .tour-sign.plain { border-color: var(--line-strong); background: var(--card); color: var(--ink); } .tour-sign.opens { border-color: var(--mv-from); background: var(--mv-from); color: #fff; }
 .tour-act { font-weight: 700; }
 .tour .btn { font: inherit; font-size: var(--fs-ui); color: var(--ink); } .tour .tour-go { background: var(--selected); border-color: var(--selected); color: var(--on-ink); font-weight: 700; }
-.tour-on { display: grid; grid-template-columns: auto auto; gap: 6px; margin: 0 0 10px; } .tour-on { margin-bottom: 0; } .tour-on .btn { padding-inline: 9px; text-align: left; white-space: nowrap; } .tour-on .tour-go { text-align: center; }
-.tour-local .linklike { padding: 0; border: 0; background: none; color: var(--accent); font: inherit; font-weight: 600; text-decoration: underline; cursor: pointer; white-space: nowrap; }
+.tour-on { display: grid; gap: 6px; margin: 0; } .tour-on .btn { padding-inline: 9px; text-align: left; white-space: nowrap; } .tour-on .tour-go { text-align: center; }
+.tour :is(.tour-local, .tour-do) .linklike { padding: 0; border: 0; background: none; color: var(--accent); font: inherit; font-weight: 600; text-decoration: underline; cursor: pointer; white-space: nowrap; }
 .tour-row { display: flex; align-items: center; justify-content: space-between; } .tour-do { margin: 0 0 10px; } .tour-show[hidden] { display: none; } .tour-on + .tour-row { margin-top: 8px; }
 .tour-turn { min-width: 50px; height: 30px; padding: 0 9px; border: 1px solid var(--line-strong); border-radius: 15px; background: var(--card); color: var(--ink); font: inherit; font-size: var(--fs-ui); cursor: pointer; } .tour-turn:hover { background: var(--soft); } .tour-turn[disabled], .tour-turn.none { visibility: hidden; } .tour-turn:focus-visible { outline: 2px solid var(--accent); }
-.tour-dots { display: flex; gap: 4px; } .tour-dots i { width: 7px; height: 7px; border-radius: 50%; background: var(--line); } .tour-dots .on { background: var(--selected); }
+.tour-dots { display: flex; gap: 2px; } /* a short film on the card (F413): the card in the middle, as wide as the window has room for the picture, which keeps its shape while it is fetched */
+.tour.films { width: min(592px, calc(100vw - 24px), calc((100vh - 270px) * 1.27 + 32px)); } .tour-film { margin: 0 0 10px; cursor: auto; } .tour-film .book-space { border-radius: 8px; background: var(--map-bg); overflow: hidden; }
+.tour-wait { display: flex; align-items: center; justify-content: center; gap: 10px; margin: 0; } .tour-film.round .tour-wait { aspect-ratio: 2; } .tour-film.neck .tour-wait { aspect-ratio: 560 / 440; } .tour.films .tour-do { display: flex; align-items: center; gap: 16px; }
+.tour-dots i { width: 7px; height: 7px; border-radius: 50%; background: var(--line); } .tour-dots .on { background: var(--selected); }
 .tour-glow { pointer-events: none; } .tour-glow polygon { fill: var(--down); fill-opacity: .45; stroke: var(--mv-from); stroke-width: 4px; stroke-linejoin: round; vector-effect: non-scaling-stroke; animation: tour-glow 1.1s ease-in-out infinite alternate; }
 .tour-lit:not(.addb) { animation: tour-press 1.1s ease-in-out infinite alternate; } .addb.tour-lit rect { stroke-width: 3px; vector-effect: non-scaling-stroke; animation: tour-add 1.1s ease-in-out infinite alternate; }
+/* (the names under it stay as dark as they are) */
+.tour-glow.all { mix-blend-mode: multiply; } .tour-glow.all polygon { fill-opacity: .55; stroke: var(--down); stroke-width: 3px; animation: none; }
 @keyframes tour-glow { from { opacity: .3; } to { opacity: 1; } }
 @keyframes tour-add { from { fill: var(--add-soft); } to { fill: var(--down); } }
 @keyframes tour-press { from { box-shadow: 0 0 0 0 var(--down); } to { box-shadow: 0 0 0 6px var(--down); } }

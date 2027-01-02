@@ -1,6 +1,6 @@
 // The way in for someone who has never seen such a map (F290, F357, USER-4): three chords of a song they know are in, one is missing; they find it on the map, hear it, and are
 // left with a question the map answers. Then the app itself is the answer, a press at a time: the panel, the move, the neck, another shape. The app does all of it as it always
-// does; this only says what to press, lights it, and stays out of the way: a card over everything, moved where the user wants it (F354). Fetched after the page.
+// does. Then what it was all about: the map, that it has no end, and that the fretboard is that map, each in a short film (F413, book/films.ts); and ways on. This only says what to press, lights it, and stays out of the way: a card over everything, moved where the user wants it (F354). Fetched after the page.
 import './tour.css';
 import { chordOf, type TypedChord } from '../models/chordText';
 import type { Composer } from './composer';
@@ -12,10 +12,11 @@ import { pitches } from '../models/pitch';
 import { chordsOf, PROGRESSIONS } from './progressions';
 import { readGrip, usualGrip } from '../models/instrument';
 import { closeButton, H, S } from './svg';
+import type { FilmName } from '../book/films';
 
 export interface TourHost { wrap: HTMLElement; svg: SVGElement; /** the corners of a chord's triangle by home, as the map draws it now */ corners(name: string): string | null;
   /** A minor is home, nothing is chosen, the Composer and the neck are open and the panel out of the way; and, over, as it was */ begin(): void; end(): void; /** the panel folded, without its being the user's choice */ fold(): void; /** the chord on show */ shown(): string; /** the map slid just enough for this part of it to be in sight, clear of the card */ look(box: [number, number, number, number], over: DOMRect): void;
-  shape(c: TypedChord, grip: Frets | null): void; composer: Composer; song(): void; book(): void; /** what the app keeps and sends, on the version's card (F385) */ privacy(): void }
+  shape(c: TypedChord, grip: Frets | null): void; composer: Composer; /** the songs a player knows, in the panel */ songs(): void; /** the Chord box, empty, to write in */ type(): void; /** the book, at the map or at a place of its own */ book(at?: string): void; /** what the app keeps and sends, on the version's card (F385) */ privacy(): void }
 
 const SEEN = 'tonnetz-tour';
 /** the song: four chords, two beats each, round and round; the last is the one to find. The chords are the library's and the models', and so are their shapes (SAY-12) */
@@ -40,7 +41,10 @@ export const SAY = {
   put: ['Nice. How would the song sound with that one?', 'Put it in: press'],
   again: ['Your E7 is in the song.', 'Play it again. Press play, or hit the Space bar.'],
   heard: ['Did you hear the difference? The same E7, with its D an octave higher.', 'Listen as long as you like.'],
-  end: ['So much more in here. It opens Guitar Pro and MusicXML files too.', 'Keep exploring. Compose your own.'],
+  world: ['Every chord you just played is on one map. Chords that touch share notes.', 'To explore is to step from one to the next, and listen.'],
+  round: ['Walk off any edge, and you come back at the other side.', 'The map has no end. Drag it to turn it.'],
+  neck: ['Your fretboard is this same map, taped on a fret at a time. Then strings 1 and 2 are tuned, as yours are.', 'One picture, two ways to see it.'],
+  end: ['Now it’s yours. It opens Guitar Pro and MusicXML files too.', 'Where to first?'],
   local: ['It all runs in your browser: your files and songs stay on your computer.'],
 };
 
@@ -50,7 +54,7 @@ const said = (e: HTMLElement) => (e.textContent ?? '').trim();
 type Need = [is: () => boolean, make: () => void];
 /** a step: its words; how things stand as it begins, put so whichever way it is come to, forward or back (F361); what stands in the light; what to press, aglow, on the page or a
  *  chord on the map; and how it is known to be done */
-interface Step { say: string[]; from: Need[]; /** what its words are about: while it is not so, the card does not say them (F370) */ about?: Need[]; lit: () => (Element | null)[]; press?: () => HTMLElement | null; chord?: string; done?(): boolean; /** done once the song has gone round */ round?: true; /** the sign to press, as it looks there, after the words */ sign?: () => Node; button?: [string, () => void] }
+interface Step { say: string[]; from: Need[]; /** what its words are about: while it is not so, the card does not say them (F370) */ about?: Need[]; lit: () => (Element | null)[]; press?: () => HTMLElement | null; chord?: string; done?(): boolean; /** done once the song has gone round */ round?: true; /** the sign to press, as it looks there, after the words */ sign?: () => Node; button?: [string, () => void]; /** chords to show on the map, not to press (F413) */ all?: string[]; /** a short film on the card, and where the book has it at length (F413) */ film?: [FilmName, string] }
 
 export function makeTour(host: TourHost) {
   const c = host.composer, LAST = SONG.length - 1;
@@ -63,17 +67,21 @@ export function makeTour(host: TourHost) {
   let at = -1, round = false, clock = 0, until = 0, /** the chord picked and not yet added, and how many the song had */ held: { c: TypedChord; grip: Frets | null; had: number } | null = null, /** the shape E7 had on the neck */ was = '', /** the user is elsewhere than the step: since when, and whether the card says so */ strayed = 0, astray = false, /** the step stands as it begins; how often that was tried */ set = false, tries = 0, /** as far as the user has been: the arrow goes on no further, what is new is theirs to do */ top = 0, /** the circle round what to press, when asked for (F362) */ pointing = false, /** where the user put the card; null: the map's corner */ put: [number, number] | null = null, /** out of the way of what is shown, for this step only */ aside: [number, number] | null = null;
   const seen = () => { try { localStorage.setItem(SEEN, '1'); } catch { /* no storage */ } };
   const button = (text: string, go: () => void, cls = 'btn') => { const b = H('button', { type: 'button', class: cls }, text); b.addEventListener('click', go); return b; };
-  function tell(...kids: (Node | string)[]) { body.replaceChildren(...kids); card.hidden = false; place(); }
+  /** the film on the card, while it is there */
+  let showing: { stop(): void } | null = null; const dark = () => { showing?.stop(); showing = null; };
+  function tell(...kids: (Node | string)[]) { dark(); body.replaceChildren(...kids); card.hidden = false; place(); }
   // ---- the card, over every pane, where the user puts it, always whole in the window (F354)
   function place() {
-    if (card.hidden) return; const w = host.wrap.getBoundingClientRect(), [x, y] = aside ?? put ?? [w.left + 14, w.top + 58], r = card.getBoundingClientRect(), to = (v: number, max: number) => `${Math.round(Math.max(4, Math.min(v, max - 4)))}px`;
+    if (card.hidden) return; const w = host.wrap.getBoundingClientRect(), r = card.getBoundingClientRect(), [x, y] = aside ?? (steps[at]?.film ? [(innerWidth - r.width) / 2, (innerHeight - r.height) / 2] : put) ?? [w.left + 14, w.top + 58], to = (v: number, max: number) => `${Math.round(Math.max(4, Math.min(v, max - 4)))}px`;
     card.style.left = to(x, innerWidth - r.width); card.style.top = to(y, innerHeight - r.height);
   }
-  function move(dx: number, dy: number) { const r = card.getBoundingClientRect(); put = [r.left + dx, r.top + dy]; aside = null; place(); }
+  /** (a film stands in the middle; moved from there, it is moved for that card alone) */
+  const putAt = (x: number, y: number) => { if (steps[at]?.film) aside = [x, y]; else { put = [x, y]; aside = null; } };
+  function move(dx: number, dy: number) { const r = card.getBoundingClientRect(); putAt(r.left + dx, r.top + dy); place(); }
   card.addEventListener('pointerdown', e => {
-    if (e.button !== 0 || (e.target as Element).closest('button:not(.tour-grip)')) return;
+    if (e.button !== 0 || (e.target as Element).closest('button:not(.tour-grip), .tour-film')) return;
     e.preventDefault(); card.setPointerCapture(e.pointerId); card.classList.add('dragging'); const r = card.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
-    const go = (v: PointerEvent) => { put = [v.clientX - x, v.clientY - y]; aside = null; place(); }, up = () => { card.classList.remove('dragging'); card.removeEventListener('pointermove', go); const at = card.getBoundingClientRect(); if (put) put = [at.left, at.top]; };
+    const go = (v: PointerEvent) => { putAt(v.clientX - x, v.clientY - y); place(); }, up = () => { card.classList.remove('dragging'); card.removeEventListener('pointermove', go); const at = card.getBoundingClientRect(); if (put || aside) putAt(at.left, at.top); };
     card.addEventListener('pointermove', go); card.addEventListener('lostpointercapture', up, { once: true });
   });
   grip.addEventListener('keydown', e => { const by = ({ ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] } as Record<string, [number, number]>)[e.key]; if (!by) return; e.preventDefault(); e.stopPropagation(); move(by[0] * 20, by[1] * 20); });
@@ -107,7 +115,10 @@ export function makeTour(host: TourHost) {
     { say: SAY.shape, about: [chosen], from: [quiet, song(BACK), came, chosen, open, whole, moved, both(true), card2(true), onNeck(true)], lit: () => [neck(), one('.chord-card')], press: other, done: () => { const g = grips(), f = readGrip(g); if (!f || g === was) return false; was = g; playShape(pitches(f), () => {}); /* (the card says what is true of the shape on the neck now: back at the first one, its first words) */ if (like(f, usual)) { card1(); return false; } if (low(f) === low(usual)) return true; card1(SAY.thin); return false; } },
     { say: SAY.put, about: [chosen], from: [quiet, song(BACK), came, chosen, open, whole, moved, both(true), card2(true), onNeck(false)], lit: () => [neck(), one('.chord-card')], press: swapIn, sign: () => H('span', { class: 'tour-sign plain' }, drawn(SWAP_IN, 18)), done: changed[0] },
     { say: SAY.again, round: true, from: [quiet, song(BACK), card2(false), changed, fromTop], lit: () => [play(), document.querySelector('.composer .cscroll')], press: play },
-    { say: SAY.heard, from: [song(BACK), card2(false), changed, sounds], lit: () => [row(), host.svg], button: ['What else is there?', () => step(at + 1)] },
+    { say: SAY.heard, from: [song(BACK), card2(false), changed, sounds], lit: () => [row(), host.svg], button: ['What is this map?', () => step(at + 1)] },
+    { say: SAY.world, from: [quiet, ...away, song(BACK)], lit: () => [host.svg], all: SONG, button: ['How far does it go?', () => step(at + 1)] },
+    { say: SAY.round, from: [quiet], lit: () => [], film: ['round', 'book:ch08#fold'], button: ['And my guitar?', () => step(at + 1)] },
+    { say: SAY.neck, from: [quiet], lit: () => [], film: ['neck', 'book:ch08#tape'], button: ['What now?', () => step(at + 1)] },
   ];
   const dots = () => H('div', { class: 'tour-dots', 'aria-hidden': 'true' }, ...steps.map((_, i) => H('i', i <= at ? { class: 'on' } : {})));
   const lines = (xs: string[], ...more: (Node | string)[]) => xs.map((x, i) => H('p', i === xs.length - 1 ? { class: 'tour-act' } : {}, x, ...(i === xs.length - 1 ? more : [])));
@@ -133,7 +144,10 @@ export function makeTour(host: TourHost) {
     ringed = key;
   }
   /** the step's card */
-  function card1(say = steps[at].say, ...more: Node[]) { const s = steps[at]; if (!more.length && s.sign) more = [document.createTextNode(' '), s.sign()]; tell(...lines(say, ...more), H('div', { class: 'tour-do' }, s.button ? button(...s.button, 'btn tour-go') : button('Show me', showMe, 'btn tour-show')), H('div', { class: 'tour-row' }, turn(-1), dots(), turn(1))); }
+  function card1(say = steps[at].say, ...more: Node[]) { const s = steps[at]; if (!more.length && s.sign) more = [document.createTextNode(' '), s.sign()]; const { film } = s, screen = film ? H('div', { class: `tour-film ${film[0]}` }, H('p', { class: 'tour-wait' }, H('i', { class: 'spin', 'aria-hidden': 'true' }), 'One moment')) : null;
+    tell(...lines(say, ...more), ...(screen ? [screen] : []), H('div', { class: 'tour-do' }, s.button ? button(...s.button, 'btn tour-go') : button('Show me', showMe, 'btn tour-show'), ...(film ? [button('More in the book', () => { const to = film[1]; close(); host.book(to); }, 'linklike')] : [])), H('div', { class: 'tour-row' }, turn(-1), dots(), turn(1))); if (film && screen) void roll(film[0], screen); }
+  /** the film of this step, once it is here; the way on does not wait for it */
+  async function roll(name: FilmName, on: HTMLElement) { try { const f = (await import('../book/films')).film(name); if (!on.isConnected) { f.stop(); return; } showing = f; on.replaceChildren(f.el); place(); } catch { if (on.isConnected) on.replaceChildren(H('p', { class: 'tour-wait' }, 'The film could not be fetched. Check the connection.')); } }
   function swap(name: string) { const x = chordOf(name); if (!x) return; c.swap(LAST, x); step(at + 1); }
   function look(ps: string[]) {
     const xy = ps.flatMap(p => p.trim().split(/\s+/).map(q => q.split(',').map(Number))), xs = xy.map(v => v[0]), ys = xy.map(v => v[1]), pad = 0.12, x = Math.min(...xs) - pad, y = Math.min(...ys) - pad;
@@ -165,7 +179,7 @@ export function makeTour(host: TourHost) {
     if (held && c.count() > held.had) { held = null; step(at + 1); return; }
     if (held && !adds.length && performance.now() > until) { held = null; step(at); return; }
     adds.forEach(a => a.classList.toggle('tour-lit', !!held));
-    const p = s?.chord && !held ? host.corners(s.chord) : null, ps = p ? [p] : [];
+    const ps = (s?.chord && !held ? [s.chord] : s?.all ?? []).map(n => host.corners(n)).filter((p): p is string => !!p); glow.classList.toggle('all', !!s?.all);
     if (glow.dataset.at !== ps.join('|') || !glow.isConnected) { glow.dataset.at = ps.join('|'); glow.replaceChildren(...ps.map(points => S('polygon', { points }))); host.svg.append(glow); until = performance.now() + 1500; }
     // (kept in sight while the map settles after a pick, then the map is the user's to move)
     if (ps.length && performance.now() < until) look(ps);
@@ -175,16 +189,16 @@ export function makeTour(host: TourHost) {
     else if (s?.done?.()) step(at + 1);
   }
   function step(to: number) {
-    at = Math.min(to, steps.length); top = Math.max(top, at); pointing = false; aside = null; astray = false; strayed = 0; held = null; set = false; tries = 0; const s = steps[at]; if (!s) { card.removeAttribute('data-aside'); over(); mark(); return; }
+    at = Math.min(to, steps.length); card.classList.toggle('films', !!steps[at]?.film); top = Math.max(top, at); pointing = false; aside = null; astray = false; strayed = 0; held = null; set = false; tries = 0; const s = steps[at]; if (!s) { card.removeAttribute('data-aside'); over(); mark(); return; }
     host.wrap.classList.toggle('touring', at < 4); card.toggleAttribute('data-aside', true); card1(); mark();
   }
   /** the end of it: what else there is, each a press that does it */
   function over() {
     const more = (name: string, go: () => void) => button(name, () => { c.hush(); go(); });
-    const [first, act] = lines(SAY.end); tell(first, H('p', { class: 'tour-local' }, `${SAY.local[0]} `, button('Your privacy', host.privacy, 'linklike')), act, H('div', { class: 'tour-on' }, more('Open a file', c.openFile), more('Hear a song', host.song), more('Change the strum', c.strumming), more('What else fits?', () => { c.offer(LAST); [...document.querySelectorAll<HTMLElement>('.ctx-menu button')].find(b => b.textContent?.startsWith('What else fits'))?.click(); }), more('Why it works', host.book), button('Done', close, 'btn tour-go')), H('div', { class: 'tour-row' }, turn(-1), dots(), H('span', { class: 'tour-turn none' })));
+    const [first, act] = lines(SAY.end); tell(first, H('p', { class: 'tour-local' }, `${SAY.local[0]} `, button('Your privacy', host.privacy, 'linklike')), act, H('div', { class: 'tour-on' }, more('Play a song you know', host.songs), more('Try two chords of your own', host.type), more('Open a file', c.openFile), more('Read why it works', () => host.book()), button('Done', close, 'btn tour-go')), H('div', { class: 'tour-row' }, turn(-1), dots(), H('span', { class: 'tour-turn none' })));
   }
-  function start() { seen(); soonPlayed(); const dark = !!steps[at]; host.begin(); clearInterval(clock); clock = window.setInterval(mark, 120); step(0); if (!dark) darken(); }
-  function close() { const ran = at >= 0; at = -1; card.removeAttribute('data-aside'); held = null; seen(); clearInterval(clock); mark(); glow.remove(); host.wrap.classList.remove('touring'); card.hidden = true; if (ran) host.end(); }
+  function start() { seen(); soonPlayed(); const dim_ = !!steps[at]; host.begin(); clearInterval(clock); clock = window.setInterval(mark, 120); step(0); if (!dim_) darken(); }
+  function close() { const ran = at >= 0; dark(); at = -1; card.classList.remove('films'); card.removeAttribute('data-aside'); held = null; seen(); clearInterval(clock); mark(); glow.remove(); host.wrap.classList.remove('touring'); card.hidden = true; if (ran) host.end(); }
   /** a chord picked on the map: the one asked for is heard, and waits to be added, or takes the last one's place; any other is heard, and the step asks again */
   function picked(name: string) {
     const x = chordOf(name), s = steps[at]; if (!x || !s?.chord) return; pointing = false;

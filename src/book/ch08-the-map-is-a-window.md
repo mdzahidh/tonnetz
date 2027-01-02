@@ -66,7 +66,7 @@ So the screen is a window onto it, centered on your key. Change the key and the 
 ::figure window
   > The endless grid, with the app's window as a frame. Drag the frame to another key: it is the same shape everywhere. Then flip the switch from "pure pitches" to "frets" and watch which points turn out to be the same note.
 
-## Twelve frets fold the sheet
+## Twelve frets fold the sheet {#fold}
 
 Your guitar has only twelve notes. So on the frets, the endless sheet folds up.
 
@@ -118,7 +118,7 @@ There is one kink. Down the strings every step is a 5th on the map, E to B and t
 **Without the kink, the neck is one long strip of the map.** Imagine for a moment every string a 4th from the next. The top two would be C and F. Now go down across the 5th fret from the top string: B♭ F C G D A. That A on the low string is also the note the top string has one fret back, so the walk goes on there: A E B F♯ C♯ G♯. Fret by fret it never breaks. So you could tear the map's band of triangles out along one row of 5ths, like clear tape, and tape it on: across one fret, torn off at the low string, and on from the top string one fret back.
 
 ::figure tape-on-neck
-  > A maple neck and the map, in space: drag to turn them, zoom with a pinch or the buttons. Press "Tape it on", or "Next strip" for one fret at a time. First the map turns over, as a page does: its 5ths now run to the left, and major still points up. Then a band of it peels out like tape, runs straight up to the neck, and is drawn across the 5th fret, from the top string down. At the low string it rips, and from that same note it goes on, across the next fret back. While they go on, every string is a 4th from the next. When the neck is taped, the map turns back, as the app draws it. Then an arrow goes up the strings by 4ths, one by major 3rds and one by 5ths, on the neck and on the map. Two triangles are lit, A and F♯m, and the top two strings are tuned down to B and the high E: watch both fall flat. The three arrows go once more, and each now goes one fret further between strings 3 and 2. Last, on the lower strings, where a triangle keeps its shape, four chords of C go by, down a 5th, up a 4th, down a 5th: Am Dm G C. After that, pick any chord, or click a triangle of the map, to see and hear it.
+  > A maple neck and the map, in space: drag to turn them, zoom with a pinch or the buttons. Press "Tape it on", or "Next strip" for one fret at a time. First the map turns over, as a page does: its 5ths now run to the left, and major still points up. Then a band of it peels out like tape, runs straight up to the neck, and is drawn across the 5th fret, from the top string down. At the low string it rips, and from that same note it goes on, across the next fret back. While they go on, every string is a 4th from the next. When the neck is taped, the map turns back, as the app draws it. Two triangles are lit, A and F♯m, and the top two strings are tuned down to B and the high E: watch both fall flat. Last, on the lower strings, where a triangle keeps its shape, four chords of C go by, down a 5th, up a 4th, down a 5th: Am Dm G C. After that, pick any chord, or click a triangle of the map, to see and hear it.
 
 On your guitar the top two strings are a half step lower than that, B and E. So their notes lie one fret higher up the neck, and now each fret ends on the note it began with: the low string and the top string have the same note. The triangles that cross from the G string to the B pay for it. Some bend, and some fall flat into a line: the open D, G and B strings are a G chord, and the open G, B and E strings are an E minor.
 
@@ -143,6 +143,19 @@ From strings and frets you can go back: b is the frets down, and a is b less the
 Lay the strips side by side and you have a piece of the map again, leaned, and turned over: going up the neck you go down the rows. On a left-handed neck, its nut at the right, it is not turned over.
 
 :::
+
+## Three moves on the neck {#moves}
+
+A step on the map is a move of your hand. Go from one string to the next higher one:
+
+- **Up a 4th:** the same fret. On the map, one step to the left.
+- **Up a major 3rd:** one fret back. On the map, one step up the slant.
+- **Up a 5th:** two frets on. On the map, one step to the right.
+
+From the G string to the B, go one fret further, whichever move it is.
+
+::figure neck-moves
+  > The same neck, with the map still on it. Press "Play", or take one step at a time. An arrow goes up the strings by 4ths, one by major 3rds and one by 5ths, on the neck and on the map, and you hear each note as it comes. Then strings 1 and 2 are tuned to E and B, and the three go once more: the same notes, now one fret further between strings 3 and 2.
 
 ## The agreement the map keeps
 

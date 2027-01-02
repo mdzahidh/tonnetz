@@ -69,7 +69,7 @@ What people usually say:
 - **From a string to the next higher one:** a 4th. Only G to B is a major 3rd.
 - **Chords, as from G to C:** down a 5th or up a 4th. It is the same change.
 
-In [[ch08#tape]], the arrow that climbs by 4ths, G C F B♭, runs to the left on the map. Each step starts on the right note, the lower one.
+In [[ch08#moves]], the arrow that climbs by 4ths, G C F B♭, runs to the left on the map. Each step starts on the right note, the lower one.
 
 {practice} These names are habit. Textbooks say the root falls a 5th from G to C, even where the bass climbs a 4th. And the circle read by 4ths, C F B♭ E♭, is also called the circle of 4ths.
 
