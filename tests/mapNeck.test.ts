@@ -44,6 +44,11 @@ describe('the map on the neck', () => {
     const seen = new Map<string, number>(); for (let t = CHAIN[0]; t <= CHAIN[1] + 1; t++) for (const [n, i] of [[Math.floor(t / TURN), t % TURN], ...(t % TURN ? [] : [[t / TURN - 1, TURN]])]) { if (n < 0 || (t > CHAIN[1])) continue; const q = turnSpot(n, i, true); expect(mod(TUNING[q.s] + q.f, 12)).toBe(pcOf(turnNames(LAST - n)[i])); seen.set(`${q.s}|${q.f}`, (seen.get(`${q.s}|${q.f}`) ?? 0) + 1); }
     for (let s = 0; s <= TURN; s++) for (let f = 0; f <= LAST; f++) expect(seen.get(`${s}|${f}`), `string ${s}, fret ${f}`).toBe(1); expect(seen.size).toBe(6 * (LAST + 1) + 2);
   });
+  it('why one major 3rd (F402): five 4ths are 25 half steps, as tuned it is 24, two octaves; the F barre, 1 3 3 2 1 1, has strings 6, 2 and 1 under the finger; in 4ths throughout its top two notes lie one fret behind it, and the finger holds a half step, which no major or minor chord has', () => {
+    const steps = TUNING.slice(1).map((m, i) => m - TUNING[i]), fourths = TUNING.map((_, s) => TUNING[0] + 5 * s); expect(steps.sort()).toEqual([4, 5, 5, 5, 5]); expect(TUNING[5] - TUNING[0]).toBe(24); expect(fourths[5] - fourths[0]).toBe(25); expect([...allFourths()].reverse().map(pcOf)).toEqual(fourths.map(m => mod(m, 12)));
+    const shape = [1, 3, 3, 2, 1, 1], sound = shape.map((f, s) => TUNING[s] + f); expect(sound.map(m => mod(m, 12))).toEqual(['F', 'C', 'F', 'A', 'C', 'F'].map(pcOf)); expect(new Set(sound.map(m => mod(m, 12)))).toEqual(new Set(chordOf('F')!.notes.map(pcOf))); expect(sound.map((m, s) => m - fourths[s])).toEqual([1, 3, 3, 2, 0, 0]);
+    expect([fourths[0] + 1, fourths[5] + 1].map(m => mod(m, 12))).toEqual(['F', 'F♯'].map(pcOf)); for (const third of [3, 4]) { const t = [0, third, 7]; for (const a of t) for (const b of t) expect(mod(a - b, 12)).not.toBe(1); }
+  });
   const REST = { yaw: 0, pitch: 0 };
   const gap = (a: number[], b: number[]) => Math.hypot(...a.map((x, i) => x - b[i])), near = (a: number[], b: number[], d = 4) => a.forEach((x, i) => expect(x).toBeCloseTo(b[i], d));
   it('the strips in space: one to a fret; each is laid edge to edge on the next, which starts on the note it ends on; at the end strings 1 and 2 have moved one fret and no other', () => {

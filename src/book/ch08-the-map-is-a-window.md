@@ -120,7 +120,11 @@ There is one kink. Down the strings every step is a 5th on the map, E to B and t
 
 On your guitar the top two strings are a half step lower than that, B and E. So their notes lie one fret higher up the neck, and now each fret ends on the note it began with: the low string and the top string have the same note. The triangles that cross from the G string to the B pay for it. Some bend, and some fall flat into a line: the open D, G and B strings are a G chord, and the open G, B and E strings are an E minor.
 
-{practice} Why tune it so? The usual reasons given are that full chords lie easier under the hand, and that both outer strings are E.
+**Why is there a major 3rd among the 4ths?** Count it out. A 4th is 5 half steps. Five of them make 25, two octaves and a half step, and your outer strings would be E and F. Make one of the five a major 3rd, 4 half steps, and the sum is 24: exactly two octaves. So both outer strings are E, and at every fret the two have the same note.
+
+That is what a full barre chord stands on. Lay one finger across the 1st fret, add the shape of an open E chord above it, and you have F: frets 1 3 3 2 1 1 from the low string up, the notes F C F A C F. The finger alone holds three of them, on strings 6, 2 and 1. With 4ths throughout, the top C and F would each lie one fret further back, behind the finger, where they cannot sound: the finger already stops those strings. What the finger would hold instead is F on string 6 and F♯ on string 1, a half step apart but for the octaves, and no major or minor chord has both.
+
+{practice} So the tuning is a trade. You get full six-string chords that slide up the neck under one finger, and you pay with the kink: a shape changes by a fret where it crosses from the G string to the B. Some players make the other trade and tune in 4ths throughout, so that a shape is the same on every set of strings.
 
 The strips fit edge to edge on the frets only. Each note on a strip's upper edge is a major 3rd above one on its lower edge, and it lands on a note of the next strip that is four 5ths further along from there. Those two are twins again: one note on the frets, a syntonic comma apart on the pure grid.
 
