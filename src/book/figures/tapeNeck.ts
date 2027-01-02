@@ -1,8 +1,9 @@
-// tape-on-neck (The map is a window, ch08; F393, F394): were every string a 4th from the next, one row of 5ths would run on without a break, across a fret
-// and on from the top string one fret back. So a strip of the map's triangles is torn out of the map and taped across fret 3, from string 1 to string 6;
-// torn off there, it goes on from string 1 at fret 2, and so to the nut. Then strings 1 and 2 are tuned down to what they are, their notes move a fret, and the
-// triangles between strings 3 and 2 bend or fall flat. All of it is one scene in space, the map, the strips and a maple neck in its true sizes (neckShape.ts),
-// which the reader turns (turning.ts); `sceneAt` says what is in it at any time, and neckPaint.ts draws it.
+// tape-on-neck (The map is a window, ch08; F393, F394, F397): were every string a 4th from the next, one row of 5ths would run on without a break, across a
+// fret and on from the top string one fret back. So the band of the map's triangles along that row peels out of the map like tape: drawn across fret 3, from
+// string 1 to string 6, it is still one piece with the map; there it rips, and its end goes back to string 1, to fret 2, and so to the nut. Then strings 1 and
+// 2 are tuned down to what they are, their notes move a fret, and the triangles between strings 3 and 2 bend or fall flat. All of it is one scene in space, the
+// map, the tape and a maple neck in its true sizes (neckShape.ts), which the reader turns (turning.ts); `sceneAt` says what is in it at any time, and
+// neckPaint.ts draws it.
 import { H } from '../../view/svg';
 import { fret, tri, type Pt, type TriKind } from '../../core/cd';
 import { xy } from '../../core/cd';
@@ -15,7 +16,7 @@ import { tone } from '../listen';
 import { INVERSION } from './neckTriads';
 import { bar, button, choice, frame, icon, ICON, readout, still } from './kit';
 import { lane, pastTuner, wire, type V3 } from './neckShape';
-import { MM, W, cross, neckPainter, onPage, seen, toScene, unit, type Face, type Mark, type Scene } from './neckPaint';
+import { ACROSS, MM, OUT, W, cross, neckPainter, onPage, seen, toScene, unit, type Face, type Mark, type Scene } from './neckPaint';
 import { NOTES, TRIS } from './sheet3d';
 import { turnable } from './turning';
 import type { BookState } from './state';
@@ -25,38 +26,72 @@ export const TURNS = LAST + 1, TUNED = TURNS + 1, END = TUNED + 2;
 const PAUSE = 'M5.5 3.2v9.6M10.5 3.2v9.6', NEXT = 'M3.5 3.2L9.5 8L3.5 12.8M12.2 3.2v9.6', AHEAD = 'M3.2 8a4.8 4.8 0 1 0 1.5-3.5M3 2.5v3h3';
 const clamp = (x: number) => Math.min(1, Math.max(0, x)), smooth = (x: number) => { const t = clamp(x); return t * t * (3 - 2 * t); }, mix = (a: number, b: number, t: number) => a + (b - a) * t;
 const add = (a: V3, b: V3, k = 1): V3 => [a[0] + b[0] * k, a[1] + b[1] * k, a[2] + b[2] * k], mid = (a: V3, b: V3, t: number): V3 => [mix(a[0], b[0], t), mix(a[1], b[1], t), mix(a[2], b[2], t)], dot = (a: V3, b: V3) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2], far = (a: V3, b: V3) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
-const secs = (t: number) => [5.5, 4.6, 3.8, 3.8, 5, 5][Math.floor(t)] ?? 1.5;
+const secs = (t: number) => [8, 6.5, 5.5, 5.5, 5.5, 5][Math.floor(t)] ?? 1.5;
 
 // ---- the map: four rows of it, a flat sheet over the neck, facing the reader, drawn as the torus is (sheet3d.ts: its names, its pale part, its sizes, its
 // green edges, where the rows begin again), and going on past both sides; the strip is the band between the middle two
 const [GA, GB] = pointAt({ s: STRIP[0][0], f: 0 }), START: Pt = [GA - 2 - LAST, GB], STEP = 38, K = STEP / xy([1, 0])[0], BAND = K * xy([0, 1])[1], LEFT = 66, TOP = 20, ROWS = [2, 1, 0, -1].map(i => GB + i);      // (the strip starts on the note string 1 would have at fret LAST, LAST 5ths back from the open strings' first)
 /** a point of the map on the page, before it is moved on */
 const onMap = ([a, b]: Pt): Pt => [LEFT + xy([a - START[0], b - GB])[0] * K, TOP + (GB + 2 - b) * BAND];
-/** a place on strip n, `i` notes along from its first and `b` of the way up to its upper row: on the map */
-const mapAt = (n: number, i: number, b: number, slid: number): V3 => { const [x, y] = onMap(START); return onPage(x + (n * TURN + i + 1.5 * b) * STEP - slid, y - b * BAND); };
+/** a place on the band, `g` notes along the row from its first and `b` of the way up to its upper row: on the map */
+export const mapAt = (g: number, b: number, slid: number): V3 => { const [x, y] = onMap(START); return onPage(x + (g + 1.5 * b) * STEP - slid, y - b * BAND); };
 
-// ---- the strips on the neck
+// ---- the strips on the neck: each note on the wood of its fret, where the finger goes, as on every neck of the app; an open string's behind the nut
 const atFret = (f: number) => (f > 0 ? (wire(f - 1) + wire(f)) / 2 + 1 : f ? -28 : -10), alongX = (f: number) => { const k = Math.floor(f); return mix(atFret(k), atFret(k + 1), f - k); };
 /** how far the tuning moves a place between the strings: the top two by it all, the rest not */
-const shifted = (i: number) => clamp(2 - i), onNeck = (i: number, f: number, z = 2.7): V3 => { const x = alongX(f); return toScene([x, lane(i, x), z]); };
+export const shifted = (i: number) => clamp(2 - i), onNeck = (i: number, f: number, z = 2.7): V3 => { const x = alongX(f); return toScene([x, lane(i, x), z]); };
 /** a place on strip n, taped on */
 export const laidAt = (n: number, i: number, b: number, shift: number): V3 => onNeck(i, LAST - n - b + shift * shifted(i));
 
-type Quat = [number, number, number, number];
-const quat = (u: V3, v: V3, n: V3): Quat => { const t = u[0] + v[1] + n[2]; if (t > 0) { const s = 2 * Math.sqrt(t + 1); return [s / 4, (v[2] - n[1]) / s, (n[0] - u[2]) / s, (u[1] - v[0]) / s]; }
-  if (u[0] > v[1] && u[0] > n[2]) { const s = 2 * Math.sqrt(1 + u[0] - v[1] - n[2]); return [(v[2] - n[1]) / s, s / 4, (v[0] + u[1]) / s, (n[0] + u[2]) / s]; } if (v[1] > n[2]) { const s = 2 * Math.sqrt(1 + v[1] - u[0] - n[2]); return [(n[0] - u[2]) / s, (v[0] + u[1]) / s, s / 4, (n[1] + v[2]) / s]; } const s = 2 * Math.sqrt(1 + n[2] - u[0] - v[1]); return [(u[1] - v[0]) / s, (n[0] + u[2]) / s, (n[1] + v[2]) / s, s / 4]; };
-const axes = ([w, x, y, z]: Quat): [V3, V3, V3] => [[1 - 2 * (y * y + z * z), 2 * (x * y + w * z), 2 * (x * z - w * y)], [2 * (x * y - w * z), 1 - 2 * (x * x + z * z), 2 * (y * z + w * x)], [2 * (x * z + w * y), 2 * (y * z - w * x), 1 - 2 * (x * x + y * y)]];
-/** the same on its way, `p` of it done: torn out of the map it comes toward the reader, turns over, its first end goes on string 1, and it is smoothed down to string 6 */
-export function flight(n: number, p: number, slid: number): (i: number, b: number) => V3 {
-  const e = smooth(p / 0.66), a0 = laidAt(n, 0, 0.5, 0), a5 = laidAt(n, TURN, 0.5, 0), u1 = unit(add(a5, a0, -1)), cut = add(laidAt(n, 2, 1, 0), laidAt(n, 2, 0, 0), -1), v1 = unit(add(cut, u1, -dot(cut, u1))), q = quat(u1, v1, cross(u1, v1));
-  // (from the map's own axes, which are the scene's, by the shorter way round)
-  const half = Math.acos(Math.min(1, Math.abs(q[0]))), s = Math.sin(half) || 1, k = Math.sin(half * e) / s, turn: Quat = [Math.cos(half * e), ...([q[1], q[2], q[3]].map(x => x * k * (q[0] < 0 ? -1 : 1)) as V3)], [u, v, w] = axes(turn);
-  const lift = 0.5 * smooth((p - 0.3) / 0.3) * (1 - smooth((p - 0.66) / 0.28)), along = add(u.map(x => x * Math.cos(lift)) as V3, w, -Math.sin(lift)), o = add(mid(mapAt(n, 0, 0.5, slid), a0, e), [0, 0, 1], 70 * Math.sin(Math.PI * e) ** 2), step = mix(STEP * MM, far(a5, a0) / TURN, e), wide = mix(BAND * MM, Math.hypot(...cut), e), lean = 1.5 * STEP * MM * (1 - smooth(e * 1.3));
-  return (i, b) => { const press = smooth((p - 0.64 - 0.045 * Math.max(0, i)) / 0.12), free = add(add(o, along, i * step + (b - 0.5) * lean), v, (b - 0.5) * wide); return press ? mid(free, laidAt(n, i, b, 0), press) : free; }; }
+// ---- the tape on its way (F397): a ribbon that leaves the map where it is still whole and comes down to its other end, on the neck or loose. It is as long
+// as the notes on it need, so what the two ends do not take up hangs out toward the reader
+/** an end of it: where its middle is, which way it runs on and which way is up it, a step of it and its width; how far it still leans as the map does, and how far it is tape */
+interface End { o: V3; t: V3; b: V3; step: number; wide: number; lean: number; film: number }
+const square = (v: V3, t: V3): V3 => unit(add(v, t, -dot(v, t))), turned = (v: V3, k: V3, a: number): V3 => add(add(v.map(x => x * Math.cos(a)) as V3, cross(k, v), Math.sin(a)), k, dot(k, v) * (1 - Math.cos(a)));
+const taped = (n: number, i: number): End => { const d = add(laidAt(n, i + 0.5, 0.5, 0), laidAt(n, i - 0.5, 0.5, 0), -1), c = add(laidAt(n, i, 1, 0), laidAt(n, i, 0, 0), -1), t = unit(d); return { o: laidAt(n, i, 0.5, 0), t, b: square(c, t), step: Math.hypot(...d), wide: Math.hypot(...c), lean: 0, film: 1 }; };
+const inMap = (g: number, slid: number): End => ({ o: mid(mapAt(g, 0, slid), add(mapAt(g, 0, slid), [0, BAND * MM, 0]), 0.5), t: [1, 0, 0], b: [0, 1, 0], step: STEP * MM, wide: BAND * MM, lean: 1, film: 0 });
+/** just ripped: it springs off the neck a little */
+const loose = (n: number): End => { const e = taped(n, TURN), t = unit(add(e.t, OUT, 0.9)); return { ...e, o: add(add(e.o, OUT, 15), e.t, -9), t, b: square(e.b, t) }; };
+/** between two ends, e of the way, out toward the reader by `arch`; where it turns over, its loose end comes up off the map, not through it */
+function between(p: End, q: End, e: number, arch: number): End {
+  const m = (a: number, b: number) => mix(a, b, e), n0 = cross(p.t, p.b), n1 = cross(q.t, q.b), c = (dot(p.t, q.t) + dot(p.b, q.b) + dot(n0, n1) - 1) / 2; let k: V3 = [0, 0, 1], a = Math.acos(Math.max(-1, Math.min(1, c)));
+  if (a > 1e-3) { const s = [cross(p.t, q.t), cross(p.b, q.b), cross(n0, n1)].reduce((x, y) => add(x, y)); k = Math.hypot(...s) > 1e-3 ? unit(s) : unit(add(p.t, q.t)); if (p.lean !== q.lean && turned(p.t, k, a / 2)[2] > 0) a -= 2 * Math.PI; }
+  const t = turned(p.t, k, a * e); return { o: add(mid(p.o, q.o, e), [0, 0, 1], arch * Math.sin(Math.PI * e)), t, b: square(turned(p.b, k, a * e), t), step: m(p.step, q.step), wide: m(p.wide, q.wide), lean: m(p.lean, q.lean), film: m(p.film, q.film) }; }
+/** a place on it: where, what stands out of it there, and how far from the loose end to the map it is */
+export interface On { p: V3; out: V3; v: number }
+/** the ribbon from note g0, at the end `a`, to note g1, where the map still has it */
+export function ribbon(a: End, g0: number, g1: number, slid: number): { at(g: number, b: number): On; long: number; span: number } {
+  const z = inMap(g1, slid), L = g1 - g0, h = (v: number) => a.step * v + (z.step - a.step) * (v ** 3 - v ** 4 / 2), long = L * h(1), N = 48, hang = unit(add(mid([0, 0, 1], OUT, a.film), [0, 0, 1], 0.4));
+  // (five pulls: along each end, then out; how far out is found so that it is as long as it must be)
+  const curve = (k: number) => { const c = [a.o, add(a.o, a.t, 0.1 * long), add(add(a.o, a.t, 0.16 * long), hang, k), add(add(z.o, z.t, -0.22 * long), [0, 0, 1], k), add(z.o, z.t, -0.1 * long), z.o], ps = Array.from({ length: N + 1 }, (_, i) => { let q = c; const u = i / N; while (q.length > 1) q = q.slice(1).map((x, j) => mid(q[j], x, u)); return q[0]; }), s = [0]; for (let i = 1; i <= N; i++) s.push(s[i - 1] + far(ps[i], ps[i - 1])); return { ps, s }; };
+  let lo = 20 * a.film * clamp(long / 60), hi = 2 * long, c = curve(lo); if (c.s[N] < long && long > 1e-6) { for (let i = 0; i < 14; i++) { const k = (lo + hi) / 2; c = curve(k); if (c.s[N] < long) lo = k; else hi = k; } }
+  const { ps, s } = c, span = s[N] || 1, ts = ps.map((_, i) => { const d = add(ps[Math.min(N, i + 1)], ps[Math.max(0, i - 1)], -1); return !i ? a.t : i === N ? z.t : Math.hypot(...d) > 1e-9 ? unit(d) : mid(a.t, z.t, 0.5); });
+  // (carried along without twisting; what is left to turn at the map is shared out along it)
+  const bs: V3[] = [a.b]; for (let i = 1; i <= N; i++) { const x = cross(ts[i - 1], ts[i]), sin = Math.hypot(...x), q = sin > 1e-7 ? turned(bs[i - 1], unit(x), Math.atan2(sin, dot(ts[i - 1], ts[i]))) : bs[i - 1]; bs.push(square(q, ts[i])); } const left = Math.atan2(dot(cross(bs[N], z.b), z.t), dot(bs[N], z.b)); bs.forEach((b, i) => { bs[i] = turned(b, ts[i], left * smooth(i / N)); });
+  const at = (g: number, b: number): On => { const v = L ? clamp((g - g0) / L) : 1, lean = mix(a.lean, 1, smooth(v)), q = (L ? (g - g0 + 1.5 * b * lean) / L : 1), m = b - 0.5; if (q >= 1) return { p: add(add(z.o, z.t, (q - 1) * L * z.step), z.b, m * z.wide), out: cross(z.t, z.b), v }; if (q < 0) return { p: add(add(a.o, a.t, q * L * a.step), a.b, m * a.wide), out: cross(a.t, a.b), v };
+    const way = (h(q) / h(1)) * span; let i = 0; while (i < N - 1 && s[i + 1] < way) i++; const k = clamp((way - s[i]) / (s[i + 1] - s[i] || 1)), o = mid(ps[i], ps[i + 1], k), t = unit(mid(ts[i], ts[i + 1], k)), y = square(mid(bs[i], bs[i + 1], k), t); return { p: add(o, y, m * mix(a.wide, z.wide, smooth(q))), out: cross(t, y), v }; };
+  return { at, long, span };
+}
+
+/** how much of the row hangs between the neck and the map; where on the page it leaves the map, nearer the nut for the later strips; and so how far the map has run on */
+const SLACK = 13.2, leaves = (g: number) => 420 - 120 * smooth((g - SLACK) / (TURNS * TURN - 2)), feed = (g: number) => { const x = LEFT + STEP * g, at = leaves(g); return x - at + 20 * Math.log(1 + Math.exp((at - x) / 20)); };
+/** the whole row comes again after twelve 5ths: run on so far, the map looks as it did at first */
+const ROUND = Math.round(feed(TURNS * TURN + SLACK) / (12 * STEP)) * 12 * STEP;
+/** when in its time a strip's end has come to string 1, and when it has reached string 6 and rips */
+const DOWN = 0.3, RIPS = 0.9;
+/** the tape at time t: the strip being laid (n) and how far across it is (c, in strings); the ribbon, from note g0 to note g1, or none; how far the map has run on, and where it is open */
+export function tapeAt(t: number): { n: number; c: number; slid: number; open: [number, number] | null; free: { g0: number; g1: number; at(g: number, b: number): On; film: number; flat: number; ripped: number; long: number; span: number } | null } {
+  const n = Math.min(TURNS - 1, Math.floor(t)), part = t >= TURNS ? 1 : t - n, from = n * TURN, make = (a: End, g0: number, g1: number, c: number, ripped: number) => { const slid = feed(g1); return { n, c, slid, open: [0, g1] as [number, number], free: { g0, g1, film: a.film, flat: a.lean, ripped, ...ribbon(a, g0, g1, slid) } }; };
+  if (t <= 0) return { n: 0, c: -1, slid: 0, open: null, free: null };
+  if (t >= TURNS) { const e = smooth((t - TURNS) / 0.34), g0 = TURNS * TURN, g1 = g0 + SLACK; return e < 1 ? make(between(loose(n), inMap(g0, feed(g1)), e, 34), g0, g1, TURN, 1) : { n, c: TURN, slid: mix(feed(g1), ROUND, smooth((t - TURNS - 0.34) / 0.2)), open: null, free: null }; }
+  if (part < DOWN) { const p = part / DOWN, e = smooth(p), g1 = n ? from + SLACK : SLACK * smooth(p * 1.15); return make(n ? between(loose(n - 1), taped(n, 0), e, 26) : between(inMap(0, 0), taped(0, 0), e, 46), from, g1, -1, 0); }
+  if (part < RIPS) { const c = TURN * smooth((part - DOWN) / (RIPS - DOWN)); return make(taped(n, c), from + c, from + c + SLACK, c, 0); }
+  const e = 1 - (1 - (part - RIPS) / (1 - RIPS)) ** 2; return make(between(taped(n, TURN), loose(n), e, 0), from + TURN, from + TURN + SLACK, TURN, e);
+}
 
 // ---- a strip: its triangles, each corner at [i, b], and its notes
 type At = [i: number, b: number];
-const inChain = (n: number, ps: At[]) => ps.every(([i, b]) => (n + b) * TURN + i <= CHAIN[1]), EDGE = 0.46;
+const inChain = (n: number, ps: At[]) => ps.every(([i, b]) => (n + b) * TURN + i <= CHAIN[1]);
 /** (the corners in the painter's order: opposite the 5th, the major 3rd, the minor 3rd) */
 export const TAPE = Array.from({ length: TURNS }, (_, n) => { const faces: { up: boolean; ps: [At, At, At] }[] = [], notes: { i: number; b: number; name: string }[] = [];
   for (let j = -1; j <= TURN + 1; j++) { const up: [At, At, At] = [[j - 1, 1], [j + 1, 0], [j, 0]], dn: [At, At, At] = [[j + 1, 0], [j - 1, 1], [j, 1]]; if (inChain(n, up)) faces.push({ up: true, ps: up }); if (inChain(n, dn)) faces.push({ up: false, ps: dn }); }
@@ -72,8 +107,15 @@ const named = (kind: TriKind, a: number, b: number): Tri => { const q = tri(kind
 /** what the torus writes at a place of the map, and whether that is in the key's own part; the same place comes again every twelve 5ths and every three rows */
 const again = (a: number, b: number) => `${((a % 12) + 12) % 12}|${((b % 3) + 3) % 3}`, NOTE_AT = new Map(NOTES.map(n => [again(n.a, n.b), n.name])), TRI_AT = new Map(TRIS.map(t => [t.kind + again(t.a, t.b), t]));
 const noteAt = ([a, b]: Pt) => NOTE_AT.get(again(a, b))!, same = (c: string) => { const x = chordOf(c)!; return USUAL[pcOf(x.notes[0])] + (c.endsWith('m') ? 'm' : ''); };
-const WIDE = Math.ceil(W / STEP) + TURNS * TURN + 8, GRID = ROWS.flatMap(b => Array.from({ length: WIDE }, (_, i): Pt => [START[0] - 7 + i, b])), HELD = new Set(GRID.map(String));
-const MAP_TRIS = GRID.flatMap(([a, b]) => KINDS.map(k => named(k, a, b - (k === 'dn' ? 1 : 0)))).filter(t => t.q.every(p => HELD.has(String(p)))).map(t => { const on = TRI_AT.get(t.kind + again(t.a, t.b))!, [y0, y1] = [ROWS[ROWS.length - 1], ROWS[0]].map(y => t.q.filter(x => x[1] === y).length === 2); return { ...t, name: on.name, pale: !on.own, rim: y0 || y1, band: t.q.every(x => x[1] === GB || x[1] === GB + 1) }; });
+const WIDE = Math.ceil((W + Math.max(ROUND, feed(TURNS * TURN + SLACK))) / STEP) + 8, GRID = ROWS.flatMap(b => Array.from({ length: WIDE }, (_, i): Pt => [START[0] - 7 + i, b])), HELD = new Set(GRID.map(String));
+/** how a triangle's corners go to the painter: opposite its 5th, its major 3rd, its minor 3rd */
+const ORDER: Record<TriKind, number[]> = { up: [1, 2, 0], dn: [1, 0, 2] };
+/** how far along the band each of its corners is, in the painter's order, and how far up it; and its middle */
+const along = (t: Tri) => { const q = ORDER[t.kind].map(j => t.q[j]), b = q.map(x => x[1] - GB) as V3, g = q.map((x, j) => x[0] - START[0] - b[j]) as V3; return { g, b, mid: (g[0] + g[1] + g[2]) / 3 }; };
+const MAP_TRIS = GRID.flatMap(([a, b]) => KINDS.map(k => named(k, a, b - (k === 'dn' ? 1 : 0)))).filter(t => t.q.every(p => HELD.has(String(p)))).map(t => { const on = TRI_AT.get(t.kind + again(t.a, t.b))!, [y0, y1] = [ROWS[ROWS.length - 1], ROWS[0]].map(y => t.q.filter(x => x[1] === y).length === 2); return { ...t, name: on.name, pale: !on.own, rim: y0 || y1, band: t.q.every(x => x[1] === GB || x[1] === GB + 1), ...along(t) }; });
+const FRONT = { yaw: 0, pitch: 0 }, BANDS = MAP_TRIS.filter(x => x.band);
+/** which way is up for a name on the tape: the page's up, in the tape's own surface, and on the neck the way to string 1 */
+const upright = (out: V3, f: number): V3 => { const flat = (v: V3): V3 => { const q = add(v, out, -dot(v, out)), l = Math.hypot(...q); return l > 0.05 ? (q.map(x => x / l) as V3) : cross(out, [1, 0, 0]); }; return flat(mid(flat([0, 1, 0]), flat(ACROSS), smooth((f - 0.3) / 0.6))); };
 const SHAPES = [...new Map(TUNING.flatMap((_, s) => Array.from({ length: LAST + 1 }, (_, f) => pointAt({ s, f }))).flatMap(([a, b]) => KINDS.flatMap(k => [[a, b], [a - 1, b], [a, b - 1]].map(([i, j]) => named(k, i, j))))
   .flatMap(t => { const q = triSpots(t.kind, t.a, t.b, LAST); return q ? [[`${t.kind}${t.a},${t.b}`, { name: t.name, up: t.kind === 'up', q }] as const] : []; })).values()];
 export const placesOf = (chord: string) => SHAPES.filter(x => x.name === same(chord));
@@ -88,24 +130,30 @@ export const CLOSING = ownTriads({ tonic: USUAL[0], kind: '' }).filter(c => c.st
 export const litAt = (t: number, picked?: string): string | null => (t >= END && picked ? picked : t <= TUNED + 0.08 ? null : CLOSING[t <= TUNED + 1.08 ? 0 : 1]);
 /** what is there at time t, with the chord `lit` lit */
 export function sceneAt(t: number, lit: string | null, fine = true): Scene {
-  const n = Math.min(TURNS - 1, Math.floor(t)), part = t >= TURNS ? 1 : t - n, tuned = t - TURNS, shift = smooth((tuned - 0.2) / 0.65), back = smooth((tuned - 0.72) / 0.28), end = lit !== null, faces: Face[] = [], marks: Mark[] = [], bars: [V3, V3][] = [];
-  // the map moves on so that the next strip is always torn off at the same place, and is whole again at the end
-  const roll = (k: number) => k * TURN * STEP, slid = mix(tuned >= 0 || !n ? roll(n) : mix(roll(n - 1), roll(n), smooth(part / 0.2)), 0, back), wait = n ? 0.2 : 0.02, gone = tuned >= 0 ? TURNS : n + (part > wait ? 1 : 0), rip = gone && !back ? gone * TURN - EDGE : -99;
-  const fade = (x: number) => smooth((x - 2) / 46) * smooth((W - 2 - x) / 46), root = lit && chordOf(lit)!.notes[0], on = new Map<string, 'root' | 'tone'>();
-  for (const x of MAP_TRIS) { const c = x.q.map(q => { const [u, v] = onMap(q); return [u - slid, v] as Pt; }), m = (c[0][0] + c[1][0] + c[2][0]) / 3, f = Math.min(...c.map(q => fade(q[0]))) * (x.band && back ? back : 1); if (f <= 0) continue; const yes = !!lit && same(x.name) === same(lit); if (yes) x.q.forEach((q, i) => on.set(String(q), i ? 'tone' : 'root'));
-    const order = x.kind === 'up' ? [1, 2, 0] : [1, 0, 2], i = x.q.map(q => q[0] - START[0] - (q[1] - GB)), first = Math.min(...i); if (x.band && first < rip - 1) continue;      // (i: how far along the chain each corner is)
-    faces.push({ p: order.map(j => onPage(...c[j])) as Face['p'], up: x.kind === 'up', kind: 0, lit: yes, name: x.name, pale: x.pale && !yes, rim: x.rim, fade: f, ...(x.band && gone && !back ? { tear: { i: order.map(j => i[j]) as V3, b: order.map(j => x.q[j][1] - GB) as V3, lo: rip, hi: 999 } } : {}) });
-    if (!(x.band && first < rip)) marks.push({ p: onPage(m, (c[0][1] + c[1][1] + c[2][1]) / 3), name: x.name, kind: 'chord', size: 0.237 * STEP * MM, alpha: f * (x.pale && !yes ? 0.55 : 1), pull: 0.6 }); }
-  for (const q of GRID) { const [x, y] = onMap(q), f = fade(x - slid); if (f > 0) marks.push({ p: onPage(x - slid, y), name: noteAt(q), kind: 'note', size: 0.25 * STEP * MM, state: on.get(String(q)), alpha: f, pull: 1 }); }
-  // the strips: those on the neck, and the one on its way
-  let shade = 0; TAPE.forEach((x, k) => { const p = k < n || tuned >= 0 ? 1 : k > n ? 0 : clamp((part - wait) / (0.97 - wait)); if (p <= 0) return; const fly = p < 1 ? flight(k, p, slid) : null, at = (i: number, b: number) => (fly ? fly(i, b) : laidAt(k, i, b, shift)); if (fly) shade = 0.75 * smooth((p - 0.25) / 0.2) * (1 - smooth((p - 0.7) / 0.25));
-    for (const y of x.faces) { const c = y.ps.map(q => at(...q)); if (!fine && y.ps.some(q => q[0] < 0 || q[0] > TURN)) continue; for (const w of fly && fine ? FINE : WHOLE) { const i = w.map(v => v[0] * y.ps[0][0] + v[1] * y.ps[1][0] + v[2] * y.ps[2][0]) as V3, b = w.map(v => v[0] * y.ps[0][1] + v[1] * y.ps[1][1] + v[2] * y.ps[2][1]) as V3; faces.push({ p: (fly && fine ? w.map((_, j) => fly(i[j], b[j])) : w.map(v => blend(v, c[0], c[1], c[2]))) as Face['p'], k: w, up: y.up, kind: 1, tear: { i, b, lo: -EDGE, hi: TURN + EDGE } }); } }
-    // (its upper row is the next strip's row: there until that one is taped over it)
-    for (const y of x.notes) { if (y.b && k < TURNS - 1 && (k + 1 < n || tuned >= 0)) continue; const q = turnSpot(k + y.b, y.i, true); marks.push({ p: at(y.i, y.b), name: shift > 0.5 ? spotNote({ s: q.s, f: Math.max(0, q.f) }) : p < 0.5 ? noteAt([START[0] + k * TURN + y.i + y.b, GB + y.b]) : y.name, kind: 'note', size: 3.1, pull: p < 1 ? 3 : 5 }); } });
-  if (lit) for (const x of placesOf(lit)) { const c = x.q.map(q => spotAt(q, 3.4)) as Face['p']; faces.push({ p: c, up: x.up, kind: 2, name: lit }); bars.push([c[0], c[1]], [c[1], c[2]], [c[0], c[2]]); inOrder(lit).forEach((nm, i) => marks.push({ p: c[i], name: nm, kind: 'note', size: 3.25, state: nm === root ? 'root' : 'tone', pull: 7 })); }
+  const tape = tapeAt(t), { n, c, slid, open, free } = tape, tuned = t - TURNS, shift = smooth((tuned - 0.5) / 0.4), faces: Face[] = [], marks: Mark[] = [], bars: [V3, V3][] = [];
+  const fade = (x: number) => smooth((x - 2) / 46) * smooth((W - 2 - x) / 46), root = lit && chordOf(lit)!.notes[0], on = new Map<string, 'root' | 'tone'>(), NAME = 0.237 * STEP * MM, DISC = 0.25 * STEP * MM;
+  // the map, open where the band has been drawn out of it
+  for (const x of MAP_TRIS) { const at = x.q.map(q => { const [u, v] = onMap(q); return [u - slid, v] as Pt; }), m = (at[0][0] + at[1][0] + at[2][0]) / 3, f = Math.min(...at.map(q => fade(q[0]))); if (f <= 0) continue; const yes = !!lit && same(x.name) === same(lit); if (yes) x.q.forEach((q, i) => on.set(String(q), i ? 'tone' : 'root'));
+    const put = (tear?: Face['tear']) => faces.push({ p: ORDER[x.kind].map(j => onPage(...at[j])) as Face['p'], up: x.kind === 'up', kind: 0, lit: yes, name: x.name, pale: x.pale && !yes ? 1 : 0, rim: x.rim, fade: f, tear });
+    if (x.band && open) { const along = { i: x.g, b: x.b }; if (Math.min(...x.g) < open[0]) put({ ...along, lo: -999, hi: open[0] }); if (Math.max(...x.g) > open[1]) put({ ...along, lo: open[1], hi: 999 }); } else put();
+    if (!(x.band && open && x.mid > open[0] && x.mid < open[1])) marks.push({ p: onPage(m, (at[0][1] + at[1][1] + at[2][1]) / 3), name: x.name, kind: 'chord', size: NAME, alpha: f * (x.pale && !yes ? 0.55 : 1), pull: 0.6 }); }
+  for (const q of GRID) { const [x, y] = onMap(q), f = fade(x - slid); if (f > 0) marks.push({ p: onPage(x - slid, y), name: noteAt(q), kind: 'note', size: DISC, state: on.get(String(q)), alpha: f, pull: 1 }); }
+  // the strips that are on the neck, whole; (a strip's upper row is the next one's row: there until that one is taped over it)
+  const whole = tuned >= 0 || free?.ripped ? n + 1 : n, part = whole > n ? null : c;
+  TAPE.slice(0, whole).forEach((x, k) => { for (const y of x.faces) { if (!fine && y.ps.some(q => q[0] < 0 || q[0] > TURN)) continue; faces.push({ p: y.ps.map(([i, b]) => laidAt(k, i, b, shift)) as Face['p'], up: y.up, kind: 1, tear: { i: y.ps.map(q => q[0]) as V3, b: y.ps.map(q => q[1]) as V3, lo: 0, hi: TURN } }); }
+    for (const y of x.notes) { if (y.b && (k + 1 < whole || (part !== null && y.i <= part))) continue; const q = turnSpot(k + y.b, y.i, true); marks.push({ p: laidAt(k, y.i, y.b, shift), name: shift > 0.5 ? spotNote({ s: q.s, f: Math.max(0, q.f) }) : y.name, kind: 'note', size: 3.1, pull: 5, out: OUT, up: ACROSS }); } });
+  // the tape from there to the map: what of its strip is down already, and what still hangs
+  if (free) { const from = n * TURN, { g0, g1 } = free, first = part === null || c < 0 ? g0 : from, down = (g: number) => part !== null && c >= 0 && g <= g0, at = (g: number, b: number): On => (down(g) ? { p: laidAt(n, g - from, b, 0), out: OUT, v: 0 } : free.at(g, b)), film = (v: number) => free.film * (1 - smooth((v - 0.06) / 0.8));
+    // (past the nut there is nothing for the last strip's upper notes to lie on: they fade as they come down)
+    const there = (g: number, far_: boolean) => (!far_ || n < TURNS - 1 || (part !== null && c < 0) ? 1 : mix(mix(1, smooth((g - g0) / 2.5), smooth(c)), 1, part === null ? free.ripped : 0)), edge = (p: V3) => mix(1, fade(seen(p, FRONT).x), free.flat);
+    for (const x of BANDS) { if (Math.max(...x.g) <= first || Math.min(...x.g) >= g1) continue; const cut = Math.min(...x.g) < first || Math.max(...x.g) > g1; if (cut && !fine) continue; const a = there(x.mid, x.g.some((g, j) => g + x.b[j] * TURN > CHAIN[1]));
+      if (a > 0) for (const w of fine ? FINE : WHOLE) { const g = w.map(k => dot(k, x.g)) as V3, b = w.map(k => dot(k, x.b)) as V3, q = g.map((_, j) => at(g[j], b[j])); faces.push({ p: q.map(o => o.p) as Face['p'], k: w, up: x.kind === 'up', kind: 1, pale: x.pale ? 1 : 0, film: q.map(o => film(o.v)) as V3, fly: g.some(y => !down(y)), fade: a * edge(q[0].p), tear: { i: g, b, lo: first, hi: g1 } }); }
+      const o = at(x.mid, (x.b[0] + x.b[1] + x.b[2]) / 3), e = 1 - smooth(film(o.v) * 2.4); if (e > 0 && x.mid > first && x.mid < g1) marks.push({ p: o.p, name: x.name, kind: 'chord', size: NAME * mix(1, 0.75, film(o.v)), alpha: e * a * edge(o.p) * (x.pale ? 0.55 : 1), pull: 1.2, out: o.out, up: upright(o.out, 0) }); }
+    for (const b of [1, 0]) for (let g = Math.ceil(first); g <= g1; g++) { const o = at(g, b), f = film(o.v), a = there(g, g + b * TURN > CHAIN[1]) * edge(o.p), k = Math.min(TURNS - 1, Math.floor(g / TURN)); if (a > 0) marks.push({ p: o.p, name: f > 0.6 && g - k * TURN <= TURN ? turnNames(LAST - k - b)[g - k * TURN] : noteAt([START[0] + g + b, GB + b]), kind: 'note', size: mix(DISC, 3.1, f), alpha: a, pull: down(g) ? 5 : 2, out: o.out, up: upright(o.out, f) }); } }
+  if (lit) for (const x of placesOf(lit)) { const c = x.q.map(q => spotAt(q, 3.4)) as Face['p']; faces.push({ p: c, up: x.up, kind: 2, name: lit }); bars.push([c[0], c[1]], [c[1], c[2]], [c[0], c[2]]); inOrder(lit).forEach((nm, i) => marks.push({ p: c[i], name: nm, kind: 'note', size: 3.25, state: nm === root ? 'root' : 'tone', pull: 7, out: OUT, up: ACROSS })); }
   // the strings' letters, by their tuners
-  const fourths = t > 0 && tuned < 0.2; (fourths ? allFourths() : [...STRING_NAMES].reverse()).forEach((name, i) => marks.push({ p: toScene(pastTuner(i, 42)), name, kind: 'string', size: 4.7, state: name === STRING_NAMES[TURN - i] ? undefined : 'other', pull: 0 }));
-  return { faces, marks, bars, peg: shift * 2 * Math.PI, shade };
+  const fourths = t > 0 && tuned < 0.5; (fourths ? allFourths() : [...STRING_NAMES].reverse()).forEach((name, i) => marks.push({ p: toScene(pastTuner(i, 42)), name, kind: 'string', size: 6, state: name === STRING_NAMES[TURN - i] ? undefined : 'other', pull: 0, out: OUT, up: ACROSS }));
+  return { faces, marks, bars, peg: shift * 2 * Math.PI, shade: free ? 0.7 * (1 - free.flat) : 0 };
 }
 
 /** the chords offered: C major's own triangles */
