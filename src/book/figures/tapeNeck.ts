@@ -152,6 +152,8 @@ export const UP = { '4th': walk({ s: 0, f: 3 }, 5, [-1, 0]), '3rd': walk({ s: 0,
 type Walk = (typeof UP)[By];
 /** the same walk on the map below, as far as the map goes: of its places, the nearest the middle */
 const onSheet = (w: Walk, slid: number): Pt[] => GRID.filter(q => again(...q) === again(...w[0].p)).map(q => w.map(({ p }): Pt => [q[0] + p[0] - w[0].p[0], q[1] + p[1] - w[0].p[1]]).filter(x => HELD.has(String(x)))).map(l => { const xs = l.map(x => onMap(x)[0] - slid); return { l, off: l.length * -W + Math.abs((Math.min(...xs) + Math.max(...xs)) / 2 - W / 2) }; }).sort((a, b) => a.off - b.off)[0].l;
+/** where the book says when to count by 4ths, and when by 5ths: the question these arrows raise (F409) */
+export const WHY = '[[brA#fourths-or-fifths|When to count by 4ths, and when by 5ths]]';
 /** which arrow there is at time t, as the neck is tuned then, and how far it has come, 0 to 1 */
 export const arrowAt = (t: number): { by: By; walk: Walk; tuned: boolean; k: number } | null => { const all = [...BEFORE, ...AFTER], i = all.findIndex(x => t > x - 0.94 && t <= x + 0.04); return i < 0 ? null : { by: BYS[i % 3], walk: UP[BYS[i % 3]], tuned: i > 2, k: clamp((t - all[i] + 0.94) / 0.66) }; };
 /** a line through places, drawn to the u-th of them, and at its end a little past the last, so that the head is clear of that note */
@@ -230,5 +232,5 @@ export function tapeOnNeck(st: BookState, p: Record<string, string>): HTMLElemen
   if (typeof IntersectionObserver === 'function') new IntersectionObserver(es => { onScreen = es.at(-1)!.isIntersecting; if (onScreen) { paint.stale(); kick(); } else setTimeout(() => { if (!el.isConnected) paint.free(); }, 1000); }).observe(el);
   if (typeof ResizeObserver === 'function') new ResizeObserver(() => kick()).observe(el); matchMedia?.('(prefers-color-scheme: dark)').addEventListener?.('change', () => { paint.stale(); kick(); });
   draw();
-  return frame('book-fig-tape', space.el, bar(play, next, H('label', { class: 'book-torus-way' }, H('span', {}, 'Map'), slide, H('span', {}, 'Neck'))), bar(chords.el), out);
+  return frame('book-fig-tape', space.el, bar(play, next, H('label', { class: 'book-torus-way' }, H('span', {}, 'Map'), slide, H('span', {}, 'Neck'))), bar(chords.el), out, H('p', { class: 'book-more' }, ...st.inline(WHY)));
 }

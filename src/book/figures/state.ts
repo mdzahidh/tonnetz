@@ -13,6 +13,8 @@ export class BookState {
   /** where the string was last pulled (a fraction of its length from the nut), and how far (−1 … 1) */
   p = 1 - 25.4 / 648; pull = 0.7;
   on: boolean[] = Array(N).fill(true);
+  /** a line of the book's text with its links live, for a figure that sends the reader to another section (F409); the page sets it */
+  inline: (text: string) => Node[] = () => [];
   touch: number | null = null;
   /** the pull being dragged, drawn as the triangle it makes */
   drag: { p: number; pull: number } | null = null;

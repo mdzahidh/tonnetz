@@ -148,6 +148,7 @@
 .book-fig-tape .book-space > :is(canvas, svg) { display: block; width: 100%; height: auto; aspect-ratio: 560 / 440; cursor: grab; touch-action: pan-y; border-radius: 8px; }
 .book-fig-tape .book-btn-play { min-width: 128px; }
 .book-fig-tape .book-figbar:has(> .book-wait) { display: none; }
+.kb-page.book-page .book-fig-tape .book-more { margin: 0; font-size: var(--fs-ui); }
 /* a drawing in space, and its own controls in its corner (F401) */
 .book-space { position: relative; }
 .book-space-ctl { position: absolute; right: 8px; top: 8px; display: flex; gap: 6px; }

@@ -61,7 +61,7 @@ const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 
 export function renderChapter(page: HTMLElement, c: Chapter, hooks: ChapterHooks): () => void {
   const st = new BookState(), md = hooks.markdown;
-  const inline = (t: string) => md(t).flatMap(n => [...n.childNodes]);
+  const inline = (t: string) => md(t).flatMap(n => [...n.childNodes]); st.inline = inline;
   const sections: { d: HTMLDetailsElement; mark: Mark }[] = [];
   const show = (b: Show, small = false) => {
     const btn = H('button', { type: 'button', class: 'book-show' + (small ? ' small' : ''), 'data-view': b.view, 'data-key': b.key, 'data-chord': b.chord },

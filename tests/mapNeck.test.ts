@@ -1,11 +1,13 @@
 // Where the map lies on the neck (models/mapNeck.ts, F390, KB-23): every spot one point, every step what it is called, and the 3D picture of it.
+import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { fret, mod, tri } from '../src/core/cd';
 import { TUNING } from '../src/models/pitch';
 import { pcOf } from '../src/models/note';
+import { keyNotes } from '../src/models/scales';
 import { chordOf } from '../src/models/chordText';
 import { CHAIN, LAST, STRIP, TURN, allFourths, inversionOf, pointAt, spotAt, stepAt, stripNames, triSpots, turnNames, turnSpot } from '../src/models/mapNeck';
-import { AFTER, BEFORE, END, MENDED, PAIR, PAIRED, PROGRESSION, STRIPS, TAPE, TUNED, TURNED, TURNS, UP, arrowAt, laidAt, litAt, lowOf, mapAt, onNeck, placesOf, sceneAt, tapeAt, type By } from '../src/book/figures/tapeNeck';
+import { AFTER, BEFORE, END, MENDED, PAIR, PAIRED, PROGRESSION, STRIPS, TAPE, TUNED, TURNED, TURNS, UP, WHY, arrowAt, laidAt, litAt, lowOf, mapAt, onNeck, placesOf, sceneAt, tapeAt, type By } from '../src/book/figures/tapeNeck';
 import { ACROSS, HT, OUT, W, laid, onNeckAt, seen, toScene, type Mark } from '../src/book/figures/neckPaint';
 import { OUTLINE, half, lane, neckMesh, pastTuner, postOf, wire } from '../src/book/figures/neckShape';
 
@@ -117,6 +119,15 @@ describe('the map on the neck', () => {
       let k0 = 0; for (let t = e - 1 + 0.01; t <= e; t += 0.02) { const k = sceneAt(t, litAt(t)).marks.filter(m => m.state === 'step' && m.out === OUT).length; if (arrowAt(t)?.walk === w) { expect(k).toBeGreaterThanOrEqual(k0); k0 = k; } } expect(k0).toBe(w.length); expect(arrowAt(e + 0.05)).toBe(null); });
     for (const t of [TURNED + 1, MENDED, PAIR, TUNED, END]) expect(sceneAt(t, litAt(t)).arrows.length).toBe(0);
     for (const [t, g] of [[BEFORE[2], 0], [PAIR, 0], [PAIR + 0.15, 1], [TUNED, 1], [TUNED + 0.1, 0], [END, 0]]) expect(sceneAt(t, null).glow).toBeCloseTo(g, 6); expect(sceneAt(TUNED, null).marks.filter(m => m.state === 'step').map(m => m.name)).toEqual(['E', 'B']);
+  });
+  it('when to count by 4ths, and when by 5ths (F409, KB-26): the figure links to a section that is there, and what it says holds', () => {
+    const page = readFileSync('src/book/brA-the-circle-of-fifths.md', 'utf8'), [, id, section] = /^\[\[(\w+)#([\w-]+)\|/.exec(WHY)!; expect(id).toBe('brA'); const text = page.split(`{#${section}}`)[1].split(/\n(?:## |:::)/)[0];
+    // (the one fact, at the three spots it names: G at fret 5 of the D string, a 4th up, a 5th down)
+    const at = (s: number, f: number) => TUNING[s] + f; expect([at(2, 10) - at(2, 5), at(2, 5) - at(1, 3), at(2, 10) - at(1, 3)]).toEqual([5, 7, 12]); expect([at(2, 5), at(2, 10), at(1, 3)].map(x => mod(x, 12))).toEqual(['G', 'C', 'C'].map(pcOf));
+    // (its two rows of keys, with their sharps and flats; its strings; the walk it quotes)
+    const row = (what: string) => text.split('\n').find(l => l.startsWith(`- **${what}`))!.match(/\. ([^.:]+): one more/)![1].split(', '), count = (k: string, sign: string) => keyNotes({ tonic: k, kind: '' }).filter(n => n.includes(sign)).length;
+    for (const [what, sign, by] of [['Adding sharps', '♯', 7], ['Adding flats', '♭', 5]] as const) { const ks = row(what); expect(ks.map(k => count(k, sign))).toEqual([0, 1, 2, 3]); ks.slice(1).forEach((k, i) => expect(mod(pcOf(k) - pcOf(ks[i]), 12)).toBe(by)); }
+    expect(TUNING.slice(1).map((m, i) => m - TUNING[i])).toEqual([5, 5, 5, 4, 5]); expect(/climbs by 4ths: ([^.]+)\./.exec(text)![1].split(' ').map(pcOf)).toEqual(UP['4th'].slice(0, 4).map(x => fret(x.p)));
   });
   it('it closes with vi ii V I of a key on the lower strings (F398): down a 5th, up a 4th, down a 5th, in sound too; each a full triangle, the minor ones in the 1st inversion and the major in the 2nd; the map is then whole, and that key’s own', () => {
     expect(PROGRESSION).toEqual(['Am', 'Dm', 'G', 'C']); const at = PROGRESSION.map(c => lowOf(c)), sound = at.map(l => l[0].q.map(y => TUNING[y.s] + y.f)), roots = sound.map((m, i) => m.find(x => mod(x, 12) === pcOf(chordOf(PROGRESSION[i])!.notes[0]))!); expect(at.map(l => l.length)).toEqual([1, 1, 1, 1]); expect(roots.slice(1).map((x, i) => x - roots[i])).toEqual([-7, 5, -7]);

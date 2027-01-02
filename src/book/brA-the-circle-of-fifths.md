@@ -9,6 +9,7 @@ needs: [ch07, ch08, ch10]
 after:
   - roll the map into the circle of fifths in the app, and back
   - read a key's seven notes, its neighbors and its tritone off the circle
+  - say when to count by 5ths and when by 4ths
 terms: [circle-of-fifths, key-signature, pythagorean-comma, torus]
 next: ch11
 absorbs: [circle@one-ring]
@@ -50,6 +51,24 @@ In the app the whole map bends round, all of it at once, until its left and righ
 **The next key shares six of them.** Slide the seven one step clockwise: F drops off the back and F♯ comes in at the front. That is the key of G. So one step clockwise is one more sharp, and one step the other way is one more flat (from C to F: B becomes B♭).
 
 **The ends of the seven are the tritone.** F and B are six steps apart on a ring of twelve: straight across from each other. The key's one tritone ([[ch10]]) is its two ends.
+
+## 4ths or 5ths: which to count by {#fourths-or-fifths}
+
+**Up a 4th or down a 5th: you land on the same note, an octave apart.** Play G at the 5th fret of the D string. Up a 4th, five frets, is C at the 10th fret. Down a 5th, seven frets, is C at the 3rd fret of the A string. Five and seven make twelve, so the two C's are an octave apart.
+
+So each step of the circle has two names. Clockwise, C to G, is up a 5th or down a 4th. The other way, C to F, is up a 4th or down a 5th. Mind the direction: up a 5th from C is G, and up a 4th from C is F.
+
+Use the name that fits what you are doing:
+
+- **Adding sharps to a key:** up by 5ths. C, G, D, A: one more sharp each time.
+- **Adding flats to a key:** up by 4ths, or down by 5ths. C, F, B♭, E♭: one more flat each time.
+- **Reading the map:** by 5ths. It is drawn from harmonics, and harmonic 3 is the 5. The 4 is the same tie, read from its other end ([[ch05]]).
+- **Crossing the strings:** by 4ths. The next higher string, at the same fret, is a 4th up; only from G to B is it a major 3rd.
+- **Following chords, as from G to C:** down by 5ths, or up by 4ths. The root can move either way, and it is the same change of chord.
+
+The fretboard of [[ch08#tape]] shows both at once. Up the strings along one fret the sound climbs by 4ths: G C F B♭. On the map those notes run to the left, because a step to the right is a 5th up.
+
+{practice} Which name is used is habit. Textbooks say that the root falls a 5th from G to C, even where the bass climbs a 4th. And the circle read the other way, C F B♭ E♭, is also called the circle of 4ths.
 
 :::intermediate Sharps and flats, counted | How many sharps does a major key have?
 
@@ -123,11 +142,12 @@ Each key is seven in a row with its home second from the left. The two keys shar
 
 ## In short
 
-{worked out} Twelve 5ths are seven octaves on the frets, so the row of 5ths closes into a ring, and every row of the map lies on it. A key is seven neighbors on the ring, and its two ends, straight across, are its tritone.
+{worked out} Twelve 5ths are seven octaves on the frets, so the row of 5ths closes into a ring, and every row of the map lies on it. A key is seven neighbors on the ring, and its two ends, straight across, are its tritone. Up a 4th and down a 5th reach the same note, an octave apart.
 
 {practice} Drawing keys round a circle, and counting them by sharps and flats, is a convention some three centuries old.
 
 <!-- sources (checked 2026-12-15):
+- (4ths or 5ths, checked 2027-01-01) https://en.wikipedia.org/wiki/Circle_of_fifths: "Since the cycle ascends in the opposite direction by perfect fourths, it is sometimes also called the circle of fourths"; "Chords can progress in a pattern of ascending perfect fourths (alternately viewed as descending perfect fifths)".
 - https://en.wikipedia.org/wiki/Circle_of_fifths: "The first circle of fifths diagram appears in the Grammatika (1677)" of Nikolay Diletsky (the image caption gives 1679 for the Moscow edition, so the chapter says "the 1670s"); "A circle of fifths diagram was independently created by German composer and theorist Johann David Heinichen", published in Der General-Bass in der Composition (1728); the claim that Pythagoras knew it is "a misunderstanding and an anachronism".
 - "Circle of 5ths" is the toolbar button's label (src/view/main.ts); "the key's chords gather together at the top" is the app's own tip (src/view/tips.ts).
 -->
