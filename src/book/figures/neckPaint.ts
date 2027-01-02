@@ -5,11 +5,11 @@ import { S } from '../../view/svg';
 import { END, OUTLINE, SHAFT, half, lane, neckMesh, pastTuner, postOf, wire, type V3 } from './neckShape';
 import { svgBox } from './kit';
 
-export const W = 560, HT = 446;                            // (the picture's own units, as the flat figures')
+export const W = 560, HT = 476;                            // (the picture's own units, as the flat figures')
 const dot = (a: readonly number[], b: readonly number[]) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
 export const cross = (a: V3, b: V3): V3 => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]], unit = (a: V3): V3 => { const l = Math.hypot(a[0], a[1], a[2]); return [a[0] / l, a[1] / l, a[2] / l]; };
 /** the resting view: from over the fretboard, turned toward the headstock, so that all of it is seen and the strings run across */
-const FOCAL = 1095, CX = 287, CY = 278, PIVOT: V3 = [0, 0, -8], NEAR = 60, FAR = 1600, rad = (d: number) => (d * Math.PI) / 180;
+const FOCAL = 1095, CX = 287, CY = 308, PIVOT: V3 = [0, 0, -8], NEAR = 60, FAR = 1600, rad = (d: number) => (d * Math.PI) / 180;
 const REST = (() => { const yaw = rad(45), tilt = rad(20), roll = rad(-58), back: V3 = [Math.sin(yaw), -Math.cos(yaw) * Math.sin(tilt), Math.cos(yaw) * Math.cos(tilt)], r = unit(cross(back.map(x => -x) as V3, [0, 0, 1])), u = cross(r, back.map(x => -x) as V3), c = Math.cos(roll), s = Math.sin(roll), eye = [20 + 380 * back[0], 380 * back[1], 380 * back[2]];
   const rows = [r.map((x, k) => x * c + u[k] * s), u.map((x, k) => x * c - r[k] * s), back] as V3[]; return { rows, off: rows.map(q => dot(q, PIVOT.map((x, k) => x - eye[k]))) as V3 }; })();
 /** a point of the neck, in the scene; a direction of it */
@@ -26,7 +26,7 @@ const offset = (v: View): V3 => { const q = Math.min(1, Math.acos(Math.cos(v.yaw
 export function seen(p: V3, v: View): { x: number; y: number; deep: number; mm: number } { const m = spin(v), o = offset(v), z = -(dot(m[2], p) + o[2]), mm = FOCAL / z; return { x: CX + mm * (dot(m[0], p) + o[0]), y: CY - mm * (dot(m[1], p) + o[1]), deep: z, mm }; }
 
 /** a triangle of the map: its corners opposite its 5th, its major 3rd and its minor 3rd; which part of a larger one it is (k: that one's weights at the corners); */
-export interface Face { p: [V3, V3, V3]; k?: [V3, V3, V3]; up: boolean; /** 0 the map, 1 a strip of tape, 2 a chord's shape lit on the neck */ kind: 0 | 1 | 2; lit?: boolean; name?: string;
+export interface Face { p: [V3, V3, V3]; k?: [V3, V3, V3]; up: boolean; /** 0 the map, 1 a strip of tape, 2 a chord's shape lit on the neck */ kind: 0 | 1 | 2; lit?: boolean; name?: string; /** pale: outside the key's own part, as on the app's map; rim: its 5th is the map's own top or bottom edge, drawn in green as the torus has it */ pale?: boolean; rim?: boolean;
   /** how far along the strip each corner is, and up it; the strip is torn off at lo and hi */ tear?: { i: V3; b: V3; lo: number; hi: number }; fade?: number }
 export interface Mark { p: V3; name: string; /** a note's disc, a chord's name, a string's letter */ kind: 'note' | 'chord' | 'string'; size: number; state?: 'tone' | 'root' | 'other'; alpha?: number; pull: number }
 export interface Scene { faces: Face[]; marks: Mark[]; bars: [V3, V3][]; /** how far the buttons of strings 1 and 2 are turned */ peg: number; /** how dark the shadow of the strip on its way is */ shade: number }
@@ -76,12 +76,12 @@ in vec3 at, k; in vec4 tear; in vec4 tag; uniform bool dark; uniform mat3 model;
 out vec3 w, view; out vec4 torn; out vec4 what;
 void main() { w = k; torn = tear; what = tag; if (dark) { gl_Position = vec4((at * model + pivot - mid) * light / reach, 1.); return; } view = spin * at; gl_Position = lens(view); }`;
 const FACE_F = `${HEAD}
-in vec3 w, view; in vec4 torn; in vec4 what; uniform bool dark; uniform vec3 off, ink, major, minor_, pick; uniform float thick; out vec4 color; ${ROOM}
+in vec3 w, view; in vec4 torn; in vec4 what; uniform bool dark; uniform vec3 off, ink, paper, accent, major, minor_, pick; uniform float thick; out vec4 color; ${ROOM}
 void main() { float zig = .075 * (abs(fract(torn.y * 4.) - .5) * 4. - 1.), lo = torn.x - torn.z - zig, hi = torn.w - zig - torn.x; if (lo < 0. || hi < 0.) discard; if (dark) { color = vec4(1.); return; }
-  vec3 d = w / max(fwidth(w), 1e-6), on = 1. - smoothstep(thick - .6, thick + .6, d); on.z *= smoothstep(.3, .6, 1. - 2. * abs(fract(w.x / max(w.x + w.y, 1e-4) * 9.) - .5)); on.z *= .8; float line = clamp(max(on.x, max(on.y, on.z)), 0., 1.);
-  bool tape = what.z > .5; vec3 c = what.x > .5 ? major : minor_; float a = tape ? .8 : 1.; if (what.y > .5) { c = tape ? pick : mix(c, pick, .5); a = tape ? .5 : 1.; line *= tape ? 0. : 1.; }
-  if (tape && what.y < .5) { vec3 n = normalize(cross(dFdx(view), dFdy(view))), e = normalize(-(view + off)); if (dot(n, e) < 0.) n = -n; vec3 m = mirror(reflect(-e, n), .25); c *= .86 + .16 * max(dot(n, box[0]), 0.); float g = .05 + .5 * pow(1. - max(dot(n, e), 0.), 4.); c += clamp(screen(m) - .55, 0., 1.) * g * 1.6; float rim = 1. - smoothstep(.0, .07, min(lo, hi)); c = mix(c, vec3(1.), rim * .8); a = mix(a, .95, rim * .6); }
-  c = mix(c, ink, line * .78); a = mix(a, 1., line * .8) * what.w; if (a < .02) discard; color = vec4(c * a, a); }`;
+  vec3 d = w / max(fwidth(w), 1e-6), on = 1. - smoothstep(thick - .6, thick + .6, d); on.z *= smoothstep(.25, .45, abs(fract(w.x / max(w.x + w.y, 1e-4) * 9.) - .5) * 2.); float line = clamp(max(on.x, max(on.y, on.z)), 0., 1.);
+  bool tape = what.z > .5; bool chosen = mod(what.y, 2.) > .5; vec3 c = mix(paper, what.x > .5 ? major : minor_, what.y > 3.5 ? .42 : 1.); float a = tape ? .8 : 1.; if (chosen) { c = tape ? pick : mix(paper, pick, .55); a = tape ? .5 : 1.; line *= tape ? 0. : 1.; }
+  if (tape && !chosen) { vec3 n = normalize(cross(dFdx(view), dFdy(view))), e = normalize(-(view + off)); if (dot(n, e) < 0.) n = -n; vec3 m = mirror(reflect(-e, n), .25); c *= .86 + .16 * max(dot(n, box[0]), 0.); float g = .05 + .5 * pow(1. - max(dot(n, e), 0.), 4.); c += clamp(screen(m) - .55, 0., 1.) * g * 1.6; float rim = 1. - smoothstep(.0, .07, min(lo, hi)); c = mix(c, vec3(1.), rim * .8); a = mix(a, .95, rim * .6); }
+  c = mix(c, mix(paper, ink, .8), line * .9); if (mod(what.y, 4.) > 1.5) { float rim = 1. - smoothstep(thick * 3.2 - .6, thick * 3.2 + .6, d.x); c = mix(c, accent, rim * .75); } a = mix(a, 1., line * .8) * what.w; if (a < .02) discard; color = vec4(c * a, a); }`;
 const MARK_V = `${HEAD}
 in vec2 q; in vec4 at, cell; in vec2 tag; uniform float cells; ${LENS}
 out vec2 uv; flat out vec2 what;
@@ -95,14 +95,14 @@ void main() { gl_Position = lens(at); }`;
 const BAR_F = `${HEAD}
 uniform vec3 pick; out vec4 color; void main() { color = vec4(pick, 1.); }`;
 
-const INK = { paper: '--map-bg', ink: '--map-ink', major: '--maj-soft', minor_: '--min-soft', pick: '--mv-from', onAccent: '--on-ink' } as const;
+const INK = { accent: '--accent', paper: '--map-bg', ink: '--map-ink', major: '--maj-soft', minor_: '--min-soft', pick: '--mv-from', onAccent: '--on-ink' } as const;
 const CELL = 128, COLS = 10;
 /** every name once, as masks: red the letters and a note's ring, green its disc, blue the wider ring of a note picked out */
 function nameSheet(): { pic: HTMLCanvasElement; of(m: Mark): [number, number]; take(ms: Mark[]): boolean } {
   const pic = document.createElement('canvas'), at = new Map<string, [number, number]>(); pic.width = pic.height = CELL * COLS; const c = pic.getContext('2d')!; c.fillStyle = '#000'; c.fillRect(0, 0, pic.width, pic.height); c.textAlign = 'center'; c.textBaseline = 'middle'; c.globalCompositeOperation = 'lighter'; const key = (m: Mark) => `${m.kind === 'note' ? 'n' : 't'}${m.name}`;
   return { pic, of: m => at.get(key(m))!, take(ms) { let fresh = false; for (const m of ms) { const k = key(m); if (at.has(k)) continue; fresh = true; const u = at.size % COLS, v = Math.floor(at.size / COLS), x = (u + 0.5) * CELL, y = (v + 0.5) * CELL, note = m.kind === 'note'; at.set(k, [u, v]);
-    if (note) { c.fillStyle = '#0f0'; c.beginPath(); c.arc(x, y, 50, 0, 7); c.fill(); c.strokeStyle = '#f00'; c.lineWidth = 5; c.beginPath(); c.arc(x, y, 48, 0, 7); c.stroke(); c.strokeStyle = '#00f'; c.lineWidth = 11; c.beginPath(); c.arc(x, y, 50, 0, 7); c.stroke(); }
-    c.fillStyle = '#f00'; c.font = `700 ${note ? 55 : 50}px Inter, system-ui, -apple-system, "Segoe UI", sans-serif`; c.fillText(m.name, x, y + 3, note ? 84 : 122); } return fresh; } };
+    if (note) { c.fillStyle = '#0f0'; c.beginPath(); c.arc(x, y, 50, 0, 7); c.fill(); c.strokeStyle = '#f00'; c.lineWidth = 4; c.beginPath(); c.arc(x, y, 48.5, 0, 7); c.stroke(); c.strokeStyle = '#00f'; c.lineWidth = 11; c.beginPath(); c.arc(x, y, 50, 0, 7); c.stroke(); }
+    c.fillStyle = '#f00'; c.font = `${note ? 600 : 700} ${note ? 52 : 50}px Inter, system-ui, -apple-system, "Segoe UI", sans-serif`; c.fillText(m.name, x, y + 3, note ? 84 : 122); } return fresh; } };
 }
 /** how much larger than what it shows a mark's square is: a note's disc is 50 of its 64; a name's letters are 50 high */
 const HALF = { note: 64 / 50, chord: 64 / 50, string: 64 / 50 };
@@ -141,7 +141,7 @@ function glPainter(label: string): Painter | null {
     // the light, in the neck's own space, turned with the reader's turning
     const lv = BOXES.slice(0, 3), ls = [0, 1, 2].map(i => m[0][i] * lv[0] + m[1][i] * lv[1] + m[2][i] * lv[2]), L = unit([0, 1, 2].map(i => REST.rows[0][i] * ls[0] + REST.rows[1][i] * ls[1] + REST.rows[2][i] * ls[2]) as V3), A = unit(([1, 0, 0] as V3).map((x, i) => x - L[i] * L[0]) as V3), B = cross(L, A), light = [...A, ...B, ...L];
     const all = (p: typeof k.solid) => { g.useProgram(p.p); g.uniformMatrix3fv(p.u('spin'), false, turn); g.uniform3fv(p.u('off'), o); g.uniformMatrix3fv(p.u('model'), false, model); g.uniform3fv(p.u('pivot'), PIVOT); g.uniformMatrix3fv(p.u('light'), false, light); g.uniform3f(p.u('mid'), 20, 0, -5); g.uniform3f(p.u('reach'), 250, 100, -260); g.uniform3fv(p.u('up'), REST.rows.map(r => r[2])); g.uniform3fv(p.u('box'), BOXES); for (const [n, c] of Object.entries(colors!)) if (p.u(n)) g.uniform3fv(p.u(n), c); };
-    const corners: number[] = [], split = [0, 0, 0]; for (const kind of [0, 1, 2] as const) { for (const f of s.faces) if (f.kind === kind) for (let i = 0; i < 3; i++) { const t = f.tear; corners.push(...f.p[i], ...(f.k ? f.k[i] : i === 0 ? [1, 0, 0] : i === 1 ? [0, 1, 0] : [0, 0, 1]), t ? t.i[i] : 0, t ? t.b[i] : 0, t ? t.lo : -9, t ? t.hi : 9, f.up ? 1 : 0, f.lit || kind === 2 ? 1 : 0, kind ? 1 : 0, f.fade ?? 1); } split[kind] = corners.length / 14; }
+    const corners: number[] = [], split = [0, 0, 0]; for (const kind of [0, 1, 2] as const) { for (const f of s.faces) if (f.kind === kind) for (let i = 0; i < 3; i++) { const t = f.tear; corners.push(...f.p[i], ...(f.k ? f.k[i] : i === 0 ? [1, 0, 0] : i === 1 ? [0, 1, 0] : [0, 0, 1]), t ? t.i[i] : 0, t ? t.b[i] : 0, t ? t.lo : -9, t ? t.hi : 9, f.up ? 1 : 0, (f.lit || kind === 2 ? 1 : 0) + (f.rim ? 2 : 0) + (f.pale ? 4 : 0), kind ? 1 : 0, f.fade ?? 1); } split[kind] = corners.length / 14; }
     g.bindBuffer(g.ARRAY_BUFFER, k.faces.b); g.bufferData(g.ARRAY_BUFFER, new Float32Array(corners), g.DYNAMIC_DRAW);
     // shadows: the neck's on itself, and the strips' on the neck
     all(k.solid); g.uniform3fv(k.solid.u('shaft'), SHAFT); g.uniform3fv(k.solid.u('pegs'), [...pastTuner(0, 28), ...pastTuner(1, 28)]); g.uniform1f(k.solid.u('peg'), s.peg); g.uniform1i(k.solid.u('dark'), 1); g.enable(g.DEPTH_TEST); g.depthFunc(g.LEQUAL); g.depthMask(true); g.disable(g.BLEND); g.activeTexture(g.TEXTURE1); g.bindTexture(g.TEXTURE_2D, null); g.activeTexture(g.TEXTURE2); g.bindTexture(g.TEXTURE_2D, null);
@@ -149,7 +149,7 @@ function glPainter(label: string): Painter | null {
     g.bindFramebuffer(g.FRAMEBUFFER, k.cast2.f); g.viewport(0, 0, k.cast2.w, k.cast2.h); g.clear(g.DEPTH_BUFFER_BIT); all(k.face); g.uniform1i(k.face.u('dark'), 1); g.bindVertexArray(k.faces.v); if (s.shade) g.drawArrays(g.TRIANGLES, split[0], split[1] - split[0]);
     g.bindFramebuffer(g.FRAMEBUFFER, null); g.viewport(0, 0, w, h); g.clearColor(0, 0, 0, 0); g.clear(g.COLOR_BUFFER_BIT | g.DEPTH_BUFFER_BIT); g.enable(g.BLEND); g.blendFunc(g.ONE, g.ONE_MINUS_SRC_ALPHA);
     g.useProgram(k.solid.p); g.uniform1i(k.solid.u('dark'), 0); g.uniform1f(k.solid.u('shade'), s.shade); [k.grain, k.cast.t, k.cast2.t].forEach((t, i) => { g.activeTexture(g.TEXTURE0 + i); g.bindTexture(g.TEXTURE_2D, t); }); g.bindVertexArray(k.neck.v); g.drawArrays(g.TRIANGLES, 0, mesh!.corners);
-    g.useProgram(k.face.p); g.uniform1i(k.face.u('dark'), 0); g.uniform1f(k.face.u('thick'), 0.75 * ratio); g.bindVertexArray(k.faces.v); g.drawArrays(g.TRIANGLES, 0, split[0]); g.depthMask(false); g.drawArrays(g.TRIANGLES, split[0], split[2] - split[0]);
+    g.useProgram(k.face.p); g.uniform1i(k.face.u('dark'), 0); g.uniform1f(k.face.u('thick'), 0.62 * ratio); g.bindVertexArray(k.faces.v); g.drawArrays(g.TRIANGLES, 0, split[0]); g.depthMask(false); g.drawArrays(g.TRIANGLES, split[0], split[2] - split[0]);
     // the lines of a chord's shape, always broadside to the reader
     const look = (p: V3): V3 => { const q: V3 = [dot(m[0], p), dot(m[1], p), dot(m[2], p)], e = unit([-q[0] - o[0], -q[1] - o[1], -q[2] - o[2]]); return [q[0] + e[0] * 4, q[1] + e[1] * 4, q[2] + e[2] * 4]; }, ribbon = s.bars.flatMap(([a, b]) => { const [p, q] = [look(a), look(b)], n = unit(cross([q[0] - p[0], q[1] - p[1], q[2] - p[2]], [-p[0] - o[0], -p[1] - o[1], -p[2] - o[2]])), z = (c: V3, j: number) => c.map((x, i) => x + n[i] * j * 0.95); return [z(p, 1), z(p, -1), z(q, 1), z(p, -1), z(q, -1), z(q, 1)].flat(); });
     if (ribbon.length) { all(k.bar); g.bindVertexArray(k.bars.v); g.bindBuffer(g.ARRAY_BUFFER, k.bars.b); g.bufferData(g.ARRAY_BUFFER, new Float32Array(ribbon), g.DYNAMIC_DRAW); g.drawArrays(g.TRIANGLES, 0, ribbon.length / 3); }
@@ -170,7 +170,7 @@ function plainPainter(label: string): Painter {
   return { el: svg, fine: false, stale() {}, free() {}, draw(s, v) {
     const P = (p: V3) => seen(p, v), pts = (ps: V3[]) => ps.map(p => { const q = P(p); return `${q.x.toFixed(1)},${q.y.toFixed(1)}`; }).join(' '), line = (a: V3, b: V3, cls: string) => { const [p, q] = [P(a), P(b)]; return S('line', { class: cls, x1: p.x.toFixed(1), y1: p.y.toFixed(1), x2: q.x.toFixed(1), y2: q.y.toFixed(1) }); }, N = (x: number, y: number, z: number) => toScene([x, y, z]);
     const neck = S('g', { class: 'mn-wood' }); neck.append(S('polygon', { points: pts(board.map(toScene)) })); for (let n = 0; wire(n) < END; n++) neck.append(line(N(wire(n), -half(wire(n)), 0), N(wire(n), half(wire(n)), 0), 'mn-wire')); for (let i = 0; i < 6; i++) { const [x, y] = postOf(i); neck.append(line(N(x, y, -3), N(0, lane(i, 0), 2), 'mn-string'), line(N(0, lane(i, 0), 2), N(END, lane(i, END), 3), 'mn-string')); }
-    const far = (f: Face) => f.p.reduce((t, p) => t + P(p).deep, 0), face = (f: Face) => S('polygon', { class: `mn-t ${f.up ? 'up' : 'dn'}${f.kind ? ' mn-tape' : ''}${f.lit || f.kind === 2 ? ' lit' : ''}`, points: pts(f.p), ...(f.name ? { 'data-chord': f.name } : {}), opacity: String(f.fade ?? 1) });
+    const far = (f: Face) => f.p.reduce((t, p) => t + P(p).deep, 0), face = (f: Face) => S('polygon', { class: `mn-t ${f.up ? 'up' : 'dn'}${f.kind ? ' mn-tape' : ''}${f.lit || f.kind === 2 ? ' lit' : ''}${f.pale ? ' pale' : ''}`, points: pts(f.p), ...(f.name ? { 'data-chord': f.name } : {}), opacity: String(f.fade ?? 1) });
     const sheet = s.faces.filter(f => f.kind === 0).map(face), tape = s.faces.filter(f => f.kind).sort((a, b) => far(b) - far(a)).map(face), marks = [...s.marks].sort((a, b) => P(b.p).deep - P(a.p).deep).map(m => { const q = P(m.p), r = m.size * q.mm, e = S('g', { class: `mn-${m.kind === 'note' ? 'n' : m.kind === 'chord' ? 'c' : 'post'}${m.state ? ` ${m.state}` : ''}`, 'data-n': m.name, opacity: String(m.alpha ?? 1), transform: `translate(${q.x.toFixed(1)} ${q.y.toFixed(1)})` }); if (m.kind === 'note') e.append(S('circle', { r: r.toFixed(1) })); e.append(S('text', { y: 4, 'font-size': (r * 1.1).toFixed(1) }, m.name)); return e; });
     svg.replaceChildren(...sheet, neck, ...tape, ...s.bars.map(([a, b]) => line(a, b, 'mn-bar')), ...marks); } };
 }

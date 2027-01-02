@@ -16,6 +16,7 @@ import { INVERSION } from './neckTriads';
 import { bar, button, choice, frame, icon, ICON, readout, still } from './kit';
 import { lane, pastTuner, wire, type V3 } from './neckShape';
 import { MM, W, cross, neckPainter, onPage, seen, toScene, unit, type Face, type Mark, type Scene } from './neckPaint';
+import { NOTES, TRIS } from './sheet3d';
 import { turnable } from './turning';
 import type { BookState } from './state';
 
@@ -26,8 +27,9 @@ const clamp = (x: number) => Math.min(1, Math.max(0, x)), smooth = (x: number) =
 const add = (a: V3, b: V3, k = 1): V3 => [a[0] + b[0] * k, a[1] + b[1] * k, a[2] + b[2] * k], mid = (a: V3, b: V3, t: number): V3 => [mix(a[0], b[0], t), mix(a[1], b[1], t), mix(a[2], b[2], t)], dot = (a: V3, b: V3) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2], far = (a: V3, b: V3) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
 const secs = (t: number) => [5.5, 4.6, 3.8, 3.8, 5, 5][Math.floor(t)] ?? 1.5;
 
-// ---- the map: four rows of it, a flat sheet over the neck, facing the reader; the strip is the band between the middle two
-const [GA, GB] = pointAt({ s: STRIP[0][0], f: 0 }), START: Pt = [GA - 2 - LAST, GB], STEP = 31.6, K = STEP / xy([1, 0])[0], BAND = K * xy([0, 1])[1], LEFT = 52, TOP = 20, ROWS = [2, 1, 0, -1].map(i => GB + i);      // (the strip starts on the note string 1 would have at fret LAST, LAST 5ths back from the open strings' first)
+// ---- the map: four rows of it, a flat sheet over the neck, facing the reader, drawn as the torus is (sheet3d.ts: its names, its pale part, its sizes, its
+// green edges, where the rows begin again), and going on past both sides; the strip is the band between the middle two
+const [GA, GB] = pointAt({ s: STRIP[0][0], f: 0 }), START: Pt = [GA - 2 - LAST, GB], STEP = 38, K = STEP / xy([1, 0])[0], BAND = K * xy([0, 1])[1], LEFT = 66, TOP = 20, ROWS = [2, 1, 0, -1].map(i => GB + i);      // (the strip starts on the note string 1 would have at fret LAST, LAST 5ths back from the open strings' first)
 /** a point of the map on the page, before it is moved on */
 const onMap = ([a, b]: Pt): Pt => [LEFT + xy([a - START[0], b - GB])[0] * K, TOP + (GB + 2 - b) * BAND];
 /** a place on strip n, `i` notes along from its first and `b` of the way up to its upper row: on the map */
@@ -67,11 +69,14 @@ const blend = (k: V3, x: V3, y: V3, z: V3): V3 => [0, 1, 2].map(c => k[0] * x[c]
 // ---- the map's triangles and notes, and the chords' shapes on the neck
 interface Tri { kind: TriKind; a: number; b: number; q: Pt[]; name: string }
 const named = (kind: TriKind, a: number, b: number): Tri => { const q = tri(kind, a, b); return { kind, a, b, q, name: USUAL[fret(q[0])] + (kind === 'dn' ? 'm' : '') }; }, KINDS: TriKind[] = ['up', 'dn'];
+/** what the torus writes at a place of the map, and whether that is in the key's own part; the same place comes again every twelve 5ths and every three rows */
+const again = (a: number, b: number) => `${((a % 12) + 12) % 12}|${((b % 3) + 3) % 3}`, NOTE_AT = new Map(NOTES.map(n => [again(n.a, n.b), n.name])), TRI_AT = new Map(TRIS.map(t => [t.kind + again(t.a, t.b), t]));
+const noteAt = ([a, b]: Pt) => NOTE_AT.get(again(a, b))!, same = (c: string) => { const x = chordOf(c)!; return USUAL[pcOf(x.notes[0])] + (c.endsWith('m') ? 'm' : ''); };
 const WIDE = Math.ceil(W / STEP) + TURNS * TURN + 8, GRID = ROWS.flatMap(b => Array.from({ length: WIDE }, (_, i): Pt => [START[0] - 7 + i, b])), HELD = new Set(GRID.map(String));
-const MAP_TRIS = GRID.flatMap(([a, b]) => KINDS.map(k => named(k, a, b - (k === 'dn' ? 1 : 0)))).filter(t => t.q.every(p => HELD.has(String(p)))).map(t => ({ ...t, band: t.q.every(x => x[1] === GB || x[1] === GB + 1) }));
+const MAP_TRIS = GRID.flatMap(([a, b]) => KINDS.map(k => named(k, a, b - (k === 'dn' ? 1 : 0)))).filter(t => t.q.every(p => HELD.has(String(p)))).map(t => { const on = TRI_AT.get(t.kind + again(t.a, t.b))!, [y0, y1] = [ROWS[ROWS.length - 1], ROWS[0]].map(y => t.q.filter(x => x[1] === y).length === 2); return { ...t, name: on.name, pale: !on.own, rim: y0 || y1, band: t.q.every(x => x[1] === GB || x[1] === GB + 1) }; });
 const SHAPES = [...new Map(TUNING.flatMap((_, s) => Array.from({ length: LAST + 1 }, (_, f) => pointAt({ s, f }))).flatMap(([a, b]) => KINDS.flatMap(k => [[a, b], [a - 1, b], [a, b - 1]].map(([i, j]) => named(k, i, j))))
   .flatMap(t => { const q = triSpots(t.kind, t.a, t.b, LAST); return q ? [[`${t.kind}${t.a},${t.b}`, { name: t.name, up: t.kind === 'up', q }] as const] : []; })).values()];
-export const placesOf = (chord: string) => SHAPES.filter(x => x.name === chord);
+export const placesOf = (chord: string) => SHAPES.filter(x => x.name === same(chord));
 const inv = (c: string) => inversionOf(c.endsWith('m') ? 'dn' : 'up');
 /** a triad's notes, or what is listed in their order, as the neck has its triangle, low to high */
 const low = <X,>(c: string, l: X[]): X[] => l.map((_, i) => l[(i + inv(c)) % l.length]), inOrder = (c: string) => low(c, chordOf(c)!.notes);
@@ -86,20 +91,20 @@ export function sceneAt(t: number, lit: string | null, fine = true): Scene {
   const n = Math.min(TURNS - 1, Math.floor(t)), part = t >= TURNS ? 1 : t - n, tuned = t - TURNS, shift = smooth((tuned - 0.2) / 0.65), back = smooth((tuned - 0.72) / 0.28), end = lit !== null, faces: Face[] = [], marks: Mark[] = [], bars: [V3, V3][] = [];
   // the map moves on so that the next strip is always torn off at the same place, and is whole again at the end
   const roll = (k: number) => k * TURN * STEP, slid = mix(tuned >= 0 || !n ? roll(n) : mix(roll(n - 1), roll(n), smooth(part / 0.2)), 0, back), wait = n ? 0.2 : 0.02, gone = tuned >= 0 ? TURNS : n + (part > wait ? 1 : 0), rip = gone && !back ? gone * TURN - EDGE : -99;
-  const fade = (x: number) => smooth((x + 78) / 60) * smooth((W + 78 - x) / 60), root = lit && chordOf(lit)!.notes[0], on = new Map<string, 'root' | 'tone'>();
-  for (const x of MAP_TRIS) { const c = x.q.map(q => { const [u, v] = onMap(q); return [u - slid, v] as Pt; }), m = (c[0][0] + c[1][0] + c[2][0]) / 3, f = Math.min(...c.map(q => fade(q[0]))) * (x.band && back ? back : 1); if (f <= 0) continue; const yes = end && x.name === lit; if (yes) x.q.forEach((q, i) => on.set(String(q), i ? 'tone' : 'root'));
+  const fade = (x: number) => smooth((x - 2) / 46) * smooth((W - 2 - x) / 46), root = lit && chordOf(lit)!.notes[0], on = new Map<string, 'root' | 'tone'>();
+  for (const x of MAP_TRIS) { const c = x.q.map(q => { const [u, v] = onMap(q); return [u - slid, v] as Pt; }), m = (c[0][0] + c[1][0] + c[2][0]) / 3, f = Math.min(...c.map(q => fade(q[0]))) * (x.band && back ? back : 1); if (f <= 0) continue; const yes = !!lit && same(x.name) === same(lit); if (yes) x.q.forEach((q, i) => on.set(String(q), i ? 'tone' : 'root'));
     const order = x.kind === 'up' ? [1, 2, 0] : [1, 0, 2], i = x.q.map(q => q[0] - START[0] - (q[1] - GB)), first = Math.min(...i); if (x.band && first < rip - 1) continue;      // (i: how far along the chain each corner is)
-    faces.push({ p: order.map(j => onPage(...c[j])) as Face['p'], up: x.kind === 'up', kind: 0, lit: yes, name: x.name, fade: f, ...(x.band && gone && !back ? { tear: { i: order.map(j => i[j]) as V3, b: order.map(j => x.q[j][1] - GB) as V3, lo: rip, hi: 999 } } : {}) });
-    if (!(x.band && first < rip)) marks.push({ p: onPage(m, (c[0][1] + c[1][1] + c[2][1]) / 3), name: x.name, kind: 'chord', size: 4.1, alpha: f, pull: 0.6 }); }
-  for (const q of GRID) { const [x, y] = onMap(q), f = fade(x - slid); if (f > 0) marks.push({ p: onPage(x - slid, y), name: USUAL[fret(q)], kind: 'note', size: 3.75, state: on.get(String(q)), alpha: f, pull: 1 }); }
+    faces.push({ p: order.map(j => onPage(...c[j])) as Face['p'], up: x.kind === 'up', kind: 0, lit: yes, name: x.name, pale: x.pale && !yes, rim: x.rim, fade: f, ...(x.band && gone && !back ? { tear: { i: order.map(j => i[j]) as V3, b: order.map(j => x.q[j][1] - GB) as V3, lo: rip, hi: 999 } } : {}) });
+    if (!(x.band && first < rip)) marks.push({ p: onPage(m, (c[0][1] + c[1][1] + c[2][1]) / 3), name: x.name, kind: 'chord', size: 0.237 * STEP * MM, alpha: f * (x.pale && !yes ? 0.55 : 1), pull: 0.6 }); }
+  for (const q of GRID) { const [x, y] = onMap(q), f = fade(x - slid); if (f > 0) marks.push({ p: onPage(x - slid, y), name: noteAt(q), kind: 'note', size: 0.25 * STEP * MM, state: on.get(String(q)), alpha: f, pull: 1 }); }
   // the strips: those on the neck, and the one on its way
   let shade = 0; TAPE.forEach((x, k) => { const p = k < n || tuned >= 0 ? 1 : k > n ? 0 : clamp((part - wait) / (0.97 - wait)); if (p <= 0) return; const fly = p < 1 ? flight(k, p, slid) : null, at = (i: number, b: number) => (fly ? fly(i, b) : laidAt(k, i, b, shift)); if (fly) shade = 0.75 * smooth((p - 0.25) / 0.2) * (1 - smooth((p - 0.7) / 0.25));
     for (const y of x.faces) { const c = y.ps.map(q => at(...q)); if (!fine && y.ps.some(q => q[0] < 0 || q[0] > TURN)) continue; for (const w of fly && fine ? FINE : WHOLE) { const i = w.map(v => v[0] * y.ps[0][0] + v[1] * y.ps[1][0] + v[2] * y.ps[2][0]) as V3, b = w.map(v => v[0] * y.ps[0][1] + v[1] * y.ps[1][1] + v[2] * y.ps[2][1]) as V3; faces.push({ p: (fly && fine ? w.map((_, j) => fly(i[j], b[j])) : w.map(v => blend(v, c[0], c[1], c[2]))) as Face['p'], k: w, up: y.up, kind: 1, tear: { i, b, lo: -EDGE, hi: TURN + EDGE } }); } }
     // (its upper row is the next strip's row: there until that one is taped over it)
-    for (const y of x.notes) { if (y.b && k < TURNS - 1 && (k + 1 < n || tuned >= 0)) continue; const q = turnSpot(k + y.b, y.i, true); marks.push({ p: at(y.i, y.b), name: shift > 0.5 ? spotNote({ s: q.s, f: Math.max(0, q.f) }) : p < 0.5 ? USUAL[pcOf(y.name)] : y.name, kind: 'note', size: 3.45, pull: p < 1 ? 3 : 5 }); } });
-  if (lit) for (const x of placesOf(lit)) { const c = x.q.map(q => spotAt(q, 3.4)) as Face['p']; faces.push({ p: c, up: x.up, kind: 2, name: lit }); bars.push([c[0], c[1]], [c[1], c[2]], [c[0], c[2]]); inOrder(lit).forEach((nm, i) => marks.push({ p: c[i], name: nm, kind: 'note', size: 3.6, state: nm === root ? 'root' : 'tone', pull: 7 })); }
+    for (const y of x.notes) { if (y.b && k < TURNS - 1 && (k + 1 < n || tuned >= 0)) continue; const q = turnSpot(k + y.b, y.i, true); marks.push({ p: at(y.i, y.b), name: shift > 0.5 ? spotNote({ s: q.s, f: Math.max(0, q.f) }) : p < 0.5 ? noteAt([START[0] + k * TURN + y.i + y.b, GB + y.b]) : y.name, kind: 'note', size: 3.1, pull: p < 1 ? 3 : 5 }); } });
+  if (lit) for (const x of placesOf(lit)) { const c = x.q.map(q => spotAt(q, 3.4)) as Face['p']; faces.push({ p: c, up: x.up, kind: 2, name: lit }); bars.push([c[0], c[1]], [c[1], c[2]], [c[0], c[2]]); inOrder(lit).forEach((nm, i) => marks.push({ p: c[i], name: nm, kind: 'note', size: 3.25, state: nm === root ? 'root' : 'tone', pull: 7 })); }
   // the strings' letters, by their tuners
-  const fourths = t > 0 && tuned < 0.2; (fourths ? allFourths() : [...STRING_NAMES].reverse()).forEach((name, i) => marks.push({ p: toScene(pastTuner(i, 42)), name, kind: 'string', size: 5.6, state: name === STRING_NAMES[TURN - i] ? undefined : 'other', pull: 0 }));
+  const fourths = t > 0 && tuned < 0.2; (fourths ? allFourths() : [...STRING_NAMES].reverse()).forEach((name, i) => marks.push({ p: toScene(pastTuner(i, 42)), name, kind: 'string', size: 4.7, state: name === STRING_NAMES[TURN - i] ? undefined : 'other', pull: 0 }));
   return { faces, marks, bars, peg: shift * 2 * Math.PI, shade };
 }
 

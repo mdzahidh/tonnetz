@@ -160,7 +160,7 @@
 .mn-shape { fill: var(--mv-from); fill-opacity: .45; stroke: var(--mv-from); stroke-width: 5; stroke-linejoin: round; cursor: pointer; }
 .book-fig-mapneck .book-btn-play { min-width: 128px; }
 /* tape-on-neck: the map, its strips and the neck in space (a canvas), or in plain lines where there is no WebGL */
-.book-fig-tape > :is(canvas, svg) { display: block; width: 100%; height: auto; aspect-ratio: 560 / 446; cursor: grab; touch-action: pan-y; border-radius: 8px; }
+.book-fig-tape > :is(canvas, svg) { display: block; width: 100%; height: auto; aspect-ratio: 560 / 476; cursor: grab; touch-action: pan-y; border-radius: 8px; }
 .book-fig-tape > .turning { cursor: grabbing; }
 .book-fig-tape .book-btn-play { min-width: 128px; }
 .book-neck-front { margin-left: auto; }
@@ -172,6 +172,7 @@
 .mn-t:is(polygon) { fill: var(--min-soft); stroke: var(--map-ink); stroke-width: .8; }
 .mn-t.up:is(polygon) { fill: var(--maj-soft); }
 .mn-t.lit:is(polygon) { fill: var(--mv-from); fill-opacity: .5; }
+.mn-t.pale:is(polygon) { fill-opacity: .42; }
 .mn-bar { stroke: var(--mv-from); stroke-width: 5; stroke-linecap: round; }
 .mn-post { font-weight: 800; text-anchor: middle; fill: var(--map-ink); }
 .mn-post.other { fill: #b3261e; }
