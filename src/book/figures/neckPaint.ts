@@ -6,11 +6,11 @@ import { END, OUTLINE, SHAFT, half, lane, neckMesh, pastTuner, postOf, wire, typ
 import { svgBox } from './kit';
 import { AFAR, type Near } from './turning';
 
-export const W = 560, HT = 476;                            // (the picture's own units, as the flat figures')
+export const W = 560, HT = 440;                            // (the picture's own units, as the flat figures')
 const dot = (a: readonly number[], b: readonly number[]) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
 export const cross = (a: V3, b: V3): V3 => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]], unit = (a: V3): V3 => { const l = Math.hypot(a[0], a[1], a[2]); return [a[0] / l, a[1] / l, a[2] / l]; };
 /** the resting view: over the fretboard, nearly straight on, a third of a right angle from the body's side, so that the headstock is all seen and the strings run across (F397) */
-const FOCAL = 665, CX = 272, CY = 112, AWAY = 300, PIVOT: V3 = [0, 0, -8], NEAR = 60, FAR = 1600, rad = (d: number) => (d * Math.PI) / 180;
+const FOCAL = 665, CX = 232, CY = 96, AWAY = 380, PIVOT: V3 = [0, 0, -8], NEAR = 60, FAR = 1600, rad = (d: number) => (d * Math.PI) / 180;
 const REST = (() => { const yaw = rad(32), tilt = rad(12), roll = rad(-65.2), back: V3 = [Math.sin(yaw), -Math.cos(yaw) * Math.sin(tilt), Math.cos(yaw) * Math.cos(tilt)], r = unit(cross(back.map(x => -x) as V3, [0, 0, 1])), u = cross(r, back.map(x => -x) as V3), c = Math.cos(roll), s = Math.sin(roll), eye = [20 + AWAY * back[0], AWAY * back[1], AWAY * back[2]];
   const rows = [r.map((x, k) => x * c + u[k] * s), u.map((x, k) => x * c - r[k] * s), back] as V3[]; return { rows, off: rows.map(q => dot(q, PIVOT.map((x, k) => x - eye[k]))) as V3 }; })();
 /** where on the neck a point of the scene is, in the neck's own millimeters */
@@ -20,7 +20,7 @@ export const toScene = (p: V3): V3 => { const d = [p[0] - PIVOT[0], p[1] - PIVOT
 /** what stands straight up from the fretboard, and what points across it to string 1, in the scene */
 export const OUT = REST.rows.map(r => r[2]) as V3, ACROSS = REST.rows.map(r => r[1]) as V3;
 /** a point of the picture at rest, `deep` millimeters from the eye, in the scene; and how many millimeters one unit is there */
-export const MAP_DEEP = 300, MM = MAP_DEEP / FOCAL;
+export const MAP_DEEP = 370, MM = MAP_DEEP / FOCAL;
 export const onPage = (x: number, y: number): V3 => [(x - CX) * MM - REST.off[0], (CY - y) * MM - REST.off[1], -MAP_DEEP - REST.off[2]];
 
 export interface View { yaw: number; pitch: number; near?: Near }

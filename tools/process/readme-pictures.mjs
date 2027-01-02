@@ -32,14 +32,17 @@ const LOOPS = [
   { name: 'map-on-neck', at: '/?kb=book:ch08#0', fig: '.book-fig-tape', steps: [
     ['The map, and the neck of a guitar', 0, 0, 1.2],
     ['Turn the map over, as you turn a page', 100, 1.6, 0.5],
-    ['Tuned all in 4ths, it goes on the neck like tape', 200, 4, 0.2],
-    ['Tuned all in 4ths, it goes on the neck like tape', 500, 4.2, 0.3],
-    ['Up a 4th at each string: by name, falling by 5ths', 600, 3.2, 1],
-    ['Up a major 3rd at each string, one fret back each time', 700, 2.2, 1],
-    ['Two triangles of the map: A and F♯m', 800, 1, 0.8],
-    ['Strings 1 and 2, tuned as a guitar has them: E and B', 900, 2.6, 1],
-    ['Up by 4ths: now it steps up a fret, from string 3 to 2', 1000, 2.2, 1.1],
-    ['Up by major 3rds: there it stays on its fret', 1100, 2.2, 1.6]] },
+    ['Tuned all in 4ths, it goes on the neck like tape', 200, 3.4, 0.2],
+    ['Tuned all in 4ths, it goes on the neck like tape', 700, 5.6, 0.2],
+    ['The map turns back: 5ths to the right, major 3rds up', 800, 3.4, 0.6],
+    ['Up a 4th at each string: the same fret', 900, 1.8, 0.8],
+    ['Up a major 3rd: one fret back', 1000, 1.8, 0.8],
+    ['Up a 5th: two frets on', 1100, 1.5, 0.8],
+    ['Two triangles of the map: A and F♯m', 1200, 0.8, 0.7],
+    ['Strings 1 and 2, tuned as a guitar has them: E and B', 1300, 2.2, 0.8],
+    ['Now one fret further, from string 3 to string 2: by 4ths', 1400, 1.8, 0.8],
+    ['… by major 3rds', 1500, 1.8, 0.8],
+    ['… and by 5ths. One rule for the whole neck', 1600, 1.6, 1.8]] },
 ];
 const WIDE = 760, FPS = 15;
 /** the frames, each with its time in milliseconds, as one moving picture that begins again */

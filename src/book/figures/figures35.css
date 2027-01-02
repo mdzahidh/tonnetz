@@ -145,7 +145,7 @@
 .mn-n.root circle { fill: var(--maj-lit); stroke: var(--maj-lit); }
 .mn-n.root text { fill: var(--on-ink); }
 /* tape-on-neck: the map, its strips and the neck in space */
-.book-fig-tape .book-space > :is(canvas, svg) { display: block; width: 100%; height: auto; aspect-ratio: 560 / 476; cursor: grab; touch-action: pan-y; border-radius: 8px; }
+.book-fig-tape .book-space > :is(canvas, svg) { display: block; width: 100%; height: auto; aspect-ratio: 560 / 440; cursor: grab; touch-action: pan-y; border-radius: 8px; }
 .book-fig-tape .book-btn-play { min-width: 128px; }
 .book-fig-tape .book-figbar:has(> .book-wait) { display: none; }
 /* a drawing in space, and its own controls in its corner (F401) */

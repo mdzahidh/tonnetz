@@ -17,8 +17,10 @@ export const pointAt = ({ s, f }: Spot): Pt => { const b = ROOT.f - (f - stepAt(
 export const inFourths = ([a, b]: Pt): Spot => ({ s: ROOT.s + b - a, f: ROOT.f - b });
 /** the spot of a point; null where the neck has no such string */
 export const spotAt = (p: Pt): Spot | null => { const { s, f } = inFourths(p); return s < 0 || s >= TUNING.length ? null : { s, f: f + stepAt(s) }; };
-/** a walk on the map from the spot `from` on the low string, `step` at a time, one string on each time: where each of its notes is were every string a 4th from the next, and as tuned (F405) */
-export const walk = (from: number, step: Pt): { p: Pt; was: Spot; now: Spot }[] => { const [a, b] = pointAt({ s: 0, f: from }); return TUNING.map((_, k) => { const p: Pt = [a + k * step[0], b + k * step[1]]; return { p, was: inFourths(p), now: spotAt(p)! }; }); };
+/** a walk up the strings from a spot, by one interval (so many half steps) from each string to the next, as far as the strings go or `to` frets: where each of its notes is were every string
+ *  a 4th from the next, and as tuned; and its points on the map, one step each, 5ths along the row and major 3rds up it (F405, F408) */
+export const walk = (from: Spot, half: number, step: Pt, to = Infinity): { p: Pt; was: Spot; now: Spot }[] => { const [a, b] = pointAt(from), frets = half - FOURTH;
+  return Array.from({ length: TUNING.length - from.s }, (_, k) => { const s = from.s + k, f = from.f - stepAt(from.s) + k * frets; return { p: [a + k * step[0], b + k * step[1]] as Pt, was: { s, f }, now: { s, f: f + stepAt(s) } }; }).filter(x => x.now.f <= to); };
 /** a triangle's three spots between the nut and the last fret, low string to high; null where one is off the neck */
 export const triSpots = (kind: TriKind, a: number, b: number, last: number): Spot[] | null => {
   const q = tri(kind, a, b).map(spotAt); return q.every(x => !!x && x.f >= 0 && x.f <= last) ? (q as Spot[]).sort((x, y) => x.s - y.s) : null; };
@@ -36,8 +38,8 @@ export const stripNames = (f: number): string[] => fifths(TUNING[STRIP[0][0]] + 
 
 /** the chain (F393): with every string a 4th from the next, one row of 5ths goes on without a break: across fret f from the top string down, then from the top
  *  string of fret f − 1, which has the note the low string ended on. So the band of triangles along that row goes on the neck like tape, a strip to a fret, torn
- *  off at each low string. Strip n is fret `LAST − n`, the first at fret 3; its notes, from the top string down */
-export const LAST = 3, TURN = TUNING.length - 1;
+ *  off at each low string. Strip n is fret `LAST − n`, the first at fret 5 (F408); its notes, from the top string down */
+export const LAST = 5, TURN = TUNING.length - 1;
 export const turnNames = (f: number): string[] => fifths(TUNING[0] + FOURTH * TURN + f, TURN + 1);
 /** what the open strings would be, top to low, were each a 4th from the next */
 export const allFourths = (): string[] => turnNames(0);

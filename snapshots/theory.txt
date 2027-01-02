@@ -1078,9 +1078,9 @@ the book’s figures | ch08 window 8 | ed9157db
 the book’s figures | ch08 torus-3d 9 | 58d0a7aa
 the book’s figures | ch08 torus-3d 10 | 58d0a7aa
 the book’s figures | ch08 torus-3d 11 | 58d0a7aa
-the book’s figures | ch08 tape-on-neck 12 | 0798ebc1
-the book’s figures | ch08 tape-on-neck 13 | 0798ebc1
-the book’s figures | ch08 tape-on-neck 14 | 0798ebc1
+the book’s figures | ch08 tape-on-neck 12 | 7fea1f60
+the book’s figures | ch08 tape-on-neck 13 | 7fea1f60
+the book’s figures | ch08 tape-on-neck 14 | 7fea1f60
 the book’s figures | ch09 key-build 0 | b9a8a291
 the book’s figures | ch09 key-build 1 | b9a8a291
 the book’s figures | ch09 key-build 2 | 6cbcbfa8
