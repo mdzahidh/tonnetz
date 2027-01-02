@@ -9,7 +9,7 @@ needs: [ch07, ch08, ch10]
 after:
   - roll the map into the circle of fifths in the app, and back
   - read a key's seven notes, its neighbors and its tritone off the circle
-  - say when to count by 5ths and when by 4ths
+  - tell a 4th from a 5th on the map
 terms: [circle-of-fifths, key-signature, pythagorean-comma, torus]
 next: ch11
 absorbs: [circle@one-ring]
@@ -52,30 +52,26 @@ In the app the whole map bends round, all of it at once, until its left and righ
 
 **The ends of the seven are the tritone.** F and B are six steps apart on a ring of twelve: straight across from each other. The key's one tritone ([[ch10]]) is its two ends.
 
-## 4ths or 5ths: which to count by {#fourths-or-fifths}
+## Is it a 4th or a 5th? {#fourths-or-fifths}
 
-**On the map, ask which note is lower.** The map names notes and leaves their octave open. Take two neighbors in a row, C on the left and G on the right. Nothing there says which of the two sounds lower. You decide that when you play them, and it decides the name:
+**The map shows which notes, not how high they are.** C and G sit side by side in a row, C on the left. Which one is lower? The map doesn't say. You choose when you play them.
 
-| The lower note | C to G | G to C |
-|---|---|---|
-| C, on the left | up a 5th | down a 5th |
-| G, on the right | down a 4th | up a 4th |
+- **The left note is lower: a 5th.** C up to G, or G back down to C.
+- **The right note is lower: a 4th.** G up to C, or C back down to G.
 
-So with the left note lower, the two are a 5th apart; with the right note lower, a 4th. It is the same for any two neighbors in a row, and on the circle, where clockwise is to the right.
+On the fretboard you know which note is lower, so just count: seven frets is a 5th, five frets is a 4th.
 
-**On the fretboard, count the frets.** Seven frets is a 5th, five is a 4th. Play G at the 5th fret of the D string. Five frets up, at the 10th, is C: up a 4th. Seven frets down is C too, at the 3rd fret of the A string: down a 5th. Five and seven make twelve, so the two C's are an octave apart.
+What people usually say:
 
-Each job has its usual name:
+- **Sharps:** up by 5ths. C, G, D, A: one more sharp each time.
+- **Flats:** up by 4ths. C, F, B♭, E♭: one more flat each time.
+- **A step to the right on the map:** a 5th.
+- **From a string to the next higher one:** a 4th. Only G to B is a major 3rd.
+- **Chords, as from G to C:** down a 5th or up a 4th. It is the same change.
 
-- **Adding sharps to a key:** up by 5ths. C, G, D, A: one more sharp each time.
-- **Adding flats to a key:** up by 4ths, or down by 5ths. C, F, B♭, E♭: one more flat each time.
-- **Naming a step on the map:** by 5ths, to the right. The map is drawn from harmonics, and harmonic 3 is the 5. The 4 is the same tie, read from its other end ([[ch05]]).
-- **Crossing the strings:** by 4ths. The next higher string, at the same fret, is a 4th up; only from G to B is it a major 3rd.
-- **Following chords, as from G to C:** down by 5ths, or up by 4ths. The root can move either way, and it is the same change of chord.
+In [[ch08#tape]], the arrow that climbs by 4ths, G C F B♭, runs to the left on the map. Each step starts on the right note, the lower one.
 
-The fretboard of [[ch08#tape]] shows both at once. Up the strings along one fret the sound climbs by 4ths: G C F B♭. On the map those notes run to the left, and in each pair the right note is the lower one: up a 4th.
-
-{practice} Which name is used is habit. Textbooks say that the root falls a 5th from G to C, even where the bass climbs a 4th. And the circle read the other way, C F B♭ E♭, is also called the circle of 4ths.
+{practice} These names are habit. Textbooks say the root falls a 5th from G to C, even where the bass climbs a 4th. And the circle read by 4ths, C F B♭ E♭, is also called the circle of 4ths.
 
 :::intermediate Sharps and flats, counted | How many sharps does a major key have?
 
@@ -149,7 +145,7 @@ Each key is seven in a row with its home second from the left. The two keys shar
 
 ## In short
 
-{worked out} Twelve 5ths are seven octaves on the frets, so the row of 5ths closes into a ring, and every row of the map lies on it. A key is seven neighbors on the ring, and its two ends, straight across, are its tritone. Two neighbors in a row are a 5th apart when the left one is lower, and a 4th when the right one is.
+{worked out} Twelve 5ths are seven octaves on the frets, so the row of 5ths closes into a ring, and every row of the map lies on it. A key is seven neighbors on the ring, and its two ends, straight across, are its tritone. Of two neighbors in a row, the left one lower is a 5th, the right one lower is a 4th.
 
 {practice} Drawing keys round a circle, and counting them by sharps and flats, is a convention some three centuries old.
 

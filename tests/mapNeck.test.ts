@@ -120,17 +120,15 @@ describe('the map on the neck', () => {
     for (const t of [TURNED + 1, MENDED, PAIR, TUNED, END]) expect(sceneAt(t, litAt(t)).arrows.length).toBe(0);
     for (const [t, g] of [[BEFORE[2], 0], [PAIR, 0], [PAIR + 0.15, 1], [TUNED, 1], [TUNED + 0.1, 0], [END, 0]]) expect(sceneAt(t, null).glow).toBeCloseTo(g, 6); expect(sceneAt(TUNED, null).marks.filter(m => m.state === 'step').map(m => m.name)).toEqual(['E', 'B']);
   });
-  it('when to count by 4ths, and when by 5ths (F409, KB-26): the figure links to a section that is there, and what it says holds', () => {
+  it('a 4th or a 5th (F409, F410, F411, KB-26): the figure links to a section that is there, and what it says holds', () => {
     const page = readFileSync('src/book/brA-the-circle-of-fifths.md', 'utf8'), [, id, section] = /^\[\[(\w+)#([\w-]+)\|/.exec(WHY)!; expect(id).toBe('brA'); const text = page.split(`{#${section}}`)[1].split(/\n(?:## |:::)/)[0];
-    // (the one fact, at the three spots it names: G at fret 5 of the D string, a 4th up, a 5th down)
-    const at = (s: number, f: number) => TUNING[s] + f; expect([at(2, 10) - at(2, 5), at(2, 5) - at(1, 3), at(2, 10) - at(1, 3)]).toEqual([5, 7, 12]); expect([at(2, 5), at(2, 10), at(1, 3)].map(x => mod(x, 12))).toEqual(['G', 'C', 'C'].map(pcOf));
-    // (two neighbors of a row, F410: which is lower decides the name; each cell counted in half steps, its first note to its second)
-    const cells = [...text.matchAll(/^\| ([A-G]), on the (left|right) \| (.+?) \| (.+?) \|$/gm)], size = (c: string) => (c.startsWith('up') ? 1 : -1) * (c.endsWith('5th') ? 7 : 5); expect(cells.length).toBe(2);
-    for (const [, low, side, there, back] of cells) { const [l, r] = side === 'left' ? [low, 'G'] : ['C', low], x = pcOf(l) + (side === 'left' ? 0 : 12), y = pcOf(r); expect(fret([1, 0])).toBe(mod(pcOf(r) - pcOf(l), 12)); expect(side === 'left' ? x < y : y < x).toBe(true); expect([size(there), size(back)]).toEqual([y - x, x - y]); }
+    // (two neighbors of a row, F410, F411: which is lower decides the name; counted in half steps from the lower to the higher)
+    const sides = [...text.matchAll(/The (left|right) note is lower: a (4th|5th)\.\*\* ([A-G]) up to ([A-G]), or ([A-G]) back down to ([A-G])\./g)]; expect(sides.map(m => m[1])).toEqual(['left', 'right']); expect(fret([1, 0])).toBe(mod(pcOf('G') - pcOf('C'), 12));
+    for (const [, side, by, low, high, from, to] of sides) { expect([low, from, to]).toEqual([side === 'left' ? 'C' : 'G', high, low]); expect(mod(pcOf(high) - pcOf(low), 12)).toBe(by === '5th' ? 7 : 5); } expect(text).toContain('seven frets is a 5th, five frets is a 4th');
     // (its two rows of keys, with their sharps and flats; its strings; the walk it quotes)
     const row = (what: string) => text.split('\n').find(l => l.startsWith(`- **${what}`))!.match(/\. ([^.:]+): one more/)![1].split(', '), count = (k: string, sign: string) => keyNotes({ tonic: k, kind: '' }).filter(n => n.includes(sign)).length;
-    for (const [what, sign, by] of [['Adding sharps', '♯', 7], ['Adding flats', '♭', 5]] as const) { const ks = row(what); expect(ks.map(k => count(k, sign))).toEqual([0, 1, 2, 3]); ks.slice(1).forEach((k, i) => expect(mod(pcOf(k) - pcOf(ks[i]), 12)).toBe(by)); }
-    expect(TUNING.slice(1).map((m, i) => m - TUNING[i])).toEqual([5, 5, 5, 4, 5]); expect(/climbs by 4ths: ([^.]+)\./.exec(text)![1].split(' ').map(pcOf)).toEqual(UP['4th'].slice(0, 4).map(x => fret(x.p)));
+    for (const [what, sign, by] of [['Sharps', '♯', 7], ['Flats', '♭', 5]] as const) { const ks = row(what); expect(ks.map(k => count(k, sign))).toEqual([0, 1, 2, 3]); ks.slice(1).forEach((k, i) => expect(mod(pcOf(k) - pcOf(ks[i]), 12)).toBe(by)); }
+    expect(TUNING.slice(1).map((m, i) => m - TUNING[i])).toEqual([5, 5, 5, 4, 5]); expect(/climbs by 4ths, ([^,]+),/.exec(text)![1].split(' ').map(pcOf)).toEqual(UP['4th'].slice(0, 4).map(x => fret(x.p)));
   });
   it('it closes with vi ii V I of a key on the lower strings (F398): down a 5th, up a 4th, down a 5th, in sound too; each a full triangle, the minor ones in the 1st inversion and the major in the 2nd; the map is then whole, and that key’s own', () => {
     expect(PROGRESSION).toEqual(['Am', 'Dm', 'G', 'C']); const at = PROGRESSION.map(c => lowOf(c)), sound = at.map(l => l[0].q.map(y => TUNING[y.s] + y.f)), roots = sound.map((m, i) => m.find(x => mod(x, 12) === pcOf(chordOf(PROGRESSION[i])!.notes[0]))!); expect(at.map(l => l.length)).toEqual([1, 1, 1, 1]); expect(roots.slice(1).map((x, i) => x - roots[i])).toEqual([-7, 5, -7]);
