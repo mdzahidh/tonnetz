@@ -12,6 +12,7 @@ import { fret, xy, type TriKind } from '../../core/cd';
 import { homeMap } from '../../view/homeMap';
 import { ordered } from '../../models/naming';
 import { keyWindow, torusModel } from '../../view/torus';
+import { AFAR, type Near } from './turning';
 
 export type V3 = [number, number, number];
 export const L3 = xy([1, 0])[0], H = xy([0, 1])[1], TAU = 2 * Math.PI;
@@ -52,9 +53,9 @@ export const facing = ([x, y]: [number, number], roll: number, join: number): V3
   const p = (y * roll) / RT + tip(join), t = (x * join) / RR; return [-Math.sin(t) * Math.cos(p), -Math.sin(p), Math.cos(t) * Math.cos(p)]; };
 
 /** what is seen: how far it is rolled and joined, how it is turned, the note lit, the family of lines brought out */
-export interface View { roll: number; join: number; yaw: number; pitch: number; lit: number; way: Way }
+export interface View { roll: number; join: number; yaw: number; pitch: number; lit: number; way: Way; near?: Near }
 export type Way = 'all' | '5ths' | 'maj3' | 'min3';
-export interface Camera { mid: V3; dist: number; turn(p: V3): V3 }
+export interface Camera { mid: V3; dist: number; near: Near; turn(p: V3): V3 }
 const FOCAL = 3.4;                                  // (a long lens: the flat map is flat, the ring is round)
 const turned = (yaw: number, pitch: number) => { const cy = Math.cos(yaw), sy = Math.sin(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch);
   return ([x, y, z]: V3): V3 => { const u = x * cy + z * sy, w = -x * sy + z * cy; return [u, y * cp - w * sp, y * sp + w * cp]; }; };
@@ -68,9 +69,9 @@ export function holding(looks: Omit<View, 'lit' | 'way'>[], from: { yaw: number;
   const dist = Math.max(...looks.flatMap((v, i) => { const see = turned(v.yaw, v.pitch); return all[i].map(p => { const [a, b, c] = see([p[0] - mid[0], p[1] - mid[1], p[2] - mid[2]]); return c + FOCAL * Math.max((Math.abs(a) + pad) / aspect, Math.abs(b) + pad); }); }));
   return { mid, dist };
 }
-export function camera(v: View, { mid, dist }: Shot): Camera { const turn = turned(v.yaw, v.pitch); return { mid, dist, turn: p => turn([p[0] - mid[0], p[1] - mid[1], p[2] - mid[2]]) }; }
+export function camera(v: View, { mid, dist }: Shot): Camera { const turn = turned(v.yaw, v.pitch); return { mid, dist, near: v.near ?? AFAR, turn: p => turn([p[0] - mid[0], p[1] - mid[1], p[2] - mid[2]]) }; }
 /** a point of space on the picture (−1 … 1 each way), and how near it is */
-export const project = (c: Camera, p: V3, aspect: number): V3 => { const [x, y, z] = c.turn(p), w = c.dist - z; return [(FOCAL * x) / aspect / w, (FOCAL * y) / w, z]; };
+export const project = (c: Camera, p: V3, aspect: number): V3 => { const [x, y, z] = c.turn(p), w = c.dist - z; return [(c.near.k * FOCAL * x) / aspect / w + c.near.x, (c.near.k * FOCAL * y) / w + c.near.y, z]; };
 /** where each note stands on the picture; front: the face to be read faces the reader, the printed one while flat, the outside once rolled */
 export function seen(v: View, c: Camera, aspect: number) {
   return NOTES.map(n => { const s = onSheet(n.a, n.b, v.roll), p = surface(s, v.roll, v.join), q = project(c, p, aspect), f = facing(s, v.roll, v.join);
@@ -101,7 +102,7 @@ export interface Painter { el: HTMLElement | SVGElement; draw(v: View, shot: (as
 // ---------------------------------------------------------------- WebGL
 const COMMON = `#version 300 es
 precision highp float;
-uniform float roll, join_, tip, aspect, dist; uniform vec3 mid; uniform vec2 turn; uniform vec4 grid;   // grid: L3, H, the middle row, the middle across
+uniform float roll, join_, tip, aspect, dist; uniform vec3 mid, near_; uniform vec2 turn; uniform vec4 grid;   // grid: L3, H, the middle row, the middle across
 const float RT = ${RT.toFixed(6)}, RR = ${RR.toFixed(6)};
 float sinc(float t) { return abs(t) < 1e-3 ? 1. - t * t / 6. : sin(t) / t; }
 vec2 onSheet(vec2 ab) { return vec2(grid.x * (ab.x + mix(ab.y, grid.z, roll) * .5 - grid.w), (ab.y - grid.z) * grid.y); }
@@ -111,7 +112,7 @@ vec3 surface(vec2 s, out vec3 n) {
   return vec3(s.x * sinc(t) - r * sin(t), u * cos(tip) - d * sin(tip), s.x * sinc(t * .5) * sin(t * .5) + r * cos(t)); }
 vec3 turned(vec3 p) { float cy = cos(turn.x), sy = sin(turn.x), cp = cos(turn.y), sp = sin(turn.y), w = -p.x * sy + p.z * cy;
   return vec3(p.x * cy + p.z * sy, p.y * cp - w * sp, p.y * sp + w * cp); }
-vec4 lens(vec3 p) { float w = dist - p.z; return vec4(${FOCAL.toFixed(2)} * p.x / aspect, ${FOCAL.toFixed(2)} * p.y, (w * 101. - 200.) / 99., w); }   // (from 1 to 100 units away)
+vec4 lens(vec3 p) { float w = dist - p.z; return vec4(${FOCAL.toFixed(2)} * p.x / aspect * near_.x + near_.y * w, ${FOCAL.toFixed(2)} * p.y * near_.x + near_.z * w, (w * 101. - 200.) / 99., w); }   // (from 1 to 100 units away)
 `;
 const SHEET_V = `${COMMON}
 in vec4 at; in vec3 rim; out vec2 ab; flat out vec2 kind; flat out vec3 edge; out vec3 nrm, pos;
@@ -196,7 +197,7 @@ export function glPainter(label: string): Painter | null {
     kit ??= build(); colors ??= read();
     const aspect = w / h, c = camera(v, shot(aspect)), way = [v.way === '5ths' ? 1 : 0, v.way === 'maj3' ? 1 : 0, v.way === 'min3' ? 1 : 0];
     g.viewport(0, 0, w, h); g.clearColor(0, 0, 0, 0); g.clear(g.COLOR_BUFFER_BIT | g.DEPTH_BUFFER_BIT); g.enable(g.DEPTH_TEST); g.depthFunc(g.LEQUAL);
-    for (const p of [kit.sheet, kit.name]) { g.useProgram(p.p); g.uniform1f(p.u('roll'), v.roll); g.uniform1f(p.u('join_'), v.join); g.uniform1f(p.u('tip'), tip(v.join)); g.uniform1f(p.u('aspect'), aspect); g.uniform1f(p.u('dist'), c.dist); g.uniform3fv(p.u('mid'), c.mid); g.uniform2f(p.u('turn'), v.yaw, v.pitch); g.uniform4f(p.u('grid'), L3, H, MID, W.center);
+    for (const p of [kit.sheet, kit.name]) { g.useProgram(p.p); g.uniform1f(p.u('roll'), v.roll); g.uniform1f(p.u('join_'), v.join); g.uniform1f(p.u('tip'), tip(v.join)); g.uniform1f(p.u('aspect'), aspect); g.uniform1f(p.u('dist'), c.dist); g.uniform3fv(p.u('mid'), c.mid); g.uniform3f(p.u('near_'), c.near.k, c.near.x, c.near.y); g.uniform2f(p.u('turn'), v.yaw, v.pitch); g.uniform4f(p.u('grid'), L3, H, MID, W.center);
       for (const [k, x] of Object.entries(colors)) if (p.u(k)) g.uniform3fv(p.u(k), x); }
     g.useProgram(kit.sheet.p); g.uniform3fv(kit.sheet.u('way'), way); g.uniform1f(kit.sheet.u('picked'), v.way === 'all' ? 0 : 1); g.disable(g.BLEND); g.depthMask(true); g.bindVertexArray(kit.sheetVao); g.drawArrays(g.TRIANGLES, 0, kit.corners);
     const order = backToFront(v, c); for (const { b, k, from } of kit.lists) { g.bindBuffer(g.ARRAY_BUFFER, b); g.bufferSubData(g.ARRAY_BUFFER, 0, new Float32Array(order.flatMap(i => from.slice(i * k, i * k + k)))); }

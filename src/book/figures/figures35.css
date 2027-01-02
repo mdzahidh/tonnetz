@@ -58,9 +58,9 @@
 /* tritone-pull: the app's own drawing of a dominant 7th's tritone, larger */
 .book-fig-pull svg.ttd { width: 420px; max-width: 100%; margin: 10px auto; }
 /* torus-3d: the map in 3D (a canvas), or in plain lines where there is no WebGL */
-.book-fig-torus > canvas, .book-fig-torus > svg { display: block; width: 100%; height: auto; aspect-ratio: 2; cursor: grab; touch-action: pan-y; border-radius: var(--radius-sm); }
-.book-fig-torus > :is(canvas, svg).turning { cursor: grabbing; }
-.book-fig-torus > :is(canvas, svg):focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.book-fig-torus canvas, .book-fig-torus .book-space > svg { display: block; width: 100%; height: auto; aspect-ratio: 2; cursor: grab; touch-action: pan-y; border-radius: var(--radius-sm); }
+.book-space > .turning { cursor: grabbing; }
+.book-space > :is(canvas, svg):focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .book-torus-way { display: inline-flex; align-items: center; gap: 8px; flex: 1 1 220px; }
 .book-torus-way input { flex: 1; min-width: 90px; accent-color: var(--accent); cursor: pointer; }
 .book-fig-torus .book-btn-play { min-width: 116px; }
@@ -160,12 +160,13 @@
 .mn-shape { fill: var(--mv-from); fill-opacity: .45; stroke: var(--mv-from); stroke-width: 5; stroke-linejoin: round; cursor: pointer; }
 .book-fig-mapneck .book-btn-play { min-width: 128px; }
 /* tape-on-neck: the map, its strips and the neck in space (a canvas), or in plain lines where there is no WebGL */
-.book-fig-tape > :is(canvas, svg) { display: block; width: 100%; height: auto; aspect-ratio: 560 / 476; cursor: grab; touch-action: pan-y; border-radius: 8px; }
-.book-fig-tape > .turning { cursor: grabbing; }
+.book-fig-tape .book-space > :is(canvas, svg) { display: block; width: 100%; height: auto; aspect-ratio: 560 / 476; cursor: grab; touch-action: pan-y; border-radius: 8px; }
 .book-fig-tape .book-btn-play { min-width: 128px; }
-.book-neck-front { margin-left: auto; }
 .book-fig-tape .book-wait { visibility: hidden; }
-.book-neck-front[hidden] { display: none; }
+/* a drawing in space, and its own controls in its corner (F401) */
+.book-space { position: relative; }
+.book-space-ctl { position: absolute; right: 8px; bottom: 8px; display: flex; gap: 6px; }
+.book-space-ctl [hidden] { display: none; }
 .mn-wood polygon { fill: #eccb93; stroke: #8a5f2c; }
 .mn-wood line { stroke: #6f6a60; }
 .mn-tape { fill-opacity: .8; }

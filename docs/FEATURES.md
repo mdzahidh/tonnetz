@@ -178,6 +178,7 @@ these tables, so keep the format exactly.
 | book-torus | The whole map rolling up into a tube and then a torus, in 3D, turned by hand (`figures/torus3d.ts`, `sheet3d.ts`), offered by the ⓘ of the circle of fifths | KB-22 |
 | book-map-on-neck | The map's rows of 5ths laid on a maple neck, one fret at a time (`figures/mapNeck.ts`, `models/mapNeck.ts`) | KB-23 |
 | book-tape-on-neck | A strip of the map torn out and taped onto a maple neck in 3D, one fret at a time, then the two top strings tuned, and each triangle's inversion (`figures/tapeNeck.ts`, `neckShape.ts`, `neckPaint.ts`, `turning.ts`, `models/mapNeck.ts`) | KB-24 |
+| book-space-view | The book's 3D drawings turned, zoomed, moved along and reset, by mouse, touch, trackpad and keys (`figures/turning.ts`) | KB-25 |
 
 ### PANEL — The chord look-up
 

@@ -9,7 +9,7 @@ import { plainName } from '../../models/note';
 import type { Level } from '../book';
 import { bar, button, choice, frame, icon, ICON, readout, still, svgBox } from './kit';
 import { camera, covered, glPainter, holding, NOTES, onSheet, project, rimOf, seen, surface, TRIS, type Painter, type Shot, type V3, type View, type Way } from './sheet3d';
-import { turnable } from './turning';
+import { inSpace, turnable } from './turning';
 import type { BookState } from './state';
 
 const PAUSE = 'M5.5 3.2v9.6M10.5 3.2v9.6', LABEL = 'The map of the app, twelve 5ths across and three major 3rds up, rolling up into a tube and then a ring. Arrow keys turn it.';
@@ -42,13 +42,13 @@ const SAID: Record<Exclude<Way, 'all'>, (closed: boolean) => string> = {
 export function torus3d(_st: BookState | null, p: Record<string, string>, _level: Level): HTMLElement {
   let t = 0, goal: number | null = null, lit = 0, way: Way = WAYS.some(([w]) => w === p.way) ? (p.way as Way) : 'all', raf = 0, then = 0, onScreen = typeof IntersectionObserver !== 'function';
   const paint: Painter = glPainter(LABEL) ?? plainPainter(), el = paint.el, out = readout();
-  const now = (): View => { const at = rest(t); return { ...stage(t), yaw: at.yaw + hand.yaw, pitch: Math.max(-1.5, Math.min(1.5, at.pitch + hand.pitch)), lit, way }; };
+  const now = (): View => { const at = rest(t); return { ...stage(t), yaw: at.yaw + hand.yaw, pitch: Math.max(-1.5, Math.min(1.5, at.pitch + hand.pitch)), lit, way, near: hand.near }; };
   const say = () => {
     const home = plainName(NOTES.find(n => n.pc === lit)!.name), closed = t > JOINED - 0.01;
     const s = `${t < 0.015 ? 'Flat, as the app draws it.' : t < ROLLED - 0.01 ? 'The top and bottom rows come round to meet: they are the same notes.' : t < RISEN + 0.02 ? 'A tube: three major 3rds up is an octave, the same note.' : !closed ? 'The tube’s ends come round to meet: they are the same notes, twelve 5ths apart.' : 'A torus: no edge anywhere.'} ${way === 'all' ? `${home} is lit in its three places.` : SAID[way](closed)}`;
     if (out.textContent !== s) out.textContent = s;
   };
-  const draw = () => { const at = t; paint.draw(now(), aspect => shot(at, aspect)); say(); if (slide.value !== String(Math.round(t * 1000))) slide.value = String(Math.round(t * 1000)); };
+  const draw = () => { const at = t; paint.draw(now(), aspect => shot(at, aspect)); say(); space.sync(); if (slide.value !== String(Math.round(t * 1000))) slide.value = String(Math.round(t * 1000)); };
   // it moves by the clock and draws only while something moves and it is on screen
   const step = (at: number) => {
     raf = 0; const dt = Math.min(0.05, (at - then) / 1000); then = at;
@@ -70,12 +70,12 @@ export function torus3d(_st: BookState | null, p: Record<string, string>, _level
   const pick = (e: PointerEvent) => { const r = el.getBoundingClientRect(), aspect = r.width / r.height, v = now(), c = camera(v, shot(t, aspect));
     const near = seen(v, c, aspect).map(q => ({ q, d: Math.hypot(((q.x + 1) / 2) * r.width - (e.clientX - r.left), ((1 - q.y) / 2) * r.height - (e.clientY - r.top)) })).filter(q => q.d < Math.max(14, r.width * 0.03)).sort((a, b) => a.d - b.d).find(({ q }) => !covered(v, c, aspect, [q.x, q.y, q.z]));
     if (near) { lit = near.q.n.pc; way = 'all'; lines.set('all'); } };
-  const hand = turnable(el, { limit: () => { const r = rest(t).pitch; return [-1.5 - r, 1.5 - r]; }, kick: () => kick(), click: pick });
+  const hand = turnable(el, { limit: () => { const r = rest(t).pitch; return [-1.5 - r, 1.5 - r]; }, kick: () => kick(), click: pick }), space = inSpace(el, hand);
   if (typeof IntersectionObserver === 'function') new IntersectionObserver(es => { onScreen = es.at(-1)!.isIntersecting; if (onScreen) { paint.stale(); kick(); } else setTimeout(() => { if (!el.isConnected) paint.free(); }, 1000); }).observe(el);
   if (typeof ResizeObserver === 'function') new ResizeObserver(() => kick()).observe(el);
   matchMedia?.('(prefers-color-scheme: dark)').addEventListener?.('change', () => { paint.stale(); kick(); });
   draw();
-  return frame('book-fig-torus', el, bar(play, H('label', { class: 'book-torus-way' }, H('span', {}, 'Flat'), slide, H('span', {}, 'Torus'))), bar(lines.el), out);
+  return frame('book-fig-torus', space.el, bar(play, H('label', { class: 'book-torus-way' }, H('span', {}, 'Flat'), slide, H('span', {}, 'Torus'))), bar(lines.el), out);
 }
 
 /** the same shape in plain SVG, for a browser with no WebGL 2: its lines and notes, the far ones faint */

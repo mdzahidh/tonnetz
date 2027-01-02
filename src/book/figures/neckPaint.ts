@@ -4,6 +4,7 @@
 import { S } from '../../view/svg';
 import { END, OUTLINE, SHAFT, half, lane, neckMesh, pastTuner, postOf, wire, type V3 } from './neckShape';
 import { svgBox } from './kit';
+import { AFAR, type Near } from './turning';
 
 export const W = 560, HT = 476;                            // (the picture's own units, as the flat figures')
 const dot = (a: readonly number[], b: readonly number[]) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
@@ -20,12 +21,12 @@ export const OUT = REST.rows.map(r => r[2]) as V3, ACROSS = REST.rows.map(r => r
 export const MAP_DEEP = 335, MM = MAP_DEEP / FOCAL;
 export const onPage = (x: number, y: number): V3 => [(x - CX) * MM - REST.off[0], (CY - y) * MM - REST.off[1], -MAP_DEEP - REST.off[2]];
 
-export interface View { yaw: number; pitch: number }
+export interface View { yaw: number; pitch: number; near?: Near }
 const spin = (v: View): V3[] => { const a = Math.cos(v.yaw), b = Math.sin(v.yaw), c = Math.cos(v.pitch), d = Math.sin(v.pitch); return [[a, 0, b], [d * b, c, -d * a], [-c * b, d, c * a]]; };
 /** the eye's place from the pivot: farther off, and the pivot nearer the middle, the more it is turned, so that the near end of the neck stays in the picture */
 const offset = (v: View): V3 => { const q = Math.min(1, Math.acos(Math.cos(v.yaw) * Math.cos(v.pitch)) / 0.85), k = q * q * (3 - 2 * q); return [REST.off[0] * (1 - k) + 34 * k * Math.cos(v.yaw), REST.off[1] * (1 - 0.65 * k), REST.off[2] - 270 * k]; };
 /** a point of the scene on the picture, in its units, its depth from the eye, and how large a millimeter is there */
-export function seen(p: V3, v: View): { x: number; y: number; deep: number; mm: number } { const m = spin(v), o = offset(v), z = -(dot(m[2], p) + o[2]), mm = FOCAL / z; return { x: CX + mm * (dot(m[0], p) + o[0]), y: CY - mm * (dot(m[1], p) + o[1]), deep: z, mm }; }
+export function seen(p: V3, v: View): { x: number; y: number; deep: number; mm: number } { const m = spin(v), o = offset(v), z = -(dot(m[2], p) + o[2]), mm = FOCAL / z, n = v.near ?? AFAR; return { x: W / 2 + n.k * (CX + mm * (dot(m[0], p) + o[0]) - W / 2) + (n.x * W) / 2, y: HT / 2 + n.k * (CY - mm * (dot(m[1], p) + o[1]) - HT / 2) - (n.y * HT) / 2, deep: z, mm: mm * n.k }; }
 
 /** how a name lying in its surface is leaned and shortened on the picture: where a unit along its line goes, and one down it */
 export function laid(m: Mark, v: View): [number, number, number, number] { const s = spin(v), o = offset(v), to = (a: V3): V3 => [dot(s[0], a), dot(s[1], a), dot(s[2], a)], e = to(m.p).map((x, i) => -x - o[i]) as V3; let n = m.out ?? [0, 0, 1] as V3, u = m.up ?? [0, 1, 0] as V3; if (dot(to(n), e) < 0) n = n.map(x => -x) as V3; if (to(u)[1] < 0) u = u.map(x => -x) as V3;
@@ -39,8 +40,8 @@ export interface Mark { p: V3; name: string; /** a note's disc, a chord's name, 
 export interface Scene { faces: Face[]; marks: Mark[]; bars: [V3, V3][]; /** how far the buttons of strings 1 and 2 are turned */ peg: number; /** how dark the shadow of the strip on its way is */ shade: number }
 export interface Painter { el: HTMLElement | SVGElement; /** whether it can show a strip bent, and torn */ fine: boolean; draw(s: Scene, v: View): void; stale(): void; free(): void }
 
-const LENS = `uniform mat3 spin; uniform vec3 off;
-vec4 lens(vec3 v) { vec3 c = v + off; float w = -c.z; return vec4(${(2 * CX / W - 1).toFixed(6)} * w + ${(2 * FOCAL / W).toFixed(6)} * c.x, ${(1 - 2 * CY / HT).toFixed(6)} * w + ${(2 * FOCAL / HT).toFixed(6)} * c.y, (w * ${FAR + NEAR}. - ${2 * FAR * NEAR}.) / ${FAR - NEAR}., w); }`;
+const LENS = `uniform mat3 spin; uniform vec3 off, near_;
+vec4 lens(vec3 v) { vec3 c = v + off; float w = -c.z; vec4 q = vec4(${(2 * CX / W - 1).toFixed(6)} * w + ${(2 * FOCAL / W).toFixed(6)} * c.x, ${(1 - 2 * CY / HT).toFixed(6)} * w + ${(2 * FOCAL / HT).toFixed(6)} * c.y, (w * ${FAR + NEAR}. - ${2 * FAR * NEAR}.) / ${FAR - NEAR}., w); q.xy = q.xy * near_.x + near_.yz * w; return q; }`;
 const HEAD = `#version 300 es
 precision highp float; precision highp sampler2DShadow;`;
 // the room: pale above, dim below, and three soft boxes; `soft` blurs their edges
@@ -145,10 +146,10 @@ function glPainter(label: string): Painter | null {
   const BOXES = ([[-0.45, 0.75, 0.9], [0.75, -0.9, 0.55], [-1, -0.35, 0.35]] as V3[]).flatMap(d => { const u = unit(d), a = unit(cross([0, 0, 1], u)), b = cross(u, a); return [u, a, b].flatMap(q => REST.rows.map(r => dot(r, q))); });
   const draw: Painter['draw'] = (s, v) => {
     last = [s, v]; if (g.isContextLost()) return; const ratio = Math.min(2, devicePixelRatio || 1), w = Math.round(el.clientWidth * ratio), h = Math.round(el.clientHeight * ratio); if (!w || !h) return; if (el.width !== w || el.height !== h) { el.width = w; el.height = h; }
-    kit ??= build(); colors ??= read(); const k = kit, m = spin(v), o = offset(v), turn = columns(m), model = columns(REST.rows);
+    kit ??= build(); colors ??= read(); const k = kit, m = spin(v), o = offset(v), turn = columns(m), model = columns(REST.rows), at = v.near ?? AFAR;
     // the light, in the neck's own space, turned with the reader's turning
     const lv = BOXES.slice(0, 3), ls = [0, 1, 2].map(i => m[0][i] * lv[0] + m[1][i] * lv[1] + m[2][i] * lv[2]), L = unit([0, 1, 2].map(i => REST.rows[0][i] * ls[0] + REST.rows[1][i] * ls[1] + REST.rows[2][i] * ls[2]) as V3), A = unit(([1, 0, 0] as V3).map((x, i) => x - L[i] * L[0]) as V3), B = cross(L, A), light = [...A, ...B, ...L];
-    const all = (p: typeof k.solid) => { g.useProgram(p.p); g.uniformMatrix3fv(p.u('spin'), false, turn); g.uniform3fv(p.u('off'), o); g.uniformMatrix3fv(p.u('model'), false, model); g.uniform3fv(p.u('pivot'), PIVOT); g.uniformMatrix3fv(p.u('light'), false, light); g.uniform3f(p.u('mid'), 20, 0, -5); g.uniform3f(p.u('reach'), 250, 100, -260); g.uniform3fv(p.u('up'), REST.rows.map(r => r[2])); g.uniform3fv(p.u('box'), BOXES); for (const [n, c] of Object.entries(colors!)) if (p.u(n)) g.uniform3fv(p.u(n), c); };
+    const all = (p: typeof k.solid) => { g.useProgram(p.p); g.uniformMatrix3fv(p.u('spin'), false, turn); g.uniform3fv(p.u('off'), o); g.uniform3f(p.u('near_'), at.k, at.x, at.y); g.uniformMatrix3fv(p.u('model'), false, model); g.uniform3fv(p.u('pivot'), PIVOT); g.uniformMatrix3fv(p.u('light'), false, light); g.uniform3f(p.u('mid'), 20, 0, -5); g.uniform3f(p.u('reach'), 250, 100, -260); g.uniform3fv(p.u('up'), REST.rows.map(r => r[2])); g.uniform3fv(p.u('box'), BOXES); for (const [n, c] of Object.entries(colors!)) if (p.u(n)) g.uniform3fv(p.u(n), c); };
     // the map; the strips, the farthest first, since one is seen through another; a chord's shape; and once more, for its shadow, what is off the neck
     const corners: number[] = [], split = [0, 0, 0, 0], deep = (f: Face) => dot(m[2], f.p[0]) + dot(m[2], f.p[1]) + dot(m[2], f.p[2]), strips = s.faces.filter(f => f.kind === 1).map(f => [deep(f), f] as const).sort((a, b) => a[0] - b[0]).map(x => x[1]);
     [s.faces.filter(f => !f.kind), strips, s.faces.filter(f => f.kind === 2), strips.filter(f => f.fly)].forEach((fs, part) => { for (const f of fs) for (let i = 0; i < 3; i++) { const t = f.tear; corners.push(...f.p[i], ...(f.k ? f.k[i] : i === 0 ? [1, 0, 0] : i === 1 ? [0, 1, 0] : [0, 0, 1]), t ? t.i[i] : 0, t ? t.b[i] : 0, t ? t.lo : -9, t ? t.hi : 9, f.up ? 1 : 0, (f.lit || f.kind === 2 ? 1 : 0) + (f.rim ? 2 : 0), f.kind ? (f.film ? f.film[i] : 1) : 0, f.fade ?? 1, f.pale ?? 0); } split[part] = corners.length / 15; });

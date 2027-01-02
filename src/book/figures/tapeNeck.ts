@@ -19,12 +19,12 @@ import { bar, button, choice, frame, icon, ICON, readout, still } from './kit';
 import { lane, pastTuner, wire, type V3 } from './neckShape';
 import { ACROSS, MM, OUT, W, cross, neckPainter, onPage, seen, toScene, unit, type Face, type Mark, type Scene } from './neckPaint';
 import { NOTES, TRIS, mapIn } from './sheet3d';
-import { turnable } from './turning';
+import { inSpace, turnable } from './turning';
 import type { BookState } from './state';
 
 /** time: a strip each; then the tape goes back into the map and two chords are lit; the tuning; and four chords in a row */
 export const TURNS = LAST + 1, PAIR = TURNS + 1, TUNED = PAIR + 1, END = TUNED + 4;
-const PAUSE = 'M5.5 3.2v9.6M10.5 3.2v9.6', NEXT = 'M3.5 3.2L9.5 8L3.5 12.8M12.2 3.2v9.6', AHEAD = 'M3.2 8a4.8 4.8 0 1 0 1.5-3.5M3 2.5v3h3';
+const PAUSE = 'M5.5 3.2v9.6M10.5 3.2v9.6', NEXT = 'M3.5 3.2L9.5 8L3.5 12.8M12.2 3.2v9.6';
 const clamp = (x: number) => Math.min(1, Math.max(0, x)), smooth = (x: number) => { const t = clamp(x); return t * t * (3 - 2 * t); }, mix = (a: number, b: number, t: number) => a + (b - a) * t;
 const add = (a: V3, b: V3, k = 1): V3 => [a[0] + b[0] * k, a[1] + b[1] * k, a[2] + b[2] * k], mid = (a: V3, b: V3, t: number): V3 => [mix(a[0], b[0], t), mix(a[1], b[1], t), mix(a[2], b[2], t)], dot = (a: V3, b: V3) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2], far = (a: V3, b: V3) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
 const secs = (t: number) => [8, 6.5, 5.5, 5.5, 5.5, 5.5, 2.6, 1.8, 1.8, 1.8][Math.floor(t)] ?? 1.5;
@@ -183,14 +183,13 @@ export function tapeOnNeck(st: BookState, p: Record<string, string>): HTMLElemen
   const kindSaid = (c: string) => `${c.endsWith('m') ? '▼' : '▲'} ${c}`, rootOf = (c: string) => { const x = lowOf(c)[0].q.map(({ s, f }) => TUNING[s] + f); return x.find(m => mod(m, 12) === pcOf(chordOf(c)!.notes[0]))!; };
   const roundSaid = (k: number) => { const c = PROGRESSION[k], at = lowOf(c)[0], was = k ? rootOf(c) - rootOf(PROGRESSION[k - 1]) : 0, step = `${kindSaid(c)}, the ${numeralOf(KEY, ROUNDS[k].root, ROUNDS[k].q)}`; return `${k ? `${was > 0 ? 'Up a 4th' : 'Down a 5th'} to ${step}` : `In ${KEY.tonic}, on the lower strings, where a triangle keeps its shape: ${step}`}. ${inOrder(c).join(' ')} low to high, ${low(c, chordOf(c)!.formula).join(' ')}, the ${INVERSION[inv(c)]}: strings ${at.q.map(y => TUNING.length - y.s).join(' ')}, frets ${at.q.map(y => y.f).join(' ')}.${k === ROUNDS.length - 1 ? ' On the map each root is one step left of the last.' : ''}`; };
   const chordSaid = (c: string) => { const many = placesOf(c).length, k = inv(c), minor = c.endsWith('m'); return `${minor ? '▼ Minor' : '▲ Major'}: ${c} is ${inOrder(c).join(' ')}, low to high, ${low(c, chordOf(c)!.formula).join(' ')}. Its ${PLACES[k]} is lowest: the ${INVERSION[k]}, as in every ${minor ? '▼' : '▲'} on the neck. ${many ? `Here it is in ${many === 1 ? 'one place' : `${many} places`}` : 'Its places are higher up the neck'}.`; };
-  const view = () => ({ yaw: hand.yaw, pitch: hand.pitch }), draw = () => { paint.draw(sceneAt(t, litNow(), paint.fine), view()); chords.el.classList.toggle('book-wait', !done()); say(); const v = String(Math.round(t * 100)); if (slide.value !== v) slide.value = v; front.hidden = Math.hypot(hand.yaw, hand.pitch) < 0.02; };
+  const view = () => ({ yaw: hand.yaw, pitch: hand.pitch, near: hand.near }), draw = () => { paint.draw(sceneAt(t, litNow(), paint.fine), view()); chords.el.classList.toggle('book-wait', !done()); say(); const v = String(Math.round(t * 100)); if (slide.value !== v) slide.value = v; space.sync(); };
   // it moves by the clock and draws only while something moves and it is on screen
   const step = (ms: number) => { raf = 0; const dt = Math.min(0.05, (ms - then) / 1000); then = ms; if (goal !== null) { const k = nowIn(t); t = goal < t ? Math.max(goal, t - dt * 4) : Math.min(goal, Math.floor(t) + 1, t + dt / secs(t)); if (nowIn(t) > k && goal > 0) sound(nowIn(t)); if (t === goal) { goal = null; label(); } }
-    hand.run(dt); if (home) { const k = Math.exp(-dt * 7), y = Math.atan2(Math.sin(hand.yaw), Math.cos(hand.yaw)); hand.yaw = y * k; hand.pitch *= k; if (Math.hypot(hand.yaw, hand.pitch) < 0.01 || still()) { hand.home(); home = false; } } draw(); if (goal !== null || hand.moving() || home) kick(false); };
+    hand.run(dt); draw(); if (goal !== null || hand.moving()) kick(false); };
   const kick = (fresh = true) => { if (raf || !onScreen) return; if (fresh) then = performance.now(); raf = requestAnimationFrame(step); };
   const go = (to: number) => { if (still()) { const k = nowIn(t); t = to; goal = null; if (nowIn(t) > k) sound(nowIn(t)); } else goal = to; label(); draw(); kick(); };
   const play = button('Tape it on', ICON.play, () => { if (goal !== null) { goal = null; label(); return; } const over = done(); if (over) { picked = null; chords.set(''); } go(over ? 0 : still() ? Math.floor(t) + 1 : END); }, { cls: 'book-btn-play' }), next = button('Next strip', NEXT, () => go(Math.min(END, Math.floor(goal ?? t) + 1)));
-  let home = false; const front = button('Front view', AHEAD, () => { home = true; kick(); }, { cls: 'book-neck-front' });
   const label = () => { const run = goal !== null; play.querySelector('span')!.textContent = run ? 'Pause' : done() ? 'Start again' : t > 0 ? 'Go on' : 'Tape it on'; play.querySelector('svg')!.replaceWith(icon(run ? PAUSE : ICON.play)); next.querySelector('span')!.textContent = ['Two chords', 'Tune it', ...PROGRESSION.map((_, i) => (i ? 'Next chord' : 'First chord'))][Math.min(END - 1, Math.floor(goal ?? t)) - TURNS] ?? 'Next strip'; (next as HTMLButtonElement).disabled = done(); };
   const slide = H('input', { type: 'range', min: 0, max: END * 100, value: 0, 'aria-label': 'The strips, from the map to the neck' }) as HTMLInputElement; slide.addEventListener('input', () => { goal = null; t = Number(slide.value) / 100; label(); draw(); });
   const pick = (c: string) => { picked = c; goal = null; t = END; chords.set(c); label(); draw(); const q = placesOf(c)[0]; if (q) hear(q.q); }, chords = choice('Chord', CHORDS.map((c): [string, string] => [c, c]), picked ?? '', pick);
@@ -199,9 +198,9 @@ export function tapeOnNeck(st: BookState, p: Record<string, string>): HTMLElemen
     const near = (a: Pt, b: Pt) => { const d = [b[0] - a[0], b[1] - a[1]], k = clamp(((x - a[0]) * d[0] + (y - a[1]) * d[1]) / (d[0] ** 2 + d[1] ** 2 || 1)); return Math.hypot(a[0] + k * d[0] - x, a[1] + k * d[1] - y); }, inside = (c: Pt[]) => { const s = c.map((a, i) => { const b = c[(i + 1) % 3]; return (b[0] - a[0]) * (y - a[1]) - (b[1] - a[1]) * (x - a[0]); }); return s.every(q => q >= 0) || s.every(q => q <= 0); };
     const lit = litNow(); if (lit) { const on = t >= TUNED - 0.1 && lit.on.find(s => { const c = s.q.map(q => flat(spotAt(q))); return inside(c) || c.some((a, i) => near(a, c[(i + 1) % 3]) < 9); }); if (on) { hear(on.q); return; } }
     if (!done()) return; const hit = sceneAt(t, lit, false).faces.filter(f => f.kind === 0 && inside(f.p.map(flat)))[0]; if (hit?.name) pick(hit.name); };
-  const hand = turnable(el, { limit: () => [-1.5, 1.5], kick: () => { home = false; kick(); }, click });
+  const hand = turnable(el, { limit: () => [-1.5, 1.5], kick: () => kick(), click }), space = inSpace(el, hand);
   if (typeof IntersectionObserver === 'function') new IntersectionObserver(es => { onScreen = es.at(-1)!.isIntersecting; if (onScreen) { paint.stale(); kick(); } else setTimeout(() => { if (!el.isConnected) paint.free(); }, 1000); }).observe(el);
   if (typeof ResizeObserver === 'function') new ResizeObserver(() => kick()).observe(el); matchMedia?.('(prefers-color-scheme: dark)').addEventListener?.('change', () => { paint.stale(); kick(); });
   draw();
-  return frame('book-fig-tape', el, bar(play, next, H('label', { class: 'book-torus-way' }, H('span', {}, 'Map'), slide, H('span', {}, 'Neck'))), bar(chords.el, front), out);
+  return frame('book-fig-tape', space.el, bar(play, next, H('label', { class: 'book-torus-way' }, H('span', {}, 'Map'), slide, H('span', {}, 'Neck'))), bar(chords.el), out);
 }
