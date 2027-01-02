@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 // The release log and what is shown of it (F140, DO-22).
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { PRIVACY, releaseCard, RELEASES, unseen } from '../src/view/releases';
 import { lacks, SAYS } from '../src/view/smallScreen';
@@ -32,6 +32,11 @@ describe('the release log (F140, DO-22)', () => {
     const sizes = SAYS.screen[1].match(/\d+ × \d+/g)!; expect(sizes).toHaveLength(2); for (const x of sizes) expect(s).toContain(x);
     // (an iPad of 10.9 inches, 1180 × 820, sideways under its browser's bars, is let in; a 10.2-inch one, 1080 wide, is not)
     expect(lacks(1180, 820 - 110, 820, 1180, true)).toBe(null); expect(lacks(1080, 810 - 110, 810, 1080, true)).not.toBe(null);
+  });
+  it('the README shows pictures that are there, each with words for who cannot see it, and light enough to load; none is left over (F407)', () => {
+    const t = readFileSync('README.md', 'utf8'), shown = [...t.matchAll(/!\[([^\]]*)\]\((docs\/images\/[^)]+)\)/g)].map(m => [m[2], m[1]]), framed = [...t.matchAll(/<img src="(docs\/images\/[^"]+)"[^>]*alt="([^"]*)"/g)].map(m => [m[1], m[2]]), all = [...shown, ...framed];
+    expect(all.length).toBe([...t.matchAll(/docs\/images\//g)].length); for (const [f, alt] of all) { expect(alt.length, f).toBeGreaterThan(30); expect(statSync(f).size, f).toBeLessThan(5e6); } expect(all.reduce((n, [f]) => n + statSync(f).size, 0)).toBeLessThan(9e6);
+    expect(readdirSync('docs/images').filter(f => f.endsWith('.webp')).sort()).toEqual(all.map(([f]) => f.split('/').pop()).sort());
   });
   it('the number of songs is the number there are, here and in the README', () => { const n = new Set(SONGS.flatMap(s => s.title ?? [])).size; for (const f of ['RELEASES.md', 'README.md']) for (const m of readFileSync(f, 'utf8').matchAll(/(\d+) songs/g)) expect(Number(m[1]), f).toBe(n); });
   it('is news only to someone who was here before, and once', () => {

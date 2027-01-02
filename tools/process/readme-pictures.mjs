@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // The README's pictures, taken anew: bin/shot --readme [name,name…] (all without a name). Each is a state a user can reach, on
-// a 1440 × 900 screen at Intermediate, in WebKit, drawn at twice its size; saved under docs/images/. The torus is a short
-// animation: the 3D figure of the book, rolled up frame by frame with its own slider (put together with ffmpeg).
+// a 1440 × 900 screen at Intermediate, in WebKit, drawn at twice its size; saved under docs/images/. Three are
+// animated, each a figure of the book: a string, and the two in 3D, taken frame by frame (needs ffmpeg, and cwebp and img2webp from libwebp).
 import { execFileSync } from 'node:child_process';
 import { mkdtempSync, statSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -10,36 +10,72 @@ import { ROOT } from './lib.mjs';
 
 const OUT = join(ROOT, 'docs', 'images');
 const genre = async (pg, name) => { await pg.locator('aside.panel .pane:not([hidden]) details.genre > summary', { hasText: name }).click(); await pg.waitForTimeout(300); };
-/** name: the file; at: the address; go: what is clicked first; part: the piece of the screen, else all of it */
+/** name: the file; at: the address; go: what is clicked first; part: a piece of the screen, else all of it */
 const PICTURES = [
-  { name: 'key-view', at: '/?row=C_Am7_Dm7.2_G7.2_C_F_G7_C_end#0', go: async pg => { await pg.click('.cslot[data-i="6"]'); await pg.waitForTimeout(500); await pg.locator('.chordbox input.cinput').nth(1).fill('C'); await pg.keyboard.press('Enter'); await pg.waitForTimeout(500); await pg.locator('button:visible', { hasText: /^Transition$/ }).first().click(); } },
+  { name: 'connected', at: '/?row=C_Em7_Fmaj7_Fm6_C_A7_Dm7.2_G7.2_C_end#0', go: async pg => { await pg.click('.cslot[data-i="3"]'); } },
+  { name: 'transition', at: '/?row=C_Am7_Dm7.2_G7.2_C_F_G7_C_end#0', go: async pg => { await pg.click('.cslot[data-i="6"]'); await pg.waitForTimeout(500); await pg.locator('.chordbox input.cinput').nth(1).fill('C'); await pg.keyboard.press('Enter'); await pg.waitForTimeout(500); await pg.locator('button:visible', { hasText: /^Transition$/ }).first().click(); await pg.locator('button:visible', { hasText: /^Composer/ }).first().click(); await pg.waitForTimeout(500); }, part: { x: 20, y: 130, width: 1402, height: 758 } },
   { name: 'songs', at: '/#9m', go: async pg => { await pg.click('.keyname'); await pg.waitForTimeout(400); const g = pg.locator('aside.panel .pane:not([hidden]) details.genre').first(); await g.locator('.prow', { hasText: 'Stairway' }).locator('.takeb').click(); await pg.waitForTimeout(400); if (!(await pg.locator('.cslot').first().isVisible())) await pg.locator('button:visible', { hasText: /^Composer/ }).first().click(); await pg.waitForTimeout(600); await pg.locator('aside.panel details.genre[open]').evaluate(e => e.scrollIntoView({ block: 'start' })); } },
-  { name: 'composer', at: '/?row=x2_C_G_Am_F_end_Dm7.3h_G7.4h_Cmaj7_Am7#0', go: async pg => { await pg.click('.cslot[data-i="5"]'); await pg.waitForTimeout(500); await pg.click('.cg-view [aria-label^="More"]'); } },
+  { name: 'composer', at: '/?row=x2_C_G_Am_F_end_Dm7.3h_G7.4h_Cmaj7_Am7#0', go: async pg => { await pg.click('.cslot[data-i="5"]'); await pg.waitForTimeout(500); await pg.click('.cg-view [aria-label^="More"]'); } , part: { x: 20, y: 130, width: 1024, height: 516 } },
   { name: 'blues-view', at: '/?view=blues&row=A7_D7_A7_A7_D7_D7_A7_A7_E7_D7_A7_E7&feel=shuffle&chord=A7&to=D7#A' },
-  { name: 'book-view', at: '/?kb=book:ch24#0', go: async pg => { await pg.locator('.book-fig-shared-tritone, .book-fig:has-text("D♭7")').first().evaluate(e => e.scrollIntoView({ block: 'center' })); } },
 ];
 
-async function torus(pg, base) {
-  const dir = mkdtempSync(join(tmpdir(), 'torus-')); await pg.goto(base + '/?kb=circle#0'); const c = pg.locator('.book-fig-torus canvas').first(); await c.waitFor(); await pg.waitForTimeout(1500);
-  const FRAMES = 60, ease = x => x * x * (3 - 2 * x);
-  for (let i = 0; i <= FRAMES; i++) {
-    await pg.locator('.book-fig-torus input[type=range]').evaluate((e, v) => { e.value = String(v); e.dispatchEvent(new Event('input', { bubbles: true })); }, Math.round(1000 * ease(i / FRAMES)));
-    await pg.waitForTimeout(60); await c.screenshot({ path: join(dir, `f${String(i).padStart(3, '0')}.png`) });
-  }
-  // held flat for a moment, rolled up, held as a torus, and back
-  const file = join(OUT, 'torus.gif');
-  execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-framerate', '18', '-i', join(dir, 'f%03d.png'), '-filter_complex',
-    '[0:v]scale=760:-1:flags=lanczos,split[a][b];[b]reverse[r];[a]tpad=start_mode=clone:start_duration=1:stop_mode=clone:stop_duration=2[f];[f][r]concat=n=2:v=1,split[x][y];[x]palettegen=max_colors=128[p];[y][p]paletteuse=dither=none:diff_mode=rectangle', file]);
-  return file;
+/** the two moving pictures: a figure of the book, its slider taken from place to place, with a line under it saying what is seen. They
+ *  are animated pictures and not films, since GitHub plays no film by itself in a README. One step: what is said, the slider's
+ *  place at its end, how long it takes to get there, and how long it is held there, in seconds */
+const LOOPS = [
+  { name: 'torus', at: '/?kb=circle#0', fig: '.book-fig-torus', ease: true, steps: [
+    ['The map, flat: 5ths to the right, major 3rds up', 0, 0, 1.4],
+    ['Top and bottom rows are the same notes: it rolls into a tube', 500, 2.6, 0.9],
+    ['The two ends of the tube are the same notes too', 760, 1.6, 0],
+    ['A torus: every note and every chord, and no edge anywhere', 1000, 1.8, 2.2],
+    ['And flat again', 0, 2.2, 0]] },
+  { name: 'map-on-neck', at: '/?kb=book:ch08#0', fig: '.book-fig-tape', steps: [
+    ['The map, and the neck of a guitar', 0, 0, 1.2],
+    ['Turn the map over, as you turn a page', 100, 1.6, 0.5],
+    ['Tuned all in 4ths, it goes on the neck like tape', 200, 4, 0.2],
+    ['Tuned all in 4ths, it goes on the neck like tape', 500, 4.2, 0.3],
+    ['Up a 4th at each string: by name, falling by 5ths', 600, 3.2, 1],
+    ['Up a major 3rd at each string, one fret back each time', 700, 2.2, 1],
+    ['Two triangles of the map: A and F♯m', 800, 1, 0.8],
+    ['Strings 1 and 2, tuned as a guitar has them: E and B', 900, 2.6, 1],
+    ['Up by 4ths: now it steps up a fret, from string 3 to 2', 1000, 2.2, 1.1],
+    ['Up by major 3rds: there it stays on its fret', 1100, 2.2, 1.6]] },
+];
+const WIDE = 760, FPS = 15;
+/** the frames, each with its time in milliseconds, as one moving picture that begins again */
+function moving(name, dir, frames) {
+  const file = join(OUT, `${name}.webp`); for (const [f] of frames) execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-i', f, '-vf', `scale=${WIDE}:-2:flags=lanczos`, f.replace('.png', '-s.png')]);
+  execFileSync('img2webp', ['-loop', '0', '-lossy', '-q', '60', '-m', '6', ...frames.flatMap(([f, ms]) => ['-d', String(Math.round(ms)), f.replace('.png', '-s.png')]), '-o', file], { stdio: 'ignore' });
+  console.log(`  ${frames.length} frames, ${(frames.reduce((t, x) => t + x[1], 0) / 1000).toFixed(1)} s, in ${dir}`); return file;
+}
+async function loop(pg, base, { name, at, fig, steps, ease }) {
+  const dir = mkdtempSync(join(tmpdir(), `${name}-`)), smooth = x => (ease ? x * x * (3 - 2 * x) : x); await pg.goto(base + at); await pg.locator(`${fig} canvas`).waitFor(); await pg.click('button[data-level="intermediate"]'); await pg.waitForTimeout(800);
+  await pg.addStyleTag({ content: `${fig} .book-space-ctl { display: none !important; } ${fig} .readme-says { margin: 0; padding: 10px 4px 12px; text-align: center; white-space: nowrap; font: 600 16px/1.3 Inter, system-ui, sans-serif; color: var(--ink); background: var(--map-bg); } ${fig} .book-space { background: var(--map-bg); } ${fig} .book-space > canvas { border-radius: 0 !important; }` });
+  await pg.locator(`${fig} .book-space`).evaluate(e => { const p = document.createElement('p'); p.className = 'readme-says'; e.append(p); }); const box = pg.locator(`${fig} .book-space`), frames = []; let was = 0;
+  const shoot = async (says, v, ms) => { await pg.evaluate(([fig, says, v]) => { document.querySelector(`${fig} .readme-says`).textContent = says; const e = document.querySelector(`${fig} input[type=range]`); e.value = String(v); e.dispatchEvent(new Event('input', { bubbles: true })); }, [fig, says, v]); await pg.evaluate(() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)))); const f = join(dir, `f${String(frames.length).padStart(4, '0')}.png`); await box.screenshot({ path: f }); frames.push([f, ms]); };
+  for (const [says, to, secs, hold] of steps) { const n = Math.round(secs * FPS); for (let i = 1; i <= n; i++) await shoot(says, Math.round(was + (to - was) * smooth(i / n)), 1000 / FPS); if (hold) { if (n) frames[frames.length - 1][1] += hold * 1000; else await shoot(says, to, hold * 1000); } was = to; }
+  return moving(name, dir, frames);
+}
+
+/** the book's first figure: a string drawn aside, let go, and swinging, on a clock moved on by hand, and shown slowed so that its ways are seen */
+async function string(pg, base) {
+  const dir = mkdtempSync(join(tmpdir(), 'string-')), frames = []; await pg.clock.install(); await pg.goto(base + '/?kb=book:ch01#0'); const fig = pg.locator('div.book-fig-string').first(); await pg.clock.runFor(3000); await fig.waitFor();
+  await pg.addStyleTag({ content: 'div.book-fig-string { padding: 12px 10px; background: var(--map-bg); } .book-fig-string .book-controls { display: none !important; } .book-fig-string .readme-says { margin: 0; padding: 16px 0 4px; text-align: center; white-space: nowrap; font: 600 16px/1.3 Inter, system-ui, sans-serif; color: var(--ink); }' });
+  await fig.evaluate(e => { const p = document.createElement('p'); p.className = 'readme-says'; p.textContent = 'One string, swinging in many ways at once'; e.append(p); e.scrollIntoView({ block: 'center' }); }); await pg.waitForTimeout(500); await pg.clock.pauseAt(await pg.evaluate(() => Date.now() + 1000));
+  const b = await fig.locator('svg').first().boundingBox(), x = b.x + b.width * 0.24, y = b.y + b.height / 2, shoot = async ms => { const f = join(dir, `f${String(frames.length).padStart(4, '0')}.png`); await fig.screenshot({ path: f, animations: 'allow' }); frames.push([f, ms]); };
+  await shoot(500); await pg.mouse.move(x, y); await pg.mouse.down(); for (let i = 1; i <= 10; i++) { await pg.mouse.move(x, y - 5 * i); await pg.clock.runFor(67); await shoot(67); } frames[frames.length - 1][1] = 500; await pg.mouse.up();
+  for (let i = 0; i < 70; i++) { await pg.clock.runFor(26); await shoot(60); }
+  return moving('string', dir, frames);
 }
 
 export async function readmePictures(playwright, base, only) {
   const browser = await playwright.webkit.launch(), page = async () => { const c = await browser.newContext({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 2, colorScheme: 'light' }); await c.addInitScript(() => localStorage.setItem('tonnetz-tour', '1')); return c.newPage(); };
   const told = f => console.log(`${f}  ${Math.round(statSync(f).size / 1024)} KB`), wanted = n => !only.length || only.includes(n);
   for (const p of PICTURES.filter(p => wanted(p.name))) {
-    const pg = await page(), file = join(OUT, p.name + '.png'); pg.setDefaultTimeout(8000); await pg.goto(base + p.at); await pg.waitForSelector('.mapwrap svg'); await pg.click('button[data-level="intermediate"]'); await pg.waitForTimeout(900);
-    if (p.go) await p.go(pg); await pg.waitForTimeout(700); await pg.mouse.move(720, 2); await pg.waitForTimeout(300); await pg.screenshot({ path: file }); told(file); await pg.close();
+    const pg = await page(), file = join(OUT, p.name + '.webp'), raw = join(mkdtempSync(join(tmpdir(), 'picture-')), 'p.png'); pg.setDefaultTimeout(8000); await pg.goto(base + p.at); await pg.waitForSelector('.mapwrap svg'); await pg.click('button[data-level="intermediate"]'); await pg.waitForTimeout(900);
+    if (p.go) await p.go(pg); await pg.waitForTimeout(700); await pg.mouse.move(720, 2); await pg.waitForTimeout(300); await pg.screenshot({ path: raw, ...(p.part ? { clip: p.part } : {}) }); execFileSync('cwebp', ['-quiet', '-q', '86', '-m', '6', '-sharp_yuv', raw, '-o', file]); told(file); await pg.close();
   }
-  if (wanted('torus')) told(await torus(await page(), base));
+  for (const l of LOOPS.filter(l => wanted(l.name))) told(await loop(await page(), base, l));
+  if (wanted('string')) told(await string(await page(), base));
   await browser.close();
 }
