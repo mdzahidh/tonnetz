@@ -17,6 +17,8 @@ export const pointAt = ({ s, f }: Spot): Pt => { const b = ROOT.f - (f - stepAt(
 export const inFourths = ([a, b]: Pt): Spot => ({ s: ROOT.s + b - a, f: ROOT.f - b });
 /** the spot of a point; null where the neck has no such string */
 export const spotAt = (p: Pt): Spot | null => { const { s, f } = inFourths(p); return s < 0 || s >= TUNING.length ? null : { s, f: f + stepAt(s) }; };
+/** a walk on the map from the spot `from` on the low string, `step` at a time, one string on each time: where each of its notes is were every string a 4th from the next, and as tuned (F405) */
+export const walk = (from: number, step: Pt): { p: Pt; was: Spot; now: Spot }[] => { const [a, b] = pointAt({ s: 0, f: from }); return TUNING.map((_, k) => { const p: Pt = [a + k * step[0], b + k * step[1]]; return { p, was: inFourths(p), now: spotAt(p)! }; }); };
 /** a triangle's three spots between the nut and the last fret, low string to high; null where one is off the neck */
 export const triSpots = (kind: TriKind, a: number, b: number, last: number): Spot[] | null => {
   const q = tri(kind, a, b).map(spotAt); return q.every(x => !!x && x.f >= 0 && x.f <= last) ? (q as Spot[]).sort((x, y) => x.s - y.s) : null; };

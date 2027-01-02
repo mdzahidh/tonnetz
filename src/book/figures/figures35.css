@@ -147,7 +147,7 @@
 /* tape-on-neck: the map, its strips and the neck in space */
 .book-fig-tape .book-space > :is(canvas, svg) { display: block; width: 100%; height: auto; aspect-ratio: 560 / 476; cursor: grab; touch-action: pan-y; border-radius: 8px; }
 .book-fig-tape .book-btn-play { min-width: 128px; }
-.book-fig-tape .book-wait { visibility: hidden; }
+.book-fig-tape .book-figbar:has(> .book-wait) { display: none; }
 /* a drawing in space, and its own controls in its corner (F401) */
 .book-space { position: relative; }
 .book-space-ctl { position: absolute; right: 8px; top: 8px; display: flex; gap: 6px; }
@@ -166,5 +166,9 @@
 .book-mapneck .mn-n.root.dn circle { fill: var(--min-lit); }
 .mn-t.pale:is(polygon) { fill-opacity: .42; }
 .mn-bar { stroke: var(--mv-from); stroke-width: 5; stroke-linecap: round; }
+.mn-arrow { fill: none; stroke: var(--mv-from); stroke-width: 5; }
+.mn-head { fill: var(--mv-from); }
+.book-mapneck .mn-n.step circle { fill: var(--mv-from); stroke: var(--mv-from); }
+.book-mapneck .mn-n.step text { fill: var(--on-ink); }
 .mn-post { font-weight: 800; text-anchor: middle; fill: var(--map-ink); }
 .mn-post.other { fill: #b3261e; }
