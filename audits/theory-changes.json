@@ -9,5 +9,6 @@
   {"why":"F393: a new figure, the map wound round the neck; nothing else answers otherwise","parts":{"the book’s figures":3}},
   {"why":"F394: the same figure in 3D: it starts at fret 3, so it says fewer places; nothing else answers otherwise","parts":{"the book’s figures":3}},
   {"why":"F396: the figure's map carries the torus's own spellings; nothing else answers otherwise","parts":{"the book’s figures":3}},
-  {"why":"F398: the figure closes with A and F♯m falling flat, then vi ii V I of F on the lower strings; asked for 2027-01-01","parts":{"the book’s figures":3}}
+  {"why":"F398: the figure closes with A and F♯m falling flat, then vi ii V I of F on the lower strings; asked for 2027-01-01","parts":{"the book’s figures":3}},
+  {"why":"F400: the flat figure map-on-neck is removed, the 3D one stays; asked for 2027-01-01","parts":{"the book’s figures":9}}
 ]

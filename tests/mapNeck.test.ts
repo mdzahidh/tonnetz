@@ -1,14 +1,13 @@
-// Where the map lies on the neck (models/mapNeck.ts, F390, KB-23): every spot one point, every step what it is called, and the picture on its frets.
+// Where the map lies on the neck (models/mapNeck.ts, F390, KB-23): every spot one point, every step what it is called, and the 3D picture of it.
 import { describe, expect, it } from 'vitest';
 import { fret, mod, tri } from '../src/core/cd';
 import { TUNING } from '../src/models/pitch';
 import { pcOf } from '../src/models/note';
 import { chordOf } from '../src/models/chordText';
-import { CHAIN, LAST, STRIP, TURN, allFourths, inversionOf, pointAt, spotAt, stepAt, stripAt, stripNames, triSpots, turnNames, turnSpot } from '../src/models/mapNeck';
+import { CHAIN, LAST, STRIP, TURN, allFourths, inversionOf, pointAt, spotAt, stepAt, stripNames, triSpots, turnNames, turnSpot } from '../src/models/mapNeck';
 import { END, PAIR, PAIRED, PROGRESSION, TAPE, TUNED, TURNS, laidAt, litAt, lowOf, mapAt, placesOf, sceneAt, tapeAt } from '../src/book/figures/tapeNeck';
 import { ACROSS, HT, OUT, W, laid, seen, toScene, type Mark } from '../src/book/figures/neckPaint';
 import { OUTLINE, lane, neckMesh, pastTuner, postOf, wire } from '../src/book/figures/neckShape';
-import { strip } from '../src/book/figures/mapNeck';
 
 const SPOTS = TUNING.flatMap((_, s) => Array.from({ length: 25 }, (_, f) => ({ s, f })));
 describe('the map on the neck', () => {
@@ -27,12 +26,8 @@ describe('the map on the neck', () => {
   });
   it('a fret is five neighbors in one row of 5ths: each of its notes sounds on its strings, spelled a 5th from the last, and lies where the map has it', () => {
     expect(stripNames(0)).toEqual(['G', 'D', 'A', 'E', 'B']); expect(stripNames(1)).toEqual(['A♭', 'E♭', 'B♭', 'F', 'C']); expect(stripNames(6)).toEqual(['D♭', 'A♭', 'E♭', 'B♭', 'F']);
-    expect(STRIP.flat().sort()).toEqual([0, 1, 2, 3, 4, 5]); const [a0, b0] = stripAt(0); expect(stripAt(3)).toEqual([a0 - 3, b0]); expect(stripAt(1)).toEqual([a0 - 1, b0 - 1]);
-    for (let f = 0; f <= 12; f++) { const [a, b] = stripAt(f), ns = stripNames(f); ns.forEach((n, i) => { expect(fret([a + i, b])).toBe(pcOf(n)); for (const s of STRIP[i]) expect(mod(TUNING[s] + f, 12)).toBe(pcOf(n)); if (i) expect('CGDAEBF'.indexOf(n[0])).toBe(('CGDAEBF'.indexOf(ns[i - 1][0]) + 1) % 7); }); }
-  });
-  it('laid, each note is on its own string between its frets; turned a quarter, its first note on top', () => {
-    for (let f = 0; f <= 12; f++) { const start = strip(f, 0), laid = strip(f, 1), all = [...laid.four, ...laid.end]; expect(start.turn).toBe(0); expect(laid.turn).toBe(90); expect(start.four.map(q => q[0])).toEqual([...start.four.map(q => q[0])].sort((x, y) => x - y));
-      expect(new Set(all.map(q => q[0].toFixed(3))).size).toBe(1); const ys = [laid.end[0], laid.end[1], ...laid.four].map(q => q[1]), steps = ys.slice(1).map((y, i) => y - ys[i]); for (const d of steps) expect(d).toBeCloseTo(steps[0], 6); expect(steps[0]).toBeGreaterThan(20); }
+    expect(STRIP.flat().sort()).toEqual([0, 1, 2, 3, 4, 5]); const from = (f: number) => pointAt({ s: STRIP[0][0], f }), [a0, b0] = from(0); expect(from(1)).toEqual([a0 - 1, b0 - 1]); expect(fret(from(3))).toBe(fret([a0 - 3, b0]));      // (one row down a fret; three frets up, the row it began on, three 5ths to the left)
+    for (let f = 0; f <= 12; f++) { const [a, b] = from(f), ns = stripNames(f); ns.forEach((n, i) => { expect(fret([a + i, b])).toBe(pcOf(n)); for (const s of STRIP[i]) expect(mod(TUNING[s] + f, 12)).toBe(pcOf(n)); if (i) expect('CGDAEBF'.indexOf(n[0])).toBe(('CGDAEBF'.indexOf(ns[i - 1][0]) + 1) % 7); }); }
   });
   it('a triangle on the neck, across any three strings, is the same inversion, low to high: major 5 1 3, the second; minor ♭3 5 1, the first; any other close form has a minor 3rd between two strings', () => {
     expect([inversionOf('up'), inversionOf('dn')]).toEqual([2, 1]);

@@ -111,9 +111,6 @@ Name your open strings from the G string down: G, D, A, E. On the map that is a 
 
 Every fret is such a strip. The 1st fret is the one a half step up, A♭ E♭ B♭ F C, and on the map it lies one row down. Three frets up you are back on the row you began on, three 5ths to the left.
 
-::figure map-on-neck
-  > The map, and under it a maple neck. Press "Next fret": a strip of five neighbors is picked up, turned a quarter and laid across the strings, four notes from the G string down and its end on the top two. "Lay the frets" does all of them, up to the 12th. Then pick a chord, or click a triangle, to see it on the map and on the neck, and click a shape on the neck to hear it.
-
 There is one kink. Down the strings every step is a 5th on the map, E to B and then G to D to A to E, but from B to G it is not: those two strings are a major 3rd apart, where all the others are a 4th. That is where the strip is cut.
 
 **Without the kink, the neck is one long strip of the map.** Imagine for a moment every string a 4th from the next. The top two would be C and F. Now go down across the 3rd fret from the top string: A♭ E♭ B♭ F C G. That G on the low string is also the note the top string has one fret back, so the walk goes on there: G D A E B F♯. Fret by fret it never breaks. So you could tear the map's band of triangles out along one row of 5ths, like clear tape, and tape it on: across one fret, torn off at the low string, and on from the top string one fret back.

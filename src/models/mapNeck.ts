@@ -24,8 +24,6 @@ export const triSpots = (kind: TriKind, a: number, b: number, last: number): Spo
 /** one fret is one strip of a row of 5ths, five neighbors long (F392): from the G string down four of them, then its end, the last of the four once more and
  *  the fifth, on the top two strings. Each of the strip's notes, in the row's order, with the strings it lies on */
 export const STRIP: readonly (readonly number[])[] = [[3], [2], [1], [0, 5], [4]];
-/** where fret f's strip starts on the map: each fret one row down and one 5th back; three rows down is the row it began on, so it is kept in rows 0, −1, −2 */
-export const stripAt = (f: number): Pt => { const [a, b] = pointAt({ s: STRIP[0][0], f: 0 }); return [a - f, b - (f % 3)]; };
 /** a run of 5ths from a fret's note on, spelled as the 5ths they are, with the fewest sharps or flats */
 function fifths(midi: number, n: number): string[] {
   const pc = mod(midi, 12), run = (from: string) => Array.from({ length: n - 1 }).reduce<string[]>(l => [...l, spellUp(l[l.length - 1], 4, mod(-FOURTH, 12))], [from]), marks = (l: string[]) => l.join('').replace(/[A-G]/g, '').length;
