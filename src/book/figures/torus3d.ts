@@ -9,7 +9,7 @@ import { plainName } from '../../models/note';
 import type { Level } from '../book';
 import { bar, button, choice, frame, icon, ICON, readout, still, svgBox } from './kit';
 import { camera, covered, glPainter, holding, NOTES, onSheet, project, rimOf, seen, surface, TRIS, type Painter, type Shot, type V3, type View, type Way } from './sheet3d';
-import { inSpace, turnable } from './turning';
+import { inSpace, lapse, turnable } from './turning';
 import type { BookState } from './state';
 
 const PAUSE = 'M5.5 3.2v9.6M10.5 3.2v9.6', LABEL = 'The map of the app, twelve 5ths across and three major 3rds up, rolling up into a tube and then a ring. Arrow keys turn it.';
@@ -52,9 +52,9 @@ export function torus3d(_st: BookState | null, p: Record<string, string>, _level
   const draw = () => { const at = t; paint.draw(now(), aspect => shot(at, aspect)); say(); space.sync(); if (slide.value !== String(Math.round(t * 1000))) slide.value = String(Math.round(t * 1000)); };
   // it moves by the clock and draws only while something moves and it is on screen
   const step = (at: number) => {
-    raf = 0; const dt = Math.min(0.05, (at - then) / 1000); then = at;
+    raf = 0; const dt = Math.min(0.05, (at - then) / 1000), took = lapse(at - then); then = at;
     if (goal !== null) { const d = goal - t, m = dt / (2 * SECS); t = Math.abs(d) <= m ? goal : t + Math.sign(d) * m; if (t === goal) { goal = null; label(); } }
-    hand.run(dt);
+    hand.run(took);
     draw(); if (goal !== null || hand.moving()) kick(false);
   };
   const kick = (fresh = true) => { if (raf || !onScreen) return; if (fresh) then = performance.now(); raf = requestAnimationFrame(step); };

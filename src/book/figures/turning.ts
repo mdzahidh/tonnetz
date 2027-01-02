@@ -13,8 +13,10 @@ const kept = ({ k, x, y }: Near): Near => { const c = Math.max(LEAST, Math.min(M
 /** `by` times as near, the point (x, y) of the picture staying where it is */
 export const nearer = (n: Near, by: number, x = 0, y = 0): Near => { const k = Math.max(LEAST, Math.min(MOST, n.k * by)), q = k / n.k; return kept({ k, x: x - (x - n.x) * q, y: y - (y - n.y) * q }); };
 
-export interface Turning { yaw: number; pitch: number; near: Near; /** go on for dt seconds after a throw, or on the way to where it was asked to go */ run(dt: number): void; moving(): boolean; held(): boolean; settle(): void;
+export interface Turning { yaw: number; pitch: number; near: Near; /** go on for dt seconds, however long a frame was (`lapse`), after a throw, or on the way to where it was asked to go */ run(dt: number): void; moving(): boolean; held(): boolean; settle(): void;
   /** `by` times as near, smoothly */ zoom(by: number): void; /** back to the view it began with, smoothly */ reset(): void; /** it is not as it began */ away(): boolean }
+/** the seconds since the last frame, for the view: as long as it took, so that a slow machine comes back to rest as soon as a fast one; a pause is no frame */
+export const lapse = (ms: number) => Math.min(0.25, Math.max(0, ms / 1000));
 /** limit: the lowest and highest pitch now; kick: something has moved, draw; click: a click that was no drag */
 export function turnable(el: HTMLElement | SVGElement, o: { limit(): [number, number]; kick(): void; click(e: PointerEvent): void }): Turning {
   let vy = 0, vp = 0, from: { x: number; y: number; yaw: number; pitch: number; near: Near; moved: boolean; at: number } | null = null, aim: Near | null = null, back = false; const mix = (a: number, b: number) => (a + b) / 2;
@@ -26,7 +28,7 @@ export function turnable(el: HTMLElement | SVGElement, o: { limit(): [number, nu
     reset() { stop(); if (still()) { me.yaw = me.pitch = 0; me.near = AFAR; } else { me.yaw = Math.atan2(Math.sin(me.yaw), Math.cos(me.yaw)); back = true; aim = AFAR; } o.kick(); },
     run(dt) { const k = Math.exp(-dt * 7); if (aim) { const n = me.near, to = aim; me.near = { k: to.k + (n.k - to.k) * k, x: to.x + (n.x - to.x) * k, y: to.y + (n.y - to.y) * k }; if (Math.hypot(me.near.k - to.k, me.near.x - to.x, me.near.y - to.y) < 0.004) { me.near = to; aim = null; } }
       if (back) { me.yaw *= k; me.pitch *= k; if (Math.hypot(me.yaw, me.pitch) < 0.01) { me.yaw = me.pitch = 0; back = false; } return; }
-      if (from || !(vy || vp)) return; me.yaw += vy * dt; me.pitch += vp * dt; const s = Math.exp(-dt * 4); vy *= s; vp *= s; if (Math.hypot(vy, vp) < 0.02) vy = vp = 0; me.settle(); } };
+      if (from || !(vy || vp)) return; const s = Math.exp(-dt * 4), on = (1 - s) / 4; /* (what it turns in that time, slowing all the while) */ me.yaw += vy * on; me.pitch += vp * on; vy *= s; vp *= s; if (Math.hypot(vy, vp) < 0.02) vy = vp = 0; me.settle(); } };
   const spread = () => { const [a, b] = [...downs.values()]; return { far: Math.hypot(a.x - b.x, a.y - b.y) || 1, x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 }; };
   el.addEventListener('pointerdown', ev => { const e = ev as PointerEvent; stop(); downs.set(e.pointerId, { x: e.clientX, y: e.clientY }); try { el.setPointerCapture(e.pointerId); } catch { /* a synthetic pointer */ }
     if (downs.size === 2) { two = { ...spread(), near: me.near }; from = null; return; } if (downs.size > 2) return; from = { x: e.clientX, y: e.clientY, yaw: me.yaw, pitch: me.pitch, near: me.near, moved: false, at: e.timeStamp }; });

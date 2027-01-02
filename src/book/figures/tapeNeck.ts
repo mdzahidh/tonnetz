@@ -22,7 +22,7 @@ import { bar, button, choice, frame, icon, ICON, readout, still } from './kit';
 import { lane, pastTuner, wire, type V3 } from './neckShape';
 import { ACROSS, MM, OUT, W, cross, neckPainter, onPage, seen, toScene, unit, type Face, type Mark, type Scene } from './neckPaint';
 import { NOTES, TRIS } from './sheet3d';
-import { inSpace, turnable } from './turning';
+import { inSpace, lapse, turnable } from './turning';
 import type { BookState } from './state';
 
 /** time: the map turns over; a strip each; the tape goes back into the map, and the map turns back; two chords are lit; the tuning; and four chords in a row */
@@ -239,8 +239,8 @@ function neckFigure(st: BookState, film: Film, chord: string | null, quick = fal
   const say = () => { const s = film.say(t, picked); if (s && out.textContent !== s) out.textContent = s; };
   const view = () => ({ yaw: hand.yaw, pitch: hand.pitch, near: hand.near }), draw = () => { paint.draw(film.scene(t, picked, paint.fine), view()); chords.el.classList.toggle('book-wait', !film.picks || !done()); say(); const v = String(Math.round(t * 100)); if (slide.value !== v) slide.value = v; space.sync(); };
   // it moves by the clock and draws only while something moves and it is on screen
-  const step = (ms: number) => { raf = 0; const dt = Math.min(0.05, (ms - then) / 1000); then = ms; if (goal !== null) { const was = t; t = goal < t ? Math.max(goal, t - dt * 4) : Math.min(goal, Math.floor(t) + 1, t + dt / (secs[Math.floor(t)] ?? 2)); if (t > was) ring(film.heard(was, t)); if (t === goal) { goal = null; label(); } }
-    hand.run(dt); draw(); if (goal !== null || hand.moving()) kick(false); };
+  const step = (ms: number) => { raf = 0; const dt = Math.min(0.05, (ms - then) / 1000), took = lapse(ms - then); then = ms; if (goal !== null) { const was = t; t = goal < t ? Math.max(goal, t - dt * 4) : Math.min(goal, Math.floor(t) + 1, t + dt / (secs[Math.floor(t)] ?? 2)); if (t > was) ring(film.heard(was, t)); if (t === goal) { goal = null; label(); } }
+    hand.run(took); draw(); if (goal !== null || hand.moving()) kick(false); };
   const kick = (fresh = true) => { if (raf || !onScreen) return; if (fresh) then = performance.now(); raf = requestAnimationFrame(step); };
   const go = (to: number) => { if (still()) { const was = t; t = to; goal = null; if (t > was) ring(film.heard(was, t)); } else goal = to; label(); draw(); kick(); };
   const play = button(film.start, ICON.play, () => { if (goal !== null) { goal = null; label(); return; } const over = done(); if (over) { picked = null; chords.set(''); if (quick) t = 0; } go(over && !quick ? 0 : still() && !quick ? Math.floor(t) + 1 : end); }, { cls: 'book-btn-play' }), next = button(film.steps(0), NEXT, () => go(Math.min(end, Math.floor(goal ?? t) + 1)));
