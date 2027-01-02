@@ -124,6 +124,9 @@ describe('the map on the neck', () => {
     const page = readFileSync('src/book/brA-the-circle-of-fifths.md', 'utf8'), [, id, section] = /^\[\[(\w+)#([\w-]+)\|/.exec(WHY)!; expect(id).toBe('brA'); const text = page.split(`{#${section}}`)[1].split(/\n(?:## |:::)/)[0];
     // (the one fact, at the three spots it names: G at fret 5 of the D string, a 4th up, a 5th down)
     const at = (s: number, f: number) => TUNING[s] + f; expect([at(2, 10) - at(2, 5), at(2, 5) - at(1, 3), at(2, 10) - at(1, 3)]).toEqual([5, 7, 12]); expect([at(2, 5), at(2, 10), at(1, 3)].map(x => mod(x, 12))).toEqual(['G', 'C', 'C'].map(pcOf));
+    // (two neighbors of a row, F410: which is lower decides the name; each cell counted in half steps, its first note to its second)
+    const cells = [...text.matchAll(/^\| ([A-G]), on the (left|right) \| (.+?) \| (.+?) \|$/gm)], size = (c: string) => (c.startsWith('up') ? 1 : -1) * (c.endsWith('5th') ? 7 : 5); expect(cells.length).toBe(2);
+    for (const [, low, side, there, back] of cells) { const [l, r] = side === 'left' ? [low, 'G'] : ['C', low], x = pcOf(l) + (side === 'left' ? 0 : 12), y = pcOf(r); expect(fret([1, 0])).toBe(mod(pcOf(r) - pcOf(l), 12)); expect(side === 'left' ? x < y : y < x).toBe(true); expect([size(there), size(back)]).toEqual([y - x, x - y]); }
     // (its two rows of keys, with their sharps and flats; its strings; the walk it quotes)
     const row = (what: string) => text.split('\n').find(l => l.startsWith(`- **${what}`))!.match(/\. ([^.:]+): one more/)![1].split(', '), count = (k: string, sign: string) => keyNotes({ tonic: k, kind: '' }).filter(n => n.includes(sign)).length;
     for (const [what, sign, by] of [['Adding sharps', '♯', 7], ['Adding flats', '♭', 5]] as const) { const ks = row(what); expect(ks.map(k => count(k, sign))).toEqual([0, 1, 2, 3]); ks.slice(1).forEach((k, i) => expect(mod(pcOf(k) - pcOf(ks[i]), 12)).toBe(by)); }
