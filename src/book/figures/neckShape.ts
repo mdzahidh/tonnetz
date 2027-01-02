@@ -1,6 +1,6 @@
 // A maple neck in space, in millimeters, in the true sizes of a 25.5 in scale: x from the nut toward the body, y across toward the high E, z up from the
 // fretboard. Its solids are made here, when a figure first shows it: six tuners in line, a headstock flat and lower than the board, strings running straight to
-// their posts, 22 frets' worth of scale of which the first few are built. Drawn by neckPaint.ts. In the Fender manner, no traced outline and no maker's mark.
+// their posts, 22 frets' worth of scale of which the first few are built. Drawn by neckPaint.ts. The headstock is in the manner of a Stratocaster's, no traced outline and no maker's mark.
 export type V3 = [number, number, number];
 export const SCALE = 648, NUT = 21, POSTS = { first: [-40, -17.5], step: [-25.2, 7] } as const, END = 236;
 const AT_NUT = 17.5, AT_BRIDGE = 26.25, FACE = -8, THICK = 14, DROP = 30;
@@ -15,8 +15,9 @@ export const pastTuner = (i: number, d: number): V3 => { const [x, y] = postOf(i
 /** the axis the buttons turn about */
 export const SHAFT: V3 = [OUT[0], OUT[1], 0];
 
-const LOW: [number, number][] = [[2, -21], [-5, -21.2], [-11, -23.2], [-17, -27.6], [-23, -31.6], [-30, -32.2], [-38, -30.4], [-80, -18.8], [-125, -6.3], [-168, 5.6], [-180, 9.6], [-188, 16.5], [-191.5, 26]];
-const HIGH: [number, number][] = [[-190, 36.5], [-184, 45.5], [-174.5, 50.6], [-164, 50.4], [-155.5, 45.6], [-149.8, 38.6], [-142, 34], [-130, 34], [-113, 38], [-95, 41.4], [-77, 41.8], [-58, 38.4], [-42, 33], [-28, 27.4], [-16, 23.2], [-7, 21.3], [2, 21]];
+// the low side runs beside the tuners; the other, from the tip: a large round ball, a tight turn into a narrow waist, a long S out to a wide lobe near the nut
+const LOW: [number, number][] = [[2, -21], [-5, -21.2], [-11, -23.2], [-17, -27.6], [-23, -31.6], [-30, -32.2], [-38, -30.4], [-80, -18.8], [-125, -6.3], [-160, 3.4], [-171, 7.6], [-179.5, 15.6]];
+const HIGH: [number, number][] = [[-185.3, 27], [-184.6, 38.4], [-178.4, 47.8], [-168.4, 52.8], [-157, 52], [-147.6, 45.8], [-143, 37], [-139.6, 30.6], [-133.5, 27.6], [-125, 27.6], [-112, 30.4], [-97, 35], [-82, 39.6], [-67, 43.2], [-54, 44.6], [-42, 43], [-32, 38.2], [-23, 31.4], [-15, 25.4], [-7, 21.8], [2, 21]];
 /** a smooth line through the points (centripetal Catmull-Rom) */
 function spline(p: [number, number][], n: number): [number, number][] {
   const q = [[2 * p[0][0] - p[1][0], 2 * p[0][1] - p[1][1]], ...p, [2 * p[p.length - 1][0] - p[p.length - 2][0], 2 * p[p.length - 1][1] - p[p.length - 2][1]]], out: [number, number][] = [], gap = (a: number[], b: number[]) => Math.hypot(a[0] - b[0], a[1] - b[1]) ** 0.5;

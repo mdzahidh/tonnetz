@@ -4,7 +4,7 @@ import { fret, mod, tri } from '../src/core/cd';
 import { TUNING } from '../src/models/pitch';
 import { pcOf } from '../src/models/note';
 import { CHAIN, LAST, STRIP, TURN, allFourths, inversionOf, pointAt, spotAt, stepAt, stripAt, stripNames, triSpots, turnNames, turnSpot } from '../src/models/mapNeck';
-import { END, TAPE, TURNS, flight, laidAt, placesOf, sceneAt } from '../src/book/figures/tapeNeck';
+import { CLOSING, END, TAPE, TUNED, TURNS, flight, laidAt, litAt, placesOf, sceneAt } from '../src/book/figures/tapeNeck';
 import { HT, W, seen, toScene } from '../src/book/figures/neckPaint';
 import { OUTLINE, lane, neckMesh, pastTuner, postOf, wire } from '../src/book/figures/neckShape';
 import { strip } from '../src/book/figures/mapNeck';
@@ -56,12 +56,16 @@ describe('the map on the neck', () => {
       for (let q = 0; q < 1; q += 0.02) { const a = flight(n, q, 0), b = flight(n, q + 0.02, 0); for (const i of [0, 5]) for (const c of [0, 1]) expect(gap(a(i, c), b(i, c)), `strip ${n}, ${q.toFixed(2)}`).toBeLessThan(26); } }      // (it never jumps)
   });
   it('the strip on its way starts exactly where the map had it, and the map has a hole there; while it flies and after, no note of the neck is missing; at the end the map is whole, and each spot of the neck has its own note and no other', () => {
-    const start = sceneAt(0.021, 'C').faces.filter(f => f.kind === 1), home = sceneAt(0, 'C').faces.filter(f => f.kind === 0); expect(start.length).toBeGreaterThan(0); const corner = flight(0, 0, 0)(1, 0); expect(home.some(f => f.p.some(q => Math.hypot(q[0] - corner[0], q[1] - corner[1], q[2] - corner[2]) < 0.05))).toBe(true);
-    expect(sceneAt(0, 'C').faces.some(f => f.tear)).toBe(false); expect(sceneAt(1, 'C').faces.filter(f => f.kind === 0 && f.tear).every(f => f.tear!.lo > 4)).toBe(true);
-    for (let k = 1; k <= TURNS; k++) { const on = sceneAt(k, 'C').marks.filter(m => m.pull === 5); expect(new Set(on.map(m => m.p.map(x => x.toFixed(2)).join())).size).toBe(on.length); }
+    const start = sceneAt(0.021, null).faces.filter(f => f.kind === 1), home = sceneAt(0, null).faces.filter(f => f.kind === 0); expect(start.length).toBeGreaterThan(0); const corner = flight(0, 0, 0)(1, 0); expect(home.some(f => f.p.some(q => Math.hypot(q[0] - corner[0], q[1] - corner[1], q[2] - corner[2]) < 0.05))).toBe(true);
+    expect(sceneAt(0, null).faces.some(f => f.tear)).toBe(false); expect(sceneAt(1, null).faces.filter(f => f.kind === 0 && f.tear).every(f => f.tear!.lo > 4)).toBe(true);
+    for (let k = 1; k <= TURNS; k++) { const on = sceneAt(k, null).marks.filter(m => m.pull === 5); expect(new Set(on.map(m => m.p.map(x => x.toFixed(2)).join())).size).toBe(on.length); }
     const s = sceneAt(END, 'C'), on = s.marks.filter(m => m.pull === 5), at = on.map(m => { const hits = TUNING.flatMap((_, g) => Array.from({ length: LAST + 2 }, (_, f) => ({ s: g, f }))).filter(({ s: g, f }) => { const x = f ? (wire(f - 1) + wire(f)) / 2 + 1 : -10, q = toScene([x, lane(5 - g, x), 2.7]); return Math.hypot(...q.map((v, i) => v - m.p[i])) < 0.01; }); expect(hits.length, m.name).toBe(1); expect(mod(TUNING[hits[0].s] + hits[0].f, 12)).toBe(pcOf(m.name)); return `${hits[0].s}|${hits[0].f}`; });
     expect(new Set(at).size).toBe(26); expect(at.length).toBe(26); expect(s.faces.some(f => f.tear && !f.kind)).toBe(false); expect(s.bars.length).toBe(3 * placesOf('C').length); expect(placesOf('C').length).toBe(2);
     const px = on.map(m => seen(m.p, REST)); px.forEach((a, i) => px.slice(0, i).forEach(b => expect(Math.hypot(a.x - b.x, a.y - b.y)).toBeGreaterThan(2 * 3.45 * Math.min(a.mm, b.mm) * 0.97)));
+  });
+  it('no chord is lit till the neck is tuned; then it closes with a major triangle, the 2nd inversion, and a minor one, the 1st', () => {
+    for (let t = 0; t <= TUNED; t += 0.1) { expect(litAt(t, 'G')).toBe(null); const s = sceneAt(t, litAt(t)); expect(s.bars.length).toBe(0); expect(s.marks.some(m => m.state === 'root' || m.state === 'tone')).toBe(false); }
+    expect(CLOSING).toEqual(['C', 'Am']); expect([litAt(TUNED + 1), litAt(END), litAt(END, 'F')]).toEqual(['C', 'Am', 'F']); expect(CLOSING.map(c => placesOf(c)[0].q.map(({ s, f }) => mod(TUNING[s] + f, 12)))).toEqual([[7, 0, 4], [0, 4, 9]]);
   });
   it('the neck is in true proportion: an inch between the tuners in a line about 15° off the strings, each string straight to its post; the picture at rest holds all of the headstock, the strings’ letters and every note', () => {
     for (let i = 0; i < 5; i++) { const [a, b] = [postOf(i), postOf(i + 1)]; expect(Math.hypot(a[0] - b[0], a[1] - b[1])).toBeGreaterThan(25); expect(Math.hypot(a[0] - b[0], a[1] - b[1])).toBeLessThan(27); } const [p, q] = [postOf(0), postOf(5)], slope = (Math.atan2(p[1] - q[1], q[0] - p[0]) * 180) / Math.PI; expect(slope).toBeGreaterThan(14); expect(slope).toBeLessThan(17); for (let i = 0; i < 6; i++) expect(postOf(i)[1]).toBeCloseTo(lane(i, 0), 6);

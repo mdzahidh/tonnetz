@@ -164,6 +164,7 @@
 .book-fig-tape > .turning { cursor: grabbing; }
 .book-fig-tape .book-btn-play { min-width: 128px; }
 .book-neck-front { margin-left: auto; }
+.book-fig-tape .book-wait { visibility: hidden; }
 .book-neck-front[hidden] { display: none; }
 .mn-wood polygon { fill: #eccb93; stroke: #8a5f2c; }
 .mn-wood line { stroke: #6f6a60; }
