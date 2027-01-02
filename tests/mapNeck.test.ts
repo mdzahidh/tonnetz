@@ -3,8 +3,9 @@ import { describe, expect, it } from 'vitest';
 import { fret, mod, tri } from '../src/core/cd';
 import { TUNING } from '../src/models/pitch';
 import { pcOf } from '../src/models/note';
+import { chordOf } from '../src/models/chordText';
 import { CHAIN, LAST, STRIP, TURN, allFourths, inversionOf, pointAt, spotAt, stepAt, stripAt, stripNames, triSpots, turnNames, turnSpot } from '../src/models/mapNeck';
-import { CLOSING, END, TAPE, TUNED, TURNS, laidAt, litAt, mapAt, placesOf, sceneAt, tapeAt } from '../src/book/figures/tapeNeck';
+import { END, PAIR, PAIRED, PROGRESSION, TAPE, TUNED, TURNS, laidAt, litAt, lowOf, mapAt, placesOf, sceneAt, tapeAt } from '../src/book/figures/tapeNeck';
 import { ACROSS, HT, OUT, W, laid, seen, toScene, type Mark } from '../src/book/figures/neckPaint';
 import { OUTLINE, lane, neckMesh, pastTuner, postOf, wire } from '../src/book/figures/neckShape';
 import { strip } from '../src/book/figures/mapNeck';
@@ -62,7 +63,7 @@ describe('the map on the neck', () => {
       expect(Math.abs(f.span / f.long - 1), say).toBeLessThan(0.1); const ps = [0, 0.2, 0.4, 0.6, 0.8, 1].map(v => on(f.g0 + v * (f.g1 - f.g0), 0.5)); if (was) ps.forEach((p, i) => expect(gap(p, was![i]), say).toBeLessThan(18)); was = ps;
       if (s.c >= 0 && !f.ripped && t < TURNS) { expect(f.g0).toBeCloseTo(s.n * TURN + s.c, 6); for (const b of [0, 1]) expect(gap(on(f.g0, b), laidAt(s.n, s.c, b, 0)), say).toBeLessThan(0.6); if (c0 >= 0) expect(s.c).toBeGreaterThanOrEqual(c0 - 1e-9); }
       if (f.ripped && t < TURNS) { expect(s.c).toBe(TURN); expect(f.g0).toBe((s.n + 1) * TURN); } c0 = s.c; }
-    for (const t of [0, TURNS + 0.35, TUNED, END]) expect(tapeAt(t).free).toBe(null);
+    for (const t of [0, TURNS + 0.43, PAIR, TUNED, END]) expect(tapeAt(t).free).toBe(null);
     // (it hangs in front of the map, never through it, and before the neck)
     for (let t = 0.05; t < TURNS; t += 0.05) { const f = tapeAt(t).free!, map = mapAt(0, 0, 0)[2]; for (let g = f.g0; g <= f.g1; g += 0.5) for (const b of [0, 1]) expect(f.at(g, b).p[2], `time ${t.toFixed(2)}, note ${g}`).toBeGreaterThan(map - 0.6); }
   });
@@ -74,13 +75,25 @@ describe('the map on the neck', () => {
   it('while the strip is drawn off, the map is open where it was; no note of the neck is missing; at the end the map is whole, and each spot of the neck has its own note and no other', () => {
     expect(sceneAt(0, null).faces.some(f => f.tear)).toBe(false); { const torn = sceneAt(1, null).faces.filter(f => f.kind === 0 && f.tear); expect(torn.length).toBeGreaterThan(0); expect(torn.every(f => f.tear!.lo > TURN || f.tear!.hi === 0)).toBe(true); }
     for (let k = 1; k <= TURNS; k++) { const on = sceneAt(k, null).marks.filter(m => m.pull === 5); expect(on.length).toBe([12, 18, 24, 26][k - 1]); expect(new Set(on.map(m => m.p.map(x => x.toFixed(2)).join())).size).toBe(on.length); }
-    const s = sceneAt(END, 'C'), on = s.marks.filter(m => m.pull === 5), at = on.map(m => { const hits = TUNING.flatMap((_, g) => Array.from({ length: LAST + 2 }, (_, f) => ({ s: g, f }))).filter(({ s: g, f }) => { const x = f ? (wire(f - 1) + wire(f)) / 2 + 1 : -10, q = toScene([x, lane(5 - g, x), 2.7]); return Math.hypot(...q.map((v, i) => v - m.p[i])) < 0.01; }); expect(hits.length, m.name).toBe(1); expect(mod(TUNING[hits[0].s] + hits[0].f, 12)).toBe(pcOf(m.name)); return `${hits[0].s}|${hits[0].f}`; });
+    const s = sceneAt(END, litAt(END, 'C')), on = s.marks.filter(m => m.pull === 5), at = on.map(m => { const hits = TUNING.flatMap((_, g) => Array.from({ length: LAST + 2 }, (_, f) => ({ s: g, f }))).filter(({ s: g, f }) => { const x = f ? (wire(f - 1) + wire(f)) / 2 + 1 : -10, q = toScene([x, lane(5 - g, x), 2.7]); return Math.hypot(...q.map((v, i) => v - m.p[i])) < 0.01; }); expect(hits.length, m.name).toBe(1); expect(mod(TUNING[hits[0].s] + hits[0].f, 12)).toBe(pcOf(m.name)); return `${hits[0].s}|${hits[0].f}`; });
     expect(new Set(at).size).toBe(26); expect(at.length).toBe(26); expect(s.faces.some(f => f.tear && !f.kind)).toBe(false); expect(s.bars.length).toBe(3 * placesOf('C').length); expect(placesOf('C').length).toBe(2);
     const px = on.map(m => seen(m.p, REST)); px.forEach((a, i) => px.slice(0, i).forEach(b => expect(Math.hypot(a.x - b.x, a.y - b.y)).toBeGreaterThan(2 * 3.1 * Math.min(a.mm, b.mm) * 1.05)));
   });
-  it('no chord is lit till the neck is tuned; then it closes with a major triangle, the 2nd inversion, and a minor one, the 1st', () => {
-    for (let t = 0; t <= TUNED; t += 0.1) { expect(litAt(t, 'G')).toBe(null); const s = sceneAt(t, litAt(t)); expect(s.bars.length).toBe(0); expect(s.marks.some(m => m.state === 'root' || m.state === 'tone')).toBe(false); }
-    expect(CLOSING).toEqual(['C', 'Am']); expect([litAt(TUNED + 1), litAt(END), litAt(END, 'F')]).toEqual(['C', 'Am', 'F']); expect(CLOSING.map(c => placesOf(c)[0].q.map(({ s, f }) => mod(TUNING[s] + f, 12)))).toEqual([[7, 0, 4], [0, 4, 9]]);
+  it('tuning strings 1 and 2 (F398): a triangle on strings 4 3 2 falls flat if it is major and bends if it is minor, one on 3 2 1 the other way round, at every fret; the two lit are one of each, at one fret, and keep their notes', () => {
+    const flat = (q: { f: number }[]) => new Set(q.map(y => y.f)).size === 1; let n = 0;
+    for (const x of SPOTS) for (const kind of ['up', 'dn'] as const) { const q = triSpots(kind, ...(pointAt(x) as [number, number]), 24); if (!q) continue; const top = q[2].s; if (top < 4) expect(flat(q)).toBe(false); else { expect(flat(q), `${kind} up to string ${6 - top}, fret ${q[0].f}`).toBe((top === 4) === (kind === 'up')); n++; } } expect(n).toBeGreaterThan(40);
+    expect(PAIRED.map(x => [x.name, x.up, x.q.map(y => 6 - y.s).join(' '), x.q.map(y => y.f).join(' ')])).toEqual([['A', true, '4 3 2', '2 2 2'], ['F♯m', false, '3 2 1', '2 2 2']]); for (const x of PAIRED) expect(new Set(x.q.map(y => mod(TUNING[y.s] + y.f, 12)))).toEqual(new Set(chordOf(x.name)!.notes.map(pcOf)));
+    // (lit before the tuning starts, each with an area; after it, each is a line across the neck)
+    const area = (t: number) => sceneAt(t, litAt(t)).faces.filter(f => f.kind === 2).map(({ p: [a, b, c] }) => { const u = b.map((v, i) => v - a[i]), w = c.map((v, i) => v - a[i]); return Math.hypot(u[1] * w[2] - u[2] * w[1], u[2] * w[0] - u[0] * w[2], u[0] * w[1] - u[1] * w[0]) / 2; });
+    for (let t = 0; t < PAIR - 0.3; t += 0.1) { expect(litAt(t, 'G')).toBe(null); expect(sceneAt(t, litAt(t)).bars.length).toBe(0); } expect(litAt(PAIR)!.chords).toEqual(['A', 'F♯m']); expect(area(PAIR).length).toBe(2); for (const m of sceneAt(PAIR, litAt(PAIR)).marks.filter(m => m.state === 'root' || m.state === 'tone')) expect(['A', 'C♯', 'E', 'F♯']).toContain(m.name); for (const a of area(PAIR)) expect(a).toBeGreaterThan(80); for (const a of area(TUNED)) expect(a).toBeLessThan(6);
+  });
+  it('it closes with vi ii V I of a key on the lower strings (F398): up a 4th, down a 5th, up a 4th, in sound too; each a full triangle, the minor ones in the 1st inversion and the major in the 2nd; the map is then whole, and that key’s own', () => {
+    expect(PROGRESSION).toEqual(['Dm', 'Gm', 'C', 'F']); const at = PROGRESSION.map(c => lowOf(c)), sound = at.map(l => l[0].q.map(y => TUNING[y.s] + y.f)), roots = sound.map((m, i) => m.find(x => mod(x, 12) === pcOf(chordOf(PROGRESSION[i])!.notes[0]))!); expect(at.map(l => l.length)).toEqual([1, 1, 1, 1]); expect(roots.slice(1).map((x, i) => x - roots[i])).toEqual([5, -7, 5]);
+    expect(at.map(([x]) => `${x.q.map(y => 6 - y.s).join('')} ${x.q.map(y => y.f).join('')}`)).toEqual(['654 100', '543 100', '654 332', '543 332']); sound.forEach((m, i) => expect([m[1] - m[0], m[2] - m[1]]).toEqual(PROGRESSION[i].endsWith('m') ? [4, 5] : [5, 4]));
+    PROGRESSION.forEach((c, i) => { const lit = litAt(TUNED + i + 1)!, s = sceneAt(TUNED + i + 1, lit); expect(lit.chords).toEqual([c]); expect(s.bars.length).toBe(3); expect(s.faces.some(f => f.tear && !f.kind)).toBe(false); const map = s.faces.filter(f => !f.kind), on = map.filter(f => f.lit); expect(on.length).toBeGreaterThan(0); expect(on.every(f => f.name === c && f.pale === 0)).toBe(true);
+      const names = s.marks.filter(m => m.kind === 'note' && !m.out); for (const m of names.filter(m => m.state)) expect(chordOf(c)!.notes).toContain(m.name); for (const m of s.marks) expect(m.name).not.toMatch(/^(C♭|F♭|E♯|B♯)/);
+      const own = new Set(map.filter(f => f.pale === 0).map(f => f.name)); for (const x of ['F', 'Gm', 'Am', 'B♭', 'C', 'Dm']) expect(own.has(x), x).toBe(true); });
+    expect(litAt(END, 'B♭')!.chords).toEqual(['B♭']); expect(litAt(END, 'B♭')!.on).toEqual(placesOf('B♭'));
   });
   it('the neck is in true proportion: an inch between the tuners in a line about 15° off the strings, each string straight to its post; the picture at rest holds all of the headstock, the strings’ letters and every note', () => {
     for (let i = 0; i < 5; i++) { const [a, b] = [postOf(i), postOf(i + 1)]; expect(Math.hypot(a[0] - b[0], a[1] - b[1])).toBeGreaterThan(25); expect(Math.hypot(a[0] - b[0], a[1] - b[1])).toBeLessThan(27); } const [p, q] = [postOf(0), postOf(5)], slope = (Math.atan2(p[1] - q[1], q[0] - p[0]) * 180) / Math.PI; expect(slope).toBeGreaterThan(14); expect(slope).toBeLessThan(17); for (let i = 0; i < 6; i++) expect(postOf(i)[1]).toBeCloseTo(lane(i, 0), 6);

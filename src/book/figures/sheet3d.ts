@@ -19,12 +19,14 @@ export const L3 = xy([1, 0])[0], H = xy([0, 1])[1], TAU = 2 * Math.PI;
 export const RT = (3 * H) / TAU, RR = (12 * L3) / TAU;
 
 /** the map drawn: the whole torus of the key of C, home's row of 5ths the third from the bottom (rolled up, it runs along the top) */
-const flat = homeMap(0, '', 1), W = { center: 0, bottom: keyWindow(flat).bottom - 1 }, MODEL = torusModel(flat, 0, '', W), MID = W.bottom + 1.5;
+const torusOf = (home: number) => { const flat = homeMap(home, '', 1), w = { center: 0, bottom: keyWindow(flat).bottom - 1 }; return { w, model: torusModel(flat, home, '', w) }; }, { w: W, model: MODEL } = torusOf(0), MID = W.bottom + 1.5;
 const bare = (names: string[]) => ordered(names)[0].replace(/\s*\(.*$/, '').replace(/♯♯/g, '𝄪').replace(/♭♭/g, '𝄫');
 export interface Tri { kind: TriKind; a: number; b: number; name: string; own: boolean }
 export interface Note { a: number; b: number; pc: number; name: string; home: boolean }
-export const TRIS: Tri[] = MODEL.triangles.map(t => ({ kind: t.place[0], a: t.place[1], b: t.place[2], name: bare(t.names), own: !t.faded }));
-export const NOTES: Note[] = MODEL.notes.map(n => ({ a: n.a, b: n.b, pc: fret([n.a, n.b]), name: bare(n.names), home: n.root }));
+const named = (m: typeof MODEL): { tris: Tri[]; notes: Note[] } => ({ tris: m.triangles.map(t => ({ kind: t.place[0], a: t.place[1], b: t.place[2], name: bare(t.names), own: !t.faded })), notes: m.notes.map(n => ({ a: n.a, b: n.b, pc: fret([n.a, n.b]), name: bare(n.names), home: n.root })) });
+export const { tris: TRIS, notes: NOTES } = named(MODEL);
+/** the same map in another major key, its names and its own part that key's (home: the key's root, 0 for C) */
+export const mapIn = (home: number) => named(torusOf(home).model);
 
 /** which sides of a triangle are the sheet's own edge: its 5th, its major 3rd, its minor 3rd (the side no other triangle shares) */
 const HELD = new Set(TRIS.map(t => `${t.kind}|${t.a}|${t.b}`));
